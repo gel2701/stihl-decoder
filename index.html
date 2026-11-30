@@ -661,6 +661,10 @@
               <button type="button" id="res-download-passport-btn" class="px-5 py-2.5 bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs rounded-xl flex items-center gap-2 transition cursor-pointer min-h-[44px]" aria-label="Download machinepaspoort als PNG-afbeelding">
                 <span>📋 Maak machinepaspoort (PNG) ↓</span>
               </button>
+              <label class="flex items-center gap-1.5 text-xs text-gray-300 cursor-pointer min-h-[44px]">
+                <input type="checkbox" id="res-show-serial-on-passport" class="w-4 h-4 rounded border-gray-700 bg-gray-900 text-orange-500 focus:ring-orange-500">
+                Serienummer tonen op PNG
+              </label>
               <!-- Opslaan in Mijn machines blijft een optionele functie -->
               <button id="res-save-dossier-btn" class="px-4 py-2.5 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 font-bold text-xs rounded-xl flex items-center gap-2 transition cursor-pointer min-h-[44px]" aria-label="Opslaan in Mijn Dossier">
                 <span>💾 Bewaar in Mijn machines (optioneel)</span>
@@ -3123,10 +3127,10 @@
               factory: res.factory,
               // Official verification applies only to actual official lookup results.
               identitySource: res.modelIdentitySource
-            }, { showSerial: false, simplePassport: true });
+            }, { showSerial: document.getElementById('res-show-serial-on-passport')?.checked === true, simplePassport: true });
             window.trackStihlEvent?.('passport_download', {
               placement: 'serial_result_quick_passport',
-              serial_masked: true
+              serial_masked: document.getElementById('res-show-serial-on-passport')?.checked !== true
             });
           } catch (error) {
             console.error('Machinepaspoort PNG download mislukt:', error);
