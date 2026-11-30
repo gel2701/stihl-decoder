@@ -146,6 +146,42 @@ test.describe('Critical Homepage User Journeys', () => {
     gates.assertClean('Model-Only Passport Creation Journey');
   });
 
+  test('F2. Mobiel machinepaspoort op homepage blijft scrollbaar en opslaan bereikbaar', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 640 });
+    await page.goto('/');
+
+    const rejectCookies = page.locator('#cookie-reject-btn');
+    if (await rejectCookies.isVisible()) await rejectCookies.click();
+
+    await page.locator('#code-input').fill('MS 260');
+    await page.locator('#search-btn').click();
+    await expect(page.locator('#model-card-passport-btn')).toBeVisible();
+    await page.locator('#model-card-passport-btn').click();
+
+    const modal = page.locator('#save-dossier-modal');
+    const scrollContent = page.locator('#modal-dossier-scroll-content');
+    const saveButton = page.locator('#modal-dossier-save-btn');
+    await expect(modal).toBeVisible();
+    await expect(scrollContent).toBeVisible();
+    await expect(saveButton).toBeInViewport();
+
+    const before = await scrollContent.evaluate(el => ({
+      scrollHeight: el.scrollHeight,
+      clientHeight: el.clientHeight
+    }));
+    expect(before.scrollHeight).toBeGreaterThan(before.clientHeight);
+
+    await scrollContent.evaluate(el => { el.scrollTop = el.scrollHeight; });
+    const after = await scrollContent.evaluate(el => el.scrollTop);
+    expect(after).toBeGreaterThan(0);
+    await expect(saveButton).toBeInViewport();
+
+    await page.locator('#modal-dossier-confirm-check').check();
+    await saveButton.click();
+    await expect(modal).toBeHidden();
+    await expect(page.locator('#toast-notification')).toContainText('Machinepaspoort aangemaakt');
+  });
+
   test('G. Fase 3: Directe onderdelensectie toont direct bruikbare onderdelen voor gevonden model', async ({ page }) => {
     const gates = await attachIntegrityGates(page);
     await page.goto('/');
