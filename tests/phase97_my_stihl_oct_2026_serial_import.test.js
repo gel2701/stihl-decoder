@@ -44,3 +44,22 @@ test('all existing authoritative database anchors take precedence over imported 
   });
   assert.equal(result, existing);
 });
+
+test('MY STIHL screenshot serial 161441572 retains the documented MS 260 C-B variant', () => {
+  const resolved = resolveImportedMyStihlSerial('161441572', database);
+  assert.equal(resolved?.serial_number, '161441572');
+  assert.equal(resolved?.model_name, 'MS 260 C-B');
+  assert.equal(resolved?.canonical_base_model, 'MS 260');
+  assert.equal(resolved?.canonical_model_id, 'stihl_ms_260');
+  assert.equal(resolved?.evidence_capture, 'USER_SUPPLIED_MY_STIHL_SCREENSHOT');
+  assert.equal(resolved?.verification_date, '2026-11-30');
+  assert.match(resolved?.official_product_text || '', /MS 260 C-B/);
+  assert.ok(!('purchase_date' in resolved));
+});
+
+test('screenshot variant cannot be elevated without a unique canonical base model', () => {
+  assert.equal(resolveImportedMyStihlSerial('161441572', { models: [] }), null);
+  const ambiguous = { models: [...models, { id: 'alternate_ms260', model_name: 'MS 260' }] };
+  assert.equal(resolveImportedMyStihlSerial('161441572', ambiguous), null);
+  assert.equal(resolveImportedMyStihlSerial('161441573', database), null);
+});
