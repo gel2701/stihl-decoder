@@ -665,6 +665,9 @@
                 <input type="checkbox" id="res-show-serial-on-passport" class="w-4 h-4 rounded border-gray-700 bg-gray-900 text-orange-500 focus:ring-orange-500">
                 Serienummer tonen op PNG
               </label>
+              <button type="button" id="res-check-stopheling-btn" class="px-3 py-2.5 bg-gray-900 hover:bg-gray-800 text-gray-300 border border-gray-700 font-medium text-xs rounded-xl min-h-[44px] cursor-pointer" aria-label="Controleer serienummer bij StopHeling (optioneel)">
+                StopHeling controleren (optioneel) ↗
+              </button>
               <!-- Opslaan in Mijn machines blijft een optionele functie -->
               <button id="res-save-dossier-btn" class="px-4 py-2.5 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 font-bold text-xs rounded-xl flex items-center gap-2 transition cursor-pointer min-h-[44px]" aria-label="Opslaan in Mijn Dossier">
                 <span>💾 Bewaar in Mijn machines (optioneel)</span>
@@ -3140,6 +3143,12 @@
           }
         });
       }
+
+      document.getElementById('res-check-stopheling-btn')?.addEventListener('click', () => {
+        if (!currentSerial) return;
+        // Reuse the existing manual copy-and-open workflow; never claim an automated check.
+        document.getElementById('stopheling-copy-btn')?.click();
+      });
 
       const resSaveDossierBtn = document.getElementById('res-save-dossier-btn');
       if (resSaveDossierBtn) {
