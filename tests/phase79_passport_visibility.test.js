@@ -155,6 +155,23 @@ assert.strictEqual(maskedExport.originText, 'Afgeschermd op deze afbeelding', 'M
 assert(!maskedExport.filename.includes('184592301'), 'Filename must not contain the serial number');
 assert(maskedExport.filename.startsWith('STIHL_Machinepaspoort_ms-440'), 'Filename must name the model');
 
+const quickPassport = buildPassportExportModel({
+  model: 'MS 260 C-B',
+  cleanedSerial: '161441572',
+  modelIdentityStatus: 'EXACT_MODEL_IDENTIFIED',
+  modelIdentitySource: 'OFFICIAL_STIHL_LOOKUP',
+  technicalSpecs: { displacement_cc: 48.7, power_kw: 2.4 }
+}, { simplePassport: true });
+assert.strictEqual(quickPassport.simplePassport, true, 'Quick passport must use simplified design');
+assert.strictEqual(quickPassport.evidenceState, PASSPORT_EVIDENCE_STATES.SERIAL_OFFICIAL);
+assert.strictEqual(quickPassport.modelTitle, 'STIHL MS 260 C-B');
+assert(quickPassport.specLines.some(row => row.includes('48.7 cc')), 'Known displacement should appear in passport');
+assert(quickPassport.specLines.some(row => row.includes('2.4 kW')), 'Known power should appear in passport');
+assert.strictEqual(quickPassport.serialMasked, true, 'Marketplace image must mask serial by default');
+assert(!quickPassport.publicUrl.includes('161441572'), 'QR cannot leak serial number');
+assert(indexHtml.includes('id="res-download-passport-btn"'), 'Serial result must display direct PNG button');
+assert(indexHtml.includes('simplePassport: true'), 'Serial result must request simplified export');
+
 const shownExport = buildPassportExportModel(serialDossier, { showSerial: true });
 assert.strictEqual(shownExport.showSerial, true, 'Explicit choice must show the serial');
 assert.strictEqual(shownExport.serialText, '1 845 923 01', 'Shown serial must be the formatted serial');
