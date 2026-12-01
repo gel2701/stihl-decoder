@@ -1286,6 +1286,7 @@ export function importDossierBackup(backupInput, customStorage = null) {
         serial_number: item.machine.serial_number ? String(item.machine.serial_number).trim().substring(0, 30) : null,
         nickname: item.machine.nickname ? String(item.machine.nickname).trim().substring(0, MAX_NICKNAME_LENGTH) : null,
         purchase_year: item.machine.purchase_year ? parseInt(item.machine.purchase_year, 10) : null,
+        owner_reported_build_year: /^\d{4}$/.test(String(item.machine.owner_reported_build_year || '')) && Number(item.machine.owner_reported_build_year) >= 1900 && Number(item.machine.owner_reported_build_year) <= new Date().getFullYear() ? Number(item.machine.owner_reported_build_year) : null,
         factory_country: item.machine.factory_country ? String(item.machine.factory_country).trim() : null,
         factory_location: item.machine.factory_location ? String(item.machine.factory_location).trim() : null
       },
