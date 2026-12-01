@@ -131,6 +131,19 @@ for (const offer of acceptedOffers) {
 const decisionCounts = {};
 for (const entry of finishedEntries) decisionCounts[entry.decision] = (decisionCounts[entry.decision] || 0) + 1;
 
+// The batch size must be reconstructable from the per-part outcomes: the exact
+// pass covers exactly the queue, the alternative pass covers only the parts it
+// was built for. Counting both together would hide that arithmetic.
+const exactEntries = finishedEntries.filter(entry => !String(entry.batch).startsWith('retry'));
+const alternativeEntries = finishedEntries.filter(entry => String(entry.batch).startsWith('retry'));
+const decisionOf = entries => entries.reduce((acc, entry) => {
+  acc[entry.decision] = (acc[entry.decision] || 0) + 1;
+  return acc;
+}, {});
+const exactDecisions = decisionOf(exactEntries);
+const alternativeDecisions = decisionOf(alternativeEntries);
+const exactSum = Object.values(exactDecisions).reduce((sum, value) => sum + value, 0);
+
 // --- GSC model coverage: before (baseline sets) vs after (live store) --------
 const db = new Database(path.join(ROOT, 'data', 'stihl_database.db'), { readonly: true });
 const fitments = db.prepare('SELECT DISTINCT canonical_model_id, part_number FROM model_part_fitments').all();
@@ -251,8 +264,18 @@ const summary = {
     parts_errors: perPartAll.filter(entry => entry.error).length,
     error_parts: perPartAll.filter(entry => entry.error).map(entry => ({ part_number: entry.part_number, error: entry.error })),
     decisions: decisionCounts,
-    parts_with_no_listing: decisionCounts.NO_LISTING_FOUND || 0,
-    parts_listings_filtered_out: decisionCounts.LISTINGS_FILTERED_OUT || 0,
+    exact_pass_decisions: exactDecisions,
+    alternative_pass_decisions: alternativeDecisions,
+    batch_partition: {
+      queue_parts: queueDoc.queue.length,
+      exact_pass_entries: exactEntries.length,
+      exact_pass_decision_sum: exactSum,
+      sums_to_batch_size: exactSum === queueDoc.queue.length,
+      parts_unfinished: unresolvedParts.length,
+      accepted_plus_unresearched: (exactDecisions.ACCEPT || 0) + unresolvedParts.length
+    },
+    parts_with_no_listing: exactDecisions.NO_LISTING_FOUND || 0,
+    parts_listings_filtered_out: exactDecisions.LISTINGS_FILTERED_OUT || 0,
     parts_without_ebay_link_after_both_passes: new Set(
       [...finishedParts].filter(part => part && !storeParts.has(part))
     ).size,

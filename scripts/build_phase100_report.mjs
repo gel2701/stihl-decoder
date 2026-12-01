@@ -22,6 +22,10 @@ const reconciliation = readJson('output/phase100/PHASE100_PHASE99_RECONCILIATION
 const queueDoc = readJson('output/phase100/queue.json');
 const verificationPath = path.join(OUT, 'PHASE100_PRODUCTION_VERIFICATION.json');
 const verification = fs.existsSync(verificationPath) ? JSON.parse(fs.readFileSync(verificationPath, 'utf8')) : null;
+// Filled in by the release step: the PR number and the production commit the
+// deploy actually serves (never a local HEAD guess).
+const PR_NUMBER = process.env.PHASE100_PR || '{{PR}}';
+const PRODUCTION_COMMIT = process.env.PHASE100_COMMIT || '{{COMMIT}}';
 
 const result = data.result;
 const queue = data.queue;
@@ -49,8 +53,8 @@ const resultRows = [
   ['Afgeronde unieke onderdelen (noemer van de opbrengstcijfers)', result.unique_parts_finished],
   ['Onafgeronde onderdelen (openstaande zoekopdrachten)', result.parts_unfinished],
   ['Openstaande zoekopdrachten op die onderdelen', result.open_queries_total],
-  ['Onderdelen met een volledig beantwoorde pass en nul listings', result.parts_with_no_listing],
-  ['Onderdelen met listings die de client allemaal uitfilterde', result.parts_listings_filtered_out],
+  ['Onderdelen met een volledig beantwoorde pass en nul listings (exacte pass)', result.parts_with_no_listing],
+  ['Onderdelen met listings die de client allemaal uitfilterde (exacte pass)', result.parts_listings_filtered_out],
   ['Onderdelen dat na beide passes nog geen eBay-link heeft', result.parts_without_ebay_link_after_both_passes],
   ['Geplande zoekopdrachten (afgeronde onderdelen)', result.planned_queries],
   ['Succesvol afgeronde zoekopdrachten', result.done_queries],
@@ -98,6 +102,18 @@ const needsRows = Object.entries(data.needs_evidence_by_reason)
 const rejectedRows = Object.entries(data.rejected_by_reason)
   .sort((a, b) => b[1] - a[1])
   .map(([reason, count]) => `| \`${reason}\` | ${count} |`)
+  .join('\n');
+
+const PARTITION_LABELS = {
+  ACCEPT: 'Eerste eBay-kooplink (ACCEPT)',
+  LISTINGS_FILTERED_OUT: 'Listings gevonden, alle door de client uitgefilterd',
+  REVIEW: 'Alleen NEEDS_EVIDENCE (titel-only of onbewezen nummer)',
+  REJECT: 'Alleen REJECTED (tegenstrijdig nummer)',
+  NO_LISTING_FOUND: 'Volledig beantwoord, nul listings'
+};
+const partitionRows = Object.entries(result.exact_pass_decisions || {})
+  .sort((a, b) => b[1] - a[1])
+  .map(([decision, count]) => `| ${PARTITION_LABELS[decision] || decision} | ${count} |`)
   .join('\n');
 
 const reconciliationRows = Object.entries(reconciliation.counts.per_status)
@@ -160,6 +176,24 @@ ${Object.entries(data.accepted_marketplaces).map(([marketplace, count]) => `**${
 ${data.shipping_evidence.offers_with_nl_shipping} van ${result.new_active_offers} aanbiedingen
 hebben \`ships_to_nl: true\`; statusverdeling:
 ${Object.entries(data.shipping_evidence.statuses).map(([status, count]) => `\`${status}\` ${count}`).join(', ')}.
+
+### Aansluiting van de batchomvang
+
+De exacte pass dekt precies de queue; de uitkomsten per onderdeel tellen op tot
+de batchomvang. De aanvullende pass telt daarom apart en overlapt geen enkel
+onderdeel met de exacte pass.
+
+| Uitkomst exacte pass | Onderdelen |
+|---|---:|
+${partitionRows}
+| **Totaal** | **${result.batch_partition.exact_pass_decision_sum}** |
+
+Assertie: ${result.batch_partition.exact_pass_decision_sum} =
+${result.batch_partition.queue_parts} queueonderdelen +
+${result.batch_partition.parts_unfinished} onafgerond
+(**${result.batch_partition.sums_to_batch_size ? 'true' : 'false'}**).
+Aanvullende pass: ${result.parts_searched_alternative_pass} onderdelen,
+${Object.entries(result.alternative_pass_decisions).map(([decision, count]) => `${decision} ${count}`).join(', ')}.
 
 ## 3. Queue en prioritering
 
@@ -258,7 +292,7 @@ ${result.alternative_pass_new_offers} extra aanbiedingen op.
 
 ## 10. Publicatie en verificatie
 
-- PR: #{{PR}}
+- PR: #${PR_NUMBER}
 - Geverifieerde productiecommit: \`{{COMMIT}}\`
 - Store geschreven via de bestaande \`EbayStoreBootstrap\` + \`saveEbayOfferStore\`;
   bestaande ACTIVE-aanbiedingen zijn niet verwijderd of gewijzigd.
@@ -285,5 +319,9 @@ ${verificationSection}
 | \`output/phase100/PHASE100_EBAY_ACTIVATION.json\` | alle nieuwe aanbiedingen, blokkades en modeldekking |
 `;
 
-fs.writeFileSync(path.join(OUT, 'PHASE100_REPORT.md'), report, 'utf8');
+fs.writeFileSync(
+  path.join(OUT, 'PHASE100_REPORT.md'),
+  report.replace(/\{\{COMMIT\}\}/g, PRODUCTION_COMMIT),
+  'utf8'
+);
 console.log(`wrote output/phase100/PHASE100_REPORT.md (${report.split('\n').length} lines)`);
