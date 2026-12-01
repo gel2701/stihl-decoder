@@ -657,9 +657,20 @@
                   <span>⚙️ Bekijk onderdelen →</span>
                 </a>
               </div>
-              <!-- Opslaan in Mijn machines -->
+              <!-- Directe, eenvoudige PNG van de geverifieerde modelgegevens; geen StopHeling of formulieren vereist -->
+              <button type="button" id="res-download-passport-btn" class="px-5 py-2.5 bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs rounded-xl flex items-center gap-2 transition cursor-pointer min-h-[44px]" aria-label="Download machinepaspoort als PNG-afbeelding">
+                <span>📋 Maak machinepaspoort (PNG) ↓</span>
+              </button>
+              <label class="flex items-center gap-1.5 text-xs text-gray-300 cursor-pointer min-h-[44px]">
+                <input type="checkbox" id="res-show-serial-on-passport" class="w-4 h-4 rounded border-gray-700 bg-gray-900 text-orange-500 focus:ring-orange-500">
+                Serienummer tonen op PNG
+              </label>
+              <button type="button" id="res-check-stopheling-btn" class="px-3 py-2.5 bg-gray-900 hover:bg-gray-800 text-gray-300 border border-gray-700 font-medium text-xs rounded-xl min-h-[44px] cursor-pointer" aria-label="Controleer serienummer bij StopHeling (optioneel)">
+                StopHeling controleren (optioneel) ↗
+              </button>
+              <!-- Opslaan in Mijn machines blijft een optionele functie -->
               <button id="res-save-dossier-btn" class="px-4 py-2.5 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 font-bold text-xs rounded-xl flex items-center gap-2 transition cursor-pointer min-h-[44px]" aria-label="Opslaan in Mijn Dossier">
-                <span>💾 Opslaan in Mijn machines</span>
+                <span>💾 Bewaar in Mijn machines (optioneel)</span>
               </button>
             </div>
           </div>
@@ -3092,6 +3103,52 @@
       if (modelCardSaveBtn) {
         modelCardSaveBtn.addEventListener('click', triggerModelSaveModal);
       }
+
+      // A verified serial already supplies the model and technical facts: no extra
+      // questionnaire, purchase date or StopHeling action is required to export it.
+      const resDownloadPassportBtn = document.getElementById('res-download-passport-btn');
+      if (resDownloadPassportBtn) {
+        resDownloadPassportBtn.addEventListener('click', async () => {
+          const res = currentDecodeResult;
+          if (!res || !currentSerial || manualModelOverride?.status === 'USER_REPORTED_UNVERIFIED_MODEL' ||
+              !['EXACT_MODEL_IDENTIFIED', 'USER_CONFIRMED_MODEL'].includes(res.modelIdentityStatus)) {
+            showToast('Bevestig eerst het exacte machinemodel om een machinepaspoort te downloaden.');
+            return;
+          }
+          resDownloadPassportBtn.disabled = true;
+          try {
+            const { downloadStihlPassportImage } = await loadPassportModule();
+            downloadStihlPassportImage({
+              ...res,
+              cleanedSerial: currentSerial,
+              model: currentModelName,
+              modelName: currentModelName,
+              formatted: currentSerial.length === 9
+                ? currentSerial[0] + ' ' + currentSerial.slice(1, 4) + ' ' + currentSerial.slice(4, 7) + ' ' + currentSerial.slice(7)
+                : currentSerial,
+              technicalSpecs: res.technicalSpecs || {},
+              factory: res.factory,
+              // Official verification applies only to actual official lookup results.
+              identitySource: res.modelIdentitySource
+            }, { showSerial: document.getElementById('res-show-serial-on-passport')?.checked === true, simplePassport: true });
+            window.trackStihlEvent?.('passport_download', {
+              placement: 'serial_result_quick_passport',
+              serial_masked: document.getElementById('res-show-serial-on-passport')?.checked !== true
+            });
+          } catch (error) {
+            console.error('Machinepaspoort PNG download mislukt:', error);
+            showToast('Het paspoort kon niet worden gemaakt. Probeer het opnieuw.');
+          } finally {
+            resDownloadPassportBtn.disabled = false;
+          }
+        });
+      }
+
+      document.getElementById('res-check-stopheling-btn')?.addEventListener('click', () => {
+        if (!currentSerial) return;
+        // Reuse the existing manual copy-and-open workflow; never claim an automated check.
+        document.getElementById('stopheling-copy-btn')?.click();
+      });
 
       const resSaveDossierBtn = document.getElementById('res-save-dossier-btn');
       if (resSaveDossierBtn) {

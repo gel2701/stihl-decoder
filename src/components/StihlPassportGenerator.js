@@ -411,6 +411,7 @@ export function buildPassportExportModel(data = {}, options = {}) {
 
   return {
     passport,
+    simplePassport: options.simplePassport === true,
     model: passport.model,
     modelTitle: passport.model.startsWith('STIHL') ? passport.model : `STIHL ${passport.model}`,
     identityLine: `${passport.identityTitle}: ${passport.identityLabel}`,
@@ -654,6 +655,18 @@ export function downloadStihlPassportImage(data, options = {}) {
     ctx.fillStyle = '#fb923c';
     ctx.fillText(badgeText, badgeX + 20, 74);
 
+    // Compact Marktplaats-ready passport: identity verification is independent
+    // of the separate, optional StopHeling check.
+    if (exportModel.simplePassport) {
+      ctx.fillStyle = '#171717';
+      ctx.fillRect(60, 176, 1080, 76);
+      ctx.fillStyle = '#a3a3a3';
+      ctx.font = 'bold 15px sans-serif';
+      ctx.fillText('MODELIDENTIFICATIE', 90, 206);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '600 19px sans-serif';
+      ctx.fillText(fitCanvasText(ctx, exportModel.evidenceLabel, 980, '600 19px sans-serif', 15), 90, 236);
+    } else {
     // Stop Heling Banner Box
     ctx.fillStyle = '#171717';
     ctx.fillRect(60, 176, 1080, 76);
@@ -677,6 +690,8 @@ export function downloadStihlPassportImage(data, options = {}) {
     ctx.font = '15px monospace';
     ctx.fillText(exportModel.hasSerial ? `Datum: ${theftCheck.checkedAt || '—'}` : 'Status: Geen serienummer', 880, 212);
 
+    }
+    
     // Card grid: serial number (masked by default) & origin
     ctx.fillStyle = '#171717';
     ctx.fillRect(60, 268, 525, 132);

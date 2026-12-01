@@ -182,6 +182,30 @@ test.describe('Critical Homepage User Journeys', () => {
     await expect(page.locator('#toast-notification')).toContainText('Machinepaspoort aangemaakt');
   });
 
+  test('F3. Een officieel herkend serienummer downloadt direct een PNG zonder StopHeling of formulier', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 740 });
+    await page.goto('/');
+    const reject = page.locator('#cookie-reject-btn');
+    if (await reject.isVisible()) await reject.click();
+
+    await page.locator('#code-input').fill('161441572');
+    await page.locator('#search-btn').click();
+    await expect(page.locator('#result-card')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('#res-model')).toContainText('MS 260 C-B');
+    const downloadButton = page.locator('#res-download-passport-btn');
+    await expect(downloadButton).toBeVisible();
+    await expect(page.locator('#res-show-serial-on-passport')).not.toBeChecked();
+    await expect(page.locator('#save-dossier-modal')).toBeHidden();
+
+    const downloadPromise = page.waitForEvent('download', { timeout: 15000 });
+    await downloadButton.click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toMatch(/^STIHL_Machinepaspoort_.*\.png$/);
+    await expect(page.locator('#save-dossier-modal')).toBeHidden();
+    // Not completing a theft check or filling an extra form is intentional.
+    await expect(page.locator('#stopheling-user-checkbox')).not.toBeChecked();
+  });
+
   test('G. Fase 3: Directe onderdelensectie toont direct bruikbare onderdelen voor gevonden model', async ({ page }) => {
     const gates = await attachIntegrityGates(page);
     await page.goto('/');
