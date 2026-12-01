@@ -383,6 +383,9 @@ const summary = {
 
 fs.writeFileSync(path.join(OUT, 'PHASE101_QUEUE.json'), JSON.stringify({
   ...summary,
+  // `queue` below is the entry list; the composition numbers stay available
+  // under `queue_summary` so a report never has to guess them.
+  queue_summary: summary.queue,
   queue: queue.map(entry => ({
     part_number: entry.part_number,
     part_name: entry.part_name,
