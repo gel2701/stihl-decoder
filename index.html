@@ -668,6 +668,10 @@
               <button type="button" id="res-check-stopheling-btn" class="px-3 py-2.5 bg-gray-900 hover:bg-gray-800 text-gray-300 border border-gray-700 font-medium text-xs rounded-xl min-h-[44px] cursor-pointer" aria-label="Controleer serienummer bij StopHeling (optioneel)">
                 StopHeling controleren (optioneel) ↗
               </button>
+              <label class="flex items-start gap-1.5 text-xs text-gray-300 cursor-pointer min-h-[44px]">
+                <input type="checkbox" id="res-stopheling-selfchecked-passport" class="mt-0.5 w-4 h-4 rounded border-gray-700 bg-gray-900 text-orange-500 focus:ring-orange-500">
+                <span>Ik heb dit serienummer zelf op StopHeling gecontroleerd (optioneel, niet onafhankelijk geverifieerd)</span>
+              </label>
               <!-- Opslaan in Mijn machines blijft een optionele functie -->
               <button id="res-save-dossier-btn" class="px-4 py-2.5 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 font-bold text-xs rounded-xl flex items-center gap-2 transition cursor-pointer min-h-[44px]" aria-label="Opslaan in Mijn Dossier">
                 <span>💾 Bewaar in Mijn machines (optioneel)</span>
@@ -3129,7 +3133,20 @@
               technicalSpecs: res.technicalSpecs || {},
               factory: res.factory,
               // Official verification applies only to actual official lookup results.
-              identitySource: res.modelIdentitySource
+              identitySource: res.modelIdentitySource,
+              theftCheck: document.getElementById('res-stopheling-selfchecked-passport')?.checked === true
+                ? {
+                    userSelfReported: true,
+                    status: 'USER_REPORTED_CLEAN',
+                    checkedAt: new Date().toLocaleDateString('nl-NL'),
+                    statusLabel: 'Door gebruiker zelf gecontroleerd; niet door STIHLDecoder geverifieerd'
+                  }
+                : {
+                    userSelfReported: false,
+                    status: 'UNVERIFIED',
+                    checkedAt: null,
+                    statusLabel: 'Niet gecontroleerd via StopHeling'
+                  }
             }, { showSerial: document.getElementById('res-show-serial-on-passport')?.checked === true, simplePassport: true });
             window.trackStihlEvent?.('passport_download', {
               placement: 'serial_result_quick_passport',
@@ -3143,6 +3160,20 @@
           }
         });
       }
+
+      // Keep the new quick-export acknowledgement consistent with the older
+      // voluntary self-report checkbox in the detailed serial result.
+      const quickStop = document.getElementById('res-stopheling-selfchecked-passport');
+      const legacyStop = document.getElementById('stopheling-user-checkbox');
+      quickStop?.addEventListener('change', () => {
+        if (legacyStop) {
+          legacyStop.checked = quickStop.checked;
+          legacyStop.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      });
+      legacyStop?.addEventListener('change', () => {
+        if (quickStop) quickStop.checked = legacyStop.checked;
+      });
 
       document.getElementById('res-check-stopheling-btn')?.addEventListener('click', () => {
         if (!currentSerial) return;
