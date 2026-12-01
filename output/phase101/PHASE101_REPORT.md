@@ -48,8 +48,8 @@ prioriteitsmodellen.
 | Openstaande 155 zonder enige kooplink | 155 |
 | Aanvulling: onderdelen met alleen een Amazon-link | 245 |
 | **Totaal unieke onderdelen** | **400** |
-| GSC-modellen bediend | undefined |
-| Onderdelen met meerdere prioriteitsmodellen | undefined |
+| GSC-modellen bediend | 25 |
+| Onderdelen met meerdere prioriteitsmodellen | 207 |
 
 De aanvulling is alleen gedaan omdat de nieuwste GSC-data (fase 81, 25 modellen)
 concrete vraag laat zien naar deze nog niet van een eBay-link voorziene

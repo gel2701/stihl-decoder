@@ -60,6 +60,12 @@ const verificationRows = verification
   : '| — | — | — | — | — | — | — |';
 
 const openParts = queue.queue.filter(entry => entry.from_reported_tail).length;
+// The queue file carries the entry list under `queue`; derive the composition
+// from the entries themselves so the report is correct either way.
+const distinctGscModels = queue.queue_summary?.distinct_gsc_models
+  ?? new Set(queue.queue.flatMap(entry => entry.gsc_priority_models || [])).size;
+const multipleGscModels = queue.queue_summary?.parts_serving_multiple_gsc_models
+  ?? queue.queue.filter(entry => (entry.gsc_priority_models || []).length > 1).length;
 const remaining155 = p155.parts_still_without_any_link;
 const blockers = [
   `eBay-dagquota: na 2.860 zoekopdrachten stopte \`queue_59\` met HTTP 429. 1 onderdeel houdt 5 open zoekopdrachten, 9 onderdelen zijn nooit gestart.`,
@@ -119,8 +125,8 @@ prioriteitsmodellen.
 | Openstaande 155 zonder enige kooplink | ${openParts} |
 | Aanvulling: onderdelen met alleen een Amazon-link | ${r.queue_partition.queue_parts - openParts} |
 | **Totaal unieke onderdelen** | **${r.queue_partition.queue_parts}** |
-| GSC-modellen bediend | ${queue.queue.distinct_gsc_models} |
-| Onderdelen met meerdere prioriteitsmodellen | ${queue.queue.parts_serving_multiple_gsc_models} |
+| GSC-modellen bediend | ${distinctGscModels} |
+| Onderdelen met meerdere prioriteitsmodellen | ${multipleGscModels} |
 
 De aanvulling is alleen gedaan omdat de nieuwste GSC-data (fase 81, 25 modellen)
 concrete vraag laat zien naar deze nog niet van een eBay-link voorziene
