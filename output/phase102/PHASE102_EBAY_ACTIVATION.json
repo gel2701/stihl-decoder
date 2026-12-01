@@ -1,0 +1,726 @@
+{
+  "phase": "102",
+  "generated_at": "2026-12-01T21:53:42.358Z",
+  "queue": {
+    "groups": {
+      "queue_59_resume": {
+        "batch": "output/phase101/batches/queue_59.json",
+        "pending_parts": [
+          "11210846901",
+          "00001404407",
+          "95230034278",
+          "11280300402",
+          "11281202202",
+          "11284001211",
+          "11287901753",
+          "11287909152",
+          "11281216900",
+          "11226640506"
+        ],
+        "open_queries": 5,
+        "note": "Hervat met het bestaande fase 101-checkpoint; alleen open queries worden opnieuw gedaan."
+      },
+      "targeted_reattempts": {
+        "batch_ids": [
+          "targeted_00"
+        ],
+        "parts": 7,
+        "with_amazon_link": 0,
+        "without_any_link": 7,
+        "rules": "Eerder onderzocht onderdeel, nog zonder eBay-link, past op een GSC-prioriteitsmodel, en de gecachte itemevidence noemt het onderdeelnummer als fabrikantcode (MPN)."
+      },
+      "listing_mpn": {
+        "batch_ids": [
+          "listing_mpn_00"
+        ],
+        "parts": 12,
+        "pool": 13,
+        "rules": "Titel-only kandidaten uit fase 101 (LISTING_MPN ontbrak), GSC-gerangschikt; een titel blijft onvoldoende, alleen bewezen MPN/modelextra bewijs kan nog tot ACTIVE leiden."
+      },
+      "new_selection": {
+        "parts": 0,
+        "distinct_gsc_models": 0,
+        "rules": "Nooit onderzocht in fase 96–101, geen eBay- en geen Amazon-kooplink, past op een GSC-prioriteitsmodel.",
+        "finding": "Leeg: alle 813 onderdelen op GSC-prioriteitsmodellen zonder kooplink zijn in fase 96–101 al onderzocht. Er is geen ononderzocht deel van deze populatie meer."
+      }
+    },
+    "coverage_at_build": {
+      "ebay_parts": 1794,
+      "amazon_parts": 1895,
+      "combined_parts": 3340
+    }
+  },
+  "coverage": {
+    "before": {
+      "ebay_parts": 1794,
+      "ebay_active_offers": 7894,
+      "amazon_parts": 1895,
+      "combined_parts": 3340,
+      "measured_at": "2026-12-01T21:44:27.580Z"
+    },
+    "after": {
+      "ebay_parts": 1794,
+      "ebay_active_offers": 7894,
+      "amazon_parts": 1895,
+      "combined_parts": 3340,
+      "measured_at": "2026-12-01T21:53:42.358Z"
+    },
+    "amazon_registry_unchanged_during_phase": true
+  },
+  "phase101_nulmeting": {
+    "source": "output/phase101/PHASE101_EBAY_ACTIVATION.json",
+    "generated_at": "2026-12-01T09:49:26.894Z",
+    "coverage_before": {
+      "ebay_parts": 1482,
+      "ebay_active_offers": 6504,
+      "amazon_parts": 1895,
+      "combined_parts": 3260
+    },
+    "coverage_after": {
+      "ebay_parts": 1794,
+      "ebay_active_offers": 7894,
+      "amazon_parts": 1895,
+      "combined_parts": 3340,
+      "measured_at": "2026-12-01T09:49:26.894Z"
+    },
+    "reported_155": {
+      "reported": 155,
+      "still_open_at_queue_build_check": 155,
+      "queued": 155,
+      "now_covered": 80,
+      "newly_covered_by_this_batch": 80,
+      "parts_still_without_any_link": 75
+    },
+    "recheck_130": {
+      "client_rejected": 501,
+      "extra_links": 0
+    },
+    "notes": "Onveranderd bewaard; fase 102 schrijft hier niets in."
+  },
+  "gsc": {
+    "newest_available_source": "output/phase81/PHASE81_PRIORITY_MODELS.json + output/phase77d/PHASE77D_LIVE_GSC_ADDENDUM.md",
+    "snapshot_generated_at": "2026-11-13T06:55:27.551Z",
+    "measurement_period": "2026-10-13..2026-11-09 (definitieve Search Console-data, 28 dagen)",
+    "granularity_available": "exacte landingspagina per model (/…/onderdelen/), geen query- of onderdeelnummerniveau",
+    "priority_models": 25,
+    "measured_models": [
+      "ms_440",
+      "ms_170",
+      "ms_361",
+      "br_600",
+      "ms_250",
+      "bg_86",
+      "ms_461",
+      "ms_390",
+      "hs_45"
+    ],
+    "measured_model_count": 9,
+    "unmeasured_models": [
+      "ms_260",
+      "fs_55",
+      "ts_420",
+      "fs_350",
+      "fs_85",
+      "ms_180",
+      "044",
+      "ms_441",
+      "ms_310",
+      "046",
+      "fs_100",
+      "ms_460",
+      "ms_230",
+      "fs_80",
+      "ms_362",
+      "ms_661"
+    ],
+    "unmeasured_model_count": 16,
+    "part_number_level_gsc_queries_available": false,
+    "limitation": "Geen GSC-export op onderdeelnummer- of queryniveau in deze checkout; de rangschikking gebruikt de gemeten vraag van de onderdelenpagina van de modellen waarop een onderdeel past, en de prioriteitsscore voor de 16 modellen zonder meting."
+  },
+  "result": {
+    "groups": [
+      {
+        "id": "queue_59_resumed",
+        "label": "queue_59 hervat",
+        "progressFile": "output/phase101/batches/queue_59_progress.json",
+        "ran": true,
+        "parts_in_scope": 10,
+        "parts_decided": 0,
+        "parts_unfinished": 1,
+        "open_queries": 5,
+        "new_active_offers": 0,
+        "new_parts_with_ebay_link": 0,
+        "decisions": {
+          "UNFINISHED": 1
+        },
+        "rate_limited": true,
+        "rate_limited_at": "2026-12-01T21:43:21.462Z",
+        "unfinished_parts": [
+          {
+            "part_number": "11210846901",
+            "open_queries": 5,
+            "open_query_list": {
+              "EBAY_NL": [
+                "11210846901",
+                "STIHL 11210846901"
+              ],
+              "EBAY_DE": [
+                "1121 084 6901",
+                "11210846901",
+                "STIHL 11210846901"
+              ]
+            },
+            "api_errors": [
+              "EBAY_NL: eBay Browse API returned HTTP 429",
+              "EBAY_DE: eBay Browse API returned HTTP 429"
+            ]
+          }
+        ],
+        "parts": [
+          {
+            "part_number": "11210846901",
+            "decision": "UNFINISHED",
+            "skipped": null,
+            "error": null,
+            "unfinished": true,
+            "raw_results": 10,
+            "client_passed": 6,
+            "active": 0,
+            "needs_evidence": 6,
+            "evidence_enriched": 0,
+            "evidence_reused": 0,
+            "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+          }
+        ]
+      },
+      {
+        "id": "targeted_reattempts",
+        "label": "gerichte herkansing (MPN-evidence)",
+        "progressFile": "output/phase102/batches/targeted_00_progress.json",
+        "partFilter": null,
+        "ran": false
+      },
+      {
+        "id": "listing_mpn_probe",
+        "label": "LISTING_MPN-herkansing",
+        "progressFile": "output/phase102/batches/listing_mpn_00_progress.json",
+        "partFilter": null,
+        "ran": false
+      }
+    ],
+    "parts_researched_this_phase": 0,
+    "new_active_offers": 0,
+    "new_parts_with_ebay_link": 0,
+    "new_parts_with_first_ebay_link": 0,
+    "new_parts_with_first_buy_link_anywhere": 0,
+    "new_parts_that_already_had_amazon": 0,
+    "first_buy_link_parts": [],
+    "first_buy_link_parts_detail": [],
+    "queue_59": {
+      "parts_resumed": 10,
+      "with_any_link_before": 10,
+      "with_any_link_after": 10,
+      "gained_a_link_this_phase": 0,
+      "covered_parts": [
+        "11210846901",
+        "00001404407",
+        "95230034278",
+        "11280300402",
+        "11281202202",
+        "11284001211",
+        "11287901753",
+        "11287909152",
+        "11281216900",
+        "11226640506"
+      ],
+      "first_buy_links": []
+    },
+    "reported_75": {
+      "before": 75,
+      "covered_this_phase": 0,
+      "covered_parts": [],
+      "still_without_any_link": 75,
+      "still_open_parts": [
+        "11400071011",
+        "11400071013",
+        "11400071701",
+        "11400202904",
+        "11400202912",
+        "11400202922",
+        "11400202950",
+        "11400202951",
+        "11400202952",
+        "11400300408",
+        "11400801617",
+        "11400801618",
+        "11400801625",
+        "11400801626",
+        "11400801632",
+        "11401200205",
+        "11401200250",
+        "11401200902",
+        "11401208350",
+        "11401213501",
+        "11401214701",
+        "11401216603",
+        "11401243502",
+        "11401400655",
+        "11401602500",
+        "11401605500",
+        "11401628003",
+        "11401821600",
+        "11403500814",
+        "11404001201",
+        "11404001211",
+        "11404004703",
+        "11404043500",
+        "11404300601",
+        "11404345100",
+        "11404345101",
+        "11404403000",
+        "11404403001",
+        "11404403007",
+        "11407901700",
+        "11407910605",
+        "11407915100",
+        "11407924901",
+        "11440202604",
+        "11440202924",
+        "11440847400",
+        "11440847800",
+        "11441210800",
+        "11441210802",
+        "11441213501",
+        "11441216601",
+        "11441216602",
+        "11441223000",
+        "11441227100",
+        "11441237524",
+        "11441401010",
+        "11441628000",
+        "11441820900",
+        "11443500801",
+        "11443500825",
+        "11444001220",
+        "11444043500",
+        "11444312700",
+        "11444401921",
+        "11444401922",
+        "11444403022",
+        "11446419400",
+        "11446474800",
+        "11446600800",
+        "11447901702",
+        "11447901721",
+        "11447915100",
+        "90223731070",
+        "41379671514",
+        "41379671533"
+      ]
+    },
+    "first_ebay_link_after_amazon_parts": [],
+    "campaign": {
+      "expected": "5339245312",
+      "issues": [],
+      "offers_missing_from_store": []
+    },
+    "gsc_model_coverage": [
+      {
+        "model": "ms_440",
+        "model_name": "MS 440",
+        "gsc_impressions": 446,
+        "measure": "MEASURED",
+        "parts": 277,
+        "covered_before": 237,
+        "covered_after": 237,
+        "new_parts": 0,
+        "remaining_without_any_direct_link": 40
+      },
+      {
+        "model": "ms_170",
+        "model_name": "MS 170",
+        "gsc_impressions": 201,
+        "measure": "MEASURED",
+        "parts": 248,
+        "covered_before": 200,
+        "covered_after": 200,
+        "new_parts": 0,
+        "remaining_without_any_direct_link": 48
+      },
+      {
+        "model": "bg_86",
+        "model_name": "BG 86",
+        "gsc_impressions": 177,
+        "measure": "MEASURED",
+        "parts": 169,
+        "covered_before": 131,
+        "covered_after": 131,
+        "new_parts": 0,
+        "remaining_without_any_direct_link": 38
+      },
+      {
+        "model": "ms_461",
+        "model_name": "MS 461",
+        "gsc_impressions": 166,
+        "measure": "MEASURED",
+        "parts": 263,
+        "covered_before": 215,
+        "covered_after": 215,
+        "new_parts": 0,
+        "remaining_without_any_direct_link": 48
+      },
+      {
+        "model": "ms_390",
+        "model_name": "MS 390",
+        "gsc_impressions": 125,
+        "measure": "MEASURED",
+        "parts": 213,
+        "covered_before": 192,
+        "covered_after": 192,
+        "new_parts": 0,
+        "remaining_without_any_direct_link": 21
+      },
+      {
+        "model": "br_600",
+        "model_name": "BR 600",
+        "gsc_impressions": 113,
+        "measure": "MEASURED",
+        "parts": 239,
+        "covered_before": 138,
+        "covered_after": 138,
+        "new_parts": 0,
+        "remaining_without_any_direct_link": 101
+      },
+      {
+        "model": "ms_361",
+        "model_name": "MS 361",
+        "gsc_impressions": 101,
+        "measure": "MEASURED",
+        "parts": 278,
+        "covered_before": 227,
+        "covered_after": 227,
+        "new_parts": 0,
+        "remaining_without_any_direct_link": 51
+      },
+      {
+        "model": "hs_45",
+        "model_name": "HS 45",
+        "gsc_impressions": 52,
+        "measure": "MEASURED",
+        "parts": 205,
+        "covered_before": 155,
+        "covered_after": 155,
+        "new_parts": 0,
+        "remaining_without_any_direct_link": 50
+      },
+      {
+        "model": "ms_250",
+        "model_name": "MS 250",
+        "gsc_impressions": 39,
+        "measure": "MEASURED",
+        "parts": 276,
+        "covered_before": 237,
+        "covered_after": 237,
+        "new_parts": 0,
+        "remaining_without_any_direct_link": 39
+      },
+      {
+        "model": "044",
+        "model_name": "044",
+        "gsc_impressions": 0,
+        "measure": "PRIORITY_SCORE_ONLY",
+        "parts": 343,
+        "covered_before": 291,
+        "covered_after": 291,
+        "new_parts": 0,
+        "remaining_without_any_direct_link": 52
+      },
+      {
+        "model": "046",
+        "model_name": "046",
+        "gsc_impressions": 0,
+        "measure": "PRIORITY_SCORE_ONLY",
+        "parts": 308,
+        "covered_before": 259,
+        "covered_after": 259,
+        "new_parts": 0,
+        "remaining_without_any_direct_link": 49
+      },
+      {
+        "model": "fs_100",
+        "model_name": "FS 100",
+        "gsc_impressions": 0,
+        "measure": "PRIORITY_SCORE_ONLY",
+        "parts": 252,
+        "covered_before": 205,
+        "covered_after": 205,
+        "new_parts": 0,
+        "remaining_without_any_direct_link": 47
+      },
+      {
+        "model": "fs_350",
+        "model_name": "FS 350",
+        "gsc_impressions": 0,
+        "measure": "PRIORITY_SCORE_ONLY",
+        "parts": 262,
+        "covered_before": 198,
+        "covered_after": 198,
+        "new_parts": 0,
+        "remaining_without_any_direct_link": 64
+      },
+      {
+        "model": "fs_55",
+        "model_name": "FS 55",
+        "gsc_impressions": 0,
+        "measure": "PRIORITY_SCORE_ONLY",
+        "parts": 354,
+        "covered_before": 272,
+        "covered_after": 272,
+        "new_parts": 0,
+        "remaining_without_any_direct_link": 82
+      },
+      {
+        "model": "fs_80",
+        "model_name": "FS 80",
+        "gsc_impressions": 0,
+        "measure": "PRIORITY_SCORE_ONLY",
+        "parts": 424,
+        "covered_before": 356,
+        "covered_after": 356,
+        "new_parts": 0,
+        "remaining_without_any_direct_link": 68
+      },
+      {
+        "model": "fs_85",
+        "model_name": "FS 85",
+        "gsc_impressions": 0,
+        "measure": "PRIORITY_SCORE_ONLY",
+        "parts": 389,
+        "covered_before": 323,
+        "covered_after": 323,
+        "new_parts": 0,
+        "remaining_without_any_direct_link": 66
+      },
+      {
+        "model": "ms_180",
+        "model_name": "MS 180",
+        "gsc_impressions": 0,
+        "measure": "PRIORITY_SCORE_ONLY",
+        "parts": 263,
+        "covered_before": 210,
+        "covered_after": 210,
+        "new_parts": 0,
+        "remaining_without_any_direct_link": 53
+      },
+      {
+        "model": "ms_230",
+        "model_name": "MS 230",
+        "gsc_impressions": 0,
+        "measure": "PRIORITY_SCORE_ONLY",
+        "parts": 280,
+        "covered_before": 242,
+        "covered_after": 242,
+        "new_parts": 0,
+        "remaining_without_any_direct_link": 38
+      },
+      {
+        "model": "ms_260",
+        "model_name": "MS 260",
+        "gsc_impressions": 0,
+        "measure": "PRIORITY_SCORE_ONLY",
+        "parts": 279,
+        "covered_before": 235,
+        "covered_after": 235,
+        "new_parts": 0,
+        "remaining_without_any_direct_link": 44
+      },
+      {
+        "model": "ms_310",
+        "model_name": "MS 310",
+        "gsc_impressions": 0,
+        "measure": "PRIORITY_SCORE_ONLY",
+        "parts": 228,
+        "covered_before": 202,
+        "covered_after": 202,
+        "new_parts": 0,
+        "remaining_without_any_direct_link": 26
+      },
+      {
+        "model": "ms_362",
+        "model_name": "MS 362",
+        "gsc_impressions": 0,
+        "measure": "PRIORITY_SCORE_ONLY",
+        "parts": 389,
+        "covered_before": 270,
+        "covered_after": 270,
+        "new_parts": 0,
+        "remaining_without_any_direct_link": 119
+      },
+      {
+        "model": "ms_441",
+        "model_name": "MS 441",
+        "gsc_impressions": 0,
+        "measure": "PRIORITY_SCORE_ONLY",
+        "parts": 310,
+        "covered_before": 211,
+        "covered_after": 211,
+        "new_parts": 0,
+        "remaining_without_any_direct_link": 99
+      },
+      {
+        "model": "ms_460",
+        "model_name": "MS 460 / 046 Magnum",
+        "gsc_impressions": 0,
+        "measure": "PRIORITY_SCORE_ONLY",
+        "parts": 270,
+        "covered_before": 232,
+        "covered_after": 232,
+        "new_parts": 0,
+        "remaining_without_any_direct_link": 38
+      },
+      {
+        "model": "ms_661",
+        "model_name": "MS 661",
+        "gsc_impressions": 0,
+        "measure": "PRIORITY_SCORE_ONLY",
+        "parts": 271,
+        "covered_before": 201,
+        "covered_after": 201,
+        "new_parts": 0,
+        "remaining_without_any_direct_link": 70
+      },
+      {
+        "model": "ts_420",
+        "model_name": "TS 420",
+        "gsc_impressions": 0,
+        "measure": "PRIORITY_SCORE_ONLY",
+        "parts": 257,
+        "covered_before": 195,
+        "covered_after": 195,
+        "new_parts": 0,
+        "remaining_without_any_direct_link": 62
+      }
+    ],
+    "gsc_models_with_new_links": 0
+  },
+  "checkpoints": [
+    {
+      "batch_id": "queue_59_resumed",
+      "progress_file": "output/phase101/batches/queue_59_progress.json",
+      "ran": true,
+      "parts_decided": 0,
+      "parts_unfinished": 1,
+      "open_queries": 5,
+      "new_active_offers": 0,
+      "rate_limited": true,
+      "decisions": {
+        "UNFINISHED": 1
+      },
+      "completed": false
+    },
+    {
+      "batch_id": "targeted_reattempts",
+      "progress_file": "output/phase102/batches/targeted_00_progress.json",
+      "ran": false,
+      "parts_decided": 0,
+      "parts_unfinished": 0,
+      "open_queries": 0,
+      "new_active_offers": 0,
+      "rate_limited": false,
+      "decisions": {},
+      "completed": false
+    },
+    {
+      "batch_id": "listing_mpn_probe",
+      "progress_file": "output/phase102/batches/listing_mpn_00_progress.json",
+      "ran": false,
+      "parts_decided": 0,
+      "parts_unfinished": 0,
+      "open_queries": 0,
+      "new_active_offers": 0,
+      "rate_limited": false,
+      "decisions": {},
+      "completed": false
+    }
+  ],
+  "accepted_offers": [],
+  "per_part": [
+    {
+      "group": "queue_59_resumed",
+      "part_number": "11210846901",
+      "part_name": "Stihl Insulator",
+      "models": [
+        "024",
+        "026",
+        "034",
+        "036",
+        "088",
+        "gs_461",
+        "ms_240",
+        "ms_260",
+        "ms_340",
+        "ms_360",
+        "ms_441",
+        "ms_461",
+        "ms_880",
+        "ms_881"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_260",
+        "ms_441",
+        "ms_461"
+      ],
+      "gsc_model_score": 2,
+      "has_amazon_direct_link": true,
+      "has_no_direct_link_anywhere": false,
+      "alternative_search_hints": [],
+      "batch": "queue_59",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 1,
+      "open_queries": 5,
+      "open_query_list": {
+        "EBAY_NL": [
+          "11210846901",
+          "STIHL 11210846901"
+        ],
+        "EBAY_DE": [
+          "1121 084 6901",
+          "11210846901",
+          "STIHL 11210846901"
+        ]
+      },
+      "raw_results": 10,
+      "client_passed": 6,
+      "client_rejected": 4,
+      "api_calls": 0,
+      "active": 0,
+      "needs_evidence": 6,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "client_rejection_reasons": {
+        "CONFLICTING_TITLE_PART_NUMBER": 3,
+        "PART_NUMBER_MISMATCH": 1
+      },
+      "rejected_items": [],
+      "api_errors": [
+        "EBAY_NL: eBay Browse API returned HTTP 429",
+        "EBAY_DE: eBay Browse API returned HTTP 429"
+      ],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 6
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": true,
+      "decision": "UNFINISHED",
+      "reason_codes": []
+    }
+  ],
+  "parts_with_needs_evidence": 1
+}
