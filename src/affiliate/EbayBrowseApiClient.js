@@ -17,7 +17,7 @@
  * engine, provider and store all apply exactly the same taxonomy.
  */
 
-import { classifyOffer, MATCH_TYPES, isBundleTitle } from './OfferEvidenceMatcher.js';
+import { classifyOffer, MATCH_TYPES, isBundleTitle, extractPartNumbers } from './OfferEvidenceMatcher.js';
 import {
   BROWSE_DELIVERY_FILTER,
   buildBrowseDeliveryEvidence,
@@ -323,11 +323,16 @@ export class EbayBrowseApiClient {
       queries: answeredQueries,
       endUserContext
     });
+    // Phase 101: opt-in funnel diagnostics. When a caller asks for them, the
+    // client returns *why* it dropped a listing before evaluateOffer(); the
+    // default response keeps exactly its previous shape.
+    const collectRejected = searchParams.diagnostics === true ? [] : null;
     const parse = this.parseItemSummariesDetailed(rawSummaries, compact, searchParams.verifiedSubstitutes, {
       marketplace: marketplaceId,
       deliveryEvidence,
       catalogModels: searchParams.catalogModels,
-      verifiedReplacements
+      verifiedReplacements,
+      collectRejected
     });
     for (const item of parse.items) {
       if (!items.has(item.item_id)) items.set(item.item_id, item);
@@ -338,7 +343,8 @@ export class EbayBrowseApiClient {
       client_passed_count: items.size,
       client_rejected_count: parse.rejected_count,
       client_rejection_reasons: parse.rejection_reasons,
-      query_count: queries.length
+      query_count: queries.length,
+      ...(collectRejected ? { rejected_items: collectRejected.slice(0, 40) } : {})
     };
     const result = {
       success: true,
@@ -477,20 +483,36 @@ export class EbayBrowseApiClient {
     const seen = new Set();
     const rejection_reasons = {};
     let rejected_count = 0;
-    const reject = reason => {
+    const rejectedItems = Array.isArray(options.collectRejected) ? options.collectRejected : null;
+    const reject = (reason, item = null) => {
       rejected_count++;
       rejection_reasons[reason] = (rejection_reasons[reason] || 0) + 1;
+      if (!rejectedItems || rejectedItems.length >= 100) return;
+      const title = typeof item?.title === 'string' ? item.title : '';
+      rejectedItems.push({
+        item_id: item?.itemId ?? null,
+        title: title.slice(0, 200),
+        reason,
+        part_numbers_in_title: extractPartNumbers(title),
+        has_affiliate_url: Boolean(item?.itemAffiliateWebUrl)
+      });
     };
     const compact = String(targetPartNumber || '').replace(/[\s-]/g, '');
     if (!/^\d{11}$/.test(compact)) return { items: results, rejected_count, rejection_reasons };
     const deliveryEvidence = options.deliveryEvidence || null;
     const marketplace = options.marketplace || options.marketplaceId || null;
+    // Phase 101: optional sink for rejected summaries (item id, title, reason),
+    // so a filtered-out part can be explained without guessing.
+    const collectRejected = Array.isArray(options.collectRejected) ? options.collectRejected : null;
     for (const item of (Array.isArray(itemSummaries) ? itemSummaries : [])) {
-      if (!item?.itemId) { reject('MISSING_REQUIRED_DATA'); continue; }
-      if (seen.has(item.itemId)) { reject('DUPLICATE_ITEM'); continue; }
+      if (!item?.itemId) { reject('MISSING_REQUIRED_DATA', item); continue; }
+      if (seen.has(item.itemId)) { reject('DUPLICATE_ITEM', item); continue; }
       const affiliateUrl = this.buildAffiliateUrl(item.itemAffiliateWebUrl);
       if (!affiliateUrl) {
-        reject(typeof item.itemAffiliateWebUrl === 'string' && item.itemAffiliateWebUrl.includes('campid=') ? 'CAMPAIGN_ID_MISMATCH' : 'AFFILIATE_URL_INVALID');
+        reject(
+          typeof item.itemAffiliateWebUrl === 'string' && item.itemAffiliateWebUrl.includes('campid=') ? 'CAMPAIGN_ID_MISMATCH' : 'AFFILIATE_URL_INVALID',
+          item
+        );
         continue;
       }
       const title = String(item.title || '');
@@ -506,22 +528,22 @@ export class EbayBrowseApiClient {
         verifiedReplacements: options.verifiedReplacements
       });
       if (identity.status === 'REJECTED') {
-        reject(identity.reason_codes[0] || 'PART_NUMBER_MISMATCH');
+        reject(identity.reason_codes[0] || 'PART_NUMBER_MISMATCH', item);
         continue;
       }
       // Bundle/kit titles with a title-only match fail closed here; bundle titles
       // with an exact MPN reach the engine, which records BUNDLE_OR_KIT itself.
       if (identity.match_type === MATCH_TYPES.TITLE_ONLY_NEEDS_EVIDENCE && isBundleTitle(title)) {
-        reject('BUNDLE_OR_KIT');
+        reject('BUNDLE_OR_KIT', item);
         continue;
       }
-      if (item.estimatedAvailabilities?.some(a => a.estimatedAvailabilityStatus === 'OUT_OF_STOCK')) { reject('OUT_OF_STOCK'); continue; }
+      if (item.estimatedAvailabilities?.some(a => a.estimatedAvailabilityStatus === 'OUT_OF_STOCK')) { reject('OUT_OF_STOCK', item); continue; }
       const shipping = evaluateShippingEvidence({
         shippingOptions: item.shippingOptions,
         browseDeliveryEvidence: deliveryEvidence
       });
       if (shipping.status === SHIPPING_STATUS.DOES_NOT_SHIP) {
-        reject('SHIPPING_NOT_CONFIRMED');
+        reject('SHIPPING_NOT_CONFIRMED', item);
         continue;
       }
       seen.add(item.itemId);
