@@ -1,6 +1,6 @@
 {
   "phase": "100",
-  "generated_at": "2026-12-01T01:55:30.523Z",
+  "generated_at": "2026-12-01T01:57:41.739Z",
   "queue": {
     "size": 400,
     "batch_ids": [
@@ -41,7 +41,7 @@
       "ebay_active_items": 5934,
       "amazon_parts": 1895,
       "combined_parts": 3260,
-      "measured_at": "2026-12-01T01:55:30.526Z"
+      "measured_at": "2026-12-01T01:57:41.741Z"
     }
   },
   "batches": {
@@ -249,8 +249,28 @@
       "REJECT": 2,
       "NO_LISTING_FOUND": 42
     },
-    "parts_with_no_listing": 42,
-    "parts_listings_filtered_out": 253,
+    "exact_pass_decisions": {
+      "ACCEPT": 224,
+      "LISTINGS_FILTERED_OUT": 130,
+      "REVIEW": 35,
+      "REJECT": 2,
+      "NO_LISTING_FOUND": 9
+    },
+    "alternative_pass_decisions": {
+      "LISTINGS_FILTERED_OUT": 123,
+      "NO_LISTING_FOUND": 33,
+      "REVIEW": 11
+    },
+    "batch_partition": {
+      "queue_parts": 400,
+      "exact_pass_entries": 400,
+      "exact_pass_decision_sum": 400,
+      "sums_to_batch_size": true,
+      "parts_unfinished": 0,
+      "accepted_plus_unresearched": 224
+    },
+    "parts_with_no_listing": 9,
+    "parts_listings_filtered_out": 130,
     "parts_without_ebay_link_after_both_passes": 176,
     "needs_evidence_candidates": 880,
     "needs_evidence_candidates_raw": 893,
