@@ -35,6 +35,12 @@ try {
 } catch {
   quota = null;
 }
+let probe = null;
+try {
+  probe = readJson('output/phase102/PHASE102_RESUME_PROBE.json');
+} catch {
+  probe = null;
+}
 
 const r = activation.result;
 const c = activation.coverage;
@@ -88,7 +94,7 @@ const report = `# ${title}
 
 **PR:** #${PR} · **Productiecommit:** \`${COMMIT}\` · **Gemeten:** ${activation.generated_at}
 
-**Status:** ${r.new_active_offers > 0 ? `afgerond — ${r.new_active_offers} nieuwe live aanbiedingen.` : `geblokkeerd door het eBay-dagquota. Nulmeting, selectie, checkpoints en tooling zijn af; de live zoekrun wacht op de reset van ${quota?.resume_after || 'het quotum'}. Er is niets geactiveerd en niets als resultaat geteld.`}
+**Status:** ${r.new_active_offers > 0 ? `afgerond — ${r.new_active_offers} nieuwe live aanbiedingen.` : `geblokkeerd door het eBay-dagquota. Nulmeting, selectie, checkpoints en tooling zijn af; de live zoekrun wacht op de reset van ${quota?.resume_after || 'het quotum'}. Er is niets geactiveerd en niets als resultaat geteld.`}${probe && probe.blocked && probe.live_probe?.http_status ? ` De hercontrole op ${probe.probed_at} kreeg opnieuw HTTP ${probe.live_probe.http_status} op ${probe.live_probe.part_number} (${probe.live_probe.marketplace}); geen batch is gestart.` : ''}
 
 ## Kerncijfers
 
@@ -231,7 +237,7 @@ node scripts/phase102_quota_snapshot.mjs
 
 ## 10. Blokkades
 
-- eBay-quotum: ${formatQuota()}${quota ? ` eBay's eigen teller (Developer Analytics, ${quota.measured_at}): \`buy.browse\` ${fmt(quota.search_quota.count)}/${fmt(quota.search_quota.limit)} calls, **remaining ${fmt(quota.search_quota.remaining)}**, venster 24 uur, reset **${quota.search_quota.reset}**. \`buy.browse.item.bulk\` (getItems) staat nog op ${fmt(quota.browse.find(entry => entry.resource === 'buy.browse.item.bulk')?.remaining ?? 0)} van ${fmt(quota.browse.find(entry => entry.resource === 'buy.browse.item.bulk')?.limit ?? 0)}, maar zoeken kan alleen via \`buy.browse\`.` : ''}
+${probe ? `- **Hercontrole ${probe.probed_at}.** Eén echte zoekopdracht over het productiepad (\`EbayBrowseApiClient.searchItems\`, ${probe.live_probe.marketplace}, onderdeel ${probe.live_probe.part_number}, query \`${probe.live_probe.query}\`) gaf **HTTP ${probe.live_probe.http_status}** met 0 items en zonder rate-limit-headers; eBay's teller stond op remaining ${fmt(probe.quota.remaining)} van ${fmt(probe.quota.limit)}. Een 429 kost geen quotum. Bewijs: \`output/phase102/PHASE102_RESUME_PROBE.json\`.\n` : ''}- eBay-quotum: ${formatQuota()}${quota ? ` eBay's eigen teller (Developer Analytics, ${quota.measured_at}): \`buy.browse\` ${fmt(quota.search_quota.count)}/${fmt(quota.search_quota.limit)} calls, **remaining ${fmt(quota.search_quota.remaining)}**, venster 24 uur, reset **${quota.search_quota.reset}**. \`buy.browse.item.bulk\` (getItems) staat nog op ${fmt(quota.browse.find(entry => entry.resource === 'buy.browse.item.bulk')?.remaining ?? 0)} van ${fmt(quota.browse.find(entry => entry.resource === 'buy.browse.item.bulk')?.limit ?? 0)}, maar zoeken kan alleen via \`buy.browse\`.` : ''}
 - ${stillOpen75} van de oorspronkelijke 75 hebben nog geen kooplink; ze staan klaar voor een volgende fase.
 - ${fmt(activation.parts_with_needs_evidence)} onderzocht${activation.parts_with_needs_evidence === 1 ? ' onderdeel heeft' : 'e onderdelen hebben'} kandidaten die op \`LISTING_MPN\` of model-corroboratie wachten en blijven \`NEEDS_EVIDENCE\`.
 - De GSC-populatie is uitgeput: van de ${fmt(baseline.new_selection.pool === 0 ? 813 : 0)} onderdelen op prioriteitsmodellen zonder kooplink is er geen enkel ononderzocht; verdere groei moet uit beter bewijs komen, niet uit meer onderdelen.

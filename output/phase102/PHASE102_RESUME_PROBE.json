@@ -1,0 +1,70 @@
+{
+  "phase": "102",
+  "probed_at": "2026-12-01T23:41:09.414Z",
+  "purpose": "Controleer of buy.browse weer budget heeft voordat een batch start; leg bij een nieuwe 429 het exacte hervatpunt vast.",
+  "quota_source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+  "quota": {
+    "resource": "buy.browse",
+    "count": 5060,
+    "limit": 5000,
+    "remaining": 0,
+    "reset": "2026-12-02T08:00:00.000Z",
+    "time_window_seconds": 86400
+  },
+  "blocked": true,
+  "resume_after": "2026-12-02T08:00:00.000Z",
+  "live_probe": {
+    "path": "scripts/phase100_ebay_activation.mjs -> EbayPlannedSearch -> EbayBrowseApiClient.searchItems",
+    "part_number": "11210846901",
+    "marketplace": "EBAY_NL",
+    "query": "11210846901",
+    "success": false,
+    "http_status": 429,
+    "error": "eBay Browse API returned HTTP 429",
+    "rate_limit_headers": null,
+    "items": 0,
+    "quota_spent": 0
+  },
+  "resume_point": {
+    "queue_59": {
+      "batch": "output/phase101/batches/queue_59.json",
+      "ledger": "output/phase101/batches/queue_59_progress.json",
+      "pending_parts": [
+        "11210846901",
+        "00001404407",
+        "95230034278",
+        "11280300402",
+        "11281202202",
+        "11284001211",
+        "11287901753",
+        "11287909152",
+        "11281216900",
+        "11226640506"
+      ],
+      "open_queries_for_unfinished_part": {
+        "EBAY_NL": [
+          "11210846901",
+          "STIHL 11210846901"
+        ],
+        "EBAY_DE": [
+          "1121 084 6901",
+          "11210846901",
+          "STIHL 11210846901"
+        ]
+      },
+      "open_query_count": 5,
+      "last_rate_limited_at": "2026-12-01T21:43:21.462Z"
+    },
+    "targeted_00": {
+      "batch": "output/phase102/batches/targeted_00.json",
+      "parts": 7,
+      "started": false
+    },
+    "listing_mpn_00": {
+      "batch": "output/phase102/batches/listing_mpn_00.json",
+      "parts": 12,
+      "started": false
+    }
+  },
+  "note": "Nog geen budget: geen batch gestart, niets geactiveerd, geen onderdeel als NO_LISTING_FOUND geregistreerd."
+}
