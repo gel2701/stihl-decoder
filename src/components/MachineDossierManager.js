@@ -283,6 +283,8 @@ export function createDossierObject({
   condition = null,
   ownerDeclaredYear = null,
   owner_declared_year = null,
+  ownerReportedBuildYear = null,
+  owner_reported_build_year = null,
   photos = [],
   share = null,
   notes = [],
@@ -297,6 +299,7 @@ export function createDossierObject({
   const sNum = serialNumber != null ? serialNumber : serial_number;
   const pYear = purchaseYear != null ? purchaseYear : purchase_year;
   const oYear = ownerDeclaredYear != null ? ownerDeclaredYear : owner_declared_year;
+  const bYear = ownerReportedBuildYear != null ? ownerReportedBuildYear : owner_reported_build_year;
   const sCode = seriesCode || series_code;
   const sDate = lastServiceDate || last_service_date || (maintenance && maintenance.last_service_date);
   const offProdName = officialProductName || official_product_name || null;
@@ -338,6 +341,7 @@ export function createDossierObject({
   const cleanNickname = nickname ? String(nickname).trim().substring(0, MAX_NICKNAME_LENGTH) : null;
   const cleanYear = pYear ? parseInt(pYear, 10) : null;
   const cleanOwnerYear = oYear ? parseInt(oYear, 10) : null;
+  const cleanBuildYear = /^\d{4}$/.test(String(bYear || '')) && Number(bYear) >= 1900 && Number(bYear) <= new Date().getFullYear() ? Number(bYear) : null;
   const cleanLastServiceDate = (sDate && isValidCalendarDate(String(sDate).trim())) ? String(sDate).trim() : null;
   const newId = generateDossierId();
 
@@ -384,6 +388,7 @@ export function createDossierObject({
       condition: cleanCondition || null,
       purchase_year: cleanYear && !isNaN(cleanYear) ? cleanYear : null,
       owner_declared_year: cleanOwnerYear && !isNaN(cleanOwnerYear) ? cleanOwnerYear : null,
+      owner_reported_build_year: cleanBuildYear,
       factory_country: fCountry,
       factory_location: fLocation,
       photos: safePhotos
@@ -431,6 +436,7 @@ function decorateDossierAliases(d) {
   d.condition = d.machine.condition || null;
   d.purchase_year = d.machine.purchase_year;
   d.owner_declared_year = d.machine.owner_declared_year || d.machine.purchase_year || null;
+  d.owner_reported_build_year = d.machine.owner_reported_build_year ?? null;
   d.factory_country = d.machine.factory_country || null;
   d.factory_location = d.machine.factory_location || null;
   d.photos = Array.isArray(d.machine.photos) ? d.machine.photos : [];
@@ -639,6 +645,7 @@ export function saveDossier(dossier, customStorage = null) {
         condition: dossier.machine.condition || null,
         purchase_year: dossier.machine.purchase_year,
         owner_declared_year: dossier.machine.owner_declared_year || dossier.machine.purchase_year || null,
+        owner_reported_build_year: dossier.machine.owner_reported_build_year ?? null,
         factory_country: dossier.machine.factory_country || null,
         factory_location: dossier.machine.factory_location || null,
         photos: Array.isArray(dossier.machine.photos)
@@ -739,6 +746,14 @@ export function updateDossierUserData(dossierId, updates = {}, customStorage = n
   if (yearVal !== undefined) {
     const y = parseInt(yearVal, 10);
     target.machine.purchase_year = !isNaN(y) ? y : null;
+  }
+  if (updates.owner_reported_build_year !== undefined) {
+    const raw = updates.owner_reported_build_year;
+    const year = /^\d{4}$/.test(String(raw || '')) ? Number(raw) : null;
+    if (year !== null && (year < 1900 || year > new Date().getFullYear())) {
+      return { success: false, error: 'Ongeldig opgegeven bouwjaar.' };
+    }
+    target.machine.owner_reported_build_year = year;
   }
   const serviceDateVal = updates.last_service_date !== undefined
     ? updates.last_service_date
@@ -1084,6 +1099,7 @@ export function exportDossierBackup(customStorage = null, exportedAt = new Date(
       serial_number: d.machine.serial_number,
       nickname: d.machine.nickname,
       purchase_year: d.machine.purchase_year,
+      owner_reported_build_year: d.machine.owner_reported_build_year ?? null,
       factory_country: d.machine.factory_country || null,
       factory_location: d.machine.factory_location || null
     },
@@ -1659,6 +1675,14 @@ export function updateDossierFields(dossierId, updates = {}, customStorage = nul
     const parsedYear = rawYear ? parseInt(rawYear, 10) : null;
     target.machine.owner_declared_year = parsedYear && !isNaN(parsedYear) ? parsedYear : null;
     target.machine.purchase_year = target.machine.owner_declared_year;
+  }
+  if (updates.owner_reported_build_year !== undefined) {
+    const raw = updates.owner_reported_build_year;
+    const value = /^\d{4}$/.test(String(raw || '')) ? Number(raw) : null;
+    if (value !== null && (value < 1900 || value > new Date().getFullYear())) {
+      return { success: false, error: 'Bouwjaar moet tussen 1900 en het huidige jaar liggen.' };
+    }
+    target.machine.owner_reported_build_year = value;
   }
   if (Array.isArray(updates.photos)) {
     target.machine.photos = updates.photos
