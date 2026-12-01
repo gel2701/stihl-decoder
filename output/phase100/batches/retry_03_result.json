@@ -1,0 +1,2043 @@
+{
+  "phase": "100",
+  "batch_id": "retry_03",
+  "generated_at": "2026-12-01T01:54:39.169Z",
+  "complete": true,
+  "live_api": true,
+  "dry_run": false,
+  "used_query_hints": true,
+  "query_mode": "alternatives",
+  "campaign_id_configured": true,
+  "activation_blocker": null,
+  "preflight": {
+    "enabled": true,
+    "ready": true,
+    "missing": []
+  },
+  "store": {
+    "path": "data/affiliate/ebay_offers.json",
+    "offers_before": 6504,
+    "offers_after": 6504
+  },
+  "metrics": {
+    "parts_in_batch": 40,
+    "parts_in_this_invocation": 40,
+    "parts_resolved": 40,
+    "parts_processed": 40,
+    "parts_unfinished": 0,
+    "parts_already_active": 0,
+    "parts_errors": 0,
+    "new_active_offers": 0,
+    "new_active_parts": 0,
+    "needs_evidence_candidates": 4,
+    "rejected_candidates": 0,
+    "parts_with_no_listing": 7,
+    "parts_listings_filtered_out": 30,
+    "planned_queries": 240,
+    "open_queries": 0,
+    "resolver_resolved_new_parts": 0,
+    "resolver_misses": [],
+    "remaining_parts": 0,
+    "duration_ms": 132182
+  },
+  "quota": null,
+  "accepted_offers": [],
+  "needs_evidence_offers": [
+    {
+      "part_number": "42287911002",
+      "item_id": "v1|198787691916|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL HS45 PETROL HEDGECUTTER HANDLE HOUSING #42287911002 ",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42287911002",
+      "item_id": "v1|198787691916|0",
+      "marketplace": "EBAY_DE",
+      "title": "STIHL HS45 BENZIN HECKENSCHERE GRIFF GEHÄUSE #42287911002 ",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11401214702",
+      "item_id": "v1|384782792261|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl OEM MS362 Metering Diaphragm Pump MS 362 400 1140-121-4702 #GM-R1E7",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11401216900",
+      "item_id": "v1|134047033882|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl MS 391 Chainsaw OEM Plastic Parts Slide Shutter Baffle 11401216900 8441000",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    }
+  ],
+  "rejected_offers": [],
+  "unfinished_parts": [],
+  "per_part": [
+    {
+      "part_number": "42286414700",
+      "part_name": "HS45 450mm Blade Insert",
+      "models": [
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 42286414700 HS45 450mm Blade Insert",
+        "42286414700 HS45 450mm Blade Insert",
+        "STIHL hs 45 HS45 450mm Blade Insert"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "NO_LISTING_FOUND",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42286429700",
+      "part_name": "Stihl Bushing",
+      "models": [
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 42286429700 Stihl Bushing",
+        "42286429700 Stihl Bushing",
+        "STIHL hs 45 Stihl Bushing"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 6,
+      "client_passed": 0,
+      "client_rejected": 6,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42287900650",
+      "part_name": "Stihl Handle Moulding",
+      "models": [
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 42287900650 Stihl Handle Moulding",
+        "42287900650 Stihl Handle Moulding",
+        "STIHL hs 45 Stihl Handle Moulding"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 6,
+      "client_passed": 0,
+      "client_rejected": 6,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42287910603",
+      "part_name": "Stihl Handle Moulding",
+      "models": [
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 42287910603 Stihl Handle Moulding",
+        "42287910603 Stihl Handle Moulding",
+        "STIHL hs 45 Stihl Handle Moulding"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 6,
+      "client_passed": 0,
+      "client_rejected": 6,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42287911000",
+      "part_name": "Stihl Handle Housing",
+      "models": [
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 42287911000 Stihl Handle Housing",
+        "42287911000 Stihl Handle Housing",
+        "STIHL hs 45 Stihl Handle Housing"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 8,
+      "client_passed": 0,
+      "client_rejected": 8,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42287911002",
+      "part_name": "Stihl Handle Housing",
+      "models": [
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 42287911002 Stihl Handle Housing",
+        "42287911002 Stihl Handle Housing",
+        "STIHL hs 45 Stihl Handle Housing"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 12,
+      "client_passed": 6,
+      "client_rejected": 6,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 2,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "REVIEW",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42289671500",
+      "part_name": "Stihl Model Plate Hs 45",
+      "models": [
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 42289671500 Stihl Model Plate Hs 45",
+        "42289671500 Stihl Model Plate Hs 45",
+        "STIHL hs 45 Stihl Model Plate Hs 45"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "93816512640",
+      "part_name": "Stihl Cylindrical Pin (Din6325)-5M6X24",
+      "models": [
+        "020",
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 93816512640 Stihl Cylindrical Pin (Din6325)-5M6X24",
+        "93816512640 Stihl Cylindrical Pin (Din6325)-5M6X24",
+        "STIHL 020 Stihl Cylindrical Pin (Din6325)-5M6X24"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "NO_LISTING_FOUND",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00004481206",
+      "part_name": "Stihl 00004481206 Lead Retainer",
+      "models": [
+        "ms_400_1",
+        "ms_661"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_661"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 00004481206 Stihl 00004481206 Lead Retainer",
+        "00004481206 Stihl 00004481206 Lead Retainer",
+        "STIHL ms 400 1 Stihl 00004481206 Lead Retainer"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "NO_LISTING_FOUND",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00007917900",
+      "part_name": "Stihl Bushing",
+      "models": [
+        "ms_362"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 00007917900 Stihl Bushing",
+        "00007917900 Stihl Bushing",
+        "STIHL ms 362 Stihl Bushing"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 10,
+      "client_passed": 0,
+      "client_rejected": 10,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00009374047",
+      "part_name": "Stihl Hose 210Mm",
+      "models": [
+        "ms_362",
+        "ms_462"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 00009374047 Stihl Hose 210Mm",
+        "00009374047 Stihl Hose 210Mm",
+        "STIHL ms 362 Stihl Hose 210Mm"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "NO_LISTING_FOUND",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00009374048",
+      "part_name": "Stihl Hose",
+      "models": [
+        "ms_362",
+        "ms_462",
+        "ms_661"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362",
+        "ms_661"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 00009374048 Stihl Hose",
+        "00009374048 Stihl Hose",
+        "STIHL ms 362 Stihl Hose"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 14,
+      "client_passed": 0,
+      "client_rejected": 14,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00009530810",
+      "part_name": "Stihl Stud M5",
+      "models": [
+        "ms_661"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_661"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 00009530810 Stihl Stud M5",
+        "00009530810 Stihl Stud M5",
+        "STIHL ms 661 Stihl Stud M5"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 3,
+      "client_passed": 0,
+      "client_rejected": 3,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00009677251",
+      "part_name": "Stihl Warning Pictogram Qs",
+      "models": [
+        "ms_261",
+        "ms_291",
+        "ms_362"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 00009677251 Stihl Warning Pictogram Qs",
+        "00009677251 Stihl Warning Pictogram Qs",
+        "STIHL ms 261 Stihl Warning Pictogram Qs"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 1,
+      "client_passed": 0,
+      "client_rejected": 1,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00009975606",
+      "part_name": "Stihl Tension Spring",
+      "models": [
+        "ms_362",
+        "ms_400",
+        "ms_400_1"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 00009975606 Stihl Tension Spring",
+        "00009975606 Stihl Tension Spring",
+        "STIHL ms 362 Stihl Tension Spring"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 6,
+      "client_passed": 0,
+      "client_rejected": 6,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11251622901",
+      "part_name": "Stihl Grommet",
+      "models": [
+        "ms_362",
+        "ms_462"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11251622901 Stihl Grommet",
+        "11251622901 Stihl Grommet",
+        "STIHL ms 362 Stihl Grommet"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 7,
+      "client_passed": 0,
+      "client_rejected": 7,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11400071703",
+      "part_name": "Stihl Set Of Carburettor Parts",
+      "models": [
+        "ms_362",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11400071703 Stihl Set Of Carburettor Parts",
+        "11400071703 Stihl Set Of Carburettor Parts",
+        "STIHL ms 362 Stihl Set Of Carburettor Parts"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 1,
+      "client_passed": 0,
+      "client_rejected": 1,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11400071802",
+      "part_name": "Stihl Service Kit M-Tronic",
+      "models": [
+        "ms_261",
+        "ms_362"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11400071802 Stihl Service Kit M-Tronic",
+        "11400071802 Stihl Service Kit M-Tronic",
+        "STIHL ms 261 Stihl Service Kit M-Tronic"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 5,
+      "client_passed": 0,
+      "client_rejected": 5,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11400110592",
+      "part_name": "Cutaway Model Ms 362 C-M",
+      "models": [
+        "ms_362",
+        "ms_362_c_m"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11400110592 Cutaway Model Ms 362 C-M",
+        "11400110592 Cutaway Model Ms 362 C-M",
+        "STIHL ms 362 Cutaway Model Ms 362 C-M"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "NO_LISTING_FOUND",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11400844102",
+      "part_name": "Stihl Shutter",
+      "models": [
+        "ms_362",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11400844102 Stihl Shutter",
+        "11400844102 Stihl Shutter",
+        "STIHL ms 362 Stihl Shutter"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 7,
+      "client_passed": 0,
+      "client_rejected": 7,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11401200202",
+      "part_name": "Stihl Air Valve Housing",
+      "models": [
+        "ms_311",
+        "ms_362",
+        "ms_391"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11401200202 Stihl Air Valve Housing",
+        "11401200202 Stihl Air Valve Housing",
+        "STIHL ms 311 Stihl Air Valve Housing"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 1,
+      "client_passed": 0,
+      "client_rejected": 1,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11401207200",
+      "part_name": "Stihl Choke Shaft With Lever",
+      "models": [
+        "ms_311",
+        "ms_362",
+        "ms_391"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11401207200 Stihl Choke Shaft With Lever",
+        "11401207200 Stihl Choke Shaft With Lever",
+        "STIHL ms 311 Stihl Choke Shaft With Lever"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 1,
+      "client_passed": 0,
+      "client_rejected": 1,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11401208351",
+      "part_name": "Stihl Lever",
+      "models": [
+        "ms_362",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11401208351 Stihl Lever",
+        "11401208351 Stihl Lever",
+        "STIHL ms 362 Stihl Lever"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 13,
+      "client_passed": 0,
+      "client_rejected": 13,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11401209700",
+      "part_name": "Stihl Pump Piston Kit",
+      "models": [
+        "ms_311",
+        "ms_362",
+        "ms_391"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11401209700 Stihl Pump Piston Kit",
+        "11401209700 Stihl Pump Piston Kit",
+        "STIHL ms 311 Stihl Pump Piston Kit"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 6,
+      "client_passed": 0,
+      "client_rejected": 6,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11401212701",
+      "part_name": "Stihl Cap",
+      "models": [
+        "ms_362",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11401212701 Stihl Cap",
+        "11401212701 Stihl Cap",
+        "STIHL ms 362 Stihl Cap"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 13,
+      "client_passed": 0,
+      "client_rejected": 13,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11401212900",
+      "part_name": "Stihl Choke Shutter",
+      "models": [
+        "ms_311",
+        "ms_362",
+        "ms_391"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11401212900 Stihl Choke Shutter",
+        "11401212900 Stihl Choke Shutter",
+        "STIHL ms 311 Stihl Choke Shutter"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11401213300",
+      "part_name": "Stihl Throttle Shutter",
+      "models": [
+        "ms_311",
+        "ms_362",
+        "ms_391"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11401213300 Stihl Throttle Shutter",
+        "11401213300 Stihl Throttle Shutter",
+        "STIHL ms 311 Stihl Throttle Shutter"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11401213500",
+      "part_name": "Stihl Throttle Lever",
+      "models": [
+        "ms_311",
+        "ms_362",
+        "ms_391"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11401213500 Stihl Throttle Lever",
+        "11401213500 Stihl Throttle Lever",
+        "STIHL ms 311 Stihl Throttle Lever"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 11,
+      "client_passed": 0,
+      "client_rejected": 11,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11401214702",
+      "part_name": "Stihl Metering Diaphragm",
+      "models": [
+        "ms_362",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11401214702 Stihl Metering Diaphragm",
+        "11401214702 Stihl Metering Diaphragm",
+        "STIHL ms 362 Stihl Metering Diaphragm"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 5,
+      "client_passed": 1,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "REVIEW",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11401216600",
+      "part_name": "Stihl Lever",
+      "models": [
+        "ms_362",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11401216600 Stihl Lever",
+        "11401216600 Stihl Lever",
+        "STIHL ms 362 Stihl Lever"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 13,
+      "client_passed": 0,
+      "client_rejected": 13,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11401216602",
+      "part_name": "Stihl Lever",
+      "models": [
+        "ms_362",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11401216602 Stihl Lever",
+        "11401216602 Stihl Lever",
+        "STIHL ms 362 Stihl Lever"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 13,
+      "client_passed": 0,
+      "client_rejected": 13,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11401216900",
+      "part_name": "Stihl Intake Baffle",
+      "models": [
+        "ms_311",
+        "ms_362",
+        "ms_391"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11401216900 Stihl Intake Baffle",
+        "11401216900 Stihl Intake Baffle",
+        "STIHL ms 311 Stihl Intake Baffle"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 3,
+      "client_passed": 2,
+      "client_rejected": 1,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "REVIEW",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11401223201",
+      "part_name": "Stihl Torsion Spring",
+      "models": [
+        "ms_311",
+        "ms_362",
+        "ms_391"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11401223201 Stihl Torsion Spring",
+        "11401223201 Stihl Torsion Spring",
+        "STIHL ms 311 Stihl Torsion Spring"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 8,
+      "client_passed": 0,
+      "client_rejected": 8,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11401223202",
+      "part_name": "Stihl Torsion Spring",
+      "models": [
+        "ms_311",
+        "ms_362",
+        "ms_391"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11401223202 Stihl Torsion Spring",
+        "11401223202 Stihl Torsion Spring",
+        "STIHL ms 311 Stihl Torsion Spring"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 5,
+      "client_passed": 0,
+      "client_rejected": 5,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11401223205",
+      "part_name": "Stihl Torsion Spring",
+      "models": [
+        "ms_362",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11401223205 Stihl Torsion Spring",
+        "11401223205 Stihl Torsion Spring",
+        "STIHL ms 362 Stihl Torsion Spring"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 12,
+      "client_passed": 0,
+      "client_rejected": 12,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11401226700",
+      "part_name": "Stihl High Speed Screw",
+      "models": [
+        "ms_311",
+        "ms_362",
+        "ms_391"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11401226700 Stihl High Speed Screw",
+        "11401226700 Stihl High Speed Screw",
+        "STIHL ms 311 Stihl High Speed Screw"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "NO_LISTING_FOUND",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11401490400",
+      "part_name": "Stihl Sealing Ring",
+      "models": [
+        "ms_311",
+        "ms_362",
+        "ms_391",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11401490400 Stihl Sealing Ring",
+        "11401490400 Stihl Sealing Ring",
+        "STIHL ms 311 Stihl Sealing Ring"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 5,
+      "client_passed": 0,
+      "client_rejected": 5,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11404301000",
+      "part_name": "Stihl Trigger Unit",
+      "models": [
+        "ms_362",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11404301000 Stihl Trigger Unit",
+        "11404301000 Stihl Trigger Unit",
+        "STIHL ms 362 Stihl Trigger Unit"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11404306003",
+      "part_name": "Stihl 11404306003 Heating Element For MS261 MS362 MS500i-W MS661 C-M W Chainsaw",
+      "models": [
+        "ms_500i",
+        "ms_661"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_661"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11404306003 Stihl 11404306003 Heating Element For MS261 MS362 MS500i-W MS661 C-M W Chainsaw",
+        "11404306003 Stihl 11404306003 Heating Element For MS261 MS362 MS500i-W MS661 C-M W Chainsaw",
+        "STIHL ms 500i Stihl 11404306003 Heating Element For MS261 MS362 MS500i-W MS661 C-M W Chainsaw"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "NO_LISTING_FOUND",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11404310200",
+      "part_name": "Stihl Clip",
+      "models": [
+        "ms_241",
+        "ms_261",
+        "ms_362"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11404310200 Stihl Clip",
+        "11404310200 Stihl Clip",
+        "STIHL ms 241 Stihl Clip"
+      ],
+      "batch": "retry_03",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 17,
+      "client_passed": 0,
+      "client_rejected": 17,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    }
+  ],
+  "evidence_registry": {
+    "size": 7513,
+    "hits": 2,
+    "misses": 0,
+    "recorded": 0
+  }
+}

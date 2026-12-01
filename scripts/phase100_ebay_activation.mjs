@@ -1,0 +1,442 @@
+#!/usr/bin/env node
+/**
+ * scripts/phase100_ebay_activation.mjs
+ *
+ * Phase 100 — live eBay activation over the existing engine, with a resumable
+ * per-part / per-marketplace / per-query ledger (EbayPlannedSearch).
+ *
+ * Unchanged building blocks: EbayBrowseApiClient,
+ * EbayHighVolumeEngine.evaluateOffer(), EbayEvidenceRegistry and the
+ * EbayOfferStore write route. Nothing but ACCEPT becomes ACTIVE and existing
+ * ACTIVE offers are never removed.
+ *
+ * New in Phase 100:
+ *  - every planned query per marketplace is recorded as DONE or OPEN, so a
+ *    429 / timeout leaves exactly the unanswered queries open;
+ *  - a part is only `researched` when both marketplaces answered their whole
+ *    plan; NO_LISTING_FOUND is impossible otherwise;
+ *  - a resume of the same batch runs only the OPEN queries (the ledger is kept
+ *    in the checkpoint), and candidates found before the failure are published;
+ *  - a 429 stops the run after persisting, so quota is never spent on a dead API.
+ *
+ * Usage:
+ *   EBAY_ENABLED=true node scripts/phase100_ebay_activation.mjs \
+ *     --input output/phase100/batches/queue_40.json --batch-id queue_40 --live
+ *   ...same command again to continue the batch...
+ *   EBAY_ENABLED=true node scripts/phase100_ebay_activation.mjs \
+ *     --input output/phase100/batches/retry_00.json --batch-id retry_00 --hints --live
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { EbayBrowseApiClient } from '../src/affiliate/EbayBrowseApiClient.js';
+import { EbayResumablePartSearch } from '../src/affiliate/EbayPlannedSearch.js';
+import { EbayEvidenceRegistry } from '../src/affiliate/EbayEvidenceRegistry.js';
+import { saveEbayOfferStore, loadEbayOfferStore } from '../src/affiliate/EbayOfferStore.js';
+import { getEbayOfferStorePath, getEbayEvidenceRegistryPath } from '../src/affiliate/AffiliateStoragePaths.js';
+import { AffiliateOfferResolver } from '../src/affiliate/AffiliateOfferResolver.js';
+import { PartNormalizer } from '../src/parts/PartNormalizer.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+
+const args = process.argv.slice(2);
+const readArg = (name, fallback = null) => {
+  const i = args.indexOf(name);
+  return i >= 0 ? args[i + 1] : fallback;
+};
+
+const INPUT = readArg('--input');
+if (!INPUT) {
+  console.error('ABORT: --input <batch file> is required');
+  process.exit(1);
+}
+const OUT_DIR = path.resolve(ROOT, readArg('--out-dir', 'output/phase100'));
+fs.mkdirSync(path.join(OUT_DIR, 'batches'), { recursive: true });
+const BATCH_ID = readArg('--batch-id', path.basename(INPUT, '.json'));
+const MAX_PARTS = Number(readArg('--max-parts', 40));
+const TIME_BUDGET_MS = Number(readArg('--time-budget-ms', 280000));
+const REQUIRE_LIVE = args.includes('--live');
+const DRY_RUN = args.includes('--dry-run');
+const USE_HINTS = args.includes('--hints');
+const RESET = args.includes('--reset');
+
+process.env.EBAY_ENABLED = 'true';
+
+const CAMPAIGN = process.env.EBAY_EPN_CAMPAIGN_ID || '';
+const STORE = getEbayOfferStorePath();
+const EVIDENCE = getEbayEvidenceRegistryPath();
+const PROGRESS_FILE = path.join(OUT_DIR, 'batches', `${BATCH_ID}_progress.json`);
+const RESULT_FILE = path.join(OUT_DIR, 'batches', `${BATCH_ID}_result.json`);
+
+const apiClient = new EbayBrowseApiClient({});
+const preflight = apiClient.preflight();
+if (REQUIRE_LIVE && !preflight.ready) {
+  console.error(JSON.stringify({ activation_blocker: 'EBAY_BROWSE_API_NOT_READY', preflight }, null, 2));
+  process.exit(2);
+}
+
+const evidenceRegistry = new EbayEvidenceRegistry({ path: EVIDENCE });
+const search = new EbayResumablePartSearch({
+  apiClient,
+  evidenceRegistry,
+  marketplaces: ['EBAY_NL', 'EBAY_DE'],
+  enrich: true,
+  maxEnrichments: 8
+});
+
+const batch = JSON.parse(fs.readFileSync(path.resolve(ROOT, INPUT), 'utf8'));
+const batchParts = Array.isArray(batch) ? batch : batch.parts || [];
+const parts = batchParts.slice(0, MAX_PARTS);
+// Completeness always refers to the whole batch file, never to the slice a
+// bounded invocation processed: a `--max-parts` run cannot complete a batch.
+const BATCH_TOTAL = batchParts.length;
+
+const progress = (() => {
+  if (!RESET && fs.existsSync(PROGRESS_FILE)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(PROGRESS_FILE, 'utf8'));
+      if (parsed && String(parsed.batch_id) === BATCH_ID) {
+        parsed.ledgers = parsed.ledgers || {};
+        parsed.per_part = parsed.per_part || [];
+        parsed.unfinished_parts = parsed.unfinished_parts || [];
+        return parsed;
+      }
+    } catch {
+      // A corrupt checkpoint restarts the batch; the store keeps every offer
+      // already written and those parts are skipped as ALREADY_ACTIVE.
+    }
+  }
+  return {
+    batch_id: BATCH_ID,
+    started_at: new Date().toISOString(),
+    processed_parts: [],
+    ledgers: {},
+    unfinished_parts: [],
+    accepted_offers: [],
+    needs_evidence_offers: [],
+    rejected_offers: [],
+    per_part: [],
+    complete: false
+  };
+})();
+
+const processed = new Set(progress.processed_parts);
+const acceptedKeys = new Set(progress.accepted_offers.map(offer => `${offer.part_number}:${offer.marketplace}:${offer.item_id}`));
+const reviewKeys = new Set(progress.needs_evidence_offers.map(offer => `${offer.part_number}:${offer.marketplace}:${offer.item_id}`));
+const rejectedKeys = new Set(progress.rejected_offers.map(offer => `${offer.part_number}:${offer.marketplace}:${offer.item_id}`));
+
+const storeBefore = loadEbayOfferStore(STORE);
+const activeBefore = new Set(
+  storeBefore.offers.filter(offer => offer.status === 'ACTIVE').map(offer => offer.part_number)
+);
+
+const startedAt = Date.now();
+let stoppedByBudget = false;
+let activationError = null;
+let processedThisRun = 0;
+
+const persistProgress = () => {
+  progress.updated_at = new Date().toISOString();
+  fs.writeFileSync(PROGRESS_FILE, JSON.stringify(progress, null, 2) + '\n', 'utf8');
+};
+
+const saveAccepted = offers => {
+  if (DRY_RUN || offers.length === 0) return;
+  const saved = saveEbayOfferStore(STORE, offers, { campaignId: CAMPAIGN });
+  if (saved.rejected > 0) activationError = `store_rejected_${saved.rejected}`;
+};
+
+const writeResult = complete => {
+  const storeAfter = loadEbayOfferStore(STORE);
+  const present = new Set(storeAfter.offers.map(offer => `${offer.part_number}:${offer.marketplace}:${offer.item_id}`));
+  const accepted = progress.accepted_offers.filter(offer => present.has(`${offer.part_number}:${offer.marketplace}:${offer.item_id}`));
+  const acceptedParts = [...new Set(accepted.map(offer => offer.part_number))];
+  const perPart = progress.per_part;
+
+  const resolverMisses = [];
+  let resolverResolved = 0;
+  if (acceptedParts.length > 0) {
+    const resolver = new AffiliateOfferResolver({ ebayStorePath: STORE });
+    for (const part of acceptedParts) {
+      const offers = resolver.resolveOffers({ partNumber: part, partName: '' });
+      const ebay = offers.filter(offer => offer.provider === 'ebay' && offer.link_type === 'DIRECT_EBAY_ITEM');
+      if (ebay.length > 0) resolverResolved += 1;
+      else resolverMisses.push(part);
+    }
+  }
+
+  const finishedEntries = perPart.filter(entry => !entry.skipped && !entry.error && !entry.unfinished);
+  const finishedParts = new Set(finishedEntries.map(entry => entry.part_number));
+  const report = {
+    phase: '100',
+    batch_id: BATCH_ID,
+    generated_at: new Date().toISOString(),
+    complete,
+    live_api: preflight.ready,
+    dry_run: DRY_RUN,
+    used_query_hints: USE_HINTS,
+    query_mode: USE_HINTS ? 'alternatives' : 'exact',
+    campaign_id_configured: /^\d+$/.test(CAMPAIGN),
+    activation_blocker: preflight.ready ? activationError : 'EBAY_BROWSE_API_NOT_READY',
+    preflight,
+    store: {
+      path: path.relative(ROOT, STORE).replace(/\\/g, '/'),
+      offers_before: storeBefore.offers.length,
+      offers_after: storeAfter.offers.length
+    },
+    metrics: {
+      parts_in_batch: BATCH_TOTAL,
+      parts_in_this_invocation: parts.length,
+      parts_resolved: processed.size,
+      parts_processed: finishedParts.size,
+      parts_unfinished: new Set(progress.unfinished_parts.map(entry => entry.part_number)).size,
+      parts_already_active: perPart.filter(entry => entry.skipped === 'ALREADY_ACTIVE').length,
+      parts_errors: perPart.filter(entry => entry.error).length,
+      new_active_offers: accepted.length,
+      new_active_parts: acceptedParts.length,
+      needs_evidence_candidates: progress.needs_evidence_offers.length,
+      rejected_candidates: progress.rejected_offers.length,
+      parts_with_no_listing: finishedEntries.filter(entry => entry.decision === 'NO_LISTING_FOUND').length,
+      parts_listings_filtered_out: finishedEntries.filter(entry => entry.decision === 'LISTINGS_FILTERED_OUT').length,
+      planned_queries: perPart.reduce((sum, entry) => sum + (entry.planned_queries || 0), 0),
+      open_queries: new Set(progress.unfinished_parts.map(entry => entry.part_number)).size === 0
+        ? 0
+        : Object.values(progress.ledgers).reduce((sum, ledger) => {
+          if (ledger.complete) return sum;
+          let open = 0;
+          for (const state of Object.values(ledger.marketplaces || {})) {
+            for (const query of state.planned_queries || []) if (query.status !== 'DONE') open += 1;
+          }
+          return sum + open;
+        }, 0),
+      resolver_resolved_new_parts: resolverResolved,
+      resolver_misses: resolverMisses,
+      remaining_parts: BATCH_TOTAL - processed.size,
+      duration_ms: Date.now() - startedAt
+    },
+    quota: progress.quota || null,
+    accepted_offers: accepted.map(offer => ({
+      part_number: offer.part_number,
+      item_id: offer.item_id,
+      marketplace: offer.marketplace,
+      match_type: offer.match_type,
+      title: offer.title,
+      seller_name: offer.seller_name,
+      item_price: offer.item_price,
+      shipping_cost_nl: offer.shipping_cost_nl,
+      currency: offer.currency,
+      ships_to_nl: offer.ships_to_nl,
+      shipping_status: offer.shipping_status,
+      affiliate_url: offer.affiliate_url
+    })),
+    needs_evidence_offers: progress.needs_evidence_offers.map(offer => ({
+      part_number: offer.part_number,
+      item_id: offer.item_id,
+      marketplace: offer.marketplace,
+      title: offer.title,
+      decision: offer.decision,
+      reason_codes: offer.reason_codes,
+      first_blocking_step: offer.first_blocking_step,
+      evidence_gaps: offer.evidence_gaps
+    })),
+    rejected_offers: progress.rejected_offers.map(offer => ({
+      part_number: offer.part_number,
+      item_id: offer.item_id,
+      marketplace: offer.marketplace,
+      title: offer.title,
+      primary_reason: offer.primary_reason,
+      reason_codes: offer.reason_codes
+    })),
+    unfinished_parts: progress.unfinished_parts,
+    per_part: perPart,
+    evidence_registry: evidenceRegistry.summary()
+  };
+
+  fs.writeFileSync(RESULT_FILE, JSON.stringify(report, null, 2) + '\n', 'utf8');
+  return report;
+};
+
+for (const entry of parts) {
+  if (processed.size >= MAX_PARTS) break;
+  const part = PartNormalizer.normalizePartNumber(entry.part_number);
+  if (!part) continue;
+  if (processed.has(part)) continue;
+  if (Date.now() - startedAt > TIME_BUDGET_MS) {
+    stoppedByBudget = true;
+    break;
+  }
+  if (activeBefore.has(part)) {
+    processed.add(part);
+    progress.processed_parts = [...processed];
+    progress.per_part.push({ part_number: part, skipped: 'ALREADY_ACTIVE' });
+    persistProgress();
+    continue;
+  }
+
+  let outcome;
+  try {
+    outcome = await search.searchPart({
+      partNumber: part,
+      knownPart: entry,
+      extraQueries: USE_HINTS ? (entry.alternative_search_hints || []) : [],
+      ledger: progress.ledgers[part] || null,
+      mode: USE_HINTS ? 'alternatives' : 'exact'
+    });
+  } catch (error) {
+    activationError = error.message;
+    processed.add(part);
+    progress.processed_parts = [...processed];
+    progress.per_part.push({ part_number: part, error: error.message });
+    persistProgress();
+    writeResult(false);
+    continue;
+  }
+
+  // The ledger is written before anything else: a crash after this line still
+  // resumes with the exact set of answered and open queries.
+  progress.ledgers[part] = outcome.ledger;
+  const newActive = [];
+  for (const offer of outcome.new_candidates.active) {
+    const key = `${offer.part_number}:${offer.marketplace}:${offer.item_id}`;
+    if (acceptedKeys.has(key)) continue;
+    acceptedKeys.add(key);
+    progress.accepted_offers.push(offer);
+    newActive.push(offer);
+  }
+  for (const offer of outcome.new_candidates.review) {
+    const key = `${offer.part_number}:${offer.marketplace}:${offer.item_id}`;
+    if (reviewKeys.has(key)) continue;
+    reviewKeys.add(key);
+    progress.needs_evidence_offers.push(offer);
+  }
+  for (const offer of outcome.new_candidates.rejected) {
+    const key = `${offer.part_number}:${offer.marketplace}:${offer.item_id}`;
+    if (rejectedKeys.has(key)) continue;
+    rejectedKeys.add(key);
+    progress.rejected_offers.push(offer);
+  }
+  // Offers proven before an API failure are published immediately.
+  saveAccepted(newActive);
+
+  const blocking = {};
+  for (const offer of outcome.candidates.review) {
+    const step = offer.first_blocking_step || (offer.reason_codes || [])[0] || 'UNKNOWN';
+    blocking[step] = (blocking[step] || 0) + 1;
+  }
+  for (const offer of outcome.candidates.rejected) {
+    const step = offer.primary_reason || 'UNKNOWN';
+    blocking[step] = (blocking[step] || 0) + 1;
+  }
+
+  const baseEntry = {
+    part_number: part,
+    part_name: entry.part_name || '',
+    models: entry.models || [],
+    gsc_priority_model: Boolean(entry.gsc_priority_model),
+    gsc_priority_models: entry.gsc_priority_models || [],
+    gsc_model_score: entry.gsc_model_score ?? null,
+    has_amazon_direct_link: entry.has_amazon_direct_link ?? null,
+    has_no_direct_link_anywhere: entry.has_no_direct_link_anywhere ?? (entry.has_amazon_direct_link === false),
+    alternative_search_hints: USE_HINTS ? (entry.alternative_search_hints || []) : [],
+    batch: BATCH_ID,
+    query_mode: USE_HINTS ? 'alternatives' : 'exact',
+    searched_marketplaces: Object.keys(outcome.ledger.marketplaces),
+    planned_queries: outcome.summary.planned_queries,
+    done_queries: outcome.summary.done_queries,
+    open_queries: outcome.summary.open_queries,
+    open_query_list: outcome.open_query_list,
+    raw_results: outcome.summary.raw_results,
+    client_passed: outcome.summary.client_passed,
+    client_rejected: outcome.summary.client_rejected,
+    api_calls: outcome.summary.api_calls,
+    active: outcome.candidates.active.length,
+    needs_evidence: outcome.candidates.review.length,
+    rejected: outcome.candidates.rejected.length,
+    evidence_enriched: outcome.summary.evidence_enriched,
+    evidence_reused: outcome.summary.evidence_reused,
+    api_errors: outcome.errors.slice(0, 3),
+    blocking_steps: blocking,
+    first_blocking_step: Object.keys(blocking)[0] || null
+  };
+
+  if (outcome.unfinished) {
+    // Not researched: the plan is not answered. No decision is recorded for this
+    // attempt, and the part is never added to processed_parts.
+    progress.unfinished_parts = progress.unfinished_parts.filter(item => item.part_number !== part);
+    progress.unfinished_parts.push({
+      part_number: part,
+      batch: BATCH_ID,
+      open_queries: outcome.summary.open_queries,
+      open_query_list: outcome.open_query_list,
+      api_errors: outcome.errors.slice(0, 3)
+    });
+    progress.per_part.push({
+      ...baseEntry,
+      unfinished: true,
+      decision: 'UNFINISHED',
+      reason_codes: []
+    });
+    persistProgress();
+    const rateLimited = outcome.errors.some(error => /429|Too many requests/i.test(String(error)))
+      || Object.keys(outcome.quota || {}).length > 0;
+    if (rateLimited) {
+      progress.rate_limited = true;
+      progress.rate_limited_at = new Date().toISOString();
+      progress.rate_limited_part = part;
+      progress.rate_limited_reason = 'EBAY_RATE_LIMITED';
+      progress.quota = outcome.quota;
+      progress.last_api_errors = outcome.errors.slice(0, 3);
+      persistProgress();
+      writeResult(false);
+      console.log(JSON.stringify({
+        batch_id: BATCH_ID,
+        stopped: 'EBAY_RATE_LIMITED',
+        part,
+        open_queries: outcome.summary.open_queries,
+        quota: outcome.quota,
+        api_errors: outcome.errors.slice(0, 3)
+      }, null, 2));
+      process.exit(3);
+    }
+    writeResult(false);
+    process.stdout.write(`  ${part}: UNFINISHED (open=${outcome.summary.open_queries}/${outcome.summary.planned_queries}, active=${outcome.candidates.active.length})\n`);
+    continue;
+  }
+
+  progress.unfinished_parts = progress.unfinished_parts.filter(item => item.part_number !== part);
+  progress.per_part.push({
+    ...baseEntry,
+    unfinished: false,
+    decision: outcome.decision,
+    reason_codes: [...new Set([
+      ...outcome.candidates.review.flatMap(offer => offer.reason_codes || []),
+      ...outcome.candidates.rejected.flatMap(offer => offer.reason_codes || [])
+    ])]
+  });
+  processed.add(part);
+  progress.processed_parts = [...processed];
+  processedThisRun += 1;
+  persistProgress();
+  writeResult(false);
+  process.stdout.write(`  ${part}: ${outcome.decision} (active=${outcome.candidates.active.length}, review=${outcome.candidates.review.length}, reject=${outcome.candidates.rejected.length}, raw=${outcome.summary.raw_results})\n`);
+}
+
+if (!DRY_RUN && progress.accepted_offers.length > 0) {
+  // Idempotent: the store merges by part + marketplace + item id.
+  saveAccepted(progress.accepted_offers);
+}
+evidenceRegistry.save(EVIDENCE);
+
+progress.complete = processed.size >= BATCH_TOTAL && !stoppedByBudget;
+persistProgress();
+const report = writeResult(progress.complete);
+console.log(JSON.stringify({
+  batch_id: BATCH_ID,
+  complete: report.complete,
+  processed_this_run: processedThisRun,
+  metrics: report.metrics,
+  activation_blocker: report.activation_blocker
+}, null, 2));

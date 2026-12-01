@@ -1,0 +1,1959 @@
+{
+  "phase": "100",
+  "batch_id": "retry_01",
+  "generated_at": "2026-12-01T01:46:27.438Z",
+  "complete": true,
+  "live_api": true,
+  "dry_run": false,
+  "used_query_hints": true,
+  "query_mode": "alternatives",
+  "campaign_id_configured": true,
+  "activation_blocker": null,
+  "preflight": {
+    "enabled": true,
+    "ready": true,
+    "missing": []
+  },
+  "store": {
+    "path": "data/affiliate/ebay_offers.json",
+    "offers_before": 6504,
+    "offers_after": 6504
+  },
+  "metrics": {
+    "parts_in_batch": 40,
+    "parts_in_this_invocation": 40,
+    "parts_resolved": 40,
+    "parts_processed": 40,
+    "parts_unfinished": 0,
+    "parts_already_active": 0,
+    "parts_errors": 0,
+    "new_active_offers": 0,
+    "new_active_parts": 0,
+    "needs_evidence_candidates": 1,
+    "rejected_candidates": 0,
+    "parts_with_no_listing": 9,
+    "parts_listings_filtered_out": 30,
+    "planned_queries": 240,
+    "open_queries": 0,
+    "resolver_resolved_new_parts": 0,
+    "resolver_misses": [],
+    "remaining_parts": 0,
+    "duration_ms": 203998
+  },
+  "quota": null,
+  "accepted_offers": [],
+  "needs_evidence_offers": [
+    {
+      "part_number": "11380202903",
+      "item_id": "v1|276897321789|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Genuine  MS441 Crankcase Half (Clutch Side) # 1138 020 2903",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    }
+  ],
+  "rejected_offers": [],
+  "unfinished_parts": [],
+  "per_part": [
+    {
+      "part_number": "41379671515",
+      "part_name": "Stihl Model Plate Fs 85",
+      "models": [
+        "fs_85"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_85"
+      ],
+      "gsc_model_score": 38.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 41379671515 Stihl Model Plate Fs 85",
+        "41379671515 Stihl Model Plate Fs 85",
+        "STIHL fs 85 Stihl Model Plate Fs 85"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 1,
+      "client_passed": 0,
+      "client_rejected": 1,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41379671531",
+      "part_name": "Stihl Model Plate Fs 85 R",
+      "models": [
+        "fs_85"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_85"
+      ],
+      "gsc_model_score": 38.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 41379671531 Stihl Model Plate Fs 85 R",
+        "41379671531 Stihl Model Plate Fs 85 R",
+        "STIHL fs 85 Stihl Model Plate Fs 85 R"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "NO_LISTING_FOUND",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11300071701",
+      "part_name": "Stihl Set Of Carburettor Parts",
+      "models": [
+        "ms_180",
+        "ms_180_2_mix"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_180"
+      ],
+      "gsc_model_score": 38.3,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11300071701 Stihl Set Of Carburettor Parts",
+        "11300071701 Stihl Set Of Carburettor Parts",
+        "STIHL ms 180 Stihl Set Of Carburettor Parts"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11300212503",
+      "part_name": "Stihl Engine Pan",
+      "models": [
+        "ms_180"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_180"
+      ],
+      "gsc_model_score": 38.3,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11300212503 Stihl Engine Pan",
+        "11300212503 Stihl Engine Pan",
+        "STIHL ms 180 Stihl Engine Pan"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 16,
+      "client_passed": 0,
+      "client_rejected": 16,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11300343008",
+      "part_name": "Stihl Piston Ring 38Mm",
+      "models": [
+        "ms_180"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_180"
+      ],
+      "gsc_model_score": 38.3,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11300343008 Stihl Piston Ring 38Mm",
+        "11300343008 Stihl Piston Ring 38Mm",
+        "STIHL ms 180 Stihl Piston Ring 38Mm"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 17,
+      "client_passed": 0,
+      "client_rejected": 17,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11301214702",
+      "part_name": "Stihl Metering Diaphragm",
+      "models": [
+        "ms_180"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_180"
+      ],
+      "gsc_model_score": 38.3,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11301214702 Stihl Metering Diaphragm",
+        "11301214702 Stihl Metering Diaphragm",
+        "STIHL ms 180 Stihl Metering Diaphragm"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 3,
+      "client_passed": 0,
+      "client_rejected": 3,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11301400617",
+      "part_name": "Stihl Muffler",
+      "models": [
+        "ms_180"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_180"
+      ],
+      "gsc_model_score": 38.3,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11301400617 Stihl Muffler",
+        "11301400617 Stihl Muffler",
+        "STIHL ms 180 Stihl Muffler"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 22,
+      "client_passed": 0,
+      "client_rejected": 22,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11307909102",
+      "part_name": "Stihl 11307909102 Hand guard",
+      "models": [
+        "ms_180"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_180"
+      ],
+      "gsc_model_score": 38.3,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11307909102 Stihl 11307909102 Hand guard",
+        "11307909102 Stihl 11307909102 Hand guard",
+        "STIHL ms 180 Stihl 11307909102 Hand guard"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "95030030325",
+      "part_name": "Stihl Grooved Ball Bearing Din625-15X32X10",
+      "models": [
+        "ms_180",
+        "ms_180_2_mix"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_180"
+      ],
+      "gsc_model_score": 38.3,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 95030030325 Stihl Grooved Ball Bearing Din625-15X32X10",
+        "95030030325 Stihl Grooved Ball Bearing Din625-15X32X10",
+        "STIHL ms 180 Stihl Grooved Ball Bearing Din625-15X32X10"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "96390031575",
+      "part_name": "Stihl Oil Seal Din3760-As15X25X4",
+      "models": [
+        "ms_180",
+        "ms_180_2_mix"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_180"
+      ],
+      "gsc_model_score": 38.3,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 96390031575 Stihl Oil Seal Din3760-As15X25X4",
+        "96390031575 Stihl Oil Seal Din3760-As15X25X4",
+        "STIHL ms 180 Stihl Oil Seal Din3760-As15X25X4"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "NO_LISTING_FOUND",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11281400607",
+      "part_name": "Stihl Muffler",
+      "models": [
+        "044"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "044"
+      ],
+      "gsc_model_score": 37.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11281400607 Stihl Muffler",
+        "11281400607 Stihl Muffler",
+        "STIHL 044 Stihl Muffler"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 22,
+      "client_passed": 0,
+      "client_rejected": 22,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11289671501",
+      "part_name": "Model Plate 044 C",
+      "models": [
+        "044"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "044"
+      ],
+      "gsc_model_score": 37.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11289671501 Model Plate 044 C",
+        "11289671501 Model Plate 044 C",
+        "STIHL 044 Model Plate 044 C"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00004304800",
+      "part_name": "Stihl 00004304800 Plug",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 00004304800 Stihl 00004304800 Plug",
+        "00004304800 Stihl 00004304800 Plug",
+        "STIHL ms 441 Stihl 00004304800 Plug"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00004424000",
+      "part_name": "Stihl 00004424000 Insulating Sleeve",
+      "models": [
+        "ms_241",
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 00004424000 Stihl 00004424000 Insulating Sleeve",
+        "00004424000 Stihl 00004424000 Insulating Sleeve",
+        "STIHL ms 241 Stihl 00004424000 Insulating Sleeve"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "NO_LISTING_FOUND",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00009374070",
+      "part_name": "Stihl Hose",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 00009374070 Stihl Hose",
+        "00009374070 Stihl Hose",
+        "STIHL ms 441 Stihl Hose"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 14,
+      "client_passed": 0,
+      "client_rejected": 14,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00009580528",
+      "part_name": "Stihl Washer",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 00009580528 Stihl Washer",
+        "00009580528 Stihl Washer",
+        "STIHL ms 441 Stihl Washer"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 14,
+      "client_passed": 0,
+      "client_rejected": 14,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00009677256",
+      "part_name": "Stihl Warning Pictogram Ms",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 00009677256 Stihl Warning Pictogram Ms",
+        "00009677256 Stihl Warning Pictogram Ms",
+        "STIHL ms 441 Stihl Warning Pictogram Ms"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 3,
+      "client_passed": 0,
+      "client_rejected": 3,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11301215600",
+      "part_name": "Fixed Jet 0.54 (High Altitude)",
+      "models": [
+        "ms_310"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_310"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11301215600 Fixed Jet 0.54 (High Altitude)",
+        "11301215600 Fixed Jet 0.54 (High Altitude)",
+        "STIHL ms 310 Fixed Jet 0.54 (High Altitude)"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "NO_LISTING_FOUND",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11331209700",
+      "part_name": "Stihl Pump Piston Kit",
+      "models": [
+        "ms_270",
+        "ms_280",
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11331209700 Stihl Pump Piston Kit",
+        "11331209700 Stihl Pump Piston Kit",
+        "STIHL ms 270 Stihl Pump Piston Kit"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 5,
+      "client_passed": 0,
+      "client_rejected": 5,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11380071004",
+      "part_name": "Stihl Kit Air Flap Housing",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11380071004 Stihl Kit Air Flap Housing",
+        "11380071004 Stihl Kit Air Flap Housing",
+        "STIHL ms 441 Stihl Kit Air Flap Housing"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 3,
+      "client_passed": 0,
+      "client_rejected": 3,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11380071005",
+      "part_name": "Stihl Set Of Grommets",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11380071005 Stihl Set Of Grommets",
+        "11380071005 Stihl Set Of Grommets",
+        "STIHL ms 441 Stihl Set Of Grommets"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 5,
+      "client_passed": 0,
+      "client_rejected": 5,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11380071006",
+      "part_name": "Stihl Kit Manifold",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11380071006 Stihl Kit Manifold",
+        "11380071006 Stihl Kit Manifold",
+        "STIHL ms 441 Stihl Kit Manifold"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "NO_LISTING_FOUND",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11380071007",
+      "part_name": "Stihl Av Spring Kit, Soft",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11380071007 Stihl Av Spring Kit, Soft",
+        "11380071007 Stihl Av Spring Kit, Soft",
+        "STIHL ms 441 Stihl Av Spring Kit, Soft"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 6,
+      "client_passed": 0,
+      "client_rejected": 6,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11380110592",
+      "part_name": "Cutaway Model Ms 441 C-M",
+      "models": [
+        "ms_441",
+        "ms_441_c_m"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11380110592 Cutaway Model Ms 441 C-M",
+        "11380110592 Cutaway Model Ms 441 C-M",
+        "STIHL ms 441 Cutaway Model Ms 441 C-M"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "NO_LISTING_FOUND",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11380202606",
+      "part_name": "Stihl Crankcase, Fan Side",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11380202606 Stihl Crankcase, Fan Side",
+        "11380202606 Stihl Crankcase, Fan Side",
+        "STIHL ms 441 Stihl Crankcase, Fan Side"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11380202903",
+      "part_name": "Stihl Crankcase",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11380202903 Stihl Crankcase",
+        "11380202903 Stihl Crankcase",
+        "STIHL ms 441 Stihl Crankcase"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 10,
+      "client_passed": 1,
+      "client_rejected": 9,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "REVIEW",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11380847800",
+      "part_name": "Stihl Segment",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11380847800 Stihl Segment",
+        "11380847800 Stihl Segment",
+        "STIHL ms 441 Stihl Segment"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 8,
+      "client_passed": 0,
+      "client_rejected": 8,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11381203504",
+      "part_name": "Stihl Housing",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11381203504 Stihl Housing",
+        "11381203504 Stihl Housing",
+        "STIHL ms 441 Stihl Housing"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 15,
+      "client_passed": 0,
+      "client_rejected": 15,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11381203526",
+      "part_name": "Stihl Housing",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11381203526 Stihl Housing",
+        "11381203526 Stihl Housing",
+        "STIHL ms 441 Stihl Housing"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 15,
+      "client_passed": 0,
+      "client_rejected": 15,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11381203527",
+      "part_name": "Stihl Housing",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11381203527 Stihl Housing",
+        "11381203527 Stihl Housing",
+        "STIHL ms 441 Stihl Housing"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 13,
+      "client_passed": 0,
+      "client_rejected": 13,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11381203528",
+      "part_name": "Stihl Housing",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11381203528 Stihl Housing",
+        "11381203528 Stihl Housing",
+        "STIHL ms 441 Stihl Housing"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 15,
+      "client_passed": 0,
+      "client_rejected": 15,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11381203529",
+      "part_name": "Stihl Housing",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11381203529 Stihl Housing",
+        "11381203529 Stihl Housing",
+        "STIHL ms 441 Stihl Housing"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 13,
+      "client_passed": 0,
+      "client_rejected": 13,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11381204102",
+      "part_name": "Stihl Intake Baffle",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11381204102 Stihl Intake Baffle",
+        "11381204102 Stihl Intake Baffle",
+        "STIHL ms 441 Stihl Intake Baffle"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "NO_LISTING_FOUND",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11381204103",
+      "part_name": "Stihl Intake Baffle",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11381204103 Stihl Intake Baffle",
+        "11381204103 Stihl Intake Baffle",
+        "STIHL ms 441 Stihl Intake Baffle"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "NO_LISTING_FOUND",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11381207101",
+      "part_name": "Stihl Throttle Shaft With Lever",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11381207101 Stihl Throttle Shaft With Lever",
+        "11381207101 Stihl Throttle Shaft With Lever",
+        "STIHL ms 441 Stihl Throttle Shaft With Lever"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "NO_LISTING_FOUND",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11381207200",
+      "part_name": "Stihl Choke Shaft With Lever",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11381207200 Stihl Choke Shaft With Lever",
+        "11381207200 Stihl Choke Shaft With Lever",
+        "STIHL ms 441 Stihl Choke Shaft With Lever"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 1,
+      "client_passed": 0,
+      "client_rejected": 1,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11381207202",
+      "part_name": "Stihl Choke Shaft With Lever",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11381207202 Stihl Choke Shaft With Lever",
+        "11381207202 Stihl Choke Shaft With Lever",
+        "STIHL ms 441 Stihl Choke Shaft With Lever"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 1,
+      "client_passed": 0,
+      "client_rejected": 1,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11381208300",
+      "part_name": "Stihl Lever",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11381208300 Stihl Lever",
+        "11381208300 Stihl Lever",
+        "STIHL ms 441 Stihl Lever"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 13,
+      "client_passed": 0,
+      "client_rejected": 13,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11381208301",
+      "part_name": "Stihl Lever",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11381208301 Stihl Lever",
+        "11381208301 Stihl Lever",
+        "STIHL ms 441 Stihl Lever"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 13,
+      "client_passed": 0,
+      "client_rejected": 13,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11381210000",
+      "part_name": "Stihl Throttle Cable Retainer",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11381210000 Stihl Throttle Cable Retainer",
+        "11381210000 Stihl Throttle Cable Retainer",
+        "STIHL ms 441 Stihl Throttle Cable Retainer"
+      ],
+      "batch": "retry_01",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 1,
+      "client_passed": 0,
+      "client_rejected": 1,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    }
+  ],
+  "evidence_registry": {
+    "size": 7513,
+    "hits": 1,
+    "misses": 0,
+    "recorded": 0
+  }
+}

@@ -1,0 +1,2978 @@
+{
+  "phase": "100",
+  "batch_id": "queue_43",
+  "generated_at": "2026-12-01T01:07:44.496Z",
+  "complete": true,
+  "live_api": true,
+  "dry_run": false,
+  "used_query_hints": false,
+  "query_mode": "exact",
+  "campaign_id_configured": true,
+  "activation_blocker": null,
+  "preflight": {
+    "enabled": true,
+    "ready": true,
+    "missing": []
+  },
+  "store": {
+    "path": "data/affiliate/ebay_offers.json",
+    "offers_before": 6019,
+    "offers_after": 6029
+  },
+  "metrics": {
+    "parts_in_batch": 40,
+    "parts_in_this_invocation": 40,
+    "parts_resolved": 40,
+    "parts_processed": 40,
+    "parts_unfinished": 0,
+    "parts_already_active": 0,
+    "parts_errors": 0,
+    "new_active_offers": 34,
+    "new_active_parts": 17,
+    "needs_evidence_candidates": 51,
+    "rejected_candidates": 1,
+    "parts_with_no_listing": 3,
+    "parts_listings_filtered_out": 15,
+    "planned_queries": 240,
+    "open_queries": 0,
+    "resolver_resolved_new_parts": 17,
+    "resolver_misses": [],
+    "remaining_parts": 0,
+    "duration_ms": 53901
+  },
+  "quota": null,
+  "accepted_offers": [
+    {
+      "part_number": "11270847400",
+      "item_id": "v1|386847715801|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "Stihl MS390 Decompression Grommet OEM MS 310 390 039 1127-084-7400 #GM-C3C3",
+      "seller_name": "hatch4045",
+      "item_price": 7.69,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/386847715801?_skw=1127+084+7400&hash=item5a11ebb1d9%3Ag%3AyHsAAeSwkxZofBK4&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7lukZ%2Fecvsl3BWCbNeWJOC8CW67d32xpqlQgETWD7jNd38ypBGLoxwVdg%2BwVBmuP8wV3wAhZ%2Bi29WyH15hrOsgykeWBbiY%2FiJv%2BCWQQqgPbloyDN%2BN1hyQesyxPIgq8p06liIeQsZxrTV913MzBuz0uAxvT9nMC5NkCYyS%2Fd%2FPjVwQTFkA4oGejdaJTvUOWmMRApgmfHNl8aDE9x9T7RNda0LIKvjIpFKRDzSu5B2hp%2FrvFyFhsCyW1JoF6CtXbw60h%2FEx2VdYmAycoUFCFQeQioQwoQkxJhc7dix6jVOueYg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11381480700",
+      "item_id": "v1|225826428174|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Proline® Muffler Collar Screw For 088 MS880 MS441 1138 148 0700",
+      "seller_name": "sawzillaparts",
+      "item_price": 12.12,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/225826428174?_skw=1138+148+0700&hash=item34944dd50e%3Ag%3A8UoAAeSwC1Zp%7EoXL&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7kF6xbLiXcZmfhb97%2FTdvMdmeqSOtMfquO8cQwIIn88p%2F4ZkvXAXp3kheU5OsOuTZSebh9GgdAoxynHyWQrwj%2FGND1nTs4R4h%2BgeXJimqDq8qet%2FYAA1rWfmBDt%2BzTRarzHuStUU1ans3cAhl8u9vx62IgFn%2B7h5QLmLhYNTnK%2BFxLTh6XimBkLCzRUc6P5XLo%2Fec552cxeNQg%2BO95tqN%2BcFN6o70jpuYMtS%2FSdrw%2BDOMVviqTwwJesK39y9PS0OB%2B8Dgxvw%2BjFnTINgH1GbI%2BcxFtu53QKuX%2FyYEnBO8uwUg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11381480700",
+      "item_id": "v1|285121226495|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "Collar Screw For Stihl MS880 088 Chainsaw Replace OEM 1138 148 0700 Wagners",
+      "seller_name": "wagners_chainsaw",
+      "item_price": 10.75,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/285121226495?_skw=1138+148+0700&hash=item42628ca6ff%3Ag%3AzPIAAOSw439g0uRc&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7kD7NKviw2%2Fyzfx8me3pfbi7B6vot9LguEX2gkDHRN3dxdsy8rf0iJpC2fkNmmCJM%2BSwzUb9UM47nBLJodQyYbPvvr%2F7Kz9SLr32sEm9qLTwDMwuyak2MMC238LpRnMkJMljQhQp8ESe3ISLhOlfS%2Bnqip%2BO%2BfsY%2Fw31XxExXOxe2wA%2BAtMuGmQvQhorxJaup3oI4VWhR5T5giDkJLxLVjcy5NhQsC2F4xcXlwU4%2BVvOQ7i0DdVCZdQnJG3Gh1OdWDdcpoYGVc9HNNAJhFynE2Sgc2XHyKYjDSdXsjh3sRSjg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11381480700",
+      "item_id": "v1|335588584795|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "GENUINE STIHL MUFFLER EXHAUST COLLAR SCREW 1138-148-0700 088 MS441 C MS880 —B59",
+      "seller_name": "robzgarage",
+      "item_price": 22.07,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/335588584795?_skw=1138+148+0700&hash=item4e22a36d5b%3Ag%3AwisAAOSwIu5m82JO&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11381480700",
+      "item_id": "v1|198532173729|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Collar Screw For Stihl MS880 088 Chainsaw Replace OEM 1138 148 0700",
+      "seller_name": "devonoshion",
+      "item_price": 4.97,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/198532173729?_skw=1138+148+0700&hash=item2e39708fa1%3Ag%3AmMIAAOSwoURmF3HS&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11381605400",
+      "item_id": "v1|185505094854|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL (1) Brake Band MS441 TS440 1138-160-5400 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 32.03,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/185505094854?_skw=1138+160+5400&hash=item2b30f71cc6%3Ag%3A6hwAAOSwmlhhnkTa&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7n5R5FSXXIw9mAZqesoZY181GUk8C322ORDQSc4f4oMKCciHkWEEC4k1jtNgfTEw5gAEz81N7D4XkUPQRULHe37ju1mJPvFdjVcPonTvAb5qd%2Bm7fJ0Z4x0wQciKd3JPkA1XKxo7oy01hWaaxgQg%2FjjJmA668D468%2FaZV9YS1MtYHMmMpzm98egnliJJbR1aaL%2BDE7JuUTpCcUVprYJx4eMvOUgFvxT0N%2BZ%2Bf8HyUjra9XohtnzozZ1r8X81zwGbNS2YMqHE9trPn5xDt%2BTnty8dud%2Flkp2spNgSGH25wh0kg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11381605400",
+      "item_id": "v1|185794730075|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL (1) Brake Band MS441 TS440 1138-160-5400 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 41.99,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/185794730075?_skw=1138+160+5400&hash=item2b423a985b%3Ag%3A6hwAAOSwmlhhnkTa&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7k3uHTvD2etEEpOs5AZY7Rc5p9kx7F%2FbdrtoDezdGs%2FrTBxi6%2FmMGJ%2BSj1Vcw6xmIkXDyemCV9%2FdE8l4jEy0eqXlLjx1qarq4bAD74mtgTylirfjSlNLbO9sWjVEOn9bcxNs050Gf2Rn8oFQ7TFQcVwJ62PvvjVtjRh%2B2G3OCwLbeuZYiqL6EJQ9RaCtMFcPOuuioEpFWlUV4VC%2BpBV1UJ1KHqTJf7QLZnbYugnPdwK9nQG39KSymjTZl3DgVeCr8Mf3rf3a4VW7%2F2a8Ki4L20eyYpFd8SO52gucSPd2ZClRQ%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11381605400",
+      "item_id": "v1|307113017085|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "NEU Original Stihl MS 441 TS 440 Bremsband 11381605400",
+      "seller_name": "msg-parts",
+      "item_price": 15.65,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/307113017085?_skw=11381605400&hash=item47815cbefd%3Ag%3AVI8AAeSw7-lqdgYP&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11384043501",
+      "item_id": "v1|188249855152|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "Original Stihl MS261 VW MS261 C-M VW Generator 1138 404 3501",
+      "seller_name": "kettenfaenger",
+      "item_price": 14.9,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/188249855152?_skw=1138+404+3501&hash=item2bd490d4b0%3Ag%3AIKoAAeSw0SNp04Sg&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11380071008",
+      "item_id": "v1|375219920348|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "Steuergerät Vergaser orig. Stihl für MS441 C-M   MS 441 C-M 11380071008",
+      "seller_name": "flexparts_gmbh",
+      "item_price": 135,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/375219920348?_skw=11380071008&hash=item575cd99ddc%3Ag%3A%7EX8AAOSwTcVltnj8&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11380071050",
+      "item_id": "v1|257646939285|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "DICHTUNGSSATZ FÜR STIHL MS441 1138 007 1050 MOTORSÄGE KURBELGEHÄUSE ZYLINDER AUSPUFF",
+      "seller_name": "gasketgenius",
+      "item_price": 11.46,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/257646939285?_skw=1138+007+1050&hash=item3bfcf44c95%3Ag%3AvM0AAeSwzOhqaI9t&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11380071050",
+      "item_id": "v1|307114339467|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "NEU Original Stihl MS 441 MS 441C Dichtungssatz 11380071050",
+      "seller_name": "msg-parts",
+      "item_price": 21.95,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/307114339467?_skw=1138+007+1050&hash=item478170ec8b%3Ag%3AVucAAeSwCGNqeJ7i&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11380202605",
+      "item_id": "v1|188005675978|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "Original Stihl MS441 Kurbelgehäuse Gehäusehälfte Lüfterseitig 11380202605 defekt",
+      "seller_name": "kettenfaenger",
+      "item_price": 16.9,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/188005675978?_skw=11380202605&hash=item2bc602f3ca%3Ag%3AyFYAAeSw1iVpe3GY&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11380281001",
+      "item_id": "v1|204613249270|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL 1138 028 1001 GROMMET fits MS 441 OEM",
+      "seller_name": "equipmentdepot305",
+      "item_price": 15.49,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/204613249270?_skw=1138+028+1001&hash=item2fa3e668f6%3Ag%3A2lYAAOSwMKtk1kAW&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11380281004",
+      "item_id": "v1|336394265075|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "OEM Grommet for Stihl MS441 MS441C Chainsaws (1138 028 1004)",
+      "seller_name": "coch-17",
+      "item_price": 6.16,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/336394265075?_skw=1138+028+1004&hash=item4e52a921f3%3Ag%3AhYMAAOSw7GFgHZuy&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11380300406",
+      "item_id": "v1|256129339444|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Albero motore o a gomito modelli MS441 ORIGINALE STIHL 11380300406",
+      "seller_name": "newgardenstore",
+      "item_price": 362,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/256129339444?_skw=11380300406&hash=item3ba27f9034%3Ag%3A5DYAAeSwDHNq31DN&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11380300406",
+      "item_id": "v1|256129458762|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Motor- Oder Kurbelbaum Modelle MS441 ORIGINAL STIHL 11380300406",
+      "seller_name": "newgardenstore",
+      "item_price": 373.87,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/256129458762?_skw=11380300406&hash=item3ba281624a%3Ag%3A5DYAAeSwDHNq31DN&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11380300406",
+      "item_id": "v1|306855703275|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "NEU Original Stihl MS 441 MS 441C Kurbelwelle 1138 030 0406",
+      "seller_name": "msg-parts",
+      "item_price": 309.9,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/306855703275?_skw=1138+030+0406&hash=item47720672eb%3Ag%3Aj74AAeSw86lpzVwl&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11380801653",
+      "item_id": "v1|396128767683|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "NEW NOS OEM TOP CYLINDER COVER SHROUD # 1138-080-1653 FOR STIHL",
+      "seller_name": "ope_source",
+      "item_price": 44.25,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/396128767683?_skw=1138+080+1653&hash=item5c3b1d4ec3%3Ag%3A0jgAAOSwoE1nfEOH&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11380801800",
+      "item_id": "v1|157001414783|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "NEW GENUINE STIHL 1138-080-1800 Recoil Fan Housing",
+      "seller_name": "mericapowersports",
+      "item_price": 121.98,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/157001414783?_skw=1138+080+1800&hash=item248e03787f%3Ag%3A9MYAAeSwbMFpDO1M&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7nAqz9umvmn0FTroQoAMfZTnaR33FjyWX9Ez4AWcEHZvNXlB%2B11AluG27OQ27CjNTs25z6HBnW1b0MOUR0n%2FS4i7a3kq%2FUL4tC%2B5bNoqEEqpKA9IShuU3sPNbYFkiyXS3Za1ZuTyG2rIv%2F2wg4UTfy9OuC4HnnTfvUOLso8nZqr5SEjWvCBUTsDHfm66cReV11HIi0KbPY5zJdruDOAhR61jHDnpMMdvnau1%2BZx1VS9Ew0n9pC5bYqnO37HMPjAs3wwddFBl8YsDBsyQbrYH1dbu5TJz88liX7XYWvNKPDhRQ%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11380840903",
+      "item_id": "v1|234130491448|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "Stihl MS441 Engine Shroud Cylinder Cover OEM MS 441 1138-084-0903 0904 #GM-B5A2",
+      "seller_name": "hatch4045",
+      "item_price": 26.39,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/234130491448?_skw=1138+084+0903&hash=item368343c838%3Ag%3A5toAAeSwBhxojDM5&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7mxMaYz6hwDBh74NFWn%2FM964qzPfmYE0p7FFnm8VDzwGVqHgBKiI35yILOj25DdY%2Bri%2BP2uVzyKRtPn9kxqp0gg%2Fk7CCbe4XOdCA1I4C0%2BFzIjfVsggIUU%2Be%2BcAMxwcaevR8ROMcv4hOtTzqPs7iYGPaB32PS9N7GyAQvNQaD24fcfJbgAClnbJZWr8ky%2BA8isl4D4XY%2BvgKWqRlB2sgLLIE9doRoxsO2xVUGcth%2BXgIKMeOhhhFqd9RHkxnF2QtRBm2kfU2mpmOAnXVjgS1bWA95yV0pgpCmO6F0sBGyvDHQ%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11380844101",
+      "item_id": "v1|166735188369|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "OEM STIHL MS441 CHAINSAW AIR SHUTTER  1138 084 4101------------FREE SHIPPING x66",
+      "seller_name": "2strokinsaws",
+      "item_price": 13.84,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/166735188369?_skw=1138+084+4101&hash=item26d2311191%3Ag%3A1pUAAOSwJC1exNQX&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11380844101",
+      "item_id": "v1|406886953228|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "OEM STIHL MS441 CHAINSAW AIR SHUTTER  1138 084  4101",
+      "seller_name": "jenntat5523",
+      "item_price": 11.06,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/406886953228?_skw=1138+084+4101&hash=item5ebc5a310c%3Ag%3AQLQAAeSwUdhp7iz2&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11380844101",
+      "item_id": "v1|157458026834|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl Genuine MS441/441C Air Shutter - OEM Used - 1138 084 4101",
+      "seller_name": "shoresmallenginepartsandaccessories",
+      "item_price": 6.29,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/157458026834?_skw=1138+084+4101&hash=item24a93ad152%3Ag%3A1hoAAeSwUTtpE-8J&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11381200600",
+      "item_id": "v1|235139476571|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "Stihl OEM MS441 Carburetor Walbro HD-41C MS 441  1138-120-0600 #GM-B3C3",
+      "seller_name": "hatch4045",
+      "item_price": 143.78,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/235139476571?_skw=1138+120+0600&hash=item36bf67ac5b%3Ag%3A28YAAOSwTPBk3%7EhN&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7nrcRSk5xzBNKFdIyYdHm0ZbVopuZoJ6IRwL4CisRxtKzJFQp4I0oM3Y5%2Fel5g5d37rNTy%2F%2BNgvyvQJl2HVB0MwwJJtNTxcjagxvYF827tRAuFhh6thZjPmXmRHJLNzolv70sjaOSh%2BQMFSibeuVeelzmAgQBM5uWpaowNK%2F0aBMoKu0%2FEpccogTz8apiqGtPx9ydaDqMZrFhUZJ4P3rfl2j2VYJhKQx0AAuUt7n4EIx5bnPcTOTtnfauhDGC3c%2B8jIHjLZ0dKHQAnqO4FmXSnnB%2Fj7lwy%2Fvjb47Y%2Bj8MjtlA%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11381200600",
+      "item_id": "v1|185505097812|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Carburetor Assy MS441 (NOT M-Tronic) 1138-120-0600 OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 176.98,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/185505097812?_skw=1138+120+0600&hash=item2b30f72854%3Ag%3ArxgAAOSwG7xhpbtQ&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7lzq1OHw2WC2dGe8x3LiSehiJLfzLBqo%2Fxw2EMMvWZYTGSb4NFH3mvF%2BISr%2FTkLcbeD6LqlvKyT1CU3Suynt1z%2F%2B6tkdjmLcBU4vS01s5STRNTRB3%2BcPRjs8Kb05UO5%2FGwpDGLoGkmmiwJwChOqe8ikTZUSZwUvxz2dIrOp5SekdM%2Bg2athZAhXA%2BP0nu4v9Xs4fCT0FbMNvffHBxDw8wtiDrhXMBVIDPDGnSbuds%2BurUvBxnWcbkOfHdX3KmJe34CRR%2BIzPCKQKhB0tXmrno7MgG%2B2Np2S5p%2FsBG2lHLuLVQ%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11381200600",
+      "item_id": "v1|185805780390|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Carburetor Assembly MS441 (NOT M-Tronic) 1138-120-0600 OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 156.32,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/185805780390?_skw=1138+120+0600&hash=item2b42e335a6%3Ag%3ArxgAAOSwG7xhpbtQ&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7n1S7YFtzqtPOf1MWJ6%2FG94BR7ZrxLDx0NR%2BP2Dh61tgkQ6Ny8wLw9v3saLXAW6wIZVKWs%2F0339eTx9R7X6Q%2BUxR9P%2FwcjI597UXy8Si6NfrjLvnz5NreRsBw9ZwMTtdH1IqZz1kBxN1hQqefhy%2BiQV1%2B4T%2B%2FoP%2BmsN5HKquLmd8OjbSQi8NfLDeBw7840w5ZjwzAl7Z8a%2BIvsbLgZrDxslTk%2F%2B3JP9WWypHbzs2VV7cvAtowRhxtXAMBgfQj%2BY8NQ92AsVbf7%2BnYaPQs7l6Fnd4A4lTVxhQbxVWrZ9tt6bqQ%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11381200600",
+      "item_id": "v1|227208332244|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "OEM Stihl MS441 Carburetor Walbro HD-41C MS 441   1138-120-0600       ",
+      "seller_name": "baliser0",
+      "item_price": 160.43,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/227208332244?_skw=1138+120+0600&hash=item34e6ac03d4%3Ag%3AWv0AAeSwdEppiIXe&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11381200600",
+      "item_id": "v1|256429476497|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Carburatore HD-41C motosega modelli MS441 MS441C ORIGINALE STIHL 11381200600",
+      "seller_name": "newgardenstore",
+      "item_price": 190,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/256429476497?_skw=11381200600&hash=item3bb4634a91%3Ag%3AWj8AAeSwTB9ptzFK&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11381200600",
+      "item_id": "v1|276359367318|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Vergaser HD-41C Motorsäge Modelle MS441 MS441C Original STIHL 11381200600",
+      "seller_name": "newgardenstore",
+      "item_price": 196.23,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/276359367318?_skw=11381200600&hash=item40584d4a96%3Ag%3A1ggAAeSwnxtq68I8&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11381200625",
+      "item_id": "v1|126936066334|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "OEM Stihl Carburetor HD-49 MS441C-M (M-Tronic ONLY) 1138-120-0625",
+      "seller_name": "usedsmallenginedepot",
+      "item_price": 55.26,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/126936066334?_skw=1138+120+0625&hash=item1d8dfaa91e%3Ag%3A20sAAeSwu-lqvBV-&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7k279nyP5QDFf1h8Qe7PwRDqO4cDWqz0JNnd46t7rADEQ1L5VRhRuoeR3w0EuSd5aeVTUhFSXe%2BR%2BivQm4ZSchsTN6p%2Bqru2jtXIEW3hHZxtxqI06jtMQY%2FVwL0hEoqhiWR3k%2BMmQnM2Uyc1SPcPF6IEJKTn6lHiwXYlXCxSVWPyGIjcHAkuixlieofzlfwXS2p4E0A%2Bx2o6FeZboV5WX41qNM%2BoF%2F6PzFApprOa9EpaigtGbiM5Su%2BYjpsx3AuJ7TIOlYyS96ZBLLRd7NW8F1s%2BuPAvxwLurH%2F9HwenfuD2w%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11381200625",
+      "item_id": "v1|177699122240|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Carburetor HD-49 MS441C-M (M-Tronic ONLY) 1138-120-0625 Genuine/ Bin 84",
+      "seller_name": "mari19892010",
+      "item_price": 55.32,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/177699122240?_skw=1138+120+0625&hash=item295fb16c40%3Ag%3AyD0AAeSwXzppSVRo&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11381200625",
+      "item_id": "v1|286616737723|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "OEM Stihl Carburetor HD-49 MS441C-M (M-Tronic ONLY) 1138-120-0625 —rebuildable",
+      "seller_name": "blueovalman4ever",
+      "item_price": 77.36,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/286616737723?_skw=1138+120+0625&hash=item42bbb057bb%3Ag%3ARm4AAeSw8HRoPbmh&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11381200909",
+      "item_id": "v1|187993924012|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "Original Stihl MS441 MS441C Vergaserhalter Vergaserträger 1138 120 0909",
+      "seller_name": "kettenfaenger",
+      "item_price": 14.9,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/187993924012?_skw=1138+120+0909&hash=item2bc54fa1ac%3Ag%3AbNUAAeSw%7Erlpd3uM&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    }
+  ],
+  "needs_evidence_offers": [
+    {
+      "part_number": "11331209700",
+      "item_id": "v1|178509803276|0",
+      "marketplace": "EBAY_NL",
+      "title": "Satz Pumpenkolben Original Stihl 028, MS270, MS280, MS441 1133-120-9700 NEU OVP",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11331209700",
+      "item_id": "v1|178509803276|0",
+      "marketplace": "EBAY_DE",
+      "title": "Satz Pumpenkolben Original Stihl 028, MS270, MS280, MS441 1133-120-9700 NEU OVP",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11381480700",
+      "item_id": "v1|236599231132|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl OEM Collar Screw Muffler Stud M8 1138-148-0700 #GM-T9D3",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11381480700",
+      "item_id": "v1|276825868932|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Genuine MS780 MS880 Lower Muffler Studs (2)  # 1138 148 0700",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11381480700",
+      "item_id": "v1|277526489538|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Genuine MS880 Lower Muffler Mount Collar Screw  # 1138 148 0700",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11381605400",
+      "item_id": "v1|277604503705|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Genuine MS441 TS440 Brake Band  # 1138 160 5400",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11384043501",
+      "item_id": "v1|127229697596|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl MS 261 c m original Generator 1138 404 3501",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "00009374070",
+      "item_id": "v1|178496191215|0",
+      "marketplace": "EBAY_NL",
+      "title": "Schlauch 90mm Original Stihl MS441, MS441C 0000-937-4070 NEU OVP",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "00009374070",
+      "item_id": "v1|178496191215|0",
+      "marketplace": "EBAY_DE",
+      "title": "Schlauch 90mm Original Stihl MS441, MS441C 0000-937-4070 NEU OVP",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380071006",
+      "item_id": "v1|147695159582|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl 1138 007 1006 Satz Ellbogen Einlass Kettensäge Stihl Ms 441 Und 441 C",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380071006",
+      "item_id": "v1|165104591595|0",
+      "marketplace": "EBAY_NL",
+      "title": "Original STIHL Satz Krümmer-11380071006. MS441/441C",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380071006",
+      "item_id": "v1|147695159582|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl 1138 007 1006 Satz Ellbogen Einlass Kettensäge Stihl Ms 441 Und 441 C",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380071006",
+      "item_id": "v1|165104591595|0",
+      "marketplace": "EBAY_DE",
+      "title": "Original STIHL Satz Krümmer-11380071006. MS441/441C",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380071050",
+      "item_id": "v1|398277841814|0",
+      "marketplace": "EBAY_NL",
+      "title": "Original Stihl MS 441 Dichtsatz Dichtungssatz Unvollständig 1138 007 1050",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380071050",
+      "item_id": "v1|276037204196|0",
+      "marketplace": "EBAY_NL",
+      "title": "Ensemble Joints Carter Scie à Chaîne Modèles MS441C Original Stihl 11380071050",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380071050",
+      "item_id": "v1|256211580010|0",
+      "marketplace": "EBAY_NL",
+      "title": "Ensemble Joints Carter Scie à Chaîne Modèles MS441C Original Stihl 11380071050",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380071050",
+      "item_id": "v1|398277841814|0",
+      "marketplace": "EBAY_DE",
+      "title": "Original Stihl MS 441 Dichtsatz Dichtungssatz Unvollständig 1138 007 1050",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380202605",
+      "item_id": "v1|276820339642|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Genuine MS441 Crankcase Half (Fan Side) # 1138 020 2605",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380202903",
+      "item_id": "v1|276897321789|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Genuine  MS441 Crankcase Half (Clutch Side) # 1138 020 2903",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380300406",
+      "item_id": "v1|276532109969|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Genuine MS441, MS441C Crankshaft 1138 030 0406",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380300406",
+      "item_id": "v1|256129459391|0",
+      "marketplace": "EBAY_NL",
+      "title": "Arbre Moteur Ou À Coudé Modèles MS441 ORIGINALE STIHL 11380300406",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380300406",
+      "item_id": "v1|266322001495|0",
+      "marketplace": "EBAY_NL",
+      "title": "Arbre Moteur Ou À Coudé Modèles MS441 ORIGINALE STIHL 11380300406",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380801653",
+      "item_id": "v1|275606291777|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Genuine MS441 Engine Cover / Shroud  # 1138 080 1653",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380801800",
+      "item_id": "v1|386774956550|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl MS401 Recoil Fan Housing OEM MS 441 1138-080-1800 #GM-N10A1",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380840903",
+      "item_id": "v1|206691004244|507452918879",
+      "marketplace": "EBAY_NL",
+      "title": "1138 084 0903 Plastic Cylinder Cover for For MS440 MS460 MS441 Chainsaws",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380840903",
+      "item_id": "v1|287720443772|589571532113",
+      "marketplace": "EBAY_NL",
+      "title": "Cylinder Cover Shield 1138 084 0903 Compatible with For MS440 MS460 MS441",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380840903",
+      "item_id": "v1|377669799254|645922036793",
+      "marketplace": "EBAY_NL",
+      "title": "1138 084 0903 Kunststoff Zylinderdeckel für für MS440 MS460 MS441 Motorsägen",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380840903",
+      "item_id": "v1|287718189112|589570282634",
+      "marketplace": "EBAY_NL",
+      "title": "1138 084 0903 Cylinder Cover Shield Orange Plastic for MS440 MS460 MS441",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380840903",
+      "item_id": "v1|377636414583|645906623740",
+      "marketplace": "EBAY_NL",
+      "title": "1138 084 0903 Cylinder Cover Shield Orange Plastic for MS440 MS460 MS441",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380840903",
+      "item_id": "v1|377633574401|645903729839",
+      "marketplace": "EBAY_NL",
+      "title": "Cylinder Cover Shield 1138 084 0903 Compatible with For MS440 MS460 MS441",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380840903",
+      "item_id": "v1|206688751168|507449451633",
+      "marketplace": "EBAY_NL",
+      "title": "1138 084 0903 Cylinder Cover Shield Orange Plastic for MS440 MS460 MS441",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380840903",
+      "item_id": "v1|900079357363|595463338295",
+      "marketplace": "EBAY_NL",
+      "title": "1138 084 0903 Cylinder Cover Shield Orange Plastic for MS440 MS460 MS441",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380840903",
+      "item_id": "v1|137916383858|435803405158",
+      "marketplace": "EBAY_NL",
+      "title": "1138 084 0903 Kunststoff Zylinderdeckel für MS440 MS460 MS441 Motorsägen",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380840903",
+      "item_id": "v1|336827411899|0",
+      "marketplace": "EBAY_NL",
+      "title": "S70    Stihl OEM 1138-084-0903 Engine Shroud Cylinder Cover MS 441 1",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380840903",
+      "item_id": "v1|167835666798|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL MS441 CHAINSAW TOP COVER 1138 084 0903 -------------------23",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380840903",
+      "item_id": "v1|377669799254|645922036793",
+      "marketplace": "EBAY_DE",
+      "title": "1138 084 0903 Kunststoff Zylinderdeckel für für MS440 MS460 MS441 Motorsägen",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380840903",
+      "item_id": "v1|137916383858|435803405158",
+      "marketplace": "EBAY_DE",
+      "title": "1138 084 0903 Kunststoff Zylinderdeckel für MS440 MS460 MS441 Motorsägen",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380840903",
+      "item_id": "v1|407357354299|677542705336",
+      "marketplace": "EBAY_DE",
+      "title": "Zylinderdeckel Ersatzteil 1138 084 0903 für für MS440 MS460 MS441",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380840903",
+      "item_id": "v1|377649794414|645913943076",
+      "marketplace": "EBAY_DE",
+      "title": "1138 084 0903 Zylinderdeckel Schild orange Kunststoff für MS440 MS460 MS441",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380840903",
+      "item_id": "v1|168892360894|468114477279",
+      "marketplace": "EBAY_DE",
+      "title": "Zylinderdeckel #1138 084 0903 orange 20x15x9cm für für MS440 MS460 MS441",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380840903",
+      "item_id": "v1|860129991812|617283491628",
+      "marketplace": "EBAY_DE",
+      "title": "Zylinderdeckel Ersatzteil 1138 084 0903 für für MS440 MS460 MS441",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380840903",
+      "item_id": "v1|366835520459|636454714877",
+      "marketplace": "EBAY_DE",
+      "title": "1138 084 0903 Zylinderdeckel Schild orange Kunststoff für MS440 MS460 MS441",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380840903",
+      "item_id": "v1|206719631123|507481993094",
+      "marketplace": "EBAY_DE",
+      "title": "Zylinderdeckel Ersatzteil 1138 084 0903 für für MS440 MS460 MS441",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380840903",
+      "item_id": "v1|860127006249|617280386395",
+      "marketplace": "EBAY_DE",
+      "title": "Zylinderdeckel Schild 1138 084 0903 kompatibel mit für MS440 MS460 MS441",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380840903",
+      "item_id": "v1|880155240262|478105935900",
+      "marketplace": "EBAY_DE",
+      "title": "Zylinderdeckel #1138 084 0903 orange 20x15x9cm für für MS440 MS460 MS441",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11380847800",
+      "item_id": "v1|287720656342|0",
+      "marketplace": "EBAY_NL",
+      "title": "OE Stihl MS441 Chainsaw Starter Baffle Shroud Cover 1138 084 7800",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11381200600",
+      "item_id": "v1|266696796823|0",
+      "marketplace": "EBAY_NL",
+      "title": "Carburateur HD-41C Tronçonneuse Modèles MS441 MS441C ORIGINAL STIHL 11381200600",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11381200600",
+      "item_id": "v1|276040110093|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL / WALBRO HD-41C Carburettor for MS441 Chainsaw  # 1138 120 0600",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11381200600",
+      "item_id": "v1|256429823592|0",
+      "marketplace": "EBAY_NL",
+      "title": "Carburateur HD-41C Scie à Chaîne Modèles MS441 MS441C Original Stihl 11381200600",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11381200600",
+      "item_id": "v1|128194325186|0",
+      "marketplace": "EBAY_DE",
+      "title": "Original Stihl Vergaser HD 41 1138 120 0600 MS441 / MS441C",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11381200625",
+      "item_id": "v1|397784446425|0",
+      "marketplace": "EBAY_NL",
+      "title": "OEM NOS STIHL Carburetor 1138-120-0625",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    }
+  ],
+  "rejected_offers": [
+    {
+      "part_number": "11380202605",
+      "item_id": "v1|820317873570|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL CRANKCASE HOUSING flywheel side CHAINSAW MS441 part#1138 020 2605",
+      "primary_reason": "CONFLICTING_MPN",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    }
+  ],
+  "unfinished_parts": [],
+  "per_part": [
+    {
+      "part_number": "11270847400",
+      "part_name": "Stihl 11270847400 Grommet for MS 310 MS 390 Petrol Chainsaw parts MS390 MS310",
+      "models": [
+        "ms_310",
+        "ms_390"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_310",
+        "ms_390"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 3,
+      "client_passed": 1,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11384481202",
+      "part_name": "Stihl Lead Retainer",
+      "models": [
+        "ms_441",
+        "ms_661"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441",
+        "ms_661"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "NO_LISTING_FOUND",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11331209700",
+      "part_name": "Stihl Pump Piston Kit",
+      "models": [
+        "ms_270",
+        "ms_280",
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 18,
+      "client_passed": 2,
+      "client_rejected": 16,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 2,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "REVIEW",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11381820701",
+      "part_name": "Stihl Grommet",
+      "models": [
+        "ms_150",
+        "ms_151",
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "NO_LISTING_FOUND",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00004424000",
+      "part_name": "Stihl 00004424000 Insulating Sleeve",
+      "models": [
+        "ms_241",
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 13,
+      "client_passed": 0,
+      "client_rejected": 13,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11380110592",
+      "part_name": "Cutaway Model Ms 441 C-M",
+      "models": [
+        "ms_441",
+        "ms_441_c_m"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11381480700",
+      "part_name": "Stihl Collar Screw",
+      "models": [
+        "ms_441",
+        "ms_880"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 26,
+      "client_passed": 11,
+      "client_rejected": 15,
+      "api_calls": 6,
+      "active": 4,
+      "needs_evidence": 3,
+      "rejected": 0,
+      "evidence_enriched": 7,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 3
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11381605400",
+      "part_name": "Stihl Brake Band",
+      "models": [
+        "ms_441",
+        "ts_440"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 27,
+      "client_passed": 9,
+      "client_rejected": 18,
+      "api_calls": 6,
+      "active": 3,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 4,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11384043501",
+      "part_name": "Stihl Generator",
+      "models": [
+        "ms_261",
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 6,
+      "client_passed": 2,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00004304800",
+      "part_name": "Stihl 00004304800 Plug",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 14,
+      "client_passed": 0,
+      "client_rejected": 14,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00009374070",
+      "part_name": "Stihl Hose",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 11,
+      "client_passed": 2,
+      "client_rejected": 9,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 2,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "REVIEW",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00009580528",
+      "part_name": "Stihl Washer",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 6,
+      "client_passed": 0,
+      "client_rejected": 6,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00009677256",
+      "part_name": "Stihl Warning Pictogram Ms",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11301215600",
+      "part_name": "Fixed Jet 0.54 (High Altitude)",
+      "models": [
+        "ms_310"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_310"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 10,
+      "client_passed": 0,
+      "client_rejected": 10,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11380071004",
+      "part_name": "Stihl Kit Air Flap Housing",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 6,
+      "client_passed": 0,
+      "client_rejected": 6,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11380071005",
+      "part_name": "Stihl Set Of Grommets",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 14,
+      "client_passed": 0,
+      "client_rejected": 14,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11380071006",
+      "part_name": "Stihl Kit Manifold",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 19,
+      "client_passed": 6,
+      "client_rejected": 13,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 4,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 2,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 4
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "REVIEW",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11380071007",
+      "part_name": "Stihl Av Spring Kit, Soft",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 11,
+      "client_passed": 0,
+      "client_rejected": 11,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11380071008",
+      "part_name": "Stihl Carburettor",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 17,
+      "client_passed": 2,
+      "client_rejected": 15,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11380071050",
+      "part_name": "Stihl Set Of Gaskets",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 49,
+      "client_passed": 12,
+      "client_rejected": 37,
+      "api_calls": 6,
+      "active": 2,
+      "needs_evidence": 4,
+      "rejected": 0,
+      "evidence_enriched": 5,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 4
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11380202605",
+      "part_name": "Stihl Crankcase, Fan Side",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 6,
+      "client_passed": 4,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 1,
+      "rejected": 1,
+      "evidence_enriched": 3,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1,
+        "CONFLICTING_MPN": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    },
+    {
+      "part_number": "11380202606",
+      "part_name": "Stihl Crankcase, Fan Side",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11380202903",
+      "part_name": "Stihl Crankcase",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 3,
+      "client_passed": 1,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "REVIEW",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11380281001",
+      "part_name": "Stihl Grommet",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 9,
+      "client_passed": 1,
+      "client_rejected": 8,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11380281004",
+      "part_name": "Stihl Grommet",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 12,
+      "client_passed": 1,
+      "client_rejected": 11,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11380300406",
+      "part_name": "Stihl Crankshaft",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 33,
+      "client_passed": 12,
+      "client_rejected": 21,
+      "api_calls": 6,
+      "active": 3,
+      "needs_evidence": 3,
+      "rejected": 0,
+      "evidence_enriched": 6,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 3
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11380801650",
+      "part_name": "Stihl Shroud",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "NO_LISTING_FOUND",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11380801653",
+      "part_name": "Stihl Shroud",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 8,
+      "client_passed": 4,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11380801800",
+      "part_name": "Stihl Fan Housing",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 15,
+      "client_passed": 2,
+      "client_rejected": 13,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11380840903",
+      "part_name": "Stihl Shroud",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 32,
+      "client_passed": 24,
+      "client_rejected": 8,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 21,
+      "rejected": 0,
+      "evidence_enriched": 8,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 21
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11380844101",
+      "part_name": "Stihl Shutter",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 10,
+      "client_passed": 9,
+      "client_rejected": 1,
+      "api_calls": 6,
+      "active": 3,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 3,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11380847800",
+      "part_name": "Stihl Segment",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 7,
+      "client_passed": 1,
+      "client_rejected": 6,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "REVIEW",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11381200600",
+      "part_name": "Stihl Carburettor Hd-41C",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 40,
+      "client_passed": 23,
+      "client_rejected": 17,
+      "api_calls": 6,
+      "active": 6,
+      "needs_evidence": 4,
+      "rejected": 0,
+      "evidence_enriched": 8,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 4
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11381200625",
+      "part_name": "Stihl Carburettor Hd-49F",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 23,
+      "client_passed": 10,
+      "client_rejected": 13,
+      "api_calls": 6,
+      "active": 3,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 4,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11381200909",
+      "part_name": "Stihl Carburettor Bracket",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 15,
+      "client_passed": 1,
+      "client_rejected": 14,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11381203504",
+      "part_name": "Stihl Housing",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11381203526",
+      "part_name": "Stihl Housing",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 7,
+      "client_passed": 0,
+      "client_rejected": 7,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11381203527",
+      "part_name": "Stihl Housing",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11381203528",
+      "part_name": "Stihl Housing",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 6,
+      "client_passed": 0,
+      "client_rejected": 6,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11381203529",
+      "part_name": "Stihl Housing",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_43",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    }
+  ],
+  "evidence_registry": {
+    "size": 6769,
+    "hits": 0,
+    "misses": 13,
+    "recorded": 13
+  }
+}

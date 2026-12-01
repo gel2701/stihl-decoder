@@ -1,0 +1,3120 @@
+{
+  "phase": "100",
+  "batch_id": "queue_40",
+  "generated_at": "2026-12-01T00:52:08.345Z",
+  "complete": true,
+  "live_api": true,
+  "dry_run": false,
+  "used_query_hints": false,
+  "query_mode": "exact",
+  "campaign_id_configured": true,
+  "activation_blocker": null,
+  "preflight": {
+    "enabled": true,
+    "ready": true,
+    "missing": []
+  },
+  "store": {
+    "path": "data/affiliate/ebay_offers.json",
+    "offers_before": 5810,
+    "offers_after": 5810
+  },
+  "metrics": {
+    "parts_in_batch": 40,
+    "parts_in_this_invocation": 40,
+    "parts_resolved": 40,
+    "parts_processed": 40,
+    "parts_unfinished": 0,
+    "parts_already_active": 0,
+    "parts_errors": 0,
+    "new_active_offers": 41,
+    "new_active_parts": 17,
+    "needs_evidence_candidates": 53,
+    "rejected_candidates": 2,
+    "parts_with_no_listing": 0,
+    "parts_listings_filtered_out": 17,
+    "planned_queries": 240,
+    "open_queries": 0,
+    "resolver_resolved_new_parts": 17,
+    "resolver_misses": [],
+    "remaining_parts": 0,
+    "duration_ms": 7128
+  },
+  "quota": null,
+  "accepted_offers": [
+    {
+      "part_number": "11210213800",
+      "item_id": "v1|336394265051|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "OEM Stihl Bracket for MS260 MS260C Chainsaw (1121 021 3800)",
+      "seller_name": "coch-17",
+      "item_price": 5.57,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/336394265051?_skw=1121+021+3800&hash=item4e52a921db%3Ag%3AsEUAAOSwBDJjmlux&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11211413200",
+      "item_id": "v1|296685656791|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "NEU Original Stihl 026 MS 260 5x Kühlblech 1121 141 3200",
+      "seller_name": "msg-parts",
+      "item_price": 18.5,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/296685656791?_skw=1121+141+3200&hash=item4513d7dad7%3Ag%3A74sAAOSwiOVnYodk&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11211413200",
+      "item_id": "v1|305776744118|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "NEU Original Stihl 026 MS 260 Kühlblech 1121 141 3200",
+      "seller_name": "msg-parts",
+      "item_price": 5.85,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/305776744118?_skw=1121+141+3200&hash=item4731b6d6b6%3Ag%3AmygAAeSwKsNpczvO&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11219671507",
+      "item_id": "v1|206648665681|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl 1121 967 1507 MS260 Model Plate / MS 260 Name Badge",
+      "seller_name": "equipmentdepot305",
+      "item_price": 21.66,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/206648665681?_skw=1121+967+1507&hash=item301d386651%3Ag%3Amq4AAeSw7Utq26Za&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11219671507",
+      "item_id": "v1|305776744720|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "NEU Original Stihl Typenschild MS 260 1121 967 1507",
+      "seller_name": "msg-parts",
+      "item_price": 6.9,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/305776744720?_skw=1121+967+1507&hash=item4731b6d910%3Ag%3AdwUAAeSwaepqmr4-&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11219671509",
+      "item_id": "v1|305776744729|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "NEU Original Stihl Typenschild 260 C 1121 967 1509 / 11219671509 / 1121-967-1509",
+      "seller_name": "msg-parts",
+      "item_price": 6.9,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/305776744729?_skw=1121+967+1509&hash=item4731b6d919%3Ag%3AX%7EMAAeSwXVZppvbm&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "41400218900",
+      "item_id": "v1|306272977740|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Genuine Holder STIHL FS46 FS55 KM55 brushcutter 4140 021 8900",
+      "seller_name": "baltic_forest_and_garden",
+      "item_price": 1.8,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/306272977740?_skw=4140+021+8900&hash=item474f4ac34c%3Ag%3AWN8AAOSw3-FoDgTw&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "41407901305",
+      "item_id": "v1|126355220732|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Control Handle Stihl KM55 KM55C Kombi Engine Genuine Part OEM No 4140 790 1305",
+      "seller_name": "coolstore98123",
+      "item_price": 99.57,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/126355220732?_skw=4140+790+1305&hash=item1d6b5ba8fc%3Ag%3AQbcAAOSwtz5l4SWn&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "41407901307",
+      "item_id": "v1|318622910520|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Control Handle For Stihl FS55 （hook on carburetor）4140 790 1307; 41407901307",
+      "seller_name": "tool_master",
+      "item_price": 61.95,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/318622910520?_skw=4140+790+1307&hash=item4a2f67c838%3Ag%3A7Z8AAeSwiq1qYa3N&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "41409671501",
+      "item_id": "v1|188560537121|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Model Plate FS55 4140-967-1501 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 12.12,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/188560537121?_skw=4140+967+1501&hash=item2be7157621%3Ag%3AWbUAAeSwt%7E5qPYwZ&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7n3AP2XZZcQFkUCpGdNUvyqILh8BJXXh5a6EXWmxOBcrs1GeAzjGW13aJDGFOj6o0Pes0lY%2FQ0pDWRutZzWLtZQcZ54YMzDlj8j0WVRKpMozVsrQ%2FDY%2BSaHft5rZTsIwOYxgtpatN5C8Q9TNGzubYR1g65TwrVk6A3g4sfECB8hOf6%2FgEVh07lCrZAEQ1SQMJSDOWT1gSnDwFSqM9IZeiyV7sVOhPlsz9PCc7rsegp7ujgQP2Dqw9UIySNbGsQ4%2Bs3l26%2FPnOI%2FFk%2FV4QFjIhWh6E28yVjxFTA4D2GvPpc9Rg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42411409300",
+      "item_id": "v1|136475724525|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl 42411409300 4241-140-9300 Verschlußschraube NOS NEU genuine xx33254",
+      "seller_name": "die-moped-metzger",
+      "item_price": 7.9,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/136475724525?_skw=4241+140+9300&hash=item1fc6964aed%3Ag%3AoUYAAeSwz2Joytb5&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42411409300",
+      "item_id": "v1|157860360151|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl Part # 4241 140 9300  Screw Plug",
+      "seller_name": "adjusterc152-4",
+      "item_price": 11.94,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/157860360151?_skw=4241+140+9300&hash=item24c135efd7%3Ag%3A-coAAeSwUbhp7Mn-&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42411409300",
+      "item_id": "v1|317848029427|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl Metal Plastic Screw Plug Model 4241 140 9300  Sold as Individuals",
+      "seller_name": "pa-399016",
+      "item_price": 8.84,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/317848029427?_skw=4241+140+9300&hash=item4a013808f3%3Ag%3A6s8AAeSwmHdphgUU&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42411409300",
+      "item_id": "v1|136475724525|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl 42411409300 4241-140-9300 Verschlußschraube NOS NEU genuine xx33254",
+      "seller_name": "die-moped-metzger",
+      "item_price": 7.9,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/136475724525?_skw=4241+140+9300&hash=item1fc6964aed%3Ag%3AoUYAAeSwz2Joytb5&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42417010700",
+      "item_id": "v1|336902605366|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl Bg86 Sh86 Petrol Leaf Blower Fan Housing Body 4241 701 0700",
+      "seller_name": "lm-power-tools",
+      "item_price": 36.16,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/336902605366?_skw=4241+701+0700&hash=item4e70f5ca36%3Ag%3AgscAAeSwbEdq%7EMPd&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42417010700",
+      "item_id": "v1|336817591156|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl Bg86 Sh86 Petrol Leaf Blower Fan Housing Body 4241 701 0700",
+      "seller_name": "lm-power-tools",
+      "item_price": 36.88,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/336817591156?_skw=4241+701+0700&hash=item4e6be49374%3Ag%3AdPcAAeSwbzBqutED&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42417010700",
+      "item_id": "v1|407342354605|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl Bg86 Sh86 Petrol Leaf Blower Fan Housing Body 4241 701 0700",
+      "seller_name": "howitt1961",
+      "item_price": 31.06,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/407342354605?_skw=4241+701+0700&hash=item5ed77f10ad%3Ag%3AtesAAeSwcaxq7JOx&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42417010700",
+      "item_id": "v1|357645717685|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Genuine Stihl BG 56 C-E Leaf Blower Outer Fan Housing OEM - 4241 701 0700",
+      "seller_name": "luke.si32",
+      "item_price": 26.38,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/357645717685?_skw=42417010700&hash=item53455890b5%3Ag%3A%7EL4AAeSwF8RoztCE&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42417010700",
+      "item_id": "v1|336902605366|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl Bg86 Sh86 Benzin Laubbläser Lüftergehäuse Gehäuse 4241 701 0700",
+      "seller_name": "lm-power-tools",
+      "item_price": 36.16,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/336902605366?_skw=4241+701+0700&hash=item4e70f5ca36%3Ag%3AgscAAeSwbEdq%7EMPd&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42417910802",
+      "item_id": "v1|327454146908|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "Stihl Handle Moulding BG86 4241 791 0802 42417910802",
+      "seller_name": "mabrownsonsltd",
+      "item_price": 4.53,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/327454146908?_skw=4241+791+0802&hash=item4c3dc9c15c%3Ag%3AxVEAAeSw8R1q9wKK&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42417910802",
+      "item_id": "v1|327454146908|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "Stihl Griffleiste BG86 4241 791 0802 42417910802",
+      "seller_name": "mabrownsonsltd",
+      "item_price": 4.53,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/327454146908?_skw=4241+791+0802&hash=item4c3dc9c15c%3Ag%3AxVEAAeSw8R1q9wKK&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "00009980401",
+      "item_id": "v1|187253397755|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Cover Return Spring BG56 BG66 BG86 SH56 SH86 0000-998-0401 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 11.01,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/187253397755?_skw=0000+998+0401&hash=item2b992c18fb%3Ag%3AftYAAOSwQJ9e2r0w&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7lrpxzBYp2y2FOP3NKclo8QhjKiQh4eFwOC1a0s3vbfqwWSpf899UXmtlH4ScjkQGXIaVy1PXUQQlkqqqWizlDExi2T3ncSFeL67kwAwWusiHK1XXHC%2BL7rWAkQW1Tw1aeEPWH%2BQK3xjKr5dPFIuYRN%2F4%2FCGnJB34j9xsd4%2BCamfABH3PMp10a5sr3u0tD%2FcA5QTXw4qYLDxQiuhITlvaYodeuQC1I3RRJLmjKb8ngS7mU54w%2FdDfC1DgxuxoI25fyPYcwuYMaSy5wcKYePaqPUOexA%2FR0So5aO%2B99N3qIxxQ%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "00009980401",
+      "item_id": "v1|185505078868|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Cover Return Spring BG56 BG66 BG86 SH56 SH86 0000-998-0401 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 5.48,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/185505078868?_skw=0000+998+0401&hash=item2b30f6de54%3Ag%3AftYAAOSwQJ9e2r0w&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7kRgoiDYAp0QUQ8yPyPM%2FB1GBO71NqIPQcHFLZfK0J3kDZVQdkZkMUH8Kfau4DD6CE2YtsihMIPg1sLVcUkAnrYYuYHutmD59nC5Df7A1F3hPYAqu7t%2F0nh5TeVBdKaQlGxTOuLOfimB9cWn6xKc1eppk4S8vCttGk9uG2gS6a8uQ8W5PLhEV%2FF8i0kB6L6U7k%2BYWTT%2BpFFs0jNaGnffnD1skpiSoQna3zoKJL2JdD9xBHG%2FRQdep%2BcwPqPC9F70cC5xdaiZOglJHstzVwNT%2FXcwRH8dPyRIPUMSC7aWq0rOw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "00009980401",
+      "item_id": "v1|113719967409|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Original Stihl 0000-998-0401 Schenkelfeder v Schutzgitter BG56 BG66 BG86 Nr 180A",
+      "seller_name": "hk01",
+      "item_price": 4.99,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/113719967409?_skw=0000+998+0401&hash=item1a7a3cfeb1%3Ag%3AazMAAOSwfEVap9hH&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "00009980401",
+      "item_id": "v1|113719967409|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "Original Stihl 0000-998-0401 Schenkelfeder v Schutzgitter BG56 BG66 BG86 Nr 180A",
+      "seller_name": "hk01",
+      "item_price": 4.99,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/113719967409?_skw=0000+998+0401&hash=item1a7a3cfeb1%3Ag%3AazMAAOSwfEVap9hH&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "00001418600",
+      "item_id": "v1|920150066113|666947139286",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "0000-141-8600 Robust For Impulse Hose for TS410 TS420 TS440 Applications",
+      "seller_name": "sweethomeforyou",
+      "item_price": 10.73,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/920150066113?_skw=0000+141+8600&hash=itemd63d37c3c1%3Ag%3A%7El4AAeSwSs1q-3Ah&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7nAe9pwqf%2Ff70OBtovNvKdJ5E1akCuVEtBEg%2BhWsDWGfKSv3U4L83EQfMnjUjGvB8CMfDPWH0q4%2F6NrpB0alyJIvU4CZeEki272oyvtnJZ4R6NLWnqLx%2BWWoH2SoMl2MdO%2FEzYcRl5TJaT7ezZKdFj89f%2BTgoWXiGIEFbPf68E%2Bcx00qDl%2FX6OrHBb3Lo5pb7%2FCX1PTOtO3AdK3fsqJ8FJfC2BDRhnNF9A7U2BMJOfQzR2C0uKoioRr5mzCZ7W%2FVUN%2FeN8Vnrlv%2BwJy%2Fi0UjWg9XTWRZdVMJ%2BnL%2BSPZAXfMEg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "00001418600",
+      "item_id": "v1|234937677656|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "Stihl Impulse Hose For Stihl TS410 TS420 TS440 OEM 0000-141-8600 #GM-F3D7",
+      "seller_name": "hatch4045",
+      "item_price": 9.9,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/234937677656?_skw=0000+141+8600&hash=item36b3607758%3Ag%3A8Y4AAeSwfydojC9j&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7nUBz6hzC%2FpKPSaQmp%2BsHyZ6R6VevJCg5AmtNLSMVP6ogCTXw07mgSFO73yFmSjog6861%2B1VbMFJ4xgc82h0cP%2Bm0Zj7nkxsJY%2FYlEc2Ujy2kUM7BdMjlFZ4KY0%2BMjyOl0kmgOMfrkCQivbN3FO0DRiwcDidV2dLSMP2JVw567SzPZw7Hb%2BCU3jhUWNw4QzirkAPVljKFDeGlnwxaWyoO7adCST1xADX98cvGCC4tOnqdsRBrlyEzhfJW4E8Q%2BJ9f9SSVBMKX4OMc57u9kK7fG%2BNiRaRCkMDd3wQTaxeJSkBg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "00001418600",
+      "item_id": "v1|227457056344|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl TS410 TS420 TS440 Concrete Saw Impulse Hose 0000 141 8600 OEM",
+      "seller_name": "sawpartsbybechtold",
+      "item_price": 16.37,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/227457056344?_skw=0000+141+8600&hash=item34f57f3e58%3Ag%3A9SIAAeSwzGVqbC5T&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7l%2FkaBN0z2oaVjfsXxAlgr%2Bb7LWMlJw7CTY2R0DONcnx4NOj3iHSD7BBFQjfgTxBe84tNeywNZP4F5H85oNvQ%2FXsfV22r1Ko0a5dZ4XgngZ%2B0kDveHLNyjAykLwQuGOfN79iG%2BXSNKunooUYeTL7vQTJPDRdW%2BqI3hT6D%2FETCohxgeBmALyXEqqQNM0ewxzB3E7k5MGMEpMukjZs9CSIUOhIQ7NQ5c34Juchj2WrXcbLEWsHdKfh%2BcQuQPs9Vwt1f1JP%2Fn5VTkgahuvUlWrOhupMfDSSeNCOVBAcPZR92Mk0A%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "00001418600",
+      "item_id": "v1|880153761813|478103728209",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "0000-141-8600 für Impulsschlauch für TS410 TS420 TS440 großer Temperaturberei",
+      "seller_name": "onlymall",
+      "item_price": 19.51,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/880153761813?_skw=0000+141+8600&hash=itemcced409815%3Ag%3AmEIAAeSwJxVrB9dc&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "00001418600",
+      "item_id": "v1|307301550417|607130915737",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "0000-141-8600 Kunststoff für Impulsschlauch für TS410 TS420 TS440 Industrie Se",
+      "seller_name": "healthysports999",
+      "item_price": 22.95,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/307301550417?_skw=0000+141+8600&hash=item478c998951%3Ag%3ApF0AAeSwiBFrByna&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "00001418600",
+      "item_id": "v1|206724064156|507486136263",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "0000-141-8600 für Impulsschlauch für TS410 TS420 TS440 Hochdruck Kunststoffsch",
+      "seller_name": "belle-poque",
+      "item_price": 22.95,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/206724064156?_skw=0000+141+8600&hash=item3021b6e39c%3Ag%3AHWMAAeSw0-ZrBSg7&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42380200200",
+      "item_id": "v1|920002260189|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "OEM  4238 020 0200  Stihl TS 420 Good Concrete Saw engine w carb",
+      "seller_name": "arnolda3_2",
+      "item_price": 320.04,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/920002260189?_skw=4238+020+0200&hash=itemd634686cdd%3Ag%3Ag14AAeSwEFNqwDsi&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7m5USgWQD4bLXhUzxznXwOvNgoMf44Rf18lQw8uvxWV0PDOwedIeI71QPoe2NUpuqczCNE2gHhfz4SxEetf1GNY9jsEt5EomJElG%2FPIZHWB3QKUXx5x5ovZWummtYBMx%2FgKb30LHKIFEYKFGe0LaxfzAhompnINMiPrVXOBqkUrEkKbxbnwFf6KOw3x9CgthgHHvbc%2FKkysz5--v%2F%2BOwO92LsTmGee%2BW1hjz08bmr8roOfk8VkdPAS3spWkuZTU1UhhSnOn%2BUBok9l%2BPjcH8x%2BY5MlAD26Tjf0NA1rwZyJ6BQ%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42380202909",
+      "item_id": "v1|267313194988|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Semi-carter albero a gomito Dx Stihl 42380202909 ORIGINALE STIHL - 4238-020-2909",
+      "seller_name": "newgardenstore",
+      "item_price": 199,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/267313194988?_skw=4238+020+2909&hash=item3e3d1ba7ec%3Ag%3A6bEAAeSwqqFq4oVJ&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42380202909",
+      "item_id": "v1|235547092074|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL GENUINE PARTS PTO SIDE CRANKCASE REPLACEMENT PART # 4238 020 2909 ",
+      "seller_name": "miguel0808",
+      "item_price": 411.49,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/235547092074?_skw=4238+020+2909&hash=item36d7b3646a%3Ag%3AT0gAAOSw5XFmNAow&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42380202909",
+      "item_id": "v1|277252760404|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Kurbelwellengehäuse Rechts Stihl 42380202909 ORIGINAL STIHL - 4238-020-2909",
+      "seller_name": "newgardenstore",
+      "item_price": 205.52,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/277252760404?_skw=4238+020+2909&hash=item408d8d6354%3Ag%3A6bEAAeSwqqFq4oVJ&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42380343000",
+      "item_id": "v1|185801109128|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL (2) Piston Rings 50x1.2mm TS410 TS420 4238-034-3000 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 57.48,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/185801109128?_skw=4238+034+3000&hash=item2b429bee88%3Ag%3AqbsAAOSwWrdgh2JX&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7nZqkJN%2BYFj2j3LB7xOGGmpvUXXBcJCfaJUC%2Blle7kmBdbWkyx%2Fo4rvd5ZhcKDxvDJSTyQttjoHxwSdg1mbv9kHjs%2Fq1bjYns9kb6qHVUyVJ0RxosjaGFnhxajqXWtgKloxRpzBvVaa5q8nugPXa02W%2B3rj1V0ROljhf9kd3arM46O5JBzBqoQNSVJAFJd3CVCYx6VasQf%2BSOMOUdT6GVZ4ixCyayouHPd5--IVFQ03Mz%2FheZLOIryLCbr7eNCrdTsgKSh0IIzpRijT8aGkxSL4hhw6AT0NatTKC7s3hLeSQA%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42380343000",
+      "item_id": "v1|185505093365|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL (2) Piston Rings 50x1.2mm TS410 TS420 4238-034-3000 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 47.52,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/185505093365?_skw=4238+034+3000&hash=item2b30f716f5%3Ag%3AqbsAAOSwWrdgh2JX&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7kwCP3ri%2FQXB8kBYFC3fuY1fRfwbPMamH8pt682ypNqKAyWM7EhDxqJDlvXS66fDxwlIR0UgBS3ZjyKrI8T7qkcZXo5i8YGN2wm5i4LaOjf7QlahYwiDbWKwaOEO15J%2B5mwiMuHULvf6C0e3da01nG9Fk7w1p45nqtoUm79PiDiBN33eo9pQLlFCRcn2awYrM9hcYOyrPdcXClCVkRxts72CrejRdsCUNYU3t5kDBMwCyqJ3qP2nxC0kl8gIMBvGlCgckq5CbZgUhNVu5uJh%2B%2FrLnFWBUcH4VEIkhNXE%2FWz3Q%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42380343000",
+      "item_id": "v1|306982387659|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Piston Ring 50x1.2mm for Stihl 4238 034 3000",
+      "seller_name": "baltic_forest_and_garden",
+      "item_price": 7.05,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/306982387659?_skw=4238+034+3000&hash=item4779937fcb%3Ag%3Al38AAeSwjOFqInot&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42380801609",
+      "item_id": "v1|117368788464|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "GENUINE OEM ✅ STIHL TS410 TS420 TOP SHROUD COVER COMPLETE 4238 080 1609 NEW",
+      "seller_name": "maxxedpc",
+      "item_price": 132.76,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/117368788464?_skw=4238+080+1609&hash=item1b53b995f0%3Ag%3AJ7YAAeSwieZqhi3V&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7mxJiVFyXY8ElaTjJy9OuJpzqlUOHrG%2FPOuOJIyBGn0VihHvBPoaKAq1b8NL1Z9GkZwvh30epD2IIaIVueTIwxewhC4qU%2BmQQpXAhgONieeJIKARInw%2BFHpNLuxsFrTpNvAGcy1yWR7o51mPqbU40PDuEatZhwbDX497vuQ1vCWkyJ8AUDR%2B5ME3qFl6CBC6OfUgFOqa6Yra5gWU4P%2BFymSQGJFGNDIhuoJbLm%2FeSBhPeKiJ2l4Eka%2FG2UMNa%2BXoFy%2F8fXCzghNGB0LxuQ%2F7tXdbWD5SFPx9JVC%2FFIFHmWUIQ%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42380801609",
+      "item_id": "v1|186948406855|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Engine Shroud TS410 TS420 4238-080-1609 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 176.98,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/186948406855?_skw=4238+080+1609&hash=item2b86fe4e47%3Ag%3AuQkAAeSw0w1nrKjU&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7lE9xM4bcrIJHGpFxLtPrmveVVIUI4ExtfDu4LIEDkfOXYrggcdpa2%2BM61cXAZ8kNTRXsfxnITrKEwzLVH49ii8JzyX3DJ0pRkKkr4M4E1RBTAdUHOgmBvT2oOwqE5TVgipOHuKCU%2FM--yr%2F%2B4WLl6%2Bv6RjXtvQMos1%2B6BzGG%2B3V2H93lTEwyWPuPX2u0OOLdj3TE5QmyaFzl3MDV5g4c7%2BvZPkLhroxbNgYkuYVH1gXNyRzzRXorvLBAp%2BbbM4UKFwAixZtPxMweo7fJeWO0740WJ630e1IPPQziJVGYfD9A%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42380801609",
+      "item_id": "v1|128162328172|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL TS420 TS410 Concrete Cut Off Saw Top Cover Shroud | OEM 4238-080-1609/08✅",
+      "seller_name": "kief13",
+      "item_price": 54.05,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/128162328172?_skw=4238+080+1609&hash=item1dd711ee6c%3Ag%3AoRwAAeSwsf1q4xvu&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    }
+  ],
+  "needs_evidence_offers": [
+    {
+      "part_number": "11210213800",
+      "item_id": "v1|800492586486|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Bracket. Part 1121 021 3800. See pic.",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11210213800",
+      "item_id": "v1|156562673408|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl MS260 Bracket OEM Genuine 1121 021 3800",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "41407112100",
+      "item_id": "v1|385996866335|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL OEM Drive Tube Plug / Guide FS55 FS 55 4140-711-2100 #GM-K2B3",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "41407112100",
+      "item_id": "v1|287220215442|0",
+      "marketplace": "EBAY_NL",
+      "title": "Plug For Stihl FS55 FS 55 4140-711-2100",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "41406407300",
+      "item_id": "v1|178300478798|0",
+      "marketplace": "EBAY_NL",
+      "title": "Ritzelsatz Original Stihl FS55, FS55C, FS55T, FS55RC 4140-640-7300 NEU OVP",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "41406407300",
+      "item_id": "v1|178300478798|0",
+      "marketplace": "EBAY_DE",
+      "title": "Ritzelsatz Original Stihl FS55, FS55C, FS55T, FS55RC 4140-640-7300 NEU OVP",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "41407901307",
+      "item_id": "v1|287222378560|0",
+      "marketplace": "EBAY_NL",
+      "title": "Control Handle For Stihl FS55 （hook on carburetor）4140 790 1307",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42411202202",
+      "item_id": "v1|178469739638|0",
+      "marketplace": "EBAY_NL",
+      "title": "Flansch Original Stihl BG56, BG86, SH56, SH86 4241-120-2202 NEU OVP",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42411202202",
+      "item_id": "v1|147663413320|0",
+      "marketplace": "EBAY_NL",
+      "title": "Original Stihl Flansch 4241 120 2202",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42411202202",
+      "item_id": "v1|178469739638|0",
+      "marketplace": "EBAY_DE",
+      "title": "Flansch Original Stihl BG56, BG86, SH56, SH86 4241-120-2202 NEU OVP",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42411202202",
+      "item_id": "v1|147663413320|0",
+      "marketplace": "EBAY_DE",
+      "title": "Original Stihl Flansch 4241 120 2202",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42411400601",
+      "item_id": "v1|147667198020|0",
+      "marketplace": "EBAY_NL",
+      "title": "Auspuff, Gebläse Stihl Bg 56 Ref: 4241 140 0601",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42411400601",
+      "item_id": "v1|128031875417|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Muffler for BG 86. Part 4241 140 0601. See pic.",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42411400601",
+      "item_id": "v1|146569946062|0",
+      "marketplace": "EBAY_NL",
+      "title": "Échappement, Souffleur STIHL BG 56 Réf : 4241 140 0601",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42411400601",
+      "item_id": "v1|147660222542|0",
+      "marketplace": "EBAY_NL",
+      "title": "Auspuff, Gebläse Stihl Bg 56 Ref: 4241 140 0601",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42411400601",
+      "item_id": "v1|147667198802|0",
+      "marketplace": "EBAY_NL",
+      "title": "Exhaust, STIHL BG 56 Blower Ref: 4241 140 0601",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42411400601",
+      "item_id": "v1|147667198020|0",
+      "marketplace": "EBAY_DE",
+      "title": "Auspuff, Gebläse Stihl Bg 56 Ref: 4241 140 0601",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42411409300",
+      "item_id": "v1|405762654670|0",
+      "marketplace": "EBAY_NL",
+      "title": "stihl screw plug 4241 140 9300",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42411409300",
+      "item_id": "v1|157603691177|0",
+      "marketplace": "EBAY_NL",
+      "title": "Genuine OEM Stihl 42411409300 Screw Plug ",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42417010700",
+      "item_id": "v1|278426694382|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl BG56C BG86C Blower Front Fan Cover 4241 701 0700 OEM",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42417010700",
+      "item_id": "v1|407399863147|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl BG56C BG86C Blower Front Fan Cover 4241 701 0700 OEM",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42417010700",
+      "item_id": "v1|198787494330|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL BG86 PETROL LEAF BLOWER FAN HOUSING BODY #42417010700 ",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42417010700",
+      "item_id": "v1|407342354605|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl Bg86 Sh86 Benzin Laubbläser Lüftergehäuse Gehäuse 4241 701 0700",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42417010700",
+      "item_id": "v1|336817591156|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl Bg86 Sh86 Benzin Laubbläser Lüftergehäuse Gehäuse 4241 701 0700",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42417010700",
+      "item_id": "v1|287656047622|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl  BG 56  Gebläsegehäuße 4241 701 0700 # 3265",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42417010700",
+      "item_id": "v1|287656041137|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl  BG 56  Gebläsegehäuße 4241 701 0700 # 3263",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42417010700",
+      "item_id": "v1|198787494330|0",
+      "marketplace": "EBAY_DE",
+      "title": "STIHL BG86 BENZIN LAUBBLÄSER LÜFTERGEHÄUSE GEHÄUSE #42417010700 ",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42417010700",
+      "item_id": "v1|357645717685|0",
+      "marketplace": "EBAY_DE",
+      "title": "Original Stihl BG 56 C-E Laubbläser äußeres Lüftergehäuse OEM - 4241 701 0700",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42417010700",
+      "item_id": "v1|336704903449|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl Bg86 Bg56 Benzin Laubbläser Lüftergehäuse Deckel Grill 4241 701 0700",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "00009980401",
+      "item_id": "v1|166338446477|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl Bg56c Grid Spring OEM Genuine 0000 998 0401",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "00009980401",
+      "item_id": "v1|287396999171|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl 00009980401 Ressort de torsion",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "00001418600",
+      "item_id": "v1|234594504259|0",
+      "marketplace": "EBAY_NL",
+      "title": "Impulse Hose Fits Stihl TS410 TS420 Replaces 0000-141-8600",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "00001418600",
+      "item_id": "v1|406453722097|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl TS410, TS420 Impulse Hose - 0000 141 8600",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "00001418600",
+      "item_id": "v1|224220810595|0",
+      "marketplace": "EBAY_NL",
+      "title": "Proline® impulse Hose For Stihl TS410 TS420 Concrete Saw 0000 141 8600 CLEARANCE",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "00001418600",
+      "item_id": "v1|920153881589|666950555321",
+      "marketplace": "EBAY_NL",
+      "title": "For Impulse Hose 0000-141-8600 for Use with For TS410 TS420 TS440 Units",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "00001418600",
+      "item_id": "v1|187624931200|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Impluse Hose TS410 TS420 TS440 0000-141-8600 Genuine OEM",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "00001418600",
+      "item_id": "v1|282438144193|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl OEM Impulse Line fits TS410, TS420 cut-off saws - 0000-141-8600",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "00001418600",
+      "item_id": "v1|394654027683|0",
+      "marketplace": "EBAY_NL",
+      "title": "Inlet Manifold Impulse Hose Pipe Fits STIHL TS410 & TS420 0000-141-8600",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "00001418600",
+      "item_id": "v1|187146717524|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Impluse Hose TS410 TS420 TS440 0000-141-8600 Genuine OEM",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "00001418600",
+      "item_id": "v1|336469818711|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL GENUINE GENUINE PARTS LOT OF TWO  IMPULSE HOSE PART #  0000 141 8600",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "00001418600",
+      "item_id": "v1|880148656062|478098394541",
+      "marketplace": "EBAY_DE",
+      "title": "Für Impulsschlauch 0000-141-8600 für TS410 TS420 TS440 Long Life Performance",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "00001418600",
+      "item_id": "v1|198815190568|497699108982",
+      "marketplace": "EBAY_DE",
+      "title": "0000-141-8600 robust für Impulsschlauch für TS410 TS420 TS440 Anwendungen",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "00001418600",
+      "item_id": "v1|307301550417|607130915737",
+      "marketplace": "EBAY_DE",
+      "title": "0000-141-8600 Kunststoff für Impulsschlauch für TS410 TS420 TS440 Industrie Se",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "00001418600",
+      "item_id": "v1|198809620244|497696867618",
+      "marketplace": "EBAY_DE",
+      "title": "0000-141-8600 für Impulsschlauch für TS410 TS420 TS440 gleichbleibende Funktio",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "00001418600",
+      "item_id": "v1|880153761813|478103728210",
+      "marketplace": "EBAY_DE",
+      "title": "0000-141-8600 für Impulsschlauch für TS410 TS420 TS440 großer Temperaturberei",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "00001418600",
+      "item_id": "v1|198829135941|497707067074",
+      "marketplace": "EBAY_DE",
+      "title": "Für Impulsschlauch 0000-141-8600 für TS410 TS420 TS440 Smooth Flow Efficiency",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "00001418600",
+      "item_id": "v1|206724064156|507486136263",
+      "marketplace": "EBAY_DE",
+      "title": "0000-141-8600 für Impulsschlauch für TS410 TS420 TS440 Hochdruck Kunststoffsch",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "00001418600",
+      "item_id": "v1|307288263372|607119838913",
+      "marketplace": "EBAY_DE",
+      "title": "0000-141-8600 Temperaturbeständig für Impulsschlauch für TS410 TS420 TS440",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "00001418600",
+      "item_id": "v1|394654027683|0",
+      "marketplace": "EBAY_DE",
+      "title": "Ansaugstutzen Impulsschlauch Rohr passend für STIHL TS410 & TS420 0000-141-8600",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42380202613",
+      "item_id": "v1|397360820054|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl TS410, TS420 Crankcase Half (Fan Side) - 4238 020 2613",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42380202613",
+      "item_id": "v1|397360820054|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl TS410, TS420 Kurbelgehäusehälfte (Lüfterseite) - 4238 020 2613",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42380202909",
+      "item_id": "v1|267313908150|0",
+      "marketplace": "EBAY_NL",
+      "title": "Semi-Carter Arbre A Coude Dx Stihl 42380202909 Original Stihl - 4238-020-2909",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42380202909",
+      "item_id": "v1|267313908157|0",
+      "marketplace": "EBAY_NL",
+      "title": "Semi-Carter Arbre A Coude Dx Stihl 42380202909 Original Stihl - 4238-020-2909",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    }
+  ],
+  "rejected_offers": [
+    {
+      "part_number": "41406420601",
+      "item_id": "v1|287220184803|0",
+      "marketplace": "EBAY_NL",
+      "title": "Drive Shaft For Stihl FS55 FS55C 4140-642-0601",
+      "primary_reason": "CONFLICTING_MPN",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    },
+    {
+      "part_number": "42380202613",
+      "item_id": "v1|336467793297|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl OEM TS410, TS420 Fan Side Crankcase  42380202613",
+      "primary_reason": "CONFLICTING_MPN",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    }
+  ],
+  "unfinished_parts": [],
+  "per_part": [
+    {
+      "part_number": "11210213800",
+      "part_name": "Stihl Bracket",
+      "models": [
+        "ms_260"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_260"
+      ],
+      "gsc_model_score": 43.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 13,
+      "client_passed": 5,
+      "client_rejected": 8,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 2,
+      "rejected": 0,
+      "evidence_enriched": 3,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11211413200",
+      "part_name": "Stihl Heat Shield",
+      "models": [
+        "ms_260"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_260"
+      ],
+      "gsc_model_score": 43.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 25,
+      "client_passed": 6,
+      "client_rejected": 19,
+      "api_calls": 6,
+      "active": 2,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11219671507",
+      "part_name": "Stihl Model Plate Ms 260",
+      "models": [
+        "ms_260"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_260"
+      ],
+      "gsc_model_score": 43.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 9,
+      "client_passed": 4,
+      "client_rejected": 5,
+      "api_calls": 6,
+      "active": 2,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11219671509",
+      "part_name": "Stihl Model Plate Ms 260 C",
+      "models": [
+        "ms_260"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_260"
+      ],
+      "gsc_model_score": 43.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 8,
+      "client_passed": 3,
+      "client_rejected": 5,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41400203011",
+      "part_name": "FS55 & KM55 Engine Housing",
+      "models": [
+        "fs_55",
+        "km_55"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_55"
+      ],
+      "gsc_model_score": 41.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 11,
+      "client_passed": 0,
+      "client_rejected": 11,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41400218900",
+      "part_name": "Stihl Holder",
+      "models": [
+        "fs_55",
+        "km_55"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_55"
+      ],
+      "gsc_model_score": 41.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 3,
+      "client_passed": 1,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41400300407",
+      "part_name": "Stihl Crankshaft",
+      "models": [
+        "fs_38",
+        "fs_55"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_55"
+      ],
+      "gsc_model_score": 41.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 10,
+      "client_passed": 0,
+      "client_rejected": 10,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41401469000",
+      "part_name": "Stihl Insulating Mat",
+      "models": [
+        "fs_45",
+        "fs_55"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_55"
+      ],
+      "gsc_model_score": 41.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 6,
+      "client_passed": 0,
+      "client_rejected": 6,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41407107101",
+      "part_name": "Stihl Drive Tube Assembly 25.4Mm / 1\"",
+      "models": [
+        "fs_55",
+        "fs_56"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_55"
+      ],
+      "gsc_model_score": 41.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 6,
+      "client_passed": 0,
+      "client_rejected": 6,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41407112100",
+      "part_name": "Stihl Plug",
+      "models": [
+        "fs_55",
+        "fs_94"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_55"
+      ],
+      "gsc_model_score": 41.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 5,
+      "client_passed": 2,
+      "client_rejected": 3,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 2,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "REVIEW",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41407901305",
+      "part_name": "Stihl Control Handle",
+      "models": [
+        "fs_55",
+        "km_55"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_55"
+      ],
+      "gsc_model_score": 41.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41406407300",
+      "part_name": "Stihl Set Of Pinions",
+      "models": [
+        "fs_55"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_55"
+      ],
+      "gsc_model_score": 41.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 7,
+      "client_passed": 2,
+      "client_rejected": 5,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 2,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "REVIEW",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41406420601",
+      "part_name": "Stihl Drive Shaft",
+      "models": [
+        "fs_55"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_55"
+      ],
+      "gsc_model_score": 41.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 3,
+      "client_passed": 1,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 1,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "CONFLICTING_MPN": 1
+      },
+      "first_blocking_step": "CONFLICTING_MPN",
+      "unfinished": false,
+      "decision": "REJECT",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    },
+    {
+      "part_number": "41407901307",
+      "part_name": "Stihl Control Handle",
+      "models": [
+        "fs_55"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_55"
+      ],
+      "gsc_model_score": 41.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 8,
+      "client_passed": 4,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41409671501",
+      "part_name": "Stihl 41409671501 Model Plate for Fs 55",
+      "models": [
+        "fs_55"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_55"
+      ],
+      "gsc_model_score": 41.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 8,
+      "client_passed": 3,
+      "client_rejected": 5,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41409671517",
+      "part_name": "Stihl Model Plate Fs 55 C",
+      "models": [
+        "fs_55"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_55"
+      ],
+      "gsc_model_score": 41.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 6,
+      "client_passed": 0,
+      "client_rejected": 6,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41409671529",
+      "part_name": "Stihl Model Plate Fs 55 R",
+      "models": [
+        "fs_55"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_55"
+      ],
+      "gsc_model_score": 41.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42411202202",
+      "part_name": "Stihl 42411202202 Flange for SH86-D BG86 BG86-D BG86C-E BG86C-E D",
+      "models": [
+        "bg_86",
+        "sh_86"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "bg_86"
+      ],
+      "gsc_model_score": 39.6,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 15,
+      "client_passed": 4,
+      "client_rejected": 11,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 4,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 2,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 4
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "REVIEW",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42411202204",
+      "part_name": "Stihl Flange",
+      "models": [
+        "bg_86",
+        "sh_86"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "bg_86"
+      ],
+      "gsc_model_score": 39.6,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 5,
+      "client_passed": 0,
+      "client_rejected": 5,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42411400601",
+      "part_name": "Stihl Muffler",
+      "models": [
+        "bg_56",
+        "bg_86"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "bg_86"
+      ],
+      "gsc_model_score": 39.6,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 10,
+      "client_passed": 6,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 6,
+      "rejected": 0,
+      "evidence_enriched": 5,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 6
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "REVIEW",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42411409300",
+      "part_name": "Stihl Screw Plug",
+      "models": [
+        "bg_86",
+        "sh_86"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "bg_86"
+      ],
+      "gsc_model_score": 39.6,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 13,
+      "client_passed": 11,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 4,
+      "needs_evidence": 2,
+      "rejected": 0,
+      "evidence_enriched": 5,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42417010700",
+      "part_name": "Stihl Fan Housing, Outer",
+      "models": [
+        "bg_56",
+        "bg_86"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "bg_86"
+      ],
+      "gsc_model_score": 39.6,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 54,
+      "client_passed": 23,
+      "client_rejected": 31,
+      "api_calls": 6,
+      "active": 5,
+      "needs_evidence": 10,
+      "rejected": 0,
+      "evidence_enriched": 7,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 10
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42417910802",
+      "part_name": "Stihl Handle Moulding",
+      "models": [
+        "bg_86",
+        "sh_86"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "bg_86"
+      ],
+      "gsc_model_score": 39.6,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 8,
+      "client_passed": 6,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 2,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00007918400",
+      "part_name": "Stihl Ring",
+      "models": [
+        "bg_86"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "bg_86"
+      ],
+      "gsc_model_score": 39.6,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 11,
+      "client_passed": 0,
+      "client_rejected": 11,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00009677232",
+      "part_name": "Stihl Warning Pictogram Bg",
+      "models": [
+        "bg_86"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "bg_86"
+      ],
+      "gsc_model_score": 39.6,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00009677285",
+      "part_name": "Stihl Warning Pictogram Fan Grille",
+      "models": [
+        "bg_86"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "bg_86"
+      ],
+      "gsc_model_score": 39.6,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00009677286",
+      "part_name": "Stihl Warning Pictogram Bg/Sh",
+      "models": [
+        "bg_86"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "bg_86"
+      ],
+      "gsc_model_score": 39.6,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00009980401",
+      "part_name": "Stihl Torsion Spring",
+      "models": [
+        "bg_86"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "bg_86"
+      ],
+      "gsc_model_score": 39.6,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 23,
+      "client_passed": 11,
+      "client_rejected": 12,
+      "api_calls": 6,
+      "active": 4,
+      "needs_evidence": 2,
+      "rejected": 0,
+      "evidence_enriched": 5,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42419671504",
+      "part_name": "Stihl Model Plate Bg 86",
+      "models": [
+        "bg_86"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "bg_86"
+      ],
+      "gsc_model_score": 39.6,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42419671505",
+      "part_name": "Stihl Model Plate Bg 86 C",
+      "models": [
+        "bg_86"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "bg_86"
+      ],
+      "gsc_model_score": 39.6,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00001418600",
+      "part_name": "TS410, TS420 Impulse Hose",
+      "models": [
+        "ts_410",
+        "ts_420"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 39,
+      "client_passed": 34,
+      "client_rejected": 5,
+      "api_calls": 6,
+      "active": 6,
+      "needs_evidence": 18,
+      "rejected": 0,
+      "evidence_enriched": 8,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 18
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42247008102",
+      "part_name": "Stihl Guard 350Mm / 14\"",
+      "models": [
+        "ts_420",
+        "ts_700"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 1,
+      "client_passed": 0,
+      "client_rejected": 1,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42380200200",
+      "part_name": "Stihl Engine",
+      "models": [
+        "ts_410",
+        "ts_420"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 1,
+      "client_rejected": 1,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42380202613",
+      "part_name": "Stihl Crankcase, Fan Side",
+      "models": [
+        "ts_410",
+        "ts_420"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 6,
+      "client_passed": 4,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 2,
+      "rejected": 1,
+      "evidence_enriched": 2,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2,
+        "CONFLICTING_MPN": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "REVIEW",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    },
+    {
+      "part_number": "42380202909",
+      "part_name": "Stihl Crankcase",
+      "models": [
+        "ts_410",
+        "ts_420"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 20,
+      "client_passed": 15,
+      "client_rejected": 5,
+      "api_calls": 6,
+      "active": 3,
+      "needs_evidence": 2,
+      "rejected": 0,
+      "evidence_enriched": 5,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42380343000",
+      "part_name": "Stihl Piston Ring � 50X1.2Mm",
+      "models": [
+        "ts_410",
+        "ts_420"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 26,
+      "client_passed": 7,
+      "client_rejected": 19,
+      "api_calls": 6,
+      "active": 3,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 3,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42380801609",
+      "part_name": "Stihl Shroud",
+      "models": [
+        "ts_410",
+        "ts_420"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 15,
+      "client_passed": 9,
+      "client_rejected": 6,
+      "api_calls": 6,
+      "active": 3,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 3,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42380878302",
+      "part_name": "Stihl Rubber Buffer",
+      "models": [
+        "ts_410",
+        "ts_420"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42381209800",
+      "part_name": "Stihl High Speed Adjusting Screw",
+      "models": [
+        "ts_410",
+        "ts_420"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42381223201",
+      "part_name": "Stihl Torsion Spring",
+      "models": [
+        "ts_410",
+        "ts_420"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_40",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    }
+  ],
+  "evidence_registry": {
+    "size": 6456,
+    "hits": 0,
+    "misses": 0,
+    "recorded": 0
+  }
+}

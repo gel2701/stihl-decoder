@@ -1,0 +1,3691 @@
+{
+  "phase": "100",
+  "batch_id": "queue_45",
+  "generated_at": "2026-12-01T01:17:18.044Z",
+  "complete": true,
+  "live_api": true,
+  "dry_run": false,
+  "used_query_hints": false,
+  "query_mode": "exact",
+  "campaign_id_configured": true,
+  "activation_blocker": null,
+  "preflight": {
+    "enabled": true,
+    "ready": true,
+    "missing": []
+  },
+  "store": {
+    "path": "data/affiliate/ebay_offers.json",
+    "offers_before": 6128,
+    "offers_after": 6142
+  },
+  "metrics": {
+    "parts_in_batch": 40,
+    "parts_in_this_invocation": 40,
+    "parts_resolved": 40,
+    "parts_processed": 40,
+    "parts_unfinished": 0,
+    "parts_already_active": 0,
+    "parts_errors": 0,
+    "new_active_offers": 61,
+    "new_active_parts": 22,
+    "needs_evidence_candidates": 77,
+    "rejected_candidates": 1,
+    "parts_with_no_listing": 1,
+    "parts_listings_filtered_out": 14,
+    "planned_queries": 240,
+    "open_queries": 0,
+    "resolver_resolved_new_parts": 22,
+    "resolver_misses": [],
+    "remaining_parts": 0,
+    "duration_ms": 64060
+  },
+  "quota": null,
+  "accepted_offers": [
+    {
+      "part_number": "11381824501",
+      "item_id": "v1|325295777032|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "OEM Torsion Spring  Stihl MS441, MS441C Chainsaws - 1138 182 4501",
+      "seller_name": "lute1207",
+      "item_price": 4.98,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/325295777032?_skw=1138+182+4501&hash=item4bbd23a508%3Ag%3AFuEAAOSwUHNi7bMl&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11383500807",
+      "item_id": "v1|385122518625|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "Stihl OEM MS441 Rear Handle Fuel Tank Assy MS 441 1138-350-0807 #GM-VF0C",
+      "seller_name": "hatch4045",
+      "item_price": 210.27,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/385122518625?_skw=1138+350+0807&hash=item59ab174661%3Ag%3AAP8AAOSwVSljJwuo&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7nD86%2BhzOwkvGhHdJk9WloyNg64xoXWtdHFWpDu7hM0qTKFUD8usy7vJpHyNYghj2mOYRfx7L3MaWRwWQe0dYJuzNgO88X33tqtxFT8ztnFYGGroyQmxr%2B7%2F44JdPQgb967sSIlScVDHRoi8SviMjDhEk%2Be1A8aT2eehJqpv%2BTa8i3wsXqTA5B78ENIrI4L9aGEATmfZRP278C%2F3kcnuZW4pSwS9dgG%2FfEDXGyWJuKx8Foy8ym83ui5PmxM0JGvfMe5eqn%2BIkn%2BAaiAijsY4M1jU359q7SEz0J0%2F9gfZfwJnA%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11383500807",
+      "item_id": "v1|185505101885|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Fuel Tank Housing (Rear Handle) MS441 1138-350-0807 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 255.99,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/185505101885?_skw=1138+350+0807&hash=item2b30f7383d%3Ag%3AwA8AAOSw96RhpEGn&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7noQP2qq2b%2B27gqe6YYIO58lwM2tqkgSIxk3PtV%2FlUguIKkP3uXKyxIs4DZwhDKNtX4DLr2nGlx8u9lRCybzlFajSkjQgwfi%2F9IXbNMP6WDWncQvHvBhUFDvSMlj5R%2FnpVJkmghYRY51NnQy5cWLcr31BKQjOQdtKrxpQAqMCpaWol1fuWH3r14z%2FQB9MHEtGYeRNGxsecn1cUVImmS8ea7vhWqz0x395GRvnPh2aE6sb2MxsgJwPpr%2FUyNBW9j0VngmuNnlImT0B6TBlfMJQBh4tyZLXRdqL7nNHFI%2FM7Q%2BQ%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11383502704",
+      "item_id": "v1|186406918701|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Fuel Hose MS441 MS441R MS441C-M 1138-350-2704 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 34.24,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/186406918701?_skw=1138+350+2704&hash=item2b66b7da2d%3Ag%3AVugAAOSwZ3lljbaY&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7nrKSe%2FosEzOJ%2FfbkJX3JWLpGCDHDlGpnjzWMUqQqocnmEIYbyV0lvIf0nqNioPD1bjhwKaeNt9OjNZkyC3dHb4KKK2wLZBVvTxpoRh1fFCL7L12ldseg4uas2bDVXuvF7FOWXjA%2FhqlPAsqGxC%2FKVDCjqfbVL73FCBKL04B2Y%2BKzVaa0Kxf%2F0hkpNI76I9sB4ZuE7jyp4GL1zAGGInQln7X2lzj410wbtkXRiNJfpI4w499BqNPh%2FLerLZUg31KQGMRfUYSKi37ungJtr2aGBgeJ4R9CtdbiPpQhRIVjll5g%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11383502704",
+      "item_id": "v1|186229256836|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Fuel Hose MS441 MS441R MS441C-M 1138-350-2704 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 24.29,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/186229256836?_skw=1138+350+2704&hash=item2b5c20f284%3Ag%3AVugAAOSwZ3lljbaY&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7l7ukzjhKRshrctW%2BYE2QVmN9VrYrXJiKLA0pD4UU7NjiH4bu6w555LGIO3%2Fl4CgvoYGOAXYO1iNHjwxCouX7RXU%2FoieGzuMgZe6%2BG0e4jHanMqQg25EFag9np9ha2U2NgLiMdLRm92lMKNorP1gPViLEM3rC6hGEGAKK1C3XvvNSkE44Vxp9%2FeNJgagq6DxMqHOT3xy455mttzCxYLmytmiWugIAYYDZ%2B7s9Y5HicgIXp51%2FN0%2BHVkDTL8xRZ%2FAitzPSQm2aXoSakM2TZckIShsZ3tb7aKM6l9RTalI1%2FWJw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11383502704",
+      "item_id": "v1|267480111676|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Tubo Flessibile Stihl 11383502704 ORIGINALE STIHL - 1138-350-2704",
+      "seller_name": "newgardenstore",
+      "item_price": 11,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/267480111676?_skw=1138+350+2704&hash=item3e470e9a3c%3Ag%3AfeEAAeSw4wxq4to5&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11383502704",
+      "item_id": "v1|267480213811|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Flexibles Rohr Stihl 11383502704 ORIGINAL STIHL - 1138-350-2704",
+      "seller_name": "newgardenstore",
+      "item_price": 11.36,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/267480213811?_skw=1138+350+2704&hash=item3e47102933%3Ag%3AfeEAAeSw4wxq4to5&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11383502704",
+      "item_id": "v1|257553485026|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Flexibles Rohr Stihl 11383502704 ORIGINAL STIHL - 1138-350-2704",
+      "seller_name": "newgardenstore",
+      "item_price": 11.27,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/257553485026?_skw=1138+350+2704&hash=item3bf7624ce2%3Ag%3AfeEAAeSw4wxq4to5&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11384001202",
+      "item_id": "v1|256146544849|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Volano magnetico motosega modelli MS441 ORIGINALE STIHL 11384001202",
+      "seller_name": "newgardenstore",
+      "item_price": 153,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/256146544849?_skw=11384001202&hash=item3ba38618d1%3Ag%3AgcUAAeSwplVq4vZS&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11384001202",
+      "item_id": "v1|275957179052|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Magnetisches Schwungrad Motorsäge Modelle MS441 ORIGINALE STIHL 11384001202",
+      "seller_name": "newgardenstore",
+      "item_price": 158.02,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/275957179052?_skw=11384001202&hash=item40405462ac%3Ag%3AxN0AAeSwgNJq4v%7EB&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11384004707",
+      "item_id": "v1|256962986664|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Apparecchio di comando Stihl 11384004707 ORIGINALE STIHL - 1138-400-4707",
+      "seller_name": "newgardenstore",
+      "item_price": 100,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/256962986664?_skw=1138+400+4707&hash=item3bd43002a8%3Ag%3AgnUAAeSwseNqdHY%7E&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11384004707",
+      "item_id": "v1|277173971955|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Steuergerät Stihl 11384004707 ORIGINAL STIHL - 1138-400-4707",
+      "seller_name": "newgardenstore",
+      "item_price": 103.28,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/277173971955?_skw=1138+400+4707&hash=item4088db2bf3%3Ag%3AgnUAAeSwseNqdHY%7E&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11384301001",
+      "item_id": "v1|187457347041|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl MS441 Schaltgerät 1138 430 1001 Originalteil NEU",
+      "seller_name": "kettenfaenger",
+      "item_price": 33.9,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/187457347041?_skw=1138+430+1001&hash=item2ba5541de1%3Ag%3ATPUAAeSwwa5oh7-m&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11384401100",
+      "item_id": "v1|335686577385|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "GENUINE STIHL SHORT CIRCUIT WIRE 1138-440-1100 FITS MS441 MS441C —B24",
+      "seller_name": "robzgarage",
+      "item_price": 22.07,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/335686577385?_skw=1138+440+1100&hash=item4e287aace9%3Ag%3Akn8AAOSwBAlnPsSM&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11384421600",
+      "item_id": "v1|157458076763|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl Genuine MS441/441C Contact Spring - OEM Used - 1138 442 1600",
+      "seller_name": "shoresmallenginepartsandaccessories",
+      "item_price": 5.25,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/157458076763?_skw=1138+442+1600&hash=item24a93b945b%3Ag%3ATrcAAeSwbaxpE%7EYR&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11384421600",
+      "item_id": "v1|326850025602|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl ms441 contact spring 1138 442 1600  NEW OEM   chainsaw part",
+      "seller_name": "heidi4217",
+      "item_price": 9.95,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/326850025602?_skw=1138+442+1600&hash=item4c19c79882%3Ag%3AxJUAAeSwAXppCr9L&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11384421600",
+      "item_id": "v1|187457347008|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl MS441 Kontaktfeder 1138 442 1600 Originalteil NEU",
+      "seller_name": "kettenfaenger",
+      "item_price": 4.9,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/187457347008?_skw=1138+442+1600&hash=item2ba5541dc0%3Ag%3AyPEAAeSwOQBohdsi&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11387901704",
+      "item_id": "v1|362397210897|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL CHAINSAW MS441 MS441C HALF WRAP HANDLE BAR #1138 790 1704    ---  UP 630",
+      "seller_name": "customchainsawparts",
+      "item_price": 451.67,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/362397210897?_skw=1138+790+1704&hash=item54608e9911%3Ag%3AebQAAOSwhBlbUiES&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11387901704",
+      "item_id": "v1|278066428530|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl Original Tubularer Motorrad-Sägegriff MS441 1138-790-1704",
+      "seller_name": "newgardenstore",
+      "item_price": 61.45,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/278066428530?_skw=1138+790+1704&hash=item40be0cfa72%3Ag%3AF5AAAeSwFUlq4a8i&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11387901704",
+      "item_id": "v1|275983257779|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl Original Tubularer Motorrad-Sägegriff MS441 1138-790-1704",
+      "seller_name": "newgardenstore",
+      "item_price": 61.97,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/275983257779?_skw=1138+790+1704&hash=item4041e250b3%3Ag%3AEpcAAeSwQSJq4a8u&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11387901704",
+      "item_id": "v1|275983140735|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Manico tubolare motosega modelli MS441 ORIGINALE STIHL 11387901704",
+      "seller_name": "newgardenstore",
+      "item_price": 60,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/275983140735?_skw=11387901704&hash=item4041e0877f%3Ag%3AHyAAAeSwVmtq4Z-T&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11387901704",
+      "item_id": "v1|278066428530|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl Original Tubularer Motorrad-Sägegriff MS441 1138-790-1704",
+      "seller_name": "newgardenstore",
+      "item_price": 61.45,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/278066428530?_skw=1138+790+1704&hash=item40be0cfa72%3Ag%3AF5AAAeSwFUlq4a8i&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11387901707",
+      "item_id": "v1|188006014561|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "Original Stihl MS441 MS441C Griffrohr Griffheizung Bügelgriff 1138 790 1707",
+      "seller_name": "kettenfaenger",
+      "item_price": 49.9,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/188006014561?_skw=1138+790+1707&hash=item2bc6081e61%3Ag%3Aca8AAeSwPqBpe5Q8&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11387908300",
+      "item_id": "v1|157457979485|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl Genuine MS441/441C AV Buffer Spring - OEM Used - 1138 790 8300",
+      "seller_name": "shoresmallenginepartsandaccessories",
+      "item_price": 15.76,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/157457979485?_skw=1138+790+8300&hash=item24a93a185d%3Ag%3AwkAAAeSwLkVpE-gt&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11387908302",
+      "item_id": "v1|225739661863|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Proline® AV Spring Buffer For Stihl MS441 MS441C 1138 790 8302",
+      "seller_name": "sawzillaparts",
+      "item_price": 16.54,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/225739661863?_skw=1138+790+8302&hash=item348f21e227%3Ag%3AlBIAAeSwdbZpnsmN&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7kbfyjfSJgRjc0ornAb5%2BwY4Bh%2BcNXsuNZr9ozyj%2Bp3JJjHFRcg8nlOeujiFn7goJRsm1F1ji4jtxVR4eAdusWvao3O3wXNvdSDcJqH1YAMzQLFld91zo7ETXJRGC9bMDGP8WUfLG2Gr4J41MpzMOFLyh4cYWhsHFRjB0Bb7x%2FtxZHOnJq2%2F58XF%2Fe1GTd5ODdU7Ki1FvV%2FwlDcckWRCBPT0IAx1B%2B4uB6aYcVHG24yp1IIOV8GO28QIuNgeN1cSF%2FhDOFDiOrYugdGV8fUPT0zF441fWpiXBSsDpsYlah6Uw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11387908302",
+      "item_id": "v1|136474356645|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl 11387908302 1138-790-8302 AV Feder NOS NEU genuine xx33041",
+      "seller_name": "die-moped-metzger",
+      "item_price": 12.9,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/136474356645?_skw=1138+790+8302&hash=item1fc6816ba5%3Ag%3AIqwAAeSw5MFoyoPW&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11387908302",
+      "item_id": "v1|157457977831|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl Genuine MS441/441C AV Buffer Spring - OEM Used - 1138 790 8302",
+      "seller_name": "shoresmallenginepartsandaccessories",
+      "item_price": 10.5,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/157457977831?_skw=1138+790+8302&hash=item24a93a11e7%3Ag%3ALVEAAeSwYgBpE-f4&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11387908302",
+      "item_id": "v1|257553486232|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Antivibrations-Buchse Für Motosegentrimmer Kompatibel STIHL 1138 790 8302",
+      "seller_name": "newgardenstore",
+      "item_price": 10.24,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/257553486232?_skw=1138+790+8302&hash=item3bf7625198%3Ag%3ArkoAAeSwfYdq30PW&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11387908302",
+      "item_id": "v1|253268441882|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Antivibrante decespugliatore motosega compatibile STIHL 1138 790 8302",
+      "seller_name": "newgardenstore",
+      "item_price": 10,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/253268441882?_skw=1138+790+8302&hash=item3af7f9bb1a%3Ag%3ArkoAAeSwfYdq30PW&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11387908303",
+      "item_id": "v1|278066428834|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Original Stihl Antivibrationsfeder Für Motosega MS441 11387908303",
+      "seller_name": "newgardenstore",
+      "item_price": 14.34,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/278066428834?_skw=11387908303&hash=item40be0cfba2%3Ag%3AZb0AAeSw-CVq4dMf&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11387908303",
+      "item_id": "v1|256227243618|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Molla antivibrante motosega modelli MS441 ORIGINALE STIHL 11387908303",
+      "seller_name": "newgardenstore",
+      "item_price": 14,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/256227243618?_skw=11387908303&hash=item3ba8557662%3Ag%3A1nMAAeSwqNNq4bmE&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11387908303",
+      "item_id": "v1|276060414215|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Original Stihl Antivibrationsfeder Für Motosega MS441 11387908303",
+      "seller_name": "newgardenstore",
+      "item_price": 14.46,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/276060414215?_skw=11387908303&hash=item40467ba107%3Ag%3AOBUAAeSwZU1q4dLj&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11387908303",
+      "item_id": "v1|278066428834|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "Original Stihl Antivibrationsfeder Für Motosega MS441 11387908303",
+      "seller_name": "newgardenstore",
+      "item_price": 14.34,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/278066428834?_skw=11387908303&hash=item40be0cfba2%3Ag%3AZb0AAeSw-CVq4dMf&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11387909101",
+      "item_id": "v1|185505078863|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Brake Handle MS441 1138-790-9101 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 55.27,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/185505078863?_skw=1138+790+9101&hash=item2b30f6de4f%3Ag%3A1REAAOSwbxFholuB&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7nTek%2Bmg2kvmb8qYAwZYwGxRAj41IHDE5rSoxdAGmfUamBuGEMU5N%2FvU6UQvaZ4CG%2BedjiEF%2BF%2F3vJVbKNHHWI0v7mK0upKg8r1wHPETzMyybKkw%2BcsbnJ7sHWrnGMZ61ZBAVyehSHzoqfGKc8kBR%2FwOP5Rg4ki3Irsfy%2B3XrPL8FodaKBtET0UvXvgEJPQVaz5vnSl1aZyeG%2BY6fvS4YwV%2B%2BED1GlYXvl5RquV8px3bq0TG9h25MR8oBbzV0hmTwzSp6U31ToL5d1squktEBt3wyyH0LPX4DkM%2BtfhPhJiVg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11387909101",
+      "item_id": "v1|185785215371|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Brake Handle MS441 1138-790-9101 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 66.33,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/185785215371?_skw=1138+790+9101&hash=item2b41a9698b%3Ag%3A1REAAOSwbxFholuB&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7mWMQgkYga4J9%2F1CScbIZW3Foe7P4Ld5%2FxwXRGgOqSAGNt2zTAYchTuRmNWT6btX7P2jBUdsgFmFTASzBqpn%2FSXwaMfvSn%2FxCEXgn3%2F7j%2F3oEgnmRnpZyxjbBlYGchpZDMlzbg1dlN0FxGOTQmfULkKvwU3TyKxPfN8fE%2BRkA43PmTDkH1iDkTSdxk4ogToXNxMdM3cpUBkPhtVx8rUuAUHZken8xXk1oGeDlA%2FnARq7MwG2UCx%2Be0F%2F7z8u88n7YUxaoFJuFaBvqrGjE%2F62G2pVNU63hoK9O%2Bn%2Bs%2FikFlG6g%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11387909101",
+      "item_id": "v1|235969632816|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "OEM BRAKE HANDLE FOR STIHL MS441 CHAINSAW # 1138 790 9101  ----  UP 527",
+      "seller_name": "customchainsawparts",
+      "item_price": 46.42,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/235969632816?_skw=1138+790+9101&hash=item36f0e2da30%3Ag%3AbWQAAOSwaLhnuKgL&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11387909101",
+      "item_id": "v1|276011441999|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Handschutz Motosege MS441 Original STIHL 11387909101 1138-790-9101",
+      "seller_name": "newgardenstore",
+      "item_price": 33.05,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/276011441999?_skw=1138+790+9101&hash=item4043905f4f%3Ag%3AN9oAAeSwHQZrDcxY&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11387909101",
+      "item_id": "v1|257553487683|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Handschutz Motosege MS441 Original STIHL 11387909101 1138-790-9101",
+      "seller_name": "newgardenstore",
+      "item_price": 32.77,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/257553487683?_skw=1138+790+9101&hash=item3bf7625743%3Ag%3AN9oAAeSwHQZrDcxY&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11387909101",
+      "item_id": "v1|256193124151|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Protezione mano motosega modelli MS441 ORIGINALE STIHL 11387909101",
+      "seller_name": "newgardenstore",
+      "item_price": 32,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/256193124151?_skw=11387909101&hash=item3ba64cd737%3Ag%3AN9oAAeSwHQZrDcxY&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11387910600",
+      "item_id": "v1|235431521412|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "Stihl MS441 Handle Molding Cover MS441C MS 441 1138-791-0600 #GM-A9D2",
+      "seller_name": "hatch4045",
+      "item_price": 11.01,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/235431521412?_skw=1138+791+0600&hash=item36d0cfec84%3Ag%3AKocAAOSwN4RlzLC-&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7k3YfQKbn8oeSc5K2%2FHvq3WMb6tgWZ2LpRocG6CV4h1w%2F3oXNKo1WDvhgWFA38kqwzgEwZN%2FhVe8kyTmP%2BPF7nfdsvZpZlu9PXk7QKFOdbR3dujLPELG01eUIhq0cg7EabS9hG5TlKxIkKb%2By0%2FOzM3RtsNZTn8%2FOcWKJMyim%2FsSwyewvADOUq9Nm1btZWdLNQ2LOwzQi%2FDq94hIJtvEREMF79DYdgG5r06%2FG1zZ7m0eOKb%2FnOsfp0DwjW09ZT2MNHKt0kGhWoEm1UpjeFbiLc7R6bjYYD7IL%2BMOzvQePi8cw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11387910600",
+      "item_id": "v1|185788224359|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Handle Cover MS441 1138-791-0600 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 22.07,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/185788224359?_skw=1138+791+0600&hash=item2b41d75367%3Ag%3A5QQAAOSw2cdhnxlT&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11387910600",
+      "item_id": "v1|114657206500|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "NEW OEM STIHL CHAINSAW MS441 MS441C HANDLE MOLDING COVER 1138-791-0600",
+      "seller_name": "bcservices13",
+      "item_price": 19.86,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/114657206500?_skw=1138+791+0600&hash=item1ab21a20e4%3Ag%3AWtoAAOSwwLBgFH9i&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11387910600",
+      "item_id": "v1|185505091851|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Handle Cover MS441 1138-791-0600 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 12.12,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/185505091851?_skw=1138+791+0600&hash=item2b30f7110b%3Ag%3A5QQAAOSw2cdhnxlT&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11387910600",
+      "item_id": "v1|351986379447|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "HANDLE MOLDING COVER FOR STIHL MS441 MS441C CHAINSAW # 1138 791 0600  --  UP 109",
+      "seller_name": "customchainsawparts",
+      "item_price": 13.22,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/351986379447?_skw=11387910600&hash=item51f405eab7%3Ag%3Aq6EAAOSw2xRYUXyq&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11387915100",
+      "item_id": "v1|233917045330|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "OEM HANDLEBAR STIFFENER FOR STIHL MS441 MS441C CHAINSAW # 1138 791 5100 -- UP472",
+      "seller_name": "customchainsawparts",
+      "item_price": 9.9,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/233917045330?_skw=1138+791+5100&hash=item36768ada52%3Ag%3ARlkAAOSw-iFgPr7X&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11387915100",
+      "item_id": "v1|336394263399|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "OEM Handlebar Handle Stiffener for Stihl MS441 MS441C Chainsaws (1138 791 5100)",
+      "seller_name": "coch-17",
+      "item_price": 6.16,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/336394263399?_skw=1138+791+5100&hash=item4e52a91b67%3Ag%3AxL4AAOSwagpgG3uk&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11387915100",
+      "item_id": "v1|406884002451|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "OEM Handlebar Handle Stiffener for Stihl MS441 MS441C Chainsaws (1138 791 5100)",
+      "seller_name": "jenntat5523",
+      "item_price": 35.18,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/406884002451?_skw=1138+791+5100&hash=item5ebc2d2a93%3Ag%3AdR4AAeSwM4Zp7C8g&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11388901200",
+      "item_id": "v1|234797745351|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "Stihl Specialty Tool Test Flange / Vacuum Test OEM MS441  1138-890-1200 #GM-D1B1",
+      "seller_name": "hatch4045",
+      "item_price": 29.6,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/234797745351?_skw=1138+890+1200&hash=item36ab0944c7%3Ag%3AGEoAAeSwtNZokOpL&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7lUsGgxgUHAS332Rzk%2FZPvHy9KSwqfUuHILaLFBfbjvZQJ2hkVl9qeguey%2F1YY0V2gcokQ%2BJ%2FwNsxxtyVJS24mfS3gp4JdkGMwOAlwLnFiQezf%2B9aTLKOwoHyJH%2BtCyHE7p8Czynb83F2NJoiz7xlnL%2B3uDwsb2w6ggo%2FztA9M7Pfa%2B3DV3UgXhNoWroTSG05VuLqXh78Ti%2FFr%2BrTMXBoygRrybZRZ6ATK63QagjzIWK%2FYHke3%2FpxdVIfiDSGY8u86N9041OBxXEDIQuOBIeAZH4D5YNENKIeekqdh7Frr4SQ%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11388901200",
+      "item_id": "v1|363178431012|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "OEM STIHL CHAINSAW FLANGE FOR MS441  # 1138 890 1200 -----   DRAWER 115",
+      "seller_name": "customchainsawparts",
+      "item_price": 47.52,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/363178431012?_skw=1138+890+1200&hash=item548f1f1224%3Ag%3AHckAAOSwkDFfrvMu&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11389671500",
+      "item_id": "v1|307175854093|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "NEU Original Stihl Typenschild MS 441  11389671500",
+      "seller_name": "msg-parts",
+      "item_price": 6.9,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/307175854093?_skw=11389671500&hash=item47851b900d%3Ag%3A52kAAeSwAOtqpaPe&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11389671501",
+      "item_id": "v1|307175858077|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "NEU Original Stihl Typenschild MS 411 C  11389671501",
+      "seller_name": "msg-parts",
+      "item_price": 6.9,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/307175858077?_skw=11389671501&hash=item47851b9f9d%3Ag%3AR9gAAeSwDaxqpaUP&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "90223460955",
+      "item_id": "v1|168584637005|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "(2) STIHL MS441 CHAINSAW SPLINE SCREWS  9022-346-0955-------FREE SHIPPPING",
+      "seller_name": "2strokinsaws",
+      "item_price": 13.84,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/168584637005?_skw=9022+346+0955&hash=item27406d6a4d%3Ag%3AlbQAAOSwtpJnGbBg&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "90223460955",
+      "item_id": "v1|168409357534|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "(2) STIHL MS441 CHAINSAW SPLINE SCREWS  9022-346-0955",
+      "seller_name": "2strokinsaws",
+      "item_price": 6.64,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/168409357534?_skw=9022+346+0955&hash=item2735fadcde%3Ag%3AlbQAAOSwtpJnGbBg&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "95030030355",
+      "item_id": "v1|187681277130|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Crankshaft Crankcase Bearing MS441 MS441C-M 9503-003-0355 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 44.2,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/187681277130?_skw=9503+003+0355&hash=item2bb2ad04ca%3Ag%3AtIsAAOSwzcRmQ5og&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7mxFFt%2Br6kkYgt85u4XMM6wUS16LU4Hcgmqe7IDQwcpBjIaiZsB%2FN3nOP%2BVN0%2BnWL2YDRdtZONoTeWC%2Ftpd25nObKHDstjGhKAqBlfCgbTUK8Qtz5V6MUZ6Dduz3MRVS5lkRTriRcDXC1C9FZrgKrjOvUCQlvWCjnzPrvlqHVIi8MT6KygUO5eT01d4RwC5HrzUnUIB%2BsT3RIAv%2BrDgEBDCPos%2FK1UtMKoNOAx%2FpAVd0MSo9oFbCRutALkQ4BgLVSZyBoDyMbUUngnaOywJ20G3b0N18Yl%2BZwldhHQhnVVT%2Bw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "95030030355",
+      "item_id": "v1|186441713139|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Crankshaft Crankcase Bearing MS441 MS441C-M 9503-003-0355 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 36.46,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/186441713139?_skw=9503+003+0355&hash=item2b68cac5f3%3Ag%3AtIsAAOSwzcRmQ5og&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7mXO006MWtVT%2BigWVldnCgdHyQqVx1GCHOAhmI4SDxsi74PiQLWwk9jn3kXDHjlZis%2F9oe0v3%2BkV%2FypXSDf%2FQrTTFqHBGJth72LONtW4WQ5un1KHFuqR2jqQiCeavJFJp%2Fov8fyIBAw3RRXImzITCohxRAEsIwTZ8XjVV5CkpAvWqRVOj5LLmnFKh5HKNrf9HrnTrBWRC%2Fy95QH3rwebUNHleykGmdwbA5yE7S2%2FRG0bvK%2Bym44Z5SemvS%2FYQ89WJydXQzCFkxyWK5XFFZTczAJk6jALrdSnMXG5eX3mdrP5g%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "95030030355",
+      "item_id": "v1|257553488536|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Kugellager Mit Nut Stihl 95030030355 ORIGINAL STIHL - 9503-003-0355",
+      "seller_name": "newgardenstore",
+      "item_price": 18.44,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/257553488536?_skw=9503+003+0355&hash=item3bf7625a98%3Ag%3AgDQAAeSwoMFq4GFk&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "95030030355",
+      "item_id": "v1|277178721575|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Kugellager Mit Nut Stihl 95030030355 ORIGINAL STIHL - 9503-003-0355",
+      "seller_name": "newgardenstore",
+      "item_price": 18.59,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/277178721575?_skw=9503+003+0355&hash=item408923a527%3Ag%3AgDQAAeSwoMFq4GFk&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "95030030355",
+      "item_id": "v1|277177684172|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Cuscinetto a sfere a gola Stihl 95030030355 ORIGINALE STIHL - 9503-003-0355",
+      "seller_name": "newgardenstore",
+      "item_price": 18,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/277177684172?_skw=9503+003+0355&hash=item408913d0cc%3Ag%3AgDQAAeSwoMFq4GFk&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "95120033062",
+      "item_id": "v1|267833816528|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL MS441 MS441 C-M Piston Pin Bearing 9512-003-3062 Genuine OEM",
+      "seller_name": "quality.parts.specialist",
+      "item_price": 15.64,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/267833816528?_skw=9512+003+3062&hash=item3e5c23b5d0%3Ag%3AcZYAAeSw5uVq7AzW&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7lmt4F09mzhKY3yR%2BoYHCBiyEPtcTHsjYaDJN4hZjqaCsgZ0LCBUJWY%2BurcmJ%2B9JL8%2FaeE5SOTyzKXMzd0Ch3ytGgJVB5pPehzQpaCr2GJvrW7nISk1xmRNhskdMz3vjAWnWlIKxk4JPkXsCQEnLKcfRqheqRlqOCXCRwL5iDfIE9zJYapFVjDxf4hGL4GVhJnCEgpsbWA7T7JDbsOz9RrBVJP98xpO%2Bl0Xtcwt0FS66oZPV%2BhelolNTfi%2FBKOnIeKDdGwqvKl7Oa4KzJYUqg%2B2R%2F3b1jgQvJPIq8MSrDfcUw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "95120033062",
+      "item_id": "v1|186576798312|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Piston Pin Bearing MS382 MS441 MS441C-M 9512-003-3062 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 25.39,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/186576798312?_skw=9512+003+3062&hash=item2b70d80268%3Ag%3A-aUAAOSwxcFkMOcc&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7l4pJ3GIk%2FFXu%2BM0F2uKXjKYrBlXHN5VD7EMVbv9H%2F7ODF%2F32axSbpVccaBDynb2F4Vc5l0zS3u4hsYwk%2BntI3433ffHYShdx8SIh55aGEil73dbydbPq73vnwUTeqWHI0oagWcghg%2BgGQ6kt5%2Fvc8cxM5Kt6SUQ%2FtUsn%2FPJO2GbRJr7m9ks9xk1G%2Bp41FQbpGbZrr2DF6BQ--VbP0RlDYeFtuL8YWodTdB%2BSuA7Er0rimxKigkOB6HRfu5cVyS%2FC5nRLK4FBG%2B7DVXgaA%2FrAdRSziXBupXIYJ91rN4%2B7N%2B8g%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "95120033062",
+      "item_id": "v1|185847452027|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Piston Pin Bearing MS382 MS441 MS441C-M 9512-003-3062 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 17.65,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/185847452027?_skw=9512+003+3062&hash=item2b455f117b%3Ag%3A-aUAAOSwxcFkMOcc&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7lxNUhiiU7dD3mQ%2F3DuLYPtiu7wUrHXIY3qFP1anmI1YJke5zJXDw3osVvH4wZzalwF7crcWxdBl%2BxPn2RbEDltu1NuGHEuEU02OST3PoGw2zU9QHf7XH32kyFy2MBpg1hfN5mf5zNsymJbzv1oMez4pdwr%2BPYk78jPdL3l1MZQogcyG9WTDe03pPSdsZ7iEpn5kowbZVlLlOnc5vTi4L64iuTJ%2BFijSHvCs34UAmLTaWuzri%2BPVBwRx7fnryizW%2FfbEY5ccoRG9NGyfTdDikHDsFpPH69FEPnnKCxManenlg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    }
+  ],
+  "needs_evidence_offers": [
+    {
+      "part_number": "11381822700",
+      "item_id": "v1|178433557228|0",
+      "marketplace": "EBAY_NL",
+      "title": "Schlepphebel Original Stihl MS441, MS441C 1138-182-2700 NEU OVP",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11381822700",
+      "item_id": "v1|178433557228|0",
+      "marketplace": "EBAY_DE",
+      "title": "Schlepphebel Original Stihl MS441, MS441C 1138-182-2700 NEU OVP",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11381824501",
+      "item_id": "v1|287396998941|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl 11381824501 Ressort de levier accélérateur",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11383502704",
+      "item_id": "v1|384475668183|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl OEM MS441 Fuel Hose MS441C MS 441 1138-350-2704 #GM-F8A1",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11383502704",
+      "item_id": "v1|277516421548|0",
+      "marketplace": "EBAY_NL",
+      "title": "Tuyau Flexible STIHL 11383502704 ORIGINALE STIHL - 1138-350-2704",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11383502704",
+      "item_id": "v1|257215891220|0",
+      "marketplace": "EBAY_NL",
+      "title": "Tuyau Flexible STIHL 11383502704 ORIGINALE STIHL - 1138-350-2704",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11383502704",
+      "item_id": "v1|257553485026|0",
+      "marketplace": "EBAY_DE",
+      "title": "Flexibles Rohr Stihl 11383502704 ORIGINAL STIHL - 1138-350-2704",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11383502704",
+      "item_id": "v1|373895392055|0",
+      "marketplace": "EBAY_DE",
+      "title": "Original Stihl S11383502704 Kraftstoffschlauch Benzinschlauch Motorsäge Kettensä",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11384001202",
+      "item_id": "v1|266340433170|0",
+      "marketplace": "EBAY_NL",
+      "title": "Volant Magnétique Tronçonneuse Modèles MS441 ORIGINALE STIHL 11384001202",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11384001202",
+      "item_id": "v1|275957179031|0",
+      "marketplace": "EBAY_NL",
+      "title": "Volant Magnétique Tronçonneuse Modèles MS441 ORIGINALE STIHL 11384001202",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11384004707",
+      "item_id": "v1|267278383716|0",
+      "marketplace": "EBAY_NL",
+      "title": "Appareil De Commande STIHL 11384004707 ORIGINALE STIHL - 1138-400-4707",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11384004707",
+      "item_id": "v1|277278293306|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Genuine MS441 MS441C Ignition Coil  # 1138 400 4707",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11384004707",
+      "item_id": "v1|256963431199|0",
+      "marketplace": "EBAY_NL",
+      "title": "Appareil De Commande STIHL 11384004707 ORIGINALE STIHL - 1138-400-4707",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11384301001",
+      "item_id": "v1|178496127789|0",
+      "marketplace": "EBAY_NL",
+      "title": "Schaltgeraet Original Stihl MS441, MS441C 1138-430-1001 NEU OVP",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11384301001",
+      "item_id": "v1|178496127789|0",
+      "marketplace": "EBAY_DE",
+      "title": "Schaltgeraet Original Stihl MS441, MS441C 1138-430-1001 NEU OVP",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11384421600",
+      "item_id": "v1|287396998940|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl 11384421600 Ressort de contact",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11386641000",
+      "item_id": "v1|324643644342|0",
+      "marketplace": "EBAY_NL",
+      "title": "OEM Inner Side Plate Stihl MS441, MS441C Chainsaws - 1138 664 1000",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387901704",
+      "item_id": "v1|266360323529|0",
+      "marketplace": "EBAY_NL",
+      "title": "Poignée Tubulaire Tronçonneuse Modèles MS441 ORIGINALE STIHL 11387901704",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387901704",
+      "item_id": "v1|275983257733|0",
+      "marketplace": "EBAY_NL",
+      "title": "Poignée Tubulaire Tronçonneuse Modèles MS441 ORIGINALE STIHL 11387901704",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387908300",
+      "item_id": "v1|147698637407|0",
+      "marketplace": "EBAY_NL",
+      "title": "Vorderfeder Stihl MS 441 C Ref: 1138 790 8300",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387908300",
+      "item_id": "v1|147667197977|0",
+      "marketplace": "EBAY_NL",
+      "title": "Feder Motorsäge Stihl MS 441 / 441 C Ref: 1138 790 8300",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387908300",
+      "item_id": "v1|178496123798|0",
+      "marketplace": "EBAY_NL",
+      "title": "AV Feder Original Stihl MS441, MS441C 1138-790-8300 NEU OVP",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387908300",
+      "item_id": "v1|146898412791|0",
+      "marketplace": "EBAY_NL",
+      "title": "Ressort Tronçonneuse Stihl MS 441 / 441 C Réf : 1138 790 8300",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387908300",
+      "item_id": "v1|146937872841|0",
+      "marketplace": "EBAY_NL",
+      "title": "Ressort AV Stihl MS 441 C Réf : 1138 790 8300",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387908300",
+      "item_id": "v1|147667197806|0",
+      "marketplace": "EBAY_NL",
+      "title": "Vorderfeder Stihl MS 441 C Ref: 1138 790 8300",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387908300",
+      "item_id": "v1|147693716049|0",
+      "marketplace": "EBAY_NL",
+      "title": "Feder Motorsäge Stihl MS 441 / 441 C Ref: 1138 790 8300",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387908300",
+      "item_id": "v1|147698637356|0",
+      "marketplace": "EBAY_NL",
+      "title": "Spring For Stihl MS 441 C Ref: 1138 790 8300",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387908300",
+      "item_id": "v1|147703299532|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl MS 441 / 441 C Chainsaw Spring Ref: 1138 790 8300",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387908300",
+      "item_id": "v1|178496123798|0",
+      "marketplace": "EBAY_DE",
+      "title": "AV Feder Original Stihl MS441, MS441C 1138-790-8300 NEU OVP",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387908300",
+      "item_id": "v1|147698637407|0",
+      "marketplace": "EBAY_DE",
+      "title": "Vorderfeder Stihl MS 441 C Ref: 1138 790 8300",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387908300",
+      "item_id": "v1|147667197977|0",
+      "marketplace": "EBAY_DE",
+      "title": "Feder Motorsäge Stihl MS 441 / 441 C Ref: 1138 790 8300",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387908300",
+      "item_id": "v1|298352598749|0",
+      "marketplace": "EBAY_DE",
+      "title": "Original Stihl MS 441 MS 441C AV-Feder 11387908300 ",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387908302",
+      "item_id": "v1|147695159670|0",
+      "marketplace": "EBAY_NL",
+      "title": "Feder Gegen Vibration Neu Stihl Ms 441/441 C Ref 1138-790-8302",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387908302",
+      "item_id": "v1|147667197953|0",
+      "marketplace": "EBAY_NL",
+      "title": "Anti-Vibrationsfeder Kettensäge Stihl MS 441 / 441 C Ref: 1138 790 8302",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387908302",
+      "item_id": "v1|263353780299|0",
+      "marketplace": "EBAY_NL",
+      "title": "Antivibrant Débroussailleuse Tronçonneuse Pour STIHL 1138 790 8302",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387908302",
+      "item_id": "v1|253286443930|0",
+      "marketplace": "EBAY_NL",
+      "title": "Antivibrations-Buchse Für Motosegentrimmer Kompatibel STIHL 1138 790 8302",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387908302",
+      "item_id": "v1|254581161914|0",
+      "marketplace": "EBAY_NL",
+      "title": "Antivibrant Débroussailleuse Tronçonneuse Pour STIHL 1138 790 8302",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387908302",
+      "item_id": "v1|146916939548|0",
+      "marketplace": "EBAY_NL",
+      "title": "Ammortizzatore Motosega Stihl MS441 -Adattabile-Antivibrante-11387908302",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387908302",
+      "item_id": "v1|136474356645|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl 11387908302 1138-790-8302 AV Feder NOS NEU genuine xx33041",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387908302",
+      "item_id": "v1|257553486232|0",
+      "marketplace": "EBAY_DE",
+      "title": "Antivibrations-Buchse Für Motosegentrimmer Kompatibel STIHL 1138 790 8302",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387908302",
+      "item_id": "v1|147667197953|0",
+      "marketplace": "EBAY_DE",
+      "title": "Anti-Vibrationsfeder Kettensäge Stihl MS 441 / 441 C Ref: 1138 790 8302",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387908302",
+      "item_id": "v1|147695159670|0",
+      "marketplace": "EBAY_DE",
+      "title": "Feder Gegen Vibration Neu Stihl Ms 441/441 C Ref 1138-790-8302",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387908303",
+      "item_id": "v1|234901125391|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl OEM MS441 AV Spring / Buffer MS441C 441 1138-790-8303 #GM-J5D4",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387908303",
+      "item_id": "v1|287452947080|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl OEM MS441 AV Spring / Buffer MS441C 441 1138-790-8303 (4DD5)",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387908303",
+      "item_id": "v1|276060414218|0",
+      "marketplace": "EBAY_NL",
+      "title": "Ressort Antivibrant Pour Tronçonneuse Modèles MS441 ORIGINALE STIHL 11387908303",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387908303",
+      "item_id": "v1|276058553737|0",
+      "marketplace": "EBAY_NL",
+      "title": "Ressort Antivibrant Pour Tronçonneuse Modèles MS441 ORIGINALE STIHL 11387908303",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387909101",
+      "item_id": "v1|276011442029|0",
+      "marketplace": "EBAY_NL",
+      "title": "Protection Main Tronçonneuse Modèles MS441 ORIGINALE STIHL 11387909101",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387909101",
+      "item_id": "v1|178536430081|0",
+      "marketplace": "EBAY_NL",
+      "title": "Handschutz Handbremse Original Stihl MS441, MS441C 1138-790-9101 NEU OVP",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387909101",
+      "item_id": "v1|266384007072|0",
+      "marketplace": "EBAY_NL",
+      "title": "Protection Main Tronçonneuse Modèles MS441 ORIGINALE STIHL 11387909101",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387909101",
+      "item_id": "v1|178536430081|0",
+      "marketplace": "EBAY_DE",
+      "title": "Handschutz Handbremse Original Stihl MS441, MS441C 1138-790-9101 NEU OVP",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387909101",
+      "item_id": "v1|257553487683|0",
+      "marketplace": "EBAY_DE",
+      "title": "Handschutz Motosege MS441 Original STIHL 11387909101 1138-790-9101",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387910600",
+      "item_id": "v1|178449933653|0",
+      "marketplace": "EBAY_NL",
+      "title": "Griffschale Original Stihl MS441, MS441C 1138-791-0600 NEU OVP",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387910600",
+      "item_id": "v1|178449933653|0",
+      "marketplace": "EBAY_DE",
+      "title": "Griffschale Original Stihl MS441, MS441C 1138-791-0600 NEU OVP",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387915100",
+      "item_id": "v1|178436540613|0",
+      "marketplace": "EBAY_NL",
+      "title": "Griffrohreinlage Original Stihl MS441, MS441C 1138-791-5100 NEU",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387915100",
+      "item_id": "v1|178436540613|0",
+      "marketplace": "EBAY_DE",
+      "title": "Griffrohreinlage Original Stihl MS441, MS441C 1138-791-5100 NEU",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387929400",
+      "item_id": "v1|178436539863|0",
+      "marketplace": "EBAY_NL",
+      "title": "Anschlag Original Stihl MS441, MS441C 1138-792-9400 NEU",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11387929400",
+      "item_id": "v1|178436539863|0",
+      "marketplace": "EBAY_DE",
+      "title": "Anschlag Original Stihl MS441, MS441C 1138-792-9400 NEU",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "95030030355",
+      "item_id": "v1|277178721546|0",
+      "marketplace": "EBAY_NL",
+      "title": "Roulement À Billes À Gorges Stihl 95030030355 ORIGINALE STIHL - 9503-003-0355",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "95030030355",
+      "item_id": "v1|178258180662|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Grooved Ball Bearing 9503 003 0355",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "95030030355",
+      "item_id": "v1|256965069313|0",
+      "marketplace": "EBAY_NL",
+      "title": "Roulement À Billes À Gorges Stihl 95030030355 ORIGINALE STIHL - 9503-003-0355",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "95030030355",
+      "item_id": "v1|287396972106|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl 95030030355 Roulement",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "95030030355",
+      "item_id": "v1|257553488536|0",
+      "marketplace": "EBAY_DE",
+      "title": "Kugellager Mit Nut Stihl 95030030355 ORIGINAL STIHL - 9503-003-0355",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "95030030355",
+      "item_id": "v1|307184358814|0",
+      "marketplace": "EBAY_DE",
+      "title": "NEU Original Stihl MS 441 Kugellager Lüfterseite DIN625-16x35x11 95030030355",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "95120033062",
+      "item_id": "v1|156710477750|0",
+      "marketplace": "EBAY_NL",
+      "title": "9512 003 3062 - STIHL NEEDLE CAGE 12x15x15 - USED FITS MS 441",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "95120033062",
+      "item_id": "v1|276916341594|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Genuine MS441 MS441C Piston Pin Bearing # 9512 003 3062",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "95120033062",
+      "item_id": "v1|402655817811|0",
+      "marketplace": "EBAY_NL",
+      "title": "9512 003 3062 - STIHL NEEDLE CAGE 12x15x15 - USED FITS MS 441",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "95120033062",
+      "item_id": "v1|156537601011|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl MS441 Pistón Bearing OEM Genuine 9512 003 3062",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "95120033062",
+      "item_id": "v1|166654605784|0",
+      "marketplace": "EBAY_NL",
+      "title": "1xOriginal Stihl Nadelkranz 12x15x15-95120033062",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "95120033062",
+      "item_id": "v1|267688500966|0",
+      "marketplace": "EBAY_NL",
+      "title": "Originale Stihl 95120033062 Rollenlagerkäfig Für Motosega MS382 MS441",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "95120033062",
+      "item_id": "v1|266431446238|0",
+      "marketplace": "EBAY_NL",
+      "title": "Gabbia a rulli motosega modelli MS382 MS441 ORIGINALE STIHL 95120033062",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "95120033062",
+      "item_id": "v1|266433613306|0",
+      "marketplace": "EBAY_NL",
+      "title": "Cage à Rouleaux Scie à Chaîne Modèles MS382 MS441 Original Stihl 95120033062",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "95120033062",
+      "item_id": "v1|276074696018|0",
+      "marketplace": "EBAY_NL",
+      "title": "Originale Stihl 95120033062 Rollenlagerkäfig Für Motosega MS382 MS441",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "95120033062",
+      "item_id": "v1|276074696023|0",
+      "marketplace": "EBAY_NL",
+      "title": "Cage à Rouleaux Scie à Chaîne Modèles MS382 MS441 Original Stihl 95120033062",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "95120033062",
+      "item_id": "v1|287396972174|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl 95120033062 Roulement à aiguilles",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "95120033062",
+      "item_id": "v1|306859329277|0",
+      "marketplace": "EBAY_DE",
+      "title": "NEU Original Stihl MS 382  441 Nadelkranz Kolbenbolzenlager 12x15x15 95120033062",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "95120033062",
+      "item_id": "v1|166654605784|0",
+      "marketplace": "EBAY_DE",
+      "title": "1xOriginal Stihl Nadelkranz 12x15x15-95120033062",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "95120033062",
+      "item_id": "v1|267688500966|0",
+      "marketplace": "EBAY_DE",
+      "title": "Originale Stihl 95120033062 Rollenlagerkäfig Für Motosega MS382 MS441",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    }
+  ],
+  "rejected_offers": [
+    {
+      "part_number": "11383502704",
+      "item_id": "v1|352199128325|0",
+      "marketplace": "EBAY_NL",
+      "title": "OEM GAS FUEL LINE FOR STIHL MS441 MS441C CHAINSAW # 1138 350 2704 ----- UP 426",
+      "primary_reason": "CONFLICTING_MPN",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    }
+  ],
+  "unfinished_parts": [],
+  "per_part": [
+    {
+      "part_number": "11381822700",
+      "part_name": "Stihl Lever",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 21,
+      "client_passed": 2,
+      "client_rejected": 19,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 2,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "REVIEW",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11381824501",
+      "part_name": "Stihl Torsion Spring",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 14,
+      "client_passed": 5,
+      "client_rejected": 9,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11383500807",
+      "part_name": "Stihl Tank Housing",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 18,
+      "client_passed": 4,
+      "client_rejected": 14,
+      "api_calls": 6,
+      "active": 2,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11383500808",
+      "part_name": "Stihl Tank Housing",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 3,
+      "client_passed": 0,
+      "client_rejected": 3,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11383502704",
+      "part_name": "Stihl Fuel Hose",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 31,
+      "client_passed": 28,
+      "client_rejected": 3,
+      "api_calls": 6,
+      "active": 5,
+      "needs_evidence": 5,
+      "rejected": 1,
+      "evidence_enriched": 8,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 5,
+        "CONFLICTING_MPN": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    },
+    {
+      "part_number": "11383502750",
+      "part_name": "Stihl Fuel Hose",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 14,
+      "client_passed": 0,
+      "client_rejected": 14,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11384001202",
+      "part_name": "Stihl Flywheel",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 21,
+      "client_passed": 8,
+      "client_rejected": 13,
+      "api_calls": 6,
+      "active": 2,
+      "needs_evidence": 2,
+      "rejected": 0,
+      "evidence_enriched": 4,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11384001203",
+      "part_name": "Stihl Flywheel",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 6,
+      "client_passed": 0,
+      "client_rejected": 6,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11384001204",
+      "part_name": "Stihl Flywheel",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 6,
+      "client_passed": 0,
+      "client_rejected": 6,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11384001205",
+      "part_name": "Stihl Flywheel",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11384004707",
+      "part_name": "Stihl Control Unit",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 29,
+      "client_passed": 13,
+      "client_rejected": 16,
+      "api_calls": 6,
+      "active": 2,
+      "needs_evidence": 3,
+      "rejected": 0,
+      "evidence_enriched": 5,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 3
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11384301001",
+      "part_name": "Stihl Trigger Unit",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 19,
+      "client_passed": 3,
+      "client_rejected": 16,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 2,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11384306002",
+      "part_name": "Stihl Heating Element",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "NO_LISTING_FOUND",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11384312700",
+      "part_name": "Stihl Twin Connector Tag",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11384401100",
+      "part_name": "Stihl Short Circuit Wire",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 12,
+      "client_passed": 3,
+      "client_rejected": 9,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11384402202",
+      "part_name": "Stihl Ground Wire",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11384402203",
+      "part_name": "Stihl Ground Wire",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 1,
+      "client_passed": 0,
+      "client_rejected": 1,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11384403004",
+      "part_name": "Stihl Wiring Harness",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 8,
+      "client_passed": 0,
+      "client_rejected": 8,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11384403005",
+      "part_name": "Stihl Wiring Harness",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 8,
+      "client_passed": 0,
+      "client_rejected": 8,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11384421600",
+      "part_name": "Stihl Contact Spring",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 20,
+      "client_passed": 9,
+      "client_rejected": 11,
+      "api_calls": 6,
+      "active": 3,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 4,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11386641000",
+      "part_name": "Stihl Inner Side Plate",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 7,
+      "client_passed": 1,
+      "client_rejected": 6,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "REVIEW",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11387901704",
+      "part_name": "Stihl Handlebar",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 18,
+      "client_passed": 14,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 5,
+      "needs_evidence": 2,
+      "rejected": 0,
+      "evidence_enriched": 6,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11387901707",
+      "part_name": "Stihl Handlebar",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 3,
+      "client_passed": 1,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11387908300",
+      "part_name": "Stihl Av Spring",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 22,
+      "client_passed": 18,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 13,
+      "rejected": 0,
+      "evidence_enriched": 8,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 13
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11387908302",
+      "part_name": "Stihl Av Spring",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 35,
+      "client_passed": 34,
+      "client_rejected": 1,
+      "api_calls": 6,
+      "active": 5,
+      "needs_evidence": 10,
+      "rejected": 0,
+      "evidence_enriched": 8,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 10
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11387908303",
+      "part_name": "Stihl Av Spring",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 28,
+      "client_passed": 14,
+      "client_rejected": 14,
+      "api_calls": 6,
+      "active": 4,
+      "needs_evidence": 4,
+      "rejected": 0,
+      "evidence_enriched": 7,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 4
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11387909101",
+      "part_name": "Stihl Hand Guard",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 34,
+      "client_passed": 27,
+      "client_rejected": 7,
+      "api_calls": 6,
+      "active": 6,
+      "needs_evidence": 5,
+      "rejected": 0,
+      "evidence_enriched": 8,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 5
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11387910600",
+      "part_name": "Stihl Handle Moulding",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 25,
+      "client_passed": 14,
+      "client_rejected": 11,
+      "api_calls": 6,
+      "active": 5,
+      "needs_evidence": 2,
+      "rejected": 0,
+      "evidence_enriched": 6,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11387910601",
+      "part_name": "Stihl Handle Moulding",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11387915100",
+      "part_name": "Stihl Handlebar Stiffener",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 13,
+      "client_passed": 11,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 3,
+      "needs_evidence": 2,
+      "rejected": 0,
+      "evidence_enriched": 4,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11387929400",
+      "part_name": "Stihl Limit Stop",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 6,
+      "client_passed": 2,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 2,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "REVIEW",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11388901200",
+      "part_name": "MS441 \"Special Tool\" Test Flange",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 11,
+      "client_passed": 4,
+      "client_rejected": 7,
+      "api_calls": 6,
+      "active": 2,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11389671500",
+      "part_name": "Stihl Model Plate Ms 441",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 15,
+      "client_passed": 2,
+      "client_rejected": 13,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11389671501",
+      "part_name": "Stihl Model Plate Ms 441 C",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 5,
+      "client_passed": 2,
+      "client_rejected": 3,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "90223460955",
+      "part_name": "Stihl Spline Screw Is-M5X8,8-10.9",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 8,
+      "client_passed": 6,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 2,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "95030030355",
+      "part_name": "Stihl Grooved Ball Bearing 16X35X11",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 37,
+      "client_passed": 30,
+      "client_rejected": 7,
+      "api_calls": 6,
+      "active": 5,
+      "needs_evidence": 6,
+      "rejected": 0,
+      "evidence_enriched": 8,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 6
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "95120033062",
+      "part_name": "Stihl Needle Cage 12X15X15",
+      "models": [
+        "ms_441"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_441"
+      ],
+      "gsc_model_score": 37.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 40,
+      "client_passed": 34,
+      "client_rejected": 6,
+      "api_calls": 6,
+      "active": 3,
+      "needs_evidence": 14,
+      "rejected": 0,
+      "evidence_enriched": 8,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 14
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11280071015",
+      "part_name": "Conv Kit Rescue Saw 046/Ms460",
+      "models": [
+        "046",
+        "ms_460"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "046",
+        "ms_460"
+      ],
+      "gsc_model_score": 37.3,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 6,
+      "client_passed": 0,
+      "client_rejected": 6,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11280848304",
+      "part_name": "Stihl Reflector Foil",
+      "models": [
+        "046",
+        "ms_460"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "046",
+        "ms_460"
+      ],
+      "gsc_model_score": 37.3,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 1,
+      "client_passed": 0,
+      "client_rejected": 1,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11281226804",
+      "part_name": "Stihl Low Speed Screw",
+      "models": [
+        "046",
+        "ms_460"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "046",
+        "ms_460"
+      ],
+      "gsc_model_score": 37.3,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_45",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    }
+  ],
+  "evidence_registry": {
+    "size": 6955,
+    "hits": 0,
+    "misses": 22,
+    "recorded": 22
+  }
+}

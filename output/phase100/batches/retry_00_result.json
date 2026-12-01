@@ -1,0 +1,2053 @@
+{
+  "phase": "100",
+  "batch_id": "retry_00",
+  "generated_at": "2026-12-01T01:42:22.226Z",
+  "complete": true,
+  "live_api": true,
+  "dry_run": false,
+  "used_query_hints": true,
+  "query_mode": "alternatives",
+  "campaign_id_configured": true,
+  "activation_blocker": null,
+  "preflight": {
+    "enabled": true,
+    "ready": true,
+    "missing": []
+  },
+  "store": {
+    "path": "data/affiliate/ebay_offers.json",
+    "offers_before": 6504,
+    "offers_after": 6504
+  },
+  "metrics": {
+    "parts_in_batch": 40,
+    "parts_in_this_invocation": 40,
+    "parts_resolved": 40,
+    "parts_processed": 40,
+    "parts_unfinished": 0,
+    "parts_already_active": 0,
+    "parts_errors": 0,
+    "new_active_offers": 0,
+    "new_active_parts": 0,
+    "needs_evidence_candidates": 5,
+    "rejected_candidates": 1,
+    "parts_with_no_listing": 8,
+    "parts_listings_filtered_out": 28,
+    "planned_queries": 240,
+    "open_queries": 0,
+    "resolver_resolved_new_parts": 0,
+    "resolver_misses": [],
+    "remaining_parts": 0,
+    "duration_ms": 240138
+  },
+  "quota": null,
+  "accepted_offers": [],
+  "needs_evidence_offers": [
+    {
+      "part_number": "41407112100",
+      "item_id": "v1|287220215442|0",
+      "marketplace": "EBAY_NL",
+      "title": "Plug For Stihl FS55 FS 55 4140-711-2100",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42380202613",
+      "item_id": "v1|397360820054|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl TS410, TS420 Crankcase Half (Fan Side) - 4238 020 2613",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42380202613",
+      "item_id": "v1|397360820054|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl TS410, TS420 Kurbelgehäusehälfte (Lüfterseite) - 4238 020 2613",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42381416300",
+      "item_id": "v1|336394265128|0",
+      "marketplace": "EBAY_NL",
+      "title": "OEM Stihl Air Baffle Cover for TS410 TS420 Cut-off Saws (4238 141 6300)",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "41340840910",
+      "item_id": "v1|295489912478|0",
+      "marketplace": "EBAY_NL",
+      "title": "stihl shroud 41340840910 new",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    }
+  ],
+  "rejected_offers": [
+    {
+      "part_number": "42380202613",
+      "item_id": "v1|336467793297|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl OEM TS410, TS420 Fan Side Crankcase  42380202613",
+      "primary_reason": "CONFLICTING_MPN",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    }
+  ],
+  "unfinished_parts": [],
+  "per_part": [
+    {
+      "part_number": "41400203011",
+      "part_name": "FS55 & KM55 Engine Housing",
+      "models": [
+        "fs_55",
+        "km_55"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_55"
+      ],
+      "gsc_model_score": 41.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 41400203011 FS55 & KM55 Engine Housing",
+        "41400203011 FS55 & KM55 Engine Housing",
+        "STIHL fs 55 FS55 & KM55 Engine Housing"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 20,
+      "client_passed": 0,
+      "client_rejected": 20,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41400300407",
+      "part_name": "Stihl Crankshaft",
+      "models": [
+        "fs_38",
+        "fs_55"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_55"
+      ],
+      "gsc_model_score": 41.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 41400300407 Stihl Crankshaft",
+        "41400300407 Stihl Crankshaft",
+        "STIHL fs 38 Stihl Crankshaft"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 22,
+      "client_passed": 0,
+      "client_rejected": 22,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41401469000",
+      "part_name": "Stihl Insulating Mat",
+      "models": [
+        "fs_45",
+        "fs_55"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_55"
+      ],
+      "gsc_model_score": 41.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 41401469000 Stihl Insulating Mat",
+        "41401469000 Stihl Insulating Mat",
+        "STIHL fs 45 Stihl Insulating Mat"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "NO_LISTING_FOUND",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41406407300",
+      "part_name": "Stihl Set Of Pinions",
+      "models": [
+        "fs_55"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_55"
+      ],
+      "gsc_model_score": 41.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 41406407300 Stihl Set Of Pinions",
+        "41406407300 Stihl Set Of Pinions",
+        "STIHL fs 55 Stihl Set Of Pinions"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 5,
+      "client_passed": 0,
+      "client_rejected": 5,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41406420601",
+      "part_name": "Stihl Drive Shaft",
+      "models": [
+        "fs_55"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_55"
+      ],
+      "gsc_model_score": 41.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 41406420601 Stihl Drive Shaft",
+        "41406420601 Stihl Drive Shaft",
+        "STIHL fs 55 Stihl Drive Shaft"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 19,
+      "client_passed": 0,
+      "client_rejected": 19,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41407107101",
+      "part_name": "Stihl Drive Tube Assembly 25.4Mm / 1\"",
+      "models": [
+        "fs_55",
+        "fs_56"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_55"
+      ],
+      "gsc_model_score": 41.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 41407107101 Stihl Drive Tube Assembly 25.4Mm / 1\"",
+        "41407107101 Stihl Drive Tube Assembly 25.4Mm / 1\"",
+        "STIHL fs 55 Stihl Drive Tube Assembly 25.4Mm / 1\""
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "NO_LISTING_FOUND",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41407112100",
+      "part_name": "Stihl Plug",
+      "models": [
+        "fs_55",
+        "fs_94"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_55"
+      ],
+      "gsc_model_score": 41.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 41407112100 Stihl Plug",
+        "41407112100 Stihl Plug",
+        "STIHL fs 55 Stihl Plug"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 21,
+      "client_passed": 1,
+      "client_rejected": 20,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "REVIEW",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41409671517",
+      "part_name": "Stihl Model Plate Fs 55 C",
+      "models": [
+        "fs_55"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_55"
+      ],
+      "gsc_model_score": 41.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 41409671517 Stihl Model Plate Fs 55 C",
+        "41409671517 Stihl Model Plate Fs 55 C",
+        "STIHL fs 55 Stihl Model Plate Fs 55 C"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "NO_LISTING_FOUND",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41409671529",
+      "part_name": "Stihl Model Plate Fs 55 R",
+      "models": [
+        "fs_55"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_55"
+      ],
+      "gsc_model_score": 41.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 41409671529 Stihl Model Plate Fs 55 R",
+        "41409671529 Stihl Model Plate Fs 55 R",
+        "STIHL fs 55 Stihl Model Plate Fs 55 R"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00007918400",
+      "part_name": "Stihl Ring",
+      "models": [
+        "bg_86"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "bg_86"
+      ],
+      "gsc_model_score": 39.6,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 00007918400 Stihl Ring",
+        "00007918400 Stihl Ring",
+        "STIHL bg 86 Stihl Ring"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 32,
+      "client_passed": 0,
+      "client_rejected": 32,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00009677232",
+      "part_name": "Stihl Warning Pictogram Bg",
+      "models": [
+        "bg_86"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "bg_86"
+      ],
+      "gsc_model_score": 39.6,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 00009677232 Stihl Warning Pictogram Bg",
+        "00009677232 Stihl Warning Pictogram Bg",
+        "STIHL bg 86 Stihl Warning Pictogram Bg"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00009677285",
+      "part_name": "Stihl Warning Pictogram Fan Grille",
+      "models": [
+        "bg_86"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "bg_86"
+      ],
+      "gsc_model_score": 39.6,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 00009677285 Stihl Warning Pictogram Fan Grille",
+        "00009677285 Stihl Warning Pictogram Fan Grille",
+        "STIHL bg 86 Stihl Warning Pictogram Fan Grille"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 1,
+      "client_passed": 0,
+      "client_rejected": 1,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00009677286",
+      "part_name": "Stihl Warning Pictogram Bg/Sh",
+      "models": [
+        "bg_86"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "bg_86"
+      ],
+      "gsc_model_score": 39.6,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 00009677286 Stihl Warning Pictogram Bg/Sh",
+        "00009677286 Stihl Warning Pictogram Bg/Sh",
+        "STIHL bg 86 Stihl Warning Pictogram Bg/Sh"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 3,
+      "client_passed": 0,
+      "client_rejected": 3,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42411202202",
+      "part_name": "Stihl 42411202202 Flange for SH86-D BG86 BG86-D BG86C-E BG86C-E D",
+      "models": [
+        "bg_86",
+        "sh_86"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "bg_86"
+      ],
+      "gsc_model_score": 39.6,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 42411202202 Stihl 42411202202 Flange for SH86-D BG86 BG86-D BG86C-E BG86C-E D",
+        "42411202202 Stihl 42411202202 Flange for SH86-D BG86 BG86-D BG86C-E BG86C-E D",
+        "STIHL bg 86 Stihl 42411202202 Flange for SH86-D BG86 BG86-D BG86C-E BG86C-E D"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "NO_LISTING_FOUND",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42411202204",
+      "part_name": "Stihl Flange",
+      "models": [
+        "bg_86",
+        "sh_86"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "bg_86"
+      ],
+      "gsc_model_score": 39.6,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 42411202204 Stihl Flange",
+        "42411202204 Stihl Flange",
+        "STIHL bg 86 Stihl Flange"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 18,
+      "client_passed": 0,
+      "client_rejected": 18,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42411400601",
+      "part_name": "Stihl Muffler",
+      "models": [
+        "bg_56",
+        "bg_86"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "bg_86"
+      ],
+      "gsc_model_score": 39.6,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 42411400601 Stihl Muffler",
+        "42411400601 Stihl Muffler",
+        "STIHL bg 56 Stihl Muffler"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 15,
+      "client_passed": 0,
+      "client_rejected": 15,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42419671504",
+      "part_name": "Stihl Model Plate Bg 86",
+      "models": [
+        "bg_86"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "bg_86"
+      ],
+      "gsc_model_score": 39.6,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 42419671504 Stihl Model Plate Bg 86",
+        "42419671504 Stihl Model Plate Bg 86",
+        "STIHL bg 86 Stihl Model Plate Bg 86"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 5,
+      "client_passed": 0,
+      "client_rejected": 5,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42419671505",
+      "part_name": "Stihl Model Plate Bg 86 C",
+      "models": [
+        "bg_86"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "bg_86"
+      ],
+      "gsc_model_score": 39.6,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 42419671505 Stihl Model Plate Bg 86 C",
+        "42419671505 Stihl Model Plate Bg 86 C",
+        "STIHL bg 86 Stihl Model Plate Bg 86 C"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42247008102",
+      "part_name": "Stihl Guard 350Mm / 14\"",
+      "models": [
+        "ts_420",
+        "ts_700"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 42247008102 Stihl Guard 350Mm / 14\"",
+        "42247008102 Stihl Guard 350Mm / 14\"",
+        "STIHL ts 420 Stihl Guard 350Mm / 14\""
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 1,
+      "client_passed": 0,
+      "client_rejected": 1,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42380110590",
+      "part_name": "Cutaway Model Ts 420",
+      "models": [
+        "ts_420"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 42380110590 Cutaway Model Ts 420",
+        "42380110590 Cutaway Model Ts 420",
+        "STIHL ts 420 Cutaway Model Ts 420"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42380112810",
+      "part_name": "Ts420 Saw (14\" Blade) ***NET***",
+      "models": [
+        "ts_420"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 42380112810 Ts420 Saw (14\" Blade) ***NET***",
+        "42380112810 Ts420 Saw (14\" Blade) ***NET***",
+        "STIHL ts 420 Ts420 Saw (14\" Blade) ***NET***"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "NO_LISTING_FOUND",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42380202613",
+      "part_name": "Stihl Crankcase, Fan Side",
+      "models": [
+        "ts_410",
+        "ts_420"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 42380202613 Stihl Crankcase, Fan Side",
+        "42380202613 Stihl Crankcase, Fan Side",
+        "STIHL ts 410 Stihl Crankcase, Fan Side"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 6,
+      "client_passed": 5,
+      "client_rejected": 1,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 2,
+      "rejected": 1,
+      "evidence_enriched": 0,
+      "evidence_reused": 3,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2,
+        "CONFLICTING_MPN": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "REVIEW",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    },
+    {
+      "part_number": "42380878302",
+      "part_name": "Stihl Rubber Buffer",
+      "models": [
+        "ts_410",
+        "ts_420"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 42380878302 Stihl Rubber Buffer",
+        "42380878302 Stihl Rubber Buffer",
+        "STIHL ts 410 Stihl Rubber Buffer"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 22,
+      "client_passed": 0,
+      "client_rejected": 22,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42381209800",
+      "part_name": "Stihl High Speed Adjusting Screw",
+      "models": [
+        "ts_410",
+        "ts_420"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 42381209800 Stihl High Speed Adjusting Screw",
+        "42381209800 Stihl High Speed Adjusting Screw",
+        "STIHL ts 410 Stihl High Speed Adjusting Screw"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42381223201",
+      "part_name": "Stihl Torsion Spring",
+      "models": [
+        "ts_410",
+        "ts_420"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 42381223201 Stihl Torsion Spring",
+        "42381223201 Stihl Torsion Spring",
+        "STIHL ts 410 Stihl Torsion Spring"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 9,
+      "client_passed": 0,
+      "client_rejected": 9,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42381226701",
+      "part_name": "Stihl High Speed Screw",
+      "models": [
+        "ts_410",
+        "ts_420"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 42381226701 Stihl High Speed Screw",
+        "42381226701 Stihl High Speed Screw",
+        "STIHL ts 410 Stihl High Speed Screw"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42381416300",
+      "part_name": "Stihl Air Baffle",
+      "models": [
+        "ts_410",
+        "ts_420"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 42381416300 Stihl Air Baffle",
+        "42381416300 Stihl Air Baffle",
+        "STIHL ts 410 Stihl Air Baffle"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 3,
+      "client_passed": 1,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "REVIEW",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11280071600",
+      "part_name": "Stihl Set Of Gaskets",
+      "models": [
+        "gs_461",
+        "ms_461"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_461"
+      ],
+      "gsc_model_score": 38.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11280071600 Stihl Set Of Gaskets",
+        "11280071600 Stihl Set Of Gaskets",
+        "STIHL gs 461 Stihl Set Of Gaskets"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11280218100",
+      "part_name": "Stihl Flange",
+      "models": [
+        "gs_461",
+        "ms_461"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_461"
+      ],
+      "gsc_model_score": 38.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11280218100 Stihl Flange",
+        "11280218100 Stihl Flange",
+        "STIHL gs 461 Stihl Flange"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 1,
+      "client_passed": 0,
+      "client_rejected": 1,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11281207202",
+      "part_name": "Stihl Choke Shaft With Lever",
+      "models": [
+        "gs_461",
+        "ms_461"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_461"
+      ],
+      "gsc_model_score": 38.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11281207202 Stihl Choke Shaft With Lever",
+        "11281207202 Stihl Choke Shaft With Lever",
+        "STIHL gs 461 Stihl Choke Shaft With Lever"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "NO_LISTING_FOUND",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11281223207",
+      "part_name": "Stihl Torsion Spring",
+      "models": [
+        "gs_461",
+        "ms_461"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_461"
+      ],
+      "gsc_model_score": 38.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11281223207 Stihl Torsion Spring",
+        "11281223207 Stihl Torsion Spring",
+        "STIHL gs 461 Stihl Torsion Spring"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11281226809",
+      "part_name": "Stihl Low Speed Screw",
+      "models": [
+        "ms_461"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_461"
+      ],
+      "gsc_model_score": 38.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11281226809 Stihl Low Speed Screw",
+        "11281226809 Stihl Low Speed Screw",
+        "STIHL ms 461 Stihl Low Speed Screw"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 1,
+      "client_passed": 0,
+      "client_rejected": 1,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11281481200",
+      "part_name": "Stihl Screw M6",
+      "models": [
+        "046",
+        "ms_461"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "046",
+        "ms_461"
+      ],
+      "gsc_model_score": 38.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11281481200 Stihl Screw M6",
+        "11281481200 Stihl Screw M6",
+        "STIHL 046 Stihl Screw M6"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41340840910",
+      "part_name": "Stihl Shroud",
+      "models": [
+        "fs_300",
+        "fs_350"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_350"
+      ],
+      "gsc_model_score": 38.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 41340840910 Stihl Shroud",
+        "41340840910 Stihl Shroud",
+        "STIHL fs 300 Stihl Shroud"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 10,
+      "client_passed": 2,
+      "client_rejected": 8,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "REVIEW",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41347112100",
+      "part_name": "Stihl Plug",
+      "models": [
+        "fs_300",
+        "fs_350"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_350"
+      ],
+      "gsc_model_score": 38.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 41347112100 Stihl Plug",
+        "41347112100 Stihl Plug",
+        "STIHL fs 300 Stihl Plug"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 21,
+      "client_passed": 0,
+      "client_rejected": 21,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41347117300",
+      "part_name": "Stihl Flexible Liner 1440Mm / 56 3/4\"",
+      "models": [
+        "fs_300",
+        "fs_350"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_350"
+      ],
+      "gsc_model_score": 38.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 41347117300 Stihl Flexible Liner 1440Mm / 56 3/4\"",
+        "41347117300 Stihl Flexible Liner 1440Mm / 56 3/4\"",
+        "STIHL fs 300 Stihl Flexible Liner 1440Mm / 56 3/4\""
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "NO_LISTING_FOUND",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41347901351",
+      "part_name": "Stihl Control Handle",
+      "models": [
+        "fs_300",
+        "fs_350"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_350"
+      ],
+      "gsc_model_score": 38.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 41347901351 Stihl Control Handle",
+        "41347901351 Stihl Control Handle",
+        "STIHL fs 300 Stihl Control Handle"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 5,
+      "client_passed": 0,
+      "client_rejected": 5,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41349671507",
+      "part_name": "Stihl Model Plate Fs 350",
+      "models": [
+        "fs_350"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_350"
+      ],
+      "gsc_model_score": 38.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 41349671507 Stihl Model Plate Fs 350",
+        "41349671507 Stihl Model Plate Fs 350",
+        "STIHL fs 350 Stihl Model Plate Fs 350"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "NO_LISTING_FOUND",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41371801110",
+      "part_name": "Stihl Throttle Cable",
+      "models": [
+        "fs_80",
+        "fs_85"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_80",
+        "fs_85"
+      ],
+      "gsc_model_score": 38.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 41371801110 Stihl Throttle Cable",
+        "41371801110 Stihl Throttle Cable",
+        "STIHL fs 80 Stihl Throttle Cable"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 24,
+      "client_passed": 0,
+      "client_rejected": 24,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41379671501",
+      "part_name": "Stihl Model Plate Fs 85",
+      "models": [
+        "fs_85"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_85"
+      ],
+      "gsc_model_score": 38.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 41379671501 Stihl Model Plate Fs 85",
+        "41379671501 Stihl Model Plate Fs 85",
+        "STIHL fs 85 Stihl Model Plate Fs 85"
+      ],
+      "batch": "retry_00",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 1,
+      "client_passed": 0,
+      "client_rejected": 1,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    }
+  ],
+  "evidence_registry": {
+    "size": 7513,
+    "hits": 6,
+    "misses": 0,
+    "recorded": 0
+  }
+}
