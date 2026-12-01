@@ -1,0 +1,418 @@
+{
+  "phase": "100",
+  "batch_id": "retry_04",
+  "generated_at": "2026-12-01T01:55:21.933Z",
+  "complete": true,
+  "live_api": true,
+  "dry_run": false,
+  "used_query_hints": true,
+  "query_mode": "alternatives",
+  "campaign_id_configured": true,
+  "activation_blocker": null,
+  "preflight": {
+    "enabled": true,
+    "ready": true,
+    "missing": []
+  },
+  "store": {
+    "path": "data/affiliate/ebay_offers.json",
+    "offers_before": 6504,
+    "offers_after": 6504
+  },
+  "metrics": {
+    "parts_in_batch": 7,
+    "parts_in_this_invocation": 7,
+    "parts_resolved": 7,
+    "parts_processed": 7,
+    "parts_unfinished": 0,
+    "parts_already_active": 0,
+    "parts_errors": 0,
+    "new_active_offers": 0,
+    "new_active_parts": 0,
+    "needs_evidence_candidates": 1,
+    "rejected_candidates": 0,
+    "parts_with_no_listing": 0,
+    "parts_listings_filtered_out": 6,
+    "planned_queries": 42,
+    "open_queries": 0,
+    "resolver_resolved_new_parts": 0,
+    "resolver_misses": [],
+    "remaining_parts": 0,
+    "duration_ms": 42123
+  },
+  "quota": null,
+  "accepted_offers": [],
+  "needs_evidence_offers": [
+    {
+      "part_number": "11441214700",
+      "item_id": "v1|384609168446|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl Carburetor Metering Diaphragm Pump OEM MS661 661 1144-121-4700 #GM-N4D4",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    }
+  ],
+  "rejected_offers": [],
+  "unfinished_parts": [],
+  "per_part": [
+    {
+      "part_number": "11404403012",
+      "part_name": "Stihl Wiring Harness",
+      "models": [
+        "ms_362",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11404403012 Stihl Wiring Harness",
+        "11404403012 Stihl Wiring Harness",
+        "STIHL ms 362 Stihl Wiring Harness"
+      ],
+      "batch": "retry_04",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 3,
+      "client_passed": 0,
+      "client_rejected": 3,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11417916100",
+      "part_name": "Stihl Collar Screw M6X26",
+      "models": [
+        "ms_261",
+        "ms_400_1",
+        "ms_462",
+        "ms_500i",
+        "ms_661"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_661"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11417916100 Stihl Collar Screw M6X26",
+        "11417916100 Stihl Collar Screw M6X26",
+        "STIHL ms 261 Stihl Collar Screw M6X26"
+      ],
+      "batch": "retry_04",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 1,
+      "client_passed": 0,
+      "client_rejected": 1,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11441214700",
+      "part_name": "Stihl Metering Diaphragm",
+      "models": [
+        "ms_661",
+        "ms_880",
+        "ms_881"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_661"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11441214700 Stihl Metering Diaphragm",
+        "11441214700 Stihl Metering Diaphragm",
+        "STIHL ms 661 Stihl Metering Diaphragm"
+      ],
+      "batch": "retry_04",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "REVIEW",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11441414000",
+      "part_name": "Stihl Slide",
+      "models": [
+        "ms_661",
+        "ms_881"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_661"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11441414000 Stihl Slide",
+        "11441414000 Stihl Slide",
+        "STIHL ms 661 Stihl Slide"
+      ],
+      "batch": "retry_04",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 11,
+      "client_passed": 0,
+      "client_rejected": 11,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11447901700",
+      "part_name": "MS651, MS661 Handlebar",
+      "models": [
+        "ms_651",
+        "ms_661"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_661"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 11447901700 MS651, MS661 Handlebar",
+        "11447901700 MS651, MS661 Handlebar",
+        "STIHL ms 651 MS651, MS661 Handlebar"
+      ],
+      "batch": "retry_04",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "90225001051",
+      "part_name": "Stihl Spline Screw Is-M5X27",
+      "models": [
+        "ms_261",
+        "ms_362",
+        "ms_400",
+        "ms_400_1",
+        "ms_462",
+        "ms_500i"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 90225001051 Stihl Spline Screw Is-M5X27",
+        "90225001051 Stihl Spline Screw Is-M5X27",
+        "STIHL ms 261 Stihl Spline Screw Is-M5X27"
+      ],
+      "batch": "retry_04",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "96459453094",
+      "part_name": "Stihl O-Ring Din3771-N9X1.5-Nbr70",
+      "models": [
+        "ms_311",
+        "ms_362",
+        "ms_391",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [
+        "STIHL 96459453094 Stihl O-Ring Din3771-N9X1.5-Nbr70",
+        "96459453094 Stihl O-Ring Din3771-N9X1.5-Nbr70",
+        "STIHL ms 311 Stihl O-Ring Din3771-N9X1.5-Nbr70"
+      ],
+      "batch": "retry_04",
+      "query_mode": "alternatives",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 1,
+      "client_passed": 0,
+      "client_rejected": 1,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    }
+  ],
+  "evidence_registry": {
+    "size": 7513,
+    "hits": 1,
+    "misses": 0,
+    "recorded": 0
+  }
+}

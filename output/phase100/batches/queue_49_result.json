@@ -1,0 +1,2982 @@
+{
+  "phase": "100",
+  "batch_id": "queue_49",
+  "generated_at": "2026-12-01T01:38:05.144Z",
+  "complete": true,
+  "live_api": true,
+  "dry_run": false,
+  "used_query_hints": false,
+  "query_mode": "exact",
+  "campaign_id_configured": true,
+  "activation_blocker": null,
+  "preflight": {
+    "enabled": true,
+    "ready": true,
+    "missing": []
+  },
+  "store": {
+    "path": "data/affiliate/ebay_offers.json",
+    "offers_before": 6465,
+    "offers_after": 6504
+  },
+  "metrics": {
+    "parts_in_batch": 40,
+    "parts_in_this_invocation": 40,
+    "parts_resolved": 40,
+    "parts_processed": 40,
+    "parts_unfinished": 0,
+    "parts_already_active": 0,
+    "parts_errors": 0,
+    "new_active_offers": 51,
+    "new_active_parts": 20,
+    "needs_evidence_candidates": 32,
+    "rejected_candidates": 1,
+    "parts_with_no_listing": 1,
+    "parts_listings_filtered_out": 16,
+    "planned_queries": 240,
+    "open_queries": 0,
+    "resolver_resolved_new_parts": 20,
+    "resolver_misses": [],
+    "remaining_parts": 0,
+    "duration_ms": 195399
+  },
+  "quota": null,
+  "accepted_offers": [
+    {
+      "part_number": "11400800905",
+      "item_id": "v1|157607768413|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl Genuine MS400/400C Air Guide Shroud - OEM Used - 1140 080 0905",
+      "seller_name": "shoresmallenginepartsandaccessories",
+      "item_price": 18.91,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/157607768413?_skw=1140+080+0905&hash=item24b227b15d%3Ag%3AWtwAAeSwRaxpZEHn&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11400801630",
+      "item_id": "v1|275992558298|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Cappottatura motosega modelli MS362 MS400C-M ORIGINALE STIHL 11400801630",
+      "seller_name": "newgardenstore",
+      "item_price": 50,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/275992558298?_skw=11400801630&hash=item4042703ada%3Ag%3AIG8AAeSw5CRq-xa-&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11400801630",
+      "item_id": "v1|267688470884|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Originale STIHL Motosegen Abdeckung Für Modelle MS362 MS400C-M 11400801630",
+      "seller_name": "newgardenstore",
+      "item_price": 51.21,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/267688470884?_skw=11400801630&hash=item3e5379e964%3Ag%3ALcgAAeSwDHxq-xid&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11400801630",
+      "item_id": "v1|277600116525|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Originale STIHL Motosegen Abdeckung Für Modelle MS362 MS400C-M 11400801630",
+      "seller_name": "newgardenstore",
+      "item_price": 51.64,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/277600116525?_skw=11400801630&hash=item40a2419f2d%3Ag%3AlDcAAeSw-u5q-xib&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11400801630",
+      "item_id": "v1|267688470884|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "Originale STIHL Motosegen Abdeckung Für Modelle MS362 MS400C-M 11400801630",
+      "seller_name": "newgardenstore",
+      "item_price": 51.21,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/267688470884?_skw=11400801630&hash=item3e5379e964%3Ag%3ALcgAAeSwDHxq-xid&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11400801800",
+      "item_id": "v1|820158404284|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL 1 OEM Fan Housing 1140-080-1800",
+      "seller_name": "northland1",
+      "item_price": 55.32,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/820158404284?_skw=1140+080+1800&hash=itembef54016bc%3Ag%3AWN4AAeSwnnJqsVc4&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11400801800",
+      "item_id": "v1|257553487517|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Verkleidung Für Lüfter Motorsäge Modelle MS362 ORIGINAL STIHL 11400801800",
+      "seller_name": "newgardenstore",
+      "item_price": 76.81,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/257553487517?_skw=1140+080+1800&hash=item3bf762569d%3Ag%3AlP4AAeSwT4dqdGID&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11400801800",
+      "item_id": "v1|256166482921|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Carenatura ventola motosega modelli MS362 ORIGINALE STIHL 11400801800",
+      "seller_name": "newgardenstore",
+      "item_price": 75,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/256166482921?_skw=11400801800&hash=item3ba4b653e9%3Ag%3AZNEAAeSwbiNqdF3E&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11400801800",
+      "item_id": "v1|275978606105|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Verkleidung Für Lüfter Motorsäge Modelle MS362 ORIGINAL STIHL 11400801800",
+      "seller_name": "newgardenstore",
+      "item_price": 77.46,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/275978606105?_skw=11400801800&hash=item40419b5619%3Ag%3AmYwAAeSw3bJqdGI9&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11400801800",
+      "item_id": "v1|257553487517|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "Verkleidung Für Lüfter Motorsäge Modelle MS362 ORIGINAL STIHL 11400801800",
+      "seller_name": "newgardenstore",
+      "item_price": 76.81,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/257553487517?_skw=1140+080+1800&hash=item3bf762569d%3Ag%3AlP4AAeSwT4dqdGID&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11400847800",
+      "item_id": "v1|128135127898|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "OEM Stihl Recoil Dust Cover Segment for MS362 MS362C Chainsaws (1140 084 7800)",
+      "seller_name": "usedsmallenginedepot",
+      "item_price": 6.57,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/128135127898?_skw=1140+084+7800&hash=item1dd572e35a%3Ag%3A9tkAAeSwbt9qzkS7&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7mK1Bvuku5xLitC4InejqxF0K4ZpXCyLCQSaWBqO%2BW1qAAIOQkLaMsAiqJOhWDzc1qhnnJiSM5%2FsEhwBecBSlUmsG96QR2CkQX1UVnQSiSoD2pzc98jbypGTB3ReMqWAKZyyPztiNHVaUcQvItWfjnF22KRX%2FRmpvD0odc0OaK7oZShR%2F1oX%2BjLdXrDyFl%2FJFTlOJ62pMP39%2BHUzwVKp1hEzEYAFaPotKllBSjlaLBMRxqwU0gEEEelRetBMeu9docNQht%2BTp3lik5DteWBOc9Sg1cs4QcswR2ySyp0iBgrLw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11400847800",
+      "item_id": "v1|336394263421|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "OEM Stihl Recoil Dust Cover Segment for MS362 MS362C Chainsaws (1140 084 7800)",
+      "seller_name": "coch-17",
+      "item_price": 6.16,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/336394263421?_skw=1140+084+7800&hash=item4e52a91b7d%3Ag%3A5dgAAeSwLXVpbEpE&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11401229900",
+      "item_id": "v1|267414373465|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "(2) Stihl MS362 (Early Version) Anti Vibration Rubber Buffer 1140 122 9900 Oem",
+      "seller_name": "quality.parts.specialist",
+      "item_price": 12.32,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/267414373465?_skw=1140+122+9900&hash=item3e43238459%3Ag%3AY-wAAeSwDN5o1CFb&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7nGwrP4t9WBfKIWhcQbYGPA%2FvisJJZHHvoegvuF2MqQm%2BOm2XPUvShDH7m3NkvcyrX1qnjN%2BbpqF49W15HFUVEmAdCtefyTtxuiprrbq0I9s1Jq0sVhz5OoNHjDgHtLe7WNW4KpKWBVqag3yGRY5lvrfjzgITGLRASF0UKSADaTVycUzh06H76NjkFJZoHjodCeSyTUMWFvOagkhAYKUysMmT%2BfbyEhACDsswPG0waFJE1DVLylSH9gdltilqZ35BiA9GMck0QfTA4lvXfw25CxnwuZrOK2jQOOW8RhG77yrA%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11401229900",
+      "item_id": "v1|317971155343|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "OEM Stihl AV Buffer Rubber MS 362, MS 400c. Part # 1140-122-9900. New Take Off.",
+      "seller_name": "batemansmallenginerepair",
+      "item_price": 12.16,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/317971155343?_skw=1140+122+9900&hash=item4a088ec98f%3Ag%3A8AkAAeSwlXFppvo3&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11401450803",
+      "item_id": "v1|386751707166|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "Stihl OEM MS362 Muffler Casing / Cover MS 362 362C 400C 1140-145-0803 #GM-S10C1",
+      "seller_name": "hatch4045",
+      "item_price": 41.99,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/386751707166?_skw=1140+145+0803&hash=item5a0c32b81e%3Ag%3AtiYAAOSwehdlw3Yr&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7lxJTsmlKzRuRRGw3gtOf5viSddbq2U9U8wBsjbWFbGqKRNrZK1weYNcXQJ3kNaKvqC2%2FkLXIzwCe4vxyQnQsekSKWm430Pdue%2Bzn3IUSVA8pDlqivIND%2B5CVSELfLQSgX5PjOHPGnhttnMquXTrbxE9PZVtv7bGVDPXP54zdFldQ1ZdALA%2B897Poeg5e%2Bodhvb0%2B3zrCfxuH1hhd4BGYqCHAEIaPfb7835%2FdX6Zzz0KJS3eTw6UoHF5kbO0TJdSRNivLG8o46cd7TEGCyiX6F3xU2yKGbHL4L4%2B4bC5PNZbw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11401450803",
+      "item_id": "v1|326911931498|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "S82  Stihl  OEM  1140-145-0803  Cover MS 362 362C 400C",
+      "seller_name": "wurknman",
+      "item_price": 46.31,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/326911931498?_skw=1140+145+0803&hash=item4c1d78346a%3Ag%3AkbUAAOSwDVtoP4RS&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11401450803",
+      "item_id": "v1|266377495943|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Coperchio silenziatore motosega modelli MS362 ORIGINALE STIHL 11401450803",
+      "seller_name": "newgardenstore",
+      "item_price": 35,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/266377495943?_skw=11401450803&hash=item3e05560587%3Ag%3AW0IAAeSwvaBq4EmJ&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11401450803",
+      "item_id": "v1|257553487573|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Original STIHL MS362 Schalldämpferdeckel 11401450803",
+      "seller_name": "newgardenstore",
+      "item_price": 35.85,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/257553487573?_skw=11401450803&hash=item3bf76256d5%3Ag%3Al30AAeSwomBq4G-S&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11401450803",
+      "item_id": "v1|276003906706|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Original STIHL MS362 Schalldämpferdeckel 11401450803",
+      "seller_name": "newgardenstore",
+      "item_price": 36.15,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/276003906706?_skw=11401450803&hash=item40431d6492%3Ag%3At8IAAeSwEwJq4G6E&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11401851903",
+      "item_id": "v1|186169478182|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Choke Rod MS362C-M MS400C-M 1140-185-1903 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 15.44,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/186169478182?_skw=1140+185+1903&hash=item2b5890cc26%3Ag%3A%7Ey4AAOSwTU9lLEup&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7kQJgcdgZAma1fhVzT24ir6T6YfEVYD2LGMWfAtnSZfn97%2Bk6e6dfaz70u0DA%2FRURgS11ZSdXJQZrpD%2BX5gOK51L3tVZTvsxPD4zB9u9jIUgLpRBEzqLvZ4BtDkN6OFJe1B%2BcUfa3Qa0wrvdpPnxKgeOAIKwFRSYUaPI9743f1fe8%2BFtnVY0XasOy%2BmBHbOxGGj9x%2BBk4GpirFtZTCalK54Chw2Zhom8aHSUK1VCpTOZWtVE9yPEKO2d63ls%2FJEkvL5b9ud7RWFY8M0zE%2FJuYmt%2FDauHyvtUz1aK2Xvb%2FjnGg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11401851903",
+      "item_id": "v1|236133549433|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "Stihl Choke Rod MS362 MS400 OEM MS 362 400 1140-185-1903 #GM-T8F3",
+      "seller_name": "hatch4045",
+      "item_price": 7.69,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/236133549433?_skw=1140+185+1903&hash=item36faa80579%3Ag%3AqXAAAeSwtrBokE2D&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7neYnRe9NqdCdWVVis2UqJbk8kf6bwp%2FYBjFI7yNfP6%2Fnujn7uFAn18zIFLACIBCj%2Bf4txF%2FaD66Gr795HBmpjvDGFHR9U22YkS9Fr0rkHg9xZzblsNg%2FeW%2BpwEML%2Fga%2F39GLesfucrPLta6APV%2BtcP4bg9mtR%2B8hzk54am2PijGM3cdmlblKb%2Bh6fTpH281Vv68KXplFnsuC63ngEZ6ZTs1ExjSIJM2OHfXTliAkArZLJbi6i2cyUagasMRCe8AR8RSDSEtdikPRoKoOkWSATMKLD9lig7DHr3q2cpR82DVg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11401851903",
+      "item_id": "v1|186123021522|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Choke Rod MS362C-M MS400C-M 1140-185-1903 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 7.69,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/186123021522?_skw=1140+185+1903&hash=item2b55cbecd2%3Ag%3A%7Ey4AAOSwTU9lLEup&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7lx37%2B4FE49iraeD%2F3musl9k4yd0SKjFE5WTddpFCUOKbdK41tt1TrAGHvyxe4QQ%2Fz2bd9TbgEXyfjdPRlAx%2Bl0M16d%2FVYJJs3tcKJqVvx1SJLaRxydaPyQe3GF2NWJp%2FrykSwpvxp7foxOmebNIC5MRq%2FSYmo%2B06MF7sxQeTOA6CAxtNYVD0MvQPFMF7s5SkAGqIKIlzuXGP7anlZXZKxbOv8zMHKYaexb4qfnuRkEPd%2BKn1wIBCxIYVb5%2Fsj0t3aGoTZuehmtqLWiYVBl1xvvDItgXp8PpkcCVNeP5QZ6Dg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11404001210",
+      "item_id": "v1|275964227111|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Volano magnetico motosega modelli MS362 ORIGINALE STIHL 11404001210",
+      "seller_name": "newgardenstore",
+      "item_price": 130,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/275964227111?_skw=11404001210&hash=item4040bfee27%3Ag%3Ai4YAAeSwRt9q4vZG&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11404001210",
+      "item_id": "v1|275964681210|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Magneto Für Motorkettensäge Stihl MS362 Original 11404001210",
+      "seller_name": "newgardenstore",
+      "item_price": 134.26,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/275964681210?_skw=11404001210&hash=item4040c6dbfa%3Ag%3Ay38AAeSwSYRq4v%7EB&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11407924902",
+      "item_id": "v1|257553487659|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Original Stihl MS362 MS400C-M Handschutz Motosegegriff 1140-792-4902",
+      "seller_name": "newgardenstore",
+      "item_price": 35.85,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/257553487659?_skw=1140+792+4902&hash=item3bf762572b%3Ag%3AES8AAeSwplVq4ke9&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11407924902",
+      "item_id": "v1|266384007173|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Original Stihl MS362 MS400C-M Handschutz Motosegegriff 1140-792-4902",
+      "seller_name": "newgardenstore",
+      "item_price": 36.15,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/266384007173?_skw=1140+792+4902&hash=item3e05b96005%3Ag%3AhfcAAeSwo1Nq4ke8&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11407924902",
+      "item_id": "v1|256193115918|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Protezione mano motosega modelli MS362 MS400C-M ORIGINALE STIHL 11407924902",
+      "seller_name": "newgardenstore",
+      "item_price": 35,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/256193115918?_skw=STIHL+11407924902&hash=item3ba64cb70e%3Ag%3AtPMAAeSwj5dq4kGq&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11407924902",
+      "item_id": "v1|257553487659|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "Original Stihl MS362 MS400C-M Handschutz Motosegegriff 1140-792-4902",
+      "seller_name": "newgardenstore",
+      "item_price": 35.85,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/257553487659?_skw=1140+792+4902&hash=item3bf762572b%3Ag%3AES8AAeSwplVq4ke9&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11440071801",
+      "item_id": "v1|278376721900|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Corredo di riparazione M-Tronic motosega ORIGINALE STIHL MS661C-M 11440071801",
+      "seller_name": "newgardenstore",
+      "item_price": 84,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/278376721900?_skw=11440071801&hash=item40d08badec%3Ag%3Ah%7E8AAeSwPOlqqO6y&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11440071801",
+      "item_id": "v1|296685657238|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "NEU Original Stihl Reparatursatz M-Tronic MS 661 M 1144 007 1801",
+      "seller_name": "msg-parts",
+      "item_price": 84.95,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/296685657238?_skw=1144+007+1801&hash=item4513d7dc96%3Ag%3AGV4AAeSwRHNqCw1L&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11441412300",
+      "item_id": "v1|186429604647|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Twist Lock Knob MS500i MS661 MS661C-MR 1144-141-2300 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 20.97,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/186429604647?_skw=1144+141+2300&hash=item2b68120327%3Ag%3AN8QAAOSwoHhliway&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7kTfv%2FnD9SGpnYvVy5cs%2FNf3q5mEDnsairY25MYWZ0HUm1FklvIaFV%2BXS6K1L06VLBLJKD3c%2Fz64hxe5YTZOLDVBMknAQ7FnH5CdZlEBlcePZnzBXfqie%2BxM%2F434Iymt%2FaLPME05dmfEnkpc0El3cRHY8ugzkmmIYAaxLcta0dLIkkPGqjKYn3QGDdmiR%2BDl7mgh1Y2tBUqUui54B4h%2FjaePhnK9n%2FMjlCLSsaEotc4B3owQLlUWmJtdIaggFXm1%2F1BmZ0y%2F8I2FcXKLWg694Nj6tf3kAZYmcRX%2BfB24iKe%2Fw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11441412300",
+      "item_id": "v1|186226370275|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Twist Lock Knob MS500i MS661 MS661C-M 1144-141-2300 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 14.33,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/186226370275?_skw=1144+141+2300&hash=item2b5bf4e6e3%3Ag%3AN8QAAOSwoHhliway&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7lCLV%2Fk%2BsEBgXqqxbGYsuRKJv93%2BQdvxdXwiETfa5m0ScpFHo3yHYCiA28zjWtHfz%2BlSUgvllasgr%2FkGziQbHJKc5qE0Zxe9hXsQSJXmbxTr7xHwmolP8DaE4dZzhhS25I2BYUy09Qa6EmcEIIUJRXFSePYasXI%2F40yPphYW8GGzIMkABbl3jkGHUXULB0Ae8724z5RK8xlKm0o50c%2Fy5NM2I9zFXSphqKgZHM69tNWovmVuArTSvRdhThz%2Fw3kudqC0pvIVz5bmkOel%2FO%2BGD8sKRks5SSVYXZKDOOspH9dsw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11447913102",
+      "item_id": "v1|235316687583|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "Stihl OEM MS661 Bottom Handle AV Spring MS 661 1144-791-3102 #GM-D4A2",
+      "seller_name": "hatch4045",
+      "item_price": 9.9,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/235316687583?_skw=1144+791+3102&hash=item36c9f7b2df%3Ag%3AtEgAAOSwf3xlY20N&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7ms%2BNrkUCwHDyO7NyGda7GJ0EqxUvneZI1jkY9Fsi71f2akazSF6Xocm5BxDfmNeeaE0k4dPKIFW18bqCfStiGcjhoUxZ%2BgcTYCSOK7NUudsLEUOp%2F2YEv8uBaCPadEJQ9SEbg%2BUvnvZCSJgcfJ338LnjccBtYEj3VsAIDvrfNvqwH%2BopbgqnHsPnB%2B%2BY8IrSwTrZ8wUfcvwun5%2BQGZoFscdKgEzp6D%2Bmh1zvX2utP965xdxmFaSGC3LiZWtZSk5%2BAqHlYo71iYJSmLCU%2BV86lx%2B%2FsrPVB5Tj3Pnb6Va3wiXA%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11447913102",
+      "item_id": "v1|266256087454|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL 1144 791 3102 Antivibrationsfeder Für Boccole DeSespugliatore Motosega",
+      "seller_name": "newgardenstore",
+      "item_price": 7.23,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/266256087454?_skw=1144+791+3102&hash=item3dfe19799e%3Ag%3AjXEAAeSwMUxq4bkf&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11447913102",
+      "item_id": "v1|265417003666|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Molla antivibrante decespugliatore motosega compatibile STIHL 1144 791 3102",
+      "seller_name": "newgardenstore",
+      "item_price": 7,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/265417003666?_skw=1144+791+3102&hash=item3dcc161292%3Ag%3AjXEAAeSwMUxq4bkf&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11447913102",
+      "item_id": "v1|257553487397|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL 1144 791 3102 Antivibrationsfeder Für Boccole DeSespugliatore Motosega",
+      "seller_name": "newgardenstore",
+      "item_price": 7.17,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/257553487397?_skw=1144+791+3102&hash=item3bf7625625%3Ag%3AjXEAAeSwMUxq4bkf&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11470801701",
+      "item_id": "v1|187773617183|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Grommet MS500i MS661 MS661R MS661-M 1147-080-1701 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 9.9,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/187773617183?_skw=1147+080+1701&hash=item2bb82e041f%3Ag%3ASg4AAeSwITNpJJx9&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7lijLwToJY%2FQz%2FSaGE6E5fr4LNguysJzpoIofZ3HXZL6ESsvgGmRBJhYd2T%2Fbpj54WbBeSQTXRaiKmii8hrcygHuy%2B12pSsC1S8sJ4CcwvT0NA92WUqaOV6WgACp7GYJbro%2Bbfccx6wW57pVYbtSUbBCNvi6lVJ3l2yzyJTFGDr8sBaaYpqoMC1IawbwA04fgluQxBeTXFoeRDzgW%2FlyKjKmOaUn9OENKiqiy75I0BInPjxkLQzDUHjrBy1uplBuCNP8eQeKwJh%2FTqd9fQzLtxZXzayOjWnHycfwA37UR345w%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "00000846900",
+      "item_id": "v1|187751044778|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Cover Insulator Spacer MS661 MS661C-M MS661R 0000-084-6900 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 7.69,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/187751044778?_skw=0000+084+6900&hash=item2bb6d596aa%3Ag%3AdjwAAeSwXu5pG5kQ&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7l82Z4eKQqXYd7DFBa--RQqpeDjQh6fP5lspG5nilqKBUEIPCorEZCLdc0Edz8d%2Bfa8iObXHE8j%2B3mgPDVGjsZGPBKzbz4TWx9imdJ1La4c4H7ZhjoIQNDeXNaG%2BpSAeCUuxoBZDYw2ix0Gxex0wg3xMWOkcLCzHF8l3oPlTYuUFn325oxNV0dxlElHi%2F1%2FnkvBSLduxRvUXbDje3ZKnAmvb2Ck0NYkDaIdUPfEiTIWeep24rFbW1%2BltFng3G85Gqd88Jnn%2Bo2zZNqWEZgDQrJ6LeEepI64KQqaqcfDQaW53g%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "00000847000",
+      "item_id": "v1|187754393047|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Slotted Nut MS661 MS661R MS661C-M MS661C-MR 0000-084-7000 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 6.58,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/187754393047?_skw=0000+084+7000&hash=item2bb708add7%3Ag%3AEnMAAeSwShZpHOmB&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7ll8HThuCOV2hSch4dd4ZAk%2FocsTMnViQi1aRQOpAartp5Trva8XOkHnkGMLpUCvHOk%2BebKIg9wIH9aw7XEiQSTsVNV3eDGP%2BTarYx7Rzn5CjislXse0rgXY0hF1m%2FnH8bPHxbZJIGBRStLwRtDZHETVGaiUNf%2FpIBPTImujWebbzVEV80yVGIsDjCYzLJD8Q0LqUWYpaiENyLHAqAe22RnARf5UDc8MEjxjr93AEGwPEy%2BynBRDdAj3nwkp3DFolSBEjNWwl3LcKR2Bwly2v4pxUgre%2BbJYWTZAHrfV3lZUA%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "00001410602",
+      "item_id": "v1|185794740928|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Pre-Filter MS651 MS661 0000-141-0602 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 19.86,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/185794740928?_skw=0000+141+0602&hash=item2b423ac2c0%3Ag%3AcNkAAOSwc99eYGih&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7m2MJeA2ln0G9dVhJJGpmS1nYuX6AB3t35m3mnNJsjsY0PtPyeAubLrnQaTg7iT71roNj6weidWGfvnrouBmLIEdBz6I3uinBTX5IEIcJAXvhPLjFc1EqmX%2FDy3n7VuG%2Facd9kRw5ME7igSJUSoPxtt3p8WfdUUdLj%2Btk1OHGAs9XNKwiKPjLsjNmhHJXvEgXQE96GOrdOWcZWWk489rZ4A2l6QtIjPQPiAS%2FOTiRINVwQpda%2FUEu6tnhZ1t1fCHX3bmN3ileyz%2F7FZ7I4a6q9kTHRWBYnMq9UWqVeQRYEcmQ%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "00001410602",
+      "item_id": "v1|225275475977|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Proline® Pre Filter For Stihl MS651 MS661 MS661C 0000 141 0602",
+      "seller_name": "sawzillaparts",
+      "item_price": 7.69,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/225275475977?_skw=0000+141+0602&hash=item347376f809%3Ag%3A0DQAAeSw47FpnsmT&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7m%2Fwwv5RKin4PIHZ07fnr%2Bqlp1CmZZVkqcO%2FyGQ0NcB3Z8h3JjfAujLy3MUSymJRv18UWVm2wmgB%2BgTUEFoidw1B6q47%2FybAyUQeXERGLJVI0HeOv6Q5AutC2AMlOMhwD36SH6BRWaqQXTl0uGV7SMG7dWKpVeJh2V0Nb7hSd6srX0gDMYvhz19Y28gxE6o8szu2ABWHyUtPGAmp9M6nTurvlMGBqjxiTIOLMuseov0GaSWyZc0MFrsFAfqVuuYSuWMc3i%2BQOU%2BzmxP9gKCAQ96VRfScYHv%2F1GFvua3KQRd5g%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "00001410602",
+      "item_id": "v1|185505105075|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Pre-Filter MS651 MS661 0000-141-0602 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 9.9,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/185505105075?_skw=0000+141+0602&hash=item2b30f744b3%3Ag%3AcNkAAOSwc99eYGih&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7kHZOly0IT6dYIqzKZ%2Fd2EMyE5ViIC9be3deZCd7VoYjW8XnFwmhsmkdU%2Fml%2FLGVamges%2BwsOQMpjZEGK68yWsuyScvWKiL%2FLrb1P4u4jkgcIOVvh%2FrGqAXhudRbG2zYPLZLt%2BWsSxy9j%2F1qRF7gbu1lAIjxahG5MAZulwotopL5cZ5T3Y15K3JH4j2MBJQnEZ4dxnoZ8ZGR82dWSLZjbduRkLGEfxE6zcGbIdTjjdfYh9uUHBZkVzTknfvTlvI3l%2FMukHI4M6KPORNE12SHAAlnOFK9QxuuNmFCfWcnV03uA%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "00001410602",
+      "item_id": "v1|205453650729|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "NEW Genuine STIHL Pre-Filter MS651 MS661 0000-141-0602 OEM",
+      "seller_name": "bnbcollect",
+      "item_price": 8.84,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/205453650729?_skw=0000+141+0602&hash=item2fd5fdeb29%3Ag%3Ar6MAAeSwLeRoEBOP&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "00009530811",
+      "item_id": "v1|187757217803|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Stud M5 MS661 MS661R MS661C-M MS661C-MR 0000-953-0811 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 7.69,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/187757217803?_skw=0000+953+0811&hash=item2bb733c80b%3Ag%3AC5QAAeSwDEBpHgeO&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7niNgaRh79565GsLdHVXkFf77mZcFxhtpo1Zoqip1ryqJ4UxY5AKuEFv26o3uMfiqI%2FQUziwSk%2FK2QRCMYpAvGh3hocYUyuPAlntAE7xO57Mi8CKGosepI3FcdchOrxl8tN7wbjj4T6BiWm03ytOAF%2Ft0t5iyrI4VeXBOrnOoc7DAMJGboVgs3o7PwvncGU4vpju%2B%2FISsuzXXpRhFPTnX98z8E%2FDbt5s%2BGe4%2BXg6aNW5OjtOag2WGxkdcm27GwAFs%2BjCu%2BlVb1JzbayV9Vx21X%2BadKSwpNDQOdjK5WV3siYjg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "00009530811",
+      "item_id": "v1|362362226234|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "NEW STIHL STUD  PN 0000 953 0811",
+      "seller_name": "dozerdude1",
+      "item_price": 11.06,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/362362226234?_skw=0000+953+0811&hash=item545e78c63a%3Ag%3Ay98AAOSwVxpbLGUa&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "00009975520",
+      "item_id": "v1|236987756989|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "Stihl OEM Clutch Spring's (3) MS661 MS 661 0000-997-5520 #GM-A2F3",
+      "seller_name": "hatch4045",
+      "item_price": 12.66,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/236987756989?_skw=0000+997+5520&hash=item372d9231bd%3Ag%3ABfIAAOSwis1ibFBc&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7m9uSI%2FuvlfxOPrOKuPC%2BtsDNoggHjFZT%2BWkEvPQglZe2bV5bxcdYdh98e%2F%2B3SpyHULFq%2BQiNZRv5fe1ZsTHUtDQ0s7H%2B5A%2F%2BijVhQruinGQqd0FrvMDWGuM%2FZYTS%2FOI52I%2FCDYd6DEMSSn8ZeHm%2BPujMAq1uTT6P135RVD4MruvSgIxx7C24Dd4g5p8PIqGfJyg8LiRjB%2F4l0RCnfbKG%2BXYXtdlU8r3ZSv1h0ueFCf65dd3G%2FChjqoews%2BPRrfUhc3HJt9j54HoRYNEUtdr%2BOfsCYiB6NRa3zJpYXRsFICXg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "00009975520",
+      "item_id": "v1|185785515587|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL (3) Clutch Springs MS651 MS661 0000-997-5520 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 25.39,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/185785515587?_skw=0000+997+5520&hash=item2b41adfe43%3Ag%3ASMEAAOSwExViZ3nC&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7l76idtZwvoJonhvpEZHw0AYG%2FeSozrXsMbB0peeku3HnG350znW3iUDbEgUpDS%2BNp%2FGdJ0JHdBKqA%2FNfOsIcUJ42ypS535w%2BROVHTSr0zCiggTCJwhh2l5MxhoMegqVDrWiMKp%2FqnhKZd7taRaah0URMDnurSSHnvD2le3hHFd8Q3GM1npZKs6AjibXsiB%2BRfjQZmSn9NdPrhdF159x3wI0kl57TsOn3hKvEfn5e3oyGBudiWhPJNMKSmZRHn6xALId4GIZCEZndY%2FSQZqg6EnrgkbFMDPeycnFcVDr1jyqg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "00009975520",
+      "item_id": "v1|185505085338|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL (3) Clutch Springs MS651 MS661 0000-997-5520 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 15.44,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/185505085338?_skw=0000+997+5520&hash=item2b30f6f79a%3Ag%3ASMEAAOSwExViZ3nC&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7nadzQApzFD%2FtuGwA9R3Og6%2B48ikLuKJo%2BD0ncncKYcngavoFYrypxAKRRKuMIRnayrmxT9OV6XHb4nYy4RhZlebrDy0H0udGTtL3LQc%2F%2BBebgzkUDRJl1rxaHZbFlTAgDCA64pfXtjLJDv2Xzl4zuTIYorHA1KydMMUJtgMoBDCRipDmZeOXj3zrF7CyexChbDT6qxZ8YyqEMeF52W7s0Jbv5LRz%2BGeo1J2LYF3SNrZkUy39d5M10ukso%2B6d0INfjjODu98yCdb0Fc6KTcCzg3z%2FoPoOdXJAM1cMsvXMCOHg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11350281001",
+      "item_id": "v1|187778453145|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Grommet MS661 MS661R MS661C-M MS661C-MR 1135-028-1001 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 7.69,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/187778453145?_skw=1135+028+1001&hash=item2bb877ce99%3Ag%3AI7EAAeSwHo5pJm2J&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7lKnOHcetEaVyl3ihwICAPZmpzM2hl8wxBbpI8U1Dl79iAYCjgI2eYkYuogCBZYqn3Zdqmxzz7EvCzMF7M2e8v%2BylJfoJd%2B7e2Qn1L4lA%2BzDbZuIeKHcLA%2Fa8CqCiwhmajkUNHb7yo%2FjstE%2FuYoyKu5OeeEigRQwWSycjXo2BiczhOcpfH2mQ13ClKvca0dNbFErphajkNmSlKFzeofV0HZkZEL39k6kk8IskoJ2yq87I0%2Fgj%2B0ruzm0cw%2FuEI0ZsL9pBepKQGCfO%2BAQBmrkckNHZrKuoLi%2Fhy4X4ug6xqn1A%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11350281001",
+      "item_id": "v1|335665580458|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "GENUINE STIHL CYLINDER GROMMET 1135-028-1001 M651 MS661 MS661C MS661CM —B21",
+      "seller_name": "robzgarage",
+      "item_price": 22.07,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/335665580458?_skw=1135+028+1001&hash=item4e273a49aa%3Ag%3AroUAAOSwrN9nL%7EXN&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11400071001",
+      "item_id": "v1|296685654442|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "NEU Original Stihl MS 362 MS 362C Dichtungssatz 1140 007 1001",
+      "seller_name": "msg-parts",
+      "item_price": 20.95,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/296685654442?_skw=1140+007+1001&hash=item4513d7d1aa%3Ag%3AFIgAAeSwFNNqsTP0&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    }
+  ],
+  "needs_evidence_offers": [
+    {
+      "part_number": "11400800905",
+      "item_id": "v1|287720654939|0",
+      "marketplace": "EBAY_NL",
+      "title": "GENUINE STIHL MS362C CHAINSAW CRANKCASE PLASTIC INSERT 1140 080 0905 B ",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11400800905",
+      "item_id": "v1|405459387601|0",
+      "marketplace": "EBAY_NL",
+      "title": "Genuine Stihl MS362 Chainsaw Air Guide Shroud 1140 080 0905",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11400801630",
+      "item_id": "v1|267521841223|0",
+      "marketplace": "EBAY_NL",
+      "title": "Revêtement De Tronçonneuse Modèles MS362 MS400C-M ORIGINALE STIHL 11400801630",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11400801630",
+      "item_id": "v1|267521841209|0",
+      "marketplace": "EBAY_NL",
+      "title": "Revêtement De Tronçonneuse Modèles MS362 MS400C-M ORIGINALE STIHL 11400801630",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11400801800",
+      "item_id": "v1|256166808986|0",
+      "marketplace": "EBAY_NL",
+      "title": "Carénage Ventilateur Scie à Chaîne Modèles MS362 Original Stihl 11400801800",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11400801800",
+      "item_id": "v1|275978607825|0",
+      "marketplace": "EBAY_NL",
+      "title": "Carénage Ventilateur Scie à Chaîne Modèles MS362 Original Stihl 11400801800",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11401214702",
+      "item_id": "v1|384782792261|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl OEM MS362 Metering Diaphragm Pump MS 362 400 1140-121-4702 #GM-R1E7",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11401450803",
+      "item_id": "v1|327255195602|0",
+      "marketplace": "EBAY_NL",
+      "title": "NEW OEM Stihl MS 362/400 Exhaust Casing 1140-145-0803",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11401450803",
+      "item_id": "v1|276003907226|0",
+      "marketplace": "EBAY_NL",
+      "title": "Couvercle Silencieux Tronçonneuse Modèles MS362 ORIGINALE STIHL 11401450803",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11401450803",
+      "item_id": "v1|256187374126|0",
+      "marketplace": "EBAY_NL",
+      "title": "Couvercle Silencieux Tronçonneuse Modèles MS362 ORIGINALE STIHL 11401450803",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11401450803",
+      "item_id": "v1|257553487573|0",
+      "marketplace": "EBAY_DE",
+      "title": "Original STIHL MS362 Schalldämpferdeckel 11401450803",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11404001210",
+      "item_id": "v1|388524332888|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl OEM MS362 M-Tronic Flywheel Assy 1140-400-1210 MS 400 362 C-M #GM-P11A1",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11404001210",
+      "item_id": "v1|275964674528|0",
+      "marketplace": "EBAY_NL",
+      "title": "Volant Magnétique Tronçonneuse Modèles MS362 ORIGINALE STIHL 11404001210",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11404001210",
+      "item_id": "v1|335266833960|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Flywheel 1140 400 1210",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11404001210",
+      "item_id": "v1|266345952564|0",
+      "marketplace": "EBAY_NL",
+      "title": "Volant Magnétique Tronçonneuse Modèles MS362 ORIGINALE STIHL 11404001210",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11404306003",
+      "item_id": "v1|165214919222|0",
+      "marketplace": "EBAY_NL",
+      "title": "Original STIHL Heizelement 11404306003 MS362/C",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11404306003",
+      "item_id": "v1|165214919222|0",
+      "marketplace": "EBAY_DE",
+      "title": "Original STIHL Heizelement 11404306003 MS362/C",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11407924902",
+      "item_id": "v1|276289009312|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Genuine MS362 MS400 Chain Brake Actuator (CBA)  # 1140 792 4902",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11407924902",
+      "item_id": "v1|266384007133|0",
+      "marketplace": "EBAY_NL",
+      "title": "Protection Main Tronçonneuse Modèles MS362 MS400C-M ORIGINALE STIHL 11407924902",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11407924902",
+      "item_id": "v1|256193228108|0",
+      "marketplace": "EBAY_NL",
+      "title": "Protection Main Tronçonneuse Modèles MS362 MS400C-M ORIGINALE STIHL 11407924902",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11447913102",
+      "item_id": "v1|276884335936|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Genuine MS651 MS661 Front Lower AV Spring  # 1144 791 3102",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11447913102",
+      "item_id": "v1|276884325915|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Genuine MS500i Front Lower AV Spring  # 1144 791 3102",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11447913102",
+      "item_id": "v1|275037324218|0",
+      "marketplace": "EBAY_NL",
+      "title": "Molle Antivibrante Débroussailleuse Tronçonneuse Pour STIHL 1144 791 3102",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11447913102",
+      "item_id": "v1|146960692544|0",
+      "marketplace": "EBAY_NL",
+      "title": "Ammortizzatore Antivibrante Motosega Stihl MS661-Adattabile-Rif.11447913102",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11447913102",
+      "item_id": "v1|265417457318|0",
+      "marketplace": "EBAY_NL",
+      "title": "Molle Antivibrante Débroussailleuse Tronçonneuse Pour STIHL 1144 791 3102",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11447913102",
+      "item_id": "v1|257553487397|0",
+      "marketplace": "EBAY_DE",
+      "title": "STIHL 1144 791 3102 Antivibrationsfeder Für Boccole DeSespugliatore Motosega",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11470801701",
+      "item_id": "v1|277628701982|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Genuine MS500i MS661 Engine Cover Grommet  # 1147 080 1701",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "00001410602",
+      "item_id": "v1|234890393153|0",
+      "marketplace": "EBAY_NL",
+      "title": "2 Stihl OEM MS661 Pre Air Filter Bands MS 651 661 0000-141-0602 #GM-L3A1",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "00001410602",
+      "item_id": "v1|287739489786|0",
+      "marketplace": "EBAY_NL",
+      "title": "2 Stihl OEM MS661 Pre Air Filter Bands MS 661 0000-141-0602 #GM-L3A1",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "00001410602",
+      "item_id": "v1|325258187867|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL pre filter for MS461 ,  661   - OEM - 0000 141 0602",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "00009975520",
+      "item_id": "v1|168102712734|0",
+      "marketplace": "EBAY_NL",
+      "title": "0000 997 5520 STIHL SPRING.",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11350281001",
+      "item_id": "v1|276018556801|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL 651 661 661C 661CM Cylinder / Grommet - Insulating Block  # 1135 028 1001",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    }
+  ],
+  "rejected_offers": [
+    {
+      "part_number": "11447901700",
+      "item_id": "v1|306787715471|0",
+      "marketplace": "EBAY_NL",
+      "title": "HANDLE BAR FOR STIHL MS661 MS661C CHAINSAW -ABOVE BAY DR.842 1144 790 1700",
+      "primary_reason": "CONFLICTING_MPN",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    }
+  ],
+  "unfinished_parts": [],
+  "per_part": [
+    {
+      "part_number": "00009374047",
+      "part_name": "Stihl Hose 210Mm",
+      "models": [
+        "ms_362",
+        "ms_462"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11251622901",
+      "part_name": "Stihl Grommet",
+      "models": [
+        "ms_362",
+        "ms_462"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11400071703",
+      "part_name": "Stihl Set Of Carburettor Parts",
+      "models": [
+        "ms_362",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 12,
+      "client_passed": 0,
+      "client_rejected": 12,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11400071802",
+      "part_name": "Stihl Service Kit M-Tronic",
+      "models": [
+        "ms_261",
+        "ms_362"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 18,
+      "client_passed": 0,
+      "client_rejected": 18,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11400110592",
+      "part_name": "Cutaway Model Ms 362 C-M",
+      "models": [
+        "ms_362",
+        "ms_362_c_m"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11400800905",
+      "part_name": "Stihl Air Guide Shroud",
+      "models": [
+        "ms_362",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 14,
+      "client_passed": 5,
+      "client_rejected": 9,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 2,
+      "rejected": 0,
+      "evidence_enriched": 3,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11400801630",
+      "part_name": "Stihl Shroud",
+      "models": [
+        "ms_362",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 21,
+      "client_passed": 12,
+      "client_rejected": 9,
+      "api_calls": 6,
+      "active": 4,
+      "needs_evidence": 2,
+      "rejected": 0,
+      "evidence_enriched": 5,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11400801800",
+      "part_name": "Stihl Fan Housing",
+      "models": [
+        "ms_362",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 27,
+      "client_passed": 17,
+      "client_rejected": 10,
+      "api_calls": 6,
+      "active": 5,
+      "needs_evidence": 2,
+      "rejected": 0,
+      "evidence_enriched": 6,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11400844102",
+      "part_name": "Stihl Shutter",
+      "models": [
+        "ms_362",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11400847800",
+      "part_name": "Stihl Segment",
+      "models": [
+        "ms_362",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 11,
+      "client_passed": 6,
+      "client_rejected": 5,
+      "api_calls": 6,
+      "active": 2,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11401208351",
+      "part_name": "Stihl Lever",
+      "models": [
+        "ms_362",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11401212701",
+      "part_name": "Stihl Cap",
+      "models": [
+        "ms_362",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 6,
+      "client_passed": 0,
+      "client_rejected": 6,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11401214702",
+      "part_name": "Stihl Metering Diaphragm",
+      "models": [
+        "ms_362",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 6,
+      "client_passed": 1,
+      "client_rejected": 5,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "REVIEW",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11401216600",
+      "part_name": "Stihl Lever",
+      "models": [
+        "ms_362",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 6,
+      "client_passed": 0,
+      "client_rejected": 6,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11401216602",
+      "part_name": "Stihl Lever",
+      "models": [
+        "ms_362",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11401223204",
+      "part_name": "Stihl Torsion Spring",
+      "models": [
+        "ms_362",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "NO_LISTING_FOUND",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11401223205",
+      "part_name": "Stihl Torsion Spring",
+      "models": [
+        "ms_362",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 1,
+      "client_passed": 0,
+      "client_rejected": 1,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11401229900",
+      "part_name": "Stihl Buffer",
+      "models": [
+        "ms_362",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 16,
+      "client_passed": 2,
+      "client_rejected": 14,
+      "api_calls": 6,
+      "active": 2,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11401450803",
+      "part_name": "Stihl Exhaust Casing",
+      "models": [
+        "ms_362",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 24,
+      "client_passed": 17,
+      "client_rejected": 7,
+      "api_calls": 6,
+      "active": 5,
+      "needs_evidence": 4,
+      "rejected": 0,
+      "evidence_enriched": 8,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 4
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11401851903",
+      "part_name": "Stihl Choke Rod",
+      "models": [
+        "ms_362",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 11,
+      "client_passed": 7,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 3,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 3,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11404001210",
+      "part_name": "Stihl Flywheel",
+      "models": [
+        "ms_362",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 32,
+      "client_passed": 11,
+      "client_rejected": 21,
+      "api_calls": 6,
+      "active": 2,
+      "needs_evidence": 4,
+      "rejected": 0,
+      "evidence_enriched": 6,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 4
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11404301000",
+      "part_name": "Stihl Trigger Unit",
+      "models": [
+        "ms_362",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11404306003",
+      "part_name": "Stihl 11404306003 Heating Element For MS261 MS362 MS500i-W MS661 C-M W Chainsaw",
+      "models": [
+        "ms_500i",
+        "ms_661"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_661"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 6,
+      "client_passed": 4,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 2,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "REVIEW",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11404403012",
+      "part_name": "Stihl Wiring Harness",
+      "models": [
+        "ms_362",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 3,
+      "client_passed": 0,
+      "client_rejected": 3,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11407924902",
+      "part_name": "Stihl Hand Guard",
+      "models": [
+        "ms_362",
+        "ms_400"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 32,
+      "client_passed": 13,
+      "client_rejected": 19,
+      "api_calls": 6,
+      "active": 4,
+      "needs_evidence": 3,
+      "rejected": 0,
+      "evidence_enriched": 6,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 3
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11440071801",
+      "part_name": "Stihl Service Kit M-Tronic",
+      "models": [
+        "ms661c_m",
+        "ms_661"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_661"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 27,
+      "client_passed": 5,
+      "client_rejected": 22,
+      "api_calls": 6,
+      "active": 2,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11441412300",
+      "part_name": "Stihl 11441412300 Twist Lock MS651 MS661 / MS661C MS500i Chainsaw Parts",
+      "models": [
+        "ms_500i",
+        "ms_661"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_661"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 11,
+      "client_passed": 6,
+      "client_rejected": 5,
+      "api_calls": 6,
+      "active": 2,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11441414000",
+      "part_name": "Stihl Slide",
+      "models": [
+        "ms_661",
+        "ms_881"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_661"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 6,
+      "client_passed": 0,
+      "client_rejected": 6,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11447901700",
+      "part_name": "MS651, MS661 Handlebar",
+      "models": [
+        "ms_651",
+        "ms_661"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_661"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 16,
+      "client_passed": 1,
+      "client_rejected": 15,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 1,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "CONFLICTING_MPN": 1
+      },
+      "first_blocking_step": "CONFLICTING_MPN",
+      "unfinished": false,
+      "decision": "REJECT",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    },
+    {
+      "part_number": "11447913102",
+      "part_name": "Stihl Spring",
+      "models": [
+        "ms_500i",
+        "ms_661"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_661"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 32,
+      "client_passed": 22,
+      "client_rejected": 10,
+      "api_calls": 6,
+      "active": 4,
+      "needs_evidence": 6,
+      "rejected": 0,
+      "evidence_enriched": 8,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 6
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11470801701",
+      "part_name": "Stihl Grommet",
+      "models": [
+        "ms_500i",
+        "ms_661"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_661"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 6,
+      "client_passed": 4,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00000846900",
+      "part_name": "Stihl Insulator",
+      "models": [
+        "ms_661"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_661"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 5,
+      "client_passed": 3,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00000847000",
+      "part_name": "Stihl Slotted Nut",
+      "models": [
+        "ms_661"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_661"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 13,
+      "client_passed": 3,
+      "client_rejected": 10,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00001410602",
+      "part_name": "Stihl Prefilter",
+      "models": [
+        "ms_661"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_661"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 34,
+      "client_passed": 17,
+      "client_rejected": 17,
+      "api_calls": 6,
+      "active": 4,
+      "needs_evidence": 3,
+      "rejected": 0,
+      "evidence_enriched": 7,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 3
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00007917900",
+      "part_name": "Stihl Bushing",
+      "models": [
+        "ms_362"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 6,
+      "client_passed": 0,
+      "client_rejected": 6,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00009530810",
+      "part_name": "Stihl Stud M5",
+      "models": [
+        "ms_661"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_661"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 6,
+      "client_passed": 0,
+      "client_rejected": 6,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00009530811",
+      "part_name": "Stihl Stud M5",
+      "models": [
+        "ms_661"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_661"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 23,
+      "client_passed": 6,
+      "client_rejected": 17,
+      "api_calls": 6,
+      "active": 2,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "00009975520",
+      "part_name": "Stihl Tension Spring",
+      "models": [
+        "ms_661"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_661"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 20,
+      "client_passed": 10,
+      "client_rejected": 10,
+      "api_calls": 6,
+      "active": 3,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 4,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11350281001",
+      "part_name": "Stihl Grommet",
+      "models": [
+        "ms_661"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_661"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 15,
+      "client_passed": 7,
+      "client_rejected": 8,
+      "api_calls": 6,
+      "active": 2,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 3,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11400071001",
+      "part_name": "Stihl Set Of Gaskets",
+      "models": [
+        "ms_362"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_362"
+      ],
+      "gsc_model_score": 19.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_49",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 32,
+      "client_passed": 3,
+      "client_rejected": 29,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    }
+  ],
+  "evidence_registry": {
+    "size": 7513,
+    "hits": 2,
+    "misses": 61,
+    "recorded": 61
+  }
+}

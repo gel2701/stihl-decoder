@@ -163,6 +163,7 @@ export const currentProductionSuites = [
   'tests/phase97_ebay_alternative_search.test.js',
   'tests/phase97_ebay_activation_batch.test.js',
   'tests/phase97_ebay_store_refresh.test.js',
+  'tests/phase100_ebay_partial_failure.test.js',
   'tests/phase86_1_affiliate_click_recovery.test.js',
   'tests/phase81_1_offer_visibility.test.js',
   'tests/phase81_2_homepage_parts_ux.test.js',

@@ -1,0 +1,4945 @@
+{
+  "phase": "100",
+  "batch_id": "queue_46",
+  "generated_at": "2026-12-01T01:22:39.172Z",
+  "complete": true,
+  "live_api": true,
+  "dry_run": false,
+  "used_query_hints": false,
+  "query_mode": "exact",
+  "campaign_id_configured": true,
+  "activation_blocker": null,
+  "preflight": {
+    "enabled": true,
+    "ready": true,
+    "missing": []
+  },
+  "store": {
+    "path": "data/affiliate/ebay_offers.json",
+    "offers_before": 6193,
+    "offers_after": 6234
+  },
+  "metrics": {
+    "parts_in_batch": 40,
+    "parts_in_this_invocation": 40,
+    "parts_resolved": 40,
+    "parts_processed": 40,
+    "parts_unfinished": 0,
+    "parts_already_active": 0,
+    "parts_errors": 0,
+    "new_active_offers": 92,
+    "new_active_parts": 26,
+    "needs_evidence_candidates": 124,
+    "rejected_candidates": 13,
+    "parts_with_no_listing": 0,
+    "parts_listings_filtered_out": 10,
+    "planned_queries": 240,
+    "open_queries": 0,
+    "resolver_resolved_new_parts": 26,
+    "resolver_misses": [],
+    "remaining_parts": 0,
+    "duration_ms": 107922
+  },
+  "quota": null,
+  "accepted_offers": [
+    {
+      "part_number": "11281413200",
+      "item_id": "v1|373099598214|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "1128 141 3200 Exhaust Cooling Plate Fits Stihl MS460 046 Chainsaw",
+      "seller_name": "quality_parts_10906",
+      "item_price": 13.62,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/373099598214?_skw=1128+141+3200&hash=item56de781186%3Ag%3Awq4AAOSwjCle-1Ab&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7l%2FeZEsVdo2WodGNJknUvXGdQrj2tYM6g2cE%2B8YjmU89YyD7lmf78CyXgmAzoNj3BWd7SB6Up11Bsvie2zwko9nPqKRKFGWcu9TOBrz6ClYZlugTHcQhTjsgVxjekZUeCw5sp47TNDk0NddllG6FejNlK%2FK3HAtrd%2B%2BLqXaHyQUJWAmryMi3C%2BgaxUDBccNXE4YWEwktdXCqwWp2zj3LnHIbTczK8P5LLJiQiGZwazW%2FLsYIs08LmEfpKjwspENe4FBo4nGwOiguJGNCSx9dVsQ8kYo1pgSu49OcuvaFDwGRQ%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11281413200",
+      "item_id": "v1|195490282364|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "CHAINSAW MUFFLER SHIELD COOLING PLATE : STIHL MS460 046         1128 141 3200",
+      "seller_name": "the-garden-machinery-centre",
+      "item_price": 8.67,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/195490282364?_skw=1128+141+3200&hash=item2d8420fb7c%3Ag%3Aq7MAAOSwtA5jf8wq&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7nZTg7aIn1ZD2q2PD%2BWBVcWjlmxceVFfAypo1ls3xzt6rRlbUEi7wlJ8Oq736nDzHe4QB%2BuQxYgYTWyQ8BgNsTNWzBeBGBGY%2Fpj3joJY4JYk6RUp8oQ7ZspHCPW7%2FyeIUtqlLkq%2BjOEsLFb5qrMgo81xRGnmdtT59mMuQ%2BGtqL7Uu%2FYvfW5W2tjMixpgikP524V%2FQKpIFFkkKmAgVkfXa9y33sDODfkwaaAiDltKWGIlRPB0dvxc7VKKA9NMZZTCfX9NaibYRaNGsqWuUTDwy7LhtqW1cUFj3lnowbeUet9kw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11281413200",
+      "item_id": "v1|384475676589|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "Stihl MS460 Exhaust Heat Shield Cooling Plate OEM 460 046 1128-141-3200 #GL-A1C3",
+      "seller_name": "hatch4045",
+      "item_price": 18.75,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/384475676589?_skw=1128+141+3200&hash=item5984893fad%3Ag%3AFI8AAeSwoilojDwC&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7kZg9F%2BinIqio%2FxKjXQmSOiJ3SiynqQxeh%2F3iJQ2PdOhpNgmG1d8IrbhItsAYyDVKleW0AKe1Cjj1RJIIZY0Y6aEJevpQN9lxH3%2BIQ1Z2c1TuoyjFk0e2g6L3Hs1zwXEh3fZ6qauxxd%2Bu0zWuZwoG5%2BLj7qMluAUyQih41R9irg4VhYyKYx7WN4ge0vbbJ8nBGCpWeGCMnUKlYaaSFmP%2FnS1UkrY%2BGMGuXx4ua1MtNbOyw2sdyGWhah4RKX%2FJ1IF7Rqxg5vJQHOhZQItBoAW%2F6H3NY2xBucP5rKecAIYTZoxA%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11281413200",
+      "item_id": "v1|265751741519|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Exhaust Cooling Plate for Stihl MS460 046 Chainsaw Replaces 1128 141 3200",
+      "seller_name": "copleytechsales",
+      "item_price": 5.15,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/265751741519?_skw=1128+141+3200&hash=item3de009c44f%3Ag%3AkVQAAOSwLr5itiF0&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7lTrHuYkubJn3FcqmW6WxloSAv94mDxavvBXtL69Ya%2FI%2BD90WyaiuGGqWfU1vC1Jisposz1BU6dJfovMgl5Y2Au0EPcgLNncFJMhbpPFOlVZ6WNXVVkFLN1bGwwj9ETzNZJQ2nkEjpOYT5nyorEGdCphHs21JG1eNm75tVhulideX5%2FKX9yRsqHgH7rYRK%2B2NWDPqg3fWAIBktwaS9BhfOJQ3nXLXdwDrE0f0iek5mwnZ4E2AFlIkIfVZbHWWWlH%2Becyeu8c31couKBGbgxPs%2B5ERwec8CW%2FG00Rb%2BcLJbYhw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11281413200",
+      "item_id": "v1|154517587797|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Muffler Cooling Plate For Stihl MS460 046 PN- 1128 141 3200      FM9-10",
+      "seller_name": "land000",
+      "item_price": 14.37,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/154517587797?_skw=1128+141+3200&hash=item23f9f74755%3Ag%3AuNgAAOSwmA1g4iIf&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11281413200",
+      "item_id": "v1|226200910898|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Proline® Cooling Plate For Stihl 046 MS460 1128 141 3200",
+      "seller_name": "sawzillaparts",
+      "item_price": 8.8,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/226200910898?_skw=1128+141+3200&hash=item34aa9ffc32%3Ag%3AIQsAAeSwgglqGeti&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11281413200",
+      "item_id": "v1|274649876128|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl Ms460 - 046 Cooling Shield Replaces Oem 1128 141 3200",
+      "seller_name": "laurelridgeequipment",
+      "item_price": 9.95,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/274649876128?_skw=1128+141+3200&hash=item3ff26886a0%3Ag%3A3L0AAOSwE1pgA1-g&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11281416300",
+      "item_id": "v1|385092544368|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "Stihl MS460 Air Filter Baffle Rubber OEM MS 460 046 1128-141-6300 #GM-G5C1",
+      "seller_name": "hatch4045",
+      "item_price": 12.01,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/385092544368?_skw=1128+141+6300&hash=item59a94de770%3Ag%3ASXoAAeSwcldolUH5&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7ll2E6EUmXX4PijQYz4b%2FHqR1LNI65BUnh8BiwUVlTbt02p4SLjqZxx8e25ekoEInxzRGAS2xShgr00LdtFs3qjrWqq8jy7PrenV4a3gscfJi5JurvlpGQacsrlSPp6W7K4DlQy1VmbQ6RzcaTiPuip9xHNxZDOUeokwPzupUtMfh0urDq6nnDdA27FkT0hZDJKrT5is0Eg%2B55SNpkmTVZOUCT4EYcVM0dicKp64mPtBzJexIqWLc4C7oUrbc0K4y3bTpHmgexrFX%2BBx51YsWJSfLqRtE%2BJBHd1sMC5H9WZUA%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11281416300",
+      "item_id": "v1|188522864080|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Intake Air Baffle 046 Magnum MS460 Magnum MS460R 1128-141-6300 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 14.33,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/188522864080?_skw=1128+141+6300&hash=item2be4d69dd0%3Ag%3AONIAAeSwQJpqMiU9&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7k7vgvnIDTiblcbjWctADPVq%2FzF4GqugEGXJeFzhQeFZNkhdfS0NHt%2BoFZ5mqsvGnY%2FaeXZUVfY%2BzQiMGOLnyACKiydRcS5ArO5GZTUVHP%2FFEpHUbAEFkkE5m52KrDz5gn3lLN%2FJLl5cquSwKKyS4IhkSrVrV5pHY6iA%2BTkcMr0Rz4bPY6MfHkxLbHtX1sSnQ48VUtqcg9g2bhDLoVonlN02rWt1vlAJBjaOwuVswqMUjsZYLZfuKVXYabz%2FReEHRTk1%2BXfeW5Mn3HdiKeIr3psViSGCKNOL%2BIr%2FKwp2JZ55Q%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11281416300",
+      "item_id": "v1|274058669269|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Genuine 044, 440, 046, 460, Rubber Air Baffle. # 1128 141 6300",
+      "seller_name": "outbushman",
+      "item_price": 13.59,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/274058669269?_skw=1128+141+6300&hash=item3fcf2b6cd5%3Ag%3AodsAAeSwS0BqWFVP&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11281416300",
+      "item_id": "v1|117543373876|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl Air Deflector 1128 141 6300 For MS046/MS460 Chainsaw, Black Plastic, 1 Pc",
+      "seller_name": "tinerzz",
+      "item_price": 14.33,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/117543373876?_skw=1128+141+6300&hash=item1b5e218c34%3Ag%3AdrIAAeSw8RJrCDha&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11281416300",
+      "item_id": "v1|235579614572|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "NEW OEM STIHL AIR FILTER BAFFLE 1128-141-6300 O46 MS460 C MS460R MAGNUM —B12",
+      "seller_name": "robzgarage",
+      "item_price": 473.62,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/235579614572?_skw=1128+141+6300&hash=item36d9a3a56c%3Ag%3ATTUAAeSwOotpS-Ur&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11281416300",
+      "item_id": "v1|256348424872|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "USED STIHL OEM  1128 141 6300 Air Intake Baffle MS 460 Magnum",
+      "seller_name": "jercosum",
+      "item_price": 13.28,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/256348424872?_skw=1128+141+6300&hash=item3baf8e8aa8%3Ag%3A2uQAAOSw-GxlgmFf&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11287901754",
+      "item_id": "v1|136504353269|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl 11287901754 1128-790-1754 Griffrohr NOS NEU genuine xl16431",
+      "seller_name": "die-moped-metzger",
+      "item_price": 79.9,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/136504353269?_skw=1128+790+1754&hash=item1fc84b21f5%3Ag%3Aw4IAAeSwxFNo1AEZ&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11287901754",
+      "item_id": "v1|136504353269|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl 11287901754 1128-790-1754 Griffrohr NOS NEU genuine xl16431",
+      "seller_name": "die-moped-metzger",
+      "item_price": 79.9,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/136504353269?_skw=1128+790+1754&hash=item1fc84b21f5%3Ag%3Aw4IAAeSwxFNo1AEZ&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11281400609",
+      "item_id": "v1|235139045967|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "Stihl OEM MS460 Muffler Assy MS460 046 MS 460 1128-140-0609 #GM-B1A1",
+      "seller_name": "hatch4045",
+      "item_price": 110.59,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/235139045967?_skw=1128+140+0609&hash=item36bf611a4f%3Ag%3A6ksAAOSwa1Zk37pI&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7lOrSw4wyCl2xSwt3BD9m7N1j7DUGaJJxbjo9h7pyWt2NsDaWFQY4eDi2E5rW94SGLBzYulVBZUrS2NVC3tX40BMlcmFn9RGeet8Ayci%2BRzi%2B97cmJCpoWkPAe4Of1G1%2FrC9caJ%2B7Ihk1%2FwEL7lvJ3Zm3dGG%2F3SyasSE2u56F4CpCGrJ%2FOjwNfCwQkz09g%2F%2BJ3zJx4nJ%2BLMPArcBSUgpJgZER9IhZGhAeLDVzR6ik%2FnMLXnDMsbM%2BIyIHHiyVwgnEhh%2FtscTUvgwxJxcYk5kixuWtzh1avBXVCzK7UZCA5uEw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11281400609",
+      "item_id": "v1|171809833791|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Muffler for STIHL 046, MS460 - MS 460 Magnum/Arctic Chainsaws [#11281400609]",
+      "seller_name": "dandrikop",
+      "item_price": 41.15,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/171809833791?_skw=1128+140+0609&hash=item2800aa033f%3Ag%3AI1gAAOSwyltZOb0R&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7l2%2BcK59D04Met%2FilEH1kXdP8ABt8hQiAPAnxil%2BNayZFTAaxWzk2f34B2PUmhZ5ZgOa8qXTHZK1Ak9aKHKBUtN%2BJBlZKYcMxxtfifgGv%2Bf1uyiWf3XtPvqKcS6QTg%2BTGm01nPBr92YwFVQ8%2Bb7uFCB99zyhDB5%2FZuxL7DaowRjyLOqJW1e2gpzIlNKZRRPsOZezeb4CaLUR6rCJF69sVguFVIJ4jQyo1csdMpHefYixovF4Nj3arIJrd8IBHCZVpGWDCct40iWyvDMMvnfuzVoUZGV74pWGnCOl5H%2BsPvuTA%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11281400609",
+      "item_id": "v1|185820673084|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Muffler Assembly 046 MS460 Magnum 1128-140-0609 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 140.46,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/185820673084?_skw=1128+140+0609&hash=item2b43c6743c%3Ag%3APgMAAOSwwKJkFyRe&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7l3mtsfoAE1NMxkRYlJFWtVdKdnq5g22M2Nq0UZjxlIsZTTs9RaM%2BGDKEpEUMzDmbUfvcPuXC%2FHMJjxx%2FdHVxTbhLFOuw1THABxfyYNrasl6tXupQM8B%2BVMLqJKCkSNyo%2F1KWQ4lracnIgMfLlbGuUOXdEVqiLg3jgAxCDXMFBzrhMjKjwetSdPFH4DS%2BPxWcJ1Zb28qgYqzhK172R8MLyNDrTsphfm02FNlpHejebjUtIQ5ex3GlcrMk7qSkhuCuEC94IjgPnSWhwSeZguNLeM7IJ3GUuvZfLfhXHHoMvNfg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11281400609",
+      "item_id": "v1|234199810623|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "NEW OEM MUFFLER TAKE OFF FOR STIHL 044 046 MS440 MS460 CHAINSAW  1128-140-0609",
+      "seller_name": "customchainsawparts",
+      "item_price": 60.85,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/234199810623?_skw=1128+140+0609&hash=item368765823f%3Ag%3A6AAAAOSwduhhS3n3&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11279671502",
+      "item_id": "v1|233852930698|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "Stihl MS390 Model Name Tag OEM MS 390 1127-967-1502 #GM-J2D6",
+      "seller_name": "hatch4045",
+      "item_price": 10.45,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/233852930698?_skw=1127+967+1502&hash=item3672b88a8a%3Ag%3AiKcAAeSwpLBogGxe&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7k%2B28KDs36qG%2FXo6M2BWT1owznZAo5JHq%2FTn9zQi7Snp2chgMt%2FezSv7v8XlB9B7ROLurFsh8TDQ4%2Bl%2BSa5OFsP1pBJWEUeuGK0FrDc8NaxWurT9%2F9RuscS7bMcs9hyMoiNmMewM%2F0qe%2FzCPkKi89EuqKlXz6Qoy2NP1PQAexi63PJM7J%2FbGb8oo%2BEdsTfh6Pgv4XGj5SUXZxVHnPeqJYDPKkjVB7lI%2FZn8AvvqjQWzZSn3s2Z5VDE49ij3%2BJYjdRP1HzTzgRhIpn7ghjTu7DyUqTcCD15B7P8CI23XgXqSkw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11279671502",
+      "item_id": "v1|117107016357|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "GENUINE OEM ✅STIHL MS390 Model Plate Name Badge 1127 967 1502",
+      "seller_name": "maxxedpc",
+      "item_price": 12.71,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/117107016357?_skw=1127+967+1502&hash=item1b441f42a5%3Ag%3AsoAAAeSweARpw2TE&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11279671502",
+      "item_id": "v1|256818569611|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL CHAINSAW MS390 TAG MODEL PLATE BADGE ( 1127-967-1502 )",
+      "seller_name": "slick2228",
+      "item_price": 7.69,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/256818569611?_skw=1127+967+1502&hash=item3bcb94618b%3Ag%3AFeEAAeSwhZNnsMGJ&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11279671502",
+      "item_id": "v1|366702325023|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "NAME TAG MODEL BADGE PLATE FOR STIHL MS390 CHAINSAW 1127 967 1502 ---  UP 639",
+      "seller_name": "customchainsawparts",
+      "item_price": 12.12,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/366702325023?_skw=1127+967+1502&hash=item5561296d1f%3Ag%3ASOkAAeSwkIlqvVGp&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11279671502",
+      "item_id": "v1|306713818888|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl Typenschild MS390  11279671502",
+      "seller_name": "gerhardb1965",
+      "item_price": 12.38,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/306713818888?_skw=11279671502&hash=item4769917708%3Ag%3AG1sAAeSwgkVpagNf&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42263500503",
+      "item_id": "v1|187522887667|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Fuel Gas Cap HS45 HS74 HS75 HS80 HS85 4226-350-0503 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 13.22,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/187522887667?_skw=4226+350+0503&hash=item2ba93c2ff3%3Ag%3AMqoAAeSwEppor0iS&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7m0Bo%2FiO9BkKHgK0IAiXexC2sA7VihJOzsIVyYuCsLTMU2k30H2jv1KmcQtUTH%2F9I7UWhY4lXglFYRnRsPh0trO4uYmVcXR2m7jGbkA2iNWNQEcaasZQStyoLGvh9lf6uXScGGOV3TUxa4sYNboQFeyfPuuZsYgvE8zND92F%2B5oE%2BpNqRWv90dNfPWdYiMLEnctlJa8YRaAsR9B9OjaBeGxPD9u92nDSNoKU%2FKXQgOI%2FvHfW86xVcj5yJqlGVk7e9HOUalqOI6q8r7ZhbuONJgdu9vPpZD8FRcLVtEFLgc2xQ%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42263500503",
+      "item_id": "v1|117530377655|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Genuine STIHL Filler Cap 4226 350 0503 fits HS85 HS45 HS72 HS74 HS75 HS76 HS80",
+      "seller_name": "simsgardenmachinery",
+      "item_price": 13.39,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/117530377655?_skw=4226+350+0503&hash=item1b5d5b3db7%3Ag%3A4OQAAeSwiXpq%7EviT&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42263500503",
+      "item_id": "v1|276061842182|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Tappo serbatoio tagliasiepe modelli HS45 HS72 ORIGINALE STIHL 42263500503",
+      "seller_name": "newgardenstore",
+      "item_price": 12,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/276061842182?_skw=42263500503&hash=item4046916b06%3Ag%3AcWwAAeSw-PdqvOdc&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42280841100",
+      "item_id": "v1|135138981285|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl BG 55-Z OEM Spiral Housing 4228-084-1100",
+      "seller_name": "smiths_stuffmart",
+      "item_price": 18.8,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/135138981285?_skw=4228+084+1100&hash=item1f76e935a5%3Ag%3AhQcAAOSwoP9mjGG8&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7kr1GrHSoytM9L%2BD%2FO7%2BfCGSRjFZa8MiHRG1WgXev%2BkETsLqENTcH2f83I3uUSkg7V6xvDhVg89ssHKo5LUTg%2B8gRYrpGdQfYffo3z686N1M%2FDna4ZWQsFW2WFfbQvlo7Sb1FY8l4LR48zTGuDxM08XXhFTP32KTqif1fDzQaFrQbA0Y24kEXycomoA3tLdTQMEGoIE2hCEvqZ7Y8ImVxyfBBEnKF%2FBqFHp%2FFyMXVPr5ROLcXoLM3Y7DQz%2B3iI89--v8hQ8LtkYVIHED0D5noonVKOjjckmnKHXFKU70mZdfw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42280841100",
+      "item_id": "v1|405252742878|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl 4228 084 1100 Take Off Part Spiral Housing for Blower  OEM ",
+      "seller_name": "usermyers",
+      "item_price": 7.96,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/405252742878?_skw=4228+084+1100&hash=item5e5af21ede%3Ag%3AUpIAAOSwWOtm9eQa&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7lWFbYbeY1RzNjk3trCKsbqpL8L7fcF5y6pHagMHySvCRuUcrtP5Fk0ZHdlts8cu4Y22R0RLvBVYL5oCoP4HUdtYV%2FclXn33QFDKcRgh7gs1mF%2BFtphYI1WPY3eUkw%2BfCNUBxkb3U5jW4POhuDLReERx%2BS2simB2HOyyBlNNiub%2FtTNVHXe11Rq1w2yDVaR6HrL17Jlry4U4NDQLjqBoW5dTppbk2nxrnVnOSU%2Bf3LApPqzx63liHA2bkEmyDQl90vtt1xCfCbRXVGn3WIa%2FmZ6BOTMuR%2FDQuxOraihnVgUJQ%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42280841100",
+      "item_id": "v1|227329621530|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "GENUINE STIHL BG/SH 85 FLYWHEEL HOUSING PT NO 4228 084 1100 A",
+      "seller_name": "harrim0158",
+      "item_price": 14.48,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/227329621530?_skw=4228+084+1100&hash=item34ede6be1a%3Ag%3A8RUAAeSwHPhp-Lca&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42280841100",
+      "item_id": "v1|287218460589|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Spiral Housing 4228-084-1100 Chainsaw Part FREE SHIPPING",
+      "seller_name": "dhk19",
+      "item_price": 24.34,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/287218460589?_skw=4228+084+1100&hash=item42df8de7ad%3Ag%3A5MIAAeSwk6RpttkO&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42280841100",
+      "item_id": "v1|225940245899|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl HS45 Hedge Trimmer Starter Base Adapter Plate 4228 084 1100 OEM",
+      "seller_name": "sawpartsbybechtold",
+      "item_price": 16.59,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/225940245899?_skw=4228+084+1100&hash=item349b168d8b%3Ag%3AxxcAAOSwKBBlkv6v&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7k9nXOvQl0Ik0kySvpp3N8apupH0HnV%2FlA5xygNGIsjaPiDkowjKxuLfw1T0ANfu0jLNYMtamoqQ6KFwVrb2IjbGTDp7DM0KRX%2BPFtrcxVZ2Zs%2Bgb8H9wOCwoE7Mf10y4MMP87AGFzVmiPuTalYxJxQyV0mKWIBWYZFoL9dT9tIRzs%2BnZVPI%2B%2Fv1IPVfQUImjX2xbpofAXS22v82dcr%2FUlXoq2%2FvBsxZTaP0bpyRtUCcjKN6S%2BPKn%2BucaZ9pdWH5jnjrUEpMooms8Pd5pcG57r7BOvOLUZIh9h%2BEeo4bKZhLw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42281829300",
+      "item_id": "v1|298451767908|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl OEM Half-Throttle Button # 4228 182 9300",
+      "seller_name": "csservicecenter",
+      "item_price": 4.43,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/298451767908?_skw=4228+182+9300&hash=item457d1c9264%3Ag%3AWuQAAeSwQONqPTdl&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7n9B%2B5erK6jGIvG2l6FwJeGj6p99WEc6JoRDd4vZ%2BeGqrdWWW8R0h8JIgTqEURISoMQMHnmH5HxlE92Wxn9Osx%2B3d7qmUn171cw64G9XyykUH%2FaY8x6e%2BsuUCrMxJRJKukpBICcXmWLEiZa7yOWaY6uZ%2Bunth6K4ABUyN%2FdUFoh3l5vc1Fn2ce2lSBrcI3d%2Bale5aLd5M9ibeKsxaj8yIZlB%2BExXajlvlsr3qgXYSxg6N7hTXpph4dFa70t0gNuhdhcbg6CfyoOT4qTo%2BJrgu%2FUR2JI8c059cw4NUYOnYKLCw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42281829300",
+      "item_id": "v1|840069203670|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Starting Throttle Lock HS45 HS81 HS82 BG55 SH55 4228-182-9300 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 9.9,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/840069203670?_skw=4228+182+9300&hash=itemc39806c6d6%3Ag%3ATHAAAeSwD1xq4jiY&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7lKMR24hhabIj9TfGiYSD%2BjwpHPYdup10eRSa%2BOWznQKXRzebB7ut3Grkwq1ZIm0Gxs5fJ6m%2FqNNJd4lMEh0WI5%2B9mMPBSGmlUya4kFgFhK2XmATFixHTWVCWKLnlu3fYCx7iankC5%2BHznJbIkhvFiKLCV%2FH1Sk90WHNKoh%2B1q2A6kyzmtGs7SghKgJ4g5O%2BYjjHbiPmqXi3KFvLWf%2FoJicix%2B8IfpEbiB1hMcSlBUaZwWw%2BQ10bzLOuDF4U0wWimMBJniroAJJpPCnTsRmQPC8hST7VfG0AQoSqIsBuolMKg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42281829300",
+      "item_id": "v1|126763224827|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl 42281829300 4228 182 9300 Startgasknopf NOS NEU genuine xx25956",
+      "seller_name": "die-moped-metzger",
+      "item_price": 9.5,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/126763224827?_skw=4228+182+9300&hash=item1d83ad4efb%3Ag%3A654AAOSw8HRnK5yN&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42281829300",
+      "item_id": "v1|137686147433|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "New Stihl 4228 182 9300 Half-Throttle Button Genuine OEM Replacement Part",
+      "seller_name": "clickonlinesales-cab",
+      "item_price": 11.01,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/137686147433?_skw=4228+182+9300&hash=item200ebbe169%3Ag%3Ax7QAAeSwYtNqlsZe&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42281829300",
+      "item_id": "v1|306159501268|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl OEM Half-Throttle Button # 4228 182 9300",
+      "seller_name": "chanc-swans",
+      "item_price": 12.71,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/306159501268?_skw=4228+182+9300&hash=item4748873fd4%3Ag%3ATLsAAeSwHDpnyJZt&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42287909200",
+      "item_id": "v1|187398368770|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Blade Cover Scabbard 18\" HS45 4228-790-9200 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 23.18,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/187398368770?_skw=4228+790+9200&hash=item2ba1d02e02%3Ag%3Ak7QAAeSw%7E9NobWZ8&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7l4eMBlxn1Z%2BYwr5marIdWe10N1LkIw5Tihrexp%2BS6DuQeNdvRJ5%2BLVtQ7HgsVpgyxvYIB2a9S3%2FMj6h9PyNlW7KjfyOvA7Is46aX0a55T7msgQyf%2BocWsnpiM4YMuajFy6HpTqmnKlgST9YRR%2FJC3rLAHwMFJzoiqH7%2BtQmD6t1HGFSRx1xN2pTzK%2FRz2oGMccBUOWn7qt5TPMulCDtlgP96JTmXafK6DdgPgxoXB0u7sEEeMQWYDdjWv6Ldgd8XHqsIG2RPkkU2mf7YSbjOOK4ZgJRORnhCQ%2FT50ZX4a0fQ%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42280841102",
+      "item_id": "v1|137614218532|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl OEM Engine Spiral Housing 4228-084-1102 BG50 HS52     /C131",
+      "seller_name": "brunter_34",
+      "item_price": 12.16,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/137614218532?_skw=4228+084+1102&hash=item200a725524%3Ag%3ADLQAAeSwjWhqfNxm&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42280841102",
+      "item_id": "v1|155267814818|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl OEM Engine Spiral Housing 4228-084-1102 BG50 HS52 - Great Condition",
+      "seller_name": "usedmowerpartsngenterprises",
+      "item_price": 18.8,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/155267814818?_skw=4228+084+1102&hash=item2426aed5a2%3Ag%3A0-IAAOSwbs5jetAJ&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42280841102",
+      "item_id": "v1|155578676569|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl OEM Engine Spiral Housing 4228-084-1102 BG50 HS52 - Good Working Condition",
+      "seller_name": "usedmowerpartsngenterprises",
+      "item_price": 14.37,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/155578676569?_skw=4228+084+1102&hash=item2439363559%3Ag%3AhJQAAOSwMQ9kc9TE&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42281200615",
+      "item_id": "v1|236344924993|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "Stihl Carburetor Zama OEM HS45 HS 45 4228-120-0615 Trimmer #GM-J8E1",
+      "seller_name": "hatch4045",
+      "item_price": 51.95,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/236344924993?_skw=4228+120+0615&hash=item3707415b41%3Ag%3A388AAeSw6M5o0sMO&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7nVlgBgXndVC3ckBUPQTwslt7Gl3viAwV28UTVyX6Xib8pvXyoYjm9Rq3DzenHF7gb3XCVmgunR6dcJW61Rd5KdDUA9Encxy1QE3loZoNKZG2FWmHkwIO%2Fop2ahZOA2fcACjJdbOfaw2pVQQ4zOEE5VbuaI0KRcYhZ3f6NBcA4D5XT23rKzA4F6h%2B7XeXyKmP7M0lcyDElmxmBcRQUrf%2Ft%2F9ZGqtX5RH%2FLWuw5EyCj6pmI97cvI77XPXaj428THt1mRP%2BkrU3OEoUtXfBTSBUoj0DkzCKvun7AhasxrpBTxqw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42281200615",
+      "item_id": "v1|820298179416|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "S213  Stihl 4228-120-0615  OEM  Carburetor HS45 HS 45",
+      "seller_name": "wurknman",
+      "item_price": 60.69,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/820298179416?_skw=4228+120+0615&hash=itembefd94e358%3Ag%3AI8MAAeSwnUxo8r04&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42281400600",
+      "item_id": "v1|374256081280|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Original Silencer Auspuff Stihl HS45 HS 45 2-MIX Ersatzteil 42281400600",
+      "seller_name": "aland89",
+      "item_price": 15.51,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/374256081280?_skw=42281400600&hash=item5723669980%3Ag%3A-ZsAAOSwVlhjI1jb&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42281400600",
+      "item_id": "v1|374256081280|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "Original Silencer Auspuff Stihl HS45 HS 45 2-MIX Ersatzteil 42281400600",
+      "seller_name": "aland89",
+      "item_price": 15.51,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/374256081280?_skw=42281400600&hash=item5723669980%3Ag%3A-ZsAAOSwVlhjI1jb&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42281625005",
+      "item_id": "v1|158300037941|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl Genuine HS45 Brake Spring Lever - OEM Used - 4228 162 5005",
+      "seller_name": "shoresmallenginepartsandaccessories",
+      "item_price": 9.45,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/158300037941?_skw=4228+162+5005&hash=item24db6ae335%3Ag%3ARecAAeSwYWxqqzdt&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42281625400",
+      "item_id": "v1|158300038971|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl Genuine HS45 Brake Band - OEM Used - 4228 162 5400",
+      "seller_name": "shoresmallenginepartsandaccessories",
+      "item_price": 9.45,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/158300038971?_skw=4228+162+5400&hash=item24db6ae73b%3Ag%3AdW8AAeSwMaJqqzfC&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42281627900",
+      "item_id": "v1|158300036843|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl Genuine HS45 Brake Spring Assembly - OEM Used - 4228 162 7900",
+      "seller_name": "shoresmallenginepartsandaccessories",
+      "item_price": 11.55,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/158300036843?_skw=4228+162+7900&hash=item24db6adeeb%3Ag%3AHCQAAeSwelRqqzgF&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42281627903",
+      "item_id": "v1|117493541017|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl Clutch Spring 4228 162 7903 42281627903",
+      "seller_name": "daltonsatvs",
+      "item_price": 38.51,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/117493541017?_skw=4228+162+7903&hash=item1b5b292899%3Ag%3AB7AAAeSw%7Eahq49lk&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7mI3OsXt1XPX1VgMC%2BVXf7ApOGTIPeH6y8REXN3cm%2Bvzu35g3LaGMwGN%2BIiK0mGgE6AcpSAZcEsTYIzTAl1Tt9d5FS6oMmx0Dj1NiH6MNa79xn4vaWXWt0TNn0%2Fx2Cb%2F8IWSfcYzcuA3%2FEiSxdUs68OWrWUVCs1zitELJumZvp5f9QHOB4vm1qbTZhES5Bn9rjFVynCHdUkVioBiQb%2BybcvKRv49NOGPrK53XX5vERu4hN1CHtuGLbofpOKYt%2Bnss6jerojry4rRoxTwdYMQBzYnKwkKJPFzxOU4kHqfRVGDg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42281627903",
+      "item_id": "v1|297085506903|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "NEW STIHL Oem Tension Spring 4228-162-7903",
+      "seller_name": "chanc-swans",
+      "item_price": 11.06,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/297085506903?_skw=4228+162+7903&hash=item452bad1557%3Ag%3AxDsAAeSwo4ZnyJWd&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42281627903",
+      "item_id": "v1|117493541017|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl Kupplungsfeder 4228 162 7903 42281627903",
+      "seller_name": "daltonsatvs",
+      "item_price": 38.51,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/117493541017?_skw=4228+162+7903&hash=item1b5b292899%3Ag%3AB7AAAeSw%7Eahq49lk&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42281801101",
+      "item_id": "v1|186033838329|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Throttle Cable Assembly HS45 4228-180-1101 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 50.84,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/186033838329?_skw=4228+180+1101&hash=item2b507b18f9%3Ag%3ALj8AAOSwDlFdbGwP&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7nTpO%2FT6SZgTYLrjsN7sHhAETgyg5jE2EEtia7IPfTwCsbtRSC9tSX7giLKNCzCcFD78os81eenXibegSaa17s%2F3W4TJtRcdOJT8pIgvRdCZ%2Bu4lj9NIQoRb%2BP6L2wel3BLB6YZxZOiOfYiNuR5W8iGG4%2B%2Bu%2F68O5R56C67RM70rFpWM6vKconB5ouuTKgGT8G%2FB230opYnjCBGkb1AHUa6x90a5Xo%2BSyoBt%2BRop21nztpegjgnMhFD2SQeSoDzqDJqHAKw7z58pXH%2BueAQWf1JZVBfVOKRJud1q%2F7zp3ET1A%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42281801101",
+      "item_id": "v1|185505097768|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Throttle Cable Assembly HS45 4228-180-1101 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 40.88,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/185505097768?_skw=4228+180+1101&hash=item2b30f72828%3Ag%3ALj8AAOSwDlFdbGwP&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7kK%2Bhh6qFdwZpjvdHTKbqNxMioV%2BcQ7yKvbDr4wbXdghfgi5RlIy%2FtxRe1jWg2KgP5iu82fRLpt1LFsWZi%2FjBWjIrXwAa9KKJ6TLDBX8OAgFyI%2BdBeskpe4xEBPDfq17o4en55p5ZO8V6RQtkYBh77Zdb2swThZ5qaN8SL8e2YS5mQCuCWqGQUcNWheqfwJ4skg2VXGIZMmL%2Bq20nEn0t4S1%2FA1XGYIyycds6DImFWvE%2B0KyXeVLf4JdUl3U0ketyfeinS2LF9d1kXaSHxKviPF7%2BEs2LsoyLVDoCm2EbVaHw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42281801101",
+      "item_id": "v1|117493533723|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl Throttle Cable 4228 180 1101 42281801101",
+      "seller_name": "daltonsatvs",
+      "item_price": 63.32,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/117493533723?_skw=4228+180+1101&hash=item1b5b290c1b%3Ag%3AE4sAAeSwDKtq49hx&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7mkKCg6yMcCU%2Bk%2F8Guu9KrhvWZfw%2Fu2hgKooE9tbjhpWLga%2F6wtPc8azMoOCYHAbwPMlLyx87eMuFmXrfkZhBRcTqAhLgYr5crkLd0dZ%2BTXpKDW1ga%2Fz2XmAO5lEJVmRVb30I%2FG7G2bIA6rTgfnO15E8035%2Bz%2B4N2Cx3g6fevAgGxv0E9%2BbsgzF1eQALzb1s%2BSH0q6VMmQfAskZP%2Bl3QAqoKh9TtTqTsdTdFR%2FnRC3yyEEKJ1rIriNsm%2F7IMwzy9%2FisNCizIR4bmdZ78BmTudJRXeeR11w9IHPSEMH65WxD3Q%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42281801101",
+      "item_id": "v1|336878064719|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Throttle Cable Assembly HS45 4228-180-1101 Genuine OEM",
+      "seller_name": "nunormtech",
+      "item_price": 38.72,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/336878064719?_skw=4228+180+1101&hash=item4e6f7f544f%3Ag%3A%7ERUAAeSwVZVq3t-Q&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42281801101",
+      "item_id": "v1|187753326806|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl HS45 HS 45 Hedge Trimmer Cutter Throttle Cable 4228 180 1101 Genuine",
+      "seller_name": "lawnmowersparesukltd",
+      "item_price": 37.67,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/187753326806?_skw=4228+180+1101&hash=item2bb6f868d6%3Ag%3AUgcAAeSw74xpJcam&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42281801101",
+      "item_id": "v1|257553487816|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Gaszug Für Heckenschere Modelle HS45 ORIGINALE STIHL 42281801101",
+      "seller_name": "newgardenstore",
+      "item_price": 35.85,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/257553487816?_skw=4228+180+1101&hash=item3bf76257c8%3Ag%3AySwAAeSwTJFq4sg3&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42281801101",
+      "item_id": "v1|256195541817|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Tirante acceleratore tagliasiepe modelli HS45 ORIGINALE STIHL 42281801101",
+      "seller_name": "newgardenstore",
+      "item_price": 35,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/256195541817?_skw=42281801101&hash=item3ba671bb39%3Ag%3AySwAAeSwTJFq4sg3&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42281820800",
+      "item_id": "v1|187420663412|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Lockout Lever HS45 4228-182-0800 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 12.12,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/187420663412?_skw=4228+182+0800&hash=item2ba3245e74%3Ag%3A0rsAAeSwFlRoeUzn&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7lyv53t7WjkTSNEJbotPh20Z89LbsT9ZhNZuf6Y70nHeAiUnRyS4LvKC%2BNRHjmykF77PMPRoX6K%2BUDXgv8yUV9cQgD9mffWnPQESxO5MzQMg88AjWU6UTqKKjbNFvnoeFxtL85g3AieutNK%2FXammMVQQjDaglvZQLKan9ni5qmT9zLgtAKeGsXXM5snK3C9xsbd8rKJijktXoKaQL8OhFmk4sV8WeagXQBFZ9JOnCqzXUhtXYrU%2By3dMSB7f1zSriWo9MwZiGzAqKLa3IvKCUkh2OgMRbCKAWBRNylH4YMMQg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42281821000",
+      "item_id": "v1|267286488928|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Grilletto accelerazione Stihl 42281821000 ORIGINALE STIHL - 4228-182-1000",
+      "seller_name": "newgardenstore",
+      "item_price": 8,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/267286488928?_skw=4228+182+1000&hash=item3e3b842760%3Ag%3AUWkAAeSwUwlq4PDh&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42281821000",
+      "item_id": "v1|257260417748|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Beschleunigungsabzug Stihl 42281821000 ORIGINAL STIHL - 4228-182-1000",
+      "seller_name": "newgardenstore",
+      "item_price": 8.26,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/257260417748?_skw=4228+182+1000&hash=item3be5ea72d4%3Ag%3AUWkAAeSwUwlq4PDh&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42281821000",
+      "item_id": "v1|278066432935|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Beschleunigungsabzug Stihl 42281821000 ORIGINAL STIHL - 4228-182-1000",
+      "seller_name": "newgardenstore",
+      "item_price": 8.19,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/278066432935?_skw=4228+182+1000&hash=item40be0d0ba7%3Ag%3AUWkAAeSwUwlq4PDh&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42283500410",
+      "item_id": "v1|186223487273|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Fuel Tank Assembly HS45 HS52 4228-350-0410 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 71.86,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/186223487273?_skw=4228+350+0410&hash=item2b5bc8e929%3Ag%3AcTwAAOSwh-1liRuY&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7m0i942DXzeu9xSDWTKQOgOwg8lOQgSvE0zW2Xjz02BLtJ22RykQ%2FpJSKO3MzV%2FhuYaTb5gnTT7m4f9tIg8LobGCQ3ZV%2BjLIa6aMZsuiBAEad8RdYZNCnbKyq%2FSsjVMFvaVhIn%2FShDd2kfO5hiqA9h2WzwytskRsd%2F8kT%2BgrwoRysyc7bO%2Bp7tKNw%2FbJ1dvAU8MSzmjcL19naOET3K4EEmfMwyIPzPSW9Rfauj%2BWl346n1bZEU1gnNdS1yHUVwZsrveFkRtdRU8zViM7VMYgOe61ISoV7PKsC6tGL4EY1Lvsg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42283500410",
+      "item_id": "v1|168832421223|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Gas Fuel Tank 4228 350 0410 fit for Stihl HS45 HS52 Hedge Trimmer",
+      "seller_name": "agri_truck_parts",
+      "item_price": 41.37,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/168832421223?_skw=4228+350+0410&hash=item274f324d67%3Ag%3ACl0AAeSwvKVqn9bu&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7lgG1FXOwJgu3ISNt4jcuFvoequlXELuY0L%2BBNS%2B2d3o8%2F02STCChURfEIsZuZg6TNQkUoqMZaTAFaLp%2BZBCXxuXRynSfL5yh2zKPuxTyxs07Fk77TdmtltikYTsXbYJijSDJ36v4LOlQ5vG7Ex9urFmlvUEUJkz47KN2f66BkuyxfYBxa8mZwTIB4F4G6OHcOWODXgvx6i0S8jxHGVwJxC2Itx0LJBjEPUIMdETO8OGEODv5EiY2i6kk5C%2Bk3JBIegSATy%2FvXBicW8BcN8v1%2FRBlSWnWqNUI8yydNVxZaNog%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42283500410",
+      "item_id": "v1|278355101426|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Gas Fuel Tank 4228 350 0410 fit for Stihl HS45 HS52 Hedge Trimmer",
+      "seller_name": "nitto1",
+      "item_price": 36.14,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/278355101426?_skw=4228+350+0410&hash=item40cf41c6f2%3Ag%3ACl0AAeSwvKVqn9bu&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7kF3mStK4BLpwMFZqgXvyxb8ztJGQXFu%2FqiHffwn23dh0A0gQANUVJTSgzQyWvpM44ikWGhBZ1w1VBijIUJhZy63M4OIqRCIITGDH2DMdFObFGKlH8erGsSoyVY9WLzcjxexLdr%2Fp6h9VsUzh%2B6GLFJoh6GM9kvdGIHSki1634lqdl7ockz0ubKDCuyZEWxd0zK%2FtWnmWn5QkE2hRjAYdzNPOcF4ThAMV3IL2vJPdzaqrkfMTXIGM8sY2jktRurnFEzvv170WZ8jdVaiEJxQYIhbhFvhd9bGP6fIADqgJIvCw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42283500410",
+      "item_id": "v1|186495785335|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Fuel Tank Assembly HS45 HS52 4228-350-0410 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 84.03,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/186495785335?_skw=4228+350+0410&hash=item2b6c03d977%3Ag%3AcTwAAOSwh-1liRuY&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42283500410",
+      "item_id": "v1|371899929884|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl Tank Kraftstofftank Benzintank Heckenschere HS 45 ( 4228 350 0410",
+      "seller_name": "com-merce",
+      "item_price": 72.37,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/371899929884?_skw=4228+350+0410&hash=item5696f6951c%3Ag%3ASnEAAOSwax5Y0qAo&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42283500410",
+      "item_id": "v1|371899929884|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl Tank Kraftstofftank Benzintank Heckenschere HS 45 ( 4228 350 0410",
+      "seller_name": "com-merce",
+      "item_price": 72.37,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/371899929884?_skw=4228+350+0410&hash=item5696f6951c%3Ag%3ASnEAAOSwax5Y0qAo&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42283500410",
+      "item_id": "v1|168890396958|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "Kraftstofftank Baugruppe Stihl HS45 HS52 Heckenschere 4228 350 0410 Ersatzteil",
+      "seller_name": "megastoredeutschland",
+      "item_price": 27.99,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/168890396958?_skw=4228+350+0410&hash=item2752a6f11e%3Ag%3ANaAAAeSwTaVrDAhq&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42284401100",
+      "item_id": "v1|155850329553|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "Stihl Short Circuit Wire Hedge Trimmer HS45 42284401100",
+      "seller_name": "at_discount_parts",
+      "item_price": 11.06,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/155850329553?_skw=42284401100&hash=item2449674dd1%3Ag%3AUpkAAeSwWcdq%7E5Ux&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42286400501",
+      "item_id": "v1|800637388885|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl Genuine HS45 Gear Housing Assembly  with drum - OEM Used - 4228 640 0501",
+      "seller_name": "oemopeshop",
+      "item_price": 55.31,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/800637388885?_skw=4228+640+0501&hash=itemba69b50855%3Ag%3AF9gAAeSwXCVqobwj&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7k3zSG9gbJKrcFC%2BkXlu2WJcuFsp4bGb2IsGLp%2FQb5QiSzDEr6vFVpxVcX%2FtopAGAG2t86OfSyM4ewE%2F6ZI%2BUrd3aeTd4ksTuxmjz%2FHuMrB%2B%2FwYh42T3TvRXmwrNTcvj6ydmRPDtNVZN9IZAMcj2uHDsvjDwegmYez2EUA4D4FntFCFMs%2BA396XESLuN%2FpN2jgNRfRfJiKsKkqxuhzkKj7Fv%2F9fJ%2B3dsGjvtq9h170wdzkHTS%2Bph0f9dQOhxwVbkXvl61EQViUv4uwfWQ%2FWpCldyaH24lwIceEpnje2zPKk2Q%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42286400501",
+      "item_id": "v1|365602852410|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl 4228-640-0501 Gear Case Housing Factory Sealed",
+      "seller_name": "rtb36320",
+      "item_price": 81.87,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/365602852410?_skw=4228+640+0501&hash=item551fa0ce3a%3Ag%3AgTEAAOSwvwtoJShS&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42286400501",
+      "item_id": "v1|178454161601|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "Stihl HS45 18\" Blade ASM & Gear Housing 4228-640-0501 \"read description\" /shop",
+      "seller_name": "mari19892010",
+      "item_price": 120.12,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/178454161601?_skw=4228+640+0501&hash=item298cb268c1%3Ag%3Av6oAAeSwPXdqlLLT&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42286407505",
+      "item_id": "v1|117493455637|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl Spur Gear 4228 640 7505 42286407505",
+      "seller_name": "daltonsatvs",
+      "item_price": 69.84,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/117493455637?_skw=4228+640+7505&hash=item1b5b27db15%3Ag%3AdEoAAeSwfiFq48q1&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7kYrekVAiJ%2BEoa%2FWijdw4hYj7qg1F0pmJATHr%2B9qTA9FzxjHPpUikfA9BLK%2F4PNGIbTWanKevkhi0DjvkRb%2Bm9VCPk8vk1UCA7vlny2r32%2BUYMD5UV9OZ9oi7GP0aPdV79p%2F7nMLhJ3uskSWSod3SpUnwfqpn2GoHjdfTJ7Fa%2BhLydFmVUIO9MoHsvmKzQQiK0GicNzX76LIap7mvr7BzEm%2FIELhoSfhI568zz58VJP4qQ6eB6%2F%2BW2ETHkBjCfuPF7TooqiU7z3BtY9Rtln7Oe90s3UWQBg%2FIkKJqKvOfy5ug%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42286407505",
+      "item_id": "v1|157102704003|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Spur Gear for HS 45 Z Part 4228-640-7505 OEM, NOS",
+      "seller_name": "g_burky",
+      "item_price": 57.53,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/157102704003?_skw=4228+640+7505&hash=item24940d0583%3Ag%3ANMYAAeSwbHpoUCYr&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42286407505",
+      "item_id": "v1|960042332516|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL  Part # 4228 640 7505    SPUR GEAR",
+      "seller_name": "adjusterc152-4",
+      "item_price": 64.16,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/960042332516?_skw=4228+640+7505&hash=itemdf86fb7164%3Ag%3AWZUAAeSw8HFqyOgt&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42286407505",
+      "item_id": "v1|257553484998|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl 4228-640-7505 Original Zahnrad Antriebswelle Motor",
+      "seller_name": "newgardenstore",
+      "item_price": 41.99,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/257553484998?_skw=4228+640+7505&hash=item3bf7624cc6%3Ag%3A0n8AAeSwtBBq4nDM&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42286407505",
+      "item_id": "v1|257196177654|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Ruota dentata Stihl 42286407505 ORIGINALE STIHL - 4228-640-7505",
+      "seller_name": "newgardenstore",
+      "item_price": 41,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/257196177654?_skw=4228+640+7505&hash=item3be21638f6%3Ag%3A0n8AAeSwtBBq4nDM&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42286407505",
+      "item_id": "v1|267464125625|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl 4228-640-7505 Original Zahnrad Antriebswelle Motor",
+      "seller_name": "newgardenstore",
+      "item_price": 42.34,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/267464125625?_skw=4228+640+7505&hash=item3e461aacb9%3Ag%3A0n8AAeSwtBBq4nDM&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42286414600",
+      "item_id": "v1|257553487916|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Führungsschiene Motorsäge 450 Mm ORIGINALE STIHL 42286414600",
+      "seller_name": "newgardenstore",
+      "item_price": 20.28,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/257553487916?_skw=4228+641+4600&hash=item3bf762582c%3Ag%3AH40AAeSwfOBq6KcT&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42286414600",
+      "item_id": "v1|266692532945|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Guida barra motosega 450 mm ORIGINALE STIHL 42286414600",
+      "seller_name": "newgardenstore",
+      "item_price": 19.8,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/266692532945?_skw=42286414600&hash=item3e181d1ad1%3Ag%3AH40AAeSwfOBq6KcT&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42286414600",
+      "item_id": "v1|256426500959|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Führungsschiene Motorsäge 450 Mm ORIGINALE STIHL 42286414600",
+      "seller_name": "newgardenstore",
+      "item_price": 20.45,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/256426500959?_skw=42286414600&hash=item3bb435e35f%3Ag%3AH40AAeSwfOBq6KcT&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42286414600",
+      "item_id": "v1|257553487916|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "Führungsschiene Motorsäge 450 Mm ORIGINALE STIHL 42286414600",
+      "seller_name": "newgardenstore",
+      "item_price": 20.28,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/257553487916?_skw=4228+641+4600&hash=item3bf762582c%3Ag%3AH40AAeSwfOBq6KcT&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42286414900",
+      "item_id": "v1|298451793547|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL CUTTER BAR BLADE SLEEVE BUSHING 4228-641-4900 FITS HS45 HS 45",
+      "seller_name": "csservicecenter",
+      "item_price": 1.66,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/298451793547?_skw=4228+641+4900&hash=item457d1cf68b%3Ag%3AmboAAeSw9tRqPThh&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7kFlw7o%2F6Gl1Id4hjKq2LBQWmCi2g6mqt6LIuuBqlzF55a9FVZjio%2FGJdZKeEz5hqi642QUo2WLYS%2BhJpwC0cwOTF%2F8iHLHUIxGFFD0J4Ropd8Mc%2Beo59SHysyx6ltPw0mDwvVa3eeZW0iMnChmzTriy9nsG8uPHEYiRxnfHBvfhm6UyDbg4w4kJoX2iwwjXhfeyO6ult087A7x%2BdhPoLTVGrjj%2FvT8oNzdIvVTYFSCVMJreniggdvnluq8FDDxiHRTXgDGtlbUoh9%2FT1RIwjfC2d7svG7fMa%2B1dXvtIoz%2Fnw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42286414900",
+      "item_id": "v1|405829836459|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Genuine Stihl HS45 Blade Spacer - 4228 641 4900",
+      "seller_name": "garden-hire-spares",
+      "item_price": 5.78,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/405829836459?_skw=4228+641+4900&hash=item5e7d57deab%3Ag%3AWrwAAeSwYGloFNGI&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42286414900",
+      "item_id": "v1|235690377138|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "NEW STIHL CUTTER BAR BLADE SLEEVE BUSHING 4228-641-4900 FITS HS45 HS 45 —B70",
+      "seller_name": "robzgarage",
+      "item_price": 11.01,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/235690377138?_skw=4228+641+4900&hash=item36e03dbfb2%3Ag%3AlxsAAOSwEulnRVLD&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42286414900",
+      "item_id": "v1|126763279933|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl 42286414900 4228 641 4900 Hülse NOS NEU genuine xx25955",
+      "seller_name": "die-moped-metzger",
+      "item_price": 9.5,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/126763279933?_skw=4228+641+4900&hash=item1d83ae263d%3Ag%3A6NcAAOSwVqVnK6ei&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42286414900",
+      "item_id": "v1|206660072091|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Genuine stihl 10 x Sleeve 4.85 mm for Stihl HS45 Hedge Trimmer - 4228 641 4900",
+      "seller_name": "greggoirs",
+      "item_price": 17.39,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/206660072091?_skw=4228+641+4900&hash=item301de6729b%3Ag%3ApTIAAeSwxJNq4j9H&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42286414900",
+      "item_id": "v1|267179775287|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Genuine Stihl - HS45 Only Trimmer Blade Sleeve - Part #4228-641-4900",
+      "seller_name": "mb545-747",
+      "item_price": 11.01,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/267179775287?_skw=4228+641+4900&hash=item3e3527d537%3Ag%3AAC0AAeSw1GVnyQyK&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42286414900",
+      "item_id": "v1|188818582469|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "NOS STIHL CUTTER BAR BLADE SLEEVE BUSHING 4228-641-4900 FITS HS45 HS 45 —B70 x4",
+      "seller_name": "1984rz350",
+      "item_price": 17.7,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/188818582469?_skw=4228+641+4900&hash=item2bf676ebc5%3Ag%3AL%7E4AAeSwNoNqhhAL&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42287909201",
+      "item_id": "v1|187731156572|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Blade Guard Cover Fits STIHL HS45 Trimmer 600mm 24\" 4228 790 9201",
+      "seller_name": "lawnmowersparesukltd",
+      "item_price": 32.58,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/187731156572?_skw=4228+790+9201&hash=item2bb5a61e5c%3Ag%3APb0AAeSwBWJpfLUg&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42287909201",
+      "item_id": "v1|187731156572|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "Klingenschutzabdeckung passend für STIHL HS45 Trimmer 600 mm 24\" 4228 790 9201",
+      "seller_name": "lawnmowersparesukltd",
+      "item_price": 32.58,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/187731156572?_skw=4228+790+9201&hash=item2bb5a61e5c%3Ag%3APb0AAeSwBWJpfLUg&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    }
+  ],
+  "needs_evidence_offers": [
+    {
+      "part_number": "11281413200",
+      "item_id": "v1|276018575316|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Genuine 046 MS460 Cooling Plate (for behind Muffler)  # 1128 141 3200",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11281413200",
+      "item_id": "v1|185828809541|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Exhaust Cooling Plate 046 MS460 1128-141-3200 Genuine OEM",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11281413200",
+      "item_id": "v1|256236547939|0",
+      "marketplace": "EBAY_NL",
+      "title": "Piastra raffreddamento marmitta motosega modelli 046 ORIGINALE STIHL 11281413200",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11281413200",
+      "item_id": "v1|267688501135|0",
+      "marketplace": "EBAY_NL",
+      "title": "Kühlplatte Auspuff Motosege Für Stihl Modelle 046 Original 11281413200",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11281413200",
+      "item_id": "v1|256238202788|0",
+      "marketplace": "EBAY_NL",
+      "title": "Kühlplatte Auspuff Motosege Für Stihl Modelle 046 Original 11281413200",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11281413200",
+      "item_id": "v1|198532316137|0",
+      "marketplace": "EBAY_NL",
+      "title": "Muffler Cooling Plate Shield For Stihl MS460 046 Chainsaw 1128 141 3200",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11281413200",
+      "item_id": "v1|195490282364|0",
+      "marketplace": "EBAY_DE",
+      "title": "KETTENSÄGE SCHALLDÄMPFER SCHILD KÜHLPLATTE: STIHL MS460 046 1128 141 3200",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11281413200",
+      "item_id": "v1|267688501135|0",
+      "marketplace": "EBAY_DE",
+      "title": "Kühlplatte Auspuff Motosege Für Stihl Modelle 046 Original 11281413200",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11281416300",
+      "item_id": "v1|126452832528|0",
+      "marketplace": "EBAY_NL",
+      "title": "OE Stihl 046 MS460 Chainsaw Air Guide 1128 141 6300",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11281400609",
+      "item_id": "v1|403721893892|0",
+      "marketplace": "EBAY_NL",
+      "title": "1128 140 0609 - STIHL MUFFLER - USED FITS 046/MS 460",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42263500503",
+      "item_id": "v1|397789208721|0",
+      "marketplace": "EBAY_NL",
+      "title": "OEM NOS STIHL Filler Cap 4226-350-0503",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42263500503",
+      "item_id": "v1|375617743434|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Bouchon de réservoir carburant taille haies réf 42263500503",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42263500503",
+      "item_id": "v1|266423291614|0",
+      "marketplace": "EBAY_NL",
+      "title": "Bouchon Réservoir Taille-Haies Stihl HS45 HS72 Original 42263500503",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42263500503",
+      "item_id": "v1|267693069064|0",
+      "marketplace": "EBAY_NL",
+      "title": "Original Stihl 42263500503 Tappo Kraftstofftank für HS45 HS72",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42263500503",
+      "item_id": "v1|117530377655|0",
+      "marketplace": "EBAY_DE",
+      "title": "Original STIHL Einfüllstutzen 4226 350 0503 passend für HS85 HS45 HS72 HS74 HS75 HS76 HS80",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42263500503",
+      "item_id": "v1|267693069064|0",
+      "marketplace": "EBAY_DE",
+      "title": "Original Stihl 42263500503 Tappo Kraftstofftank für HS45 HS72",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42280841100",
+      "item_id": "v1|147701844427|0",
+      "marketplace": "EBAY_NL",
+      "title": "Motorgehäuse Volute Gebläse Stihl Sh 85 Ref: 4228 084 1100",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42280841100",
+      "item_id": "v1|820285561099|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl Engine Spiral Housing 4228-084-1100 BG46 BG55 BG65 BG85 HS45 SH55 SH85",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42280841100",
+      "item_id": "v1|126265267932|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl 4228 084 1100 Spiral housing From BG55 Blower Fits Models BG45, BG46",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42280841100",
+      "item_id": "v1|206524966347|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl BG55 Blower Flywheel plate Cover 42280841100 OEM Genuine",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42280841100",
+      "item_id": "v1|205943259029|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl BG55 Leaf Blower OEM Crankcase Cover 42280841100",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42280841100",
+      "item_id": "v1|377393900070|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL HS45 PETROL HEDGE CUTTER SPIRAL HOUSING #42280841100A ",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42280841100",
+      "item_id": "v1|135473298871|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl Kurbelgehäuse BG/SH 55/85 etc. 42280841100 A je 34,99€",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42280841100",
+      "item_id": "v1|178458881581|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl BG 55-Z OEM Spiral Housing 4228-084-1100/ Bin 020",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42280841100",
+      "item_id": "v1|225940709592|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl HS45 Hedge Trimmer Starter Base Adapter Plate 4228 084 1100 OEM 2",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42280841100",
+      "item_id": "v1|226053769788|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl HS45 Hedge Trimmer Starter Base Adapter Plate 4228 084 1100 OEM",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42280841100",
+      "item_id": "v1|227329621530|0",
+      "marketplace": "EBAY_DE",
+      "title": "ORIGINAL STIHL BG/SH 85 SCHWUNGRADGEHÄUSE PT NR 4228 084 1100 A",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42280841100",
+      "item_id": "v1|147701844427|0",
+      "marketplace": "EBAY_DE",
+      "title": "Motorgehäuse Volute Gebläse Stihl Sh 85 Ref: 4228 084 1100",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42280841100",
+      "item_id": "v1|147704585479|0",
+      "marketplace": "EBAY_DE",
+      "title": "Volutenabdeckung Für Heckenschneider Stihl HS 45 Ref: 4228 084 1100",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42280841100",
+      "item_id": "v1|298635083057|0",
+      "marketplace": "EBAY_DE",
+      "title": "Original STIHL Spiralgehäuse 4228 084 1100 für BG55, BG85, HS45 + ANDERE",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42280841100",
+      "item_id": "v1|325025545565|0",
+      "marketplace": "EBAY_DE",
+      "title": "STIHL BG 85 SPIRALGEHÄUSE 4228 084 1100",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42280841100",
+      "item_id": "v1|298574626461|0",
+      "marketplace": "EBAY_DE",
+      "title": "STIHL LAUBBLÄSER SPIRALGEHÄUSE 4228 084 1100 passend für viele Modelle",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42280841100",
+      "item_id": "v1|192882886409|0",
+      "marketplace": "EBAY_DE",
+      "title": "STIHL BG 85 SPIRALGEHÄUSE 4228 084 1100",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42280841100",
+      "item_id": "v1|377393900070|0",
+      "marketplace": "EBAY_DE",
+      "title": "STIHL HS45 BENZIN HECKENSCHERE SPIRALGEHÄUSE #42280841100A ",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42280841100",
+      "item_id": "v1|135473298871|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl Kurbelgehäuse BG/SH 55/85 etc. 42280841100 A je 34,99€",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42280841100",
+      "item_id": "v1|298196479285|0",
+      "marketplace": "EBAY_DE",
+      "title": "Original Stihl Spiralgehäuse BG 45 46 55 65 85 BR 45C HS 45 SH 55 85 42280841100",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42280841100",
+      "item_id": "v1|397011222578|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl Bg45 Bg55 Bg65 Bg85 Laubbläser Spiralschwungradgehäuse 42280841100",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281829300",
+      "item_id": "v1|317520823272|0",
+      "marketplace": "EBAY_NL",
+      "title": "Genuine STIHL Starting Throttle Lock 4228-182-9300 Models In Description",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281829300",
+      "item_id": "v1|128025080199|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Half Throttle Button. Fits BG 55. Part 4228 182 9300. See pic.",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281829300",
+      "item_id": "v1|126763224827|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl 42281829300 4228 182 9300 Startgasknopf NOS NEU genuine xx25956",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281829300",
+      "item_id": "v1|317520823272|0",
+      "marketplace": "EBAY_DE",
+      "title": "Original STIHL Startgassperre 4228-182-9300 Modelle in Beschreibung",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "00009677268",
+      "item_id": "v1|256648749702|0",
+      "marketplace": "EBAY_NL",
+      "title": "Pictogramme D'Avertissement Danger ORIGINALE STIHL 00009677268",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "00009677268",
+      "item_id": "v1|276650095812|0",
+      "marketplace": "EBAY_NL",
+      "title": "Pictogramme D'Avertissement Danger ORIGINALE STIHL 00009677268",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "00009981003",
+      "item_id": "v1|318453704793|0",
+      "marketplace": "EBAY_NL",
+      "title": "Genuine STIHL Leg Spring 0000-998-1003",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "00009981003",
+      "item_id": "v1|287396998799|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl 00009981003 Ressort de levier accélérateur",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "00009981003",
+      "item_id": "v1|318453704793|0",
+      "marketplace": "EBAY_DE",
+      "title": "Original STIHL Beinfeder 0000-998-1003",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "93816512640",
+      "item_id": "v1|164857627230|0",
+      "marketplace": "EBAY_NL",
+      "title": "10x Original Viking Stift DIN6325-5M6x24 9381 651 2640",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "93816512640",
+      "item_id": "v1|164857627230|0",
+      "marketplace": "EBAY_DE",
+      "title": "10x Original Viking Stift DIN6325-5M6x24 9381 651 2640",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42280841102",
+      "item_id": "v1|147700519064|0",
+      "marketplace": "EBAY_NL",
+      "title": "Volute Größe Hecke Stihl HS 45 2-Mix ReF : 4228 084 1102",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42280841102",
+      "item_id": "v1|155804601082|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl BG50 Flywheel Plate Oem Genuine 4228 084 1102",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42280841102",
+      "item_id": "v1|155775026636|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl BG50 Blower Flywheel Plate Oem Genuine 4228 084 1102",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42280841102",
+      "item_id": "v1|166343832585|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl BG50 Blower Flywheel Plate Oem Genuine 4228 084 1102",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42280841102",
+      "item_id": "v1|146569942720|0",
+      "marketplace": "EBAY_NL",
+      "title": "Volute Taille Haie Stihl HS 45 2-Mix ReF : 4228 084 1102",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42280841102",
+      "item_id": "v1|147698637402|0",
+      "marketplace": "EBAY_NL",
+      "title": "Volute Größe Hecke Stihl HS 45 2-Mix ReF : 4228 084 1102",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42280841102",
+      "item_id": "v1|147700519064|0",
+      "marketplace": "EBAY_DE",
+      "title": "Volute Größe Hecke Stihl HS 45 2-Mix ReF : 4228 084 1102",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281400600",
+      "item_id": "v1|287678283729|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl  HS 45    Schalldämpfer 4228 140 0600   # 3349",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281400600",
+      "item_id": "v1|167031868466|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl HS 45 Z Muffler OEM Original 4228 140 0600",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281400600",
+      "item_id": "v1|147595339881|0",
+      "marketplace": "EBAY_NL",
+      "title": "Échappement Taille Haie Stihl HS 45 2-Mix /hs 45 ReF : 4228 140 0600",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281400600",
+      "item_id": "v1|147693715750|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl HS 45 2-Mix Hedge Trimmer / HS 45 ReF: 4228 140 0600",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281400600",
+      "item_id": "v1|287678283729|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl  HS 45    Schalldämpfer 4228 140 0600   # 3349",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281625000",
+      "item_id": "v1|156576638773|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl Hs45 lever Oem Original 4228 162 5000",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281625000",
+      "item_id": "v1|155775026631|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl HS 45 Z Brake Plastic OEM Original 4228 162 5000",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281625000",
+      "item_id": "v1|166365801395|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl Hs45 Z Brake Clip Oem Original 4228 162 5000",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281625005",
+      "item_id": "v1|167169370333|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl Hs45 Brake Lever Oem Original 4228 162 5005",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281625005",
+      "item_id": "v1|155772965965|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl HS 45 Z Brake Lever OEM Original 4228 162 5005",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281625005",
+      "item_id": "v1|155811396676|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl Hs45 Z Brake Lever  Oem Original 4228 162 5005",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281625005",
+      "item_id": "v1|154767314679|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl Hs45 Trimmer Arm Brake Release   Genuine  Oem 42281625005",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281625400",
+      "item_id": "v1|287743886946|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl HS 45 - 52  Gashebel  4228 162 5400  # 3476",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281625400",
+      "item_id": "v1|287743885241|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl HS 45 - 52 Bremsband (Messerbremse  4228 162 5400  # 3475",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281625400",
+      "item_id": "v1|156576644161|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl Hs45 Brake Band Oem Original 4228 162 5400",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281625400",
+      "item_id": "v1|166365801404|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl Hs45 Z Brake Band Oem Original 4228 162 5400",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281625400",
+      "item_id": "v1|166340018654|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl Hs45 Trimmer Brake Band Genuine  Oem 42281625400",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281625400",
+      "item_id": "v1|287743886946|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl HS 45 - 52  Gashebel  4228 162 5400  # 3476",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281625400",
+      "item_id": "v1|287743885241|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl HS 45 - 52 Bremsband (Messerbremse  4228 162 5400  # 3475",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281627900",
+      "item_id": "v1|167169382285|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl Hs45 Brake Spring Oem Original 4228 162 7900",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281627900",
+      "item_id": "v1|155772965885|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl HS 45 Z Brake Spring OEM Original 4228 162 7900",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281627900",
+      "item_id": "v1|155814517530|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl Hs45 Z Brake Spring Oem Original 4228 162 7900",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281627900",
+      "item_id": "v1|154767314676|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl Hs45 Trimmer Brake Spring Genuine  Oem original 42281627900",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281627903",
+      "item_id": "v1|287396997773|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl 42281627903 Ressort d'embrayage",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281801101",
+      "item_id": "v1|287713900333|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl    Gaszug 4228 180 1101   # 3410",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281801101",
+      "item_id": "v1|256195603031|0",
+      "marketplace": "EBAY_NL",
+      "title": "Tirant D'Accélérateur Taille-Haie Modèles HS45 ORIGINALE STIHL 42281801101",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281801101",
+      "item_id": "v1|287397051054|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl 42281801101 Câble d?accélérateur",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281801101",
+      "item_id": "v1|287713900333|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl    Gaszug 4228 180 1101   # 3410",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281801101",
+      "item_id": "v1|117493533723|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl Gaszug 4228 180 1101 42281801101",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281801101",
+      "item_id": "v1|187753326806|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl HS45 HS 45 Heckenschere Schneide Gaszug 4228 180 1101 Original",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281801101",
+      "item_id": "v1|257553487816|0",
+      "marketplace": "EBAY_DE",
+      "title": "Gaszug Für Heckenschere Modelle HS45 ORIGINALE STIHL 42281801101",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281820800",
+      "item_id": "v1|156465661806|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl HS 45 Z Throttle Safety OEM Original 4228 182 0800",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281821000",
+      "item_id": "v1|318454350635|0",
+      "marketplace": "EBAY_NL",
+      "title": "Genuine STIHL Throttle Trigger 4228-182-1000",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281821000",
+      "item_id": "v1|267512898275|0",
+      "marketplace": "EBAY_NL",
+      "title": "Déclencheur D'Accélération STIHL 42281821000 ORIGINALE STIHL - 4228-182-1000",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281821000",
+      "item_id": "v1|267593343589|0",
+      "marketplace": "EBAY_NL",
+      "title": "Déclencheur D'Accélération STIHL 42281821000 ORIGINALE STIHL - 4228-182-1000",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281821000",
+      "item_id": "v1|156465753797|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl HS 45 Z Throttle Trigger OEM Original 4228 182 1000",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281821000",
+      "item_id": "v1|166609945452|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl  Trimmer Throttle Trigger  Genuine  Oem 42281821000",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281821000",
+      "item_id": "v1|165252785520|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl Hs45 Trimmer Throttle Trigger  Genuine  Oem 42281821000",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281821000",
+      "item_id": "v1|318454350635|0",
+      "marketplace": "EBAY_DE",
+      "title": "Original STIHL Gashebel 4228-182-1000",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281821000",
+      "item_id": "v1|278066432935|0",
+      "marketplace": "EBAY_DE",
+      "title": "Beschleunigungsabzug Stihl 42281821000 ORIGINAL STIHL - 4228-182-1000",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42281821000",
+      "item_id": "v1|166609945452|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl Trimmer Gasauslöser Original OEM 42281821000",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42283500410",
+      "item_id": "v1|398412959325|0",
+      "marketplace": "EBAY_NL",
+      "title": "Fuel Tank Assembly for Hedge Trimmer HS45 HS52 - Replacement Part 4228 350 0410",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42284401100",
+      "item_id": "v1|155811398091|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl Hs45 Z  Lead Oem Original 4228 440 1100",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42284401100",
+      "item_id": "v1|155772965940|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl HS 45 Z Lead OEM Original 4228 440 1100",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42284401100",
+      "item_id": "v1|166332925590|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl HS 45 Z Lead OEM Original 4228 440 1100",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42286400501",
+      "item_id": "v1|820017536789|0",
+      "marketplace": "EBAY_NL",
+      "title": "4228-640-0501 HS45/52 Hedge Trimmer Gearbox Parts",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42286407505",
+      "item_id": "v1|267471643514|0",
+      "marketplace": "EBAY_NL",
+      "title": "Roue Dentée Stihl 42286407505 ORIGINALE STIHL - 4228-640-7505",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42286407505",
+      "item_id": "v1|267463948047|0",
+      "marketplace": "EBAY_NL",
+      "title": "Roue Dentée Stihl 42286407505 ORIGINALE STIHL - 4228-640-7505",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42286407505",
+      "item_id": "v1|820351180815|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL RUOTA DENTATA PER TAGLIASIEPI HS 45 (originale) 42286407505",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42286407505",
+      "item_id": "v1|135475143324|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl HS45 Getriebezahnrad 42286407505 (5320)",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42286407505",
+      "item_id": "v1|257553484998|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl 4228-640-7505 Original Zahnrad Antriebswelle Motor",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42286407505",
+      "item_id": "v1|117493455637|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl Stirnrad 4228 640 7505 42286407505",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42286407505",
+      "item_id": "v1|135475143324|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl HS45 Getriebezahnrad 42286407505 (5320)",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42286407505",
+      "item_id": "v1|306932299038|0",
+      "marketplace": "EBAY_DE",
+      "title": "NEU Original Stihl HS 45 Zahnrad Getriebe 42286407505",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42286414600",
+      "item_id": "v1|266692834952|0",
+      "marketplace": "EBAY_NL",
+      "title": "Guide Barre De Tronçonneuse 450 Mm ORIGINALE STIHL 42286414600",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42286414600",
+      "item_id": "v1|226938376735|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl 4228 641 4600 Guide Bar 22” 550mm",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42286414600",
+      "item_id": "v1|266692834944|0",
+      "marketplace": "EBAY_NL",
+      "title": "Guide Barre De Tronçonneuse 450 Mm ORIGINALE STIHL 42286414600",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42286414900",
+      "item_id": "v1|318543120904|0",
+      "marketplace": "EBAY_NL",
+      "title": "E2 stihl Sleeve 4228-641-4900",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42286414900",
+      "item_id": "v1|176023035048|0",
+      "marketplace": "EBAY_NL",
+      "title": "Unbranded Sleeve #4228/42286414900-Brand New-SHIPS N 24 HOURS",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42286414900",
+      "item_id": "v1|376798987225|0",
+      "marketplace": "EBAY_NL",
+      "title": "NOS Stihl OEM 4228 641 4900 Sleeve",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42286414900",
+      "item_id": "v1|267648150403|0",
+      "marketplace": "EBAY_NL",
+      "title": "Bussola 4,85 mm tagliasiepi HS45 HS452-MIX ORIGINALE STIHL 42286414900",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42286414900",
+      "item_id": "v1|307173613813|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL CUTTER BAR BLADE SLEEVE BUSHING 4228-641-4900 FITS HS45 H106",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42286414900",
+      "item_id": "v1|257471250919|0",
+      "marketplace": "EBAY_NL",
+      "title": "Boccola 4,85 mm Pour Taille-Haie HS45 HS452-MIX STIHL 42286414900",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42286414900",
+      "item_id": "v1|287396972994|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl 42286414900 Pièce intermédiaire",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42286414900",
+      "item_id": "v1|126763279933|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl 42286414900 4228 641 4900 Hülse NOS NEU genuine xx25955",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42286414900",
+      "item_id": "v1|405829836459|0",
+      "marketplace": "EBAY_DE",
+      "title": "Original Stihl HS45 Messer Distanzscheibe - 4228 641 4900",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42286414900",
+      "item_id": "v1|206660072091|0",
+      "marketplace": "EBAY_DE",
+      "title": "Original Stihl 10 x Hülse 4,85 mm für Stihl HS45 Heckenschere - 4228 641 4900",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42286414900",
+      "item_id": "v1|318543120904|0",
+      "marketplace": "EBAY_DE",
+      "title": "E2 stihl Hülse 4228-641-4900",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42286414900",
+      "item_id": "v1|278068455399|0",
+      "marketplace": "EBAY_DE",
+      "title": "Bussola 4,85 mm Stihl HS45 HS452-MIX Originale Buchse 4228-641-4900",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    }
+  ],
+  "rejected_offers": [
+    {
+      "part_number": "11281400609",
+      "item_id": "v1|254159892135|553510105882",
+      "marketplace": "EBAY_NL",
+      "title": "Schalldämpfer Auspuff für Stihl Kettensäge 044, 046, MS 440, 460, 1128 140 0609",
+      "primary_reason": "CONFLICTING_MPN",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    },
+    {
+      "part_number": "11281400609",
+      "item_id": "v1|254159892135|553510105882",
+      "marketplace": "EBAY_DE",
+      "title": "Schalldämpfer Auspuff für Stihl Kettensäge 044, 046, MS 440, 460, 1128 140 0609",
+      "primary_reason": "CONFLICTING_MPN",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    },
+    {
+      "part_number": "42263500503",
+      "item_id": "v1|257582936944|0",
+      "marketplace": "EBAY_NL",
+      "title": "New Genuine OEM Stihl 4226-350-0503 Filler Cap- Lot of Three (3)",
+      "primary_reason": "CONFLICTING_MPN",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    },
+    {
+      "part_number": "42263500503",
+      "item_id": "v1|235580678974|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL GAS FUEL CAP 4226-350-0503 HS75 HS76 HS80 HS85 FS75 FS76 FS80 KM85 —B12",
+      "primary_reason": "CONFLICTING_MPN",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    },
+    {
+      "part_number": "42281829300",
+      "item_id": "v1|327332310501|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl  0009970603 Compression Spring & 42281829300 HALD THROTTLE BUTTON",
+      "primary_reason": "CONFLICTING_MPN",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    },
+    {
+      "part_number": "00009677268",
+      "item_id": "v1|276649523765|0",
+      "marketplace": "EBAY_NL",
+      "title": "Pittogramma di avvertimento pericolo ORIGINALE STIHL 00009677268",
+      "primary_reason": "CONFLICTING_MPN",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    },
+    {
+      "part_number": "00009677268",
+      "item_id": "v1|278066430169|0",
+      "marketplace": "EBAY_NL",
+      "title": "Warnhinweis Piktogramm Gefahr ORIGINAL STIHL 00009677268",
+      "primary_reason": "CONFLICTING_MPN",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    },
+    {
+      "part_number": "00009677268",
+      "item_id": "v1|276650071938|0",
+      "marketplace": "EBAY_NL",
+      "title": "Warnhinweis Piktogramm Gefahr ORIGINAL STIHL 00009677268",
+      "primary_reason": "CONFLICTING_MPN",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    },
+    {
+      "part_number": "00009677268",
+      "item_id": "v1|278066430169|0",
+      "marketplace": "EBAY_DE",
+      "title": "Warnhinweis Piktogramm Gefahr ORIGINAL STIHL 00009677268",
+      "primary_reason": "CONFLICTING_MPN",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    },
+    {
+      "part_number": "42280841102",
+      "item_id": "v1|226017640944|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl HS45 Hedge Trimmer Starter Base Adapter Plate 4228 084 1102 OEM BG50",
+      "primary_reason": "CONFLICTING_MPN",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    },
+    {
+      "part_number": "42281200615",
+      "item_id": "v1|187403460982|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Carburetor HS45 4228-120-0615 Genuine OEM",
+      "primary_reason": "CONFLICTING_MPN",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    },
+    {
+      "part_number": "42281400600",
+      "item_id": "v1|156947059135|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl Genuine HS45/52 Hedge Trimmer Muffler - OEM Used - 4228 140 0600",
+      "primary_reason": "CONFLICTING_MPN",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    },
+    {
+      "part_number": "42286414900",
+      "item_id": "v1|157980860069|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl Part # 4228 641 4900    Sleeve",
+      "primary_reason": "CONFLICTING_MPN",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    }
+  ],
+  "unfinished_parts": [],
+  "per_part": [
+    {
+      "part_number": "11281413200",
+      "part_name": "Stihl Cooling Plate",
+      "models": [
+        "046",
+        "ms_460"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "046",
+        "ms_460"
+      ],
+      "gsc_model_score": 37.3,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 37,
+      "client_passed": 31,
+      "client_rejected": 6,
+      "api_calls": 6,
+      "active": 7,
+      "needs_evidence": 8,
+      "rejected": 0,
+      "evidence_enriched": 8,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 8
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11281416300",
+      "part_name": "Stihl Air Baffle",
+      "models": [
+        "046",
+        "ms_460"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "046",
+        "ms_460"
+      ],
+      "gsc_model_score": 37.3,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 20,
+      "client_passed": 15,
+      "client_rejected": 5,
+      "api_calls": 6,
+      "active": 6,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 7,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11287901754",
+      "part_name": "Stihl Handlebar",
+      "models": [
+        "046",
+        "ms_460"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "046",
+        "ms_460"
+      ],
+      "gsc_model_score": 37.3,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 6,
+      "client_passed": 6,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 2,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11281400609",
+      "part_name": "Stihl Muffler",
+      "models": [
+        "046"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "046"
+      ],
+      "gsc_model_score": 37.3,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 25,
+      "client_passed": 11,
+      "client_rejected": 14,
+      "api_calls": 6,
+      "active": 4,
+      "needs_evidence": 1,
+      "rejected": 2,
+      "evidence_enriched": 6,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1,
+        "CONFLICTING_MPN": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    },
+    {
+      "part_number": "41809671501",
+      "part_name": "Stihl Model Plate Fs 100",
+      "models": [
+        "fs_100"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_100"
+      ],
+      "gsc_model_score": 37.3,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41809671518",
+      "part_name": "Stihl Model Plate Fs 100 R",
+      "models": [
+        "fs_100"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_100"
+      ],
+      "gsc_model_score": 37.3,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 3,
+      "client_passed": 0,
+      "client_rejected": 3,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11279671502",
+      "part_name": "Stihl Model Plate Ms 390",
+      "models": [
+        "ms_390"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_390"
+      ],
+      "gsc_model_score": 33.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 28,
+      "client_passed": 12,
+      "client_rejected": 16,
+      "api_calls": 6,
+      "active": 5,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 5,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42263500503",
+      "part_name": "Stihl Filler Cap",
+      "models": [
+        "hs_45",
+        "hs_72",
+        "hs_74",
+        "hs_75",
+        "hs_76",
+        "hs_80",
+        "hs_85"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 42,
+      "client_passed": 21,
+      "client_rejected": 21,
+      "api_calls": 6,
+      "active": 3,
+      "needs_evidence": 6,
+      "rejected": 2,
+      "evidence_enriched": 8,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 6,
+        "CONFLICTING_MPN": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    },
+    {
+      "part_number": "42280841100",
+      "part_name": "Stihl Spiral Housing",
+      "models": [
+        "bg_45",
+        "bg_55",
+        "bg_85",
+        "br_45",
+        "hs_45",
+        "sh_55",
+        "sh_85"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 50,
+      "client_passed": 40,
+      "client_rejected": 10,
+      "api_calls": 6,
+      "active": 5,
+      "needs_evidence": 21,
+      "rejected": 0,
+      "evidence_enriched": 8,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 21
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42281829300",
+      "part_name": "Stihl Starting Throttle Lock",
+      "models": [
+        "bg_45",
+        "bg_55",
+        "bt_45",
+        "hs_45",
+        "hs_81",
+        "hs_82",
+        "sh_55"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 26,
+      "client_passed": 23,
+      "client_rejected": 3,
+      "api_calls": 6,
+      "active": 5,
+      "needs_evidence": 4,
+      "rejected": 1,
+      "evidence_enriched": 8,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 4,
+        "CONFLICTING_MPN": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    },
+    {
+      "part_number": "00009677268",
+      "part_name": "Stihl Warning Pictogram Hs",
+      "models": [
+        "hs_45",
+        "hs_81",
+        "hs_82",
+        "hs_85",
+        "hs_86",
+        "hs_87"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 14,
+      "client_passed": 12,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 2,
+      "rejected": 4,
+      "evidence_enriched": 5,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2,
+        "CONFLICTING_MPN": 4
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "REVIEW",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    },
+    {
+      "part_number": "00009981003",
+      "part_name": "Stihl Torsion Spring",
+      "models": [
+        "hs_45",
+        "hs_72",
+        "hs_74",
+        "hs_75",
+        "hs_80"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 23,
+      "client_passed": 4,
+      "client_rejected": 19,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 3,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 3
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "REVIEW",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42281226802",
+      "part_name": "Stihl Low Speed Screw",
+      "models": [
+        "fr_85",
+        "hs_45",
+        "kr_85",
+        "ms_192"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42281200623",
+      "part_name": "HS45 2-MIX & HS52 Carburettor (4228/13)",
+      "models": [
+        "hs_45",
+        "hs_45_2_mix",
+        "hs_52"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 1,
+      "client_passed": 0,
+      "client_rejected": 1,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42287909200",
+      "part_name": "HS45, HS45 2-Mix 18\" (450mm) Blade Guard",
+      "models": [
+        "hs_45",
+        "hs_45_2_mix"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 10,
+      "client_passed": 3,
+      "client_rejected": 7,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "93816512640",
+      "part_name": "Stihl Cylindrical Pin (Din6325)-5M6X24",
+      "models": [
+        "020",
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 2,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "REVIEW",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42280071050",
+      "part_name": "Stihl Set Of Gaskets",
+      "models": [
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 3,
+      "client_passed": 0,
+      "client_rejected": 3,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42280841102",
+      "part_name": "Stihl Spiral Housing",
+      "models": [
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 21,
+      "client_passed": 17,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 3,
+      "needs_evidence": 7,
+      "rejected": 1,
+      "evidence_enriched": 8,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 7,
+        "CONFLICTING_MPN": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    },
+    {
+      "part_number": "42281200613",
+      "part_name": "Stihl Carburettor 4228/13",
+      "models": [
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42281200615",
+      "part_name": "HS45 Carburettor C1Q-S169",
+      "models": [
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 12,
+      "client_passed": 5,
+      "client_rejected": 7,
+      "api_calls": 6,
+      "active": 2,
+      "needs_evidence": 0,
+      "rejected": 1,
+      "evidence_enriched": 3,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "CONFLICTING_MPN": 1
+      },
+      "first_blocking_step": "CONFLICTING_MPN",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    },
+    {
+      "part_number": "42281400600",
+      "part_name": "Stihl 42281400600 Muffler HS 45 HS 45 2-MIX Hedge Trimmer",
+      "models": [
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 31,
+      "client_passed": 12,
+      "client_rejected": 19,
+      "api_calls": 6,
+      "active": 2,
+      "needs_evidence": 5,
+      "rejected": 1,
+      "evidence_enriched": 6,
+      "evidence_reused": 2,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 5,
+        "CONFLICTING_MPN": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    },
+    {
+      "part_number": "42281625000",
+      "part_name": "Stihl Lever",
+      "models": [
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 5,
+      "client_passed": 3,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 3,
+      "rejected": 0,
+      "evidence_enriched": 3,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 3
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "REVIEW",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42281625005",
+      "part_name": "Stihl Lever",
+      "models": [
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 10,
+      "client_passed": 8,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 4,
+      "rejected": 0,
+      "evidence_enriched": 5,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 4
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42281625400",
+      "part_name": "Stihl Brake Band",
+      "models": [
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 14,
+      "client_passed": 11,
+      "client_rejected": 3,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 7,
+      "rejected": 0,
+      "evidence_enriched": 6,
+      "evidence_reused": 2,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 7
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42281627900",
+      "part_name": "Stihl Tension Spring",
+      "models": [
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 8,
+      "client_passed": 8,
+      "client_rejected": 0,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 4,
+      "rejected": 0,
+      "evidence_enriched": 5,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 4
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42281627903",
+      "part_name": "Stihl Tension Spring",
+      "models": [
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 11,
+      "client_passed": 9,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 3,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 3,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42281801101",
+      "part_name": "Stihl Throttle Cable",
+      "models": [
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 52,
+      "client_passed": 33,
+      "client_rejected": 19,
+      "api_calls": 6,
+      "active": 7,
+      "needs_evidence": 7,
+      "rejected": 0,
+      "evidence_enriched": 8,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 7
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42281820800",
+      "part_name": "Stihl Lockout Lever",
+      "models": [
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 9,
+      "client_passed": 4,
+      "client_rejected": 5,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42281821000",
+      "part_name": "Stihl Throttle Trigger",
+      "models": [
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 39,
+      "client_passed": 27,
+      "client_rejected": 12,
+      "api_calls": 6,
+      "active": 3,
+      "needs_evidence": 9,
+      "rejected": 0,
+      "evidence_enriched": 8,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 9
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42283500410",
+      "part_name": "Stihl Fuel Tank",
+      "models": [
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 29,
+      "client_passed": 16,
+      "client_rejected": 13,
+      "api_calls": 6,
+      "active": 7,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 7,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42284401100",
+      "part_name": "Stihl Short Circuit Wire",
+      "models": [
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 12,
+      "client_passed": 5,
+      "client_rejected": 7,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 3,
+      "rejected": 0,
+      "evidence_enriched": 4,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 3
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42286400501",
+      "part_name": "Stihl Gear Housing",
+      "models": [
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 24,
+      "client_passed": 4,
+      "client_rejected": 20,
+      "api_calls": 6,
+      "active": 3,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 4,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42286407505",
+      "part_name": "HS45 Spur Gear",
+      "models": [
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 48,
+      "client_passed": 34,
+      "client_rejected": 14,
+      "api_calls": 6,
+      "active": 6,
+      "needs_evidence": 8,
+      "rejected": 0,
+      "evidence_enriched": 8,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 8
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42286414600",
+      "part_name": "HS45 (450mm / 18\") Blade Guide",
+      "models": [
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 23,
+      "client_passed": 16,
+      "client_rejected": 7,
+      "api_calls": 6,
+      "active": 4,
+      "needs_evidence": 3,
+      "rejected": 0,
+      "evidence_enriched": 6,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 3
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42286414700",
+      "part_name": "HS45 450mm Blade Insert",
+      "models": [
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42286414900",
+      "part_name": "HS45 Blade Spacer",
+      "models": [
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 46,
+      "client_passed": 38,
+      "client_rejected": 8,
+      "api_calls": 6,
+      "active": 7,
+      "needs_evidence": 12,
+      "rejected": 1,
+      "evidence_enriched": 8,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 12,
+        "CONFLICTING_MPN": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    },
+    {
+      "part_number": "42286429700",
+      "part_name": "Stihl Bushing",
+      "models": [
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42287900650",
+      "part_name": "Stihl Handle Moulding",
+      "models": [
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42287909201",
+      "part_name": "HS45 600mm 24\" Blade Guard",
+      "models": [
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 6,
+      "client_passed": 2,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 2,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42287910603",
+      "part_name": "Stihl Handle Moulding",
+      "models": [
+        "hs_45"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "hs_45"
+      ],
+      "gsc_model_score": 24.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_46",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    }
+  ],
+  "evidence_registry": {
+    "size": 7110,
+    "hits": 3,
+    "misses": 56,
+    "recorded": 56
+  }
+}

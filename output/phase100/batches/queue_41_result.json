@@ -1,0 +1,4891 @@
+{
+  "phase": "100",
+  "batch_id": "queue_41",
+  "generated_at": "2026-12-01T00:57:55.365Z",
+  "complete": true,
+  "live_api": true,
+  "dry_run": false,
+  "used_query_hints": false,
+  "query_mode": "exact",
+  "campaign_id_configured": true,
+  "activation_blocker": null,
+  "preflight": {
+    "enabled": true,
+    "ready": true,
+    "missing": []
+  },
+  "store": {
+    "path": "data/affiliate/ebay_offers.json",
+    "offers_before": 5891,
+    "offers_after": 5893
+  },
+  "metrics": {
+    "parts_in_batch": 40,
+    "parts_in_this_invocation": 40,
+    "parts_resolved": 40,
+    "parts_processed": 40,
+    "parts_unfinished": 0,
+    "parts_already_active": 0,
+    "parts_errors": 0,
+    "new_active_offers": 83,
+    "new_active_parts": 24,
+    "needs_evidence_candidates": 142,
+    "rejected_candidates": 2,
+    "parts_with_no_listing": 0,
+    "parts_listings_filtered_out": 13,
+    "planned_queries": 240,
+    "open_queries": 0,
+    "resolver_resolved_new_parts": 24,
+    "resolver_misses": [],
+    "remaining_parts": 0,
+    "duration_ms": 27704
+  },
+  "quota": null,
+  "accepted_offers": [
+    {
+      "part_number": "42383500854",
+      "item_id": "v1|128162333595|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL OEM TS420 / TS410 Concrete Cut Off Saw Fuel / Gas Tank Assy 4238-350-0854✅",
+      "seller_name": "kief13",
+      "item_price": 175.76,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/128162333595?_skw=4238+350+0854&hash=item1dd712039b%3Ag%3AWFYAAeSwynJq4xib&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42383500854",
+      "item_id": "v1|257868684698|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL TS420 / TS410 Concrete Cut Off Saw Fuel / Gas Tank Assy # 4238-350-0854",
+      "seller_name": "coolparts101",
+      "item_price": 149.37,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/257868684698?_skw=4238+350+0854&hash=item3c0a2bdd9a%3Ag%3AjhsAAeSwyMlrBN5x&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42383500854",
+      "item_id": "v1|128162262437|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL OEM TS420 / TS410 Concrete Cut Off Saw Fuel / Gas Tank Assy 4238-350-0854✅",
+      "seller_name": "kief13",
+      "item_price": 162.26,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/128162262437?_skw=4238+350+0854&hash=item1dd710eda5%3Ag%3AWnkAAeSwiEJq4qxe&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42384001201",
+      "item_id": "v1|377013721335|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "Original Stihl Ersatzteil Schwungrad Art.-Nr.: 42384001201 Neu  ",
+      "seller_name": "aschen334",
+      "item_price": 135,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/377013721335?_skw=42384001201&hash=item57c7c4d8f7%3Ag%3AqTUAAeSwk6BpquZj&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|117530128452|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "Genuine Stihl TS410, TS420 Flywheel - 4238 400 1202",
+      "seller_name": "jns17vw",
+      "item_price": 72.45,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/117530128452?_skw=4238+400+1202&hash=item1b5d577044%3Ag%3AEkgAAeSw7o1q%7Etdp&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7n7VtgYB7FlXK9KP1jc9RHCaI%2FouPVXYU6UaRk6kG0v1KUpd6WgPrJsOIXAr0DnISSmM1p%2Bu2iOtCsWorTySaWq7nI35lZKPUeIou0aaIRSuOAIpOXaAFP61LHaOzTJkdS4SXKfoHXSiobzCKIGQFrAaYfiUXqoZIoiELxpww%2FLPkwrtRESRc9jLztMQbUbMNoDHMEt%2BVicbEX6Jtlfsd3HVSy9LPvrnaTT%2BLHhG4RcOcGZTjI2uMs5x2deVoq7wY0ZXu16ekU57ubCxwnV%2F4LT5OXuBjReT6tQD%2FQ9C2ZoQg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|272180861910|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl TS410 TS420 Concrete Cut-Off Saw OEM Flywheel | 4238-400-1202",
+      "seller_name": "dhs-equipment",
+      "item_price": 262.88,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/272180861910?_skw=4238+400+1202&hash=item3f5f3e5bd6%3Ag%3AeYAAAOSwDk5Trvbs&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7kRwo9RNNGRU5zVKPO7z9ne61%2B5vVPvWURrU%2ByR%2F6PkmxeJ%2BNFD797YDbMGl5fecNXbQ7Ihni2WnWVo19sWkZV%2FCWpXWP4pBmtw5HE5WGuKQSBKC%2BV4ZoJTiHA%2BS1S8Ljb2uIhLztISXUq6asoNd9fVml4XyKBa8pHifeudyL4FuEhNhNvnL2imvyn7YHW%2Bapai%2BrZAq2bz8pVj4S8shS%2BS6OpfNEilOqeuPpalIWfk8BzKU0Z19Qdk%2Ft4x8rT9iPq4lQJD8SbPwSrDzg9Vv0pPWIOJlWxZmGjP%2BTLjjPiKAQ%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|277664558967|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "STIHL TS420 FLYWHEEL 4238 400 1202 Brand New OEM",
+      "seller_name": "railcartools",
+      "item_price": 142.73,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/277664558967?_skw=4238+400+1202&hash=item40a618ef77%3Ag%3AT%7EQAAeSwfQlpb90Z&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|117026603466|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "GENUINE OEM ✅ Stihl TS410 TS420 Concrete Cut-Off Saw Flywheel 4238-400-1202",
+      "seller_name": "maxxedpc",
+      "item_price": 141.61,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/117026603466?_skw=4238+400+1202&hash=item1b3f5441ca%3Ag%3A7ZQAAeSwMfJpiNKK&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42384004000",
+      "item_id": "v1|177442850287|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl OEM Generator 4238-400-4000 TS410 TS420 (EWC)/ Bin 70",
+      "seller_name": "mari19892010",
+      "item_price": 99.58,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/177442850287?_skw=4238+400+4000&hash=item29506b05ef%3Ag%3Ahb0AAeSwhk9o12SX&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42384401101",
+      "item_id": "v1|227631045564|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "NEW OEM STIHL H2O CONTROL PANEL WIRE LEAD HARNESS 4238-440-1101 TS410 TS420",
+      "seller_name": "baker0112",
+      "item_price": 25.44,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/227631045564?_skw=4238+440+1101&hash=item34ffde1bbc%3Ag%3AfwMAAeSwmlRrBlXP&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42384401101",
+      "item_id": "v1|126880045376|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "NEW OEM STIHL H2O CONTROL PANEL WIRE LEAD HARNESS 4238-440-1101 TS410 TS420",
+      "seller_name": "coolstore98123",
+      "item_price": 27.65,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/126880045376?_skw=4238+440+1101&hash=item1d8aa3d940%3Ag%3AMvcAAOSwIiBnhGEw&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42384401101",
+      "item_id": "v1|235540869200|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "NEW OEM STIHL H2O CONTROL PANEL WIRE LEAD HARNESS 4238-440-1101 TS410 TS420 -B4",
+      "seller_name": "robzgarage",
+      "item_price": 38.67,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/235540869200?_skw=4238+440+1101&hash=item36d7547050%3Ag%3A5CUAAOSwaVNmLi5T&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42384401101",
+      "item_id": "v1|154897793667|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl OEM Wire Harness Short Circuit Lead 4238-440-1101 TS410 TS420",
+      "seller_name": "usedmowerpartsngenterprises",
+      "item_price": 13.28,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/154897793667?_skw=4238+440+1101&hash=item2410a0c283%3Ag%3A2-4AAOSwzJxiLmhP&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42386705200",
+      "item_id": "v1|166550268649|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl OEM EWC Solenoid Valve 4238-670-5200  TS410 TS420 Electronic Water Control",
+      "seller_name": "usedmowerpartsngenterprises",
+      "item_price": 109.54,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/166550268649?_skw=4238+670+5200&hash=item26c72b6ae9%3Ag%3Ar3AAAOSwCjVlozK7&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42386705200",
+      "item_id": "v1|198390355943|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "OEM Stihl TS420 Electronic Water Control Solenoid Valve 42386705200",
+      "seller_name": "74manta",
+      "item_price": 33.19,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/198390355943?_skw=4238+670+5200&hash=item2e30fc97e7%3Ag%3A038AAeSwsI5qGvfm&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|389716375273|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Drive Belt Cover Guard Fit Stihl TS420 TS500 Concrete Cut-Off Saws 4238-700-8109",
+      "seller_name": "attparts",
+      "item_price": 36.5,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/389716375273?_skw=4238+700+8109&hash=item5abce7f6e9%3Ag%3A%7E2oAAeSw%7EWxprZX6&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7lXX2nj7m%2FyokHm8FzgzMssGVINOMXSkY7WWs63ArGYubUluRnfLsIDRx73MEjG5WwLMqYnahBM%2Ff%2BoFL48Vj2pxh9uaVGYSM0MlgN%2B0GVgPDjypgP6Uq43xBW65Sd8k17EPgmxWjFKTAKo29YcB3GwQX9iGNTE%2F4Y7gJ7uy4Eg9RSCYCqQVD0JuE%2FGyBu50XYgfXZHDC2RVkDZxmsI4gF2yw67r4LcAok4QpU%2FwK2Y4IQGvtgeCZiI36A%2BoZm8RukHGfuXVbs4sSM7L%2F7ZR6iAI0pf2DgLmtDjr7%2F61WCDgw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|128156562971|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "4238-700-8109 Belt Cover Guard Shield Fits For TS420 TS500 Cutting Saws",
+      "seller_name": "hplive-parts03",
+      "item_price": 35.36,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/128156562971?_skw=4238+700+8109&hash=item1dd6b9f61b%3Ag%3AUP4AAeSwfP1q3sMS&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7nlLaq%2FSF6%2BGM4rZGzHHfv8cHe9jNsw2D0rpeIBQAIgFOdkm3UQxDw7L8bFZ%2BVO%2Fli0hgy7lxVilUJP8xFisTPZT0sCKxr%2FCd2lLWqnYeiJbU%2BVkHvDk0VNhZPgKrHPr4fp8K%2BPicArpHNk0V%2FQn4qmJUsf2RU72OFLg4%2F8FJjFcFZuIXFPjd9MXwLRcLBOtHdok46gWudsb%2FkyoMlXjvtNEGPZa0cx2Z75ZGNjz0zGCwT7Tz1FRFXaK2w50%2FPuRWxNJZUL85BsDYzjiNLH5v1UHZO8iVGMLweumP0ykqtwsA%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|272636502130|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl TS420, TS500 Aftermarket Front Belt Guard - 4238-700-8109",
+      "seller_name": "dhs-equipment",
+      "item_price": 38.1,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/272636502130?_skw=4238+700+8109&hash=item3f7a66e072%3Ag%3AZIoAAOSwzqFY9q8q&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7kKPofRwZQmEvUKbXF1%2Bi8b6gyNProQREq1CXBVtYSW%2BKhTkZ0TrdvlGyDgIxIMd2tKdGYuNOW3PmloJng6ZZ5VxHZHCyzLGB5zM%2FQxeh3cA%2F7%2F7rKohB8tGCUl2FkBKm%2FrPkYhr9xerDXv7AAPQoieTMcHb0ywfspA235ZjeFjTHup%2BPyoEFc2IYonR1f1O76NmpQEEaBpTwBXsX5pxv3T%2BSw8ZpT8Aqc0gOvBmhM6HUDjtbg9GV6mq4z%2FsB%2FKzLX%2BJCPdUbbCEgzC%2BFby3CM6xWfXKd9pK9LMsQ68vtiFDw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|198835978641|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "Riemenabdeckung für TS420 TS500 Off Betonsäge 4238 700 8109 einfache für montage",
+      "seller_name": "onlymall",
+      "item_price": 59.98,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/198835978641?_skw=4238+700+8109&hash=item2e4b8c4191%3Ag%3AhRgAAeSwTN9rDdS8&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|880165786133|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "Riemenabdeckung Schutz Schild 4238-700-8109 für TS420 TS500 Kappsäge Full Tune",
+      "seller_name": "onlymall",
+      "item_price": 47.8,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/880165786133?_skw=4238+700+8109&hash=itemccedf81215%3Ag%3AJREAAeSwJQlrDa6N&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|267848929267|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "4238-700-8109 Gurtabdeckung Schutz für TS420 TS500 Betonschneidegeräte",
+      "seller_name": "gracekarincollection",
+      "item_price": 50.46,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/267848929267?_skw=4238+700+8109&hash=item3e5d0a4ff3%3Ag%3AGLQAAeSwQx5rABYK&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|237210898397|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "4238-700-8109 Riemenabdeckung Schutz für TS420 TS500 Betonsäge Reparatursatz",
+      "seller_name": "fullchoice",
+      "item_price": 39.94,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/237210898397?_skw=4238+700+8109&hash=item373adf0fdd%3Ag%3AvNQAAeSwrZxrCSJl&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42387010202",
+      "item_id": "v1|273753019776|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl OEM Cast Arm fits TS420, TS420-Z concrete cut-off saws 4238-701-0202",
+      "seller_name": "dhs-equipment",
+      "item_price": 272.36,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/273753019776?_skw=4238+701+0202&hash=item3fbcf39580%3Ag%3AYI8AAOSw9bFchALp&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7lxXS8r97mnct7i3iJLiOBjYXGVgkFWayQbfK4O8hoODJDAvtsJkfGxJiSlZ7D6Gv5BfRaB2gVNovSdc4dQxq8yOtrfB6s0TJTanL1X2XtWkfreRST9HVIy4JRj3fzpM6efFth1y0laLRz7gEEAa2380Ii2Az4rAsxDxzXaNc6SE7PETlffQIKRchlF7IwtyhrRRTYymnxF6o%2BXqCgDmzOfb9aXIlQq9yHDGM3oFXdpt7DkeF8lDuW%2F7QIUgJl3pUEz6utlpX5KxKh2XF%2Fb8OwsnDPrYHYsOavtB3Tpde89aA%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42387088200",
+      "item_id": "v1|820390594303|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl ts420 Part Plastic Bracket Black For Stihl 4238 708 8200",
+      "seller_name": "colme_7293",
+      "item_price": 28.77,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/820390594303?_skw=4238+708+8200&hash=itembf031706ff%3Ag%3Akb0AAeSwkWJrBNy4&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7lsm8XoO9FRyZrUGWiGp%2FVc82pgbr5noDhGdXEMPwMcXMapFSciC97Ys%2FYGM52zv3ESoDC5TRGA0gfpz%2FY5JaMxbokf1%2FLo6zWYoYcGL1nKLMYd1zJA1w2p2lovmNCZCKkupTWXUNbVJEp%2BdsZ1RyrHzTTk%2Fk293UXyXAda117IeD2UIgCJskV2ysn7QanfiEmvUMCUcQyGGgCbVLFsddCAvqm%2Fj5yVTk%2FFyMq2x7zW%2FTHYblZH7CSrQq9RNnWPInkV7rvp%2Fa69wcXB9hEXE0jR8EPcQCD1kJxoh3rDwf8Kkg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42387088200",
+      "item_id": "v1|186441713971|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Water Connector Bracket TS410 TS420 4238-708-8200 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 18.75,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/186441713971?_skw=4238+708+8200&hash=item2b68cac933%3Ag%3ADskAAOSwTA9mQ5nr&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7kr9lIV4p5%2BKjAaiJfeii4QGiEyiRng8O8IBdUBSKHoWPqaItlrb1wLM0FSA%2BN%2FNuH9Mi1O7%2FEqJXlTUDy8Fb7AkNqkB6RzZD3FVKBM5C%2BQipszf7qzi5ZGPXzkRJhie%2BxS2G0Zcx2Kvv85cYRhbigDYxnDbuiJpdqdfwz8UOwEeW3ldArk3L35ceYu3Cs%2BpiI5oV5qMOra5k5y3zJEYrCIVYXiLXhzKjDdZQYsVrC1CivByOTer9wll3y4UdSN3pvr2kWGCAziTZWtNYzcYYpi%2FI8fC1wPkcdpINerQrE7zA%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42387088200",
+      "item_id": "v1|186555454384|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Water Connector Bracket TS410 TS420 4238-708-8200 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 29.82,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/186555454384?_skw=4238+708+8200&hash=item2b6f9253b0%3Ag%3ADskAAOSwTA9mQ5nr&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7mla3nLXCdDG3ONXfxrD2by3iN7BUQztpwbmI2p9PoAOCOO0RTHQurQev0UIq1NaaQymfFNoXNhwUVNyAq0EoUkexG5kqIS4uSQh1QKPGxsEQgPJpsB00sTVqyQJCcHHpyxacMql%2B3i19KNXVRk9mmxbA%2FXH7mqkTD1n2x7wNuL9Mk5hLt2TPUsvi8%2BJF5Q7bo72KOCl6ANqV%2FhgnVjBpcgwwNb0NoXqb8lHE3NFbi%2FE%2B5GjECGLZhQwp%2BTMXtOKJe%2Fkty%2Fsq%2FBlUrx4u84RjO7YO3cnPIR3hPQNWfD9aGGGA%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42387088200",
+      "item_id": "v1|178483906949|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl TS420 Water Connector Bracket 4238 708 8200 w/ Hose & Shut‑Off Cock/Bin200",
+      "seller_name": "mari19892010",
+      "item_price": 50.48,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/178483906949?_skw=4238+708+8200&hash=item298e784985%3Ag%3AmkwAAeSwweRqnYE4&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42387088200",
+      "item_id": "v1|327454135621|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Genuine Bracket 4238 708 8200 Fits TS410",
+      "seller_name": "mabrownsonsltd",
+      "item_price": 10.26,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/327454135621?_skw=4238+708+8200&hash=item4c3dc99545%3Ag%3AxasAAeSwB8Bq9wDw&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42387088200",
+      "item_id": "v1|127817249075|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL 4238 708 8200 Water Connector Bracket OEM NOS TS410, TS420",
+      "seller_name": "mrsstones",
+      "item_price": 27.66,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/127817249075?_skw=4238+708+8200&hash=item1dc2807133%3Ag%3AMPsAAeSw1rlp4-I%7E&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42387088200",
+      "item_id": "v1|287545245399|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Genuine Bracket 4238 708 8200 Fits TS420",
+      "seller_name": "wgm2016",
+      "item_price": 2.42,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/287545245399?_skw=42387088200&hash=item42f3083ed7%3Ag%3A7ssAAeSwk1JqhcnG&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42387088200",
+      "item_id": "v1|820386025984|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "STIHL  stihl water pipe bracket 42387088200",
+      "seller_name": "colme_7293",
+      "item_price": 11.06,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/820386025984?_skw=42387088200&hash=itembf02d15200%3Ag%3Au1EAAeSwlT5rA5N2&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|301797530666|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "2PK Concrete Saw Belt Fits Stihl TS420 TS500i 9490 000 7900 94900007900",
+      "seller_name": "eprdistribution",
+      "item_price": 13.27,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/301797530666?_skw=9490+000+7900&hash=item464488dc2a%3Ag%3AOE0AAOSwOy9nitWI&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7nSXZ5l0Uv3JrrgXli3h%2BKD%2FeSJ5ULdeGofUHk3S8MmXCMTYD6q2uqtw%2BjyLJ7BE1f0Uya7En9VxQP9O6UKfQcYqSP7jshho06JX2Cayp%2FU1%2BEhKZC9nrIEfLyv4NQZomxKwMB5W9axVf%2BzfV8i%2BcehTkh7UkI3Pv8vENUkkGwgVSQnWDQfax2z3EuM7xawwKPS64iErtdVRxLPXE%2F1--o9eXHd9IGbe%2F4OGilCPPVgbi6AqwrloI2%2FzMOK%2Fxz12w1iJa4I4leDCyzUQLnQ3Dw5UkXKEOoqdIrTL0gxDt%2BbHQ%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|227030688051|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl TS420 Concrete Cut Off Saw Blade Belt 9490 000 7900 OEM ",
+      "seller_name": "sawpartsbybechtold",
+      "item_price": 49.78,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/227030688051?_skw=9490+000+7900&hash=item34dc156133%3Ag%3Aes8AAeSwnnJo8wAX&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7mh6SWsg0DZyFOXRZtxkikOJ46gmGiBbx6IV%2Fpv3bA11QWyLU%2FpIrULSurOcZmH5eKoksWqGKSpYV%2FODDlvYfBC1SRomXeU3Wy7wRqUlYDX5zK0QUhYeG1L33DZ%2Buu5tttrCWBR9euWHpJN%2F41F8vuY%2FuYzaR%2F1DIwshVeNuMcqPwr8BARTxyS0AYLNThQXhBQR4bkriDfD3H7hu4wSLClfAqn7H6hKf2LI9H5aK1HWG9ptqeqXMOT5E5lhQaj6kQ%2FvUW28GoV7ETUIBYxzXSMcDb0%2BT0pV1O4rG3SZxxn3Sg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|820328326024|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Oem Genuine STIHL MULTI-RIBBED DRIVE BELT 9490 000 7900 FITS TS420 st27",
+      "seller_name": "sawparts78",
+      "item_price": 22.13,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/820328326024?_skw=9490+000+7900&hash=itembeff60e388%3Ag%3AFlMAAeSwUcNq716x&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|127281488326|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl 94900007900 9490-000-7900 Keilrippenriemen NOS NEU genuine xn25008",
+      "seller_name": "die-moped-metzger",
+      "item_price": 24.9,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/127281488326?_skw=9490+000+7900&hash=item1da29161c6%3Ag%3AzAIAAeSwA49ojLar&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|336545213998|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "NEW OEM STIHL V-BELT 9490-000-7900 TS410, TS420, TS480i, TS500i CUTQUIK SAW -B11",
+      "seller_name": "robzgarage",
+      "item_price": 491.91,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/336545213998?_skw=9490+000+7900&hash=item4e5ba86e2e%3Ag%3A00IAAeSwu1pqzvS5&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "95030030361",
+      "item_id": "v1|186975962334|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Crankshaft Bearing TS410 TS420 9503-003-0361 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 38.67,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/186975962334?_skw=9503+003+0361&hash=item2b88a2c4de%3Ag%3AqqgAAeSwscJntxkE&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7l3zuJa8WHBFa%2FRbaXtwbJxIcc1KiefTI3UGtA7P2gUBQxKSnbOtqYfegt9xjhTfXyhcRVbr07xGR0cCdaonBHUj1er%2F59jbnzdhW30SIYJ5erNMpL2xlPUuzMnRLXDqoQfToYfNV3nk3Jfc1zzhqAF%2FjyIAkDIeioBmq1YSJn7OBXMA2q0xTwsKa9F9krmwPdpCUSflaiq4UMOe01dITouK7b9J6amJ3dVKSTYSbswa1D8T2J%2FV5k2pIVFYxudFOjxnCcJo3%2FWB3sqNE2FA7bcb4ZQ948pQiUujk7%2B%2F7fdQA%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "95030030361",
+      "item_id": "v1|292870977570|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "Kurbelwellenlager, Wellendichtring für Stihl TS410, 420, 9503 003 0361, 35x15x11",
+      "seller_name": "gerhardb1965",
+      "item_price": 34.54,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/292870977570?_skw=9503+003+0361&hash=item4430787822%3Ag%3A5roAAOSwkHFcFUwg&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42389671501",
+      "item_id": "v1|187390356772|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Model Plate TS420 4238-967-1501 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 20.97,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/187390356772?_skw=4238+967+1501&hash=item2ba155ed24%3Ag%3AFdYAAOSwSUhmDCd2&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7mqbj6qzN%2BxVRtIXa1Hn90UAHnlrasokHNV9kP6CcgrT6w9I42GG1DVOFRmB84mV1SB3G51MEU%2FuUiCIJBUKgNLInGyNp9Z%2BOMZ6cSGO7c%2FPj2Del4f8mn%2FzdA6TDJqcqHCab%2B02FYDjKIDPJlHXcK6%2F0eLur4064daIyAtWHiuFyj3Y9iQCc5oik43njXfY5d4FMjIYcIWavrMIDrtcugDIJHhAosMVJrYDMv8u5S2kxwA0OM8sDEBSku05hdtppl0ojy9Tgyam3E6m1%2FEaFdxxaSRTA98Ao7Qb5WrRbBm0w%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42389671501",
+      "item_id": "v1|186373295609|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Model Plate TS420 4238-967-1501 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 11.01,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/186373295609?_skw=4238+967+1501&hash=item2b64b6cdf9%3Ag%3AFdYAAOSwSUhmDCd2&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7mzcdFXHFNIZJ0MUm%2F5k4v%2FUci%2FRb09pV5VxeztCxMHQx7r8uCbd2xeEd7%2FsABJBEA1SgiA6HLLoofAVXc12O8vRAtrj5rhrCN%2Bwqmhes3Axjg4jvbPA0hMY%2BhemEiZu0uz33iz2ChigibfJ3xwHj5auxH1W7sqWYGah2HKJ2bl17Fnb9DW2%2FkWn5lHiyOkJABsUHvp0nKDW5ES7b3jn1x7mNS58ZCtZdbzcK%2FY1PSiC3dxG4pCnkXLWOXNwtUH%2Ba%2BqqfklAnWNmxmK5H%2FTWIZHey%2Fn4j8YouCRlVoCCdXfgg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "42389671501",
+      "item_id": "v1|236737267026|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "NAME TAG MODEL PLATE FOR STIHL TS420 CUTOFF SAW # 4238 967 1501   --- DRAWER 154",
+      "seller_name": "customchainsawparts",
+      "item_price": 12.12,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/236737267026?_skw=4238+967+1501&hash=item371ea40552%3Ag%3A9pwAAOSwMvtkEMFR&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11283500850",
+      "item_id": "v1|234647581025|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "Stihl OEM MS460 Rear Handle Fuel Tank Assy MS 460 046 Mag 1128-350-0850 #GM-C8B1",
+      "seller_name": "hatch4045",
+      "item_price": 214.84,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/234647581025?_skw=1128+350+0850&hash=item36a215f161%3Ag%3AstoAAOSwKw1i67oA&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7m3wLLdjhAwuZ9XdkithqoHOVdXap67KJKIbrWgjKiGNZfQN13wnw71HMupOTy3MTvUOZHDho1I97t3X6X9spvDNZPljIqPUdjEw3%2FHE5qiQ9IJsIowP%2F2XJtipaSxP5oFFI5ZMTkYgi997QYG3aECBkR02HwWEFlC2fhI3Fau7lG5wLwK%2BUL0h%2FepQHo8X2kAox58wrzgigYajsFtiFbN3LdIPVGV9giUdQcePD0513jWcLDXXS%2FKUT%2Bt2haA%2FBY5sa3Ry2p53yOBbMxN8ZVdDN%2BvgSqkMTTkOVkkNyf64MQ%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11283500850",
+      "item_id": "v1|398371381830|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "Fuel Tank Cover with Rear Handle Design OEM 1128-350-0850 for MS460 MS461",
+      "seller_name": "elegantvibes6",
+      "item_price": 177.8,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/398371381830?_skw=1128+350+0850&hash=item5cc0c8e246%3Ag%3Al50AAeSwdbpqn2aY&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7kHjfqVSaCJHW2IysMZTVy9oGH%2FCRm8pQqI8ewW9%2BHk2bPghkVSrSdErEdqA6fNO67WPNUIes%2B3x110fZpsMjWcGovgrm%2FpoPfSGaUgfrE%2Ffu2d9azNHI2qtLh1UngjrtVqV1xXf642DkOvSwrvbh9RTFz5M2PSkoTUzQUmOfhLSKnAWuEb8H8MlcCRztYG6A4L3xWxDsmy3e909UeioCzWggxuR5X5ggC3Id%2Fcr6OQvuoAn2mXEL9IxP%2BtVHCZsHfgAbsJTV%2Bq0NBY9L39s%2BDbE8lw9G6SQlKdKHogtFNjfQ%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11283500850",
+      "item_id": "v1|358434925088|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "OEM Rear Handle Tank Housing 1128-350-0850 Compatible with MS460 MS461",
+      "seller_name": "sunnylife6",
+      "item_price": 171.74,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/358434925088?_skw=1128+350+0850&hash=item537462ea20%3Ag%3Ahr0AAeSwAaFp2ggw&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7nhCrEo9wBGpdX3goF9SMsFebeqVBHimkGxJhVATvEi%2BjR3pvNXSqIuibLFwmFMjzoqurDltt5Q%2BpnyEy%2BO5XftoqtqW%2FPrmMPDf7X7BMMwbhRM8LTmg7Q9bmSlpPbnTezb7tSusL%2Bg9nA2zVtD1mo%2B%2BsNP%2Bc%2Fwd2xfj98NwYR1zuq5AHWKsnlFzc9y9jk6Mj%2B14OOvicILiaeqPWpvPFQQ4KrIpM31UnpYhcjBtyrbNmLKOg6VNIdwsoOrrbbO3JmLf0S2i5%2BW88wda1upD%2FU%2BJX6YhjZOQ3lW6kA%2FPB6Zog%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11283500850",
+      "item_id": "v1|178479078438|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "1128-350-0850 OEM Rear Handle Tank Housing for MS460 MS461 Fuel System",
+      "seller_name": "nicolehouse9",
+      "item_price": 184.63,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/178479078438?_skw=1128+350+0850&hash=item298e2e9c26%3Ag%3AnIAAAeSwd%7E9qoAg4&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7lHh%2F2XpXIO2eoz2re%2FI5kij6hRGnQqeiRzeXF0mfmHHHn5WUAIWz9F7SdFDWk%2Blv88dr6xaTAt1PEdcsKDLYkbPY3QgZFtp9DpQLqFdb%2B2RzH0cHdIC8rOU2XLquQ9m3das4rZJ6oG6axekPw5rlq0tjFuYDEFW1tlfq83SoH5DC3WFGq6N0vyeOP9T6SYjok--PwmtkTbT7BTrqHGb9rPsNmu4uPUQSJUcgQuwyomW2gXunWaBGxg5VMCWZ0rzW8qw9cq59VkT98V1ylKT93Rcx9yWEtMG0T8j2JkBmc05Q%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11283500850",
+      "item_id": "v1|128150849112|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL MS461 / MS460 Chainsaw OEM Rear Handle / Fuel Gas Tank Assy 1128-350-0850✅",
+      "seller_name": "kief13",
+      "item_price": 162.45,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/128150849112?_skw=1128+350+0850&hash=item1dd662c658%3Ag%3AXGMAAeSwvmdq0Tgo&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11283500850",
+      "item_id": "v1|186114109948|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Rear Handle Tank Housing MS460 MS461 1128-350-0850 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 246.85,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/186114109948?_skw=1128+350+0850&hash=item2b5543f1fc%3Ag%3AklsAAOSwx-1lJMzb&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11283500850",
+      "item_id": "v1|128150667126|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL MS461 / MS460 Chainsaw OEM Rear Handle / Fuel Gas Tank Assy 1128-350-0850✅",
+      "seller_name": "kief13",
+      "item_price": 161.35,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/128150667126?_skw=1128+350+0850&hash=item1dd65fff76%3Ag%3AZ%7EoAAeSwm1tq0TRb&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11280202612",
+      "item_id": "v1|256137845813|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Carter lato ventola albero motore modelli MS461 ORIGINALE STIHL 11280202612",
+      "seller_name": "newgardenstore",
+      "item_price": 221,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/256137845813?_skw=11280202612&hash=item3ba3015c35%3Ag%3AlXIAAeSw7qVq37%7E2&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11280202612",
+      "item_id": "v1|266331644091|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Gehäuse Seitenlüfter Kurbelwelle Modelle MS461 ORIGINAL STIHL 11280202612",
+      "seller_name": "newgardenstore",
+      "item_price": 228.25,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/266331644091?_skw=11280202612&hash=item3e029a60bb%3Ag%3AlXIAAeSw7qVq37%7E2&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11280847802",
+      "item_id": "v1|198532313326|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Recoil Starter Segment For Stihl MS461 Chainsaw OEM 1128 084 7802",
+      "seller_name": "devonoshion",
+      "item_price": 20.79,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/198532313326?_skw=1128+084+7802&hash=item2e3972b0ee%3Ag%3Au1MAAOSwKs1dGri9&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11280847802",
+      "item_id": "v1|198532316058|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Recoil Starter Segment For Stihl MS461 Chainsaw OEM 1128 084 7802",
+      "seller_name": "devonoshion",
+      "item_price": 31.86,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/198532316058?_skw=1128+084+7802&hash=item2e3972bb9a%3Ag%3Au1MAAOSwKs1dGri9&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11281400650",
+      "item_id": "v1|278066428796|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Original Stihl MS461 Kettensäge Schalldämpfer 1128-140-0650 11281400650",
+      "seller_name": "newgardenstore",
+      "item_price": 76.81,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/278066428796?_skw=1128+140+0650&hash=item40be0cfb7c%3Ag%3Ar-sAAeSwPZVqdKCJ&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11281400650",
+      "item_id": "v1|275974940483|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Original Stihl MS461 Kettensäge Schalldämpfer 1128-140-0650 11281400650",
+      "seller_name": "newgardenstore",
+      "item_price": 77.46,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/275974940483?_skw=1128+140+0650&hash=item4041636743%3Ag%3APuwAAeSwr-1qdKFl&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11281400650",
+      "item_id": "v1|256163871094|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Silenziatore motosega modelli MS461 ORIGINALE STIHL 11281400650",
+      "seller_name": "newgardenstore",
+      "item_price": 75,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/256163871094?_skw=11281400650&hash=item3ba48e7976%3Ag%3AFBIAAeSwHiJqdJ5%7E&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11281400650",
+      "item_id": "v1|278066428796|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "Original Stihl MS461 Kettensäge Schalldämpfer 1128-140-0650 11281400650",
+      "seller_name": "newgardenstore",
+      "item_price": 76.81,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/278066428796?_skw=1128+140+0650&hash=item40be0cfb7c%3Ag%3Ar-sAAeSwPZVqdKCJ&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11281413203",
+      "item_id": "v1|186406727274|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Exhaust Cooling Plate MS461 GS461 1128-141-3203 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 33.14,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/186406727274?_skw=1128+141+3203&hash=item2b66b4ee6a%3Ag%3AWykAAOSwvjZiZ3lO&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7n3WZMSyLWzJuN20bZlBzx2fxlB9Gr4ZuGmbO%2BEoyYPvf1g7Oi0oCx6zKu4ZZnMvP9VC0VOLxAkKwmlipT8eQfHOD52JNekGesjzx1hUu86OaSMfS0ZW7z%2BWZPBL2n%2BF0ubzlH3IIMQ7yqTNuKlC123PAJX1m8nK5R7Y9HDeK%2BiO%2FtQWnJQLKwwTJ%2FgDxDFggE3a1AkTu%2FnCSgyqeTXYOwxyku0v96Z5Xp5EIZs8fw4ZXF4XDDC2awh8A0omjJYHtpwkzVj7Feh4f%2FvlvvE5T9%2F4BbHm8TEI6YLIWmaV6JtCA%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11281413203",
+      "item_id": "v1|185505085307|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Exhaust Cooling Plate MS461 GS461 1128-141-3203 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 23.18,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/185505085307?_skw=1128+141+3203&hash=item2b30f6f77b%3Ag%3AWykAAOSwvjZiZ3lO&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7ntmhESBiFlb62FiVHgDur9kEonRR3HHyKwWAUAOf5QqwRdiofNjXpZSEylXiNwc7f7pm4lEtV7%2F4wj0Avv2qxfsgs6GltbEX3YJoJfRj8drP5n3xuRrpkMxlX0ft2gCEL%2BTYXGG0CRzW2ylB2viiyG4c%2Bbz58dug4Eb%2FGTiK0K7FQSLZuppxuijfDyeVo%2BVdbROK1qnzMF5v%2BVgEv1Z12%2BWvdmCAu9zkm39S88hemI21hBfqj%2FdWkkcjDdvQ0AeHteYT8khDrrbYVq5g22TcHmjxgaotxAm9bq2CPlJz4%2FKA%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11281413203",
+      "item_id": "v1|267310333985|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Piastra di raffreddamento Stihl 11281413203 ORIGINALE STIHL - 1128-141-3203",
+      "seller_name": "newgardenstore",
+      "item_price": 9,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/267310333985?_skw=1128+141+3203&hash=item3e3cf00021%3Ag%3AGNcAAeSwFBtq4fqg&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11281413203",
+      "item_id": "v1|277247818502|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Kühlplatte Stihl 11281413203 ORIGINALES STIHL - 1128-141-3203",
+      "seller_name": "newgardenstore",
+      "item_price": 9.3,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/277247818502?_skw=1128+141+3203&hash=item408d41fb06%3Ag%3AGNcAAeSwFBtq4fqg&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11281413203",
+      "item_id": "v1|257553488564|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Kühlplatte Stihl 11281413203 ORIGINALES STIHL - 1128-141-3203",
+      "seller_name": "newgardenstore",
+      "item_price": 9.22,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/257553488564?_skw=1128+141+3203&hash=item3bf7625ab4%3Ag%3AGNcAAeSwFBtq4fqg&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11281413203",
+      "item_id": "v1|257553488564|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "Kühlplatte Stihl 11281413203 ORIGINALES STIHL - 1128-141-3203",
+      "seller_name": "newgardenstore",
+      "item_price": 9.22,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/257553488564?_skw=1128+141+3203&hash=item3bf7625ab4%3Ag%3AGNcAAeSwFBtq4fqg&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11281416302",
+      "item_id": "v1|186227786089|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Air Intake Baffle MS461 GS461 1128-141-6302 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 13.22,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/186227786089?_skw=1128+141+6302&hash=item2b5c0a8169%3Ag%3Aib4AAOSw9-tljH9r&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7m6kSxMdD%2BV8IPiqV4m1KCqqNocKzHD7Ei2%2FnZ%2BR%2FNhbB8hHlL4QYHTNT4kiKf6It6Md8Qsqr7nXVl4xRo6HjRDng%2FzfboF7GHCpGZJnCS6algvEU8D9JMOATscQFA82Qql1tfCpR76686zXlbMzD8n0eKHEYpKkWMmpxHxPr7uKQjnLQ%2Fyrtj2O0jJRNgljVCHCSWEHFSLAUVA9Jc5iiIX3Tij2KoQ%2BhRf3WwGkVbmDux%2Bu%2BFrspe6szc%2FlrhyPj1daroZgJ53OW%2FxsBuuL7q1qB16q359lVUogR7KGkAgww%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11281416302",
+      "item_id": "v1|186271602710|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Air Intake Baffle MS461 GS461 1128-141-6302 Genuine OEM",
+      "seller_name": "qualitytools4sale",
+      "item_price": 22.07,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/186271602710?_skw=1128+141+6302&hash=item2b5ea71816%3Ag%3Aib4AAOSw9-tljH9r&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7kJfB3BTr1rCFChfQGwcJQK53liURbRSbpsXjGN5s8uyo5JVmf3EuEqUJmnHHgwk%2BJe%2Bsq1h2cbyIrk9klJXIcpUb3FAXUD9VAibR4LBvZcc9f%2FyqQTstq8ES3jtOojub0Tqo2Uk1vUOokE%2Fnica0K%2BUwg%2FaMLH%2B2cngeLdT5xPwtjHC1rleVxypiLhV0gH0PpyWi84W7Ru1a9FUPMZX%2FglgDcCozu2nvYlKY8k8MJHehRos%2Fz%2B2bwJlLyC2utjp7FtK23aXbNFm5bicWxq7%2F4uUkCInBD6b%2Bu%2BBWS9UqP%2BPA%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11281416302",
+      "item_id": "v1|407095987760|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Air Intake Baffle MS461 GS461 1128-141-6302 Genuine OEM",
+      "seller_name": "jenntat5523",
+      "item_price": 16.59,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/407095987760?_skw=1128+141+6302&hash=item5ec8cfce30%3Ag%3A8w8AAeSw529qY50M&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11280202914",
+      "item_id": "v1|273776866452|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL Genuine MS461 Crankcase Half (Clutch Side) # 1128 020 2914",
+      "seller_name": "outbushman",
+      "item_price": 212.77,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/273776866452?_skw=1128+020+2914&hash=item3fbe5f7494%3Ag%3Ag5EAAeSwkbto4hVt&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11280202914",
+      "item_id": "v1|275945875797|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Carter destro albero motore motosega modelli MS461 ORIGINALE STIHL 11280202914",
+      "seller_name": "newgardenstore",
+      "item_price": 215,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/275945875797?_skw=1128+020+2914&hash=item403fa7e955%3Ag%3AoQQAAeSwwnNq379c&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11280202914",
+      "item_id": "v1|266332349857|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Carter Rechts Baum Motor Kettensäge Modelle MS461 Original Stihl 11280202914",
+      "seller_name": "newgardenstore",
+      "item_price": 222.05,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/266332349857?_skw=1128+020+2914&hash=item3e02a525a1%3Ag%3AoQQAAeSwwnNq379c&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11280801814",
+      "item_id": "v1|257553487427|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Originale STIHL 11280801814 Kettensägen Ventilatorverkleidung Modelle MS461",
+      "seller_name": "newgardenstore",
+      "item_price": 89.1,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/257553487427?_skw=1128+080+1814&hash=item3bf7625643%3Ag%3AZH4AAeSwlC5qdUSh&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11280801814",
+      "item_id": "v1|266351530136|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Carenatura ventola motosega modelli MS461 ORIGINALE STIHL 11280801814",
+      "seller_name": "newgardenstore",
+      "item_price": 87,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/266351530136?_skw=11280801814&hash=item3e03c9d098%3Ag%3AZH4AAeSwlC5qdUSh&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11280801814",
+      "item_id": "v1|266351689794|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Originale STIHL 11280801814 Kettensägen Ventilatorverkleidung Modelle MS461",
+      "seller_name": "newgardenstore",
+      "item_price": 89.85,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/266351689794?_skw=11280801814&hash=item3e03cc4042%3Ag%3AZH4AAeSwlC5qdUSh&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11280801814",
+      "item_id": "v1|257553487427|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "Originale STIHL 11280801814 Kettensägen Ventilatorverkleidung Modelle MS461",
+      "seller_name": "newgardenstore",
+      "item_price": 89.1,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/257553487427?_skw=1128+080+1814&hash=item3bf7625643%3Ag%3AZH4AAeSwlC5qdUSh&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11286640502",
+      "item_id": "v1|387894885226|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "Stihl OEM Outer Bumper Spike 1128-664-0502 MS461 MS 461 #GM-T8F1",
+      "seller_name": "hatch4045",
+      "item_price": 30.93,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/387894885226?_skw=1128+664+0502&hash=item5a50563b6a%3Ag%3AaAAAAOSwt5Rno93c&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7khENvuxgOC%2B0bXYPsRcQCmi40J6WR%2BkU4XxKUe2fAUGMhohbkbcK4DfZd2fkFT4KJlNRcxna8kqxp689XX5RDY87KeetOmjYhWpdPwfuAkfTdRJbhvmwwB9uUBXBcX98bisRnfhgJhe5oPOyFIj2kJudFNo1YBxGFMo2lltArUV%2BEm6yM8ZyOXisT5rJJ8tyK3cQSVQYoK84%2FuqyXINqLRDb2Tm8ro55W8ynJX7xtt2sJNa0pqiiUsF%2BxWtTjCi7p3wEvZrPagvPFsSNvQj9jHZyl8dUR6C%2BHfoT6L617NNw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11286640502",
+      "item_id": "v1|377571057279|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "NOS Stihl Outer Felling Dog 1128 664 0502 Genuine OEM Bucking Bumper Spike MS461",
+      "seller_name": "kellogg_general_store",
+      "item_price": 16.59,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/377571057279?_skw=1128+664+0502&hash=item57e8fd1e7f%3Ag%3A248AAeSw2xlqz-Yd&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7mRBYNmalm5D8EFPIrhoplSNIMkK6VGy7Q5a7Z82EvurBfH0MVRg%2B4SbAbqCIYkfV56ay8YGnghAKMG8CnfK%2FK4Mpno5Bgwu6DZkNtBzNgwU3X5uMQKx4JjrO%2FnSfr%2FGuh8qY%2BI5zz5P86zsLzpfBddQ%2BmNpvdKXFYF3gAPNaq52meQ%2BC5FFhE1%2B6rkqyJJQ4rhbfqy9Wgzbrtmg7LEAe9srTlwS2ve4N42eGJIAktfBY9XIQYe6kJaGJOXgdPnoeRdoMJ5tt6lZ2OxsVfE07e7Oyv8WSNfqHkXvzToVJVmyA%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11286640502",
+      "item_id": "v1|235601058403|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "STIHL BUMPER SPIKE 1128-664-0502 038 044 046 064 066 MS440 MS460 MS461 MS660 B9",
+      "seller_name": "robzgarage",
+      "item_price": 44.2,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/235601058403?_skw=1128+664+0502&hash=item36daeada63%3Ag%3AnbEAAOSwuktnLtUT&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11286640502",
+      "item_id": "v1|960014541417|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl Genuine MS461 Outer Felling Dog - OEM Used - 1128 664 0502",
+      "seller_name": "shoresmallenginepartsandaccessories",
+      "item_price": 15.76,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/960014541417?_skw=1128+664+0502&hash=itemdf85536269%3Ag%3A-mkAAeSwiGpqwvWu&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11286640502",
+      "item_id": "v1|277700257832|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "Genuine OEM Stihl Bumper Spike Part# 1128 664 0502 NOS (4H)",
+      "seller_name": "patriot_sales.jones_outdoor_services",
+      "item_price": 24.33,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/277700257832?_skw=1128+664+0502&hash=item40a839a828%3Ag%3AUV0AAeSwH1Bpg3WX&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11286640502",
+      "item_id": "v1|377544120900|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl Chainsaw Spike Bumper 1128 664 0502 fits Stihl 461/460",
+      "seller_name": "levpan62",
+      "item_price": 18.81,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/377544120900?_skw=1128+664+0502&hash=item57e7621a44%3Ag%3AKSAAAeSwSGhqwshI&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11289671515",
+      "item_id": "v1|256837933858|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "Stihl MS461 Model Plate / Name Badge ( 1128-967-1515 )",
+      "seller_name": "slick2228",
+      "item_price": 7.69,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/256837933858?_skw=1128+967+1515&hash=item3bccbbdb22%3Ag%3AJZQAAeSwf1hnwwor&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "11289671515",
+      "item_id": "v1|356705802104|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "NAME TAG FOR STIHL MS461 CHAINSAW # 1128 967 1515    ----  UP 105",
+      "seller_name": "customchainsawparts",
+      "item_price": 13.22,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/356705802104?_skw=1128+967+1515&hash=item530d529778%3Ag%3AqikAAOSwwztn4bUL&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "41340201216",
+      "item_id": "v1|306922280229|0",
+      "marketplace": "EBAY_DE",
+      "match_type": "EXACT_MPN",
+      "title": "NEU Original Stihl FS 350 FR 350 Zylinder mit Kolben 40mm  41340201216",
+      "seller_name": "msg-parts",
+      "item_price": 269.95,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.de/itm/306922280229?_skw=41340201216&hash=item4775fe5525%3Ag%3AzTQAAeSwPw9p-2qn&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "41371801100",
+      "item_id": "v1|235090616989|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+      "title": "Stihl OEM Trimmer \"Bike\" Throttle Cable Wire FS 80 85 4137-180-1100 #GM-M8A2",
+      "seller_name": "hatch4045",
+      "item_price": 44.2,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/235090616989?_skw=4137+180+1100&hash=item36bc7e229d%3Ag%3AAfQAAOSwwnNkso3T&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7mz0K4O%2B%2FwBs7PDhTsHz%2FWptj%2F5XQwqmxOBfTf6qgTwCRXc4t%2BCTCXW3aohlyJBNcpkTwhfUejBKqXi6vwc8uHBIGUipaWk6%2Bws4fFn12BdJOS5tY8SCZ4P%2FjM2e3gR5%2FT2MnstJeXMLPxfAtWAY7ZGnvouw6EDfhsWKZ7Jf9OUYwft00gCEeTXnCBcncH0rm7PBd%2By6tJiej5jhPxb6kYzhgqUb7X%2BXy1A9Iq8ir5jhvQ5XuUgU5Q2lS5t5KNfIOQAqnIo6Z96ACq0vH4oENuqCUWsYWzlClrmSpZ5eUIW1Q%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    },
+    {
+      "part_number": "41371801100",
+      "item_id": "v1|286332741941|0",
+      "marketplace": "EBAY_NL",
+      "match_type": "EXACT_MPN",
+      "title": "NEW for STIHL Trimmer Bicycle Bar Throttle Cable Wire 4137 180 1100 41371801100",
+      "seller_name": "amishcountrysalesllc",
+      "item_price": 16.69,
+      "shipping_cost_nl": null,
+      "currency": "EUR",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+      "affiliate_url": "https://www.ebay.nl/itm/286332741941?_skw=41371801100&hash=item42aac2e935%3Ag%3A94wAAOSw351dIkxk&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+    }
+  ],
+  "needs_evidence_offers": [
+    {
+      "part_number": "42381416300",
+      "item_id": "v1|178476473275|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl Ts420 Air Baffle Cover Used -genuine- 4238 141 6300",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42381416300",
+      "item_id": "v1|336394265128|0",
+      "marketplace": "EBAY_NL",
+      "title": "OEM Stihl Air Baffle Cover for TS410 TS420 Cut-off Saws (4238 141 6300)",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|257846651067|0",
+      "marketplace": "EBAY_NL",
+      "title": "Orginal Stihl Schwungrad Für TS410/420  Ersatzteile Nr. 4238 400 1202",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|287552904968|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL TS410 FLYWHEEL - 4238 400 1202",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|177653212272|0",
+      "marketplace": "EBAY_NL",
+      "title": "Genuine Stihl TS410 TS420 Flywheel - 4238 400 1202",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|206718591736|0",
+      "marketplace": "EBAY_NL",
+      "title": "OEM Stihl TS410 TS420 Flywheel 42384001202",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|137694781950|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Genuine Stihl TS410, TS420 Flywheel 42384001202",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|147650073275|0",
+      "marketplace": "EBAY_NL",
+      "title": "🇺🇸Genuine Stihl OEM 4238-400-1202 TS410 TS420 Cut Off Saw Engine Flywheel🇺🇸",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|188678363291|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl TS410 TS420 Concrete Cut-Off Saw OEM Flywheel | 4238-400-1202",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|267846142011|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL OEM Flywheel Part 4238-400-1202 for TS420 / TS410 Concrete Saw",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|277962621975|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL TS420 / TS410 Concrete Saw -FLYWHEEL & NUT- Good OEM Part 4238-400-1202👍",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|225863848470|0",
+      "marketplace": "EBAY_NL",
+      "title": "Genuine Stihl TS410 Flywheel - 4238 400 1202",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|158076970436|0",
+      "marketplace": "EBAY_NL",
+      "title": "GENUINE OEM STIHL FLYWHEEL FITS TS410 TS420 4238 400 1202",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|176494821350|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl TS410 Flywheel 42384001202",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|168394382351|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL TS410 Flywheel 42384001202 Genuine Part",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|860098527004|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl TS410 TS420 Concrete Cut-Off Saw OEM Flywheel 4238-400-1202",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|357889185968|0",
+      "marketplace": "EBAY_NL",
+      "title": "GENUINE OEM STIHL FLYWHEEL FAN FLY WHEEL 4238-400-1202 FITS TS410 TS420 ",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|177653212272|0",
+      "marketplace": "EBAY_DE",
+      "title": "Original Stihl TS410 TS420 Schwungrad - 4238 400 1202",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|257846651067|0",
+      "marketplace": "EBAY_DE",
+      "title": "Orginal Stihl Schwungrad Für TS410/420  Ersatzteile Nr. 4238 400 1202",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|287552904968|0",
+      "marketplace": "EBAY_DE",
+      "title": "STIHL TS410 SCHWUNGRAD - 4238 400 1202",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|117530128452|0",
+      "marketplace": "EBAY_DE",
+      "title": "Original Stihl TS410, TS420 Schwungrad - 4238 400 1202",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|197815839812|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl Ts410 Scheibenschneider Säge *8 Schwungrad 4238 400 1202 b Original Stihl ",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|326702586330|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl TS410 Schwungrad inkl Mutter PN 4238 400 1202B",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|225863848470|0",
+      "marketplace": "EBAY_DE",
+      "title": "Original Stihl TS410 Schwungrad - 4238 400 1202",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|197826464675|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl Ts410 Scheibenschneider Säge *9 Schwungrad 4238 400 1202 b Original Stihl ",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|407304074874|0",
+      "marketplace": "EBAY_DE",
+      "title": "Schwungrad für TS410 TS420 Kappsäge 4238 400 1202 Vibrationsreduzierung",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|900021247196|0",
+      "marketplace": "EBAY_DE",
+      "title": "Schwungradbaugruppe für TS410 TS420 Kappsäge 4238 400 1202",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|137694781950|0",
+      "marketplace": "EBAY_DE",
+      "title": "STIHL Original Stihl TS410, TS420 Schwungrad 42384001202",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|168394382351|0",
+      "marketplace": "EBAY_DE",
+      "title": "STIHL TS410 Schwungrad 42384001202 Originalteil",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|377013701609|0",
+      "marketplace": "EBAY_DE",
+      "title": "Original Stihl Ersatzteil Schwungrad Art.-Nr.: 42384001202 Neu  ",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|176494821350|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl TS410 Schwungrad 42384001202",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|297482353317|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl TS420, TS500 Aftermarket Front Belt Guard - 4238-700-8109",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|237157862302|0",
+      "marketplace": "EBAY_NL",
+      "title": "Belt Cover Guard Shield 4238-700-8109 for TS420 and TS500 Concrete Cut-Off Saws",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|137872328808|0",
+      "marketplace": "EBAY_NL",
+      "title": "4238-700-8109 Belt Cover Guard Shield Fits For TS420 TS500 Cutting Saws",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|820111105157|0",
+      "marketplace": "EBAY_NL",
+      "title": "Replacement Belt Cover Guard for TS420 TS500 Cut Concrete Saws 42387008109",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|960247750902|0",
+      "marketplace": "EBAY_NL",
+      "title": "For TS420 TS500 Cut Off Concrete Saws 42387008109 Replacement Belt Cover Guard",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|366300669234|0",
+      "marketplace": "EBAY_NL",
+      "title": "Belt Cover for TS420 TS500 Concrete Cut Off Saw Part Number 42387008109",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|820298244558|0",
+      "marketplace": "EBAY_NL",
+      "title": "Fits Stihl TS420 TS500 Front Belt Guard 42387008109",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|406733679579|0",
+      "marketplace": "EBAY_NL",
+      "title": "Belt Cover for TS420 TS500 Concrete Cut Off Saw Part Number 42387008109",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|376496153338|0",
+      "marketplace": "EBAY_NL",
+      "title": "Cut Off Concrete Saw Belt Cover Guard Replacement TS420 TS500 Part 42387008109",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|366342270275|0",
+      "marketplace": "EBAY_NL",
+      "title": "TS420 TS500 Drive Belt Cover Guard for Concrete Cut Off Saws Part 42387008109",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|128033901988|0",
+      "marketplace": "EBAY_NL",
+      "title": "OEM Style Riemenabdeckung Schutz für TS420 TS500 Off Betonsägen 42387008109",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|960183869749|0",
+      "marketplace": "EBAY_NL",
+      "title": "Gurtabdeckung Schutzschild 42387008109 für TS420 TS500 Beton Kappsäge Einsatz",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|198835978641|0",
+      "marketplace": "EBAY_DE",
+      "title": "Riemenabdeckung für TS420 TS500 Off Betonsäge 4238 700 8109 einfache für montage",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|860136422603|0",
+      "marketplace": "EBAY_DE",
+      "title": "4238-700-8109 Gurtabdeckung Schutz für TS420 TS500 Betonsäge Wartung",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|377447873527|0",
+      "marketplace": "EBAY_DE",
+      "title": "End Nose Guard for Stihl TS420 Disc Cutter - Genuine Part - 4238 700 8109",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|800978215386|0",
+      "marketplace": "EBAY_DE",
+      "title": "4238-700-8109 Riemenabdeckung Schutz Schild kompatibel mit für TS420 TS500 Säg",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|880165786133|0",
+      "marketplace": "EBAY_DE",
+      "title": "Riemenabdeckung Schutz Schild 4238-700-8109 für TS420 TS500 Kappsäge Full Tune",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|237210898397|0",
+      "marketplace": "EBAY_DE",
+      "title": "4238-700-8109 Riemenabdeckung Schutz für TS420 TS500 Betonsäge Reparatursatz",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|137969956712|0",
+      "marketplace": "EBAY_DE",
+      "title": "Riemenabdeckung Schutzschild 4238-700-8109 passend für TS420 TS500 Kappsägen",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|960194440198|0",
+      "marketplace": "EBAY_DE",
+      "title": "4238-700-8109 Gurtabdeckungsschutz für TS420 TS500 Betonschneidegeräte",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|128182366703|0",
+      "marketplace": "EBAY_DE",
+      "title": "Riemenabdeckung Schutzschild 4238-700-8109 passend für TS420 TS500 Kappsägen",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|820332271537|0",
+      "marketplace": "EBAY_DE",
+      "title": "4238-700-8109 Riemenabdeckung Schutzschild passend für TS420 TS500 Trennsägen",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|128033901988|0",
+      "marketplace": "EBAY_DE",
+      "title": "OEM Style Riemenabdeckung Schutz für TS420 TS500 Off Betonsägen 42387008109",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|960183869749|0",
+      "marketplace": "EBAY_DE",
+      "title": "Gurtabdeckung Schutzschild 42387008109 für TS420 TS500 Beton Kappsäge Einsatz",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|158101431617|0",
+      "marketplace": "EBAY_DE",
+      "title": "Ersatzriemenabdeckung für TS420 TS500 Beton für Trennsäge 42387008109",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|177339226636|0",
+      "marketplace": "EBAY_DE",
+      "title": "Ersatzriemenabdeckung Schutz f��r TS420 TS500 Trennbetons?gen 42387008109",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|137856260584|0",
+      "marketplace": "EBAY_DE",
+      "title": "Riemenabdeckung für TS420 TS500 Off Betonsäge - passt OEM Spec 42387008109",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|206454405488|0",
+      "marketplace": "EBAY_DE",
+      "title": "TS420 TS500 Off Betonsägebandabdeckung mit verbesserter Stabilität 42387008109",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|227536169680|0",
+      "marketplace": "EBAY_DE",
+      "title": "Riemenabdeckung vorne für TS420 TS500 Off Betonsäge 42387008109 sicherer Betri",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|146773786710|0",
+      "marketplace": "EBAY_DE",
+      "title": "Trennbetons?geband Abdeckung Schutz Ersatz TS420 TS500 Teil 42387008109",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|128221537386|0",
+      "marketplace": "EBAY_DE",
+      "title": "TS420 TS500 Betonsägeband Abdeckung Schutz Ersatzteil 42387008109",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387008109",
+      "item_id": "v1|168535408433|0",
+      "marketplace": "EBAY_DE",
+      "title": "TS420 TS500 Off Betonsägebandabdeckung mit sicherer Befestigung 42387008109",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387088200",
+      "item_id": "v1|327454135621|0",
+      "marketplace": "EBAY_DE",
+      "title": "Original Halterung 4238 708 8200 passend für TS410",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "42387088200",
+      "item_id": "v1|287545245399|0",
+      "marketplace": "EBAY_DE",
+      "title": "Original Halterung 4238 708 8200 passend für TS420",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|880012180223|0",
+      "marketplace": "EBAY_NL",
+      "title": "Replacement Belt / Replaces 9490 000 7900 265-232",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|188755394394|0",
+      "marketplace": "EBAY_NL",
+      "title": "2X 9490-000-7900 Belt 94900007900 For Stihl TS410 TS420 TS500i",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|306357673638|0",
+      "marketplace": "EBAY_NL",
+      "title": "CUT OFF SAW DRIVE BELT FITS STIHL TS410 TS420 TS500i 9490 000 7900",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|164940995893|0",
+      "marketplace": "EBAY_NL",
+      "title": "2 For Stihl TS420 TS500i 9490 000 7900 Concrete Belt by Pix P-94900007900A",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|227106663077|0",
+      "marketplace": "EBAY_NL",
+      "title": "Replacement (PIX) Stihl 94900007900 Cut off Saw Drive Belt TS420 / TS500i (14\")",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|256332528811|0",
+      "marketplace": "EBAY_NL",
+      "title": "Drive Belt Fits STIHL TS420  94900007900 Poly V Belt Fast Postage",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|332484627467|0",
+      "marketplace": "EBAY_NL",
+      "title": "Drive Belt Fits STIHL TS420 94900007900",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|198551261791|0",
+      "marketplace": "EBAY_NL",
+      "title": "94900007900 Cinghia trapezoidale troncatrice Stihl TS420 TS500i",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|358894043818|0",
+      "marketplace": "EBAY_NL",
+      "title": "4PK Concrete Saw Belt Fits Stihl TS420 TS500i 9490 000 7900 94900007900",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|274571967800|0",
+      "marketplace": "EBAY_NL",
+      "title": "4PK Concrete Saw Belt Fits Stihl TS420 TS500i 9490 000 7900 94900007900",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|227179808497|0",
+      "marketplace": "EBAY_NL",
+      "title": "Replacement (PIX) STIHL 9490-000-7900 Disc Saw Ribbed Drive Belt TS420",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|127281488326|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl 94900007900 9490-000-7900 Keilrippenriemen NOS NEU genuine xn25008",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|227179808497|0",
+      "marketplace": "EBAY_DE",
+      "title": "Ersatz (PIX) STIHL 9490-000-7900 Scheibensäge gerippter Antriebsriemen TS420",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|227612535781|0",
+      "marketplace": "EBAY_DE",
+      "title": "Für Stihl TS420 TS500i 9490 000 7900 Riemen garantiert Haltbarkeit und Festigke",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|157899191730|0",
+      "marketplace": "EBAY_DE",
+      "title": "9490 000 7900 Ersatzgürtel Gürtel 9490 000 7900a Einfache Installation",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|198817223722|0",
+      "marketplace": "EBAY_DE",
+      "title": "Gurteleine 9490 000 7900 9490 000 7900A für perfekte Passform schnelle für",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|388830529039|0",
+      "marketplace": "EBAY_DE",
+      "title": "Für Stihl TS420 TS500i 9490 000 7900 Riemen garantiert Haltbarkeit und Festigke",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|147542105935|0",
+      "marketplace": "EBAY_DE",
+      "title": "Ersatzgürtel 9490 000 7900 9490 000 7900a Kompatibilität Passt Perfekt",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|820319826923|0",
+      "marketplace": "EBAY_DE",
+      "title": "9490 000 7900 für gürtel 94900007900 Gummi Rasenmäher für dauerhaft Qualität",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|317429631816|0",
+      "marketplace": "EBAY_DE",
+      "title": "New 9490-000-7900 Belt 9490 000 7900 For   TS410 TS420 TS500i #T4",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|178546171637|0",
+      "marketplace": "EBAY_DE",
+      "title": "TS420 TS500i 9490 000 7900 94900007900 Riemen mit robustem Gummi",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|306196680657|0",
+      "marketplace": "EBAY_DE",
+      "title": "Keilrippenriemen Stihl Trennschleif Geräte TS420  ersetzt 94900007900, 5PJ801LB",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|227106663077|0",
+      "marketplace": "EBAY_DE",
+      "title": "Ersatz (PIX) Stihl 94900007900 Kappsäge Antriebsriemen TS420 / TS500i (14\")",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|256332528811|0",
+      "marketplace": "EBAY_DE",
+      "title": "Antriebsriemen passend für STIHL TS420 94900007900 Poly Keilriemen schneller Versand",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|332484627467|0",
+      "marketplace": "EBAY_DE",
+      "title": "Antriebsriemen passend für STIHL TS420 94900007900",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|880108357178|0",
+      "marketplace": "EBAY_DE",
+      "title": "für gürtel Betonsäge Ersatz Gartenbedarf Kettensäge Pinselcter 94900007900",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|147686006884|0",
+      "marketplace": "EBAY_DE",
+      "title": "Antriebsriemen 94900007900 4-teilig für TS420 TS500i Kappsäge Mauerwerk Schnei",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "94900007900",
+      "item_id": "v1|128101003319|0",
+      "marketplace": "EBAY_DE",
+      "title": "for gürtel Betonsäge Draussen Gartenbedarf Kettensäge Rasenmäher 94900007900",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "95030030361",
+      "item_id": "v1|276552297464|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Genuine 6202 Bearing 15 x35 x 11mm # 9503 003 0361",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11283500850",
+      "item_id": "v1|277119988781|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Genuine 046, MS460, MS461 Fuel Tank Assy  # 1128 350 0850",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11283500850",
+      "item_id": "v1|407336815887|0",
+      "marketplace": "EBAY_NL",
+      "title": "1128-350-0850 OEM Rear Handle Tank Housing for MS460 MS461 Fuel System",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11283500850",
+      "item_id": "v1|168832938361|0",
+      "marketplace": "EBAY_NL",
+      "title": "1128-350-0850 OEM Rear Handle Tank Housing for MS460 MS461 Fuel System",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11283500850",
+      "item_id": "v1|117493455623|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl Tank Housing 1128 350 0850 11283500850",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11283500850",
+      "item_id": "v1|326705006275|0",
+      "marketplace": "EBAY_NL",
+      "title": "Gas Fuel Tank Rear Handle for STIHL 046 MS460 MS461 Chainsaw 1128 350 0850",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11283500850",
+      "item_id": "v1|820306483833|0",
+      "marketplace": "EBAY_NL",
+      "title": "Corpo serbatoio carburante usato STIHL MS 461-MS 460  11283500850",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11283500850",
+      "item_id": "v1|117493455623|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl Tankgehäuse 1128 350 0850 11283500850",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11283500850",
+      "item_id": "v1|398426602104|0",
+      "marketplace": "EBAY_DE",
+      "title": "Heckgriff Tankgehäuse 1128-350-0850 für MS460 und MS461 Kettensägeneinheiten",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11283500850",
+      "item_id": "v1|306926863674|0",
+      "marketplace": "EBAY_DE",
+      "title": "Tankdeckel mit Heckgriffbefestigung für MS460 MS461 1128-350-0850",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11283500850",
+      "item_id": "v1|147295835999|0",
+      "marketplace": "EBAY_DE",
+      "title": "Motorsäge MS460 MS461 Heckgriff Tankgehäuse 1128-350-0850 OEM Design",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11283500850",
+      "item_id": "v1|128078842513|0",
+      "marketplace": "EBAY_DE",
+      "title": "Heckgriff Tankgehäuse für MS460 MS461 1128-350-0850 Tankdeckel",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11283500850",
+      "item_id": "v1|157820919555|0",
+      "marketplace": "EBAY_DE",
+      "title": "Heckgriff Tankgehäuse OEM Teilenummer 1128-350-0850 für MS460 MS461",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11283500850",
+      "item_id": "v1|137214393064|0",
+      "marketplace": "EBAY_DE",
+      "title": "OEM Kunststoff Tankgehäuse mit Heckgriff für MS460 MS461 1128-350-0850",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11283500850",
+      "item_id": "v1|820058907004|0",
+      "marketplace": "EBAY_DE",
+      "title": "Tankdeckel mit Heckgriff Design OEM 1128-350-0850 für MS460 MS461",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11283500850",
+      "item_id": "v1|158123577361|0",
+      "marketplace": "EBAY_DE",
+      "title": "MS460 MS461 Heckgriff Kraftstofftankgehäuse OEM Ersatz 1128-350-0850",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11283500850",
+      "item_id": "v1|307250650273|0",
+      "marketplace": "EBAY_DE",
+      "title": "NEU Original Stihl MS 460 MS 461 Tankgehäuse 11283500850",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11280202612",
+      "item_id": "v1|266331646710|0",
+      "marketplace": "EBAY_NL",
+      "title": "Carter Côté Ventilateur Arbre Moteur Modèles MS461 ORIGINALE STIHL 11280202612",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11280202612",
+      "item_id": "v1|256138264717|0",
+      "marketplace": "EBAY_NL",
+      "title": "Carter Côté Ventilateur Arbre Moteur Modèles MS461 ORIGINALE STIHL 11280202612",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11280218100",
+      "item_id": "v1|147696578122|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl Kupplung Für Stihl MS 461 Kettensäge Ref: 1128 021 8100",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11280218100",
+      "item_id": "v1|147696578122|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl Kupplung Für Stihl MS 461 Kettensäge Ref: 1128 021 8100",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11280847802",
+      "item_id": "v1|286107911134|0",
+      "marketplace": "EBAY_NL",
+      "title": "Recoil Rewind Pull Starter Segment Fits Stihl MS461 Chainsaw 1128 084 7802",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11280847802",
+      "item_id": "v1|185985386574|0",
+      "marketplace": "EBAY_NL",
+      "title": "PULL STARTER SEGMENT FOR STIHL MS461   REP. 1128 084 7802",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11281400650",
+      "item_id": "v1|266354104028|0",
+      "marketplace": "EBAY_NL",
+      "title": "Silencieux Tronçonneuse Modèles MS461 ORIGINALE STIHL 11281400650",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11281400650",
+      "item_id": "v1|275974940454|0",
+      "marketplace": "EBAY_NL",
+      "title": "Silencieux Tronçonneuse Modèles MS461 ORIGINALE STIHL 11281400650",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11281413203",
+      "item_id": "v1|256999964914|0",
+      "marketplace": "EBAY_NL",
+      "title": "Plaque De Refroidissement STIHL 11281413203 ORIGINALE STIHL - 1128-141-3203",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11281413203",
+      "item_id": "v1|267310961906|0",
+      "marketplace": "EBAY_NL",
+      "title": "Plaque De Refroidissement STIHL 11281413203 ORIGINALE STIHL - 1128-141-3203",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11281416302",
+      "item_id": "v1|233749109955|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl MS461 Air Filter Baffle Rubber OEM MS 461 1128-141-6302 #GM-K4D2",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11280202914",
+      "item_id": "v1|275946272705|0",
+      "marketplace": "EBAY_NL",
+      "title": "Carter Droit Arbre Moteur Tronçonneuse Modèles MS461 ORIGINALE STIHL 11280202914",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11280202914",
+      "item_id": "v1|266332343777|0",
+      "marketplace": "EBAY_NL",
+      "title": "Carter Droit Arbre Moteur Tronçonneuse Modèles MS461 ORIGINALE STIHL 11280202914",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11280801814",
+      "item_id": "v1|266351685339|0",
+      "marketplace": "EBAY_NL",
+      "title": "Carénage De Ventilateur Pour Les Modèles MS461 ORIGINALE STIHL 11280801814",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11280801814",
+      "item_id": "v1|275972103722|0",
+      "marketplace": "EBAY_NL",
+      "title": "Carénage De Ventilateur Pour Les Modèles MS461 ORIGINALE STIHL 11280801814",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11286640502",
+      "item_id": "v1|860183525325|0",
+      "marketplace": "EBAY_NL",
+      "title": "OEM Stihl Bumper Spike 1128 664 0502 A.  MS 461 Models",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11289671515",
+      "item_id": "v1|385042344416|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl MS461 Model Plate / Name Badge OEM 1128-967-1515 #GM-C1C1",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "11289671515",
+      "item_id": "v1|276552091912|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL MS461 Model Plate  # 1128 967 1515",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "41340840910",
+      "item_id": "v1|295489912478|0",
+      "marketplace": "EBAY_NL",
+      "title": "stihl shroud 41340840910 new",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "41371801100",
+      "item_id": "v1|253286304477|0",
+      "marketplace": "EBAY_NL",
+      "title": "Câble D'Accélérateur Débroussailleuse Souffleur Pour STIHL 4137 180 1100",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "41371801100",
+      "item_id": "v1|287724116605|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl    Gaszug 4137 180 1100    # 3428",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "41371801100",
+      "item_id": "v1|205595074683|0",
+      "marketplace": "EBAY_NL",
+      "title": "Cable Throttle Fits Stihl FS80 & FS85T 4137 180 1100, 41371801100",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "41371801100",
+      "item_id": "v1|365708366577|0",
+      "marketplace": "EBAY_NL",
+      "title": "Cable Throttle Fits Stihl FS80 & FS85T 4137 180 1100, 41371801100",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "41371801100",
+      "item_id": "v1|406012347980|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl throttle cable 4137 180 1100",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "41371801100",
+      "item_id": "v1|298735912962|0",
+      "marketplace": "EBAY_NL",
+      "title": "GENUINE STIHL THROTTLE CABLE REPLACES OEM FS80 FS85 41371801100 4137-180-1100",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "41371801100",
+      "item_id": "v1|254101067570|0",
+      "marketplace": "EBAY_NL",
+      "title": "THROTTLE CABLE FOR STIHL REPLACES OEM 41371801100 4137-180-1100",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "41371801100",
+      "item_id": "v1|287397051033|0",
+      "marketplace": "EBAY_NL",
+      "title": "Kramp 41371801100KR Câble d?accélérateur",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "41371801100",
+      "item_id": "v1|287724116605|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl    Gaszug 4137 180 1100    # 3428",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "41371801100",
+      "item_id": "v1|365708366577|0",
+      "marketplace": "EBAY_DE",
+      "title": "Gaszug passend für Stihl FS80 & FS85T 4137 180 1100, 41371801100",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "41371801100",
+      "item_id": "v1|205595074683|0",
+      "marketplace": "EBAY_DE",
+      "title": "Gaszug passend für Stihl FS80 & FS85T 4137 180 1100, 41371801100",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "41371801100",
+      "item_id": "v1|278066427377|0",
+      "marketplace": "EBAY_DE",
+      "title": "Gaszug Kabel Für STIHL 4137 180 1100 Für Freischneider Laubbläser",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    },
+    {
+      "part_number": "41371801100",
+      "item_id": "v1|306919734981|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl Gaszug - Teilenummer ST 4137-180-1100",
+      "decision": "REVIEW",
+      "reason_codes": [],
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "evidence_gaps": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION"
+      ]
+    }
+  ],
+  "rejected_offers": [
+    {
+      "part_number": "42384001202",
+      "item_id": "v1|187827770433|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl OEM Flywheel 4238- 400 - 1202 Chop Saw Chainsaw",
+      "primary_reason": "CONFLICTING_MPN",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    },
+    {
+      "part_number": "42387010202",
+      "item_id": "v1|820327999210|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl  TS420, TS420-Z  ts410 Cast Arm  concrete cut-off saws 4238 701 0202 OEM",
+      "primary_reason": "CONFLICTING_MPN",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    }
+  ],
+  "unfinished_parts": [],
+  "per_part": [
+    {
+      "part_number": "42381226701",
+      "part_name": "Stihl High Speed Screw",
+      "models": [
+        "ts_410",
+        "ts_420"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42381416300",
+      "part_name": "Stihl Air Baffle",
+      "models": [
+        "ts_410",
+        "ts_420"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 8,
+      "client_passed": 2,
+      "client_rejected": 6,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 2,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "REVIEW",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42383500854",
+      "part_name": "Stihl Tank Housing",
+      "models": [
+        "ts_410",
+        "ts_420"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 16,
+      "client_passed": 9,
+      "client_rejected": 7,
+      "api_calls": 6,
+      "active": 3,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 3,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42384001201",
+      "part_name": "Stihl Flywheel",
+      "models": [
+        "ts_410",
+        "ts_420"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 10,
+      "client_passed": 2,
+      "client_rejected": 8,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42384001202",
+      "part_name": "Stihl Flywheel",
+      "models": [
+        "ts_410",
+        "ts_420"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 56,
+      "client_passed": 48,
+      "client_rejected": 8,
+      "api_calls": 6,
+      "active": 4,
+      "needs_evidence": 29,
+      "rejected": 1,
+      "evidence_enriched": 8,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 29,
+        "CONFLICTING_MPN": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    },
+    {
+      "part_number": "42384004000",
+      "part_name": "Stihl Generator",
+      "models": [
+        "ts_410",
+        "ts_420"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 13,
+      "client_passed": 3,
+      "client_rejected": 10,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42384401101",
+      "part_name": "Stihl Cable",
+      "models": [
+        "ts_410",
+        "ts_420"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 15,
+      "client_passed": 12,
+      "client_rejected": 3,
+      "api_calls": 6,
+      "active": 4,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 4,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42386705200",
+      "part_name": "Stihl Solenoid Valve",
+      "models": [
+        "ts_410",
+        "ts_420"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 8,
+      "client_passed": 6,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 2,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42387008109",
+      "part_name": "Stihl Guard",
+      "models": [
+        "ts_420",
+        "ts_500i"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 47,
+      "client_passed": 43,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 7,
+      "needs_evidence": 32,
+      "rejected": 0,
+      "evidence_enriched": 8,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 32
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42387010202",
+      "part_name": "Stihl Cast Arm",
+      "models": [
+        "ts_420",
+        "ts_500i"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 11,
+      "client_passed": 4,
+      "client_rejected": 7,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 0,
+      "rejected": 1,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "CONFLICTING_MPN": 1
+      },
+      "first_blocking_step": "CONFLICTING_MPN",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
+      ]
+    },
+    {
+      "part_number": "42387088200",
+      "part_name": "Stihl Bracket",
+      "models": [
+        "ts_410",
+        "ts_420"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 41,
+      "client_passed": 28,
+      "client_rejected": 13,
+      "api_calls": 6,
+      "active": 8,
+      "needs_evidence": 2,
+      "rejected": 0,
+      "evidence_enriched": 8,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "94900007900",
+      "part_name": "Stihl Multi-Rib Belt 5Pj801Lb",
+      "models": [
+        "ts_420",
+        "ts_500i"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 60,
+      "client_passed": 49,
+      "client_rejected": 11,
+      "api_calls": 6,
+      "active": 5,
+      "needs_evidence": 28,
+      "rejected": 0,
+      "evidence_enriched": 8,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 28
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "95030030361",
+      "part_name": "Stihl Grooved Ball Bearing Din625-15X35X11",
+      "models": [
+        "ts_410",
+        "ts_420"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 23,
+      "client_passed": 5,
+      "client_rejected": 18,
+      "api_calls": 6,
+      "active": 2,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 3,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42380110590",
+      "part_name": "Cutaway Model Ts 420",
+      "models": [
+        "ts_420"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42380112810",
+      "part_name": "Ts420 Saw (14\" Blade) ***NET***",
+      "models": [
+        "ts_420"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 33,
+      "client_passed": 0,
+      "client_rejected": 33,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "42389671501",
+      "part_name": "Stihl Model Plate Ts 420",
+      "models": [
+        "ts_420"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ts_420"
+      ],
+      "gsc_model_score": 39,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 11,
+      "client_passed": 9,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 3,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 3,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11281481200",
+      "part_name": "Stihl Screw M6",
+      "models": [
+        "046",
+        "ms_461"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "046",
+        "ms_461"
+      ],
+      "gsc_model_score": 38.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 7,
+      "client_passed": 0,
+      "client_rejected": 7,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11283500850",
+      "part_name": "Stihl Tank Housing",
+      "models": [
+        "ms_460",
+        "ms_461"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_460",
+        "ms_461"
+      ],
+      "gsc_model_score": 38.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 41,
+      "client_passed": 33,
+      "client_rejected": 8,
+      "api_calls": 6,
+      "active": 7,
+      "needs_evidence": 16,
+      "rejected": 0,
+      "evidence_enriched": 8,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 16
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11280071600",
+      "part_name": "Stihl Set Of Gaskets",
+      "models": [
+        "gs_461",
+        "ms_461"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_461"
+      ],
+      "gsc_model_score": 38.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 26,
+      "client_passed": 0,
+      "client_rejected": 26,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11280202612",
+      "part_name": "Stihl Crankcase, Fan Side",
+      "models": [
+        "gs_461",
+        "ms_461"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_461"
+      ],
+      "gsc_model_score": 38.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 23,
+      "client_passed": 8,
+      "client_rejected": 15,
+      "api_calls": 6,
+      "active": 2,
+      "needs_evidence": 2,
+      "rejected": 0,
+      "evidence_enriched": 4,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11280218100",
+      "part_name": "Stihl Flange",
+      "models": [
+        "gs_461",
+        "ms_461"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_461"
+      ],
+      "gsc_model_score": 38.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 21,
+      "client_passed": 2,
+      "client_rejected": 19,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 2,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "REVIEW",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11280847802",
+      "part_name": "Stihl Segment",
+      "models": [
+        "gs_461",
+        "ms_461"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_461"
+      ],
+      "gsc_model_score": 38.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 10,
+      "client_passed": 8,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 2,
+      "needs_evidence": 2,
+      "rejected": 0,
+      "evidence_enriched": 4,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11281207202",
+      "part_name": "Stihl Choke Shaft With Lever",
+      "models": [
+        "gs_461",
+        "ms_461"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_461"
+      ],
+      "gsc_model_score": 38.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 6,
+      "client_passed": 0,
+      "client_rejected": 6,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11281223207",
+      "part_name": "Stihl Torsion Spring",
+      "models": [
+        "gs_461",
+        "ms_461"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_461"
+      ],
+      "gsc_model_score": 38.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11281400650",
+      "part_name": "Stihl Muffler",
+      "models": [
+        "gs_461",
+        "ms_461"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_461"
+      ],
+      "gsc_model_score": 38.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 23,
+      "client_passed": 15,
+      "client_rejected": 8,
+      "api_calls": 6,
+      "active": 4,
+      "needs_evidence": 2,
+      "rejected": 0,
+      "evidence_enriched": 5,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11281413203",
+      "part_name": "Stihl Cooling Plate",
+      "models": [
+        "gs_461",
+        "ms_461"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_461"
+      ],
+      "gsc_model_score": 38.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 26,
+      "client_passed": 24,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 6,
+      "needs_evidence": 2,
+      "rejected": 0,
+      "evidence_enriched": 7,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11281416302",
+      "part_name": "Stihl Air Baffle",
+      "models": [
+        "gs_461",
+        "ms_461"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_461"
+      ],
+      "gsc_model_score": 38.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 19,
+      "client_passed": 10,
+      "client_rejected": 9,
+      "api_calls": 6,
+      "active": 3,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 4,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11280202914",
+      "part_name": "Stihl Crankcase",
+      "models": [
+        "ms_461"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_461"
+      ],
+      "gsc_model_score": 38.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 26,
+      "client_passed": 15,
+      "client_rejected": 11,
+      "api_calls": 6,
+      "active": 3,
+      "needs_evidence": 2,
+      "rejected": 0,
+      "evidence_enriched": 5,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11280801814",
+      "part_name": "Stihl Fan Housing",
+      "models": [
+        "ms_461"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_461"
+      ],
+      "gsc_model_score": 38.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 27,
+      "client_passed": 14,
+      "client_rejected": 13,
+      "api_calls": 6,
+      "active": 4,
+      "needs_evidence": 2,
+      "rejected": 0,
+      "evidence_enriched": 5,
+      "evidence_reused": 1,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11281226809",
+      "part_name": "Stihl Low Speed Screw",
+      "models": [
+        "ms_461"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_461"
+      ],
+      "gsc_model_score": 38.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11286640502",
+      "part_name": "Stihl Bumper Spike",
+      "models": [
+        "ms_461"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_461"
+      ],
+      "gsc_model_score": 38.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 22,
+      "client_passed": 13,
+      "client_rejected": 9,
+      "api_calls": 6,
+      "active": 6,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 7,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "11289671515",
+      "part_name": "Stihl Model Plate Ms 461",
+      "models": [
+        "ms_461"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_461"
+      ],
+      "gsc_model_score": 38.9,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 15,
+      "client_passed": 4,
+      "client_rejected": 11,
+      "api_calls": 6,
+      "active": 2,
+      "needs_evidence": 2,
+      "rejected": 0,
+      "evidence_enriched": 4,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 2
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41340201216",
+      "part_name": "Stihl Cylinder And Piston 40Mm",
+      "models": [
+        "fr_350",
+        "fs_350"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_350"
+      ],
+      "gsc_model_score": 38.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 18,
+      "client_passed": 2,
+      "client_rejected": 16,
+      "api_calls": 6,
+      "active": 1,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41340840910",
+      "part_name": "Stihl Shroud",
+      "models": [
+        "fs_300",
+        "fs_350"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_350"
+      ],
+      "gsc_model_score": 38.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 5,
+      "client_passed": 2,
+      "client_rejected": 3,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "REVIEW",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41347112100",
+      "part_name": "Stihl Plug",
+      "models": [
+        "fs_300",
+        "fs_350"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_350"
+      ],
+      "gsc_model_score": 38.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41347117300",
+      "part_name": "Stihl Flexible Liner 1440Mm / 56 3/4\"",
+      "models": [
+        "fs_300",
+        "fs_350"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_350"
+      ],
+      "gsc_model_score": 38.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 1,
+      "client_passed": 0,
+      "client_rejected": 1,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41347901351",
+      "part_name": "Stihl Control Handle",
+      "models": [
+        "fs_300",
+        "fs_350"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_350"
+      ],
+      "gsc_model_score": 38.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41349671507",
+      "part_name": "Stihl Model Plate Fs 350",
+      "models": [
+        "fs_350"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_350"
+      ],
+      "gsc_model_score": 38.7,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41371801100",
+      "part_name": "Stihl Throttle Cable",
+      "models": [
+        "fs_80",
+        "fs_85"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_80",
+        "fs_85"
+      ],
+      "gsc_model_score": 38.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 38,
+      "client_passed": 26,
+      "client_rejected": 12,
+      "api_calls": 6,
+      "active": 2,
+      "needs_evidence": 13,
+      "rejected": 0,
+      "evidence_enriched": 8,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 13
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": false,
+      "decision": "ACCEPT",
+      "reason_codes": []
+    },
+    {
+      "part_number": "41371801110",
+      "part_name": "Stihl Throttle Cable",
+      "models": [
+        "fs_80",
+        "fs_85"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "fs_80",
+        "fs_85"
+      ],
+      "gsc_model_score": 38.4,
+      "has_amazon_direct_link": false,
+      "has_no_direct_link_anywhere": true,
+      "alternative_search_hints": [],
+      "batch": "queue_41",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 6,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "raw_results": 16,
+      "client_passed": 0,
+      "client_rejected": 16,
+      "api_calls": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "api_errors": [],
+      "blocking_steps": {},
+      "first_blocking_step": null,
+      "unfinished": false,
+      "decision": "LISTINGS_FILTERED_OUT",
+      "reason_codes": []
+    }
+  ],
+  "evidence_registry": {
+    "size": 6573,
+    "hits": 0,
+    "misses": 8,
+    "recorded": 8
+  }
+}

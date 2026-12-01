@@ -31,6 +31,32 @@ const GTIN_ASPECT_NAME = /^(?:gtin(?:-?13|-?14)?|ean(?:-?code)?|upc|isbn)$/i;
 const BRAND_ASPECT_NAME = /^(?:brand|marke|merk|manufacturer|hersteller)$/i;
 
 /**
+ * Reads the rate-limit headers eBay reports on a failed Browse call. They are
+ * only surfaced (never invented): when the API says nothing, this returns null.
+ *
+ * @param {Object} response fetch Response
+ * @returns {{http_status: number, retry_after: string|null, limit: string|null, remaining: string|null, reset: string|null}|null}
+ */
+function readRateLimitHeaders(response) {
+  if (!response || typeof response !== 'object') return null;
+  const read = name => {
+    const value = response.headers && typeof response.headers.get === 'function'
+      ? response.headers.get(name)
+      : null;
+    return value == null ? null : String(value);
+  };
+  const info = {
+    http_status: Number(response.status) || null,
+    retry_after: read('retry-after'),
+    limit: read('x-ratelimit-limit') ?? read('x-rate-limit-limit'),
+    remaining: read('x-ratelimit-remaining') ?? read('x-rate-limit-remaining'),
+    reset: read('x-ratelimit-reset') ?? read('x-rate-limit-reset')
+  };
+  if (info.retry_after == null && info.limit == null && info.remaining == null && info.reset == null) return null;
+  return info;
+}
+
+/**
  * @param {*} values
  * @returns {string[]}
  */
@@ -199,7 +225,7 @@ export class EbayBrowseApiClient {
   }
 
   async searchItems(searchParams = {}) {
-    const fail = error => ({ success: false, items: [], total: 0, errors: [error] });
+    const fail = (error, extra = {}) => ({ success: false, items: [], total: 0, errors: [error], ...extra });
     if (process.env.EBAY_ENABLED !== 'true') return fail('eBay disabled.');
     if (!this.isConfigured() || !this.hasAffiliateConfig()) return fail('eBay Browse API not configured.');
     // Phase 76D: per-call marketplace override (engine searches NL and DE with one client)
@@ -216,19 +242,30 @@ export class EbayBrowseApiClient {
       .filter(query => typeof query === 'string' && query.trim())
       .map(query => query.trim())
       .slice(0, 3);
+    // Phase 100: an explicit plan lets a caller issue one planned query at a
+    // time and record which of them completed, so a 429 on the second of three
+    // does not discard the answer of the first.
+    const explicitQueries = (Array.isArray(searchParams.queryPlan) ? searchParams.queryPlan : [])
+      .filter(query => typeof query === 'string' && query.trim())
+      .map(query => query.trim())
+      .slice(0, 6);
     // Phase 76C: seller filter optional — null/''/'ALL' searches all suitable sellers
     const seller = Object.prototype.hasOwnProperty.call(searchParams, 'seller') ? searchParams.seller : this.defaultSeller;
-    const key = `${marketplaceId}:${seller ?? 'ALL'}:${compact}:${substitutes.join(',')}:${extraQueries.join('|')}`;
+    const key = `${marketplaceId}:${seller ?? 'ALL'}:${compact}:${substitutes.join(',')}:${extraQueries.join('|')}:${explicitQueries.join('|')}`;
     if (this.partCache.has(key)) return this.partCache.get(key);
     const token = await this.getAccessToken();
     if (!token) return fail(this.lastAuthError || 'Unable to acquire OAuth token for eBay Browse API.');
     const formatted = `${compact.slice(0, 4)} ${compact.slice(4, 7)} ${compact.slice(7)}`;
-    let queries = [formatted, compact, `STIHL ${compact}`];
-    for (const substitute of (Array.isArray(searchParams.verifiedSubstitutes) ? searchParams.verifiedSubstitutes : []).slice(0, 2)) {
-      if (/^\d{11}$/.test(String(substitute))) queries.push(`STIHL ${substitute}`);
-    }
-    for (const query of extraQueries) {
-      if (!queries.includes(query)) queries.push(query);
+    let queries = explicitQueries.length > 0
+      ? [...explicitQueries]
+      : [formatted, compact, `STIHL ${compact}`];
+    if (explicitQueries.length === 0) {
+      for (const substitute of (Array.isArray(searchParams.verifiedSubstitutes) ? searchParams.verifiedSubstitutes : []).slice(0, 2)) {
+        if (/^\d{11}$/.test(String(substitute))) queries.push(`STIHL ${substitute}`);
+      }
+      for (const query of extraQueries) {
+        if (!queries.includes(query)) queries.push(query);
+      }
     }
     // Phase 76D: maxQueries bounds fan-out for large batches (default full ladder)
     queries = queries.slice(0, Math.max(1, Math.min(queries.length, Number(searchParams.maxQueries) || queries.length)));
@@ -258,7 +295,7 @@ export class EbayBrowseApiClient {
             'X-EBAY-C-ENDUSERCTX': endUserContext
           }
         });
-        if (!response.ok) return fail(`eBay Browse API returned HTTP ${response.status}`);
+        if (!response.ok) return fail(`eBay Browse API returned HTTP ${response.status}`, { rate_limit: readRateLimitHeaders(response) });
         const body = await response.json();
         answeredQueries.push(query);
         for (const raw of (Array.isArray(body.itemSummaries) ? body.itemSummaries : [])) {
