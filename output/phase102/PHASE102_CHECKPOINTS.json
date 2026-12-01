@@ -1,0 +1,122 @@
+{
+  "phase": "102",
+  "generated_at": "2026-12-01T21:53:42.358Z",
+  "batches": [
+    {
+      "batch_id": "queue_59_resumed",
+      "progress_file": "output/phase101/batches/queue_59_progress.json",
+      "ran": true,
+      "parts_decided": 0,
+      "parts_unfinished": 1,
+      "open_queries": 5,
+      "new_active_offers": 0,
+      "rate_limited": true,
+      "decisions": {
+        "UNFINISHED": 1
+      },
+      "completed": false
+    },
+    {
+      "batch_id": "targeted_reattempts",
+      "progress_file": "output/phase102/batches/targeted_00_progress.json",
+      "ran": false,
+      "parts_decided": 0,
+      "parts_unfinished": 0,
+      "open_queries": 0,
+      "new_active_offers": 0,
+      "rate_limited": false,
+      "decisions": {},
+      "completed": false
+    },
+    {
+      "batch_id": "listing_mpn_probe",
+      "progress_file": "output/phase102/batches/listing_mpn_00_progress.json",
+      "ran": false,
+      "parts_decided": 0,
+      "parts_unfinished": 0,
+      "open_queries": 0,
+      "new_active_offers": 0,
+      "rate_limited": false,
+      "decisions": {},
+      "completed": false
+    }
+  ],
+  "parts": [
+    {
+      "group": "queue_59_resumed",
+      "part_number": "11210846901",
+      "part_name": "Stihl Insulator",
+      "models": [
+        "024",
+        "026",
+        "034",
+        "036",
+        "088",
+        "gs_461",
+        "ms_240",
+        "ms_260",
+        "ms_340",
+        "ms_360",
+        "ms_441",
+        "ms_461",
+        "ms_880",
+        "ms_881"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_260",
+        "ms_441",
+        "ms_461"
+      ],
+      "gsc_model_score": 2,
+      "has_amazon_direct_link": true,
+      "has_no_direct_link_anywhere": false,
+      "alternative_search_hints": [],
+      "batch": "queue_59",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 1,
+      "open_queries": 5,
+      "open_query_list": {
+        "EBAY_NL": [
+          "11210846901",
+          "STIHL 11210846901"
+        ],
+        "EBAY_DE": [
+          "1121 084 6901",
+          "11210846901",
+          "STIHL 11210846901"
+        ]
+      },
+      "raw_results": 10,
+      "client_passed": 6,
+      "client_rejected": 4,
+      "api_calls": 0,
+      "active": 0,
+      "needs_evidence": 6,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "client_rejection_reasons": {
+        "CONFLICTING_TITLE_PART_NUMBER": 3,
+        "PART_NUMBER_MISMATCH": 1
+      },
+      "rejected_items": [],
+      "api_errors": [
+        "EBAY_NL: eBay Browse API returned HTTP 429",
+        "EBAY_DE: eBay Browse API returned HTTP 429"
+      ],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 6
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": true,
+      "decision": "UNFINISHED",
+      "reason_codes": []
+    }
+  ]
+}
