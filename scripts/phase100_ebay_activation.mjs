@@ -62,6 +62,11 @@ const REQUIRE_LIVE = args.includes('--live');
 const DRY_RUN = args.includes('--dry-run');
 const USE_HINTS = args.includes('--hints');
 const RESET = args.includes('--reset');
+// Phase 101: bound the planned ladder (re-check runs) and ask the client to
+// explain its pre-filter rejections. Both default off, so a normal run is
+// unchanged.
+const PLAN_QUERIES = Number(readArg('--plan-queries', 0));
+const DIAGNOSTICS = args.includes('--diagnostics');
 
 process.env.EBAY_ENABLED = 'true';
 
@@ -84,7 +89,8 @@ const search = new EbayResumablePartSearch({
   evidenceRegistry,
   marketplaces: ['EBAY_NL', 'EBAY_DE'],
   enrich: true,
-  maxEnrichments: 8
+  maxEnrichments: 8,
+  diagnostics: DIAGNOSTICS
 });
 
 const batch = JSON.parse(fs.readFileSync(path.resolve(ROOT, INPUT), 'utf8'));
@@ -201,6 +207,12 @@ const writeResult = complete => {
       rejected_candidates: progress.rejected_offers.length,
       parts_with_no_listing: finishedEntries.filter(entry => entry.decision === 'NO_LISTING_FOUND').length,
       parts_listings_filtered_out: finishedEntries.filter(entry => entry.decision === 'LISTINGS_FILTERED_OUT').length,
+      client_rejection_reasons: perPart.reduce((acc, entry) => {
+        for (const [code, count] of Object.entries(entry.client_rejection_reasons || {})) {
+          acc[code] = (acc[code] || 0) + count;
+        }
+        return acc;
+      }, {}),
       planned_queries: perPart.reduce((sum, entry) => sum + (entry.planned_queries || 0), 0),
       open_queries: new Set(progress.unfinished_parts.map(entry => entry.part_number)).size === 0
         ? 0
@@ -283,7 +295,8 @@ for (const entry of parts) {
       knownPart: entry,
       extraQueries: USE_HINTS ? (entry.alternative_search_hints || []) : [],
       ledger: progress.ledgers[part] || null,
-      mode: USE_HINTS ? 'alternatives' : 'exact'
+      mode: USE_HINTS ? 'alternatives' : 'exact',
+      ...(PLAN_QUERIES > 0 ? { maxQueries: PLAN_QUERIES } : {})
     });
   } catch (error) {
     activationError = error.message;
@@ -357,6 +370,8 @@ for (const entry of parts) {
     rejected: outcome.candidates.rejected.length,
     evidence_enriched: outcome.summary.evidence_enriched,
     evidence_reused: outcome.summary.evidence_reused,
+    client_rejection_reasons: outcome.client_rejection_reasons,
+    rejected_items: (outcome.rejected_items || []).slice(0, 12),
     api_errors: outcome.errors.slice(0, 3),
     blocking_steps: blocking,
     first_blocking_step: Object.keys(blocking)[0] || null

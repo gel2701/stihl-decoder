@@ -1,0 +1,1872 @@
+{
+  "batch_id": "recheck_02",
+  "batch_file": "output/phase101/batches/recheck_02.json",
+  "started_at": "2026-12-01T08:37:08.843Z",
+  "updated_at": "2026-12-01T08:40:34.490Z",
+  "complete": true,
+  "rate_limited": false,
+  "rate_limited_at": null,
+  "quota": null,
+  "parts_in_batch": 40,
+  "processed_parts": [
+    "11381203527",
+    "11381203528",
+    "11381203529",
+    "11381204103",
+    "11381207101",
+    "11381207200",
+    "11381207202",
+    "11381208300",
+    "11381208301",
+    "11381210000",
+    "11381212600",
+    "11381218600",
+    "11381226603",
+    "11381227900",
+    "11381237501",
+    "11381237502",
+    "11381293000",
+    "11381407801",
+    "11381419600",
+    "11381605450",
+    "11381801500",
+    "11383500808",
+    "11383502750",
+    "11384001203",
+    "11384001204",
+    "11384001205",
+    "11384312700",
+    "11384402202",
+    "11384402203",
+    "11384403004",
+    "11384403005",
+    "11387910601",
+    "41349671507",
+    "41379671515",
+    "41379671531",
+    "41409671517",
+    "41409671529",
+    "41809671501",
+    "41809671518",
+    "42280071050"
+  ],
+  "processed_parts_count": 40,
+  "unfinished_parts": [],
+  "needs_evidence_offers": [],
+  "rejected_offers": [],
+  "accepted_offers": [],
+  "decisions": {
+    "NO_LISTING_FOUND": 10,
+    "LISTINGS_FILTERED_OUT": 30
+  },
+  "per_part": [
+    {
+      "part_number": "11381203527",
+      "decision": "NO_LISTING_FOUND",
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {},
+      "rejected_items": []
+    },
+    {
+      "part_number": "11381203528",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 4
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 120 3528",
+          "item_id": "v1|406980315482|0",
+          "title": "HELLA LICHTMASCHINE GENERATOR 100A passend für ALFA ROMEO 145 146 147 156 166",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 120 3528",
+          "item_id": "v1|406980434581|0",
+          "title": "HELLA LICHTMASCHINE GENERATOR 100A passend für ALFA ROMEO 145 146 147 156 166",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1138 120 3528",
+          "item_id": "v1|406980315482|0",
+          "title": "HELLA LICHTMASCHINE GENERATOR 100A passend für ALFA ROMEO 145 146 147 156 166",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1138 120 3528",
+          "item_id": "v1|406980434581|0",
+          "title": "HELLA LICHTMASCHINE GENERATOR 100A passend für ALFA ROMEO 145 146 147 156 166",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11381203529",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 2
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 120 3529",
+          "item_id": "v1|405627483647|0",
+          "title": "FEBI BILSTEIN Bremsscheiben belüftet hinten + Bremsbeläge für Land Rover Range",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1138 120 3529",
+          "item_id": "v1|405627483647|0",
+          "title": "FEBI BILSTEIN Bremsscheiben belüftet hinten + Bremsbeläge für Land Rover Range",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11381204103",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 4
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 120 4103",
+          "item_id": "v1|227464213146|0",
+          "title": "Denso DAN653 Generator",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 120 4103",
+          "item_id": "v1|167467435848|0",
+          "title": "Bremsschlauch Delphi LH0374",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1138 120 4103",
+          "item_id": "v1|227464213146|0",
+          "title": "Denso DAN653 Generator",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1138 120 4103",
+          "item_id": "v1|167467435848|0",
+          "title": "Bremsschlauch Delphi LH0374",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11381207101",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 7,
+      "client_passed": 0,
+      "client_rejected": 7,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 7
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 120 7101",
+          "item_id": "v1|287763421566|0",
+          "title": "NK Bremsscheiben Set + Beläge für CRUISER CHRYSLER PT CRD",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 120 7101",
+          "item_id": "v1|287733938671|0",
+          "title": "Bremsscheiben Set + Beläge NK für CHRYSLER NEON PL 2 STRATUS JX 16V DODGE",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1138 120 7101",
+          "item_id": "v1|178008618788|0",
+          "title": "Blue Print Filter, Innenraumluft TOYOTA COROLLA (_E12_) 1.4 VVT-i (ZZE120_)",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1138 120 7101",
+          "item_id": "v1|287733938671|0",
+          "title": "Bremsscheiben Set + Beläge NK für CHRYSLER NEON PL 2 STRATUS JX 16V DODGE",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1138 120 7101",
+          "item_id": "v1|366583303919|0",
+          "title": "Blue Print Filter, Innenraumluft TOYOTA COROLLA (_E12_) 1.4 VVT-i (ZZE120_)",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11381207200",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 4
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 120 7200",
+          "item_id": "v1|146328758332|0",
+          "title": "KAMOKA Inspektionspaket Filterset passend für Mazda 3 1.5",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 120 7200",
+          "item_id": "v1|116444493214|0",
+          "title": "KAMOKA Inspektionspaket Filterset passend für Mazda 3 1.5",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1138 120 7200",
+          "item_id": "v1|146328758332|0",
+          "title": "KAMOKA Inspektionspaket Filterset passend für Mazda 3 1.5",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1138 120 7200",
+          "item_id": "v1|116444493214|0",
+          "title": "KAMOKA Inspektionspaket Filterset passend für Mazda 3 1.5",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11381207202",
+      "decision": "NO_LISTING_FOUND",
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {},
+      "rejected_items": []
+    },
+    {
+      "part_number": "11381208300",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "CONFLICTING_TITLE_PART_NUMBER": 1,
+        "PART_NUMBER_MISMATCH": 3
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 120 8300",
+          "item_id": "v1|318600041228|0",
+          "title": "Crankshaft Oil Seal fits BMW 318 Inner 1.8 1.9 75 to 01 11141255012 11141275161",
+          "reason": "CONFLICTING_TITLE_PART_NUMBER",
+          "part_numbers_in_title": [
+            "11141255012",
+            "11141275161"
+          ],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 120 8300",
+          "item_id": "v1|177759360817|0",
+          "title": "Wellendichtring Kurbelwelle für ALFA ROMEO BMW CITROËN FIAT FORD HONDA LANCIA",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1138 120 8300",
+          "item_id": "v1|387749518264|0",
+          "title": "FEBI BILSTEIN 21074 Wellendichtring, Kurbelwelle für BMW,LAND ROVER,PORSCHE",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1138 120 8300",
+          "item_id": "v1|177759360817|0",
+          "title": "Wellendichtring Kurbelwelle für ALFA ROMEO BMW CITROËN FIAT FORD HONDA LANCIA",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11381208301",
+      "decision": "NO_LISTING_FOUND",
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {},
+      "rejected_items": []
+    },
+    {
+      "part_number": "11381210000",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 20,
+      "client_passed": 0,
+      "client_rejected": 20,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 20
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 121 0000",
+          "item_id": "v1|366122551597|0",
+          "title": "Wheel Hub MEYLE 16-14 768 0000 for RENAULT",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 121 0000",
+          "item_id": "v1|800234934145|0",
+          "title": "brembo BREMSSCHEIBEN 285mm + XTRA BELÄGE VORNE passend für OPEL VECTRA C  SIGNUM",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 121 0000",
+          "item_id": "v1|406999055701|0",
+          "title": "brembo SPORT BREMSSCHEIBEN + XTRA BELÄGE VORNE passend für OPEL VECTRA C SIGNUM",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 121 0000",
+          "item_id": "v1|407003860772|0",
+          "title": "brembo SPORT BREMSSCHEIBEN + XTRA BELÄGE VORNE passend für OPEL VECTRA C SIGNUM",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 121 0000",
+          "item_id": "v1|820356651841|0",
+          "title": "MANN-FILTER Kraftstofffilter WK 939/2 Leitungsfilter",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11381212600",
+      "decision": "NO_LISTING_FOUND",
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {},
+      "rejected_items": []
+    },
+    {
+      "part_number": "11381218600",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 13,
+      "client_passed": 0,
+      "client_rejected": 13,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 13
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 121 8600",
+          "item_id": "v1|387856895898|0",
+          "title": "CONTI ZAHNRIEMEN-SATZ + WASSERPUMPE passend für VW T3 GOLF II JETTA PASSAT 1.6",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 121 8600",
+          "item_id": "v1|326965461063|0",
+          "title": "Timing Belt Kit HEPU P579 for AUDI VW",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 121 8600",
+          "item_id": "v1|800669168780|0",
+          "title": "CONTINENTAL CTAM WASSERPUMPE MIT DICHTUNG passend für AUDI A6 A8 VW PHAETON",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 121 8600",
+          "item_id": "v1|820368687171|0",
+          "title": "MOTOR KÜHLWASSERPUMPE WASSERPUMPE P579 HEPU NEU OE QUALITÄT",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 121 8600",
+          "item_id": "v1|161412008346|0",
+          "title": "Wasserpumpe THERMOTEC D1W003TT",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11381226603",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 4
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 122 6603",
+          "item_id": "v1|366707784166|0",
+          "title": "VALEO 301673 Pastiglie Freno Posteriori Toyota RAV 4 00-",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 122 6603",
+          "item_id": "v1|186744196942|0",
+          "title": "Bremsbelagsatz Scheibenbremse Hinterachse für TOYOTA RAV 4 II",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1138 122 6603",
+          "item_id": "v1|186744196942|0",
+          "title": "Bremsbelagsatz Scheibenbremse Hinterachse für TOYOTA RAV 4 II",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1138 122 6603",
+          "item_id": "v1|116474379075|0",
+          "title": "MAXGEAR Bremsbeläge Bremsbelegsatz hinten passend für Toyota RAV 4 II",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11381227900",
+      "decision": "NO_LISTING_FOUND",
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {},
+      "rejected_items": []
+    },
+    {
+      "part_number": "11381237501",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 5,
+      "client_passed": 0,
+      "client_rejected": 5,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 4,
+        "CONFLICTING_TITLE_PART_NUMBER": 1
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 123 7501",
+          "item_id": "v1|116411441190|0",
+          "title": "FEBI BILSTEIN Inspektionspaket 8L MANNOL Classic 10W-40 für Mercedes-Benz C",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 123 7501",
+          "item_id": "v1|146245722274|0",
+          "title": "FEBI BILSTEIN Inspektionspaket 7L MANNOL Classic 10W-40 für Mercedes-Benz C",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 123 7501",
+          "item_id": "v1|168120475121|0",
+          "title": "Stihl TS400 Carburettor Adjuster Grommet - 4223 123 7501",
+          "reason": "CONFLICTING_TITLE_PART_NUMBER",
+          "part_numbers_in_title": [
+            "42231237501"
+          ],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1138 123 7501",
+          "item_id": "v1|116411441190|0",
+          "title": "FEBI BILSTEIN Inspektionspaket 8L MANNOL Classic 10W-40 für Mercedes-Benz C",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1138 123 7501",
+          "item_id": "v1|146245722274|0",
+          "title": "FEBI BILSTEIN Inspektionspaket 7L MANNOL Classic 10W-40 für Mercedes-Benz C",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11381237502",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 20,
+      "client_passed": 0,
+      "client_rejected": 20,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 20
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 123 7502",
+          "item_id": "v1|405444046803|0",
+          "title": "FEBI BILSTEIN Inspektionspaket 6L MANNOL Diesel TDI 5W-30 für Opel Meriva",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 123 7502",
+          "item_id": "v1|405595993303|0",
+          "title": "FEBI BILSTEIN Inspektionspaket 5L MANNOL Elite 5W-40 für Opel Meriva",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 123 7502",
+          "item_id": "v1|405589245956|0",
+          "title": "FEBI BILSTEIN Inspektionspaket 6L MANNOL Elite 5W-40 für Opel Meriva",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 123 7502",
+          "item_id": "v1|405374340393|0",
+          "title": "FEBI BILSTEIN Inspektionspaket Filterset passend für Opel Meriva",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 123 7502",
+          "item_id": "v1|116424211327|0",
+          "title": "FEBI BILSTEIN Inspektionspaket 5L MANNOL Diesel TDI 5W-30 für Opel Meriva",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11381293000",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 4
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 129 3000",
+          "item_id": "v1|820360053111|0",
+          "title": "Saleri SIL Wasserpumpe Motorkühlung PA460S für 35I 3A2 A6 B4 AUDI VW 19E SEAT C4",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 129 3000",
+          "item_id": "v1|157440261454|0",
+          "title": "BREMSBACKENSATZ FESTSTELLBREMSE C05062ABE FÜR MITSUBISHI CHARIOT GTO/SEDAN 1.6L",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1138 129 3000",
+          "item_id": "v1|157440261454|0",
+          "title": "BREMSBACKENSATZ FESTSTELLBREMSE C05062ABE FÜR MITSUBISHI CHARIOT GTO/SEDAN 1.6L",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1138 129 3000",
+          "item_id": "v1|820360053111|0",
+          "title": "Saleri SIL Wasserpumpe Motorkühlung PA460S für 35I 3A2 A6 B4 AUDI VW 19E SEAT C4",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11381407801",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 1,
+      "client_passed": 0,
+      "client_rejected": 1,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 1
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_DE",
+          "query": "11381407801",
+          "item_id": "v1|283282389268|0",
+          "title": "1138  Original Stihl Vorabscheider MS 441 MS441",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11381419600",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 2
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 141 9600",
+          "item_id": "v1|147029997001|0",
+          "title": "1x FEBI BILSTEIN Radnabe Radlagersatz für VW Golf V 1K1 Touran 1T1 1T2 1T3 Audi",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1138 141 9600",
+          "item_id": "v1|147029997001|0",
+          "title": "1x FEBI BILSTEIN Radnabe Radlagersatz für VW Golf V 1K1 Touran 1T1 1T2 1T3 Audi",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11381605450",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 2
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 160 5450",
+          "item_id": "v1|407105840738|0",
+          "title": "MANN Inspektionspaket Filterset für Volvo V40 Kombi 1.9 DI S40 I",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1138 160 5450",
+          "item_id": "v1|407105840738|0",
+          "title": "MANN Inspektionspaket Filterset für Volvo V40 Kombi 1.9 DI S40 I",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11381801500",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 20,
+      "client_passed": 0,
+      "client_rejected": 20,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 20
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 180 1500",
+          "item_id": "v1|800732736291|0",
+          "title": "Anlasser 4.0 kw Neu Eurostarter OE-Nr. 0001368034 für Daf",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 180 1500",
+          "item_id": "v1|198676961472|0",
+          "title": "Anlasser 4.0 kw Neu Original Delco Remy OE-Nr. SER70153 für Daf",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 180 1500",
+          "item_id": "v1|318941033082|0",
+          "title": "Anlasser 4.0 kw Neu Original Delco Remy OE-Nr. SER70153 für * Daf",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 180 1500",
+          "item_id": "v1|405547962452|0",
+          "title": "DENCKERMANN Luftfilter Umluftfilter für Mitsubishi Mirage/Space Star Schrägheck",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 180 1500",
+          "item_id": "v1|163233558852|0",
+          "title": "Luftfilter JC PREMIUM B25064PR",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11383500808",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 1,
+      "client_passed": 0,
+      "client_rejected": 1,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 1
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_DE",
+          "query": "11383500808",
+          "item_id": "v1|274090735445|0",
+          "title": "1138 0808 Original Stihl Tank Benzintank Kraftstofftank MS 441 MS441 Q C-Q",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11383502750",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 11,
+      "client_passed": 0,
+      "client_rejected": 11,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 11
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 350 2750",
+          "item_id": "v1|377515158203|0",
+          "title": "LEMFOERDER 35907 01 Spurstangenfuehrungslenker fuer MAZDA (unten)",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 350 2750",
+          "item_id": "v1|960171058007|0",
+          "title": "LEMFÖRDER 35907 01 Control/Trailing Arm, wheel suspension for MAZDA",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 350 2750",
+          "item_id": "v1|186799063471|0",
+          "title": "Querlenker Vorderachse rechts für MAZDA 3 Stufenheck 5",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 350 2750",
+          "item_id": "v1|128037952147|0",
+          "title": "LEMFÖRDER 35907 01 Querlenker Vorne Rechts für Mazda 3 5",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 350 2750",
+          "item_id": "v1|267842627910|0",
+          "title": "TRACK CONTROL ARM WISHBONE FRONT RIGHT SIDEM 51175 H NEW OE REPLACEMENT",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11384001203",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 4
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 400 1203",
+          "item_id": "v1|257688102852|0",
+          "title": "GATES K015528XS Zahnriemensatz + Keilrippenriemensatz für PEUGEOT CITROËN",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 400 1203",
+          "item_id": "v1|365879226846|0",
+          "title": "Querlenker Achslenker Radaufhängung für MAZDA 3 5 Vorderachse rechts ACKOJA",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1138 400 1203",
+          "item_id": "v1|257688102852|0",
+          "title": "GATES K015528XS Zahnriemensatz + Keilrippenriemensatz für PEUGEOT CITROËN",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1138 400 1203",
+          "item_id": "v1|365879226846|0",
+          "title": "Querlenker Achslenker Radaufhängung für MAZDA 3 5 Vorderachse rechts ACKOJA",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11384001204",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 4
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 400 1204",
+          "item_id": "v1|800328984516|0",
+          "title": "MEYLE-HD QUERLENKER + KOPPELSTANGEN VORNE passend für HONDA CIVIC VIII HATCHBACK",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 400 1204",
+          "item_id": "v1|800168808082|0",
+          "title": "FEBI QUERLENKERSATZ 8 TEILIG VORNE passend für HONDA CIVIC VIII HATCHBACK FN FK",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1138 400 1204",
+          "item_id": "v1|800328984516|0",
+          "title": "MEYLE-HD QUERLENKER + KOPPELSTANGEN VORNE passend für HONDA CIVIC VIII HATCHBACK",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1138 400 1204",
+          "item_id": "v1|318721099121|0",
+          "title": "MEYLE HD QUERLENKERSATZ 8 TEILIG VORNE passend für HONDA CIVIC HATCHBACK VIII",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11384001205",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 2
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 400 1205",
+          "item_id": "v1|116604989545|0",
+          "title": "REAR AXLE RIGHT BRAKING BRAKE CALIPER APEC OE REPLACEMENT RCA361N",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 400 1205",
+          "item_id": "v1|267252476925|0",
+          "title": "NEW APEC REAR AXLE RIGHT BRAKING BRAKE CALIPER GENUINE OE QUALITY RCA361N",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11384312700",
+      "decision": "NO_LISTING_FOUND",
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {},
+      "rejected_items": []
+    },
+    {
+      "part_number": "11384402202",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 4
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 440 2202",
+          "item_id": "v1|157445085843|0",
+          "title": "PIPERCROSS PP1519 Luftfilter für MERCEDES-BENZ",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 440 2202",
+          "item_id": "v1|167909352956|0",
+          "title": "PIPERCROSS PP1428 Luftfilter für BMW",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1138 440 2202",
+          "item_id": "v1|167909352957|0",
+          "title": "PIPERCROSS PP1443 Luftfilter für ALPINA,AUDI,BMW,MAZDA,OPEL,SKODA,VAUXHALL,VW",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1138 440 2202",
+          "item_id": "v1|157445085843|0",
+          "title": "PIPERCROSS PP1519 Luftfilter für MERCEDES-BENZ",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11384402203",
+      "decision": "NO_LISTING_FOUND",
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {},
+      "rejected_items": []
+    },
+    {
+      "part_number": "11384403004",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 5,
+      "client_passed": 0,
+      "client_rejected": 5,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 5
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 440 3004",
+          "item_id": "v1|920119799640|0",
+          "title": "CLUTCH KIT ADL143070 FOR ALFA ROMEO ABARTH 198A1/199A8.000 1.4L 4cyl MITO 1.4L",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 440 3004",
+          "item_id": "v1|168839594279|0",
+          "title": "CLUTCH KIT ADL143070 FOR ALFA ROMEO ABARTH 198A1/199A8.000 1.4L 4cyl MITO 1.4L",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "11384403004",
+          "item_id": "v1|272643956722|0",
+          "title": "1138 Stihl Kabel Kabelbaum  MS 441 MS441 C mit Griffheizung",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "11384403004",
+          "item_id": "v1|285757706060|0",
+          "title": "SEG Neu Anlasser passend für Bmw 1.7 kw 12  Volt 1138061",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "11384403004",
+          "item_id": "v1|126390951041|0",
+          "title": "SEG Neu Anlasser passend für Bmw 1.7 kw 12  Volt 1138061",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11384403005",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 5,
+      "client_passed": 0,
+      "client_rejected": 5,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 5
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 440 3005",
+          "item_id": "v1|900119429435|0",
+          "title": "LIGHT GLASS HEADLIGHT 4.63506 FOR MERCEDES-BENZ OM924.930/920/922/924/989 4.8L",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 440 3005",
+          "item_id": "v1|168830424589|0",
+          "title": "LIGHT GLASS HEADLIGHT 4.63506 FOR MERCEDES-BENZ OM924.930/920/922/924/989 4.8L",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1138 440 3005",
+          "item_id": "v1|168830424589|0",
+          "title": "LICHTGLAS SCHEINWERFER 4.63506 FÜR MERCEDES-BENZ OM924.930/920/922/924/989 4.8L",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1138 440 3005",
+          "item_id": "v1|900119429435|0",
+          "title": "LICHTGLAS SCHEINWERFER 4.63506 FÜR MERCEDES-BENZ OM924.930/920/922/924/989 4.8L",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "11384403005",
+          "item_id": "v1|272767029668|0",
+          "title": "X 1138 3005 Stihl Kabel Kabelbaum  MS 441 MS441 C-M mit M-Tronic",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11387910601",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 2
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 791 0601",
+          "item_id": "v1|336852462200|0",
+          "title": "Brake Pads Set fits SUBARU IMPREZA 2.0 Front 98 to 03 EJ205 Blue Print Quality",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 791 0601",
+          "item_id": "v1|277632482757|0",
+          "title": "Maxgear 12-1865 Ammortizzatore Contenitore/Laderaum Per Citroën C4 II NC",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "41349671507",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 1,
+      "client_passed": 0,
+      "client_rejected": 1,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 1
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_DE",
+          "query": "41349671507",
+          "item_id": "v1|281612756738|0",
+          "title": "4134 Stihl Typenschild Freischneider FS350 FS 350",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "41379671515",
+      "decision": "NO_LISTING_FOUND",
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {},
+      "rejected_items": []
+    },
+    {
+      "part_number": "41379671531",
+      "decision": "NO_LISTING_FOUND",
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {},
+      "rejected_items": []
+    },
+    {
+      "part_number": "41409671517",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 4
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "4140 967 1517",
+          "item_id": "v1|277509424965|0",
+          "title": "✅ LAUBER BRAKE CALIPER LEFT FRONT LAU 77.1398 NEU DE STOCK",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "4140 967 1517",
+          "item_id": "v1|146551749191|0",
+          "title": "ABE Bremssattel vorne links Bremssystem ATE für Opel Corsa E 1.0 1.4 CZH1105",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "4140 967 1517",
+          "item_id": "v1|388032760704|0",
+          "title": "ABE CZH1105 Bremssattel für OPEL,SAAB,VAUXHALL",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "4140 967 1517",
+          "item_id": "v1|277509424965|0",
+          "title": "✅ LAUBER BRAKE CALIPER LEFT FRONT LAU 77.1398 NEU DE STOCK",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "41409671529",
+      "decision": "NO_LISTING_FOUND",
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {},
+      "rejected_items": []
+    },
+    {
+      "part_number": "41809671501",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 1,
+      "client_passed": 0,
+      "client_rejected": 1,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 1
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_DE",
+          "query": "41809671501",
+          "item_id": "v1|282020827700|0",
+          "title": "4180 Stihl Typenschild Freischneider FS100 FS 100 ",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "41809671518",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 1,
+      "client_passed": 0,
+      "client_rejected": 1,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 1
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "4180 967 1518",
+          "item_id": "v1|405432922405|0",
+          "title": "JURID Capteur d’usure Plaquettes de Frein Pour MINI Countryman R60 Cooper SD",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "42280071050",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 1,
+      "client_passed": 0,
+      "client_rejected": 1,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "BUNDLE_OR_KIT": 1
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "4228 007 1050",
+          "item_id": "v1|235540028131|0",
+          "title": "Stihl Gasket Set Crankshaft Seals OEM HS45 HS 45 4228-007-1050 #GM-J3C1",
+          "reason": "BUNDLE_OR_KIT",
+          "part_numbers_in_title": [
+            "42280071050"
+          ],
+          "has_affiliate_url": true
+        }
+      ]
+    }
+  ]
+}

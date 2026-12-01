@@ -101,6 +101,9 @@ function emptyMarketplace(plan) {
     raw_results: 0,
     client_passed: 0,
     client_rejected: 0,
+    // Phase 101: why the Browse client dropped listings before evaluateOffer().
+    client_rejection_reasons: {},
+    rejected_items: [],
     items_seen: 0,
     errors: [],
     last_error: null,
@@ -160,6 +163,9 @@ export class EbayResumablePartSearch {
     this.enrich = options.enrich ?? true;
     this.maxEnrichments = options.maxEnrichments ?? 8;
     this.evidenceRegistry = options.evidenceRegistry || null;
+    // Off by default: only a diagnostics run asks the client to explain its
+    // pre-filter rejections (item id, title, reason).
+    this.diagnostics = options.diagnostics === true;
     // Used only for classification, evaluateOffer() and enrichCandidate(): the
     // canonical matching and evidence rules stay in one place.
     this.engine = options.engine || new EbayHighVolumeEngine({
@@ -220,6 +226,14 @@ export class EbayResumablePartSearch {
       if (!Array.isArray(state.planned_queries) || state.planned_queries.length === 0) {
         state.planned_queries = plannedQueries(plan);
       }
+      // A ledger persisted before Phase 101 has no diagnostics fields; a resume
+      // must not crash on them (and must not lose the reasons it then collects).
+      if (!state.client_rejection_reasons || typeof state.client_rejection_reasons !== 'object') {
+        state.client_rejection_reasons = {};
+      }
+      if (!Array.isArray(state.rejected_items)) state.rejected_items = [];
+      if (!Array.isArray(state.errors)) state.errors = [];
+      if (!Array.isArray(state.answered_queries)) state.answered_queries = [];
       const pending = state.planned_queries.filter(entry => entry.status !== QUERY_STATUS.DONE);
       for (const entry of pending) {
         entry.attempts = (entry.attempts || 0) + 1;
@@ -233,7 +247,8 @@ export class EbayResumablePartSearch {
             marketplace,
             limit: 10,
             catalogModels: classification.models,
-            queryPlan: [entry.query]
+            queryPlan: [entry.query],
+            ...(this.diagnostics ? { diagnostics: true } : {})
           });
         } catch (error) {
           res = { success: false, items: [], errors: [error.message] };
@@ -259,6 +274,15 @@ export class EbayResumablePartSearch {
         state.raw_results = (state.raw_results || 0) + (res.stats?.raw_count ?? res.items?.length ?? 0);
         state.client_passed = (state.client_passed || 0) + (res.stats?.client_passed_count ?? res.items?.length ?? 0);
         state.client_rejected = (state.client_rejected || 0) + (res.stats?.client_rejected_count || 0);
+        for (const [code, count] of Object.entries(res.stats?.client_rejection_reasons || {})) {
+          state.client_rejection_reasons[code] = (state.client_rejection_reasons[code] || 0) + count;
+        }
+        if (Array.isArray(res.stats?.rejected_items)) {
+          for (const rejected of res.stats.rejected_items) {
+            if (state.rejected_items.length >= 60) break;
+            state.rejected_items.push({ marketplace, query: entry.query, ...rejected });
+          }
+        }
         for (const item of (Array.isArray(res.items) ? res.items : [])) {
           collected.push({ ...item, marketplace: item.marketplace || marketplace, marketplaceId: item.marketplaceId || marketplace });
         }
@@ -275,6 +299,17 @@ export class EbayResumablePartSearch {
     });
 
     const totals = this.sumMarketplaces(ledger);
+    const rejectionReasons = {};
+    const rejectedItems = [];
+    for (const [marketplace, state] of Object.entries(ledger.marketplaces || {})) {
+      for (const [code, count] of Object.entries(state.client_rejection_reasons || {})) {
+        rejectionReasons[code] = (rejectionReasons[code] || 0) + count;
+      }
+      for (const rejected of (state.rejected_items || [])) {
+        if (rejectedItems.length >= 80) break;
+        rejectedItems.push({ marketplace, ...rejected });
+      }
+    }
     let decision;
     if (progress.unfinished) decision = 'UNFINISHED';
     else if (ledger.candidates.active.length > 0) decision = 'ACCEPT';
@@ -320,6 +355,8 @@ export class EbayResumablePartSearch {
         evidence_enriched: evaluated.evidence_enriched,
         evidence_reused: evaluated.evidence_reused
       },
+      client_rejection_reasons: rejectionReasons,
+      rejected_items: rejectedItems,
       errors,
       quota
     };

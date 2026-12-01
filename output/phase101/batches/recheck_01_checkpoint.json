@@ -1,0 +1,1831 @@
+{
+  "batch_id": "recheck_01",
+  "batch_file": "output/phase101/batches/recheck_01.json",
+  "started_at": "2026-12-01T08:34:24.629Z",
+  "updated_at": "2026-12-01T08:37:04.710Z",
+  "complete": true,
+  "rate_limited": false,
+  "rate_limited_at": null,
+  "quota": null,
+  "parts_in_batch": 40,
+  "processed_parts": [
+    "11404403012",
+    "11441414000",
+    "41347112100",
+    "41347117300",
+    "41347901351",
+    "41400203011",
+    "41400300407",
+    "41401469000",
+    "41407107101",
+    "42247008102",
+    "42380878302",
+    "42381209800",
+    "42381223201",
+    "42381226701",
+    "42411202204",
+    "95030030325",
+    "96390031575",
+    "00004304800",
+    "00007917900",
+    "00007918400",
+    "00009530810",
+    "00009580528",
+    "00009677232",
+    "00009677256",
+    "00009677285",
+    "00009677286",
+    "11281226809",
+    "11289671501",
+    "11300212503",
+    "11300343008",
+    "11301214702",
+    "11301215600",
+    "11301400617",
+    "11307909102",
+    "11380071004",
+    "11380071005",
+    "11380071007",
+    "11380202606",
+    "11381203504",
+    "11381203526"
+  ],
+  "processed_parts_count": 40,
+  "unfinished_parts": [],
+  "needs_evidence_offers": [],
+  "rejected_offers": [],
+  "accepted_offers": [],
+  "decisions": {
+    "LISTINGS_FILTERED_OUT": 25,
+    "NO_LISTING_FOUND": 15
+  },
+  "per_part": [
+    {
+      "part_number": "11404403012",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 3,
+      "client_passed": 0,
+      "client_rejected": 3,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 3
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1140 440 3012",
+          "item_id": "v1|178498531084|0",
+          "title": "Kondensator Klimaanlage für CITROËN OPEL PEUGEOT RENAULT DS C2 C3 AIRCROSS II I",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1140 440 3012",
+          "item_id": "v1|307291103358|0",
+          "title": "Condenser Air Conditioning GT11-019 GT-BERGMANN 6455JF 6455AL 6455ET 9655009380",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1140 440 3012",
+          "item_id": "v1|178498531084|0",
+          "title": "Kondensator Klimaanlage für CITROËN OPEL PEUGEOT RENAULT DS C2 C3 AIRCROSS II I",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11441414000",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 4
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1144 141 4000",
+          "item_id": "v1|407368786645|0",
+          "title": "GSP RADNABE VORDERACHSE passend für HYUNDAI ELANTRA IX20 VELOSTER KIA CERATO SOU",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1144 141 4000",
+          "item_id": "v1|860151099146|0",
+          "title": "2X GSP RADNABE VORNE BEIDSEITIG passend für HYUNDAI ELANTRA IX20 VELOSTER KIA CE",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1144 141 4000",
+          "item_id": "v1|407368786645|0",
+          "title": "GSP RADNABE VORDERACHSE passend für HYUNDAI ELANTRA IX20 VELOSTER KIA CERATO SOU",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1144 141 4000",
+          "item_id": "v1|860151099146|0",
+          "title": "2X GSP RADNABE VORNE BEIDSEITIG passend für HYUNDAI ELANTRA IX20 VELOSTER KIA CE",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "41347112100",
+      "decision": "NO_LISTING_FOUND",
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {},
+      "rejected_items": []
+    },
+    {
+      "part_number": "41347117300",
+      "decision": "NO_LISTING_FOUND",
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {},
+      "rejected_items": []
+    },
+    {
+      "part_number": "41347901351",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 2
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "4134 790 1351",
+          "item_id": "v1|146883256486|0",
+          "title": "KRAFTSTOFFFILTER ADK82334 FÜR K9K790/792/700/796/892/266/794 1.5L 4cyl",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "4134 790 1351",
+          "item_id": "v1|146883256486|0",
+          "title": "KRAFTSTOFFFILTER ADK82334 FÜR K9K790/792/700/796/892/266/794 1.5L 4cyl",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "41400203011",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 6,
+      "client_passed": 0,
+      "client_rejected": 6,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 6
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "4140 020 3011",
+          "item_id": "v1|405900398928|0",
+          "title": "MANN Inspektionspaket 5L MANNOL Ceramic Pro 10W-40 für Mitsubishi Colt V CJ_",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "4140 020 3011",
+          "item_id": "v1|116619712693|0",
+          "title": "MANN Inspektionspaket 6L MANNOL Ceramic Pro 10W-40 für Mitsubishi Lancer VII",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "4140 020 3011",
+          "item_id": "v1|146607373806|0",
+          "title": "MANN Inspektionspaket 6L MANNOL Ceramic Pro 10W-40 für Mitsubishi Colt V CJ_",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "4140 020 3011",
+          "item_id": "v1|146608281147|0",
+          "title": "MANN Inspektionspaket 5L MANNOL Ceramic Pro 10W-40 für Mitsubishi Lancer VII",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "41400203011",
+          "item_id": "v1|282660444158|0",
+          "title": "xx 4140 1603 Original Stihl Haube Motorhaube Verkleidung FS55 KM55 C  T",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "41400300407",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 7,
+      "client_passed": 0,
+      "client_rejected": 7,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 6,
+        "CONFLICTING_TITLE_PART_NUMBER": 1
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "4140 030 0407",
+          "item_id": "v1|137270384975|0",
+          "title": "BREMSBELAGSATZ SCHEIBENBREMSE 301617 FÜR MERCEDES-BENZ C-CLASS/T-Model/Sport",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "4140 030 0407",
+          "item_id": "v1|287751362290|0",
+          "title": "BRAKE PAD SET DISC BRAKE 301617 FOR MERCEDES-BENZ C-CLASS/T-Model/Sportscoupe",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "4140 030 0407",
+          "item_id": "v1|960235938769|0",
+          "title": "BRAKE PAD SET DISC BRAKE 301617 FOR MERCEDES-BENZ C-CLASS/T-Model/Sportscoupe",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "4140 030 0407",
+          "item_id": "v1|307295472899|0",
+          "title": "Brake Pad Set Disc Brake Rear 301617 VALEO 05143633AA 5143633AA 0024200520",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "4140 030 0407",
+          "item_id": "v1|127910527364|0",
+          "title": "OEM USED STIHL FS46  CRANKCASE, CRANKSHAFT, PAN, PISTON  P/N 4140 021 0300",
+          "reason": "CONFLICTING_TITLE_PART_NUMBER",
+          "part_numbers_in_title": [
+            "41400210300"
+          ],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "41401469000",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 4
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "4140 146 9000",
+          "item_id": "v1|189010665109|0",
+          "title": "Lichtmaschine 55A Neu Eurostarter OE-Nr. 02142-5070 für ** Hino",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "4140 146 9000",
+          "item_id": "v1|820295437911|0",
+          "title": "Dynastarter 2871181 NEU OE Lucas TVS für *** Ford, New Holland, Allis Chalmers",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "4140 146 9000",
+          "item_id": "v1|820295437911|0",
+          "title": "Dynastarter 2871181 NEU OE Lucas TVS für *** Ford, New Holland, Allis Chalmers",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "4140 146 9000",
+          "item_id": "v1|278422517740|0",
+          "title": "Lichtmaschine 55A Neu Eurostarter OE-Nr. 02142-5070 für *** Hino",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "41407107101",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 2
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_DE",
+          "query": "41407107101",
+          "item_id": "v1|273873294046|0",
+          "title": "4140 Stihl Welle Antriebswelle + Schaft Aluschaft FS 56 FS56",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "41407107101",
+          "item_id": "v1|283509026051|0",
+          "title": "4140 7101 Original Stihl Schaft Aluschaft FS 55 56 FS55 FS56",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "42247008102",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 1,
+      "client_passed": 0,
+      "client_rejected": 1,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "CONFLICTING_TITLE_PART_NUMBER": 1
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "4224 700 8102",
+          "item_id": "v1|336909162321|0",
+          "title": "STIHL 4224 700 8103 DEFLECTOR",
+          "reason": "CONFLICTING_TITLE_PART_NUMBER",
+          "part_numbers_in_title": [
+            "42247008103"
+          ],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "42380878302",
+      "decision": "NO_LISTING_FOUND",
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {},
+      "rejected_items": []
+    },
+    {
+      "part_number": "42381209800",
+      "decision": "NO_LISTING_FOUND",
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {},
+      "rejected_items": []
+    },
+    {
+      "part_number": "42381223201",
+      "decision": "NO_LISTING_FOUND",
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {},
+      "rejected_items": []
+    },
+    {
+      "part_number": "42381226701",
+      "decision": "NO_LISTING_FOUND",
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {},
+      "rejected_items": []
+    },
+    {
+      "part_number": "42411202204",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 9,
+      "client_passed": 0,
+      "client_rejected": 9,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 9
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "4241 120 2204",
+          "item_id": "v1|146883469996|0",
+          "title": "BREMSSATTEL 344150 FÜR PEUGEOT 3008/MPV RCZ 308/I/CC CITROEN C4/III/Hatchback",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "4241 120 2204",
+          "item_id": "v1|126277601257|0",
+          "title": "TRW GS8753 Bremsbackensatz, Feststellbremse für MITSUBISHI OUTLANDER II (CW_W)",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "4241 120 2204",
+          "item_id": "v1|186953367244|0",
+          "title": "Bremsbackensatz Feststellbremse Hinterachse für SUBARU MITSUBISHI CITROËN",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "4241 120 2204",
+          "item_id": "v1|900081388063|0",
+          "title": "BRAKE SHOE SET PARKING BRAKE 9235 FOR MITSUBISHI OUTLANDER/II/Van/SUV SPACE 2.0L",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "4241 120 2204",
+          "item_id": "v1|920128293753|0",
+          "title": "Brake Shoe Set Parking Brake 9235 A.B.S. 4241.N6 4800A001 MN150574 MN161157",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "95030030325",
+      "decision": "NO_LISTING_FOUND",
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {},
+      "rejected_items": []
+    },
+    {
+      "part_number": "96390031575",
+      "decision": "NO_LISTING_FOUND",
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {},
+      "rejected_items": []
+    },
+    {
+      "part_number": "00004304800",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 10,
+      "client_passed": 0,
+      "client_rejected": 10,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 10
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "0000 430 4800",
+          "item_id": "v1|126351187901|0",
+          "title": "✅FOR KIA / HYUNDAI 95910-H3100 AIRBAG SRS MODULE CRASH DATA RESET SERVICE",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "0000 430 4800",
+          "item_id": "v1|960157066731|0",
+          "title": "COMPRESSOR AIR CONDITIONING ACP 1156 000S FOR ALFA ROMEO FIAT MAREA DUCATO/Van",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "0000 430 4800",
+          "item_id": "v1|407353493176|0",
+          "title": "Compressor Air Conditioning ACP 1156 000S MAHLE 0000060816191 0000071721732",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "0000 430 4800",
+          "item_id": "v1|404824634328|0",
+          "title": "✅FOR KIA / HYUNDAI 95910-S1750 AIRBAG SRS MODULE CRASH DATA RESET SERVICE",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "0000 430 4800",
+          "item_id": "v1|900076984892|0",
+          "title": "COMPRESSOR AIR CONDITIONING ACP 1156 000S FOR ALFA ROMEO FIAT MAREA DUCATO/Van",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "00007917900",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 4
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "0000 791 7900",
+          "item_id": "v1|800891630416|0",
+          "title": "DT Spare Parts Relais Arbeitsstrom 1.21091 24V",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "0000 791 7900",
+          "item_id": "v1|257863271411|0",
+          "title": "Relais Arbeitsstrom DT Spare Parts 1.21091 24V",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "0000 791 7900",
+          "item_id": "v1|257863271411|0",
+          "title": "Relais Arbeitsstrom DT Spare Parts 1.21091 24V",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "0000 791 7900",
+          "item_id": "v1|800891630416|0",
+          "title": "DT Spare Parts Relais Arbeitsstrom 1.21091 24V",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "00007918400",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 5,
+      "client_passed": 0,
+      "client_rejected": 5,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "BUNDLE_OR_KIT": 2,
+        "PART_NUMBER_MISMATCH": 3
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "0000 791 8400",
+          "item_id": "v1|227482794302|0",
+          "title": "Stihl Ring 2-Pack 0000 791 8400 OEM",
+          "reason": "BUNDLE_OR_KIT",
+          "part_numbers_in_title": [
+            "00007918400"
+          ],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "0000 791 8400",
+          "item_id": "v1|116227928088|0",
+          "title": "STIHL RING 2 Pack 0000 791 8400 (S33)",
+          "reason": "BUNDLE_OR_KIT",
+          "part_numbers_in_title": [
+            "00007918400"
+          ],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "00007918400",
+          "item_id": "v1|256162438777|0",
+          "title": "8400 Stihl 2x Ring für Fangsack BGE BG SHE SH 45 46 55 56 65 71 72 75 81 85 86",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "00007918400",
+          "item_id": "v1|256162438777|0",
+          "title": "8400 Stihl 2x Ring für Fangsack BGE BG SHE SH 45 46 55 56 65 71 72 75 81 85 86",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "00007918400",
+          "item_id": "v1|273695959026|0",
+          "title": "8400 Stihl 2x Ring für Fangsack BGE BG SHE SH 45 46 55 56 65 71 72 75 81 85 86",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "00009530810",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 4
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "0000 953 0810",
+          "item_id": "v1|146296609280|0",
+          "title": "Inspektionspaket 7L Energy 5W-30 für BMW 3er Cabriolet E93 335i E92 335xi 1er",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "0000 953 0810",
+          "item_id": "v1|405433400221|0",
+          "title": "FEBI BILSTEIN Inspektionspaket 8L MANNOL Energy 5W-30 für BMW 3er E90 335i",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "0000 953 0810",
+          "item_id": "v1|146297241504|0",
+          "title": "FEBI BILSTEIN Inspektionspaket 7L MANNOL Energy 5W-30 für BMW 3er E90 335i",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "0000 953 0810",
+          "item_id": "v1|116429148743|0",
+          "title": "FEBI BILSTEIN Inspektionspaket 9L MANNOL Energy 5W-30 für BMW 3er E90 335i",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "00009580528",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 4
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "0000 958 0528",
+          "item_id": "v1|800305246669|0",
+          "title": "FEBI BREMSSCHEIBEN + BELÄGE VORNE passend für MERCEDES M GL R W164 X164 W251",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "0000 958 0528",
+          "item_id": "v1|318556128556|0",
+          "title": "FEBI BREMSSCHEIBEN 350mm + BELÄGE VORNE passend für MERCEDES M/GL/R W164 W251",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "0000 958 0528",
+          "item_id": "v1|800305246669|0",
+          "title": "FEBI BREMSSCHEIBEN + BELÄGE VORNE passend für MERCEDES M GL R W164 X164 W251",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "0000 958 0528",
+          "item_id": "v1|117532073030|0",
+          "title": "HERTH+BUSS JAKOPARTS 2x Bremsscheibe vorne 235 Innenbelüftet für Mazda",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "00009677232",
+      "decision": "NO_LISTING_FOUND",
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {},
+      "rejected_items": []
+    },
+    {
+      "part_number": "00009677256",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 2
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "0000 967 7256",
+          "item_id": "v1|146328526612|0",
+          "title": "KAMOKA Inspektionspaket Filterset passend für Citroën Xsara Coupe 1.4i",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "0000 967 7256",
+          "item_id": "v1|146328526612|0",
+          "title": "KAMOKA Inspektionspaket Filterset passend für Citroën Xsara Coupe 1.4i",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "00009677285",
+      "decision": "NO_LISTING_FOUND",
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {},
+      "rejected_items": []
+    },
+    {
+      "part_number": "00009677286",
+      "decision": "NO_LISTING_FOUND",
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {},
+      "rejected_items": []
+    },
+    {
+      "part_number": "11281226809",
+      "decision": "NO_LISTING_FOUND",
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {},
+      "rejected_items": []
+    },
+    {
+      "part_number": "11289671501",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 5,
+      "client_passed": 0,
+      "client_rejected": 5,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 5
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1128 967 1501",
+          "item_id": "v1|287726355486|0",
+          "title": "WATER PUMP ENGINE COOLING D1X044TT FOR OPEL ZAFIRA/FAMILY/B CORSA/Hatchback 1.7L",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1128 967 1501",
+          "item_id": "v1|920120797620|0",
+          "title": "Water Pump Engine Cooling D1X044TT THERMOTEC 1334073 1334143 6334019 6334024",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1128 967 1501",
+          "item_id": "v1|146940742091|0",
+          "title": "WASSERPUMPE D1X044TT FÜR OPEL ZAFIRA/FAMILY/B CORSA/Hatchback/Van VITA ASTRA/J",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1128 967 1501",
+          "item_id": "v1|840105233667|0",
+          "title": "WATER PUMP ENGINE COOLING D1X044TT FOR OPEL ZAFIRA/FAMILY/B CORSA/Hatchback 1.7L",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1128 967 1501",
+          "item_id": "v1|146940742091|0",
+          "title": "WASSERPUMPE D1X044TT FÜR OPEL ZAFIRA/FAMILY/B CORSA/Hatchback/Van VITA ASTRA/J",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11300212503",
+      "decision": "NO_LISTING_FOUND",
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {},
+      "rejected_items": []
+    },
+    {
+      "part_number": "11300343008",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 8,
+      "client_passed": 0,
+      "client_rejected": 8,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 8
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1130 034 3008",
+          "item_id": "v1|168855830681|0",
+          "title": "SPRING SEAT GH-361910 FORSPRING SEAT GH-361910 FOR CITROËN  PEUGEOT  DS  503369",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1130 034 3008",
+          "item_id": "v1|137275673046|0",
+          "title": "FEDERTELLER GH-361910 FÜRFEDERTELLER GH-361910 FÜR CITROËN  PEUGEOT  DS  503369 ",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1130 034 3008",
+          "item_id": "v1|800893869960|0",
+          "title": "GH Federteller GH-361910 Gummi/Metall",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1130 034 3008",
+          "item_id": "v1|407350707422|0",
+          "title": "Spring Seat Front GH-361910 GH 503369 503375 5033C9",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1130 034 3008",
+          "item_id": "v1|287717047301|0",
+          "title": "Federteller GH GH-361910 Gummi/Metall",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11301214702",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 2
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1130 121 4702",
+          "item_id": "v1|820264879169|0",
+          "title": "Purflux Ölfilter LS149 für OPEL PIAGGIO PLYMOUTH PORSCHE RENAULT SAAB SEAT TVR",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1130 121 4702",
+          "item_id": "v1|820264879048|0",
+          "title": "Purflux Ölfilter LS149 für ALFA ROMEO ALPINE AUSTIN AUTOBIANCHI CHRYSLER DAF",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11301215600",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 10,
+      "client_passed": 0,
+      "client_rejected": 10,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 10
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1130 121 5600",
+          "item_id": "v1|366350931262|0",
+          "title": "Fits ELRING 685.510 GASKET SET, CYLINDER HEAD COVER",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1130 121 5600",
+          "item_id": "v1|287577205982|0",
+          "title": "Luftfilter für BOSCH F 026 400 468 für MERCEDES-BENZ GLE (V167) 2 2018-2023",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1130 121 5600",
+          "item_id": "v1|206720275061|0",
+          "title": "Luftfilter Filtereinsatz 42,3 mm BOSCH für u.a. MERCEDES-BENZ S-KLASSE",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1130 121 5600",
+          "item_id": "v1|800945126899|0",
+          "title": "UFI Luftfilter 30.B56.00 Filtereinsatz für MERCEDES KLASSE Model S213 W213 W223",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1130 121 5600",
+          "item_id": "v1|900109926500|0",
+          "title": "GASKET SET CYLINDER HEAD COVER 685.510 FOR OM646.961/962/963/951/982/985 2.1L",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11301400617",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 19,
+      "client_passed": 0,
+      "client_rejected": 19,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 18,
+        "CONFLICTING_TITLE_PART_NUMBER": 1
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1130 140 0617",
+          "item_id": "v1|326980749397|0",
+          "title": "Brake Pads Delphi LP1635 for FORD USA JEEP",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1130 140 0617",
+          "item_id": "v1|820369392033|0",
+          "title": "REMSA Bremsbelagsatz Scheibenbremse 0617.12 für FORD WINDSTAR U2 EXPLORER A3 4WD",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1130 140 0617",
+          "item_id": "v1|336415765316|0",
+          "title": "Brake Pads TRW GDB4094 for FORD USA",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1130 140 0617",
+          "item_id": "v1|267243431275|0",
+          "title": "REMSA 0617.12 Bremsbeläge Hinten für USA EXPLORER SPORT TRAC GRAND CHEROKEE 4.0",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1130 140 0617",
+          "item_id": "v1|920029988118|0",
+          "title": "OEM Stihl MS 170 MS 180 Muffler Exhaust Gasket Plate 1130 140 0617 1130 141 3205",
+          "reason": "CONFLICTING_TITLE_PART_NUMBER",
+          "part_numbers_in_title": [
+            "11301400617",
+            "11301413205"
+          ],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11307909102",
+      "decision": "NO_LISTING_FOUND",
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {},
+      "rejected_items": []
+    },
+    {
+      "part_number": "11380071004",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 12,
+      "client_passed": 0,
+      "client_rejected": 12,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 12
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 007 1004",
+          "item_id": "v1|284789473029|0",
+          "title": "Tuning  CDI offen ATU Explorer City Star, Formula 2000, Speed  (50/4-Takt)",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 007 1004",
+          "item_id": "v1|186907645183|0",
+          "title": "Steuerkettensatz für AUDI SEAT SKODA VW A1 Sportback A3 Cabriolet",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 007 1004",
+          "item_id": "v1|386436112700|0",
+          "title": "SKF Radlagersatz VKBA 3556",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 007 1004",
+          "item_id": "v1|880060478815|0",
+          "title": "WHEEL BEARING KIT SET PAIR FRONT REAR 85SKV001 SKV GERMANY 2PCS NEW",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 007 1004",
+          "item_id": "v1|127459726760|0",
+          "title": "ENGINE FUEL FILTER FOR LAND ROVER RANGE ROVER 2.9 L COMLINE",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11380071005",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 8,
+      "client_passed": 0,
+      "client_rejected": 8,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "BUNDLE_OR_KIT": 2,
+        "PART_NUMBER_MISMATCH": 6
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 007 1005",
+          "item_id": "v1|187151658359|0",
+          "title": "STIHL Set of Grommets MS441 MS441C-M 1138-007-1005 Genuine OEM",
+          "reason": "BUNDLE_OR_KIT",
+          "part_numbers_in_title": [
+            "11380071005"
+          ],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 007 1005",
+          "item_id": "v1|276757314386|0",
+          "title": "Butée coupelle d'amortisseur avant pour OPEL | 07008, 12-98078-SX, 12-251384",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 007 1005",
+          "item_id": "v1|800147804378|0",
+          "title": "ATE PowerDisc BREMSSCHEIBEN + BELÄGE VORNE + HINTEN passend für OPEL VECTRA C",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "11380071005",
+          "item_id": "v1|187151658359|0",
+          "title": "STIHL Set of Grommets MS441 MS441C-M 1138-007-1005 Genuine OEM",
+          "reason": "BUNDLE_OR_KIT",
+          "part_numbers_in_title": [
+            "11380071005"
+          ],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1138 007 1005",
+          "item_id": "v1|284789473029|0",
+          "title": "Tuning  CDI offen ATU Explorer City Star, Formula 2000, Speed  (50/4-Takt)",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11380071007",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 12,
+      "client_passed": 0,
+      "client_rejected": 12,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 12
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 007 1007",
+          "item_id": "v1|860133023337|0",
+          "title": "CV Joint Kit Front Outer Fits MAZDA 323 IV 1.6 B779",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 007 1007",
+          "item_id": "v1|860130153185|0",
+          "title": "CV Joint Front Outer ADM58906 Blue Print C.V. Driveshaft F02425600D F05225600",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 007 1007",
+          "item_id": "v1|820059831590|0",
+          "title": "Fits SWAG 62 93 7080 ignition coil CIT/PEU 99-07  ⭐UK Stock⭐",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 007 1007",
+          "item_id": "v1|940006437756|0",
+          "title": "WHEEL BEARING KIT SET PAIR REAR HART 901 173 2PCS FOR PEUGEOT 306,206,106 II",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 007 1007",
+          "item_id": "v1|940010686760|0",
+          "title": "WHEEL BEARING KIT REAR JAPKO 421071 FOR DACIA LOGAN,SANDERO,LOGAN MCV",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11380202606",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 1,
+      "client_passed": 0,
+      "client_rejected": 1,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 1
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_DE",
+          "query": "11380202606",
+          "item_id": "v1|282367376907|0",
+          "title": "1138 Original Stihl Motorgehäuse Kurbelgehäuse li. HÄLFTE MS 441 MS441 C  TYP2",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    },
+    {
+      "part_number": "11381203504",
+      "decision": "NO_LISTING_FOUND",
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {},
+      "rejected_items": []
+    },
+    {
+      "part_number": "11381203526",
+      "decision": "LISTINGS_FILTERED_OUT",
+      "raw_results": 4,
+      "client_passed": 0,
+      "client_rejected": 4,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "open_query_list": {
+        "EBAY_NL": [],
+        "EBAY_DE": []
+      },
+      "first_blocking_step": null,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 4
+      },
+      "rejected_items": [
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 120 3526",
+          "item_id": "v1|900067970910|0",
+          "title": "COMPRESSOR AIR CONDITIONING 32228 FOR VW GOLF/Mk/III SHARAN JETTA VENTO  FORD",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 120 3526",
+          "item_id": "v1|116687319431|0",
+          "title": "Airstal Kompressor Klimaanlage für VW Sharan Golf III Seat Alhambra Galaxy",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_NL",
+          "query": "1138 120 3526",
+          "item_id": "v1|407399086127|0",
+          "title": "Compressor Air Conditioning 32228 NRF 1067110 1440656 1H0820803F 7340656",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        },
+        {
+          "marketplace": "EBAY_DE",
+          "query": "1138 120 3526",
+          "item_id": "v1|116687319431|0",
+          "title": "Airstal Kompressor Klimaanlage für VW Sharan Golf III Seat Alhambra Galaxy",
+          "reason": "PART_NUMBER_MISMATCH",
+          "part_numbers_in_title": [],
+          "has_affiliate_url": true
+        }
+      ]
+    }
+  ]
+}
