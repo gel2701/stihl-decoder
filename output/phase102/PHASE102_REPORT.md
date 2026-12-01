@@ -1,6 +1,6 @@
 # Fase 102 — nulmeting, selectie en hervatpunt; live run geblokkeerd door het eBay-quotum
 
-**PR:** #PENDING · **Productiecommit:** `c8f4f15dcc4bd35363701195eea34c12af9ac7d7` · **Gemeten:** 2026-12-01T23:41:44.673Z
+**PR:** #205 · **Productiecommit:** `c8f4f15dcc4bd35363701195eea34c12af9ac7d7` · **Gemeten:** 2026-12-01T23:41:44.673Z
 
 **Status:** geblokkeerd door het eBay-dagquota. Nulmeting, selectie, checkpoints en tooling zijn af; de live zoekrun wacht op de reset van 2026-12-02T08:00:00.000Z. Er is niets geactiveerd en niets als resultaat geteld. De hercontrole op 2026-12-01T23:41:09.414Z kreeg opnieuw HTTP 429 op 11210846901 (EBAY_NL); geen batch is gestart.
 
