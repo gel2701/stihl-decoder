@@ -160,6 +160,46 @@ test('Phase 101 — 4. the ledger keeps the filter reasons and a resume does not
   assert.equal(after.decision, 'LISTINGS_FILTERED_OUT');
 });
 
+test('Phase 101 — 6. a ledger persisted before Phase 101 resumes without the diagnostics fields', async () => {
+  // Shape written by Phase 100: no client_rejection_reasons / rejected_items.
+  const partLedger = {
+    part_number: PART,
+    planned_at: '2026-11-30T00:00:00.000Z',
+    plan: ['1122 664 2200', PART, `STIHL ${PART}`],
+    marketplaces: {
+      EBAY_NL: {
+        planned_queries: [{ query: '1122 664 2200', status: 'OPEN', attempts: 1 }],
+        answered_queries: [],
+        open_queries: 1,
+        api_calls: 0,
+        raw_results: 0,
+        client_passed: 0,
+        client_rejected: 0,
+        items_seen: 0,
+        errors: [],
+        last_error: null,
+        last_attempt_at: null
+      },
+      EBAY_DE: { planned_queries: [{ query: '1122 664 2200', status: 'OPEN', attempts: 1 }], answered_queries: [], open_queries: 1, api_calls: 0, raw_results: 0, client_passed: 0, client_rejected: 0, items_seen: 0, errors: [], last_error: null, last_attempt_at: null }
+    },
+    candidates: { active: [], review: [], rejected: [] },
+    complete: false,
+    decision: null
+  };
+
+  const client = scriptedClient({
+    client_rejection_reasons: { PART_NUMBER_MISMATCH: 2 },
+    rejected_items: [{ item_id: 'v1|9|0', title: 'Zündspule für MS 260', reason: 'PART_NUMBER_MISMATCH', part_numbers_in_title: [] }]
+  });
+  const search = new EbayResumablePartSearch({ apiClient: client, engine: fakeEngine(), diagnostics: true });
+  const outcome = await search.searchPart({ partNumber: PART, knownPart: { part_number: PART }, ledger: partLedger });
+
+  assert.equal(client.calls.length, 2, 'both marketplaces resume their open query');
+  assert.deepEqual(outcome.client_rejection_reasons, { PART_NUMBER_MISMATCH: 4 });
+  assert.equal(outcome.ledger.marketplaces.EBAY_NL.rejected_items.length, 1);
+  assert.equal(outcome.decision, 'LISTINGS_FILTERED_OUT');
+});
+
 test('Phase 101 — 5. a shortened plan buys exactly the queries it planned', async () => {
   const client = scriptedClient({});
   const search = new EbayResumablePartSearch({ apiClient: client, engine: fakeEngine() });

@@ -226,6 +226,14 @@ export class EbayResumablePartSearch {
       if (!Array.isArray(state.planned_queries) || state.planned_queries.length === 0) {
         state.planned_queries = plannedQueries(plan);
       }
+      // A ledger persisted before Phase 101 has no diagnostics fields; a resume
+      // must not crash on them (and must not lose the reasons it then collects).
+      if (!state.client_rejection_reasons || typeof state.client_rejection_reasons !== 'object') {
+        state.client_rejection_reasons = {};
+      }
+      if (!Array.isArray(state.rejected_items)) state.rejected_items = [];
+      if (!Array.isArray(state.errors)) state.errors = [];
+      if (!Array.isArray(state.answered_queries)) state.answered_queries = [];
       const pending = state.planned_queries.filter(entry => entry.status !== QUERY_STATUS.DONE);
       for (const entry of pending) {
         entry.attempts = (entry.attempts || 0) + 1;

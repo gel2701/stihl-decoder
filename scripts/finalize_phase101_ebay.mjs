@@ -53,11 +53,33 @@ const amazonUnchanged = (() => {
 })();
 
 // --- checkpoints ------------------------------------------------------------
+// Rebuildable from the committed tree: a batch is read from its raw progress
+// checkpoint when that exists (the stopped batch keeps it for an exact resume),
+// otherwise from its compact checkpoint. Both shapes carry the same aggregate
+// facts, so rerunning this script after a resume cannot silently drop batches.
 const dir = path.join(OUT, 'batches');
-const progressFiles = fs.existsSync(dir)
-  ? fs.readdirSync(dir).filter(file => file.endsWith('_progress.json')).sort()
-  : [];
-const checkpoints = progressFiles.map(file => readJson(`output/phase101/batches/${file}`));
+const batchIds = new Set();
+for (const file of (fs.existsSync(dir) ? fs.readdirSync(dir) : [])) {
+  if (file.endsWith('_progress.json')) batchIds.add(file.replace('_progress.json', ''));
+  else if (file.endsWith('_checkpoint.json')) batchIds.add(file.replace('_checkpoint.json', ''));
+}
+const loadBatch = id => {
+  const progressFile = `${id}_progress.json`;
+  const checkpointFile = `${id}_checkpoint.json`;
+  if (fs.existsSync(path.join(dir, progressFile))) {
+    return { ...readJson(`output/phase101/batches/${progressFile}`), source_file: progressFile };
+  }
+  if (!fs.existsSync(path.join(dir, checkpointFile))) return null;
+  const doc = readJson(`output/phase101/batches/${checkpointFile}`);
+  return {
+    ...doc,
+    source_file: checkpointFile,
+    processed_parts: Array.isArray(doc.processed_parts) ? doc.processed_parts : doc.processed_parts_list || [],
+    needs_evidence_offers: doc.needs_evidence_offers || [],
+    rejected_offers: doc.rejected_offers || []
+  };
+};
+const checkpoints = [...batchIds].sort().map(loadBatch).filter(Boolean);
 
 const queueProgress = checkpoints.filter(doc => String(doc.batch_id).startsWith('queue_'));
 const recheckProgress = checkpoints.filter(doc => String(doc.batch_id).startsWith('recheck_'));
@@ -402,8 +424,27 @@ const compactCheckpoints = checkpoints.map(doc => ({
       return null;
     }
   })(),
-  processed_parts: (doc.processed_parts || []).length,
+  processed_parts: doc.processed_parts || [],
+  processed_parts_count: (doc.processed_parts || []).length,
   unfinished_parts: doc.unfinished_parts || [],
+  needs_evidence_offers: (doc.needs_evidence_offers || []).map(offer => ({
+    part_number: offer.part_number,
+    marketplace: offer.marketplace,
+    item_id: offer.item_id,
+    title: offer.title,
+    match_type: offer.match_type || null,
+    first_blocking_step: offer.first_blocking_step || null,
+    evidence_gaps: offer.evidence_gaps || [],
+    reason_codes: offer.reason_codes || []
+  })),
+  rejected_offers: (doc.rejected_offers || []).map(offer => ({
+    part_number: offer.part_number,
+    marketplace: offer.marketplace,
+    item_id: offer.item_id,
+    title: offer.title,
+    primary_reason: offer.primary_reason || null,
+    reason_codes: offer.reason_codes || []
+  })),
   accepted_offers: (doc.accepted_offers || []).map(offer => ({
     part_number: offer.part_number,
     marketplace: offer.marketplace,
