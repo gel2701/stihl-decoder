@@ -1,0 +1,418 @@
+{
+  "phase": "102",
+  "generated_at": "2026-12-01T21:44:27.580Z",
+  "read_only": true,
+  "phase101_nulmeting": {
+    "source": "output/phase101/PHASE101_EBAY_ACTIVATION.json",
+    "generated_at": "2026-12-01T09:49:26.894Z",
+    "coverage_before": {
+      "ebay_parts": 1482,
+      "ebay_active_offers": 6504,
+      "amazon_parts": 1895,
+      "combined_parts": 3260
+    },
+    "coverage_after": {
+      "ebay_parts": 1794,
+      "ebay_active_offers": 7894,
+      "amazon_parts": 1895,
+      "combined_parts": 3340,
+      "measured_at": "2026-12-01T09:49:26.894Z"
+    },
+    "reported_155": {
+      "reported": 155,
+      "still_open_at_queue_build_check": 155,
+      "queued": 155,
+      "now_covered": 80,
+      "newly_covered_by_this_batch": 80,
+      "parts_still_without_any_link": 75
+    },
+    "recheck_130": {
+      "client_rejected": 501,
+      "extra_links": 0
+    },
+    "notes": "Onveranderd bewaard; fase 102 schrijft hier niets in."
+  },
+  "phase102_before": {
+    "measured_at": "2026-12-01T21:44:27.580Z",
+    "ebay_active_offers": 7894,
+    "ebay_parts": 1794,
+    "ebay_active_offers_by_marketplace": {
+      "EBAY_NL": 5619,
+      "EBAY_DE": 2275
+    },
+    "amazon_parts": 1895,
+    "combined_parts": 3340,
+    "store_sha256": "a5414086a986dff22b7490741993aa8450c8aa274dfdad8fa3db128fb74542b8",
+    "amazon_registry_sha256": "a08a2f845dc5cae536a2e5dcb4c2914262977742af861097df6153ea68176f1d"
+  },
+  "queue_59_remainder": {
+    "batch_size": 40,
+    "processed": 30,
+    "pending": 10,
+    "pending_parts": [
+      "11210846901",
+      "00001404407",
+      "95230034278",
+      "11280300402",
+      "11281202202",
+      "11284001211",
+      "11287901753",
+      "11287909152",
+      "11281216900",
+      "11226640506"
+    ],
+    "open_queries": 5,
+    "unfinished_parts": [
+      {
+        "part_number": "11210846901",
+        "batch": "queue_59",
+        "open_queries": 5,
+        "open_query_list": {
+          "EBAY_NL": [
+            "11210846901",
+            "STIHL 11210846901"
+          ],
+          "EBAY_DE": [
+            "1121 084 6901",
+            "11210846901",
+            "STIHL 11210846901"
+          ]
+        },
+        "api_errors": [
+          "EBAY_NL: eBay Browse API returned HTTP 429",
+          "EBAY_DE: eBay Browse API returned HTTP 429"
+        ]
+      }
+    ],
+    "rate_limited_at": "2026-12-01T21:43:21.462Z"
+  },
+  "reported_75": {
+    "phase101_reported_tail_without_any_link": 75,
+    "rebuilt_tail_parts": 155,
+    "still_without_any_link_now": 75,
+    "parts": [
+      "11400071011",
+      "11400071013",
+      "11400071701",
+      "11400202904",
+      "11400202912",
+      "11400202922",
+      "11400202950",
+      "11400202951",
+      "11400202952",
+      "11400300408",
+      "11400801617",
+      "11400801618",
+      "11400801625",
+      "11400801626",
+      "11400801632",
+      "11401200205",
+      "11401200250",
+      "11401200902",
+      "11401208350",
+      "11401213501",
+      "11401214701",
+      "11401216603",
+      "11401243502",
+      "11401400655",
+      "11401602500",
+      "11401605500",
+      "11401628003",
+      "11401821600",
+      "11403500814",
+      "11404001201",
+      "11404001211",
+      "11404004703",
+      "11404043500",
+      "11404300601",
+      "11404345100",
+      "11404345101",
+      "11404403000",
+      "11404403001",
+      "11404403007",
+      "11407901700",
+      "11407910605",
+      "11407915100",
+      "11407924901",
+      "11440202604",
+      "11440202924",
+      "11440847400",
+      "11440847800",
+      "11441210800",
+      "11441210802",
+      "11441213501",
+      "11441216601",
+      "11441216602",
+      "11441223000",
+      "11441227100",
+      "11441237524",
+      "11441401010",
+      "11441628000",
+      "11441820900",
+      "11443500801",
+      "11443500825",
+      "11444001220",
+      "11444043500",
+      "11444312700",
+      "11444401921",
+      "11444401922",
+      "11444403022",
+      "11446419400",
+      "11446474800",
+      "11446600800",
+      "11447901702",
+      "11447901721",
+      "11447915100",
+      "90223731070",
+      "41379671514",
+      "41379671533"
+    ]
+  },
+  "gsc": {
+    "newest_available_source": "output/phase81/PHASE81_PRIORITY_MODELS.json + output/phase77d/PHASE77D_LIVE_GSC_ADDENDUM.md",
+    "snapshot_generated_at": "2026-11-13T06:55:27.551Z",
+    "measurement_period": "2026-10-13..2026-11-09 (definitieve Search Console-data, 28 dagen)",
+    "granularity_available": "exacte landingspagina per model (/…/onderdelen/), geen query- of onderdeelnummerniveau",
+    "priority_models": 25,
+    "measured_models": [
+      "ms_440",
+      "ms_170",
+      "ms_361",
+      "br_600",
+      "ms_250",
+      "bg_86",
+      "ms_461",
+      "ms_390",
+      "hs_45"
+    ],
+    "measured_model_count": 9,
+    "unmeasured_models": [
+      "ms_260",
+      "fs_55",
+      "ts_420",
+      "fs_350",
+      "fs_85",
+      "ms_180",
+      "044",
+      "ms_441",
+      "ms_310",
+      "046",
+      "fs_100",
+      "ms_460",
+      "ms_230",
+      "fs_80",
+      "ms_362",
+      "ms_661"
+    ],
+    "unmeasured_model_count": 16,
+    "part_number_level_gsc_queries_available": false,
+    "limitation": "Geen GSC-export op onderdeelnummer- of queryniveau in deze checkout; de rangschikking gebruikt de gemeten vraag van de onderdelenpagina van de modellen waarop een onderdeel past, en de prioriteitsscore voor de 16 modellen zonder meting."
+  },
+  "targeted_reattempts": {
+    "pool": 7,
+    "rule": "phase-101 kandidaat was titel-only (LISTING_MPN ontbrak) en de gecachte eBay-itemevidence bevat nu het onderdeelnummer als fabrikantcode (MPN); geen titel-only match",
+    "parts": [
+      {
+        "part_number": "90990211760",
+        "items": [
+          {
+            "item_id": "v1|235435437918|0",
+            "marketplace": "EBAY_NL",
+            "title": "NEW OEM STIHL SELF TAPPING SCREW 9099-021-1760 020T 024 026 028 038 MS200T —B59",
+            "mpn": "9099 021 1760, 90990211760, 9099-021-1730, 90990211730",
+            "brand": "GENUINE STIHL"
+          }
+        ],
+        "marketplaces": [
+          "EBAY_NL"
+        ],
+        "part_name": "Stihl Self-Tapping Screw Din7971-2.9X9.5",
+        "gsc_priority_models": [
+          "044",
+          "046",
+          "ms_440",
+          "ms_460",
+          "ms_461"
+        ],
+        "gsc_impressions": 446,
+        "gsc_priority_score": 93.4,
+        "gsc_clicks": 4,
+        "reopen_reason": "MANUFACTURER_CODE_EVIDENCE_AVAILABLE"
+      },
+      {
+        "part_number": "11280807500",
+        "items": [
+          {
+            "item_id": "v1|235427234267|0",
+            "marketplace": "EBAY_NL",
+            "title": "NEW OEM STIHL STARTER COVER PLATE 1128-080-7500 044 046 MS440 C MS460 MAGNUM -B7",
+            "mpn": "1128 084 7500, 11280807500",
+            "brand": "GENUINE STIHL"
+          },
+          {
+            "item_id": "v1|336633276394|0",
+            "marketplace": "EBAY_NL",
+            "title": "NEW OEM STIHL STARTER COVER PLATE 1121-084-8202 MS240 MS260 C MS260 PRO —B77b",
+            "mpn": "1128 084 7500, 11280807500",
+            "brand": "GENUINE STIHL"
+          }
+        ],
+        "marketplaces": [
+          "EBAY_NL"
+        ],
+        "part_name": "Stihl Cover Plate",
+        "gsc_priority_models": [
+          "044",
+          "046",
+          "ms_440",
+          "ms_460"
+        ],
+        "gsc_impressions": 446,
+        "gsc_priority_score": 93.4,
+        "gsc_clicks": 2,
+        "reopen_reason": "MANUFACTURER_CODE_EVIDENCE_AVAILABLE"
+      },
+      {
+        "part_number": "11301400608",
+        "items": [
+          {
+            "item_id": "v1|278066430717|0",
+            "marketplace": "EBAY_DE",
+            "title": "Original Stihl Schalldämpfer Für Motosege MS170 MS180 11301400608",
+            "mpn": "1130-140-0600 1130-140-0608",
+            "brand": "Stihl"
+          }
+        ],
+        "marketplaces": [
+          "EBAY_DE"
+        ],
+        "part_name": "Stihl 11301400608 Muffler",
+        "gsc_priority_models": [
+          "ms_170",
+          "ms_180"
+        ],
+        "gsc_impressions": 201,
+        "gsc_priority_score": 67,
+        "gsc_clicks": 7,
+        "reopen_reason": "MANUFACTURER_CODE_EVIDENCE_AVAILABLE"
+      },
+      {
+        "part_number": "11251628002",
+        "items": [
+          {
+            "item_id": "v1|186824059699|0",
+            "marketplace": "EBAY_NL",
+            "title": "STIHL Brake Spring & Cover 029 MS290 MS310 MS390 1127-160-5550 Genuine OEM",
+            "mpn": "1127-160-5550 11271605550 1127 160 5550, 1127-021-1102 11270211102 1127 021 1102, 1125-162-8002 11251628002 1125 162 8002",
+            "brand": "STIHL"
+          }
+        ],
+        "marketplaces": [
+          "EBAY_NL"
+        ],
+        "part_name": "Stihl Hose 20Mm / 13/16\"",
+        "gsc_priority_models": [
+          "ms_310",
+          "ms_390",
+          "ms_441"
+        ],
+        "gsc_impressions": 125,
+        "gsc_priority_score": 37.7,
+        "gsc_clicks": 1,
+        "reopen_reason": "MANUFACTURER_CODE_EVIDENCE_AVAILABLE"
+      },
+      {
+        "part_number": "00009677268",
+        "items": [
+          {
+            "item_id": "v1|276649523765|0",
+            "marketplace": "EBAY_NL",
+            "title": "Pittogramma di avvertimento pericolo ORIGINALE STIHL 00009677268",
+            "mpn": "0000-967-7268 0000-967-3700",
+            "brand": "Stihl"
+          },
+          {
+            "item_id": "v1|278066430169|0",
+            "marketplace": "EBAY_NL",
+            "title": "Warnhinweis Piktogramm Gefahr ORIGINAL STIHL 00009677268",
+            "mpn": "0000-967-7268 0000-967-3700",
+            "brand": "Stihl"
+          },
+          {
+            "item_id": "v1|276650071938|0",
+            "marketplace": "EBAY_NL",
+            "title": "Warnhinweis Piktogramm Gefahr ORIGINAL STIHL 00009677268",
+            "mpn": "0000-967-7268 0000-967-3700",
+            "brand": "Stihl"
+          }
+        ],
+        "marketplaces": [
+          "EBAY_NL"
+        ],
+        "part_name": "Stihl Warning Pictogram Hs",
+        "gsc_priority_models": [
+          "hs_45"
+        ],
+        "gsc_impressions": 52,
+        "gsc_priority_score": 24.9,
+        "gsc_clicks": 2,
+        "reopen_reason": "MANUFACTURER_CODE_EVIDENCE_AVAILABLE"
+      },
+      {
+        "part_number": "41241223600",
+        "items": [
+          {
+            "item_id": "v1|336347288704|0",
+            "marketplace": "EBAY_NL",
+            "title": "OEM STIHL SEALING RING 4124-122-3600 009 025 026 MS200T MS260 MS362 C MS391 -B64",
+            "mpn": "4124 122 3600, 41241223600, 1123 122 1500 (11231221500",
+            "brand": "STIHL"
+          }
+        ],
+        "marketplaces": [
+          "EBAY_NL"
+        ],
+        "part_name": "Stihl Sealing Ring",
+        "gsc_priority_models": [
+          "ms_260",
+          "ms_362"
+        ],
+        "gsc_impressions": 0,
+        "gsc_priority_score": 43.4,
+        "gsc_clicks": 0,
+        "reopen_reason": "MANUFACTURER_CODE_EVIDENCE_AVAILABLE"
+      },
+      {
+        "part_number": "41371218900",
+        "items": [
+          {
+            "item_id": "v1|233922025839|0",
+            "marketplace": "EBAY_NL",
+            "title": "STIHL THROTTLE CABLE SWIVEL 4128-121-8900 FC85 FS75 FS80 FS85 KM55 KM85 HL75 B63",
+            "mpn": "4128-121-8900, 41281218900, 4137-121-8900, 41371218900",
+            "brand": "GENUINE STIHL"
+          }
+        ],
+        "marketplaces": [
+          "EBAY_NL"
+        ],
+        "part_name": "Stihl Pin",
+        "gsc_priority_models": [
+          "fs_55",
+          "fs_80",
+          "fs_85"
+        ],
+        "gsc_impressions": 0,
+        "gsc_priority_score": 41.7,
+        "gsc_clicks": 0,
+        "reopen_reason": "MANUFACTURER_CODE_EVIDENCE_AVAILABLE"
+      }
+    ]
+  },
+  "new_selection": {
+    "pool": 0,
+    "rule": "nooit onderzocht in fase 96–101, geen eBay- en geen Amazon-kooplink, past op minstens één GSC-prioriteitsmodel",
+    "distinct_gsc_models": 0,
+    "parts": []
+  }
+}

@@ -73710,8 +73710,8 @@
             {
               "query": "11210846901",
               "status": "OPEN",
-              "attempts": 2,
-              "last_attempt_at": "2026-12-01T09:38:59.418Z",
+              "attempts": 3,
+              "last_attempt_at": "2026-12-01T21:43:19.948Z",
               "last_error": "eBay Browse API returned HTTP 429"
             },
             {
@@ -73736,18 +73736,19 @@
           "items_seen": 0,
           "errors": [
             "11210846901: eBay Browse API returned HTTP 429",
+            "11210846901: eBay Browse API returned HTTP 429",
             "11210846901: eBay Browse API returned HTTP 429"
           ],
           "last_error": "eBay Browse API returned HTTP 429",
-          "last_attempt_at": "2026-12-01T09:38:59.418Z"
+          "last_attempt_at": "2026-12-01T21:43:19.948Z"
         },
         "EBAY_DE": {
           "planned_queries": [
             {
               "query": "1121 084 6901",
               "status": "OPEN",
-              "attempts": 2,
-              "last_attempt_at": "2026-12-01T09:38:59.943Z",
+              "attempts": 3,
+              "last_attempt_at": "2026-12-01T21:43:20.376Z",
               "last_error": "eBay Browse API returned HTTP 429"
             },
             {
@@ -73772,10 +73773,11 @@
           "items_seen": 0,
           "errors": [
             "1121 084 6901: eBay Browse API returned HTTP 429",
+            "1121 084 6901: eBay Browse API returned HTTP 429",
             "1121 084 6901: eBay Browse API returned HTTP 429"
           ],
           "last_error": "eBay Browse API returned HTTP 429",
-          "last_attempt_at": "2026-12-01T09:38:59.943Z"
+          "last_attempt_at": "2026-12-01T21:43:20.376Z"
         }
       },
       "candidates": {
@@ -74459,7 +74461,7 @@
       "complete": false,
       "decision": "UNFINISHED",
       "mode": "exact",
-      "updated_at": "2026-12-01T09:39:00.846Z"
+      "updated_at": "2026-12-01T21:43:21.388Z"
     }
   },
   "unfinished_parts": [
@@ -147451,12 +147453,87 @@
       "unfinished": true,
       "decision": "UNFINISHED",
       "reason_codes": []
+    },
+    {
+      "part_number": "11210846901",
+      "part_name": "Stihl Insulator",
+      "models": [
+        "024",
+        "026",
+        "034",
+        "036",
+        "088",
+        "gs_461",
+        "ms_240",
+        "ms_260",
+        "ms_340",
+        "ms_360",
+        "ms_441",
+        "ms_461",
+        "ms_880",
+        "ms_881"
+      ],
+      "gsc_priority_model": true,
+      "gsc_priority_models": [
+        "ms_260",
+        "ms_441",
+        "ms_461"
+      ],
+      "gsc_model_score": 2,
+      "has_amazon_direct_link": true,
+      "has_no_direct_link_anywhere": false,
+      "alternative_search_hints": [],
+      "batch": "queue_59",
+      "query_mode": "exact",
+      "searched_marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "planned_queries": 6,
+      "done_queries": 1,
+      "open_queries": 5,
+      "open_query_list": {
+        "EBAY_NL": [
+          "11210846901",
+          "STIHL 11210846901"
+        ],
+        "EBAY_DE": [
+          "1121 084 6901",
+          "11210846901",
+          "STIHL 11210846901"
+        ]
+      },
+      "raw_results": 10,
+      "client_passed": 6,
+      "client_rejected": 4,
+      "api_calls": 0,
+      "active": 0,
+      "needs_evidence": 6,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "client_rejection_reasons": {
+        "CONFLICTING_TITLE_PART_NUMBER": 3,
+        "PART_NUMBER_MISMATCH": 1
+      },
+      "rejected_items": [],
+      "api_errors": [
+        "EBAY_NL: eBay Browse API returned HTTP 429",
+        "EBAY_DE: eBay Browse API returned HTTP 429"
+      ],
+      "blocking_steps": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 6
+      },
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "unfinished": true,
+      "decision": "UNFINISHED",
+      "reason_codes": []
     }
   ],
   "complete": false,
-  "updated_at": "2026-12-01T09:39:00.906Z",
+  "updated_at": "2026-12-01T21:43:21.462Z",
   "rate_limited": true,
-  "rate_limited_at": "2026-12-01T09:39:00.906Z",
+  "rate_limited_at": "2026-12-01T21:43:21.462Z",
   "rate_limited_part": "11210846901",
   "rate_limited_reason": "EBAY_RATE_LIMITED",
   "quota": {},

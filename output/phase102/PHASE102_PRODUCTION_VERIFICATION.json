@@ -1,0 +1,81 @@
+{
+  "generated_at": "2026-12-01T21:54:34.814Z",
+  "summary": {
+    "deployed_version": {
+      "repository": "https://github.com/gel2701/stihl-decoder.git",
+      "commit": "c8f4f15dcc4bd35363701195eea34c12af9ac7d7",
+      "branch": "main",
+      "environment": "production",
+      "database": {
+        "connected": true,
+        "persistent": true,
+        "path_type": "persistent_disk",
+        "analytics_schema_ready": true,
+        "schema_version": 3,
+        "last_error": null
+      },
+      "deployed_at": "2026-12-01T21:54:33.667Z"
+    },
+    "live_store": {
+      "deployed_commit": "c8f4f15dcc4bd35363701195eea34c12af9ac7d7",
+      "matches_measured_store": true,
+      "deployed_store_sha256": "a5414086a986dff22b7490741993aa8450c8aa274dfdad8fa3db128fb74542b8",
+      "measured_store_sha256": "a5414086a986dff22b7490741993aa8450c8aa274dfdad8fa3db128fb74542b8",
+      "deployed_offers": 7894,
+      "measured_offers": 7894
+    },
+    "new_parts_checked": 0,
+    "existing_parts_checked": 3,
+    "passed": 3,
+    "total": 3,
+    "failures": [],
+    "ok": true
+  },
+  "rows": [
+    {
+      "kind": "EXISTING",
+      "part_number": "00006421239",
+      "url": "https://www.stihldecoder.nl/onderdeelnummer/stihl-0000-642-1239/",
+      "status": 200,
+      "ebay_links": 12,
+      "campid": true,
+      "marketplaces": [
+        "ebay.nl",
+        "ebay.de"
+      ],
+      "expected_ids": [],
+      "has_expected_item": true,
+      "ok": true
+    },
+    {
+      "kind": "EXISTING",
+      "part_number": "00001958200",
+      "url": "https://www.stihldecoder.nl/onderdeelnummer/stihl-0000-195-8200/",
+      "status": 200,
+      "ebay_links": 14,
+      "campid": true,
+      "marketplaces": [
+        "ebay.nl",
+        "ebay.de"
+      ],
+      "expected_ids": [],
+      "has_expected_item": true,
+      "ok": true
+    },
+    {
+      "kind": "EXISTING",
+      "part_number": "11226495000",
+      "url": "https://www.stihldecoder.nl/onderdeelnummer/stihl-1122-649-5000/",
+      "status": 200,
+      "ebay_links": 9,
+      "campid": true,
+      "marketplaces": [
+        "ebay.nl",
+        "ebay.de"
+      ],
+      "expected_ids": [],
+      "has_expected_item": true,
+      "ok": true
+    }
+  ]
+}

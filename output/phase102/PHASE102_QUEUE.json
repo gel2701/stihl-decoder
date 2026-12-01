@@ -1,0 +1,336 @@
+{
+  "phase": "102",
+  "generated_at": "2026-12-01T21:44:59.226Z",
+  "coverage_at_build": {
+    "ebay_parts": 1794,
+    "amazon_parts": 1895,
+    "combined_parts": 3340
+  },
+  "gsc": {
+    "newest_available_source": "output/phase81/PHASE81_PRIORITY_MODELS.json + output/phase77d/PHASE77D_LIVE_GSC_ADDENDUM.md",
+    "snapshot_generated_at": "2026-11-13T06:55:27.551Z",
+    "measurement_period": "2026-10-13..2026-11-09 (definitieve Search Console-data, 28 dagen)",
+    "granularity_available": "exacte landingspagina per model (/…/onderdelen/), geen query- of onderdeelnummerniveau",
+    "priority_models": 25,
+    "measured_models": [
+      "ms_440",
+      "ms_170",
+      "ms_361",
+      "br_600",
+      "ms_250",
+      "bg_86",
+      "ms_461",
+      "ms_390",
+      "hs_45"
+    ],
+    "measured_model_count": 9,
+    "unmeasured_models": [
+      "ms_260",
+      "fs_55",
+      "ts_420",
+      "fs_350",
+      "fs_85",
+      "ms_180",
+      "044",
+      "ms_441",
+      "ms_310",
+      "046",
+      "fs_100",
+      "ms_460",
+      "ms_230",
+      "fs_80",
+      "ms_362",
+      "ms_661"
+    ],
+    "unmeasured_model_count": 16,
+    "part_number_level_gsc_queries_available": false,
+    "limitation": "Geen GSC-export op onderdeelnummer- of queryniveau in deze checkout; de rangschikking gebruikt de gemeten vraag van de onderdelenpagina van de modellen waarop een onderdeel past, en de prioriteitsscore voor de 16 modellen zonder meting."
+  },
+  "groups": {
+    "queue_59_resume": {
+      "batch": "output/phase101/batches/queue_59.json",
+      "pending_parts": [
+        "11210846901",
+        "00001404407",
+        "95230034278",
+        "11280300402",
+        "11281202202",
+        "11284001211",
+        "11287901753",
+        "11287909152",
+        "11281216900",
+        "11226640506"
+      ],
+      "open_queries": 5,
+      "note": "Hervat met het bestaande fase 101-checkpoint; alleen open queries worden opnieuw gedaan."
+    },
+    "targeted_reattempts": {
+      "batch_ids": [
+        "targeted_00"
+      ],
+      "parts": 7,
+      "with_amazon_link": 0,
+      "without_any_link": 7,
+      "rules": "Eerder onderzocht onderdeel, nog zonder eBay-link, past op een GSC-prioriteitsmodel, en de gecachte itemevidence noemt het onderdeelnummer als fabrikantcode (MPN)."
+    },
+    "listing_mpn": {
+      "batch_ids": [
+        "listing_mpn_00"
+      ],
+      "parts": 12,
+      "pool": 13,
+      "rules": "Titel-only kandidaten uit fase 101 (LISTING_MPN ontbrak), GSC-gerangschikt; een titel blijft onvoldoende, alleen bewezen MPN/modelextra bewijs kan nog tot ACTIVE leiden."
+    },
+    "new_selection": {
+      "parts": 0,
+      "distinct_gsc_models": 0,
+      "rules": "Nooit onderzocht in fase 96–101, geen eBay- en geen Amazon-kooplink, past op een GSC-prioriteitsmodel.",
+      "finding": "Leeg: alle 813 onderdelen op GSC-prioriteitsmodellen zonder kooplink zijn in fase 96–101 al onderzocht. Er is geen ononderzocht deel van deze populatie meer."
+    }
+  },
+  "batches": [
+    {
+      "batch_id": "targeted_00",
+      "purpose": "reopen_on_manufacturer_code_evidence",
+      "parts": 7
+    },
+    {
+      "batch_id": "listing_mpn_00",
+      "purpose": "listing_mpn_candidates_same_conditions",
+      "parts": 12
+    }
+  ],
+  "parts": {
+    "targeted": [
+      {
+        "part_number": "90990211760",
+        "part_name": "Stihl Self-Tapping Screw Din7971-2.9X9.5",
+        "gsc_impressions": 446,
+        "gsc_priority_models": [
+          "044",
+          "046",
+          "ms_440",
+          "ms_460",
+          "ms_461"
+        ],
+        "has_amazon_direct_link": false,
+        "reopen_reason": "MANUFACTURER_CODE_EVIDENCE_AVAILABLE",
+        "evidence_items": [
+          "v1|235435437918|0"
+        ]
+      },
+      {
+        "part_number": "11280807500",
+        "part_name": "Stihl Cover Plate",
+        "gsc_impressions": 446,
+        "gsc_priority_models": [
+          "044",
+          "046",
+          "ms_440",
+          "ms_460"
+        ],
+        "has_amazon_direct_link": false,
+        "reopen_reason": "MANUFACTURER_CODE_EVIDENCE_AVAILABLE",
+        "evidence_items": [
+          "v1|235427234267|0",
+          "v1|336633276394|0"
+        ]
+      },
+      {
+        "part_number": "11301400608",
+        "part_name": "Stihl 11301400608 Muffler",
+        "gsc_impressions": 201,
+        "gsc_priority_models": [
+          "ms_170",
+          "ms_180"
+        ],
+        "has_amazon_direct_link": false,
+        "reopen_reason": "MANUFACTURER_CODE_EVIDENCE_AVAILABLE",
+        "evidence_items": [
+          "v1|278066430717|0"
+        ]
+      },
+      {
+        "part_number": "11251628002",
+        "part_name": "Stihl Hose 20Mm / 13/16\"",
+        "gsc_impressions": 125,
+        "gsc_priority_models": [
+          "ms_310",
+          "ms_390",
+          "ms_441"
+        ],
+        "has_amazon_direct_link": false,
+        "reopen_reason": "MANUFACTURER_CODE_EVIDENCE_AVAILABLE",
+        "evidence_items": [
+          "v1|186824059699|0"
+        ]
+      },
+      {
+        "part_number": "00009677268",
+        "part_name": "Stihl Warning Pictogram Hs",
+        "gsc_impressions": 52,
+        "gsc_priority_models": [
+          "hs_45"
+        ],
+        "has_amazon_direct_link": false,
+        "reopen_reason": "MANUFACTURER_CODE_EVIDENCE_AVAILABLE",
+        "evidence_items": [
+          "v1|276649523765|0",
+          "v1|278066430169|0",
+          "v1|276650071938|0"
+        ]
+      },
+      {
+        "part_number": "41241223600",
+        "part_name": "Stihl Sealing Ring",
+        "gsc_impressions": 0,
+        "gsc_priority_models": [
+          "ms_260",
+          "ms_362"
+        ],
+        "has_amazon_direct_link": false,
+        "reopen_reason": "MANUFACTURER_CODE_EVIDENCE_AVAILABLE",
+        "evidence_items": [
+          "v1|336347288704|0"
+        ]
+      },
+      {
+        "part_number": "41371218900",
+        "part_name": "Stihl Pin",
+        "gsc_impressions": 0,
+        "gsc_priority_models": [
+          "fs_55",
+          "fs_80",
+          "fs_85"
+        ],
+        "has_amazon_direct_link": false,
+        "reopen_reason": "MANUFACTURER_CODE_EVIDENCE_AVAILABLE",
+        "evidence_items": [
+          "v1|233922025839|0"
+        ]
+      }
+    ],
+    "listing_mpn": [
+      {
+        "part_number": "11400202950",
+        "part_name": "Stihl Crankcase",
+        "gsc_impressions": 0,
+        "gsc_priority_models": [
+          "ms_362"
+        ],
+        "has_amazon_direct_link": false,
+        "phase101_candidates": 1
+      },
+      {
+        "part_number": "11400801625",
+        "part_name": "Stihl Shroud",
+        "gsc_impressions": 0,
+        "gsc_priority_models": [
+          "ms_362"
+        ],
+        "has_amazon_direct_link": false,
+        "phase101_candidates": 2
+      },
+      {
+        "part_number": "11401214701",
+        "part_name": "Stihl Metering Diaphragm",
+        "gsc_impressions": 0,
+        "gsc_priority_models": [
+          "ms_362"
+        ],
+        "has_amazon_direct_link": false,
+        "phase101_candidates": 1
+      },
+      {
+        "part_number": "11401400655",
+        "part_name": "Stihl Muffler",
+        "gsc_impressions": 0,
+        "gsc_priority_models": [
+          "ms_362"
+        ],
+        "has_amazon_direct_link": false,
+        "phase101_candidates": 2
+      },
+      {
+        "part_number": "11401605500",
+        "part_name": "Stihl Tension Spring",
+        "gsc_impressions": 0,
+        "gsc_priority_models": [
+          "ms_362"
+        ],
+        "has_amazon_direct_link": false,
+        "phase101_candidates": 1
+      },
+      {
+        "part_number": "11404001201",
+        "part_name": "Stihl Flywheel",
+        "gsc_impressions": 0,
+        "gsc_priority_models": [
+          "ms_362"
+        ],
+        "has_amazon_direct_link": false,
+        "phase101_candidates": 4
+      },
+      {
+        "part_number": "11440202924",
+        "part_name": "Stihl Crankcase As",
+        "gsc_impressions": 0,
+        "gsc_priority_models": [
+          "ms_661"
+        ],
+        "has_amazon_direct_link": false,
+        "phase101_candidates": 2
+      },
+      {
+        "part_number": "11440847800",
+        "part_name": "Stihl Segment",
+        "gsc_impressions": 0,
+        "gsc_priority_models": [
+          "ms_661"
+        ],
+        "has_amazon_direct_link": false,
+        "phase101_candidates": 1
+      },
+      {
+        "part_number": "11441820900",
+        "part_name": "MS661 Switch Shaft",
+        "gsc_impressions": 0,
+        "gsc_priority_models": [
+          "ms_661"
+        ],
+        "has_amazon_direct_link": false,
+        "phase101_candidates": 1
+      },
+      {
+        "part_number": "11443500801",
+        "part_name": "Stihl Tank Housing",
+        "gsc_impressions": 0,
+        "gsc_priority_models": [
+          "ms_661"
+        ],
+        "has_amazon_direct_link": false,
+        "phase101_candidates": 2
+      },
+      {
+        "part_number": "11446600800",
+        "part_name": "Stihl Bumper Spike",
+        "gsc_impressions": 0,
+        "gsc_priority_models": [
+          "ms_661"
+        ],
+        "has_amazon_direct_link": false,
+        "phase101_candidates": 2
+      },
+      {
+        "part_number": "11447901702",
+        "part_name": "Stihl Handlebar",
+        "gsc_impressions": 0,
+        "gsc_priority_models": [
+          "ms_661"
+        ],
+        "has_amazon_direct_link": false,
+        "phase101_candidates": 9
+      }
+    ]
+  }
+}
