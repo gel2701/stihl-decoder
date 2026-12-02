@@ -3,7 +3,7 @@ import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { PRIMARY_HOST, PRIMARY_ORIGIN, SITE_URL, buildCanonicalUrl, getTrustedDeploymentHosts } from './src/config.js';
+import { PRIMARY_HOST, PRIMARY_ORIGIN, SITE_URL, buildCanonicalUrl, getTrustedDeploymentHosts, SITE_AUTHOR, SITE_CONTENT_REVIEWED } from './src/config.js';
 import {
   getDatabaseHealthSnapshot,
   getDatabasePath,
@@ -97,6 +97,11 @@ import {
 import { getPartIndexationPilotList, isPartIndexationPilotEnabled } from './src/seo/PartIndexationPilot.js';
 import { isPartIndexable, getAllIndexablePartsList, getIndexablePartEntry } from './src/seo/PartIndexationRegistry.js';
 import { installSiteAnalyticsResponseInjection } from './src/components/SiteAnalyticsInjector.js';
+import { installSecurityHeaders } from './src/components/SecurityHeaders.js';
+import { AUTHORITY_PAGES, renderAuthorityPageHtml } from './src/components/AuthorityPagesTemplate.js';
+import { generateLlmsTxt } from './src/components/LlmsTxtGenerator.js';
+import { buildStructuredData } from './src/components/StructuredData.js';
+import { validateFeedbackSubmission, saveFeedbackEntry } from './src/feedback/FeedbackStore.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -190,6 +195,23 @@ function checkRateLimit(req) {
 const observationRateLimitMap = new Map();
 const OBS_RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const OBS_MAX_REQUESTS_PER_WINDOW = 10;
+
+// Phase 103: feedback/correction intake is rate limited per client to prevent abuse.
+const feedbackRateLimitMap = new Map();
+const FEEDBACK_RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const FEEDBACK_MAX_REQUESTS_PER_WINDOW = 5;
+
+function checkFeedbackRateLimit(req) {
+  const ip = getTrustedClientIp(req);
+  const now = Date.now();
+  const entry = feedbackRateLimitMap.get(ip);
+  if (!entry || (now - entry.startTime > FEEDBACK_RATE_LIMIT_WINDOW_MS)) {
+    feedbackRateLimitMap.set(ip, { count: 1, startTime: now });
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > FEEDBACK_MAX_REQUESTS_PER_WINDOW;
+}
 
 function getTrustedClientIp(req) {
   // On Render deployments, Render sets the first X-Forwarded-For entry to the verified client IP.
@@ -317,6 +339,7 @@ function isSameOriginRequest(req) {
 
 const server = http.createServer(async (req, res) => {
   installSiteAnalyticsResponseInjection(res, process.env.NODE_ENV === 'test' && new URL(req.url, 'http://localhost').searchParams.get('test') === '1');
+  installSecurityHeaders(res);
   try {
   const forwardedHost = (req.headers['x-forwarded-host'] || req.headers.host || PRIMARY_HOST).toLowerCase();
   const forwardedProto = (req.headers['x-forwarded-proto'] || 'https').toLowerCase();
@@ -338,6 +361,14 @@ const server = http.createServer(async (req, res) => {
     const sitemapXml = generateSitemapXml(PRIMARY_ORIGIN, database);
     res.writeHead(200, { 'Content-Type': 'application/xml; charset=UTF-8', 'X-Robots-Tag': 'noindex' });
     res.end(sitemapXml);
+    return;
+  }
+
+  // 1b. Dynamic Route: GET /llms.txt (experimental AI-crawler index, Phase 103)
+  if (pathname === '/llms.txt') {
+    const llmsTxt = generateLlmsTxt(database, PRIMARY_ORIGIN);
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=UTF-8', 'X-Robots-Tag': 'noindex' });
+    res.end(llmsTxt);
     return;
   }
 
@@ -401,6 +432,44 @@ const server = http.createServer(async (req, res) => {
   }
 
   // 4. REST API Lead Submission MVP Routes (Deprecated / Decommissioned in Phase 49A)
+  // 5a-ter. REST API: POST /api/v1/feedback (Phase 103 correction & feedback intake)
+  if (pathname === '/api/v1/feedback') {
+    if (req.method !== 'POST') {
+      res.writeHead(405, { 'Content-Type': 'application/json; charset=UTF-8', 'Allow': 'POST' });
+      res.end(JSON.stringify({ success: false, error: 'METHOD_NOT_ALLOWED' }));
+      return;
+    }
+
+    if (checkFeedbackRateLimit(req)) {
+      res.writeHead(429, { 'Content-Type': 'application/json; charset=UTF-8' });
+      res.end(JSON.stringify({ success: false, error: 'Te veel meldingen. Probeer het later opnieuw.' }));
+      return;
+    }
+
+    const feedbackBody = await readJsonBody(req, res);
+    if (feedbackBody === null) return;
+
+    const validation = validateFeedbackSubmission(feedbackBody);
+    if (!validation.ok) {
+      res.writeHead(400, { 'Content-Type': 'application/json; charset=UTF-8' });
+      res.end(JSON.stringify({ success: false, error: validation.errors.join('; ') }));
+      return;
+    }
+
+    const stored = saveFeedbackEntry(validation.entry);
+    if (!stored.stored) {
+      console.error('[feedback] could not persist submission:', stored.error);
+      res.writeHead(500, { 'Content-Type': 'application/json; charset=UTF-8' });
+      res.end(JSON.stringify({ success: false, error: 'Melding kon niet worden opgeslagen.' }));
+      return;
+    }
+
+    console.log(`[feedback] stored ${validation.entry.type} submission ${stored.id}`);
+    res.writeHead(202, { 'Content-Type': 'application/json; charset=UTF-8' });
+    res.end(JSON.stringify({ success: true, id: stored.id, persistent: stored.persistent }));
+    return;
+  }
+
   if (pathname === '/api/v1/leads/repair' || pathname === '/api/v1/leads/sell') {
     res.writeHead(410, { 'Content-Type': 'application/json; charset=UTF-8', 'Access-Control-Allow-Origin': '*' });
     res.end(JSON.stringify({ success: false, error: 'SERVICE_NOT_AVAILABLE' }));
@@ -767,6 +836,39 @@ const server = http.createServer(async (req, res) => {
       renderNotFound(res);
     }
     return;
+  }
+
+  // 5a-bis. Editorial authority pages (E-E-A-T, Phase 103)
+  const authorityMatch = /^\/([a-z-]+)\/?$/.exec(pathname);
+  if (authorityMatch) {
+    const authorityPage = AUTHORITY_PAGES.find((page) => page.slug === authorityMatch[1]);
+    if (authorityPage) {
+      if (!pathname.endsWith('/')) {
+        res.writeHead(301, { 'Location': `${PRIMARY_ORIGIN}/${authorityPage.slug}/` });
+        res.end();
+        return;
+      }
+      const authorityCanonical = `${PRIMARY_ORIGIN}/${authorityPage.slug}/`;
+      const authorityJsonLd = buildStructuredData({
+        pageType: 'authority',
+        authoritySlug: authorityPage.slug,
+        pageTitle: authorityPage.title,
+        pageDescription: authorityPage.description,
+        dateModified: SITE_CONTENT_REVIEWED,
+        breadcrumbs: [
+          { name: 'Home', url: '/' },
+          { name: authorityPage.navLabel || authorityPage.title, url: `/${authorityPage.slug}/` }
+        ],
+        url: authorityCanonical
+      });
+      const authorityHtml = renderAuthorityPageHtml(authorityPage.slug, {
+        origin: PRIMARY_ORIGIN,
+        jsonLd: authorityJsonLd
+      });
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=UTF-8' });
+      res.end(authorityHtml);
+      return;
+    }
   }
 
   // 5b. Privacy Policy & Cookie Statement (Phase 59B Legal Compliance Route)

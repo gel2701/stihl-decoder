@@ -83,6 +83,44 @@
   <link rel="stylesheet" href="/css/tailwind.css">
 
   <!-- Canonical client config -->
+  <!-- Schema.org Organization & Person JSON-LD (Phase 103 authority layer) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.stihldecoder.nl/#organization",
+        "name": "STIHLDecoder.nl",
+        "url": "https://www.stihldecoder.nl/",
+        "logo": "https://www.stihldecoder.nl/favicon-192x192.png",
+        "description": "Onafhankelijke technische naslag voor STIHL serienummers, onderdeelnummers en modeldata met zichtbare bronstatus. Niet verbonden aan of goedgekeurd door STIHL.",
+        "disambiguatingDescription": "STIHLDecoder.nl is een onafhankelijke website zonder officiële band met de STIHL Groep. Merknamen zijn eigendom van hun respectieve eigenaren.",
+        "knowsAbout": [
+          "STIHL serienummers",
+          "STIHL onderdeelnummers",
+          "STIHL modelidentificatie",
+          "gietklokken op gietstukken",
+          "bronverificatie van technische documentatie"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.stihldecoder.nl/auteur/#person",
+        "name": "Gellius Snippe",
+        "url": "https://www.stihldecoder.nl/auteur/",
+        "description": "Beheerder en onderhouder van de technische inhoud en de bronverificatie bij STIHLDecoder.nl.",
+        "knowsAbout": [
+          "STIHL serienummers",
+          "STIHL onderdeelnummers",
+          "reparatie en verkoop van gemotoriseerde tuinmachines"
+        ],
+        "worksFor": { "@id": "https://www.stihldecoder.nl/#organization" }
+      }
+    ]
+  }
+  </script>
+
   <script>
     window.STIHL_CLIENT_CONFIG = {
       decodeEndpoint: '/api/decode'
@@ -1220,6 +1258,71 @@
       </div>
     </section>
 
+    <!-- Antwoordblokken: serienummer, onderdeelnummer en bronstatus -->
+    <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-6 sm:p-8 space-y-6 text-gray-300">
+      <div class="space-y-2">
+        <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Veelgestelde vragen over STIHL serienummers</h2>
+        <p class="text-sm text-gray-400 leading-relaxed">
+          Korte, zelfstandige antwoorden op de vragen die het vaakst binnenkomen over serienummers, onderdeelnummers en de bronstatus van modeldata.
+        </p>
+      </div>
+
+      <div class="space-y-5 text-sm">
+        <div class="bg-gray-950 p-5 rounded-xl border border-gray-800 space-y-2">
+          <h3 class="text-sm font-bold text-white">Hoe werkt het controleren van een STIHL serienummer?</h3>
+          <p class="text-gray-400 leading-relaxed">
+            Veel STIHL machines gebruiken een cijferreeks als serienummer. Het eerste cijfer kan helpen bij het bepalen van de fabriek of regio van herkomst. De vervolgcijfers geven hooguit een breakpoint-gebaseerde indicatie van de productiereeks en niet automatisch een exact model of bouwjaar. De decoder toont daarom per nummer welke interpretatie door bronnen wordt ondersteund en welke niet.
+          </p>
+        </div>
+
+        <div class="bg-gray-950 p-5 rounded-xl border border-gray-800 space-y-2">
+          <h3 class="text-sm font-bold text-white">Wat is het verschil tussen een serienummer, onderdeelnummer en gietklok?</h3>
+          <p class="text-gray-400 leading-relaxed">
+            Een serienummer verwijst naar de complete machine. Een onderdeelnummer van 11 cijfers, bijvoorbeeld 1121 021 0800, verwijst naar een vervangingsonderdeel of behuizing. Een gietklok op kunststof of magnesium gietstukken kan maand en jaar van dat losse onderdeel aangeven. Deze drie nummers hebben een verschillende betekenis en zijn daarom niet onderling uitwisselbaar bij het vaststellen van model of bouwjaar.
+          </p>
+        </div>
+
+        <div class="bg-gray-950 p-5 rounded-xl border border-gray-800 space-y-2">
+          <h3 class="text-sm font-bold text-white">Wat betekent bronstatus op STIHLDecoder?</h3>
+          <p class="text-gray-400 leading-relaxed">
+            Bronstatus laat zien of modeldata aan een primaire handleiding, een familiehandboek of nog aan geen expliciete bron is gekoppeld. Een bronstring op zichzelf telt niet als volledig verificatiebewijs. Pas wanneer een technische eigenschap aantoonbaar uit een bron volgt, wordt die als bevestigd getoond; anders blijft de status zichtbaar als indicatie of als ontbrekend. Zo blijft het verschil tussen bewezen compatibiliteit en een aanname controleerbaar.
+          </p>
+        </div>
+
+        <div class="bg-gray-950 p-5 rounded-xl border border-gray-800 space-y-2">
+          <h3 class="text-sm font-bold text-white">Hoe controleer ik of een tweedehands STIHL machine niet gestolen is?</h3>
+          <p class="text-gray-400 leading-relaxed">
+            Via de StopHeling-knop kopieert u het serienummer en opent u StopHeling.nl voor uw eigen controle. STIHLDecoder voert die controle niet zelf uit en noteert hooguit een door de gebruiker bevestigde uitkomst. Een ontbrekende melding in een extern register is geen garantie; gebruik het als aanvulling op een fysieke inspectie en op de documenten die bij de machine horen.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bronnen, methode en verantwoording -->
+    <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-6 sm:p-8 space-y-5 text-gray-300">
+      <div class="space-y-2">
+        <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Bronnen, methode en verantwoording</h2>
+        <p class="text-sm text-gray-400 leading-relaxed">
+          Elke technische eigenschap op deze site is gekoppeld aan een zichtbare bronstatus. Onderdeelcompatibiliteit wordt aangeduid als <strong>bevestigde compatibiliteit</strong> wanneer een bron dat ondersteunt, en nooit als garantie dat een onderdeel past. Ontbreekt een primaire bron, dan blijft dat zichtbaar in plaats van te worden aangevuld met aannames. Hoe die afweging tot stand komt, staat in de methodologie; welke bronsoorten worden gebruikt, staat in het bronnenoverzicht.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-x-4 gap-y-2 text-xs">
+        <a href="/methodologie/" class="text-orange-400 hover:text-orange-300 transition font-medium">Onderzoeksmethodologie</a>
+        <a href="/bronnen/" class="text-orange-400 hover:text-orange-300 transition font-medium">Bronnenoverzicht</a>
+        <a href="/over/" class="text-orange-400 hover:text-orange-300 transition font-medium">Over STIHLDecoder</a>
+        <a href="/auteur/" class="text-orange-400 hover:text-orange-300 transition font-medium">Auteursprofiel</a>
+        <a href="/onafhankelijkheid/" class="text-orange-400 hover:text-orange-300 transition font-medium">Onafhankelijkheid</a>
+        <a href="/affiliate-transparantie/" class="text-orange-400 hover:text-orange-300 transition font-medium">Affiliate-transparantie</a>
+        <a href="/correcties/" class="text-orange-400 hover:text-orange-300 transition font-medium">Correcties en feedback</a>
+        <a href="/privacy/" class="text-orange-400 hover:text-orange-300 transition font-medium">Privacy en cookies</a>
+      </div>
+
+      <p class="text-xs text-gray-500 pt-1 border-t border-gray-800">
+        Technische inhoud beheerd door <a href="/auteur/" class="text-gray-300 underline hover:text-orange-400">Gellius Snippe</a> · laatst bijgewerkt 2 december 2026
+      </p>
+    </section>
+
   </main>
 
   <!-- Footer with Legal Disclaimer -->
@@ -1235,6 +1338,16 @@
         <a href="/stihl-paspoort/" class="text-gray-400 hover:text-orange-400 transition">Mijn machines</a>
         <a href="/privacy" class="text-gray-400 hover:text-orange-400 transition">Privacy & Cookies</a>
       </div>
+      <nav aria-label="Over deze site" class="inline-flex flex-wrap justify-center gap-x-4 gap-y-2 text-2xs text-gray-500">
+        <a href="/over/" class="hover:text-orange-400 transition">Over ons</a>
+        <a href="/contact/" class="hover:text-orange-400 transition">Contact</a>
+        <a href="/methodologie/" class="hover:text-orange-400 transition">Methodologie</a>
+        <a href="/bronnen/" class="hover:text-orange-400 transition">Bronnen</a>
+        <a href="/auteur/" class="hover:text-orange-400 transition">Auteur</a>
+        <a href="/onafhankelijkheid/" class="hover:text-orange-400 transition">Onafhankelijkheid</a>
+        <a href="/affiliate-transparantie/" class="hover:text-orange-400 transition">Affiliate-transparantie</a>
+        <a href="/correcties/" class="hover:text-orange-400 transition">Correcties &amp; feedback</a>
+      </nav>
       <p class="font-medium text-gray-400">STIHL Machine & Serienummer Decoder Tool</p>
       <p class="max-w-3xl mx-auto text-gray-500 text-2xs leading-relaxed">
         <strong>Disclaimer:</strong> Deze webapplicatie is een onafhankelijk informatief hulpmiddel voor reparateurs, hoveniers en verzamelaars. Deze site is niet gelieerd aan, gesponsord door of goedgekeurd door ANDREAS STIHL AG & Co. KG. Alle merk- en modelnamen zijn eigendom van hun respectievelijke merkhouders.

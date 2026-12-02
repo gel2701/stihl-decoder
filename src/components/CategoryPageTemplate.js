@@ -40,12 +40,15 @@ export function renderCategoryPageHtml(categorySlug, database, baseUrl = PRIMARY
     { name: categoryTitle, url: `/${categorySlug}/` }
   ];
 
+  // Filter models belonging to this category (needed for the ItemList before rendering)
+  const allModels = database.models || [];
+  const categoryModels = allModels.filter(m => m.category_slug === categorySlug);
+
   const jsonLdData = buildStructuredData({
-    pageType: 'intent',
-    intent: {
-      title: `${categoryTitle} Modellen Overzicht & Serienummer Decoder`,
-      description: `Bekijk het complete overzicht van alle ${categoryTitle} met zichtbare bronstatus, onderdeleninformatie en aanwijzingen voor serienummer- en typeplaatjecontrole.`
-    },
+    pageType: 'category',
+    category: { slug: categorySlug, name: categoryTitle },
+    models: categoryModels,
+    pageDescription: `Bekijk het complete overzicht van alle ${categoryTitle} met zichtbare bronstatus, onderdeleninformatie en aanwijzingen voor serienummer- en typeplaatjecontrole.`,
     breadcrumbs,
     url: canonicalUrl
   });
@@ -59,10 +62,6 @@ export function renderCategoryPageHtml(categorySlug, database, baseUrl = PRIMARY
   });
 
   const breadcrumbsHtml = renderBreadcrumbsHtml(breadcrumbs);
-
-  // Filter models belonging to this category
-  const allModels = database.models || [];
-  const categoryModels = allModels.filter(m => m.category_slug === categorySlug);
 
   const activeComparisons = getRegisteredComparisons(categorySlug);
 

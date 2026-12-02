@@ -102,6 +102,79 @@ function renderComparisonValue(modelSlug, field, database, formatter) {
   return 'Niet betrouwbaar gedocumenteerd';
 }
 
+const SOURCE_TYPE_LABELS = {
+  series_workshop_manual: 'Serie-/werkplaatshandboek',
+  series_service_manual: 'Serie-servicehandboek',
+  series_technical_data_sheet: 'Serie-technische gegevensfiche',
+  official_stihl_instruction_manual: 'Officiële STIHL handleiding',
+  OFFICIAL_INSTRUCTION_MANUAL: 'Officiële STIHL handleiding',
+  official_manufacturer_catalog: 'Officiële fabrikantcatalogus',
+  official_evidence_store: 'Officiële bronregistratie',
+  phase91_verified_local_import: 'Lokale bronimport (fase 91)',
+  legacy_repository_entry: 'Repositoryregistratie zonder primaire bron'
+};
+
+function getSourceTypeLabel(sourceType) {
+  if (!sourceType) return null;
+  // Onbekende brontypes blijven letterlijk zichtbaar; er wordt niets verzonnen.
+  return SOURCE_TYPE_LABELS[sourceType] || sourceType;
+}
+
+/**
+ * Visible source/verification block. Renders only fields that actually exist on
+ * the model record; no dates are derived or invented.
+ */
+function renderSourceStatusSection(model, verification) {
+  const provenance = model.provenance || {};
+  const PLACEHOLDER_TITLES = new Set([
+    'Legacy repository entry awaiting primary source review',
+    'Primaire STIHL bron nog niet gekoppeld'
+  ]);
+  const rawSourceTitle = provenance.source_title || provenance.legacy_reference || null;
+  const sourceTypeLabel = getSourceTypeLabel(provenance.source_type || verification?.sourceType);
+  const sourceTitle = rawSourceTitle && !PLACEHOLDER_TITLES.has(rawSourceTitle) ? rawSourceTitle : null;
+  const verificationStatus = provenance.verification_status || null;
+  const confidence = provenance.confidence || null;
+  const note = provenance.note || null;
+  const hasProvenance = Boolean(
+    model.provenance && (sourceTypeLabel || sourceTitle || verificationStatus || confidence || note)
+  );
+
+  const rows = [];
+  if (sourceTypeLabel) rows.push({ label: 'Brontype', value: sourceTypeLabel });
+  if (sourceTitle) rows.push({ label: 'Bron', value: sourceTitle });
+  if (verificationStatus) rows.push({ label: 'Verificatiestatus', value: verificationStatus });
+  if (confidence) rows.push({ label: 'Betrouwbaarheid', value: confidence });
+  if (model.data_status) rows.push({ label: 'Datastatus', value: model.data_status });
+  if (typeof model.specs_verified === 'boolean') {
+    rows.push({ label: 'Specificaties gecontroleerd', value: model.specs_verified ? 'Ja' : 'Nee' });
+  }
+
+  const rowsHtml = rows.map((row) => `
+        <div class="bg-gray-950 p-3 rounded-xl border border-gray-800/80 space-y-0.5">
+          <dt class="text-3xs uppercase tracking-wide text-gray-500 font-bold">${row.label}</dt>
+          <dd class="text-gray-200 font-semibold break-words">${row.value}</dd>
+        </div>`).join('');
+
+  return `
+    <!-- Source, Status & Verification (Phase 103 GEO Authority) -->
+    <section id="bron-status" class="bg-gray-900/60 border border-gray-800 p-5 rounded-2xl space-y-3 text-xs">
+      <h3 class="text-sm font-bold text-white">Bron, status en verificatie</h3>
+      ${hasProvenance
+        ? `<dl class="grid grid-cols-1 sm:grid-cols-2 gap-3">${rowsHtml}
+      </dl>`
+        : `<p class="text-gray-300 leading-relaxed">Voor dit model is nog geen expliciete primaire STIHL-bron gekoppeld. De modelgegevens zijn afkomstig uit de repositoryregistratie en wachten op primaire bronverwijzing.</p>`}
+      ${note ? `<p class="text-2xs text-gray-400 leading-relaxed">${note}</p>` : ''}
+      <p class="text-2xs text-gray-400 leading-relaxed">
+        Hoe wij bronnen beoordelen staat in de <a href="/methodologie/" class="text-orange-400 hover:underline">onderzoeksmethodologie</a>;
+        een overzicht van de gebruikte broncategorieën staat in het <a href="/bronnen/" class="text-orange-400 hover:underline">bronnenoverzicht</a>.
+      </p>
+      <p class="text-2xs text-gray-400">
+        Technische inhoud: <a href="/auteur/" class="text-orange-400 hover:underline">Gellius Snippe</a>
+      </p>
+    </section>`;
+}
+
 export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
   const verification = getModelVerificationSummary(model);
   const categorySlug = getSafeCategorySlug(model);
@@ -157,6 +230,7 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
   const breadcrumbsHtml = renderBreadcrumbsHtml(breadcrumbs);
   const relatedModels = getRelatedModels(model, database);
   const relatedModelsHtml = renderRelatedModelsHtml(relatedModels, database);
+  const sourceStatusHtml = renderSourceStatusSection(model, verification);
 
   const isPetrol = isPetrolModel(model);
   const isBattery = isBatteryModel(model);
@@ -373,7 +447,7 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
         </div>
         <div class="space-y-0.5">
           <span class="text-gray-400 block">Hoofdfunctie</span>
-          <span class="text-white font-bold">${{SAWING:'Zagen',BLOWING:'Blazen',TRIMMING:'Maaien',HEDGE_TRIMMING:'Heggensnede',CUTTING:'Snoeien',PRUNING:'Snoeien',CLEANING:'Reinigen',SPRAYING:'Besproeien'}[model.basic_classification.primary_function] || model.basic_classification.primary_function}</span>
+          <span class="text-white font-bold">${{SAWING:'Zagen',BLOWING:'Blazen',TRIMMING:'Maaien',HEDGE_TRIMMING:'Heggensnede',CUTTING:'Snoeien',PRUNING:'Snoeien',CLEANING:'Reinigen',SPRAYING:'Besproeien'}[model.basic_classification.primary_function] || model.basic_classification.primary_function || 'Niet vastgesteld'}</span>
         </div>
       </div>
     </section>
@@ -565,6 +639,8 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
         ${getRelevantPublicLinks(model, database).map((l) => `<a href="${l.href}" class="hover:text-orange-400 hover:underline">→ ${l.label}</a>`).join('')}
       </div>
     </section>
+
+    ${sourceStatusHtml}
 
     <!-- Visible FAQs Section -->
     <section class="space-y-4 pt-4 border-t border-gray-800">
