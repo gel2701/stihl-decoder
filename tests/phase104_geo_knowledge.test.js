@@ -106,7 +106,7 @@ eq(Array.isArray(monitorStats.unavailable) ? monitorStats.unavailable.length : 0
 
 const monitorHtml = renderDatabaseMonitorHtml(monitorStats);
 ok(monitorHtml.includes('18.480'), 'Monitor moet het onderdelaantal tonen');
-ok(monitorHtml.includes('data-database-monitor-answer="phase104"'), 'Monitor moet een antwoordblok hebben');
+ok(monitorHtml.includes('data-database-monitor-answer="phase104b"'), 'Monitor moet een antwoordblok hebben');
 ok(monitorHtml.includes('"@type":"Dataset"'), 'Monitor moet Dataset-schema bevatten');
 
 // 6. Zoekintentie.
@@ -136,7 +136,8 @@ eq(resolveCanonicalModel('stihl ms 201', baseline).model, 'MS 201', 'Basisquery 
 const mapping = buildKeywordMapping(baseline);
 ok(mapping.rows.length > 0, 'Mapping moet rijen bevatten');
 ok(mapping.rows.every((row) => row.measurement_start === '2026-11-02' && row.measurement_end === '2026-11-29'), 'Meetperiode moet de bevestigde periode zijn');
-ok(mapping.rows.every((row) => row.impressions === null && row.clicks === null), 'Per-zoekwoord metrieken mogen niet verzonnen zijn');
+ok(mapping.rows.every((row) => !Number.isFinite(row.impressions) || row.impressions >= 0), 'Per-zoekwoord vertoningen mogen nooit negatief zijn');
+eq(mapping.rows.reduce((total, row) => total + (row.impressions || 0), 0), 1090, 'Per-zoekwoord vertoningen moeten de gemeten 1.090 zijn');
 ok(mapping.rows.every((row) => Boolean(row.query) && Boolean(row.target_intent)), 'Elke rij heeft query en intentie');
 ok(mapping.rows.some((row) => row.source === 'GSC_EXPORT'), 'Bron moet de GSC-export zijn');
 ok(mapping.rows.some((row) => row.target_url === '/onderdeelnummer/'), 'Cataloguszoekwoorden wijzen naar de onderdelenhub');
@@ -144,7 +145,7 @@ ok(mapping.rows.some((row) => row.target_url === '/kettingzagen/ms-440/'), 'MS 4
 ok(mapping.rows.some((row) => row.target_url === '/kettingzagen/ms-440/onderdelen/'), 'MS 440-onderdelen wijzen naar de onderdelenpagina');
 
 const digest = buildWeeklyDigest(mapping);
-eq(digest.per_query_metrics_available, false, 'Per-zoekwoord metrieken zijn niet beschikbaar');
+eq(digest.per_query_metrics_available, true, 'Per-zoekwoord metrieken zijn beschikbaar in de volledige export');
 eq(digest.totals.baseline_impressions, 4002, 'Baseline-vertoningen moeten 4.002 zijn');
 eq(digest.totals.baseline_clicks, 143, 'Baseline-klikken moeten 143 zijn');
 eq(digest.totals.observable_queries, 318, 'Baseline moet 318 zichtbare zoekvragen hebben');
@@ -155,8 +156,8 @@ eq(digest.cannibalization.query_conflicts.length, 0, 'Geen dubbele zoekvraag naa
 
 // 9. Zoekintentieblok op de modelpagina.
 const intentHtml = renderModelSearchIntentBlockHtml({ model_name: 'MS 440', slug: 'ms-440' });
-ok(intentHtml.includes('data-search-intent-block="phase104"'), 'Intentieblok moet aanwezig zijn voor een gemeten model');
-ok(intentHtml.includes('Gemeten zoekopdrachten') || intentHtml.includes('gemeten zoekopdrachten'), 'Intentieblok moet gemeten zoekopdrachten benoemen');
+ok(intentHtml.includes('data-search-intent-block="phase104b"'), 'Intentieblok moet aanwezig zijn voor een gemeten model');
+ok(intentHtml.includes('zoekopdrachten') && intentHtml.includes('vertoningen'), 'Intentieblok moet gemeten zoekopdrachten en vertoningen benoemen');
 eq(renderModelSearchIntentBlockHtml({ model_name: 'MS 9999' }), '', 'Model zonder meting levert geen intentieblok');
 const signals = getSearchIntentSignalsForModel('MS 201 TC');
 ok(signals.status === 'MEASURED_GSC' && signals.queries.length > 0, 'MS 201 TC heeft gemeten zoekopdrachten');
@@ -164,5 +165,5 @@ ok(signals.status === 'MEASURED_GSC' && signals.queries.length > 0, 'MS 201 TC h
 console.log(`✅ Phase 104: ${assertions} assertions passed`);
 console.log('   - kennisblok: bewijs-only, ontbrekend = "niet gedocumenteerd"');
 console.log('   - database monitor: 18.480 onderdelen, 3.263 Amazon-records, 7.894 eBay-aanbiedingen');
-console.log('   - GSC: 4.002 vertoningen, 143 klikken, 318 zoekvragen, per-zoekwoord metrieken NOT_MEASURED');
+console.log('   - GSC: 4.002 vertoningen, 143 klikken, 318 zoekvragen met gemeten per-zoekwoord metrieken');
 console.log('   - modelmapping zonder MS 200/MS 200 T of MS 201/MS 201 TC samen te voegen');

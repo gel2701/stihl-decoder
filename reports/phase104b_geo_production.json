@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "104b",
+  "measured_at": "2026-12-02T08:43:59.531Z",
+  "base_url": "https://www.stihldecoder.nl",
+  "rubric": "Tien checks van elk 10 punten; alleen een geslaagde HTTP-controle telt mee.",
+  "score": 80,
+  "max_score": 100,
+  "percentage": 80,
+  "checks": [
+    {
+      "id": "llms_txt",
+      "label": "llms.txt bereikbaar en noemt modellen, onderdelen en database",
+      "weight": 10,
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "bytes": 5414
+      }
+    },
+    {
+      "id": "organization_schema",
+      "label": "Homepage bevat Organization- en WebSite-schema",
+      "weight": 10,
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "bytes": 218177
+      }
+    },
+    {
+      "id": "knowledge_block",
+      "label": "Modelpagina bevat answer-first kennisblok",
+      "weight": 10,
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "bytes": 47919
+      }
+    },
+    {
+      "id": "search_intent_block",
+      "label": "Modelpagina bevat gemeten zoekvraagblok",
+      "weight": 10,
+      "passed": false,
+      "evidence": {
+        "status": 200,
+        "has_period": false
+      }
+    },
+    {
+      "id": "model_faq",
+      "label": "Modelpagina bevat zichtbare FAQ",
+      "weight": 10,
+      "passed": false,
+      "evidence": {
+        "faq_items": 0
+      }
+    },
+    {
+      "id": "category_answer",
+      "label": "Categoriepagina bevat antwoordblok",
+      "weight": 10,
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "bytes": 235073
+      }
+    },
+    {
+      "id": "dataset_schema",
+      "label": "Database Monitor bevat Dataset-schema",
+      "weight": 10,
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "bytes": 18451
+      }
+    },
+    {
+      "id": "sitemap",
+      "label": "Sitemap bevat de monitor-URL en 1.000+ URL's",
+      "weight": 10,
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "urls": 1868
+      }
+    },
+    {
+      "id": "security_headers",
+      "label": "Zes beveiligingsheaders aanwezig",
+      "weight": 10,
+      "passed": true,
+      "evidence": {
+        "present": [
+          "content-security-policy-report-only",
+          "x-content-type-options",
+          "x-frame-options",
+          "referrer-policy",
+          "permissions-policy",
+          "strict-transport-security"
+        ],
+        "required": [
+          "content-security-policy-report-only",
+          "x-content-type-options",
+          "x-frame-options",
+          "referrer-policy",
+          "permissions-policy",
+          "strict-transport-security"
+        ]
+      }
+    },
+    {
+      "id": "authority_pages",
+      "label": "Vier autoriteitspagina's bereikbaar met 200",
+      "weight": 10,
+      "passed": true,
+      "evidence": {
+        "methodologie": 200,
+        "bronnen": 200,
+        "auteur": 200,
+        "onafhankelijkheid": 200
+      }
+    }
+  ],
+  "previous_measurements": {
+    "2026-11-12_geo_audit": {
+      "score": 37,
+      "scale": 100,
+      "source": "GEO-AUDIT-REPORT.md"
+    },
+    "note": "De nulmeting van 37/100 is een documentaudit; deze meting is een productiemeting met een andere rubric en is daarmee niet één-op-één vergelijkbaar."
+  }
+}

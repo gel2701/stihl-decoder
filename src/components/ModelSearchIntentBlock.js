@@ -1,8 +1,9 @@
 /**
- * Phase 104 — Search-intent block per model.
+ * Phase 104B — Search-intent block per model.
  *
- * Toont uitsluitend zoekopdrachten die werkelijk in de GSC-baseline staan en
- * koppelt elke intentiegroep aan de bestaande canonieke pagina. Er komen geen
+ * Toont uitsluitend zoekopdrachten die werkelijk in de GSC-export staan, met de
+ * werkelijk gemeten vertoningen, klikken en gemiddelde positie. Elke intentiegroep
+ * linkt naar de bestaande canonieke pagina die dat antwoord geeft. Er komen geen
  * nieuwe pagina's per schrijfwijze, geen verborgen zoekwoorden en geen
  * meta-keywords aan te pas.
  */
@@ -24,6 +25,8 @@ const INTENT_ORDER = Object.freeze([
   'MAINTENANCE',
   'COMMERCIAL',
   'TRANSACTIONAL',
+  'CATEGORY_OVERVIEW',
+  'DATABASE_COVERAGE',
   'UNKNOWN'
 ]);
 
@@ -35,20 +38,67 @@ function sortIntents(intents) {
   });
 }
 
+function formatNumber(value) {
+  if (!Number.isFinite(value)) return 'niet gemeten';
+  return value.toLocaleString('nl-NL');
+}
+
+function formatCtr(value) {
+  if (!Number.isFinite(value)) return 'niet gemeten';
+  return `${(value * 100).toFixed(2).replace('.', ',')}%`;
+}
+
+function formatPosition(value) {
+  if (!Number.isFinite(value)) return 'niet gemeten';
+  return value.toFixed(1).replace('.', ',');
+}
+
+/**
+ * Linktekst volgt altijd de bestemming: een onderdelen-CTA mag nooit naar de
+ * modelpagina wijzen en andersom.
+ */
+function describeTarget(targetUrl, modelName) {
+  if (!targetUrl) return null;
+  if (targetUrl.includes('/onderdelen/?q=')) {
+    return { label: `Zoek onderdelen voor de STIHL ${modelName}`, kind: 'parts-search' };
+  }
+  if (targetUrl.endsWith('/onderdelen/')) {
+    return { label: `Bekijk onderdelen voor de STIHL ${modelName}`, kind: 'parts-page' };
+  }
+  if (targetUrl.startsWith('/onderdeelnummer/')) {
+    return { label: 'Bekijk het onderdeelnummer in de catalogus', kind: 'part-number' };
+  }
+  if (targetUrl === '/') {
+    return { label: 'Controleer het serienummer met de decoder', kind: 'decoder' };
+  }
+  if (/^\/(kettingzagen|bladblazers|bosmaaiers|heggenscharen|doorslijpers|nevelspuiten)\/$/.test(targetUrl)) {
+    return { label: 'Bekijk het categorieoverzicht', kind: 'category' };
+  }
+  if (targetUrl === '/database-monitor/') {
+    return { label: 'Bekijk de databasedekking', kind: 'database' };
+  }
+  return { label: `Bekijk de modelpagina van de STIHL ${modelName}`, kind: 'model' };
+}
+
 function renderIntentGroup(group) {
-  const queries = group.queries.map((row) => `"${row.query}"`).join(', ');
+  const queries = group.queries
+    .map((row) => {
+      const metrics = [];
+      if (Number.isFinite(row.impressions)) metrics.push(`${formatNumber(row.impressions)} vertoningen`);
+      if (Number.isFinite(row.clicks)) metrics.push(`${formatNumber(row.clicks)} klikken`);
+      if (Number.isFinite(row.average_position)) metrics.push(`positie ${formatPosition(row.average_position)}`);
+      return `"${row.query}"${metrics.length > 0 ? ` <span class="text-gray-500">(${metrics.join(', ')})</span>` : ''}`;
+    })
+    .join(', ');
+
   const targetUrl = group.queries.find((row) => row.target_url)?.target_url || null;
-  // De linktekst volgt de bestemming: een onderdelen-CTA mag nooit naar de modelpagina wijzen.
-  const pointsToParts = Boolean(targetUrl) && targetUrl.includes('/onderdelen/');
-  const linkText = pointsToParts
-    ? `Bekijk onderdelen voor de STIHL ${group.model}`
-    : `Bekijk de modelpagina van de STIHL ${group.model}`;
+  const target = describeTarget(targetUrl, group.model);
 
   return `
         <li class="leading-relaxed">
           <span class="font-bold text-gray-200">${INTENT_LABELS[group.intent] || group.intent}</span>
           <span class="text-gray-400"> via ${queries}</span>
-          ${targetUrl ? `<a href="${targetUrl}" class="text-orange-400 font-bold hover:underline"> — ${linkText}</a>` : ''}
+          ${target ? `<a href="${targetUrl}" class="text-orange-400 font-bold hover:underline"> — ${target.label}</a>` : ''}
         </li>`;
 }
 
@@ -71,28 +121,32 @@ export function renderModelSearchIntentBlockHtml(model) {
 
   const uniqueQueries = new Set(signals.queries.map((row) => row.query_key));
   const primaryLabel = INTENT_LABELS[signals.primaryIntent] || 'modelinformatie';
+  const metrics = signals.metrics || {};
+  const hasFamilyVariants = signals.queries.some((row) => row.variant_without_own_page);
 
   return `
-    <!-- Phase 104: measured search-intent answers -->
-    <section id="zoekvraag" aria-labelledby="zoekvraag-titel" class="bg-gray-900/60 border border-gray-800 rounded-2xl p-6 space-y-3" data-search-intent-block="phase104">
+    <!-- Phase 104B: measured search-intent answers -->
+    <section id="zoekvraag" aria-labelledby="zoekvraag-titel" class="bg-gray-900/60 border border-gray-800 rounded-2xl p-6 space-y-3" data-search-intent-block="phase104b">
       <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 border-b border-gray-800 pb-2">
-        <h2 id="zoekvraag-titel" class="text-lg font-bold text-white">Veelgezocht over de STIHL ${model.model_name}</h2>
+        <h2 id="zoekvraag-titel" class="text-lg font-bold text-white">Gemeten zoekvraag voor de STIHL ${model.model_name}</h2>
         <span class="text-2xs font-mono font-bold text-orange-400 bg-orange-500/10 px-2 py-0.5 rounded border border-orange-500/20 whitespace-nowrap">
-          ${uniqueQueries.size} gemeten zoekopdrachten
+          ${uniqueQueries.size} zoekopdrachten · ${formatNumber(metrics.impressions)} vertoningen
         </span>
       </div>
       <p class="text-sm text-gray-200 leading-relaxed">
-        Voor de STIHL ${model.model_name} is de meest voorkomende zoekvraag in Google Search Console gericht op
-        ${primaryLabel.toLowerCase()}. Hieronder staan de werkelijk gemeten zoekopdrachten, gegroepeerd per zoekintentie,
-        met de bestaande pagina die dat antwoord geeft. Schrijfvarianten van hetzelfde model leiden naar dezelfde pagina;
-        verschillende machines (zoals de MS 200 en MS 200 T) houden hun eigen pagina.
+        In Google Search Console zijn voor deze pagina ${uniqueQueries.size} zoekopdrachten zichtbaar met samen
+        ${formatNumber(metrics.impressions)} vertoningen, ${formatNumber(metrics.clicks)} klikken, een CTR van
+        ${formatCtr(metrics.ctr)} en een gemiddelde positie van ${formatPosition(metrics.average_position)}
+        (2 t/m 29 november 2026). De meest voorkomende zoekintentie is ${primaryLabel.toLowerCase()}.
       </p>
       <ul class="text-2xs space-y-1.5">
         ${groups.map(renderIntentGroup).join('')}
       </ul>
       <p class="text-2xs text-gray-400 leading-relaxed">
-        Deze lijst bevat alleen zoekopdrachten uit de bevestigde Search Console-baseline. Per zoekwoord zijn geen losse
-        vertoningen of klikken openbaar gemaakt; die worden daarom niet als cijfer getoond.
+        Deze cijfers zijn de werkelijk gemeten waarden uit de Search Console-export. Welke URL bij een zoekopdracht
+        vertoond werd, is in die export niet opgenomen; de koppeling hieronder is de bestaande pagina die de vraag
+        inhoudelijk beantwoordt.
+        ${hasFamilyVariants ? 'Zoekopdrachten op familieniveau staan bij de familiepagina; uitvoeringen zonder eigen pagina worden hier niet als aparte machine gepresenteerd.' : ''}
       </p>
     </section>`;
 }
