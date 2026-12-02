@@ -17,6 +17,26 @@ import {
 import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
 import { getAllIndexablePartsList } from '../seo/PartIndexationRegistry.js';
 import { getPartIndexationPilotList } from '../seo/PartIndexationPilot.js';
+import { AUTHORITY_PAGES } from './AuthorityPagesTemplate.js';
+import { DATABASE_MONITOR_PATH } from '../config.js';
+
+// AI-crawlers die expliciet bevestigd mogen crawlen. De privéroutes blijven
+// ook voor deze groepen geblokkeerd, zodat een expliciete allow geen
+// /admin/, /api/ of /intern/ openbaar maakt.
+const AI_CRAWLER_USER_AGENTS = [
+  'GPTBot',
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  'ClaudeBot',
+  'Claude-User',
+  'PerplexityBot',
+  'Google-Extended',
+  'Applebot-Extended',
+  'CCBot',
+  'Bingbot'
+];
+
+const DISALLOWED_PATHS = ['/admin/', '/api/', '/intern/'];
 
 export function collectSitemapDiagnostics(database = {}) {
   const models = database.models || [];
@@ -88,16 +108,31 @@ export function generateSitemapXml(baseUrl = PRIMARY_ORIGIN, database = {}) {
     urls.push({ loc: `${baseUrl}/gidsen/${g.slug}/`, priority: '0.7', changefreq: 'monthly', lastmod });
   });
 
-  // 7. Parts Hub
+  // 7. Authority & Trust Pages (Over, Contact, Methodologie, Bronnen, Auteur,
+  //    Onafhankelijkheid, Affiliate-transparantie, Correcties).
+  //    Redactionele pagina's zonder betrouwbare wijzigingsdatum: bewust geen
+  //    lastmod, zodat er geen datum wordt verzonnen.
+  const authorityPages = Array.isArray(AUTHORITY_PAGES) ? AUTHORITY_PAGES : [];
+  const seenAuthoritySlugs = new Set();
+  authorityPages.forEach(page => {
+    const rawSlug = typeof page?.slug === 'string' ? page.slug : '';
+    const slug = rawSlug.replace(/^\/+|\/+$/g, '');
+    if (!slug || seenAuthoritySlugs.has(slug)) return;
+    seenAuthoritySlugs.add(slug);
+    urls.push({ loc: `${baseUrl}/${slug}/`, priority: '0.6', changefreq: 'monthly' });
+  });
+
+  // 8. Parts Hub
+  urls.push({ loc: `${baseUrl}${DATABASE_MONITOR_PATH}`, priority: '0.6', changefreq: 'weekly' });
   urls.push({ loc: `${baseUrl}/onderdeelnummer/`, priority: '0.7', changefreq: 'monthly' });
 
-  // 8. Canonical Part Series Hubs
+  // 9. Canonical Part Series Hubs
   const seriesCodes = getCanonicalPartSeriesCodes(database);
   seriesCodes.forEach(code => {
     urls.push({ loc: `${baseUrl}/onderdeelnummer/stihl-${code}/`, priority: '0.6', changefreq: 'monthly' });
   });
 
-  // 9. Individual Part Indexation (Explicit Allowlist: 50 Pilot + Phase 56A Expansion)
+  // 10. Individual Part Indexation (Explicit Allowlist: 50 Pilot + Phase 56A Expansion)
   const indexableParts = getAllIndexablePartsList();
   indexableParts.forEach(p => {
     urls.push({ loc: `${baseUrl}/onderdeelnummer/${p.part_number}/`, priority: '0.6', changefreq: 'monthly' });
@@ -116,12 +151,16 @@ ${urlXml}
 </urlset>`;
 }
 
-export function generateRobotsTxt(baseUrl = PRIMARY_ORIGIN) {
-  return `User-agent: *
-Allow: /
-Disallow: /admin/
-Disallow: /api/
-Disallow: /intern/
+function renderRobotsGroup(userAgent) {
+  const disallowLines = DISALLOWED_PATHS.map(p => `Disallow: ${p}`).join('\n');
+  return `User-agent: ${userAgent}\nAllow: /\n${disallowLines}`;
+}
 
+export function generateRobotsTxt(baseUrl = PRIMARY_ORIGIN) {
+  const groups = [renderRobotsGroup('*'), ...AI_CRAWLER_USER_AGENTS.map(renderRobotsGroup)];
+
+  return `${groups.join('\n\n')}
+
+# Experimentele aanvulling voor AI-assistenten: ${baseUrl}/llms.txt
 Sitemap: ${baseUrl}/sitemap.xml`;
 }
