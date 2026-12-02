@@ -198,6 +198,12 @@ ze staan expliciet als niet-gemeten in de digest.
 | `/kettingzagen/` | 200, categorie-antwoordblok aanwezig |
 | `/sitemap.xml` | 1.868 URL's, bevat `/database-monitor/` |
 | `/llms.txt` | 200, 5.417 bytes, bevat Database Monitor |
+| `node scripts/audit_public_trust_claims.mjs` | 1.089 pagina's, 130.383 interne links, 11.618 HTTP-200-bestemmingen: **0 gebroken links, 0 gebroken fragmenten, 0 CTA-mismatches, 0 onbewezen claims** |
+
+De trust-audit vond één CTA-mismatch: een PARTS_DIAGRAM-zoekvraag wees naar de
+modelpagina terwijl de linktekst "Bekijk onderdelen" beloofde. Dat is gerepareerd: alle
+onderdelengerelateerde intenties wijzen nu naar de bestaande onderdelenpagina en de CTA-tekst
+volgt de bestemming. Daarna was de audit 100% schoon.
 
 **Niet uitgevoerd:** browser-E2E (`npx playwright test`, 34 journeys) en mobiele controle —
 Chromium start niet in deze container (systeembibliotheken ontbreken, geen sudo). De
