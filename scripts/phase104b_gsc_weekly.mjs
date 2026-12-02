@@ -18,6 +18,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 import {
@@ -122,7 +123,35 @@ function main() {
     : row));
   const period = { start: exportDoc.start_date, end: exportDoc.end_date };
 
-  const baseline = loadKeywordBaseline();
+  let baseline = loadKeywordBaseline();
+
+  // Het rapport moet dezelfde dataset beschrijven als de gekozen export. Hoort de
+  // baseline bij een andere periode of andere totalen, dan wordt die eerst uit
+  // precies deze export opnieuw opgebouwd; anders zou een oud totaal onder een
+  // nieuwe periode worden gerapporteerd.
+  const exportImpressions = rows.reduce((total, row) => total + (row.impressions || 0), 0);
+  const exportClicks = rows.reduce((total, row) => total + (row.clicks || 0), 0);
+  const measurement = baseline.measurement || {};
+  const baselineMatchesExport = measurement.start === period.start
+    && measurement.end === period.end
+    && measurement.unique_queries_visible === rows.length
+    && measurement.visible_query_impressions === exportImpressions
+    && measurement.visible_query_clicks === exportClicks;
+  if (!baselineMatchesExport) {
+    console.log(`Baseline hoort niet bij ${period.start} t/m ${period.end}; importeren uit deze export...`);
+    const importResult = spawnSync(
+      process.execPath,
+      [path.join(__dirname, 'phase104b_import_gsc.mjs'), `--export=${path.relative(rootDir, exportPath)}`],
+      { stdio: 'inherit' }
+    );
+    if (importResult.status !== 0) {
+      console.error('Import uit de gekozen export is mislukt; er is niets verwerkt.');
+      process.exitCode = 1;
+      return;
+    }
+    baseline = loadKeywordBaseline();
+  }
+
   const mapping = buildKeywordMapping(baseline);
   const digest = buildWeeklyDigest(mapping);
   const opportunities = getQueryOpportunities(mapping);

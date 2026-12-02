@@ -34,7 +34,10 @@ import { getCanonicalPartSeriesCodes } from '../src/publicationRules.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
-const exportPath = path.join(rootDir, 'data', 'gsc', 'gsc_export_2026-11-02_2026-11-29.json');
+const exportArg = process.argv.find((arg) => arg.startsWith('--export='));
+const exportPath = exportArg
+  ? path.resolve(rootDir, exportArg.slice('--export='.length))
+  : path.join(rootDir, 'data', 'gsc', 'gsc_export_2026-11-02_2026-11-29.json');
 const dbPath = path.join(rootDir, 'data', 'stihl_database.db');
 const baselinePath = path.join(rootDir, 'data', 'gsc', 'phase104_keyword_baseline.json');
 const reportPath = path.join(rootDir, 'reports', 'phase104b_gsc_analysis.json');

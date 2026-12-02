@@ -642,10 +642,12 @@ export function getMeasuredQueriesForModel(modelName) {
   const baseline = loadKeywordBaseline();
   const rows = buildKeywordMapping(baseline).rows;
   const wanted = normalizeModelName(modelName);
+  // Alleen vragen die aan dít model of aan dít paginamodel zijn toegewezen.
+  // De familie is een meetaggregaat: een vraag over MS 200 T hoort niet als
+  // bewijs of CTA op de pagina van de MS 200 te belanden.
   return rows.filter((row) => (
     normalizeModelName(row.page_model || '') === wanted
     || normalizeModelName(row.canonical_model || '') === wanted
-    || normalizeModelName(row.model_family || '') === wanted
   ));
 }
 

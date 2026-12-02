@@ -20,6 +20,7 @@ import {
   aggregateModelFamilies,
   buildKeywordMapping,
   buildWeeklyDigest,
+  getMeasuredQueriesForModel,
   getQueryOpportunities,
   loadKeywordBaseline,
   normalizeModelName,
@@ -217,6 +218,32 @@ eq(stats.gscPriorityCoverage.total, 20, 'Twintig prioriteitsmodellen in de dekki
 eq(stats.gscPriorityCoverage.with_page, 20, 'Alle prioriteitsmodellen hebben een pagina');
 ok(stats.gscPriorityCoverage.models.every((row) => row.buyable_parts > 0), 'Elk prioriteitsmodel heeft een koopbare onderdeelkoppeling');
 eq(stats.unavailable.length, 0, 'Alle monitorbronnen zijn meetbaar');
+
+// 11. Vragen van een andere uitvoering blijven bij die uitvoering.
+const ms200Queries = getMeasuredQueriesForModel('MS 200').map((row) => row.query);
+ok(ms200Queries.length > 0, 'MS 200 heeft gemeten vragen');
+ok(!ms200Queries.some((query) => /\b200\s?t\b/i.test(query)), 'MS 200 T-vragen staan niet op de MS 200-pagina');
+const ms200TQueries = getMeasuredQueriesForModel('MS 200 T').map((row) => row.query);
+ok(ms200TQueries.some((query) => /\b200\s?t\b/i.test(query)), 'MS 200 T-vragen staan op de MS 200 T-pagina');
+
+// 12. De monitor telt alleen wat de runtime-poort doorlaat.
+const previousKillSwitch = process.env.AMAZON_DIRECT_ASIN_ENABLED;
+process.env.AMAZON_DIRECT_ASIN_ENABLED = 'false';
+const disabledStats = collectDatabaseMonitorStats(database, { cache: false });
+eq(disabledStats.activeAmazonOfferCount, 0, 'Kill-switch moet de monitor op nul actieve Amazon-aanbiedingen zetten');
+ok(disabledStats.uniquePartsWithBuyOption < stats.uniquePartsWithBuyOption, 'Zonder Amazon-activatie daalt het aantal koopbare onderdelen');
+if (previousKillSwitch === undefined) delete process.env.AMAZON_DIRECT_ASIN_ENABLED;
+else process.env.AMAZON_DIRECT_ASIN_ENABLED = previousKillSwitch;
+resetDatabaseMonitorCache();
+const restoredStats = collectDatabaseMonitorStats(database, { cache: false });
+eq(restoredStats.activeAmazonOfferCount, 3170, 'Na het herstellen van de kill-switch telt de monitor weer 3.170');
+
+// 13. Het wekelijkse rapport beschrijft dezelfde meting als de baseline.
+const weekly = JSON.parse(fs.readFileSync(path.join(rootDir, 'reports', 'phase104b_gsc_weekly.json'), 'utf8'));
+eq(weekly.totals.visible_query_impressions, baseline.measurement.visible_query_impressions, 'Weekrapport en baseline delen dezelfde vertoningen');
+eq(weekly.totals.visible_query_clicks, baseline.measurement.visible_query_clicks, 'Weekrapport en baseline delen dezelfde klikken');
+eq(weekly.totals.classified_queries, 318, 'Weekrapport verwerkt alle 318 zoekvragen');
+eq(weekly.source.export_file, path.join('data', 'gsc', 'gsc_export_2026-11-02_2026-11-29.json'), 'Weekrapport noemt de export die het verwerkte');
 
 console.log(`✅ Phase 104B: ${assertions} assertions passed`);
 console.log('   - GSC: 318 zoekvragen, 1.090 vertoningen, 14 klikken, 295 gemapt, 23 zonder landingspagina');

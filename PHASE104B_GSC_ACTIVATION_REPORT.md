@@ -115,6 +115,7 @@ Zonder doel blijven onder meer vier onderdeelnummers waarvoor geen onderdeelpagi
 - Familiecijfers zijn aggregaten: CTR = som klikken / som vertoningen, gemiddelde positie gewogen naar vertoningen. Beide zijn in de tests tegen de ruwe rijen nagerekend.
 - **MS 201 is niet langer `NO_MEASURED_QUERY`:** 22 gemeten zoekvragen, 58 vertoningen, positie 10,2, met één bestaande familiepagina (`/kettingzagen/ms-201-t/`, MS 201 TC-M) en transparant variantlabel.
 - **MS 200 en MS 200 T** blijven twee machines met twee pagina's; **MS 201 T** en **MS 201 TC** blijven afzonderlijke varianten. Familiecijfers worden nergens als compatibiliteitsbewijs gebruikt.
+- Signalen en CTA's op een modelpagina komen alleen van vragen die aan díe pagina of dat model zijn toegewezen: `stihl ms200t onderdelen` verschijnt niet op de MS 200-pagina, maar op die van MS 200 T. De familie blijft beschikbaar als meetaggregaat, niet als paginabewijs.
 - 28 vragen over een uitvoering zonder eigen pagina wijzen naar de familiepagina van die uitvoering, nooit naar een andere machine. Onderdelen zonder eigen onderdelenpagina gaan naar `/onderdelen/?q=<model>` van dezelfde familie.
 - Kale cijferreeksen (`stihl 261`) worden alleen toegewezen bij een unieke MS-familie; `stihl 452` en `stihl 600` blijven ongemapt in plaats van geraden.
 
@@ -256,13 +257,14 @@ Automatisch aangevulde bewijsrecords: **0**. Zonder marketplace-bron is aanvulle
 | GSC-prioriteitsmodellen met pagina | 20/20 |
 | Ontbrekende bronnen | 0 (`unavailable: []`) |
 
-VERIFIED en ACTIVE staan als aparte regels met eigen labels, zodat 3.226 nooit als "actieve aanbiedingen" wordt gelezen. De officiële koppelingen zijn een deelverzameling van het totaal en worden niet dubbel geteld (in de tests gecontroleerd).
+VERIFIED en ACTIVE staan als aparte regels met eigen labels, zodat 3.226 nooit als "actieve aanbiedingen" wordt gelezen. "Actief" wordt bepaald door dezelfde runtime-poort als de site (kill-switch, Two-Gate, marketplacecaps, NL-verzending voor DE, eventuele whitelist): met `AMAZON_DIRECT_ASIN_ENABLED=false` meldt de monitor 0 actieve Amazon-aanbiedingen in plaats van de opgeslagen 3.170 (getest). De officiële koppelingen zijn een deelverzameling van het totaal en worden niet dubbel geteld (in de tests gecontroleerd).
 
 ---
 
 ## 8. Wekelijkse GSC-verwerking
 
 - `scripts/phase104b_gsc_weekly.mjs` leest de nieuwste export, vergelijkt met de vorige snapshot, schrijft `data/gsc/weekly/snapshot_<periode-eind>.json` en `reports/phase104b_gsc_weekly.json`.
+- Het script controleert eerst of de baseline bij de gekozen export hoort (periode, aantal vragen, vertoningen, klikken). Wijkt die af, dan wordt de baseline uit precies die export opnieuw opgebouwd; een oud totaal onder een nieuwe periode kan daardoor niet meer worden gerapporteerd. Getest met een synthetische export van 1 zoekvraag en 2 vertoningen: het rapport meldde daarna 1 vraag, 2 vertoningen en 1 klik.
 - Eerste snapshot: `snapshot_2026-11-29.json`. Delta's: `NOT_MEASURED` (er is nog geen tweede export, dus nieuwe/stijgende/dalende zoekwoorden zijn niet vast te stellen).
 - Live GSC-koppeling: **niet beschikbaar**. Het script controleert `GSC_CLIENT_EMAIL`, `GSC_PRIVATE_KEY` en `GOOGLE_APPLICATION_CREDENTIALS`; geen daarvan is aanwezig. Er wordt geen automatische synchronisatie geclaimd.
 - `.github/workflows/gsc-weekly.yml` verwerkt elke maandag 05:00 UTC de nieuwste export, faalt expliciet zonder exportbestand en bewaart rapport + snapshot 90 dagen als artifact. Nieuwe data komt binnen via een exportbestand in de repository; dat is de enige betrouwbare route zonder credentials.
@@ -294,7 +296,7 @@ De eerdere documentaudit uit `GEO-AUDIT-REPORT.md` (37/100) gebruikt een andere 
 | `scripts/check_affiliate_consistency.mjs` (Stage A) | exit 0 — alle manifests, GTIN's en aanbiedingen consistent |
 | `tests/affiliate_quality_gate.test.js` (Stage B) | exit 0 — 0 fail |
 | Trust audit (`scripts/audit_public_trust_claims.mjs`) | exit 0 — 0 link-leaks, alle routes/claims clean |
-| `tests/phase104_geo_knowledge.test.js` | 66 assertions geslaagd | `tests/phase104b_gsc_activation.test.js` (nieuw) | 139 assertions geslaagd |
+| `tests/phase104_geo_knowledge.test.js` | 66 assertions geslaagd | `tests/phase104b_gsc_activation.test.js` (nieuw) | 149 assertions geslaagd |
 | Volledige suite (`tests/run_current_production_tests.js`) | ✅ 153/153 suites geslaagd, 0 mislukt |
 | Browser E2E (incl. mobiele viewports) | alleen in CI; lokaal geen Chromium beschikbaar |
 | `tests/production_validation.test.js` (topical authority) | ✅ GO — 1.868 sitemap-URL's, 0 dubbele titels, 0 dubbele metabeschrijvingen, 0 canonieke fouten, 0 noindex-fouten, 0 orphans |

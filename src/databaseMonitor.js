@@ -24,6 +24,7 @@ import { generateSitemapXml } from './components/SitemapGenerator.js';
 import { getAllIndexablePartsList } from './seo/PartIndexationRegistry.js';
 import { getPublishedCategories } from './publicationRules.js';
 import { loadKeywordBaseline, normalizePartNumber, parseModelName } from './seo/KeywordIntelligence.js';
+import { VerifiedOfferRegistry } from './affiliate/VerifiedOfferRegistry.js';
 
 export { DATABASE_MONITOR_PATH };
 
@@ -88,6 +89,32 @@ function countSitemapUrls(database) {
 
 function normalizePartKey(value) {
   return normalizePartNumber(value) || String(value || '').replace(/[^0-9]/g, '');
+}
+
+/**
+ * Bepaalt welke Amazon-aanbiedingen de site daadwerkelijk toont. Gebruikt
+ * dezelfde registry-poort als de productiepagina's (kill-switch, Two-Gate,
+ * marketplacecaps, NL-verzending voor DE en een eventuele whitelist); zonder
+ * die poort zou de monitor aanbiedingen meetellen die nooit worden getoond.
+ */
+function resolveRuntimeActiveAmazonOffers(offers) {
+  const registry = new VerifiedOfferRegistry({
+    productionActivationAllowed: process.env.AMAZON_DIRECT_ASIN_ENABLED !== 'false'
+  });
+  registry.importRegistry({ offers });
+
+  const parts = new Set();
+  for (const offer of offers) {
+    const key = normalizePartKey(offer.part_number);
+    if (key) parts.add(key);
+  }
+
+  const active = [];
+  for (const part of parts) {
+    const eligible = registry.getActiveOffers(part);
+    if (eligible.length > 0) active.push(...eligible);
+  }
+  return active;
 }
 
 function countByMarketplace(offers, normalize) {
@@ -231,15 +258,16 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
   if (modelPartFitmentCount === null) unavailable.push('Model-onderdeelkoppelingen');
 
   // Amazon: geverifieerde records en de werkelijk actieve aanbiedingen zijn
-  // verschillende grootheden en worden apart geteld.
+  // verschillende grootheden en worden apart geteld. "Actief" betekent hier
+  // hetzelfde als op de site: status ACTIVE én de runtime-poort (kill-switch,
+  // Two-Gate, marketplacecaps, NL-verzending voor DE, eventuele whitelist).
+  // Een opgeslagen `pilot_active`-vlag is invoer, geen bewijs van weergave.
   const verifiedRegistry = readJsonFile('data/affiliate/verified_amazon_registry.json');
   const amazonOffers = verifiedRegistry && Array.isArray(verifiedRegistry.offers) ? verifiedRegistry.offers : null;
   const verifiedAmazonOfferCount = amazonOffers ? amazonOffers.length : null;
   if (verifiedAmazonOfferCount === null) unavailable.push('Geverifieerde Amazon-records');
 
-  const activeAmazonOffers = amazonOffers
-    ? amazonOffers.filter((offer) => offer.pilot_active === true || offer.status === 'ACTIVE')
-    : null;
+  const activeAmazonOffers = amazonOffers ? resolveRuntimeActiveAmazonOffers(amazonOffers) : null;
   const activeAmazonOfferCount = activeAmazonOffers ? activeAmazonOffers.length : null;
   const amazonMarketplaceCounts = activeAmazonOffers
     ? countByMarketplace(activeAmazonOffers, (offer) => offer.marketplace || null)
