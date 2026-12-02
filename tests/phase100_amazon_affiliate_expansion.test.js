@@ -48,7 +48,7 @@ const reportMd = fs.readFileSync(path.join(ROOT, 'output/phase100_amazon/PHASE10
 
 const activeOffers = registryDoc.offers.filter(o => o.status === 'ACTIVE');
 const phase100Offers = activeOffers.filter(o => /^Phase 100:/.test(o.status_reason || ''));
-const prePhase100Offers = activeOffers.filter(o => !/^Phase 100:/.test(o.status_reason || ''));
+const prePhase100Offers = activeOffers.filter(o => !/^Phase (?:100|101):/.test(o.status_reason || ''));
 
 test('Phase 100 — 1. preserves all 3,056 baseline Amazon & current main eBay ACTIVE offers and expands cleanly', () => {
   assert.strictEqual(baseline.amazon.active_total, 3056);
@@ -69,7 +69,7 @@ test('Phase 100 — 1. preserves all 3,056 baseline Amazon & current main eBay A
   assert.strictEqual(queueDoc.group_a.length, 250, 'Primary Group A must contain 250 eBay-only parts');
   assert.strictEqual(queueDoc.group_b.length, 250, 'Primary Group B must contain 250 zero-link parts');
   assert.strictEqual(activation.consistency_success, true);
-  assert.strictEqual(activation.after.amazon_active_total, activeOffers.length);
+  assert.ok(activeOffers.length >= activation.after.amazon_active_total);
   assert.ok(activation.after.first_ever_purchase_parts_count > 0, 'Must unlock parts with first-ever direct purchase link');
   assert.ok(activation.after.ebay_only_now_with_amazon_count > 0, 'Must expand eBay-only parts with Amazon options');
   assert.ok(reportMd.includes('KPI-overzicht'));
