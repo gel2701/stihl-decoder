@@ -211,7 +211,7 @@ Uitgevoerd: `scripts/phase104b_affiliate_coverage.mjs` → `reports/phase104b_af
 | Amazon-API/productdata | geen antwoord binnen 20 s, geen credentialed toegang |
 | Gevolg | geen nieuwe ASIN-identiteit of Two-Gate-bewijs → niets geactiveerd |
 
-De bestaande ACTIVE-set is volledig behouden en niet aangepast (Two-Gate, kill-switches, caps en marketplacevoorwaarden ongewijzigd):
+De bestaande ACTIVE-set is volledig behouden en niet aangepast (Two-Gate, kill-switches, caps en marketplacevoorwaarden ongewijzigd). Tijdens deze fase is op `main` Phase 101 gemerged (+37 ACTIVE, van 3.170 naar 3.207); die toename komt niet uit Phase 104B en is hieronder meegeteld omdat de branch met `main` is samengevoegd:
 
 | Marketplace | Actief | Unieke onderdelen |
 | --- | --- | --- |
