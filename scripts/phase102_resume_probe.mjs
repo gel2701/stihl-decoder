@@ -82,11 +82,34 @@ const response = await client.searchItems({
   queryPlan: [probeQuery]
 });
 
-const httpStatus = (() => {
-  const message = String(response.errors?.[0] || '');
-  const match = message.match(/HTTP (\d{3})/);
-  return match ? Number(match[1]) : null;
-})();
+// A successful search carries no error text, so the status has to come from the
+// result itself: reporting `null` there would hide a real, quota-consuming call.
+const httpStatus = response.success === true
+  ? 200
+  : (() => {
+    const message = String(response.errors?.[0] || '');
+    const match = message.match(/HTTP (\d{3})/);
+    return match ? Number(match[1]) : null;
+  })();
+const liveOk = response.success === true;
+const remaining = quota && Number.isFinite(Number(quota.remaining)) ? Number(quota.remaining) : null;
+
+// Only a live answer proves budget. A 429 or an exhausted counter blocks; any
+// other failure (auth, missing config, telemetry error) is unknown, and unknown
+// never starts a batch.
+let state;
+let note;
+if (liveOk) {
+  state = 'AVAILABLE';
+  note = 'De live zoekopdracht kreeg antwoord: er is budget. Start de batches met de bestaande runner.';
+} else if (httpStatus === 429 || remaining === 0) {
+  state = 'BLOCKED_QUOTA';
+  note = 'Nog geen budget: geen batch gestart, niets geactiveerd, geen onderdeel als NO_LISTING_FOUND geregistreerd.';
+} else {
+  state = 'UNKNOWN';
+  note = `Quotum of zoekopdracht niet vast te stellen (${response.errors?.[0] || 'geen foutmelding'}): zonder bevestigd budget is er geen batch gestart.`;
+}
+const blocked = state !== 'AVAILABLE';
 
 const doc = {
   phase: '102',
@@ -94,19 +117,21 @@ const doc = {
   purpose: 'Controleer of buy.browse weer budget heeft voordat een batch start; leg bij een nieuwe 429 het exacte hervatpunt vast.',
   quota_source: 'eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit',
   quota,
-  blocked: Number(quota?.remaining ?? 1) === 0 || httpStatus === 429,
+  state,
+  blocked,
+  quota_remaining: remaining,
   resume_after: quota?.reset || null,
   live_probe: {
     path: 'scripts/phase100_ebay_activation.mjs -> EbayPlannedSearch -> EbayBrowseApiClient.searchItems',
     part_number: target,
     marketplace: 'EBAY_NL',
     query: probeQuery,
-    success: response.success === true,
+    success: liveOk,
     http_status: httpStatus,
     error: response.errors?.[0] || null,
     rate_limit_headers: response.rate_limit || null,
     items: (response.items || []).length,
-    quota_spent: httpStatus === 200 ? 1 : 0
+    quota_spent: liveOk ? 1 : 0
   },
   resume_point: {
     queue_59: {
@@ -128,10 +153,8 @@ const doc = {
       started: false
     }
   },
-  note: httpStatus === 429 || Number(quota?.remaining ?? 1) === 0
-    ? 'Nog geen budget: geen batch gestart, niets geactiveerd, geen onderdeel als NO_LISTING_FOUND geregistreerd.'
-    : 'Budget beschikbaar: start de batches met de bestaande runner.'
+  note
 };
 
 fs.writeFileSync(path.join(OUT, 'PHASE102_RESUME_PROBE.json'), JSON.stringify(doc, null, 2) + '\n', 'utf8');
-console.log(JSON.stringify({ probed_at: doc.probed_at, blocked: doc.blocked, quota, live_probe: doc.live_probe, resume_after: doc.resume_after }, null, 2));
+console.log(JSON.stringify({ probed_at: doc.probed_at, state: doc.state, blocked: doc.blocked, quota, live_probe: doc.live_probe, resume_after: doc.resume_after }, null, 2));

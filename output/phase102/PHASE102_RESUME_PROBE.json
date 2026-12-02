@@ -1,17 +1,19 @@
 {
   "phase": "102",
-  "probed_at": "2026-12-01T23:41:09.414Z",
+  "probed_at": "2026-12-02T00:02:44.046Z",
   "purpose": "Controleer of buy.browse weer budget heeft voordat een batch start; leg bij een nieuwe 429 het exacte hervatpunt vast.",
   "quota_source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
   "quota": {
     "resource": "buy.browse",
-    "count": 5060,
+    "count": 5070,
     "limit": 5000,
     "remaining": 0,
     "reset": "2026-12-02T08:00:00.000Z",
     "time_window_seconds": 86400
   },
+  "state": "BLOCKED_QUOTA",
   "blocked": true,
+  "quota_remaining": 0,
   "resume_after": "2026-12-02T08:00:00.000Z",
   "live_probe": {
     "path": "scripts/phase100_ebay_activation.mjs -> EbayPlannedSearch -> EbayBrowseApiClient.searchItems",
