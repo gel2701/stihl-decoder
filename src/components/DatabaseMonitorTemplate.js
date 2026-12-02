@@ -57,13 +57,31 @@ function buildMetricCards(stats) {
       key: 'amazon-verified',
       label: 'Geverifieerde Amazon-records',
       value: stats.verifiedAmazonOfferCount,
-      note: 'Records die de bestaande Two-Gate- en bewijscontroles hebben doorlopen.'
+      note: 'Records die de bestaande Two-Gate- en bewijscontroles hebben doorlopen. Niet elk record is een actieve aanbieding.'
+    },
+    {
+      key: 'amazon-active',
+      label: 'Actief getoonde Amazon-aanbiedingen',
+      value: stats.activeAmazonOfferCount,
+      note: 'Records die op dit moment volgens de bestaande runtime-regels getoond mogen worden, na de marketplace- en verzendcontroles.'
     },
     {
       key: 'ebay-active',
       label: 'Actieve eBay-aanbiedingen',
       value: stats.ebayActiveOffers,
       note: 'Aanbiedingen met een bewezen matchtype en bevestigde verzending naar Nederland.'
+    },
+    {
+      key: 'buyable-parts',
+      label: 'Onderdelen met directe koopmogelijkheid',
+      value: stats.uniquePartsWithBuyOption,
+      note: 'Unieke canonieke onderdeelnummers met minimaal één actieve Amazon- of eBay-aanbieding. Dubbeltellingen tussen marketplaces zijn eruit gefilterd.'
+    },
+    {
+      key: 'official-fitments',
+      label: 'Model-onderdeelkoppelingen met officiële STIHL-bron',
+      value: stats.officiallySourcedFitmentCount,
+      note: 'Deel van de model-onderdeelkoppelingen met een officiële STIHL-bron als bewijs; de overige koppelingen rusten op één gestructureerde onderdelenbron.'
     },
     {
       key: 'categories',
@@ -189,12 +207,13 @@ export function renderDatabaseMonitorHtml(stats, baseUrl = PRIMARY_ORIGIN) {
       <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
         STIHLDecoder Database Monitor
       </h1>
-      <p class="text-sm text-gray-200 leading-relaxed max-w-3xl" data-database-monitor-answer="phase104">
+      <p class="text-sm text-gray-200 leading-relaxed max-w-3xl" data-database-monitor-answer="phase104b">
         Deze monitor toont hoeveel gegevens de STIHLDecoder database werkelijk bevat: ${formatCount(stats?.modelCount)} modellen,
-        ${formatCount(stats?.canonicalPartCount)} canonieke onderdeelnummers, ${formatCount(stats?.modelPartFitmentCount)} model-onderdeelkoppelingen
-        en ${formatCount(stats?.ebayActiveOffers)} actieve eBay-aanbiedingen. De cijfers worden bij elk bezoek uit de bestaande
-        databestanden berekend en zijn voor het laatst bijgewerkt op ${stats?.lastDataUpdate || 'een niet gemeten datum'}.
-        Ontbrekende gegevens worden als "niet gemeten" benoemd en niet als nul gepresenteerd.
+        ${formatCount(stats?.canonicalPartCount)} canonieke onderdeelnummers, ${formatCount(stats?.modelPartFitmentCount)} model-onderdeelkoppelingen,
+        ${formatCount(stats?.verifiedAmazonOfferCount)} geverifieerde Amazon-records waarvan ${formatCount(stats?.activeAmazonOfferCount)} actief getoond,
+        ${formatCount(stats?.ebayActiveOffers)} actieve eBay-aanbiedingen en ${formatCount(stats?.uniquePartsWithBuyOption)} onderdelen met een directe koopmogelijkheid.
+        De cijfers worden bij elk bezoek uit de bestaande databestanden berekend en zijn voor het laatst bijgewerkt op
+        ${stats?.lastDataUpdate || 'een niet gemeten datum'}. Ontbrekende gegevens worden als "niet gemeten" benoemd en niet als nul gepresenteerd.
       </p>
     </header>
 
@@ -208,6 +227,65 @@ export function renderDatabaseMonitorHtml(stats, baseUrl = PRIMARY_ORIGIN) {
       </div>
       ${unavailableHtml}
     </section>
+
+    ${Array.isArray(stats?.marketplaceCoverage) && stats.marketplaceCoverage.length > 0 ? `
+    <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-3" data-database-coverage="marketplaces">
+      <h2 class="text-lg font-bold text-white border-b border-gray-800 pb-2">Dekking per marketplace</h2>
+      <table class="w-full text-xs text-left">
+        <thead>
+          <tr class="text-2xs uppercase tracking-wide text-gray-400">
+            <th class="pb-2 pr-3">Marketplace</th>
+            <th class="pb-2 pr-3">Actieve aanbiedingen</th>
+            <th class="pb-2 pr-3">Unieke onderdelen</th>
+            <th class="pb-2">Dekking van de catalogus</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${stats.marketplaceCoverage.map((row) => `
+          <tr class="border-t border-gray-800">
+            <td class="py-2 pr-3 text-gray-200 font-semibold">${row.marketplace}</td>
+            <td class="py-2 pr-3 font-mono text-gray-300">${formatCount(row.active_offers)}</td>
+            <td class="py-2 pr-3 font-mono text-gray-300">${formatCount(row.unique_parts)}</td>
+            <td class="py-2 font-mono text-gray-300">${Number.isFinite(row.coverage_of_catalog) ? `${(row.coverage_of_catalog * 100).toFixed(1).replace('.', ',')}%` : 'Niet gemeten'}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+      <p class="text-2xs text-gray-400 leading-relaxed">
+        Dekking is het aantal unieke canonieke onderdeelnummers met minimaal één actieve aanbieding op die marketplace,
+        gedeeld door alle ${formatCount(stats?.canonicalPartCount)} canonieke onderdeelnummers. Een aanbieding is geen voorraad- of prijsgarantie.
+      </p>
+    </section>` : ''}
+
+    ${stats?.gscPriorityCoverage ? `
+    <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-3" data-database-coverage="gsc-priority-models">
+      <h2 class="text-lg font-bold text-white border-b border-gray-800 pb-2">Dekking van de GSC-prioriteitsmodellen</h2>
+      <p class="text-xs text-gray-300 leading-relaxed">
+        Van de ${formatCount(stats.gscPriorityCoverage.total)} modelfamilies met de meeste gemeten zoekvraag hebben
+        ${formatCount(stats.gscPriorityCoverage.with_page)} een modelpagina, ${formatCount(stats.gscPriorityCoverage.with_parts)} een onderdelenkoppeling
+        en ${formatCount(stats.gscPriorityCoverage.with_buy_option)} minimaal één onderdeel met een directe koopmogelijkheid.
+      </p>
+      <table class="w-full text-xs text-left">
+        <thead>
+          <tr class="text-2xs uppercase tracking-wide text-gray-400">
+            <th class="pb-2 pr-3">Prioriteit</th>
+            <th class="pb-2 pr-3">Modelfamilie</th>
+            <th class="pb-2 pr-3">Modelpagina</th>
+            <th class="pb-2 pr-3">Onderdelen</th>
+            <th class="pb-2">Met koopmogelijkheid</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${stats.gscPriorityCoverage.models.map((row) => `
+          <tr class="border-t border-gray-800">
+            <td class="py-2 pr-3 font-mono text-2xs text-gray-400">${row.tier}</td>
+            <td class="py-2 pr-3 text-gray-200 font-semibold">STIHL ${row.model}</td>
+            <td class="py-2 pr-3 text-gray-300">${row.page ? 'Ja' : 'Nee'}</td>
+            <td class="py-2 pr-3 font-mono text-gray-300">${formatCount(row.parts)}</td>
+            <td class="py-2 font-mono text-gray-300">${formatCount(row.buyable_parts)}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </section>` : ''}
 
     <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-3">
       <h2 class="text-lg font-bold text-white border-b border-gray-800 pb-2">Gebruikte databestanden</h2>

@@ -1,0 +1,56 @@
+name: GSC weekly processing
+
+# Wekelijkse verwerking van de nieuwste GSC-export in data/gsc/.
+# Er is geen live Search Console API-koppeling: zonder nieuw exportbestand
+# schrijft het script een expliciete NOT_MEASURED-melding en faalt de job.
+# Voeg een nieuwe export toe via een pull request; deze workflow verwerkt
+# daarna automatisch de meest recente export en bewaart snapshot + rapport.
+
+on:
+  schedule:
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gsc-weekly:
+    name: gsc-weekly
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies (clean checkout)
+        run: npm ci
+
+      - name: Verify the newest GSC export is present
+        run: |
+          if ! ls data/gsc/gsc_export_*.json >/dev/null 2>&1; then
+            echo "Geen GSC-export in data/gsc/. Er is niets verwerkt; voeg eerst een exportbestand toe."
+            exit 1
+          fi
+          ls -1 data/gsc/gsc_export_*.json
+
+      - name: Process the newest GSC export
+        run: node scripts/phase104b_gsc_weekly.mjs
+
+      - name: Show measured totals
+        run: |
+          node -e "const r=require('./reports/phase104b_gsc_weekly.json');console.log(JSON.stringify({period:r.source.period,totals:r.totals,deltas:r.deltas.status,live:r.source.live_gsc_connection.available},null,1))"
+
+      - name: Upload weekly report and snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: gsc-weekly-${{ github.run_id }}
+          path: |
+            reports/phase104b_gsc_weekly.json
+            data/gsc/weekly/
+          retention-days: 90

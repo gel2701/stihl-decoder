@@ -14,6 +14,8 @@ import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
 import { renderModelKnowledgeBlockHtml } from './ModelKnowledgeBlock.js';
 import { renderModelSearchIntentBlockHtml } from './ModelSearchIntentBlock.js';
+import { buildModelSeoProfile } from '../seo/ModelSeoProfile.js';
+import { getSearchIntentSignalsForModel } from '../seo/KeywordIntelligence.js';
 import {
   buildPublicEvidenceFields,
   buildPublicEvidenceFieldMap,
@@ -213,13 +215,25 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
     url: canonicalUrl
   });
 
-  const metaTitle = hasParts
-    ? `STIHL ${model.model_name} Serienummer Decoder, Bouwjaar, Onderdelen & Specificaties | STIHLDecoder`
-    : `STIHL ${model.model_name} Serienummer Decoder, Bouwjaar & Modelinformatie | STIHLDecoder`;
+  const modelPartCount = modelSections.reduce((acc, section) => acc + section.parts.length, 0);
+  const intentSignals = getSearchIntentSignalsForModel(model.model_name);
+  const seoProfile = buildModelSeoProfile(model, database, {
+    hasParts: modelSections.length > 0,
+    sectionCount: modelSections.length,
+    partCount: modelPartCount,
+    intents: intentSignals.status === 'MEASURED_GSC' ? intentSignals.intents : [],
+    primaryIntent: intentSignals.primaryIntent
+  });
 
-  const metaDescription = hasParts
-    ? `Bekijk modeldata, technische specificaties en onderdelen voor de STIHL ${model.model_name}. Vind passende filters, bougies, slijtagedelen en directe aankoopmogelijkheden met serienummercontrole.`
-    : `Bekijk de bekende modeldata voor STIHL ${model.model_name}, inclusief bronstatus, onderdeleninformatie en aanwijzingen voor controle via typeplaatje en serienummer.`;
+  const metaTitle = seoProfile?.metaTitle
+    || (hasParts
+      ? `STIHL ${model.model_name} Serienummer Decoder, Bouwjaar, Onderdelen & Specificaties | STIHLDecoder`
+      : `STIHL ${model.model_name} Serienummer Decoder, Bouwjaar & Modelinformatie | STIHLDecoder`);
+
+  const metaDescription = seoProfile?.metaDescription
+    || (hasParts
+      ? `Bekijk modeldata, technische specificaties en onderdelen voor de STIHL ${model.model_name}. Vind passende filters, bougies, slijtagedelen en directe aankoopmogelijkheden met serienummercontrole.`
+      : `Bekijk de bekende modeldata voor STIHL ${model.model_name}, inclusief bronstatus, onderdeleninformatie en aanwijzingen voor controle via typeplaatje en serienummer.`);
 
   const seoMetaHtml = renderSeoMeta({
     title: metaTitle,
@@ -321,10 +335,10 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
       </div>
 
       <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-        STIHL ${model.model_name} Serienummer Decoder, Specificaties &amp; Onderdelen
+        ${seoProfile?.h1 || `STIHL ${model.model_name} Serienummer Decoder, Specificaties &amp; Onderdelen`}
       </h1>
       <p class="text-sm text-gray-300 leading-relaxed max-w-3xl">
-        Bekijk de momenteel bekende modeldata, technische fabrieksspecificaties en compatibele onderdelen van de STIHL ${model.model_name}. Gebruik het serienummer voor formaat- en herkomstcontrole en bevestig model en uitvoering altijd via typeplaatje of primaire handleiding.
+        ${seoProfile?.intro || `Bekijk de momenteel bekende modeldata, technische fabrieksspecificaties en compatibele onderdelen van de STIHL ${model.model_name}. Gebruik het serienummer voor formaat- en herkomstcontrole en bevestig model en uitvoering altijd via typeplaatje of primaire handleiding.`}
       </p>
     </header>
 
@@ -655,11 +669,28 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
 
     ${sourceStatusHtml}
 
+    ${seoProfile && seoProfile.siblingPages.length > 0 ? `
+    <!-- Phase 104B: variant-aware internal links -->
+    <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-3 text-xs" data-model-variants="phase104b">
+      <h2 class="text-lg font-bold text-white border-b border-gray-800 pb-2">Andere uitvoeringen in de ${seoProfile.family}-serie</h2>
+      <p class="text-gray-300 leading-relaxed">
+        Elke uitvoering is een afzonderlijke machine met eigen specificaties, onderdelenkoppelingen en bronbewijs.
+      </p>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        ${seoProfile.siblingPages.map((sibling) => `<li><a href="${sibling.href}" class="text-orange-400 font-bold hover:underline">STIHL ${sibling.model}</a></li>`).join('')}
+      </ul>
+    </section>` : ''}
+
     <!-- Visible FAQs Section -->
     <section class="space-y-4 pt-4 border-t border-gray-800">
       <h3 class="text-xl font-bold text-white">Veelgestelde Vragen over STIHL ${model.model_name}</h3>
 
       <div class="space-y-3 text-xs">
+        ${seoProfile ? seoProfile.faqs.map((faq) => `
+        <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-800 space-y-1" data-model-faq="${faq.key}">
+          <h4 class="font-bold text-white">${faq.question}</h4>
+          <p class="text-gray-300">${faq.answer}</p>
+        </div>`).join('') : ''}
         ${(() => {
           const knownPeriod = model.production_years || (model.production_start_year ? `${model.production_start_year} - ${model.production_end_year || 'heden'}` : null) || model.year_introduced || model.production_period || null;
           if (!knownPeriod) return '';

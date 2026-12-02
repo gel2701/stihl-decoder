@@ -1,0 +1,2678 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "104b",
+  "generated_at": "2026-12-02T08:48:19.065Z",
+  "source": {
+    "export_file": "data/gsc/gsc_export_2026-11-02_2026-11-29.json",
+    "property": "sc-domain:stihldecoder.nl",
+    "period": {
+      "start": "2026-11-02",
+      "end": "2026-11-29"
+    },
+    "live_gsc_connection": {
+      "available": false,
+      "checked_env": [
+        "GSC_CLIENT_EMAIL",
+        "GSC_PRIVATE_KEY",
+        "GOOGLE_APPLICATION_CREDENTIALS"
+      ],
+      "present": [],
+      "note": "Dit script leest een exportbestand. Er is geen Google Search Console API-koppeling met credentials in deze omgeving; automatische synchronisatie wordt daarom niet uitgevoerd of geclaimd."
+    }
+  },
+  "totals": {
+    "baseline_impressions": 4002,
+    "baseline_clicks": 143,
+    "baseline_ctr": 0.03573213393303348,
+    "baseline_average_position": 7.82183908045977,
+    "observable_queries": 318,
+    "visible_query_impressions": 1090,
+    "visible_query_clicks": 14,
+    "visible_query_ctr": 0.012844036697247707,
+    "visible_query_average_position": 10.569724770642202,
+    "classified_queries": 318,
+    "mapped_queries": 295,
+    "queries_without_target": 23,
+    "mapped_models": 69,
+    "mapped_families": 59,
+    "family_rollups": 63
+  },
+  "intent_breakdown": [
+    {
+      "intent": "MODEL_IDENTIFICATION",
+      "label": "Modelidentificatie",
+      "count": 194
+    },
+    {
+      "intent": "PARTS_CATALOG",
+      "label": "Onderdelencatalogus",
+      "count": 41
+    },
+    {
+      "intent": "PART_NUMBER_LOOKUP",
+      "label": "Onderdeelnummer opzoeken",
+      "count": 23
+    },
+    {
+      "intent": "TECHNICAL_SPECIFICATIONS",
+      "label": "Technische specificaties",
+      "count": 13
+    },
+    {
+      "intent": "UNKNOWN",
+      "label": "Onbekend",
+      "count": 13
+    },
+    {
+      "intent": "PARTS_DIAGRAM",
+      "label": "Onderdelentekening",
+      "count": 11
+    },
+    {
+      "intent": "CATEGORY_OVERVIEW",
+      "label": "Categorieoverzicht",
+      "count": 9
+    },
+    {
+      "intent": "SERIAL_NUMBER",
+      "label": "Serienummer",
+      "count": 7
+    },
+    {
+      "intent": "PRODUCTION_YEAR",
+      "label": "Productiejaar",
+      "count": 4
+    },
+    {
+      "intent": "REPAIR",
+      "label": "Reparatie",
+      "count": 2
+    },
+    {
+      "intent": "DATABASE_COVERAGE",
+      "label": "Databasedekking",
+      "count": 1
+    }
+  ],
+  "per_query_metrics_available": true,
+  "deltas": {
+    "status": "NOT_MEASURED",
+    "reason": "Geen eerdere export beschikbaar; zonder tweede meting zijn nieuwe, stijgende of dalende zoekwoorden niet vast te stellen.",
+    "new_queries": null,
+    "lost_queries": null,
+    "rising": null,
+    "falling": null
+  },
+  "opportunities": {
+    "high_impressions_low_ctr": [
+      {
+        "query": "stihl ms 210",
+        "impressions": 69,
+        "clicks": 1,
+        "ctr": 0.014492753623188406,
+        "average_position": 8.202898550724637,
+        "target_url": "/kettingzagen/ms-210/"
+      },
+      {
+        "query": "stihl 440 ms",
+        "impressions": 45,
+        "clicks": 0,
+        "ctr": 0,
+        "average_position": 9.422222222222222,
+        "target_url": "/kettingzagen/ms-440/"
+      },
+      {
+        "query": "stihl ms210",
+        "impressions": 28,
+        "clicks": 0,
+        "ctr": 0,
+        "average_position": 7.5,
+        "target_url": "/kettingzagen/ms-210/"
+      },
+      {
+        "query": "ms 440 stihl",
+        "impressions": 26,
+        "clicks": 0,
+        "ctr": 0,
+        "average_position": 7.961538461538462,
+        "target_url": "/kettingzagen/ms-440/"
+      },
+      {
+        "query": "stihl onderdelen catalogus",
+        "impressions": 26,
+        "clicks": 0,
+        "ctr": 0,
+        "average_position": 7.769230769230769,
+        "target_url": "/onderdeelnummer/"
+      },
+      {
+        "query": "stihl br 500",
+        "impressions": 25,
+        "clicks": 0,
+        "ctr": 0,
+        "average_position": 9.6,
+        "target_url": "/bladblazers/br-500/"
+      },
+      {
+        "query": "stihl br 600",
+        "impressions": 22,
+        "clicks": 0,
+        "ctr": 0,
+        "average_position": 13.681818181818182,
+        "target_url": "/bladblazers/br-600/"
+      },
+      {
+        "query": "stihl ms 461",
+        "impressions": 21,
+        "clicks": 0,
+        "ctr": 0,
+        "average_position": 11.047619047619047,
+        "target_url": "/kettingzagen/ms-461/"
+      },
+      {
+        "query": "stihl ms 440",
+        "impressions": 20,
+        "clicks": 0,
+        "ctr": 0,
+        "average_position": 8.5,
+        "target_url": "/kettingzagen/ms-440/"
+      },
+      {
+        "query": "stihl ms 200",
+        "impressions": 19,
+        "clicks": 0,
+        "ctr": 0,
+        "average_position": 9.631578947368421,
+        "target_url": "/kettingzagen/ms-200/"
+      },
+      {
+        "query": "stihl onderdelen tekening",
+        "impressions": 19,
+        "clicks": 0,
+        "ctr": 0,
+        "average_position": 11.68421052631579,
+        "target_url": "/onderdeelnummer/"
+      },
+      {
+        "query": "stihl ms 261",
+        "impressions": 18,
+        "clicks": 0,
+        "ctr": 0,
+        "average_position": 17.38888888888889,
+        "target_url": "/kettingzagen/ms-261/"
+      },
+      {
+        "query": "stihl br600",
+        "impressions": 17,
+        "clicks": 0,
+        "ctr": 0,
+        "average_position": 12.529411764705882,
+        "target_url": "/bladblazers/br-600/"
+      },
+      {
+        "query": "stihl ms 362",
+        "impressions": 15,
+        "clicks": 0,
+        "ctr": 0,
+        "average_position": 12.8,
+        "target_url": "/kettingzagen/ms-362/"
+      },
+      {
+        "query": "stihl ms362",
+        "impressions": 14,
+        "clicks": 0,
+        "ctr": 0,
+        "average_position": 10.5,
+        "target_url": "/kettingzagen/ms-362/"
+      },
+      {
+        "query": "stihl ms 880",
+        "impressions": 13,
+        "clicks": 0,
+        "ctr": 0,
+        "average_position": 7,
+        "target_url": "/kettingzagen/ms-880/"
+      },
+      {
+        "query": "stihl bladblazer br 600",
+        "impressions": 12,
+        "clicks": 0,
+        "ctr": 0,
+        "average_position": 20.833333333333332,
+        "target_url": "/bladblazers/br-600/"
+      },
+      {
+        "query": "stihl br 600 onderdelen",
+        "impressions": 12,
+        "clicks": 0,
+        "ctr": 0,
+        "average_position": 8.166666666666668,
+        "target_url": "/bladblazers/br-600/onderdelen/"
+      },
+      {
+        "query": "stihl ms440",
+        "impressions": 12,
+        "clicks": 0,
+        "ctr": 0,
+        "average_position": 8.416666666666668,
+        "target_url": "/kettingzagen/ms-440/"
+      },
+      {
+        "query": "ms 200",
+        "impressions": 10,
+        "clicks": 0,
+        "ctr": 0,
+        "average_position": 7.1,
+        "target_url": "/kettingzagen/ms-200/"
+      },
+      {
+        "query": "stihl ms 200 t",
+        "impressions": 10,
+        "clicks": 0,
+        "ctr": 0,
+        "average_position": 7,
+        "target_url": "/kettingzagen/ms-200-t/"
+      }
+    ],
+    "positions_11_20": [
+      {
+        "query": "stihl br 600",
+        "impressions": 22,
+        "average_position": 13.681818181818182,
+        "target_url": "/bladblazers/br-600/"
+      },
+      {
+        "query": "stihl ms 461",
+        "impressions": 21,
+        "average_position": 11.047619047619047,
+        "target_url": "/kettingzagen/ms-461/"
+      },
+      {
+        "query": "stihl onderdelen",
+        "impressions": 20,
+        "average_position": 17.2,
+        "target_url": "/onderdeelnummer/"
+      },
+      {
+        "query": "stihl onderdelen tekening",
+        "impressions": 19,
+        "average_position": 11.68421052631579,
+        "target_url": "/onderdeelnummer/"
+      },
+      {
+        "query": "stihl ms 261",
+        "impressions": 18,
+        "average_position": 17.38888888888889,
+        "target_url": "/kettingzagen/ms-261/"
+      },
+      {
+        "query": "stihl br600",
+        "impressions": 17,
+        "average_position": 12.529411764705882,
+        "target_url": "/bladblazers/br-600/"
+      },
+      {
+        "query": "stihl ms 362",
+        "impressions": 15,
+        "average_position": 12.8,
+        "target_url": "/kettingzagen/ms-362/"
+      },
+      {
+        "query": "ms 362 stihl",
+        "impressions": 7,
+        "average_position": 12.285714285714286,
+        "target_url": "/kettingzagen/ms-362/"
+      },
+      {
+        "query": "ms261 stihl",
+        "impressions": 7,
+        "average_position": 16.285714285714285,
+        "target_url": "/kettingzagen/ms-261/"
+      },
+      {
+        "query": "stihl ms 170",
+        "impressions": 6,
+        "average_position": 11.833333333333334,
+        "target_url": "/kettingzagen/ms-170/"
+      },
+      {
+        "query": "stihl ms 201 tc",
+        "impressions": 6,
+        "average_position": 11.333333333333334,
+        "target_url": "/kettingzagen/ms-201-t/"
+      },
+      {
+        "query": "br 600 stihl",
+        "impressions": 5,
+        "average_position": 12.8,
+        "target_url": "/bladblazers/br-600/"
+      },
+      {
+        "query": "stihl 362",
+        "impressions": 5,
+        "average_position": 13,
+        "target_url": "/kettingzagen/ms-362/"
+      },
+      {
+        "query": "261 ms stihl",
+        "impressions": 4,
+        "average_position": 14,
+        "target_url": "/kettingzagen/ms-261/"
+      },
+      {
+        "query": "stihl ms 201",
+        "impressions": 4,
+        "average_position": 11.5,
+        "target_url": "/kettingzagen/ms-201-t/"
+      },
+      {
+        "query": "stihl ms 261 m s",
+        "impressions": 4,
+        "average_position": 15,
+        "target_url": "/kettingzagen/ms-261/"
+      },
+      {
+        "query": "stihl 600",
+        "impressions": 4,
+        "average_position": 15.75,
+        "target_url": null
+      },
+      {
+        "query": "201t stihl",
+        "impressions": 3,
+        "average_position": 11.666666666666666,
+        "target_url": "/kettingzagen/ms-201-t/"
+      },
+      {
+        "query": "ms 261 stihl",
+        "impressions": 3,
+        "average_position": 13,
+        "target_url": "/kettingzagen/ms-261/"
+      },
+      {
+        "query": "stihl 261",
+        "impressions": 3,
+        "average_position": 17.666666666666668,
+        "target_url": "/kettingzagen/ms-261/"
+      },
+      {
+        "query": "stihl 261 ms",
+        "impressions": 3,
+        "average_position": 17,
+        "target_url": "/kettingzagen/ms-261/"
+      },
+      {
+        "query": "stihl 362 ms",
+        "impressions": 3,
+        "average_position": 13.666666666666666,
+        "target_url": "/kettingzagen/ms-362/"
+      },
+      {
+        "query": "stihl bg 86 parts",
+        "impressions": 2,
+        "average_position": 19,
+        "target_url": "/bladblazers/bg-86/onderdelen/"
+      },
+      {
+        "query": "stihl sh 86 onderdelen",
+        "impressions": 2,
+        "average_position": 12.5,
+        "target_url": "/bladblazers/sh-86/onderdelen/"
+      },
+      {
+        "query": "sthil ms 250",
+        "impressions": 1,
+        "average_position": 11,
+        "target_url": "/kettingzagen/ms-250/"
+      }
+    ],
+    "commercial": [
+      {
+        "query": "4147 640 0104",
+        "impressions": 1,
+        "target_url": "/onderdeelnummer/41476400104/",
+        "intent": "PART_NUMBER_LOOKUP"
+      },
+      {
+        "query": "stihl bg 86 onderdelen",
+        "impressions": 38,
+        "target_url": "/bladblazers/bg-86/onderdelen/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl onderdelen",
+        "impressions": 20,
+        "target_url": "/onderdeelnummer/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl onderdelenlijst",
+        "impressions": 6,
+        "target_url": "/onderdeelnummer/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "0000 350 0532",
+        "impressions": 1,
+        "target_url": "/onderdeelnummer/00003500532/",
+        "intent": "PART_NUMBER_LOOKUP"
+      },
+      {
+        "query": "0000 350 3518",
+        "impressions": 1,
+        "target_url": "/onderdeelnummer/00003503518/",
+        "intent": "PART_NUMBER_LOOKUP"
+      },
+      {
+        "query": "0000 642 1223",
+        "impressions": 2,
+        "target_url": "/onderdeelnummer/00006421223/",
+        "intent": "PART_NUMBER_LOOKUP"
+      },
+      {
+        "query": "0000-998-0604",
+        "impressions": 1,
+        "target_url": "/onderdeelnummer/00009980604/",
+        "intent": "PART_NUMBER_LOOKUP"
+      },
+      {
+        "query": "1121 648 6610",
+        "impressions": 1,
+        "target_url": "/onderdeelnummer/11216486610/",
+        "intent": "PART_NUMBER_LOOKUP"
+      },
+      {
+        "query": "1125 007 1021",
+        "impressions": 1,
+        "target_url": "/onderdeelnummer/11250071021/",
+        "intent": "PART_NUMBER_LOOKUP"
+      },
+      {
+        "query": "1128 640 9100",
+        "impressions": 1,
+        "target_url": "/onderdeelnummer/11286409100/",
+        "intent": "PART_NUMBER_LOOKUP"
+      },
+      {
+        "query": "1140-640",
+        "impressions": 1,
+        "target_url": "/onderdeelnummer/stihl-1140/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "4128",
+        "impressions": 1,
+        "target_url": "/onderdeelnummer/stihl-4128/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "4147 710 3800",
+        "impressions": 2,
+        "target_url": "/onderdeelnummer/41477103800/",
+        "intent": "PART_NUMBER_LOOKUP"
+      },
+      {
+        "query": "4229 007 1700",
+        "impressions": 1,
+        "target_url": "/onderdeelnummer/42290071700/",
+        "intent": "PART_NUMBER_LOOKUP"
+      },
+      {
+        "query": "4241 120 1800",
+        "impressions": 1,
+        "target_url": "/onderdeelnummer/42411201800/",
+        "intent": "PART_NUMBER_LOOKUP"
+      },
+      {
+        "query": "4241-120-1800",
+        "impressions": 1,
+        "target_url": "/onderdeelnummer/42411201800/",
+        "intent": "PART_NUMBER_LOOKUP"
+      },
+      {
+        "query": "bg86 parts",
+        "impressions": 1,
+        "target_url": "/bladblazers/bg-86/onderdelen/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "br 600 parts",
+        "impressions": 1,
+        "target_url": "/bladblazers/br-600/onderdelen/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "fs460c parts diagram",
+        "impressions": 1,
+        "target_url": "/bosmaaiers/fs-460/onderdelen/",
+        "intent": "PARTS_DIAGRAM"
+      },
+      {
+        "query": "kettingzaag onderdelen stihl",
+        "impressions": 2,
+        "target_url": "/kettingzagen/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "ms170 stihl parts",
+        "impressions": 1,
+        "target_url": "/kettingzagen/ms-170/onderdelen/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "ms440 parts diagram",
+        "impressions": 1,
+        "target_url": "/kettingzagen/ms-440/onderdelen/",
+        "intent": "PARTS_DIAGRAM"
+      },
+      {
+        "query": "onderdelen stihl bladblazer",
+        "impressions": 2,
+        "target_url": "/bladblazers/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl 1121/04",
+        "impressions": 3,
+        "target_url": "/onderdeelnummer/stihl-1121/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl 1122",
+        "impressions": 1,
+        "target_url": "/onderdeelnummer/stihl-1122/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl 1123",
+        "impressions": 3,
+        "target_url": "/onderdeelnummer/stihl-1123/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl 1123/05",
+        "impressions": 1,
+        "target_url": "/onderdeelnummer/stihl-1123/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl 1125",
+        "impressions": 2,
+        "target_url": "/onderdeelnummer/stihl-1125/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl 1125-b",
+        "impressions": 1,
+        "target_url": "/onderdeelnummer/stihl-1125/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl 1128",
+        "impressions": 3,
+        "target_url": "/onderdeelnummer/stihl-1128/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl 4241 120 1800 b",
+        "impressions": 1,
+        "target_url": "/onderdeelnummer/42411201800/",
+        "intent": "PART_NUMBER_LOOKUP"
+      },
+      {
+        "query": "stihl bg 86 c parts diagram",
+        "impressions": 1,
+        "target_url": "/bladblazers/bg-86/onderdelen/",
+        "intent": "PARTS_DIAGRAM"
+      },
+      {
+        "query": "stihl bg 86 ersatzteile",
+        "impressions": 1,
+        "target_url": "/bladblazers/bg-86/onderdelen/",
+        "intent": "PARTS_DIAGRAM"
+      },
+      {
+        "query": "stihl bg 86 parts",
+        "impressions": 2,
+        "target_url": "/bladblazers/bg-86/onderdelen/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl bg 86 parts diagram",
+        "impressions": 2,
+        "target_url": "/bladblazers/bg-86/onderdelen/",
+        "intent": "PARTS_DIAGRAM"
+      },
+      {
+        "query": "stihl bg86 parts",
+        "impressions": 1,
+        "target_url": "/bladblazers/bg-86/onderdelen/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl bg86 parts diagram",
+        "impressions": 5,
+        "target_url": "/bladblazers/bg-86/onderdelen/",
+        "intent": "PARTS_DIAGRAM"
+      },
+      {
+        "query": "stihl br 600 onderdelen",
+        "impressions": 12,
+        "target_url": "/bladblazers/br-600/onderdelen/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl br 600 parts",
+        "impressions": 1,
+        "target_url": "/bladblazers/br-600/onderdelen/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl br 800 onderdelen",
+        "impressions": 4,
+        "target_url": "/bladblazers/br-800/onderdelen/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl delekatalog",
+        "impressions": 1,
+        "target_url": "/onderdeelnummer/",
+        "intent": "PARTS_DIAGRAM"
+      },
+      {
+        "query": "stihl deler",
+        "impressions": 3,
+        "target_url": "/onderdeelnummer/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl fs90 parts diagram",
+        "impressions": 3,
+        "target_url": "/bosmaaiers/fs-90/onderdelen/",
+        "intent": "PARTS_DIAGRAM"
+      },
+      {
+        "query": "stihl hs 80 onderdelen",
+        "impressions": 1,
+        "target_url": "/heggenscharen/hs-80/onderdelen/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl kettingzaag onderdelen",
+        "impressions": 2,
+        "target_url": "/kettingzagen/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl ms 170 onderdelen",
+        "impressions": 6,
+        "target_url": "/kettingzagen/ms-170/onderdelen/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl ms 172 parts diagram",
+        "impressions": 2,
+        "target_url": "/kettingzagen/ms-172/onderdelen/",
+        "intent": "PARTS_DIAGRAM"
+      },
+      {
+        "query": "stihl ms 180 onderdelen",
+        "impressions": 1,
+        "target_url": "/kettingzagen/ms-180/onderdelen/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl ms 201 tc ketting",
+        "impressions": 3,
+        "target_url": "/onderdelen/?q=MS%20201",
+        "intent": "PART_NUMBER_LOOKUP"
+      },
+      {
+        "query": "stihl ms 201 tc onderdelen",
+        "impressions": 8,
+        "target_url": "/onderdelen/?q=MS%20201",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl ms 211 onderdelen",
+        "impressions": 1,
+        "target_url": "/kettingzagen/ms-211/onderdelen/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl ms 230 onderdelen",
+        "impressions": 2,
+        "target_url": "/kettingzagen/ms-230/onderdelen/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl ms 261 c onderdelen",
+        "impressions": 4,
+        "target_url": "/kettingzagen/ms-261/onderdelen/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl ms 440 vue éclatée",
+        "impressions": 2,
+        "target_url": "/kettingzagen/ms-440/onderdelen/",
+        "intent": "PARTS_DIAGRAM"
+      },
+      {
+        "query": "stihl ms200t onderdelen",
+        "impressions": 2,
+        "target_url": "/onderdelen/?q=MS%20200%20T",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl ms250 parts",
+        "impressions": 1,
+        "target_url": "/kettingzagen/ms-250/onderdelen/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl ms440 parts",
+        "impressions": 1,
+        "target_url": "/kettingzagen/ms-440/onderdelen/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl onderdelen catalogus",
+        "impressions": 26,
+        "target_url": "/onderdeelnummer/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl onderdelen tekening",
+        "impressions": 19,
+        "target_url": "/onderdeelnummer/",
+        "intent": "PARTS_DIAGRAM"
+      },
+      {
+        "query": "stihl onderdelen webshop",
+        "impressions": 2,
+        "target_url": "/onderdeelnummer/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl part number lookup",
+        "impressions": 3,
+        "target_url": "/onderdeelnummer/",
+        "intent": "PART_NUMBER_LOOKUP"
+      },
+      {
+        "query": "stihl part number search",
+        "impressions": 1,
+        "target_url": "/onderdeelnummer/",
+        "intent": "PART_NUMBER_LOOKUP"
+      },
+      {
+        "query": "stihl parts",
+        "impressions": 2,
+        "target_url": "/onderdeelnummer/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl parts lookup",
+        "impressions": 2,
+        "target_url": "/onderdeelnummer/",
+        "intent": "PART_NUMBER_LOOKUP"
+      },
+      {
+        "query": "stihl parts lookup online",
+        "impressions": 1,
+        "target_url": "/onderdeelnummer/",
+        "intent": "PART_NUMBER_LOOKUP"
+      },
+      {
+        "query": "stihl parts online",
+        "impressions": 1,
+        "target_url": "/onderdeelnummer/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl sh 86 onderdelen",
+        "impressions": 2,
+        "target_url": "/bladblazers/sh-86/onderdelen/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl spare parts",
+        "impressions": 1,
+        "target_url": "/onderdeelnummer/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "stihl spare parts catalogue",
+        "impressions": 2,
+        "target_url": "/onderdeelnummer/",
+        "intent": "PARTS_CATALOG"
+      },
+      {
+        "query": "0000 890 1701",
+        "impressions": 1,
+        "target_url": null,
+        "intent": "PART_NUMBER_LOOKUP"
+      },
+      {
+        "query": "1120 640 3001",
+        "impressions": 1,
+        "target_url": null,
+        "intent": "PART_NUMBER_LOOKUP"
+      },
+      {
+        "query": "1140 007 1012",
+        "impressions": 1,
+        "target_url": null,
+        "intent": "PART_NUMBER_LOOKUP"
+      },
+      {
+        "query": "4144 120 0603",
+        "impressions": 1,
+        "target_url": null,
+        "intent": "PART_NUMBER_LOOKUP"
+      },
+      {
+        "query": "4237-120-1800",
+        "impressions": 1,
+        "target_url": null,
+        "intent": "PART_NUMBER_LOOKUP"
+      }
+    ],
+    "without_landing_page": [
+      {
+        "query": "stihl 600",
+        "impressions": 4,
+        "average_position": 15.75,
+        "intent": "MODEL_IDENTIFICATION"
+      },
+      {
+        "query": "stihl e14",
+        "impressions": 2,
+        "average_position": 6.5,
+        "intent": "UNKNOWN"
+      },
+      {
+        "query": "0000 890 1701",
+        "impressions": 1,
+        "average_position": 6,
+        "intent": "PART_NUMBER_LOOKUP"
+      },
+      {
+        "query": "1120 640 3001",
+        "impressions": 1,
+        "average_position": 16,
+        "intent": "PART_NUMBER_LOOKUP"
+      },
+      {
+        "query": "1140 007 1012",
+        "impressions": 1,
+        "average_position": 19,
+        "intent": "PART_NUMBER_LOOKUP"
+      },
+      {
+        "query": "4144 120 0603",
+        "impressions": 1,
+        "average_position": 6,
+        "intent": "PART_NUMBER_LOOKUP"
+      },
+      {
+        "query": "4237-120-1800",
+        "impressions": 1,
+        "average_position": 8,
+        "intent": "PART_NUMBER_LOOKUP"
+      },
+      {
+        "query": "bougie bg",
+        "impressions": 1,
+        "average_position": 1,
+        "intent": "UNKNOWN"
+      },
+      {
+        "query": "br 900 stihl",
+        "impressions": 1,
+        "average_position": 9,
+        "intent": "MODEL_IDENTIFICATION"
+      },
+      {
+        "query": "en 341",
+        "impressions": 1,
+        "average_position": 1,
+        "intent": "UNKNOWN"
+      },
+      {
+        "query": "graag",
+        "impressions": 1,
+        "average_position": 2,
+        "intent": "UNKNOWN"
+      },
+      {
+        "query": "how do i verify if my stihl is genuine?",
+        "impressions": 1,
+        "average_position": 5,
+        "intent": "UNKNOWN"
+      },
+      {
+        "query": "ja",
+        "impressions": 1,
+        "average_position": 4,
+        "intent": "UNKNOWN"
+      },
+      {
+        "query": "stihl 452",
+        "impressions": 1,
+        "average_position": 5,
+        "intent": "MODEL_IDENTIFICATION"
+      },
+      {
+        "query": "stihl accu",
+        "impressions": 1,
+        "average_position": 2,
+        "intent": "UNKNOWN"
+      },
+      {
+        "query": "stihl bg58",
+        "impressions": 1,
+        "average_position": 6,
+        "intent": "MODEL_IDENTIFICATION"
+      },
+      {
+        "query": "stihl ms 120",
+        "impressions": 1,
+        "average_position": 8,
+        "intent": "MODEL_IDENTIFICATION"
+      },
+      {
+        "query": "stihl o21",
+        "impressions": 1,
+        "average_position": 5,
+        "intent": "UNKNOWN"
+      },
+      {
+        "query": "stihl product registratie",
+        "impressions": 1,
+        "average_position": 6,
+        "intent": "UNKNOWN"
+      },
+      {
+        "query": "stihl registratie",
+        "impressions": 1,
+        "average_position": 10,
+        "intent": "UNKNOWN"
+      },
+      {
+        "query": "stihl spark plug chart",
+        "impressions": 1,
+        "average_position": 65,
+        "intent": "UNKNOWN"
+      },
+      {
+        "query": "uitlaatdemper",
+        "impressions": 1,
+        "average_position": 24,
+        "intent": "UNKNOWN"
+      },
+      {
+        "query": "weet je het zeker",
+        "impressions": 1,
+        "average_position": 1,
+        "intent": "UNKNOWN"
+      }
+    ]
+  },
+  "priority_model_coverage": [
+    {
+      "model": "BG 86",
+      "tier": "P1",
+      "query_count": 12,
+      "impressions": 58,
+      "clicks": 1,
+      "ctr": 0.017241379310344827,
+      "average_position": 6.206896551724138,
+      "page_urls": [
+        "/bladblazers/bg-86/"
+      ],
+      "page_coverage": "PARTIAL_FAMILY_PAGE",
+      "target_url": "/bladblazers/bg-86/",
+      "status": "MEASURED_FAMILY"
+    },
+    {
+      "model": "MS 201",
+      "tier": "P1",
+      "query_count": 22,
+      "impressions": 58,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 10.172413793103448,
+      "page_urls": [
+        "/kettingzagen/ms-201-t/"
+      ],
+      "page_coverage": "PARTIAL_FAMILY_PAGE",
+      "target_url": "/kettingzagen/ms-201-t/",
+      "status": "MEASURED_FAMILY"
+    },
+    {
+      "model": "MS 200",
+      "tier": "P1",
+      "query_count": 16,
+      "impressions": 75,
+      "clicks": 1,
+      "ctr": 0.013333333333333334,
+      "average_position": 7.973333333333334,
+      "page_urls": [
+        "/kettingzagen/ms-200/",
+        "/kettingzagen/ms-200-t/"
+      ],
+      "page_coverage": "PARTIAL_FAMILY_PAGE",
+      "target_url": "/kettingzagen/ms-200/",
+      "status": "MEASURED_FAMILY"
+    },
+    {
+      "model": "BR 600",
+      "tier": "P1",
+      "query_count": 14,
+      "impressions": 89,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 14.44943820224719,
+      "page_urls": [
+        "/bladblazers/br-600/"
+      ],
+      "page_coverage": "PARTIAL_FAMILY_PAGE",
+      "target_url": "/bladblazers/br-600/",
+      "status": "MEASURED_FAMILY"
+    },
+    {
+      "model": "MS 210",
+      "tier": "P1",
+      "query_count": 13,
+      "impressions": 126,
+      "clicks": 1,
+      "ctr": 0.007936507936507936,
+      "average_position": 7.9682539682539675,
+      "page_urls": [
+        "/kettingzagen/ms-210/"
+      ],
+      "page_coverage": "PARTIAL_FAMILY_PAGE",
+      "target_url": "/kettingzagen/ms-210/",
+      "status": "MEASURED_FAMILY"
+    },
+    {
+      "model": "MS 440",
+      "tier": "P1",
+      "query_count": 10,
+      "impressions": 111,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 9.252252252252251,
+      "page_urls": [
+        "/kettingzagen/ms-440/"
+      ],
+      "page_coverage": "PARTIAL_FAMILY_PAGE",
+      "target_url": "/kettingzagen/ms-440/",
+      "status": "MEASURED_FAMILY"
+    },
+    {
+      "model": "MS 261",
+      "tier": "P1",
+      "query_count": 19,
+      "impressions": 62,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 14.758064516129032,
+      "page_urls": [
+        "/kettingzagen/ms-261/"
+      ],
+      "page_coverage": "PARTIAL_FAMILY_PAGE",
+      "target_url": "/kettingzagen/ms-261/",
+      "status": "MEASURED_FAMILY"
+    },
+    {
+      "model": "BR 500",
+      "tier": "P2",
+      "query_count": 4,
+      "impressions": 31,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 9.193548387096774,
+      "page_urls": [
+        "/bladblazers/br-500/"
+      ],
+      "page_coverage": "OWN_PAGE",
+      "target_url": "/bladblazers/br-500/",
+      "status": "MEASURED_FAMILY"
+    },
+    {
+      "model": "MS 880",
+      "tier": "P2",
+      "query_count": 10,
+      "impressions": 35,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 7.514285714285714,
+      "page_urls": [
+        "/kettingzagen/ms-880/"
+      ],
+      "page_coverage": "OWN_PAGE",
+      "target_url": "/kettingzagen/ms-880/",
+      "status": "MEASURED_FAMILY"
+    },
+    {
+      "model": "MS 362",
+      "tier": "P2",
+      "query_count": 8,
+      "impressions": 47,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 11.76595744680851,
+      "page_urls": [
+        "/kettingzagen/ms-362/"
+      ],
+      "page_coverage": "OWN_PAGE",
+      "target_url": "/kettingzagen/ms-362/",
+      "status": "MEASURED_FAMILY"
+    },
+    {
+      "model": "MS 170",
+      "tier": "P2",
+      "query_count": 10,
+      "impressions": 22,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 13.318181818181818,
+      "page_urls": [
+        "/kettingzagen/ms-170/"
+      ],
+      "page_coverage": "PARTIAL_FAMILY_PAGE",
+      "target_url": "/kettingzagen/ms-170/",
+      "status": "MEASURED_FAMILY"
+    },
+    {
+      "model": "MS 461",
+      "tier": "P2",
+      "query_count": 4,
+      "impressions": 27,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 10.518518518518519,
+      "page_urls": [
+        "/kettingzagen/ms-461/"
+      ],
+      "page_coverage": "OWN_PAGE",
+      "target_url": "/kettingzagen/ms-461/",
+      "status": "MEASURED_FAMILY"
+    },
+    {
+      "model": "FS 80",
+      "tier": "P2",
+      "query_count": 7,
+      "impressions": 18,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 10,
+      "page_urls": [
+        "/bosmaaiers/fs-80/"
+      ],
+      "page_coverage": "OWN_PAGE",
+      "target_url": "/bosmaaiers/fs-80/",
+      "status": "MEASURED_FAMILY"
+    },
+    {
+      "model": "BR 800",
+      "tier": "P2",
+      "query_count": 5,
+      "impressions": 11,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 7.363636363636363,
+      "page_urls": [
+        "/bladblazers/br-800/"
+      ],
+      "page_coverage": "OWN_PAGE",
+      "target_url": "/bladblazers/br-800/",
+      "status": "MEASURED_FAMILY"
+    },
+    {
+      "model": "FS 100",
+      "tier": "P3",
+      "query_count": 4,
+      "impressions": 11,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 6.545454545454546,
+      "page_urls": [
+        "/bosmaaiers/fs-100/"
+      ],
+      "page_coverage": "PARTIAL_FAMILY_PAGE",
+      "target_url": "/bosmaaiers/fs-100/",
+      "status": "MEASURED_FAMILY"
+    },
+    {
+      "model": "MS 390",
+      "tier": "P3",
+      "query_count": 3,
+      "impressions": 12,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 8.5,
+      "page_urls": [
+        "/kettingzagen/ms-390/"
+      ],
+      "page_coverage": "OWN_PAGE",
+      "target_url": "/kettingzagen/ms-390/",
+      "status": "MEASURED_FAMILY"
+    },
+    {
+      "model": "MS 250",
+      "tier": "P3",
+      "query_count": 5,
+      "impressions": 9,
+      "clicks": 1,
+      "ctr": 0.1111111111111111,
+      "average_position": 9.666666666666666,
+      "page_urls": [
+        "/kettingzagen/ms-250/"
+      ],
+      "page_coverage": "OWN_PAGE",
+      "target_url": "/kettingzagen/ms-250/",
+      "status": "MEASURED_FAMILY"
+    },
+    {
+      "model": "FS 90",
+      "tier": "P3",
+      "query_count": 5,
+      "impressions": 9,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 15.222222222222221,
+      "page_urls": [
+        "/bosmaaiers/fs-90/"
+      ],
+      "page_coverage": "OWN_PAGE",
+      "target_url": "/bosmaaiers/fs-90/",
+      "status": "MEASURED_FAMILY"
+    },
+    {
+      "model": "MS 181",
+      "tier": "P3",
+      "query_count": 6,
+      "impressions": 9,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 10.333333333333334,
+      "page_urls": [
+        "/kettingzagen/ms-181/"
+      ],
+      "page_coverage": "OWN_PAGE",
+      "target_url": "/kettingzagen/ms-181/",
+      "status": "MEASURED_FAMILY"
+    },
+    {
+      "model": "MS 361",
+      "tier": "P3",
+      "query_count": 2,
+      "impressions": 6,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 8.666666666666666,
+      "page_urls": [
+        "/kettingzagen/ms-361/"
+      ],
+      "page_coverage": "OWN_PAGE",
+      "target_url": "/kettingzagen/ms-361/",
+      "status": "MEASURED_FAMILY"
+    }
+  ],
+  "families": [
+    {
+      "model_family": "MS 210",
+      "queries": 13,
+      "impressions": 126,
+      "clicks": 1,
+      "ctr": 0.007936507936507936,
+      "average_position": 7.9682539682539675,
+      "variants": [
+        "C"
+      ],
+      "models": [
+        "MS 210",
+        "MS 210 C"
+      ],
+      "page_urls": [
+        "/kettingzagen/ms-210/"
+      ],
+      "has_page": true,
+      "page_coverage": "PARTIAL_FAMILY_PAGE",
+      "primary_intent": "MODEL_IDENTIFICATION",
+      "top_queries": [
+        {
+          "query": "stihl ms 210",
+          "impressions": 69,
+          "clicks": 1,
+          "average_position": 8.202898550724637
+        },
+        {
+          "query": "stihl ms210",
+          "impressions": 28,
+          "clicks": 0,
+          "average_position": 7.5
+        },
+        {
+          "query": "stihl ms 210 c",
+          "impressions": 6,
+          "clicks": 0,
+          "average_position": 8.666666666666666
+        },
+        {
+          "query": "stihl 210",
+          "impressions": 5,
+          "clicks": 0,
+          "average_position": 9
+        },
+        {
+          "query": "ms 210 stihl",
+          "impressions": 4,
+          "clicks": 0,
+          "average_position": 7.75
+        }
+      ]
+    },
+    {
+      "model_family": "MS 440",
+      "queries": 10,
+      "impressions": 111,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 9.252252252252251,
+      "variants": [
+        "VUE"
+      ],
+      "models": [
+        "MS 440",
+        "MS 440 VUE"
+      ],
+      "page_urls": [
+        "/kettingzagen/ms-440/"
+      ],
+      "has_page": true,
+      "page_coverage": "PARTIAL_FAMILY_PAGE",
+      "primary_intent": "MODEL_IDENTIFICATION",
+      "top_queries": [
+        {
+          "query": "stihl 440 ms",
+          "impressions": 45,
+          "clicks": 0,
+          "average_position": 9.422222222222222
+        },
+        {
+          "query": "ms 440 stihl",
+          "impressions": 26,
+          "clicks": 0,
+          "average_position": 7.961538461538462
+        },
+        {
+          "query": "stihl ms 440",
+          "impressions": 20,
+          "clicks": 0,
+          "average_position": 8.5
+        },
+        {
+          "query": "stihl ms440",
+          "impressions": 12,
+          "clicks": 0,
+          "average_position": 8.416666666666668
+        },
+        {
+          "query": "ms 440",
+          "impressions": 2,
+          "clicks": 0,
+          "average_position": 10
+        }
+      ]
+    },
+    {
+      "model_family": "BR 600",
+      "queries": 14,
+      "impressions": 89,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 14.44943820224719,
+      "variants": [
+        "BR"
+      ],
+      "models": [
+        "BR 600",
+        "null BR"
+      ],
+      "page_urls": [
+        "/bladblazers/br-600/"
+      ],
+      "has_page": true,
+      "page_coverage": "PARTIAL_FAMILY_PAGE",
+      "primary_intent": "MODEL_IDENTIFICATION",
+      "top_queries": [
+        {
+          "query": "stihl br 600",
+          "impressions": 22,
+          "clicks": 0,
+          "average_position": 13.681818181818182
+        },
+        {
+          "query": "stihl br600",
+          "impressions": 17,
+          "clicks": 0,
+          "average_position": 12.529411764705882
+        },
+        {
+          "query": "stihl bladblazer br 600",
+          "impressions": 12,
+          "clicks": 0,
+          "average_position": 20.833333333333332
+        },
+        {
+          "query": "stihl br 600 onderdelen",
+          "impressions": 12,
+          "clicks": 0,
+          "average_position": 8.166666666666668
+        },
+        {
+          "query": "br600 stihl",
+          "impressions": 7,
+          "clicks": 0,
+          "average_position": 21.428571428571427
+        }
+      ]
+    },
+    {
+      "model_family": "MS 200",
+      "queries": 16,
+      "impressions": 75,
+      "clicks": 1,
+      "ctr": 0.013333333333333334,
+      "average_position": 7.973333333333334,
+      "variants": [
+        "T"
+      ],
+      "models": [
+        "MS 200",
+        "MS 200 T"
+      ],
+      "page_urls": [
+        "/kettingzagen/ms-200/",
+        "/kettingzagen/ms-200-t/"
+      ],
+      "has_page": true,
+      "page_coverage": "PARTIAL_FAMILY_PAGE",
+      "primary_intent": "MODEL_IDENTIFICATION",
+      "top_queries": [
+        {
+          "query": "stihl ms 200",
+          "impressions": 19,
+          "clicks": 0,
+          "average_position": 9.631578947368421
+        },
+        {
+          "query": "stihl ms200",
+          "impressions": 13,
+          "clicks": 1,
+          "average_position": 8.692307692307693
+        },
+        {
+          "query": "ms 200",
+          "impressions": 10,
+          "clicks": 0,
+          "average_position": 7.1
+        },
+        {
+          "query": "stihl ms 200 t",
+          "impressions": 10,
+          "clicks": 0,
+          "average_position": 7
+        },
+        {
+          "query": "sthil ms 200",
+          "impressions": 5,
+          "clicks": 0,
+          "average_position": 8.4
+        }
+      ]
+    },
+    {
+      "model_family": "MS 261",
+      "queries": 19,
+      "impressions": 62,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 14.758064516129032,
+      "variants": [
+        "C",
+        "M",
+        "MS"
+      ],
+      "models": [
+        "MS 261",
+        "MS 261 C",
+        "MS 261 M",
+        "MS 261 MS"
+      ],
+      "page_urls": [
+        "/kettingzagen/ms-261/"
+      ],
+      "has_page": true,
+      "page_coverage": "PARTIAL_FAMILY_PAGE",
+      "primary_intent": "MODEL_IDENTIFICATION",
+      "top_queries": [
+        {
+          "query": "stihl ms 261",
+          "impressions": 18,
+          "clicks": 0,
+          "average_position": 17.38888888888889
+        },
+        {
+          "query": "ms261 stihl",
+          "impressions": 7,
+          "clicks": 0,
+          "average_position": 16.285714285714285
+        },
+        {
+          "query": "261 ms stihl",
+          "impressions": 4,
+          "clicks": 0,
+          "average_position": 14
+        },
+        {
+          "query": "stihl ms 261 c onderdelen",
+          "impressions": 4,
+          "clicks": 0,
+          "average_position": 8
+        },
+        {
+          "query": "stihl ms 261 m s",
+          "impressions": 4,
+          "clicks": 0,
+          "average_position": 15
+        }
+      ]
+    },
+    {
+      "model_family": "BG 86",
+      "queries": 12,
+      "impressions": 58,
+      "clicks": 1,
+      "ctr": 0.017241379310344827,
+      "average_position": 6.206896551724138,
+      "variants": [
+        "C",
+        "D"
+      ],
+      "models": [
+        "BG 86",
+        "BG 86 C",
+        "BG 86 D"
+      ],
+      "page_urls": [
+        "/bladblazers/bg-86/"
+      ],
+      "has_page": true,
+      "page_coverage": "PARTIAL_FAMILY_PAGE",
+      "primary_intent": "PARTS_CATALOG",
+      "top_queries": [
+        {
+          "query": "stihl bg 86 onderdelen",
+          "impressions": 38,
+          "clicks": 1,
+          "average_position": 5.131578947368421
+        },
+        {
+          "query": "stihl bg86 parts diagram",
+          "impressions": 5,
+          "clicks": 0,
+          "average_position": 7.4
+        },
+        {
+          "query": "stihl bg 86 carburetor",
+          "impressions": 4,
+          "clicks": 0,
+          "average_position": 6.25
+        },
+        {
+          "query": "stihl bg 86 parts",
+          "impressions": 2,
+          "clicks": 0,
+          "average_position": 19
+        },
+        {
+          "query": "stihl bg 86 parts diagram",
+          "impressions": 2,
+          "clicks": 0,
+          "average_position": 6
+        }
+      ]
+    },
+    {
+      "model_family": "MS 201",
+      "queries": 22,
+      "impressions": 58,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 10.172413793103448,
+      "variants": [
+        "TC",
+        "T"
+      ],
+      "models": [
+        "null TC",
+        "null T",
+        "MS 201",
+        "MS 201 TC",
+        "MS 201 T"
+      ],
+      "page_urls": [
+        "/kettingzagen/ms-201-t/"
+      ],
+      "has_page": true,
+      "page_coverage": "PARTIAL_FAMILY_PAGE",
+      "primary_intent": "MODEL_IDENTIFICATION",
+      "top_queries": [
+        {
+          "query": "ms201tc",
+          "impressions": 8,
+          "clicks": 0,
+          "average_position": 8.25
+        },
+        {
+          "query": "stihl ms 201 tc onderdelen",
+          "impressions": 8,
+          "clicks": 0,
+          "average_position": 8.25
+        },
+        {
+          "query": "stihl ms 201 tc",
+          "impressions": 6,
+          "clicks": 0,
+          "average_position": 11.333333333333334
+        },
+        {
+          "query": "stihl ms 201t",
+          "impressions": 6,
+          "clicks": 0,
+          "average_position": 10.666666666666666
+        },
+        {
+          "query": "stihl ms 201",
+          "impressions": 4,
+          "clicks": 0,
+          "average_position": 11.5
+        }
+      ]
+    },
+    {
+      "model_family": "MS 362",
+      "queries": 8,
+      "impressions": 47,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 11.76595744680851,
+      "variants": [],
+      "models": [
+        "MS 362"
+      ],
+      "page_urls": [
+        "/kettingzagen/ms-362/"
+      ],
+      "has_page": true,
+      "page_coverage": "OWN_PAGE",
+      "primary_intent": "MODEL_IDENTIFICATION",
+      "top_queries": [
+        {
+          "query": "stihl ms 362",
+          "impressions": 15,
+          "clicks": 0,
+          "average_position": 12.8
+        },
+        {
+          "query": "stihl ms362",
+          "impressions": 14,
+          "clicks": 0,
+          "average_position": 10.5
+        },
+        {
+          "query": "ms 362 stihl",
+          "impressions": 7,
+          "clicks": 0,
+          "average_position": 12.285714285714286
+        },
+        {
+          "query": "stihl 362",
+          "impressions": 5,
+          "clicks": 0,
+          "average_position": 13
+        },
+        {
+          "query": "stihl 362 ms",
+          "impressions": 3,
+          "clicks": 0,
+          "average_position": 13.666666666666666
+        }
+      ]
+    },
+    {
+      "model_family": "MS 880",
+      "queries": 10,
+      "impressions": 35,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 7.514285714285714,
+      "variants": [],
+      "models": [
+        "MS 880"
+      ],
+      "page_urls": [
+        "/kettingzagen/ms-880/"
+      ],
+      "has_page": true,
+      "page_coverage": "OWN_PAGE",
+      "primary_intent": "MODEL_IDENTIFICATION",
+      "top_queries": [
+        {
+          "query": "stihl ms 880",
+          "impressions": 13,
+          "clicks": 0,
+          "average_position": 7
+        },
+        {
+          "query": "stihl 880",
+          "impressions": 9,
+          "clicks": 0,
+          "average_position": 5.222222222222222
+        },
+        {
+          "query": "ms880 stihl",
+          "impressions": 3,
+          "clicks": 0,
+          "average_position": 5
+        },
+        {
+          "query": "stihl ms880",
+          "impressions": 3,
+          "clicks": 0,
+          "average_position": 5
+        },
+        {
+          "query": "ms880",
+          "impressions": 2,
+          "clicks": 0,
+          "average_position": 8
+        }
+      ]
+    },
+    {
+      "model_family": "BR 500",
+      "queries": 4,
+      "impressions": 31,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 9.193548387096774,
+      "variants": [],
+      "models": [
+        "BR 500"
+      ],
+      "page_urls": [
+        "/bladblazers/br-500/"
+      ],
+      "has_page": true,
+      "page_coverage": "OWN_PAGE",
+      "primary_intent": "MODEL_IDENTIFICATION",
+      "top_queries": [
+        {
+          "query": "stihl br 500",
+          "impressions": 25,
+          "clicks": 0,
+          "average_position": 9.6
+        },
+        {
+          "query": "stihl br500",
+          "impressions": 3,
+          "clicks": 0,
+          "average_position": 6.666666666666667
+        },
+        {
+          "query": "br 500 stihl",
+          "impressions": 2,
+          "clicks": 0,
+          "average_position": 8
+        },
+        {
+          "query": "br500 stihl",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 9
+        }
+      ]
+    },
+    {
+      "model_family": "MS 461",
+      "queries": 4,
+      "impressions": 27,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 10.518518518518519,
+      "variants": [],
+      "models": [
+        "MS 461"
+      ],
+      "page_urls": [
+        "/kettingzagen/ms-461/"
+      ],
+      "has_page": true,
+      "page_coverage": "OWN_PAGE",
+      "primary_intent": "MODEL_IDENTIFICATION",
+      "top_queries": [
+        {
+          "query": "stihl ms 461",
+          "impressions": 21,
+          "clicks": 0,
+          "average_position": 11.047619047619047
+        },
+        {
+          "query": "ms 461",
+          "impressions": 3,
+          "clicks": 0,
+          "average_position": 7.333333333333333
+        },
+        {
+          "query": "ms 461 stihl",
+          "impressions": 2,
+          "clicks": 0,
+          "average_position": 10.5
+        },
+        {
+          "query": "sthil ms461",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 9
+        }
+      ]
+    },
+    {
+      "model_family": "MS 170",
+      "queries": 10,
+      "impressions": 22,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 13.318181818181818,
+      "variants": [
+        "C"
+      ],
+      "models": [
+        "MS 170",
+        "MS 170 C"
+      ],
+      "page_urls": [
+        "/kettingzagen/ms-170/"
+      ],
+      "has_page": true,
+      "page_coverage": "PARTIAL_FAMILY_PAGE",
+      "primary_intent": "MODEL_IDENTIFICATION",
+      "top_queries": [
+        {
+          "query": "stihl ms 170",
+          "impressions": 6,
+          "clicks": 0,
+          "average_position": 11.833333333333334
+        },
+        {
+          "query": "stihl ms 170 onderdelen",
+          "impressions": 6,
+          "clicks": 0,
+          "average_position": 6.166666666666667
+        },
+        {
+          "query": "ms 170 stihl",
+          "impressions": 3,
+          "clicks": 0,
+          "average_position": 41.666666666666664
+        },
+        {
+          "query": "170 ms stihl",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 11
+        },
+        {
+          "query": "ms 170",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 1
+        }
+      ]
+    },
+    {
+      "model_family": "FS 80",
+      "queries": 7,
+      "impressions": 18,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 10,
+      "variants": [],
+      "models": [
+        "FS 80"
+      ],
+      "page_urls": [
+        "/bosmaaiers/fs-80/"
+      ],
+      "has_page": true,
+      "page_coverage": "OWN_PAGE",
+      "primary_intent": "MODEL_IDENTIFICATION",
+      "top_queries": [
+        {
+          "query": "stihl fs 80",
+          "impressions": 6,
+          "clicks": 0,
+          "average_position": 7.166666666666667
+        },
+        {
+          "query": "fs80",
+          "impressions": 4,
+          "clicks": 0,
+          "average_position": 21
+        },
+        {
+          "query": "stihl fs80",
+          "impressions": 3,
+          "clicks": 0,
+          "average_position": 5
+        },
+        {
+          "query": "fs80 stihl",
+          "impressions": 2,
+          "clicks": 0,
+          "average_position": 8.5
+        },
+        {
+          "query": "fs 80",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 9
+        }
+      ]
+    },
+    {
+      "model_family": "MS 390",
+      "queries": 3,
+      "impressions": 12,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 8.5,
+      "variants": [],
+      "models": [
+        "MS 390"
+      ],
+      "page_urls": [
+        "/kettingzagen/ms-390/"
+      ],
+      "has_page": true,
+      "page_coverage": "OWN_PAGE",
+      "primary_intent": "MODEL_IDENTIFICATION",
+      "top_queries": [
+        {
+          "query": "stihl ms390",
+          "impressions": 6,
+          "clicks": 0,
+          "average_position": 9.5
+        },
+        {
+          "query": "stihl ms 390",
+          "impressions": 5,
+          "clicks": 0,
+          "average_position": 7.8
+        },
+        {
+          "query": "ms 390",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 6
+        }
+      ]
+    },
+    {
+      "model_family": "BR 800",
+      "queries": 5,
+      "impressions": 11,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 7.363636363636363,
+      "variants": [],
+      "models": [
+        "BR 800"
+      ],
+      "page_urls": [
+        "/bladblazers/br-800/"
+      ],
+      "has_page": true,
+      "page_coverage": "OWN_PAGE",
+      "primary_intent": "MODEL_IDENTIFICATION",
+      "top_queries": [
+        {
+          "query": "stihl br 800 onderdelen",
+          "impressions": 4,
+          "clicks": 0,
+          "average_position": 7.5
+        },
+        {
+          "query": "stihl bladblazer br 800",
+          "impressions": 3,
+          "clicks": 0,
+          "average_position": 8
+        },
+        {
+          "query": "stihl br 800",
+          "impressions": 2,
+          "clicks": 0,
+          "average_position": 8.5
+        },
+        {
+          "query": "br 800 stihl",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 2
+        },
+        {
+          "query": "stihl br800",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 8
+        }
+      ]
+    },
+    {
+      "model_family": "FS 100",
+      "queries": 4,
+      "impressions": 11,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 6.545454545454546,
+      "variants": [
+        "R"
+      ],
+      "models": [
+        "FS 100",
+        "FS 100 R"
+      ],
+      "page_urls": [
+        "/bosmaaiers/fs-100/"
+      ],
+      "has_page": true,
+      "page_coverage": "PARTIAL_FAMILY_PAGE",
+      "primary_intent": "MODEL_IDENTIFICATION",
+      "top_queries": [
+        {
+          "query": "stihl fs 100",
+          "impressions": 5,
+          "clicks": 0,
+          "average_position": 5.4
+        },
+        {
+          "query": "stihl fs 100 r",
+          "impressions": 3,
+          "clicks": 0,
+          "average_position": 8.333333333333332
+        },
+        {
+          "query": "fs 100",
+          "impressions": 2,
+          "clicks": 0,
+          "average_position": 6
+        },
+        {
+          "query": "stihl fs100",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 8
+        }
+      ]
+    },
+    {
+      "model_family": "MS 250",
+      "queries": 5,
+      "impressions": 9,
+      "clicks": 1,
+      "ctr": 0.1111111111111111,
+      "average_position": 9.666666666666666,
+      "variants": [],
+      "models": [
+        "MS 250"
+      ],
+      "page_urls": [
+        "/kettingzagen/ms-250/"
+      ],
+      "has_page": true,
+      "page_coverage": "OWN_PAGE",
+      "primary_intent": "MODEL_IDENTIFICATION",
+      "top_queries": [
+        {
+          "query": "stihl ms 250",
+          "impressions": 4,
+          "clicks": 0,
+          "average_position": 10
+        },
+        {
+          "query": "ms 250 stihl",
+          "impressions": 2,
+          "clicks": 0,
+          "average_position": 9.5
+        },
+        {
+          "query": "sthil ms 250",
+          "impressions": 1,
+          "clicks": 1,
+          "average_position": 11
+        },
+        {
+          "query": "stihl ms250",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 11
+        },
+        {
+          "query": "stihl ms250 parts",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 6
+        }
+      ]
+    },
+    {
+      "model_family": "FS 90",
+      "queries": 5,
+      "impressions": 9,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 15.222222222222221,
+      "variants": [],
+      "models": [
+        "FS 90"
+      ],
+      "page_urls": [
+        "/bosmaaiers/fs-90/"
+      ],
+      "has_page": true,
+      "page_coverage": "OWN_PAGE",
+      "primary_intent": "MODEL_IDENTIFICATION",
+      "top_queries": [
+        {
+          "query": "stihl fs 90",
+          "impressions": 3,
+          "clicks": 0,
+          "average_position": 5
+        },
+        {
+          "query": "stihl fs90 parts diagram",
+          "impressions": 3,
+          "clicks": 0,
+          "average_position": 35.666666666666664
+        },
+        {
+          "query": "fs 90",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 2
+        },
+        {
+          "query": "fs90 stihl",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 7
+        },
+        {
+          "query": "stihl fs90",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 6
+        }
+      ]
+    },
+    {
+      "model_family": "MS 181",
+      "queries": 6,
+      "impressions": 9,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 10.333333333333334,
+      "variants": [],
+      "models": [
+        "MS 181"
+      ],
+      "page_urls": [
+        "/kettingzagen/ms-181/"
+      ],
+      "has_page": true,
+      "page_coverage": "OWN_PAGE",
+      "primary_intent": "MODEL_IDENTIFICATION",
+      "top_queries": [
+        {
+          "query": "stihl ms 181",
+          "impressions": 3,
+          "clicks": 0,
+          "average_position": 10.666666666666666
+        },
+        {
+          "query": "stihl 181",
+          "impressions": 2,
+          "clicks": 0,
+          "average_position": 10
+        },
+        {
+          "query": "ms 181",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 8
+        },
+        {
+          "query": "ms 181 stihl",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 10
+        },
+        {
+          "query": "ms181 stihl",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 11
+        }
+      ]
+    },
+    {
+      "model_family": "MS 361",
+      "queries": 2,
+      "impressions": 6,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 8.666666666666666,
+      "variants": [],
+      "models": [
+        "MS 361"
+      ],
+      "page_urls": [
+        "/kettingzagen/ms-361/"
+      ],
+      "has_page": true,
+      "page_coverage": "OWN_PAGE",
+      "primary_intent": "MODEL_IDENTIFICATION",
+      "top_queries": [
+        {
+          "query": "ms361 stihl",
+          "impressions": 5,
+          "clicks": 0,
+          "average_position": 7.8
+        },
+        {
+          "query": "stihl ms361",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 13
+        }
+      ]
+    },
+    {
+      "model_family": "MSA 120",
+      "queries": 4,
+      "impressions": 6,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 9.166666666666666,
+      "variants": [],
+      "models": [
+        "MSA 120"
+      ],
+      "page_urls": [
+        "/kettingzagen/msa-120/"
+      ],
+      "has_page": true,
+      "page_coverage": "OWN_PAGE",
+      "primary_intent": "MODEL_IDENTIFICATION",
+      "top_queries": [
+        {
+          "query": "stihl msa 120",
+          "impressions": 3,
+          "clicks": 0,
+          "average_position": 9.333333333333334
+        },
+        {
+          "query": "msa 120",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 11
+        },
+        {
+          "query": "msa120",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 7
+        },
+        {
+          "query": "stihl msa120",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 9
+        }
+      ]
+    },
+    {
+      "model_family": "SR 420",
+      "queries": 3,
+      "impressions": 6,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 6.666666666666667,
+      "variants": [],
+      "models": [
+        "SR 420"
+      ],
+      "page_urls": [
+        "/nevelspuiten/sr-420/"
+      ],
+      "has_page": true,
+      "page_coverage": "OWN_PAGE",
+      "primary_intent": "MODEL_IDENTIFICATION",
+      "top_queries": [
+        {
+          "query": "sr420",
+          "impressions": 3,
+          "clicks": 0,
+          "average_position": 6
+        },
+        {
+          "query": "sr 420",
+          "impressions": 2,
+          "clicks": 0,
+          "average_position": 9
+        },
+        {
+          "query": "stihl sr 420",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 4
+        }
+      ]
+    },
+    {
+      "model_family": "FS 300",
+      "queries": 3,
+      "impressions": 5,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 6,
+      "variants": [],
+      "models": [
+        "FS 300"
+      ],
+      "page_urls": [
+        "/bosmaaiers/fs-300/"
+      ],
+      "has_page": true,
+      "page_coverage": "OWN_PAGE",
+      "primary_intent": "MODEL_IDENTIFICATION",
+      "top_queries": [
+        {
+          "query": "fs300 stihl",
+          "impressions": 2,
+          "clicks": 0,
+          "average_position": 8.5
+        },
+        {
+          "query": "stihl fs300",
+          "impressions": 2,
+          "clicks": 0,
+          "average_position": 3.5
+        },
+        {
+          "query": "stihl fs 300",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 6
+        }
+      ]
+    },
+    {
+      "model_family": "BG 72",
+      "queries": 3,
+      "impressions": 4,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 3.25,
+      "variants": [],
+      "models": [
+        "BG 72"
+      ],
+      "page_urls": [
+        "/bladblazers/bg-72/"
+      ],
+      "has_page": true,
+      "page_coverage": "OWN_PAGE",
+      "primary_intent": "MODEL_IDENTIFICATION",
+      "top_queries": [
+        {
+          "query": "stihl bg72",
+          "impressions": 2,
+          "clicks": 0,
+          "average_position": 2.5
+        },
+        {
+          "query": "bg72 stihl",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 5
+        },
+        {
+          "query": "stihl bg 72",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 3
+        }
+      ]
+    },
+    {
+      "model_family": "HS 202",
+      "queries": 2,
+      "impressions": 3,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 2,
+      "variants": [],
+      "models": [
+        "HS 202"
+      ],
+      "page_urls": [
+        "/heggenscharen/hs-202/"
+      ],
+      "has_page": true,
+      "page_coverage": "OWN_PAGE",
+      "primary_intent": "MODEL_IDENTIFICATION",
+      "top_queries": [
+        {
+          "query": "hs 202",
+          "impressions": 2,
+          "clicks": 0,
+          "average_position": 1
+        },
+        {
+          "query": "stihl 202",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 4
+        }
+      ]
+    },
+    {
+      "model_family": "HSE 81",
+      "queries": 2,
+      "impressions": 3,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 6.333333333333333,
+      "variants": [],
+      "models": [
+        "HSE 81"
+      ],
+      "page_urls": [
+        "/heggenscharen/hse-81/"
+      ],
+      "has_page": true,
+      "page_coverage": "OWN_PAGE",
+      "primary_intent": "MODEL_IDENTIFICATION",
+      "top_queries": [
+        {
+          "query": "stihl hse 81",
+          "impressions": 2,
+          "clicks": 0,
+          "average_position": 6
+        },
+        {
+          "query": "hse 81 stihl",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 7
+        }
+      ]
+    },
+    {
+      "model_family": "MS 150",
+      "queries": 3,
+      "impressions": 3,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 8,
+      "variants": [],
+      "models": [
+        "MS 150"
+      ],
+      "page_urls": [
+        "/kettingzagen/ms-150/"
+      ],
+      "has_page": true,
+      "page_coverage": "OWN_PAGE",
+      "primary_intent": "MODEL_IDENTIFICATION",
+      "top_queries": [
+        {
+          "query": "ms 150 stihl",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 9
+        },
+        {
+          "query": "ms150 stihl",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 7
+        },
+        {
+          "query": "stihl ms 150",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 8
+        }
+      ]
+    },
+    {
+      "model_family": "HT 75",
+      "queries": 1,
+      "impressions": 3,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 3.6666666666666665,
+      "variants": [],
+      "models": [
+        "HT 75"
+      ],
+      "page_urls": [
+        "/kettingzagen/ht-75/"
+      ],
+      "has_page": true,
+      "page_coverage": "OWN_PAGE",
+      "primary_intent": "MODEL_IDENTIFICATION",
+      "top_queries": [
+        {
+          "query": "stihl ht 75",
+          "impressions": 3,
+          "clicks": 0,
+          "average_position": 3.6666666666666665
+        }
+      ]
+    },
+    {
+      "model_family": "FS 106",
+      "queries": 2,
+      "impressions": 2,
+      "clicks": 1,
+      "ctr": 0.5,
+      "average_position": 3.5,
+      "variants": [],
+      "models": [
+        "FS 106"
+      ],
+      "page_urls": [
+        "/bosmaaiers/fs-106/"
+      ],
+      "has_page": true,
+      "page_coverage": "OWN_PAGE",
+      "primary_intent": "MODEL_IDENTIFICATION",
+      "top_queries": [
+        {
+          "query": "stihl fs 106",
+          "impressions": 1,
+          "clicks": 1,
+          "average_position": 4
+        },
+        {
+          "query": "fs106",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 3
+        }
+      ]
+    },
+    {
+      "model_family": "017",
+      "queries": 2,
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 15,
+      "variants": [],
+      "models": [],
+      "page_urls": [
+        "/kettingzagen/017/"
+      ],
+      "has_page": true,
+      "page_coverage": "OWN_PAGE",
+      "primary_intent": "MODEL_IDENTIFICATION",
+      "top_queries": [
+        {
+          "query": "017 stihl",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 5
+        },
+        {
+          "query": "stihl 017 technische daten",
+          "impressions": 1,
+          "clicks": 0,
+          "average_position": 25
+        }
+      ]
+    }
+  ],
+  "cannibalization": {
+    "basis": "TARGET_URL_ANALYSIS",
+    "query_page_data_available": false,
+    "query_conflicts": [],
+    "model_conflicts": [],
+    "cannibalization_detected": false
+  },
+  "not_measured": [
+    "nieuwe versus dalende zoekwoorden (geen eerdere export)",
+    "daadwerkelijke query/page-vertoningen (niet in de export)",
+    "conversies en omzet per zoekwoord",
+    "directe koopmogelijkheden per zoekwoord"
+  ]
+}
