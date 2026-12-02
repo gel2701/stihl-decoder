@@ -95,7 +95,7 @@ ok(!/Gegarandeerd passend op/.test(html), 'Geen verboden pasvormclaim');
 // 5. Database monitor: alleen werkelijke aantallen.
 const monitorStats = collectDatabaseMonitorStats({ models: [baseModel] }, { cache: false });
 eq(monitorStats.canonicalPartCount, 18480, 'Canonieke onderdelen moeten exact 18.480 zijn');
-eq(monitorStats.verifiedAmazonOfferCount, 3226, 'Geverifieerde Amazon-records moeten exact 3.226 zijn');
+eq(monitorStats.verifiedAmazonOfferCount, 3263, 'Geverifieerde Amazon-records moeten exact 3.263 zijn');
 eq(monitorStats.ebayActiveOffers, 7894, 'Actieve eBay-aanbiedingen moeten exact 7.894 zijn');
 eq(monitorStats.modelPartFitmentCount, 181394, 'Model-onderdeelkoppelingen moeten exact 181.394 zijn');
 ok(Number.isFinite(monitorStats.sitemapUrlCount) && monitorStats.sitemapUrlCount >= 800, 'Sitemap moet de structurele URL-set bevatten');
@@ -163,6 +163,6 @@ ok(signals.status === 'MEASURED_GSC' && signals.queries.length > 0, 'MS 201 TC h
 
 console.log(`✅ Phase 104: ${assertions} assertions passed`);
 console.log('   - kennisblok: bewijs-only, ontbrekend = "niet gedocumenteerd"');
-console.log('   - database monitor: 18.480 onderdelen, 3.226 Amazon-records, 7.894 eBay-aanbiedingen');
+console.log('   - database monitor: 18.480 onderdelen, 3.263 Amazon-records, 7.894 eBay-aanbiedingen');
 console.log('   - GSC: 4.002 vertoningen, 143 klikken, 318 zoekvragen, per-zoekwoord metrieken NOT_MEASURED');
 console.log('   - modelmapping zonder MS 200/MS 200 T of MS 201/MS 201 TC samen te voegen');

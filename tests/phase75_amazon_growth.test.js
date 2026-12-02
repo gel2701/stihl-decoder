@@ -201,7 +201,9 @@ describe('Phase 75: Commercial Expansion to Milestone 50 Verified Offers', () =>
       'QASULER', 'Reinica', 'SPERTEK', 'VAINELY', 'WDSMGSDL', 'YHLXXM',
       'YUANTUO', 'ZHANGPYOZ', 'ZJNGCJLJAD', 'oipwtfbq',
       // Phase 100 Amazon expansion brands: verified live single-unit listings carrying the exact STIHL number.
-      'BIBIJIE', 'ERYUE', 'Glewi', 'Hasaller', 'HouseVibe', 'Iggniopt', 'Minhe', 'OUKENS', 'SagaSave'
+      'BIBIJIE', 'ERYUE', 'Glewi', 'Hasaller', 'HouseVibe', 'Iggniopt', 'Minhe', 'OUKENS', 'SagaSave',
+      // Phase 101 Amazon evidence recovery & expansion brands: verified live single-unit listings carrying the exact STIHL number.
+      'Carylozet', 'ERDHFG', 'GOIPKO', 'KHIronHive', 'WMParts USA'
     ]);
 
     for (const offer of activeOffers) {

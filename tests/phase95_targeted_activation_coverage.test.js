@@ -47,7 +47,7 @@ const checksDe = read('output/phase95/product_checks_amazon_de.json');
 
 const activeOffers = registryDoc.offers.filter(o => o.status === 'ACTIVE');
 const phase95Offers = registryDoc.offers.filter(o => o.status === 'ACTIVE' && /^Phase 95:/.test(o.status_reason || ''));
-const baselineOffers = registryDoc.offers.filter(o => o.status === 'ACTIVE' && !/^Phase (?:95|100):/.test(o.status_reason || ''));
+const baselineOffers = registryDoc.offers.filter(o => o.status === 'ACTIVE' && !/^Phase (?:95|10[01]):/.test(o.status_reason || ''));
 
 test('Phase 95 — 1. evaluateTechnicalFit95 accepts verified NL/DE compounds and rejects unsafe mismatches', () => {
   // Positive controls
