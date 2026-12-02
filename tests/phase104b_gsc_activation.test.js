@@ -201,10 +201,10 @@ ok(!intentHtml.includes('geen losse vertoningen'), 'De oude NOT_MEASURED-tekst m
 // 10. Database monitor: VERIFIED en ACTIVE gescheiden.
 resetDatabaseMonitorCache();
 const stats = collectDatabaseMonitorStats(database, { cache: false });
-eq(stats.verifiedAmazonOfferCount, 3226, 'Geverifieerde Amazon-records moeten 3.226 zijn');
-eq(stats.activeAmazonOfferCount, 3170, 'Actief getoonde Amazon-aanbiedingen moeten 3.170 zijn');
-eq(stats.amazonMarketplaceCounts['amazon.nl'], 1483, 'Amazon.nl moet 1.483 actieve aanbiedingen hebben');
-eq(stats.amazonMarketplaceCounts['amazon.de'], 1687, 'Amazon.de moet 1.687 actieve aanbiedingen hebben');
+eq(stats.verifiedAmazonOfferCount, 3263, 'Geverifieerde Amazon-records moeten 3.263 zijn');
+eq(stats.activeAmazonOfferCount, 3207, 'Actief getoonde Amazon-aanbiedingen moeten 3.207 zijn');
+eq(stats.amazonMarketplaceCounts['amazon.nl'], 1484, 'Amazon.nl moet 1.484 actieve aanbiedingen hebben');
+eq(stats.amazonMarketplaceCounts['amazon.de'], 1723, 'Amazon.de moet 1.723 actieve aanbiedingen hebben');
 eq(stats.ebayActiveOffers, 7894, 'Actieve eBay-aanbiedingen moeten 7.894 zijn');
 eq(stats.ebayMarketplaceCounts.EBAY_NL, 5619, 'eBay.nl moet 5.619 actieve aanbiedingen hebben');
 eq(stats.ebayMarketplaceCounts.EBAY_DE, 2275, 'eBay.de moet 2.275 actieve aanbiedingen hebben');
@@ -236,7 +236,7 @@ if (previousKillSwitch === undefined) delete process.env.AMAZON_DIRECT_ASIN_ENAB
 else process.env.AMAZON_DIRECT_ASIN_ENABLED = previousKillSwitch;
 resetDatabaseMonitorCache();
 const restoredStats = collectDatabaseMonitorStats(database, { cache: false });
-eq(restoredStats.activeAmazonOfferCount, 3170, 'Na het herstellen van de kill-switch telt de monitor weer 3.170');
+eq(restoredStats.activeAmazonOfferCount, 3207, 'Na het herstellen van de kill-switch telt de monitor weer 3.207');
 
 // 13. Het wekelijkse rapport beschrijft dezelfde meting als de baseline.
 const weekly = JSON.parse(fs.readFileSync(path.join(rootDir, 'reports', 'phase104b_gsc_weekly.json'), 'utf8'));
@@ -249,4 +249,4 @@ console.log(`✅ Phase 104B: ${assertions} assertions passed`);
 console.log('   - GSC: 318 zoekvragen, 1.090 vertoningen, 14 klikken, 295 gemapt, 23 zonder landingspagina');
 console.log('   - familie-intelligentie: 20/20 prioriteitsmodellen gemeten, MS 201 niet langer NO_MEASURED_QUERY');
 console.log('   - SEO-profielen: titel, metabeschrijving, H1, intro, FAQ en variantlinks per model');
-console.log('   - monitor: 3.226 VERIFIED vs 3.170 ACTIVE Amazon, 7.894 eBay, 3.353 unieke koopbare onderdelen');
+console.log('   - monitor: 3.263 VERIFIED vs 3.207 ACTIVE Amazon, 7.894 eBay, 3.353 unieke koopbare onderdelen');

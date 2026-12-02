@@ -215,13 +215,13 @@ De bestaande ACTIVE-set is volledig behouden en niet aangepast (Two-Gate, kill-s
 
 | Marketplace | Actief | Unieke onderdelen |
 | --- | --- | --- |
-| Amazon.nl | 1.483 | — |
-| Amazon.de | 1.687 | — |
+| Amazon.nl | 1.484 | — |
+| Amazon.de | 1.723 | — |
 | eBay.nl | 5.619 | — |
 | eBay.de | 2.275 | — |
-| **Totaal** | **11.064 aanbiedingen** | **3.353 unieke onderdelen met ≥1 koopoptie** |
+| **Totaal** | **11.101 aanbiedingen** | **3.353 unieke onderdelen met ≥1 koopoptie** |
 
-Amazon: 3.226 geverifieerde records, waarvan 3.170 actief (34 suspended, 19 research, 3 geverifieerd-maar-niet-actief). Die 3 laatsten blijven in de werkvoorraad (`NEEDS_EVIDENCE`); niets is op `REJECTED` gezet zonder tegenstrijdig bewijs.
+Amazon: 3.263 geverifieerde records, waarvan 3.207 actief (34 suspended, 19 research, 3 geverifieerd-maar-niet-actief). Die 3 laatsten blijven in de werkvoorraad (`NEEDS_EVIDENCE`); niets is op `REJECTED` gezet zonder tegenstrijdig bewijs.
 
 Batchdekking van de zeven gevraagde modellen (totaal onderdelen / koopbaar):
 
@@ -245,9 +245,9 @@ Automatisch aangevulde bewijsrecords: **0**. Zonder marketplace-bron is aanvulle
 
 | Metric | Waarde |
 | --- | --- |
-| Geverifieerde Amazon-records (VERIFIED) | 3.226 |
-| Daadwerkelijk actieve Amazon-aanbiedingen (ACTIVE) | 3.170 |
-| Amazon.nl / Amazon.de | 1.483 / 1.687 |
+| Geverifieerde Amazon-records (VERIFIED) | 3.263 |
+| Daadwerkelijk actieve Amazon-aanbiedingen (ACTIVE) | 3.207 |
+| Amazon.nl / Amazon.de | 1.484 / 1.723 |
 | Actieve eBay-aanbiedingen | 7.894 |
 | eBay.nl / eBay.de | 5.619 / 2.275 |
 | Unieke onderdelen met ≥1 directe koopoptie | 3.353 |
@@ -257,7 +257,7 @@ Automatisch aangevulde bewijsrecords: **0**. Zonder marketplace-bron is aanvulle
 | GSC-prioriteitsmodellen met pagina | 20/20 |
 | Ontbrekende bronnen | 0 (`unavailable: []`) |
 
-VERIFIED en ACTIVE staan als aparte regels met eigen labels, zodat 3.226 nooit als "actieve aanbiedingen" wordt gelezen. "Actief" wordt bepaald door dezelfde runtime-poort als de site (kill-switch, Two-Gate, marketplacecaps, NL-verzending voor DE, eventuele whitelist): met `AMAZON_DIRECT_ASIN_ENABLED=false` meldt de monitor 0 actieve Amazon-aanbiedingen in plaats van de opgeslagen 3.170 (getest). De officiële koppelingen zijn een deelverzameling van het totaal en worden niet dubbel geteld (in de tests gecontroleerd).
+VERIFIED en ACTIVE staan als aparte regels met eigen labels, zodat 3.263 nooit als "actieve aanbiedingen" wordt gelezen. "Actief" wordt bepaald door dezelfde runtime-poort als de site (kill-switch, Two-Gate, marketplacecaps, NL-verzending voor DE, eventuele whitelist): met `AMAZON_DIRECT_ASIN_ENABLED=false` meldt de monitor 0 actieve Amazon-aanbiedingen in plaats van de opgeslagen 3.207 (getest). De officiële koppelingen zijn een deelverzameling van het totaal en worden niet dubbel geteld (in de tests gecontroleerd).
 
 ---
 
