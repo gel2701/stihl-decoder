@@ -38,7 +38,9 @@ function sortIntents(intents) {
 function renderIntentGroup(group) {
   const queries = group.queries.map((row) => `"${row.query}"`).join(', ');
   const targetUrl = group.queries.find((row) => row.target_url)?.target_url || null;
-  const linkText = group.intent === 'PARTS_CATALOG' || group.intent === 'PARTS_DIAGRAM' || group.intent === 'PART_NUMBER_LOOKUP'
+  // De linktekst volgt de bestemming: een onderdelen-CTA mag nooit naar de modelpagina wijzen.
+  const pointsToParts = Boolean(targetUrl) && targetUrl.includes('/onderdelen/');
+  const linkText = pointsToParts
     ? `Bekijk onderdelen voor de STIHL ${group.model}`
     : `Bekijk de modelpagina van de STIHL ${group.model}`;
 

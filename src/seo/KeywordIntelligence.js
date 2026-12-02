@@ -68,6 +68,13 @@ const INTENT_RULES_FULL = Object.freeze([
 
 const MODEL_TOKEN_PATTERN = /\b(ms|br|fs|bg|bga|fse|ts|hs|ht|km|sp|sr|re|se|rb|fr|bt)\s*-?\s*(\d{2,3})\s*-?\s*([a-z]{1,2})?\b/;
 
+// Intensies waarbij de onderdelenpagina (en niet de modelpagina) het antwoord is.
+const PARTS_TARGET_INTENTS = Object.freeze([
+  SEARCH_INTENTS.PARTS_CATALOG,
+  SEARCH_INTENTS.PARTS_DIAGRAM,
+  SEARCH_INTENTS.PART_NUMBER_LOOKUP
+]);
+
 let baselineCache = null;
 
 function stripDiacritics(value) {
@@ -228,9 +235,10 @@ export function buildKeywordMapping(baseline = loadKeywordBaseline()) {
       ? (baseline.model_registry || []).find((registered) => registered.model === entry.model) || null
       : resolveCanonicalModel(entry.query, baseline);
     const intent = entry.search_intent || classification.intent;
+    // Onderdelengerelateerde intenties wijzen altijd naar de bestaande onderdelenpagina,
+    // zodat de linktekst en de bestemming altijd overeenkomen.
     const targetUrl = entry.target
-      || (intent === SEARCH_INTENTS.PARTS_CATALOG && modelEntry ? buildModelPartsTargetUrl(modelEntry) : null)
-      || (intent === SEARCH_INTENTS.PARTS_DIAGRAM && modelEntry ? buildModelPartsTargetUrl(modelEntry) : null)
+      || (PARTS_TARGET_INTENTS.includes(intent) && modelEntry ? buildModelPartsTargetUrl(modelEntry) : null)
       || (modelEntry ? buildModelTargetUrl(modelEntry) : null);
 
     return {
