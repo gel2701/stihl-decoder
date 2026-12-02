@@ -96,12 +96,13 @@ assert.strictEqual(viewModel.hasSerial, false, 'hasSerial must be false');
 assert.strictEqual(viewModel.passportMode, 'MODEL_ONLY', 'passportMode must be MODEL_ONLY');
 assert.strictEqual(viewModel.formattedSerial, 'Nog niet toegevoegd', 'formattedSerial should be user-friendly placeholder');
 assert.strictEqual(viewModel.country, 'Nog niet gekoppeld (geen serienummer)', 'Country must indicate no serial');
-assert(viewModel.years.includes('2005') && viewModel.years.includes('Door gebruiker opgegeven'), 'Years must indicate user purchase year');
+assert.strictEqual(viewModel.years, 'Niet vastgesteld', 'Purchase year must not be presented as machine build year');
+assert.strictEqual(viewModel.purchaseYear, 2005, 'Purchase year remains separate from build year');
 assert(!viewModel.years.includes('Productieperiode'), 'Years must NOT derive production range from serial');
 
 const noYearDossier = { ...ms440Dossier, purchase_year: null, machine: { ...ms440Dossier.machine, purchase_year: null } };
 const noYearVm = buildPassportViewModel(noYearDossier, database);
-assert.strictEqual(noYearVm.years, 'Niet opgegeven', 'When purchase year is absent, years must be Niet opgegeven');
+assert.strictEqual(noYearVm.years, 'Niet vastgesteld', 'When build year is absent, construction year must remain unknown');
 assert.strictEqual(viewModel.theftCheck.status, 'INACTIVE', 'StopHeling must be inactive');
 assert.strictEqual(viewModel.qrUrl.includes('?s='), false, 'QR URL must NOT include ?s=');
 assert.strictEqual(viewModel.qrUrl.includes('null'), false, 'QR URL must NOT include null');
