@@ -302,6 +302,27 @@ const checkpoints = {
   parts: perPartRun
 };
 
+// A resume probe (scripts/phase102_resume_probe.mjs) proves whether the quota
+// window is open and where exactly the next run continues; keep it in the
+// checkpoints so a later rerun carries the same evidence.
+let resumeProbe = null;
+try {
+  resumeProbe = JSON.parse(fs.readFileSync(path.join(OUT, 'PHASE102_RESUME_PROBE.json'), 'utf8'));
+} catch {
+  resumeProbe = null;
+}
+if (resumeProbe) {
+  checkpoints.resume_probe = {
+    probed_at: resumeProbe.probed_at,
+    blocked: resumeProbe.blocked,
+    http_status: resumeProbe.live_probe?.http_status ?? null,
+    part_number: resumeProbe.live_probe?.part_number ?? null,
+    quota_remaining: resumeProbe.quota?.remaining ?? null,
+    resume_after: resumeProbe.resume_after ?? null,
+    evidence: 'output/phase102/PHASE102_RESUME_PROBE.json'
+  };
+}
+
 const doc = {
   phase: '102',
   generated_at: new Date().toISOString(),

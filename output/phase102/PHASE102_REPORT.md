@@ -1,8 +1,8 @@
 # Fase 102 — nulmeting, selectie en hervatpunt; live run geblokkeerd door het eBay-quotum
 
-**PR:** #203 · **Productiecommit:** `c8f4f15dcc4bd35363701195eea34c12af9ac7d7` · **Gemeten:** 2026-12-01T21:53:42.358Z
+**PR:** #205 · **Productiecommit:** `c8f4f15dcc4bd35363701195eea34c12af9ac7d7` · **Gemeten:** 2026-12-02T00:02:45.149Z
 
-**Status:** geblokkeerd door het eBay-dagquota. Nulmeting, selectie, checkpoints en tooling zijn af; de live zoekrun wacht op de reset van 2026-12-02T08:00:00.000Z. Er is niets geactiveerd en niets als resultaat geteld.
+**Status:** geblokkeerd door het eBay-dagquota. Nulmeting, selectie, checkpoints en tooling zijn af; de live zoekrun wacht op de reset van 2026-12-02T08:00:00.000Z. Er is niets geactiveerd en niets als resultaat geteld. De hercontrole op 2026-12-02T00:02:44.046Z kreeg opnieuw HTTP 429 op 11210846901 (EBAY_NL); geen batch is gestart.
 
 ## Kerncijfers
 
@@ -27,7 +27,7 @@ bewaard en de tweede is apart vastgelegd vóór de eerste live eBay-call.
 | --- | --- | --- | --- | --- | --- |
 | Fase 101 (bewaard) | 1.482 | 6.504 | 1.895 | 3.260 | 2026-12-01T09:49:26.894Z |
 | Fase 102 (start) | 1.794 | 7.894 | 1.895 | 3.340 | 2026-12-01T21:44:27.580Z |
-| Na fase 102 | 1.794 | 7.894 | 1.895 | 3.340 | 2026-12-01T21:53:42.358Z |
+| Na fase 102 | 1.794 | 7.894 | 1.895 | 3.340 | 2026-12-02T00:02:45.149Z |
 
 Fase 101 liet 155 GSC-kandidaten zonder kooplink achter; 80 daarvan zijn in die
 fase gedekt, **75 bleven open**. Die 75 zijn de meetlat van deze fase.
@@ -165,7 +165,8 @@ node scripts/phase102_quota_snapshot.mjs
 
 ## 10. Blokkades
 
-- eBay-quotum: queue_59_resumed stopte op HTTP 429 (2026-12-01T21:43:21.462Z); voortgang en ledger zijn bewaard. eBay's eigen teller (Developer Analytics, 2026-12-01T21:53:41.913Z): `buy.browse` 5.060/5.000 calls, **remaining 0**, venster 24 uur, reset **2026-12-02T08:00:00.000Z**. `buy.browse.item.bulk` (getItems) staat nog op 5.000 van 5.000, maar zoeken kan alleen via `buy.browse`.
+- **Hercontrole 2026-12-02T00:02:44.046Z (BLOCKED_QUOTA).** Eén echte zoekopdracht over het productiepad (`EbayBrowseApiClient.searchItems`, EBAY_NL, onderdeel 11210846901, query `11210846901`) gaf **HTTP 429** met 0 items; eBay's teller: remaining 0 van 5.000. Een 429 kost geen quotum. Bewijs: `output/phase102/PHASE102_RESUME_PROBE.json`.
+- eBay-quotum: queue_59_resumed stopte op HTTP 429 (2026-12-01T21:43:21.462Z); voortgang en ledger zijn bewaard. eBay's eigen teller (Developer Analytics, 2026-12-02T00:02:54.121Z): `buy.browse` 5.070/5.000 calls, **remaining 0**, venster 24 uur, reset **2026-12-02T08:00:00.000Z**. `buy.browse.item.bulk` (getItems) staat nog op 5.000 van 5.000, maar zoeken kan alleen via `buy.browse`.
 - 75 van de oorspronkelijke 75 hebben nog geen kooplink; ze staan klaar voor een volgende fase.
 - 1 onderzocht onderdeel heeft kandidaten die op `LISTING_MPN` of model-corroboratie wachten en blijven `NEEDS_EVIDENCE`.
 - De GSC-populatie is uitgeput: van de 813 onderdelen op prioriteitsmodellen zonder kooplink is er geen enkel ononderzocht; verdere groei moet uit beter bewijs komen, niet uit meer onderdelen.
