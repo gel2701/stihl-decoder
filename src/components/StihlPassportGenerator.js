@@ -186,11 +186,16 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
     }
   }
 
-  // Years: Never calculate or estimate year without serial number!
-  const userYear = data.userProvidedYear || data.purchaseYear || data.purchase_year || (data.machine && data.machine.purchase_year) || null;
-  let years = 'Niet opgegeven';
-  if (userYear) {
-    years = `Opgegeven aankoopjaar: ${userYear} (👤 Door gebruiker opgegeven)`;
+  // A user-declared machine BUILD year is independent from its purchase year.
+  // Never interpret the purchase date as a production date.
+  const ownerBuildYearRaw = data.owner_reported_build_year ?? data.machine?.owner_reported_build_year ?? null;
+  const ownerBuildYear = /^\d{4}$/.test(String(ownerBuildYearRaw || '')) &&
+    Number(ownerBuildYearRaw) >= 1900 && Number(ownerBuildYearRaw) <= new Date().getFullYear()
+    ? Number(ownerBuildYearRaw) : null;
+  const purchaseYear = data.purchaseYear || data.purchase_year || data.machine?.purchase_year || null;
+  let years = 'Niet vastgesteld';
+  if (ownerBuildYear) {
+    years = `${ownerBuildYear} (door gebruiker opgegeven)`;
   } else if (hasSerial) {
     if (data.production && data.production.year) {
       years = `${data.production.year} (geschat)`;
@@ -328,6 +333,8 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
     isChainsaw: catSlug === CATEGORY_TYPES.CHAINSAW || catSlug === CATEGORY_TYPES.ACCU_CHAINSAW,
     country,
     years,
+    ownerBuildYear,
+    purchaseYear,
     driveClassification,
     driveContextLabel,
     technicalSpecRows,
@@ -425,6 +432,8 @@ export function buildPassportExportModel(data = {}, options = {}) {
     serialCaption: serialMasked ? 'Serienummer bewust verborgen op deze afbeelding' : '',
     originText: serialMasked ? 'Afgeschermd op deze afbeelding' : passport.country,
     yearsText: passport.years,
+    yearLabel: passport.ownerBuildYear ? 'Bouwjaar (eigen opgave)' : 'Bouwjaar (niet bevestigd)',
+    purchaseYearText: passport.purchaseYear ? `Aankoopjaar: ${passport.purchaseYear} (eigen opgave)` : null,
     specLines: (passport.technicalSpecRows || []).slice(0, 4),
     hasTechnicalSpecs: passport.hasTechnicalSpecs,
     technicalFallback: passport.identityExplanation,
@@ -538,8 +547,9 @@ export function renderStihlPassportHtml(data, databaseOrResult = null) {
           <span class="text-sm font-bold text-white">${country}</span>
         </div>
         <div class="bg-neutral-900/90 p-3 rounded-xl border border-neutral-800">
-          <span class="text-2xs text-neutral-400 block font-medium">Bouwjaar</span>
+          <span class="text-2xs text-neutral-400 block font-medium">Bouwjaar (eigen opgave indien ingevuld)</span>
           <span class="text-sm font-bold text-orange-400">${years}</span>
+          ${passport.purchaseYear ? `<span class="text-2xs text-neutral-400 block mt-1">Aankoopjaar (eigen opgave): ${passport.purchaseYear}</span>` : ''}
         </div>
         <div class="bg-neutral-900/90 p-3 rounded-xl border border-neutral-800 col-span-2">
           <span class="text-2xs text-neutral-400 block font-medium">${identityTitle}</span>
@@ -721,10 +731,15 @@ export function downloadStihlPassportImage(data, options = {}) {
     ctx.fillRect(60, 416, 525, 132);
     ctx.fillStyle = '#a3a3a3';
     ctx.font = '16px sans-serif';
-    ctx.fillText('Bouwjaar', 90, 448);
+    ctx.fillText(exportModel.yearLabel, 90, 448);
     ctx.fillStyle = '#fb923c';
     ctx.font = 'bold 26px sans-serif';
-    ctx.fillText(fitCanvasText(ctx, exportModel.yearsText, 455, 'bold 26px sans-serif', 15), 90, 500);
+    ctx.fillText(fitCanvasText(ctx, exportModel.yearsText, 455, 'bold 26px sans-serif', 15), 90, 490);
+    if (exportModel.purchaseYearText) {
+      ctx.fillStyle = '#a3a3a3';
+      ctx.font = '15px sans-serif';
+      ctx.fillText(fitCanvasText(ctx, exportModel.purchaseYearText, 450, '15px sans-serif', 15), 90, 527);
+    }
 
     ctx.fillStyle = '#171717';
     ctx.fillRect(615, 416, 525, 132);

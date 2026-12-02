@@ -128,7 +128,7 @@ assert(tsxContent.includes('passportMode !== \'MODEL_ONLY\''), 'TSX must suppres
 // Verify JS implementation
 assert.strictEqual(vmModelOnly.formattedSerial, 'Nog niet toegevoegd');
 assert.strictEqual(vmModelOnly.country, 'Nog niet gekoppeld (geen serienummer)');
-assert.strictEqual(vmModelOnly.years, 'Niet opgegeven');
+assert.strictEqual(vmModelOnly.years, 'Niet vastgesteld');
 console.log('  ✅ Gate 2 Passed: Semantic parity verified between JS and TSX; zero fake dates.\n');
 
 // ============================================================================

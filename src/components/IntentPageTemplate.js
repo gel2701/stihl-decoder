@@ -412,6 +412,12 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
         </div>
 
         <div>
+          <label for="input-owner-build-year" class="block font-bold text-neutral-300 mb-1">Bouwjaar (eigen opgave, optioneel)</label>
+          <input type="number" id="input-owner-build-year" min="1900" max="2099" placeholder="bv. 2005" class="w-full bg-neutral-950 border border-neutral-700 rounded-xl px-3 py-2.5 text-white font-mono placeholder-neutral-500 focus:outline-none focus:border-orange-500">
+          <span class="block text-2xs text-neutral-400 mt-1">Jouw inschatting of bekend bouwjaar; niet officieel door STIHL bevestigd. Apart van het aankoopjaar.</span>
+        </div>
+
+        <div>
           <label for="input-last-service" class="block font-bold text-neutral-300 mb-1">Laatste onderhoud (optioneel)</label>
           <input type="date" id="input-last-service" class="w-full bg-neutral-950 border border-neutral-700 rounded-xl px-3 py-2.5 text-white font-mono placeholder-neutral-500 focus:outline-none focus:border-orange-500">
           <span class="block text-2xs text-neutral-400 mt-1">Datum van laatste onderhoud of inspectie (door gebruiker opgegeven).</span>
@@ -470,7 +476,11 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
           <div>
             <span class="text-2xs text-neutral-500 block">Aankoopjaar (door gebruiker opgegeven)</span>
             <span id="detail-year-text" class="text-neutral-300 font-semibold"></span>
-            <span class="text-3xs text-neutral-500 block">Géén onafhankelijk bouwjaar</span>
+            <span class="text-3xs text-neutral-500 block">Aankoopjaar is geen bewijs van bouwjaar</span>
+          </div>
+          <div>
+            <span class="text-2xs text-neutral-500 block">Bouwjaar (door gebruiker opgegeven)</span>
+            <span id="detail-owner-build-year-text" class="text-orange-300 font-semibold"></span>
           </div>
           <div>
             <span class="text-2xs text-neutral-500 block">Laatste onderhoud (handmatig opgegeven)</span>
@@ -1396,7 +1406,8 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
           if (condEl) condEl.value = d.machine.condition || '';
           document.getElementById('input-nickname').value = d.machine.nickname || '';
           document.getElementById('input-serial').value = d.machine.serial_number || '';
-          document.getElementById('input-purchase-year').value = d.machine.owner_declared_year || d.machine.purchase_year || '';
+          document.getElementById('input-purchase-year').value = d.machine.purchase_year || '';
+          document.getElementById('input-owner-build-year').value = d.machine.owner_reported_build_year || '';
           const lastEl = document.getElementById('input-last-service');
           if (lastEl) lastEl.value = d.maintenance?.last_service_date || '';
           document.getElementById('check-confirm-model').checked = true;
@@ -1407,6 +1418,7 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
       }
 
       setSafeText(document.getElementById('detail-year-text'), d.machine.purchase_year ? String(d.machine.purchase_year) : 'Niet opgegeven');
+      setSafeText(document.getElementById('detail-owner-build-year-text'), d.machine.owner_reported_build_year ? String(d.machine.owner_reported_build_year) + ' (eigen opgave)' : 'Niet opgegeven');
       setSafeText(document.getElementById('detail-last-service-text'), (d.maintenance && d.maintenance.last_service_date) ? d.maintenance.last_service_date : 'Nog geen');
       setSafeText(document.getElementById('detail-effective-service-text'), calculateEffectiveLastServiceDate(d) || 'Nog geen');
       document.getElementById('edit-last-service-box')?.classList.add('hidden');
@@ -1677,6 +1689,13 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
         const condition = document.getElementById('select-condition')?.value || null;
         const serial = document.getElementById('input-serial').value;
         const year = document.getElementById('input-purchase-year').value;
+        const buildYear = document.getElementById('input-owner-build-year').value;
+        if (buildYear && (!/^\d{4}$/.test(buildYear) || Number(buildYear) < 1900 || Number(buildYear) > new Date().getFullYear())) {
+          const errDiv = document.getElementById('add-error');
+          errDiv.textContent = 'Vul een geldig bouwjaar in (1900 tot en met het huidige jaar).';
+          errDiv.classList.remove('hidden');
+          return;
+        }
         const lastService = document.getElementById('input-last-service')?.value || null;
 
         try {
@@ -1687,6 +1706,7 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
               nickname,
               condition,
               owner_declared_year: year,
+              owner_reported_build_year: buildYear,
               photos: pendingUploadedPhotos
             });
             if (lastService) {
@@ -1712,6 +1732,7 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
               condition,
               purchaseYear: year,
               ownerDeclaredYear: year,
+              ownerReportedBuildYear: buildYear,
               lastServiceDate: lastService,
               photos: pendingUploadedPhotos
             });
@@ -1935,6 +1956,7 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
             category: d.identity.category,
             condition: d.machine.condition || null,
             owner_declared_year: d.machine.owner_declared_year || d.machine.purchase_year || null,
+            owner_reported_build_year: d.machine.owner_reported_build_year ?? null,
             nickname: d.machine.nickname || null,
             photos: Array.isArray(d.machine.photos) ? d.machine.photos : [],
             events: Array.isArray(d.maintenance?.events) ? d.maintenance.events : [],

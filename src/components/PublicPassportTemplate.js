@@ -61,9 +61,10 @@ export function sanitizePassportForShare(input = {}, database = {}) {
   const serialMasked = rawSerial ? maskSerialForPublicDisplay(rawSerial) : (input.serial_masked ? String(input.serial_masked).slice(0, 24) : null);
 
   const condition = input.condition ? String(input.condition).trim().slice(0, 40) : null;
-  const rawYear = input.owner_declared_year ?? input.purchase_year ?? input.purchaseYear ?? null;
+  // A purchase year is not the machine's production year.
+  const rawYear = input.owner_reported_build_year ?? null;
   const parsedYear = rawYear ? parseInt(rawYear, 10) : null;
-  const ownerDeclaredYear = parsedYear && parsedYear >= 1950 && parsedYear <= new Date().getFullYear() + 1 ? parsedYear : null;
+  const ownerDeclaredYear = parsedYear && parsedYear >= 1900 && parsedYear <= new Date().getFullYear() ? parsedYear : null;
 
   const nickname = input.nickname ? String(input.nickname).trim().slice(0, 50) : null;
 
