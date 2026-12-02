@@ -12,6 +12,8 @@ import { ModelFamilyDriveRegistry } from '../ModelFamilyDriveRegistry.js';
 import { PRIMARY_ORIGIN } from '../config.js';
 import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
+import { renderModelKnowledgeBlockHtml } from './ModelKnowledgeBlock.js';
+import { renderModelSearchIntentBlockHtml } from './ModelSearchIntentBlock.js';
 import {
   buildPublicEvidenceFields,
   buildPublicEvidenceFieldMap,
@@ -376,6 +378,17 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
         </a>
       </div>
     </section>
+
+    ${renderModelKnowledgeBlockHtml(model, database, {
+      hasParts,
+      sectionCount: modelSections.length,
+      partCount: modelSections.reduce((acc, section) => acc + section.parts.length, 0),
+      comparison: (comparisonPartner && comparisonSlug)
+        ? { href: `/vergelijk/${comparisonSlug}/`, label: `Vergelijking met STIHL ${comparisonPartner.model_name}` }
+        : null
+    })}
+
+    ${renderModelSearchIntentBlockHtml(model)}
 
     <!-- Technical Specifications Grid -->
     <section id="technische-gegevens" class="space-y-4">

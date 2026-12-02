@@ -6,7 +6,8 @@ import { buildStructuredData } from './StructuredData.js';
 import { renderSeoMeta } from './SeoMeta.js';
 import { renderBreadcrumbsHtml } from './Breadcrumbs.js';
 import { getModelVerificationSummary } from '../canonicalData.js';
-import { getRegisteredComparisons, getSafeModelPath } from '../publicationRules.js';
+import { getRegisteredComparisons, getSafeModelPath, getSerialLocationAnswer } from '../publicationRules.js';
+import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
 import { PRIMARY_ORIGIN } from '../config.js';
 import { formatPublicTechnicalValue, getPublicTechnicalDisplayState } from '../publicEvidence.js';
 
@@ -19,6 +20,45 @@ function renderCategorySpec(model, field, database, formatter) {
     return 'Bronverschil';
   }
   return 'Niet betrouwbaar gedocumenteerd';
+}
+
+function buildCategoryAnswerBlock(categorySlug, categoryTitle, categoryModels, database) {
+  const total = categoryModels.length;
+  const withParts = categoryModels.filter((model) => PartCatalogResolver.hasPartsForModel(model, database)).length;
+  const serialAnswer = getSerialLocationAnswer(categorySlug);
+
+  return `
+    <!-- Phase 104: self-contained category answer block -->
+    <section id="categorie-antwoord" class="bg-gray-900/60 border border-gray-800 rounded-2xl p-6 space-y-3" data-category-answer="phase104">
+      <h2 class="text-lg font-bold text-white border-b border-gray-800 pb-2">
+        ${categoryTitle} in het kort
+      </h2>
+      <p class="text-sm text-gray-200 leading-relaxed" data-category-answer-text="phase104">
+        Deze pagina bundelt ${total} gepubliceerde ${categoryTitle}-modellen uit de canonieke database.
+        Voor ${withParts} daarvan is een onderdelensectie met tekeningposities beschikbaar; de overige modellen
+        hebben nog geen gepubliceerde onderdelenkaart. ${serialAnswer}
+        Ontbrekende gegevens worden als "niet gedocumenteerd" benoemd en niet als nul gepresenteerd;
+        per model staat de zichtbare bronstatus in de modellenlijst.
+      </p>
+      <ul class="text-2xs space-y-1.5 border-t border-gray-800 pt-3">
+        <li>
+          <a href="/methodologie/" class="text-orange-400 font-bold hover:underline">Onderzoeksmethodologie</a>
+          <span class="text-gray-400"> — hoe bronnen worden gewogen en wat "bevestigde compatibiliteit" betekent.</span>
+        </li>
+        <li>
+          <a href="/bronnen/" class="text-orange-400 font-bold hover:underline">Bronnenoverzicht</a>
+          <span class="text-gray-400"> — gebruikte broncategorieën en de betekenis van de statuslabels.</span>
+        </li>
+        <li>
+          <a href="/onderdeelnummer/" class="text-orange-400 font-bold hover:underline">STIHL onderdeelnummers</a>
+          <span class="text-gray-400"> — 11-cijferige onderdeelnummers en serieprefixen.</span>
+        </li>
+        <li>
+          <a href="/database-monitor/" class="text-orange-400 font-bold hover:underline">Database Monitor</a>
+          <span class="text-gray-400"> — actuele dekking van de database in aantallen.</span>
+        </li>
+      </ul>
+    </section>`;
 }
 
 export function renderCategoryPageHtml(categorySlug, database, baseUrl = PRIMARY_ORIGIN) {
@@ -112,6 +152,8 @@ export function renderCategoryPageHtml(categorySlug, database, baseUrl = PRIMARY
         Bekijk alle bekende ${categoryTitle} in onze canonieke database. Selecteer een model voor bronstatus, onderdeleninformatie en een voorzichtige interpretatie van de beschikbare modeldata.
       </p>
     </header>
+
+    ${buildCategoryAnswerBlock(categorySlug, categoryTitle, categoryModels, database)}
 
     <!-- Prominent Decoder CTA Card -->
     <section class="bg-gray-900 border border-gray-800 p-6 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 stihl-orange-glow">

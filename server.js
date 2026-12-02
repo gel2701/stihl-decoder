@@ -100,6 +100,8 @@ import { installSiteAnalyticsResponseInjection } from './src/components/SiteAnal
 import { installSecurityHeaders } from './src/components/SecurityHeaders.js';
 import { AUTHORITY_PAGES, renderAuthorityPageHtml } from './src/components/AuthorityPagesTemplate.js';
 import { generateLlmsTxt } from './src/components/LlmsTxtGenerator.js';
+import { collectDatabaseMonitorStats, DATABASE_MONITOR_PATH } from './src/databaseMonitor.js';
+import { renderDatabaseMonitorHtml } from './src/components/DatabaseMonitorTemplate.js';
 import { buildStructuredData } from './src/components/StructuredData.js';
 import { validateFeedbackSubmission, saveFeedbackEntry } from './src/feedback/FeedbackStore.js';
 
@@ -869,6 +871,23 @@ const server = http.createServer(async (req, res) => {
       res.end(authorityHtml);
       return;
     }
+  }
+
+  // 5a-ter. Public Database Monitor (Phase 104, real coverage numbers only)
+  if (pathname === DATABASE_MONITOR_PATH || pathname === DATABASE_MONITOR_PATH.replace(/\/$/, '')) {
+    if (!pathname.endsWith('/')) {
+      res.writeHead(301, { Location: `${PRIMARY_ORIGIN}${DATABASE_MONITOR_PATH}` });
+      res.end();
+      return;
+    }
+    const monitorStats = collectDatabaseMonitorStats(database);
+    const monitorHtml = renderDatabaseMonitorHtml(monitorStats, PRIMARY_ORIGIN);
+    res.writeHead(200, {
+      'Content-Type': 'text/html; charset=UTF-8',
+      'Cache-Control': 'public, max-age=300'
+    });
+    res.end(monitorHtml);
+    return;
   }
 
   // 5b. Privacy Policy & Cookie Statement (Phase 59B Legal Compliance Route)
@@ -1660,7 +1679,7 @@ ${JSON.stringify(jsonLd, null, 2)}
       <div class="space-y-2">
         <h1 class="text-3xl font-extrabold text-white">STIHL Onderdeelnummer Opzoeken & Onderdelengids</h1>
         <p class="text-xs text-gray-300">
-          STIHL onderdeelnummers (11 cijfers) beginnen met een 4-cijferige serie-prefix die de machinetechnische familie aanduidt.
+          STIHL onderdeelnummers (11 cijfers) beginnen met een 4-cijferige serie-prefix die de machinetechnische familie aanduidt. Deze pagina is de ingang van de STIHL onderdelen catalogus: doorzoek de onderdelenlijst per serie, of gebruik de centrale onderdelenzoeker om een STIHL onderdeelnummer op te zoeken en te zien bij welke modellen het past. Een onderdeelnummer is iets anders dan het serienummer van de machine; controleer dat serienummer via de decoder op de homepage.
         </p>
         <div class="mt-3 p-4 rounded-xl bg-gradient-to-r from-orange-950/40 to-gray-900 border border-orange-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
           <div>

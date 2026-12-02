@@ -18,6 +18,7 @@ import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
 import { getAllIndexablePartsList } from '../seo/PartIndexationRegistry.js';
 import { getPartIndexationPilotList } from '../seo/PartIndexationPilot.js';
 import { AUTHORITY_PAGES } from './AuthorityPagesTemplate.js';
+import { DATABASE_MONITOR_PATH } from '../config.js';
 
 // AI-crawlers die expliciet bevestigd mogen crawlen. De privéroutes blijven
 // ook voor deze groepen geblokkeerd, zodat een expliciete allow geen
@@ -122,6 +123,7 @@ export function generateSitemapXml(baseUrl = PRIMARY_ORIGIN, database = {}) {
   });
 
   // 8. Parts Hub
+  urls.push({ loc: `${baseUrl}${DATABASE_MONITOR_PATH}`, priority: '0.6', changefreq: 'weekly' });
   urls.push({ loc: `${baseUrl}/onderdeelnummer/`, priority: '0.7', changefreq: 'monthly' });
 
   // 9. Canonical Part Series Hubs

@@ -7,6 +7,9 @@ export const PRIMARY_HOST = 'www.stihldecoder.nl';
 export const PRIMARY_ORIGIN = `https://${PRIMARY_HOST}`;
 export const SITE_URL = process.env.SITE_URL || PRIMARY_ORIGIN;
 
+// Public coverage page (Phase 104). Counts only; no individual serial numbers.
+export const DATABASE_MONITOR_PATH = '/database-monitor/';
+
 // Public author identity. Only facts already present in the repository (package.json
 // author) plus the role this site actually assigns; no credentials, certifications
 // or company details are asserted here.

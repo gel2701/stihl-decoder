@@ -7,7 +7,7 @@
  * publication rules, so the file cannot advertise unpublished pages.
  */
 
-import { PRIMARY_ORIGIN } from '../config.js';
+import { PRIMARY_ORIGIN, DATABASE_MONITOR_PATH } from '../config.js';
 import {
   getPublishedCategories,
   INDEXABLE_COMPARISONS,
@@ -65,6 +65,7 @@ export function generateLlmsTxt(database = {}, baseUrl = PRIMARY_ORIGIN) {
   lines.push(`- [Onderdeelnummers](${baseUrl}/onderdeelnummer/): 11-cijferige onderdeelnummers en serieprefixen`);
   lines.push(`- [Onderzoeksmethodologie](${absolute(baseUrl, '/methodologie/')}): hoe bronnen worden gewogen en wat "bevestigde compatibiliteit" betekent`);
   lines.push(`- [Bronnenoverzicht](${absolute(baseUrl, '/bronnen/')}): gebruikte broncategorieën en de zichtbare statuslabels`);
+  lines.push(`- [Database Monitor](${absolute(baseUrl, DATABASE_MONITOR_PATH)}): actuele dekking van de database in aantallen en de datum van de laatste gegevensupdate`);
   lines.push(`- [Auteursprofiel](${absolute(baseUrl, '/auteur/')}): wie de technische inhoud beheert`);
   lines.push('');
 
