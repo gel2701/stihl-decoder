@@ -196,6 +196,7 @@ function resolveTarget(query, classification, context) {
     families,
     familyNumberIndex,
     indexablePartNumbers,
+    catalogPartNumbers,
     canonicalSeriesCodes
   } = context;
 
@@ -207,6 +208,18 @@ function resolveTarget(query, classification, context) {
       return {
         target_url: `${PART_PAGE_BASE}${classification.partNumber}/`,
         target_source: 'PART_PAGE',
+        target_intent: SEARCH_INTENTS.PART_NUMBER_LOOKUP
+      };
+    }
+    // Het onderdeel bestaat wel in de catalogus maar heeft geen eigen
+    // indexeerbare pagina: de bestaande onderdelenzoekpagina toont het exacte
+    // resultaat en is dan het enige correcte doel. Bestaat het onderdeel niet,
+    // dan blijft de vraag zonder doel staan in plaats van naar een lege
+    // zoekpagina te wijzen.
+    if (catalogPartNumbers && catalogPartNumbers.has(classification.partNumber)) {
+      return {
+        target_url: `${PARTS_SEARCH_BASE}${classification.partNumber}`,
+        target_source: 'PART_SEARCH',
         target_intent: SEARCH_INTENTS.PART_NUMBER_LOOKUP
       };
     }
@@ -382,6 +395,25 @@ function languageSignal(query) {
   return 'NL';
 }
 
+/**
+ * Onderdeelnummers die werkelijk in de catalogus staan. Zij krijgen een
+ * bestaand doel (de onderdelenzoekpagina) in plaats van een lege status.
+ */
+function buildCatalogPartNumberSet() {
+  const numbers = new Set();
+  try {
+    const raw = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'parts_catalog.json'), 'utf8'));
+    const parts = Array.isArray(raw) ? raw : (raw.parts || []);
+    for (const part of parts) {
+      const normalized = normalizePartNumber(part.part_number || part.number || '');
+      if (normalized) numbers.add(normalized);
+    }
+  } catch (_) {
+    // Zonder catalogus blijft de fallback leeg; er wordt dan niets toegewezen.
+  }
+  return numbers;
+}
+
 function buildSeriesCodeSet() {
   try {
     const models = loadDatabase()?.models || [];
@@ -409,6 +441,7 @@ function main() {
   }
 
   const indexablePartNumbers = new Set(getAllIndexablePartsList().map((part) => normalizePartNumber(part.part_number)).filter(Boolean));
+  const catalogPartNumbers = buildCatalogPartNumberSet();
   const canonicalSeriesCodes = buildSeriesCodeSet();
 
   const measuredImpressions = rows.reduce((total, row) => total + row.impressions, 0);
@@ -429,6 +462,7 @@ function main() {
       families,
       familyNumberIndex,
       indexablePartNumbers,
+      catalogPartNumbers,
       canonicalSeriesCodes
     });
     const family = resolved.family || null;

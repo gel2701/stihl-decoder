@@ -27,9 +27,9 @@
     "export_clicks": 14
   },
   "mapping": {
-    "mapped_queries": 295,
-    "unmapped_queries": 23,
-    "distinct_targets": 94,
+    "mapped_queries": 298,
+    "unmapped_queries": 20,
+    "distinct_targets": 97,
     "distinct_families": 59,
     "distinct_models": 69,
     "part_number_queries": 18,
@@ -49,7 +49,7 @@
     "DATABASE_COVERAGE": 1,
     "UNKNOWN": 13
   },
-  "target_breakdown": 94,
+  "target_breakdown": 97,
   "priority_model_coverage": [
     {
       "model": "BG 86",
@@ -283,16 +283,6 @@
   },
   "unmapped": [
     {
-      "query": "0000 890 1701",
-      "impressions": 1,
-      "clicks": 0,
-      "average_position": 6,
-      "search_intent": "PART_NUMBER_LOOKUP",
-      "commercial_relevance": "HIGH",
-      "status": "NEEDS_TARGET",
-      "reason": "PART_NUMBER_WITHOUT_EXISTING_PAGE"
-    },
-    {
       "query": "1120 640 3001",
       "impressions": 1,
       "clicks": 0,
@@ -307,26 +297,6 @@
       "impressions": 1,
       "clicks": 0,
       "average_position": 19,
-      "search_intent": "PART_NUMBER_LOOKUP",
-      "commercial_relevance": "HIGH",
-      "status": "NEEDS_TARGET",
-      "reason": "PART_NUMBER_WITHOUT_EXISTING_PAGE"
-    },
-    {
-      "query": "4144 120 0603",
-      "impressions": 1,
-      "clicks": 0,
-      "average_position": 6,
-      "search_intent": "PART_NUMBER_LOOKUP",
-      "commercial_relevance": "HIGH",
-      "status": "NEEDS_TARGET",
-      "reason": "PART_NUMBER_WITHOUT_EXISTING_PAGE"
-    },
-    {
-      "query": "4237-120-1800",
-      "impressions": 1,
-      "clicks": 0,
-      "average_position": 8,
       "search_intent": "PART_NUMBER_LOOKUP",
       "commercial_relevance": "HIGH",
       "status": "NEEDS_TARGET",
@@ -593,6 +563,12 @@
       "intent": "PART_NUMBER_LOOKUP"
     },
     {
+      "query": "0000 890 1701",
+      "target": "/onderdelen/?q=00008901701",
+      "source": "EXPLICIT",
+      "intent": "PART_NUMBER_LOOKUP"
+    },
+    {
       "query": "0000-998-0604",
       "target": "/onderdeelnummer/00009980604/",
       "source": "EXPLICIT",
@@ -665,6 +641,12 @@
       "intent": "PARTS_CATALOG"
     },
     {
+      "query": "4144 120 0603",
+      "target": "/onderdelen/?q=41441200603",
+      "source": "EXPLICIT",
+      "intent": "PART_NUMBER_LOOKUP"
+    },
+    {
       "query": "4147 710 3800",
       "target": "/onderdeelnummer/41477103800/",
       "source": "EXPLICIT",
@@ -673,6 +655,12 @@
     {
       "query": "4229 007 1700",
       "target": "/onderdeelnummer/42290071700/",
+      "source": "EXPLICIT",
+      "intent": "PART_NUMBER_LOOKUP"
+    },
+    {
+      "query": "4237-120-1800",
+      "target": "/onderdelen/?q=42371201800",
       "source": "EXPLICIT",
       "intent": "PART_NUMBER_LOOKUP"
     },

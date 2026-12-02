@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "104c",
+  "generated_at": "2026-12-02T20:53:52.340Z",
+  "property": "sc-domain:stihldecoder.nl",
+  "finalize_lag_days": 3,
+  "windows": {
+    "last7": {
+      "start": "2026-11-23",
+      "end": "2026-11-29"
+    },
+    "last28": {
+      "start": "2026-11-02",
+      "end": "2026-11-29"
+    },
+    "previous7": {
+      "start": "2026-11-16",
+      "end": "2026-11-22"
+    },
+    "previous28": {
+      "start": "2026-10-05",
+      "end": "2026-11-01"
+    }
+  },
+  "auth": {
+    "mode": null,
+    "required_env_vars": [
+      "GSC_SERVICE_ACCOUNT_JSON",
+      "GSC_CLIENT_EMAIL",
+      "GSC_PRIVATE_KEY",
+      "GSC_CLIENT_ID",
+      "GSC_CLIENT_SECRET",
+      "GSC_REFRESH_TOKEN"
+    ],
+    "documentation": "Service account met leesrechten op de property, of een OAuth-refresh-token met scope webmasters.readonly."
+  },
+  "status": "BLOCKED_NO_CREDENTIALS",
+  "synced": false,
+  "reason": "Geen GSC-autorisatie aanwezig in de omgeving. Er is niets opgehaald en er wordt geen synchronisatie geclaimd.",
+  "needed": [
+    "GSC_SERVICE_ACCOUNT_JSON",
+    "GSC_CLIENT_EMAIL",
+    "GSC_PRIVATE_KEY",
+    "GSC_CLIENT_ID",
+    "GSC_CLIENT_SECRET",
+    "GSC_REFRESH_TOKEN"
+  ]
+}

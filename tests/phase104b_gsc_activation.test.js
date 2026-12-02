@@ -246,7 +246,7 @@ eq(weekly.totals.classified_queries, 318, 'Weekrapport verwerkt alle 318 zoekvra
 eq(weekly.source.export_file, path.join('data', 'gsc', 'gsc_export_2026-11-02_2026-11-29.json'), 'Weekrapport noemt de export die het verwerkte');
 
 console.log(`✅ Phase 104B: ${assertions} assertions passed`);
-console.log('   - GSC: 318 zoekvragen, 1.090 vertoningen, 14 klikken, 295 gemapt, 23 zonder landingspagina');
+console.log('   - GSC: 318 zoekvragen, 1.090 vertoningen, 14 klikken, 298 gemapt, 20 zonder landingspagina');
 console.log('   - familie-intelligentie: 20/20 prioriteitsmodellen gemeten, MS 201 niet langer NO_MEASURED_QUERY');
 console.log('   - SEO-profielen: titel, metabeschrijving, H1, intro, FAQ en variantlinks per model');
 console.log('   - monitor: 3.263 VERIFIED vs 3.207 ACTIVE Amazon, 7.894 eBay, 3.353 unieke koopbare onderdelen');
