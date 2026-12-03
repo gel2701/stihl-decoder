@@ -169,6 +169,7 @@ export const currentProductionSuites = [
   'tests/phase101_amazon_evidence_recovery.test.js',
   'tests/phase102_amazon_evidence_recovery.test.js',
   'tests/phase103_amazon_evidence_activation.test.js',
+  'tests/phase104_amazon_gsc_first_expansion.test.js',
   'tests/phase104_geo_knowledge.test.js',
   'tests/phase104b_gsc_activation.test.js',
   'tests/phase104c_gsc_growth.test.js',

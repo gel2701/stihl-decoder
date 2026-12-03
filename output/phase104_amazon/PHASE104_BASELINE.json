@@ -1,0 +1,33 @@
+{
+  "phase": "104_amazon",
+  "generated_at": "2026-12-03T09:56:35.867Z",
+  "amazon": {
+    "active_total": 3279,
+    "active_nl": 1511,
+    "active_de": 1768,
+    "unique_parts": 2014
+  },
+  "ebay": {
+    "active_total": 7894,
+    "unique_parts": 1794
+  },
+  "combined": {
+    "unique_parts": 3395,
+    "catalog_11digit_parts": 18480,
+    "zero_link_parts": 15085
+  },
+  "needs_evidence_backlog": {
+    "phase103_reported_open_slots": 564,
+    "reconstructed_open_slots_union": 749,
+    "reconstructed_zero_link_ne_parts": 422
+  },
+  "phase103_reference_check": {
+    "expected_amazon_active": 3279,
+    "expected_amazon_nl": 1511,
+    "expected_amazon_de": 1768,
+    "expected_amazon_unique": 2014,
+    "expected_combined_unique": 3395,
+    "expected_ebay_active": 7894,
+    "matches_live": true
+  }
+}
