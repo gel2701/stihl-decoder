@@ -200,9 +200,11 @@ Financiële bedrijfsgegevens staan uitsluitend in deze interne rapporten; geen e
 | `node scripts/audit_public_trust_claims.mjs` | exit 0 |
 | `node tests/phase105_affiliate_revenue.test.js` (nieuw) | 102 asserties geslaagd |
 | `node tests/phase68_affiliate_conversion.test.js` | 20/20 geslaagd (clientgedrag ongewijzigd) |
-| `node tests/phase683_tracking_integrity.test.js` | 3/3 geslaagd |
+| `node tests/phase683_tracking_integrity.test.js` | 3/3 geslaagd, 3× herhaald |
 | `node tests/phase60_commercial_growth.test.js` | geslaagd |
 | Volledige suite | zie CI `node-contract-tests` op de PR-head; lokaal zijn de gerichte suites hierboven gedraaid |
+
+De eerste CI-run op deze PR zakte alleen op `phase683_tracking_integrity.test.js` (2 rijen in plaats van 3): die suite vergeleek de globale rijtelling van alle affiliate-events, terwijl een eerdere suite (`phase54a`) al één rij in dezelfde gedeelde analysetabel achterlaat en de SQLite-writes asynchroon zijn. De controle is daarom gescoped op de `event_id`s van deze request, met een korte begrensde wachttijd en een expliciete denied-consent-controle op dezelfde IDs; er is geen bewijsnorm verlaagd.
 
 De nieuwe suite dekt: de click-integriteitsclassificatie (mens, WebDriver, automation-UA, crawler, verborgen pagina, geen consent, dubbele klik), uitsluiting van test-/automatiseringsrijen, het lezen van een Associates-export (komma/punt, duizendtallen, ontbrekende kolommen, onbekende tags), de conversie- en commissieberekening uit de gemeten baseline, de verkeersreconciliatie (7,48% / 92,52%), de activation-first rangorde zonder activatie, de eBay/Creators-classificatie en de whitelist-/templatewaarborgen.
 
