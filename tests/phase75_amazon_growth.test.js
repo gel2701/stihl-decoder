@@ -205,7 +205,9 @@ describe('Phase 75: Commercial Expansion to Milestone 50 Verified Offers', () =>
       // Phase 101 Amazon evidence recovery & expansion brands: verified live single-unit listings carrying the exact STIHL number.
       'Carylozet', 'ERDHFG', 'GOIPKO', 'KHIronHive', 'WMParts USA',
       // Phase 102 Amazon first-purchase & recovery brands: verified live single-unit listings carrying exact STIHL number.
-      'MEXWLOP', 'Taotalhomy', 'XEDLAMP'
+      'MEXWLOP', 'Taotalhomy', 'XEDLAMP',
+      // Phase 103 Amazon evidence-to-activation & GSC expansion brands:
+      'HWXMUGLXL', 'Sileduove'
     ]);
 
     for (const offer of activeOffers) {
