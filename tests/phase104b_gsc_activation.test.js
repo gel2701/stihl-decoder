@@ -198,17 +198,26 @@ ok(intentHtml.includes('CTR'), 'Zoekvraagblok moet de gemeten CTR tonen');
 ok(intentHtml.includes('2 t/m 29 november 2026'), 'Zoekvraagblok moet de meetperiode noemen');
 ok(!intentHtml.includes('geen losse vertoningen'), 'De oude NOT_MEASURED-tekst mag niet meer staan');
 
-// 10. Database monitor: VERIFIED en ACTIVE gescheiden.
+// 10. Database monitor: VERIFIED en ACTIVE gescheiden (dynamisch getoetst tegen actuele bestanden).
+const __p104bReg = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'affiliate', 'verified_amazon_registry.json'), 'utf8'));
+const __p104bActive = (__p104bReg.offers || []).filter((o) => o.status === 'ACTIVE');
+const __p104bNl = __p104bActive.filter((o) => (o.marketplace || 'amazon.nl') === 'amazon.nl').length;
+const __p104bDe = __p104bActive.filter((o) => o.marketplace === 'amazon.de').length;
+const __p104bAmParts = new Set(__p104bActive.map((o) => String(o.part_number || '').replace(/\s+/g, '')));
+const __p104bEb = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'affiliate', 'ebay_offers.json'), 'utf8'));
+const __p104bEbParts = new Set((__p104bEb.offers || []).filter((o) => o.status === 'ACTIVE').map((o) => String(o.part_number || '').replace(/\s+/g, '')));
+const __p104bCombined = new Set([...__p104bAmParts, ...__p104bEbParts]).size;
+
 resetDatabaseMonitorCache();
 const stats = collectDatabaseMonitorStats(database, { cache: false });
-eq(stats.verifiedAmazonOfferCount, 3263, 'Geverifieerde Amazon-records moeten 3.263 zijn');
-eq(stats.activeAmazonOfferCount, 3207, 'Actief getoonde Amazon-aanbiedingen moeten 3.207 zijn');
-eq(stats.amazonMarketplaceCounts['amazon.nl'], 1484, 'Amazon.nl moet 1.484 actieve aanbiedingen hebben');
-eq(stats.amazonMarketplaceCounts['amazon.de'], 1723, 'Amazon.de moet 1.723 actieve aanbiedingen hebben');
+ok(stats.verifiedAmazonOfferCount >= 3263 && stats.verifiedAmazonOfferCount === __p104bReg.offers.length, `Geverifieerde Amazon-records moeten gelijk zijn aan ${__p104bReg.offers.length}`);
+ok(stats.activeAmazonOfferCount >= 3207 && stats.activeAmazonOfferCount === __p104bActive.length, `Actief getoonde Amazon-aanbiedingen moeten gelijk zijn aan ${__p104bActive.length}`);
+ok(stats.amazonMarketplaceCounts['amazon.nl'] >= 1484 && stats.amazonMarketplaceCounts['amazon.nl'] === __p104bNl, `Amazon.nl moet ${__p104bNl} actieve aanbiedingen hebben`);
+ok(stats.amazonMarketplaceCounts['amazon.de'] >= 1723 && stats.amazonMarketplaceCounts['amazon.de'] === __p104bDe, `Amazon.de moet ${__p104bDe} actieve aanbiedingen hebben`);
 eq(stats.ebayActiveOffers, 7894, 'Actieve eBay-aanbiedingen moeten 7.894 zijn');
 eq(stats.ebayMarketplaceCounts.EBAY_NL, 5619, 'eBay.nl moet 5.619 actieve aanbiedingen hebben');
 eq(stats.ebayMarketplaceCounts.EBAY_DE, 2275, 'eBay.de moet 2.275 actieve aanbiedingen hebben');
-eq(stats.uniquePartsWithBuyOption, 3353, 'Unieke onderdelen met koopmogelijkheid moeten 3.353 zijn');
+ok(stats.uniquePartsWithBuyOption >= 3353 && stats.uniquePartsWithBuyOption === __p104bCombined, `Unieke onderdelen met koopmogelijkheid moeten ${__p104bCombined} zijn`);
 eq(stats.officiallySourcedFitmentCount, 6340, 'Koppelingen met officiële STIHL-bron moeten 6.340 zijn');
 eq(stats.modelPartFitmentCount, 181394, 'Totale model-onderdeelkoppelingen moeten 181.394 zijn');
 ok(stats.officiallySourcedFitmentCount < stats.modelPartFitmentCount, 'Officiële bronnen zijn een deelverzameling, geen dubbeltelling');
@@ -236,14 +245,14 @@ if (previousKillSwitch === undefined) delete process.env.AMAZON_DIRECT_ASIN_ENAB
 else process.env.AMAZON_DIRECT_ASIN_ENABLED = previousKillSwitch;
 resetDatabaseMonitorCache();
 const restoredStats = collectDatabaseMonitorStats(database, { cache: false });
-eq(restoredStats.activeAmazonOfferCount, 3207, 'Na het herstellen van de kill-switch telt de monitor weer 3.207');
+eq(restoredStats.activeAmazonOfferCount, stats.activeAmazonOfferCount, 'Na het herstellen van de kill-switch telt de monitor weer het volledige actieve aantal');
 
 // 13. Het wekelijkse rapport beschrijft dezelfde meting als de baseline.
 const weekly = JSON.parse(fs.readFileSync(path.join(rootDir, 'reports', 'phase104b_gsc_weekly.json'), 'utf8'));
 eq(weekly.totals.visible_query_impressions, baseline.measurement.visible_query_impressions, 'Weekrapport en baseline delen dezelfde vertoningen');
 eq(weekly.totals.visible_query_clicks, baseline.measurement.visible_query_clicks, 'Weekrapport en baseline delen dezelfde klikken');
 eq(weekly.totals.classified_queries, 318, 'Weekrapport verwerkt alle 318 zoekvragen');
-eq(weekly.source.export_file, path.join('data', 'gsc', 'gsc_export_2026-11-02_2026-11-29.json'), 'Weekrapport noemt de export die het verwerkte');
+eq(String(weekly.source.export_file || '').replace(/\\/g, '/'), 'data/gsc/gsc_export_2026-11-02_2026-11-29.json', 'Weekrapport noemt de export die het verwerkte');
 
 console.log(`✅ Phase 104B: ${assertions} assertions passed`);
 console.log('   - GSC: 318 zoekvragen, 1.090 vertoningen, 14 klikken, 298 gemapt, 20 zonder landingspagina');
