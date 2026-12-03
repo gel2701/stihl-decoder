@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "107B",
+  "generated_at": "2026-12-03",
+  "environment": "LOCAL_WORKSPACE_MEASUREMENT",
+  "production": {
+    "url": "https://www.stihldecoder.nl",
+    "api_version": {
+      "commit": "df31459fcbe08bf9588fca49ac06e2f829c2e612",
+      "branch": "main",
+      "environment": "production",
+      "database_connected": true,
+      "database_persistent": true,
+      "path_type": "persistent_disk",
+      "schema_version": 3,
+      "deployed_at": "2026-12-03T22:18:33.069Z"
+    },
+    "checked_at": "2026-12-03T22:30:00.000Z",
+    "deployment_status": "DEPLOYED_AND_VERIFIED",
+    "recovered_variant_pages_verified": {
+      "method": "HTTP + HTML van de productie-origin (geen marketplace-verzoek)",
+      "checked_pages": 23,
+      "http_200_index_follow": 22,
+      "not_found_as_expected": [
+        { "path": "/kettingzagen/ms-201/onderdelen/", "http": 404, "robots": "noindex, follow" }
+      ]
+    }
+  },
+  "public_reachability": {
+    "measurement": "echte modelonderdelenpagina's uit de database met de templatefuncties, gekruist met de runtime-poort van de ACTIVE-set",
+    "active_parts_total": 3501,
+    "canonical_page_view": {
+      "reachable_active_parts": 3017,
+      "missing_active_parts": 484,
+      "public_parts": 9120,
+      "model_pages_with_parts": 479
+    },
+    "including_linked_tabs": {
+      "before": {
+        "reachable_active_parts": 3194,
+        "missing_active_parts": 307
+      },
+      "after": {
+        "reachable_active_parts": 3282,
+        "missing_active_parts": 219
+      },
+      "newly_reachable_active_parts": 88,
+      "newly_reachable_amazon": 63,
+      "newly_reachable_ebay": 27,
+      "newly_reachable_both_marketplaces": 2,
+      "lost_reachable": 0,
+      "note": "177 van de 484 waren al bereikbaar via de configuratietab die de modelpagina zelf linkt; dat is een meetcorrectie, geen activatie."
+    },
+    "remaining_missing": {
+      "no_public_model_record": {
+        "parts": 118,
+        "evidence": "fitments staan uitsluitend op modellen zonder publiek modelrecord (maaikoppen, hel_, se_, rm_2_2, ts_08); geen record verzonnen"
+      },
+      "no_fitment_rows": {
+        "parts": 100,
+        "evidence": "onderdeel bestaat in de catalogus maar heeft geen bewezen fitment; geen compatibiliteit aangenomen"
+      },
+      "variant_without_public_page": {
+        "parts": 1,
+        "sample": ["11451404400"],
+        "evidence": "alleen variant t + configuratie TOPHANDLE; de enige publieke pagina is de TC-M-variant"
+      }
+    }
+  },
+  "variant_tabs": {
+    "resolver": "PartCatalogResolver.getVerifiedVariantsForModel",
+    "evidence_source": "data/parts_model_variants.json (bestaande variantregistry)",
+    "pages_with_variant_tabs": 93,
+    "variant_urls": 130,
+    "variant_fitment_rows": 25153,
+    "rendered_scope": "uitsluitend EXACT_VARIANT en MULTI_VARIANT_EXPLICIT fitments van de geselecteerde uitvoering",
+    "robots": "index, follow",
+    "canonical": "modelpagina (query-URL canoniseert naar de basispagina)",
+    "warning_text": "Deze onderdelen zijn gedocumenteerd voor de <variant_name> uitvoering; controleer het typeplaatje of serienummer.",
+    "no_registry_entry_no_tab": true
+  },
+  "ebay": {
+    "development": {
+      "status": "BLOCKED_NO_CREDENTIALS",
+      "observed": "ABORT: EBAY_EPN_CAMPAIGN_ID must be 5339245312, got \"\"",
+      "requests_made": 0
+    },
+    "production": {
+      "status": "PREFLIGHT_SUCCESS",
+      "evidence_source": "Render Shell, door de eigenaar uitgevoerd op 3 december 2026",
+      "oauth_token_acquired": "YES",
+      "browse_search": { "success": true, "total": 4, "errors": [] },
+      "campaign": 5339245312,
+      "marketplace_header_test": "OK",
+      "remaining_quota": "NOT_MEASURED_FROM_WORKSPACE"
+    },
+    "activation_batch": {
+      "status": "WAITING_FOR_PRODUCTION_EXECUTION",
+      "queue": "output/phase107/batches/queue_50.json",
+      "parts": 40,
+      "selection": "uitsluitend GSC-prioriteitsonderdelen van ms_362 zonder bestaande directe kooplink",
+      "command": "cd /opt/render/project/src && node scripts/phase100_ebay_activation.mjs --input output/phase107/batches/queue_50.json --batch-id queue_50 --out-dir /var/data/phase107 --live",
+      "checkpoint": "/var/data/phase107/batches/queue_50_progress.json",
+      "result": "/var/data/phase107/batches/queue_50_result.json",
+      "quota_guard": "maximaal 40 onderdelen, stop en bewaar bij 429 voordat verder quotum wordt besteed",
+      "requests_made_this_phase": 0,
+      "new_first_buy_links": 0
+    }
+  },
+  "amazon_creators": {
+    "status": "BLOCKED_NO_CREDENTIALS",
+    "missing_env_vars": [
+      "AMAZON_CREATORS_CLIENT_ID",
+      "AMAZON_CREATORS_CLIENT_SECRET",
+      "AMAZON_CREATORS_PARTNER_TAG_NL",
+      "AMAZON_CREATORS_CREDENTIAL_VERSION"
+    ],
+    "eligibility": {
+      "eligible": false,
+      "qualifying_sales": 2,
+      "sales_required": 10,
+      "sales_window_days": 30,
+      "sales_remaining": 8,
+      "artificial_purchases_used": false
+    }
+  },
+  "google_search_console": {
+    "status": "BLOCKED_NO_CREDENTIALS",
+    "exit_code": 2,
+    "synced_rows": 0,
+    "claimed_successful_sync": false
+  },
+  "production_analytics": {
+    "status": "NOT_MEASURABLE",
+    "reason": "NO_PRODUCTION_EXPORT"
+  },
+  "invariants": {
+    "canonical_parts": 18480,
+    "indexable_part_pages": 843,
+    "active_set_unchanged": true,
+    "marketplace_tags_unchanged": true,
+    "sitemap_unchanged": true,
+    "sitemap_query_urls_excluded": true
+  },
+  "validation": {
+    "phase107b_tests": "5/5 pass",
+    "phase107_tests": "5/5 pass",
+    "stage_a_affiliate_consistency": "exit 0",
+    "stage_b_affiliate_quality_gate": "7/7 pass",
+    "trust_audit": {
+      "pages": 1089,
+      "unique_internal_destinations": 12568,
+      "broken_internal_links": 0,
+      "broken_fragment_targets": 0,
+      "semantic_cta_mismatches": 0,
+      "unsupported_claims": 0,
+      "drive_context_errors": 0,
+      "hold_link_leaks": 0,
+      "heap_note": "lokale run vereist een grotere heap dan de 2 GB standaard van deze sandbox; met 3 GB volledig groen"
+    }
+  },
+  "policy": {
+    "caps_relaxed": false,
+    "kill_switches_relaxed": false,
+    "evidence_rules_relaxed": false,
+    "artificial_purchases": false,
+    "stimulated_clicks": false,
+    "automatic_redirects": false,
+    "pii_or_raw_ips_published": false,
+    "fabricated_records_or_activations": false
+  }
+}

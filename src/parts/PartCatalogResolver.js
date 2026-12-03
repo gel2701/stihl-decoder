@@ -58,6 +58,7 @@ let cachedFitmentsByModelMap = null;
 let cachedConfigurations = null;
 let cachedSupersessionsMap = null;
 let cachedVariantToBaseMap = null;
+let cachedVariantNames = null;
 
 function loadDefaultSupersessionsData() {
   if (cachedSupersessionsMap === null) {
@@ -323,6 +324,36 @@ function resolveVariantFamilyEntry(rawValue) {
   const key = normalizeModelKey(rawValue);
   if (!key) return null;
   return loadDefaultVariantData().get(key) || null;
+}
+
+/**
+ * Registered variant names: maps a composed variant id (e.g. ms_180_c_e) to the
+ * variant name that the verified variant registry itself documents. Only entries
+ * with an explicit variant name are returned, so a uitvoering label is never
+ * derived from a slug or invented.
+ */
+function loadDefaultVariantNames() {
+  if (cachedVariantNames === null) {
+    cachedVariantNames = new Map();
+    try {
+      if (fs.existsSync(defaultVariantsPath)) {
+        const doc = JSON.parse(fs.readFileSync(defaultVariantsPath, 'utf8'));
+        const variants = Array.isArray(doc) ? doc : (Array.isArray(doc.variants) ? doc.variants : []);
+        for (const variant of variants) {
+          const baseId = normalizeModelKey(variant.canonical_model_id);
+          const variantKey = normalizeModelKey(variant.variant_key);
+          if (!baseId || !variantKey || variantKey === 'base') continue;
+          const composedId = `${baseId}_${variantKey}`;
+          if (variant.variant_name && !cachedVariantNames.has(composedId)) {
+            cachedVariantNames.set(composedId, variant.variant_name);
+          }
+        }
+      }
+    } catch (_) {
+      cachedVariantNames = new Map();
+    }
+  }
+  return cachedVariantNames;
 }
 
 function filterFitmentsForModel(allModelFitments, variantKey, configurationKey) {
@@ -998,6 +1029,51 @@ export class PartCatalogResolver {
     // Otherwise use lightweight precomputed availability index without blocking event loop
     const normId = PartCatalogResolver.resolveCanonicalModelId(modelInput, database);
     return RENDERABLE_CATALOG_MODELS.has(normId);
+  }
+
+  /**
+   * Returns the verified production variants (uitvoeringen) of a model family
+   * that have verified fitments and a registered variant name.
+   *
+   * Alleen varianten uit de bestaande variantregistry komen terug: er wordt geen
+   * variantcompatibiliteit afgeleid uit een slug of modelnaam en geen variant
+   * verzonnen. Een variant die de pagina zelf al is (bijv. ms-201-t) wordt
+   * overgeslagen, zodat de eigen weergave niet dubbel verschijnt.
+   */
+  static getVerifiedVariantsForModel(modelInput, database = null) {
+    if (!modelInput) return [];
+    const variantNames = loadDefaultVariantNames();
+    if (variantNames.size === 0) return [];
+
+    const normId = PartCatalogResolver.resolveCanonicalModelId(modelInput, database);
+    if (!normId) return [];
+    const ownVariantKey = PartCatalogResolver.resolveVariantKey(modelInput, database);
+
+    loadDefaultPartsData();
+    const modelFitments = (database && Array.isArray(database.model_part_fitments))
+      ? database.model_part_fitments.filter(f => f.canonical_model_id === normId)
+      : (cachedFitmentsByModelMap?.get(normId) || []);
+
+    const variants = new Map();
+    for (const fitment of modelFitments) {
+      const variantKey = normalizeModelKey(fitment.variant_key);
+      if (!variantKey || variantKey === 'base') continue;
+      if (ownVariantKey && variantKey === ownVariantKey) continue;
+      if (fitment.fitment_scope !== FITMENT_SCOPES.EXACT_VARIANT && fitment.fitment_scope !== FITMENT_SCOPES.MULTI_VARIANT_EXPLICIT) continue;
+      const variantName = variantNames.get(`${normId}_${variantKey}`);
+      if (!variantName) continue;
+      if (!variants.has(variantKey)) {
+        variants.set(variantKey, {
+          variant_key: variantKey,
+          variant_name: variantName,
+          display_label: variantName,
+          part_count: 0
+        });
+      }
+      variants.get(variantKey).part_count += 1;
+    }
+
+    return Array.from(variants.values());
   }
 
   /**
