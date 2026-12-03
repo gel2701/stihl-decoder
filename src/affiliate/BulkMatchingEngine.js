@@ -65,7 +65,7 @@ export const PROTECTED_RECORD_ASINS = new Set(['B00IKF8TH8', 'B013KONKZY', 'B00S
 
 const NON_STIHL_PRODUCT_RE = /\b(?:bosch\s+siemens|miele|bauknecht|whirlpool|electrolux|makita|dewalt|milwaukee|karcher|kärcher|gardena|ryobi|einhell|black\s*\+?\s*decker|worx|nilfisk)\b/i;
 const COMPLETE_MACHINE_RE = /\b(?:accu[- ]?kettingzaag|akku[- ]?kettensäge|accu[- ]?bosmaaier|benzine[- ]?bosmaaier|benzine[- ]?kettingzaag|benzin[- ]?kettensäge|zonder accu en oplader|ohne akku|handsproeier)\b/i;
-const BULK_EXTRA_MULTIPACK_RE = /\b(?:\d+\s*pks|\d+\s*(?:teile|tlg)\.?\s*\/?\s*los|\d+[- ]?(?:pack|er[- ]pack|er[- ]set|stuks|stück)|set\s+(?:mit|van)\s+\d+|\d+\s+(?:[a-zäöü]+\s+)?(?:zaagkettingen|sägeketten|ketten|saw\s*chains|messen|blades|spools))\b/i;
+const BULK_EXTRA_MULTIPACK_RE = /\b(?:\d+\s*pks|\d+\s*(?:teile|tlg)\.?\s*\/?\s*los|[2-9]er\s+(?:federn|set|pack|satz|kit|stück)|[2-9]er\b|\d+[- ]?(?:pack|er[- ]pack|er[- ]set|stuks|stück)|set\s+(?:mit|van)\s+\d+|\d+\s+(?:[a-zäöü]+\s+)?(?:zaagkettingen|sägeketten|ketten|saw\s*chains|messen|blades|spools))\b/i;
 
 const PRIORITY_REPAIR_RE = /\b(carburet+or|carburateur|vergaser|ignition|coil|module|ontsteking|z[uü]ndspule|spark\s*plug|filter|gasket|pakking|dichtung|seal|oliekeerring|starter|recoil|rewind|clutch|koppeling|oil\s*pump|oliepomp|cylinder|cilinder|piston|zuiger|sprocket|muffler|uitlaat|chain\s*brake|tensioner|manifold|intake|crankshaft|flywheel|hose|slang|guide\s*bar|saw\s*chain|zaagketting|zaagblad|mowing\s*head|maaikop|autocut|polycut|service\s*kit)\b/i;
 
@@ -109,11 +109,12 @@ export function extractAllRaw11DigitMpns(text) {
  * @param {string} rootDir
  * @returns {Object}
  */
-export function loadUnifiedWorkspaceCaches(rootDir) {
+export function loadUnifiedWorkspaceCaches(rootDir, { excludeDirs = [] } = {}) {
   const readOpt = absPath => {
     try { return JSON.parse(fs.readFileSync(absPath, 'utf8')); } catch { return null; }
   };
 
+  const skipSet = new Set(excludeDirs);
   const amazonChecks = { 'amazon.nl': new Map(), 'amazon.de': new Map() };
   const amazonSearch = { 'amazon.nl': new Map(), 'amazon.de': new Map() };
   const dealerMerged = {};
@@ -126,7 +127,7 @@ export function loadUnifiedWorkspaceCaches(rootDir) {
     for (const ent of entries) {
       const full = path.join(dir, ent.name);
       if (ent.isDirectory()) {
-        if (ent.name === 'phase105_bulk') continue; // Loaded separately as own checkpoint store
+        if (skipSet.has(ent.name)) continue;
         walk(full);
       } else if (ent.name === 'product_checks_amazon_nl.json') {
         const obj = readOpt(full);
@@ -167,12 +168,174 @@ export function loadUnifiedWorkspaceCaches(rootDir) {
     }
   }
 
+  const officialHarvestDir = path.join(rootDir, 'data/candidate_evidence/official_products');
+  const officialHarvests = [];
+  if (fs.existsSync(officialHarvestDir)) {
+    for (const fname of fs.readdirSync(officialHarvestDir).sort()) {
+      if (!fname.endsWith('.json')) continue;
+      const doc = readOpt(path.join(officialHarvestDir, fname));
+      if (doc) officialHarvests.push({ file: fname, doc });
+    }
+  }
+
   return {
     amazonChecks,
     amazonSearch,
     dealerMerged,
     ebayActivationDocs,
-    archiveDossiers
+    archiveDossiers,
+    officialHarvests
+  };
+}
+
+/**
+ * Builds a normalized cross-reference index across all local canonical sources:
+ * parts catalog, GHS source ledger, dealer corroborations, Phase 94 dossiers,
+ * official harvests, STIHL supersessions, eBay GTIN/MPN data, and DB fitments.
+ *
+ * @param {Object} params
+ * @returns {{ byPart: Map<string, Object>, gtinToParts: Map<string, Set<string>>, stats: Object }}
+ */
+export function buildNormalizedCrossReferenceIndex({
+  catalogParts = [],
+  supersessionsData = null,
+  ebayOffers = [],
+  ebayActivationDocs = [],
+  dealerMerged = {},
+  archiveDossiers = {},
+  officialHarvests = [],
+  partModelsMap = new Map()
+}) {
+  const byPart = new Map();
+  const gtinToParts = new Map();
+  const sups = supersessionsData || loadSupersessionRelations();
+  const supByFrom = new Map();
+  const supByTo = new Map();
+  for (const rel of (Array.isArray(sups) ? sups : (sups.relations || []))) {
+    if (!rel || rel.provenance_status !== 'PROVENANCE_RECONFIRMED' || !rel.public_active) continue;
+    const f = norm(rel.from_part);
+    const t = norm(rel.to_part);
+    if (!f || !t) continue;
+    if (!supByFrom.has(f)) supByFrom.set(f, []);
+    supByFrom.get(f).push({
+      part_number: t,
+      direction: 'SUPERSEDED_BY',
+      applicability: rel.applicability || 'SCOPED_EXPLICIT',
+      model_ids: rel.scope?.model_ids || [],
+      serial_condition: rel.scope?.serial_condition || null,
+      component: rel.component || null
+    });
+    if (!supByTo.has(t)) supByTo.set(t, []);
+    supByTo.get(t).push({
+      part_number: f,
+      direction: 'REPLACES',
+      applicability: rel.applicability || 'SCOPED_EXPLICIT',
+      model_ids: rel.scope?.model_ids || [],
+      serial_condition: rel.scope?.serial_condition || null,
+      component: rel.component || null
+    });
+  }
+
+  const gtinByPart = new Map();
+  const mfgMpnByPart = new Map();
+  const addGtin = (pn, rawGtin) => {
+    const clean = digits(rawGtin);
+    if (!clean || clean.length < 8 || clean.length > 14 || !validateGtin(clean).valid) return;
+    if (!gtinByPart.has(pn)) gtinByPart.set(pn, new Set());
+    gtinByPart.get(pn).add(clean);
+    if (!gtinToParts.has(clean)) gtinToParts.set(clean, new Set());
+    gtinToParts.get(clean).add(pn);
+  };
+  const addMfgMpn = (pn, code) => {
+    const c = String(code || '').trim();
+    if (!c || c.length < 3 || /^does not apply$/i.test(c)) return;
+    if (!mfgMpnByPart.has(pn)) mfgMpnByPart.set(pn, new Set());
+    mfgMpnByPart.get(pn).add(c);
+  };
+
+  for (const o of ebayOffers) {
+    const pns = [norm(o.part_number), ...((o.related_part_numbers || []).map(norm))].filter(Boolean);
+    for (const pn of pns) {
+      addGtin(pn, o.gtin || o.ean);
+      addMfgMpn(pn, o.mpn);
+    }
+  }
+  for (const doc of ebayActivationDocs) {
+    for (const arr of [doc?.activated_offers, doc?.needs_evidence_offers]) {
+      for (const item of (arr || [])) {
+        const pn = norm(item?.part_number);
+        if (!pn) continue;
+        addGtin(pn, item.gtin || item.ean);
+        addMfgMpn(pn, item.mpn);
+      }
+    }
+  }
+  for (const [rawPn, dossier] of Object.entries(archiveDossiers || {})) {
+    const pn = norm(rawPn);
+    if (!pn) continue;
+    addGtin(pn, dossier?.gtin || dossier?.ean);
+    for (const alt of (dossier?.cross_reference_mpns || [])) addMfgMpn(pn, alt);
+  }
+  for (const [rawPn, rec] of Object.entries(dealerMerged || {})) {
+    const pn = norm(rawPn);
+    if (!pn) continue;
+    addGtin(pn, rec?.gtin || rec?.ean);
+  }
+
+  const harvestModels = new Set();
+  for (const h of officialHarvests) {
+    for (const r of (h?.doc?.results || [])) {
+      const mName = r?.comparison?.database_model_name || r?.candidate?.model_name;
+      if (mName) harvestModels.add(String(mName).toUpperCase().trim());
+    }
+  }
+
+  let withGtin = 0;
+  let withSup = 0;
+  let withDealerOrGhs = 0;
+  for (const p of catalogParts) {
+    const pn = norm(p?.part_number);
+    if (!pn || !/^\d{11}$/.test(pn)) continue;
+    const pName = p.part_name || '';
+    const isMultiUnitCatalog = /\b(?:kit|set|\(\d+\)|links|pakkingenset|membraanset|reparatieset|service\s*kit)\b/i.test(pName);
+    const gtins = gtinByPart.get(pn) || new Set();
+    const mfgMpns = mfgMpnByPart.get(pn) || new Set([formatPart(pn)]);
+    const replacements = [...(supByFrom.get(pn) || []), ...(supByTo.get(pn) || [])];
+    const dealerRec = dealerMerged[pn] || null;
+    const archiveDossier = archiveDossiers[pn] || null;
+    const models = [...(partModelsMap.get(pn) || [])];
+
+    if (gtins.size > 0) withGtin++;
+    if (replacements.length > 0) withSup++;
+    if (dealerRec?.source_url || archiveDossier?.ghs_source_url) withDealerOrGhs++;
+
+    byPart.set(pn, {
+      original_mpn: pn,
+      formatted_mpn: formatPart(pn),
+      part_name: pName,
+      expected_package_count: isMultiUnitCatalog ? 'MULTI_OR_KIT' : 1,
+      proven_replacements: replacements,
+      gtins: [...gtins],
+      manufacturer_mpns: [...mfgMpns],
+      models,
+      has_official_harvest_model: models.some(m => harvestModels.has(String(m).toUpperCase().trim())),
+      dealer_source_url: dealerRec?.source_url || null,
+      ghs_source_url: archiveDossier?.ghs_source_url || null,
+      ghs_snapshot_url: archiveDossier?.ghs_snapshot_url || null
+    });
+  }
+
+  return {
+    byPart,
+    gtinToParts,
+    stats: {
+      indexed_catalog_parts: byPart.size,
+      parts_with_gtin: withGtin,
+      parts_with_proven_supersession: withSup,
+      parts_with_dealer_or_ghs_source: withDealerOrGhs,
+      unique_verified_gtins: gtinToParts.size,
+      official_harvest_models: [...harvestModels]
+    }
   };
 }
 
@@ -564,10 +727,45 @@ export function discoverTopStihlSellersAndSweepQueries({ amazonOffers = [], ebay
     ['STIHL Original 3610 Sägekette', 'OEM_SERIES_DE'],
     ['STIHL Original 3636 Sägekette', 'OEM_SERIES_DE'],
     ['STIHL Original 3652 Sägekette', 'OEM_SERIES_DE'],
-    ['STIHL Original 3686 Sägekette', 'OEM_SERIES_DE']
+    ['STIHL Original 3686 Sägekette', 'OEM_SERIES_DE'],
+    ['MCHNIC STIHL Vergaser', 'SELLER_MCHNIC'],
+    ['MCHNIC STIHL Luftfilter', 'SELLER_MCHNIC'],
+    ['MCHNIC STIHL Starter', 'SELLER_MCHNIC'],
+    ['Trade-Shop STIHL Luftfilter', 'SELLER_TRADESHOP'],
+    ['Trade-Shop STIHL Vergaser', 'SELLER_TRADESHOP'],
+    ['vhbw STIHL Luftfilter', 'SELLER_VHBW'],
+    ['Oregon STIHL Sägekette 36', 'SELLER_OREGON'],
+    ['Oregon STIHL Führungsschiene 300', 'SELLER_OREGON'],
+    ['Ratioparts STIHL', 'SELLER_RATIOPARTS'],
+    ['ProPart STIHL', 'SELLER_PROPART'],
+    ['STIHL 4283', 'GSC_SERIES_DE'],
+    ['STIHL 1129', 'GSC_SERIES_DE'],
+    ['STIHL 1141 MS 261', 'GSC_SERIES_DE'],
+    ['STIHL 4282 BR 600', 'GSC_SERIES_DE'],
+    ['STIHL 4241 BG 86', 'GSC_SERIES_DE'],
+    ['STIHL 1123 MS 210 MS 250', 'GSC_SERIES_DE'],
+    ['STIHL 1128 MS 440', 'GSC_SERIES_DE']
   ];
   for (const [q, src] of oemSeriesDe) {
-    pushQ('amazon.de', q, src, 'OEM_SERIES_DE');
+    pushQ('amazon.de', q, src, src.startsWith('SELLER_') ? 'SELLER_SWEEP_DE' : 'OEM_SERIES_DE');
+  }
+
+  const extraGscNl = [
+    ['MCHNIC STIHL', 'SELLER_MCHNIC'],
+    ['Trade-Shop STIHL', 'SELLER_TRADESHOP'],
+    ['vhbw STIHL', 'SELLER_VHBW'],
+    ['Oregon STIHL 36', 'SELLER_OREGON'],
+    ['Ratioparts STIHL', 'SELLER_RATIOPARTS'],
+    ['STIHL 4283 BR 800', 'GSC_SERIES_NL'],
+    ['STIHL 1129 MS 200', 'GSC_SERIES_NL'],
+    ['STIHL 1141 MS 261', 'GSC_SERIES_NL'],
+    ['STIHL 4282 BR 600', 'GSC_SERIES_NL'],
+    ['STIHL 4241 BG 86', 'GSC_SERIES_NL'],
+    ['STIHL 1123 MS 210', 'GSC_SERIES_NL'],
+    ['STIHL 1128 MS 440', 'GSC_SERIES_NL']
+  ];
+  for (const [q, src] of extraGscNl) {
+    pushQ('amazon.nl', q, src, src.startsWith('SELLER_') ? 'SELLER_SWEEP_NL' : 'GSC_SERIES_NL');
   }
 
   return {
@@ -627,12 +825,14 @@ export function adjudicateAmazonCandidate({
   catalogNames,
   partModelsMap,
   ebayGtins,
+  crossRefIndex = null,
   dealerRec,
   archiveDossier,
   usedKillSwitches,
   activeByAsinMkt,
   approvedBrandsSet = null,
-  statusPrefix = 'Phase 105: Bulk'
+  statusPrefix = 'Phase 105: Bulk',
+  killSwitchPrefix = 'KILL-P105B'
 }) {
   if (!pn || !catalogSet.has(pn)) {
     return { ok: false, status: 'REJECTED', reason: 'PART_NOT_IN_CATALOG' };
@@ -661,8 +861,8 @@ export function adjudicateAmazonCandidate({
   const hasDirectMpn = all11.includes(pn);
 
   let matchedGtin = null;
-  const candGtins = ebayGtins?.get(pn);
-  if (candGtins && candGtins.size > 0 && mentionsStihl) {
+  const candGtins = new Set([...(ebayGtins?.get(pn) || []), ...(crossRefIndex?.byPart?.get(pn)?.gtins || [])]);
+  if (candGtins.size > 0 && mentionsStihl) {
     for (const num of (fullText.match(/\b\d{8,14}\b/g) || [])) {
       if (candGtins.has(num) && validateGtin(num).valid) {
         matchedGtin = num;
@@ -717,7 +917,7 @@ export function adjudicateAmazonCandidate({
   }
   if (mkt === 'amazon.de') {
     const deliv = `${check.glowLoc || ''} ${check.deliveryBlock || ''} ${(check.delivery || []).join(' ')} ${check.avail || ''}`;
-    if (!/nederland|netherlands|nl|bezorging|lieferung|zustellung|delivery/i.test(deliv)) {
+    if (!/nederland|netherlands|niederlande|nl|bezorging|lieferung|liefern|zustellung|delivery/i.test(deliv)) {
       return { ok: false, status: 'NEEDS_EVIDENCE', reason: 'DE_NL_SHIPPING_NOT_EXPLICIT' };
     }
   }
@@ -785,10 +985,10 @@ export function adjudicateAmazonCandidate({
 
   const mktCode = mkt === 'amazon.de' ? 'DE' : 'NL';
   let ksSuffix = 105;
-  let killSwitchId = `KILL-P105B-${mktCode}-${pn}-${asin}`;
+  let killSwitchId = `${killSwitchPrefix}-${mktCode}-${pn}-${asin}`;
   if (usedKillSwitches.has(killSwitchId)) {
-    while (usedKillSwitches.has(`KILL-P105B-${mktCode}-${pn}-${asin}-${ksSuffix}`)) ksSuffix++;
-    killSwitchId = `KILL-P105B-${mktCode}-${pn}-${asin}-${ksSuffix}`;
+    while (usedKillSwitches.has(`${killSwitchPrefix}-${mktCode}-${pn}-${asin}-${ksSuffix}`)) ksSuffix++;
+    killSwitchId = `${killSwitchPrefix}-${mktCode}-${pn}-${asin}-${ksSuffix}`;
   }
 
   const record = {
@@ -874,8 +1074,11 @@ export function processAllZeroLinkCatalogParts({
   partModelsMap,
   gscWeights,
   ebayGtins,
+  crossRefIndex = null,
   registry,
-  approvedBrandsSet = null
+  approvedBrandsSet = null,
+  statusPrefix = 'Phase 105: Bulk (Inverted Cache)',
+  killSwitchPrefix = 'KILL-P105B'
 }) {
   const activeAll = (registry.offers || []).filter(o => o.status === 'ACTIVE');
   const activeBySlot = new Set(activeAll.map(o => `${norm(o.part_number)}|${o.marketplace || 'amazon.nl'}`));
@@ -926,12 +1129,14 @@ export function processAllZeroLinkCatalogParts({
         catalogNames,
         partModelsMap,
         ebayGtins,
+        crossRefIndex,
         dealerRec: invertedIndex.dealerMerged[pn] || null,
         archiveDossier: invertedIndex.archiveDossiers[pn] || null,
         usedKillSwitches,
         activeByAsinMkt,
         approvedBrandsSet,
-        statusPrefix: 'Phase 105: Bulk (Inverted Cache)'
+        statusPrefix,
+        killSwitchPrefix
       });
 
       if (adj.ok) {
@@ -1074,4 +1279,70 @@ export function computeScalabilityMetrics({
     api_usage: apiUsage,
     remaining_bottlenecks: remainingBottlenecks
   };
+}
+
+/**
+ * Selects the next <= 1,000-part adaptive wave from remaining zero-link parts.
+ * Re-weights prefixes and categories using measured conversion yield from prior waves.
+ *
+ * @param {Object} params
+ * @returns {Array<Object>}
+ */
+export function selectAdaptiveWaveParts({
+  zeroLinkParts,
+  partLedger = {},
+  crossRefIndex = null,
+  catalogNames = new Map(),
+  partModelsMap = new Map(),
+  gscWeights = new Map(),
+  waveSize = 1000,
+  alreadyProcessedSet = new Set(),
+  previousWaveTelemetry = []
+}) {
+  const prefixYieldBonus = new Map();
+  for (const w of previousWaveTelemetry) {
+    for (const [pfx, gain] of Object.entries(w?.converting_prefixes || {})) {
+      prefixYieldBonus.set(pfx, (prefixYieldBonus.get(pfx) || 0) + Number(gain || 0) * 180);
+    }
+  }
+
+  const scored = [];
+  for (const pn of zeroLinkParts) {
+    if (alreadyProcessedSet.has(pn)) continue;
+    const led = partLedger[pn];
+    // Do NOT re-check REJECTED_CONFLICT_ONLY unless a new cache hit arrives
+    if (led?.evidence_status === 'REJECTED_CONFLICT_ONLY') continue;
+
+    const pName = catalogNames.get(pn) || '';
+    const models = [...(partModelsMap.get(pn) || [])];
+    const gscScore = models.reduce((mx, m) => {
+      const k = String(m || '').toLowerCase().replace(/^stihl[_\s-]+/, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+      return Math.max(mx, gscWeights.get(k) || gscWeights.get(m) || 0);
+    }, 0);
+    const xref = crossRefIndex?.byPart?.get(pn);
+    const uncheckedCount = led?.candidate_set?.unchecked_search_cards?.length || 0;
+    const ebayNeCount = led?.candidate_set?.ebay_ne_items?.length || 0;
+    const prefix4 = pn.slice(0, 4);
+    const adaptiveBonus = prefixYieldBonus.get(prefix4) || 0;
+    const repairBonus = PRIORITY_REPAIR_RE.test(pName) ? 450 : 0;
+    const xrefBonus = (xref?.gtins?.length ? 220 : 0) +
+      (xref?.dealer_source_url || xref?.ghs_source_url ? 110 : 0) +
+      (xref?.proven_replacements?.length ? 140 : 0);
+
+    const score = (uncheckedCount * 1500) + gscScore + repairBonus + xrefBonus + adaptiveBonus +
+      Math.min(models.length * 25, 250) + (ebayNeCount * 200);
+
+    scored.push({
+      part_number: pn,
+      part_name: pName,
+      prefix4,
+      evidence_status: led?.evidence_status || 'NEEDS_EXTERNAL_DISCOVERY',
+      unchecked_cards: uncheckedCount,
+      gsc_score: gscScore,
+      priority_score: Math.round(score)
+    });
+  }
+
+  scored.sort((a, b) => b.priority_score - a.priority_score || a.part_number.localeCompare(b.part_number));
+  return scored.slice(0, waveSize);
 }
