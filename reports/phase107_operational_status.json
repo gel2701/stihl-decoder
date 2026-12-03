@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "107",
+  "generated_at": "2026-12-03",
+  "environment": "LOCAL_WORKSPACE_MEASUREMENT",
+  "production": {
+    "url": "https://www.stihldecoder.nl",
+    "api_version": {
+      "commit": "65ad298686b49a38587c4fc8be627be566954420",
+      "branch": "main",
+      "environment": "production",
+      "database_connected": true,
+      "database_persistent": true,
+      "path_type": "persistent_disk",
+      "schema_version": 3,
+      "deployed_at": "2026-12-03T20:23:14.331Z"
+    },
+    "checked_at": "2026-12-03T20:23:17.244Z",
+    "note": "deployed_at is de servertijd van het antwoord; de release is uitsluitend via commit vastgesteld."
+  },
+  "pre_fix_public_pages": {
+    "checked_at": "2026-12-03T20:23:17.244Z",
+    "eBay": "geen marketplace-verzoek; uitsluitend HTML gelezen van de eigen origin",
+    "/kettingzagen/ms-201-t/onderdelen/": { "http": 200, "catalog_sections": 0, "catalog_parts": 0 },
+    "/kettingzagen/ms-201/onderdelen/": { "http": 404 },
+    "/kettingzagen/ms-200-t/onderdelen/": { "http": 200, "catalog_sections": 0, "catalog_parts": 0 }
+  },
+  "public_coverage_recovery": {
+    "source": "reports/phase107_public_coverage.json",
+    "measurement": "echte modelonderdelenpagina's uit de database, met de configuratieregel van de template; daarna gekruist met de runtime-poort van de ACTIVE-set",
+    "model_pages_with_parts_before": 457,
+    "model_pages_with_parts_after": 479,
+    "recovered_pages": 22,
+    "regressed_pages": 0,
+    "unique_public_parts_before": 8296,
+    "unique_public_parts_after": 9120,
+    "new_unique_public_parts": 824,
+    "lost_unique_public_parts": 0,
+    "active_offer_parts_total": 3418,
+    "active_offer_parts_publicly_reachable_before": 2893,
+    "active_offer_parts_publicly_reachable_after": 2976,
+    "first_ever_buy_links_created": 0,
+    "new_active_offers": 0,
+    "marketplace_requests_made": 0,
+    "by_marketplace": {
+      "amazon": {
+        "active_offers_before": { "total": 2726, "amazon_nl": 1251, "amazon_de": 1475 },
+        "active_offers_after": { "total": 2812, "amazon_nl": 1293, "amazon_de": 1519 },
+        "newly_reachable_offers": 86,
+        "newly_reachable_parts": 55,
+        "lost_reachable": 0
+      },
+      "ebay": {
+        "active_offers_before": { "total": 7311, "ebay_nl": 5171, "ebay_de": 2140 },
+        "active_offers_after": { "total": 7418, "ebay_nl": 5250, "ebay_de": 2168 },
+        "newly_reachable_offers": 107,
+        "newly_reachable_parts": 29,
+        "lost_reachable": 0
+      }
+    }
+  },
+  "ms_201_family": {
+    "model_record": "stihl_ms_201_tcm (MS 201 TC-M, slug ms-201-t)",
+    "resolved_fitment_family": "ms_201",
+    "resolved_variant": "tc_m",
+    "public_parts_before": 0,
+    "public_rows_after": 331,
+    "unique_public_parts_after": 268,
+    "configured_fitments": "200 exact-configuration fitments (TOPHANDLE) + 131 base-model confirmed rows",
+    "family_unique_parts": 303,
+    "remaining_unreachable_family_parts": 35,
+    "remaining_reason": "/kettingzagen/ms-201/onderdelen/ blijft HTTP 404 omdat er geen publiek modelrecord voor canoniek ms_201 bestaat; de 35 ontbrekende familiedelen zitten uitsluitend in variant c_m (MS 201 C-M) zonder eigen modelrecord.",
+    "note": "Er is geen modelrecord verzonnen en geen variantcompatibiliteit aangenomen; de bestaande TC-M-pagina toont zijn eigen 200 configuratiedelen plus de 131 basisrijen die al als bevestigd in de catalogus staan."
+  },
+  "ebay": {
+    "development": {
+      "status": "BLOCKED_NO_CREDENTIALS",
+      "missing_env_vars": ["EBAY_CLIENT_ID", "EBAY_CLIENT_SECRET", "EBAY_EPN_CAMPAIGN_ID"],
+      "requests_made": 0
+    },
+    "production": {
+      "status": "PREFLIGHT_SUCCESS",
+      "evidence_source": "Render Shell, door de eigenaar uitgevoerd op 3 december 2026",
+      "observed_output": {
+        "command": "cd /opt/render/project/src && node scripts/ebay_bulk_pilot_100.mjs --preflight",
+        "oauth_token_acquired": "YES",
+        "browse_search": { "success": true, "total": 4, "errors": [] },
+        "campaign": 5339245312,
+        "marketplace_header_test": "OK"
+      },
+      "production_oauth": "SUCCESS",
+      "production_browse_api": "SUCCESS",
+      "production_campaign": "VERIFIED",
+      "remaining_quota": "NOT_MEASURED_FROM_WORKSPACE"
+    },
+    "activation_batch": {
+      "status": "WAITING_FOR_PRODUCTION_EXECUTION",
+      "runner": "scripts/phase100_ebay_activation.mjs (bestaande, hervatbare GSC-prioriteitsrunner)",
+      "queue": "output/phase107/batches/queue_50.json",
+      "parts": 40,
+      "gsc_priority_models": ["ms_362"],
+      "selection": "uitsluitend GSC-prioriteitsonderdelen zonder bestaande directe kooplink",
+      "command": "cd /opt/render/project/src && node scripts/phase100_ebay_activation.mjs --input output/phase107/batches/queue_50.json --batch-id queue_50 --out-dir /var/data/phase107 --live",
+      "resume": "hetzelfde commando opnieuw; de ledger hervat alleen OPEN queries",
+      "checkpoint": "/var/data/phase107/batches/queue_50_progress.json",
+      "result": "/var/data/phase107/batches/queue_50_result.json",
+      "quota_guard": "maximaal 40 onderdelen, tijdsbudget 280 s, stop en bewaar bij 429 (rate_limited) voordat verder quotum wordt besteed",
+      "durable_offer_store": "/var/data/affiliate/ebay_offers.json (bestaande persistente store via AffiliateStoragePaths)"
+    }
+  },
+  "amazon_creators": {
+    "status": "BLOCKED_NO_CREDENTIALS",
+    "missing_env_vars": [
+      "AMAZON_CREATORS_CLIENT_ID",
+      "AMAZON_CREATORS_CLIENT_SECRET",
+      "AMAZON_CREATORS_PARTNER_TAG_NL",
+      "AMAZON_CREATORS_CREDENTIAL_VERSION"
+    ],
+    "eligibility": {
+      "eligible": false,
+      "qualifying_sales": 2,
+      "sales_required": 10,
+      "sales_window_days": 30,
+      "sales_remaining": 8,
+      "program_review": "DEFINITIEVE ASSOCIATES-ACCEPTATIE NOG NIET BEVESTIGD",
+      "api_registration": "NIET GEREGISTREERD",
+      "artificial_purchases_used": false
+    },
+    "note": "Amazon-activatie is niet gewijzigd; de bestaande ACTIVE-set komt uit de bestaande registry en is alleen opnieuw publiek bereikbaar gemaakt."
+  },
+  "google_search_console": {
+    "status": "BLOCKED_NO_CREDENTIALS",
+    "exit_code": 2,
+    "synced_rows": 0,
+    "existing_pipeline_reused": true
+  },
+  "production_analytics": {
+    "status": "NOT_MEASURABLE",
+    "reason": "NO_PRODUCTION_EXPORT"
+  },
+  "activation_first": {
+    "amazon_active": 3310,
+    "amazon_active_nl": 1524,
+    "amazon_active_de": 1786,
+    "amazon_unique_parts": 2037,
+    "ebay_active": 7894,
+    "ebay_unique_parts": 1794,
+    "unique_parts_with_any_buy_option": 3418,
+    "catalog_parts": 18480,
+    "catalog_coverage_percent": 18.49,
+    "priority_coverage_percent": 67.7,
+    "new_active_offers_this_phase": 0,
+    "new_unique_buyable_parts_this_phase": 0,
+    "newly_public_reachable_active_offer_parts": 83,
+    "source": "output/phase104_amazon/PHASE104_ACTIVATION.json + reports/phase107_public_coverage.json"
+  },
+  "buyer_experience": {
+    "method": "HTTP + HTML van de lokale productieserver (geen browser, geen marketplace-verzoek)",
+    "pages": [
+      { "path": "/kettingzagen/ms-201-t/onderdelen/", "http": 200, "rows": 331, "robots": "index, follow", "configuration_link": "?config=tophandle", "direct_amazon_tags": { "srihldecoder2-21": 339, "srihldecode00-21": 60 } },
+      { "path": "/kettingzagen/ms-200-t/onderdelen/", "http": 200, "rows": 219, "robots": "index, follow" },
+      { "path": "/kettingzagen/ms-362-c-m/onderdelen/", "http": 200, "rows": 249, "robots": "index, follow" },
+      { "path": "/kettingzagen/mse-170-c-bq/onderdelen/", "http": 200, "rows": 57, "robots": "index, follow" }
+    ],
+    "guaranteed_fit_wording_used": false,
+    "responsive_classes_present": true,
+    "viewport_meta_present": true,
+    "mobile_visual_regression": "NOT_REMEASURED_THIS_PHASE (browser-deps ontbreken lokaal; Phase 106-metingen en de statische koopcontrole blijven de referentie)"
+  },
+  "policy": {
+    "caps_relaxed": false,
+    "kill_switches_relaxed": false,
+    "evidence_rules_relaxed": false,
+    "artificial_purchases": false,
+    "stimulated_clicks": false,
+    "automatic_redirects": false,
+    "pii_or_raw_ips_published": false,
+    "financial_numbers_on_public_pages": false
+  }
+}

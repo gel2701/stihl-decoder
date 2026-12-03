@@ -17,22 +17,45 @@
     "note": "deployed_at is de servertijd van het antwoord, geen deploy-tijdstip; de release is uitsluitend via commit vastgesteld."
   },
   "ebay": {
-    "status": "NOT_ENABLED",
-    "missing_env_vars": ["EBAY_CLIENT_ID", "EBAY_CLIENT_SECRET", "EBAY_EPN_CAMPAIGN_ID"],
-    "requests_made": 0,
-    "activation_batch": "NOT_EXECUTED",
-    "pilot_abort": "ABORT: EBAY_EPN_CAMPAIGN_ID must be 5339245312, got \"\"",
+    "superseded_by": "reports/phase107_operational_status.json",
+    "development": {
+      "status": "BLOCKED_NO_CREDENTIALS",
+      "missing_env_vars": ["EBAY_CLIENT_ID", "EBAY_CLIENT_SECRET", "EBAY_EPN_CAMPAIGN_ID"],
+      "requests_made": 0,
+      "pilot_abort": "ABORT: EBAY_EPN_CAMPAIGN_ID must be 5339245312, got \"\""
+    },
+    "production": {
+      "status": "PREFLIGHT_SUCCESS",
+      "evidence_source": "Render Shell, door de eigenaar uitgevoerd op 3 december 2026",
+      "observed_output": {
+        "command": "cd /opt/render/project/src && node scripts/ebay_bulk_pilot_100.mjs --preflight",
+        "oauth_token_acquired": "YES",
+        "browse_search": { "success": true, "total": 4, "errors": [] },
+        "campaign": 5339245312,
+        "marketplace_header_test": "OK"
+      },
+      "production_oauth": "SUCCESS",
+      "production_browse_api": "SUCCESS",
+      "production_campaign": "VERIFIED",
+      "activation_batch": "WAITING_FOR_PRODUCTION_EXECUTION",
+      "activation_batch_input": "output/phase107/batches/queue_50.json (40 GSC-prioriteitsonderdelen)",
+      "activation_command": "cd /opt/render/project/src && node scripts/phase100_ebay_activation.mjs --input output/phase107/batches/queue_50.json --batch-id queue_50 --out-dir /var/data/phase107 --live",
+      "checkpoint": "/var/data/phase107/batches/queue_50_progress.json",
+      "remaining_quota": "NOT_MEASURED_FROM_WORKSPACE",
+      "requests_made_from_workspace": 0
+    },
     "existing_production_route": {
       "scripts": [
         "scripts/ebay_bulk_pilot_100.mjs",
+        "scripts/phase100_build_ebay_queue.mjs",
         "scripts/phase100_ebay_activation.mjs",
-        "scripts/phase101_ebay_activation.mjs",
-        "scripts/phase102_finalize_ebay.mjs"
+        "scripts/finalize_phase101_ebay.mjs",
+        "scripts/finalize_phase102_ebay.mjs"
       ],
-      "stored_offers": "data/affiliate/ebay_offers.json (7.894 ACTIVE, NL 5.619 / DE 2.275)",
-      "note": "De bestaande productieroute is niet opnieuw gebouwd. De scripts weigeren zonder campagne-ID en clientcredentials; er is dus geen enkel verzoek naar de eBay-API gedaan."
+      "stored_offers": "data/affiliate/ebay_offers.json (7.894 ACTIVE, NL 5.619 / DE 2.275); productie leest de persistente store op /var/data",
+      "note": "De bestaande productieroute is niet opnieuw gebouwd. De ontwikkelomgeving blijft geblokkeerd; de productie-preflight is met de bestaande credentials geslaagd."
     },
-    "production_access_check": "BLOCKED: Render-integratie geeft Unauthorized, dus bestaande Render-services, hun variabelen en eerdere succesvolle batches zijn vanuit deze werkruimte niet te controleren."
+    "production_access_check": "PREFLIGHT_SUCCESS: OAuth + Browse API + campagne 5339245312 bevestigd vanuit de Render Shell; quotum meten en batches draaien blijft een productieactie van de eigenaar."
   },
   "amazon_creators": {
     "status": "BLOCKED_NO_CREDENTIALS",

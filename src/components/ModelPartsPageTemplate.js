@@ -49,9 +49,19 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
   const canonicalUrl = categorySlug ? `${baseUrl}/${categorySlug}/${slug}/onderdelen/` : `${baseUrl}/onderdelen-onbekend/${slug}/`;
   const modelPath = getSafeModelPath(model);
 
-  const selectedConfig = options.configurationKey || null;
+  const requestedConfig = options.configurationKey || null;
   const configurations = PartCatalogResolver.getConfigurationsForModel(model, database);
-  const sections = PartCatalogResolver.getSectionsForModel(model, null, selectedConfig, database);
+  const baseSections = PartCatalogResolver.getSectionsForModel(model, null, requestedConfig, database);
+  // Parts registered only per exact configuration (e.g. top-handle diagrams) are
+  // still this model's verified catalog: show its first configuration instead of
+  // an empty base view.
+  const autoConfig = !requestedConfig && baseSections.length === 0 && configurations.length > 0
+    ? configurations[0].configuration_key
+    : null;
+  const selectedConfig = requestedConfig || autoConfig;
+  const sections = autoConfig
+    ? PartCatalogResolver.getSectionsForModel(model, null, autoConfig, database)
+    : baseSections;
   const totalPartsCount = sections.reduce((acc, s) => acc + s.parts.length, 0);
   const allModelSections = PartCatalogResolver.getSectionsForModel(model, null, null, database);
   const catalogTotalPartsCount = configurations.length > 0

@@ -6,9 +6,10 @@
  *
  * Sources are the existing ones (data/parts_catalog.json, model_part_fitments,
  * the GSC priority models, the eBay store and the Amazon registry). Every part
- * that phases 96–99 fully researched is excluded, including the Phase 99
- * checkpoints; the rejected 429 run lives outside `batches/` and therefore never
- * enters the exclusion set.
+ * that phases 96–100 fully researched is excluded, including the Phase 99 and
+ * Phase 100 checkpoints; the rejected 429 runs live outside `batches/` and
+ * therefore never enter the exclusion set. Phase 107 reuses this runner for the
+ * next production batch without re-spending quota on already researched parts.
  *
  * Selection and order follow the brief:
  *  1. only parts on a GSC priority model,
@@ -30,14 +31,13 @@ import { PartNormalizer } from '../src/parts/PartNormalizer.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const OUT = path.join(ROOT, 'output', 'phase100');
-fs.mkdirSync(path.join(OUT, 'batches'), { recursive: true });
-
 const args = process.argv.slice(2);
 const readArg = (name, fallback = null) => {
   const i = args.indexOf(name);
   return i >= 0 ? args[i + 1] : fallback;
 };
+const OUT = path.resolve(ROOT, readArg('--out-dir', 'output/phase100'));
+fs.mkdirSync(path.join(OUT, 'batches'), { recursive: true });
 const BATCH_SIZE = Number(readArg('--batch-size', 40));
 const QUEUE_LIMIT = Number(readArg('--limit', 400));
 const START_NUMBER = Number(readArg('--start-number', 40));
@@ -74,7 +74,8 @@ for (const [phase, suffix] of [
   ['phase96', '_result.json'],
   ['phase97', '_progress.json'],
   ['phase98', '_progress.json'],
-  ['phase99', '_progress.json']
+  ['phase99', '_progress.json'],
+  ['phase100', '_progress.json']
 ]) {
   const dir = path.join(ROOT, 'output', phase, 'batches');
   if (!fs.existsSync(dir)) continue;
