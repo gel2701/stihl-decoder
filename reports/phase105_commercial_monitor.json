@@ -1,6 +1,6 @@
 {
   "phase": "105",
-  "generated_at": "2026-12-03T02:05:23.489Z",
+  "generated_at": "2026-12-03T08:50:19.426Z",
   "environment": "LOCAL_ENVIRONMENT",
   "baseline": {
     "source": "Amazon Associates-dashboard (handmatige export)",
@@ -55,12 +55,13 @@
     "note": "Alleen klikken met consent en zonder test-/automatiseringsmarkering tellen als commerciële uitgaande klik; een marketplace-verkoop is hier niet uit af te leiden."
   },
   "traffic_reconciliation": {
-    "data_status": "PARTIALLY_ATTRIBUTED",
+    "data_status": "CROSS_SYSTEM_NOT_ATTRIBUTABLE",
     "period_basis": "Amazon-klikken en GSC-klikken uit verschillende meetsystemen en perioden; een verschil is geen fout in één systeem.",
+    "attribution_note": "De twee tellingen staan naast elkaar; er wordt geen aandeel van het ene systeem aan het andere toegekend.",
     "amazon_registered_clicks": 1913,
     "google_organic_clicks": 143,
-    "google_organic_share_percent": 7.48,
-    "other_sources_share_percent": 92.52,
+    "google_organic_share_percent": null,
+    "other_sources_share_percent": null,
     "other_sources_status": "NOT_OBSERVABLE",
     "other_sources_explanation": "Amazon telt elke aankomst met de affiliatietag, uit alle bronnen. GSC telt alleen Google-organisch. Het resterende deel is niet te splitsen zonder een analytics-export of marketplace-logboeken.",
     "unattributable_categories": [
@@ -90,19 +91,19 @@
   "coverage": {
     "data_status": "MEASURED_FROM_ACTIVE_SET",
     "canonical_parts": null,
-    "amazon_active": 3258,
+    "amazon_active": 3279,
     "ebay_active": 7894,
-    "unique_parts_with_any_buy_option": 3381,
+    "unique_parts_with_any_buy_option": 3395,
     "priority_totals": {
       "models": 20,
       "parts_total": 5579,
-      "parts_with_any_buy_option": 3767,
-      "parts_without_buy_option": 1812,
-      "parts_with_amazon": 1780,
+      "parts_with_any_buy_option": 3777,
+      "parts_without_buy_option": 1802,
+      "parts_with_amazon": 1790,
       "parts_with_ebay": 3020,
       "parts_with_both": 1033,
       "fully_covered_models": 0,
-      "coverage_percent": 67.5
+      "coverage_percent": 67.7
     }
   },
   "notes": [

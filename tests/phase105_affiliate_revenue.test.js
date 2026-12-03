@@ -169,8 +169,11 @@ const performance = buildCommercialPerformance({
 });
 eq(performance.monetization.registered_clicks, 1913, 'Marketplaceklikken komen uit de officiële rapportage');
 eq(performance.monetization.data_status, 'MEASURED_OFFICIAL_MARKETPLACE_REPORT', 'Monetisatie is officieel gemeten');
-close(performance.traffic_reconciliation.google_organic_share_percent, 7.48, 0.01, 'Google-organisch is 7,48% van de Amazon-klikken');
-close(performance.traffic_reconciliation.other_sources_share_percent, 92.52, 0.01, 'Overige bronnen zijn 92,52%');
+eq(performance.traffic_reconciliation.data_status, 'CROSS_SYSTEM_NOT_ATTRIBUTABLE', 'Verschillende meetsystemen worden niet aan elkaar toegekend');
+eq(performance.traffic_reconciliation.amazon_registered_clicks, 1913, 'Marketplaceklikken blijven apart gerapporteerd');
+eq(performance.traffic_reconciliation.google_organic_clicks, 143, 'GSC-klikken blijven apart gerapporteerd');
+eq(performance.traffic_reconciliation.google_organic_share_percent, null, 'Er wordt geen Google-organisch aandeel geclaimd');
+eq(performance.traffic_reconciliation.other_sources_share_percent, null, 'Er wordt geen aandeel voor overige bronnen geclaimd');
 eq(performance.traffic_reconciliation.other_sources_status, 'NOT_OBSERVABLE', 'Overige bronnen zijn niet toe te schrijven');
 eq(performance.traffic_reconciliation.unattributable_categories.length, 4, 'Vier niet-observeerbare categorieën worden benoemd');
 eq(performance.first_party_outbound_clicks.outbound_clicks, 2, 'Eigen klikmeting staat los van de marketplace');

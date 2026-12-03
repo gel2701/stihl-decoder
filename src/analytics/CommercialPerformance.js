@@ -48,14 +48,15 @@ export function buildCommercialPerformance({
       other_sources_share_percent: null
     };
   } else {
-    const googleShare = (googleClicks / amazonClicks) * 100;
     reconciliation = {
-      data_status: 'PARTIALLY_ATTRIBUTED',
+      data_status: 'CROSS_SYSTEM_NOT_ATTRIBUTABLE',
       period_basis: 'Amazon-klikken en GSC-klikken uit verschillende meetsystemen en perioden; een verschil is geen fout in één systeem.',
+      attribution_note:
+        'De twee tellingen staan naast elkaar; er wordt geen aandeel van het ene systeem aan het andere toegekend.',
       amazon_registered_clicks: amazonClicks,
       google_organic_clicks: googleClicks,
-      google_organic_share_percent: Math.round(googleShare * 100) / 100,
-      other_sources_share_percent: Math.round((100 - googleShare) * 100) / 100,
+      google_organic_share_percent: null,
+      other_sources_share_percent: null,
       other_sources_status: NOT_OBSERVABLE,
       other_sources_explanation:
         'Amazon telt elke aankomst met de affiliatietag, uit alle bronnen. GSC telt alleen Google-organisch. Het resterende deel is niet te splitsen zonder een analytics-export of marketplace-logboeken.',

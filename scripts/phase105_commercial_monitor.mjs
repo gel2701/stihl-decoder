@@ -158,7 +158,7 @@ function main() {
     console.log(`  conversie: ${monetization.conversion?.ordered_conversion_percent ?? 'null'}% | commissie per klik: €${monetization.conversion?.commission_per_click ?? 'null'}`);
   }
   console.log(`  eigen uitgaande klikken: ${report.first_party_outbound_clicks.data_status} (${report.first_party_outbound_clicks.outbound_clicks ?? 0})`);
-  console.log(`  verkeersreconciliatie: ${report.traffic_reconciliation.data_status}, Google-organisch aandeel ${report.traffic_reconciliation.google_organic_share_percent ?? 'null'}%`);
+  console.log(`  verkeersreconciliatie: ${report.traffic_reconciliation.data_status} (${report.traffic_reconciliation.amazon_registered_clicks ?? 'null'} marketplaceklikken / ${report.traffic_reconciliation.google_organic_clicks ?? 'null'} GSC-klikken, geen aandeel toegekend)`);
   console.log(`  rapport: reports/phase105_commercial_monitor.json`);
 }
 

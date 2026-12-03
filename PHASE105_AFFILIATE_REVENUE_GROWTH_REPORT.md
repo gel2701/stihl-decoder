@@ -17,8 +17,8 @@ Rapportstatus: elk cijfer hieronder is in deze fase gemeten. Wat niet gemeten ko
 | Verplichte checks op die head | quality-gate, trust-audit, browser-e2e, node-contract-tests — alle vier `success` |
 | Merge commit | `f056b80e9bcbed982a7a00eab74814b3810ef342` |
 | Productie `/api/version` bij afsluiten 104C | `commit: f056b80e…`, `branch: main`, `environment: production`, database `connected true` / `persistent true` / `schema_version 3` |
-| Actuele productie tijdens Phase 105 | `commit: b4e4e0b…` (main-PR #212, Phase 102 Amazon first purchase links), `branch: main`, `environment: production`, database `connected true` / `persistent true` / `schema_version 3` |
-| Base-merge in deze PR-branch | `b4e4e0b…` (PR #212) is in de Phase 105-branch gemerged en alle controles zijn daarop opnieuw gedraaid |
+| Actuele productie tijdens Phase 105 | `commit: 673d95d…` (main-PR #214, Phase 103 Amazon evidence-to-activation), `branch: main`, `environment: production`, database `connected true` / `persistent true` / `schema_version 3` |
+| Base-merge in deze PR-branch | `673d95d…` (PR #214) is na #212 in deze Phase 105-branch gemerged; alle controles zijn daarop opnieuw gedraaid |
 
 De head, mergeable-status en alle vier checks zijn vlak vóór het mergen opnieuw bij GitHub opgehaald; er is niet op een oudere controle vertrouwd. Productie meldde exact de merge commit van 104C. Let op: het `deployed_at`-veld van `/api/version` is de servertijd van het antwoord (`new Date()` in de route), geen deploy-tijdstip; de release wordt daarom uitsluitend via het `commit`-veld vastgesteld.
 
@@ -45,7 +45,7 @@ De twee getallen komen uit verschillende systemen en perioden en meten niet hetz
 - **1.913** is het aantal klikken dat Amazon registreert op aankomsten met de affiliatietag, ongeacht herkomst (Google, Bing, direct, social, e-mail, crawlers, herhaalbezoek).
 - **143** is het aantal klikken dat Google Search Console aan de property toekent (4.002 vertoningen, CTR 3,57%, positie 7,82). De 318 zichtbare zoekopdrachten daarbinnen zijn samen 1.090 vertoningen en 14 klikken (CTR 1,28%, positie 10,57).
 
-Gemeten reconciliatie (`reports/phase105_commercial_monitor.json`): Google-organisch verklaart **7,48%** van de Amazon-klikken; **92,52%** komt uit andere bronnen. Dat resterende deel is met de beschikbare gegevens **niet** te splitsen en wordt daarom als `NOT_OBSERVABLE` gerapporteerd, niet als "bots" of "testverkeer".
+Gemeten reconciliatie (`reports/phase105_commercial_monitor.json`): de twee tellingen staan **naast elkaar** en er wordt géén aandeel aan elkaar toegekend (`CROSS_SYSTEM_NOT_ATTRIBUTABLE`). Een percentage "Google-organisch van de Amazon-klikken" is niet te bewijzen: het zijn verschillende meetsystemen over verschillende perioden. Het niet-Google-deel blijft `NOT_OBSERVABLE` en wordt niet als "bots" of "testverkeer" bestempeld.
 
 Wat in deze fase feitelijk is gecontroleerd:
 
@@ -104,19 +104,19 @@ Verder gemeten: 0 tagverwisselingen tussen NL (`srihldecoder2-21`) en DE (`srihl
 
 Doorgevoerde verbetering: een rij in de modellentabel zonder énige gecontroleerde aanbieding is geen leeg vak meer maar krijgt een expliciete verwijzing naar de onderdeelpagina ("Bekijk onderdeel"), zonder beschikbaarheidsclaim. Bestaande directe ACTIVE-aanbiedingen, hun volgorde en de zoekfallbacks zijn niet gewijzigd; zoekfallbacks blijven gescheiden en ingeklapt zodra er een directe aanbieding is.
 
-Niet uitgevoerd: een visuele desktop-/mobiele viewporttest. In deze omgeving is geen Chromium beschikbaar; viewport en responsieve klassen zijn statisch gecontroleerd. De wijziging is dus **niet visueel gezien**.
+Visueel gecontroleerd in Phase 106 met een echte browser op productie (desktop 1440×900 en mobiel 390×844; screenshots in `reports/phase106_buyer_experience/`). Resultaat: geen horizontale overflow en viewport-metatag aanwezig op alle zes pagina's; van de 3.624 gemeten kooplinks waren er 1.363 direct (`/dp/`, `/itm/`) en **0** daarvan pas na uitklappen zichtbaar — elke directe aanbieding is met één klik bereikbaar. Wel gevonden: `/kettingzagen/ms-201/onderdelen/` geeft **404** en de variantpagina `/kettingzagen/ms-201-t/onderdelen/` toont 0 onderdelen, waardoor prioriteitsmodel MS 201 (12.760) op de site geen kooproute heeft. Dat is vastgelegd, niet stilzwijgend "opgelost": een extra publieke pagina zou de 843-onderdelen-invariant wijzigen.
 
 ## 6. Affiliate-activatie (activation-first)
 
-Opnieuw gemeten met dezelfde runtime-poort als de site in een eigen snapshot (`reports/phase105_affiliate_coverage.json`, gegenereerd met `node scripts/phase104c_affiliate_coverage.mjs --out=reports/phase105_affiliate_coverage.json` op 3 december 2026 ná het samenvoegen van main-PR #212 in deze branch). Het 104C-snapshot blijft ongewijzigd op zijn historische meting (3.207 / 3.353 / 67,2%), zodat de 104C-contracttest op zijn eigen cijfers blijft draaien:
+Opnieuw gemeten met dezelfde runtime-poort als de site in een eigen snapshot (`reports/phase105_affiliate_coverage.json`, gegenereerd met `node scripts/phase104c_affiliate_coverage.mjs --out=reports/phase105_affiliate_coverage.json --phase=105` op 3 december 2026 ná het samenvoegen van main-PR #214 in deze branch). Het snapshot draagt nu zijn eigen faselabel `105`; het 104C-snapshot blijft ongewijzigd op zijn historische meting (3.207 / 3.353 / 67,2%), zodat de 104C-contracttest op zijn eigen cijfers blijft draaien:
 
 | Meting | Waarde |
 | --- | --- |
 | Canonieke onderdelen | 18.480 |
-| Amazon actief | 3.258 (NL 1.503 / DE 1.755) |
+| Amazon actief | 3.279 (NL 1.511 / DE 1.768) |
 | eBay actief | 7.894 (NL 5.619 / DE 2.275) |
-| Unieke onderdelen met ≥1 koopoptie | 3.381 (18,30% van de catalogus) |
-| Dekking prioriteitsmodellen | 67,5% van 5.579 |
+| Unieke onderdelen met ≥1 koopoptie | 3.395 (18,37% van de catalogus) |
+| Dekking prioriteitsmodellen | 67,7% van 5.579 |
 | Nieuwe ACTIVE-aanbiedingen deze fase | **0** |
 | Nieuwe unieke koopbare onderdelen | **0** |
 | Automatisch aangevulde bewijsrecords | **0** |
@@ -126,7 +126,7 @@ Opnieuw gemeten met dezelfde runtime-poort als de site in een eigen snapshot (`r
 | # | Model | Onderdelen zonder koopoptie | Dekking | GSC-vertoningen | Score |
 | --- | --- | --- | --- | --- | --- |
 | 1 | MS 201 | 220 | 27,4% | 58 | 12.760 |
-| 2 | MS 200 | 137 | 47,3% | 75 | 10.275 |
+| 2 | MS 200 | 134 | 48,5% | 75 | 10.050 |
 | 3 | MS 261 | 192 | 46,4% | 52 | 9.984 |
 | 4 | BR 600 | 94 | 60,7% | 89 | 8.366 |
 | 5 | MS 210 | 46 | 83,3% | 126 | 5.796 |
@@ -149,10 +149,10 @@ Gemeten op 3 december 2026 (`reports/phase105_partnership_readiness.json`):
 | Preflight amazon.nl / amazon.de | `BLOCKED_NO_CREDENTIALS` |
 | Ontbrekende variabelen | `AMAZON_CREATORS_CLIENT_ID`, `AMAZON_CREATORS_CLIENT_SECRET`, `AMAZON_CREATORS_PARTNER_TAG_NL`/`_DE`, `AMAZON_CREATORS_CREDENTIAL_VERSION` (3.2) |
 | Netwerkoproep gedaan | Nee — alleen preflight op de vorm van de configuratie |
-| Eligibility | **niet eligible**: 2 verzonden eenheden van de vereiste 3, nog 1 nodig |
+| Eligibility | **niet eligible**: 2 verzonden eenheden van de vereiste **10 binnen de afgelopen 30 dagen**, nog 8 nodig — plus enrollmentslot en definitieve Associates-acceptatie |
 | Kunstmatige aankopen of gestimuleerde klikken | Nee |
 
-De integratie is dus voorbereid en faalt gesloten; er is geen API-toegang geclaimd. Zodra de vier variabelen als secret beschikbaar zijn en de accountdrempel is gehaald, kan de bestaande client zonder codewijziging worden aangezet.
+De drempel in `AmazonCreatorsAdapter.js` is in Phase 106 gecorrigeerd: die stond op 3 kwalificerende verkopen binnen 180 dagen en volgt nu de actuele officiële documentatie (10 kwalificerende verkopen in de afgelopen 30 dagen, plus definitieve Associates-acceptatie en API-registratie per marketplace; bron https://affiliate-program.amazon.com/creatorsapi/docs/). De integratie is voorbereid en faalt gesloten; er is geen API-toegang geclaimd. Zodra de vier variabelen als secret beschikbaar zijn en de accountdrempel is gehaald, kan de bestaande client zonder codewijziging worden aangezet.
 
 ## 8. eBay-toegang
 
@@ -200,7 +200,7 @@ Financiële bedrijfsgegevens staan uitsluitend in deze interne rapporten; geen e
 | `node scripts/check_affiliate_consistency.mjs` | exit 0 (3.516 records, 0 overtredingen) |
 | `node tests/affiliate_quality_gate.test.js` | exit 0 (7/7 gates) |
 | `node scripts/audit_public_trust_claims.mjs` | exit 0 |
-| `node tests/phase105_affiliate_revenue.test.js` (nieuw) | 102 asserties geslaagd |
+| `node tests/phase105_affiliate_revenue.test.js` (nieuw) | 105 asserties geslaagd (inclusief de correctie dat er géén verkeersaandeel wordt geclaimd) |
 | `node tests/phase68_affiliate_conversion.test.js` | 20/20 geslaagd (clientgedrag ongewijzigd) |
 | `node tests/phase683_tracking_integrity.test.js` | 3/3 geslaagd, 3× herhaald |
 | `node tests/phase60_commercial_growth.test.js` | geslaagd |
@@ -208,13 +208,14 @@ Financiële bedrijfsgegevens staan uitsluitend in deze interne rapporten; geen e
 
 De eerste CI-run op deze PR zakte alleen op `phase683_tracking_integrity.test.js` (2 rijen in plaats van 3): die suite vergeleek de globale rijtelling van alle affiliate-events, terwijl een eerdere suite (`phase54a`) al één rij in dezelfde gedeelde analysetabel achterlaat en de SQLite-writes asynchroon zijn. De controle is daarom gescoped op de `event_id`s van deze request, met een korte begrensde wachttijd en een expliciete denied-consent-controle op dezelfde IDs; er is geen bewijsnorm verlaagd.
 
-De nieuwe suite dekt: de click-integriteitsclassificatie (mens, WebDriver, automation-UA, crawler, verborgen pagina, geen consent, dubbele klik), uitsluiting van test-/automatiseringsrijen, het lezen van een Associates-export (komma/punt, duizendtallen, ontbrekende kolommen, onbekende tags), de conversie- en commissieberekening uit de gemeten baseline, de verkeersreconciliatie (7,48% / 92,52%), de activation-first rangorde zonder activatie, de eBay/Creators-classificatie en de whitelist-/templatewaarborgen.
+De nieuwe suite dekt: de click-integriteitsclassificatie (mens, WebDriver, automation-UA, crawler, verborgen pagina, geen consent, dubbele klik), uitsluiting van test-/automatiseringsrijen, het lezen van een Associates-export (komma/punt, duizendtallen, ontbrekende kolommen, onbekende tags), de conversie- en commissieberekening uit de gemeten baseline, de verkeersreconciliatie (twee tellingen naast elkaar, géén aandeel), de activation-first rangorde zonder activatie, de eBay/Creators-classificatie en de whitelist-/templatewaarborgen.
 
 ## 12. Resterende blockers
 
-1. **Geen officiële Associates-export in deze omgeving.** De vastgelegde baseline (1.913 / 2 / 2 / €3,54) is de laatst gemeten stand; nieuwe maandcijfers vereisen een nieuwe export via `--associates=<csv>`.
-2. **Geen marketplace-toegang.** eBay is niet geconfigureerd (0 verzoeken gedaan), Amazon Creators mist vier variabelen en de accountdrempel is met 2 verzonden eenheden nog niet gehaald. Nieuwe activaties blijven daardoor 0.
+1. **Geen officiële Associates-export in deze omgeving.** De vastgelegde baseline (1.913 / 2 / 2 / €3,54) is de laatst gemeten stand, overgenomen uit het Amazon Associates-dashboard (handmatige export/screenshot; er is geen CSV-export beschikbaar). Nieuwe maandcijfers vereisen een nieuwe export via `--associates=<csv>`.
+2. **Geen marketplace-toegang.** eBay is niet geconfigureerd (0 verzoeken gedaan), Amazon Creators mist vier variabelen en de accountdrempel is met 2 verzonden eenheden (van 10 in 30 dagen) nog niet gehaald. Nieuwe activaties blijven daardoor 0 en verzonden artikelen worden nergens als bevestigde kwalificerende verkopen gerapporteerd.
 3. **Geen GSC-autorisatie.** De pijplijn is klaar en detecteert de nieuwe periode, maar zonder leesrechten wordt er niets opgehaald (`BLOCKED_NO_CREDENTIALS`).
 4. **Geen analytics-export uit productie.** De eigen uitgaande klikmeting is lokaal (`LOCAL_ENVIRONMENT`); zonder productie-export is het aandeel niet-Google-verkeer niet te splitsen.
-5. **Geen visuele viewporttest.** Desktop/mobiel is statisch gecontroleerd; de koopervaringswijziging is niet visueel bekeken.
+5. **Geen productietoegang tot Render en geen analytics-export.** De Render-integratie geeft `Unauthorized` en de productie-omgeving is vanuit deze werkruimte niet uit te lezen; daardoor zijn bestaande eBay-batchrunners en productieklikcijfers niet te controleren. Benodigd: Render-integratie opnieuw autoriseren (of de aanwezigheid van `EBAY_CLIENT_ID`, `EBAY_CLIENT_SECRET`, `EBAY_EPN_CAMPAIGN_ID` op de service bevestigen) en een geautoriseerde analytics-export.
+6. **Prioriteitsmodel MS 201 heeft geen kooproute op de site.** `/kettingzagen/ms-201/onderdelen/` is 404 en de variantpagina toont 0 onderdelen; het publiceren van een extra pagina zou de 843-invariant wijzigen en is daarom niet zonder opdracht gedaan.
 6. **Amazon DE en eBay-inkomsten** blijven `NOT_MEASURED` totdat hun rapportages beschikbaar zijn.

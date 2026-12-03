@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "phase": "104c",
-  "generated_at": "2026-12-03T02:05:23.445Z",
+  "phase": "105",
+  "generated_at": "2026-12-03T08:50:19.341Z",
   "policy": {
     "activation": "Ongewijzigd: Two-Gate, per-marketplace caps, shipping-evidence voor DE, kill-switches en bewijsnormen blijven gelijk.",
     "measurement_only": true
   },
   "active_set": {
-    "amazon_records_total": 3314,
-    "amazon_active": 3258,
-    "amazon_active_nl": 1503,
-    "amazon_active_de": 1755,
+    "amazon_records_total": 3335,
+    "amazon_active": 3279,
+    "amazon_active_nl": 1511,
+    "amazon_active_de": 1768,
     "ebay_offers_total": 7894,
     "ebay_active": 7894,
     "ebay_active_nl": 5619,
     "ebay_active_de": 2275,
-    "unique_parts_with_any_buy_option": 3381,
+    "unique_parts_with_any_buy_option": 3395,
     "activation_gate_enabled": true
   },
   "priority_models": [
@@ -202,13 +202,13 @@
     {
       "model": "MS 200",
       "parts_total": 260,
-      "parts_with_amazon": 75,
+      "parts_with_amazon": 78,
       "parts_with_ebay": 83,
       "parts_with_both": 35,
-      "parts_without_buy_option": 137,
-      "parts_with_any_buy_option": 123,
-      "coverage_percent": 47.3,
-      "coverage_ratio": 0.47307692307692306,
+      "parts_without_buy_option": 134,
+      "parts_with_any_buy_option": 126,
+      "coverage_percent": 48.5,
+      "coverage_ratio": 0.4846153846153846,
       "fully_covered": false,
       "work_queue_sample": [
         "00001214700",
@@ -248,7 +248,6 @@
         "11291213301",
         "11291215400",
         "11291215406",
-        "11291220100",
         "11291223300",
         "11291226701",
         "11291226702",
@@ -260,7 +259,8 @@
         "11291243400",
         "11291401903",
         "11291412201",
-        "11291412300"
+        "11291412300",
+        "11291489200"
       ]
     },
     {
@@ -506,13 +506,13 @@
     {
       "model": "BR 800",
       "parts_total": 182,
-      "parts_with_amazon": 33,
+      "parts_with_amazon": 40,
       "parts_with_ebay": 53,
       "parts_with_both": 6,
-      "parts_without_buy_option": 102,
-      "parts_with_any_buy_option": 80,
-      "coverage_percent": 44,
-      "coverage_ratio": 0.43956043956043955,
+      "parts_without_buy_option": 95,
+      "parts_with_any_buy_option": 87,
+      "coverage_percent": 47.8,
+      "coverage_ratio": 0.47802197802197804,
       "fully_covered": false,
       "work_queue_sample": [
         "11201226600",
@@ -539,21 +539,14 @@
         "42821226801",
         "42821827802",
         "42827001200",
-        "42827015408",
-        "42827083101",
         "42827086302",
         "42827086303",
         "42827086304",
         "42827109300",
-        "42827405300",
         "42827900301",
-        "42827900700",
         "42827910900",
         "42827910901",
         "42827917300",
-        "42830071001",
-        "42830071600",
-        "42830200200",
         "42830201001",
         "42830212500",
         "42830301800",
@@ -564,7 +557,14 @@
         "42830382000",
         "42830382600",
         "42830800400",
-        "42830873000"
+        "42830873000",
+        "42831207100",
+        "42831207200",
+        "42831209700",
+        "42831210800",
+        "42831216900",
+        "42831223000",
+        "42831229100"
       ]
     },
     {
@@ -1229,13 +1229,13 @@
   "priority_totals": {
     "models": 20,
     "parts_total": 5579,
-    "parts_with_any_buy_option": 3767,
-    "parts_without_buy_option": 1812,
-    "parts_with_amazon": 1780,
+    "parts_with_any_buy_option": 3777,
+    "parts_without_buy_option": 1802,
+    "parts_with_amazon": 1790,
     "parts_with_ebay": 3020,
     "parts_with_both": 1033,
     "fully_covered_models": 0,
-    "coverage_percent": 67.5
+    "coverage_percent": 67.7
   },
   "gsc_part_numbers": [
     {
