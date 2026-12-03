@@ -143,6 +143,8 @@ kunstmatige aankopen, geen gestimuleerde klikken.
 | Stage A `scripts/check_affiliate_consistency.mjs` | exit 0 |
 | Stage B `tests/affiliate_quality_gate.test.js` | 7/7 pass |
 | Trust-audit `scripts/audit_public_trust_claims.mjs` | 1.089 pagina's, 12.568 interne bestemmingen, 0 gebroken links, 0 claim-/CTA-fouten (met 3 GB heap; de 2 GB standaardheap van deze sandbox aborteert) |
+| `npm test` (node-contract-tests) | 162 van 162 suites geslaagd, 0 mislukt |
+| Browser-e2e `npx playwright test` | **niet lokaal uitvoerbaar**: Chromium start niet (`libglib-2.0.so.0` ontbreekt in deze sandbox en systeempakketten installeren is geblokkeerd). De workflow `browser-e2e` in CI voert deze suite uit |
 | `git diff --check` | schoon |
 
 Invarianten ongewijzigd: 18.480 canonieke onderdelen, 843 indexeerbare
