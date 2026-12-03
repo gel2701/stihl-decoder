@@ -16,9 +16,11 @@ Rapportstatus: elk cijfer hieronder is in deze fase gemeten. Wat niet gemeten ko
 | Mergeable / status | `true` / `clean` |
 | Verplichte checks op die head | quality-gate, trust-audit, browser-e2e, node-contract-tests — alle vier `success` |
 | Merge commit | `f056b80e9bcbed982a7a00eab74814b3810ef342` |
-| Productie `/api/version` | `commit: f056b80e…`, `branch: main`, `environment: production`, database `connected true` / `persistent true` / `schema_version 3` |
+| Productie `/api/version` bij afsluiten 104C | `commit: f056b80e…`, `branch: main`, `environment: production`, database `connected true` / `persistent true` / `schema_version 3` |
+| Actuele productie tijdens Phase 105 | `commit: b4e4e0b…` (main-PR #212, Phase 102 Amazon first purchase links), `branch: main`, `environment: production`, database `connected true` / `persistent true` / `schema_version 3` |
+| Base-merge in deze PR-branch | `b4e4e0b…` (PR #212) is in de Phase 105-branch gemerged en alle controles zijn daarop opnieuw gedraaid |
 
-De head, mergeable-status en alle vier checks zijn vlak vóór het mergen opnieuw bij GitHub opgehaald; er is niet op een oudere controle vertrouwd. Productie meldt exact de merge commit. Let op: het `deployed_at`-veld van `/api/version` is de servertijd van het antwoord (`new Date()` in de route), geen deploy-tijdstip; de release wordt daarom uitsluitend via het `commit`-veld vastgesteld.
+De head, mergeable-status en alle vier checks zijn vlak vóór het mergen opnieuw bij GitHub opgehaald; er is niet op een oudere controle vertrouwd. Productie meldde exact de merge commit van 104C. Let op: het `deployed_at`-veld van `/api/version` is de servertijd van het antwoord (`new Date()` in de route), geen deploy-tijdstip; de release wordt daarom uitsluitend via het `commit`-veld vastgesteld.
 
 ## 2. Commerciële baseline (officiële Amazon NL-rapportage)
 
@@ -106,15 +108,15 @@ Niet uitgevoerd: een visuele desktop-/mobiele viewporttest. In deze omgeving is 
 
 ## 6. Affiliate-activatie (activation-first)
 
-Opnieuw gemeten met dezelfde runtime-poort als de site (`reports/phase104c_affiliate_coverage.json`, herberekend op 3 december 2026):
+Opnieuw gemeten met dezelfde runtime-poort als de site (`reports/phase104c_affiliate_coverage.json`, herberekend op 3 december 2026 ná het samenvoegen van main-PR #212 in deze branch):
 
 | Meting | Waarde |
 | --- | --- |
 | Canonieke onderdelen | 18.480 |
-| Amazon actief | 3.207 (NL 1.484 / DE 1.723) |
+| Amazon actief | 3.258 (NL 1.503 / DE 1.755) |
 | eBay actief | 7.894 (NL 5.619 / DE 2.275) |
-| Unieke onderdelen met ≥1 koopoptie | 3.353 (18,14% van de catalogus) |
-| Dekking prioriteitsmodellen | 67,2% van 5.579 |
+| Unieke onderdelen met ≥1 koopoptie | 3.381 (18,30% van de catalogus) |
+| Dekking prioriteitsmodellen | 67,5% van 5.579 |
 | Nieuwe ACTIVE-aanbiedingen deze fase | **0** |
 | Nieuwe unieke koopbare onderdelen | **0** |
 | Automatisch aangevulde bewijsrecords | **0** |
@@ -123,15 +125,15 @@ Opnieuw gemeten met dezelfde runtime-poort als de site (`reports/phase104c_affil
 
 | # | Model | Onderdelen zonder koopoptie | Dekking | GSC-vertoningen | Score |
 | --- | --- | --- | --- | --- | --- |
-| 1 | MS 201 | 225 | 25,7% | 58 | 13.050 |
-| 2 | MS 200 | 141 | 45,8% | 75 | 10.575 |
-| 3 | MS 261 | 193 | 46,1% | 52 | 10.036 |
-| 4 | BR 600 | 95 | 60,3% | 89 | 8.455 |
+| 1 | MS 201 | 220 | 27,4% | 58 | 12.760 |
+| 2 | MS 200 | 137 | 47,3% | 75 | 10.275 |
+| 3 | MS 261 | 192 | 46,4% | 52 | 9.984 |
+| 4 | BR 600 | 94 | 60,7% | 89 | 8.366 |
 | 5 | MS 210 | 46 | 83,3% | 126 | 5.796 |
 | 6 | MS 362 | 119 | 69,4% | 47 | 5.593 |
-| 7 | MS 880 | 157 | 43,1% | 35 | 5.495 |
+| 7 | MS 880 | 156 | 43,5% | 35 | 5.460 |
 | 8 | MS 440 | 40 | 85,6% | 110 | 4.400 |
-| 9 | BR 500 | 109 | 55,0% | 31 | 3.379 |
+| 9 | BR 500 | 108 | 55,4% | 31 | 3.348 |
 | 10 | BG 86 | 38 | 77,5% | 58 | 2.204 |
 
 De werkvoorraad bevat 50 concrete onderdeelnummers zonder eerste koopmogelijkheid. Er is niets geactiveerd: zonder geautoriseerde marketplace-toegang kan geen enkele kandidaat de bestaande poorten doorlopen. Two-Gate, per-marketplace caps, verzendbewijs voor DE, kill-switches en bewijsnormen zijn ongewijzigd; `NEEDS_EVIDENCE` blijft staan en er is niets aan `REJECTED` toegevoegd.
@@ -195,7 +197,7 @@ Financiële bedrijfsgegevens staan uitsluitend in deze interne rapporten; geen e
 
 | Check | Uitslag |
 | --- | --- |
-| `node scripts/check_affiliate_consistency.mjs` | exit 0 (3.465 records, 0 overtredingen) |
+| `node scripts/check_affiliate_consistency.mjs` | exit 0 (3.516 records, 0 overtredingen) |
 | `node tests/affiliate_quality_gate.test.js` | exit 0 (7/7 gates) |
 | `node scripts/audit_public_trust_claims.mjs` | exit 0 |
 | `node tests/phase105_affiliate_revenue.test.js` (nieuw) | 102 asserties geslaagd |
