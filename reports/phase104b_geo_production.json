@@ -1,12 +1,13 @@
 {
   "schema_version": "1.0.0",
   "phase": "104b",
-  "measured_at": "2026-12-02T08:43:59.531Z",
+  "measured_at": "2026-12-02T20:50:43.393Z",
   "base_url": "https://www.stihldecoder.nl",
+  "environment": "PRODUCTION",
   "rubric": "Tien checks van elk 10 punten; alleen een geslaagde HTTP-controle telt mee.",
-  "score": 80,
+  "score": 100,
   "max_score": 100,
-  "percentage": 80,
+  "percentage": 100,
   "checks": [
     {
       "id": "llms_txt",
@@ -35,26 +36,26 @@
       "passed": true,
       "evidence": {
         "status": 200,
-        "bytes": 47919
+        "bytes": 50704
       }
     },
     {
       "id": "search_intent_block",
       "label": "Modelpagina bevat gemeten zoekvraagblok",
       "weight": 10,
-      "passed": false,
+      "passed": true,
       "evidence": {
         "status": 200,
-        "has_period": false
+        "has_period": true
       }
     },
     {
       "id": "model_faq",
       "label": "Modelpagina bevat zichtbare FAQ",
       "weight": 10,
-      "passed": false,
+      "passed": true,
       "evidence": {
-        "faq_items": 0
+        "faq_items": 3
       }
     },
     {
@@ -74,7 +75,7 @@
       "passed": true,
       "evidence": {
         "status": 200,
-        "bytes": 18451
+        "bytes": 32044
       }
     },
     {

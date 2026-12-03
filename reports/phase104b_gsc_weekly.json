@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "phase": "104b",
-  "generated_at": "2026-12-02T09:48:35.979Z",
+  "generated_at": "2026-12-02T20:59:17.437Z",
   "source": {
     "export_file": "data/gsc/gsc_export_2026-11-02_2026-11-29.json",
     "property": "sc-domain:stihldecoder.nl",
@@ -11,13 +11,12 @@
     },
     "live_gsc_connection": {
       "available": false,
-      "checked_env": [
-        "GSC_CLIENT_EMAIL",
-        "GSC_PRIVATE_KEY",
-        "GOOGLE_APPLICATION_CREDENTIALS"
-      ],
-      "present": [],
-      "note": "Dit script leest een exportbestand. Er is geen Google Search Console API-koppeling met credentials in deze omgeving; automatische synchronisatie wordt daarom niet uitgevoerd of geclaimd."
+      "status": "BLOCKED_NO_CREDENTIALS",
+      "auth_mode": null,
+      "property": "sc-domain:stihldecoder.nl",
+      "newest_data_end": "2026-11-29",
+      "synced_at": "2026-12-02T20:53:52.340Z",
+      "note": "Geen GSC-autorisatie aanwezig in de omgeving. Er is niets opgehaald en er wordt geen synchronisatie geclaimd."
     }
   },
   "totals": {
@@ -31,8 +30,8 @@
     "visible_query_ctr": 0.012844036697247707,
     "visible_query_average_position": 10.569724770642202,
     "classified_queries": 318,
-    "mapped_queries": 295,
-    "queries_without_target": 23,
+    "mapped_queries": 298,
+    "queries_without_target": 20,
     "mapped_models": 69,
     "mapped_families": 59,
     "family_rollups": 63
@@ -470,6 +469,12 @@
         "intent": "PART_NUMBER_LOOKUP"
       },
       {
+        "query": "0000 890 1701",
+        "impressions": 1,
+        "target_url": "/onderdelen/?q=00008901701",
+        "intent": "PART_NUMBER_LOOKUP"
+      },
+      {
         "query": "0000-998-0604",
         "impressions": 1,
         "target_url": "/onderdeelnummer/00009980604/",
@@ -506,6 +511,12 @@
         "intent": "PARTS_CATALOG"
       },
       {
+        "query": "4144 120 0603",
+        "impressions": 1,
+        "target_url": "/onderdelen/?q=41441200603",
+        "intent": "PART_NUMBER_LOOKUP"
+      },
+      {
         "query": "4147 710 3800",
         "impressions": 2,
         "target_url": "/onderdeelnummer/41477103800/",
@@ -515,6 +526,12 @@
         "query": "4229 007 1700",
         "impressions": 1,
         "target_url": "/onderdeelnummer/42290071700/",
+        "intent": "PART_NUMBER_LOOKUP"
+      },
+      {
+        "query": "4237-120-1800",
+        "impressions": 1,
+        "target_url": "/onderdelen/?q=42371201800",
         "intent": "PART_NUMBER_LOOKUP"
       },
       {
@@ -848,12 +865,6 @@
         "intent": "PARTS_CATALOG"
       },
       {
-        "query": "0000 890 1701",
-        "impressions": 1,
-        "target_url": null,
-        "intent": "PART_NUMBER_LOOKUP"
-      },
-      {
         "query": "1120 640 3001",
         "impressions": 1,
         "target_url": null,
@@ -861,18 +872,6 @@
       },
       {
         "query": "1140 007 1012",
-        "impressions": 1,
-        "target_url": null,
-        "intent": "PART_NUMBER_LOOKUP"
-      },
-      {
-        "query": "4144 120 0603",
-        "impressions": 1,
-        "target_url": null,
-        "intent": "PART_NUMBER_LOOKUP"
-      },
-      {
-        "query": "4237-120-1800",
         "impressions": 1,
         "target_url": null,
         "intent": "PART_NUMBER_LOOKUP"
@@ -892,12 +891,6 @@
         "intent": "UNKNOWN"
       },
       {
-        "query": "0000 890 1701",
-        "impressions": 1,
-        "average_position": 6,
-        "intent": "PART_NUMBER_LOOKUP"
-      },
-      {
         "query": "1120 640 3001",
         "impressions": 1,
         "average_position": 16,
@@ -907,18 +900,6 @@
         "query": "1140 007 1012",
         "impressions": 1,
         "average_position": 19,
-        "intent": "PART_NUMBER_LOOKUP"
-      },
-      {
-        "query": "4144 120 0603",
-        "impressions": 1,
-        "average_position": 6,
-        "intent": "PART_NUMBER_LOOKUP"
-      },
-      {
-        "query": "4237-120-1800",
-        "impressions": 1,
-        "average_position": 8,
         "intent": "PART_NUMBER_LOOKUP"
       },
       {

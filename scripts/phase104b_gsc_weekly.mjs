@@ -109,6 +109,35 @@ function buildDeltas(currentRows, previous) {
   };
 }
 
+/**
+ * Status van de automatische GSC-inname. `phase104c_gsc_sync.mjs` schrijft dit
+ * rapport; zonder dat rapport wordt er geen live-koppeling geclaimd.
+ */
+function readSyncStatus() {
+  const syncReportPath = path.join(rootDir, 'reports', 'phase104c_gsc_sync.json');
+  if (!fs.existsSync(syncReportPath)) {
+    return {
+      available: false,
+      status: 'NOT_RUN',
+      note: 'Er is nog geen automatische inname uitgevoerd; dit rapport komt uit een exportbestand.'
+    };
+  }
+  try {
+    const sync = JSON.parse(fs.readFileSync(syncReportPath, 'utf8'));
+    return {
+      available: Boolean(sync.synced),
+      status: sync.status || 'UNKNOWN',
+      auth_mode: sync.auth ? sync.auth.mode : null,
+      property: sync.property || null,
+      newest_data_end: sync.newest_data_end || (sync.windows && sync.windows.last28 ? sync.windows.last28.end : null),
+      synced_at: sync.generated_at || null,
+      note: sync.reason || null
+    };
+  } catch {
+    return { available: false, status: 'UNREADABLE', note: 'Het syncrapport kon niet worden gelezen.' };
+  }
+}
+
 function main() {
   const exportPath = findLatestExport();
   if (!exportPath) {
@@ -169,12 +198,7 @@ function main() {
       export_file: path.relative(rootDir, exportPath),
       property: exportDoc.property || null,
       period,
-      live_gsc_connection: {
-        available: false,
-        checked_env: ['GSC_CLIENT_EMAIL', 'GSC_PRIVATE_KEY', 'GOOGLE_APPLICATION_CREDENTIALS'],
-        present: ['GSC_CLIENT_EMAIL', 'GSC_PRIVATE_KEY', 'GOOGLE_APPLICATION_CREDENTIALS'].filter((key) => Boolean(process.env[key])),
-        note: 'Dit script leest een exportbestand. Er is geen Google Search Console API-koppeling met credentials in deze omgeving; automatische synchronisatie wordt daarom niet uitgevoerd of geclaimd.'
-      }
+      live_gsc_connection: readSyncStatus()
     },
     totals: digest.totals,
     intent_breakdown: digest.intent_breakdown,
@@ -206,7 +230,8 @@ function main() {
   console.log(`Vertoningen        : ${digest.totals.visible_query_impressions}`);
   console.log(`Klikken            : ${digest.totals.visible_query_clicks}`);
   console.log(`Delta's            : ${deltas.status}`);
-  console.log(`Live GSC-koppeling : niet beschikbaar (exportbestand gebruikt)`);
+  const syncStatus = readSyncStatus();
+  console.log(`Live GSC-koppeling : ${syncStatus.available ? `ja (${syncStatus.status})` : `nee (${syncStatus.status})`}`);
   console.log(`Snapshot           : ${path.relative(rootDir, snapshotPath)}`);
   console.log(`Rapport            : ${path.relative(rootDir, reportPath)}`);
 }
