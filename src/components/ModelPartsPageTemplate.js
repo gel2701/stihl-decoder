@@ -277,6 +277,10 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
                       compact: true,
                       align: 'end'
                     });
+                    // Phase 105: een rij zonder enkele gecontroleerde aanbieding is geen
+                    // dood spoor; de bezoeker gaat naar de onderdeelpagina met de
+                    // compatibiliteitscontext. Er wordt geen beschikbaarheid geclaimd.
+                    const buyCellHtml = buttonsHtml || `<a href="/onderdeelnummer/${p.part_number}/" class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 text-2xs min-h-[36px] rounded-lg border border-gray-800 bg-gray-950 text-gray-400 hover:text-gray-200 transition whitespace-nowrap" onclick="${clickHandler}" title="Geen directe aanbieding; bekijk de onderdeelpagina">Bekijk onderdeel ↗</a>`;
                     return `
                     <tr class="hover:bg-gray-800/40 transition">
                       <td class="py-2 pr-3 font-mono text-gray-400">${(p.diagram_position && PartNormalizer.isMeaningfulDiagramPosition(p.diagram_position)) ? p.diagram_position : '—'}</td>
@@ -290,7 +294,7 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
                       </td>
                       <td class="py-2 px-3 text-center font-mono text-gray-400">${p.quantity || 1}</td>
                       <td class="py-2 pl-3 text-right">
-                        ${buttonsHtml}
+                        ${buyCellHtml}
                       </td>
                     </tr>
                   `;}).join('')}
@@ -556,7 +560,34 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
             el.dataset.clickedRecently = '1';
             setTimeout(function() { el.dataset.clickedRecently = '0'; }, 1200);
           }
-          var isTest = window.location.search.indexOf('test=1') !== -1 || Boolean(data && data.is_test);
+          // Phase 105: geautomatiseerde browsers, crawlers en verborgen pagina's
+          // worden nooit als commerciële klik geregistreerd. De klik gaat gewoon
+          // door naar de marketplace; alleen de meting wordt als test gemarkeerd.
+          var automated = false;
+          var visibilityState = 'visible';
+          var automationReason = null;
+          try {
+            visibilityState = (typeof document !== 'undefined' && document && document.visibilityState) ? document.visibilityState : 'visible';
+            if (typeof navigator !== 'undefined' && navigator && navigator.webdriver === true) {
+              automationReason = 'WEBDRIVER_FLAG';
+            } else if (typeof navigator !== 'undefined' && navigator && /playwright|puppeteer|headlesschrome|headless firefox|lighthouse|internal-test|selenium|webdriverio/i.test(navigator.userAgent || '')) {
+              automationReason = 'AUTOMATION_USER_AGENT';
+            } else if (visibilityState === 'hidden' || (typeof document !== 'undefined' && document && document.hidden === true)) {
+              visibilityState = 'hidden';
+              automationReason = 'HIDDEN_PAGE';
+            }
+            automated = automationReason !== null;
+          } catch (e) {
+            automated = false;
+          }
+          var offerReference = null;
+          try {
+            var referenceMatch = el && typeof el.href === 'string' ? /\\/itm\\/(\\d{6,})/.exec(el.href) : null;
+            if (referenceMatch) offerReference = referenceMatch[1];
+          } catch (e) {
+            offerReference = null;
+          }
+          var isTest = automated || window.location.search.indexOf('test=1') !== -1 || Boolean(data && data.is_test);
           var eventId = 'aff_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
           var payload = JSON.stringify({
             event_id: eventId,
@@ -573,6 +604,9 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
             section_context: data.section_context || null,
             model: data.model || null,
             page_path: window.location.pathname,
+            offer_reference: offerReference,
+            visibility_state: visibilityState,
+            automation_reason: automationReason,
             is_test: isTest ? 1 : 0
           });
           if (navigator.sendBeacon) {
