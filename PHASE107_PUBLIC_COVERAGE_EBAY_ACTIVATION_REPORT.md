@@ -29,6 +29,12 @@ De cijfers komen uit `reports/phase107_public_coverage.json`, gemeten met de ech
 modelonderdelenpagina's (inclusief de configuratieregel van de template) en gekruist met
 de bestaande runtime-poort van de ACTIVE-set.
 
+Na het samenvoegen van `main` (PR #216, Affiliate Bulk Matching Engine) op 3 december
+geldt als actuele stand: **3.017 van 3.501** ACTIVE-onderdelen met een publieke
+kooproute, **2.853** Amazon- en **7.418** eBay-aanbiedingen bereikbaar, 479 pagina's met
+onderdelen en 9.120 unieke publieke onderdelen. PR #216 voegde 41 extra bereikbare
+ACTIVE-onderdelen toe; die staan buiten de fase-107-telling van de tabel hierboven.
+
 ## 2. Oorzaak en correctie
 
 `PartCatalogResolver.resolveCanonicalModelId` vertrouwde de fitment-index en losse
