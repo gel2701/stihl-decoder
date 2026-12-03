@@ -50,24 +50,37 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
   const modelPath = getSafeModelPath(model);
 
   const requestedConfig = options.configurationKey || null;
+  const requestedVariant = options.variantKey
+    ? String(options.variantKey).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '')
+    : null;
+  // Verified production variants (uitvoeringen) of this family, with the
+  // variant name that the variant registry itself documents.
+  const variantViews = PartCatalogResolver.getVerifiedVariantsForModel(model, database);
+  const selectedVariant = requestedVariant
+    ? (variantViews.find((variant) => variant.variant_key === requestedVariant) || null)
+    : null;
   const configurations = PartCatalogResolver.getConfigurationsForModel(model, database);
   const baseSections = PartCatalogResolver.getSectionsForModel(model, null, requestedConfig, database);
   // Parts registered only per exact configuration (e.g. top-handle diagrams) are
   // still this model's verified catalog: show its first configuration instead of
   // an empty base view.
-  const autoConfig = !requestedConfig && baseSections.length === 0 && configurations.length > 0
+  const autoConfig = !requestedConfig && !selectedVariant && baseSections.length === 0 && configurations.length > 0
     ? configurations[0].configuration_key
     : null;
   const selectedConfig = requestedConfig || autoConfig;
-  const sections = autoConfig
-    ? PartCatalogResolver.getSectionsForModel(model, null, autoConfig, database)
-    : baseSections;
+  // A variant view renders only the fitments registered for that verified
+  // uitvoering; it never widens the compatibility scope of this page.
+  const sections = selectedVariant
+    ? PartCatalogResolver.getSectionsForModel(model, selectedVariant.variant_key, requestedConfig, database)
+    : (autoConfig
+      ? PartCatalogResolver.getSectionsForModel(model, null, autoConfig, database)
+      : baseSections);
   const totalPartsCount = sections.reduce((acc, s) => acc + s.parts.length, 0);
   const allModelSections = PartCatalogResolver.getSectionsForModel(model, null, null, database);
   const catalogTotalPartsCount = configurations.length > 0
     ? configurations.reduce((acc, c) => acc + c.part_count, 0)
     : allModelSections.reduce((acc, s) => acc + s.parts.length, 0);
-  const hasRenderableParts = PartCatalogResolver.hasPartsForModel(model, database);
+  const hasRenderableParts = PartCatalogResolver.hasPartsForModel(model, database) || Boolean(selectedVariant && sections.length > 0);
 
   const breadcrumbs = [
     { name: 'Home', url: '/' },
@@ -116,20 +129,23 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
   // Relevant public links for this specific machine context
   const relevantLinks = getRelevantPublicLinks(model, database);
 
-  const configTabsHtml = configurations.length > 0 ? `
+  const configTabsHtml = (configurations.length > 0 || variantViews.length > 0) ? `
     <div class="bg-gray-900 border border-gray-800 rounded-2xl p-5 space-y-3">
       <div class="flex items-center justify-between">
         <h2 class="text-sm font-bold text-white flex items-center gap-2">
           <span>⚙️ Beschikbare Uitvoeringen & Configuraties</span>
-          <span class="text-2xs font-mono text-orange-400 bg-orange-500/10 px-2 py-0.5 rounded">${configurations.length} uitvoeringen</span>
+          <span class="text-2xs font-mono text-orange-400 bg-orange-500/10 px-2 py-0.5 rounded">${configurations.length + variantViews.length} uitvoeringen</span>
         </h2>
-        ${selectedConfig ? `<a href="?" class="text-2xs text-orange-400 hover:underline">Toon basisuitvoering</a>` : ''}
+        ${(selectedConfig || selectedVariant) ? `<a href="?" class="text-2xs text-orange-400 hover:underline">Toon basisuitvoering</a>` : ''}
       </div>
       <p class="text-xs text-gray-400">
         Voor de STIHL ${model.model_name} bestaan verschillende productieversies of configuraties. Selecteer uw specifieke uitvoering om uitsluitend passende onderdelen te zien.
       </p>
+      ${selectedVariant ? `<p class="text-2xs text-amber-200 bg-amber-500/10 border border-amber-500/30 rounded-xl px-3 py-2">
+        Deze onderdelen zijn gedocumenteerd voor de <strong class="text-amber-100">${selectedVariant.variant_name}</strong> uitvoering. Controleer het typeplaatje of serienummer van uw machine voordat u bestelt.
+      </p>` : ''}
       <div class="flex flex-wrap gap-2 pt-1">
-        <a href="?" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition border ${!selectedConfig ? 'bg-orange-600 text-white border-orange-500 shadow-md shadow-orange-600/30' : 'bg-gray-950 text-gray-300 border-gray-800 hover:border-gray-700'}">
+        <a href="?" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition border ${!selectedConfig && !selectedVariant ? 'bg-orange-600 text-white border-orange-500 shadow-md shadow-orange-600/30' : 'bg-gray-950 text-gray-300 border-gray-800 hover:border-gray-700'}">
           Standaard / Basisuitvoering
         </a>
         ${configurations.map(c => {
@@ -138,6 +154,15 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
             <a href="?config=${encodeURIComponent(c.configuration_key)}" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition border flex items-center gap-1.5 ${isCurrent ? 'bg-orange-600 text-white border-orange-500 shadow-md shadow-orange-600/30' : 'bg-gray-950 text-gray-300 border-gray-800 hover:border-gray-700'}">
               <span>${c.display_label}</span>
               <span class="px-1.5 py-0.2 rounded-full text-2xs ${isCurrent ? 'bg-orange-700 text-white' : 'bg-gray-800 text-gray-400'}">${c.part_count}</span>
+            </a>
+          `;
+        }).join('')}
+        ${variantViews.map(variant => {
+          const isCurrent = Boolean(selectedVariant && selectedVariant.variant_key === variant.variant_key);
+          return `
+            <a href="?variant=${encodeURIComponent(variant.variant_key)}" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition border flex items-center gap-1.5 ${isCurrent ? 'bg-orange-600 text-white border-orange-500 shadow-md shadow-orange-600/30' : 'bg-gray-950 text-gray-300 border-gray-800 hover:border-gray-700'}">
+              <span>${variant.display_label}</span>
+              <span class="px-1.5 py-0.2 rounded-full text-2xs ${isCurrent ? 'bg-orange-700 text-white' : 'bg-gray-800 text-gray-400'}">${variant.part_count}</span>
             </a>
           `;
         }).join('')}
