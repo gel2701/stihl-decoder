@@ -173,6 +173,7 @@ export const currentProductionSuites = [
   'tests/phase104_geo_knowledge.test.js',
   'tests/phase104b_gsc_activation.test.js',
   'tests/phase104c_gsc_growth.test.js',
+  'tests/phase105_affiliate_revenue.test.js',
   'tests/phase86_1_affiliate_click_recovery.test.js',
   'tests/phase81_1_offer_visibility.test.js',
   'tests/phase81_2_homepage_parts_ux.test.js',

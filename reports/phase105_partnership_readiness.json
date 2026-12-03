@@ -1,0 +1,75 @@
+{
+  "phase": "105",
+  "generated_at": "2026-12-03T09:01:09.287Z",
+  "amazon_creators": {
+    "status": "BLOCKED_NO_CREDENTIALS",
+    "credential_status": "MISSING",
+    "marketplaces": {
+      "amazon.nl": {
+        "status": "BLOCKED_NO_CREDENTIALS",
+        "missing_env_vars": [
+          "AMAZON_CREATORS_CLIENT_ID",
+          "AMAZON_CREATORS_CLIENT_SECRET",
+          "AMAZON_CREATORS_PARTNER_TAG_NL",
+          "AMAZON_CREATORS_CREDENTIAL_VERSION"
+        ]
+      },
+      "amazon.de": {
+        "status": "BLOCKED_NO_CREDENTIALS",
+        "missing_env_vars": [
+          "AMAZON_CREATORS_CLIENT_ID",
+          "AMAZON_CREATORS_CLIENT_SECRET",
+          "AMAZON_CREATORS_PARTNER_TAG_DE",
+          "AMAZON_CREATORS_CREDENTIAL_VERSION"
+        ]
+      }
+    },
+    "eligibility": {
+      "eligible": false,
+      "qualifying_sales": 2,
+      "sales_required": 10,
+      "sales_remaining": 8,
+      "reason": "Requires at least 10 qualifying sales within the past 30 days, next to enrollment and final acceptance into the Associates program. Current sales: 2 (8 remaining).",
+      "artificial_purchases_used": false
+    },
+    "note": "Preflight controleert uitsluitend de vorm van de configuratie; een READY-preflight is geen bewezen API-toegang en er is geen netwerkoproep gedaan."
+  },
+  "ebay_browse": {
+    "status": "NOT_ENABLED",
+    "reason": "EBAY_ENABLED is niet op true gezet; er is geen zoekverkeer uitgevoerd.",
+    "missing_env_vars": [
+      "EBAY_CLIENT_ID",
+      "EBAY_CLIENT_SECRET",
+      "EBAY_EPN_CAMPAIGN_ID"
+    ],
+    "probe": "NOT_PROBED",
+    "rate_limit_probe": "NOT_CALLED",
+    "note": "Niet geconfigureerd; er is geen enkel verzoek naar de eBay-API gedaan."
+  },
+  "google_search_console": {
+    "status": "BLOCKED_NO_CREDENTIALS",
+    "auth_mode": null,
+    "required_env_variants": [
+      [
+        "GSC_SERVICE_ACCOUNT_JSON"
+      ],
+      [
+        "GSC_CLIENT_EMAIL",
+        "GSC_PRIVATE_KEY"
+      ],
+      [
+        "GSC_CLIENT_ID",
+        "GSC_CLIENT_SECRET",
+        "GSC_REFRESH_TOKEN"
+      ]
+    ],
+    "scope": "https://www.googleapis.com/auth/webmasters.readonly",
+    "note": "Uitsluitend lezende inname; zonder autorisatie wordt er niets gesynchroniseerd."
+  },
+  "rules": {
+    "credentials_never_logged": true,
+    "artificial_purchases": false,
+    "searches_without_access": false,
+    "quota_respected": true
+  }
+}

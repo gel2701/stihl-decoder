@@ -4,8 +4,12 @@
  * Phase 72: Amazon Creators API Integration & Readiness Adapter
  *
  * Provides a secure, discrete adapter for Amazon's Creators & Product APIs:
- * - Documents official eligibility prerequisites: at least 3 qualifying sales
- *   within 180 days and account approval by Amazon PartnerNet.
+ * - Documents the official eligibility prerequisites as published in the
+ *   Creators API documentation (checked 3 december 2026): enrollment in the
+ *   Associates program for the marketplace, final acceptance into the program,
+ *   at least 10 qualifying sales within the past 30 days, and registration for
+ *   API access with generated credentials per marketplace.
+ *   Bron: https://affiliate-program.amazon.com/creatorsapi/docs/
  * - Fails closed: if API keys or credentials are missing, cleanly disables API mode
  *   without crashing and relies on verified registry data.
  * - Provides mock transport for continuous testing without external network calls.
@@ -14,7 +18,8 @@
 
 import { isValidAsin, ALLOWED_AMAZON_MARKETPLACES } from './AmazonAffiliateProvider.js';
 
-export const CREATORS_API_MIN_QUALIFYING_SALES = 3;
+export const CREATORS_API_MIN_QUALIFYING_SALES = 10;
+export const CREATORS_API_QUALIFYING_WINDOW_DAYS = 30;
 
 export const ADAPTER_MODES = Object.freeze({
   PRODUCTION: 'PRODUCTION',
@@ -102,7 +107,7 @@ export class AmazonCreatorsAdapter {
         salesCount,
         salesRequired: CREATORS_API_MIN_QUALIFYING_SALES,
         salesRemaining: remaining,
-        reason: `Requires at least ${CREATORS_API_MIN_QUALIFYING_SALES} qualifying sales within 180 days to qualify for Creators API review. Current sales: ${salesCount} (${remaining} remaining).`
+        reason: `Requires at least ${CREATORS_API_MIN_QUALIFYING_SALES} qualifying sales within the past ${CREATORS_API_QUALIFYING_WINDOW_DAYS} days, next to enrollment and final acceptance into the Associates program. Current sales: ${salesCount} (${remaining} remaining).`
       };
     }
 
@@ -111,7 +116,7 @@ export class AmazonCreatorsAdapter {
       salesCount,
       salesRequired: CREATORS_API_MIN_QUALIFYING_SALES,
       salesRemaining: 0,
-      reason: 'Account meets the minimum 3 qualifying sales threshold for Amazon Creators API review.'
+      reason: `Account meets the ${CREATORS_API_MIN_QUALIFYING_SALES} qualifying sales in ${CREATORS_API_QUALIFYING_WINDOW_DAYS} days threshold; API registration and credentials still have to be approved per marketplace.`
     };
   }
 
