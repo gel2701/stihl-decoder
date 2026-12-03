@@ -174,6 +174,7 @@ export const currentProductionSuites = [
   'tests/phase104b_gsc_activation.test.js',
   'tests/phase104c_gsc_growth.test.js',
   'tests/phase105_affiliate_revenue.test.js',
+  'tests/phase107_public_parts_recovery.test.js',
   'tests/phase105_bulk_matching_engine.test.js',
   'tests/phase106_bulk_expansion_engine.test.js',
   'tests/phase86_1_affiliate_click_recovery.test.js',
