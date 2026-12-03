@@ -49,6 +49,10 @@ Aangepast, zonder de poorten of bewijsnormen te wijzigen:
 - Een expliciete variantquery blijft strikt binnen die variant; de basiscatalogus die al
   op een variantpagina stond blijft staan, zodat geen bewezen onderdeel zijn publieke
   route verliest.
+- De pickup body (1123 640 3800) heet niet langer "Brandstoffilter / zuigkop": op
+  accu-modellen is het de olie-zuigkop, dus het neutrale label is nu **Zuigkop**.
+  Daarmee bevatten de zes ontsloten accu-variantpagina's geen benzineterm meer en zakt
+  de trust-audit van 6 naar **0 drive-contextfouten** over 1.089 publieke pagina's.
 
 ## 3. Herstelde pagina's (0 → onderdelen)
 

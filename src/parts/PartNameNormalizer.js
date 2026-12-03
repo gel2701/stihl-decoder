@@ -73,8 +73,10 @@ const DUTCH_DICTIONARY = [
   [/^ignition module$/i, 'Ontstekingsmodule'],
   [/^ignition coil$/i, 'Ontstekingsspoel'],
   [/^fuel tank$/i, 'Brandstoftank'],
-  [/^fuel pickup body$/i, 'Brandstoffilter / zuigkop'],
-  [/^pickup body$/i, 'Brandstoffilter / zuigkop'],
+  // A pickup body is the tank suction head; petrol and battery tools share the
+  // part, so the neutral Dutch term is used instead of the petrol-only label.
+  [/^fuel pickup body$/i, 'Zuigkop'],
+  [/^pickup body$/i, 'Zuigkop'],
   [/^chain sprocket cover$/i, 'Kettingwieldeksel'],
   [/^tank housing$/i, 'Tankbehuizing'],
   [/^handlebar$/i, 'Beugelhandgreep'],
