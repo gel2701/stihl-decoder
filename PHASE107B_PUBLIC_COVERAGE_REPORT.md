@@ -104,6 +104,11 @@ enkele publieke route hadden en nu via precies één gelinkte uitvoeringentab
 bereikbaar zijn. Er zijn geen bestaande ACTIVE-aanbiedingen of publieke
 onderdeelpagina's verloren (meting: 0 verloren onderdelen, 0 regressies).
 
+De kolom **Na** is de gemeten waarde van deze branch (de echte template- en
+resolvercode op de actuele `main`). Productie draait op `df31459`, dus de 88
+nieuwe routes zijn pas live nadat deze PR is gemerged en Render opnieuw heeft
+uitgerold; tot dan blijft productie op 3.194 van 3.501 staan.
+
 ## 6. eBay-productie: status
 
 De voorbereide batch (`output/phase107/batches/queue_50.json`, 40 GSC-prioriteits-
