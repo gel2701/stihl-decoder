@@ -110,7 +110,9 @@ function loadOutboundClicks() {
 
 function main() {
   const baseline = readJson('reports/phase105_commercial_baseline.json');
-  const coverage = readJson('reports/phase104c_affiliate_coverage.json');
+  const coveragePath = ['reports/phase105_affiliate_coverage.json', 'reports/phase104c_affiliate_coverage.json']
+    .find((relative) => fs.existsSync(path.join(rootDir, relative)));
+  const coverage = coveragePath ? readJson(coveragePath) : null;
   const gsc = readJson('reports/phase104b_gsc_analysis.json');
   const associatesLoad = loadAssociates();
   const baselineAssociates = associatesLoad.associates ? null : associatesFromBaseline(baseline);
@@ -140,7 +142,7 @@ function main() {
       baseline: 'reports/phase105_commercial_baseline.json',
       associates_export: associatesLoad.source,
       gsc: 'reports/phase104b_gsc_analysis.json',
-      coverage: 'reports/phase104c_affiliate_coverage.json',
+      coverage: coveragePath,
       outbound_clicks: 'LOCAL_ENVIRONMENT analytics_events (niet productie)'
     },
     source_notes: [associatesLoad.note, baselineAssociates ? 'Geen nieuwe export: de vastgelegde officiële baseline is de laatst gemeten stand (geen nieuwe meting).' : null].filter(Boolean)

@@ -12,6 +12,7 @@
  * - onderdelen zonder koopmogelijkheid en het dekkingspercentage.
  *
  * Gebruik: node scripts/phase104c_affiliate_coverage.mjs
+ *          node scripts/phase104c_affiliate_coverage.mjs --out=reports/phase105_affiliate_coverage.json
  */
 
 import fs from 'node:fs';
@@ -25,7 +26,10 @@ import { loadKeywordBaseline, normalizePartNumber, parseModelName } from '../src
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
-const reportPath = path.join(rootDir, 'reports', 'phase104c_affiliate_coverage.json');
+const outArg = process.argv.find((arg) => arg.startsWith('--out='));
+const reportPath = outArg
+  ? path.resolve(rootDir, outArg.slice('--out='.length))
+  : path.join(rootDir, 'reports', 'phase104c_affiliate_coverage.json');
 
 export const PRIORITY_ORDER = [
   'BG 86', 'BR 600', 'MS 201', 'MS 200', 'MS 210', 'MS 440', 'MS 261',

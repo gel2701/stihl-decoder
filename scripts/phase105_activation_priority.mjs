@@ -27,9 +27,11 @@ function readJson(relativePath) {
 }
 
 function main() {
-  const coverage = readJson('reports/phase104c_affiliate_coverage.json');
+  const coveragePath = ['reports/phase105_affiliate_coverage.json', 'reports/phase104c_affiliate_coverage.json']
+    .find((relative) => fs.existsSync(path.join(rootDir, relative)));
+  const coverage = coveragePath ? readJson(coveragePath) : null;
   if (!coverage || !Array.isArray(coverage.priority_models)) {
-    console.error('Geen dekkinsrapport (reports/phase104c_affiliate_coverage.json) beschikbaar; niets berekend.');
+    console.error('Geen dekkingsrapport (reports/phase105_affiliate_coverage.json of phase104c) beschikbaar; niets berekend.');
     process.exitCode = 1;
     return;
   }
@@ -39,7 +41,7 @@ function main() {
   const report = {
     ...rankActivationPriorities({ models: coverage.priority_models, demand }),
     source: {
-      coverage: 'reports/phase104c_affiliate_coverage.json',
+      coverage: coveragePath,
       demand: baseline ? 'reports/phase104c_production_baseline.json#search_demand' : null
     }
   };

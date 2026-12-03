@@ -108,7 +108,7 @@ Niet uitgevoerd: een visuele desktop-/mobiele viewporttest. In deze omgeving is 
 
 ## 6. Affiliate-activatie (activation-first)
 
-Opnieuw gemeten met dezelfde runtime-poort als de site (`reports/phase104c_affiliate_coverage.json`, herberekend op 3 december 2026 ná het samenvoegen van main-PR #212 in deze branch):
+Opnieuw gemeten met dezelfde runtime-poort als de site in een eigen snapshot (`reports/phase105_affiliate_coverage.json`, gegenereerd met `node scripts/phase104c_affiliate_coverage.mjs --out=reports/phase105_affiliate_coverage.json` op 3 december 2026 ná het samenvoegen van main-PR #212 in deze branch). Het 104C-snapshot blijft ongewijzigd op zijn historische meting (3.207 / 3.353 / 67,2%), zodat de 104C-contracttest op zijn eigen cijfers blijft draaien:
 
 | Meting | Waarde |
 | --- | --- |
