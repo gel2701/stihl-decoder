@@ -10,6 +10,7 @@ import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
 import { PartNormalizer } from '../parts/PartNormalizer.js';
 import { getSafeModelPath } from '../publicationRules.js';
 import { AffiliateOfferResolver } from '../affiliate/AffiliateOfferResolver.js';
+import { resolveVerifiedReplacementForPart } from '../affiliate/SupersessionOfferResolver.js';
 import { renderAffiliateDisclosureHtml } from '../affiliate/AffiliateDisclosure.js';
 import { isPartIndexable, getIndexablePartEntry } from '../seo/PartIndexationRegistry.js';
 import { isPartIndexationPilotEnabled, getPartIndexationPilotEntry } from '../seo/PartIndexationPilot.js';
@@ -181,16 +182,34 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
       noticeText = `Volgens officiële STIHL technische documentatie (${supersession.source_document || 'TI'}) is dit onderdeelnummer <strong>vervangen door</strong>: ${targetLinkHtml}.`;
     }
 
+    const replacementRes = resolveVerifiedReplacementForPart(resolved.part_number);
+    const replacementOffersHtml = (replacementRes.has_supersession && replacementRes.replacement_offers.length > 0)
+      ? `<div id="officiele-vervanger" class="mt-3 pt-3 border-t border-amber-500/20 space-y-2">
+          <div class="text-2xs font-bold text-amber-200 uppercase tracking-wide">Bewezen officiële vervanger (${replacementRes.to_part_formatted} — vervangt ${formattedPartNo})</div>
+          <p class="text-2xs text-gray-300 leading-relaxed">${replacementRes.difference_summary_nl}</p>
+          <div class="flex flex-wrap gap-2">
+            ${replacementRes.replacement_offers.slice(0, 4).map((ro, idx) => `
+              <a href="${ro.url}" target="_blank" rel="sponsored nofollow noopener"
+                data-part-number="${resolved.part_number}" data-replacement-part="${ro.replacement_part_number}" data-provider="${ro.provider}" data-marketplace="${ro.marketplace}" data-offer-type="VERIFIED_REPLACEMENT" data-offer-position="${idx + 1}"
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-amber-600/90 hover:bg-amber-500 text-white font-bold text-xs transition">
+                <span>${ro.label}</span>
+                <span aria-hidden="true">↗</span>
+              </a>`).join('')}
+          </div>
+        </div>`
+      : '';
+
     if (noticeText) {
       supersessionHtml = `
     <!-- Superseded Part Notice Banner -->
     <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-3 text-left">
       <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center shrink-0">ℹ</div>
-      <div class="space-y-1">
+      <div class="space-y-1 flex-1">
         <div class="text-sm font-bold text-amber-300">Vervangen onderdeelnummer</div>
         <p class="text-xs text-gray-300 leading-relaxed">
           ${noticeText}
         </p>
+        ${replacementOffersHtml}
       </div>
     </div>`;
     }

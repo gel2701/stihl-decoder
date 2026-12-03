@@ -162,6 +162,9 @@ export function checkPartSupersession(canonicalPartNo) {
       target_part: forward.to_part,
       target_part_formatted: `${forward.to_part.slice(0, 4)} ${forward.to_part.slice(4, 7)} ${forward.to_part.slice(7)}`,
       component: forward.component,
+      provenance_status: forward.provenance_status || null,
+      applicability: forward.applicability || null,
+      scope: forward.scope || null,
       source_document: forward.source_document,
       source_text: forward.source_text,
       label: `Vervangen door onderdeel ${forward.to_part.slice(0, 4)} ${forward.to_part.slice(4, 7)} ${forward.to_part.slice(7)}`
@@ -176,6 +179,9 @@ export function checkPartSupersession(canonicalPartNo) {
       target_part: backward.from_part,
       target_part_formatted: `${backward.from_part.slice(0, 4)} ${backward.from_part.slice(4, 7)} ${backward.from_part.slice(7)}`,
       component: backward.component,
+      provenance_status: backward.provenance_status || null,
+      applicability: backward.applicability || null,
+      scope: backward.scope || null,
       source_document: backward.source_document,
       source_text: backward.source_text,
       label: `Vervangt vorig onderdeel ${backward.from_part.slice(0, 4)} ${backward.from_part.slice(4, 7)} ${backward.from_part.slice(7)}`
