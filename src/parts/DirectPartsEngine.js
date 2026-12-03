@@ -299,6 +299,7 @@ export function getDirectPartsForModel(modelInput, options = {}, database = null
   const modelObj = (typeof modelInput === 'object') ? modelInput : null;
   const modelName = (modelObj?.model_name || String(modelInput)).trim();
   const canonicalModelId = PartCatalogResolver.resolveCanonicalModelId(modelObj || modelName, database);
+  const resolvedVariantKey = variantKey || PartCatalogResolver.resolveVariantKey(modelObj || modelName, database);
 
   const categorySlug = modelObj ? getSafeCategorySlug(modelObj) : '';
   const canonicalPartsPath = modelObj ? getSafeModelPartsPath(modelObj) : (categorySlug ? `/${categorySlug}/${canonicalModelId.replace(/_/g, '-')}/onderdelen/` : null);
@@ -306,7 +307,7 @@ export function getDirectPartsForModel(modelInput, options = {}, database = null
   const isPetrol = modelObj ? isPetrolModel(modelObj) : !modelName.startsWith('MSA') && !modelName.startsWith('FSA') && !modelName.startsWith('BGA') && !modelName.startsWith('HLA');
   const machineCategory = detectMachineCategory(modelObj || modelName, categorySlug);
 
-  const sections = PartCatalogResolver.getSectionsForModel(canonicalModelId, variantKey, configurationKey, database);
+  const sections = PartCatalogResolver.getSectionsForModel(canonicalModelId, resolvedVariantKey, configurationKey, database);
   if (!sections || sections.length === 0) {
     return {
       available: false,
