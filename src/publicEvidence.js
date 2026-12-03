@@ -63,7 +63,10 @@ const STATUS_LABELS = {
 };
 
 export function normalizePublicEvidenceModelKey(value) {
-  return String(value || '')
+  const raw = value && typeof value === 'object'
+    ? (value.slug || value.model_name || value.id || '')
+    : value;
+  return String(raw || '')
     .trim()
     .toLowerCase()
     .replace(/^stihl\s+/i, '')
