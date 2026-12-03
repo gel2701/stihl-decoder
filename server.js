@@ -1185,7 +1185,8 @@ const server = http.createServer(async (req, res) => {
           return;
         }
         const selectedConfig = urlObj.searchParams.get('config') || null;
-        const partsHtml = renderModelPartsPageHtml(targetModel, database, PRIMARY_ORIGIN, { configurationKey: selectedConfig });
+        const selectedVariant = urlObj.searchParams.get('variant') || null;
+        const partsHtml = renderModelPartsPageHtml(targetModel, database, PRIMARY_ORIGIN, { configurationKey: selectedConfig, variantKey: selectedVariant });
         logStihlEvent(EVENT_TYPES.PART_SEARCH, { model: targetModel.model_name }, req.headers['user-agent']);
         res.writeHead(200, { 'Content-Type': 'text/html; charset=UTF-8' });
         res.end(partsHtml);
