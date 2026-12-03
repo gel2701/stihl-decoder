@@ -207,7 +207,9 @@ describe('Phase 75: Commercial Expansion to Milestone 50 Verified Offers', () =>
       // Phase 102 Amazon first-purchase & recovery brands: verified live single-unit listings carrying exact STIHL number.
       'MEXWLOP', 'Taotalhomy', 'XEDLAMP',
       // Phase 103 Amazon evidence-to-activation & GSC expansion brands:
-      'HWXMUGLXL', 'Sileduove'
+      'HWXMUGLXL', 'Sileduove',
+      // Phase 104 Amazon GSC-first direct buy expansion brands:
+      'AS Axis Spindleon', 'Auratrove', 'Eawfgtuw', 'KLHYTGFA', 'Luxuyvarna'
     ]);
 
     for (const offer of activeOffers) {
