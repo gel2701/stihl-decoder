@@ -241,13 +241,14 @@ describe('Phase 72: Amazon Affiliate Growth Engine — 50 Links & GSC Priorities
     assert.equal(failClosedRes.success, false);
     assert.equal(failClosedRes.source, 'FAIL_CLOSED_GUARD');
 
-    // Check eligibility rule (3 qualifying sales)
+    // Check eligibility rule (10 qualifying sales in the past 30 days, per the official docs)
     const notEligible = adapter.checkEligibility({ qualifyingSalesCount: 1 });
     assert.equal(notEligible.eligible, false);
-    assert.equal(notEligible.salesRemaining, 2);
-    assert.ok(notEligible.reason.includes('Requires at least 3 qualifying sales'));
+    assert.equal(notEligible.salesRemaining, 9);
+    assert.ok(notEligible.reason.includes('Requires at least 10 qualifying sales'));
+    assert.ok(notEligible.reason.includes('past 30 days'));
 
-    const eligible = adapter.checkEligibility({ qualifyingSalesCount: 3 });
+    const eligible = adapter.checkEligibility({ qualifyingSalesCount: 10 });
     assert.equal(eligible.eligible, true);
     assert.equal(eligible.salesRemaining, 0);
 

@@ -15,7 +15,7 @@ const affiliateTypes = ['affiliate_click', 'amazon_verified_product_click', 'ama
 
 function affiliateRows() {
   return new Promise((resolve, reject) => {
-    db.all(`SELECT event_id, event_type, is_test, metadata_json FROM analytics_events WHERE event_type IN (?, ?, ?)`, affiliateTypes, (error, rows) => {
+    db.all(`SELECT id, event_id, event_type, is_test, metadata_json FROM analytics_events WHERE event_type IN (?, ?, ?)`, affiliateTypes, (error, rows) => {
       if (error) reject(error);
       else resolve(rows);
     });
@@ -124,7 +124,7 @@ test('test query disables GA4 only in server-controlled test environment', async
 test('first-party consent cookie indicator authorizes analytics recording on /api/affiliate/track', async () => {
   resetAffiliateRateLimits();
   const marker = `phase683_verified_${Date.now()}_${Math.random().toString(36).slice(2)}`;
-  const before = await affiliateRows();
+  const beforeIds = new Set((await affiliateRows()).map(row => row.id));
 
   // 1. With verified consent cookie (stihl_cookie_consent=granted)
   const result = await request('/api/affiliate/track', 'POST', JSON.stringify({
@@ -146,9 +146,20 @@ test('first-party consent cookie indicator authorizes analytics recording on /ap
   assert.equal(result.status, 202);
   assert.deepEqual(JSON.parse(result.body), { success: true, recorded: true });
 
-  const after = await affiliateRows();
-  assert.equal(after.length, before.length + 2, 'Must record primary and specific affiliate events');
-  assert.ok(after.some(r => r.event_id === marker && r.is_test === 0));
+  // Persistence is asynchronous: wait briefly for both rows of this request, and
+  // scope the assertion to this request's own event ids so unrelated rows from
+  // earlier suites (which share the analytics table) cannot skew the check.
+  const specificMarker = `${marker}_spec`;
+  let recorded = [];
+  for (let attempt = 0; attempt < 120; attempt += 1) {
+    const rows = await affiliateRows();
+    recorded = rows.filter(row => !beforeIds.has(row.id));
+    if (recorded.some(r => r.event_id === marker) && recorded.some(r => r.event_id === specificMarker)) break;
+    await new Promise(resolve => setTimeout(resolve, 25));
+  }
+  assert.equal(recorded.length, 2, 'Must record exactly the primary and specific affiliate events for this request');
+  assert.ok(recorded.some(r => r.event_id === marker && r.event_type === 'affiliate_click' && r.is_test === 0));
+  assert.ok(recorded.some(r => r.event_id === specificMarker && r.event_type === 'amazon_verified_product_click' && r.is_test === 0));
 
   for (const [suffix, is_test] of [['?test=1', 0], ['', 1]]) {
     const testMarker = `${marker}_${suffix ? 'query' : 'body'}`;
@@ -199,5 +210,6 @@ test('first-party consent cookie indicator authorizes analytics recording on /ap
   assert.deepEqual(JSON.parse(deniedResult.body), { success: true, recorded: false });
 
   const afterDenied = await affiliateRows();
-  assert.equal(afterDenied.length, after.length + 6, 'Must not record events when cookie is denied');
+  assert.ok(!afterDenied.some(r => r.event_id === deniedMarker), 'Must not record events when cookie is denied');
+  assert.ok(!afterDenied.some(r => r.event_id === `${deniedMarker}_spec`), 'Must not record events when cookie is denied');
 });

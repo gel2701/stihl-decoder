@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "106",
+  "generated_at": "2026-12-03",
+  "environment": "LOCAL_ENVIRONMENT",
+  "production": {
+    "url": "https://www.stihldecoder.nl",
+    "api_version": {
+      "commit": "673d95d14862a4c0c5716ab19cc490c042556cbe",
+      "branch": "main",
+      "environment": "production",
+      "database_connected": true,
+      "database_persistent": true,
+      "schema_version": 3
+    },
+    "checked_at": "2026-12-03T08:46:36.833Z",
+    "note": "deployed_at is de servertijd van het antwoord, geen deploy-tijdstip; de release is uitsluitend via commit vastgesteld."
+  },
+  "ebay": {
+    "status": "NOT_ENABLED",
+    "missing_env_vars": ["EBAY_CLIENT_ID", "EBAY_CLIENT_SECRET", "EBAY_EPN_CAMPAIGN_ID"],
+    "requests_made": 0,
+    "activation_batch": "NOT_EXECUTED",
+    "pilot_abort": "ABORT: EBAY_EPN_CAMPAIGN_ID must be 5339245312, got \"\"",
+    "existing_production_route": {
+      "scripts": [
+        "scripts/ebay_bulk_pilot_100.mjs",
+        "scripts/phase100_ebay_activation.mjs",
+        "scripts/phase101_ebay_activation.mjs",
+        "scripts/phase102_finalize_ebay.mjs"
+      ],
+      "stored_offers": "data/affiliate/ebay_offers.json (7.894 ACTIVE, NL 5.619 / DE 2.275)",
+      "note": "De bestaande productieroute is niet opnieuw gebouwd. De scripts weigeren zonder campagne-ID en clientcredentials; er is dus geen enkel verzoek naar de eBay-API gedaan."
+    },
+    "production_access_check": "BLOCKED: Render-integratie geeft Unauthorized, dus bestaande Render-services, hun variabelen en eerdere succesvolle batches zijn vanuit deze werkruimte niet te controleren."
+  },
+  "amazon_creators": {
+    "status": "BLOCKED_NO_CREDENTIALS",
+    "marketplaces": {
+      "amazon.nl": {
+        "status": "BLOCKED_NO_CREDENTIALS",
+        "missing_env_vars": [
+          "AMAZON_CREATORS_CLIENT_ID",
+          "AMAZON_CREATORS_CLIENT_SECRET",
+          "AMAZON_CREATORS_PARTNER_TAG_NL",
+          "AMAZON_CREATORS_CREDENTIAL_VERSION"
+        ]
+      },
+      "amazon.de": {
+        "status": "BLOCKED_NO_CREDENTIALS",
+        "missing_env_vars": [
+          "AMAZON_CREATORS_CLIENT_ID",
+          "AMAZON_CREATORS_CLIENT_SECRET",
+          "AMAZON_CREATORS_PARTNER_TAG_DE",
+          "AMAZON_CREATORS_CREDENTIAL_VERSION"
+        ]
+      }
+    },
+    "eligibility": {
+      "eligible": false,
+      "qualifying_sales": 2,
+      "sales_required": 10,
+      "sales_window_days": 30,
+      "sales_remaining": 8,
+      "program_review": "DEFINITIEVE ASSOCIATES-ACCEPTATIE NOG NIET BEVESTIGD",
+      "api_registration": "NIET GEREGISTREERD",
+      "artificial_purchases_used": false,
+      "source": "https://affiliate-program.amazon.com/creatorsapi/docs/ (geraadpleegd 3 december 2026)",
+      "note": "De eerdere code gebruikte 3 verkopen binnen 180 dagen; dat is in deze fase gecorrigeerd naar de actuele officiële drempel van 10 verkopen in de afgelopen 30 dagen."
+    }
+  },
+  "google_search_console": {
+    "status": "BLOCKED_NO_CREDENTIALS",
+    "exit_code": 2,
+    "required_env_variants": [
+      ["GSC_SERVICE_ACCOUNT_JSON"],
+      ["GSC_CLIENT_EMAIL", "GSC_PRIVATE_KEY"],
+      ["GSC_CLIENT_ID", "GSC_CLIENT_SECRET", "GSC_REFRESH_TOKEN"]
+    ],
+    "scope": "https://www.googleapis.com/auth/webmasters.readonly",
+    "new_period_detected": "2026-11-02 t/m 2026-11-29",
+    "synced_rows": 0,
+    "snapshots_preserved": true,
+    "note": "Bestaande pijplijn hergebruikt; zonder leesrechten is er niets opgehaald en geen synchronisatie geclaimd."
+  },
+  "production_analytics": {
+    "status": "NOT_MEASURABLE",
+    "reason": "NO_PRODUCTION_EXPORT",
+    "local_outbound_clicks": {
+      "data_status": "NO_EVENTS_AVAILABLE",
+      "outbound_clicks": 0,
+      "excluded_test_or_automated": 0
+    },
+    "note": "De eigen klikmeting in deze werkruimte is LOCAL_ENVIRONMENT en telt niet als productiecijfer. Zonder geautoriseerde analytics-export zijn werkelijke gebruikersklikken, testevents, automatiseringsverkeer en dubbele events niet te scheiden."
+  },
+  "commercial_reference": {
+    "source": "Amazon Associates-dashboard (handmatige export/screenshot)",
+    "period": { "start": "2026-11-02", "end": "2026-12-01" },
+    "clicks": 1913,
+    "ordered": 2,
+    "shipped": 2,
+    "commission_eur": 3.54,
+    "conversion_percent": 0.1,
+    "amazon_de": "NOT_MEASURED",
+    "ebay_nl": "NOT_MEASURED",
+    "ebay_de": "NOT_MEASURED",
+    "traffic_attribution": "CROSS_SYSTEM_NOT_ATTRIBUTABLE",
+    "note": "Verzonden artikelen zijn geen bevestigde kwalificerende verkopen; er wordt geen aandeel tussen Amazon-klikken en GSC-klikken geclaimd."
+  },
+  "activation_first": {
+    "amazon_active": 3279,
+    "amazon_active_nl": 1511,
+    "amazon_active_de": 1768,
+    "ebay_active": 7894,
+    "unique_parts_with_any_buy_option": 3395,
+    "catalog_parts": 18480,
+    "catalog_coverage_percent": 18.37,
+    "priority_coverage_percent": 67.7,
+    "priority_parts_total": 5579,
+    "new_active_offers_this_phase": 0,
+    "new_unique_buyable_parts_this_phase": 0,
+    "auto_completed_evidence_records": 0,
+    "work_queue": "reports/phase105_activation_priority.json (50 onderdelen)"
+  },
+  "buyer_experience_visual": {
+    "method": "echte Chromium-browser (cloud), productie, desktop 1440x900 en mobiel 390x844",
+    "screenshots": "reports/phase106_buyer_experience/",
+    "models_measured": ["BG 86", "MS 200", "BR 600", "MS 210", "MS 261", "MS 201 T"],
+    "buy_links_total": 3624,
+    "direct_buy_links_total": 1363,
+    "direct_links_hidden_until_expanded": 0,
+    "horizontal_overflow": false,
+    "viewport_meta_present": true,
+    "findings": [
+      "Op mobiel staat de eerste koopmogelijkheid onder de introblokken en de cookiebanner; de koopknoppen zelf zijn direct (één klik) bereikbaar zodra de tabel in beeld is.",
+      "Kooplinks naar Amazon.nl gebruiken srihldecoder2-21 en naar Amazon.de srihldecode00-21; 0 tagverwisselingen gemeten.",
+      "/kettingzagen/ms-201/onderdelen/ geeft HTTP 404; /kettingzagen/ms-201-t/onderdelen/ toont 0 onderdelen. Prioriteitsmodel MS 201 (score 12.760) heeft daardoor geen kooproute op de site.",
+      "Een extra publieke pagina voor MS 201 zou de invariant van 843 indexeerbare SEO-onderdelen wijzigen en is daarom niet zonder expliciete opdracht gepubliceerd."
+    ]
+  },
+  "activation_or_click": "GEEN: er is geen affiliate-link aangeklikt, niets geactiveerd en geen marketplace-verzoek gedaan tijdens de visuele controle (elke request buiten de eigen origin werd afgebroken)."
+}

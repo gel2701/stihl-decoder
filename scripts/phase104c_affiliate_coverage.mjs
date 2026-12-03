@@ -12,6 +12,7 @@
  * - onderdelen zonder koopmogelijkheid en het dekkingspercentage.
  *
  * Gebruik: node scripts/phase104c_affiliate_coverage.mjs
+ *          node scripts/phase104c_affiliate_coverage.mjs --out=reports/phase105_affiliate_coverage.json --phase=105
  */
 
 import fs from 'node:fs';
@@ -25,7 +26,16 @@ import { loadKeywordBaseline, normalizePartNumber, parseModelName } from '../src
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
-const reportPath = path.join(rootDir, 'reports', 'phase104c_affiliate_coverage.json');
+const outArg = process.argv.find((arg) => arg.startsWith('--out='));
+const reportPath = outArg
+  ? path.resolve(rootDir, outArg.slice('--out='.length))
+  : path.join(rootDir, 'reports', 'phase104c_affiliate_coverage.json');
+const phaseArg = process.argv.find((arg) => arg.startsWith('--phase='));
+const phaseLabel = phaseArg ? phaseArg.slice('--phase='.length) : '104c';
+if (!/^[0-9]{3}[a-z]?$/.test(phaseLabel)) {
+  console.error(`ABORT: ongeldige faseaanduiding "${phaseLabel}" (verwacht bijvoorbeeld 104c of 105)`);
+  process.exit(1);
+}
 
 export const PRIORITY_ORDER = [
   'BG 86', 'BR 600', 'MS 201', 'MS 200', 'MS 210', 'MS 440', 'MS 261',
@@ -113,7 +123,7 @@ function main() {
 
   const report = {
     schema_version: '1.0.0',
-    phase: '104c',
+    phase: phaseLabel,
     generated_at: new Date().toISOString(),
     policy: {
       activation: 'Ongewijzigd: Two-Gate, per-marketplace caps, shipping-evidence voor DE, kill-switches en bewijsnormen blijven gelijk.',

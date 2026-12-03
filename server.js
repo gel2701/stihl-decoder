@@ -35,6 +35,7 @@ import { generateSeoAuditReport } from './src/components/SeoAuditEngine.js';
 import { renderInternalQualityDashboardHtml } from './src/components/InternalQualityDashboardTemplate.js';
 import { measureCatalogCoverage } from './scripts/measure_catalog_coverage.mjs';
 import { logStihlEvent, EVENT_TYPES } from './src/components/AnalyticsTracker.js';
+import { detectAutomatedClient } from './src/analytics/AffiliateClickIntegrity.js';
 import { renderBreadcrumbsHtml } from './src/components/Breadcrumbs.js';
 import { AffiliateOfferResolver } from './src/affiliate/AffiliateOfferResolver.js';
 import { defaultVerifiedOfferRegistry } from './src/affiliate/VerifiedOfferRegistry.js';
@@ -994,11 +995,15 @@ const server = http.createServer(async (req, res) => {
       const offerType = data.offer_type || (isProductVerified ? 'MANUAL_ASIN' : 'SEARCH_LINK');
       const linkType = data.link_type || (offerType === 'MANUAL_ASIN' ? 'DIRECT_ASIN' : 'SEARCH_FALLBACK');
 
-      const isTestClick = process.env.NODE_ENV === 'test' && data.is_test === 1;
       const rawOfferPos = Number(data.offer_position);
       const offerPosition = Number.isInteger(rawOfferPos) && rawOfferPos > 0 && rawOfferPos <= 50 ? rawOfferPos : null;
 
       const ua = req.headers['user-agent'] || '';
+      // Phase 105: geautomatiseerd verkeer (WebDriver, automation-UA, verborgen
+      // pagina) wordt als testmeting opgeslagen en nooit als commerciële klik.
+      const automation = detectAutomatedClient({ userAgent: ua, visibilityState: data.visibility_state || 'visible' });
+      const automationReason = automation.automated ? automation.reasons.join('+') : null;
+      const isTestClick = automation.automated || (process.env.NODE_ENV === 'test' && data.is_test === 1);
       const isMobileUa = /mobile|android|iphone|ipad|ipod|blackberry|opera mini|iemobile/i.test(ua);
       const deviceType = data.device_type || (isMobileUa ? 'mobile' : 'desktop');
       const placement = data.placement || (isProductVerified ? 'verified_product_card' : 'search_fallback');
@@ -1025,6 +1030,9 @@ const server = http.createServer(async (req, res) => {
         is_mobile: deviceType === 'mobile',
         seo_tier: data.seo_tier || null,
         commercial_tier: data.commercial_tier || null,
+        offer_reference: data.offer_reference || null,
+        condition: data.condition || null,
+        automation_reason: automationReason,
         event_id: data.event_id || null
       }, req.headers['user-agent'], isTestClick);
 
@@ -1054,6 +1062,9 @@ const server = http.createServer(async (req, res) => {
         is_mobile: deviceType === 'mobile',
         seo_tier: data.seo_tier || null,
         commercial_tier: data.commercial_tier || null,
+        offer_reference: data.offer_reference || null,
+        condition: data.condition || null,
+        automation_reason: automationReason,
         event_id: data.event_id ? `${data.event_id}_spec` : null
       }, req.headers['user-agent'], isTestClick);
 
