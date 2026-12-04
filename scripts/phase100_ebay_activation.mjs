@@ -67,6 +67,14 @@ const RESET = args.includes('--reset');
 // unchanged.
 const PLAN_QUERIES = Number(readArg('--plan-queries', 0));
 const DIAGNOSTICS = args.includes('--diagnostics');
+// Phase 107C: memory-safe production run on a 512 MiB Render Starter instance.
+// The result file used to be rebuilt (full store reload + resolver) after every
+// single part, which pushed RSS from ~348 MiB to ~461 MiB and got the process
+// OOM-killed after 12 of 40 parts. The result is now written every N processed
+// parts and always once on every stop, and a hard RSS budget stops the batch
+// gracefully before the container limit is exceeded.
+const MEMORY_BUDGET_MB = Math.max(128, Number(readArg('--memory-budget-mb', 400)));
+const RESULT_EVERY_PARTS = Math.max(1, Number(readArg('--result-every-parts', 5)));
 
 process.env.EBAY_ENABLED = 'true';
 
@@ -75,6 +83,54 @@ const STORE = getEbayOfferStorePath();
 const EVIDENCE = getEbayEvidenceRegistryPath();
 const PROGRESS_FILE = path.join(OUT_DIR, 'batches', `${BATCH_ID}_progress.json`);
 const RESULT_FILE = path.join(OUT_DIR, 'batches', `${BATCH_ID}_result.json`);
+const LOCK_FILE = path.join(OUT_DIR, 'batches', `${BATCH_ID}.lock`);
+
+const rssMb = () => Math.round(process.memoryUsage().rss / 1048576);
+
+// One batch at a time on the shared persistent disk: a second concurrent run
+// over the same checkpoint would interleave writes and spend quota twice.
+function acquireBatchLock() {
+  if (RESET) {
+    try { fs.unlinkSync(LOCK_FILE); } catch { /* no stale lock */ }
+  } else if (fs.existsSync(LOCK_FILE)) {
+    try {
+      const holder = JSON.parse(fs.readFileSync(LOCK_FILE, 'utf8'));
+      const pid = Number(holder.pid);
+      if (Number.isInteger(pid) && pid > 0) {
+        try {
+          process.kill(pid, 0);
+          console.error(JSON.stringify({
+            activation_blocker: 'EBAY_BATCH_ALREADY_RUNNING',
+            batch_id: BATCH_ID,
+            lock: LOCK_FILE,
+            holder_pid: pid
+          }, null, 2));
+          process.exit(5);
+        } catch {
+          // Stale lock of a stopped process: take it over.
+        }
+      }
+    } catch {
+      // Unreadable lock is treated as stale.
+    }
+  }
+  fs.writeFileSync(LOCK_FILE, JSON.stringify({
+    pid: process.pid,
+    batch_id: BATCH_ID,
+    started_at: new Date().toISOString()
+  }), 'utf8');
+}
+
+function releaseBatchLock() {
+  try {
+    const holder = JSON.parse(fs.readFileSync(LOCK_FILE, 'utf8'));
+    if (Number(holder.pid) !== process.pid) return;
+    fs.unlinkSync(LOCK_FILE);
+  } catch { /* already gone */ }
+}
+
+acquireBatchLock();
+process.on('exit', releaseBatchLock);
 
 const apiClient = new EbayBrowseApiClient({});
 const preflight = apiClient.preflight();
@@ -141,12 +197,18 @@ const activeBefore = new Set(
 
 const startedAt = Date.now();
 let stoppedByBudget = false;
+let stoppedByMemory = false;
 let activationError = null;
 let processedThisRun = 0;
+let peakRssMb = rssMb();
 
 const persistProgress = () => {
   progress.updated_at = new Date().toISOString();
   fs.writeFileSync(PROGRESS_FILE, JSON.stringify(progress, null, 2) + '\n', 'utf8');
+};
+
+const writeInterimResult = () => {
+  if (processedThisRun > 0 && processedThisRun % RESULT_EVERY_PARTS === 0) writeResult(false);
 };
 
 const saveAccepted = offers => {
@@ -230,6 +292,11 @@ const writeResult = complete => {
       duration_ms: Date.now() - startedAt
     },
     quota: progress.quota || null,
+    memory: {
+      budget_mb: MEMORY_BUDGET_MB,
+      peak_rss_mb: peakRssMb,
+      stopped_by_memory: stoppedByMemory
+    },
     accepted_offers: accepted.map(offer => ({
       part_number: offer.part_number,
       item_id: offer.item_id,
@@ -276,6 +343,13 @@ for (const entry of parts) {
   const part = PartNormalizer.normalizePartNumber(entry.part_number);
   if (!part) continue;
   if (processed.has(part)) continue;
+  peakRssMb = Math.max(peakRssMb, rssMb());
+  if (peakRssMb >= MEMORY_BUDGET_MB) {
+    // Stop before the container limit (512 MiB on Render Starter) is reached;
+    // the checkpoint keeps every finished part and the batch can resume.
+    stoppedByMemory = true;
+    break;
+  }
   if (Date.now() - startedAt > TIME_BUDGET_MS) {
     stoppedByBudget = true;
     break;
@@ -416,7 +490,7 @@ for (const entry of parts) {
       }, null, 2));
       process.exit(3);
     }
-    writeResult(false);
+    writeInterimResult();
     process.stdout.write(`  ${part}: UNFINISHED (open=${outcome.summary.open_queries}/${outcome.summary.planned_queries}, active=${outcome.candidates.active.length})\n`);
     continue;
   }
@@ -434,8 +508,9 @@ for (const entry of parts) {
   processed.add(part);
   progress.processed_parts = [...processed];
   processedThisRun += 1;
+  peakRssMb = Math.max(peakRssMb, rssMb());
   persistProgress();
-  writeResult(false);
+  writeInterimResult();
   process.stdout.write(`  ${part}: ${outcome.decision} (active=${outcome.candidates.active.length}, review=${outcome.candidates.review.length}, reject=${outcome.candidates.rejected.length}, raw=${outcome.summary.raw_results})\n`);
 }
 
@@ -445,13 +520,17 @@ if (!DRY_RUN && progress.accepted_offers.length > 0) {
 }
 evidenceRegistry.save(EVIDENCE);
 
-progress.complete = processed.size >= BATCH_TOTAL && !stoppedByBudget;
+  progress.complete = processed.size >= BATCH_TOTAL && !stoppedByBudget && !stoppedByMemory;
 persistProgress();
 const report = writeResult(progress.complete);
-console.log(JSON.stringify({
-  batch_id: BATCH_ID,
-  complete: report.complete,
-  processed_this_run: processedThisRun,
-  metrics: report.metrics,
-  activation_blocker: report.activation_blocker
-}, null, 2));
+  console.log(JSON.stringify({
+    batch_id: BATCH_ID,
+    complete: report.complete,
+    processed_this_run: processedThisRun,
+    stopped: stoppedByMemory ? 'MEMORY_BUDGET' : (stoppedByBudget ? 'TIME_BUDGET' : null),
+    memory_budget_mb: MEMORY_BUDGET_MB,
+    peak_rss_mb: peakRssMb,
+    metrics: report.metrics,
+    activation_blocker: report.activation_blocker
+  }, null, 2));
+  if (stoppedByMemory) process.exitCode = 4;
