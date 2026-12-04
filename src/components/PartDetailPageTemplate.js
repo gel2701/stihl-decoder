@@ -15,6 +15,7 @@ import { renderAffiliateDisclosureHtml } from '../affiliate/AffiliateDisclosure.
 import { isPartIndexable, getIndexablePartEntry } from '../seo/PartIndexationRegistry.js';
 import { isPartIndexationPilotEnabled, getPartIndexationPilotEntry } from '../seo/PartIndexationPilot.js';
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
+import { getVerifiedIndexedPart } from '../parts/VerifiedPartNumberIndex.js';
 
 export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = null, baseUrl = PRIMARY_ORIGIN) {
   let resolved = null;
@@ -317,6 +318,9 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
       <p class="text-xs text-gray-400 leading-relaxed max-w-3xl">
         Canonieke referentie voor STIHL onderdeelnummer <strong>${formattedPartNo}</strong>. Controleer altijd het typeplaatje en de specifieke machine-uitvoering vóór montage.
       </p>
+      ${getVerifiedIndexedPart(resolved.part_number) ? `<p class="text-xs">
+        <a href="/onderdeelnummer/stihl-${resolved.part_number.slice(0, 4)}/" class="text-orange-400 font-semibold hover:underline">Alle geverifieerde onderdelen in serie ${resolved.part_number.slice(0, 4)} →</a>
+      </p>` : ''}
     </header>
     <!-- Compact purchase actions: visible immediately on mobile before technical details. -->
     ${offers.length > 0 ? `
@@ -555,13 +559,17 @@ ${supersessionHtml}
     <section class="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-5 text-xs text-amber-200 space-y-2">
       <h2 class="font-bold text-amber-400 text-sm">Controleer compatibiliteit vóór aankoop</h2>
       <p class="leading-relaxed">
-        Dit onderdeel is gedocumenteerd voor ${compatibleModels.length} STIHL model${compatibleModels.length === 1 ? '' : 'len'}. Controleer altijd het typeplaatje, de exacte machine-uitvoering en het serienummer.
+        ${compatibleModels.length > 0
+          ? `Dit onderdeel is gedocumenteerd voor ${compatibleModels.length} STIHL model${compatibleModels.length === 1 ? '' : 'len'}. Controleer altijd het typeplaatje, de exacte machine-uitvoering en het serienummer.`
+          : `Voor dit onderdeelnummer is nog geen bewezen modelkoppeling geregistreerd. Het nummer staat wel in de canonieke STIHL-onderdelencatalogus en heeft een gecontroleerde actieve aanbieding. Controleer altijd het onderdeelnummer en het typeplaatje van uw machine.`}
       </p>
       ${/service\s*kit|onderhoudset/i.test(displayPartName || '') ? `
       <p class="text-amber-100/90 leading-relaxed">
         <strong>Servicekit:</strong> deze set bevat meerdere onderdelen en is niet automatisch universeel passend. Controleer de variant en de exacte inhoud van de kit voor jouw machine-uitvoering vóór aankoop.
       </p>` : ''}
-      <a href="#geschikte-modellen" class="inline-block text-amber-300 underline font-semibold hover:text-amber-200">Bekijk de volledige lijst geschikte modellen →</a>
+      ${compatibleModels.length > 0
+        ? `<a href="#geschikte-modellen" class="inline-block text-amber-300 underline font-semibold hover:text-amber-200">Bekijk de volledige lijst geschikte modellen →</a>`
+        : `<a href="/onderdeelnummer/stihl-${resolved.part_number.slice(0, 4)}/" class="inline-block text-amber-300 underline font-semibold hover:text-amber-200">Bekijk onderdeelnummers in serie ${resolved.part_number.slice(0, 4)} →</a>`}
     </section>
 
     <!-- Compact technical reference -->

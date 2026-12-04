@@ -272,7 +272,9 @@ export class EbayHighVolumeEngine {
     for (const code of identity.reason_codes) add(code);
 
     // Rule 1 (diagnostic): target part number must be an explicit reference.
-    const separatorRegex = targetFormatted.replace(/\s/g, '[\\s-]*');
+    // Sellers separate the 4-3-4 groups with spaces, hyphens, dots or slashes.
+    // The exact 11 digits still have to match; only the separators are widened.
+    const separatorRegex = targetFormatted.replace(/\s/g, '[\\s\\-./]*');
     const inMpn = Boolean(norm.mpn) && new RegExp(`(^|\\D)${separatorRegex}(\\D|$)`).test(String(norm.mpn).toLowerCase());
     const inTitle = new RegExp(`(^|\\D)${separatorRegex}(\\D|$)`).test(title);
     if (!inMpn && !inTitle) add('PART_NUMBER_MISMATCH');
