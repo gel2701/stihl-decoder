@@ -1,0 +1,582 @@
+{
+  "checked_at": "2026-12-04T21:57:27.262Z",
+  "local_env": {
+    "EBAY_CLIENT_ID_present": false,
+    "EBAY_CLIENT_SECRET_present": false,
+    "EBAY_EPN_CAMPAIGN_ID_valid": false,
+    "RENDER_API_KEY_present": false,
+    "dotenv_present": false,
+    "local_ebay_ready": false,
+    "local_blocker": "BLOCKED_NO_LOCAL_CREDENTIALS"
+  },
+  "render_production_evidence": {
+    "source": "PHASE107_PUBLIC_COVERAGE_EBAY_ACTIVATION_REPORT.md + reports/phase107_operational_status.json",
+    "production_oauth": "SUCCESS",
+    "production_browse_api": "SUCCESS",
+    "campaign_id": 5339245312,
+    "persistent_disk_mount": "/var/data",
+    "remaining_quota_local_visibility": "NOT_MEASURED_FROM_WORKSPACE",
+    "last_recorded_browse_quota_snapshot": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 5070,
+      "limit": 5000,
+      "remaining": 0,
+      "reset": "2026-12-02T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "exact_render_shell_commands": [
+      "cd /opt/render/project/src && node scripts/phase100_ebay_activation.mjs --input output/phase108/batches/queue_50_render.json --batch-id queue_50_render --out-dir /var/data/phase108 --live",
+      "cd /opt/render/project/src && node scripts/phase108_ebay_recovery_run.mjs --mode live_ebay --input output/phase108/batches/ebay_ne_146_render.json --out-dir /var/data/phase108"
+    ]
+  },
+  "pending_batches_dedup": {
+    "phase107_queue_50_total": 40,
+    "phase107_queue_50_still_open": 40,
+    "phase102_queue_59_resume_total": 10,
+    "phase102_queue_59_resume_still_open": 0,
+    "note": "Alle 10 onderdelen uit phase102 queue_59_resume hebben inmiddels een directe Amazon-kooplink en worden overgeslagen om eBay API-quotum te sparen."
+  },
+  "bulk_engine_route_analysis": [
+    {
+      "engine": "BulkEngine1_Phase105",
+      "route": "local_inverted_dp_cache",
+      "searches": 0,
+      "dp_checks": 0,
+      "requests": 0,
+      "first_links": 17,
+      "per_100_req": "INF_ZERO_REQ",
+      "decision": "KEEP_0REQ_PRIORITY"
+    },
+    {
+      "engine": "BulkEngine1_Phase105",
+      "route": "unchecked_card_de",
+      "searches": 0,
+      "dp_checks": 1,
+      "requests": 1,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine1_Phase105",
+      "route": "unchecked_card_nl",
+      "searches": 0,
+      "dp_checks": 66,
+      "requests": 66,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine1_Phase105",
+      "route": "unchecked_search_cards",
+      "searches": 0,
+      "dp_checks": 0,
+      "requests": 0,
+      "first_links": 24,
+      "per_100_req": "INF_ZERO_REQ",
+      "decision": "KEEP_0REQ_PRIORITY"
+    },
+    {
+      "engine": "BulkEngine1_Phase105",
+      "route": "SELLER_SAGENSPEZI",
+      "searches": 4,
+      "dp_checks": 0,
+      "requests": 4,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine1_Phase105",
+      "route": "SELLER_PERFEKTGARTEN",
+      "searches": 5,
+      "dp_checks": 2,
+      "requests": 7,
+      "first_links": 1,
+      "per_100_req": 14.29,
+      "decision": "PRIORITIZE"
+    },
+    {
+      "engine": "BulkEngine1_Phase105",
+      "route": "SELLER_CYCLINGCOLORS",
+      "searches": 6,
+      "dp_checks": 0,
+      "requests": 6,
+      "first_links": 1,
+      "per_100_req": 16.67,
+      "decision": "PRIORITIZE"
+    },
+    {
+      "engine": "BulkEngine1_Phase105",
+      "route": "SELLER_JARDIAFFAIRES",
+      "searches": 1,
+      "dp_checks": 0,
+      "requests": 1,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine1_Phase105",
+      "route": "SELLER_CTS",
+      "searches": 1,
+      "dp_checks": 0,
+      "requests": 1,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine1_Phase105",
+      "route": "SELLER_GUBETER",
+      "searches": 2,
+      "dp_checks": 0,
+      "requests": 2,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine1_Phase105",
+      "route": "SELLER_CANCANLE",
+      "searches": 2,
+      "dp_checks": 0,
+      "requests": 2,
+      "first_links": 1,
+      "per_100_req": 50,
+      "decision": "PRIORITIZE"
+    },
+    {
+      "engine": "BulkEngine1_Phase105",
+      "route": "SELLER_ADEFOL",
+      "searches": 1,
+      "dp_checks": 0,
+      "requests": 1,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine1_Phase105",
+      "route": "SELLER_HAISHINE",
+      "searches": 2,
+      "dp_checks": 0,
+      "requests": 2,
+      "first_links": 1,
+      "per_100_req": 50,
+      "decision": "PRIORITIZE"
+    },
+    {
+      "engine": "BulkEngine1_Phase105",
+      "route": "SELLER_GREENSTAR",
+      "searches": 2,
+      "dp_checks": 0,
+      "requests": 2,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine1_Phase105",
+      "route": "OEM_SERIES_NL",
+      "searches": 174,
+      "dp_checks": 55,
+      "requests": 229,
+      "first_links": 37,
+      "per_100_req": 16.16,
+      "decision": "PRIORITIZE"
+    },
+    {
+      "engine": "BulkEngine1_Phase105",
+      "route": "seller_sweep_nl",
+      "searches": 0,
+      "dp_checks": 34,
+      "requests": 34,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine1_Phase105",
+      "route": "OEM_SUBGROUP_NL",
+      "searches": 50,
+      "dp_checks": 8,
+      "requests": 58,
+      "first_links": 1,
+      "per_100_req": 1.72,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "unchecked_card_de",
+      "searches": 0,
+      "dp_checks": 76,
+      "requests": 76,
+      "first_links": 9,
+      "per_100_req": 11.84,
+      "decision": "PRIORITIZE"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "local_crossref_cache",
+      "searches": 0,
+      "dp_checks": 0,
+      "requests": 0,
+      "first_links": 3,
+      "per_100_req": "INF_ZERO_REQ",
+      "decision": "KEEP_0REQ_PRIORITY"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "SELLER_SAGENSPEZI",
+      "searches": 17,
+      "dp_checks": 0,
+      "requests": 17,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "SELLER_PERFEKTGARTEN",
+      "searches": 5,
+      "dp_checks": 0,
+      "requests": 5,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "SELLER_CYCLINGCOLORS",
+      "searches": 2,
+      "dp_checks": 0,
+      "requests": 2,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "SELLER_JARDIAFFAIRES",
+      "searches": 1,
+      "dp_checks": 1,
+      "requests": 2,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "SELLER_GUBETER",
+      "searches": 1,
+      "dp_checks": 0,
+      "requests": 1,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "SELLER_ADEFOL",
+      "searches": 1,
+      "dp_checks": 0,
+      "requests": 1,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "SELLER_CANCANLE",
+      "searches": 1,
+      "dp_checks": 0,
+      "requests": 1,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "SELLER_HIPPOTECH",
+      "searches": 1,
+      "dp_checks": 0,
+      "requests": 1,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "SELLER_HAISHINE",
+      "searches": 1,
+      "dp_checks": 0,
+      "requests": 1,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "SELLER_CTS",
+      "searches": 1,
+      "dp_checks": 0,
+      "requests": 1,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "SELLER_GREENSTAR",
+      "searches": 1,
+      "dp_checks": 0,
+      "requests": 1,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "SELLER_HIPA",
+      "searches": 1,
+      "dp_checks": 0,
+      "requests": 1,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "OEM_SERIES_DE",
+      "searches": 33,
+      "dp_checks": 2,
+      "requests": 35,
+      "first_links": 2,
+      "per_100_req": 5.71,
+      "decision": "PRIORITIZE"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "SELLER_MCHNIC",
+      "searches": 4,
+      "dp_checks": 0,
+      "requests": 4,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "SELLER_TRADESHOP",
+      "searches": 4,
+      "dp_checks": 0,
+      "requests": 4,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "SELLER_VHBW",
+      "searches": 2,
+      "dp_checks": 0,
+      "requests": 2,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "SELLER_OREGON",
+      "searches": 3,
+      "dp_checks": 0,
+      "requests": 3,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "SELLER_RATIOPARTS",
+      "searches": 2,
+      "dp_checks": 0,
+      "requests": 2,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "SELLER_PROPART",
+      "searches": 1,
+      "dp_checks": 1,
+      "requests": 2,
+      "first_links": 1,
+      "per_100_req": 50,
+      "decision": "PRIORITIZE"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "GSC_SERIES_DE",
+      "searches": 7,
+      "dp_checks": 0,
+      "requests": 7,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "GSC_SERIES_NL",
+      "searches": 9,
+      "dp_checks": 0,
+      "requests": 9,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "WAVE_1_SERIES",
+      "searches": 60,
+      "dp_checks": 7,
+      "requests": 67,
+      "first_links": 6,
+      "per_100_req": 8.96,
+      "decision": "PRIORITIZE"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "WAVE_1_SUBGROUP",
+      "searches": 15,
+      "dp_checks": 0,
+      "requests": 15,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "WAVE_2_SELLER",
+      "searches": 12,
+      "dp_checks": 1,
+      "requests": 13,
+      "first_links": 1,
+      "per_100_req": 7.69,
+      "decision": "PRIORITIZE"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "WAVE_2_SERIES",
+      "searches": 37,
+      "dp_checks": 5,
+      "requests": 42,
+      "first_links": 4,
+      "per_100_req": 9.52,
+      "decision": "PRIORITIZE"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "WAVE_2_SUBGROUP",
+      "searches": 18,
+      "dp_checks": 1,
+      "requests": 19,
+      "first_links": 1,
+      "per_100_req": 5.26,
+      "decision": "PRIORITIZE"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "WAVE_2_EXACT",
+      "searches": 23,
+      "dp_checks": 13,
+      "requests": 36,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "WAVE_3_SERIES",
+      "searches": 80,
+      "dp_checks": 2,
+      "requests": 82,
+      "first_links": 1,
+      "per_100_req": 1.22,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "WAVE_3_SUBGROUP",
+      "searches": 29,
+      "dp_checks": 6,
+      "requests": 35,
+      "first_links": 2,
+      "per_100_req": 5.71,
+      "decision": "PRIORITIZE"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "WAVE_4_MAJOR_SUBGROUP",
+      "searches": 92,
+      "dp_checks": 24,
+      "requests": 116,
+      "first_links": 6,
+      "per_100_req": 5.17,
+      "decision": "PRIORITIZE"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "WAVE_4_SERIES",
+      "searches": 9,
+      "dp_checks": 0,
+      "requests": 9,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "WAVE_5_MAJOR_SUBGROUP",
+      "searches": 68,
+      "dp_checks": 1,
+      "requests": 69,
+      "first_links": 1,
+      "per_100_req": 1.45,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "WAVE_5_SERIES",
+      "searches": 29,
+      "dp_checks": 3,
+      "requests": 32,
+      "first_links": 2,
+      "per_100_req": 6.25,
+      "decision": "PRIORITIZE"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "WAVE_6_MAJOR_SUBGROUP",
+      "searches": 102,
+      "dp_checks": 2,
+      "requests": 104,
+      "first_links": 2,
+      "per_100_req": 1.92,
+      "decision": "PAUSE_LOW_YIELD"
+    },
+    {
+      "engine": "BulkEngine2_Phase106",
+      "route": "WAVE_6_SERIES",
+      "searches": 2,
+      "dp_checks": 0,
+      "requests": 2,
+      "first_links": 0,
+      "per_100_req": 0,
+      "decision": "PAUSE_LOW_YIELD"
+    }
+  ]
+}
