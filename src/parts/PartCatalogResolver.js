@@ -1059,7 +1059,15 @@ export class PartCatalogResolver {
       const variantKey = normalizeModelKey(fitment.variant_key);
       if (!variantKey || variantKey === 'base') continue;
       if (ownVariantKey && variantKey === ownVariantKey) continue;
-      if (fitment.fitment_scope !== FITMENT_SCOPES.EXACT_VARIANT && fitment.fitment_scope !== FITMENT_SCOPES.MULTI_VARIANT_EXPLICIT) continue;
+      const scopeIsVariant = fitment.fitment_scope === FITMENT_SCOPES.EXACT_VARIANT
+        || fitment.fitment_scope === FITMENT_SCOPES.MULTI_VARIANT_EXPLICIT;
+      // A source that only registers parts per exact configuration (for example
+      // the MS 201 T Tophandle diagram) still documents a verified uitvoering:
+      // the variant-level catalog resolves those configuration rows through
+      // resolveMatchingFitments(), so the uitvoering is not derived from a slug.
+      const scopeIsConfigurationOnly = fitment.fitment_scope === FITMENT_SCOPES.EXACT_CONFIGURATION
+        && Boolean(fitment.configuration_key);
+      if (!scopeIsVariant && !scopeIsConfigurationOnly) continue;
       const variantName = variantNames.get(`${normId}_${variantKey}`);
       if (!variantName) continue;
       if (!variants.has(variantKey)) {

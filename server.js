@@ -97,6 +97,11 @@ import {
 } from './src/publicationRules.js';
 import { getPartIndexationPilotList, isPartIndexationPilotEnabled } from './src/seo/PartIndexationPilot.js';
 import { isPartIndexable, getAllIndexablePartsList, getIndexablePartEntry } from './src/seo/PartIndexationRegistry.js';
+import {
+  getVerifiedPartsBySeries,
+  hasVerifiedIndexSeries,
+  getVerifiedIndexPartsForSeries
+} from './src/parts/VerifiedPartNumberIndex.js';
 import { installSiteAnalyticsResponseInjection } from './src/components/SiteAnalyticsInjector.js';
 import { installSecurityHeaders } from './src/components/SecurityHeaders.js';
 import { AUTHORITY_PAGES, renderAuthorityPageHtml } from './src/components/AuthorityPagesTemplate.js';
@@ -1415,7 +1420,8 @@ const server = http.createServer(async (req, res) => {
     const seriesCode = rawTarget.replace(/^stihl-/, '');
     const hasSeries = Boolean(
       (database.part_family_prefixes && database.part_family_prefixes[seriesCode]) ||
-      (database.models || []).some((model) => model.series_code === seriesCode)
+      (database.models || []).some((model) => model.series_code === seriesCode) ||
+      hasVerifiedIndexSeries(seriesCode)
     );
     if (!hasSeries) {
       // Check if it resolves to a canonical part number directly
@@ -1596,14 +1602,20 @@ const server = http.createServer(async (req, res) => {
 
 
 function renderPartNumberHubHtml(database, baseUrl) {
-  const seriesCodes = getCanonicalPartSeriesCodes(database);
+  const verifiedSeries = getVerifiedPartsBySeries();
+  const seriesCodes = [...new Set([...getCanonicalPartSeriesCodes(database), ...verifiedSeries.keys()])].sort();
   const seriesCards = seriesCodes.map((code) => {
     const models = (database.models || []).filter((m) => m.series_code === code);
+    const verifiedPartCount = (verifiedSeries.get(code) || []).length;
     const modelPreview = models.slice(0, 3).map((m) => m.model_name).join(', ') + (models.length > 3 ? '...' : '');
+    const preview = modelPreview || (verifiedPartCount > 0
+      ? `${verifiedPartCount} geverifieerde onderdelen met actieve aanbieding`
+      : 'STIHL Machines');
     return `
       <a href="/onderdeelnummer/stihl-${code}/" class="bg-gray-950 p-3 rounded-xl border border-gray-800 hover:border-orange-500 block">
         <span class="font-mono font-bold text-orange-400">Serie ${code}</span>
-        <span class="text-gray-400 block text-2xs truncate">${modelPreview || 'STIHL Machines'}</span>
+        <span class="text-gray-400 block text-2xs truncate">${preview}</span>
+        ${verifiedPartCount > 0 ? `<span class="text-2xs text-emerald-400 block">${verifiedPartCount} geverifieerde onderdelen</span>` : ''}
       </a>
     `;
   }).join('');
@@ -1772,7 +1784,7 @@ function renderPartNumberSeriesHtml(seriesCode, database, baseUrl) {
           </li>`;
         }).join('')}
       </ul>`
-    : `<p class="text-gray-400 text-xs italic">Voor deze serie is momenteel nog geen betrouwbare modelkoppeling beschikbaar in de database.</p>`;
+    : `<p class="text-gray-400 text-xs italic">Voor deze serie is momenteel nog geen betrouwbare modelkoppeling beschikbaar in de database. De geverifieerde onderdeelnummers hieronder zijn wel rechtstreeks te openen via hun eigen onderdelennummer.</p>`;
 
   const breadcrumbs = [
     { name: 'Home', url: '/' },
@@ -1817,10 +1829,21 @@ function renderPartNumberSeriesHtml(seriesCode, database, baseUrl) {
     ]
   };
 
-  const seriesParts = getAllIndexablePartsList().filter(p => p.part_number.startsWith(seriesCode));
+  const indexableSeriesParts = getAllIndexablePartsList().filter(p => p.part_number.startsWith(seriesCode));
+  const listedPartNumbers = new Set(indexableSeriesParts.map(p => p.part_number));
+  const extraVerifiedParts = getVerifiedIndexPartsForSeries(seriesCode)
+    .filter(p => !listedPartNumbers.has(p.part_number))
+    .map(p => ({
+      part_number: p.part_number,
+      part_number_display: p.part_number_display,
+      clean_name: p.part_name,
+      category: p.amazon_active && p.ebay_active ? 'Amazon & eBay' : (p.amazon_active ? 'Amazon' : 'eBay')
+    }));
+  const seriesParts = [...indexableSeriesParts, ...extraVerifiedParts];
   const seriesPartsHtml = seriesParts.length > 0 ? `
       <div class="bg-gray-950 p-4 rounded-xl border border-gray-800 text-xs space-y-3">
         <h3 class="font-bold text-white text-sm">Gedocumenteerde Onderdelen in Serie ${seriesCode}:</h3>
+        <p class="text-2xs text-gray-400 leading-relaxed">Onderdelen met een gecontroleerde actieve aanbieding open je rechtstreeks via hun eigen onderdeelnummer. Deze index maakt onderdelen bereikbaar; hij claimt geen modelcompatibiliteit.</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           ${seriesParts.map(p => `
             <div class="bg-gray-900/70 p-3 rounded-lg border border-gray-800 flex justify-between items-center">

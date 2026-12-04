@@ -63,7 +63,12 @@ const MODEL_ASPECT_PATTERN = /(modell|model|kompatib|compatib|passt\s*f(?:ü|ue)
 export function extractPartNumbers(text) {
   if (typeof text !== 'string' || !text) return [];
   const found = new Set();
-  const formatted = /(?<!\d)(\d{4})[\s-]*(\d{3})[\s-]*(\d{4})(?!\d)/g;
+  // STIHL part numbers appear as 4-3-4 groups. Sellers use spaces, hyphens,
+  // dots and slashes between the groups ("1140/020/2950"); a slash form used to
+  // fall through to PART_NUMBER_MISMATCH even though the title names the exact
+  // target number. Only the grouping characters are extended: the identity
+  // decision still needs an exact 11-digit match.
+  const formatted = /(?<!\d)(\d{4})[\s\-./]*(\d{3})[\s\-./]*(\d{4})(?!\d)/g;
   let m;
   while ((m = formatted.exec(text))) found.add(`${m[1]}${m[2]}${m[3]}`);
   const compact = /(?<!\d)(\d{11})(?!\d)/g;
