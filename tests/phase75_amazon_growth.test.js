@@ -212,7 +212,11 @@ describe('Phase 75: Commercial Expansion to Milestone 50 Verified Offers', () =>
       'AS Axis Spindleon', 'Auratrove', 'Eawfgtuw', 'KLHYTGFA', 'Luxuyvarna',
       // Phase 105 Bulk Matching Engine verified single-unit aftermarket brands:
       'BAIJAC', 'Caps Viking', 'Kelawoly', 'KUZA', 'PawwJoy',
-      'PETSTIBLE', 'TOP-MAX', 'Yiekea', 'ZFEAdecB', 'banapoy'
+      'PETSTIBLE', 'TOP-MAX', 'Yiekea', 'ZFEAdecB', 'banapoy',
+      // Phase 106 Bulk Affiliate Engine 2 verified single-unit aftermarket brands:
+      'Autilyshop', 'Briny River', 'CHJYGMH', 'deawater', 'Durashmall',
+      'EfforPrac', 'hauertzx', 'HSR PARTS', 'LJLParts', 'Stens',
+      'Top Industrieteile', 'YCSOZMM'
     ]);
 
     for (const offer of activeOffers) {

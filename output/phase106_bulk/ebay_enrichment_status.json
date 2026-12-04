@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-12-03T21:08:42.289Z",
+  "ebay_browse_api": {
+    "ready": false,
+    "campaign_configured": false,
+    "credentials_present": false
+  },
+  "env_presence": {
+    "EBAY_CLIENT_ID": false,
+    "EBAY_CLIENT_SECRET": false,
+    "EBAY_EPN_CAMPAIGN_ID_VALID": false,
+    "dotenv_exists": false
+  },
+  "browse_calls": 0,
+  "cached_ne_candidates_preserved": 1221,
+  "ebay_offers_preserved": 7894,
+  "status": "BLOCKED_NO_LOCAL_CREDENTIALS",
+  "explanation": "eBay Browse API niet geautoriseerd in lokale Windows-sessie (.env en Process/User/Machine EBAY_CLIENT_ID/SECRET/EBAY_EPN_CAMPAIGN_ID ontbreken); alle 146 eBay NEEDS_EVIDENCE-kandidaten en 7.894 ACTIVE eBay-aanbiedingen zijn intact behouden en meegenomen in de cross-reference GTIN-index."
+}
