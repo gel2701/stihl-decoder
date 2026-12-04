@@ -53,7 +53,8 @@ const reportMd = fs.readFileSync(path.join(ROOT, 'output/phase106_bulk/PHASE106_
 
 const activeOffers = registryDoc.offers.filter(o => o.status === 'ACTIVE');
 const phase106Offers = activeOffers.filter(o => /^Phase 106:/.test(o.status_reason || ''));
-const prePhase106Offers = activeOffers.filter(o => !/^Phase 106:/.test(o.status_reason || ''));
+const prePhase106Offers = activeOffers.filter(o => !/^Phase 10[6-9]:/.test(o.status_reason || ''));
+const upToPhase106Offers = activeOffers.filter(o => !/^Phase 10[7-9]:/.test(o.status_reason || ''));
 
 test('Bulk Engine 2 — 1. NormalizedCrossReferenceIndex unifies caches, GTINs, harvests & supersessions', () => {
   const caches = loadUnifiedWorkspaceCaches(ROOT, { excludeDirs: ['phase106_bulk'] });
@@ -120,12 +121,16 @@ test('Bulk Engine 2 — 3. Preserves baseline 3,393 Amazon & 7,894 eBay offers w
   assert.strictEqual(ebayStatus.browse_calls, 0);
   assert.strictEqual(ebayStatus.ebay_offers_preserved, 7894);
 
+  const combinedUpTo106 = new Set([
+    ...upToPhase106Offers.map(o => PartNormalizer.normalizePartNumber(o.part_number)),
+    ...ebActive.map(o => PartNormalizer.normalizePartNumber(o.part_number))
+  ]);
   const combinedAfter = new Set([
     ...activeOffers.map(o => PartNormalizer.normalizePartNumber(o.part_number)),
     ...ebActive.map(o => PartNormalizer.normalizePartNumber(o.part_number))
   ]);
   assert.ok(combinedAfter.size >= 3542, `Expected >= 3542 combined buyable parts, got ${combinedAfter.size}`);
-  assert.strictEqual(activation.kpis['1_new_first_purchase_links'], combinedAfter.size - 3501);
+  assert.strictEqual(activation.kpis['1_new_first_purchase_links'], combinedUpTo106.size - 3501);
   assert.ok(activation.waves.length >= 4, 'Expected multi-wave adaptive processing');
   assert.strictEqual(Object.keys(activation.kpis).length >= 10, true, 'All 10 KPIs must be recorded');
   assert.ok(reportMd.includes('De 10 verplichte schaal-KPI'), 'Markdown report must document all 10 KPIs');

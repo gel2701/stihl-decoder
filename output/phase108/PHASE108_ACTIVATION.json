@@ -1,0 +1,400 @@
+{
+  "phase": "108",
+  "generated_at": "2026-12-04T22:26:01.711Z",
+  "before": {
+    "amazon_nl": 1613,
+    "amazon_de": 1821,
+    "amazon_active_total": 3434,
+    "amazon_unique_parts": 2161,
+    "ebay_active": 7894,
+    "ebay_nl": 5619,
+    "ebay_de": 2275,
+    "ebay_unique_parts": 1794,
+    "combined_unique_parts": 3542,
+    "zero_link_parts": 14938,
+    "public_reachable_active_parts": 3303,
+    "gsc_priority_coverage": {
+      "priority_models_total": 20,
+      "priority_models_with_offer": 20,
+      "priority_fitment_parts_total": 5579,
+      "priority_fitment_parts_covered": 3783,
+      "priority_fitment_coverage_pct": 67.81
+    }
+  },
+  "after": {
+    "amazon_nl_active": 1619,
+    "amazon_de_active": 1833,
+    "amazon_active_total": 3452,
+    "amazon_unique_parts": 2173,
+    "ebay_active_total": 7894,
+    "ebay_nl_active": 5619,
+    "ebay_de_active": 2275,
+    "ebay_unique_parts": 1794,
+    "combined_unique_parts": 3554,
+    "first_ever_purchase_links_gained": 12
+  },
+  "kpis": {
+    "1_new_active_ebay_nl": 0,
+    "2_new_active_ebay_de": 0,
+    "3_new_active_amazon": {
+      "total": 18,
+      "amazon_nl": 6,
+      "amazon_de": 12
+    },
+    "4_new_first_buy_links_combined": 12,
+    "5_public_buyability": {
+      "before_reachable_active": 3303,
+      "after_reachable_active": 3310,
+      "new_active_with_public_route": 7,
+      "recovered_existing_active_routes": 0,
+      "new_active_without_public_route": 5,
+      "unreachable_active_total_after": 244
+    },
+    "6_needs_evidence_to_active": 18,
+    "7_ebay_batches_executed_vs_remaining": {
+      "executed_batches": 0,
+      "prepared_deduplicated_batches": [
+        "output/phase108/batches/queue_50_render.json",
+        "output/phase108/batches/ebay_ne_146_render.json"
+      ],
+      "queue_50_remaining_zero_link": 40,
+      "phase102_queue_59_deduplicated_already_covered": 10
+    },
+    "8_api_quota_and_usage": {
+      "ebay_browse_api_calls": 0,
+      "ebay_quota_visibility": "NOT_MEASURED_FROM_WORKSPACE",
+      "playwright_requests_used": 372,
+      "searches_completed": 331,
+      "dp_checks_completed": 41
+    },
+    "9_first_links_per_100_requests": 3.23,
+    "10_extra_gsc_model_coverage": {
+      "before": 3783,
+      "after": 3784,
+      "delta": 1,
+      "coverage_pct": 67.83
+    },
+    "11_remaining_blocked_candidates": {
+      "ebay_needs_evidence_remaining": 146,
+      "total_zero_link_remaining": 14926
+    }
+  },
+  "scalability": {
+    "parts_processed": 14938,
+    "first_links_gained_total": 12,
+    "new_offers_total": 18,
+    "zero_request_first_links": 4,
+    "zero_request_offers": 4,
+    "external_first_links": 8,
+    "external_requests_total": 372,
+    "elapsed_minutes": 24.01,
+    "first_links_per_1000_parts": 0.8,
+    "first_links_per_100_external_requests_total": 3.23,
+    "first_links_per_100_external_requests_incremental": 2.15,
+    "first_links_per_hour": 30,
+    "by_source": {
+      "ne17_recheck": {
+        "searches": 0,
+        "dp_checks": 20,
+        "offers_activated": 7,
+        "first_links": 7
+      },
+      "ne17_cross_mkt": {
+        "searches": 0,
+        "dp_checks": 20,
+        "offers_activated": 6,
+        "first_links": 0
+      },
+      "HY_CHAINS": {
+        "searches": 32,
+        "dp_checks": 0,
+        "offers_activated": 0,
+        "first_links": 0
+      },
+      "HY_BARS": {
+        "searches": 6,
+        "dp_checks": 0,
+        "offers_activated": 0,
+        "first_links": 0
+      },
+      "HY_OILS": {
+        "searches": 7,
+        "dp_checks": 1,
+        "offers_activated": 1,
+        "first_links": 1
+      },
+      "HY_FILES": {
+        "searches": 7,
+        "dp_checks": 0,
+        "offers_activated": 0,
+        "first_links": 0
+      },
+      "HY_TOOLS": {
+        "searches": 6,
+        "dp_checks": 0,
+        "offers_activated": 0,
+        "first_links": 0
+      },
+      "HY_PPE": {
+        "searches": 2,
+        "dp_checks": 0,
+        "offers_activated": 0,
+        "first_links": 0
+      },
+      "HY_BELTS": {
+        "searches": 15,
+        "dp_checks": 0,
+        "offers_activated": 0,
+        "first_links": 0
+      },
+      "HY_WASHER": {
+        "searches": 6,
+        "dp_checks": 0,
+        "offers_activated": 0,
+        "first_links": 0
+      },
+      "Q50_MS362_GSC": {
+        "searches": 80,
+        "dp_checks": 0,
+        "offers_activated": 0,
+        "first_links": 0
+      },
+      "EBAY_NE_146_POOL": {
+        "searches": 170,
+        "dp_checks": 0,
+        "offers_activated": 0,
+        "first_links": 0
+      },
+      "zero_req_cache_recovery": {
+        "searches": 0,
+        "dp_checks": 0,
+        "offers_activated": 4,
+        "first_links": 4
+      }
+    },
+    "api_usage": {
+      "ebay_browse_calls": 0,
+      "amazon_creators_calls": 0,
+      "playwright_search_requests": 331,
+      "playwright_dp_requests": 41,
+      "total_external_requests": 372,
+      "api_readiness": {
+        "amazon_creators_api": {
+          "mode": "DISABLED",
+          "credential_status": "MISSING",
+          "ready": false
+        },
+        "ebay_browse_api": {
+          "ready": false,
+          "campaign_configured": false,
+          "credentials_present": false
+        }
+      }
+    },
+    "remaining_bottlenecks": [
+      "eBay Browse API OAuth credentials (EBAY_CLIENT_ID / EBAY_CLIENT_SECRET / EBAY_EPN_CAMPAIGN_ID) & Render Shell / API zijn vanuit deze lokale Windows-omgeving ontoegankelijk (BLOCKED_NO_LOCAL_CREDENTIALS).",
+      "De overige 146 eBay NEEDS_EVIDENCE-kandidaten (en 40 GSC ms_362 queue_50-onderdelen zonder directe link elders) staan gededupliceerd klaar in output/phase108/batches/ voor directe uitvoering in Render Shell."
+    ]
+  },
+  "blocked_routes": {},
+  "activations": [
+    {
+      "part_number": "00009302336",
+      "part_name": "Stihl 00009302336 Line Round � 2.0 mm x 60,0 m Green",
+      "marketplace": "amazon.nl",
+      "asin": "B00RW6J2UY",
+      "brand": "Stihl",
+      "classification": "GENUINE_STIHL",
+      "source": "ne17_recheck",
+      "is_first_ever_purchase_link": true,
+      "is_new_amazon_part": true
+    },
+    {
+      "part_number": "00009302336",
+      "part_name": "Stihl 00009302336 Line Round � 2.0 mm x 60,0 m Green",
+      "marketplace": "amazon.de",
+      "asin": "B00RW6J2UY",
+      "brand": "Stihl",
+      "classification": "GENUINE_STIHL",
+      "source": "ne17_cross_mkt",
+      "is_first_ever_purchase_link": false,
+      "is_new_amazon_part": false
+    },
+    {
+      "part_number": "30020008041",
+      "part_name": "30\" - Duromatic Guide Bar .404\" - 063\" - 3002 000 8041 - (E031)",
+      "marketplace": "amazon.de",
+      "asin": "B00IF6Z2J0",
+      "brand": "Stihl",
+      "classification": "GENUINE_STIHL",
+      "source": "ne17_recheck",
+      "is_first_ever_purchase_link": true,
+      "is_new_amazon_part": true
+    },
+    {
+      "part_number": "30020008041",
+      "part_name": "30\" - Duromatic Guide Bar .404\" - 063\" - 3002 000 8041 - (E031)",
+      "marketplace": "amazon.nl",
+      "asin": "B00IF6Z2J0",
+      "brand": "Stihl",
+      "classification": "GENUINE_STIHL",
+      "source": "ne17_cross_mkt",
+      "is_first_ever_purchase_link": false,
+      "is_new_amazon_part": false
+    },
+    {
+      "part_number": "30050007413",
+      "part_name": "16\" - Light Guide Bar 3/8\" LP - 050\" - 3005 000 7413 - (A074)",
+      "marketplace": "amazon.nl",
+      "asin": "B005DBZOBG",
+      "brand": "Stihl",
+      "classification": "GENUINE_STIHL",
+      "source": "ne17_recheck",
+      "is_first_ever_purchase_link": true,
+      "is_new_amazon_part": true
+    },
+    {
+      "part_number": "30050007413",
+      "part_name": "16\" - Light Guide Bar 3/8\" LP - 050\" - 3005 000 7413 - (A074)",
+      "marketplace": "amazon.de",
+      "asin": "B005DBZOBG",
+      "brand": "Stihl",
+      "classification": "GENUINE_STIHL",
+      "source": "ne17_cross_mkt",
+      "is_first_ever_purchase_link": false,
+      "is_new_amazon_part": false
+    },
+    {
+      "part_number": "42010071014",
+      "part_name": "TS400 Water Kit",
+      "marketplace": "amazon.de",
+      "asin": "B00JW5PZSG",
+      "brand": "Stens",
+      "classification": "MANUFACTURER_AFTERMARKET",
+      "source": "ne17_recheck",
+      "is_first_ever_purchase_link": true,
+      "is_new_amazon_part": true
+    },
+    {
+      "part_number": "42261904006",
+      "part_name": "Stihl Rewind Starter",
+      "marketplace": "amazon.nl",
+      "asin": "B007TK0Z9U",
+      "brand": "Stihl",
+      "classification": "GENUINE_STIHL",
+      "source": "ne17_recheck",
+      "is_first_ever_purchase_link": true,
+      "is_new_amazon_part": true
+    },
+    {
+      "part_number": "42261904006",
+      "part_name": "Stihl Rewind Starter",
+      "marketplace": "amazon.de",
+      "asin": "B007TK0Z9U",
+      "brand": "Stihl",
+      "classification": "GENUINE_STIHL",
+      "source": "ne17_cross_mkt",
+      "is_first_ever_purchase_link": false,
+      "is_new_amazon_part": false
+    },
+    {
+      "part_number": "42550194910",
+      "part_name": "Sg 11 Manual Sprayer",
+      "marketplace": "amazon.nl",
+      "asin": "B015IZVFQE",
+      "brand": "Stihl",
+      "classification": "GENUINE_STIHL",
+      "source": "ne17_recheck",
+      "is_first_ever_purchase_link": true,
+      "is_new_amazon_part": true
+    },
+    {
+      "part_number": "42550194910",
+      "part_name": "Sg 11 Manual Sprayer",
+      "marketplace": "amazon.de",
+      "asin": "B015IZVFQE",
+      "brand": "Stihl",
+      "classification": "GENUINE_STIHL",
+      "source": "ne17_cross_mkt",
+      "is_first_ever_purchase_link": false,
+      "is_new_amazon_part": false
+    },
+    {
+      "part_number": "42550194912",
+      "part_name": "SG11 Plus Manual Hand Sprayer",
+      "marketplace": "amazon.de",
+      "asin": "B01N79EOVP",
+      "brand": "Stihl",
+      "classification": "GENUINE_STIHL",
+      "source": "ne17_recheck",
+      "is_first_ever_purchase_link": true,
+      "is_new_amazon_part": true
+    },
+    {
+      "part_number": "42550194912",
+      "part_name": "SG11 Plus Manual Hand Sprayer",
+      "marketplace": "amazon.nl",
+      "asin": "B01N79EOVP",
+      "brand": "Stihl",
+      "classification": "GENUINE_STIHL",
+      "source": "ne17_cross_mkt",
+      "is_first_ever_purchase_link": false,
+      "is_new_amazon_part": false
+    },
+    {
+      "part_number": "07813198411",
+      "part_name": "HP Two Stroke Oil, 1 Litre (With Measure)",
+      "marketplace": "amazon.de",
+      "asin": "B007TJKJ4C",
+      "brand": "Stihl",
+      "classification": "GENUINE_STIHL",
+      "source": "HY_OILS",
+      "is_first_ever_purchase_link": true,
+      "is_new_amazon_part": true
+    },
+    {
+      "part_number": "30030083317",
+      "part_name": "18\" - Light 04 Guide Bar .325\" - 050\" - 3003 008 3317 - (D025)",
+      "marketplace": "amazon.de",
+      "asin": "B0FBW3ZSDK",
+      "brand": "Stihl",
+      "classification": "GENUINE_STIHL",
+      "source": "zero_req_cache_recovery",
+      "is_first_ever_purchase_link": true,
+      "is_new_amazon_part": true
+    },
+    {
+      "part_number": "42031201500",
+      "part_name": "Stihl Prefilter",
+      "marketplace": "amazon.de",
+      "asin": "B00TS1GCIQ",
+      "brand": "Stihl",
+      "classification": "GENUINE_STIHL",
+      "source": "zero_req_cache_recovery",
+      "is_first_ever_purchase_link": true,
+      "is_new_amazon_part": true
+    },
+    {
+      "part_number": "48517105903",
+      "part_name": "Stihl Cutter Bar Assembly 20\"",
+      "marketplace": "amazon.de",
+      "asin": "B086XHJKV9",
+      "brand": "Stihl",
+      "classification": "GENUINE_STIHL",
+      "source": "zero_req_cache_recovery",
+      "is_first_ever_purchase_link": true,
+      "is_new_amazon_part": true
+    },
+    {
+      "part_number": "95120032030",
+      "part_name": "Stihl Needle Cage 9X12X10",
+      "marketplace": "amazon.de",
+      "asin": "B076KZ76YC",
+      "brand": "Stihl",
+      "classification": "GENUINE_STIHL",
+      "source": "zero_req_cache_recovery",
+      "is_first_ever_purchase_link": true,
+      "is_new_amazon_part": true
+    }
+  ]
+}

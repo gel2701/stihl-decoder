@@ -801,11 +801,28 @@ export function inspectApiIntegrationReadiness() {
 
 function resolveBrand(check) {
   let b = cleanBrand95(check);
-  if (!b || BAD_BRAND_RE.test(b)) {
-    const mSpec = `${check.techSpecs || ''} ${check.description || ''}`.match(/\b(?:Merk|Marke|Brand|Fabrikant|Hersteller)\s*[:|]\s*([A-Za-z0-9·.&' -]{2,40})/i);
-    if (mSpec && !BAD_BRAND_RE.test(mSpec[1].trim())) b = mSpec[1].trim();
+  if ((!b || BAD_BRAND_RE.test(b)) && check?.byline) {
+    const cleanedByline = String(check.byline)
+      .replace(/^[\s\u200e\u200f]*(?:Besuche den|Bezoek de|Visit the|Merk:|Marke:|Brand:)\s*/i, '')
+      .replace(/\s*[-–]?\s*(?:Store|winkel)\s*$/i, '')
+      .replace(/[\u200e\u200f]/g, '')
+      .trim();
+    if (cleanedByline && !BAD_BRAND_RE.test(cleanedByline) && cleanedByline.length <= 45) {
+      b = cleanedByline;
+    }
   }
-  return b;
+  if (!b || BAD_BRAND_RE.test(b)) {
+    const cells = `${check?.techSpecs || ''} | ${check?.description || ''}`.split('|');
+    for (const rawCell of cells) {
+      const cell = rawCell.replace(/[\u200e\u200f]/g, ' ').trim();
+      const mCell = cell.match(/^(?:Merk|Merknaam|Marke|Brand|Fabrikant|Hersteller)\s*[:\s]+\s*([A-Za-z0-9·.&' -]{2,40})$/i);
+      if (mCell && !BAD_BRAND_RE.test(mCell[1].trim())) {
+        b = mCell[1].trim();
+        break;
+      }
+    }
+  }
+  return /^stihl$/i.test(b || '') ? 'Stihl' : b;
 }
 
 /**

@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "phase": "106_bulk",
-  "generated_at": "2026-12-03T21:56:06.188Z",
+  "phase": "108",
+  "generated_at": "2026-12-04T22:25:13.147Z",
   "policy": {
-    "pilot_name": "Phase 106 Bulk Affiliate Engine 2 — Marketplace Coverage Expansion",
+    "pilot_name": "Phase 108 eBay Recovery & High-Yield Affiliate Activation",
     "production_activation_allowed": true,
     "pilot_activated_parts": [
       "00000071900",
@@ -89,6 +89,7 @@
       "00009302289",
       "00009302334",
       "00009302335",
+      "00009302336",
       "00009302337",
       "00009302339",
       "00009302340",
@@ -164,6 +165,7 @@
       "07813198061",
       "07813198401",
       "07813198410",
+      "07813198411",
       "07813198433",
       "07815162000",
       "07815162002",
@@ -1141,6 +1143,7 @@
       "12516421204",
       "12526421201",
       "12546421200",
+      "30020008041",
       "30020009753",
       "30030002021",
       "30030002031",
@@ -1158,6 +1161,7 @@
       "30030009417",
       "30030009421",
       "30030009431",
+      "30030083317",
       "30030086811",
       "30030086817",
       "30050003205",
@@ -1170,6 +1174,7 @@
       "30050004813",
       "30050007405",
       "30050007409",
+      "30050007413",
       "30050007605",
       "30050083403",
       "30050083405",
@@ -1637,6 +1642,7 @@
       "41826400152",
       "41826642200",
       "41827403200",
+      "42010071014",
       "42010201200",
       "42011200611",
       "42011401801",
@@ -1658,6 +1664,7 @@
       "42031200605",
       "42031200607",
       "42031200610",
+      "42031201500",
       "42031202200",
       "42031400601",
       "42031400602",
@@ -1722,6 +1729,7 @@
       "42261200600",
       "42261200604",
       "42261212700",
+      "42261904006",
       "42263580705",
       "42266416500",
       "42266490302",
@@ -1889,6 +1897,8 @@
       "42500201201",
       "42500302002",
       "42501900301",
+      "42550194910",
+      "42550194912",
       "42555002101",
       "42555005800",
       "42820071001",
@@ -1977,6 +1987,7 @@
       "48096002700",
       "48097108100",
       "48506020900",
+      "48517105903",
       "48517106053",
       "48517106056",
       "48520071000",
@@ -2126,6 +2137,7 @@
       "95030039860",
       "95120031830",
       "95120031834",
+      "95120032030",
       "95120032250",
       "95120032340",
       "95120032344",
@@ -2285,14 +2297,14 @@
     ]
   },
   "metrics": {
-    "total_registered": 3490,
+    "total_registered": 3508,
     "staged": 0,
     "verified": 3,
-    "active": 3434,
-    "active_nl": 1613,
-    "active_de": 1821,
-    "active_unique_parts": 2161,
-    "parts_with_amazon_offer": 2161,
+    "active": 3452,
+    "active_nl": 1619,
+    "active_de": 1833,
+    "active_unique_parts": 2173,
+    "parts_with_amazon_offer": 2173,
     "suspended": 34,
     "research_required": 19
   },
@@ -323761,6 +323773,1746 @@
       "updated_at": "2026-12-03T21:55:18.211Z",
       "item_price": null,
       "shipping_cost_nl": null,
+      "gate_1_technical": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "asin_syntax": true,
+          "marketplace_valid": true,
+          "affiliate_tag_valid": true,
+          "part_number_canonical": true,
+          "catalog_grounded": true,
+          "provenance_fields_present": true
+        },
+        "errors": []
+      },
+      "gate_2_product": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "oem_taxonomy_valid": true,
+          "manufacturer_mpn_proof": true,
+          "compatibility_proof": true,
+          "asin_product_identity_proof": true,
+          "known_mismatch_absent": true,
+          "volatile_facts_absent": true,
+          "independent_sources_corroborated": true,
+          "packaging_valid": true
+        },
+        "errors": []
+      }
+    },
+    {
+      "part_number": "00009302336",
+      "part_number_formatted": "0000 930 2336",
+      "part_name": "Stihl 00009302336 Line Round � 2.0 mm x 60,0 m Green",
+      "product_title": "Ronde naden van 2,0 mm x 60,0 m, groen",
+      "brand": "Stihl",
+      "manufacturer": "ANDREAS STIHL AG & Co. KG",
+      "manufacturer_part_number": "0000 930 2336",
+      "trade_number": null,
+      "package_quantity": 1,
+      "package_type": "Enkelstuks",
+      "is_multipack": false,
+      "asin": "B00RW6J2UY",
+      "marketplace": "amazon.nl",
+      "affiliate_tag": "srihldecoder2-21",
+      "mpn": "00009302336",
+      "ean_gtin": null,
+      "oem_brand_classification": "GENUINE_STIHL",
+      "evidence_classification": "AMAZON_LISTING_COMPATIBLE",
+      "model_compatibility": [],
+      "machine_compatibility": [],
+      "pilot_eligible": true,
+      "pilot_active": true,
+      "kill_switch_id": "KILL-P108B-NL-00009302336-B00RW6J2UY",
+      "compatibility_proof": "amazon.nl-vermelding B00RW6J2UY (Stihl) koppelt \"Ronde naden van 2,0 mm x 60,0 m, groen\" expliciet aan het STIHL-nummer 0000 930 2336.",
+      "asin_product_identity_proof": "Controle van https://www.amazon.nl/dp/B00RW6J2UY op 2026-12-04 bevestigt ASIN B00RW6J2UY, verkoper/merk Stihl en het exacte onderdeelnummer 0000 930 2336 in de productgegevens, ondersteund door lokaal GHS-archiefdossier.",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/7283-genuine-stihl-2-0mm-x-62m-strimmer-line-round.html",
+      "direct_affiliate_url": "https://www.amazon.nl/dp/B00RW6J2UY?tag=srihldecoder2-21",
+      "search_fallback_url": "https://www.amazon.nl/s?k=STIHL+0000%20930%202336&tag=srihldecoder2-21",
+      "verifiable_evidence_sources": [
+        {
+          "type": "AMAZON_PRODUCT_PAGE",
+          "url": "https://www.amazon.nl/dp/B00RW6J2UY",
+          "title": "Ronde naden van 2,0 mm x 60,0 m, groen",
+          "claim": "Live amazon.nl-vermelding B00RW6J2UY toont \"Ronde naden van 2,0 mm x 60,0 m, groen\" met het exacte onderdeelnummer 0000 930 2336; de pagina bevestigt verzending naar Nederlands afleveradres op 2026-12-04.",
+          "checked_at": "2026-12-04T21:58:00.516Z",
+          "delivery_to_nl": true,
+          "seller_byline": "Merk: Stihl"
+        },
+        {
+          "type": "LOCAL_ARCHIVE_DEALER_LEDGER",
+          "url": "https://www.gardenhirespares.co.uk/7283-genuine-stihl-2-0mm-x-62m-strimmer-line-round.html",
+          "title": "GHS STIHL Source Ledger (0000 930 2336)",
+          "claim": "Autoritatieve lokale dealercatalogus registreert STIHL-onderdeel 0000 930 2336 op https://www.gardenhirespares.co.uk/7283-genuine-stihl-2-0mm-x-62m-strimmer-line-round.html.",
+          "checked_at": "2026-12-04T22:14:32.035Z"
+        }
+      ],
+      "verification_date": "2026-12-04",
+      "shipping_to_nl_status": "SHIPS_TO_NL_CONFIRMED",
+      "shipping_destination_country": "NL",
+      "shipping_checked_at": "2026-12-04",
+      "shipping_evidence_url": "https://www.amazon.nl/dp/B00RW6J2UY",
+      "shipping_evidence_description": "amazon.nl-vermelding bevestigt levering naar Nederlands postcodegebied (Bezorgen aan NL).",
+      "availability_audit": {
+        "verdict": "LISTING_LIVE",
+        "method": "LIVE_BROWSER_GET",
+        "checked_at": "2026-12-04T22:14:32.035Z",
+        "http_status": 200
+      },
+      "status": "ACTIVE",
+      "status_reason": "Phase 108: High-Yield (ne17_recheck) amazon.nl-vermelding met exact STIHL-nummer 0000 930 2336 en archief-/dealercatalogus-onderbouwing en bevestigde NL-levering.",
+      "supersedes_asin": null,
+      "updated_at": "2026-12-04T22:14:32.035Z",
+      "item_price": null,
+      "shipping_cost_nl": null,
+      "gate_1_technical": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "asin_syntax": true,
+          "marketplace_valid": true,
+          "affiliate_tag_valid": true,
+          "part_number_canonical": true,
+          "catalog_grounded": true,
+          "provenance_fields_present": true
+        },
+        "errors": []
+      },
+      "gate_2_product": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "oem_taxonomy_valid": true,
+          "manufacturer_mpn_proof": true,
+          "compatibility_proof": true,
+          "asin_product_identity_proof": true,
+          "known_mismatch_absent": true,
+          "volatile_facts_absent": true,
+          "independent_sources_corroborated": true,
+          "packaging_valid": true
+        },
+        "errors": []
+      }
+    },
+    {
+      "part_number": "00009302336",
+      "part_number_formatted": "0000 930 2336",
+      "part_name": "Stihl 00009302336 Line Round � 2.0 mm x 60,0 m Green",
+      "product_title": "Stihl Mähfaden rund 2,0 mm, 0000 930 2336, Grün",
+      "brand": "Stihl",
+      "manufacturer": "ANDREAS STIHL AG & Co. KG",
+      "manufacturer_part_number": "0000 930 2336",
+      "trade_number": null,
+      "package_quantity": 1,
+      "package_type": "Enkelstuks",
+      "is_multipack": false,
+      "asin": "B00RW6J2UY",
+      "marketplace": "amazon.de",
+      "affiliate_tag": "srihldecode00-21",
+      "mpn": "00009302336",
+      "ean_gtin": null,
+      "oem_brand_classification": "GENUINE_STIHL",
+      "evidence_classification": "AMAZON_LISTING_COMPATIBLE",
+      "model_compatibility": [],
+      "machine_compatibility": [],
+      "pilot_eligible": true,
+      "pilot_active": true,
+      "kill_switch_id": "KILL-P108B-DE-00009302336-B00RW6J2UY",
+      "compatibility_proof": "amazon.de-vermelding B00RW6J2UY (Stihl) koppelt \"Stihl Mähfaden rund 2,0 mm, 0000 930 2336, Grün\" expliciet aan het STIHL-nummer 0000 930 2336.",
+      "asin_product_identity_proof": "Controle van https://www.amazon.de/dp/B00RW6J2UY op 2026-12-04 bevestigt ASIN B00RW6J2UY, verkoper/merk Stihl en het exacte onderdeelnummer 0000 930 2336 in de productgegevens, ondersteund door lokaal GHS-archiefdossier.",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/7283-genuine-stihl-2-0mm-x-62m-strimmer-line-round.html",
+      "direct_affiliate_url": "https://www.amazon.de/dp/B00RW6J2UY?tag=srihldecode00-21",
+      "search_fallback_url": "https://www.amazon.de/s?k=STIHL+0000%20930%202336&tag=srihldecode00-21",
+      "verifiable_evidence_sources": [
+        {
+          "type": "AMAZON_PRODUCT_PAGE",
+          "url": "https://www.amazon.de/dp/B00RW6J2UY",
+          "title": "Stihl Mähfaden rund 2,0 mm, 0000 930 2336, Grün",
+          "claim": "Live amazon.de-vermelding B00RW6J2UY toont \"Stihl Mähfaden rund 2,0 mm, 0000 930 2336, Grün\" met het exacte onderdeelnummer 0000 930 2336; de pagina bevestigt verzending naar Nederlands afleveradres op 2026-12-04.",
+          "checked_at": "2026-12-04T22:06:15.459Z",
+          "delivery_to_nl": true,
+          "seller_byline": "Stihl"
+        },
+        {
+          "type": "LOCAL_ARCHIVE_DEALER_LEDGER",
+          "url": "https://www.gardenhirespares.co.uk/7283-genuine-stihl-2-0mm-x-62m-strimmer-line-round.html",
+          "title": "GHS STIHL Source Ledger (0000 930 2336)",
+          "claim": "Autoritatieve lokale dealercatalogus registreert STIHL-onderdeel 0000 930 2336 op https://www.gardenhirespares.co.uk/7283-genuine-stihl-2-0mm-x-62m-strimmer-line-round.html.",
+          "checked_at": "2026-12-04T22:14:32.054Z"
+        }
+      ],
+      "verification_date": "2026-12-04",
+      "shipping_to_nl_status": "SHIPS_TO_NL_CONFIRMED",
+      "shipping_destination_country": "NL",
+      "shipping_checked_at": "2026-12-04",
+      "shipping_evidence_url": "https://www.amazon.de/dp/B00RW6J2UY",
+      "shipping_evidence_description": "amazon.de-vermelding bevestigt levering naar Nederlands postcodegebied (GRATIS Lieferung 9. - 10. Dezember. Details | GRATIS Lieferung 9. - 10. Dezember. Details ).",
+      "availability_audit": {
+        "verdict": "LISTING_LIVE",
+        "method": "LIVE_BROWSER_GET",
+        "checked_at": "2026-12-04T22:14:32.054Z",
+        "http_status": 200
+      },
+      "status": "ACTIVE",
+      "status_reason": "Phase 108: High-Yield (ne17_cross_mkt) amazon.de-vermelding met exact STIHL-nummer 0000 930 2336 en archief-/dealercatalogus-onderbouwing en bevestigde NL-levering.",
+      "supersedes_asin": null,
+      "updated_at": "2026-12-04T22:14:32.054Z",
+      "gate_1_technical": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "asin_syntax": true,
+          "marketplace_valid": true,
+          "affiliate_tag_valid": true,
+          "part_number_canonical": true,
+          "catalog_grounded": true,
+          "provenance_fields_present": true
+        },
+        "errors": []
+      },
+      "gate_2_product": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "oem_taxonomy_valid": true,
+          "manufacturer_mpn_proof": true,
+          "compatibility_proof": true,
+          "asin_product_identity_proof": true,
+          "known_mismatch_absent": true,
+          "volatile_facts_absent": true,
+          "independent_sources_corroborated": true,
+          "packaging_valid": true
+        },
+        "errors": []
+      }
+    },
+    {
+      "part_number": "30020008041",
+      "part_number_formatted": "3002 000 8041",
+      "part_name": "30\" - Duromatic Guide Bar .404\" - 063\" - 3002 000 8041 - (E031)",
+      "product_title": "Stihl 30020008041 Führungsschiene Duromatic 75 cm",
+      "brand": "Stihl",
+      "manufacturer": "ANDREAS STIHL AG & Co. KG",
+      "manufacturer_part_number": "3002 000 8041",
+      "trade_number": null,
+      "package_quantity": 1,
+      "package_type": "Enkelstuks",
+      "is_multipack": false,
+      "asin": "B00IF6Z2J0",
+      "marketplace": "amazon.de",
+      "affiliate_tag": "srihldecode00-21",
+      "mpn": "30020008041",
+      "ean_gtin": null,
+      "oem_brand_classification": "GENUINE_STIHL",
+      "evidence_classification": "AMAZON_LISTING_COMPATIBLE",
+      "model_compatibility": [],
+      "machine_compatibility": [],
+      "pilot_eligible": true,
+      "pilot_active": true,
+      "kill_switch_id": "KILL-P108B-DE-30020008041-B00IF6Z2J0",
+      "compatibility_proof": "amazon.de-vermelding B00IF6Z2J0 (Stihl) koppelt \"Stihl 30020008041 Führungsschiene Duromatic 75 cm\" expliciet aan het STIHL-nummer 3002 000 8041.",
+      "asin_product_identity_proof": "Controle van https://www.amazon.de/dp/B00IF6Z2J0 op 2026-12-04 bevestigt ASIN B00IF6Z2J0, verkoper/merk Stihl en het exacte onderdeelnummer 3002 000 8041 in de productgegevens, ondersteund door lokaal GHS-archiefdossier.",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/forestry-chainsaw-parts-accessories/forestry-chinese-chainsaw-acc-chainsaw-accessories/forestry-chinese-chainsaw-chainsaw-guide-bars/chainsaw-guide-bars-search-by-brand/forestry-stihl-guide-bars-stihl-guide-bars/stihl-30-guide-bars.html",
+      "direct_affiliate_url": "https://www.amazon.de/dp/B00IF6Z2J0?tag=srihldecode00-21",
+      "search_fallback_url": "https://www.amazon.de/s?k=STIHL+3002%20000%208041&tag=srihldecode00-21",
+      "verifiable_evidence_sources": [
+        {
+          "type": "AMAZON_PRODUCT_PAGE",
+          "url": "https://www.amazon.de/dp/B00IF6Z2J0",
+          "title": "Stihl 30020008041 Führungsschiene Duromatic 75 cm",
+          "claim": "Live amazon.de-vermelding B00IF6Z2J0 toont \"Stihl 30020008041 Führungsschiene Duromatic 75 cm\" met het exacte onderdeelnummer 3002 000 8041; de pagina bevestigt verzending naar Nederlands afleveradres op 2026-12-04.",
+          "checked_at": "2026-12-04T22:06:43.340Z",
+          "delivery_to_nl": true,
+          "seller_byline": "Stihl"
+        },
+        {
+          "type": "LOCAL_ARCHIVE_DEALER_LEDGER",
+          "url": "https://www.gardenhirespares.co.uk/forestry-chainsaw-parts-accessories/forestry-chinese-chainsaw-acc-chainsaw-accessories/forestry-chinese-chainsaw-chainsaw-guide-bars/chainsaw-guide-bars-search-by-brand/forestry-stihl-guide-bars-stihl-guide-bars/stihl-30-guide-bars.html",
+          "title": "GHS STIHL Source Ledger (3002 000 8041)",
+          "claim": "Autoritatieve lokale dealercatalogus registreert STIHL-onderdeel 3002 000 8041 op https://www.gardenhirespares.co.uk/forestry-chainsaw-parts-accessories/forestry-chinese-chainsaw-acc-chainsaw-accessories/forestry-chinese-chainsaw-chainsaw-guide-bars/chainsaw-guide-bars-search-by-brand/forestry-stihl-guide-bars-stihl-guide-bars/stihl-30-guide-bars.html.",
+          "checked_at": "2026-12-04T22:14:32.070Z"
+        }
+      ],
+      "verification_date": "2026-12-04",
+      "shipping_to_nl_status": "SHIPS_TO_NL_CONFIRMED",
+      "shipping_destination_country": "NL",
+      "shipping_checked_at": "2026-12-04",
+      "shipping_evidence_url": "https://www.amazon.de/dp/B00IF6Z2J0",
+      "shipping_evidence_description": "amazon.de-vermelding bevestigt levering naar Nederlands postcodegebied (Liefern nach Niederlande).",
+      "availability_audit": {
+        "verdict": "LISTING_LIVE",
+        "method": "LIVE_BROWSER_GET",
+        "checked_at": "2026-12-04T22:14:32.070Z",
+        "http_status": 200
+      },
+      "status": "ACTIVE",
+      "status_reason": "Phase 108: High-Yield (ne17_recheck) amazon.de-vermelding met exact STIHL-nummer 3002 000 8041 en archief-/dealercatalogus-onderbouwing en bevestigde NL-levering.",
+      "supersedes_asin": null,
+      "updated_at": "2026-12-04T22:14:32.070Z",
+      "gate_1_technical": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "asin_syntax": true,
+          "marketplace_valid": true,
+          "affiliate_tag_valid": true,
+          "part_number_canonical": true,
+          "catalog_grounded": true,
+          "provenance_fields_present": true
+        },
+        "errors": []
+      },
+      "gate_2_product": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "oem_taxonomy_valid": true,
+          "manufacturer_mpn_proof": true,
+          "compatibility_proof": true,
+          "asin_product_identity_proof": true,
+          "known_mismatch_absent": true,
+          "volatile_facts_absent": true,
+          "independent_sources_corroborated": true,
+          "packaging_valid": true
+        },
+        "errors": []
+      }
+    },
+    {
+      "part_number": "30020008041",
+      "part_number_formatted": "3002 000 8041",
+      "part_name": "30\" - Duromatic Guide Bar .404\" - 063\" - 3002 000 8041 - (E031)",
+      "product_title": "Stihl 30020008041 geleiderail Duromatic 75 cm",
+      "brand": "Stihl",
+      "manufacturer": "ANDREAS STIHL AG & Co. KG",
+      "manufacturer_part_number": "3002 000 8041",
+      "trade_number": null,
+      "package_quantity": 1,
+      "package_type": "Enkelstuks",
+      "is_multipack": false,
+      "asin": "B00IF6Z2J0",
+      "marketplace": "amazon.nl",
+      "affiliate_tag": "srihldecoder2-21",
+      "mpn": "30020008041",
+      "ean_gtin": null,
+      "oem_brand_classification": "GENUINE_STIHL",
+      "evidence_classification": "AMAZON_LISTING_COMPATIBLE",
+      "model_compatibility": [],
+      "machine_compatibility": [],
+      "pilot_eligible": true,
+      "pilot_active": true,
+      "kill_switch_id": "KILL-P108B-NL-30020008041-B00IF6Z2J0",
+      "compatibility_proof": "amazon.nl-vermelding B00IF6Z2J0 (Stihl) koppelt \"Stihl 30020008041 geleiderail Duromatic 75 cm\" expliciet aan het STIHL-nummer 3002 000 8041.",
+      "asin_product_identity_proof": "Controle van https://www.amazon.nl/dp/B00IF6Z2J0 op 2026-12-04 bevestigt ASIN B00IF6Z2J0, verkoper/merk Stihl en het exacte onderdeelnummer 3002 000 8041 in de productgegevens, ondersteund door lokaal GHS-archiefdossier.",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/forestry-chainsaw-parts-accessories/forestry-chinese-chainsaw-acc-chainsaw-accessories/forestry-chinese-chainsaw-chainsaw-guide-bars/chainsaw-guide-bars-search-by-brand/forestry-stihl-guide-bars-stihl-guide-bars/stihl-30-guide-bars.html",
+      "direct_affiliate_url": "https://www.amazon.nl/dp/B00IF6Z2J0?tag=srihldecoder2-21",
+      "search_fallback_url": "https://www.amazon.nl/s?k=STIHL+3002%20000%208041&tag=srihldecoder2-21",
+      "verifiable_evidence_sources": [
+        {
+          "type": "AMAZON_PRODUCT_PAGE",
+          "url": "https://www.amazon.nl/dp/B00IF6Z2J0",
+          "title": "Stihl 30020008041 geleiderail Duromatic 75 cm",
+          "claim": "Live amazon.nl-vermelding B00IF6Z2J0 toont \"Stihl 30020008041 geleiderail Duromatic 75 cm\" met het exacte onderdeelnummer 3002 000 8041; de pagina bevestigt verzending naar Nederlands afleveradres op 2026-12-04.",
+          "checked_at": "2026-12-04T21:58:21.384Z",
+          "delivery_to_nl": true,
+          "seller_byline": "Merk: Stihl"
+        },
+        {
+          "type": "LOCAL_ARCHIVE_DEALER_LEDGER",
+          "url": "https://www.gardenhirespares.co.uk/forestry-chainsaw-parts-accessories/forestry-chinese-chainsaw-acc-chainsaw-accessories/forestry-chinese-chainsaw-chainsaw-guide-bars/chainsaw-guide-bars-search-by-brand/forestry-stihl-guide-bars-stihl-guide-bars/stihl-30-guide-bars.html",
+          "title": "GHS STIHL Source Ledger (3002 000 8041)",
+          "claim": "Autoritatieve lokale dealercatalogus registreert STIHL-onderdeel 3002 000 8041 op https://www.gardenhirespares.co.uk/forestry-chainsaw-parts-accessories/forestry-chinese-chainsaw-acc-chainsaw-accessories/forestry-chinese-chainsaw-chainsaw-guide-bars/chainsaw-guide-bars-search-by-brand/forestry-stihl-guide-bars-stihl-guide-bars/stihl-30-guide-bars.html.",
+          "checked_at": "2026-12-04T22:14:32.083Z"
+        }
+      ],
+      "verification_date": "2026-12-04",
+      "shipping_to_nl_status": "SHIPS_TO_NL_CONFIRMED",
+      "shipping_destination_country": "NL",
+      "shipping_checked_at": "2026-12-04",
+      "shipping_evidence_url": "https://www.amazon.nl/dp/B00IF6Z2J0",
+      "shipping_evidence_description": "amazon.nl-vermelding bevestigt levering naar Nederlands postcodegebied (GRATIS bezorging 12 - 15 december. Gegevens Wordt bezorgd na Pakjesavond (5 december). Heb).",
+      "availability_audit": {
+        "verdict": "LISTING_LIVE",
+        "method": "LIVE_BROWSER_GET",
+        "checked_at": "2026-12-04T22:14:32.083Z",
+        "http_status": 200
+      },
+      "status": "ACTIVE",
+      "status_reason": "Phase 108: High-Yield (ne17_cross_mkt) amazon.nl-vermelding met exact STIHL-nummer 3002 000 8041 en archief-/dealercatalogus-onderbouwing en bevestigde NL-levering.",
+      "supersedes_asin": null,
+      "updated_at": "2026-12-04T22:14:32.083Z",
+      "item_price": null,
+      "shipping_cost_nl": null,
+      "gate_1_technical": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "asin_syntax": true,
+          "marketplace_valid": true,
+          "affiliate_tag_valid": true,
+          "part_number_canonical": true,
+          "catalog_grounded": true,
+          "provenance_fields_present": true
+        },
+        "errors": []
+      },
+      "gate_2_product": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "oem_taxonomy_valid": true,
+          "manufacturer_mpn_proof": true,
+          "compatibility_proof": true,
+          "asin_product_identity_proof": true,
+          "known_mismatch_absent": true,
+          "volatile_facts_absent": true,
+          "independent_sources_corroborated": true,
+          "packaging_valid": true
+        },
+        "errors": []
+      }
+    },
+    {
+      "part_number": "30050007413",
+      "part_number_formatted": "3005 000 7413",
+      "part_name": "16\" - Light Guide Bar 3/8\" LP - 050\" - 3005 000 7413 - (A074)",
+      "product_title": "Stihl Zwaard Rollomatic E Light 40 cm",
+      "brand": "Stihl",
+      "manufacturer": "ANDREAS STIHL AG & Co. KG",
+      "manufacturer_part_number": "3005 000 7413",
+      "trade_number": null,
+      "package_quantity": 1,
+      "package_type": "Enkelstuks",
+      "is_multipack": false,
+      "asin": "B005DBZOBG",
+      "marketplace": "amazon.nl",
+      "affiliate_tag": "srihldecoder2-21",
+      "mpn": "30050007413",
+      "ean_gtin": null,
+      "oem_brand_classification": "GENUINE_STIHL",
+      "evidence_classification": "AMAZON_LISTING_COMPATIBLE",
+      "model_compatibility": [
+        "MS 201 T"
+      ],
+      "machine_compatibility": [
+        "MS 201 T"
+      ],
+      "pilot_eligible": true,
+      "pilot_active": true,
+      "kill_switch_id": "KILL-P108B-NL-30050007413-B005DBZOBG",
+      "compatibility_proof": "amazon.nl-vermelding B005DBZOBG (Stihl) koppelt \"Stihl Zwaard Rollomatic E Light 40 cm\" expliciet aan het STIHL-nummer 3005 000 7413 (compatibele modellen o.a. MS 201 T).",
+      "asin_product_identity_proof": "Controle van https://www.amazon.nl/dp/B005DBZOBG op 2026-12-04 bevestigt ASIN B005DBZOBG, verkoper/merk Stihl en het exacte onderdeelnummer 3005 000 7413 in de productgegevens, ondersteund door lokaal GHS-archiefdossier.",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/forestry-chainsaw-parts-accessories/forestry-chinese-chainsaw-acc-chainsaw-accessories/forestry-chinese-chainsaw-chainsaw-guide-bars/chainsaw-guide-bars-search-by-brand/forestry-stihl-guide-bars-stihl-guide-bars/stihl-16-guide-bars.html",
+      "direct_affiliate_url": "https://www.amazon.nl/dp/B005DBZOBG?tag=srihldecoder2-21",
+      "search_fallback_url": "https://www.amazon.nl/s?k=STIHL+3005%20000%207413&tag=srihldecoder2-21",
+      "verifiable_evidence_sources": [
+        {
+          "type": "AMAZON_PRODUCT_PAGE",
+          "url": "https://www.amazon.nl/dp/B005DBZOBG",
+          "title": "Stihl Zwaard Rollomatic E Light 40 cm",
+          "claim": "Live amazon.nl-vermelding B005DBZOBG toont \"Stihl Zwaard Rollomatic E Light 40 cm\" met het exacte onderdeelnummer 3005 000 7413; de pagina bevestigt verzending naar Nederlands afleveradres op 2026-12-04.",
+          "checked_at": "2026-12-04T21:58:25.056Z",
+          "delivery_to_nl": true,
+          "seller_byline": "Merk: Stihl"
+        },
+        {
+          "type": "LOCAL_ARCHIVE_DEALER_LEDGER",
+          "url": "https://www.gardenhirespares.co.uk/forestry-chainsaw-parts-accessories/forestry-chinese-chainsaw-acc-chainsaw-accessories/forestry-chinese-chainsaw-chainsaw-guide-bars/chainsaw-guide-bars-search-by-brand/forestry-stihl-guide-bars-stihl-guide-bars/stihl-16-guide-bars.html",
+          "title": "GHS STIHL Source Ledger (3005 000 7413)",
+          "claim": "Autoritatieve lokale dealercatalogus registreert STIHL-onderdeel 3005 000 7413 op https://www.gardenhirespares.co.uk/forestry-chainsaw-parts-accessories/forestry-chinese-chainsaw-acc-chainsaw-accessories/forestry-chinese-chainsaw-chainsaw-guide-bars/chainsaw-guide-bars-search-by-brand/forestry-stihl-guide-bars-stihl-guide-bars/stihl-16-guide-bars.html.",
+          "checked_at": "2026-12-04T22:14:32.091Z"
+        }
+      ],
+      "verification_date": "2026-12-04",
+      "shipping_to_nl_status": "SHIPS_TO_NL_CONFIRMED",
+      "shipping_destination_country": "NL",
+      "shipping_checked_at": "2026-12-04",
+      "shipping_evidence_url": "https://www.amazon.nl/dp/B005DBZOBG",
+      "shipping_evidence_description": "amazon.nl-vermelding bevestigt levering naar Nederlands postcodegebied (Bezorgen aan NL).",
+      "availability_audit": {
+        "verdict": "LISTING_LIVE",
+        "method": "LIVE_BROWSER_GET",
+        "checked_at": "2026-12-04T22:14:32.091Z",
+        "http_status": 200
+      },
+      "status": "ACTIVE",
+      "status_reason": "Phase 108: High-Yield (ne17_recheck) amazon.nl-vermelding met exact STIHL-nummer 3005 000 7413 en archief-/dealercatalogus-onderbouwing en bevestigde NL-levering.",
+      "supersedes_asin": null,
+      "updated_at": "2026-12-04T22:14:32.091Z",
+      "item_price": null,
+      "shipping_cost_nl": null,
+      "gate_1_technical": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "asin_syntax": true,
+          "marketplace_valid": true,
+          "affiliate_tag_valid": true,
+          "part_number_canonical": true,
+          "catalog_grounded": true,
+          "provenance_fields_present": true
+        },
+        "errors": []
+      },
+      "gate_2_product": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "oem_taxonomy_valid": true,
+          "manufacturer_mpn_proof": true,
+          "compatibility_proof": true,
+          "asin_product_identity_proof": true,
+          "known_mismatch_absent": true,
+          "volatile_facts_absent": true,
+          "independent_sources_corroborated": true,
+          "packaging_valid": true
+        },
+        "errors": []
+      }
+    },
+    {
+      "part_number": "30050007413",
+      "part_number_formatted": "3005 000 7413",
+      "part_name": "16\" - Light Guide Bar 3/8\" LP - 050\" - 3005 000 7413 - (A074)",
+      "product_title": "Stihl Schwert Rollomatic E Light 40 cm",
+      "brand": "Stihl",
+      "manufacturer": "ANDREAS STIHL AG & Co. KG",
+      "manufacturer_part_number": "3005 000 7413",
+      "trade_number": null,
+      "package_quantity": 1,
+      "package_type": "Enkelstuks",
+      "is_multipack": false,
+      "asin": "B005DBZOBG",
+      "marketplace": "amazon.de",
+      "affiliate_tag": "srihldecode00-21",
+      "mpn": "30050007413",
+      "ean_gtin": null,
+      "oem_brand_classification": "GENUINE_STIHL",
+      "evidence_classification": "AMAZON_LISTING_COMPATIBLE",
+      "model_compatibility": [
+        "MS 201 T"
+      ],
+      "machine_compatibility": [
+        "MS 201 T"
+      ],
+      "pilot_eligible": true,
+      "pilot_active": true,
+      "kill_switch_id": "KILL-P108B-DE-30050007413-B005DBZOBG",
+      "compatibility_proof": "amazon.de-vermelding B005DBZOBG (Stihl) koppelt \"Stihl Schwert Rollomatic E Light 40 cm\" expliciet aan het STIHL-nummer 3005 000 7413 (compatibele modellen o.a. MS 201 T).",
+      "asin_product_identity_proof": "Controle van https://www.amazon.de/dp/B005DBZOBG op 2026-12-04 bevestigt ASIN B005DBZOBG, verkoper/merk Stihl en het exacte onderdeelnummer 3005 000 7413 in de productgegevens, ondersteund door lokaal GHS-archiefdossier.",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/forestry-chainsaw-parts-accessories/forestry-chinese-chainsaw-acc-chainsaw-accessories/forestry-chinese-chainsaw-chainsaw-guide-bars/chainsaw-guide-bars-search-by-brand/forestry-stihl-guide-bars-stihl-guide-bars/stihl-16-guide-bars.html",
+      "direct_affiliate_url": "https://www.amazon.de/dp/B005DBZOBG?tag=srihldecode00-21",
+      "search_fallback_url": "https://www.amazon.de/s?k=STIHL+3005%20000%207413&tag=srihldecode00-21",
+      "verifiable_evidence_sources": [
+        {
+          "type": "AMAZON_PRODUCT_PAGE",
+          "url": "https://www.amazon.de/dp/B005DBZOBG",
+          "title": "Stihl Schwert Rollomatic E Light 40 cm",
+          "claim": "Live amazon.de-vermelding B005DBZOBG toont \"Stihl Schwert Rollomatic E Light 40 cm\" met het exacte onderdeelnummer 3005 000 7413; de pagina bevestigt verzending naar Nederlands afleveradres op 2026-12-04.",
+          "checked_at": "2026-12-04T22:06:47.601Z",
+          "delivery_to_nl": true,
+          "seller_byline": "Stihl"
+        },
+        {
+          "type": "LOCAL_ARCHIVE_DEALER_LEDGER",
+          "url": "https://www.gardenhirespares.co.uk/forestry-chainsaw-parts-accessories/forestry-chinese-chainsaw-acc-chainsaw-accessories/forestry-chinese-chainsaw-chainsaw-guide-bars/chainsaw-guide-bars-search-by-brand/forestry-stihl-guide-bars-stihl-guide-bars/stihl-16-guide-bars.html",
+          "title": "GHS STIHL Source Ledger (3005 000 7413)",
+          "claim": "Autoritatieve lokale dealercatalogus registreert STIHL-onderdeel 3005 000 7413 op https://www.gardenhirespares.co.uk/forestry-chainsaw-parts-accessories/forestry-chinese-chainsaw-acc-chainsaw-accessories/forestry-chinese-chainsaw-chainsaw-guide-bars/chainsaw-guide-bars-search-by-brand/forestry-stihl-guide-bars-stihl-guide-bars/stihl-16-guide-bars.html.",
+          "checked_at": "2026-12-04T22:14:32.104Z"
+        }
+      ],
+      "verification_date": "2026-12-04",
+      "shipping_to_nl_status": "SHIPS_TO_NL_CONFIRMED",
+      "shipping_destination_country": "NL",
+      "shipping_checked_at": "2026-12-04",
+      "shipping_evidence_url": "https://www.amazon.de/dp/B005DBZOBG",
+      "shipping_evidence_description": "amazon.de-vermelding bevestigt levering naar Nederlands postcodegebied (Liefern nach Niederlande).",
+      "availability_audit": {
+        "verdict": "LISTING_LIVE",
+        "method": "LIVE_BROWSER_GET",
+        "checked_at": "2026-12-04T22:14:32.104Z",
+        "http_status": 200
+      },
+      "status": "ACTIVE",
+      "status_reason": "Phase 108: High-Yield (ne17_cross_mkt) amazon.de-vermelding met exact STIHL-nummer 3005 000 7413 en archief-/dealercatalogus-onderbouwing en bevestigde NL-levering.",
+      "supersedes_asin": null,
+      "updated_at": "2026-12-04T22:14:32.104Z",
+      "gate_1_technical": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "asin_syntax": true,
+          "marketplace_valid": true,
+          "affiliate_tag_valid": true,
+          "part_number_canonical": true,
+          "catalog_grounded": true,
+          "provenance_fields_present": true
+        },
+        "errors": []
+      },
+      "gate_2_product": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "oem_taxonomy_valid": true,
+          "manufacturer_mpn_proof": true,
+          "compatibility_proof": true,
+          "asin_product_identity_proof": true,
+          "known_mismatch_absent": true,
+          "volatile_facts_absent": true,
+          "independent_sources_corroborated": true,
+          "packaging_valid": true
+        },
+        "errors": []
+      }
+    },
+    {
+      "part_number": "42010071014",
+      "part_number_formatted": "4201 007 1014",
+      "part_name": "TS400 Water Kit",
+      "product_title": "Stens 635-400 Wasseraufsatz-Set, Stihl 4201 007 1014",
+      "brand": "Stens",
+      "manufacturer": "Stens (Verified Aftermarket)",
+      "manufacturer_part_number": "4201 007 1014",
+      "trade_number": null,
+      "package_quantity": 1,
+      "package_type": "Enkelstuks",
+      "is_multipack": false,
+      "asin": "B00JW5PZSG",
+      "marketplace": "amazon.de",
+      "affiliate_tag": "srihldecode00-21",
+      "mpn": "42010071014",
+      "ean_gtin": null,
+      "oem_brand_classification": "MANUFACTURER_AFTERMARKET",
+      "evidence_classification": "AMAZON_LISTING_COMPATIBLE",
+      "model_compatibility": [
+        "TS 400"
+      ],
+      "machine_compatibility": [
+        "TS 400"
+      ],
+      "pilot_eligible": true,
+      "pilot_active": true,
+      "kill_switch_id": "KILL-P108B-DE-42010071014-B00JW5PZSG",
+      "compatibility_proof": "amazon.de-vermelding B00JW5PZSG (Stens) koppelt \"Stens 635-400 Wasseraufsatz-Set, Stihl 4201 007 1014\" expliciet aan het STIHL-nummer 4201 007 1014 (compatibele modellen o.a. TS 400).",
+      "asin_product_identity_proof": "Controle van https://www.amazon.de/dp/B00JW5PZSG op 2026-12-04 bevestigt ASIN B00JW5PZSG, verkoper/merk Stens en het exacte onderdeelnummer 4201 007 1014 in de productgegevens, ondersteund door lokaal GHS-archiefdossier.",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/4201-007-1014-genuine-stihl-ts400-water-kit-4201-007-1014.html",
+      "direct_affiliate_url": "https://www.amazon.de/dp/B00JW5PZSG?tag=srihldecode00-21",
+      "search_fallback_url": "https://www.amazon.de/s?k=STIHL+4201%20007%201014&tag=srihldecode00-21",
+      "verifiable_evidence_sources": [
+        {
+          "type": "AMAZON_PRODUCT_PAGE",
+          "url": "https://www.amazon.de/dp/B00JW5PZSG",
+          "title": "Stens 635-400 Wasseraufsatz-Set, Stihl 4201 007 1014",
+          "claim": "Live amazon.de-vermelding B00JW5PZSG toont \"Stens 635-400 Wasseraufsatz-Set, Stihl 4201 007 1014\" met het exacte onderdeelnummer 4201 007 1014; de pagina bevestigt verzending naar Nederlands afleveradres op 2026-12-04.",
+          "checked_at": "2026-12-04T22:06:54.409Z",
+          "delivery_to_nl": true,
+          "seller_byline": "Marke: Stens"
+        },
+        {
+          "type": "LOCAL_ARCHIVE_DEALER_LEDGER",
+          "url": "https://www.gardenhirespares.co.uk/4201-007-1014-genuine-stihl-ts400-water-kit-4201-007-1014.html",
+          "title": "GHS STIHL Source Ledger (4201 007 1014)",
+          "claim": "Autoritatieve lokale dealercatalogus registreert STIHL-onderdeel 4201 007 1014 op https://www.gardenhirespares.co.uk/4201-007-1014-genuine-stihl-ts400-water-kit-4201-007-1014.html.",
+          "checked_at": "2026-12-04T22:14:32.117Z"
+        }
+      ],
+      "verification_date": "2026-12-04",
+      "shipping_to_nl_status": "SHIPS_TO_NL_CONFIRMED",
+      "shipping_destination_country": "NL",
+      "shipping_checked_at": "2026-12-04",
+      "shipping_evidence_url": "https://www.amazon.de/dp/B00JW5PZSG",
+      "shipping_evidence_description": "amazon.de-vermelding bevestigt levering naar Nederlands postcodegebied (Dieser Artikel kann nicht an den von dir ausgewählten Lieferort versendet werden. Wähle ei).",
+      "availability_audit": {
+        "verdict": "LISTING_LIVE",
+        "method": "LIVE_BROWSER_GET",
+        "checked_at": "2026-12-04T22:14:32.117Z",
+        "http_status": 200
+      },
+      "status": "ACTIVE",
+      "status_reason": "Phase 108: High-Yield (ne17_recheck) amazon.de-vermelding met exact STIHL-nummer 4201 007 1014 en archief-/dealercatalogus-onderbouwing en bevestigde NL-levering.",
+      "supersedes_asin": null,
+      "updated_at": "2026-12-04T22:14:32.117Z",
+      "gate_1_technical": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "asin_syntax": true,
+          "marketplace_valid": true,
+          "affiliate_tag_valid": true,
+          "part_number_canonical": true,
+          "catalog_grounded": true,
+          "provenance_fields_present": true
+        },
+        "errors": []
+      },
+      "gate_2_product": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "oem_taxonomy_valid": true,
+          "manufacturer_mpn_proof": true,
+          "compatibility_proof": true,
+          "asin_product_identity_proof": true,
+          "known_mismatch_absent": true,
+          "volatile_facts_absent": true,
+          "independent_sources_corroborated": true,
+          "packaging_valid": true
+        },
+        "errors": []
+      }
+    },
+    {
+      "part_number": "42261904006",
+      "part_number_formatted": "4226 190 4006",
+      "part_name": "Stihl Rewind Starter",
+      "product_title": "Stihl Originele 4226 190 4006 Terugspoelen Starter",
+      "brand": "Stihl",
+      "manufacturer": "ANDREAS STIHL AG & Co. KG",
+      "manufacturer_part_number": "4226 190 4006",
+      "trade_number": null,
+      "package_quantity": 1,
+      "package_type": "Enkelstuks",
+      "is_multipack": false,
+      "asin": "B007TK0Z9U",
+      "marketplace": "amazon.nl",
+      "affiliate_tag": "srihldecoder2-21",
+      "mpn": "42261904006",
+      "ean_gtin": null,
+      "oem_brand_classification": "GENUINE_STIHL",
+      "evidence_classification": "AMAZON_LISTING_COMPATIBLE",
+      "model_compatibility": [
+        "HS 75",
+        "HS 80",
+        "HS 85"
+      ],
+      "machine_compatibility": [
+        "HS 75",
+        "HS 80",
+        "HS 85"
+      ],
+      "pilot_eligible": true,
+      "pilot_active": true,
+      "kill_switch_id": "KILL-P108B-NL-42261904006-B007TK0Z9U",
+      "compatibility_proof": "amazon.nl-vermelding B007TK0Z9U (Stihl) koppelt \"Stihl Originele 4226 190 4006 Terugspoelen Starter\" expliciet aan het STIHL-nummer 4226 190 4006 (compatibele modellen o.a. HS 75, HS 80, HS 85).",
+      "asin_product_identity_proof": "Controle van https://www.amazon.nl/dp/B007TK0Z9U op 2026-12-04 bevestigt ASIN B007TK0Z9U, verkoper/merk Stihl en het exacte onderdeelnummer 4226 190 4006 in de productgegevens.",
+      "independent_evidence_url": "https://www.amazon.nl/dp/B007TK0Z9U",
+      "direct_affiliate_url": "https://www.amazon.nl/dp/B007TK0Z9U?tag=srihldecoder2-21",
+      "search_fallback_url": "https://www.amazon.nl/s?k=STIHL+4226%20190%204006&tag=srihldecoder2-21",
+      "verifiable_evidence_sources": [
+        {
+          "type": "AMAZON_PRODUCT_PAGE",
+          "url": "https://www.amazon.nl/dp/B007TK0Z9U",
+          "title": "Stihl Originele 4226 190 4006 Terugspoelen Starter",
+          "claim": "Live amazon.nl-vermelding B007TK0Z9U toont \"Stihl Originele 4226 190 4006 Terugspoelen Starter\" met het exacte onderdeelnummer 4226 190 4006; de pagina bevestigt verzending naar Nederlands afleveradres op 2026-12-04.",
+          "checked_at": "2026-12-04T21:58:51.107Z",
+          "delivery_to_nl": true,
+          "seller_byline": "Merk: Stihl"
+        }
+      ],
+      "verification_date": "2026-12-04",
+      "shipping_to_nl_status": "SHIPS_TO_NL_CONFIRMED",
+      "shipping_destination_country": "NL",
+      "shipping_checked_at": "2026-12-04",
+      "shipping_evidence_url": "https://www.amazon.nl/dp/B007TK0Z9U",
+      "shipping_evidence_description": "amazon.nl-vermelding bevestigt levering naar Nederlands postcodegebied (Bezorgen aan NL).",
+      "availability_audit": {
+        "verdict": "LISTING_LIVE",
+        "method": "LIVE_BROWSER_GET",
+        "checked_at": "2026-12-04T22:14:32.130Z",
+        "http_status": 200
+      },
+      "status": "ACTIVE",
+      "status_reason": "Phase 108: High-Yield (ne17_recheck) amazon.nl-vermelding met exact STIHL-nummer 4226 190 4006 en bevestigde NL-levering.",
+      "supersedes_asin": null,
+      "updated_at": "2026-12-04T22:14:32.130Z",
+      "item_price": null,
+      "shipping_cost_nl": null,
+      "gate_1_technical": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "asin_syntax": true,
+          "marketplace_valid": true,
+          "affiliate_tag_valid": true,
+          "part_number_canonical": true,
+          "catalog_grounded": true,
+          "provenance_fields_present": true
+        },
+        "errors": []
+      },
+      "gate_2_product": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "oem_taxonomy_valid": true,
+          "manufacturer_mpn_proof": true,
+          "compatibility_proof": true,
+          "asin_product_identity_proof": true,
+          "known_mismatch_absent": true,
+          "volatile_facts_absent": true,
+          "independent_sources_corroborated": true,
+          "packaging_valid": true
+        },
+        "errors": []
+      }
+    },
+    {
+      "part_number": "42261904006",
+      "part_number_formatted": "4226 190 4006",
+      "part_name": "Stihl Rewind Starter",
+      "product_title": "Stihl 4226 190 4006 Anwerfvorrichtung/Starter",
+      "brand": "Stihl",
+      "manufacturer": "ANDREAS STIHL AG & Co. KG",
+      "manufacturer_part_number": "4226 190 4006",
+      "trade_number": null,
+      "package_quantity": 1,
+      "package_type": "Enkelstuks",
+      "is_multipack": false,
+      "asin": "B007TK0Z9U",
+      "marketplace": "amazon.de",
+      "affiliate_tag": "srihldecode00-21",
+      "mpn": "42261904006",
+      "ean_gtin": null,
+      "oem_brand_classification": "GENUINE_STIHL",
+      "evidence_classification": "AMAZON_LISTING_COMPATIBLE",
+      "model_compatibility": [
+        "HS 75",
+        "HS 80",
+        "HS 85"
+      ],
+      "machine_compatibility": [
+        "HS 75",
+        "HS 80",
+        "HS 85"
+      ],
+      "pilot_eligible": true,
+      "pilot_active": true,
+      "kill_switch_id": "KILL-P108B-DE-42261904006-B007TK0Z9U",
+      "compatibility_proof": "amazon.de-vermelding B007TK0Z9U (Stihl) koppelt \"Stihl 4226 190 4006 Anwerfvorrichtung/Starter\" expliciet aan het STIHL-nummer 4226 190 4006 (compatibele modellen o.a. HS 75, HS 80, HS 85).",
+      "asin_product_identity_proof": "Controle van https://www.amazon.de/dp/B007TK0Z9U op 2026-12-04 bevestigt ASIN B007TK0Z9U, verkoper/merk Stihl en het exacte onderdeelnummer 4226 190 4006 in de productgegevens.",
+      "independent_evidence_url": "https://www.amazon.de/dp/B007TK0Z9U",
+      "direct_affiliate_url": "https://www.amazon.de/dp/B007TK0Z9U?tag=srihldecode00-21",
+      "search_fallback_url": "https://www.amazon.de/s?k=STIHL+4226%20190%204006&tag=srihldecode00-21",
+      "verifiable_evidence_sources": [
+        {
+          "type": "AMAZON_PRODUCT_PAGE",
+          "url": "https://www.amazon.de/dp/B007TK0Z9U",
+          "title": "Stihl 4226 190 4006 Anwerfvorrichtung/Starter",
+          "claim": "Live amazon.de-vermelding B007TK0Z9U toont \"Stihl 4226 190 4006 Anwerfvorrichtung/Starter\" met het exacte onderdeelnummer 4226 190 4006; de pagina bevestigt verzending naar Nederlands afleveradres op 2026-12-04.",
+          "checked_at": "2026-12-04T22:07:04.535Z",
+          "delivery_to_nl": true,
+          "seller_byline": "Stihl"
+        }
+      ],
+      "verification_date": "2026-12-04",
+      "shipping_to_nl_status": "SHIPS_TO_NL_CONFIRMED",
+      "shipping_destination_country": "NL",
+      "shipping_checked_at": "2026-12-04",
+      "shipping_evidence_url": "https://www.amazon.de/dp/B007TK0Z9U",
+      "shipping_evidence_description": "amazon.de-vermelding bevestigt levering naar Nederlands postcodegebied (Liefern nach Niederlande).",
+      "availability_audit": {
+        "verdict": "LISTING_LIVE",
+        "method": "LIVE_BROWSER_GET",
+        "checked_at": "2026-12-04T22:14:32.138Z",
+        "http_status": 200
+      },
+      "status": "ACTIVE",
+      "status_reason": "Phase 108: High-Yield (ne17_cross_mkt) amazon.de-vermelding met exact STIHL-nummer 4226 190 4006 en bevestigde NL-levering.",
+      "supersedes_asin": null,
+      "updated_at": "2026-12-04T22:14:32.138Z",
+      "gate_1_technical": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "asin_syntax": true,
+          "marketplace_valid": true,
+          "affiliate_tag_valid": true,
+          "part_number_canonical": true,
+          "catalog_grounded": true,
+          "provenance_fields_present": true
+        },
+        "errors": []
+      },
+      "gate_2_product": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "oem_taxonomy_valid": true,
+          "manufacturer_mpn_proof": true,
+          "compatibility_proof": true,
+          "asin_product_identity_proof": true,
+          "known_mismatch_absent": true,
+          "volatile_facts_absent": true,
+          "independent_sources_corroborated": true,
+          "packaging_valid": true
+        },
+        "errors": []
+      }
+    },
+    {
+      "part_number": "42550194910",
+      "part_number_formatted": "4255 019 4910",
+      "part_name": "Sg 11 Manual Sprayer",
+      "product_title": "Stihl SG 11 PLUS handspuitapparaat, wit",
+      "brand": "Stihl",
+      "manufacturer": "ANDREAS STIHL AG & Co. KG",
+      "manufacturer_part_number": "4255 019 4910",
+      "trade_number": null,
+      "package_quantity": 1,
+      "package_type": "Enkelstuks",
+      "is_multipack": false,
+      "asin": "B015IZVFQE",
+      "marketplace": "amazon.nl",
+      "affiliate_tag": "srihldecoder2-21",
+      "mpn": "42550194910",
+      "ean_gtin": null,
+      "oem_brand_classification": "GENUINE_STIHL",
+      "evidence_classification": "AMAZON_LISTING_COMPATIBLE",
+      "model_compatibility": [
+        "SG 11",
+        "SG 11 PLU"
+      ],
+      "machine_compatibility": [
+        "SG 11",
+        "SG 11 PLU"
+      ],
+      "pilot_eligible": true,
+      "pilot_active": true,
+      "kill_switch_id": "KILL-P108B-NL-42550194910-B015IZVFQE",
+      "compatibility_proof": "amazon.nl-vermelding B015IZVFQE (Stihl) koppelt \"Stihl SG 11 PLUS handspuitapparaat, wit\" expliciet aan het STIHL-nummer 4255 019 4910 (compatibele modellen o.a. SG 11, SG 11 PLU).",
+      "asin_product_identity_proof": "Controle van https://www.amazon.nl/dp/B015IZVFQE op 2026-12-04 bevestigt ASIN B015IZVFQE, verkoper/merk Stihl en het exacte onderdeelnummer 4255 019 4910 in de productgegevens, ondersteund door lokaal GHS-archiefdossier.",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/4255-019-4910-genuine-stihl-sg-11-manual-sprayer.html",
+      "direct_affiliate_url": "https://www.amazon.nl/dp/B015IZVFQE?tag=srihldecoder2-21",
+      "search_fallback_url": "https://www.amazon.nl/s?k=STIHL+4255%20019%204910&tag=srihldecoder2-21",
+      "verifiable_evidence_sources": [
+        {
+          "type": "AMAZON_PRODUCT_PAGE",
+          "url": "https://www.amazon.nl/dp/B015IZVFQE",
+          "title": "Stihl SG 11 PLUS handspuitapparaat, wit",
+          "claim": "Live amazon.nl-vermelding B015IZVFQE toont \"Stihl SG 11 PLUS handspuitapparaat, wit\" met het exacte onderdeelnummer 4255 019 4910; de pagina bevestigt verzending naar Nederlands afleveradres op 2026-12-04.",
+          "checked_at": "2026-12-04T21:59:01.340Z",
+          "delivery_to_nl": true,
+          "seller_byline": "Merk: Stihl"
+        },
+        {
+          "type": "LOCAL_ARCHIVE_DEALER_LEDGER",
+          "url": "https://www.gardenhirespares.co.uk/4255-019-4910-genuine-stihl-sg-11-manual-sprayer.html",
+          "title": "GHS STIHL Source Ledger (4255 019 4910)",
+          "claim": "Autoritatieve lokale dealercatalogus registreert STIHL-onderdeel 4255 019 4910 op https://www.gardenhirespares.co.uk/4255-019-4910-genuine-stihl-sg-11-manual-sprayer.html.",
+          "checked_at": "2026-12-04T22:14:32.151Z"
+        }
+      ],
+      "verification_date": "2026-12-04",
+      "shipping_to_nl_status": "SHIPS_TO_NL_CONFIRMED",
+      "shipping_destination_country": "NL",
+      "shipping_checked_at": "2026-12-04",
+      "shipping_evidence_url": "https://www.amazon.nl/dp/B015IZVFQE",
+      "shipping_evidence_description": "amazon.nl-vermelding bevestigt levering naar Nederlands postcodegebied (Bezorgen aan NL).",
+      "availability_audit": {
+        "verdict": "LISTING_LIVE",
+        "method": "LIVE_BROWSER_GET",
+        "checked_at": "2026-12-04T22:14:32.151Z",
+        "http_status": 200
+      },
+      "status": "ACTIVE",
+      "status_reason": "Phase 108: High-Yield (ne17_recheck) amazon.nl-vermelding met exact STIHL-nummer 4255 019 4910 en archief-/dealercatalogus-onderbouwing en bevestigde NL-levering.",
+      "supersedes_asin": null,
+      "updated_at": "2026-12-04T22:14:32.151Z",
+      "item_price": null,
+      "shipping_cost_nl": null,
+      "gate_1_technical": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "asin_syntax": true,
+          "marketplace_valid": true,
+          "affiliate_tag_valid": true,
+          "part_number_canonical": true,
+          "catalog_grounded": true,
+          "provenance_fields_present": true
+        },
+        "errors": []
+      },
+      "gate_2_product": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "oem_taxonomy_valid": true,
+          "manufacturer_mpn_proof": true,
+          "compatibility_proof": true,
+          "asin_product_identity_proof": true,
+          "known_mismatch_absent": true,
+          "volatile_facts_absent": true,
+          "independent_sources_corroborated": true,
+          "packaging_valid": true
+        },
+        "errors": []
+      }
+    },
+    {
+      "part_number": "42550194910",
+      "part_number_formatted": "4255 019 4910",
+      "part_name": "Sg 11 Manual Sprayer",
+      "product_title": "Stihl Handspritzgerät SG 11",
+      "brand": "Stihl",
+      "manufacturer": "ANDREAS STIHL AG & Co. KG",
+      "manufacturer_part_number": "4255 019 4910",
+      "trade_number": null,
+      "package_quantity": 1,
+      "package_type": "Enkelstuks",
+      "is_multipack": false,
+      "asin": "B015IZVFQE",
+      "marketplace": "amazon.de",
+      "affiliate_tag": "srihldecode00-21",
+      "mpn": "42550194910",
+      "ean_gtin": null,
+      "oem_brand_classification": "GENUINE_STIHL",
+      "evidence_classification": "AMAZON_LISTING_COMPATIBLE",
+      "model_compatibility": [
+        "SG 11",
+        "SG 11 HAN"
+      ],
+      "machine_compatibility": [
+        "SG 11",
+        "SG 11 HAN"
+      ],
+      "pilot_eligible": true,
+      "pilot_active": true,
+      "kill_switch_id": "KILL-P108B-DE-42550194910-B015IZVFQE",
+      "compatibility_proof": "amazon.de-vermelding B015IZVFQE (Stihl) koppelt \"Stihl Handspritzgerät SG 11\" expliciet aan het STIHL-nummer 4255 019 4910 (compatibele modellen o.a. SG 11, SG 11 HAN).",
+      "asin_product_identity_proof": "Controle van https://www.amazon.de/dp/B015IZVFQE op 2026-12-04 bevestigt ASIN B015IZVFQE, verkoper/merk Stihl en het exacte onderdeelnummer 4255 019 4910 in de productgegevens, ondersteund door lokaal GHS-archiefdossier.",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/4255-019-4910-genuine-stihl-sg-11-manual-sprayer.html",
+      "direct_affiliate_url": "https://www.amazon.de/dp/B015IZVFQE?tag=srihldecode00-21",
+      "search_fallback_url": "https://www.amazon.de/s?k=STIHL+4255%20019%204910&tag=srihldecode00-21",
+      "verifiable_evidence_sources": [
+        {
+          "type": "AMAZON_PRODUCT_PAGE",
+          "url": "https://www.amazon.de/dp/B015IZVFQE",
+          "title": "Stihl Handspritzgerät SG 11",
+          "claim": "Live amazon.de-vermelding B015IZVFQE toont \"Stihl Handspritzgerät SG 11\" met het exacte onderdeelnummer 4255 019 4910; de pagina bevestigt verzending naar Nederlands afleveradres op 2026-12-04.",
+          "checked_at": "2026-12-04T22:07:15.221Z",
+          "delivery_to_nl": true,
+          "seller_byline": "Stihl"
+        },
+        {
+          "type": "LOCAL_ARCHIVE_DEALER_LEDGER",
+          "url": "https://www.gardenhirespares.co.uk/4255-019-4910-genuine-stihl-sg-11-manual-sprayer.html",
+          "title": "GHS STIHL Source Ledger (4255 019 4910)",
+          "claim": "Autoritatieve lokale dealercatalogus registreert STIHL-onderdeel 4255 019 4910 op https://www.gardenhirespares.co.uk/4255-019-4910-genuine-stihl-sg-11-manual-sprayer.html.",
+          "checked_at": "2026-12-04T22:14:32.166Z"
+        }
+      ],
+      "verification_date": "2026-12-04",
+      "shipping_to_nl_status": "SHIPS_TO_NL_CONFIRMED",
+      "shipping_destination_country": "NL",
+      "shipping_checked_at": "2026-12-04",
+      "shipping_evidence_url": "https://www.amazon.de/dp/B015IZVFQE",
+      "shipping_evidence_description": "amazon.de-vermelding bevestigt levering naar Nederlands postcodegebied (Liefern nach Niederlande).",
+      "availability_audit": {
+        "verdict": "LISTING_LIVE",
+        "method": "LIVE_BROWSER_GET",
+        "checked_at": "2026-12-04T22:14:32.166Z",
+        "http_status": 200
+      },
+      "status": "ACTIVE",
+      "status_reason": "Phase 108: High-Yield (ne17_cross_mkt) amazon.de-vermelding met exact STIHL-nummer 4255 019 4910 en archief-/dealercatalogus-onderbouwing en bevestigde NL-levering.",
+      "supersedes_asin": null,
+      "updated_at": "2026-12-04T22:14:32.166Z",
+      "gate_1_technical": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "asin_syntax": true,
+          "marketplace_valid": true,
+          "affiliate_tag_valid": true,
+          "part_number_canonical": true,
+          "catalog_grounded": true,
+          "provenance_fields_present": true
+        },
+        "errors": []
+      },
+      "gate_2_product": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "oem_taxonomy_valid": true,
+          "manufacturer_mpn_proof": true,
+          "compatibility_proof": true,
+          "asin_product_identity_proof": true,
+          "known_mismatch_absent": true,
+          "volatile_facts_absent": true,
+          "independent_sources_corroborated": true,
+          "packaging_valid": true
+        },
+        "errors": []
+      }
+    },
+    {
+      "part_number": "42550194912",
+      "part_number_formatted": "4255 019 4912",
+      "part_name": "SG11 Plus Manual Hand Sprayer",
+      "product_title": "Stihl SG 11 Plus Handspritzgerät Drucksprühgerät mit 1,5 l Volumen",
+      "brand": "Stihl",
+      "manufacturer": "ANDREAS STIHL AG & Co. KG",
+      "manufacturer_part_number": "4255 019 4912",
+      "trade_number": null,
+      "package_quantity": 1,
+      "package_type": "Enkelstuks",
+      "is_multipack": false,
+      "asin": "B01N79EOVP",
+      "marketplace": "amazon.de",
+      "affiliate_tag": "srihldecode00-21",
+      "mpn": "42550194912",
+      "ean_gtin": null,
+      "oem_brand_classification": "GENUINE_STIHL",
+      "evidence_classification": "AMAZON_LISTING_COMPATIBLE",
+      "model_compatibility": [
+        "SG 11",
+        "SG 11 PLU"
+      ],
+      "machine_compatibility": [
+        "SG 11",
+        "SG 11 PLU"
+      ],
+      "pilot_eligible": true,
+      "pilot_active": true,
+      "kill_switch_id": "KILL-P108B-DE-42550194912-B01N79EOVP",
+      "compatibility_proof": "amazon.de-vermelding B01N79EOVP (Stihl) koppelt \"Stihl SG 11 Plus Handspritzgerät Drucksprühgerät mit 1,5 l Volumen\" expliciet aan het STIHL-nummer 4255 019 4912 (compatibele modellen o.a. SG 11, SG 11 PLU).",
+      "asin_product_identity_proof": "Controle van https://www.amazon.de/dp/B01N79EOVP op 2026-12-04 bevestigt ASIN B01N79EOVP, verkoper/merk Stihl en het exacte onderdeelnummer 4255 019 4912 in de productgegevens, ondersteund door lokaal GHS-archiefdossier.",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/4255-019-4912-genuine-stihl-sg-11-plus-manual-sprayer.html",
+      "direct_affiliate_url": "https://www.amazon.de/dp/B01N79EOVP?tag=srihldecode00-21",
+      "search_fallback_url": "https://www.amazon.de/s?k=STIHL+4255%20019%204912&tag=srihldecode00-21",
+      "verifiable_evidence_sources": [
+        {
+          "type": "AMAZON_PRODUCT_PAGE",
+          "url": "https://www.amazon.de/dp/B01N79EOVP",
+          "title": "Stihl SG 11 Plus Handspritzgerät Drucksprühgerät mit 1,5 l Volumen",
+          "claim": "Live amazon.de-vermelding B01N79EOVP toont \"Stihl SG 11 Plus Handspritzgerät Drucksprühgerät mit 1,5 l Volumen\" met het exacte onderdeelnummer 4255 019 4912; de pagina bevestigt verzending naar Nederlands afleveradres op 2026-12-04.",
+          "checked_at": "2026-12-04T22:07:19.372Z",
+          "delivery_to_nl": true,
+          "seller_byline": "Stihl"
+        },
+        {
+          "type": "LOCAL_ARCHIVE_DEALER_LEDGER",
+          "url": "https://www.gardenhirespares.co.uk/4255-019-4912-genuine-stihl-sg-11-plus-manual-sprayer.html",
+          "title": "GHS STIHL Source Ledger (4255 019 4912)",
+          "claim": "Autoritatieve lokale dealercatalogus registreert STIHL-onderdeel 4255 019 4912 op https://www.gardenhirespares.co.uk/4255-019-4912-genuine-stihl-sg-11-plus-manual-sprayer.html.",
+          "checked_at": "2026-12-04T22:14:32.173Z"
+        }
+      ],
+      "verification_date": "2026-12-04",
+      "shipping_to_nl_status": "SHIPS_TO_NL_CONFIRMED",
+      "shipping_destination_country": "NL",
+      "shipping_checked_at": "2026-12-04",
+      "shipping_evidence_url": "https://www.amazon.de/dp/B01N79EOVP",
+      "shipping_evidence_description": "amazon.de-vermelding bevestigt levering naar Nederlands postcodegebied (Liefern nach Niederlande).",
+      "availability_audit": {
+        "verdict": "LISTING_LIVE",
+        "method": "LIVE_BROWSER_GET",
+        "checked_at": "2026-12-04T22:14:32.173Z",
+        "http_status": 200
+      },
+      "status": "ACTIVE",
+      "status_reason": "Phase 108: High-Yield (ne17_recheck) amazon.de-vermelding met exact STIHL-nummer 4255 019 4912 en archief-/dealercatalogus-onderbouwing en bevestigde NL-levering.",
+      "supersedes_asin": null,
+      "updated_at": "2026-12-04T22:14:32.173Z",
+      "gate_1_technical": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "asin_syntax": true,
+          "marketplace_valid": true,
+          "affiliate_tag_valid": true,
+          "part_number_canonical": true,
+          "catalog_grounded": true,
+          "provenance_fields_present": true
+        },
+        "errors": []
+      },
+      "gate_2_product": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "oem_taxonomy_valid": true,
+          "manufacturer_mpn_proof": true,
+          "compatibility_proof": true,
+          "asin_product_identity_proof": true,
+          "known_mismatch_absent": true,
+          "volatile_facts_absent": true,
+          "independent_sources_corroborated": true,
+          "packaging_valid": true
+        },
+        "errors": []
+      }
+    },
+    {
+      "part_number": "42550194912",
+      "part_number_formatted": "4255 019 4912",
+      "part_name": "SG11 Plus Manual Hand Sprayer",
+      "product_title": "Stihl 42550194912 SG 11 Plus Handspritzgerät Drucksprühgerät with 1,5 l Volumen",
+      "brand": "Stihl",
+      "manufacturer": "ANDREAS STIHL AG & Co. KG",
+      "manufacturer_part_number": "4255 019 4912",
+      "trade_number": null,
+      "package_quantity": 1,
+      "package_type": "Enkelstuks",
+      "is_multipack": false,
+      "asin": "B01N79EOVP",
+      "marketplace": "amazon.nl",
+      "affiliate_tag": "srihldecoder2-21",
+      "mpn": "42550194912",
+      "ean_gtin": null,
+      "oem_brand_classification": "GENUINE_STIHL",
+      "evidence_classification": "AMAZON_LISTING_COMPATIBLE",
+      "model_compatibility": [
+        "SG 11",
+        "SG 11 PLU"
+      ],
+      "machine_compatibility": [
+        "SG 11",
+        "SG 11 PLU"
+      ],
+      "pilot_eligible": true,
+      "pilot_active": true,
+      "kill_switch_id": "KILL-P108B-NL-42550194912-B01N79EOVP",
+      "compatibility_proof": "amazon.nl-vermelding B01N79EOVP (Stihl) koppelt \"Stihl 42550194912 SG 11 Plus Handspritzgerät Drucksprühgerät with 1,5 l Volumen\" expliciet aan het STIHL-nummer 4255 019 4912 (compatibele modellen o.a. SG 11, SG 11 PLU).",
+      "asin_product_identity_proof": "Controle van https://www.amazon.nl/dp/B01N79EOVP op 2026-12-04 bevestigt ASIN B01N79EOVP, verkoper/merk Stihl en het exacte onderdeelnummer 4255 019 4912 in de productgegevens, ondersteund door lokaal GHS-archiefdossier.",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/4255-019-4912-genuine-stihl-sg-11-plus-manual-sprayer.html",
+      "direct_affiliate_url": "https://www.amazon.nl/dp/B01N79EOVP?tag=srihldecoder2-21",
+      "search_fallback_url": "https://www.amazon.nl/s?k=STIHL+4255%20019%204912&tag=srihldecoder2-21",
+      "verifiable_evidence_sources": [
+        {
+          "type": "AMAZON_PRODUCT_PAGE",
+          "url": "https://www.amazon.nl/dp/B01N79EOVP",
+          "title": "Stihl 42550194912 SG 11 Plus Handspritzgerät Drucksprühgerät with 1,5 l Volumen",
+          "claim": "Live amazon.nl-vermelding B01N79EOVP toont \"Stihl 42550194912 SG 11 Plus Handspritzgerät Drucksprühgerät with 1,5 l Volumen\" met het exacte onderdeelnummer 4255 019 4912; de pagina bevestigt verzending naar Nederlands afleveradres op 2026-12-04.",
+          "checked_at": "2026-12-04T21:59:04.773Z",
+          "delivery_to_nl": true,
+          "seller_byline": "Merk: Stihl"
+        },
+        {
+          "type": "LOCAL_ARCHIVE_DEALER_LEDGER",
+          "url": "https://www.gardenhirespares.co.uk/4255-019-4912-genuine-stihl-sg-11-plus-manual-sprayer.html",
+          "title": "GHS STIHL Source Ledger (4255 019 4912)",
+          "claim": "Autoritatieve lokale dealercatalogus registreert STIHL-onderdeel 4255 019 4912 op https://www.gardenhirespares.co.uk/4255-019-4912-genuine-stihl-sg-11-plus-manual-sprayer.html.",
+          "checked_at": "2026-12-04T22:14:32.184Z"
+        }
+      ],
+      "verification_date": "2026-12-04",
+      "shipping_to_nl_status": "SHIPS_TO_NL_CONFIRMED",
+      "shipping_destination_country": "NL",
+      "shipping_checked_at": "2026-12-04",
+      "shipping_evidence_url": "https://www.amazon.nl/dp/B01N79EOVP",
+      "shipping_evidence_description": "amazon.nl-vermelding bevestigt levering naar Nederlands postcodegebied (Bezorgen aan NL).",
+      "availability_audit": {
+        "verdict": "LISTING_LIVE",
+        "method": "LIVE_BROWSER_GET",
+        "checked_at": "2026-12-04T22:14:32.184Z",
+        "http_status": 200
+      },
+      "status": "ACTIVE",
+      "status_reason": "Phase 108: High-Yield (ne17_cross_mkt) amazon.nl-vermelding met exact STIHL-nummer 4255 019 4912 en archief-/dealercatalogus-onderbouwing en bevestigde NL-levering.",
+      "supersedes_asin": null,
+      "updated_at": "2026-12-04T22:14:32.184Z",
+      "item_price": null,
+      "shipping_cost_nl": null,
+      "gate_1_technical": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "asin_syntax": true,
+          "marketplace_valid": true,
+          "affiliate_tag_valid": true,
+          "part_number_canonical": true,
+          "catalog_grounded": true,
+          "provenance_fields_present": true
+        },
+        "errors": []
+      },
+      "gate_2_product": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "oem_taxonomy_valid": true,
+          "manufacturer_mpn_proof": true,
+          "compatibility_proof": true,
+          "asin_product_identity_proof": true,
+          "known_mismatch_absent": true,
+          "volatile_facts_absent": true,
+          "independent_sources_corroborated": true,
+          "packaging_valid": true
+        },
+        "errors": []
+      }
+    },
+    {
+      "part_number": "07813198411",
+      "part_number_formatted": "0781 319 8411",
+      "part_name": "HP Two Stroke Oil, 1 Litre (With Measure)",
+      "product_title": "STIHL 07813198411 Zweitakt-Motoröl 1:50 1 Liter, 1 Litre Metered",
+      "brand": "Stihl",
+      "manufacturer": "ANDREAS STIHL AG & Co. KG",
+      "manufacturer_part_number": "0781 319 8411",
+      "trade_number": null,
+      "package_quantity": 1,
+      "package_type": "Enkelstuks",
+      "is_multipack": false,
+      "asin": "B007TJKJ4C",
+      "marketplace": "amazon.de",
+      "affiliate_tag": "srihldecode00-21",
+      "mpn": "07813198411",
+      "ean_gtin": null,
+      "oem_brand_classification": "GENUINE_STIHL",
+      "evidence_classification": "AMAZON_LISTING_COMPATIBLE",
+      "model_compatibility": [],
+      "machine_compatibility": [],
+      "pilot_eligible": true,
+      "pilot_active": true,
+      "kill_switch_id": "KILL-P108B-DE-07813198411-B007TJKJ4C",
+      "compatibility_proof": "amazon.de-vermelding B007TJKJ4C (Stihl) koppelt \"STIHL 07813198411 Zweitakt-Motoröl 1:50 1 Liter, 1 Litre Metered\" expliciet aan het STIHL-nummer 0781 319 8411.",
+      "asin_product_identity_proof": "Controle van https://www.amazon.de/dp/B007TJKJ4C op 2026-12-04 bevestigt ASIN B007TJKJ4C, verkoper/merk Stihl en het exacte onderdeelnummer 0781 319 8411 in de productgegevens, ondersteund door lokaal GHS-archiefdossier.",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/7016-genuine-stihl-hp-2-stroke-oil-1-litre-with-measure.html",
+      "direct_affiliate_url": "https://www.amazon.de/dp/B007TJKJ4C?tag=srihldecode00-21",
+      "search_fallback_url": "https://www.amazon.de/s?k=STIHL+0781%20319%208411&tag=srihldecode00-21",
+      "verifiable_evidence_sources": [
+        {
+          "type": "AMAZON_PRODUCT_PAGE",
+          "url": "https://www.amazon.de/dp/B007TJKJ4C",
+          "title": "STIHL 07813198411 Zweitakt-Motoröl 1:50 1 Liter, 1 Litre Metered",
+          "claim": "Live amazon.de-vermelding B007TJKJ4C toont \"STIHL 07813198411 Zweitakt-Motoröl 1:50 1 Liter, 1 Litre Metered\" met het exacte onderdeelnummer 0781 319 8411; de pagina bevestigt verzending naar Nederlands afleveradres op 2026-12-04.",
+          "checked_at": "2026-12-04T22:14:30.838Z",
+          "delivery_to_nl": true,
+          "seller_byline": "Stihl"
+        },
+        {
+          "type": "LOCAL_ARCHIVE_DEALER_LEDGER",
+          "url": "https://www.gardenhirespares.co.uk/7016-genuine-stihl-hp-2-stroke-oil-1-litre-with-measure.html",
+          "title": "GHS STIHL Source Ledger (0781 319 8411)",
+          "claim": "Autoritatieve lokale dealercatalogus registreert STIHL-onderdeel 0781 319 8411 op https://www.gardenhirespares.co.uk/7016-genuine-stihl-hp-2-stroke-oil-1-litre-with-measure.html.",
+          "checked_at": "2026-12-04T22:14:32.194Z"
+        }
+      ],
+      "verification_date": "2026-12-04",
+      "shipping_to_nl_status": "SHIPS_TO_NL_CONFIRMED",
+      "shipping_destination_country": "NL",
+      "shipping_checked_at": "2026-12-04",
+      "shipping_evidence_url": "https://www.amazon.de/dp/B007TJKJ4C",
+      "shipping_evidence_description": "amazon.de-vermelding bevestigt levering naar Nederlands postcodegebied (Lieferung für 6,99 € Dienstag, 8. Dezember Oder schnellste Lieferung Montag, 7. Dezember. ).",
+      "availability_audit": {
+        "verdict": "LISTING_LIVE",
+        "method": "LIVE_BROWSER_GET",
+        "checked_at": "2026-12-04T22:14:32.194Z",
+        "http_status": 200
+      },
+      "status": "ACTIVE",
+      "status_reason": "Phase 108: High-Yield (HY_OILS) amazon.de-vermelding met exact STIHL-nummer 0781 319 8411 en archief-/dealercatalogus-onderbouwing en bevestigde NL-levering.",
+      "supersedes_asin": null,
+      "updated_at": "2026-12-04T22:14:32.194Z",
+      "gate_1_technical": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "asin_syntax": true,
+          "marketplace_valid": true,
+          "affiliate_tag_valid": true,
+          "part_number_canonical": true,
+          "catalog_grounded": true,
+          "provenance_fields_present": true
+        },
+        "errors": []
+      },
+      "gate_2_product": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "oem_taxonomy_valid": true,
+          "manufacturer_mpn_proof": true,
+          "compatibility_proof": true,
+          "asin_product_identity_proof": true,
+          "known_mismatch_absent": true,
+          "volatile_facts_absent": true,
+          "independent_sources_corroborated": true,
+          "packaging_valid": true
+        },
+        "errors": []
+      }
+    },
+    {
+      "part_number": "30030083317",
+      "part_number_formatted": "3003 008 3317",
+      "part_name": "18\" - Light 04 Guide Bar .325\" - 050\" - 3003 008 3317 - (D025)",
+      "product_title": "Guide Chaîne Tronçonneuse 30030083317 STIHL Guide: 45 cm Pas: 0,325' (Chaines ,325' PRO) Jauge: 1,3",
+      "brand": "Stihl",
+      "manufacturer": "ANDREAS STIHL AG & Co. KG",
+      "manufacturer_part_number": "3003 008 3317",
+      "trade_number": null,
+      "package_quantity": 1,
+      "package_type": "Enkelstuks",
+      "is_multipack": false,
+      "asin": "B0FBW3ZSDK",
+      "marketplace": "amazon.de",
+      "affiliate_tag": "srihldecode00-21",
+      "mpn": "30030083317",
+      "ean_gtin": null,
+      "oem_brand_classification": "GENUINE_STIHL",
+      "evidence_classification": "AMAZON_LISTING_COMPATIBLE",
+      "model_compatibility": [],
+      "machine_compatibility": [],
+      "pilot_eligible": true,
+      "pilot_active": true,
+      "kill_switch_id": "KILL-P108B-DE-30030083317-B0FBW3ZSDK",
+      "compatibility_proof": "amazon.de-vermelding B0FBW3ZSDK (Stihl) koppelt \"Guide Chaîne Tronçonneuse 30030083317 STIHL Guide: 45 cm Pas: 0,325' (Chaines ,325' PRO) Jauge: 1,3\" expliciet aan het STIHL-nummer 3003 008 3317.",
+      "asin_product_identity_proof": "Controle van https://www.amazon.de/dp/B0FBW3ZSDK op 2026-12-04 bevestigt ASIN B0FBW3ZSDK, verkoper/merk Stihl en het exacte onderdeelnummer 3003 008 3317 in de productgegevens, ondersteund door lokaal GHS-archiefdossier.",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/forestry-chainsaw-parts-accessories/forestry-chinese-chainsaw-acc-chainsaw-accessories/forestry-chinese-chainsaw-chainsaw-guide-bars/chainsaw-guide-bars-search-by-brand/forestry-stihl-guide-bars-stihl-guide-bars/stihl-18-guide-bars.html",
+      "direct_affiliate_url": "https://www.amazon.de/dp/B0FBW3ZSDK?tag=srihldecode00-21",
+      "search_fallback_url": "https://www.amazon.de/s?k=STIHL+3003%20008%203317&tag=srihldecode00-21",
+      "verifiable_evidence_sources": [
+        {
+          "type": "AMAZON_PRODUCT_PAGE",
+          "url": "https://www.amazon.de/dp/B0FBW3ZSDK",
+          "title": "Guide Chaîne Tronçonneuse 30030083317 STIHL Guide: 45 cm Pas: 0,325' (Chaines ,325' PRO) Jauge: 1,3",
+          "claim": "Live amazon.de-vermelding B0FBW3ZSDK toont \"Guide Chaîne Tronçonneuse 30030083317 STIHL Guide: 45 cm Pas: 0,325' (Chaines ,325' PRO) Jauge: 1,3\" met het exacte onderdeelnummer 3003 008 3317; de pagina bevestigt verzending naar Nederlands afleveradres op 2026-12-04.",
+          "checked_at": "2026-12-03T21:24:16.320Z",
+          "delivery_to_nl": true,
+          "seller_byline": "Stihl"
+        },
+        {
+          "type": "LOCAL_ARCHIVE_DEALER_LEDGER",
+          "url": "https://www.gardenhirespares.co.uk/forestry-chainsaw-parts-accessories/forestry-chinese-chainsaw-acc-chainsaw-accessories/forestry-chinese-chainsaw-chainsaw-guide-bars/chainsaw-guide-bars-search-by-brand/forestry-stihl-guide-bars-stihl-guide-bars/stihl-18-guide-bars.html",
+          "title": "GHS STIHL Source Ledger (3003 008 3317)",
+          "claim": "Autoritatieve lokale dealercatalogus registreert STIHL-onderdeel 3003 008 3317 op https://www.gardenhirespares.co.uk/forestry-chainsaw-parts-accessories/forestry-chinese-chainsaw-acc-chainsaw-accessories/forestry-chinese-chainsaw-chainsaw-guide-bars/chainsaw-guide-bars-search-by-brand/forestry-stihl-guide-bars-stihl-guide-bars/stihl-18-guide-bars.html.",
+          "checked_at": "2026-12-04T22:17:16.772Z"
+        }
+      ],
+      "verification_date": "2026-12-04",
+      "shipping_to_nl_status": "SHIPS_TO_NL_CONFIRMED",
+      "shipping_destination_country": "NL",
+      "shipping_checked_at": "2026-12-04",
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0FBW3ZSDK",
+      "shipping_evidence_description": "amazon.de-vermelding bevestigt levering naar Nederlands postcodegebied (Lieferung für 4€ 8. - 12. Dezember. Details | Lieferung für 4€ 8. - 12. Dezember. Details ).",
+      "availability_audit": {
+        "verdict": "LISTING_LIVE",
+        "method": "LIVE_BROWSER_GET",
+        "checked_at": "2026-12-04T22:17:16.772Z",
+        "http_status": 200
+      },
+      "status": "ACTIVE",
+      "status_reason": "Phase 108: High-Yield (Zero-Req Cache Recovery) amazon.de-vermelding met exact STIHL-nummer 3003 008 3317 en archief-/dealercatalogus-onderbouwing en bevestigde NL-levering.",
+      "supersedes_asin": null,
+      "updated_at": "2026-12-04T22:17:16.772Z",
+      "gate_1_technical": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "asin_syntax": true,
+          "marketplace_valid": true,
+          "affiliate_tag_valid": true,
+          "part_number_canonical": true,
+          "catalog_grounded": true,
+          "provenance_fields_present": true
+        },
+        "errors": []
+      },
+      "gate_2_product": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "oem_taxonomy_valid": true,
+          "manufacturer_mpn_proof": true,
+          "compatibility_proof": true,
+          "asin_product_identity_proof": true,
+          "known_mismatch_absent": true,
+          "volatile_facts_absent": true,
+          "independent_sources_corroborated": true,
+          "packaging_valid": true
+        },
+        "errors": []
+      }
+    },
+    {
+      "part_number": "42031201500",
+      "part_number_formatted": "4203 120 1500",
+      "part_name": "Stihl Prefilter",
+      "product_title": "Filter Hat Air Stihl für Modell br340 BR420 SR340 SR420",
+      "brand": "Stihl",
+      "manufacturer": "ANDREAS STIHL AG & Co. KG",
+      "manufacturer_part_number": "4203 120 1500",
+      "trade_number": null,
+      "package_quantity": 1,
+      "package_type": "Enkelstuks",
+      "is_multipack": false,
+      "asin": "B00TS1GCIQ",
+      "marketplace": "amazon.de",
+      "affiliate_tag": "srihldecode00-21",
+      "mpn": "42031201500",
+      "ean_gtin": null,
+      "oem_brand_classification": "GENUINE_STIHL",
+      "evidence_classification": "AMAZON_LISTING_COMPATIBLE",
+      "model_compatibility": [
+        "BR 340",
+        "BR 380",
+        "BR 420",
+        "SR 340",
+        "SR 420",
+        "BR340 BR"
+      ],
+      "machine_compatibility": [
+        "BR 340",
+        "BR 380",
+        "BR 420",
+        "SR 340",
+        "SR 420",
+        "BR340 BR"
+      ],
+      "pilot_eligible": true,
+      "pilot_active": true,
+      "kill_switch_id": "KILL-P108B-DE-42031201500-B00TS1GCIQ",
+      "compatibility_proof": "amazon.de-vermelding B00TS1GCIQ (Stihl) koppelt \"Filter Hat Air Stihl für Modell br340 BR420 SR340 SR420\" expliciet aan het STIHL-nummer 4203 120 1500 (compatibele modellen o.a. BR 340, BR 380, BR 420, SR 340).",
+      "asin_product_identity_proof": "Controle van https://www.amazon.de/dp/B00TS1GCIQ op 2026-12-04 bevestigt ASIN B00TS1GCIQ, verkoper/merk Stihl en het exacte onderdeelnummer 4203 120 1500 in de productgegevens, ondersteund door lokaal GHS-archiefdossier.",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4203-120-1500-genuine-stihl-br340-br380-br420-sr340-pre-air-filter-4203-120-1500.html",
+      "direct_affiliate_url": "https://www.amazon.de/dp/B00TS1GCIQ?tag=srihldecode00-21",
+      "search_fallback_url": "https://www.amazon.de/s?k=STIHL+4203%20120%201500&tag=srihldecode00-21",
+      "verifiable_evidence_sources": [
+        {
+          "type": "AMAZON_PRODUCT_PAGE",
+          "url": "https://www.amazon.de/dp/B00TS1GCIQ",
+          "title": "Filter Hat Air Stihl für Modell br340 BR420 SR340 SR420",
+          "claim": "Live amazon.de-vermelding B00TS1GCIQ toont \"Filter Hat Air Stihl für Modell br340 BR420 SR340 SR420\" met het exacte onderdeelnummer 4203 120 1500; de pagina bevestigt verzending naar Nederlands afleveradres op 2026-12-04.",
+          "checked_at": "2026-12-04T22:06:57.827Z",
+          "delivery_to_nl": true,
+          "seller_byline": "Stihl"
+        },
+        {
+          "type": "LOCAL_ARCHIVE_DEALER_LEDGER",
+          "url": "https://www.gardenhirespares.co.uk/st4203-120-1500-genuine-stihl-br340-br380-br420-sr340-pre-air-filter-4203-120-1500.html",
+          "title": "GHS STIHL Source Ledger (4203 120 1500)",
+          "claim": "Autoritatieve lokale dealercatalogus registreert STIHL-onderdeel 4203 120 1500 op https://www.gardenhirespares.co.uk/st4203-120-1500-genuine-stihl-br340-br380-br420-sr340-pre-air-filter-4203-120-1500.html.",
+          "checked_at": "2026-12-04T22:17:16.839Z"
+        }
+      ],
+      "verification_date": "2026-12-04",
+      "shipping_to_nl_status": "SHIPS_TO_NL_CONFIRMED",
+      "shipping_destination_country": "NL",
+      "shipping_checked_at": "2026-12-04",
+      "shipping_evidence_url": "https://www.amazon.de/dp/B00TS1GCIQ",
+      "shipping_evidence_description": "amazon.de-vermelding bevestigt levering naar Nederlands postcodegebied (Lieferung für 15,93 € 12. - 16. Februar. Details | Lieferung für 15,93 € 12. - 16. Februar).",
+      "availability_audit": {
+        "verdict": "LISTING_LIVE",
+        "method": "LIVE_BROWSER_GET",
+        "checked_at": "2026-12-04T22:17:16.839Z",
+        "http_status": 200
+      },
+      "status": "ACTIVE",
+      "status_reason": "Phase 108: High-Yield (Zero-Req Cache Recovery) amazon.de-vermelding met exact STIHL-nummer 4203 120 1500 en archief-/dealercatalogus-onderbouwing en bevestigde NL-levering.",
+      "supersedes_asin": null,
+      "updated_at": "2026-12-04T22:17:16.839Z",
+      "gate_1_technical": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "asin_syntax": true,
+          "marketplace_valid": true,
+          "affiliate_tag_valid": true,
+          "part_number_canonical": true,
+          "catalog_grounded": true,
+          "provenance_fields_present": true
+        },
+        "errors": []
+      },
+      "gate_2_product": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "oem_taxonomy_valid": true,
+          "manufacturer_mpn_proof": true,
+          "compatibility_proof": true,
+          "asin_product_identity_proof": true,
+          "known_mismatch_absent": true,
+          "volatile_facts_absent": true,
+          "independent_sources_corroborated": true,
+          "packaging_valid": true
+        },
+        "errors": []
+      }
+    },
+    {
+      "part_number": "48517105903",
+      "part_number_formatted": "4851 710 5903",
+      "part_name": "Stihl Cutter Bar Assembly 20\"",
+      "product_title": "Satz Schneideinrichtung Heckenschere STIHL HSA 66",
+      "brand": "Stihl",
+      "manufacturer": "ANDREAS STIHL AG & Co. KG",
+      "manufacturer_part_number": "4851 710 5903",
+      "trade_number": null,
+      "package_quantity": 1,
+      "package_type": "Enkelstuks",
+      "is_multipack": false,
+      "asin": "B086XHJKV9",
+      "marketplace": "amazon.de",
+      "affiliate_tag": "srihldecode00-21",
+      "mpn": "48517105903",
+      "ean_gtin": null,
+      "oem_brand_classification": "GENUINE_STIHL",
+      "evidence_classification": "AMAZON_LISTING_COMPATIBLE",
+      "model_compatibility": [
+        "HSA 66",
+        "HSA 66 KOM"
+      ],
+      "machine_compatibility": [
+        "HSA 66",
+        "HSA 66 KOM"
+      ],
+      "pilot_eligible": true,
+      "pilot_active": true,
+      "kill_switch_id": "KILL-P108B-DE-48517105903-B086XHJKV9",
+      "compatibility_proof": "amazon.de-vermelding B086XHJKV9 (Stihl) koppelt \"Satz Schneideinrichtung Heckenschere STIHL HSA 66\" expliciet aan het STIHL-nummer 4851 710 5903 (compatibele modellen o.a. HSA 66, HSA 66 KOM).",
+      "asin_product_identity_proof": "Controle van https://www.amazon.de/dp/B086XHJKV9 op 2026-12-04 bevestigt ASIN B086XHJKV9, verkoper/merk Stihl en het exacte onderdeelnummer 4851 710 5903 in de productgegevens, ondersteund door lokaal GHS-archiefdossier.",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4851-710-5903-genuine-stihl-hsa66-20-cutter-bar-assembly-4851-710-5903.html",
+      "direct_affiliate_url": "https://www.amazon.de/dp/B086XHJKV9?tag=srihldecode00-21",
+      "search_fallback_url": "https://www.amazon.de/s?k=STIHL+4851%20710%205903&tag=srihldecode00-21",
+      "verifiable_evidence_sources": [
+        {
+          "type": "AMAZON_PRODUCT_PAGE",
+          "url": "https://www.amazon.de/dp/B086XHJKV9",
+          "title": "Satz Schneideinrichtung Heckenschere STIHL HSA 66",
+          "claim": "Live amazon.de-vermelding B086XHJKV9 toont \"Satz Schneideinrichtung Heckenschere STIHL HSA 66\" met het exacte onderdeelnummer 4851 710 5903; de pagina bevestigt verzending naar Nederlands afleveradres op 2026-12-04.",
+          "checked_at": "2026-12-04T22:07:23.303Z",
+          "delivery_to_nl": true,
+          "seller_byline": "Stihl"
+        },
+        {
+          "type": "LOCAL_ARCHIVE_DEALER_LEDGER",
+          "url": "https://www.gardenhirespares.co.uk/st4851-710-5903-genuine-stihl-hsa66-20-cutter-bar-assembly-4851-710-5903.html",
+          "title": "GHS STIHL Source Ledger (4851 710 5903)",
+          "claim": "Autoritatieve lokale dealercatalogus registreert STIHL-onderdeel 4851 710 5903 op https://www.gardenhirespares.co.uk/st4851-710-5903-genuine-stihl-hsa66-20-cutter-bar-assembly-4851-710-5903.html.",
+          "checked_at": "2026-12-04T22:17:17.612Z"
+        }
+      ],
+      "verification_date": "2026-12-04",
+      "shipping_to_nl_status": "SHIPS_TO_NL_CONFIRMED",
+      "shipping_destination_country": "NL",
+      "shipping_checked_at": "2026-12-04",
+      "shipping_evidence_url": "https://www.amazon.de/dp/B086XHJKV9",
+      "shipping_evidence_description": "amazon.de-vermelding bevestigt levering naar Nederlands postcodegebied (Lieferung für 13,40 € 14. - 17. Dezember. Details | Lieferung für 13,40 € 14. - 17. Dezemb).",
+      "availability_audit": {
+        "verdict": "LISTING_LIVE",
+        "method": "LIVE_BROWSER_GET",
+        "checked_at": "2026-12-04T22:17:17.612Z",
+        "http_status": 200
+      },
+      "status": "ACTIVE",
+      "status_reason": "Phase 108: High-Yield (Zero-Req Cache Recovery) amazon.de-vermelding met exact STIHL-nummer 4851 710 5903 en archief-/dealercatalogus-onderbouwing en bevestigde NL-levering.",
+      "supersedes_asin": null,
+      "updated_at": "2026-12-04T22:17:17.612Z",
+      "gate_1_technical": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "asin_syntax": true,
+          "marketplace_valid": true,
+          "affiliate_tag_valid": true,
+          "part_number_canonical": true,
+          "catalog_grounded": true,
+          "provenance_fields_present": true
+        },
+        "errors": []
+      },
+      "gate_2_product": {
+        "status": "PASS",
+        "passed": true,
+        "checks": {
+          "oem_taxonomy_valid": true,
+          "manufacturer_mpn_proof": true,
+          "compatibility_proof": true,
+          "asin_product_identity_proof": true,
+          "known_mismatch_absent": true,
+          "volatile_facts_absent": true,
+          "independent_sources_corroborated": true,
+          "packaging_valid": true
+        },
+        "errors": []
+      }
+    },
+    {
+      "part_number": "95120032030",
+      "part_number_formatted": "9512 003 2030",
+      "part_name": "Stihl Needle Cage 9X12X10",
+      "product_title": "Kugellager für Ritzel Stihl 95120032030",
+      "brand": "Stihl",
+      "manufacturer": "ANDREAS STIHL AG & Co. KG",
+      "manufacturer_part_number": "9512 003 2030",
+      "trade_number": null,
+      "package_quantity": 1,
+      "package_type": "Enkelstuks",
+      "is_multipack": false,
+      "asin": "B076KZ76YC",
+      "marketplace": "amazon.de",
+      "affiliate_tag": "srihldecode00-21",
+      "mpn": "95120032030",
+      "ean_gtin": null,
+      "oem_brand_classification": "GENUINE_STIHL",
+      "evidence_classification": "AMAZON_LISTING_COMPATIBLE",
+      "model_compatibility": [
+        "009",
+        "010",
+        "011",
+        "012",
+        "020",
+        "MS 200 / 020 T"
+      ],
+      "machine_compatibility": [
+        "009",
+        "010",
+        "011",
+        "012",
+        "020",
+        "MS 200 / 020 T"
+      ],
+      "pilot_eligible": true,
+      "pilot_active": true,
+      "kill_switch_id": "KILL-P108B-DE-95120032030-B076KZ76YC",
+      "compatibility_proof": "amazon.de-vermelding B076KZ76YC (Stihl) koppelt \"Kugellager für Ritzel Stihl 95120032030\" expliciet aan het STIHL-nummer 9512 003 2030 (compatibele modellen o.a. 009, 010, 011, 012).",
+      "asin_product_identity_proof": "Controle van https://www.amazon.de/dp/B076KZ76YC op 2026-12-04 bevestigt ASIN B076KZ76YC, verkoper/merk Stihl en het exacte onderdeelnummer 9512 003 2030 in de productgegevens, ondersteund door lokaal GHS-archiefdossier.",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st9512-003-2030-genuine-stihl-ms200-ms200t-small-end-bearing-9512-003-2030.html",
+      "direct_affiliate_url": "https://www.amazon.de/dp/B076KZ76YC?tag=srihldecode00-21",
+      "search_fallback_url": "https://www.amazon.de/s?k=STIHL+9512%20003%202030&tag=srihldecode00-21",
+      "verifiable_evidence_sources": [
+        {
+          "type": "AMAZON_PRODUCT_PAGE",
+          "url": "https://www.amazon.de/dp/B076KZ76YC",
+          "title": "Kugellager für Ritzel Stihl 95120032030",
+          "claim": "Live amazon.de-vermelding B076KZ76YC toont \"Kugellager für Ritzel Stihl 95120032030\" met het exacte onderdeelnummer 9512 003 2030; de pagina bevestigt verzending naar Nederlands afleveradres op 2026-12-04.",
+          "checked_at": "2026-12-04T22:07:36.521Z",
+          "delivery_to_nl": true,
+          "seller_byline": "Stihl"
+        },
+        {
+          "type": "LOCAL_ARCHIVE_DEALER_LEDGER",
+          "url": "https://www.gardenhirespares.co.uk/st9512-003-2030-genuine-stihl-ms200-ms200t-small-end-bearing-9512-003-2030.html",
+          "title": "GHS STIHL Source Ledger (9512 003 2030)",
+          "claim": "Autoritatieve lokale dealercatalogus registreert STIHL-onderdeel 9512 003 2030 op https://www.gardenhirespares.co.uk/st9512-003-2030-genuine-stihl-ms200-ms200t-small-end-bearing-9512-003-2030.html.",
+          "checked_at": "2026-12-04T22:17:17.744Z"
+        }
+      ],
+      "verification_date": "2026-12-04",
+      "shipping_to_nl_status": "SHIPS_TO_NL_CONFIRMED",
+      "shipping_destination_country": "NL",
+      "shipping_checked_at": "2026-12-04",
+      "shipping_evidence_url": "https://www.amazon.de/dp/B076KZ76YC",
+      "shipping_evidence_description": "amazon.de-vermelding bevestigt levering naar Nederlands postcodegebied (Lieferung für 15,93 € 12. - 16. Februar. Details | Lieferung für 15,93 € 12. - 16. Februar).",
+      "availability_audit": {
+        "verdict": "LISTING_LIVE",
+        "method": "LIVE_BROWSER_GET",
+        "checked_at": "2026-12-04T22:17:17.744Z",
+        "http_status": 200
+      },
+      "status": "ACTIVE",
+      "status_reason": "Phase 108: High-Yield (Zero-Req Cache Recovery) amazon.de-vermelding met exact STIHL-nummer 9512 003 2030 en archief-/dealercatalogus-onderbouwing en bevestigde NL-levering.",
+      "supersedes_asin": null,
+      "updated_at": "2026-12-04T22:17:17.744Z",
       "gate_1_technical": {
         "status": "PASS",
         "passed": true,

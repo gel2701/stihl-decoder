@@ -178,6 +178,7 @@ export const currentProductionSuites = [
   'tests/phase107b_public_variant_parts.test.js',
   'tests/phase105_bulk_matching_engine.test.js',
   'tests/phase106_bulk_expansion_engine.test.js',
+  'tests/phase108_ebay_recovery.test.js',
   'tests/phase86_1_affiliate_click_recovery.test.js',
   'tests/phase81_1_offer_visibility.test.js',
   'tests/phase81_2_homepage_parts_ux.test.js',
