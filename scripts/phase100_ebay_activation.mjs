@@ -102,6 +102,11 @@ const memoryGuard = new ContainerMemoryGuard({
   processBudgetMb: MEMORY_BUDGET_MB,
   containerLimitMb: CONTAINER_LIMIT_MB
 });
+const writeJsonAtomic = (file, value) => {
+  const tmp = `${file}.${process.pid}.${Math.random().toString(36).slice(2, 8)}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify(value, null, 2) + '\n', 'utf8');
+  fs.renameSync(tmp, file);
+};
 const countStore = doc => {
   const offers = Array.isArray(doc?.offers) ? doc.offers : [];
   const active = offers.filter(offer => offer.status === 'ACTIVE');
@@ -260,7 +265,8 @@ let peakRssMb = rssMb();
 
 const persistProgress = () => {
   progress.updated_at = new Date().toISOString();
-  fs.writeFileSync(PROGRESS_FILE, JSON.stringify(progress, null, 2) + '\n', 'utf8');
+  // Phase 108D: atomic checkpoint (tmp + rename), never a half-written file.
+  writeJsonAtomic(PROGRESS_FILE, progress);
 };
 
 const writeInterimResult = () => {
@@ -404,7 +410,7 @@ const writeResult = (complete, options = {}) => {
     evidence_registry: evidenceRegistry.summary()
   };
 
-  fs.writeFileSync(RESULT_FILE, JSON.stringify(report, null, 2) + '\n', 'utf8');
+  writeJsonAtomic(RESULT_FILE, report);
   return report;
 };
 
