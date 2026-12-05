@@ -193,7 +193,8 @@ export const currentProductionSuites = [
   'tests/multi_marketplace_buttons.test.js',
   'tests/phase91_model_recovery_passport.test.js',
   'tests/de1_german_market.test.js',
-  'tests/de2_de_activation.test.js'
+  'tests/de2_de_activation.test.js',
+  'tests/passport_model_data_integrity.test.js'
 ];
 
 console.log('===============================================================');

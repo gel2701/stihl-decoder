@@ -14,6 +14,10 @@ import { OfficialSerialAliasResolver } from './OfficialSerialAliasResolver.js';
 import { getModelVerificationSummary } from './canonicalData.js';
 import { resolveMachineClassification } from './driveClassification.js';
 import {
+  resolveTechnicalFields,
+  buildSeparatedEvidenceStatuses
+} from './TechnicalFieldResolver.js';
+import {
   buildPublicEvidenceFields,
   buildPublicEvidenceFieldMap,
   buildPublicEvidenceMeta,
@@ -573,13 +577,6 @@ export function analyzeModelQuery(modelStr, database, options = {}) {
     category,
     modelPrefix: norm.prefix
   });
-  const publicSourceSummary = specsTarget ? buildPublicSourceSummary(specsTarget, database) : null;
-  const sourceStatus = publicSourceSummary?.primaryStatus || (verification ? verification.dataStatus : 'PRIMARY_SOURCE_PENDING');
-  const sourceStatusLabel = publicSourceSummary?.display_fact_count
-    ? `Bronstatus: ${publicSourceSummary.summaryLabel}`
-    : verification
-      ? `Bronstatus: ${verification.badgeLabel}`
-      : 'Bronstatus: Nog niet betrouwbaar gedocumenteerd';
   const isLinkedModel = matchedModelSpec && (matchedModelSpec.data_status === 'EVIDENCE_STORE_LINKED');
   const enteredVariant = options.enteredVariant || (norm.variant ? norm.canonicalQuery : null);
   const variantSuffix = options.variantSuffix || (norm.variant || null);
@@ -598,6 +595,47 @@ export function analyzeModelQuery(modelStr, database, options = {}) {
   const identityStatus = variantUnconfirmed
     ? 'VARIANT_UNCONFIRMED'
     : ((matchedModelSpec || overlayModelKey || indexedIdentity || relationship) ? 'MODEL_CONFIRMED' : 'UNKNOWN');
+
+  const resolvedFields = resolveTechnicalFields({
+    variant: enteredVariant || resolvedModelName,
+    model: resolvedModelName,
+    baseModel: matchedModelSpec?.model_name || norm.baseModel || resolvedModelName,
+    resolvedModel: resolvedModelName,
+    exactModelObj: matchedModelSpec || overlayModel,
+    identityStatus,
+    modelIdentityStatus: identityStatus,
+    modelResolution,
+    category,
+    prefixCode,
+    driveClassification,
+    publicEvidenceFields: overlaySpecs.publicEvidenceFields,
+    publicEvidenceFacts: overlaySpecs.publicFacts
+  }, database);
+
+  const mergedTechnicalSpecs = Object.keys(resolvedFields.technicalSpecs || {}).length > 0
+    ? sanitizeModelSpecifications(resolvedFields.technicalSpecs, category, resolvedModelName)
+    : overlaySpecs.technicalSpecs;
+  const effectivePublicEvidenceFields = Object.keys(resolvedFields.publicEvidenceFields || {}).length > 0
+    ? resolvedFields.publicEvidenceFields
+    : overlaySpecs.publicEvidenceFields;
+  const effectivePublicFacts = Array.isArray(resolvedFields.publicFacts) && resolvedFields.publicFacts.length > 0
+    ? resolvedFields.publicFacts
+    : overlaySpecs.publicFacts;
+  const publicSourceSummary = resolvedFields.publicSourceSummary || (specsTarget ? buildPublicSourceSummary(specsTarget, database) : null);
+  const sourceStatus = publicSourceSummary?.primaryStatus || (verification ? verification.dataStatus : 'PRIMARY_SOURCE_PENDING');
+  const sourceStatusLabel = publicSourceSummary?.display_fact_count
+    ? `Bronstatus: ${publicSourceSummary.summaryLabel}`
+    : verification
+      ? `Bronstatus: ${verification.badgeLabel}`
+      : 'Bronstatus: Nog niet betrouwbaar gedocumenteerd';
+  const resolvedSeriesCode = relationship
+    ? relationship.series_code
+    : (resolvedFields.seriesCode || (matchedModelSpec ? matchedModelSpec.series_code : null));
+  const modelEvidenceStatuses = buildSeparatedEvidenceStatuses({
+    modelIdentityStatus: identityStatus,
+    identityStatus,
+    technicalSpecs: mergedTechnicalSpecs
+  }, resolvedFields);
 
   const dbModelsList = database.models || [];
   const canonicalModelObj = matchedModelSpec || (resolvedModelName ? findModelInDatabase(resolvedModelName, dbModelsList, database.aliases) : null);
@@ -641,7 +679,7 @@ export function analyzeModelQuery(modelStr, database, options = {}) {
     passportEligible: Boolean(resolvedModelName),
     variants: Array.isArray(canonicalModelObj?.variants) ? canonicalModelObj.variants : [],
     aliases: Array.isArray(canonicalModelObj?.aliases) ? canonicalModelObj.aliases : [],
-    seriesCode: relationship ? relationship.series_code : (matchedModelSpec ? matchedModelSpec.series_code : null),
+    seriesCode: resolvedSeriesCode,
     canonicalModelPath,
     canonicalPartsPath,
     directParts,
@@ -652,14 +690,14 @@ export function analyzeModelQuery(modelStr, database, options = {}) {
     driveClassification,
     fuel_type: driveClassification.drive_type,
     fuel_type_label: driveClassification.display_label,
-    hasPrimaryDoc: Boolean(verification && verification.hasPrimaryDocument),
+    hasPrimaryDoc: Boolean((verification && verification.hasPrimaryDocument) || publicSourceSummary?.has_primary_document),
     confidenceLabel: variantUnconfirmed
       ? 'Basismodel herkend (uitvoering niet afzonderlijk bevestigd)'
       : (matchedModelSpec || overlayModelKey || indexedIdentity ? 'Exact model gevonden' : 'Gerelateerde modelverwijzing'),
     modelResolution,
     publicEvidenceSummary: publicSourceSummary,
-    publicEvidenceFields: overlaySpecs.publicEvidenceFields,
-    publicEvidenceFacts: overlaySpecs.publicFacts,
+    publicEvidenceFields: effectivePublicEvidenceFields,
+    publicEvidenceFacts: effectivePublicFacts,
     relationship: relationship ? {
       type: relationship.relationship_type,
       relatedModel: relationship.related_model_name,
@@ -667,7 +705,12 @@ export function analyzeModelQuery(modelStr, database, options = {}) {
       specInheritance: relationship.spec_inheritance || false,
       notes: relationship.notes
     } : null,
-    technicalSpecs: overlaySpecs.technicalSpecs,
+    technicalSpecs: mergedTechnicalSpecs,
+    fieldResolution: {
+      tier: resolvedFields.resolutionTier,
+      fields: resolvedFields.fieldProvenance
+    },
+    evidenceStatuses: modelEvidenceStatuses,
     safeTechnicalPreview: { available: false, mode: 'PROBABLE_SERIES_PREVIEW', fields: [] },
     basic_classification: basicClassification,
     typoNotice: options.typoNotice || null
@@ -825,7 +868,32 @@ export function analyzeSerialNumber(serialStr, database, counterfeitEvaluation, 
     category
   });
 
-  const publicSourceSummary = overlayModelKey ? buildPublicSourceSummary(overlayModelKey, database) : null;
+  const resolvedSerialFields = isModelConfirmedOrIdentified
+    ? resolveTechnicalFields({
+        variant: exactModel || resolvedModelName || modelName,
+        model: modelName,
+        baseModel: (anchorCanonicalModel || modelData)?.model_name || resolvedModelName,
+        resolvedModel: resolvedModelName,
+        exactModelObj: anchorCanonicalModel || modelData || null,
+        identityStatus,
+        modelIdentityStatus: identityStatus,
+        category,
+        driveClassification,
+        publicEvidenceFields: overlaySpecs.publicEvidenceFields,
+        publicEvidenceFacts: overlaySpecs.publicFacts
+      }, database)
+    : null;
+
+  const mergedSerialSpecs = isModelConfirmedOrIdentified && resolvedSerialFields && Object.keys(resolvedSerialFields.technicalSpecs || {}).length > 0
+    ? sanitizeModelSpecifications(resolvedSerialFields.technicalSpecs, category, modelName)
+    : overlaySpecs.technicalSpecs;
+  const effectiveSerialPublicFields = isModelConfirmedOrIdentified && resolvedSerialFields && Object.keys(resolvedSerialFields.publicEvidenceFields || {}).length > 0
+    ? resolvedSerialFields.publicEvidenceFields
+    : overlaySpecs.publicEvidenceFields;
+  const effectiveSerialPublicFacts = isModelConfirmedOrIdentified && resolvedSerialFields && Array.isArray(resolvedSerialFields.publicFacts) && resolvedSerialFields.publicFacts.length > 0
+    ? resolvedSerialFields.publicFacts
+    : overlaySpecs.publicFacts;
+  const publicSourceSummary = resolvedSerialFields?.publicSourceSummary || (overlayModelKey ? buildPublicSourceSummary(overlayModelKey, database) : null);
   const sourceStatus = officialAnchor
     ? 'OFFICIAL_STIHL_LOOKUP'
     : (isModelConfirmedOrIdentified && publicSourceSummary?.display_fact_count
@@ -893,6 +961,13 @@ export function analyzeSerialNumber(serialStr, database, counterfeitEvaluation, 
             : (rangeSemanticLevel === 'MODEL_FAMILY_RANGE' ? 'MODEL_FAMILY_RANGE' : 'HISTORICAL_SERIAL_RANGE'))
         : 'FORMAT_ONLY'));
 
+  const serialAnchorSeriesCode = officialAnchor
+    ? (resolvedSerialFields?.seriesCode || officialAnchor.series_code || anchorCanonicalModel?.series_code || null)
+    : (rangeMatch?.range_id || (rangeMatch?.model_id ? database.models?.find((m) => m.id === rangeMatch.model_id)?.series_code : null));
+  const resolvedTopSeriesCode = isModelConfirmedOrIdentified
+    ? (resolvedSerialFields?.seriesCode || officialAnchor?.series_code || anchorCanonicalModel?.series_code || modelData?.series_code || null)
+    : null;
+
   const safeTechnicalPreview = buildSafeTechnicalPreview(
     {
       modelIdentityStatus: identityStatus,
@@ -903,9 +978,7 @@ export function analyzeSerialNumber(serialStr, database, counterfeitEvaluation, 
         rangeModelId: officialAnchor ? (officialAnchor.canonical_model_id || null) : (rangeMatch?.model_id || null),
         level: resolutionLevel
       },
-      seriesCode: officialAnchor
-        ? (anchorCanonicalModel?.series_code || '1128')
-        : (rangeMatch?.range_id || (rangeMatch?.model_id ? database.models?.find((m) => m.id === rangeMatch.model_id)?.series_code : null)),
+      seriesCode: serialAnchorSeriesCode,
       category,
       driveClassification,
       fuel_type_label: driveClassification.display_label
@@ -946,6 +1019,7 @@ export function analyzeSerialNumber(serialStr, database, counterfeitEvaluation, 
     resolvedModel: resolvedModelName,
     confirmedModel: confirmedModel ? confirmedModel.model_name : null,
     exactModel,
+    seriesCode: resolvedTopSeriesCode,
     canonicalModelPath: anchorCanonicalModelPath,
     canonicalPartsPath: anchorCanonicalPartsPath,
     directParts,
@@ -1035,13 +1109,25 @@ export function analyzeSerialNumber(serialStr, database, counterfeitEvaluation, 
     driveClassification,
     fuel_type: driveClassification.drive_type,
     fuel_type_label: driveClassification.display_label,
-    hasPrimaryDoc: Boolean(verification && verification.hasPrimaryDocument),
+    hasPrimaryDoc: Boolean((verification && verification.hasPrimaryDocument) || publicSourceSummary?.has_primary_document),
     publicEvidenceSummary: isModelConfirmedOrIdentified ? publicSourceSummary : null,
-    publicEvidenceFields: isModelConfirmedOrIdentified ? overlaySpecs.publicEvidenceFields : {},
-    publicEvidenceFacts: isModelConfirmedOrIdentified ? overlaySpecs.publicFacts : [],
+    publicEvidenceFields: isModelConfirmedOrIdentified ? effectiveSerialPublicFields : {},
+    publicEvidenceFacts: isModelConfirmedOrIdentified ? effectiveSerialPublicFacts : [],
     technicalSpecs: isModelConfirmedOrIdentified
-      ? overlaySpecs.technicalSpecs
+      ? mergedSerialSpecs
       : {},
+    fieldResolution: resolvedSerialFields ? {
+      tier: resolvedSerialFields.resolutionTier,
+      fields: resolvedSerialFields.fieldProvenance
+    } : null,
+    evidenceStatuses: buildSeparatedEvidenceStatuses({
+      cleanedSerial: serialStr,
+      modelIdentityStatus: identityStatus,
+      identitySource,
+      estimatedYears,
+      factory: factoryData,
+      technicalSpecs: isModelConfirmedOrIdentified ? mergedSerialSpecs : {}
+    }, resolvedSerialFields),
     safeTechnicalPreview,
     basic_classification: isModelConfirmedOrIdentified ? basicClassification : null,
     counterfeitCheck: counterfeitEvaluation || { isCounterfeit: false, riskLevel: 'LOW', reason: 'Geen risico gedetecteerd.' },
