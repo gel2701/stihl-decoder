@@ -24,6 +24,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { VerifiedOfferRegistry } from '../affiliate/VerifiedOfferRegistry.js';
+import { getEbayOfferStorePath } from '../affiliate/AffiliateStoragePaths.js';
+import { loadEbayOfferStore } from '../affiliate/EbayOfferStore.js';
 import { normalizePartNumber } from '../seo/KeywordIntelligence.js';
 import { PartNormalizer } from './PartNormalizer.js';
 
@@ -31,6 +33,16 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../..');
 
 let cachedIndex = null;
+let cachedEbayStorePath = null;
+let cachedEbayStoreMtimeMs = null;
+
+function readMtimeMs(filePath) {
+  try {
+    return fs.statSync(filePath).mtimeMs;
+  } catch {
+    return null;
+  }
+}
 
 function readJson(relativePath) {
   return JSON.parse(fs.readFileSync(path.join(ROOT, relativePath), 'utf8'));
@@ -41,8 +53,13 @@ function buildIndex() {
   const amazonRegistry = new VerifiedOfferRegistry({ productionActivationAllowed: activationEnabled });
   amazonRegistry.importRegistry(readJson('data/affiliate/verified_amazon_registry.json'));
 
+  const ebayStorePath = getEbayOfferStorePath();
+  const ebayStore = fs.existsSync(ebayStorePath)
+    ? loadEbayOfferStore(ebayStorePath)
+    : readJson('data/affiliate/ebay_offers.json');
+
   const ebayActive = new Set();
-  for (const offer of readJson('data/affiliate/ebay_offers.json').offers) {
+  for (const offer of (ebayStore.offers || [])) {
     if (offer.status !== 'ACTIVE') continue;
     const key = normalizePartNumber(offer.part_number);
     if (key) ebayActive.add(key);
@@ -80,7 +97,13 @@ function buildIndex() {
 }
 
 function ensureIndex() {
-  if (cachedIndex === null) cachedIndex = buildIndex();
+  const storePath = getEbayOfferStorePath();
+  const mtimeMs = readMtimeMs(storePath);
+  if (cachedIndex === null || cachedEbayStorePath !== storePath || cachedEbayStoreMtimeMs !== mtimeMs) {
+    cachedIndex = buildIndex();
+    cachedEbayStorePath = storePath;
+    cachedEbayStoreMtimeMs = mtimeMs;
+  }
   return cachedIndex;
 }
 
@@ -142,4 +165,6 @@ export function getVerifiedIndexedPart(partNumber) {
  */
 export function resetVerifiedPartNumberIndexCache() {
   cachedIndex = null;
+  cachedEbayStorePath = null;
+  cachedEbayStoreMtimeMs = null;
 }

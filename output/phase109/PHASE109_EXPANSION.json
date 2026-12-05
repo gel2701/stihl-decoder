@@ -1,0 +1,119 @@
+{
+  "phase": "109",
+  "generated_at": "2026-12-05T07:53:57.032Z",
+  "execution_status": "QUEUE_PREPARED_AWAITING_RENDER_SHELL",
+  "target_first_buy_links": 100,
+  "phase108_administrative_closure": {
+    "batch_a": {
+      "batch_id": "queue_50_render",
+      "processed": 40,
+      "new_active": 0,
+      "needs_evidence": 9,
+      "status": "COMPLETED"
+    },
+    "batch_b": {
+      "batch_id": "ebay_ne_146_render",
+      "processed": 146,
+      "accepted_ebay_nl": 3,
+      "needs_evidence": 142,
+      "already_active": 1,
+      "remaining": 0,
+      "rate_limited": false,
+      "status": "COMPLETED"
+    },
+    "open_needs_evidence_pool": {
+      "count": 142,
+      "file": "output/phase108/enriched_ebay_146_candidates.json",
+      "reinvestigation_policy": "ONLY_ON_NEW_INDEPENDENT_EVIDENCE_OR_ALTERNATIVE_LISTING"
+    }
+  },
+  "reconciliation_local": {
+    "environment_scope": "LOCAL_ARCHIVE_ONLY",
+    "archive_ebay_active": 7894,
+    "archive_ebay_nl": 5619,
+    "archive_ebay_de": 2275,
+    "archive_combined_buyable_parts": 3554,
+    "render_shell_reported": {
+      "ebay_active": 7973,
+      "ebay_nl": 5662,
+      "ebay_de": 2311,
+      "delta_vs_archive": 79,
+      "proven_batch_b_accepted": 3,
+      "unattributed_render_disk_delta": 76,
+      "note": "76 extra aanbiedingen bevinden zich op /var/data/affiliate/ebay_offers.json op Render en zijn lokaal niet direct leesbaar; --mode reconcile op Render wijst uitsluitend aantoonbaar bewezen batchrecords toe."
+    }
+  },
+  "discovery_pool": {
+    "catalog_total": 18480,
+    "combined_buyable_before": 3554,
+    "zero_link_before": 14926,
+    "indexed_targets": 14926,
+    "indexed_lookup_mpns": 14926,
+    "eligible_never_researched_zero_link": 14129,
+    "queued_parts_across_batches": 1000,
+    "batch_size": 200,
+    "batches": [
+      {
+        "batch_id": "phase109_batch_01_200",
+        "file": "output/phase109/batches/phase109_batch_01_200.json",
+        "part_count": 200,
+        "gsc_priority_count": 200,
+        "repair_wear_count": 198,
+        "ghs_backed_count": 90
+      },
+      {
+        "batch_id": "phase109_batch_02_200",
+        "file": "output/phase109/batches/phase109_batch_02_200.json",
+        "part_count": 200,
+        "gsc_priority_count": 200,
+        "repair_wear_count": 13,
+        "ghs_backed_count": 121
+      },
+      {
+        "batch_id": "phase109_batch_03_200",
+        "file": "output/phase109/batches/phase109_batch_03_200.json",
+        "part_count": 200,
+        "gsc_priority_count": 200,
+        "repair_wear_count": 0,
+        "ghs_backed_count": 75
+      },
+      {
+        "batch_id": "phase109_batch_04_200",
+        "file": "output/phase109/batches/phase109_batch_04_200.json",
+        "part_count": 200,
+        "gsc_priority_count": 200,
+        "repair_wear_count": 0,
+        "ghs_backed_count": 0
+      },
+      {
+        "batch_id": "phase109_batch_05_200",
+        "file": "output/phase109/batches/phase109_batch_05_200.json",
+        "part_count": 200,
+        "gsc_priority_count": 121,
+        "repair_wear_count": 79,
+        "ghs_backed_count": 79
+      }
+    ],
+    "sweep_count": 58,
+    "reserved_safety_margin_calls": 500
+  },
+  "public_reachability_local": {
+    "ebay_store_path": "data/affiliate/ebay_offers.json",
+    "combined_active_parts": 3554,
+    "model_page_reachable_parts": 3311,
+    "part_index_entries": 3554,
+    "total_public_reachable_active_parts": 3554,
+    "unreachable_active_parts": 0
+  },
+  "render_shell_commands": [
+    "cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode reconcile --out-dir /var/data/phase109",
+    "cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode live --out-dir /var/data/phase109 --safety-margin 500 --batch-id phase109_sweeps_and_b01 --input output/phase109/batches/phase109_batch_01_200.json"
+  ],
+  "production_activations": {
+    "status": "NOT_EXECUTED",
+    "new_active_ebay_nl": 0,
+    "new_active_ebay_de": 0,
+    "new_first_buy_links": 0,
+    "browse_calls_spent": 0
+  }
+}

@@ -286,7 +286,7 @@ export class EbayBrowseApiClient {
         // Phase 80: deliveryCountry:NL restricts results to items that can be
         // delivered to NL; the successful response is recorded as evidence.
         url.searchParams.set('filter', filter);
-        url.searchParams.set('limit', String(Math.max(1, Math.min(10, Number(searchParams.limit) || 10))));
+        url.searchParams.set('limit', String(Math.max(1, Math.min(200, Number(searchParams.limit) || 10))));
         this.lastQueryAt = Date.now();
         const response = await this.fetchFn(url.toString(), {
           headers: {
@@ -356,6 +356,123 @@ export class EbayBrowseApiClient {
     };
     this.partCache.set(key, result);
     return result;
+  }
+
+  /**
+   * Multi-result Browse sweep (up to 200 items per API call) for high-yield
+   * seller / series / category discovery via the inverted MPN index.
+   * Always enforces `deliveryCountry:NL` and valid EPN campaign URLs.
+   *
+   * @param {Object} params
+   * @param {string} params.query
+   * @param {string} [params.marketplace] EBAY_NL | EBAY_DE
+   * @param {string|null} [params.seller] seller username or 'ALL'
+   * @param {number} [params.limit=50]
+   * @param {number} [params.offset=0]
+   */
+  async searchSweep(params = {}) {
+    const fail = (error, extra = {}) => ({ success: false, summaries: [], total: 0, errors: [error], ...extra });
+    if (process.env.EBAY_ENABLED !== 'true') return fail('eBay disabled.');
+    if (!this.isConfigured() || !this.hasAffiliateConfig()) return fail('eBay Browse API not configured.');
+    const marketplaceId = ['EBAY_DE', 'EBAY_NL'].includes(params.marketplace) ? params.marketplace : this.marketplaceId;
+    if (!['EBAY_DE', 'EBAY_NL'].includes(marketplaceId)) return fail('Unsupported eBay marketplace.');
+    const query = String(params.query || '').trim();
+    if (!query) return fail('Valid sweep query required.');
+
+    const token = await this.getAccessToken();
+    if (!token) return fail(this.lastAuthError || 'Unable to acquire OAuth token for eBay Browse API.');
+
+    const seller = Object.prototype.hasOwnProperty.call(params, 'seller') ? params.seller : 'ALL';
+    const sellerFilter = seller && seller !== 'ALL' ? `,sellers:{${seller}}` : '';
+    const filter = `${BROWSE_DELIVERY_FILTER}${sellerFilter}`;
+    const endUserContext = this.buildEndUserContext();
+    const limit = Math.max(1, Math.min(200, Number(params.limit) || 50));
+    const offset = Math.max(0, Number(params.offset) || 0);
+
+    try {
+      const wait = 1000 - (Date.now() - this.lastQueryAt);
+      if (this.lastQueryAt && wait > 0) await this.sleepFn(wait);
+      const url = new URL(this.browseApiEndpoint);
+      url.searchParams.set('q', query);
+      url.searchParams.set('filter', filter);
+      url.searchParams.set('limit', String(limit));
+      if (offset > 0) url.searchParams.set('offset', String(offset));
+      this.lastQueryAt = Date.now();
+      const response = await this.fetchFn(url.toString(), {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'X-EBAY-C-MARKETPLACE-ID': marketplaceId,
+          'X-EBAY-C-ENDUSERCTX': endUserContext
+        }
+      });
+      if (!response.ok) {
+        return fail(`eBay Browse API returned HTTP ${response.status}`, {
+          http_status: response.status,
+          rate_limit: readRateLimitHeaders(response)
+        });
+      }
+      const body = await response.json();
+      const rawSummaries = Array.isArray(body.itemSummaries) ? body.itemSummaries : [];
+      const deliveryEvidence = buildBrowseDeliveryEvidence({
+        marketplaceId,
+        filter,
+        httpStatus: 200,
+        applied: true,
+        itemCount: rawSummaries.length,
+        queries: [query],
+        endUserContext
+      });
+      const summaries = [];
+      for (const item of rawSummaries) {
+        if (!item?.itemId) continue;
+        const affiliateUrl = this.buildAffiliateUrl(item.itemAffiliateWebUrl);
+        if (!affiliateUrl) continue;
+        if (item.estimatedAvailabilities?.some(a => a?.estimatedAvailabilityStatus === 'OUT_OF_STOCK')) continue;
+        const shipping = evaluateShippingEvidence({
+          shippingOptions: item.shippingOptions,
+          browseDeliveryEvidence: deliveryEvidence
+        });
+        if (shipping.status === SHIPPING_STATUS.DOES_NOT_SHIP) continue;
+        const logistics = collectShippingDestinations(item.shippingOptions);
+        summaries.push({
+          item_id: item.itemId,
+          title: String(item.title || ''),
+          mpn: item.mpn ?? '',
+          brand: item.brand ?? '',
+          manufacturer: item.manufacturer ?? '',
+          gtin: item.gtin ?? null,
+          aspects: Array.isArray(item.localizedAspects) ? item.localizedAspects : [],
+          seller_name: item.seller?.username ?? '',
+          item_price: this.parseAmount(item.price?.value),
+          currency: item.price?.currency ?? null,
+          shipping_cost_nl: shipping.shipping_cost_nl,
+          ships_to_nl: shipping.confirmed_to_nl,
+          shipping_status: shipping.status,
+          shipping_destinations: logistics.destinations,
+          shipping_evidence: { browse_delivery: deliveryEvidence },
+          evidence: { shipping: shipping.evidence },
+          item_url: affiliateUrl,
+          affiliate_url: affiliateUrl,
+          itemAffiliateWebUrl: affiliateUrl,
+          image_url: item.image?.imageUrl ?? null,
+          condition: item.condition ?? null,
+          quantity: Number.isFinite(Number(item.quantity)) ? Number(item.quantity) : null,
+          marketplace: marketplaceId,
+          marketplaceId: marketplaceId
+        });
+      }
+      return {
+        success: true,
+        summaries,
+        raw_count: rawSummaries.length,
+        total: Number.isFinite(Number(body.total)) ? Number(body.total) : rawSummaries.length,
+        delivery_evidence: deliveryEvidence,
+        rate_limit: readRateLimitHeaders(response),
+        errors: []
+      };
+    } catch {
+      return fail('eBay Browse API request failed.');
+    }
   }
 
   /**
