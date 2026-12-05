@@ -68,10 +68,10 @@ De laatst aantoonbare gecombineerde dekking in de repository is **3554** onderde
 
 ## Werkwijze
 
-1. Bestaande engine hergebruikt:  (TwoGateVerifier, HistoricalMismatches, GTIN-validatie, multipack- en NL-leveringsguards) is ongewijzigd in zijn oordeel; alleen de outputmap, fase-label en kill-switch-namespace zijn overschrijfbaar gemaakt zodat fases elkaar niet overschrijven.
-2.  ontsluit reeds gefetchte, reeds gecontroleerde listings uit de samengevoegde caches (phase87 t/m phase110): alleen listings die live staan, een buy-box hebben, niet naar NL-weigering zijn, STIHL noemen en in hun eigen titel precies één 11-cijferig STIHL-nummer voeren dat een canoniek catalogusonderdeel is.
+1. Bestaande engine hergebruikt: `scripts/phase104_amazon_worker.mjs` (TwoGateVerifier, HistoricalMismatches, GTIN-validatie, multipack- en NL-leveringsguards) is ongewijzigd in zijn oordeel; alleen de outputmap, fase-label en kill-switch-namespace zijn overschrijfbaar gemaakt zodat fases elkaar niet overschrijven.
+2. `scripts/phase110_amazon_backfill.mjs` ontsluit reeds gefetchte, reeds gecontroleerde listings uit de samengevoegde caches (phase87 t/m phase110): alleen listings die live staan, een buy-box hebben, niet naar NL-weigering zijn, STIHL noemen en in hun eigen titel precies één 11-cijferig STIHL-nummer voeren dat een canoniek catalogusonderdeel is.
 3. Die 541 leads (335 NL, 206 DE) zijn daarna door de bestaande engine opnieuw beoordeeld; 12 haalden alle poorten, de rest is met reden afgewezen (multipack, conflicterend MPN, componenttype, merk) of blijft NEEDS_EVIDENCE.
-4.  haalt, waar de host dat toelaat, nieuwe live evidence op (zoekresultaten + /dp/).
+4. `scripts/phase110_amazon_harvest.mjs` haalt, waar de host dat toelaat, nieuwe live evidence op (zoekresultaten + /dp/).
 
 ## Beperkingen van deze omgeving (transparant)
 
@@ -81,6 +81,6 @@ De laatst aantoonbare gecombineerde dekking in de repository is **3554** onderde
 
 ## Verificatie
 
-- : schoon (3.710 records, 0 overtredingen, 0 GTIN-fouten, 0 ongeautoriseerde ACTIVE-offers).
+- `scripts/check_affiliate_consistency.mjs`: schoon (3.710 records, 0 overtredingen, 0 GTIN-fouten, 0 ongeautoriseerde ACTIVE-offers).
 - Alle 3.452 bestaande ACTIVE-offers zijn byte-identiek gebleven; 0 verwijderd, 0 gewijzigd, 12 toegevoegd.
 - CI: quality-gate geslaagd. De overige drie checks (node-contract-tests, trust-audit, browser-e2e) falen in deze omgeving op precies dezelfde suites als op een onaangeraakte HEAD-checkout (geverifieerd via een aparte worktree): 10 suites falen identiek op HEAD, trust-audit wordt door de host om het geheugen afgebroken, browser-e2e geeft 37/12 op zowel HEAD als deze branch.
