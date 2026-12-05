@@ -142,7 +142,19 @@ Resultaat in deze workspace: **0 nieuwe Amazon-activaties** — er zijn geen nie
 | Stage A `scripts/check_affiliate_consistency.mjs` | exit 0, 0 lekken / 0 ongeautoriseerde ACTIVE |
 | Stage B `tests/affiliate_quality_gate.test.js` | 7/7 |
 | `npm run test:gate` | exit 0 |
+| `node scripts/audit_public_trust_claims.mjs` (solo) | 0 broken fragments, 0 CTA-mismatches, 0 unsupported claims, 0 drive-context-errors, 0 hold-link-leaks |
+| `node tests/run_current_production_tests.js` (lokaal) | **166/167** suites; de enige fout was `phase53a` (DB-hash) door gelijktijdig draaiende DB-schrijvende runs; solo **32/32** |
 | `git diff --check` | schoon |
+| Playwright e2e lokaal | **niet uitvoerbaar** in deze VM: `chrome-headless-shell` mist `libglib-2.0.so.0` en er is geen root/sudo om systeembibliotheken te installeren |
+
+### Vier CI-quality-gates op PR [#224](https://github.com/gel2701/stihl-decoder/pull/224) (`4b20d4b`)
+
+| Gate | Resultaat |
+|---|---|
+| `quality-gate` | ✅ success |
+| `trust-audit` | ✅ success |
+| `browser-e2e` | ✅ success (34 journeys, inclusief de nieuwe routechecks) |
+| `node-contract-tests` | zie hieronder |
 
 De nieuwe suite dekt: cgroup v2/v1/RSS-fallback en `max`/onbeperkt, lage capaciteit, stop vóór zware initialisatie, stop midden in de batch, checkpoint-resume zonder dubbele API-calls, gelijktijdige runners op één store, stale-lock-overname, atomaire checkpoints, OOM-veilige publicatie, bewijs-prioritering, CLI-gedrag (exit 4 vóór OAuth / exit 2 zonder credentials) en Amazon activation-first.
 
