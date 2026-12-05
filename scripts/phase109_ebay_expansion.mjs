@@ -11,8 +11,14 @@
  *                          SQLite or fitment shards), checks composite keys & checkpoints, and
  *                          writes phase109_reconcile.json.
  *   --mode live          : Loads ONLY compact_discovery_index.json + streams persistent store
- *                          (< 100 MiB startup RSS), writes checkpoint BEFORE calling eBay API, enforces
- *                          500-call safety margin, 150 MiB extra-RSS guard, HTTP 429 safe stop & resume.
+ *                          (< 100 MiB startup RSS), writes accepted offers to the store BEFORE the
+ *                          checkpoint marks a part done (Phase 109C durability gate), recovers
+ *                          checkpoint offers that never reached disk, enforces the 500-call safety
+ *                          margin, the container-wide memory headroom and an HTTP 429 safe stop/resume.
+ *   --mode recover       : Checkpoint/store consistency repair only (no new searches): every accepted
+ *                          offer in the batch checkpoint is compared with the exact composite keys in
+ *                          the persistent store and re-verified through the existing evidence and
+ *                          safety checks. Safe to run repeatedly; used before resuming Batch 4.
  *   --mode verify_public : Separate low-memory public buyability verification using streaming fitments
  *                          and VerifiedPartNumberIndex without holding 181k objects simultaneously.
  */
@@ -547,6 +553,12 @@ async function runLive(outDir) {
   const maxSweeps = argVal('--max-sweeps', null) ? Number(argVal('--max-sweeps')) : Infinity;
   const memoryBudgetMb = Number(argVal('--memory-budget-mb', '220'));
   const maxExtraRssMb = Number(argVal('--max-extra-rss-mb', '150'));
+  // Phase 109C: total container budget (Render Starter = 512 MiB) and headroom
+  // reserved for the web server that runs next to this batch process.
+  const memoryLimitMb = argVal('--memory-limit-mb', '512');
+  const memoryHeadroomMb = argVal('--memory-headroom-mb', '96');
+  const recoveryOnly = process.argv.includes('--recovery-only');
+  const checkpointEveryParts = Number(argVal('--checkpoint-every-parts', '5'));
   const runSweeps = !process.argv.includes('--no-sweeps');
   const dryRun = process.argv.includes('--dry-run');
   const reset = process.argv.includes('--reset');
@@ -562,6 +574,9 @@ async function runLive(outDir) {
     maxSweeps,
     memoryBudgetMb,
     maxExtraRssMb,
+    memoryLimitMb: memoryLimitMb === 'null' ? null : Number(memoryLimitMb),
+    memoryHeadroomMb: Number(memoryHeadroomMb),
+    checkpointEveryParts,
     dryRun,
     reset,
     skipQuotaCheck
@@ -586,7 +601,8 @@ async function runLive(outDir) {
     index,
     sweepTasks,
     directParts: directParts.slice(0, maxParts),
-    runSweeps
+    runSweeps,
+    recoveryOnly
   });
 
   console.log(JSON.stringify({
@@ -611,7 +627,11 @@ async function runLive(outDir) {
       search_quota: result.quota_after.search_quota,
       blocked: result.quota_after.blocked,
       resume_after: result.quota_after.resume_after
-    } : null
+    } : null,
+    recovery: result.recovery || null,
+    pending_recovery_offers: result.pending_recovery_offers ?? 0,
+    store_durability: result.store_durability || null,
+    memory_guard: result.memory_guard || null
   }, null, 2));
 
   if (result.exit_code && result.exit_code !== 0) {
@@ -630,6 +650,12 @@ async function main() {
   fs.mkdirSync(outDir, { recursive: true });
 
   if (mode === 'live') {
+    await runLive(outDir);
+    return;
+  }
+  if (mode === 'recover') {
+    // Consistency repair only: no sweeps, no new direct searches.
+    process.argv.push('--recovery-only', '--no-sweeps');
     await runLive(outDir);
     return;
   }
