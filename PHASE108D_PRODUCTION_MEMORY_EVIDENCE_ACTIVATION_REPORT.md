@@ -118,6 +118,16 @@ cd /opt/render/project/src && EBAY_ENABLED=true node --max-old-space-size=384 \
 2. een groter Render-plan (bijv. 1–2 GiB) — **vereist expliciete toestemming van de eigenaar**;
 3. de store in delen verwerken (kleinere batches) — de guard en checkpoints ondersteunen dat al.
 
+## 5b. Correctheid na de automatische review
+
+De automatische review op de PR kwam van de **ChatGPT Codex Connector**-app (repo-instelling, niet door ons aangevraagd; die start bij het openen van een PR). Alle drie de bevindingen waren terecht en zijn opgelost, zonder de normen te versoepelen:
+
+1. **Geheugenstop midden in de item-lus** markeerde het onderdeel als verwerkt (het `break` verliet alleen de item-lus). Nu verlaat een gelabelde `break parts` het onderdeel zelf, wordt de checkpoint atomair bewaard en blijft het onderbroken onderdeel onverwerkt; de hervatting onderzoekt hetzelfde item opnieuw (test 3b).
+2. **Lock met onleesbare houder** kon een levende lock van een andere runner wegnemen. De houder wordt nu volledig geschreven vóór publicatie (temp + `linkSync`, dus geen lege lock meer), een onleesbare lock is *bezet* tenzij aantoonbaar oud (2 s gratie), en een stale takeover verwijdert alleen de exact geïnspecteerde inode (dev+ino-controle).
+3. **Licht rapport** gebruikte de beginstand in plaats van de bijgewerkte forecast bij een geheugenstop; nu gebruikt ook het lichte rapport `storeCountsForecast` (alleen scalaire tellingen, geen extra store-load).
+
+Uitzetten van die automatische review: in de repo-/org-instellingen onder **Settings → GitHub Apps** (of chatgpt.com/codex/cloud/settings/general, "Code review") de ChatGPT Codex Connector voor deze repo uitschakelen. De review is geen voorwaarde voor deze PR en is niet als gate gebruikt.
+
 ## 6. Amazon activation-first
 
 Nieuw: `src/affiliate/AmazonActivationFirst.js`.
