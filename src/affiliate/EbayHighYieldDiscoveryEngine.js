@@ -1,0 +1,957 @@
+/**
+ * src/affiliate/EbayHighYieldDiscoveryEngine.js
+ *
+ * Phase 109 — Scalable Multi-Result & Inverted-Index eBay First-Buy Discovery Engine.
+ *
+ * Reuses all existing canonical safeguards and storage boundaries:
+ *  - EbayBrowseApiClient (searchSweep, searchItems, getItem, getRateLimitQuota)
+ *  - EbayHighVolumeEngine.evaluateOffer() + OfferEvidenceMatcher + EbayShippingEvidence
+ *  - EbayEvidenceRegistry & EbayShippingEvidenceRegistry (no duplicate getItem calls)
+ *  - EbayOfferStore.saveEbayOfferStore() (atomic, preserving all existing ACTIVE offers)
+ *  - Safety margin reservation (default 500 Browse calls) + immediate stop on HTTP 429
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+
+import { PartNormalizer } from '../parts/PartNormalizer.js';
+import { extractAllRaw11DigitMpns, formatPart, STRONG_MULTIPACK_RE } from './BulkMatchingEngine.js';
+import { OFFER_STATUSES, isBundleTitle } from './OfferEvidenceMatcher.js';
+import { EbayHighVolumeEngine } from './EbayHighVolumeEngine.js';
+import { EbayEvidenceRegistry } from './EbayEvidenceRegistry.js';
+import { EbayShippingEvidenceRegistry } from './EbayShippingEvidenceRegistry.js';
+import { ebayOfferKey, loadEbayOfferStore, saveEbayOfferStore } from './EbayOfferStore.js';
+import {
+  getEbayEvidenceRegistryPath,
+  getEbayOfferStorePath,
+  getEbayShippingEvidencePath
+} from './AffiliateStoragePaths.js';
+import { validateGtin } from './GtinValidator.js';
+import { loadSupersessionRelations } from './SupersessionOfferResolver.js';
+
+const norm = p => PartNormalizer.normalizePartNumber(p);
+const RATE_LIMIT_RE = /HTTP 429|Too many requests|rate limit/i;
+
+export const REPAIR_WEAR_RE = /\b(carburet+or|carburateur|vergaser|ignition|coil|module|ontsteking|z[uü]ndspule|spark\s*plug|bougie|filter|gasket|pakking|dichtung|seal|oliekeerring|simmerring|starter|recoil|rewind|clutch|koppeling|kupplung|oil\s*pump|oliepomp|[oö]lpumpe|cylinder|cilinder|zylinder|piston|zuiger|kolben|sprocket|kettenrad|muffler|uitlaat|auspuff|chain\s*brake|tensioner|manifold|intake|crankshaft|kurbelwelle|flywheel|hose|slang|schlauch|guide\s*bar|zaagblad|schwert|saw\s*chain|zaagketting|s[aä]gekette|mowing\s*head|maaikop|m[aä]hkopf|autocut|polycut|service\s*kit|bearing|lager|needle\s*cage|membran)\b/i;
+
+export const TOP_EBAY_SELLERS = Object.freeze({
+  EBAY_NL: [
+    'newgardenstore',
+    'qualitytools4sale',
+    'robzgarage',
+    'hatch4045',
+    'die-moped-metzger',
+    'daltonsatvs',
+    'customchainsawparts',
+    'soluzi56',
+    'shoresmallenginepartsandaccessories',
+    'dandrikop'
+  ],
+  EBAY_DE: [
+    'msg-parts',
+    'newgardenstore',
+    'die-moped-metzger',
+    'daltonsatvs',
+    'sawpartsbybechtold',
+    'saegenspezi_de'
+  ]
+});
+
+export const HIGH_YIELD_SWEEP_TERMS = Object.freeze([
+  // Top GSC priority never-researched prefixes (MS 201, MS 261, MS 880, MS 200, FS 90, BR 800)
+  { query: 'STIHL 1145', family: 'MS_201_1145', priority: 100 },
+  { query: 'STIHL 1141', family: 'MS_261_1141', priority: 98 },
+  { query: 'STIHL 1124', family: 'MS_880_1124', priority: 95 },
+  { query: 'STIHL 1129', family: 'MS_200_1129', priority: 94 },
+  { query: 'STIHL 4180', family: 'FS_90_131_4180', priority: 92 },
+  { query: 'STIHL 4282', family: 'BR_600_800_4282', priority: 90 },
+  { query: 'STIHL 4147', family: 'FS_240_460_4147', priority: 88 },
+  { query: 'STIHL 4237', family: 'HS_81_87_4237', priority: 86 },
+  { query: 'STIHL 4244', family: 'BR_350_450_4244', priority: 84 },
+  { query: 'STIHL 4224', family: 'TS_410_420_4224', priority: 82 },
+  { query: 'STIHL 0000', family: 'UNIVERSAL_0000', priority: 80 },
+  // Repair & wear keyword sweeps for broad MPN extraction
+  { query: 'STIHL Vergaser', family: 'REPAIR_CARB_DE', priority: 78 },
+  { query: 'STIHL Zündspule', family: 'REPAIR_IGNITION_DE', priority: 76 },
+  { query: 'STIHL Dichtung', family: 'REPAIR_GASKET_DE', priority: 74 },
+  { query: 'STIHL Luftfilter', family: 'REPAIR_FILTER_DE', priority: 72 },
+  { query: 'STIHL Starter', family: 'REPAIR_STARTER', priority: 70 },
+  { query: 'STIHL Kupplung', family: 'REPAIR_CLUTCH_DE', priority: 68 },
+  { query: 'STIHL Ölpumpe', family: 'REPAIR_OILPUMP_DE', priority: 66 },
+  { query: 'STIHL Zylinder', family: 'REPAIR_CYLINDER_DE', priority: 64 },
+  { query: 'STIHL Kettenrad', family: 'REPAIR_SPROCKET_DE', priority: 62 },
+  { query: 'STIHL Carburateur', family: 'REPAIR_CARB_NL', priority: 60 }
+]);
+
+const rssMb = () => Math.round(process.memoryUsage().rss / 1048576);
+
+function readJsonSafe(filePath, fallback = null) {
+  try {
+    return filePath && fs.existsSync(filePath)
+      ? JSON.parse(fs.readFileSync(filePath, 'utf8'))
+      : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeJsonAtomic(filePath, data, indent = 2) {
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  const tmp = `${filePath}.${process.pid}.${Math.random().toString(36).slice(2, 8)}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify(data, null, indent).replace(/\r\n/g, '\n') + '\n', 'utf8');
+  fs.renameSync(tmp, filePath);
+}
+
+function isRateLimitedError(res) {
+  if (!res || res.success) return false;
+  if (Number(res.http_status) === 429 || Number(res.rate_limit?.http_status) === 429) return true;
+  return Array.isArray(res.errors) && res.errors.some(e => RATE_LIMIT_RE.test(String(e || '')));
+}
+
+/**
+ * Collects parts that already completed full eBay Browse searches in Phase 96-108
+ * so Phase 109 prioritizes unresearched parts and skips exhausted direct lookups.
+ */
+export function collectResearchedPartSets(rootDir) {
+  const researched = new Set();
+  const blockedNe142 = new Map(); // part_number -> Set(item_id)
+
+  for (const phase of ['phase96', 'phase97', 'phase98', 'phase99', 'phase100', 'phase101']) {
+    const dir = path.join(rootDir, 'output', phase, 'batches');
+    if (!fs.existsSync(dir)) continue;
+    for (const file of fs.readdirSync(dir)) {
+      if (!file.endsWith('.json')) continue;
+      const doc = readJsonSafe(path.join(dir, file), null);
+      for (const entry of (doc?.per_part || [])) {
+        if (!entry || entry.unfinished || entry.error) continue;
+        const pn = norm(entry.part_number);
+        if (pn) researched.add(pn);
+      }
+    }
+  }
+
+  for (const batchFile of ['queue_50_render.json', 'ebay_ne_146_render.json']) {
+    const doc = readJsonSafe(path.join(rootDir, 'output', 'phase108', 'batches', batchFile), null);
+    for (const p of (doc?.parts || [])) {
+      const pn = norm(p?.part_number);
+      if (pn) researched.add(pn);
+      if (batchFile === 'ebay_ne_146_render.json' && pn) {
+        const s = new Set((p.candidate_item_ids || []).map(x => x.item_id).filter(Boolean));
+        blockedNe142.set(pn, s);
+      }
+    }
+  }
+
+  return { researched, blockedNe142 };
+}
+
+/**
+ * Builds an inverted MPN index covering all zero-link catalog parts plus proven
+ * supersessions, GHS OEM records, GTINs, and GSC fitment scores.
+ */
+export function buildZeroLinkMpnIndex(options = {}) {
+  const rootDir = options.rootDir || process.cwd();
+  const ebayStorePath = options.ebayStorePath || getEbayOfferStorePath();
+  const amazonDoc = readJsonSafe(options.amazonRegistryPath || path.join(rootDir, 'data', 'affiliate', 'verified_amazon_registry.json'), { offers: [] });
+  const ebayDoc = loadEbayOfferStore(ebayStorePath);
+  const catalogDoc = readJsonSafe(options.catalogPath || path.join(rootDir, 'data', 'parts_catalog.json'), { parts: [] });
+  const gscDoc = readJsonSafe(path.join(rootDir, 'reports', 'phase104b_gsc_analysis.json'), { priority_model_coverage: [] });
+  const ghsDoc = readJsonSafe(path.join(rootDir, 'data', 'sources', 'ghs_stihl_source_ledger.json'), { records: [] });
+  const stihlDbDoc = readJsonSafe(path.join(rootDir, 'data', 'stihl_database.json'), { models: [] });
+
+  const amazonParts = new Set(
+    (amazonDoc.offers || []).filter(o => o?.status === OFFER_STATUSES.ACTIVE).map(o => norm(o.part_number)).filter(Boolean)
+  );
+  const ebayParts = new Set(
+    (ebayDoc.offers || []).filter(o => o?.status === OFFER_STATUSES.ACTIVE).map(o => norm(o.part_number)).filter(Boolean)
+  );
+  const combinedParts = new Set([...amazonParts, ...ebayParts]);
+
+  const { researched, blockedNe142 } = collectResearchedPartSets(rootDir);
+
+  const ghsByPart = new Map();
+  for (const r of (ghsDoc.records || [])) {
+    const pn = norm(r.part_number || r.mpn);
+    if (!pn) continue;
+    if (!ghsByPart.has(pn)) {
+      ghsByPart.set(pn, {
+        ghs_source_url: r.source_url || r.original_source_url || null,
+        gtin: r.gtin && validateGtin(String(r.gtin).replace(/\D/g, '')).valid ? String(r.gtin).replace(/\D/g, '') : null
+      });
+    }
+  }
+
+  const gscWeightByModel = new Map();
+  for (const row of (gscDoc.priority_model_coverage || [])) {
+    const k = String(row.model || '').toLowerCase().replace(/^stihl[_\s-]+/, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+    if (!k) continue;
+    const bonus = row.tier === 'P1' ? 500 : (row.tier === 'P2' ? 300 : 150);
+    gscWeightByModel.set(k, { tier: row.tier || 'P2', score: bonus + Number(row.impressions || 0) + Number(row.query_count || 0) * 6, model: row.model });
+    if (k === 'ms_200') gscWeightByModel.set('020', gscWeightByModel.get(k));
+  }
+
+  const modelNameByKey = new Map();
+  for (const m of (stihlDbDoc.models || [])) {
+    const k1 = String(m.slug || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+    const k2 = String(m.id || '').toLowerCase().replace(/^stihl_/, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+    if (k1) modelNameByKey.set(k1, m.model_name);
+    if (k2) modelNameByKey.set(k2, m.model_name);
+  }
+
+  const fitmentModelsByPart = options.fitmentModelsByPart || new Map();
+  if (!options.fitmentModelsByPart && typeof options.loadFitmentsFromDb === 'function') {
+    options.loadFitmentsFromDb(fitmentModelsByPart);
+  }
+
+  const supRelations = loadSupersessionRelations(path.join(rootDir, 'data', 'parts_supersessions.json'));
+  const supByTarget = new Map();
+  for (const rel of supRelations) {
+    if (!rel?.verified) continue;
+    const p = norm(rel.part_number);
+    const rep = norm(rel.replacement_part_number);
+    if (!p || !rep) continue;
+    if (!supByTarget.has(p)) supByTarget.set(p, []);
+    supByTarget.get(p).push(rel);
+  }
+
+  const catalogList = Array.isArray(catalogDoc) ? catalogDoc : (catalogDoc.parts || []);
+  const byPart = new Map();
+  const byLookupMpn = new Map(); // canonical OR verified replacement MPN -> Set(targetZeroLinkPart)
+
+  const registerLookup = (lookupMpn, targetPn) => {
+    if (!lookupMpn || !targetPn) return;
+    if (!byLookupMpn.has(lookupMpn)) byLookupMpn.set(lookupMpn, new Set());
+    byLookupMpn.get(lookupMpn).add(targetPn);
+  };
+
+  for (const row of catalogList) {
+    const pn = norm(row?.part_number);
+    if (!pn) continue;
+    const hasLink = combinedParts.has(pn);
+    const hasEbay = ebayParts.has(pn);
+    const hasAmazon = amazonParts.has(pn);
+    if (hasLink && !options.includeAmazonOnly) continue;
+    if (hasEbay) continue;
+
+    const partName = row.part_name || row.description || '';
+    const category = row.category || '';
+    const ghs = ghsByPart.get(pn) || null;
+    const modelsSet = fitmentModelsByPart.get(pn) || new Set();
+    const modelNames = [];
+    let gscScore = 0;
+    const gscModels = [];
+    for (const mk of modelsSet) {
+      const mName = modelNameByKey.get(mk) || mk;
+      if (mName && !modelNames.includes(mName)) modelNames.push(mName);
+      const gw = gscWeightByModel.get(mk);
+      if (gw) {
+        gscScore += gw.score;
+        if (!gscModels.includes(gw.model)) gscModels.push(gw.model);
+      }
+    }
+
+    const isRepair = REPAIR_WEAR_RE.test(`${partName} ${category}`);
+    const isNe142 = blockedNe142.has(pn);
+    const isExhausted = researched.has(pn);
+    const reps = supByTarget.get(pn) || [];
+
+    const entry = {
+      part_number: pn,
+      part_name: partName,
+      category,
+      is_zero_link: !hasLink,
+      has_amazon_only: hasAmazon && !hasEbay,
+      models: modelNames.slice(0, 12),
+      model_count: modelNames.length,
+      gsc_priority_model: gscModels.length > 0,
+      gsc_priority_models: gscModels,
+      gsc_score: gscScore,
+      is_repair_wear: isRepair,
+      ghs_source_url: ghs?.ghs_source_url || null,
+      validated_gtins: ghs?.gtin ? [ghs.gtin] : [],
+      verified_replacements: reps,
+      in_142_needs_evidence: isNe142,
+      blocked_item_ids: isNe142 ? blockedNe142.get(pn) : new Set(),
+      already_researched_direct: isExhausted
+    };
+    byPart.set(pn, entry);
+    registerLookup(pn, pn);
+    for (const rep of reps) {
+      registerLookup(norm(rep.replacement_part_number), pn);
+    }
+  }
+
+  return {
+    stats: {
+      catalog_total: catalogList.length,
+      combined_buyable_before: combinedParts.size,
+      zero_link_before: catalogList.length - combinedParts.size,
+      indexed_targets: byPart.size,
+      indexed_lookup_mpns: byLookupMpn.size
+    },
+    combinedParts,
+    ebayParts,
+    byPart,
+    byLookupMpn
+  };
+}
+
+/**
+ * Ranks unresearched zero-link candidates for direct Browse queues (batches of 100-250).
+ */
+export function buildPrioritizedDiscoveryQueues(index, options = {}) {
+  const batchSize = Math.max(100, Math.min(250, Number(options.batchSize) || 200));
+  const maxParts = Number(options.maxParts) || 1000;
+
+  const candidates = [];
+  for (const entry of index.byPart.values()) {
+    if (!entry.is_zero_link) continue;
+    if (entry.in_142_needs_evidence) continue;
+    if (entry.already_researched_direct) continue;
+
+    let priority = 0;
+    if (entry.gsc_priority_model) priority += 10000 + Math.min(5000, entry.gsc_score);
+    if (entry.is_repair_wear) priority += 2500;
+    if (entry.ghs_source_url) priority += 600;
+    if (entry.validated_gtins.length > 0) priority += 400;
+    if (entry.verified_replacements.length > 0) priority += 300;
+    priority += Math.min(500, entry.model_count * 25);
+
+    candidates.push({
+      ...entry,
+      blocked_item_ids: undefined,
+      priority_score: priority,
+      recommended_query: `STIHL ${formatPart(entry.part_number)}`
+    });
+  }
+
+  candidates.sort((a, b) => b.priority_score - a.priority_score || a.part_number.localeCompare(b.part_number));
+  const selected = candidates.slice(0, maxParts);
+
+  const batches = [];
+  for (let i = 0; i < selected.length; i += batchSize) {
+    const chunk = selected.slice(i, i + batchSize);
+    const num = String(Math.floor(i / batchSize) + 1).padStart(2, '0');
+    const batchId = `phase109_batch_${num}_${chunk.length}`;
+    batches.push({
+      batch_id: batchId,
+      batch_index: Math.floor(i / batchSize) + 1,
+      part_count: chunk.length,
+      gsc_priority_count: chunk.filter(x => x.gsc_priority_model).length,
+      repair_wear_count: chunk.filter(x => x.is_repair_wear).length,
+      ghs_backed_count: chunk.filter(x => Boolean(x.ghs_source_url)).length,
+      parts: chunk
+    });
+  }
+
+  return {
+    total_eligible_never_researched: candidates.length,
+    selected_total: selected.length,
+    batch_size: batchSize,
+    batches
+  };
+}
+
+export class EbayHighYieldDiscoveryEngine {
+  constructor(options = {}) {
+    if (!options.apiClient) throw new Error('[EbayHighYieldDiscoveryEngine] apiClient is required');
+    this.apiClient = options.apiClient;
+    this.storePath = options.storePath || getEbayOfferStorePath();
+    this.evidencePath = options.evidencePath || getEbayEvidenceRegistryPath();
+    this.shippingEvidencePath = options.shippingEvidencePath || getEbayShippingEvidencePath();
+    this.outDir = path.resolve(options.outDir || path.join(process.cwd(), 'output', 'phase109'));
+    this.batchId = options.batchId || 'phase109_discovery';
+    this.safetyMarginCalls = Math.max(0, Number(options.safetyMarginCalls ?? 500));
+    this.memoryBudgetMb = Math.max(128, Number(options.memoryBudgetMb ?? 450));
+    this.timeBudgetMs = Math.max(1000, Number(options.timeBudgetMs ?? 480000));
+    this.maxApiCallsThisRun = Number.isFinite(Number(options.maxApiCallsThisRun)) ? Number(options.maxApiCallsThisRun) : Infinity;
+    this.batchDelayMs = Number.isFinite(Number(options.batchDelayMs)) ? Math.max(0, Number(options.batchDelayMs)) : 120;
+    this.dryRun = options.dryRun === true;
+    this.reset = options.reset === true;
+    this.skipQuotaCheck = options.skipQuotaCheck === true;
+    this.sleepFn = options.sleepFn || (ms => new Promise(resolve => setTimeout(resolve, ms)));
+
+    this.evidenceRegistry = options.evidenceRegistry || new EbayEvidenceRegistry({ path: this.evidencePath });
+    this.shippingRegistry = options.shippingRegistry || new EbayShippingEvidenceRegistry({ path: this.shippingEvidencePath });
+    this.engine = options.engine || new EbayHighVolumeEngine({
+      apiClient: this.apiClient,
+      evidenceRegistry: this.evidenceRegistry,
+      batchDelayMs: this.batchDelayMs
+    });
+
+    this.batchesDir = path.join(this.outDir, 'batches');
+    fs.mkdirSync(this.batchesDir, { recursive: true });
+    this.progressFile = path.join(this.batchesDir, `${this.batchId}_progress.json`);
+    this.resultFile = path.join(this.batchesDir, `${this.batchId}_result.json`);
+  }
+
+  loadProgress() {
+    if (!this.reset) {
+      const existing = readJsonSafe(this.progressFile, null);
+      if (existing && existing.batch_id === this.batchId) {
+        return {
+          ...existing,
+          done_sweeps: existing.done_sweeps && typeof existing.done_sweeps === 'object' ? existing.done_sweeps : {},
+          done_direct_parts: Array.isArray(existing.done_direct_parts) ? existing.done_direct_parts : [],
+          accepted_offers: Array.isArray(existing.accepted_offers) ? existing.accepted_offers : [],
+          needs_evidence_candidates: Array.isArray(existing.needs_evidence_candidates) ? existing.needs_evidence_candidates : [],
+          seller_stats: existing.seller_stats && typeof existing.seller_stats === 'object' ? existing.seller_stats : {},
+          category_stats: existing.category_stats && typeof existing.category_stats === 'object' ? existing.category_stats : {},
+          route_yields: existing.route_yields && typeof existing.route_yields === 'object' ? existing.route_yields : {},
+          api_calls: existing.api_calls && typeof existing.api_calls === 'object'
+            ? existing.api_calls
+            : { quota_check: 0, sweep_searches: 0, direct_searches: 0, get_item: 0, get_item_reused: 0 }
+        };
+      }
+    }
+    return {
+      batch_id: this.batchId,
+      started_at: new Date().toISOString(),
+      updated_at: null,
+      done_sweeps: {},
+      done_direct_parts: [],
+      accepted_offers: [],
+      needs_evidence_candidates: [],
+      seller_stats: {},
+      category_stats: {},
+      route_yields: {},
+      api_calls: { quota_check: 0, sweep_searches: 0, direct_searches: 0, get_item: 0, get_item_reused: 0 },
+      quota_before: null,
+      quota_after: null,
+      rate_limited: false,
+      stopped: null,
+      complete: false
+    };
+  }
+
+  persist(progress) {
+    progress.updated_at = new Date().toISOString();
+    writeJsonAtomic(this.progressFile, progress, 2);
+    this.evidenceRegistry.save(this.evidencePath);
+    this.shippingRegistry.save(this.shippingEvidencePath);
+  }
+
+  /**
+   * Builds ordered seller+term and generic high-yield sweep tasks.
+   */
+  buildDefaultSweepTasks() {
+    const tasks = [];
+    for (const mkt of ['EBAY_NL', 'EBAY_DE']) {
+      for (const seller of TOP_EBAY_SELLERS[mkt]) {
+        tasks.push({
+          id: `${mkt}:SELLER:${seller}:STIHL`,
+          route: `SELLER_${seller}`,
+          marketplace: mkt,
+          seller,
+          query: 'STIHL',
+          base_priority: mkt === 'EBAY_NL' ? 120 : 115,
+          limit: 50
+        });
+      }
+      for (const term of HIGH_YIELD_SWEEP_TERMS) {
+        tasks.push({
+          id: `${mkt}:TERM:${term.family}`,
+          route: term.family,
+          marketplace: mkt,
+          seller: 'ALL',
+          query: term.query,
+          base_priority: term.priority,
+          limit: 50
+        });
+      }
+    }
+    return tasks;
+  }
+
+  /**
+   * Dynamically scores remaining tasks based on live yield observed so far.
+   */
+  pickNextSweepTask(pendingTasks, routeYields) {
+    if (pendingTasks.length === 0) return null;
+    pendingTasks.sort((a, b) => {
+      const ya = routeYields[a.route] || { calls: 0, first_links: 0 };
+      const yb = routeYields[b.route] || { calls: 0, first_links: 0 };
+      const bonusA = ya.calls > 0 ? (ya.first_links / ya.calls) * 500 : 0;
+      const bonusB = yb.calls > 0 ? (yb.first_links / yb.calls) * 500 : 0;
+      const penaltyA = ya.calls >= 2 && ya.first_links === 0 ? -150 : 0;
+      const penaltyB = yb.calls >= 2 && yb.first_links === 0 ? -150 : 0;
+      return (b.base_priority + bonusB + penaltyB) - (a.base_priority + bonusA + penaltyA);
+    });
+    return pendingTasks.shift();
+  }
+
+  /**
+   * Evaluates one summary against all matched open target part numbers from the inverted MPN index,
+   * optionally enriching via getItem when only structured MPN corroboration is missing.
+   */
+  async evaluateSummaryForMatches({
+    summary,
+    index,
+    activeOfferKeys,
+    alreadyCombinedParts,
+    routeKey,
+    progress,
+    canSpendCall
+  }) {
+    const rawMpns = new Set([
+      ...extractAllRaw11DigitMpns(summary.title || ''),
+      ...extractAllRaw11DigitMpns(summary.mpn || ''),
+      ...((Array.isArray(summary.aspects) ? summary.aspects : []).flatMap(a => extractAllRaw11DigitMpns(a?.value || '')))
+    ]);
+    if (rawMpns.size === 0 || rawMpns.size > 2) return { promoted: [], rateLimited: false };
+    if (STRONG_MULTIPACK_RE.test(summary.title || '') || isBundleTitle(summary.title || '')) {
+      return { promoted: [], rateLimited: false };
+    }
+
+    const candidateTargets = new Set();
+    for (const mpn of rawMpns) {
+      const matchedSet = index.byLookupMpn.get(mpn);
+      if (!matchedSet) continue;
+      for (const targetPn of matchedSet) candidateTargets.add(targetPn);
+    }
+    if (candidateTargets.size === 0) return { promoted: [], rateLimited: false };
+
+    const promoted = [];
+    let detailFetchedThisItem = null;
+
+    for (const targetPn of candidateTargets) {
+      const targetEntry = index.byPart.get(targetPn);
+      if (!targetEntry) continue;
+      if (index.ebayParts.has(targetPn)) continue;
+      // Preserve Phase 108 142 NEEDS_EVIDENCE items untouched unless an alternative listing appears.
+      if (targetEntry.in_142_needs_evidence && targetEntry.blocked_item_ids.has(summary.item_id)) {
+        continue;
+      }
+
+      const key = ebayOfferKey(summary.item_id, summary.marketplace, targetPn);
+      if (activeOfferKeys.has(key)) continue;
+
+      const classification = this.engine.classifyPart(targetPn, [{
+        part_number: targetPn,
+        description: targetEntry.part_name,
+        category: targetEntry.category,
+        models: targetEntry.models
+      }]);
+      classification.validatedGtins = targetEntry.validated_gtins;
+
+      let candidateItem = {
+        ...summary,
+        verified_replacements: targetEntry.verified_replacements
+      };
+      let verdict = this.engine.evaluateOffer(candidateItem, targetPn, classification);
+
+      // Enrich ONLY when NL shipping + affiliate URL passed and only identity corroboration (MPN/GTIN/aspect) is missing
+      const needsDetailCorroboration = verdict.decision === 'REVIEW'
+        && verdict.first_blocking_step === 'PRODUCT_IDENTITY_EVIDENCE_MISSING'
+        && rawMpns.size === 1;
+
+      if (needsDetailCorroboration) {
+        let detail = detailFetchedThisItem || this.evidenceRegistry.get(summary.item_id);
+        if (detail && (!detail.marketplace || detail.marketplace === summary.marketplace)) {
+          progress.api_calls.get_item_reused += 1;
+        } else {
+          detail = null;
+        }
+
+        if (!detail) {
+          if (!canSpendCall()) {
+            return { promoted, rateLimited: false, quotaStopped: true };
+          }
+          if (this.batchDelayMs > 0) await this.sleepFn(this.batchDelayMs);
+          progress.api_calls.get_item += 1;
+          const res = await this.apiClient.getItem(summary.item_id, { marketplace: summary.marketplace, fieldgroupsProduct: true });
+          if (isRateLimitedError(res)) {
+            return { promoted, rateLimited: true, rate_limit: res.rate_limit || null };
+          }
+          if (res.success && res.item) {
+            detail = { ...res.item, marketplace: res.item.marketplace || summary.marketplace };
+            this.evidenceRegistry.record(summary.item_id, detail);
+            detailFetchedThisItem = detail;
+          }
+        }
+
+        if (detail) {
+          candidateItem = { ...candidateItem, item_detail: detail };
+          verdict = this.engine.evaluateOffer(candidateItem, targetPn, classification);
+        }
+      }
+
+      if (verdict.decision === 'ACCEPT' && verdict.offer) {
+        if (summary.shipping_evidence?.browse_delivery?.confirmed === true) {
+          this.shippingRegistry.record(summary.item_id, summary.marketplace, summary.shipping_evidence.browse_delivery);
+        }
+        const isFirstEver = !alreadyCombinedParts.has(targetPn);
+        const offerRecord = {
+          part_number: targetPn,
+          marketplace: summary.marketplace,
+          marketplaceId: summary.marketplace,
+          ...verdict.offer
+        };
+        activeOfferKeys.add(key);
+        index.ebayParts.add(targetPn);
+        alreadyCombinedParts.add(targetPn);
+        promoted.push({ offer: offerRecord, isFirstEver, category: targetEntry.category || 'uncategorized', seller: summary.seller_name || 'UNKNOWN', routeKey });
+      } else if (verdict.decision === 'REVIEW') {
+        if (!progress.needs_evidence_candidates.some(n => n.part_number === targetPn && n.item_id === summary.item_id && n.marketplace === summary.marketplace)) {
+          progress.needs_evidence_candidates.push({
+            part_number: targetPn,
+            marketplace: summary.marketplace,
+            item_id: summary.item_id,
+            first_blocking_step: verdict.first_blocking_step,
+            reason_codes: verdict.reason_codes
+          });
+        }
+      }
+    }
+
+    return { promoted, rateLimited: false };
+  }
+
+  recordPromotions(promotedList, progress, storeCampaignId) {
+    if (!promotedList || promotedList.length === 0) return;
+    const rawOffers = promotedList.map(p => p.offer);
+    if (!this.dryRun) {
+      saveEbayOfferStore(this.storePath, rawOffers, { campaignId: storeCampaignId });
+    }
+    for (const p of promotedList) {
+      progress.accepted_offers.push({
+        part_number: p.offer.part_number,
+        marketplace: p.offer.marketplace,
+        item_id: p.offer.item_id,
+        match_type: p.offer.match_type,
+        seller_name: p.seller,
+        category: p.category,
+        title: p.offer.title,
+        affiliate_url: p.offer.affiliate_url,
+        is_first_ever_purchase_link: p.isFirstEver,
+        route: p.routeKey
+      });
+      progress.seller_stats[p.seller] = (progress.seller_stats[p.seller] || 0) + 1;
+      progress.category_stats[p.category] = (progress.category_stats[p.category] || 0) + 1;
+      const ry = progress.route_yields[p.routeKey] || { calls: 0, summaries: 0, exact_mpn_hits: 0, offers: 0, first_links: 0 };
+      ry.offers += 1;
+      if (p.isFirstEver) ry.first_links += 1;
+      if (p.offer.match_type === 'EXACT_MPN' || p.offer.match_type === 'EXACT_PART_NUMBER_WITH_CORROBORATION') {
+        ry.exact_mpn_hits += 1;
+      }
+      progress.route_yields[p.routeKey] = ry;
+    }
+  }
+
+  /**
+   * Executes quota-guarded multi-result sweeps + optional prioritized direct batch parts.
+   */
+  async run({ index, sweepTasks = null, directParts = [], runSweeps = true } = {}) {
+    const startedAt = Date.now();
+    const preflight = this.apiClient.preflight();
+    if (!preflight.ready) {
+      return {
+        phase: '109',
+        batch_id: this.batchId,
+        complete: false,
+        stopped: 'EBAY_BROWSE_API_NOT_READY',
+        exit_code: 2,
+        preflight
+      };
+    }
+
+    const campaignId = String(this.apiClient.epnCampaignId || process.env.EBAY_EPN_CAMPAIGN_ID || '');
+    const progress = this.loadProgress();
+    progress.rate_limited = false;
+
+    const storeBefore = loadEbayOfferStore(this.storePath);
+    const activeBefore = storeBefore.offers.filter(o => o.status === OFFER_STATUSES.ACTIVE);
+    const activeOfferKeys = new Set(activeBefore.map(o => ebayOfferKey(o.item_id, o.marketplace, norm(o.part_number))));
+    const alreadyCombinedParts = new Set(index.combinedParts);
+
+    let initialRemaining = Infinity;
+    if (!this.skipQuotaCheck && typeof this.apiClient.getRateLimitQuota === 'function') {
+      progress.api_calls.quota_check += 1;
+      const qBefore = await this.apiClient.getRateLimitQuota();
+      progress.quota_before = qBefore;
+      if (qBefore.blocked === true || qBefore.http_status === 429) {
+        progress.rate_limited = true;
+        progress.stopped = 'EBAY_QUOTA_EXHAUSTED';
+        this.persist(progress);
+        return this.buildReport(progress, storeBefore, { startedAt, exitCode: 3 });
+      }
+      if (qBefore.search_quota && Number.isFinite(Number(qBefore.search_quota.remaining))) {
+        initialRemaining = Number(qBefore.search_quota.remaining);
+      }
+    }
+
+    let callsSpentThisRun = 0;
+    let peakRssMb = rssMb();
+    let stoppedReason = null;
+    let exitCode = 0;
+
+    const totalBrowseSpent = () => callsSpentThisRun;
+    const canSpendCall = () => {
+      if (callsSpentThisRun >= this.maxApiCallsThisRun) return false;
+      if (Number.isFinite(initialRemaining) && (initialRemaining - callsSpentThisRun) <= this.safetyMarginCalls) {
+        return false;
+      }
+      return true;
+    };
+
+    if (Number.isFinite(initialRemaining) && initialRemaining <= this.safetyMarginCalls) {
+      progress.stopped = 'QUOTA_SAFETY_MARGIN_REACHED';
+      this.persist(progress);
+      return this.buildReport(progress, storeBefore, { startedAt, exitCode: 3, callsSpentThisRun, initialRemaining });
+    }
+
+    // --- Stage 1: Multi-result inverted-index sweeps ---
+    if (runSweeps) {
+      const pendingSweeps = (sweepTasks || this.buildDefaultSweepTasks()).filter(t => !progress.done_sweeps[t.id]);
+      while (pendingSweeps.length > 0) {
+        peakRssMb = Math.max(peakRssMb, rssMb());
+        if (peakRssMb >= this.memoryBudgetMb) { stoppedReason = 'MEMORY_BUDGET'; exitCode = 4; break; }
+        if ((Date.now() - startedAt) > this.timeBudgetMs) { stoppedReason = 'TIME_BUDGET'; break; }
+        if (!canSpendCall()) { stoppedReason = 'QUOTA_SAFETY_MARGIN_REACHED'; break; }
+
+        const task = this.pickNextSweepTask(pendingSweeps, progress.route_yields);
+        if (!task) break;
+
+        progress.api_calls.sweep_searches += 1;
+        callsSpentThisRun += 1;
+        const ry = progress.route_yields[task.route] || { calls: 0, summaries: 0, exact_mpn_hits: 0, offers: 0, first_links: 0 };
+        ry.calls += 1;
+        progress.route_yields[task.route] = ry;
+
+        const res = await this.apiClient.searchSweep({
+          query: task.query,
+          marketplace: task.marketplace,
+          seller: task.seller,
+          limit: task.limit || 50
+        });
+
+        if (isRateLimitedError(res)) {
+          progress.rate_limited = true;
+          progress.rate_limited_at = new Date().toISOString();
+          stoppedReason = 'EBAY_RATE_LIMITED';
+          exitCode = 3;
+          break;
+        }
+        if (!res.success) {
+          progress.done_sweeps[task.id] = { status: 'ERROR', error: res.errors?.[0] || 'SWEEP_FAILED', at: new Date().toISOString() };
+          this.persist(progress);
+          continue;
+        }
+
+        ry.summaries += res.summaries.length;
+        const batchPromoted = [];
+        for (const summary of res.summaries) {
+          const ev = await this.evaluateSummaryForMatches({
+            summary,
+            index,
+            activeOfferKeys,
+            alreadyCombinedParts,
+            routeKey: task.route,
+            progress,
+            canSpendCall: () => {
+              if (!canSpendCall()) return false;
+              callsSpentThisRun += 1;
+              return true;
+            }
+          });
+          if (ev.promoted.length > 0) batchPromoted.push(...ev.promoted);
+          if (ev.rateLimited) {
+            this.recordPromotions(batchPromoted, progress, campaignId);
+            progress.rate_limited = true;
+            progress.rate_limited_at = new Date().toISOString();
+            stoppedReason = 'EBAY_RATE_LIMITED';
+            exitCode = 3;
+            break;
+          }
+          if (ev.quotaStopped) {
+            this.recordPromotions(batchPromoted, progress, campaignId);
+            stoppedReason = 'QUOTA_SAFETY_MARGIN_REACHED';
+            break;
+          }
+        }
+        if (stoppedReason) {
+          this.persist(progress);
+          break;
+        }
+        this.recordPromotions(batchPromoted, progress, campaignId);
+        progress.done_sweeps[task.id] = {
+          status: 'DONE',
+          summaries: res.summaries.length,
+          promoted: batchPromoted.length,
+          at: new Date().toISOString()
+        };
+        this.persist(progress);
+      }
+    }
+
+    // --- Stage 2: Direct resumable high-yield batches (single query first across EBAY_NL & EBAY_DE) ---
+    const doneDirectSet = new Set(progress.done_direct_parts);
+    for (const partEntry of directParts) {
+      if (stoppedReason) break;
+      const pn = norm(partEntry?.part_number);
+      if (!pn || doneDirectSet.has(pn)) continue;
+      if (index.ebayParts.has(pn)) {
+        doneDirectSet.add(pn);
+        progress.done_direct_parts = [...doneDirectSet];
+        continue;
+      }
+
+      peakRssMb = Math.max(peakRssMb, rssMb());
+      if (peakRssMb >= this.memoryBudgetMb) { stoppedReason = 'MEMORY_BUDGET'; exitCode = 4; break; }
+      if ((Date.now() - startedAt) > this.timeBudgetMs) { stoppedReason = 'TIME_BUDGET'; break; }
+      if (!canSpendCall()) { stoppedReason = 'QUOTA_SAFETY_MARGIN_REACHED'; break; }
+
+      const directRouteKey = partEntry.gsc_priority_model ? 'DIRECT_GSC_PRIORITY' : 'DIRECT_REPAIR_OEM';
+      const ry = progress.route_yields[directRouteKey] || { calls: 0, summaries: 0, exact_mpn_hits: 0, offers: 0, first_links: 0 };
+      let unfinishedDirect = false;
+
+      for (const mkt of ['EBAY_NL', 'EBAY_DE']) {
+        if (!canSpendCall()) {
+          stoppedReason = 'QUOTA_SAFETY_MARGIN_REACHED';
+          unfinishedDirect = true;
+          break;
+        }
+        callsSpentThisRun += 1;
+        progress.api_calls.direct_searches += 1;
+        ry.calls += 1;
+        progress.route_yields[directRouteKey] = ry;
+
+        const formatted = formatPart(pn);
+        const res = await this.apiClient.searchSweep({
+          query: `STIHL ${formatted}`,
+          marketplace: mkt,
+          seller: 'ALL',
+          limit: 20
+        });
+        if (isRateLimitedError(res)) {
+          progress.rate_limited = true;
+          progress.rate_limited_at = new Date().toISOString();
+          stoppedReason = 'EBAY_RATE_LIMITED';
+          exitCode = 3;
+          unfinishedDirect = true;
+          break;
+        }
+        if (!res.success) continue;
+        ry.summaries += res.summaries.length;
+
+        const batchPromoted = [];
+        for (const summary of res.summaries) {
+          const ev = await this.evaluateSummaryForMatches({
+            summary,
+            index,
+            activeOfferKeys,
+            alreadyCombinedParts,
+            routeKey: directRouteKey,
+            progress,
+            canSpendCall: () => {
+              if (!canSpendCall()) return false;
+              callsSpentThisRun += 1;
+              return true;
+            }
+          });
+          if (ev.promoted.length > 0) batchPromoted.push(...ev.promoted);
+          if (ev.rateLimited) {
+            this.recordPromotions(batchPromoted, progress, campaignId);
+            progress.rate_limited = true;
+            progress.rate_limited_at = new Date().toISOString();
+            stoppedReason = 'EBAY_RATE_LIMITED';
+            exitCode = 3;
+            unfinishedDirect = true;
+            break;
+          }
+          if (ev.quotaStopped) {
+            this.recordPromotions(batchPromoted, progress, campaignId);
+            stoppedReason = 'QUOTA_SAFETY_MARGIN_REACHED';
+            unfinishedDirect = true;
+            break;
+          }
+        }
+        this.recordPromotions(batchPromoted, progress, campaignId);
+        if (unfinishedDirect) break;
+      }
+
+      if (!unfinishedDirect) {
+        doneDirectSet.add(pn);
+        progress.done_direct_parts = [...doneDirectSet];
+      }
+      this.persist(progress);
+    }
+
+    if (!this.skipQuotaCheck && !stoppedReason && typeof this.apiClient.getRateLimitQuota === 'function') {
+      progress.quota_after = await this.apiClient.getRateLimitQuota();
+    }
+    const sweepsAllDone = !runSweeps || (sweepTasks || this.buildDefaultSweepTasks()).every(t => Boolean(progress.done_sweeps[t.id]));
+    const directAllDone = directParts.every(p => {
+      const pn = norm(p?.part_number);
+      return !pn || doneDirectSet.has(pn);
+    });
+    progress.stopped = stoppedReason;
+    progress.complete = sweepsAllDone && directAllDone && !stoppedReason;
+    this.persist(progress);
+
+    return this.buildReport(progress, storeBefore, {
+      startedAt,
+      exitCode,
+      peakRssMb,
+      callsSpentThisRun: totalBrowseSpent(),
+      initialRemaining
+    });
+  }
+
+  buildReport(progress, storeBefore, meta = {}) {
+    const storeAfter = loadEbayOfferStore(this.storePath);
+    const activeAfter = storeAfter.offers.filter(o => o.status === OFFER_STATUSES.ACTIVE);
+    const totalCalls = (progress.api_calls.sweep_searches || 0)
+      + (progress.api_calls.direct_searches || 0)
+      + (progress.api_calls.get_item || 0);
+    const firstLinks = progress.accepted_offers.filter(o => o.is_first_ever_purchase_link).length;
+    const newNl = progress.accepted_offers.filter(o => o.marketplace === 'EBAY_NL').length;
+    const newDe = progress.accepted_offers.filter(o => o.marketplace === 'EBAY_DE').length;
+    const exactMpnHits = progress.accepted_offers.filter(o => o.match_type === 'EXACT_MPN' || o.match_type === 'EXACT_PART_NUMBER_WITH_CORROBORATION').length;
+
+    const report = {
+      phase: '109',
+      batch_id: this.batchId,
+      generated_at: new Date().toISOString(),
+      complete: Boolean(progress.complete),
+      stopped: progress.stopped || null,
+      exit_code: meta.exitCode || 0,
+      dry_run: this.dryRun,
+      safety_margin_calls: this.safetyMarginCalls,
+      store: {
+        path: this.storePath,
+        active_before: storeBefore.offers.filter(o => o.status === OFFER_STATUSES.ACTIVE).length,
+        active_after: activeAfter.length,
+        active_nl_after: activeAfter.filter(o => o.marketplace === 'EBAY_NL').length,
+        active_de_after: activeAfter.filter(o => o.marketplace === 'EBAY_DE').length
+      },
+      metrics: {
+        new_active_offers: progress.accepted_offers.length,
+        new_active_ebay_nl: newNl,
+        new_active_ebay_de: newDe,
+        new_first_buy_links: firstLinks,
+        new_offers_on_already_buyable: progress.accepted_offers.length - firstLinks,
+        exact_mpn_hits: exactMpnHits,
+        api_calls: progress.api_calls,
+        total_browse_calls: totalCalls,
+        api_calls_per_first_link: firstLinks > 0 ? Number((totalCalls / firstLinks).toFixed(2)) : null,
+        sweeps_completed: Object.values(progress.done_sweeps).filter(x => x.status === 'DONE').length,
+        direct_parts_completed: progress.done_direct_parts.length,
+        needs_evidence_discovered: progress.needs_evidence_candidates.length,
+        peak_rss_mb: meta.peakRssMb ?? rssMb(),
+        duration_ms: Date.now() - (meta.startedAt || Date.now())
+      },
+      activations_by_seller: progress.seller_stats,
+      activations_by_category: progress.category_stats,
+      route_yields: progress.route_yields,
+      quota_before: progress.quota_before || null,
+      quota_after: progress.quota_after || null,
+      rate_limited: Boolean(progress.rate_limited),
+      rate_limited_at: progress.rate_limited_at || null,
+      accepted_offers: progress.accepted_offers
+    };
+
+    writeJsonAtomic(this.resultFile, report, 2);
+    return report;
+  }
+}
