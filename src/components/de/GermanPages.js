@@ -328,7 +328,10 @@ export function renderGermanModelSearchPage(database = {}, { query = '', categor
     bodyHtml: body,
     jsonLdData,
     // The search page has no Dutch twin URL; it is a German-only entry point.
-    existsInBothLanguages: false
+    existsInBothLanguages: false,
+    // Search result URLs are never indexable: they would be thin duplicates of
+    // the model pages, before and after the German indexation gate opens.
+    robotsContent: 'noindex, follow'
   });
 }
 
@@ -769,7 +772,10 @@ export function renderGermanDecoderPage(database = {}, { input = '' } = {}) {
     neutralPath: '/',
     bodyHtml: body,
     jsonLdData,
-    existsInBothLanguages: false
+    existsInBothLanguages: false,
+    // A decoder result is a personalised lookup; only the empty form may ever
+    // be indexed, and only after editorial approval.
+    robotsContent: trimmed ? 'noindex, follow' : null
   });
 }
 

@@ -316,6 +316,20 @@ test('German serial decoder renders format signals for a serial and a part numbe
   assert.ok(part.includes('Dies ist eine Ersatzteilnummer, keine Maschinenseriennummer.'));
 });
 
+test('German search and decoder result pages stay noindex even after the gate opens', () => {
+  process.env.DE_INDEX_APPROVED = 'true';
+  try {
+    const search = renderGermanModelSearchPage(database, { query: 'MS 170' });
+    assert.ok(search.includes('<meta name="robots" content="noindex, follow">'));
+    const result = renderGermanDecoderPage(database, { input: '113012345' });
+    assert.ok(result.includes('<meta name="robots" content="noindex, follow">'));
+    const form = renderGermanDecoderPage(database, {});
+    assert.ok(form.includes('<meta name="robots" content="index, follow">'));
+  } finally {
+    delete process.env.DE_INDEX_APPROVED;
+  }
+});
+
 test('German legal page and 404 page render, and 404 is always noindex', () => {
   const legal = renderGermanLegalPage();
   assert.ok(legal.includes('Anbieterkennzeichnung'));

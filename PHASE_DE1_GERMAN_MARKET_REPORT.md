@@ -24,7 +24,7 @@ Eén applicatie, één technische onderdelendatabase, twee talen en twee afzonde
 | Routes | `server.js` | `/de/`-boom, 301-normalisatie, noindex-header |
 | SEO | `src/components/SeoMeta.js`, `SitemapGenerator.js`, `ModelPageTemplate.js`, `index.html` | hreflang, canonicials, gegate sitemap |
 | Rapportage | `scripts/de1_market_report.mjs` → `data/affiliate/de1_market_report.json` | actieve sets per land |
-| Tests | `tests/de1_german_market.test.js` (23 asserts) | contracttests |
+| Tests | `tests/de1_german_market.test.js` (24 asserts) | contracttests |
 
 ### Werkende Duitse routes
 
@@ -135,7 +135,7 @@ fail-closed uitkomst, geen technisch defect.
 
 | Check | Resultaat |
 | :--- | :--- |
-| `node tests/de1_german_market.test.js` | **23/23 geslaagd** |
+| `node tests/de1_german_market.test.js` | **24/24 geslaagd** (incl. zoek-/decoderresultaten altijd noindex) |
 | `node scripts/check_affiliate_consistency.mjs` (Stage A) | geslaagd |
 | `node tests/affiliate_quality_gate.test.js` (Stage B) | geslaagd |
 | `tests/multi_marketplace_buttons.test.js` | geslaagd |
