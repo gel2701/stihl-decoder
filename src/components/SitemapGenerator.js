@@ -19,6 +19,7 @@ import { getAllIndexablePartsList } from '../seo/PartIndexationRegistry.js';
 import { getPartIndexationPilotList } from '../seo/PartIndexationPilot.js';
 import { AUTHORITY_PAGES } from './AuthorityPagesTemplate.js';
 import { DATABASE_MONITOR_PATH } from '../config.js';
+import { isDeIndexApproved, getDePublishedModels, getDeModelPath, getDeModelPartsPath } from '../i18n/dePublication.js';
 
 // AI-crawlers die expliciet bevestigd mogen crawlen. De privéroutes blijven
 // ook voor deze groepen geblokkeerd, zodat een expliciete allow geen
@@ -88,6 +89,22 @@ export function generateSitemapXml(baseUrl = PRIMARY_ORIGIN, database = {}) {
       urls.push({ loc: `${baseUrl}${partsPath}`, priority: '0.7', changefreq: 'weekly', lastmod });
     }
   });
+
+  // 3b. German pilot pages (Phase DE-1). Only listed once the German content is
+  // approved for indexation: the preview stays out of the sitemap so the Dutch
+  // URL count is unchanged and no unapproved page is advertised to crawlers.
+  if (isDeIndexApproved()) {
+    urls.push({ loc: `${baseUrl}/de/`, priority: '0.9', changefreq: 'weekly' });
+    getDePublishedModels(database).forEach((model) => {
+      const deModelPath = getDeModelPath(model);
+      const dePartsPath = getDeModelPartsPath(model);
+      if (!deModelPath) return;
+      urls.push({ loc: `${baseUrl}${deModelPath}`, priority: '0.7', changefreq: 'weekly' });
+      if (dePartsPath && PartCatalogResolver.hasPartsForModel(model, database)) {
+        urls.push({ loc: `${baseUrl}${dePartsPath}`, priority: '0.6', changefreq: 'weekly' });
+      }
+    });
+  }
 
   // 4. Comparison Pages
   INDEXABLE_COMPARISONS.forEach(comp => {

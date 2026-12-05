@@ -109,6 +109,18 @@ import { generateLlmsTxt } from './src/components/LlmsTxtGenerator.js';
 import { collectDatabaseMonitorStats, DATABASE_MONITOR_PATH } from './src/databaseMonitor.js';
 import { renderDatabaseMonitorHtml } from './src/components/DatabaseMonitorTemplate.js';
 import { buildStructuredData } from './src/components/StructuredData.js';
+// Phase DE-1: German preview pages under /de/ (same data layer, German market).
+import {
+  renderGermanHomePage,
+  renderGermanModelSearchPage,
+  renderGermanModelPage,
+  renderGermanModelPartsPage,
+  renderGermanPartPage,
+  renderGermanDecoderPage,
+  renderGermanLegalPage,
+  renderGermanNotFoundPage
+} from './src/components/de/GermanPages.js';
+import { isDePilotModel, isDeIndexApproved } from './src/i18n/dePublication.js';
 import { validateFeedbackSubmission, saveFeedbackEntry } from './src/feedback/FeedbackStore.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -412,6 +424,104 @@ const server = http.createServer(async (req, res) => {
   }
 
 
+
+  // 2c. Phase DE-1: German preview under /de/.
+  //
+  // One application, one parts database. These routes reuse the canonical data
+  // and the shared affiliate resolver, and evaluate offers against the German
+  // delivery market only. The Dutch routes below are untouched.
+  // Every German page answers with X-Robots-Tag: noindex until the editorial
+  // gate DE_INDEX_APPROVED is opened.
+  if (pathname === '/de' || pathname === '/de/' || pathname.startsWith('/de/')) {
+    const germanHeaders = { 'Content-Type': 'text/html; charset=UTF-8' };
+    if (!isDeIndexApproved()) {
+      germanHeaders['X-Robots-Tag'] = 'noindex, follow';
+    }
+    const sendGermanHtml = (html, status = 200) => {
+      res.writeHead(status, germanHeaders);
+      res.end(html);
+      return;
+    };
+
+    if (pathname === '/de') {
+      res.writeHead(301, { Location: `${PRIMARY_ORIGIN}/de/` });
+      res.end();
+      return;
+    }
+
+    if (pathname === '/de/') {
+      sendGermanHtml(renderGermanHomePage(database));
+      return;
+    }
+
+    // Canonical trailing-slash form for the fixed German entry points.
+    if (pathname === '/de/modelle' || pathname === '/de/seriennummer' || pathname === '/de/rechtliches') {
+      res.writeHead(301, { Location: `${PRIMARY_ORIGIN}${pathname}/` });
+      res.end();
+      return;
+    }
+
+    if (pathname === '/de/modelle/') {
+      sendGermanHtml(renderGermanModelSearchPage(database, {
+        query: urlObj.searchParams.get('q') || '',
+        category: urlObj.searchParams.get('kategorie') || ''
+      }));
+      return;
+    }
+
+    if (pathname === '/de/seriennummer/') {
+      sendGermanHtml(renderGermanDecoderPage(database, { input: urlObj.searchParams.get('nr') || '' }));
+      return;
+    }
+
+    if (pathname === '/de/rechtliches/') {
+      sendGermanHtml(renderGermanLegalPage());
+      return;
+    }
+
+    if (pathname.startsWith('/de/ersatzteil/')) {
+      const rawGermanPart = pathname.slice('/de/ersatzteil/'.length).replace(/\/$/, '');
+      const germanPartDigits = rawGermanPart.replace(/[^0-9]/g, '');
+      if (germanPartDigits.length === 11) {
+        const resolvedGermanPart = PartCatalogResolver.resolvePartNumber(germanPartDigits, database);
+        const html = renderGermanPartPage(germanPartDigits, database);
+        sendGermanHtml(html, resolvedGermanPart ? 200 : 404);
+        return;
+      }
+      sendGermanHtml(renderGermanNotFoundPage({ path: pathname }), 404);
+      return;
+    }
+
+    // /de/:category/:slug/ and /de/:category/:slug/ersatzteile/
+    const germanParts = pathname.split('/').filter(Boolean);
+    if (germanParts.length === 3 || germanParts.length === 4) {
+      const germanCategorySlug = germanParts[1];
+      const germanModelSlug = germanParts[2];
+      const germanPartsSegment = germanParts[3] || null;
+      const germanModel = findModelBySlug(germanModelSlug, database);
+
+      if (germanModel && getSafeCategorySlug(germanModel) === germanCategorySlug && isDePilotModel(germanModel)) {
+        if (!germanPartsSegment) {
+          logStihlEvent(EVENT_TYPES.MODEL_PAGE_VIEW, {
+            model: germanModel.model_name,
+            model_slug: germanModelSlug,
+            page_path: pathname,
+            locale: 'de-DE',
+            market: 'DE'
+          }, req.headers['user-agent']);
+          sendGermanHtml(renderGermanModelPage(germanModel, database));
+          return;
+        }
+        if (germanPartsSegment === 'ersatzteile') {
+          sendGermanHtml(renderGermanModelPartsPage(germanModel, database));
+          return;
+        }
+      }
+    }
+
+    sendGermanHtml(renderGermanNotFoundPage({ path: pathname }), 404);
+    return;
+  }
 
   // 3. REST API v1: POST /api/v1/decode
   if (pathname === '/api/v1/decode' && req.method === 'POST') {

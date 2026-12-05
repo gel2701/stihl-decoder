@@ -18,6 +18,35 @@ function escapeJsStr(str) {
 }
 
 /**
+ * Interface copy per locale. Dutch stays the default so every existing page is
+ * byte-identical; German pages pass ctx.locale = 'de-DE'.
+ */
+const LOCALE_TEXT = {
+  'nl-NL': {
+    buy: 'Koop bij',
+    search: 'Zoek op',
+    directTitle: 'Directe aankoop op',
+    searchTitle: 'Alleen zoekopdracht op',
+    searchSuffix: '(geen vooraf bevestigd aanbod)',
+    directGroup: 'Direct bestellen',
+    moreSearch: 'Meer zoekopties'
+  },
+  'de-DE': {
+    buy: 'Kaufen bei',
+    search: 'Suchen auf',
+    directTitle: 'Direkter Kauf bei',
+    searchTitle: 'Nur Suchanfrage bei',
+    searchSuffix: '(kein vorab bestätigtes Angebot)',
+    directGroup: 'Direkt kaufen',
+    moreSearch: 'Weitere Suchoptionen'
+  }
+};
+
+function getLocaleText(locale) {
+  return LOCALE_TEXT[locale] || LOCALE_TEXT['nl-NL'];
+}
+
+/**
  * Renders a single affiliate button anchor.
  * @param {Object} offer
  * @param {Object} ctx
@@ -34,16 +63,19 @@ function renderSingleButton(offer, ctx, tier = 'primary', offerPosition = 1) {
   const compact = Boolean(ctx.compact);
   const posNum = Number.isInteger(Number(offerPosition)) && Number(offerPosition) > 0 ? Number(offerPosition) : 1;
 
+  const localeText = getLocaleText(ctx.locale);
+  const isGerman = ctx.locale === 'de-DE';
   const fallbackMarket = marketplace === 'amazon.de'
     ? 'Amazon.de'
     : (marketplace === 'ebay.de' ? 'eBay.de' : (provider === 'ebay' ? 'eBay.nl' : 'Amazon.nl'));
-  const label = offer.label || (isDirect
-    ? `Koop bij ${offer.display_marketplace || fallbackMarket}`
-    : `Zoek op ${offer.display_marketplace || fallbackMarket}`);
+  const displayMarketplace = offer.display_marketplace || fallbackMarket;
+  const label = isGerman
+    ? (isDirect ? `${localeText.buy} ${displayMarketplace}` : `${localeText.search} ${displayMarketplace}`)
+    : (offer.label || (isDirect ? `${localeText.buy} ${displayMarketplace}` : `${localeText.search} ${displayMarketplace}`));
 
   const title = isDirect
-    ? `Directe aankoop op ${offer.display_marketplace || marketplace}`
-    : `Alleen zoekopdracht op ${offer.display_marketplace || marketplace} (geen vooraf bevestigd aanbod)`;
+    ? `${localeText.directTitle} ${displayMarketplace}`
+    : `${localeText.searchTitle} ${displayMarketplace} ${localeText.searchSuffix}`;
 
   let onclickAttr = '';
   if (ctx.trackingMode === 'model_table') {
@@ -94,6 +126,7 @@ export function renderMultiMarketplaceButtonsHtml(multiOffer, ctx = {}) {
   const alignEnd = ctx.align === 'end';
   const alignClass = alignEnd ? 'justify-end' : 'justify-start';
   const itemsAlignClass = alignEnd ? 'items-end' : 'items-stretch';
+  const localeText = getLocaleText(ctx.locale);
 
   const hasDirect = directOffers.length > 0;
 
@@ -101,7 +134,7 @@ export function renderMultiMarketplaceButtonsHtml(multiOffer, ctx = {}) {
   // order is deterministic (NL before DE, Amazon before eBay), never weighted
   // by expected commission.
   const primaryHtml = hasDirect
-    ? `<div class="flex flex-wrap items-center ${alignClass} gap-1.5" data-offer-group="direct" aria-label="Direct bestellen">${directOffers.map((o, idx) => renderSingleButton(o, ctx, 'primary', idx + 1)).join('')}</div>`
+    ? `<div class="flex flex-wrap items-center ${alignClass} gap-1.5" data-offer-group="direct" aria-label="${escapeAttr(localeText.directGroup)}">${directOffers.map((o, idx) => renderSingleButton(o, ctx, 'primary', idx + 1)).join('')}</div>`
     : `<div class="flex flex-wrap items-center ${alignClass} gap-1.5" data-offer-group="search">${renderSingleButton(searchOffers[0], ctx, 'search-primary', 1)}</div>`;
 
   // Search fallbacks are never presented as verified direct offers: they stay
@@ -111,7 +144,7 @@ export function renderMultiMarketplaceButtonsHtml(multiOffer, ctx = {}) {
 
   let secondaryHtml = '';
   if (extraSearch.length > 0) {
-    const summaryLabel = `Meer zoekopties (+${extraSearch.length})`;
+    const summaryLabel = `${localeText.moreSearch} (+${extraSearch.length})`;
 
     const extraSearchHtml = `<div class="flex flex-wrap items-center ${alignClass} gap-1.5 ${hasDirect ? 'pt-1.5 border-t border-gray-800/60' : 'pt-1.5'}" data-offer-group="search">${extraSearch.map((o, idx) => renderSingleButton(o, ctx, 'search-secondary', extraSearchBase + idx + 1)).join('')}</div>`;
 

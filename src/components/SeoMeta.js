@@ -2,7 +2,32 @@
  * Centralized SEO Meta Tag Builder for STIHLDecoder.nl
  */
 
-export function renderSeoMeta({ title, description, canonicalUrl, ogType = 'website', jsonLdData, robotsContent = 'index, follow' }) {
+/**
+ * Renders hreflang alternates for pages that exist in more than one language.
+ * `alternates` is a locale-to-path map; paths are resolved against the primary
+ * origin. Nothing is emitted when no alternates are supplied, so the Dutch
+ * pages keep their existing head exactly.
+ *
+ * @param {Record<string, string>|null} alternates
+ * @param {string} canonicalUrl
+ * @returns {string}
+ */
+function renderAlternateHreflang(alternates, canonicalUrl) {
+  if (!alternates || typeof alternates !== 'object') return '';
+  const entries = Object.entries(alternates).filter(([, href]) => typeof href === 'string' && href);
+  if (entries.length === 0) return '';
+  const base = 'https://www.stihldecoder.nl';
+  const lines = entries.map(([hreflang, href]) => {
+    const absolute = href.startsWith('http') ? href : `${base}${href.startsWith('/') ? href : `/${href}`}`;
+    return `    <link rel="alternate" hreflang="${hreflang}" href="${absolute}">`;
+  });
+  const xDefault = alternates['nl-NL'] || canonicalUrl;
+  const absoluteDefault = xDefault.startsWith('http') ? xDefault : `${base}${xDefault.startsWith('/') ? xDefault : `/${xDefault}`}`;
+  lines.push(`    <link rel="alternate" hreflang="x-default" href="${absoluteDefault}">`);
+  return lines.join('\n');
+}
+
+export function renderSeoMeta({ title, description, canonicalUrl, ogType = 'website', jsonLdData, robotsContent = 'index, follow', alternates = null, ogLocale = 'nl_NL', siteName = 'STIHLDecoder.nl' }) {
   const defaultTitle = 'STIHL Serienummer & Bouwjaar Decoder | STIHLDecoder';
   const defaultDesc = 'Controleer het serienummer van uw STIHL machine en bekijk de zichtbare bronstatus van modeldata, zonder ongefundeerde model- of bouwjaarclaims.';
   
@@ -16,6 +41,7 @@ export function renderSeoMeta({ title, description, canonicalUrl, ogType = 'webs
     <title>${metaTitle}</title>
     <meta name="description" content="${metaDesc}">
     <link rel="canonical" href="${canonical}">
+    ${renderAlternateHreflang(alternates, canonical)}
     <meta name="robots" content="${robotsContent}">
 
     <!-- Favicon & Web App Branding Assets -->
@@ -33,8 +59,8 @@ export function renderSeoMeta({ title, description, canonicalUrl, ogType = 'webs
     <meta property="og:description" content="${metaDesc}">
     <meta property="og:url" content="${canonical}">
     <meta property="og:type" content="${ogType}">
-    <meta property="og:locale" content="nl_NL">
-    <meta property="og:site_name" content="STIHLDecoder.nl">
+    <meta property="og:locale" content="${ogLocale}">
+    <meta property="og:site_name" content="${siteName}">
 
     <!-- Twitter Card Tags -->
     <meta name="twitter:card" content="summary_large_image">
