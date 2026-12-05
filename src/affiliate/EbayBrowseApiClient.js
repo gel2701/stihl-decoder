@@ -372,7 +372,7 @@ export class EbayBrowseApiClient {
    * @returns {Promise<{ success: boolean, item: Object|null, cached: boolean, errors: string[] }>}
    */
   async getItem(itemId, options = {}) {
-    const fail = error => ({ success: false, item: null, cached: false, errors: [error] });
+    const fail = (error, extra = {}) => ({ success: false, item: null, cached: false, errors: [error], ...extra });
     if (typeof itemId !== 'string' || !itemId) return fail('itemId required.');
     if (process.env.EBAY_ENABLED !== 'true') return fail('eBay disabled.');
     if (!this.isConfigured() || !this.hasAffiliateConfig()) return fail('eBay Browse API not configured.');
@@ -393,7 +393,7 @@ export class EbayBrowseApiClient {
           'X-EBAY-C-ENDUSERCTX': this.buildEndUserContext()
         }
       });
-      if (!response.ok) return fail(`eBay getItem returned HTTP ${response.status}`);
+      if (!response.ok) return fail(`eBay getItem returned HTTP ${response.status}`, { http_status: response.status, rate_limit: readRateLimitHeaders(response) });
       const body = await response.json();
       if (!body || body.errors || !body.itemId) return fail('eBay getItem returned no item.');
       const detail = this.parseItemDetail(body, marketplaceId);
@@ -402,6 +402,78 @@ export class EbayBrowseApiClient {
       return { success: true, item: detail, cached: false, errors: [] };
     } catch {
       return fail('eBay getItem request failed.');
+    }
+  }
+
+  /**
+   * Queries eBay Developer Analytics `/rate_limit/` (read-only; spends 0 Browse calls)
+   * to measure remaining Browse quota before starting a live batch.
+   *
+   * @returns {Promise<{ measured_at: string, source: string, status: string, http_status: number|null, browse: Array<Object>, search_quota: Object|null, item_bulk_quota: Object|null, blocked: boolean|null, resume_after: string|null, error: string|null }>}
+   */
+  async getRateLimitQuota() {
+    const measuredAt = new Date().toISOString();
+    const base = {
+      measured_at: measuredAt,
+      source: 'eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit',
+      status: 'UNAVAILABLE',
+      http_status: null,
+      browse: [],
+      search_quota: null,
+      item_bulk_quota: null,
+      blocked: null,
+      resume_after: null,
+      error: null
+    };
+    if (process.env.EBAY_ENABLED !== 'true' || !this.isConfigured() || !this.hasAffiliateConfig()) {
+      return { ...base, error: 'eBay Browse API not configured.' };
+    }
+    const token = await this.getAccessToken();
+    if (!token) return { ...base, error: this.lastAuthError || 'OAuth token unavailable.' };
+    try {
+      const response = await this.fetchFn('https://api.ebay.com/developer/analytics/v1_beta/rate_limit/', {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      base.http_status = Number(response.status) || null;
+      if (!response.ok) {
+        return {
+          ...base,
+          status: response.status === 429 ? 'RATE_LIMITED' : 'UNAVAILABLE',
+          blocked: response.status === 429 ? true : null,
+          error: `Analytics rate_limit returned HTTP ${response.status}`
+        };
+      }
+      const doc = await response.json();
+      const browse = [];
+      for (const api of (Array.isArray(doc?.rateLimits) ? doc.rateLimits : [])) {
+        if (!/browse/i.test(api?.apiName || '')) continue;
+        for (const resource of (Array.isArray(api.resources) ? api.resources : [])) {
+          for (const rate of (Array.isArray(resource.rates) ? resource.rates : [])) {
+            browse.push({
+              api: api.apiName,
+              resource: resource.name,
+              count: Number(rate.count ?? 0),
+              limit: Number(rate.limit ?? 0),
+              remaining: Number(rate.remaining ?? 0),
+              reset: rate.reset || null,
+              time_window_seconds: Number(rate.timeWindow ?? 86400)
+            });
+          }
+        }
+      }
+      const searchQuota = browse.find(entry => entry.resource === 'buy.browse') || null;
+      const bulkQuota = browse.find(entry => entry.resource === 'buy.browse.item.bulk') || null;
+      return {
+        ...base,
+        status: 'OK',
+        browse,
+        search_quota: searchQuota,
+        item_bulk_quota: bulkQuota,
+        blocked: searchQuota ? Number(searchQuota.remaining) <= 0 : null,
+        resume_after: searchQuota?.reset || null
+      };
+    } catch (err) {
+      return { ...base, error: String(err?.message || 'Analytics rate_limit request failed.') };
     }
   }
 
