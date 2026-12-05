@@ -15,6 +15,8 @@ import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice
 import { renderModelKnowledgeBlockHtml } from './ModelKnowledgeBlock.js';
 import { renderModelSearchIntentBlockHtml } from './ModelSearchIntentBlock.js';
 import { buildModelSeoProfile } from '../seo/ModelSeoProfile.js';
+import { buildAlternatePaths } from '../i18n/locales.js';
+import { getDeModelPath } from '../i18n/dePublication.js';
 import { getSearchIntentSignalsForModel } from '../seo/KeywordIntelligence.js';
 import {
   buildPublicEvidenceFields,
@@ -192,6 +194,10 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
   const gapFact = getPreferredPublicFact(publicFieldMap.electrode_gap_mm || []);
   const weightFact = getSingleValuePublicFact(publicFieldMap.weight_kg || []) || getPreferredPublicFact(publicFieldMap.weight_kg || []);
   const canonicalUrl = categorySlug ? `${baseUrl}/${categorySlug}/${slug}/` : `${baseUrl}/modellen-onbekend/${slug}/`;
+  // Phase DE-1: only models published in the German pilot get hreflang alternates
+  // and a language switch, so no alternate points to a non-existent German page.
+  const germanModelPath = getDeModelPath(model);
+  const alternatePaths = germanModelPath && categorySlug ? buildAlternatePaths(`/${categorySlug}/${slug}/`) : null;
   const safeModelPath = getSafeModelPath(model);
   const safePartsPath = getSafeModelPartsPath(model);
   const hasParts = Boolean(safePartsPath && PartCatalogResolver.hasPartsForModel(model, database));
@@ -240,7 +246,8 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
     description: metaDescription,
     canonicalUrl,
     ogType: 'article',
-    jsonLdData
+    jsonLdData,
+    alternates: alternatePaths
   });
 
   const breadcrumbsHtml = renderBreadcrumbsHtml(breadcrumbs);
@@ -307,6 +314,7 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
         </div>
       </a>
       <div class="flex items-center gap-4">
+        ${germanModelPath ? `<a href="${germanModelPath}" hreflang="de-DE" lang="de" class="text-xs text-gray-300 font-bold hover:text-white transition">Deutsch</a>` : ''}
         <a href="/stihl-paspoort/" class="text-xs text-orange-400 font-bold hover:underline flex items-center gap-1">📋 Mijn machines</a>
         <a href="/" class="text-xs text-gray-400 font-bold hover:text-white transition">← Terug naar Zoeken</a>
       </div>

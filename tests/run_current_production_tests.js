@@ -191,6 +191,7 @@ export const currentProductionSuites = [
   'tests/phase79_passport_visibility.test.js',
   'tests/multi_marketplace_buttons.test.js',
   'tests/phase91_model_recovery_passport.test.js',
+  'tests/de1_german_market.test.js',
   'tests/passport_model_data_integrity.test.js'
 ];
 

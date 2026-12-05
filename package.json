@@ -27,7 +27,9 @@
     "audit:parts-catalog": "node scripts/audit_and_queue_catalog.mjs",
     "audit:parts-technical-enrichment": "node scripts/audit_parts_technical_enrichment.mjs",
     "baseline:seo": "node scripts/build_phase34a_seo_baseline.js",
-    "freeze:test": "node scripts/verify_seo_freeze_negative.js"
+    "freeze:test": "node scripts/verify_seo_freeze_negative.js",
+    "report:de1": "node scripts/de1_market_report.mjs",
+    "test:de1": "node tests/de1_german_market.test.js"
   },
   "keywords": [
     "stihl",
