@@ -99,19 +99,53 @@ export class EbayEvidenceRegistry {
    */
   save(filePath = this.path) {
     if (!filePath) return;
+    let tmp = null;
     try {
       fs.mkdirSync(path.dirname(filePath), { recursive: true });
-      const doc = {
+      const header = {
         schema_version: '1.0.0',
         updated_at: new Date().toISOString(),
         max_age_ms: this.maxAgeMs,
         item_count: this.items.size,
-        stats: this.stats,
-        items: Object.fromEntries(this.items)
+        stats: this.stats
       };
-      fs.writeFileSync(filePath, JSON.stringify(doc, null, 2) + '\n', 'utf8');
+      // Phase 109C: stream the registry instead of stringifying the whole map.
+      // On the ~23 MB production registry the old Object.fromEntries +
+      // JSON.stringify pair tripled the peak RSS of every checkpoint write on a
+      // 512 MiB container, which is exactly where the OOM kills happened.
+      tmp = `${filePath}.${process.pid}.tmp`;
+      const fd = fs.openSync(tmp, 'w');
+      try {
+        const headerJson = JSON.stringify(header, null, 2);
+        let buffer = [headerJson.slice(0, -2), ',\n  "items": {\n'];
+        let buffered = buffer.join('').length;
+        const flush = () => {
+          if (buffer.length > 0) {
+            fs.writeSync(fd, buffer.join(''), null, 'utf8');
+            buffer = [];
+            buffered = 0;
+          }
+        };
+        let first = true;
+        for (const [itemId, record] of this.items.entries()) {
+          const chunk = `${first ? '' : ',\n'}    ${JSON.stringify(itemId)}: ${JSON.stringify(record, null, 2).replace(/\n/g, '\n    ')}`;
+          buffer.push(chunk);
+          buffered += chunk.length;
+          first = false;
+          if (buffered >= 65536) flush();
+        }
+        buffer.push('\n  }\n}\n');
+        flush();
+        fs.fsyncSync(fd);
+      } finally {
+        fs.closeSync(fd);
+      }
+      fs.renameSync(tmp, filePath);
+      tmp = null;
     } catch {
-      // Persistence is best-effort; in-memory caching still applies.
+      // Persistence is best-effort; in-memory caching still applies. Never leave
+      // a half-written cache behind: the store keeps the previous valid file.
+      try { if (tmp && fs.existsSync(tmp)) fs.unlinkSync(tmp); } catch { /* best effort */ }
     }
   }
 

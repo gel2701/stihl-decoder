@@ -648,8 +648,16 @@ export function saveEbayOfferStoreStreaming(filePath = getEbayOfferStorePath(), 
 
     appendOut('\n  ]\n}\n');
     flushOut(true);
+    // Phase 109C: flush the bytes to disk before the atomic rename so a
+    // checkpoint written right after this call can never reference an offer
+    // that only existed in the page cache when the process was killed.
+    fs.fsyncSync(outFd);
+  } catch (err) {
+    try { fs.closeSync(outFd); } catch { /* already closed */ }
+    try { if (fs.existsSync(tmp)) fs.unlinkSync(tmp); } catch { /* best effort */ }
+    throw err;
   } finally {
-    fs.closeSync(outFd);
+    try { fs.closeSync(outFd); } catch { /* closed in the catch above */ }
   }
   fs.renameSync(tmp, filePath);
 
