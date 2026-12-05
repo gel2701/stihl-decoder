@@ -182,6 +182,7 @@ export const currentProductionSuites = [
   'tests/phase108_ebay_recovery.test.js',
   'tests/phase108c_ebay_live_recovery.test.js',
   'tests/phase109_ebay_expansion.test.js',
+  'tests/phase109a_memory_and_resilience.test.js',
   'tests/phase86_1_affiliate_click_recovery.test.js',
   'tests/phase81_1_offer_visibility.test.js',
   'tests/phase81_2_homepage_parts_ux.test.js',

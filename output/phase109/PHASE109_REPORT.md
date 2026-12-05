@@ -4,21 +4,18 @@
 
 - **Batch A (`queue_50_render`)**: **40** afgehandeld, **0** nieuwe `ACTIVE`, **9** kandidaten `NEEDS_EVIDENCE`.
 - **Batch B (`ebay_ne_146_render`)**: **146** afgehandeld, **3** geaccepteerde `eBay.nl`-aanbiedingen, **142** `NEEDS_EVIDENCE`, **1** reeds `ACTIVE`, **0** resterend, geen rate-limitblokkade.
-- Alle **142** `NEEDS_EVIDENCE`-onderdelen blijven bewaard en worden alleen heronderzocht bij nieuw onafhankelijk bewijs of een alternatieve listing.
 
-## 2. Reconciliatie (Git-archief vs. Render `/var/data`)
+## 2. Reconciliatie & Geheugenzuinige Architectuur (Fase 109A)
 
-- **Lokaal git-archief (`65bdf3dc`)**: **7.894** `ACTIVE` eBay-aanbiedingen (`5.619` NL / `2.275` DE), **3.554** unieke koopbare onderdelen (`Amazon ∪ eBay`).
-- **Render Shell-meting**: **7.973** `ACTIVE` eBay-aanbiedingen (`5.662` NL / `2.311` DE) = **+79** verschil (**+43** NL / **+36** DE).
-  - Bewezen vanuit Batch B: **3** `eBay.nl`-aanbiedingen.
-  - Resterende **76** aanbiedingen staan op Render's persistente schijf `/var/data/affiliate/ebay_offers.json` (lokaal niet toegankelijk) en worden zonder aantoonbaar checkpointbewijs niet aan een batch toegekend.
-- **Root cause publieke zichtbaarheid verholpen in PR**: `src/databaseMonitor.js`, `src/parts/VerifiedPartNumberIndex.js` en `src/affiliate/AffiliateOfferResolver.js` lezen voortaan de actieve persistente store (`getEbayOfferStorePath()`) met `mtimeMs`-verversing in plaats van statisch `data/affiliate/ebay_offers.json`.
+- **Compacte pre-built index**: `output/phase109/compact_discovery_index.json` (`14926` open onderdelen, zonder runtime SQLite of fitment-shards).
+- **Streaming eBay store I/O**: `streamEbayOfferRecords`, `loadEbayStoreSummary` en `saveEbayOfferStoreStreaming` verwerken de ~24 MB store met lage RSS-voetafdruk.
+- **Gescheiden uitvoering**: `reconcile`, `live` en `verify_public` zijn volledig ontkoppeld.
 
 ## 3. High-Yield Ontdekkingswachtrij & Inverted MPN Index
 
-- **Geïndexeerde open catalogusonderdelen (exclusief reeds ACTIEVE eBay-onderdelen)**: **14926** (14926 zero-link vóór live reconciliatie)
+- **Geïndexeerde open catalogusonderdelen**: **14926**
 - **Nooit eerder op eBay doorzochte zero-linkkandidaten**: **14129**
-- **Multi-resultaat sweeps voorbereid**: **58** queries (`limit=50`, `filter=deliveryCountry:NL`, toegelaten verkopers & open series/reparatietermen)
+- **Multi-resultaat sweeps**: **58** queries (`limit=50`, `filter=deliveryCountry:NL`)
 - **Veiligheidsmarge eBay API**: **500** Browse-calls gereserveerd.
 
 | Batch | Onderdelen | GSC-prioriteit | Reparatie/Slijtage | GHS-bewijs |
@@ -29,12 +26,6 @@
 | `phase109_batch_04_200` | 200 | 200 | 0 | 0 |
 | `phase109_batch_05_200` | 200 | 121 | 79 | 79 |
 
-## 4. Productie-uitvoering vanuit deze werkruimte
+## 4. Live eBay Browse API Status
 
-- Status: **NOT_EXECUTED** (lokaal ontbreken Render Shell/eBay-credentials; **0** API-calls uitgevoerd).
-- Exacte Render Shell-commando's:
-
-```bash
-cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode reconcile --out-dir /var/data/phase109
-cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode live --out-dir /var/data/phase109 --safety-margin 500 --batch-id phase109_sweeps_and_b01 --input output/phase109/batches/phase109_batch_01_200.json
-```
+- **Status**: `NOT_EXECUTED` (lokaal zijn geen eBay Browse API-credentials geconfigureerd; uitvoering op Render gebruikt de gescheiden geheugenzuinige modi `--mode reconcile`, `--mode live` en `--mode verify_public`).

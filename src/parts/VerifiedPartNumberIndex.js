@@ -25,7 +25,7 @@ import { fileURLToPath } from 'node:url';
 
 import { VerifiedOfferRegistry } from '../affiliate/VerifiedOfferRegistry.js';
 import { getEbayOfferStorePath } from '../affiliate/AffiliateStoragePaths.js';
-import { loadEbayOfferStore } from '../affiliate/EbayOfferStore.js';
+import { loadEbayStoreSummary } from '../affiliate/EbayOfferStore.js';
 import { normalizePartNumber } from '../seo/KeywordIntelligence.js';
 import { PartNormalizer } from './PartNormalizer.js';
 
@@ -54,16 +54,14 @@ function buildIndex() {
   amazonRegistry.importRegistry(readJson('data/affiliate/verified_amazon_registry.json'));
 
   const ebayStorePath = getEbayOfferStorePath();
-  const ebayStore = fs.existsSync(ebayStorePath)
-    ? loadEbayOfferStore(ebayStorePath)
-    : readJson('data/affiliate/ebay_offers.json');
-
-  const ebayActive = new Set();
-  for (const offer of (ebayStore.offers || [])) {
-    if (offer.status !== 'ACTIVE') continue;
-    const key = normalizePartNumber(offer.part_number);
-    if (key) ebayActive.add(key);
-  }
+  const ebayActive = fs.existsSync(ebayStorePath)
+    ? loadEbayStoreSummary(ebayStorePath, { includeRows: false }).activeParts
+    : new Set(
+      (readJson('data/affiliate/ebay_offers.json').offers || [])
+        .filter(o => o.status === 'ACTIVE')
+        .map(o => normalizePartNumber(o.part_number))
+        .filter(Boolean)
+    );
 
   const parts = new Map();
   const series = new Map();
