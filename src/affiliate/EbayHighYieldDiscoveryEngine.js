@@ -20,6 +20,7 @@ import { OFFER_STATUSES, isBundleTitle } from './OfferEvidenceMatcher.js';
 import { EbayHighVolumeEngine } from './EbayHighVolumeEngine.js';
 import { EbayEvidenceRegistry } from './EbayEvidenceRegistry.js';
 import { EbayShippingEvidenceRegistry } from './EbayShippingEvidenceRegistry.js';
+import { SHIPPING_STATUS } from './EbayShippingEvidence.js';
 import { ebayOfferKey, loadEbayStoreSummary, saveEbayOfferStoreStreaming } from './EbayOfferStore.js';
 import {
   getEbayEvidenceRegistryPath,
@@ -28,6 +29,7 @@ import {
 } from './AffiliateStoragePaths.js';
 import { validateGtin } from './GtinValidator.js';
 import { loadSupersessionRelations } from './SupersessionOfferResolver.js';
+import { evaluateInstanceMemory, forceGarbageCollection } from './InstanceMemoryGuard.js';
 import { classifyPartCategory } from '../search/IntelligentPartsSearchEngine.js';
 
 const norm = p => PartNormalizer.normalizePartNumber(p);
@@ -633,11 +635,24 @@ export class EbayHighYieldDiscoveryEngine {
     this.safetyMarginCalls = Math.max(0, Number(options.safetyMarginCalls ?? 500));
     this.memoryBudgetMb = Math.max(128, Number(options.memoryBudgetMb ?? 220));
     this.maxExtraRssMb = Math.max(32, Number(options.maxExtraRssMb ?? 150));
+    // Phase 109C: the Render Starter container is 512 MiB in total (web server +
+    // this batch process). Leave a headroom so the server never gets OOM-killed.
+    this.memoryLimitMb = Number.isFinite(Number(options.memoryLimitMb)) && Number(options.memoryLimitMb) > 0
+      ? Number(options.memoryLimitMb)
+      : null;
+    this.memoryHeadroomMb = Math.max(16, Number(options.memoryHeadroomMb ?? 96));
+    this.forceGc = options.forceGc !== false;
     this.timeBudgetMs = Math.max(1000, Number(options.timeBudgetMs ?? 480000));
     this.maxApiCallsThisRun = Number.isFinite(Number(options.maxApiCallsThisRun)) ? Number(options.maxApiCallsThisRun) : Infinity;
     this.maxSweeps = Number.isFinite(Number(options.maxSweeps)) ? Math.max(0, Number(options.maxSweeps)) : Infinity;
     this.batchDelayMs = Number.isFinite(Number(options.batchDelayMs)) ? Math.max(0, Number(options.batchDelayMs)) : 120;
     this.storeFlushEvery = Math.max(1, Number(options.storeFlushEvery ?? 15));
+    // Durability groups: the store is written and the checkpoint is advanced
+    // every N processed parts/sweeps. Between two groups nothing is persisted,
+    // so a crash can only re-open at most N-1 parts (never lose an accepted
+    // offer) while the 24 MB store is rewritten only a handful of times per
+    // batch instead of once per part (each rewrite costs ~8 MB RSS).
+    this.checkpointEveryParts = Math.max(1, Number(options.checkpointEveryParts ?? 5));
     this.dryRun = options.dryRun === true;
     this.reset = options.reset === true;
     this.skipQuotaCheck = options.skipQuotaCheck === true;
@@ -665,8 +680,9 @@ export class EbayHighYieldDiscoveryEngine {
         return {
           ...existing,
           done_sweeps: existing.done_sweeps && typeof existing.done_sweeps === 'object' ? existing.done_sweeps : {},
-          done_direct_parts: Array.isArray(existing.done_direct_parts) ? existing.done_direct_parts : [],
-          accepted_offers: Array.isArray(existing.accepted_offers) ? existing.accepted_offers : [],
+          done_direct_parts: Array.isArray(existing.done_direct_parts) ? [...new Set(existing.done_direct_parts.map(norm).filter(Boolean))] : [],
+          accepted_offers: this.dedupeAcceptedOffers(existing.accepted_offers),
+          pending_recovery_offers: this.dedupeAcceptedOffers(existing.pending_recovery_offers),
           needs_evidence_candidates: Array.isArray(existing.needs_evidence_candidates) ? existing.needs_evidence_candidates : [],
           seller_stats: existing.seller_stats && typeof existing.seller_stats === 'object' ? existing.seller_stats : {},
           category_stats: existing.category_stats && typeof existing.category_stats === 'object' ? existing.category_stats : {},
@@ -684,6 +700,7 @@ export class EbayHighYieldDiscoveryEngine {
       done_sweeps: {},
       done_direct_parts: [],
       accepted_offers: [],
+      pending_recovery_offers: [],
       needs_evidence_candidates: [],
       seller_stats: {},
       category_stats: {},
@@ -697,11 +714,299 @@ export class EbayHighYieldDiscoveryEngine {
     };
   }
 
+  /**
+   * Normalizes checkpoint offer lists and removes duplicate composite keys that
+   * older runs could record twice (a 429 inside the direct loop re-recorded the
+   * promotions that had already been flushed). Last write wins.
+   */
+  dedupeAcceptedOffers(list) {
+    if (!Array.isArray(list) || list.length === 0) return [];
+    const byKey = new Map();
+    for (const offer of list) {
+      if (!offer || typeof offer !== 'object') continue;
+      const pn = norm(offer.part_number);
+      const key = ebayOfferKey(offer.item_id, offer.marketplace || offer.marketplaceId, pn);
+      if (!key || key.split(':').some(part => !part)) continue;
+      byKey.set(key, { ...offer, part_number: pn || offer.part_number });
+    }
+    return [...byKey.values()];
+  }
+
+  /**
+   * Phase 109C — write accepted offers durably to the persistent store BEFORE
+   * any checkpoint may mark their part as done.
+   *
+   * A checkpoint that claims a part is finished while its offers still sit in a
+   * memory buffer is the exact production inconsistency of Batch 4 (33 accepted
+   * in the checkpoint, 30 on disk, 3 parts missing). A failed store write is
+   * fatal: the run exits without advancing the checkpoint, so a resume simply
+   * repeats the part (idempotent merge on the composite key).
+   *
+   * @param {Object} progress
+   * @param {Array<Object>} pendingStoreOffers offers not yet written this run
+   * @param {string} campaignId
+   * @returns {Object|null} store write result
+   */
+  flushAcceptedOffers(progress, pendingStoreOffers, campaignId) {
+    if (!Array.isArray(pendingStoreOffers) || pendingStoreOffers.length === 0) return null;
+    const offers = pendingStoreOffers.slice();
+    if (this.dryRun) {
+      pendingStoreOffers.length = 0;
+      return null;
+    }
+    const res = saveEbayOfferStoreStreaming(this.storePath, offers, { campaignId });
+    if (Number(res?.rejected || 0) > 0) {
+      throw new Error(`[phase109] store rejected ${res.rejected} accepted offer(s); checkpoint not advanced`);
+    }
+    pendingStoreOffers.length = 0;
+    progress.store_durability = {
+      last_write_at: new Date().toISOString(),
+      written: Number(res?.written || 0),
+      added: Number(res?.added || 0),
+      updated: Number(res?.updated || 0),
+      preserved: Number(res?.preserved || 0),
+      metrics: res?.metrics || null
+    };
+    return res;
+  }
+
+  /**
+   * Phase 109C — automatic recovery after a restart.
+   *
+   * Compares every accepted offer recorded in the checkpoint against the exact
+   * composite keys (`part:marketplace:item`) of the persistent store. Missing
+   * offers are re-verified through the existing evidence + Two-Gate/shipping
+   * checks; only a verdict that passes them again is written back. Anything that
+   * cannot be proven stays (or becomes) NEEDS_EVIDENCE and its part is reopened
+   * so a later run may investigate it, never silently marked as done.
+   *
+   * The recovery is idempotent: it only adds keys that are absent, merges into
+   * the existing store and clears its own retry list once the offer is durable.
+   *
+   * @returns {Promise<Object>} recovery summary
+   */
+  async recoverCheckpointAcceptedOffers({
+    index,
+    progress,
+    storeActiveKeys,
+    campaignId,
+    pendingStoreOffers,
+    canSpendCall,
+    checkMemory
+  }) {
+    const summary = {
+      ran_at: new Date().toISOString(),
+      checkpoint_accepted: progress.accepted_offers.length,
+      already_persisted: 0,
+      attempted: 0,
+      recovered: 0,
+      needs_evidence: 0,
+      deferred: 0,
+      reopened_parts: [],
+      recovered_keys: [],
+      needs_evidence_keys: [],
+      deferred_keys: [],
+      rate_limited: false
+    };
+
+    const pendingRecovery = this.dedupeAcceptedOffers(progress.pending_recovery_offers);
+    const candidates = this.dedupeAcceptedOffers([...progress.accepted_offers, ...pendingRecovery]);
+    if (candidates.length === 0) {
+      progress.recovery = summary;
+      return summary;
+    }
+
+    const missing = [];
+    for (const offer of candidates) {
+      const pn = norm(offer.part_number);
+      const key = ebayOfferKey(offer.item_id, offer.marketplace || offer.marketplaceId, pn);
+      if (storeActiveKeys.has(key)) {
+        if (progress.accepted_offers.some(o => ebayOfferKey(o.item_id, o.marketplace || o.marketplaceId, norm(o.part_number)) === key)) {
+          summary.already_persisted += 1;
+        }
+        continue;
+      }
+      missing.push({ offer: { ...offer, part_number: pn }, pn, key });
+    }
+
+    progress.pending_recovery_offers = [];
+    const keepAccepted = new Set(progress.accepted_offers.map(o => ebayOfferKey(o.item_id, o.marketplace || o.marketplaceId, norm(o.part_number))));
+
+    for (const item of missing) {
+      summary.attempted += 1;
+      const entry = index.byPart.get(item.pn) || null;
+      const classification = this.engine.classifyPart(item.pn, entry
+        ? [{ part_number: item.pn, description: entry.part_name, category: entry.category, models: entry.models }]
+        : []);
+      classification.validatedGtins = entry?.validated_gtins || [];
+
+      let detail = this.evidenceRegistry.get(item.offer.item_id);
+      if (detail && detail.marketplace && item.offer.marketplace && detail.marketplace !== item.offer.marketplace) {
+        detail = null;
+      }
+      if (!detail) {
+        const memoryStop = typeof checkMemory === 'function' ? checkMemory() : null;
+        if (memoryStop) {
+          summary.deferred += 1;
+          summary.deferred_keys.push(item.key);
+          progress.pending_recovery_offers.push({ ...item.offer, deferred_reason: memoryStop });
+          continue;
+        }
+        const stop = typeof canSpendCall === 'function' ? canSpendCall() : true;
+        if (stop !== true) {
+          summary.deferred += 1;
+          summary.deferred_keys.push(item.key);
+          progress.pending_recovery_offers.push({ ...item.offer, deferred_reason: typeof stop === 'string' ? stop : 'CALL_BUDGET' });
+          continue;
+        }
+        if (this.batchDelayMs > 0) await this.sleepFn(this.batchDelayMs);
+        progress.api_calls.get_item += 1;
+        const res = await this.apiClient.getItem(item.offer.item_id, { marketplace: item.offer.marketplace, fieldgroupsProduct: true });
+        if (isRateLimitedError(res)) {
+          progress.rate_limited = true;
+          summary.rate_limited = true;
+          summary.deferred += 1;
+          summary.deferred_keys.push(item.key);
+          progress.pending_recovery_offers.push({ ...item.offer, deferred_reason: 'EBAY_RATE_LIMITED' });
+          break;
+        }
+        if (res.success && res.item) {
+          detail = { ...res.item, marketplace: res.item.marketplace || item.offer.marketplace };
+          this.evidenceRegistry.record(item.offer.item_id, detail);
+        }
+      }
+
+      // A previously recorded, still fresh NL-delivery confirmation for this
+      // exact item/marketplace is real evidence and may be reused; it is never
+      // inferred from a bare flag.
+      const priorShipping = this.shippingRegistry.get(item.offer.item_id, item.offer.marketplace);
+      const candidate = {
+        item_id: item.offer.item_id,
+        marketplace: item.offer.marketplace,
+        title: detail?.title || item.offer.title || '',
+        mpn: detail?.mpn || '',
+        seller_name: item.offer.seller_name || detail?.seller || '',
+        affiliate_url: item.offer.affiliate_url || detail?.affiliate_url || '',
+        itemAffiliateWebUrl: item.offer.affiliate_url || detail?.affiliate_url || '',
+        item_price: detail?.price ?? null,
+        currency: detail?.currency || 'EUR',
+        condition: detail?.condition,
+        aspects: detail?.aspects,
+        localizedAspects: detail?.localizedAspects,
+        shippingOptions: detail?.shippingOptions || detail?.shipping_options,
+        ships_to_nl: priorShipping?.confirmed === true ? true : undefined,
+        shipping_status: priorShipping?.confirmed === true ? SHIPPING_STATUS.CONFIRMED : undefined,
+        shipping_cost_nl: priorShipping?.shipping_cost_nl ?? null,
+        shipping_evidence: priorShipping ? { browse_delivery: priorShipping } : undefined,
+        item_detail: detail || null,
+        verified_replacements: entry?.verified_replacements || []
+      };
+      const verdict = this.engine.evaluateOffer(candidate, item.pn, classification);
+
+      if (verdict.decision === 'ACCEPT' && verdict.offer) {
+        const offerRecord = {
+          part_number: item.pn,
+          marketplace: item.offer.marketplace,
+          marketplaceId: item.offer.marketplace,
+          ...verdict.offer
+        };
+        pendingStoreOffers.push(offerRecord);
+        storeActiveKeys.add(item.key);
+        index.ebayParts.add(item.pn);
+        index.combinedParts.add(item.pn);
+        summary.recovered += 1;
+        summary.recovered_keys.push(item.key);
+        progress.accepted_offers = progress.accepted_offers.map(o => {
+          const oKey = ebayOfferKey(o.item_id, o.marketplace || o.marketplaceId, norm(o.part_number));
+          return oKey === item.key
+            ? { ...o, recovered_at: new Date().toISOString(), recovery_source: detail?.reused === true ? 'EVIDENCE_REGISTRY' : 'GET_ITEM' }
+            : o;
+        });
+        if (!keepAccepted.has(item.key)) {
+          progress.accepted_offers.push({
+            part_number: item.pn,
+            marketplace: item.offer.marketplace,
+            item_id: item.offer.item_id,
+            match_type: verdict.match_type,
+            seller_name: item.offer.seller_name || '',
+            category: entry?.category || item.offer.category || 'overig',
+            title: verdict.offer.title || item.offer.title || '',
+            affiliate_url: verdict.offer.affiliate_url,
+            is_first_ever_purchase_link: Boolean(item.offer.is_first_ever_purchase_link),
+            route: item.offer.route || 'CHECKPOINT_RECOVERY',
+            recovered_at: new Date().toISOString(),
+            recovery_source: detail?.reused === true ? 'EVIDENCE_REGISTRY' : 'GET_ITEM'
+          });
+          keepAccepted.add(item.key);
+        }
+      } else {
+        summary.needs_evidence += 1;
+        summary.needs_evidence_keys.push(item.key);
+        const exists = progress.needs_evidence_candidates.some(n => n.part_number === item.pn
+          && n.item_id === item.offer.item_id
+          && (n.marketplace || n.marketplaceId) === item.offer.marketplace);
+        if (!exists) {
+          progress.needs_evidence_candidates.push({
+            part_number: item.pn,
+            marketplace: item.offer.marketplace,
+            item_id: item.offer.item_id,
+            first_blocking_step: verdict.first_blocking_step || 'CHECKPOINT_RECOVERY_UNPROVEN',
+            reason_codes: Array.isArray(verdict.reason_codes) ? verdict.reason_codes : [],
+            source: 'CHECKPOINT_STORE_MISMATCH'
+          });
+        }
+        const doneSet = new Set(progress.done_direct_parts);
+        if (doneSet.delete(item.pn)) {
+          progress.done_direct_parts = [...doneSet];
+          if (!summary.reopened_parts.includes(item.pn)) summary.reopened_parts.push(item.pn);
+        }
+      }
+    }
+
+    // Only offers that are really in the persistent store may count as ACTIVE.
+    // Deferred candidates are removed from `accepted_offers` and kept in the
+    // retry list `pending_recovery_offers`; unproven ones became NEEDS_EVIDENCE.
+    const durableKeys = new Set(summary.recovered_keys);
+    const missingKeys = new Set(missing.map(m => m.key));
+    progress.accepted_offers = progress.accepted_offers.filter(o => {
+      const key = ebayOfferKey(o.item_id, o.marketplace || o.marketplaceId, norm(o.part_number));
+      if (!missingKeys.has(key)) return true;
+      return durableKeys.has(key);
+    });
+    progress.pending_recovery_offers = this.dedupeAcceptedOffers(progress.pending_recovery_offers);
+
+    // The stored seller/category counters are derived values; rebuild them from
+    // the offers that are actually durable so a deferred candidate never shows
+    // up as an accepted activation.
+    progress.seller_stats = {};
+    progress.category_stats = {};
+    for (const offer of progress.accepted_offers) {
+      const seller = offer.seller_name || 'UNKNOWN';
+      const category = offer.category || 'overig';
+      progress.seller_stats[seller] = (progress.seller_stats[seller] || 0) + 1;
+      progress.category_stats[category] = (progress.category_stats[category] || 0) + 1;
+    }
+
+    progress.recovery = summary;
+    return summary;
+  }
+
   persist(progress) {
     progress.updated_at = new Date().toISOString();
     writeJsonAtomic(this.progressFile, progress, 2);
-    this.evidenceRegistry.save(this.evidencePath);
-    this.shippingRegistry.save(this.shippingEvidencePath);
+    // The evidence caches only change when a getItem detail was fetched. Writing
+    // the ~23 MB registry on every checkpoint was pure memory/IO churn on the
+    // 512 MiB container, so only a dirty cache is flushed to disk.
+    const evidenceRecorded = Number(this.evidenceRegistry?.stats?.recorded || 0);
+    if (evidenceRecorded !== (this.savedEvidenceRecorded ?? 0)) {
+      this.evidenceRegistry.save(this.evidencePath);
+      this.savedEvidenceRecorded = evidenceRecorded;
+    }
+    const shippingRecorded = Number(this.shippingRegistry?.stats?.recorded || 0);
+    if (shippingRecorded !== (this.savedShippingRecorded ?? 0)) {
+      this.shippingRegistry.save(this.shippingEvidencePath);
+      this.savedShippingRecorded = shippingRecorded;
+    }
   }
 
   /**
@@ -960,49 +1265,58 @@ export class EbayHighYieldDiscoveryEngine {
     return { promoted, rateLimited: false };
   }
 
+  /**
+   * Records promoted offers and flushes them through the single durable store
+   * write route (`flushAcceptedOffers`). Phase 109C: there is no direct
+   * `saveEbayOfferStoreStreaming` call left here — an offer only enters
+   * `progress.accepted_offers` after the store write actually succeeded and
+   * rejected nothing.
+   */
   recordPromotions(promotedList, progress, storeCampaignId, pendingStoreOffers = null, forceFlush = false) {
-    if (promotedList && promotedList.length > 0) {
-      const rawOffers = promotedList.map(p => p.offer);
-      if (Array.isArray(pendingStoreOffers)) {
-        pendingStoreOffers.push(...rawOffers);
-      } else if (!this.dryRun) {
-        saveEbayOfferStoreStreaming(this.storePath, rawOffers, { campaignId: storeCampaignId });
-      }
-      for (const p of promotedList) {
-        progress.accepted_offers.push({
-          part_number: p.offer.part_number,
-          marketplace: p.offer.marketplace,
-          item_id: p.offer.item_id,
-          match_type: p.offer.match_type,
-          seller_name: p.seller,
-          category: p.category,
-          title: p.offer.title,
-          affiliate_url: p.offer.affiliate_url,
-          is_first_ever_purchase_link: p.isFirstEver,
-          route: p.routeKey
-        });
-        progress.seller_stats[p.seller] = (progress.seller_stats[p.seller] || 0) + 1;
-        progress.category_stats[p.category] = (progress.category_stats[p.category] || 0) + 1;
-        const ry = progress.route_yields[p.routeKey] || { calls: 0, summaries: 0, exact_mpn_hits: 0, offers: 0, first_links: 0 };
-        ry.offers += 1;
-        if (p.isFirstEver) ry.first_links += 1;
-        if (p.offer.match_type === 'EXACT_MPN' || p.offer.match_type === 'EXACT_PART_NUMBER_WITH_CORROBORATION') {
-          ry.exact_mpn_hits += 1;
-        }
-        progress.route_yields[p.routeKey] = ry;
-      }
+    const promoted = Array.isArray(promotedList) ? promotedList : [];
+    const buffer = Array.isArray(pendingStoreOffers) ? pendingStoreOffers : [];
+    if (promoted.length > 0) {
+      buffer.push(...promoted.map(p => p.offer));
     }
-    if (Array.isArray(pendingStoreOffers) && pendingStoreOffers.length > 0 && !this.dryRun) {
-      if (forceFlush || pendingStoreOffers.length >= this.storeFlushEvery) {
-        saveEbayOfferStoreStreaming(this.storePath, pendingStoreOffers.splice(0), { campaignId: storeCampaignId });
+
+    const hasOwnBuffer = Array.isArray(pendingStoreOffers);
+    const shouldFlush = buffer.length > 0
+      && (forceFlush || !hasOwnBuffer || buffer.length >= this.storeFlushEvery);
+    if (shouldFlush) {
+      // Durability gate: throws on a failed/rejected write, and only then are
+      // the offers counted as accepted.
+      this.flushAcceptedOffers(progress, buffer, storeCampaignId);
+    }
+
+    for (const p of promoted) {
+      progress.accepted_offers.push({
+        part_number: p.offer.part_number,
+        marketplace: p.offer.marketplace,
+        item_id: p.offer.item_id,
+        match_type: p.offer.match_type,
+        seller_name: p.seller,
+        category: p.category,
+        title: p.offer.title,
+        affiliate_url: p.offer.affiliate_url,
+        is_first_ever_purchase_link: p.isFirstEver,
+        route: p.routeKey
+      });
+      progress.seller_stats[p.seller] = (progress.seller_stats[p.seller] || 0) + 1;
+      progress.category_stats[p.category] = (progress.category_stats[p.category] || 0) + 1;
+      const ry = progress.route_yields[p.routeKey] || { calls: 0, summaries: 0, exact_mpn_hits: 0, offers: 0, first_links: 0 };
+      ry.offers += 1;
+      if (p.isFirstEver) ry.first_links += 1;
+      if (p.offer.match_type === 'EXACT_MPN' || p.offer.match_type === 'EXACT_PART_NUMBER_WITH_CORROBORATION') {
+        ry.exact_mpn_hits += 1;
       }
+      progress.route_yields[p.routeKey] = ry;
     }
   }
 
   /**
    * Executes quota-guarded multi-result sweeps + optional prioritized direct batch parts.
    */
-  async run({ index, sweepTasks = null, directParts = [], runSweeps = true } = {}) {
+  async run({ index, sweepTasks = null, directParts = [], runSweeps = true, recoveryOnly = false } = {}) {
     const startedAt = Date.now();
     const preflight = this.apiClient.preflight();
     if (!preflight.ready) {
@@ -1017,11 +1331,22 @@ export class EbayHighYieldDiscoveryEngine {
     }
 
     const startupRssMb = rssMb();
+    const startupRssBytes = process.memoryUsage().rss;
     let peakRssMb = startupRssMb;
+    let lastMemoryProbe = null;
+    // Phase 109C: watch the whole Render container, not only this Node process.
     const checkMemoryGuard = () => {
-      const cur = rssMb();
-      if (cur > peakRssMb) peakRssMb = cur;
-      return cur >= this.memoryBudgetMb || (cur - startupRssMb) >= this.maxExtraRssMb;
+      const probe = evaluateInstanceMemory({
+        rssBytes: process.memoryUsage().rss,
+        startupRssBytes,
+        limitMb: this.memoryLimitMb,
+        headroomMb: this.memoryHeadroomMb,
+        memoryBudgetMb: this.memoryBudgetMb,
+        maxExtraRssMb: this.maxExtraRssMb
+      });
+      lastMemoryProbe = probe;
+      if (probe.node_rss_mb > peakRssMb) peakRssMb = probe.node_rss_mb;
+      return probe.stop ? probe.reason : null;
     };
 
     const campaignId = String(this.apiClient.epnCampaignId || process.env.EBAY_EPN_CAMPAIGN_ID || '');
@@ -1057,10 +1382,19 @@ export class EbayHighYieldDiscoveryEngine {
     let stoppedReason = null;
     let exitCode = 0;
     const pendingStoreOffers = [];
-    const flushPendingStoreOffers = () => {
-      if (pendingStoreOffers.length > 0 && !this.dryRun) {
-        saveEbayOfferStoreStreaming(this.storePath, pendingStoreOffers.splice(0), { campaignId });
-      }
+    const flushPendingStoreOffers = () => this.flushAcceptedOffers(progress, pendingStoreOffers, campaignId);
+    let partsSinceDurableCheckpoint = 0;
+    // Store first, checkpoint second — the only order that keeps a checkpoint
+    // from ever claiming an offer that is not on the persistent disk.
+    const durableCheckpoint = () => {
+      flushPendingStoreOffers();
+      this.persist(progress);
+      if (this.forceGc) forceGarbageCollection();
+      partsSinceDurableCheckpoint = 0;
+    };
+    const maybeDurableCheckpoint = () => {
+      partsSinceDurableCheckpoint += 1;
+      if (partsSinceDurableCheckpoint >= this.checkpointEveryParts) durableCheckpoint();
     };
 
     // Baseline snapshots for per-run delta vs cumulative batch metrics
@@ -1100,13 +1434,68 @@ export class EbayHighYieldDiscoveryEngine {
 
     const doneDirectSet = new Set(progress.done_direct_parts);
 
+    // Phase 109C: recover checkpoint offers that never reached the persistent
+    // store before a restart, using the existing evidence + safety checks.
+    if (progress.accepted_offers.length > 0 || progress.pending_recovery_offers.length > 0) {
+      const recovery = await this.recoverCheckpointAcceptedOffers({
+        index,
+        progress,
+        storeActiveKeys: activeOfferKeys,
+        campaignId,
+        pendingStoreOffers,
+        canSpendCall: () => {
+          const reason = getCallStopReason();
+          if (reason) return reason;
+          callsSpentThisRun += 1;
+          return true;
+        },
+        checkMemory: checkMemoryGuard
+      });
+      // Store first, checkpoint second — also during recovery.
+      flushPendingStoreOffers();
+      // Re-sync the in-memory finished set with the checkpoint that recovery just
+      // reopened; a stale set would otherwise skip (and re-mark DONE) a part that
+      // must be investigated again.
+      doneDirectSet.clear();
+      for (const partNumber of progress.done_direct_parts) {
+        const pn = norm(partNumber);
+        if (pn) doneDirectSet.add(pn);
+      }
+      this.persist(progress);
+      this.logger(`[phase109] recovery attempted=${recovery.attempted} recovered=${recovery.recovered} needs_evidence=${recovery.needs_evidence} deferred=${recovery.deferred} reopened=${recovery.reopened_parts.length}`);
+      if (recovery.rate_limited) {
+        progress.stopped = 'EBAY_RATE_LIMITED';
+        progress.complete = false;
+        return this.buildReport(progress, storeBeforeSummary, {
+          startedAt, exitCode: 3, callsSpentThisRun, initialRemaining, startupRssMb, peakRssMb, runBaseline, index, memoryProbe: lastMemoryProbe
+        });
+      }
+      if (recoveryOnly) {
+        progress.stopped = 'RECOVERY_ONLY';
+        progress.complete = false;
+        this.persist(progress);
+        return this.buildReport(progress, storeBeforeSummary, {
+          startedAt, exitCode: 0, callsSpentThisRun, initialRemaining, startupRssMb, peakRssMb, runBaseline, index, memoryProbe: lastMemoryProbe
+        });
+      }
+    } else if (recoveryOnly) {
+      progress.stopped = 'RECOVERY_ONLY';
+      progress.complete = false;
+      progress.recovery = { ran_at: new Date().toISOString(), attempted: 0, recovered: 0, needs_evidence: 0, deferred: 0 };
+      this.persist(progress);
+      return this.buildReport(progress, storeBeforeSummary, {
+        startedAt, exitCode: 0, callsSpentThisRun, initialRemaining, startupRssMb, peakRssMb, runBaseline, index, memoryProbe: lastMemoryProbe
+      });
+    }
+
     try {
       // --- Stage 1: Multi-result inverted-index sweeps ---
       let sweepsRun = 0;
       if (runSweeps) {
         const pendingSweeps = (sweepTasks || this.buildDefaultSweepTasks()).filter(t => !progress.done_sweeps[t.id]);
         while (pendingSweeps.length > 0 && sweepsRun < this.maxSweeps) {
-          if (checkMemoryGuard()) { stoppedReason = 'MEMORY_BUDGET'; exitCode = 4; break; }
+          const sweepMemStop = checkMemoryGuard();
+          if (sweepMemStop) { stoppedReason = sweepMemStop; exitCode = 4; break; }
           if ((Date.now() - startedAt) > this.timeBudgetMs) { stoppedReason = 'TIME_BUDGET'; break; }
           const callLimitStop = getCallStopReason();
           if (callLimitStop) { stoppedReason = callLimitStop; break; }
@@ -1140,7 +1529,7 @@ export class EbayHighYieldDiscoveryEngine {
           }
           if (!res.success) {
             progress.done_sweeps[task.id] = { status: 'ERROR', error: res.errors?.[0] || 'SWEEP_FAILED', at: new Date().toISOString() };
-            this.persist(progress);
+            durableCheckpoint();
             continue;
           }
 
@@ -1213,7 +1602,7 @@ export class EbayHighYieldDiscoveryEngine {
               }
             }
           }
-          this.persist(progress);
+          maybeDurableCheckpoint();
           const curRss = rssMb();
           peakRssMb = Math.max(peakRssMb, curRss);
           this.logger(`[phase109] sweep=${task.id} summaries=${res.summaries.length} promoted=${batchPromoted.length} calls=${callsSpentThisRun} rss=${curRss}MiB (+${curRss - startupRssMb}MiB)`);
@@ -1233,7 +1622,8 @@ export class EbayHighYieldDiscoveryEngine {
           continue;
         }
 
-        if (checkMemoryGuard()) { stoppedReason = 'MEMORY_BUDGET'; exitCode = 4; break; }
+        const directMemStop = checkMemoryGuard();
+        if (directMemStop) { stoppedReason = directMemStop; exitCode = 4; break; }
         if ((Date.now() - startedAt) > this.timeBudgetMs) { stoppedReason = 'TIME_BUDGET'; break; }
         const callLimitStop = getCallStopReason();
         if (callLimitStop) { stoppedReason = callLimitStop; break; }
@@ -1273,6 +1663,7 @@ export class EbayHighYieldDiscoveryEngine {
           ry.summaries += res.summaries.length;
 
           const batchPromoted = [];
+          let promotionsRecorded = false;
           for (const summary of res.summaries) {
             const ev = await this.evaluateSummaryForMatches({
               summary,
@@ -1291,6 +1682,7 @@ export class EbayHighYieldDiscoveryEngine {
             if (ev.promoted.length > 0) batchPromoted.push(...ev.promoted);
             if (ev.rateLimited) {
               this.recordPromotions(batchPromoted, progress, campaignId, pendingStoreOffers, true);
+              promotionsRecorded = true;
               progress.rate_limited = true;
               progress.rate_limited_at = new Date().toISOString();
               stoppedReason = 'EBAY_RATE_LIMITED';
@@ -1300,12 +1692,16 @@ export class EbayHighYieldDiscoveryEngine {
             }
             if (ev.quotaStopped) {
               this.recordPromotions(batchPromoted, progress, campaignId, pendingStoreOffers, true);
+              promotionsRecorded = true;
               stoppedReason = ev.stopReason || getCallStopReason() || 'QUOTA_SAFETY_MARGIN_REACHED';
               unfinishedDirect = true;
               break;
             }
           }
-          this.recordPromotions(batchPromoted, progress, campaignId, pendingStoreOffers, false);
+          // Never record the same promotions twice after a stop inside the loop.
+          if (!promotionsRecorded) {
+            this.recordPromotions(batchPromoted, progress, campaignId, pendingStoreOffers, false);
+          }
           if (unfinishedDirect) break;
         }
 
@@ -1314,7 +1710,7 @@ export class EbayHighYieldDiscoveryEngine {
           progress.done_direct_parts = [...doneDirectSet];
           directThisRun += 1;
         }
-        this.persist(progress);
+        maybeDurableCheckpoint();
         if (directThisRun > 0 && (directThisRun % 10 === 0 || directThisRun === directParts.length)) {
           const curRss = rssMb();
           peakRssMb = Math.max(peakRssMb, curRss);
@@ -1345,7 +1741,8 @@ export class EbayHighYieldDiscoveryEngine {
       callsSpentThisRun: totalBrowseSpent(),
       initialRemaining,
       runBaseline,
-      index
+      index,
+      memoryProbe: lastMemoryProbe
     });
   }
 
@@ -1477,6 +1874,10 @@ export class EbayHighYieldDiscoveryEngine {
       quota_after: progress.quota_after || null,
       rate_limited: Boolean(progress.rate_limited),
       rate_limited_at: progress.rate_limited_at || null,
+      recovery: progress.recovery || null,
+      pending_recovery_offers: Array.isArray(progress.pending_recovery_offers) ? progress.pending_recovery_offers.length : 0,
+      store_durability: progress.store_durability || null,
+      memory_guard: meta.memoryProbe || null,
       accepted_offers: progress.accepted_offers
     };
 
