@@ -1,6 +1,6 @@
 {
   "phase": "109",
-  "generated_at": "2026-12-05T18:25:59.367Z",
+  "generated_at": "2026-12-05T20:24:05.439Z",
   "execution_status": "QUEUE_PREPARED_AWAITING_RENDER_SHELL",
   "target_first_buy_links": 100,
   "phase108_administrative_closure": {
@@ -57,16 +57,16 @@
         "file": "output/phase109/batches/phase109_batch_01_200.json",
         "part_count": 200,
         "gsc_priority_count": 200,
-        "repair_wear_count": 198,
-        "ghs_backed_count": 90
+        "repair_wear_count": 200,
+        "ghs_backed_count": 105
       },
       {
         "batch_id": "phase109_batch_02_200",
         "file": "output/phase109/batches/phase109_batch_02_200.json",
         "part_count": 200,
         "gsc_priority_count": 200,
-        "repair_wear_count": 13,
-        "ghs_backed_count": 121
+        "repair_wear_count": 64,
+        "ghs_backed_count": 81
       },
       {
         "batch_id": "phase109_batch_03_200",
@@ -74,7 +74,7 @@
         "part_count": 200,
         "gsc_priority_count": 200,
         "repair_wear_count": 0,
-        "ghs_backed_count": 75
+        "ghs_backed_count": 100
       },
       {
         "batch_id": "phase109_batch_04_200",
@@ -103,9 +103,9 @@
     "part_index_entries": 3554,
     "total_public_reachable_active_parts": 3554,
     "unreachable_active_parts": 0,
-    "startup_rss_mb": 350,
-    "peak_rss_mb": 364,
-    "extra_rss_mb": 14
+    "startup_rss_mb": 321,
+    "peak_rss_mb": 332,
+    "extra_rss_mb": 11
   },
   "render_shell_commands": [
     "cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode reconcile --out-dir /var/data/phase109",
