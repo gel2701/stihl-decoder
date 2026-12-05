@@ -128,7 +128,10 @@ function loadMergedCaches() {
   const phases = [
     'phase87', 'phase87_1', 'phase87_2', 'phase87_3',
     'phase88', 'phase89', 'phase90', 'phase92', 'phase93', 'phase94', 'phase95',
-    'phase100_amazon', 'phase101_amazon', 'phase102_amazon', 'phase103_amazon', 'phase104_amazon'
+    'phase100_amazon', 'phase101_amazon', 'phase102_amazon', 'phase103_amazon', 'phase104_amazon',
+    // Phase 110A — previously unread bulk/recovery caches. Existing evidence only;
+    // every candidate still passes Gate 1 + Gate 2 in this engine.
+    'phase105_bulk', 'phase106_bulk', 'phase108'
   ];
   const searchMerged = { 'amazon.nl': {}, 'amazon.de': {} };
   const checksMerged = { 'amazon.nl': {}, 'amazon.de': {} };

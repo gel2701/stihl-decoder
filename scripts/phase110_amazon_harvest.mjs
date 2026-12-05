@@ -265,7 +265,20 @@ async function main() {
   const queue = loadQueue();
   const caches = loadCaches(mkt);
 
-  if (mode === 'dp_nl') {
+  if (mode === 'dp_targets') {
+    // Phase 110A — refresh the product check for zero-link (part, ASIN, marketplace) pairs that
+    // the engine holds as MISSING_INDEPENDENT_MPN_EVIDENCE. Nothing is asserted here: the page
+    // is re-read with the current parser and the engine decides again whether the MPN is proven.
+    const file = process.env.AMAZON_HARVEST_TARGETS || path.join(OUT, 'harvest_targets.json');
+    const doc = readJson(file, { targets: [] });
+    const targets = Array.isArray(doc) ? doc : (doc.targets || []);
+    const slice = limit > 0 ? targets.slice(0, limit) : targets;
+    console.log(`[dp_targets] ${slice.length} pairs (of ${targets.length}) from ${path.relative(ROOT, file)}`);
+    for (const t of slice) {
+      const c = loadCaches(t.mkt);
+      await checkAsin(t.mkt, t.asin, c, `${t.part_number}${t.gsc ? ' GSC' : ''}`);
+    }
+    } else if (mode === 'dp_nl') {
     // Priority B leads: ASINs already matched to the part number by a cached search but never checked.
     const tasks = [];
     const seen = new Set();

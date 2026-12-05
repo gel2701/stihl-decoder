@@ -38,7 +38,9 @@ const OUT = path.join(ROOT, PHASE_OUT_DIR);
 const CACHE_PHASES = [
   'phase87', 'phase87_1', 'phase87_2', 'phase87_3', 'phase88', 'phase89', 'phase90',
   'phase92', 'phase93', 'phase94', 'phase95', 'phase100_amazon', 'phase101_amazon',
-  'phase102_amazon', 'phase103_amazon', 'phase104_amazon', 'phase110_amazon'
+  'phase102_amazon', 'phase103_amazon', 'phase104_amazon', 'phase110_amazon',
+  // Phase 110A — bulk and recovery caches that were never folded into 110.
+  'phase105_bulk', 'phase106_bulk', 'phase108'
 ];
 
 const readJson = (rel, fb) => {
