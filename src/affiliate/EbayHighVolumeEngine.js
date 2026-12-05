@@ -245,6 +245,13 @@ export class EbayHighVolumeEngine {
       brand: item.brand ?? detail?.brand ?? '',
       manufacturer: item.manufacturer ?? detail?.manufacturer ?? '',
       gtin: item.gtin ?? detail?.gtin ?? null,
+      gtins: [...new Set([
+        item.gtin,
+        ...(Array.isArray(item.gtins) ? item.gtins : []),
+        detail?.gtin,
+        ...(Array.isArray(detail?.gtins) ? detail.gtins : []),
+        ...(Array.isArray(detail?.product?.gtins) ? detail.product.gtins : [])
+      ].filter(v => typeof v === 'string' && v.trim()))],
       aspects,
       marketplace: item.marketplace || item.marketplaceId || detail?.marketplace || null,
       shippingEvidence: priorDeliveryEvidence(item, detail, {
@@ -263,10 +270,12 @@ export class EbayHighVolumeEngine {
       title: norm.title,
       mpn: norm.mpn,
       gtin: norm.gtin,
+      gtins: norm.gtins,
       aspects: norm.aspects,
       brand: norm.brand,
       manufacturer: norm.manufacturer,
       catalogModels: Array.isArray(classification.models) ? classification.models : [],
+      catalogGtins: Array.isArray(classification.validatedGtins) ? classification.validatedGtins : (Array.isArray(classification.gtins) ? classification.gtins : []),
       verifiedReplacements: norm.verifiedReplacements
     });
     for (const code of identity.reason_codes) add(code);

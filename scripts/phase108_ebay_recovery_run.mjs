@@ -27,6 +27,8 @@ import Database from 'better-sqlite3';
 import { chromium } from 'playwright';
 
 import { PartNormalizer } from '../src/parts/PartNormalizer.js';
+import { EbayBrowseApiClient } from '../src/affiliate/EbayBrowseApiClient.js';
+import { EbayLiveRecoveryRunner, loadLightweightEnrichmentMap } from '../src/affiliate/EbayLiveRecoveryRunner.js';
 import { loadEbayOfferStore } from '../src/affiliate/EbayOfferStore.js';
 import { validateGtin } from '../src/affiliate/GtinValidator.js';
 import { VerifiedOfferRegistry } from '../src/affiliate/VerifiedOfferRegistry.js';
@@ -889,9 +891,97 @@ ${sourceRows}
   console.log('Phase 108 Report:', JSON.stringify(doc.after, null, 2));
 }
 
+async function runLiveEbayMode() {
+  const inputRel = argVal('--input', 'output/phase108/batches/ebay_ne_146_render.json');
+  const inputPath = path.resolve(ROOT, inputRel);
+  const outDir = path.resolve(ROOT, argVal('--out-dir', 'output/phase108'));
+  const batchId = argVal('--batch-id', path.basename(inputPath, '.json'));
+  const maxPartsArg = argVal('--max-parts', null);
+  const timeBudgetMs = Number(argVal('--time-budget-ms', '280000'));
+  const memoryBudgetMb = Number(argVal('--memory-budget-mb', '400'));
+  const storePath = argVal('--store', null) ? path.resolve(ROOT, argVal('--store')) : undefined;
+  const evidencePath = argVal('--evidence', null) ? path.resolve(ROOT, argVal('--evidence')) : undefined;
+  const shippingPath = argVal('--shipping-evidence', null) ? path.resolve(ROOT, argVal('--shipping-evidence')) : undefined;
+  const dryRun = process.argv.includes('--dry-run');
+  const reset = process.argv.includes('--reset');
+  const skipQuotaCheck = process.argv.includes('--skip-quota-check');
+  const allowSearchFallback = !process.argv.includes('--no-search-fallback');
+
+  process.env.EBAY_ENABLED = 'true';
+  const apiClient = new EbayBrowseApiClient({});
+  const preflight = apiClient.preflight();
+  if (!preflight.ready) {
+    console.error(JSON.stringify({
+      status: 'BLOCKED_NO_LOCAL_CREDENTIALS',
+      activation_blocker: 'EBAY_BROWSE_API_NOT_READY',
+      missing: preflight.missing,
+      browse_calls: 0
+    }, null, 2));
+    process.exitCode = 2;
+    return;
+  }
+
+  const batchDoc = readJson(inputPath, null);
+  if (!batchDoc || (!Array.isArray(batchDoc) && !Array.isArray(batchDoc.parts))) {
+    throw new Error(`Invalid or missing input batch file: ${inputPath}`);
+  }
+
+  const meta = loadLightweightEnrichmentMap({
+    enrichmentPath: path.join(OUT108, 'enriched_ebay_146_candidates.json'),
+    catalogPath: path.join(ROOT, 'data/parts_catalog.json')
+  });
+
+  const runner = new EbayLiveRecoveryRunner({
+    apiClient,
+    outDir,
+    batchId,
+    storePath,
+    evidencePath,
+    shippingEvidencePath: shippingPath,
+    maxParts: maxPartsArg ? Number(maxPartsArg) : Infinity,
+    timeBudgetMs,
+    memoryBudgetMb,
+    dryRun,
+    reset,
+    skipQuotaCheck,
+    allowSearchFallback
+  });
+
+  const report = await runner.run(batchDoc, meta);
+  console.log(JSON.stringify({
+    phase: report.phase,
+    batch_id: report.batch_id,
+    complete: report.complete,
+    stopped: report.stopped,
+    rate_limited: report.rate_limited,
+    metrics: report.metrics,
+    store: report.store,
+    quota_before: report.quota_before ? {
+      status: report.quota_before.status,
+      search_quota: report.quota_before.search_quota,
+      blocked: report.quota_before.blocked,
+      resume_after: report.quota_before.resume_after
+    } : null,
+    quota_after: report.quota_after ? {
+      status: report.quota_after.status,
+      search_quota: report.quota_after.search_quota,
+      blocked: report.quota_after.blocked,
+      resume_after: report.quota_after.resume_after
+    } : null
+  }, null, 2));
+
+  if (report.exit_code && report.exit_code !== 0) {
+    process.exitCode = report.exit_code;
+  }
+}
+
 async function main() {
   const t0 = Date.now();
   const mode = argVal('--mode', 'diagnose');
+  if (mode === 'live_ebay') {
+    await runLiveEbayMode();
+    return;
+  }
   const maxSearches = Number(argVal('--max-searches', '95')) || 95;
   const maxDp = Number(argVal('--max-dp', '260')) || 260;
 
@@ -967,21 +1057,6 @@ async function main() {
       pending_batches: diag.pending_batches_dedup,
       enriched_146_summary: enr.summary
     }, null, 2));
-    return;
-  }
-
-  if (mode === 'live_ebay') {
-    const api = inspectApiIntegrationReadiness();
-    if (!api.ebay_browse_api.ready) {
-      console.error(JSON.stringify({
-        status: 'BLOCKED_NO_LOCAL_CREDENTIALS',
-        missing: ['EBAY_CLIENT_ID', 'EBAY_CLIENT_SECRET', 'EBAY_EPN_CAMPAIGN_ID'],
-        browse_calls: 0
-      }, null, 2));
-      process.exit(2);
-    }
-    // Authorized Render Shell path delegates directly to canonical phase100_ebay_activation runner!
-    console.log('Authorized eBay production environment detected; run scripts/phase100_ebay_activation.mjs --input output/phase108/batches/queue_50_render.json --batch-id queue_50_render --out-dir /var/data/phase108 --live');
     return;
   }
 

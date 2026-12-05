@@ -192,6 +192,26 @@ export function corroborateProductIdentity(params = {}) {
     }
   }
 
+  const normalizedCatalogGtins = new Set((Array.isArray(params.catalogGtins) ? params.catalogGtins : [])
+    .map(g => String(g || '').replace(/\D/g, ''))
+    .filter(g => g.length >= 8));
+  if (normalizedCatalogGtins.size > 0) {
+    const gtinAspectPattern = /^(?:gtin(?:-?13|-?14)?|ean(?:-?code)?|upc)$/i;
+    const itemGtins = new Set([
+      params.gtin,
+      ...(Array.isArray(params.gtins) ? params.gtins : []),
+      ...aspects.filter(a => gtinAspectPattern.test(a.name)).map(a => a.value)
+    ].map(g => String(g || '').replace(/\D/g, '')).filter(g => g.length >= 8));
+    const matchedGtins = [...itemGtins].filter(g => normalizedCatalogGtins.has(g));
+    if (matchedGtins.length > 0) {
+      corroboration.push({
+        source: 'EBAY_ITEM_GTIN_CORROBORATED',
+        detail: `gtin=${matchedGtins.join(',')}`,
+        matched: matchedGtins
+      });
+    }
+  }
+
   return corroboration;
 }
 
@@ -287,7 +307,10 @@ export function classifyOffer(params = {}) {
   const corroboration = corroborateProductIdentity({
     targetPart,
     aspects: params.aspects,
-    catalogModels: params.catalogModels
+    catalogModels: params.catalogModels,
+    gtin: params.gtin,
+    gtins: params.gtins,
+    catalogGtins: params.catalogGtins
   });
   if (corroboration.length > 0) {
     return result(MATCH_TYPES.EXACT_PART_NUMBER_WITH_CORROBORATION, corroboration);
