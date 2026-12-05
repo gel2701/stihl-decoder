@@ -1,6 +1,6 @@
 {
   "phase": "109",
-  "generated_at": "2026-12-05T07:53:57.032Z",
+  "generated_at": "2026-12-05T18:25:59.367Z",
   "execution_status": "QUEUE_PREPARED_AWAITING_RENDER_SHELL",
   "target_first_buy_links": 100,
   "phase108_administrative_closure": {
@@ -39,8 +39,7 @@
       "ebay_de": 2311,
       "delta_vs_archive": 79,
       "proven_batch_b_accepted": 3,
-      "unattributed_render_disk_delta": 76,
-      "note": "76 extra aanbiedingen bevinden zich op /var/data/affiliate/ebay_offers.json op Render en zijn lokaal niet direct leesbaar; --mode reconcile op Render wijst uitsluitend aantoonbaar bewezen batchrecords toe."
+      "unattributed_render_disk_delta": 76
     }
   },
   "discovery_pool": {
@@ -103,10 +102,14 @@
     "model_page_reachable_parts": 3311,
     "part_index_entries": 3554,
     "total_public_reachable_active_parts": 3554,
-    "unreachable_active_parts": 0
+    "unreachable_active_parts": 0,
+    "startup_rss_mb": 350,
+    "peak_rss_mb": 364,
+    "extra_rss_mb": 14
   },
   "render_shell_commands": [
     "cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode reconcile --out-dir /var/data/phase109",
+    "cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode live --out-dir /var/data/phase109 --safety-margin 500 --max-calls 15 --max-sweeps 3 --batch-id phase109_smoke",
     "cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode live --out-dir /var/data/phase109 --safety-margin 500 --batch-id phase109_sweeps_and_b01 --input output/phase109/batches/phase109_batch_01_200.json"
   ],
   "production_activations": {

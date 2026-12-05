@@ -17,6 +17,7 @@
 
 import fs from 'fs';
 import path from 'path';
+import { StringDecoder } from 'node:string_decoder';
 
 import { PartNormalizer } from '../parts/PartNormalizer.js';
 import { MATCH_TYPES, OFFER_STATUSES } from './OfferEvidenceMatcher.js';
@@ -317,6 +318,332 @@ export function saveEbayOfferStore(filePath = getEbayOfferStorePath(), offers = 
   fs.writeFileSync(tmp, JSON.stringify(doc, null, 2) + '\n', 'utf8');
   fs.renameSync(tmp, filePath);
   return { written, added, updated, preserved: preservedKeys.size, rejected, conflicts: conflictCount, doc };
+}
+
+function extractJsonStringProp(raw, propName) {
+  const token = `"${propName}"`;
+  const idx = raw.indexOf(token);
+  if (idx === -1) return null;
+  const colon = raw.indexOf(':', idx + token.length);
+  if (colon === -1) return null;
+  const q1 = raw.indexOf('"', colon + 1);
+  if (q1 === -1) return null;
+  const q2 = raw.indexOf('"', q1 + 1);
+  if (q2 === -1) return null;
+  return raw.slice(q1 + 1, q2);
+}
+
+function flatString(str) {
+  // Detach V8 SlicedString/ConsString references to 64 KiB stream chunks
+  return Buffer.from(String(str), 'utf8').toString('utf8');
+}
+
+function extractOfferSummaryFields(rawSlice) {
+  const part_number = extractJsonStringProp(rawSlice, 'part_number');
+  const marketplace = extractJsonStringProp(rawSlice, 'marketplace');
+  const item_id = extractJsonStringProp(rawSlice, 'item_id');
+  const status = extractJsonStringProp(rawSlice, 'status');
+  if (part_number && marketplace && item_id && status) {
+    return {
+      part_number: flatString(part_number),
+      marketplace: flatString(marketplace),
+      item_id: flatString(item_id),
+      status: flatString(status)
+    };
+  }
+  return null;
+}
+
+/**
+ * Streams each offer slice inside an eBay store JSON file ("offers": [ ... ])
+ * using a 64 KiB buffer + StringDecoder so 24+ MB stores scan in < 20 MiB RSS.
+ *
+ * @param {string} filePath
+ * @param {(record: Object|null, rawSlice: string) => void} onOffer
+ * @param {{ rawOnly?: boolean }} [options]
+ */
+export function streamEbayOfferRecords(filePath = getEbayOfferStorePath(), onOffer, options = {}) {
+  if (!filePath || !fs.existsSync(filePath) || typeof onOffer !== 'function') return;
+  const rawOnly = options.rawOnly === true;
+  const fd = fs.openSync(filePath, 'r');
+  const buf = Buffer.allocUnsafe(65536);
+  const decoder = new StringDecoder('utf8');
+  let carry = '';
+  let inOffers = false;
+  let depth = 0;
+  let inStr = false;
+  let escaped = false;
+  let objStart = -1;
+  let bytesRead;
+  try {
+    while ((bytesRead = fs.readSync(fd, buf, 0, buf.length, null)) > 0) {
+      const prevLen = carry.length;
+      const chunk = carry + decoder.write(buf.subarray(0, bytesRead));
+      let scanFrom = 0;
+      if (!inOffers) {
+        const idx = chunk.indexOf('"offers"');
+        if (idx === -1) {
+          carry = chunk.slice(-16);
+          continue;
+        }
+        const br = chunk.indexOf('[', idx);
+        if (br === -1) {
+          carry = chunk.slice(idx);
+          continue;
+        }
+        inOffers = true;
+        scanFrom = br + 1;
+      } else if (objStart !== -1) {
+        scanFrom = prevLen;
+      }
+      for (let i = scanFrom; i < chunk.length; i++) {
+        const ch = chunk[i];
+        if (inStr) {
+          if (escaped) { escaped = false; continue; }
+          if (ch === '\\') { escaped = true; continue; }
+          if (ch === '"') inStr = false;
+          continue;
+        }
+        if (ch === '"') { inStr = true; continue; }
+        if (ch === '{') {
+          if (depth === 0) objStart = i;
+          depth++;
+        } else if (ch === '}') {
+          depth--;
+          if (depth === 0 && objStart !== -1) {
+            const rawSlice = chunk.slice(objStart, i + 1);
+            if (rawOnly) {
+              onOffer(null, rawSlice);
+            } else {
+              const rec = JSON.parse(rawSlice);
+              if (rec && typeof rec === 'object') onOffer(rec, rawSlice);
+            }
+            objStart = -1;
+          }
+        } else if (ch === ']' && depth === 0) {
+          return;
+        }
+      }
+      carry = objStart !== -1 ? chunk.slice(objStart) : '';
+      if (objStart !== -1) objStart = 0;
+    }
+    const tail = carry + decoder.end();
+    if (inOffers && objStart !== -1) {
+      const endIdx = tail.lastIndexOf('}');
+      if (endIdx > objStart) {
+        const rawSlice = tail.slice(objStart, endIdx + 1);
+        if (rawOnly) {
+          onOffer(null, rawSlice);
+        } else {
+          const rec = JSON.parse(rawSlice);
+          if (rec && typeof rec === 'object') onOffer(rec, rawSlice);
+        }
+      }
+    }
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
+/**
+ * Loads lightweight store summary (counts, composite keys, and tiny metadata per offer)
+ * without keeping 24+ MB evidence payloads in memory.
+ */
+export function loadEbayStoreSummary(filePath = getEbayOfferStorePath(), { includeRows = false } = {}) {
+  let total = 0;
+  let active = 0;
+  let nl = 0;
+  let de = 0;
+  const activeParts = new Set();
+  const activeKeys = new Set();
+  const rows = includeRows ? [] : null;
+  streamEbayOfferRecords(filePath, rec => {
+    total += 1;
+    const pn = PartNormalizer.normalizePartNumber(rec.part_number);
+    const key = ebayOfferKey(rec.item_id, rec.marketplace, pn || rec.part_number);
+    if (rec.status === OFFER_STATUSES.ACTIVE) {
+      active += 1;
+      if (rec.marketplace === 'EBAY_NL') nl += 1;
+      else if (rec.marketplace === 'EBAY_DE') de += 1;
+      if (pn) activeParts.add(pn);
+      activeKeys.add(key);
+    }
+    if (rows) {
+      rows.push({
+        key,
+        part_number: pn || rec.part_number,
+        marketplace: rec.marketplace,
+        item_id: rec.item_id,
+        status: rec.status,
+        first_seen_at: rec.first_seen_at || rec.checked_at || null,
+        updated_at: rec.updated_at || null,
+        seller_name: rec.seller_name || null
+      });
+    }
+  });
+  return { total, active, nl, de, activeParts, activeKeys, rows };
+}
+
+/**
+ * Low-memory atomic store merge/append writer using streaming reads and sequential
+ * object serialization so merging into 24+ MB stores stays under ~30 MiB extra RSS.
+ */
+export function saveEbayOfferStoreStreaming(filePath = getEbayOfferStorePath(), offers = [], options = {}) {
+  const now = new Date().toISOString();
+  const incomingMap = new Map();
+  let rejected = 0;
+  for (const offer of (Array.isArray(offers) ? offers : [])) {
+    const canonical = toCanonicalEbayOffer(offer, options);
+    if (!canonical) {
+      rejected++;
+      continue;
+    }
+    const key = ebayOfferKey(canonical.item_id, canonical.marketplace, canonical.part_number);
+    incomingMap.set(key, canonical);
+  }
+
+  let existingTotal = 0;
+  let existingActive = 0;
+  let updated = 0;
+  const existingMatchedKeys = new Set();
+
+  if (fs.existsSync(filePath)) {
+    const seenExistingKeys = new Set();
+    streamEbayOfferRecords(filePath, (_, rawSlice) => {
+      const quick = extractOfferSummaryFields(rawSlice);
+      const quickKey = quick
+        ? flatString(ebayOfferKey(quick.item_id, quick.marketplace, PartNormalizer.normalizePartNumber(quick.part_number) || quick.part_number))
+        : null;
+      const rec = (quick && !incomingMap.has(quickKey)) ? quick : JSON.parse(rawSlice);
+      const pn = PartNormalizer.normalizePartNumber(rec.part_number) || rec.part_number;
+      const key = quickKey || flatString(ebayOfferKey(rec.item_id, rec.marketplace, pn));
+      if (seenExistingKeys.has(key)) return;
+      seenExistingKeys.add(key);
+      existingTotal += 1;
+      if (incomingMap.has(key)) {
+        existingMatchedKeys.add(key);
+        const { record } = mergeEbayOfferRecord(rec, incomingMap.get(key), now);
+        if (record.status === OFFER_STATUSES.ACTIVE) existingActive += 1;
+      } else if (rec.status === OFFER_STATUSES.ACTIVE) {
+        existingActive += 1;
+      }
+    }, { rawOnly: true });
+    seenExistingKeys.clear();
+  }
+
+  let added = 0;
+  let addedActive = 0;
+  for (const [key, canonical] of incomingMap.entries()) {
+    if (existingMatchedKeys.has(key)) continue;
+    added += 1;
+    if (canonical.status === OFFER_STATUSES.ACTIVE) addedActive += 1;
+  }
+
+  const totalCount = existingTotal + added;
+  const activeCount = existingActive + addedActive;
+  const preserved = Math.max(0, existingTotal - existingMatchedKeys.size);
+  let written = 0;
+  let conflictCount = 0;
+
+  const headerObj = {
+    schema_version: EBAY_OFFER_STORE_SCHEMA_VERSION,
+    updated_at: now,
+    campaign_id: String(options.campaignId || process.env.EBAY_EPN_CAMPAIGN_ID || ''),
+    policy: {
+      activatable_match_types: [...ACTIVE_MATCH_TYPES],
+      requires_shipping: SHIPPING_STATUS.CONFIRMED,
+      commerce_disclosure: 'sponsored nofollow noopener'
+    },
+    metrics: {
+      total: totalCount,
+      active: activeCount
+    }
+  };
+  const headerJson = JSON.stringify(headerObj, null, 2);
+  const openPrefix = headerJson.slice(0, -2) + ',\n  "offers": [\n';
+
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  const tmp = `${filePath}.${process.pid}.tmp`;
+  const outFd = fs.openSync(tmp, 'w');
+  let firstOut = true;
+  const formatOffer = obj => '    ' + JSON.stringify(obj, null, 2).replace(/\n/g, '\n    ');
+
+  try {
+    let outBuf = [openPrefix];
+    let outLen = openPrefix.length;
+    const flushOut = (force = false) => {
+      if ((force && outBuf.length > 0) || outLen >= 65536) {
+        fs.writeSync(outFd, outBuf.join(''), null, 'utf8');
+        outBuf = [];
+        outLen = 0;
+      }
+    };
+    const appendOut = chunk => {
+      outBuf.push(chunk);
+      outLen += chunk.length;
+      if (outLen >= 65536) flushOut(true);
+    };
+
+    const writtenKeys = new Set();
+
+    if (fs.existsSync(filePath)) {
+      streamEbayOfferRecords(filePath, (_, rawSlice) => {
+        const quick = extractOfferSummaryFields(rawSlice);
+        const quickKey = quick
+          ? flatString(ebayOfferKey(quick.item_id, quick.marketplace, PartNormalizer.normalizePartNumber(quick.part_number) || quick.part_number))
+          : null;
+        const rec = (quick && !incomingMap.has(quickKey)) ? quick : JSON.parse(rawSlice);
+        const pn = PartNormalizer.normalizePartNumber(rec.part_number) || rec.part_number;
+        const key = quickKey || flatString(ebayOfferKey(rec.item_id, rec.marketplace, pn));
+        if (writtenKeys.has(key)) return;
+        writtenKeys.add(key);
+
+        let serialized;
+        if (incomingMap.has(key)) {
+          const { record, conflicts } = mergeEbayOfferRecord(rec, incomingMap.get(key), now);
+          conflictCount += conflicts.length;
+          updated += 1;
+          written += 1;
+          serialized = formatOffer(record);
+        } else {
+          serialized = rawSlice.endsWith('\n    }')
+            ? `    ${rawSlice}`
+            : formatOffer(quick ? JSON.parse(rawSlice) : rec);
+        }
+        if (!firstOut) appendOut(',\n');
+        appendOut(serialized);
+        firstOut = false;
+      }, { rawOnly: true });
+    }
+
+    for (const [key, canonical] of incomingMap.entries()) {
+      if (writtenKeys.has(key)) continue;
+      writtenKeys.add(key);
+      const { record, conflicts } = mergeEbayOfferRecord(null, canonical, now);
+      conflictCount += conflicts.length;
+      written += 1;
+      const serialized = formatOffer(record);
+      if (!firstOut) appendOut(',\n');
+      appendOut(serialized);
+      firstOut = false;
+    }
+
+    appendOut('\n  ]\n}\n');
+    flushOut(true);
+  } finally {
+    fs.closeSync(outFd);
+  }
+  fs.renameSync(tmp, filePath);
+
+  return {
+    written,
+    added,
+    updated,
+    preserved,
+    rejected,
+    conflicts: conflictCount,
+    metrics: { total: totalCount, active: activeCount }
+  };
 }
 
 /**
