@@ -145,7 +145,7 @@ Resultaat in deze workspace: **0 nieuwe Amazon-activaties** — er zijn geen nie
 
 | Check | Resultaat |
 |---|---|
-| `tests/phase108d_container_memory.test.js` (nieuw, 7 tests) | **7/7** |
+| `tests/phase108d_container_memory.test.js` (nieuw, 8 tests) | **8/8** |
 | `tests/phase108c_ebay_live_recovery.test.js` | **3/3** |
 | `tests/phase108_ebay_recovery.test.js` | **1/1** |
 | `tests/phase107c_public_coverage.test.js` | **8/8** |
@@ -156,17 +156,18 @@ Resultaat in deze workspace: **0 nieuwe Amazon-activaties** — er zijn geen nie
 | `node tests/run_current_production_tests.js` (lokaal) | **166/167** suites; de enige fout was `phase53a` (DB-hash) door gelijktijdig draaiende DB-schrijvende runs; solo **32/32** |
 | `git diff --check` | schoon |
 | Playwright e2e lokaal | **niet uitvoerbaar** in deze VM: `chrome-headless-shell` mist `libglib-2.0.so.0` en er is geen root/sudo om systeembibliotheken te installeren |
-| `tests/phase108d_container_memory.test.js` na de reviewfixes | **8/8** (incl. nieuwe test 3b en de onleesbare-lockgevallen) |
-| `npm run test:gate` na de reviewfixes | exit 0 (consistency + quality-gate) |
 
-### Vier CI-quality-gates op PR [#224](https://github.com/gel2701/stihl-decoder/pull/224) (`4b20d4b`)
+### Vier CI-quality-gates op PR [#224](https://github.com/gel2701/stihl-decoder/pull/224)
 
-| Gate | Resultaat |
-|---|---|
-| `quality-gate` | ✅ success |
-| `trust-audit` | ✅ success |
-| `browser-e2e` | ✅ success (34 journeys, inclusief de nieuwe routechecks) |
-| `node-contract-tests` | zie hieronder |
+| Gate | `4b20d4b` (functie) | `681090b` (na reviewfixes + merge met main/phase109) |
+|---|---|---|
+| `quality-gate` | ✅ success | ✅ success |
+| `trust-audit` | ✅ success | ✅ success |
+| `browser-e2e` | ✅ success | ✅ success |
+| `node-contract-tests` | ✅ success (volledige suite in schone checkout) | ✅ success |
+| PR-status | — | `mergeable: true`, `mergeable_state: clean` |
+
+De drie Codex-bevindingen zijn opgelost vóór deze groene run; de PR is gemerged met de nieuwste `main` (phase109) en de productielijst bevat nu beide suites.
 
 De nieuwe suite dekt: cgroup v2/v1/RSS-fallback en `max`/onbeperkt, lage capaciteit, stop vóór zware initialisatie, stop midden in de batch, checkpoint-resume zonder dubbele API-calls, gelijktijdige runners op één store, stale-lock-overname, atomaire checkpoints, OOM-veilige publicatie, bewijs-prioritering, CLI-gedrag (exit 4 vóór OAuth / exit 2 zonder credentials) en Amazon activation-first.
 
