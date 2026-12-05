@@ -22,6 +22,7 @@ import { StringDecoder } from 'node:string_decoder';
 import { PartNormalizer } from '../parts/PartNormalizer.js';
 import { MATCH_TYPES, OFFER_STATUSES } from './OfferEvidenceMatcher.js';
 import { SHIPPING_STATUS } from './EbayShippingEvidence.js';
+import { DE_SHIPPING_STATUS, isGermanAffiliateUrl } from './DeMarketActivation.js';
 import { getEbayOfferStorePath } from './AffiliateStoragePaths.js';
 
 export const EBAY_OFFER_STORE_SCHEMA_VERSION = '1.0.0';
@@ -98,11 +99,21 @@ export function toCanonicalEbayOffer(offer, options = {}) {
   if (decision !== 'ACCEPT') return null;
   if (status && status !== OFFER_STATUSES.ACTIVE) return null;
   if (!ACTIVE_MATCH_TYPES.has(offer.match_type)) return null;
-  if (offer.ships_to_nl !== true) return null;
-  if ((offer.shipping_status || SHIPPING_STATUS.CONFIRMED) !== SHIPPING_STATUS.CONFIRMED) return null;
 
+  // Phase DE-2: the store is destination-bound. An offer is publishable when at
+  // least one market has its own confirmed shipping fact; each market keeps its
+  // own flag, status, evidence and verification date.
+  const shipsToNl = offer.ships_to_nl === true
+    && (offer.shipping_status || SHIPPING_STATUS.CONFIRMED) === SHIPPING_STATUS.CONFIRMED;
+  const shipsToDe = offer.ships_to_de === true
+    && String(offer.shipping_status_de || '') === DE_SHIPPING_STATUS.CONFIRMED
+    && Boolean(offer.shipping_evidence_de && offer.shipping_evidence_de.confirmed === true);
+  if (!shipsToNl && !shipsToDe) return null;
+
+  // The affiliate URL must belong to the market the offer is publishable for.
   const affiliate = validateEbayAffiliateUrl(offer.affiliate_url || offer.itemAffiliateWebUrl, options.campaignId);
   if (!affiliate.valid) return null;
+  if (!shipsToNl && !isGermanAffiliateUrl(affiliate.url)) return null;
 
   const itemPrice = Number.isFinite(Number(offer.item_price ?? offer.price)) ? Number(offer.item_price ?? offer.price) : null;
   const shippingCost = Number.isFinite(Number(offer.shipping_cost_nl ?? offer.shipping_cost))
@@ -132,10 +143,17 @@ export function toCanonicalEbayOffer(offer, options = {}) {
     item_price: itemPrice,
     shipping_cost_nl: shippingCost,
     currency: offer.currency || 'EUR',
-    ships_to_nl: true,
-    shipping_status: SHIPPING_STATUS.CONFIRMED,
-    shipping_evidence: offer.evidence?.shipping || null,
-    product_evidence: offer.evidence?.product || null,
+    ships_to_nl: shipsToNl,
+    shipping_status: shipsToNl ? SHIPPING_STATUS.CONFIRMED : SHIPPING_STATUS.UNKNOWN,
+    shipping_evidence: offer.shipping_evidence || offer.evidence?.shipping || null,
+    product_evidence: offer.product_evidence || offer.evidence?.product || null,
+    // German market facts (Phase DE-2). Written only from German evidence.
+    ships_to_de: shipsToDe,
+    shipping_status_de: shipsToDe ? DE_SHIPPING_STATUS.CONFIRMED : (offer.shipping_status_de || null),
+    shipping_evidence_de: offer.shipping_evidence_de || null,
+    last_shipping_verified_de: offer.last_shipping_verified_de || null,
+    shipping_cost_de: Number.isFinite(Number(offer.shipping_cost_de)) ? Number(offer.shipping_cost_de) : null,
+    de_activation: offer.de_activation || null,
     affiliate_url: affiliate.url,
     item_url: affiliate.url,
     itemAffiliateWebUrl: affiliate.url,
