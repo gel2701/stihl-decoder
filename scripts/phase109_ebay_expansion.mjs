@@ -34,7 +34,7 @@ import {
   loadCompactDiscoveryIndex
 } from '../src/affiliate/EbayHighYieldDiscoveryEngine.js';
 import { loadEbayStoreSummary } from '../src/affiliate/EbayOfferStore.js';
-import { getEbayOfferStorePath } from '../src/affiliate/AffiliateStoragePaths.js';
+import { getEbayOfferStorePath, getPhase109OutputDir } from '../src/affiliate/AffiliateStoragePaths.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -357,6 +357,161 @@ ${batchTable}
   }, null, 2));
 }
 
+function collectPriorDoneSweeps(rootDir) {
+  const done = {};
+  const dirs = [
+    '/var/data/phase109/batches',
+    '/var/data/phase109b/batches',
+    path.join(rootDir, 'output', 'phase109', 'batches'),
+    path.join(rootDir, 'output', 'phase109b', 'batches')
+  ];
+  for (const dir of dirs) {
+    if (!fs.existsSync(dir)) continue;
+    let files = [];
+    try {
+      files = fs.readdirSync(dir).filter(f => f.endsWith('_result.json') || f.endsWith('_progress.json'));
+    } catch { continue; }
+    for (const f of files) {
+      const full = path.join(dir, f);
+      try {
+        if (f.endsWith('_progress.json') && fs.statSync(full).size > 4 * 1024 * 1024) continue;
+      } catch { continue; }
+      const doc = readJsonSafe(full, null);
+      if (doc && doc.done_sweeps && typeof doc.done_sweeps === 'object') {
+        Object.assign(done, doc.done_sweeps);
+      }
+    }
+  }
+  return done;
+}
+
+async function runBuild109b(outDir109b) {
+  const fitmentModelsByPart = new Map();
+  await loadFitmentsFromSqlite(fitmentModelsByPart);
+  const index = buildZeroLinkMpnIndex({
+    rootDir: ROOT,
+    fitmentModelsByPart
+  });
+  exportCompactDiscoveryIndex(index, { outputPath: COMPACT_INDEX_PATH });
+  const reconcile = reconcileEbayProductionStore({ rootDir: ROOT, compactIndexPath: COMPACT_INDEX_PATH });
+  const queues = buildPrioritizedDiscoveryQueues(index, { batchSize: 200, maxParts: 1600 });
+
+  const helperClient = new EbayBrowseApiClient({ epnCampaignId: '5339245312', mockToken: 'queue-build' });
+  const helperEngine = new EbayHighYieldDiscoveryEngine({ apiClient: helperClient, outDir: outDir109b });
+  const priorDoneSweeps = collectPriorDoneSweeps(ROOT);
+  const sweepPlan109b = helperEngine.buildPhase109bSweepTasks({ priorDoneSweeps });
+
+  // Verify strict non-overlap with the 58 original Phase 109 sweeps
+  const orig58Ids = new Set(helperEngine.buildDefaultSweepTasks().map(t => `${t.marketplace}|${t.seller || 'ALL'}|${t.query}|0`));
+  const overlap = sweepPlan109b.filter(t => orig58Ids.has(`${t.marketplace}|${t.seller || 'ALL'}|${t.query}|${Number(t.offset || 0)}`));
+  if (overlap.length > 0) {
+    throw new Error(`Phase 109B sweep plan illegally overlaps original 58 sweeps: ${overlap[0].id}`);
+  }
+
+  fs.mkdirSync(outDir109b, { recursive: true });
+  const batchesDir109b = path.join(outDir109b, 'batches');
+  fs.mkdirSync(batchesDir109b, { recursive: true });
+
+  // Select top high-yield unresearched batches starting with fresh parts not in Phase 109 Batch 01..05 or following up after Batch 01
+  const selectedBatches = queues.batches.slice(0, 5).map((b, idx) => {
+    const batchId = `phase109b_batch_${String(idx + 1).padStart(2, '0')}_${b.parts.length}`;
+    const doc = { ...b, batch_id: batchId, phase: '109B' };
+    writeJsonAtomic(path.join(batchesDir109b, `${batchId}.json`), doc, 2);
+    return {
+      batch_id: batchId,
+      file: `output/phase109b/batches/${batchId}.json`,
+      part_count: doc.part_count,
+      gsc_priority_count: doc.gsc_priority_count,
+      repair_wear_count: doc.repair_wear_count,
+      ghs_backed_count: doc.ghs_backed_count
+    };
+  });
+
+  const sellerSweepsCount = sweepPlan109b.filter(s => s.seller && s.seller !== 'ALL').length;
+  const oemSweepsCount = sweepPlan109b.length - sellerSweepsCount;
+  writeJsonAtomic(path.join(outDir109b, 'sweep_plan_109b.json'), {
+    generated_at: new Date().toISOString(),
+    phase: '109B',
+    excludes_original_58_sweeps: true,
+    total_sweeps: sweepPlan109b.length,
+    seller_paginated_sweeps: sellerSweepsCount,
+    oem_prefix_sweeps: oemSweepsCount,
+    sweeps: sweepPlan109b
+  }, 2);
+
+  const reportDoc = {
+    phase: '109B',
+    generated_at: new Date().toISOString(),
+    goal_unique_buyable_parts: 4000,
+    phase109_baseline_context: {
+      phase109_reported_first_buy_links: 191,
+      phase109_reported_browse_calls: 415,
+      original_58_sweeps_status: 'COMPLETED_EXCLUDED_IN_109B',
+      local_archive_combined_buyable: reconcile.counts.archive_combined_buyable_parts,
+      distance_to_4000_local_archive: reconcile.counts.distance_to_4000
+    },
+    sweep_plan: {
+      file: 'output/phase109b/sweep_plan_109b.json',
+      total_sweeps: sweepPlan109b.length,
+      seller_paginated_sweeps: sellerSweepsCount,
+      oem_prefix_sweeps: oemSweepsCount,
+      prioritized_sellers: ['daltonsatvs', 'die-moped-metzger', 'qualitytools4sale', 'msg-parts', 'newgardenstore', 'robzgarage', 'hatch4045', 'kettenfaenger', 'hsparts1']
+    },
+    batches: selectedBatches,
+    render_shell_commands: [
+      'cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode reconcile',
+      'cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode live --phase 109b --safety-margin 500 --max-calls 40 --batch-id phase109b_smoke',
+      'cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode live --phase 109b --safety-margin 500 --max-calls 250 --batch-id phase109b_sellers_r1',
+      'cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode verify_public'
+    ]
+  };
+  writeJsonAtomic(path.join(outDir109b, 'PHASE109B_EXPANSION.json'), reportDoc, 2);
+
+  const bRows = selectedBatches
+    .map(b => `| \`${b.batch_id}\` | ${b.part_count} | ${b.gsc_priority_count} | ${b.repair_wear_count} | ${b.ghs_backed_count} |`)
+    .join('\n');
+
+  const md109b = `# STIHLDecoder — Fase 109B: High-Yield Seller Expansion
+
+## 1. Doel & Uitgangspunt
+
+- **Doel**: Naar minimaal **4.000** unieke koopbare STIHL-onderdelen (hergebruik van Fase 109: **191** eerste kooplinks uit **415** Browse-calls; de **58** oorspronkelijke sweeps worden **niet** herhaald).
+- **Actuele database-monitor (lokaal archief vs Render productie)**:
+  - Lokaal archief baseline: **${reconcile.counts.archive_combined_buyable_parts}** unieke koopbare onderdelen (**${reconcile.counts.distance_to_4000}** onder 4.000).
+  - Reconciliatie leest voortaan zowel \`/var/data/phase109/batches/\` als \`/var/data/phase109b/batches/\` en koppelt aanbiedingen strikt via exacte composiete sleutel (\`part_number:marketplace:item_id\`).
+
+## 2. Fase 109B Paginering, Verkopers & OEM-sweeps
+
+- **Totaal geplande 109B-sweeps**: **${sweepPlan109b.length}** (\`limit=200\`, \`filter=deliveryCountry:NL\`, **0** overlap met de oorspronkelijke 58 sweeps)
+  - Gepagineerde verkopersroutes (\`offset >= 50\` voor eerder gesweepte routes, \`offset >= 0\` voor nieuwe verkopers): **${sellerSweepsCount}**
+  - Gerichte OEM-onderdeelprefixen (\`offset >= 50\` vervolg + nieuwe open 4-cijferige prefixen): **${oemSweepsCount}**
+- **Hoogst geprioriteerde verkopers**: \`daltonsatvs\`, \`die-moped-metzger\`, \`qualitytools4sale\`, \`msg-parts\`, gevolgd door \`newgardenstore\`, \`robzgarage\`, \`hatch4045\`, \`sawpartsbybechtold\` en nieuwe bewezen verkopers (\`kettenfaenger\`, \`csservicecenter\`, \`dms62\`, \`suncoastcyclesports\`, \`eqsalesmiami\`, \`hsparts1\` e.a.).
+
+## 3. Oplossingen voor Rapportage & Veiligheid
+
+- \`/var/data/phase109/batches/\` en \`/var/data/phase109b/batches/\` standaard opgenomen in \`EbayProductionReconciler\`.
+- Scheiding tussen cumulatieve batchcijfers (\`cumulative_metrics\`) en aanwinst van de actuele uitvoering (\`run_metrics\`, inclusief \`first_buy_links_per_100_calls\`).
+- \`CALL_BUDGET_REACHED\` als uitsluitend \`--max-calls\` is bereikt; \`QUOTA_SAFETY_MARGIN_REACHED\` uitsluitend voor de 500-calls API-reserve.
+- Categorie-indeling verrijkt uit bestaande \`parts_catalog.json\` en \`parts_section_enrichment.json\` via \`classifyPartCategory\` zonder onbewezen classificaties te verzinnen.
+
+## 4. Directe Resumable Wachtrijen (5 × 200 onderdelen)
+
+| Batch | Onderdelen | GSC-prioriteit | Reparatie/Slijtage | GHS-bewijs |
+|---|---:|---:|---:|---:|
+${bRows}
+`;
+  fs.writeFileSync(path.join(outDir109b, 'PHASE109B_REPORT.md'), md109b, 'utf8');
+  console.log('[build_109b]', JSON.stringify({
+    compact_index: path.relative(ROOT, COMPACT_INDEX_PATH).replace(/\\/g, '/'),
+    sweep_plan_109b: path.relative(ROOT, path.join(outDir109b, 'sweep_plan_109b.json')).replace(/\\/g, '/'),
+    total_sweeps_109b: sweepPlan109b.length,
+    seller_paginated_sweeps: sellerSweepsCount,
+    oem_prefix_sweeps: oemSweepsCount,
+    batches: selectedBatches.length,
+    peak_rss_mb: rssMb()
+  }, null, 2));
+}
+
 async function runLive(outDir) {
   const startupRss = rssMb();
   process.env.EBAY_ENABLED = 'true';
@@ -379,11 +534,14 @@ async function runLive(outDir) {
     ? loadCompactDiscoveryIndex({ compactIndexPath: COMPACT_INDEX_PATH, ebayStorePath: storePath, includeAmazonOnly: true })
     : buildZeroLinkMpnIndex({ rootDir: ROOT, ebayStorePath: storePath, includeAmazonOnly: true });
 
+  const phaseMode = String(argVal('--phase', '109')).toLowerCase();
+  const sweepsArg = argVal('--sweeps', null);
   const inputArg = argVal('--input', null);
   const directBatch = inputArg ? readJsonSafe(path.resolve(ROOT, inputArg), { parts: [] }) : { parts: [] };
   const directParts = Array.isArray(directBatch) ? directBatch : (directBatch.parts || []);
   const maxParts = argVal('--max-parts', null) ? Number(argVal('--max-parts')) : directParts.length;
-  const batchId = argVal('--batch-id', 'phase109_live');
+  const defaultBatchId = phaseMode === '109b' ? 'phase109b_live' : 'phase109_live';
+  const batchId = argVal('--batch-id', defaultBatchId);
   const safetyMarginCalls = Number(argVal('--safety-margin', '500'));
   const maxApiCalls = argVal('--max-calls', null) ? Number(argVal('--max-calls')) : Infinity;
   const maxSweeps = argVal('--max-sweeps', null) ? Number(argVal('--max-sweeps')) : Infinity;
@@ -409,8 +567,24 @@ async function runLive(outDir) {
     skipQuotaCheck
   });
 
+  let sweepTasks = null;
+  if (sweepsArg) {
+    const swDoc = readJsonSafe(path.resolve(ROOT, sweepsArg), { sweeps: [] });
+    sweepTasks = Array.isArray(swDoc) ? swDoc : (swDoc.sweeps || []);
+  } else if (phaseMode === '109b') {
+    const plan109bPath = path.join(ROOT, 'output', 'phase109b', 'sweep_plan_109b.json');
+    const priorDoneSweeps = collectPriorDoneSweeps(ROOT);
+    if (fs.existsSync(plan109bPath)) {
+      const swDoc = readJsonSafe(plan109bPath, { sweeps: [] });
+      sweepTasks = (swDoc.sweeps || []).filter(t => !priorDoneSweeps[t.id]);
+    } else {
+      sweepTasks = runner.buildPhase109bSweepTasks({ priorDoneSweeps });
+    }
+  }
+
   const result = await runner.run({
     index,
+    sweepTasks,
     directParts: directParts.slice(0, maxParts),
     runSweeps
   });
@@ -421,10 +595,11 @@ async function runLive(outDir) {
     stopped: result.stopped,
     rate_limited: result.rate_limited,
     startup_rss_mb: startupRss,
+    run_metrics: result.run_metrics,
     metrics: result.metrics,
     store: result.store,
-    activations_by_seller: result.activations_by_seller,
-    activations_by_category: result.activations_by_category,
+    activations_by_seller: result.run_metrics?.activations_by_seller || result.activations_by_seller,
+    activations_by_category: result.run_metrics?.activations_by_category || result.activations_by_category,
     quota_before: result.quota_before ? {
       status: result.quota_before.status,
       search_quota: result.quota_before.search_quota,
@@ -447,7 +622,11 @@ async function runLive(outDir) {
 async function main() {
   const startupRss = rssMb();
   const mode = argVal('--mode', 'build_queue');
-  const outDir = path.resolve(ROOT, argVal('--out-dir', 'output/phase109'));
+  const phaseMode = String(argVal('--phase', mode === 'build_109b' ? '109b' : '109')).toLowerCase();
+  const explicitOutDir = argVal('--out-dir', null);
+  const outDir = explicitOutDir
+    ? path.resolve(ROOT, explicitOutDir)
+    : getPhase109OutputDir(phaseMode === '109b' ? 'phase109b' : 'phase109');
   fs.mkdirSync(outDir, { recursive: true });
 
   if (mode === 'live') {
@@ -465,8 +644,10 @@ async function main() {
     writeJsonAtomic(path.join(outDir, 'phase109_reconcile.json'), outPayload, 2);
     console.log(JSON.stringify({
       environment_scope: rec.environment_scope,
+      batch_attribution_mode: rec.batch_attribution_mode,
       counts: rec.counts,
       provenance_summary: rec.provenance_summary,
+      batch_attributions: rec.batch_attributions,
       timestamp_day_clusters: rec.timestamp_day_clusters,
       memory: outPayload.memory
     }, null, 2));
@@ -481,7 +662,11 @@ async function main() {
     return;
   }
   if (mode === 'build_queue') {
-    await runBuildQueue(outDir);
+    await runBuildQueue(path.join(ROOT, 'output', 'phase109'));
+    return;
+  }
+  if (mode === 'build_109b') {
+    await runBuild109b(path.join(ROOT, 'output', 'phase109b'));
     return;
   }
   throw new Error(`Unsupported mode: ${mode}`);

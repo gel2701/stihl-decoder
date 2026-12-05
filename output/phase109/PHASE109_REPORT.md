@@ -20,9 +20,9 @@
 
 | Batch | Onderdelen | GSC-prioriteit | Reparatie/Slijtage | GHS-bewijs |
 |---|---:|---:|---:|---:|
-| `phase109_batch_01_200` | 200 | 200 | 198 | 90 |
-| `phase109_batch_02_200` | 200 | 200 | 13 | 121 |
-| `phase109_batch_03_200` | 200 | 200 | 0 | 75 |
+| `phase109_batch_01_200` | 200 | 200 | 200 | 105 |
+| `phase109_batch_02_200` | 200 | 200 | 64 | 81 |
+| `phase109_batch_03_200` | 200 | 200 | 0 | 100 |
 | `phase109_batch_04_200` | 200 | 200 | 0 | 0 |
 | `phase109_batch_05_200` | 200 | 121 | 79 | 79 |
 

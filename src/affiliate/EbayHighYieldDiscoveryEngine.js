@@ -28,9 +28,32 @@ import {
 } from './AffiliateStoragePaths.js';
 import { validateGtin } from './GtinValidator.js';
 import { loadSupersessionRelations } from './SupersessionOfferResolver.js';
+import { classifyPartCategory } from '../search/IntelligentPartsSearchEngine.js';
 
 const norm = p => PartNormalizer.normalizePartNumber(p);
 const RATE_LIMIT_RE = /HTTP 429|Too many requests|rate limit/i;
+
+const GENERIC_SECTION_RE = /^(?:unresolved diagram section|model parts breakdown|extras|other)$/i;
+
+/**
+ * Derives verified catalog category exclusively from existing catalog/section metadata.
+ * Never fabricates unproven classifications.
+ */
+export function resolveCatalogCategory({ partName = '', ghsPartName = '', explicitCategory = '', sectionName = '' } = {}) {
+  const cleanExplicit = String(explicitCategory || '').trim();
+  if (cleanExplicit && cleanExplicit.toLowerCase() !== 'uncategorized') return cleanExplicit;
+  const combinedName = `${partName || ''} ${ghsPartName || ''}`.trim();
+  if (combinedName) {
+    const classified = classifyPartCategory(combinedName);
+    if (classified?.id && classified.id !== 'overig') return classified.id;
+  }
+  const cleanSection = String(sectionName || '').trim();
+  if (cleanSection && !GENERIC_SECTION_RE.test(cleanSection)) {
+    const secClassified = classifyPartCategory(cleanSection);
+    if (secClassified?.id && secClassified.id !== 'overig') return secClassified.id;
+  }
+  return combinedName ? 'overig' : 'uncategorized';
+}
 
 export const REPAIR_WEAR_RE = /\b(carburet+or|carburateur|vergaser|ignition|coil|module|ontsteking|z[uü]ndspule|spark\s*plug|bougie|filter|gasket|pakking|dichtung|seal|oliekeerring|simmerring|starter|recoil|rewind|clutch|koppeling|kupplung|oil\s*pump|oliepomp|[oö]lpumpe|cylinder|cilinder|zylinder|piston|zuiger|kolben|sprocket|kettenrad|muffler|uitlaat|auspuff|chain\s*brake|tensioner|manifold|intake|crankshaft|kurbelwelle|flywheel|hose|slang|schlauch|guide\s*bar|zaagblad|schwert|saw\s*chain|zaagketting|s[aä]gekette|mowing\s*head|maaikop|m[aä]hkopf|autocut|polycut|service\s*kit|bearing|lager|needle\s*cage|membran)\b/i;
 
@@ -81,6 +104,101 @@ export const HIGH_YIELD_SWEEP_TERMS = Object.freeze([
   { query: 'STIHL Zylinder', family: 'REPAIR_CYLINDER_DE', priority: 64 },
   { query: 'STIHL Kettenrad', family: 'REPAIR_SPROCKET_DE', priority: 62 },
   { query: 'STIHL Carburateur', family: 'REPAIR_CARB_NL', priority: 60 }
+]);
+
+/**
+ * Phase 109B: Proven high-yield sellers prioritized from live ebay_offers.json
+ * yield + new cross-marketplace sellers never swept in the original 58 sweeps.
+ */
+export const PHASE109B_SELLER_ROUTES = Object.freeze({
+  EBAY_NL: [
+    { seller: 'daltonsatvs', offsets: [50, 250, 450], priority: 220 },
+    { seller: 'die-moped-metzger', offsets: [50, 250, 450], priority: 218 },
+    { seller: 'qualitytools4sale', offsets: [50, 250, 450, 650], priority: 216 },
+    { seller: 'msg-parts', offsets: [0, 200], priority: 214 },
+    { seller: 'newgardenstore', offsets: [50, 250, 450], priority: 185 },
+    { seller: 'robzgarage', offsets: [50, 250], priority: 180 },
+    { seller: 'hatch4045', offsets: [50, 250], priority: 178 },
+    { seller: 'sawpartsbybechtold', offsets: [0, 200], priority: 174 },
+    { seller: 'customchainsawparts', offsets: [50, 250], priority: 170 },
+    { seller: 'soluzi56', offsets: [50, 250], priority: 168 },
+    { seller: 'shoresmallenginepartsandaccessories', offsets: [50, 250], priority: 166 },
+    { seller: 'dandrikop', offsets: [50, 250], priority: 164 },
+    // Newly promoted proven sellers in ebay_offers.json (not in original 58 sweeps)
+    { seller: 'csservicecenter', offsets: [0, 200], priority: 160 },
+    { seller: 'dms62', offsets: [0, 200], priority: 158 },
+    { seller: 'suncoastcyclesports', offsets: [0, 200], priority: 156 },
+    { seller: 'eqsalesmiami', offsets: [0, 200], priority: 154 },
+    { seller: 'grocer_3749', offsets: [0, 200], priority: 152 },
+    { seller: 'adjusterc152-4', offsets: [0, 200], priority: 150 },
+    { seller: 'sawzillaparts', offsets: [0, 200], priority: 148 },
+    { seller: 'quality_parts_10906', offsets: [0, 200], priority: 146 },
+    { seller: 'kettenfaenger', offsets: [0, 200], priority: 144 },
+    { seller: 'hsparts1', offsets: [0, 200], priority: 142 },
+    { seller: 'baltic_forest_and_garden', offsets: [0], priority: 140 },
+    { seller: 'slick2228', offsets: [0], priority: 138 },
+    { seller: 'equipmentdepot305', offsets: [0], priority: 136 },
+    { seller: 'patriot_sales.jones_outdoor_services', offsets: [0], priority: 134 },
+    { seller: 'heke-2872', offsets: [0], priority: 132 },
+    { seller: 'coch-17', offsets: [0], priority: 130 },
+    { seller: 'atticstuff39', offsets: [0], priority: 128 },
+    { seller: 'tool_master', offsets: [0], priority: 126 },
+    { seller: 'nellys_minnesota', offsets: [0], priority: 124 },
+    { seller: 'wurknman', offsets: [0], priority: 122 }
+  ],
+  EBAY_DE: [
+    { seller: 'msg-parts', offsets: [50, 250, 450], priority: 215 },
+    { seller: 'daltonsatvs', offsets: [50, 250, 450], priority: 213 },
+    { seller: 'die-moped-metzger', offsets: [50, 250, 450], priority: 211 },
+    { seller: 'qualitytools4sale', offsets: [0, 200, 400], priority: 209 },
+    { seller: 'newgardenstore', offsets: [50, 250, 450], priority: 183 },
+    { seller: 'sawpartsbybechtold', offsets: [50, 250], priority: 175 },
+    { seller: 'saegenspezi_de', offsets: [50, 250], priority: 173 },
+    { seller: 'kettenfaenger', offsets: [0, 200], priority: 165 },
+    { seller: 'hsparts1', offsets: [0, 200], priority: 162 },
+    { seller: 'robzgarage', offsets: [0], priority: 155 },
+    { seller: 'hatch4045', offsets: [0], priority: 153 },
+    { seller: 'baltic_forest_and_garden', offsets: [0], priority: 141 },
+    { seller: 'slick2228', offsets: [0], priority: 139 },
+    { seller: 'dandrikop', offsets: [0], priority: 137 }
+  ]
+});
+
+/**
+ * Phase 109B: Paginated offset=50 follow-ups for high-yield Phase 109 prefixes +
+ * unsearched high-yield open OEM 4-digit STIHL prefixes (offset=0, limit=200).
+ */
+export const PHASE109B_OEM_SWEEP_TERMS = Object.freeze([
+  // Follow-up pagination (offset=50) on Phase 109 high-yield prefixes
+  { query: 'STIHL 1145', family: 'MS_201_1145', priority: 112, offsets: [50] },
+  { query: 'STIHL 1141', family: 'MS_261_1141', priority: 110, offsets: [50] },
+  { query: 'STIHL 1124', family: 'MS_880_1124', priority: 108, offsets: [50] },
+  { query: 'STIHL 1129', family: 'MS_200_1129', priority: 106, offsets: [50] },
+  { query: 'STIHL 4180', family: 'FS_90_131_4180', priority: 104, offsets: [50] },
+  { query: 'STIHL 4282', family: 'BR_600_800_4282', priority: 102, offsets: [50] },
+  { query: 'STIHL 4147', family: 'FS_240_460_4147', priority: 100, offsets: [50] },
+  { query: 'STIHL 4237', family: 'HS_81_87_4237', priority: 98, offsets: [50] },
+  { query: 'STIHL 4244', family: 'BR_350_450_4244', priority: 96, offsets: [50] },
+  { query: 'STIHL 4224', family: 'TS_410_420_4224', priority: 94, offsets: [50] },
+  { query: 'STIHL 0000', family: 'UNIVERSAL_0000', priority: 92, offsets: [50] },
+  // New high-yield open OEM prefixes with zero-link depth
+  { query: 'STIHL 1140', family: 'MS_362_1140', priority: 110, offsets: [0] },
+  { query: 'STIHL 1143', family: 'MS_231_251_1143', priority: 107, offsets: [0] },
+  { query: 'STIHL 1139', family: 'MS_171_211_1139', priority: 105, offsets: [0] },
+  { query: 'STIHL 1137', family: 'MS_192_193_1137', priority: 103, offsets: [0] },
+  { query: 'STIHL 1123', family: 'MS_210_250_1123', priority: 101, offsets: [0] },
+  { query: 'STIHL 1121', family: 'MS_240_260_1121', priority: 99, offsets: [0] },
+  { query: 'STIHL 1127', family: 'MS_290_390_1127', priority: 97, offsets: [0] },
+  { query: 'STIHL 1128', family: 'MS_440_460_1128', priority: 95, offsets: [0] },
+  { query: 'STIHL 1130', family: 'MS_170_180_1130', priority: 93, offsets: [0] },
+  { query: 'STIHL 1135', family: 'MS_361_1135', priority: 91, offsets: [0] },
+  { query: 'STIHL 1138', family: 'MS_441_1138', priority: 89, offsets: [0] },
+  { query: 'STIHL 4140', family: 'FS_38_55_4140', priority: 87, offsets: [0] },
+  { query: 'STIHL 4137', family: 'FS_75_85_4137', priority: 85, offsets: [0] },
+  { query: 'STIHL 4149', family: 'FS_94_KM94_4149', priority: 83, offsets: [0] },
+  { query: 'STIHL 4238', family: 'TS_410_420_BODY_4238', priority: 81, offsets: [0] },
+  { query: 'STIHL 4241', family: 'BG_56_86_4241', priority: 79, offsets: [0] },
+  { query: 'STIHL 4283', family: 'BR_800_4283', priority: 77, offsets: [0] }
 ]);
 
 const rssMb = () => Math.round(process.memoryUsage().rss / 1048576);
@@ -201,6 +319,14 @@ export function buildZeroLinkMpnIndex(options = {}) {
     options.loadFitmentsFromDb(fitmentModelsByPart);
   }
 
+  const secDoc = readJsonSafe(path.join(rootDir, 'data', 'parts_section_enrichment.json'), { enrichments: [] });
+  const sectionByPart = new Map();
+  for (const enr of (secDoc.enrichments || [])) {
+    const pn = norm(enr?.part_number);
+    const sName = String(enr?.section_name || '').trim();
+    if (pn && sName && !sectionByPart.has(pn)) sectionByPart.set(pn, sName);
+  }
+
   const supRelations = loadSupersessionRelations(path.join(rootDir, 'data', 'parts_supersessions.json'));
   const supByTarget = new Map();
   for (const rel of supRelations) {
@@ -232,7 +358,13 @@ export function buildZeroLinkMpnIndex(options = {}) {
     if (hasEbay) continue;
 
     const partName = row.part_name || row.description || '';
-    const category = row.category || '';
+    const ghsPartName = row.ghs_part_name || '';
+    const category = resolveCatalogCategory({
+      partName,
+      ghsPartName,
+      explicitCategory: row.category || '',
+      sectionName: sectionByPart.get(pn) || ''
+    });
     const ghs = ghsByPart.get(pn) || null;
     const modelsSet = fitmentModelsByPart.get(pn) || new Set();
     const modelNames = [];
@@ -605,7 +737,73 @@ export class EbayHighYieldDiscoveryEngine {
   }
 
   /**
+   * Builds Phase 109B paginated high-yield seller + targeted OEM sweep tasks.
+   * Strictly excludes the 58 original Phase 109 sweeps (offset 0) and any
+   * prior completed (marketplace, seller, query, offset) entries.
+   */
+  buildPhase109bSweepTasks(options = {}) {
+    const excludeKeys = new Set();
+    for (const orig of this.buildDefaultSweepTasks()) {
+      excludeKeys.add(`${orig.marketplace}|${orig.seller || 'ALL'}|${orig.query}|${Number(orig.offset || 0)}`);
+    }
+    if (options.priorDoneSweeps && typeof options.priorDoneSweeps === 'object') {
+      for (const [k, meta] of Object.entries(options.priorDoneSweeps)) {
+        if (!meta || (meta.status !== 'DONE' && meta.status !== 'SKIPPED_EXHAUSTED_PAGE')) continue;
+        if (meta.marketplace && meta.query) {
+          excludeKeys.add(`${meta.marketplace}|${meta.seller || 'ALL'}|${meta.query}|${Number(meta.offset || 0)}`);
+        }
+        excludeKeys.add(k);
+      }
+    }
+
+    const tasks = [];
+    const pushTask = task => {
+      const dedupKey = `${task.marketplace}|${task.seller || 'ALL'}|${task.query}|${Number(task.offset || 0)}`;
+      if (excludeKeys.has(dedupKey) || excludeKeys.has(task.id)) return;
+      excludeKeys.add(dedupKey);
+      tasks.push(task);
+    };
+
+    for (const mkt of ['EBAY_NL', 'EBAY_DE']) {
+      for (const spec of (PHASE109B_SELLER_ROUTES[mkt] || [])) {
+        for (const offset of (spec.offsets || [0])) {
+          const pageIdx = spec.offsets.indexOf(offset);
+          pushTask({
+            id: `109B:${mkt}:SELLER:${spec.seller}:STIHL:off${offset}`,
+            pagination_group: `${mkt}:SELLER:${spec.seller}:STIHL`,
+            route: `SELLER_${spec.seller}`,
+            marketplace: mkt,
+            seller: spec.seller,
+            query: 'STIHL',
+            offset,
+            limit: 200,
+            base_priority: Math.max(50, spec.priority - pageIdx * 12)
+          });
+        }
+      }
+      for (const term of PHASE109B_OEM_SWEEP_TERMS) {
+        for (const offset of (term.offsets || [0])) {
+          pushTask({
+            id: `109B:${mkt}:TERM:${term.family}:off${offset}`,
+            pagination_group: `${mkt}:TERM:${term.family}`,
+            route: term.family,
+            marketplace: mkt,
+            seller: 'ALL',
+            query: term.query,
+            offset,
+            limit: 200,
+            base_priority: term.priority - (offset > 0 ? 5 : 0)
+          });
+        }
+      }
+    }
+    return tasks;
+  }
+
+  /**
    * Dynamically scores remaining tasks based on live yield observed so far.
+   * Prefers lower offsets within the same pagination_group first so page
+   * exhaustion can skip deeper offsets cleanly.
    */
   pickNextSweepTask(pendingTasks, routeYields) {
     if (pendingTasks.length === 0) return null;
@@ -616,7 +814,9 @@ export class EbayHighYieldDiscoveryEngine {
       const bonusB = yb.calls > 0 ? (yb.first_links / yb.calls) * 500 : 0;
       const penaltyA = ya.calls >= 2 && ya.first_links === 0 ? -150 : 0;
       const penaltyB = yb.calls >= 2 && yb.first_links === 0 ? -150 : 0;
-      return (b.base_priority + bonusB + penaltyB) - (a.base_priority + bonusA + penaltyA);
+      const diff = (b.base_priority + bonusB + penaltyB) - (a.base_priority + bonusA + penaltyA);
+      if (diff !== 0) return diff;
+      return Number(a.offset || 0) - Number(b.offset || 0);
     });
     return pendingTasks.shift();
   }
@@ -695,8 +895,14 @@ export class EbayHighYieldDiscoveryEngine {
         }
 
         if (!detail) {
-          if (!canSpendCall()) {
-            return { promoted, rateLimited: false, quotaStopped: true };
+          const detailStopReason = typeof canSpendCall === 'function' ? canSpendCall() : true;
+          if (detailStopReason !== true) {
+            return {
+              promoted,
+              rateLimited: false,
+              quotaStopped: true,
+              stopReason: typeof detailStopReason === 'string' ? detailStopReason : 'QUOTA_SAFETY_MARGIN_REACHED'
+            };
           }
           if (this.batchDelayMs > 0) await this.sleepFn(this.batchDelayMs);
           progress.api_calls.get_item += 1;
@@ -731,7 +937,13 @@ export class EbayHighYieldDiscoveryEngine {
         activeOfferKeys.add(key);
         index.ebayParts.add(targetPn);
         alreadyCombinedParts.add(targetPn);
-        promoted.push({ offer: offerRecord, isFirstEver, category: targetEntry.category || 'uncategorized', seller: summary.seller_name || 'UNKNOWN', routeKey });
+        promoted.push({
+          offer: offerRecord,
+          isFirstEver,
+          category: targetEntry.category || resolveCatalogCategory({ partName: targetEntry.part_name }),
+          seller: summary.seller_name || 'UNKNOWN',
+          routeKey
+        });
       } else if (verdict.decision === 'REVIEW') {
         if (!progress.needs_evidence_candidates.some(n => n.part_number === targetPn && n.item_id === summary.item_id && n.marketplace === summary.marketplace)) {
           progress.needs_evidence_candidates.push({
@@ -851,19 +1063,39 @@ export class EbayHighYieldDiscoveryEngine {
       }
     };
 
-    const totalBrowseSpent = () => callsSpentThisRun;
-    const canSpendCall = () => {
-      if (callsSpentThisRun >= this.maxApiCallsThisRun) return false;
-      if (Number.isFinite(initialRemaining) && (initialRemaining - callsSpentThisRun) <= this.safetyMarginCalls) {
-        return false;
+    // Baseline snapshots for per-run delta vs cumulative batch metrics
+    const runBaseline = {
+      acceptedBeforeCount: progress.accepted_offers.length,
+      doneSweepsBefore: Object.values(progress.done_sweeps).filter(x => x?.status === 'DONE').length,
+      skippedSweepsBefore: Object.values(progress.done_sweeps).filter(x => x?.status === 'SKIPPED_EXHAUSTED_PAGE').length,
+      doneDirectBefore: progress.done_direct_parts.length,
+      needsEvidenceBefore: progress.needs_evidence_candidates.length,
+      apiCallsBefore: {
+        quota_check: progress.api_calls.quota_check || 0,
+        sweep_searches: progress.api_calls.sweep_searches || 0,
+        direct_searches: progress.api_calls.direct_searches || 0,
+        get_item: progress.api_calls.get_item || 0,
+        get_item_reused: progress.api_calls.get_item_reused || 0
       }
-      return true;
     };
+
+    const getCallStopReason = () => {
+      if (Number.isFinite(initialRemaining) && (initialRemaining - callsSpentThisRun) <= this.safetyMarginCalls) {
+        return 'QUOTA_SAFETY_MARGIN_REACHED';
+      }
+      if (callsSpentThisRun >= this.maxApiCallsThisRun) {
+        return 'CALL_BUDGET_REACHED';
+      }
+      return null;
+    };
+    const totalBrowseSpent = () => callsSpentThisRun;
 
     if (Number.isFinite(initialRemaining) && initialRemaining <= this.safetyMarginCalls) {
       progress.stopped = 'QUOTA_SAFETY_MARGIN_REACHED';
       this.persist(progress);
-      return this.buildReport(progress, storeBeforeSummary, { startedAt, exitCode: 3, callsSpentThisRun, initialRemaining, startupRssMb, peakRssMb });
+      return this.buildReport(progress, storeBeforeSummary, {
+        startedAt, exitCode: 3, callsSpentThisRun, initialRemaining, startupRssMb, peakRssMb, runBaseline, index
+      });
     }
 
     const doneDirectSet = new Set(progress.done_direct_parts);
@@ -876,7 +1108,8 @@ export class EbayHighYieldDiscoveryEngine {
         while (pendingSweeps.length > 0 && sweepsRun < this.maxSweeps) {
           if (checkMemoryGuard()) { stoppedReason = 'MEMORY_BUDGET'; exitCode = 4; break; }
           if ((Date.now() - startedAt) > this.timeBudgetMs) { stoppedReason = 'TIME_BUDGET'; break; }
-          if (!canSpendCall()) { stoppedReason = 'QUOTA_SAFETY_MARGIN_REACHED'; break; }
+          const callLimitStop = getCallStopReason();
+          if (callLimitStop) { stoppedReason = callLimitStop; break; }
 
           const task = this.pickNextSweepTask(pendingSweeps, progress.route_yields);
           if (!task) break;
@@ -888,11 +1121,14 @@ export class EbayHighYieldDiscoveryEngine {
           ry.calls += 1;
           progress.route_yields[task.route] = ry;
 
+          const reqLimit = task.limit || 50;
+          const reqOffset = Number(task.offset || 0);
           const res = await this.apiClient.searchSweep({
             query: task.query,
             marketplace: task.marketplace,
             seller: task.seller,
-            limit: task.limit || 50
+            limit: reqLimit,
+            offset: reqOffset
           });
 
           if (isRateLimitedError(res)) {
@@ -908,6 +1144,10 @@ export class EbayHighYieldDiscoveryEngine {
             continue;
           }
 
+          const rawCount = Number.isFinite(Number(res.raw_count)) ? Number(res.raw_count) : res.summaries.length;
+          const totalAvailable = Number.isFinite(Number(res.total)) ? Number(res.total) : null;
+          const pageExhausted = rawCount < reqLimit || (totalAvailable !== null && (reqOffset + rawCount) >= totalAvailable);
+
           ry.summaries += res.summaries.length;
           const batchPromoted = [];
           for (const summary of res.summaries) {
@@ -919,7 +1159,8 @@ export class EbayHighYieldDiscoveryEngine {
               routeKey: task.route,
               progress,
               canSpendCall: () => {
-                if (!canSpendCall()) return false;
+                const reason = getCallStopReason();
+                if (reason) return reason;
                 callsSpentThisRun += 1;
                 return true;
               }
@@ -935,7 +1176,7 @@ export class EbayHighYieldDiscoveryEngine {
             }
             if (ev.quotaStopped) {
               this.recordPromotions(batchPromoted, progress, campaignId, pendingStoreOffers, true);
-              stoppedReason = 'QUOTA_SAFETY_MARGIN_REACHED';
+              stoppedReason = ev.stopReason || getCallStopReason() || 'QUOTA_SAFETY_MARGIN_REACHED';
               break;
             }
           }
@@ -947,10 +1188,31 @@ export class EbayHighYieldDiscoveryEngine {
           this.recordPromotions(batchPromoted, progress, campaignId, pendingStoreOffers, false);
           progress.done_sweeps[task.id] = {
             status: 'DONE',
+            marketplace: task.marketplace,
+            seller: task.seller,
+            query: task.query,
+            offset: reqOffset,
+            limit: reqLimit,
+            raw_count: rawCount,
+            total: totalAvailable,
             summaries: res.summaries.length,
             promoted: batchPromoted.length,
             at: new Date().toISOString()
           };
+          if (pageExhausted && task.pagination_group) {
+            for (let i = pendingSweeps.length - 1; i >= 0; i--) {
+              const rem = pendingSweeps[i];
+              if (rem.pagination_group === task.pagination_group && Number(rem.offset || 0) > reqOffset) {
+                progress.done_sweeps[rem.id] = {
+                  status: 'SKIPPED_EXHAUSTED_PAGE',
+                  reason: 'END_OF_RESULTS',
+                  parent_task: task.id,
+                  at: new Date().toISOString()
+                };
+                pendingSweeps.splice(i, 1);
+              }
+            }
+          }
           this.persist(progress);
           const curRss = rssMb();
           peakRssMb = Math.max(peakRssMb, curRss);
@@ -973,15 +1235,17 @@ export class EbayHighYieldDiscoveryEngine {
 
         if (checkMemoryGuard()) { stoppedReason = 'MEMORY_BUDGET'; exitCode = 4; break; }
         if ((Date.now() - startedAt) > this.timeBudgetMs) { stoppedReason = 'TIME_BUDGET'; break; }
-        if (!canSpendCall()) { stoppedReason = 'QUOTA_SAFETY_MARGIN_REACHED'; break; }
+        const callLimitStop = getCallStopReason();
+        if (callLimitStop) { stoppedReason = callLimitStop; break; }
 
         const directRouteKey = partEntry.gsc_priority_model ? 'DIRECT_GSC_PRIORITY' : 'DIRECT_REPAIR_OEM';
         const ry = progress.route_yields[directRouteKey] || { calls: 0, summaries: 0, exact_mpn_hits: 0, offers: 0, first_links: 0 };
         let unfinishedDirect = false;
 
         for (const mkt of ['EBAY_NL', 'EBAY_DE']) {
-          if (!canSpendCall()) {
-            stoppedReason = 'QUOTA_SAFETY_MARGIN_REACHED';
+          const mktStop = getCallStopReason();
+          if (mktStop) {
+            stoppedReason = mktStop;
             unfinishedDirect = true;
             break;
           }
@@ -1018,7 +1282,8 @@ export class EbayHighYieldDiscoveryEngine {
               routeKey: directRouteKey,
               progress,
               canSpendCall: () => {
-                if (!canSpendCall()) return false;
+                const reason = getCallStopReason();
+                if (reason) return reason;
                 callsSpentThisRun += 1;
                 return true;
               }
@@ -1035,7 +1300,7 @@ export class EbayHighYieldDiscoveryEngine {
             }
             if (ev.quotaStopped) {
               this.recordPromotions(batchPromoted, progress, campaignId, pendingStoreOffers, true);
-              stoppedReason = 'QUOTA_SAFETY_MARGIN_REACHED';
+              stoppedReason = ev.stopReason || getCallStopReason() || 'QUOTA_SAFETY_MARGIN_REACHED';
               unfinishedDirect = true;
               break;
             }
@@ -1078,7 +1343,9 @@ export class EbayHighYieldDiscoveryEngine {
       startupRssMb,
       peakRssMb: Math.max(peakRssMb, rssMb()),
       callsSpentThisRun: totalBrowseSpent(),
-      initialRemaining
+      initialRemaining,
+      runBaseline,
+      index
     });
   }
 
@@ -1093,6 +1360,96 @@ export class EbayHighYieldDiscoveryEngine {
     const exactMpnHits = progress.accepted_offers.filter(o => o.match_type === 'EXACT_MPN' || o.match_type === 'EXACT_PART_NUMBER_WITH_CORROBORATION').length;
     const startupRss = meta.startupRssMb ?? rssMb();
     const peakRss = meta.peakRssMb ?? rssMb();
+    const sweepsDoneTotal = Object.values(progress.done_sweeps).filter(x => x.status === 'DONE').length;
+    const sweepsSkippedTotal = Object.values(progress.done_sweeps).filter(x => x.status === 'SKIPPED_EXHAUSTED_PAGE').length;
+    const combinedAfter = meta.index?.combinedParts?.size ?? null;
+    const distanceTo4000 = combinedAfter !== null ? Math.max(0, 4000 - combinedAfter) : null;
+
+    const baseline = meta.runBaseline || {
+      acceptedBeforeCount: 0,
+      doneSweepsBefore: sweepsDoneTotal,
+      skippedSweepsBefore: sweepsSkippedTotal,
+      doneDirectBefore: progress.done_direct_parts.length,
+      needsEvidenceBefore: progress.needs_evidence_candidates.length,
+      apiCallsBefore: {
+        quota_check: 0,
+        sweep_searches: progress.api_calls.sweep_searches || 0,
+        direct_searches: progress.api_calls.direct_searches || 0,
+        get_item: progress.api_calls.get_item || 0,
+        get_item_reused: progress.api_calls.get_item_reused || 0
+      }
+    };
+
+    const runOffers = progress.accepted_offers.slice(baseline.acceptedBeforeCount);
+    const runFirstLinks = runOffers.filter(o => o.is_first_ever_purchase_link).length;
+    const runNl = runOffers.filter(o => o.marketplace === 'EBAY_NL').length;
+    const runDe = runOffers.filter(o => o.marketplace === 'EBAY_DE').length;
+    const runExactMpnHits = runOffers.filter(o => o.match_type === 'EXACT_MPN' || o.match_type === 'EXACT_PART_NUMBER_WITH_CORROBORATION').length;
+    const runApiCalls = {
+      quota_check: (progress.api_calls.quota_check || 0) - baseline.apiCallsBefore.quota_check,
+      sweep_searches: (progress.api_calls.sweep_searches || 0) - baseline.apiCallsBefore.sweep_searches,
+      direct_searches: (progress.api_calls.direct_searches || 0) - baseline.apiCallsBefore.direct_searches,
+      get_item: (progress.api_calls.get_item || 0) - baseline.apiCallsBefore.get_item,
+      get_item_reused: (progress.api_calls.get_item_reused || 0) - baseline.apiCallsBefore.get_item_reused
+    };
+    const runBrowseCalls = runApiCalls.sweep_searches + runApiCalls.direct_searches + runApiCalls.get_item;
+    const runSellerStats = {};
+    const runCategoryStats = {};
+    for (const o of runOffers) {
+      const s = o.seller_name || 'UNKNOWN';
+      const c = o.category || 'uncategorized';
+      runSellerStats[s] = (runSellerStats[s] || 0) + 1;
+      runCategoryStats[c] = (runCategoryStats[c] || 0) + 1;
+    }
+
+    const cumulativeMetrics = {
+      new_active_offers: progress.accepted_offers.length,
+      new_active_ebay_nl: newNl,
+      new_active_ebay_de: newDe,
+      new_first_buy_links: firstLinks,
+      new_offers_on_already_buyable: progress.accepted_offers.length - firstLinks,
+      exact_mpn_hits: exactMpnHits,
+      api_calls: progress.api_calls,
+      total_browse_calls: totalCalls,
+      api_calls_per_first_link: firstLinks > 0 ? Number((totalCalls / firstLinks).toFixed(2)) : null,
+      first_buy_links_per_100_calls: totalCalls > 0 ? Number(((firstLinks * 100) / totalCalls).toFixed(2)) : 0,
+      sweeps_completed: sweepsDoneTotal,
+      sweeps_skipped_exhausted: sweepsSkippedTotal,
+      direct_parts_completed: progress.done_direct_parts.length,
+      needs_evidence_discovered: progress.needs_evidence_candidates.length,
+      combined_buyable_after_run: combinedAfter,
+      distance_to_4000: distanceTo4000,
+      startup_rss_mb: startupRss,
+      peak_rss_mb: peakRss,
+      extra_rss_mb: Math.max(0, peakRss - startupRss),
+      duration_ms: Date.now() - (meta.startedAt || Date.now())
+    };
+
+    const runMetrics = {
+      scope: 'THIS_RUN_ONLY',
+      new_active_offers: runOffers.length,
+      new_active_ebay_nl: runNl,
+      new_active_ebay_de: runDe,
+      new_first_buy_links: runFirstLinks,
+      new_offers_on_already_buyable: runOffers.length - runFirstLinks,
+      exact_mpn_hits: runExactMpnHits,
+      api_calls: runApiCalls,
+      total_browse_calls: runBrowseCalls,
+      api_calls_per_first_link: runFirstLinks > 0 ? Number((runBrowseCalls / runFirstLinks).toFixed(2)) : null,
+      first_buy_links_per_100_calls: runBrowseCalls > 0 ? Number(((runFirstLinks * 100) / runBrowseCalls).toFixed(2)) : 0,
+      sweeps_completed: sweepsDoneTotal - baseline.doneSweepsBefore,
+      sweeps_skipped_exhausted: sweepsSkippedTotal - baseline.skippedSweepsBefore,
+      direct_parts_completed: progress.done_direct_parts.length - baseline.doneDirectBefore,
+      needs_evidence_discovered: progress.needs_evidence_candidates.length - baseline.needsEvidenceBefore,
+      activations_by_seller: runSellerStats,
+      activations_by_category: runCategoryStats,
+      combined_buyable_after_run: combinedAfter,
+      distance_to_4000: distanceTo4000,
+      startup_rss_mb: startupRss,
+      peak_rss_mb: peakRss,
+      extra_rss_mb: Math.max(0, peakRss - startupRss),
+      duration_ms: Date.now() - (meta.startedAt || Date.now())
+    };
 
     const report = {
       phase: '109',
@@ -1110,24 +1467,9 @@ export class EbayHighYieldDiscoveryEngine {
         active_nl_after: storeAfterSummary.nl,
         active_de_after: storeAfterSummary.de
       },
-      metrics: {
-        new_active_offers: progress.accepted_offers.length,
-        new_active_ebay_nl: newNl,
-        new_active_ebay_de: newDe,
-        new_first_buy_links: firstLinks,
-        new_offers_on_already_buyable: progress.accepted_offers.length - firstLinks,
-        exact_mpn_hits: exactMpnHits,
-        api_calls: progress.api_calls,
-        total_browse_calls: totalCalls,
-        api_calls_per_first_link: firstLinks > 0 ? Number((totalCalls / firstLinks).toFixed(2)) : null,
-        sweeps_completed: Object.values(progress.done_sweeps).filter(x => x.status === 'DONE').length,
-        direct_parts_completed: progress.done_direct_parts.length,
-        needs_evidence_discovered: progress.needs_evidence_candidates.length,
-        startup_rss_mb: startupRss,
-        peak_rss_mb: peakRss,
-        extra_rss_mb: Math.max(0, peakRss - startupRss),
-        duration_ms: Date.now() - (meta.startedAt || Date.now())
-      },
+      metrics: cumulativeMetrics,
+      cumulative_metrics: { scope: 'CUMULATIVE_BATCH', ...cumulativeMetrics },
+      run_metrics: runMetrics,
       activations_by_seller: progress.seller_stats,
       activations_by_category: progress.category_stats,
       route_yields: progress.route_yields,

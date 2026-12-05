@@ -34,13 +34,21 @@ function readJsonSafe(filePath, fallback = null) {
  */
 export function collectCheckpointReceipts(dirs = []) {
   const receipts = new Map();
-  const batchSummaries = [];
+  const batchByKey = new Map();
+  const checkpointKeysByBatch = new Map();
 
   for (const dir of dirs) {
     if (!dir || !fs.existsSync(dir)) continue;
     let files;
     try {
-      files = fs.readdirSync(dir).filter(f => f.endsWith('_result.json') || f.endsWith('_progress.json')).sort();
+      // Process _result.json before _progress.json so finalized metadata takes precedence
+      files = fs.readdirSync(dir)
+        .filter(f => f.endsWith('_result.json') || f.endsWith('_progress.json'))
+        .sort((a, b) => {
+          const aRes = a.endsWith('_result.json') ? 0 : 1;
+          const bRes = b.endsWith('_result.json') ? 0 : 1;
+          return aRes - bRes || a.localeCompare(b);
+        });
     } catch {
       continue;
     }
@@ -56,28 +64,37 @@ export function collectCheckpointReceipts(dirs = []) {
       if (!doc || typeof doc !== 'object') continue;
       const accepted = Array.isArray(doc.accepted_offers) ? doc.accepted_offers : [];
       const batchId = doc.batch_id || fname.replace(/_(result|progress)\.json$/, '');
-      if (fname.endsWith('_result.json') || accepted.length > 0) {
-        batchSummaries.push({
+      if (!checkpointKeysByBatch.has(batchId)) checkpointKeysByBatch.set(batchId, new Set());
+      const batchKeySet = checkpointKeysByBatch.get(batchId);
+
+      if ((fname.endsWith('_result.json') || accepted.length > 0) && !batchByKey.has(batchId)) {
+        batchByKey.set(batchId, {
           batch_id: batchId,
           file: fullPath,
           complete: Boolean(doc.complete),
+          stopped: doc.stopped || null,
           rate_limited: Boolean(doc.rate_limited),
           accepted_count: accepted.length,
+          run_new_offers: doc.run_metrics?.new_active_offers ?? null,
+          run_first_links: doc.run_metrics?.new_first_buy_links ?? null,
           generated_at: doc.generated_at || doc.updated_at || null
         });
       }
       for (const offer of accepted) {
         const key = ebayOfferKey(offer?.item_id, offer?.marketplace || offer?.marketplaceId, norm(offer?.part_number));
-        if (!key || receipts.has(key)) continue;
-        receipts.set(key, {
-          batch_id: batchId,
-          source_file: fullPath,
-          generated_at: doc.generated_at || doc.updated_at || null
-        });
+        if (!key) continue;
+        batchKeySet.add(key);
+        if (!receipts.has(key)) {
+          receipts.set(key, {
+            batch_id: batchId,
+            source_file: fullPath,
+            generated_at: doc.generated_at || doc.updated_at || null
+          });
+        }
       }
     }
   }
-  return { receipts, batchSummaries };
+  return { receipts, batchSummaries: [...batchByKey.values()], checkpointKeysByBatch };
 }
 
 /**
@@ -152,9 +169,13 @@ export function reconcileEbayProductionStore(options = {}) {
   const checkpointDirs = Array.isArray(options.checkpointDirs)
     ? options.checkpointDirs
     : [
+      '/var/data/phase109b/batches',
+      '/var/data/phase109/batches',
       '/var/data/phase108/batches',
       '/var/data/phase107/batches',
       '/var/data/phase80/batches',
+      path.join(rootDir, 'output', 'phase109b', 'batches'),
+      path.join(rootDir, 'output', 'phase109', 'batches'),
       path.join(rootDir, 'output', 'phase108', 'batches'),
       path.join(rootDir, 'output', 'phase107', 'batches')
     ];
@@ -172,7 +193,7 @@ export function reconcileEbayProductionStore(options = {}) {
   const combinedArchive = new Set([...base.amazonParts, ...base.archiveParts]);
   const combinedPersistent = new Set([...base.amazonParts, ...persistentSummary.activeParts]);
 
-  const { receipts, batchSummaries } = collectCheckpointReceipts(checkpointDirs);
+  const { receipts, batchSummaries, checkpointKeysByBatch } = collectCheckpointReceipts(checkpointDirs);
 
   const persistentKeySet = new Set();
   const duplicateKeys = [];
@@ -219,9 +240,33 @@ export function reconcileEbayProductionStore(options = {}) {
 
   const sameFile = path.resolve(persistentStorePath) === path.resolve(archiveStorePath);
 
+  const batchAttributions = {};
+  for (const [batchId, keySet] of checkpointKeysByBatch.entries()) {
+    let matchedInPersistentStore = 0;
+    let matchedDeltaOffers = 0;
+    const firstBuyableParts = new Set();
+    for (const k of keySet) {
+      if (persistentKeySet.has(k)) matchedInPersistentStore += 1;
+    }
+    for (const d of deltaOffers) {
+      if (receipts.get(d.key)?.batch_id === batchId) {
+        matchedDeltaOffers += 1;
+        if (!d.already_buyable_in_archive) firstBuyableParts.add(d.part_number);
+      }
+    }
+    batchAttributions[batchId] = {
+      attribution_rule: 'COMPOSITE_KEY_MATCH_ONLY',
+      checkpoint_composite_keys: keySet.size,
+      matched_in_persistent_store: matchedInPersistentStore,
+      matched_delta_vs_archive: matchedDeltaOffers,
+      matched_first_time_buyable_parts: firstBuyableParts.size
+    };
+  }
+
   return {
     generated_at: new Date().toISOString(),
     environment_scope: sameFile ? 'LOCAL_ARCHIVE_ONLY' : 'PERSISTENT_DISK_VS_ARCHIVE',
+    batch_attribution_mode: 'COMPOSITE_KEY_MATCH_ONLY',
     paths: {
       persistent_store_path: persistentStorePath,
       archive_store_path: archiveStorePath,
@@ -242,6 +287,7 @@ export function reconcileEbayProductionStore(options = {}) {
       persistent_ebay_unique_parts: persistentSummary.activeParts.size,
       persistent_combined_buyable_parts: combinedPersistent.size,
       zero_link_parts_remaining: base.catalogTotal - combinedPersistent.size,
+      distance_to_4000: Math.max(0, 4000 - combinedPersistent.size),
       composite_unique_keys: persistentKeySet.size,
       duplicate_composite_keys: duplicateKeys.length,
       delta_offers_added: deltaOffers.length,
@@ -253,6 +299,7 @@ export function reconcileEbayProductionStore(options = {}) {
       delta_offers_on_already_buyable_parts: deltaOffers.filter(d => d.already_buyable_in_archive).length
     },
     provenance_summary: provenanceBuckets,
+    batch_attributions: batchAttributions,
     timestamp_day_clusters: timestampClusters,
     newly_buyable_parts: newlyBuyableParts,
     newly_buyable_from_batch_b: newlyBuyableFromBatchB,

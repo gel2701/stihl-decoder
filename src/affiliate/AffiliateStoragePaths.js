@@ -102,6 +102,24 @@ export function getPhase80OutputDir(env = process.env, exists = fs.existsSync) {
 }
 
 /**
+ * Phase 109 / 109B batch reports & checkpoints: `<persistent root>/<phase>` on
+ * Render (`/var/data/phase109` or `/var/data/phase109b`), `output/<phase>` locally.
+ *
+ * @param {string} [phaseDirName='phase109']
+ * @param {Object} [env]
+ * @param {(p: string) => boolean} [exists]
+ * @returns {string}
+ */
+export function getPhase109OutputDir(phaseDirName = 'phase109', env = process.env, exists = fs.existsSync) {
+  const safeName = String(phaseDirName || 'phase109').replace(/[^a-z0-9_-]/gi, '');
+  const envKey = `${safeName.toUpperCase()}_OUTPUT_DIR`;
+  const override = typeof env[envKey] === 'string' ? env[envKey].trim() : '';
+  if (override) return path.resolve(override);
+  const resolved = resolveStorageRoot(env, exists);
+  return resolved.persistent ? path.join(resolved.root, safeName) : path.join(projectRoot, 'output', safeName);
+}
+
+/**
  * True when findings survive a deploy (persistent disk configured).
  *
  * @param {Object} [env]
