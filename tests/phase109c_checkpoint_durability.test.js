@@ -466,3 +466,294 @@ test('Phase 109C — 5. evidence registry saves stream a valid, reloadable docum
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test('Phase 109C — 6. recordPromotions only accepts an offer after the durable store write', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'p109c-single-route-'));
+  const prevCampaign = process.env.EBAY_EPN_CAMPAIGN_ID;
+  process.env.EBAY_EPN_CAMPAIGN_ID = CAMPAIGN;
+  try {
+    const storePath = path.join(tmpDir, 'ebay_offers.json');
+    const pn = '11411605502';
+    saveEbayOfferStoreStreaming(storePath, [makeOffer('11111111111', 'v1|740000000|0')], { campaignId: CAMPAIGN });
+
+    const runner = new EbayHighYieldDiscoveryEngine({
+      apiClient: { preflight: () => ({ ready: true }), epnCampaignId: CAMPAIGN },
+      storePath,
+      evidencePath: path.join(tmpDir, 'evidence.json'),
+      shippingEvidencePath: path.join(tmpDir, 'shipping.json'),
+      outDir: tmpDir,
+      batchId: 'single_route',
+      skipQuotaCheck: true,
+      logger: () => {}
+    });
+    const progress = {
+      accepted_offers: [],
+      seller_stats: {},
+      category_stats: {},
+      route_yields: {}
+    };
+    const promotion = {
+      offer: { ...makeOffer(pn, 'v1|740000001|0') },
+      isFirstEver: true,
+      category: 'overig',
+      seller: 'durability_seller',
+      routeKey: 'DIRECT_GSC_PRIORITY'
+    };
+
+    // A failed write must leave the offer uncounted, even with a forced flush.
+    const blockedTmp = `${storePath}.${process.pid}.tmp`;
+    fs.mkdirSync(blockedTmp);
+    assert.throws(
+      () => runner.recordPromotions([promotion], progress, CAMPAIGN, [], true),
+      /EISDIR|illegal operation|directory/i
+    );
+    fs.rmdirSync(blockedTmp);
+    assert.equal(progress.accepted_offers.length, 0, 'Rejected store write must not count as accepted');
+    assert.equal(progress.seller_stats.durability_seller, undefined);
+    assert.equal(loadEbayStoreSummary(storePath).active, 1);
+
+    // The same promotion succeeds once the store is writable again.
+    runner.recordPromotions([promotion], progress, CAMPAIGN, [], true);
+    assert.equal(progress.accepted_offers.length, 1);
+    const summary = loadEbayStoreSummary(storePath);
+    assert.equal(summary.active, 2);
+    assert.equal(summary.activeKeys.has(ebayOfferKey('v1|740000001|0', 'EBAY_NL', pn)), true);
+  } finally {
+    if (prevCampaign === undefined) delete process.env.EBAY_EPN_CAMPAIGN_ID;
+    else process.env.EBAY_EPN_CAMPAIGN_ID = prevCampaign;
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('Phase 109C — 7. a part reopened by recovery is actually processed again in the same run', async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'p109c-reopen-'));
+  const prevCampaign = process.env.EBAY_EPN_CAMPAIGN_ID;
+  process.env.EBAY_EPN_CAMPAIGN_ID = CAMPAIGN;
+  try {
+    const storePath = path.join(tmpDir, 'ebay_offers.json');
+    saveEbayOfferStoreStreaming(storePath, [makeOffer('11111111111', 'v1|750000000|0')], { campaignId: CAMPAIGN });
+    const pn = '11414421600';
+    const index = makeIndex([pn]);
+
+    const batchId = 'phase109_batch_04_reopen';
+    const batchDir = path.join(tmpDir, 'batches');
+    fs.mkdirSync(batchDir, { recursive: true });
+    const progressFile = path.join(batchDir, `${batchId}_progress.json`);
+    fs.writeFileSync(progressFile, JSON.stringify({
+      batch_id: batchId,
+      done_sweeps: {},
+      done_direct_parts: [pn],
+      accepted_offers: [{
+        part_number: pn,
+        marketplace: 'EBAY_NL',
+        item_id: 'v1|750000001|0',
+        seller_name: 'old_seller',
+        category: 'overig',
+        title: `STIHL ${pn}`,
+        affiliate_url: `https://www.ebay.nl/itm/750000001?campid=${CAMPAIGN}`,
+        is_first_ever_purchase_link: true,
+        route: 'DIRECT_GSC_PRIORITY'
+      }],
+      needs_evidence_candidates: [],
+      seller_stats: { old_seller: 1 },
+      category_stats: { overig: 1 },
+      route_yields: {},
+      api_calls: { quota_check: 0, sweep_searches: 0, direct_searches: 0, get_item: 0, get_item_reused: 0 }
+    }, null, 2));
+
+    let searches = 0;
+    const fakeClient = {
+      preflight: () => ({ ready: true }),
+      epnCampaignId: CAMPAIGN,
+      getRateLimitQuota: async () => ({ status: 'OK', blocked: false, search_quota: { remaining: 4000 } }),
+      getItem: async (itemId, { marketplace }) => ({
+        success: true,
+        item: {
+          item_id: itemId,
+          marketplace,
+          title: `STIHL ${pn}`,
+          mpn: pn,
+          brand: 'STIHL',
+          seller: 'old_seller',
+          affiliate_url: `https://www.ebay.nl/itm/750000001?campid=${CAMPAIGN}`,
+          price: 11,
+          currency: 'EUR'
+          // No NL shipping evidence: recovery must reopen the part.
+        }
+      }),
+      searchSweep: async ({ marketplace }) => {
+        searches += 1;
+        if (marketplace !== 'EBAY_NL') return { success: true, summaries: [] };
+        return {
+          success: true,
+          summaries: [{
+            item_id: 'v1|750000002|0',
+            marketplace,
+            title: `Original STIHL ${pn} Filter`,
+            mpn: pn,
+            brand: 'STIHL',
+            seller_name: 'fresh_seller',
+            affiliate_url: `https://${marketplace === 'EBAY_DE' ? 'www.ebay.de' : 'www.ebay.nl'}/itm/750000002?campid=${CAMPAIGN}`,
+            item_price: 22,
+            currency: 'EUR',
+            shippingOptions: [{ shipToLocations: ['NL'], shippingCost: { value: 4.95, currency: 'EUR' } }],
+            shipping_evidence: { browse_delivery: { confirmed: true, country: 'NL' } }
+          }]
+        };
+      }
+    };
+
+    const result = await new EbayHighYieldDiscoveryEngine({
+      apiClient: fakeClient,
+      storePath,
+      evidencePath: path.join(tmpDir, 'evidence.json'),
+      shippingEvidencePath: path.join(tmpDir, 'shipping.json'),
+      outDir: tmpDir,
+      batchId,
+      skipQuotaCheck: true,
+      batchDelayMs: 0,
+      memoryBudgetMb: 4096,
+      maxExtraRssMb: 4096,
+      memoryLimitMb: 4096,
+      logger: () => {}
+    }).run({
+      index,
+      sweepTasks: [],
+      directParts: [{ part_number: pn, gsc_priority_model: true }],
+      runSweeps: false
+    });
+
+    assert.equal(searches, 2, 'Reopened part must not be skipped by a stale doneDirectSet (both marketplaces)');
+    assert.equal(result.recovery.needs_evidence, 1);
+    assert.equal(result.recovery.reopened_parts.includes(pn), true);
+    assert.equal(result.complete, true);
+    const after = readJson(progressFile);
+    assert.deepEqual(after.done_direct_parts, [pn]);
+    assert.equal(after.accepted_offers.length, 1);
+    assert.equal(after.accepted_offers[0].item_id, 'v1|750000002|0');
+    const summary = loadEbayStoreSummary(storePath);
+    assert.equal(summary.active, 2);
+    assert.equal(summary.activeKeys.has(ebayOfferKey('v1|750000002|0', 'EBAY_NL', pn)), true);
+    assert.equal(summary.activeKeys.has(ebayOfferKey('v1|750000001|0', 'EBAY_NL', pn)), false);
+  } finally {
+    if (prevCampaign === undefined) delete process.env.EBAY_EPN_CAMPAIGN_ID;
+    else process.env.EBAY_EPN_CAMPAIGN_ID = prevCampaign;
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('Phase 109C — 8. a deferred recovery candidate is never counted as ACTIVE and can be retried', async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'p109c-deferred-'));
+  const prevCampaign = process.env.EBAY_EPN_CAMPAIGN_ID;
+  process.env.EBAY_EPN_CAMPAIGN_ID = CAMPAIGN;
+  try {
+    const storePath = path.join(tmpDir, 'ebay_offers.json');
+    saveEbayOfferStoreStreaming(storePath, [makeOffer('11111111111', 'v1|760000000|0')], { campaignId: CAMPAIGN });
+    const pn = '11417906100';
+    const index = makeIndex([pn]);
+
+    const batchId = 'phase109_batch_04_deferred';
+    const batchDir = path.join(tmpDir, 'batches');
+    fs.mkdirSync(batchDir, { recursive: true });
+    const progressFile = path.join(batchDir, `${batchId}_progress.json`);
+    const checkpoint = {
+      batch_id: batchId,
+      done_sweeps: {},
+      done_direct_parts: [pn],
+      accepted_offers: [{
+        part_number: pn,
+        marketplace: 'EBAY_NL',
+        item_id: 'v1|760000001|0',
+        seller_name: 'deferred_seller',
+        category: 'overig',
+        title: `STIHL ${pn}`,
+        affiliate_url: `https://www.ebay.nl/itm/760000001?campid=${CAMPAIGN}`,
+        is_first_ever_purchase_link: true,
+        route: 'DIRECT_GSC_PRIORITY'
+      }],
+      needs_evidence_candidates: [],
+      seller_stats: { deferred_seller: 1 },
+      category_stats: { overig: 1 },
+      route_yields: {},
+      api_calls: { quota_check: 0, sweep_searches: 0, direct_searches: 0, get_item: 0, get_item_reused: 0 }
+    };
+    fs.writeFileSync(progressFile, JSON.stringify(checkpoint, null, 2));
+
+    const validDetail = (itemId, marketplace) => ({
+      success: true,
+      item: {
+        item_id: itemId,
+        marketplace,
+        title: `Original STIHL ${pn} Filter`,
+        mpn: pn,
+        brand: 'STIHL',
+        seller: 'deferred_seller',
+        affiliate_url: `https://www.ebay.nl/itm/760000001?campid=${CAMPAIGN}`,
+        price: 15,
+        currency: 'EUR',
+        shippingOptions: [{ shipToLocations: ['NL'], shippingCost: { value: 4.5, currency: 'EUR' } }]
+      }
+    });
+    const makeRunner = maxApiCallsThisRun => new EbayHighYieldDiscoveryEngine({
+      apiClient: {
+        preflight: () => ({ ready: true }),
+        epnCampaignId: CAMPAIGN,
+        getRateLimitQuota: async () => ({ status: 'OK', blocked: false, search_quota: { remaining: 4000 } }),
+        getItem: async (itemId, { marketplace }) => validDetail(itemId, marketplace),
+        searchSweep: async () => { throw new Error('deferred recovery must not search'); }
+      },
+      storePath,
+      evidencePath: path.join(tmpDir, 'evidence.json'),
+      shippingEvidencePath: path.join(tmpDir, 'shipping.json'),
+      outDir: tmpDir,
+      batchId,
+      skipQuotaCheck: true,
+      batchDelayMs: 0,
+      maxApiCallsThisRun,
+      memoryBudgetMb: 4096,
+      maxExtraRssMb: 4096,
+      memoryLimitMb: 4096,
+      logger: () => {}
+    });
+
+    // Quota/API budget exhausted: candidate must stay out of the ACTIVE counts.
+    const deferred = await makeRunner(0).run({
+      index,
+      sweepTasks: [],
+      directParts: [],
+      runSweeps: false,
+      recoveryOnly: true
+    });
+    assert.equal(deferred.recovery.deferred, 1);
+    assert.equal(deferred.recovery.recovered, 0);
+    assert.equal(deferred.metrics.new_active_offers, 0);
+    assert.equal(deferred.metrics.new_active_ebay_nl, 0);
+    assert.equal(deferred.store.active_after, 1, 'Deferred candidate must not be written as ACTIVE');
+    const afterDefer = readJson(progressFile);
+    assert.equal(afterDefer.accepted_offers.length, 0, 'Deferred candidate may not stay in accepted_offers');
+    assert.equal(afterDefer.pending_recovery_offers.length, 1);
+    assert.equal(afterDefer.pending_recovery_offers[0].deferred_reason, 'CALL_BUDGET_REACHED');
+    assert.deepEqual(afterDefer.seller_stats, {});
+    assert.deepEqual(afterDefer.done_direct_parts, [pn], 'Deferred retry keeps the part finished');
+
+    // Next run: the retry list is picked up and the offer becomes durable.
+    const retried = await makeRunner(Infinity).run({
+      index,
+      sweepTasks: [],
+      directParts: [],
+      runSweeps: false,
+      recoveryOnly: true
+    });
+    assert.equal(retried.recovery.recovered, 1);
+    assert.equal(retried.recovery.deferred, 0);
+    assert.equal(retried.store.active_after, 2);
+    const afterRetry = readJson(progressFile);
+    assert.equal(afterRetry.accepted_offers.length, 1);
+    assert.equal(afterRetry.pending_recovery_offers.length, 0);
+    assert.equal(afterRetry.seller_stats.deferred_seller, 1);
+  } finally {
+    if (prevCampaign === undefined) delete process.env.EBAY_EPN_CAMPAIGN_ID;
+    else process.env.EBAY_EPN_CAMPAIGN_ID = prevCampaign;
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});

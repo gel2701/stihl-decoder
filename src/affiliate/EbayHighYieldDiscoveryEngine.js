@@ -791,7 +791,8 @@ export class EbayHighYieldDiscoveryEngine {
     storeActiveKeys,
     campaignId,
     pendingStoreOffers,
-    canSpendCall
+    canSpendCall,
+    checkMemory
   }) {
     const summary = {
       ran_at: new Date().toISOString(),
@@ -844,6 +845,13 @@ export class EbayHighYieldDiscoveryEngine {
         detail = null;
       }
       if (!detail) {
+        const memoryStop = typeof checkMemory === 'function' ? checkMemory() : null;
+        if (memoryStop) {
+          summary.deferred += 1;
+          summary.deferred_keys.push(item.key);
+          progress.pending_recovery_offers.push({ ...item.offer, deferred_reason: memoryStop });
+          continue;
+        }
         const stop = typeof canSpendCall === 'function' ? canSpendCall() : true;
         if (stop !== true) {
           summary.deferred += 1;
@@ -955,16 +963,29 @@ export class EbayHighYieldDiscoveryEngine {
       }
     }
 
-    // The checkpoint may only list offers that are durable (already in the
-    // store or recovered in this pass) plus the ones explicitly deferred to the
-    // retry list. Everything else becomes NEEDS_EVIDENCE above.
-    const durableKeys = new Set([...summary.recovered_keys, ...summary.deferred_keys]);
+    // Only offers that are really in the persistent store may count as ACTIVE.
+    // Deferred candidates are removed from `accepted_offers` and kept in the
+    // retry list `pending_recovery_offers`; unproven ones became NEEDS_EVIDENCE.
+    const durableKeys = new Set(summary.recovered_keys);
     const missingKeys = new Set(missing.map(m => m.key));
     progress.accepted_offers = progress.accepted_offers.filter(o => {
       const key = ebayOfferKey(o.item_id, o.marketplace || o.marketplaceId, norm(o.part_number));
       if (!missingKeys.has(key)) return true;
       return durableKeys.has(key);
     });
+    progress.pending_recovery_offers = this.dedupeAcceptedOffers(progress.pending_recovery_offers);
+
+    // The stored seller/category counters are derived values; rebuild them from
+    // the offers that are actually durable so a deferred candidate never shows
+    // up as an accepted activation.
+    progress.seller_stats = {};
+    progress.category_stats = {};
+    for (const offer of progress.accepted_offers) {
+      const seller = offer.seller_name || 'UNKNOWN';
+      const category = offer.category || 'overig';
+      progress.seller_stats[seller] = (progress.seller_stats[seller] || 0) + 1;
+      progress.category_stats[category] = (progress.category_stats[category] || 0) + 1;
+    }
 
     progress.recovery = summary;
     return summary;
@@ -1244,42 +1265,51 @@ export class EbayHighYieldDiscoveryEngine {
     return { promoted, rateLimited: false };
   }
 
+  /**
+   * Records promoted offers and flushes them through the single durable store
+   * write route (`flushAcceptedOffers`). Phase 109C: there is no direct
+   * `saveEbayOfferStoreStreaming` call left here — an offer only enters
+   * `progress.accepted_offers` after the store write actually succeeded and
+   * rejected nothing.
+   */
   recordPromotions(promotedList, progress, storeCampaignId, pendingStoreOffers = null, forceFlush = false) {
-    if (promotedList && promotedList.length > 0) {
-      const rawOffers = promotedList.map(p => p.offer);
-      if (Array.isArray(pendingStoreOffers)) {
-        pendingStoreOffers.push(...rawOffers);
-      } else if (!this.dryRun) {
-        saveEbayOfferStoreStreaming(this.storePath, rawOffers, { campaignId: storeCampaignId });
-      }
-      for (const p of promotedList) {
-        progress.accepted_offers.push({
-          part_number: p.offer.part_number,
-          marketplace: p.offer.marketplace,
-          item_id: p.offer.item_id,
-          match_type: p.offer.match_type,
-          seller_name: p.seller,
-          category: p.category,
-          title: p.offer.title,
-          affiliate_url: p.offer.affiliate_url,
-          is_first_ever_purchase_link: p.isFirstEver,
-          route: p.routeKey
-        });
-        progress.seller_stats[p.seller] = (progress.seller_stats[p.seller] || 0) + 1;
-        progress.category_stats[p.category] = (progress.category_stats[p.category] || 0) + 1;
-        const ry = progress.route_yields[p.routeKey] || { calls: 0, summaries: 0, exact_mpn_hits: 0, offers: 0, first_links: 0 };
-        ry.offers += 1;
-        if (p.isFirstEver) ry.first_links += 1;
-        if (p.offer.match_type === 'EXACT_MPN' || p.offer.match_type === 'EXACT_PART_NUMBER_WITH_CORROBORATION') {
-          ry.exact_mpn_hits += 1;
-        }
-        progress.route_yields[p.routeKey] = ry;
-      }
+    const promoted = Array.isArray(promotedList) ? promotedList : [];
+    const buffer = Array.isArray(pendingStoreOffers) ? pendingStoreOffers : [];
+    if (promoted.length > 0) {
+      buffer.push(...promoted.map(p => p.offer));
     }
-    if (Array.isArray(pendingStoreOffers) && pendingStoreOffers.length > 0 && !this.dryRun) {
-      if (forceFlush || pendingStoreOffers.length >= this.storeFlushEvery) {
-        saveEbayOfferStoreStreaming(this.storePath, pendingStoreOffers.splice(0), { campaignId: storeCampaignId });
+
+    const hasOwnBuffer = Array.isArray(pendingStoreOffers);
+    const shouldFlush = buffer.length > 0
+      && (forceFlush || !hasOwnBuffer || buffer.length >= this.storeFlushEvery);
+    if (shouldFlush) {
+      // Durability gate: throws on a failed/rejected write, and only then are
+      // the offers counted as accepted.
+      this.flushAcceptedOffers(progress, buffer, storeCampaignId);
+    }
+
+    for (const p of promoted) {
+      progress.accepted_offers.push({
+        part_number: p.offer.part_number,
+        marketplace: p.offer.marketplace,
+        item_id: p.offer.item_id,
+        match_type: p.offer.match_type,
+        seller_name: p.seller,
+        category: p.category,
+        title: p.offer.title,
+        affiliate_url: p.offer.affiliate_url,
+        is_first_ever_purchase_link: p.isFirstEver,
+        route: p.routeKey
+      });
+      progress.seller_stats[p.seller] = (progress.seller_stats[p.seller] || 0) + 1;
+      progress.category_stats[p.category] = (progress.category_stats[p.category] || 0) + 1;
+      const ry = progress.route_yields[p.routeKey] || { calls: 0, summaries: 0, exact_mpn_hits: 0, offers: 0, first_links: 0 };
+      ry.offers += 1;
+      if (p.isFirstEver) ry.first_links += 1;
+      if (p.offer.match_type === 'EXACT_MPN' || p.offer.match_type === 'EXACT_PART_NUMBER_WITH_CORROBORATION') {
+        ry.exact_mpn_hits += 1;
       }
+      progress.route_yields[p.routeKey] = ry;
     }
   }
 
@@ -1418,10 +1448,19 @@ export class EbayHighYieldDiscoveryEngine {
           if (reason) return reason;
           callsSpentThisRun += 1;
           return true;
-        }
+        },
+        checkMemory: checkMemoryGuard
       });
       // Store first, checkpoint second — also during recovery.
       flushPendingStoreOffers();
+      // Re-sync the in-memory finished set with the checkpoint that recovery just
+      // reopened; a stale set would otherwise skip (and re-mark DONE) a part that
+      // must be investigated again.
+      doneDirectSet.clear();
+      for (const partNumber of progress.done_direct_parts) {
+        const pn = norm(partNumber);
+        if (pn) doneDirectSet.add(pn);
+      }
       this.persist(progress);
       this.logger(`[phase109] recovery attempted=${recovery.attempted} recovered=${recovery.recovered} needs_evidence=${recovery.needs_evidence} deferred=${recovery.deferred} reopened=${recovery.reopened_parts.length}`);
       if (recovery.rate_limited) {

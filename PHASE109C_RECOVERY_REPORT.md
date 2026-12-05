@@ -48,7 +48,21 @@ Daarnaast schreef elk checkpoint de ~23 MB evidence-registry volledig opnieuw (`
 - `--memory-limit-mb` en `--memory-headroom-mb` zijn instelbaar; zonder cgroup-informatie blijft de bestaande procesbudgetgrens actief.
 - De evidence-registry wordt alleen nog weggeschreven als er echt nieuwe `getItem`-details zijn en streamt nu per record naar een tijdelijk bestand met atomaire rename, in plaats van de hele 23 MB-map te stringifyen.
 
-### 3.5 De drie ontbrekende onderdelen (eis 6)
+### 3.5 Eén verplichte duurzame schrijfroute
+
+- `recordPromotions()` schrijft niet meer zelf naar de store. Alle aanbiedingen gaan door `flushAcceptedOffers()`, dat een mislukte schrijfactie en elk afgekeurd record laat falen. Pas daarna worden ze in `progress.accepted_offers` en de statistieken opgenomen, dus een aanbieding kan niet als duurzaam geaccepteerd gelden zonder store-record.
+- Hetzelfde geldt voor de geforceerde flush bij een stop: ook die loopt via de ene route.
+
+### 3.6 Interne afgeronde-onderdelenset na recovery
+
+- Na checkpoint-recovery wordt `doneDirectSet` opnieuw opgebouwd uit `progress.done_direct_parts`. Een door recovery heropend onderdeel wordt daardoor in dezelfde run echt opnieuw onderzocht en niet door een verouderde set als DONE overgeslagen.
+
+### 3.7 Uitgestelde herstelkandidaten
+
+- Als herstel wordt uitgesteld (quota, API-budget, geheugen), wordt de kandidaat uit `accepted_offers` verwijderd en in `pending_recovery_offers` bewaard met de reden. Hij telt niet mee als ACTIVE, de seller/category-tellers worden uit de duurzame set herbouwd en de volgende run pakt de retry-list op.
+- Ontbreekt bewijs, dan blijft de kandidaat `NEEDS_EVIDENCE` en wordt het onderdeel heropend.
+
+### 3.8 De drie ontbrekende onderdelen (eis 6)
 
 `11411605502`, `11414421600` en `11417906100` blijven `NEEDS_EVIDENCE` tot de herverificatie slaagt. Ze worden niet op naam of aanname geactiveerd; alleen een volledige nieuwe `ACCEPT` met de bestaande bewijsketen schrijft ze als `ACTIVE` weg.
 
@@ -86,12 +100,15 @@ node scripts/phase109_ebay_expansion.mjs --mode reconcile
 
 ## 5. Verificatie
 
-- `node --test tests/phase109c_checkpoint_durability.test.js` — 5/5 groen:
+- `node --test tests/phase109c_checkpoint_durability.test.js` — 8/8 groen:
   1. een onderbroken store-schrijfactie laat de vorige geldige store intact en ruimt het tijdelijke bestand op;
   2. een mislukte duurzame schrijfactie laat het checkpoint niet vooruitlopen; hervatten schrijft de aanbieding precies één keer;
   3. recovery herstelt een ontbrekende aanbieding uit het evidence-register, houdt een onbewijsbare kandidaat als `NEEDS_EVIDENCE`, heropent dat onderdeel en is bij een tweede run een no-op;
   4. de container-guard stopt vóór de limiet, ook met cgroup v1 en zonder limiet;
-  5. de streaming evidence-registry blijft geldig en herlaadbaar.
+  5. de streaming evidence-registry blijft geldig en herlaadbaar;
+  6. `recordPromotions()` telt een aanbieding pas na een geslaagde duurzame schrijfactie (regressie voor de ene schrijfroute);
+  7. een door recovery heropend onderdeel wordt in dezelfde run opnieuw verwerkt (regressie voor `doneDirectSet`);
+  8. een uitgestelde herstelkandidaat telt niet als ACTIVE, blijft in `pending_recovery_offers` en wordt bij de volgende run alsnog duurzaam (regressie voor deferral).
 - `node --test tests/phase109a_memory_and_resilience.test.js` — 5/5 groen, inclusief 58 sweeps + 200 onderdelen met **78 MiB** extra RSS (was 91 MiB op de basisversie).
 - `node --test tests/phase109_ebay_expansion.test.js tests/phase109b_high_yield_seller_expansion.test.js` — 9/9 groen.
 
@@ -100,3 +117,4 @@ node scripts/phase109_ebay_expansion.mjs --mode reconcile
 - Geen nieuwe eBay-zoekopdrachten of activaties in deze fase (geen live-uitvoering).
 - Geen wijziging aan Amazon-bestanden, zodat de parallelle Amazon-agent geen conflict krijgt.
 - Geen automatische deploy of productiewijziging; de opdrachten hierboven moeten in de Render-shell worden uitgevoerd.
+- Render one-off jobs hebben **geen** toegang tot de persistente disk (`/var/data`), dus recovery of een batch via een one-off job is onveilig: die schrijft naar de tijdelijke container. Gebruik de Render Shell van de webservice.
