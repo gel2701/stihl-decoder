@@ -25,6 +25,8 @@ import { getAllIndexablePartsList } from './seo/PartIndexationRegistry.js';
 import { getPublishedCategories } from './publicationRules.js';
 import { loadKeywordBaseline, normalizePartNumber, parseModelName } from './seo/KeywordIntelligence.js';
 import { VerifiedOfferRegistry } from './affiliate/VerifiedOfferRegistry.js';
+import { getEbayOfferStorePath } from './affiliate/AffiliateStoragePaths.js';
+import { loadEbayOfferStore } from './affiliate/EbayOfferStore.js';
 
 export { DATABASE_MONITOR_PATH };
 
@@ -60,6 +62,14 @@ const TRACKED_SOURCES = Object.freeze([
 const MONITOR_CACHE_TTL_MS = 5 * 60 * 1000;
 let monitorCache = null;
 let databaseHandle = null;
+
+function readMtimeMs(absPath) {
+  try {
+    return fs.statSync(absPath).mtimeMs;
+  } catch {
+    return null;
+  }
+}
 
 function readJsonFile(relativePath) {
   try {
@@ -232,8 +242,14 @@ function buildGscPriorityCoverage(buyableParts) {
 export function collectDatabaseMonitorStats(database = {}, options = {}) {
   const now = options.now instanceof Date ? options.now : new Date();
   const useCache = options.cache !== false;
+  const ebayStorePath = getEbayOfferStorePath();
+  const currentEbayMtimeMs = readMtimeMs(ebayStorePath);
 
-  if (useCache && monitorCache && now.getTime() - monitorCache.computedAt < MONITOR_CACHE_TTL_MS) {
+  if (useCache
+    && monitorCache
+    && monitorCache.ebayStorePath === ebayStorePath
+    && monitorCache.ebayStoreMtimeMs === currentEbayMtimeMs
+    && now.getTime() - monitorCache.computedAt < MONITOR_CACHE_TTL_MS) {
     return monitorCache.stats;
   }
 
@@ -282,8 +298,11 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
     ? new Set(activeAmazonOffers.map((offer) => normalizePartKey(offer.part_number)))
     : null;
 
-  // eBay: alleen aanbiedingen met status ACTIVE tellen als actief.
-  const ebayOffers = readJsonFile('data/affiliate/ebay_offers.json');
+  // eBay: lees de persistente store (/var/data op Render, data/ lokaal);
+  // alleen aanbiedingen met status ACTIVE tellen als actief.
+  const ebayOffers = fs.existsSync(ebayStorePath)
+    ? loadEbayOfferStore(ebayStorePath)
+    : readJsonFile('data/affiliate/ebay_offers.json');
   const ebayOfferRows = ebayOffers && Array.isArray(ebayOffers.offers) ? ebayOffers.offers : null;
   const ebayTotalOffers = ebayOffers && ebayOffers.metrics && Number.isFinite(ebayOffers.metrics.total)
     ? ebayOffers.metrics.total
@@ -370,7 +389,9 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
   if (!gscPriorityCoverage) unavailable.push('GSC-prioriteitsdekking');
 
   const sourceRows = TRACKED_SOURCES.map((source) => {
-    const updatedAt = readUpdatedAt(source.file);
+    const updatedAt = source.id === 'ebay_offers' && currentEbayMtimeMs !== null
+      ? new Date(currentEbayMtimeMs)
+      : readUpdatedAt(source.file);
     return {
       ...source,
       updatedAt: updatedAt ? updatedAt.toISOString() : null
@@ -412,7 +433,7 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
     unavailable
   };
 
-  monitorCache = { computedAt: now.getTime(), stats };
+  monitorCache = { computedAt: now.getTime(), ebayStorePath, ebayStoreMtimeMs: currentEbayMtimeMs, stats };
   return stats;
 }
 

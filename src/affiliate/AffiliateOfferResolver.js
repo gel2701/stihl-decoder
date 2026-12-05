@@ -31,6 +31,9 @@ export class AffiliateOfferResolver {
     this.overridesPath = options.overridesPath || defaultOverridesPath;
     this.registryPath = options.registryPath || null;
     this.ebayStorePath = options.ebayStorePath || getEbayOfferStorePath();
+    this.hasExplicitEbayCache = Boolean(options.ebayCachedOffers);
+    this.lastEbayStoreStatAt = Date.now();
+    this.ebayStoreMtimeMs = this.readFileMtimeMs(this.ebayStorePath);
     this.verifiedRegistry = options.verifiedRegistry || defaultVerifiedOfferRegistry;
     this.providers = new Map();
     this.manualOverridesMap = new Map();
@@ -50,6 +53,14 @@ export class AffiliateOfferResolver {
         this.ebayProvider = ebayProvider;
         this.registerProvider(ebayProvider);
       }
+    }
+  }
+
+  readFileMtimeMs(filePath) {
+    try {
+      return filePath ? fs.statSync(filePath).mtimeMs : null;
+    } catch {
+      return null;
     }
   }
 
@@ -147,6 +158,19 @@ export class AffiliateOfferResolver {
   ensureLoaded() {
     if (!this.loaded) {
       this.loadManualOverrides();
+    }
+    this.ensureFreshEbayOffers();
+  }
+
+  ensureFreshEbayOffers() {
+    if (this.hasExplicitEbayCache || process.env.EBAY_ENABLED !== 'true') return;
+    const now = Date.now();
+    if ((now - this.lastEbayStoreStatAt) < 15000) return;
+    this.lastEbayStoreStatAt = now;
+    const currentMtime = this.readFileMtimeMs(this.ebayStorePath);
+    if (currentMtime !== null && currentMtime !== this.ebayStoreMtimeMs) {
+      this.refreshEbayOffers();
+      this.ebayStoreMtimeMs = currentMtime;
     }
   }
 
