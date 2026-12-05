@@ -14,6 +14,20 @@
  *    <outDir>/batches/<batchId>_progress.json so resume never repeats API calls.
  *  - Stops immediately on HTTP 429 with rate-limit metadata and unfinished state
  *    preserved; preserves every pre-existing ACTIVE offer and never duplicates.
+ *
+ * Phase 108D — container-wide memory safety:
+ *  - Every heavy phase (registry load, API request, result publication) is
+ *    checked against the *container* cgroup limit instead of the 400 MiB
+ *    process RSS budget, which ignored the ~348 MiB production web server;
+ *  - on insufficient capacity the run persists its checkpoint, spends no
+ *    further API requests, keeps every proven offer and stops controlled with
+ *    status CONTAINER_MEMORY_BUDGET;
+ *  - every runner that writes the same persistent store serialises on one
+ *    global atomic store lock, not only on a lock per batch id;
+ *  - the closing report counts the store incrementally instead of reloading
+ *    the whole offer store a second time (OOM-safe publication);
+ *  - candidates that already carry independent OEM evidence are processed
+ *    first (order only: no evidence norm, cap or Two-Gate rule is relaxed).
  */
 
 import fs from 'node:fs';
@@ -32,6 +46,11 @@ import {
   getEbayOfferStorePath,
   getEbayShippingEvidencePath
 } from './AffiliateStoragePaths.js';
+import {
+  ContainerMemoryGuard,
+  MEMORY_GUARD_STATUS
+} from './ContainerMemoryGuard.js';
+import { acquireAffiliateStoreLock } from './AffiliateStoreLock.js';
 
 const RATE_LIMIT_RE = /HTTP 429|Too many requests|rate limit/i;
 const UNAVAILABLE_RE = /HTTP 404|returned no item|not found/i;
@@ -40,6 +59,25 @@ const DEFAULT_TIME_BUDGET_MS = 280000;
 const DEFAULT_BATCH_DELAY_MS = 120;
 
 const rssMb = () => Math.round(process.memoryUsage().rss / 1048576);
+
+/**
+ * Independent-evidence score used only for processing order (never for a
+ * decision): validated GTIN first, then a GHS archive source, then a dealer
+ * source. Stable sort keeps the batch order among equal scores.
+ */
+function independentEvidenceScore(entry, enrichmentByPart) {
+  const partNumber = PartNormalizer.normalizePartNumber(entry?.part_number);
+  const enrich = partNumber ? enrichmentByPart.get(partNumber) : null;
+  const independent = {
+    ...(enrich?.independent_evidence || {}),
+    ...(entry?.independent_evidence || {})
+  };
+  let score = 0;
+  if (Array.isArray(independent.validated_gtins) && independent.validated_gtins.length > 0) score += 4;
+  if (independent.ghs_source_url) score += 2;
+  if (independent.dealer_source_url) score += 1;
+  return score;
+}
 
 function writeJsonAtomic(filePath, data, indent = 2) {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
@@ -150,6 +188,18 @@ export class EbayLiveRecoveryRunner {
     this.memoryBudgetMb = Number.isFinite(Number(options.memoryBudgetMb)) ? Math.max(128, Number(options.memoryBudgetMb)) : DEFAULT_MEMORY_BUDGET_MB;
     this.batchDelayMs = Number.isFinite(Number(options.batchDelayMs)) ? Math.max(0, Number(options.batchDelayMs)) : DEFAULT_BATCH_DELAY_MS;
     this.sleepFn = options.sleepFn || (ms => new Promise(resolve => setTimeout(resolve, ms)));
+    this.prioritizeEvidence = options.prioritizeEvidence !== false;
+    this.memoryGuard = options.memoryGuard || new ContainerMemoryGuard({
+      reserveMb: options.memoryReserveMb,
+      minAvailableMb: options.minAvailableMemoryMb,
+      processBudgetMb: this.memoryBudgetMb,
+      containerLimitMb: options.containerLimitMb,
+      readContainer: options.readContainerMemory,
+      rssMb: options.rssMb
+    });
+    this.storeCountsBefore = null;
+    this.storeCountsForecast = null;
+    this.lockHandle = null;
 
     this.evidenceRegistry = options.evidenceRegistry || new EbayEvidenceRegistry({ path: this.evidencePath });
     this.shippingRegistry = options.shippingRegistry || new EbayShippingEvidenceRegistry({ path: this.shippingEvidencePath });
@@ -172,39 +222,44 @@ export class EbayLiveRecoveryRunner {
     this.progressFile = path.join(this.batchesDir, `${this.batchId}_progress.json`);
     this.resultFile = path.join(this.batchesDir, `${this.batchId}_result.json`);
     this.auditFile = path.join(this.batchesDir, `${this.batchId}_audit.json`);
-    this.lockFile = path.join(this.batchesDir, `${this.batchId}.lock`);
+    // Phase 108D: the lock is keyed by the store path (global), so two
+    // different batches can never rewrite the same persistent store.
+    this.lockFile = `${this.storePath}.lock`;
   }
 
   acquireLock() {
-    if (this.reset && fs.existsSync(this.lockFile)) {
-      try { fs.unlinkSync(this.lockFile); } catch { /* ignore */ }
-    } else if (fs.existsSync(this.lockFile)) {
-      try {
-        const holder = JSON.parse(fs.readFileSync(this.lockFile, 'utf8'));
-        const pid = Number(holder?.pid);
-        if (Number.isInteger(pid) && pid > 0 && pid !== process.pid) {
-          try {
-            process.kill(pid, 0);
-            const err = new Error(`EBAY_BATCH_ALREADY_RUNNING (pid=${pid})`);
-            err.code = 'EBAY_BATCH_ALREADY_RUNNING';
-            err.exitCode = 5;
-            throw err;
-          } catch (e) {
-            if (e?.code === 'EBAY_BATCH_ALREADY_RUNNING') throw e;
-          }
-        }
-      } catch (e) {
-        if (e?.code === 'EBAY_BATCH_ALREADY_RUNNING') throw e;
-      }
-    }
-    writeJsonAtomic(this.lockFile, { pid: process.pid, batch_id: this.batchId, started_at: new Date().toISOString() }, 2);
+    this.lockHandle = acquireAffiliateStoreLock({
+      storePath: this.storePath,
+      kind: 'EBAY_LIVE_RECOVERY_RUNNER',
+      batchId: this.batchId,
+      reset: this.reset
+    });
+    this.lockFile = this.lockHandle.lock_path;
   }
 
   releaseLock() {
-    try {
-      const holder = JSON.parse(fs.readFileSync(this.lockFile, 'utf8'));
-      if (Number(holder?.pid) === process.pid) fs.unlinkSync(this.lockFile);
-    } catch { /* already gone */ }
+    if (!this.lockHandle) {
+      this.lockHandle = null;
+      return;
+    }
+    this.lockHandle.release();
+    this.lockHandle = null;
+  }
+
+  /**
+   * Counts offers from an already-loaded store document (no reload).
+   * @param {Object} storeDoc
+   * @returns {{ offers_total: number, active_total: number, active_nl: number, active_de: number }}
+   */
+  countStore(storeDoc) {
+    const offers = Array.isArray(storeDoc?.offers) ? storeDoc.offers : [];
+    const active = offers.filter(offer => offer.status === OFFER_STATUSES.ACTIVE);
+    return {
+      offers_total: offers.length,
+      active_total: active.length,
+      active_nl: active.filter(offer => offer.marketplace === 'EBAY_NL').length,
+      active_de: active.filter(offer => offer.marketplace === 'EBAY_DE').length
+    };
   }
 
   loadProgress() {
@@ -275,6 +330,11 @@ export class EbayLiveRecoveryRunner {
       return { ok: false, unavailable: true, error: prevCheck.error || 'PREVIOUSLY_UNAVAILABLE', rateLimited: false };
     }
 
+    const apiMemory = this.memoryGuard.check('BEFORE_API_REQUEST');
+    if (!apiMemory.ok) {
+      return { ok: false, memoryStop: true, memory: apiMemory, error: 'CONTAINER_MEMORY_BUDGET', rateLimited: false };
+    }
+
     if (this.batchDelayMs > 0) await this.sleepFn(this.batchDelayMs);
     progress.api_calls.get_item += 1;
     const res = await this.apiClient.getItem(itemId, { marketplace, fieldgroupsProduct: true });
@@ -315,6 +375,11 @@ export class EbayLiveRecoveryRunner {
         evidence: priorSearch.delivery_evidence || null,
         rateLimited: false
       };
+    }
+
+    const shipMemory = this.memoryGuard.check('BEFORE_API_REQUEST');
+    if (!shipMemory.ok) {
+      return { confirmed: false, memoryStop: true, memory: shipMemory, rateLimited: false };
     }
 
     const formatted = `${partNumber.slice(0, 4)} ${partNumber.slice(4, 7)} ${partNumber.slice(7)}`;
@@ -411,6 +476,11 @@ export class EbayLiveRecoveryRunner {
       seenBatchParts.add(pn);
       uniqueParts.push(entry);
     }
+    if (this.prioritizeEvidence && uniqueParts.length > 1) {
+      const enrichmentByPart = meta.enrichmentByPart || new Map();
+      uniqueParts.sort((a, b) => independentEvidenceScore(b, enrichmentByPart) - independentEvidenceScore(a, enrichmentByPart));
+    }
+    const evidencePriorityParts = uniqueParts.filter(entry => independentEvidenceScore(entry, meta.enrichmentByPart || new Map()) > 0).length;
     const enrichmentByPart = meta.enrichmentByPart || new Map();
     const catalogByPart = meta.catalogByPart || new Map();
     const campaignId = String(this.apiClient.epnCampaignId || process.env.EBAY_EPN_CAMPAIGN_ID || '');
@@ -431,7 +501,26 @@ export class EbayLiveRecoveryRunner {
     try {
       const progress = this.loadProgress();
       progress.rate_limited = false;
+
+      // Phase 108D: check the container budget BEFORE the full store load,
+      // which is the first heavy allocation of a run.
+      const initMemory = this.memoryGuard.check('BEFORE_REGISTRY_LOAD');
+      if (!initMemory.ok) {
+        progress.memory_stop = initMemory;
+        this.persistCheckpoint(progress);
+        return this.buildAndWriteReport(progress, null, uniqueParts.length, {
+          startedAt,
+          stopped: MEMORY_GUARD_STATUS.CONTAINER_MEMORY_BUDGET,
+          exitCode: 4,
+          lightweight: true,
+          memory: initMemory,
+          evidencePriorityParts
+        });
+      }
+
       const storeBefore = loadEbayOfferStore(this.storePath);
+      this.storeCountsBefore = this.countStore(storeBefore);
+      this.storeCountsForecast = { ...this.storeCountsBefore };
       const activeBeforeByPart = new Set();
       const activeBeforeKeys = new Set();
       for (const offer of storeBefore.offers) {
@@ -442,6 +531,19 @@ export class EbayLiveRecoveryRunner {
       }
 
       if (!this.skipQuotaCheck && typeof this.apiClient.getRateLimitQuota === 'function') {
+        const quotaMemory = this.memoryGuard.check('BEFORE_API_REQUEST');
+        if (!quotaMemory.ok) {
+          progress.memory_stop = quotaMemory;
+          this.persistCheckpoint(progress);
+          return this.buildAndWriteReport(progress, storeBefore, uniqueParts.length, {
+            startedAt,
+            stopped: MEMORY_GUARD_STATUS.CONTAINER_MEMORY_BUDGET,
+            exitCode: 4,
+            lightweight: true,
+            memory: quotaMemory,
+            evidencePriorityParts
+          });
+        }
         progress.api_calls.oauth_and_quota += 1;
         const quotaBefore = await this.apiClient.getRateLimitQuota();
         progress.quota_before = quotaBefore;
@@ -470,21 +572,27 @@ export class EbayLiveRecoveryRunner {
 
       const persistAccepted = offers => {
         if (this.dryRun || offers.length === 0) return null;
-        return saveEbayOfferStore(this.storePath, offers, { campaignId });
+        const saved = saveEbayOfferStore(this.storePath, offers, { campaignId });
+        // The saved document already holds the merged store, so the closing
+        // report never has to reload the whole offer store again.
+        if (saved?.doc) this.storeCountsForecast = this.countStore(saved.doc);
+        return saved;
       };
 
       const mergeAuditDecision = (partNumber, record) => {
         progress.audit_by_part[partNumber] = record;
       };
 
-      for (const entry of uniqueParts) {
+      parts: for (const entry of uniqueParts) {
         const partNumber = PartNormalizer.normalizePartNumber(entry?.part_number);
         if (!partNumber || processedSet.has(partNumber)) continue;
         if (processedThisRun >= this.maxParts) break;
 
-        peakRssMb = Math.max(peakRssMb, rssMb());
-        if (peakRssMb >= this.memoryBudgetMb) {
-          stoppedReason = 'MEMORY_BUDGET';
+        const partMemory = this.memoryGuard.check('BEFORE_API_REQUEST');
+        peakRssMb = Math.max(peakRssMb, partMemory.process_rss_mb || 0);
+        if (!partMemory.ok) {
+          progress.memory_stop = partMemory;
+          stoppedReason = MEMORY_GUARD_STATUS.CONTAINER_MEMORY_BUDGET;
           exitCode = 4;
           break;
         }
@@ -547,6 +655,18 @@ export class EbayLiveRecoveryRunner {
           const marketplace = String(itemRef.marketplace || 'EBAY_DE').toUpperCase();
           const detailRes = await this.resolveDetailForItem({ itemId: itemRef.item_id, marketplace, progress });
 
+          if (detailRes.memoryStop) {
+            // Phase 108D: a container memory stop aborts the whole batch, not
+            // just this candidate's item loop: the remaining candidate items
+            // of this part were never examined, so the part must NOT be
+            // marked as processed, otherwise every resume skips it forever.
+            progress.memory_stop = detailRes.memory || null;
+            stoppedReason = MEMORY_GUARD_STATUS.CONTAINER_MEMORY_BUDGET;
+            exitCode = 4;
+            persistAccepted(newlyAccepted);
+            this.persistCheckpoint(progress);
+            break parts;
+          }
           if (detailRes.rateLimited) {
             hitRateLimit = true;
             progress.rate_limited = true;
@@ -791,6 +911,9 @@ export class EbayLiveRecoveryRunner {
       if (!this.skipQuotaCheck && !stoppedReason && typeof this.apiClient.getRateLimitQuota === 'function') {
         progress.quota_after = await this.apiClient.getRateLimitQuota();
       }
+      // Phase 108D: the closing report must never be the run that trips the
+      // container limit; it degrades to a forecast-only report when low.
+      const publishMemory = this.memoryGuard.check('BEFORE_RESULT_PUBLISH');
       progress.complete = processedSet.size >= uniqueParts.length && !stoppedReason;
       this.persistCheckpoint(progress);
 
@@ -799,7 +922,10 @@ export class EbayLiveRecoveryRunner {
         stopped: stoppedReason,
         exitCode,
         peakRssMb,
-        processedThisRun
+        processedThisRun,
+        lightweight: !publishMemory.ok,
+        memory: publishMemory,
+        evidencePriorityParts
       });
     } finally {
       this.releaseLock();
@@ -807,31 +933,57 @@ export class EbayLiveRecoveryRunner {
   }
 
   buildAndWriteReport(progress, storeBefore, totalParts, meta = {}) {
-    const storeAfter = loadEbayOfferStore(this.storePath);
-    const activeBefore = storeBefore.offers.filter(o => o.status === OFFER_STATUSES.ACTIVE);
-    const activeAfter = storeAfter.offers.filter(o => o.status === OFFER_STATUSES.ACTIVE);
+    // Phase 108D: counts come from the store snapshot the run already holds
+    // (before + every saved merge). No second full store load, which is what
+    // made the closing report itself heavy enough to be OOM-killed.
+    const beforeCounts = this.storeCountsBefore || (storeBefore ? this.countStore(storeBefore) : null);
+    const afterCounts = !beforeCounts
+      ? null
+      // Phase 108D: the forecast already includes every saved merge of this
+      // run and holds only scalar counts. Copying `beforeCounts` in
+      // lightweight mode understated offers_after/active_after.
+      : { ...(this.storeCountsForecast || beforeCounts) };
     const auditEntries = Object.values(progress.audit_by_part || {});
     const newlyActiveParts = [...new Set(progress.accepted_offers.map(o => o.part_number))];
+    const memoryGuardSummary = this.memoryGuard ? this.memoryGuard.summary() : null;
 
     const report = {
-      phase: '108c',
+      phase: '108d',
       batch_id: this.batchId,
       generated_at: new Date().toISOString(),
       complete: Boolean(progress.complete),
       stopped: meta.stopped || null,
       exit_code: meta.exitCode || 0,
       dry_run: this.dryRun,
+      memory: {
+        status: !meta.memory?.ok && meta.lightweight === true
+          ? MEMORY_GUARD_STATUS.CONTAINER_MEMORY_BUDGET
+          : (memoryGuardSummary?.status || MEMORY_GUARD_STATUS.OK),
+        publication: meta.lightweight === true ? 'MEMORY_SAFE_FORECAST' : 'FULL',
+        container_limit_mb: meta.memory?.container_limit_mb ?? memoryGuardSummary?.container_limit_mb ?? null,
+        container_usage_mb: meta.memory?.container_usage_mb ?? memoryGuardSummary?.container_usage_mb ?? null,
+        available_mb: meta.memory?.available_mb ?? null,
+        reserve_mb: meta.memory?.reserve_mb ?? memoryGuardSummary?.reserve_mb ?? null,
+        process_rss_mb: meta.memory?.process_rss_mb ?? rssMb(),
+        budget_source: meta.memory?.source ?? memoryGuardSummary?.source ?? null,
+        guard: memoryGuardSummary
+      },
+      memory_stop: progress.memory_stop || null,
       store: {
         path: this.storePath,
-        offers_before: storeBefore.offers.length,
-        active_before: activeBefore.length,
-        offers_after: storeAfter.offers.length,
-        active_after: activeAfter.length,
-        active_nl_after: activeAfter.filter(o => o.marketplace === 'EBAY_NL').length,
-        active_de_after: activeAfter.filter(o => o.marketplace === 'EBAY_DE').length
+        offers_before: beforeCounts?.offers_total ?? null,
+        active_before: beforeCounts?.active_total ?? null,
+        offers_after: afterCounts?.offers_total ?? null,
+        active_after: afterCounts?.active_total ?? null,
+        active_nl_after: afterCounts?.active_nl ?? null,
+        active_de_after: afterCounts?.active_de ?? null,
+        after_source: !afterCounts
+          ? 'MEMORY_SAFE_FORECAST_UNAVAILABLE'
+          : (meta.lightweight === true ? 'MEMORY_SAFE_FORECAST' : 'INCREMENTAL_STORE_FORECAST')
       },
       metrics: {
         parts_in_batch: totalParts,
+        evidence_priority_parts: meta.evidencePriorityParts ?? 0,
         parts_resolved: progress.processed_parts.length,
         parts_processed_this_run: meta.processedThisRun ?? 0,
         remaining_parts: Math.max(0, totalParts - progress.processed_parts.length),
@@ -844,7 +996,7 @@ export class EbayLiveRecoveryRunner {
         rejected_parts: auditEntries.filter(a => a.decision === 'REJECTED').length,
         api_calls: progress.api_calls,
         duration_ms: Date.now() - (meta.startedAt || Date.now()),
-        peak_rss_mb: meta.peakRssMb ?? rssMb(),
+        peak_rss_mb: memoryGuardSummary?.peak_process_rss_mb ?? meta.peakRssMb ?? rssMb(),
         memory_budget_mb: this.memoryBudgetMb
       },
       quota_before: progress.quota_before || null,

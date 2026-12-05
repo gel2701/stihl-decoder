@@ -29,6 +29,7 @@ import { chromium } from 'playwright';
 import { PartNormalizer } from '../src/parts/PartNormalizer.js';
 import { EbayBrowseApiClient } from '../src/affiliate/EbayBrowseApiClient.js';
 import { EbayLiveRecoveryRunner, loadLightweightEnrichmentMap } from '../src/affiliate/EbayLiveRecoveryRunner.js';
+import { ContainerMemoryGuard, MEMORY_GUARD_STATUS } from '../src/affiliate/ContainerMemoryGuard.js';
 import { loadEbayOfferStore } from '../src/affiliate/EbayOfferStore.js';
 import { validateGtin } from '../src/affiliate/GtinValidator.js';
 import { VerifiedOfferRegistry } from '../src/affiliate/VerifiedOfferRegistry.js';
@@ -899,6 +900,17 @@ async function runLiveEbayMode() {
   const maxPartsArg = argVal('--max-parts', null);
   const timeBudgetMs = Number(argVal('--time-budget-ms', '280000'));
   const memoryBudgetMb = Number(argVal('--memory-budget-mb', '400'));
+  const memoryReserveMb = Number(argVal('--memory-reserve-mb', '64'));
+  const minAvailableMemoryMb = Number(argVal('--min-available-mb', '96'));
+  const containerLimitMb = Number(argVal('--container-limit-mb', '0')) > 0
+    ? Number(argVal('--container-limit-mb'))
+    : null;
+  const memoryGuard = new ContainerMemoryGuard({
+    reserveMb: memoryReserveMb,
+    minAvailableMb: minAvailableMemoryMb,
+    processBudgetMb: memoryBudgetMb,
+    containerLimitMb
+  });
   const storePath = argVal('--store', null) ? path.resolve(ROOT, argVal('--store')) : undefined;
   const evidencePath = argVal('--evidence', null) ? path.resolve(ROOT, argVal('--evidence')) : undefined;
   const shippingPath = argVal('--shipping-evidence', null) ? path.resolve(ROOT, argVal('--shipping-evidence')) : undefined;
@@ -908,6 +920,22 @@ async function runLiveEbayMode() {
   const allowSearchFallback = !process.argv.includes('--no-search-fallback');
 
   process.env.EBAY_ENABLED = 'true';
+
+  // Phase 108D: never spend an OAuth request when the container is already
+  // tight; the checkpoint stays intact and the run resumes later.
+  const preflightMemory = memoryGuard.check('BEFORE_API_REQUEST');
+  if (!preflightMemory.ok) {
+    console.error(JSON.stringify({
+      status: MEMORY_GUARD_STATUS.CONTAINER_MEMORY_BUDGET,
+      stage: preflightMemory.stage,
+      memory: preflightMemory,
+      browse_calls: 0,
+      batch_id: batchId
+    }, null, 2));
+    process.exitCode = 4;
+    return;
+  }
+
   const apiClient = new EbayBrowseApiClient({});
   const preflight = apiClient.preflight();
   if (!preflight.ready) {
@@ -924,6 +952,19 @@ async function runLiveEbayMode() {
   const batchDoc = readJson(inputPath, null);
   if (!batchDoc || (!Array.isArray(batchDoc) && !Array.isArray(batchDoc.parts))) {
     throw new Error(`Invalid or missing input batch file: ${inputPath}`);
+  }
+
+  const enrichmentMemory = memoryGuard.check('BEFORE_EVIDENCE_ENRICHMENT');
+  if (!enrichmentMemory.ok) {
+    console.error(JSON.stringify({
+      status: MEMORY_GUARD_STATUS.CONTAINER_MEMORY_BUDGET,
+      stage: enrichmentMemory.stage,
+      memory: enrichmentMemory,
+      browse_calls: 0,
+      batch_id: batchId
+    }, null, 2));
+    process.exitCode = 4;
+    return;
   }
 
   const meta = loadLightweightEnrichmentMap({
@@ -944,7 +985,11 @@ async function runLiveEbayMode() {
     dryRun,
     reset,
     skipQuotaCheck,
-    allowSearchFallback
+    allowSearchFallback,
+    memoryGuard,
+    memoryReserveMb,
+    minAvailableMemoryMb,
+    containerLimitMb
   });
 
   const report = await runner.run(batchDoc, meta);
@@ -954,6 +999,8 @@ async function runLiveEbayMode() {
     complete: report.complete,
     stopped: report.stopped,
     rate_limited: report.rate_limited,
+    memory: report.memory,
+    memory_stop: report.memory_stop,
     metrics: report.metrics,
     store: report.store,
     quota_before: report.quota_before ? {
