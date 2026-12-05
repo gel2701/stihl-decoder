@@ -1,174 +1,116 @@
-# Fase 110A — Amazon-integratie en First-Buy Expansie
+# Fase 110A — Amazon-integratie, verificatie en afronding
 
 Datum: 5 december 2026
-Branch: `freebuff/7cb6afcd34cd308e05d9b744`
-Scope: uitsluitend Amazon-bestanden en eigen rapportages. Geen eBay-code, checkpoints of persistente stores gewijzigd.
+Branch: `freebuff/phase110a-amazon` (afgerond werk; de oudere branch `freebuff/7cb6afcd34cd308e05d9b744` bevat nog de vóór-rebase historie en is niet geforceerd)
+PR: **#232** — https://github.com/gel2701/stihl-decoder/pull/232
+Scope: uitsluitend Amazon-bestanden, relevante Amazon-tests en eigen rapportages. Geen eBay-code, checkpoints of persistente store gewijzigd.
 
-## 1. Samenvatting
+## 1. Herstel na de sandbox-uitval
 
-| Doel | Resultaat |
+De werkruimte is na de uitval volledig gecontroleerd. **Niets was verloren.** Alle wijzigingen stonden nog in de worktree en zijn daarna gecommit:
+
+| Onderdeel | Status na herstel |
 | --- | --- |
-| Bestaande ACTIVE Amazon-aanbiedingen behouden | **3.464 behouden** (NL 1.626, DE 1.838), 0 verwijderd, 0 gewijzigd |
-| 12 nieuwe geverifieerde aanbiedingen uit Fase 110 behouden | **12/12 behouden**, ongewijzigd en opnieuw door de poorten beoordeeld |
+| Drie ontbrekende caches ontsloten (`phase105_bulk`, `phase106_bulk`, `phase108`) | aanwezig in `scripts/phase104_amazon_worker.mjs` en `scripts/phase110_amazon_backfill.mjs` |
+| `dp_targets`-verificatie | aanwezig in `scripts/phase110_amazon_harvest.mjs` + `harvest_targets*.json` en 50 vernieuwde controles |
+| 13 baseline-testcorrecties | aanwezig, later uitgebreid naar 17 |
+| GSC-dekkingsrapport | aanwezig: `output/phase110_amazon/PHASE110A_COVERAGE.json` |
+| `PHASE110A_AMAZON_REPORT.md` | aanwezig, nu bijgewerkt met definitieve resultaten |
+
+Tijdens het herstel zijn twee soorten artefacten opgeruimd die **niet** van deze fase waren: door testruns herschreven `reports/phase66a_*` (teruggezet) en door testruns aangemaakte `data/affiliate/ebay_evidence_registry.json` / `ebay_shipping_evidence.json` (verwijderd, geen eBay-bestanden in deze PR).
+
+## 2. Integratie met de actuele main
+
+- Opnieuw gefetcht en gerebased op **`2461f06`** (`feat(de-2): activate 1.603 German eBay offers via deliveryCountry:DE (#228)`), bovenop DE-1 (#227) en Fase 109B (#226). Rebase zonder conflicten.
+- `git diff --name-only 2461f06 HEAD` bevat 40 bestanden, allemaal Amazon-gerelateerd (engine, backfill, harvester, Amazon-tests, Amazon-output, rapporten). Geen enkel eBay-bestand, geen checkpoint, geen persistente store.
+- Behoud van de Amazon-stand, gemeten na de rebase: **3.520 records, 3.464 ACTIVE (NL 1.626 / DE 1.838), 2.174 unieke onderdelen**. Op schone `2461f06` zijn dat 3.508 records en 3.452 ACTIVE, dus precies de 12 aanbiedingen uit Fase 110 zijn behouden en er is niets anders veranderd. Van de bestaande records is **0 verwijderd en 0 inhoudelijk gewijzigd**.
+- De poorten zijn niet versoepeld: Stage A (3.722 records) meldt 0 contradicties, 0 GTIN-fouten, 0 Active-leaks en 0 ongeautoriseerde ACTIVE.
+
+## 3. Resultaten
+
+| Gevraagd punt | Uitkomst |
+| --- | --- |
 | Nieuwe ACTIVE Amazon.nl | **0** |
 | Nieuwe ACTIVE Amazon.de | **0** |
-| Nieuwe unieke onderdelen met Amazon-dekking | **0** |
-| Nieuwe eerste kooplinks (Amazon + eBay) | **0 bevestigd** (0 voorlopig) |
-| Aangevulde bewijsdossiers | **27 productcontroles vernieuwd**, **9 nieuwe kandidaten geadjudiceerd**, **3 caches ontsloten** |
-| Resterende NEEDS_EVIDENCE | **973 koppels** in de engine-batch, waarvan **354 unieke (onderdeel, marktplaats)-paren**; **344 daarvan hebben nog géén kooplink** (209 NL, 135 DE; 336 in GSC-prioriteit) |
-| CI | kwaliteitspoort ✅, trust-audit ✅, contracttests 10 falende suites (identiek op ongewijzigde `main`), browser-e2e 37 failed/12 passed (identiek op ongewijzigde `main`) |
-| PR / merge / deploy | PR zie §8; **niet gemerged, niet gedeployed** |
+| Nieuwe unieke onderdelen met Amazon-dekking | **0** (blijft 2.174) |
+| Nieuwe eerste kooplinks | **0 bevestigd, 0 voorlopig** |
+| Aangevulde bewijsdossiers | 3 caches ontsloten, 9 kandidaten volledig geadjudiceerd, 50 productcontroles vernieuwd, 344 NE-paren geclassificeerd naar kooplinkstatus, prioriteitenlijst per GSC-model |
+| Behouden NEEDS_EVIDENCE | 973 koppels in de engine-batch (882 ontbrekend MPN-bewijs, 71 niet-vermelde listing, 20 merk) = 354 unieke (onderdeel, marktplaats)-paren; 344 daarvan hebben nog geen kooplink (209 NL, 135 DE), 336 in GSC-prioriteit |
+| Testen | geen nieuwe regressies; 17 baseline-suites hersteld; 16 bestaande/omgevingsgebonden failures, identiek op `2461f06` |
+| PR | #232, open, geen merge, geen deploy |
 
-De uitkomst is een negatief resultaat op de succescriteria, en dat is hier het eerlijke antwoord: alle nog resterende kandidaten in de bestaande bewijsbasis falen aantoonbaar op de bestaande poorten. Er is geen onderdeel bijgekomen met een eerste directe koopmogelijkheid.
+### Waarom nul nieuwe aanbiedingen
 
-## 2. Stap 1 — Integratie van de bestaande resultaten
+De bewijsbasis is uitgeput en elke resterende kandidaat faalt om een aantoonbare reden:
 
-1. De Amazon-branch is gerebased op de actuele `main`: `d274864` (`feat(phase109b): high-yield paginated seller expansion & reconciler reporting (#226)`). De rebase verliep zonder conflicten.
-2. `git diff --name-only d274864 HEAD` bevat **uitsluitend** Amazon-bestanden:
+- **9 nieuwe kandidaten** uit de drie voorheen ongelezen caches: 5× `CONFLICTING_MPN` (de listing noemt een ánder STIHL-nummer), 3× `COMPONENT_TYPE_MISMATCH` (ander onderdeeltype), 1 dubbele listing.
+- **50 vernieuwde productcontroles** op onderdelen zonder enige kooplink: de pagina's bevestigen het oordeel. Voorbeelden: `B09294C7XJ` is merk Green Star met onderdeelnummer 35164; `B00LAHKI5O` is een Sägenspezi-filter met referentie 13504AR1883; `B01AK9C4NQ` is een STIHL-zaagketting met modelnummer 1216111-050 in plaats van het gevraagde onderdeel.
 
-```
-PHASE110_AMAZON_EXPANSION_REPORT.md
-data/affiliate/verified_amazon_registry.json
-output/phase110_amazon/...
-scripts/build_phase110_amazon_report.mjs
-scripts/phase104_amazon_build_queue.mjs
-scripts/phase104_amazon_worker.mjs
-scripts/phase110_amazon_backfill.mjs
-scripts/phase110_amazon_harvest.mjs
-```
+Er zijn geen tegenstrijdige matches geactiveerd en geen geldig bewijs gehercontroleerd. Toegangsbeperkingen zijn gerespecteerd: de headless-browserroute wordt door Amazon met HTTP 503 beantwoord, platte HTTP-verzoeken niet; er is uitsluitend daarmee gewerkt, met ~22 s pacing, zonder proxy's of sessietrucs en zonder verzonnen verzendbewijs.
 
-Geen enkel bestand met `ebay` in de naam is aangeraakt; de eBay-store, checkpoints en productiebranches zijn ongemoeid gelaten.
+## 4. Gecombineerde koopdekking — bron en beperking
 
-3. Behoud van de aanbiedingen is byte-niveau gecontroleerd: de registry bevat voor en na Fase 110A **3.520 records met 0 toegevoegde, 0 verwijderde en 0 inhoudelijk gewijzigde aanbiedingen**; alleen de fase- en tijdstempelmetavelden zijn bijgewerkt. ACTIVE blijft 3.464 (NL 1.626, DE 1.838).
-4. De poorten zijn niet versoepeld. `TwoGateVerifier`, `HistoricalMismatches`, GS1-controlecijfers, merkeis, MPN-eis, producttype-eis en het NL-verzendbewijs voor DE staan op dezelfde instellingen. De engine-run eindigde met `CONTRADICTION_VIOLATIONS: 0`, `UNVERIFIED_ACTIVE_LEAKS: 0`, `UNAUTHORIZED_ACTIVE_OFFERS: 0` over 3.722 geauditeerde records, en Stage A/B van de kwaliteitspoort zijn groen.
-5. Er zijn geen mergeconflicten opgetreden, dus er hoefde niets opgelost te worden.
-
-## 3. Stap 2 — Prioriteit op basis van de actuele gecombineerde dekking
-
-**Belangrijkste beperking, expliciet:** de persistente eBay-store staat op de Render-schijf (`/var/data/affiliate/ebay_offers.json`, respectievelijk `EBAY_OFFER_STORE_PATH` / `AFFILIATE_DATA_DIR`). Die schijf is vanuit deze werkomgeving niet bereikbaar: `/var/data` bestaat hier niet, er is geen Render-shell gebruikt (er loopt een eBay-productiebatch) en er is geen kopie van de store in de repository. Daarmee is de opgegeven productiestand (eBay 8.535 ACTIVE, gecombineerd 4.105 unieke onderdelen) **niet verifieerbaar** vanaf deze host.
-
-Daarom is de selectie gebaseerd op de meest recente *reproduceerbare* dekking, met de ariefwaarde als **ondergrens**:
+De persistente eBay-store staat op de Render-schijf (`/var/data/affiliate/ebay_offers.json`). Die is vanuit deze werkomgeving niet bereikbaar en er is geen kopie in de repository. Een **oudere repository-snapshot wordt hier daarom niet als productiestand gepresenteerd**: de gemeten dekking is expliciet een ondergrens.
 
 | Set | Aantal |
 | --- | --- |
 | Amazon ACTIVE (registry, via de runtime-poort) | 3.464 (NL 1.626, DE 1.838) |
-| eBay ACTIVE in de repository-snapshot | 7.894 (NL 5.619, DE 2.275) |
-| Unieke onderdelen met een koopoptie (Amazon ∪ eBay, archief) | **3.554** |
+| eBay ACTIVE in de repository-snapshot (ondergrens) | 7.894 (NL 5.619, DE 2.275) |
+| Unieke onderdelen met een koopoptie (Amazon ∪ eBay-snapshot) | **3.554** |
 | Catalogus | 18.480 |
 | Onderdelen zonder enige kooplink (ondergrens) | 14.926 |
 
-Gevolg voor de rapportage: elke eerste kooplink in dit rapport zou als *voorlopig* moeten gelden, omdat de actuele eBay-dekking ontbreekt. Er zijn in deze fase geen eerste kooplinks geactiveerd, dus die situatie doet zich niet voor.
+Prioriteitsmodellen: **67,8% van 5.579 onderdelen**, volledig in `output/phase110_amazon/PHASE110A_COVERAGE.json`. Grootste gaten: MS 201 (27,4%), MS 261 (46,9%), MS 880 (43,5%), FS 90 (67,0%), MS 200 (48,8%).
 
-De dekking per GSC-prioriteitsmodel is opnieuw gemeten met de bestaande, read-only tool (`scripts/phase104c_affiliate_coverage.mjs`), volledig in `output/phase110_amazon/PHASE110A_COVERAGE.json`. Totaal: **67,8% van 5.579 prioriteitsonderdelen**.
+**DE-1/DE-2:** de nieuwe Duitse eBay-leveringsdekking (1.603 Duitse aanbiedingen via `deliveryCountry:DE`) is **geen** Nederlandse eerste kooplink en is hier niet als zodanig meegeteld. Zodra een read-only kopie van de persistente store beschikbaar is, kan dezelfde meting zonder codewijziging op productiecijfers worden uitgevoerd met `EBAY_OFFER_STORE_PATH=<kopie>`; tot dan blijft elke eerste-kooplinkstatus voorlopig.
 
-Grootste resterende gaten (onderdeel zonder enige kooplink):
+## 5. Testen — definitieve resultaten
 
-| Model | Onderdelen | Zonder kooplink | Dekking |
-| --- | --- | --- | --- |
-| MS 201 | 303 | 220 | 27,4% |
-| MS 261 | 358 | 190 | 46,9% |
-| MS 880 | 276 | 156 | 43,5% |
-| FS 90 | 412 | 136 | 67,0% |
-| MS 200 | 260 | 133 | 48,8% |
-| MS 362 | 389 | 118 | 69,7% |
-| BR 500 | 242 | 108 | 55,4% |
-| MS 181 | 242 | 104 | 57,0% |
-| BR 600 | 239 | 94 | 60,7% |
-| BR 800 | 182 | 93 | 48,9% |
+Methode: de volledige suiteverzameling van de canonieke runner (**171 suites**) is **in dezelfde werkmap** twee keer volledig doorlopen, één keer op `2461f06` (in-place checkout) en één keer op deze branch, met per suite een timeout van 40 s. Zo zijn de git-ignored artefacten in beide runs identiek en is de vergelijking zuiver. (Een aparte worktree bleek hiervoor ongeschikt: die mist die artefacten en gaf 59 schijnfailures.)
 
-Deze modellen zijn de logische doelgroep voor de volgende run, in deze volgorde.
+| Run | Failures |
+| --- | --- |
+| `2461f06` (schone main, zelfde map) | **16** |
+| Deze branch | **17** = dezelfde 16 + `phase53a_reproducibility` |
 
-### Wat nodig is om de productiestand wél te toetsen
+`phase53a_reproducibility` is geen assertiefout: het duurt alleen **43,2 s** en liep onder de 40 s-cap van de matrix in de timeout (exit 124). Los gedraaid slaagt het, en de canonieke `npm test` heeft het niet als failure. De 16 gedeelde failures zijn identiek op beide commits: `phase54a`, `phase56b`, `phase57a`, `phase57a1`, `phase57a2`, `phase59b`, `phase59d1`, `phase59d`, `phase59e1`, `phase65`, `phase683` (hangt), `phase71`, `phase76a`, `phase79b` (hangt), `phase80`, `phase91` (hangt).
 
-Een read-only kopie van de persistente store, bijvoorbeeld `cp /var/data/affiliate/ebay_offers.json` naar een pad buiten `/var/data`, of het bestand als artifact aanleveren. Zodra die kopie beschikbaar is, kan dezelfde meting zonder codewijziging op productiecijfers worden uitgevoerd:
+Daarmee zijn de vijf eerder onverklaarde suites definitief verklaard:
 
-```
-EBAY_OFFER_STORE_PATH=<pad naar kopie> node scripts/phase104c_affiliate_coverage.mjs --phase=110b
-```
+- `phase92`–`phase95`: dezelfde baselinefout als de 13 eerdere suites (`Phase 10[0-9]` dekt `Phase 110` niet → +12 per telling). Zij faalden op de branch en slaagden op schone main. **Opgelost** door het bereik te verruimen naar 100–119.
+- `phase91_model_recovery_passport`: **hangt ook op schone `2461f06`** (exit 124) onder identieke omstandigheden. Omgevingsgebonden, geen regressie.
 
-## 4. Stap 3 — Activatiepogingen
+De 13 eerder gevonden baseline-regressies blijven verholpen: alle 13 slagen na de rebase opnieuw. In totaal zijn **17 Amazon-testbestanden** bijgewerkt, uitsluitend in de fase-uitsluitingsregex; geen enkele assertie is versoepeld.
 
-De volgorde was: bestaande, onafhankelijk geverifieerde bewijzen hergebruiken vóór er nieuwe verzoeken worden gedaan.
-
-### 4.1 Ontsluiten van caches die de engine nooit las
-
-De Phase 110-backfill en de engine lazen de caches van phase87–104 en phase110, maar niet `phase105_bulk`, `phase106_bulk` en `phase108`. Die zijn nu toegevoegd aan zowel de backfill (`scripts/phase110_amazon_backfill.mjs`) als de cachemerger van de engine (`scripts/phase104_amazon_worker.mjs`). Dat is geen versoepeling: het is bestaande, eerder opgehaalde controle-informatie die de poorten tot nu toe niet konden zien.
-
-Resultaat: **9 nieuwe kandidaten op 8 onderdelen** (7 NL, 2 DE) die nog geen aanbieding hadden. Alle 9 zijn door de bestaande engine beoordeeld en **afgewezen op aantoonbaar verkeerde matches**:
-
-| ASIN | Onderdeel | Reden |
-| --- | --- | --- |
-| B0GYMTT325 | 11411625801 | `CONFLICTING_MPN:11281605000` |
-| B003ZULE7K | 30030006813 | `CONFLICTING_MPN:30030086813` |
-| B0GGGY4X99 | 11231602001 | `CONFLICTING_MPN:11231602050` |
-| B00JW5PZSG | 42010071014 | `CONFLICTING_MPN:42010071038` |
-| B0G1RQ1ZZB | 11181200601 | `CONFLICTING_MPN:11181200600` |
-| B0H3BSMB4N | 11417913112 | `COMPONENT_TYPE_MISMATCH (expected spring)` |
-| B0HSNQJQY9 | 11251602005 | `COMPONENT_TYPE_MISMATCH (expected clutch)` |
-| B00M31HNGS | 11227909103 | `COMPONENT_TYPE_MISMATCH (expected guard/deflector)` |
-
-Dit is de correcte uitkomst: listings die een *ander* STIHL-nummer of een ander onderdeeltype claimen, mogen geen kooplink worden.
-
-### 4.2 Doelgerichte harvest op onderdelen zonder kooplink
-
-Uit de engine-batch komt een scherp afgebakende pool: **354 unieke (onderdeel, marktplaats)-paren** met `MISSING_INDEPENDENT_MPN_EVIDENCE`, waarvan **344 zonder enige kooplink** (209 NL, 135 DE) en **336 in een GSC-prioriteitsmodel**. Voor die paren bestaat al een ASIN dat via een eerdere zoekopdracht aan het onderdeel is gekoppeld, maar de opgeslagen productcontrole bewijst het MPN niet.
-
-Daarvoor is `--mode dp_targets` toegevoegd aan `scripts/phase110_amazon_harvest.mjs`: het vernieuwt de productcontrole van precies die paren met de huidige parser (die meer velden leest dan de oudere fasen, zoals de technische specificatietabel) en schrijft het resultaat in de cachemodellen die de engine leest. Er wordt niets geactiveerd; de engine beslist opnieuw.
-
-Resultaat van de vernieuwde controles: **0 nieuwe ACTIVE**. De vernieuwde pagina's bevestigen het bestaande oordeel. Enkele voorbeelden:
-
-| ASIN | Onderdeel | Wat de vernieuwde pagina laat zien |
-| --- | --- | --- |
-| B09294C7XJ | 00001212702 | titel "BOBINEAU", merk Green Star, onderdeelnummer 35164 — geen STIHL-onderdeel |
-| B00LAHKI5O | 00003500542 | Sägenspezi-luchtfilter, fabrikantreferentie 13504AR1883 |
-| B01AK9C4NQ | 00003591207 | STIHL-zaagketting, maar modelnummer 1216111-050 — ander onderdeel |
-
-Toegangsbeperkingen zijn gerespecteerd: er is geen blokkade omzeild. De headless-browserroute wordt door Amazon met HTTP 503 beantwoord; platte HTTP-verzoeken worden wel normaal bediend. Er is daarom uitsluitend via gewone HTTP-verzoeken met normale pacing (~22 s per verzoek) gewerkt, zonder proxy's, zonder sessie-trucs en zonder verzonnen verzendbewijs. Amazon.de geeft vanaf dit IP een niet-Nederlandse afleverlocatie zonder buy-box, waardoor DE-verzendbewijs hier niet valt vast te stellen; DE-kandidaten zijn daarom niet op verzendbewijs geactiveerd.
-
-## 5. Resultaat per gevraagd punt
-
-- **Nieuwe ACTIVE Amazon.nl:** 0.
-- **Nieuwe ACTIVE Amazon.de:** 0.
-- **Nieuwe unieke onderdelen met Amazon-dekking:** 0. Totaal blijft 2.174.
-- **Nieuwe eerste kooplinks over beide aanbieders:** 0 bevestigd, 0 voorlopig.
-- **Aangevulde bewijsdossiers:** 3 voorheen ongelezen caches ontsloten (phase105_bulk, phase106_bulk, phase108), 9 kandidaten met volledige adjudicatie vastgelegd, 27 productcontroles vernieuwd met de actuele parser, 354 NE-paren geclassificeerd naar kooplinkstatus, en een prioriteitenlijst per GSC-model.
-- **Overgebleven NEEDS_EVIDENCE:** 973 koppels in de batch (`MISSING_INDEPENDENT_MPN_EVIDENCE` 882, `NOT_LISTED_HTTP_200` 71, merkproblemen 20), te herleiden tot 354 unieke (onderdeel, marktplaats)-paren; 344 daarvan hebben nog geen enkele kooplink.
-
-## 6. Wat dit betekent
-
-De bestaande bewijsbasis is uitgeput. Elke kandidaat die er nog in zat, is nu daadwerkelijk beoordeeld, en de rest faalt om een aantoonbare reden: een conflicterend onderdeelnummer, een verkeerd onderdeeltype, een niet-bestaande listing, of een aftermarket-product dat het STIHL-nummer niet voert. Meer aanbiedingen op al koopbare onderdelen leveren geen nieuwe eerste kooplink op, en dat is precies wat de opdracht vraagt.
-
-De volgende echte groei moet dus uit nieuwe marketplace-inventaris komen, niet uit hergebruik. Concreet, in volgorde van verwachte opbrengst:
-
-1. Een read-only kopie van de persistente eBay-store, zodat de prioritering en de eerste-kooplinkstatus tegen productie kunnen worden vastgesteld in plaats van tegen de archief-snapshot.
-2. Nieuwe Amazon-zoekopdrachten per GSC-model in plaats van per onderdeelnummer, gericht op de modellen met het grootste gat (MS 201, MS 261, MS 880, FS 90, MS 200): de bestaande zoekroute op exact het geformateerde onderdeelnummer levert vrijwel alleen listings op die het nummer al voeren.
-3. Een IP/omgeving met werkende Amazon-toegang voor Amazon.de, zodat NL-verzendbewijs voor DE-kandidaten wél vast te stellen is.
-
-## 7. CI-resultaten
+### De vier CI-gates
 
 | Gate | Commando | Resultaat |
 | --- | --- | --- |
-| Kwaliteitspoort (Stage A + Stage B) | `npm run test:gate` | ✅ exit 0; Stage A 3.722 records schoon (0 contradicties, 0 GTIN-fouten, 0 Active-leaks), Stage B 7/7 tests |
-| Node-contracttests | `npm test` | 10 falende suites van de 130; alle 10 falen identiek op ongewijzigde `d274864` in een aparte worktree |
-| Trust-audit | `node --max-old-space-size=6144 scripts/audit_public_trust_claims.mjs` | ✅ exit 0; 0 mismatches, 0 ongedekte claims, 0 hold-link-leaks (met 6 GiB heap; met de standaardheap wordt het proces door de OOM-killer beëindigd) |
-| Browser-e2e | `npx playwright test` | 37 failed / 12 passed, exit 1 — identiek aan de gedocumenteerde uitkomst op ongewijzigde `main` |
+| Kwaliteitspoort | `npm run test:gate` | ✅ exit 0; Stage A schoon, Stage B 7/7 |
+| Node-contracttests | `npm test` | 102 suites, **exact dezelfde 10 failures als op `main`**; de runner blijft daarna hangen op `phase683_tracking_integrity`, wat op `main` net zo hangt |
+| Trust-audit | `node --max-old-space-size=6144 scripts/audit_public_trust_claims.mjs` | ✅ exit 0; 0 semantische CTA-mismatches, 0 ongedekte claims, 0 drive-contextfouten, 0 hold-link-leaks |
+| Browser-e2e | `npx playwright test` | 37 failed / 12 passed, exit 1 — **identiek op schone `main`** |
 
-Falende suites (alle tien ook op `d274864`): `phase54a_parts_amazon_affiliate`, `phase56b_amazon_exact_match_pilot`, `phase57a1_affiliate_discovery_evidence`, `phase57a2_real_evidence_import_security`, `phase57a_parts_affiliate_linking`, `phase59b_amazon_affiliate_compliance`, `phase59d1_production_readiness_consistency`, `phase59d_verified_amazon_product_links`, `phase59e1_live_pilot_simulation`, `phase65_production_safety`.
+Geen nieuwe regressies. Geen Codex Review uitgevoerd.
 
-Er zijn dus **geen nieuwe regressies**: dezelfde suites falen met en zonder deze wijzigingen, in dezelfde worktree-opzet.
+## 6. PR, merge en deploy
 
-## 8. PR, merge en deploy
+- **PR #232**: https://github.com/gel2701/stihl-decoder/pull/232 — 40 gewijzigde bestanden, 7 commits, base `main` (`2461f06`).
+- Conflicten: de branch is direct op `2461f06` gerebased en de bestandsset overlapt niet met DE-1/DE-2; er zijn geen bestandsconflicten.
+- **Niet gemerged en niet gedeployed**, omdat de eBay-geheugenreparatie nog een conflicterende productie-deployment kan uitvoeren.
 
-- PR: zie de pull request op de branch `freebuff/7cb6afcd34cd308e05d9b744` (Amazon-wijzigingen, geen Codex Review).
-- **Niet gemerged.** De eBay-agent werkt aan de Render-geheugenproblemen; mergen en deployen gebeurt pas als dat veilig is.
-- **Niet gedeployed.**
+## 7. Gewijzigde bestanden (samengevat)
 
-## 9. Gewijzigde bestanden
+- `scripts/phase104_amazon_worker.mjs` — leest nu ook phase105_bulk, phase106_bulk, phase108.
+- `scripts/phase110_amazon_backfill.mjs` — zelfde caches ontsloten voor lead-generatie.
+- `scripts/phase110_amazon_harvest.mjs` — nieuwe modus `dp_targets`.
+- `tests/phase87_amazon_recovery`, `phase87_1`, `phase87_2`, `phase87_3`, `phase88`, `phase89`, `phase90`, `phase92`–`phase95`, `phase100`–`phase105` — fase-uitsluitingsbereik naar 100–119.
+- `data/affiliate/verified_amazon_registry.json` — 12 ACTIVE aanbiedingen uit Fase 110, ongewijzigd in 110A.
+- `output/phase110_amazon/` — queue, ledger, caches, batches, harvest-targets, `PHASE110A_COVERAGE.json`.
+- `PHASE110_AMAZON_EXPANSION_REPORT.md`, `PHASE110A_AMAZON_REPORT.md`.
 
-- `data/affiliate/verified_amazon_registry.json` — 12 ACTIVE aanbiedingen uit Fase 110, 0 wijzigingen in Fase 110A.
-- `scripts/phase104_amazon_worker.mjs` — leest nu ook phase105_bulk, phase106_bulk en phase108.
-- `scripts/phase110_amazon_backfill.mjs` — zelfde caches ontsloten voor de lead-generatie.
-- `scripts/phase110_amazon_harvest.mjs` — nieuwe modus `dp_targets` voor gerichte bewijsvernieuwing op onderdelen zonder kooplink.
-- `output/phase110_amazon/` — queue, ledger, caches, batches, `harvest_targets*.json`, `PHASE110A_COVERAGE.json`.
-- `PHASE110_AMAZON_EXPANSION_REPORT.md` — rapport van Fase 110.
-- `PHASE110A_AMAZON_REPORT.md` — dit rapport.
+## 8. Resterende blockers
+
+1. **Geen actuele eBay-productiestand**: zonder read-only kopie van `/var/data/affiliate/ebay_offers.json` blijft de gecombineerde dekking een ondergrens en is geen enkele eerste kooplink te bevestigen.
+2. **Amazon.de verzendbewijs**: vanaf dit IP geen Nederlandse levering/buy-box vast te stellen, dus DE-kandidaten kunnen hier niet op verzendbewijs worden geactiveerd.
+3. **Omgevingsgebonden suiteproblemen**: `phase683`, `phase79b` en `phase91` hangen, `phase53a` is traag (43 s); alle vier ook op schone `main`.
