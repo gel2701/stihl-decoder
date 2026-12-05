@@ -179,6 +179,8 @@ const PUBLIC_EXACT_FILES = new Set([
   '/src/modelRecommendations.js',
   '/src/publicEvidence.js',
   '/src/plantResolver.js',
+  '/src/TechnicalFieldResolver.js',
+  '/src/modelRelationships.js',
   '/src/ModelFamilyDriveRegistry.js',
   '/src/ModelMachineEligibilityRegistry.js',
   '/src/utils/qrCode.js'

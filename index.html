@@ -469,6 +469,7 @@
             <button type="button" id="model-card-save-btn" class="px-3.5 py-2.5 bg-gray-900 hover:bg-gray-800 text-gray-300 border border-gray-800 font-medium text-xs rounded-xl flex items-center gap-1.5 transition cursor-pointer min-h-[44px]" aria-label="Bewaar in Mijn machines">
               <span>💾 Bewaar in Mijn machines</span>
             </button>
+            <a id="model-card-stopheling-link" href="https://www.stopheling.nl/" target="_blank" rel="noopener noreferrer" onclick="this.textContent='Opnieuw controleren ↗';" class="px-3.5 py-2.5 bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/40 font-bold text-xs rounded-xl flex items-center gap-1.5 transition cursor-pointer min-h-[44px] no-underline" aria-label="Controleer machine via StopHeling">Controleer nu via StopHeling ↗</a>
           </div>
         </div>
 
@@ -703,8 +704,11 @@
                 <input type="checkbox" id="res-show-serial-on-passport" class="w-4 h-4 rounded border-gray-700 bg-gray-900 text-orange-500 focus:ring-orange-500">
                 Serienummer tonen op PNG
               </label>
-              <button type="button" id="res-check-stopheling-btn" class="px-3 py-2.5 bg-gray-900 hover:bg-gray-800 text-gray-300 border border-gray-700 font-medium text-xs rounded-xl min-h-[44px] cursor-pointer" aria-label="Controleer serienummer bij StopHeling (optioneel)">
-                StopHeling controleren (optioneel) ↗
+              <a id="res-check-stopheling-btn" href="https://www.stopheling.nl/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/40 font-bold text-xs rounded-xl flex items-center gap-1.5 transition cursor-pointer min-h-[44px] no-underline" aria-label="Controleer serienummer via StopHeling">
+                Controleer nu via StopHeling ↗
+              </a>
+              <button type="button" id="res-copy-serial-btn" class="px-3 py-2.5 bg-gray-900 hover:bg-gray-800 text-gray-200 border border-gray-700 font-medium text-xs rounded-xl min-h-[44px] cursor-pointer" aria-label="Kopieer serienummer zonder spaties">
+                Kopieer serienummer
               </button>
               <!-- Opslaan in Mijn machines blijft een optionele functie -->
               <button id="res-save-dossier-btn" class="px-4 py-2.5 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 font-bold text-xs rounded-xl flex items-center gap-2 transition cursor-pointer min-h-[44px]" aria-label="Opslaan in Mijn Dossier">
@@ -788,6 +792,7 @@
                 <span class="text-gray-400 block text-2xs">Aandrijvingstype:</span>
                 <div id="res-fuel-type" class="text-sm font-bold text-emerald-400 mt-0.5">🔥 Benzine (2-Takt M-Tronic)</div>
                 <div id="res-fuel-evidence" class="text-3xs text-gray-500 mt-0.5 hidden"></div>
+                <div id="res-series-chip" class="text-3xs text-orange-300 font-mono mt-0.5 hidden"></div>
               </div>
               <div id="res-disp-box">
                 <span class="text-gray-400 block text-2xs">Cilinderinhoud:</span>
@@ -1009,9 +1014,10 @@
                   aria-label="Kopieer serienummer naar klembord en open StopHeling.nl"
                 >
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-                  <span>Kopieer & open StopHeling</span>
+                  <span>Controleer nu via StopHeling ↗</span>
                 </button>
               </div>
+              <p class="text-2xs text-gray-400">Een negatieve zoekuitslag op StopHeling is geen garantie dat de machine niet gestolen is.</p>
 
               <!-- User Self-Check Checkbox & Note -->
               <div class="border-t border-blue-500/20 pt-2.5 flex flex-col gap-2">
@@ -2486,6 +2492,24 @@
           fuelEvidenceEl.innerText = driveEvidenceLabel;
           fuelEvidenceEl.classList.toggle('hidden', !driveEvidenceLabel);
         }
+        const seriesChipEl = document.getElementById('res-series-chip');
+        if (seriesChipEl) {
+          seriesChipEl.innerText = res.seriesCode ? `Typeserie: ${res.seriesCode}` : '';
+          seriesChipEl.classList.toggle('hidden', !res.seriesCode);
+        }
+        const resStopBtn = document.getElementById('res-check-stopheling-btn');
+        if (resStopBtn) {
+          resStopBtn.textContent = 'Controleer nu via StopHeling ↗';
+        }
+        const resCopyBtn = document.getElementById('res-copy-serial-btn');
+        if (resCopyBtn) {
+          resCopyBtn.classList.toggle('hidden', !currentSerial);
+          resCopyBtn.textContent = 'Kopieer serienummer';
+        }
+        const stopHelingCopyBtnLabel = document.querySelector('#stopheling-copy-btn span');
+        if (stopHelingCopyBtnLabel) {
+          stopHelingCopyBtnLabel.textContent = 'Controleer nu via StopHeling ↗';
+        }
         document.getElementById('res-country').innerText = res.factory ? `${res.factory.country || 'Niet vastgesteld'}${res.factory.location ? ` (${res.factory.location})` : ''}` : 'Niet vastgesteld';
 
         const prodPeriod = res.productionPeriod || {};
@@ -2873,18 +2897,42 @@
         });
       });
 
-      // 1-CLICK COPY & OPEN STOPHELING
+      // 1-CLICK COPY & OPEN STOPHELING (never upgrades evidence status on click)
+      function markStopHelingButtonsChecked() {
+        const resStopBtn = document.getElementById('res-check-stopheling-btn');
+        if (resStopBtn) resStopBtn.textContent = 'Opnieuw controleren ↗';
+        const copyOpenSpan = document.querySelector('#stopheling-copy-btn span');
+        if (copyOpenSpan) copyOpenSpan.textContent = 'Opnieuw controleren ↗';
+      }
+
       const stopHelingCopyBtn = document.getElementById('stopheling-copy-btn');
       if (stopHelingCopyBtn) {
         stopHelingCopyBtn.addEventListener('click', () => {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(currentSerial).then(() => {
-              showToast(`Serienummer ${currentSerial} gekopieerd! Plak (Ctrl+V) direct op StopHeling.`);
+          const cleanCopy = String(currentSerial || '').replace(/[^A-Z0-9]/gi, '');
+          if (cleanCopy && navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(cleanCopy).then(() => {
+              showToast(`Serienummer ${cleanCopy} gekopieerd! Plak (Ctrl+V) direct op StopHeling.`);
             }).catch(() => {});
           }
-          window.open('https://www.stopheling.nl', '_blank');
+          markStopHelingButtonsChecked();
+          window.open('https://www.stopheling.nl/', '_blank', 'noopener,noreferrer');
         });
       }
+
+      document.getElementById('res-copy-serial-btn')?.addEventListener('click', () => {
+        const cleanCopy = String(currentSerial || '').replace(/[^A-Z0-9]/gi, '');
+        if (!cleanCopy) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(cleanCopy).then(() => {
+            showToast(`Serienummer ${cleanCopy} (zonder spaties) gekopieerd!`);
+          }).catch(() => {});
+        }
+        const copyBtn = document.getElementById('res-copy-serial-btn');
+        if (copyBtn) {
+          copyBtn.textContent = 'Serienummer gekopieerd ✓';
+          setTimeout(() => { copyBtn.textContent = 'Kopieer serienummer'; }, 2000);
+        }
+      });
 
       // Checkbox self-check handler
       const userCheckbox = document.getElementById('stopheling-user-checkbox');
@@ -3258,9 +3306,13 @@
       }
 
       document.getElementById('res-check-stopheling-btn')?.addEventListener('click', () => {
-        if (!currentSerial) return;
-        // Reuse the existing manual copy-and-open workflow; never claim an automated check.
-        document.getElementById('stopheling-copy-btn')?.click();
+        const cleanCopy = String(currentSerial || '').replace(/[^A-Z0-9]/gi, '');
+        if (cleanCopy && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(cleanCopy).then(() => {
+            showToast(`Serienummer ${cleanCopy} gekopieerd! Plak (Ctrl+V) direct op StopHeling.`);
+          }).catch(() => {});
+        }
+        markStopHelingButtonsChecked();
       });
 
       const resSaveDossierBtn = document.getElementById('res-save-dossier-btn');
@@ -3283,13 +3335,13 @@
           }
 
           const isExact = currentDecodeResult.modelIdentityStatus === 'EXACT_MODEL_IDENTIFIED';
-          const targetSlug = (currentDecodeResult.model_slug || currentDecodeResult.slug || currentModelName || '').toLowerCase().replace(/\s+/g, '-');
+          const targetSlug = (currentDecodeResult.modelSlug || currentDecodeResult.model_slug || currentDecodeResult.slug || currentModelName || '').toLowerCase().replace(/\s+/g, '-');
           openSaveModal({
             modelName: currentModelName,
             modelSlug: targetSlug,
             serialNumber: currentSerial,
             identityStatus: isExact ? 'EXACT_MODEL_IDENTIFIED' : 'USER_CONFIRMED_MODEL',
-            identitySource: isExact ? 'SERIAL_DECODE' : 'SERIAL_DECODE_ASSIST_CONFIRMED',
+            identitySource: currentDecodeResult.modelIdentitySource || (isExact ? 'SERIAL_DECODE' : 'SERIAL_DECODE_ASSIST_CONFIRMED'),
             requireConfirmation: false
           });
         });
@@ -3325,10 +3377,12 @@
             const dossier = createDossierObject({
               model_name: modelName,
               model_slug: modelSlug,
-              variant: currentDecodeResult?.enteredVariant || currentDecodeResult?.variantSuffix || null,
+              category: currentDecodeResult?.category || 'Kettingzaag',
+              seriesCode: currentDecodeResult?.seriesCode || null,
+              variant: currentDecodeResult?.enteredVariant || currentDecodeResult?.exactModel || currentDecodeResult?.variantSuffix || null,
               variant_unconfirmed: Boolean(currentDecodeResult?.variantUnconfirmed || identityStatus === 'VARIANT_UNCONFIRMED'),
               serial_number: serialNumber || null,
-              serial_status: currentDecodeResult?.officialAnchor ? 'SERIAL_OFFICIALLY_VERIFIED' : 'SERIAL_UNVERIFIED',
+              serial_status: (currentDecodeResult?.modelIdentitySource === 'OFFICIAL_STIHL_LOOKUP' || currentDecodeResult?.officialAnchor) ? 'SERIAL_OFFICIALLY_VERIFIED' : 'SERIAL_UNVERIFIED',
               nickname: nickname || null,
               purchase_year: isNaN(purchaseYearVal) ? null : purchaseYearVal,
               owner_declared_year: isNaN(purchaseYearVal) ? null : purchaseYearVal,

@@ -190,7 +190,8 @@ export const currentProductionSuites = [
   'tests/phase79b_amazon_buy_buttons.test.js',
   'tests/phase79_passport_visibility.test.js',
   'tests/multi_marketplace_buttons.test.js',
-  'tests/phase91_model_recovery_passport.test.js'
+  'tests/phase91_model_recovery_passport.test.js',
+  'tests/passport_model_data_integrity.test.js'
 ];
 
 console.log('===============================================================');
