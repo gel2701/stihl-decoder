@@ -123,10 +123,17 @@ export class EbayAffiliateProvider extends AffiliateProvider {
       if (typeof item.title !== 'string' || !item.title) continue;
       const marketplaceId = String(item.marketplaceId || item.marketplace_id || item.marketplace || '').toUpperCase();
       if (!['EBAY_NL', 'EBAY_DE'].includes(marketplaceId)) continue;
+      // A German fact is never inferred from a Dutch one: the German flag below
+      // is read only from the store's own DE evidence.
 
-      // Shipping: stored confirmation, never inferred here.
+      // Shipping: stored confirmation, never inferred here. Phase DE-2 adds the
+      // German fact as an independent alternative, so an offer that is only
+      // proven for Germany can still reach the German layer.
       const shippingStatus = item.shipping_status || (item.ships_to_nl === true ? SHIPPING_STATUS.CONFIRMED : null);
-      if (shippingStatus !== SHIPPING_STATUS.CONFIRMED) continue;
+      const confirmedToNl = shippingStatus === SHIPPING_STATUS.CONFIRMED;
+      const confirmedToDe = item.ships_to_de === true
+        && String(item.shipping_status_de || '') === 'SHIPS_TO_DE_CONFIRMED';
+      if (!confirmedToNl && !confirmedToDe) continue;
 
       // A stored REVIEW / NEEDS_EVIDENCE record must never be published.
       if (item.decision && item.decision !== 'ACCEPT') continue;
@@ -172,9 +179,13 @@ export class EbayAffiliateProvider extends AffiliateProvider {
         price: item.item_price ?? item.price ?? null,
         shipping_cost_nl: item.shipping_cost_nl ?? null,
         currency: item.currency || 'EUR',
-        ships_to_nl: true,
-        shipping_status: SHIPPING_STATUS.CONFIRMED,
+        ships_to_nl: confirmedToNl,
+        shipping_status: confirmedToNl ? SHIPPING_STATUS.CONFIRMED : 'SHIPPING_UNKNOWN',
         shipping_evidence: item.shipping_evidence || null,
+        ships_to_de: confirmedToDe,
+        shipping_status_de: item.shipping_status_de || null,
+        shipping_evidence_de: item.shipping_evidence_de || null,
+        last_shipping_verified_de: item.last_shipping_verified_de || null,
         url,
         item_url: url,
         affiliate_url: url,

@@ -359,6 +359,115 @@ export class EbayBrowseApiClient {
   }
 
   /**
+   * Phase DE-2: one Browse search restricted to a delivery country, returning
+   * the raw item summaries instead of NL-adjudicated offers.
+   *
+   * It exists so German delivery eligibility can be proven with the same class
+   * of evidence the Dutch pipeline uses (`deliveryCountry:<CC>`), without ever
+   * writing a Dutch fact from a German response. The caller owns the decision.
+   *
+   * @param {Object} params
+   * @param {string} params.partNumber 11-digit canonical part number
+   * @param {string} [params.country='DE'] ISO-2 delivery country
+   * @param {string} [params.marketplace='EBAY_DE'] EBAY_DE | EBAY_NL
+   * @param {string} [params.seller='ALL'] eBay seller filter
+   * @param {number} [params.limit=100]
+   * @param {string} [params.query] explicit query (defaults to the part number)
+   * @returns {Promise<{ success: boolean, items: Array<Object>, total: number, filter: string|null, query: string|null, marketplace: string|null, http_status: number|null, end_user_context: string|null, rate_limit: Object|null, rate_limited: boolean, errors: string[] }>}
+   */
+  async searchPartSummariesForDelivery(params = {}) {
+    const fail = (error, extra = {}) => ({
+      success: false,
+      items: [],
+      total: 0,
+      filter: null,
+      query: null,
+      marketplace: null,
+      http_status: null,
+      end_user_context: null,
+      rate_limit: null,
+      rate_limited: false,
+      errors: [error],
+      ...extra
+    });
+    if (process.env.EBAY_ENABLED !== 'true') return fail('eBay disabled.');
+    if (!this.isConfigured() || !this.hasAffiliateConfig()) return fail('eBay Browse API not configured.');
+    const country = String(params.country || 'DE').toUpperCase();
+    if (!/^[A-Z]{2}$/.test(country)) return fail('country must be an ISO-2 code.');
+    const marketplaceId = ['EBAY_DE', 'EBAY_NL'].includes(params.marketplace) ? params.marketplace : this.marketplaceId;
+    const part = String(params.partNumber ?? '').replace(/[\s-]/g, '');
+    if (!/^\d{11}$/.test(part)) return fail('Valid partNumber required.');
+    const token = await this.getAccessToken();
+    if (!token) return fail(this.lastAuthError || 'Unable to acquire OAuth token for eBay Browse API.');
+
+    const seller = Object.prototype.hasOwnProperty.call(params, 'seller') ? params.seller : 'ALL';
+    const sellerFilter = seller && seller !== 'ALL' ? `,sellers:{${seller}}` : '';
+    const filter = `deliveryCountry:${country}${sellerFilter}`;
+    const query = typeof params.query === 'string' && params.query.trim()
+      ? params.query.trim()
+      : `${part.slice(0, 4)} ${part.slice(4, 7)} ${part.slice(7)}`;
+    const limit = Math.max(1, Math.min(200, Number(params.limit) || 100));
+    const endUserContext = `affiliateCampaignId=${this.epnCampaignId},contextualLocation=country%3D${country}`;
+
+    try {
+      const wait = 1000 - (Date.now() - this.lastQueryAt);
+      if (this.lastQueryAt && wait > 0) await this.sleepFn(wait);
+      const url = new URL(this.browseApiEndpoint);
+      url.searchParams.set('q', query);
+      url.searchParams.set('filter', filter);
+      url.searchParams.set('limit', String(limit));
+      this.lastQueryAt = Date.now();
+      const response = await this.fetchFn(url.toString(), {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'X-EBAY-C-MARKETPLACE-ID': marketplaceId,
+          'X-EBAY-C-ENDUSERCTX': endUserContext
+        }
+      });
+      const rateLimit = response.ok ? null : readRateLimitHeaders(response);
+      if (!response.ok) {
+        return fail(`eBay Browse API returned HTTP ${response.status}`, {
+          filter,
+          query,
+          marketplace: marketplaceId,
+          http_status: Number(response.status) || null,
+          end_user_context: endUserContext,
+          rate_limit: rateLimit,
+          rate_limited: Number(response.status) === 429
+        });
+      }
+      const body = await response.json();
+      const summaries = Array.isArray(body?.itemSummaries) ? body.itemSummaries : [];
+      const items = summaries
+        .filter(raw => raw && typeof raw.itemId === 'string' && raw.itemId)
+        .map(raw => ({
+          item_id: raw.itemId,
+          title: typeof raw.title === 'string' ? raw.title : '',
+          price: Number.isFinite(Number(raw.price?.value)) ? Number(raw.price.value) : null,
+          currency: raw.price?.currency || null,
+          seller_name: typeof raw.seller?.username === 'string' ? raw.seller.username : null,
+          shipping_options: Array.isArray(raw.shippingOptions) ? raw.shippingOptions : [],
+          buying_options: Array.isArray(raw.buyingOptions) ? raw.buyingOptions : []
+        }));
+      return {
+        success: true,
+        items,
+        total: items.length,
+        filter,
+        query,
+        marketplace: marketplaceId,
+        http_status: 200,
+        end_user_context: endUserContext,
+        rate_limit: null,
+        rate_limited: false,
+        errors: []
+      };
+    } catch {
+      return fail('eBay Browse API request failed.', { filter, query, marketplace: marketplaceId, end_user_context: endUserContext });
+    }
+  }
+
+  /**
    * Multi-result Browse sweep (up to 200 items per API call) for high-yield
    * seller / series / category discovery via the inverted MPN index.
    * Always enforces `deliveryCountry:NL` and valid EPN campaign URLs.
