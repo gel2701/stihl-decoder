@@ -146,6 +146,8 @@ Resultaat in deze workspace: **0 nieuwe Amazon-activaties** — er zijn geen nie
 | `node tests/run_current_production_tests.js` (lokaal) | **166/167** suites; de enige fout was `phase53a` (DB-hash) door gelijktijdig draaiende DB-schrijvende runs; solo **32/32** |
 | `git diff --check` | schoon |
 | Playwright e2e lokaal | **niet uitvoerbaar** in deze VM: `chrome-headless-shell` mist `libglib-2.0.so.0` en er is geen root/sudo om systeembibliotheken te installeren |
+| `tests/phase108d_container_memory.test.js` na de reviewfixes | **8/8** (incl. nieuwe test 3b en de onleesbare-lockgevallen) |
+| `npm run test:gate` na de reviewfixes | exit 0 (consistency + quality-gate) |
 
 ### Vier CI-quality-gates op PR [#224](https://github.com/gel2701/stihl-decoder/pull/224) (`4b20d4b`)
 

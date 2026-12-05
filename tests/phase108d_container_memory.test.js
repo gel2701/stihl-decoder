@@ -361,6 +361,57 @@ test('Phase 108D — 3. Mid-batch container stop keeps the proven offer and resu
   });
 });
 
+test('Phase 108D — 3b. A memory stop inside the item loop leaves the interrupted part unprocessed', async () => {
+  await withTempWorkspace(async tmpDir => {
+    const storePath = path.join(tmpDir, 'ebay_offers.json');
+    const evidencePath = path.join(tmpDir, 'ebay_evidence_registry.json');
+    const shippingPath = path.join(tmpDir, 'ebay_shipping_evidence.json');
+    const outDir = path.join(tmpDir, 'out');
+    const firstItem = 'v1|320000000011|0';
+    const secondItem = 'v1|320000000012|0';
+    const items = {
+      [firstItem]: makeItem(firstItem, '00001212301', 'EBAY_DE'),
+      [secondItem]: makeItem(secondItem, '00001212301', 'EBAY_DE')
+    };
+    const batch = {
+      batch_id: 'memory_item_stop',
+      parts: [{
+        part_number: '00001212301',
+        part_name: 'Halter',
+        candidate_item_ids: [
+          { item_id: firstItem, marketplace: 'EBAY_DE' },
+          { item_id: secondItem, marketplace: 'EBAY_DE' }
+        ]
+      }]
+    };
+
+    const run1Fx = createFixtureFetch({ items });
+    const run1 = makeRunner({
+      storePath, evidencePath, shippingPath, outDir, batchId: 'memory_item_stop',
+      fetchFn: run1Fx.fetchFn,
+      // registry load -> quota -> part check -> first candidate item check
+      memorySequence: [OK_MEMORY, OK_MEMORY, OK_MEMORY, cgroupReading(500)]
+    });
+    const res1 = await run1.run(batch);
+    assert.strictEqual(res1.stopped, MEMORY_GUARD_STATUS.CONTAINER_MEMORY_BUDGET);
+    assert.strictEqual(res1.exit_code, 4);
+    assert.strictEqual(run1Fx.counts.getItem, 0, 'The interrupted item never spends an API request');
+
+    const progress = JSON.parse(fs.readFileSync(path.join(outDir, 'batches', 'memory_item_stop_progress.json'), 'utf8'));
+    assert.deepStrictEqual(progress.processed_parts, [], 'The interrupted part must not be marked processed');
+    assert.strictEqual(progress.accepted_offers.length, 0);
+
+    const run2Fx = createFixtureFetch({ items });
+    const run2 = makeRunner({
+      storePath, evidencePath, shippingPath, outDir, batchId: 'memory_item_stop',
+      fetchFn: run2Fx.fetchFn
+    });
+    const res2 = await run2.run(batch);
+    assert.strictEqual(res2.complete, true);
+    assert.deepStrictEqual(run2Fx.counts.getItemIds, [firstItem], 'The resume re-examines the interrupted item');
+  });
+});
+
 test('Phase 108D — 4. One global atomic store lock blocks any other batch; a stale lock is taken over', async () => {
   await withTempWorkspace(async tmpDir => {
     const storePath = path.join(tmpDir, 'ebay_offers.json');
@@ -391,6 +442,23 @@ test('Phase 108D — 4. One global atomic store lock blocks any other batch; a s
     const retry = acquireAffiliateStoreLock({ storePath, kind: 'TEST_RETRY' });
     assert.strictEqual(retry.acquired, true);
     retry.release();
+
+    // An empty/unreadable holder of a fresh lock is NOT stale: a live runner
+    // may still be publishing it, so the acquire fails closed.
+    fs.writeFileSync(`${storePath}.lock`, '');
+    assert.throws(
+      () => acquireAffiliateStoreLock({ storePath, kind: 'TEST_EMPTY' }),
+      error => error.code === STORE_LOCK_ERROR_CODE
+    );
+    assert.strictEqual(fs.existsSync(`${storePath}.lock`), true, 'A fresh unreadable lock must not be removed');
+
+    // Only an old, unreadable lock (no live writer can still own it) is taken over.
+    fs.writeFileSync(`${storePath}.lock`, 'garbage');
+    const old = new Date(Date.now() - 60000);
+    fs.utimesSync(`${storePath}.lock`, old, old);
+    const garbageTakeover = acquireAffiliateStoreLock({ storePath, kind: 'TEST_GARBAGE' });
+    assert.strictEqual(garbageTakeover.acquired, true);
+    garbageTakeover.release();
 
     // Different batches, same store: the second one is refused while the first runs.
     const first = acquireAffiliateStoreLock({ storePath, kind: 'TEST_BATCH_1', batchId: 'q1' });

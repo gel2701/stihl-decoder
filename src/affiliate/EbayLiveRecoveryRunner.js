@@ -583,7 +583,7 @@ export class EbayLiveRecoveryRunner {
         progress.audit_by_part[partNumber] = record;
       };
 
-      for (const entry of uniqueParts) {
+      parts: for (const entry of uniqueParts) {
         const partNumber = PartNormalizer.normalizePartNumber(entry?.part_number);
         if (!partNumber || processedSet.has(partNumber)) continue;
         if (processedThisRun >= this.maxParts) break;
@@ -656,10 +656,16 @@ export class EbayLiveRecoveryRunner {
           const detailRes = await this.resolveDetailForItem({ itemId: itemRef.item_id, marketplace, progress });
 
           if (detailRes.memoryStop) {
+            // Phase 108D: a container memory stop aborts the whole batch, not
+            // just this candidate's item loop: the remaining candidate items
+            // of this part were never examined, so the part must NOT be
+            // marked as processed, otherwise every resume skips it forever.
             progress.memory_stop = detailRes.memory || null;
             stoppedReason = MEMORY_GUARD_STATUS.CONTAINER_MEMORY_BUDGET;
             exitCode = 4;
-            break;
+            persistAccepted(newlyAccepted);
+            this.persistCheckpoint(progress);
+            break parts;
           }
           if (detailRes.rateLimited) {
             hitRateLimit = true;
@@ -933,7 +939,10 @@ export class EbayLiveRecoveryRunner {
     const beforeCounts = this.storeCountsBefore || (storeBefore ? this.countStore(storeBefore) : null);
     const afterCounts = !beforeCounts
       ? null
-      : (meta.lightweight === true ? { ...beforeCounts } : { ...(this.storeCountsForecast || beforeCounts) });
+      // Phase 108D: the forecast already includes every saved merge of this
+      // run and holds only scalar counts. Copying `beforeCounts` in
+      // lightweight mode understated offers_after/active_after.
+      : { ...(this.storeCountsForecast || beforeCounts) };
     const auditEntries = Object.values(progress.audit_by_part || {});
     const newlyActiveParts = [...new Set(progress.accepted_offers.map(o => o.part_number))];
     const memoryGuardSummary = this.memoryGuard ? this.memoryGuard.summary() : null;
