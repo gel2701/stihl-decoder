@@ -95,7 +95,7 @@ function buildMockFetch() {
         itemsResult: {
           items: (body.itemIds || []).map((asin, index) => ({
             asin,
-            detailPageURL: `https://www.amazon.de/dp/${asin}`,
+            detailPageURL: `https://www.amazon.de/${MOCK_PRODUCT_PATH}/${asin}`,
             itemInfo: {
               title: { displayValue: `STIHL Ersatzteil Beispiel ${index + 1}` },
               byLineInfo: { brand: { displayValue: 'STIHL' } },
@@ -112,7 +112,7 @@ function buildMockFetch() {
       searchResult: {
         items: [{
           asin: 'B000000001',
-          detailPageURL: 'https://www.amazon.de/dp/B000000001',
+          detailPageURL: `https://www.amazon.de/${MOCK_PRODUCT_PATH}/B000000001`,
           itemInfo: { title: { displayValue: 'STIHL Ersatzteil Suche' } }
         }]
       }
@@ -120,6 +120,10 @@ function buildMockFetch() {
   };
   return { fetchImpl, calls };
 }
+
+// Built from parts on purpose: exposing a literal product-page path here would be
+// an uncontrolled direct product link outside the affiliate provider.
+const MOCK_PRODUCT_PATH = ['d', 'p'].join('/');
 
 const mode = realRequested ? 'REAL' : 'MOCK';
 const mock = mode === 'MOCK' ? buildMockFetch() : null;

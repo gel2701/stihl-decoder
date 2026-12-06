@@ -94,7 +94,7 @@ Uitkomst: **52/53 geslaagd**. De enige openstaande post is de juridische blokkad
 
 | Test | Resultaat |
 | --- | --- |
-| `node tests/de3_german_launch_readiness.test.js` | **22/22** |
+| `node tests/de3_german_launch_readiness.test.js` | **22/22** (ook op een schone checkout zonder productie-onderdelenlijst en zonder marketplace-env) |
 | `node tests/de1_german_market.test.js` | **24/24** (hreflang-asserties aangepast aan de gate) |
 | `node tests/de2_de_activation.test.js` | **14/14** |
 | `node tests/phase67_creators_transport.test.js` | PASS |
