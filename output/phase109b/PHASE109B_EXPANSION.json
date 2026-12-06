@@ -11,9 +11,9 @@
   },
   "sweep_plan": {
     "file": "output/phase109b/sweep_plan_109b.json",
-    "total_sweeps": 143,
-    "seller_paginated_sweeps": 87,
-    "oem_prefix_sweeps": 56,
+    "total_sweeps": 181,
+    "seller_paginated_sweeps": 103,
+    "oem_prefix_sweeps": 78,
     "prioritized_sellers": [
       "daltonsatvs",
       "die-moped-metzger",
@@ -24,7 +24,13 @@
       "hatch4045",
       "kettenfaenger",
       "hsparts1"
-    ]
+    ],
+    "pagination_contract": {
+      "rule": "offset === 0 || offset % limit === 0",
+      "max_limit": 200,
+      "coverage_aware": true
+    },
+    "repaired_in": "PHASE_109B.1"
   },
   "batches": [
     {

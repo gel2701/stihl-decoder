@@ -32,6 +32,7 @@ import { fileURLToPath } from 'node:url';
 import { PartNormalizer } from '../src/parts/PartNormalizer.js';
 import { EbayBrowseApiClient } from '../src/affiliate/EbayBrowseApiClient.js';
 import { reconcileEbayProductionStore } from '../src/affiliate/EbayProductionReconciler.js';
+import { auditSweepPlan } from '../src/affiliate/EbayBrowsePagination.js';
 import {
   EbayHighYieldDiscoveryEngine,
   buildZeroLinkMpnIndex,
@@ -433,15 +434,21 @@ async function runBuild109b(outDir109b) {
     };
   });
 
+  const planAudit = auditSweepPlan(sweepPlan109b);
+  if (!planAudit.valid) {
+    throw new Error(`Phase 109B sweep plan is invalid: ${JSON.stringify(planAudit.invalid[0] || planAudit.gaps[0] || planAudit.overlaps[0] || planAudit.duplicates[0])}`);
+  }
   const sellerSweepsCount = sweepPlan109b.filter(s => s.seller && s.seller !== 'ALL').length;
   const oemSweepsCount = sweepPlan109b.length - sellerSweepsCount;
   writeJsonAtomic(path.join(outDir109b, 'sweep_plan_109b.json'), {
     generated_at: new Date().toISOString(),
     phase: '109B',
+    pagination_contract: buildPaginationContract(),
     excludes_original_58_sweeps: true,
     total_sweeps: sweepPlan109b.length,
     seller_paginated_sweeps: sellerSweepsCount,
     oem_prefix_sweeps: oemSweepsCount,
+    validation: summarizePlanAudit(planAudit),
     sweeps: sweepPlan109b
   }, 2);
 
@@ -518,6 +525,67 @@ ${bRows}
   }, null, 2));
 }
 
+function buildPaginationContract() {
+  return {
+    rule: 'offset === 0 || offset % limit === 0',
+    max_limit: 200,
+    max_offset: 10000,
+    page_size: 200,
+    coverage_aware: true,
+    legacy_limit_50_pages_are_not_full_pages: true
+  };
+}
+
+function summarizePlanAudit(audit) {
+  return {
+    valid: audit.valid,
+    pages: audit.pages,
+    groups: audit.groups,
+    invalid_pages: audit.invalid.length,
+    gaps: audit.gaps.length,
+    overlaps: audit.overlaps.length,
+    duplicates: audit.duplicates.length
+  };
+}
+
+/**
+ * Phase 109B.1 — regenerate the committed 109B plan without SQLite, the
+ * compact index or live eBay credentials. Uses the engine's coverage-aware
+ * planner plus whatever checkpoints are visible on this host, so the artefact
+ * can be refreshed safely before a Render run.
+ */
+async function runBuild109bPlan(outDir109b) {
+  const helperClient = new EbayBrowseApiClient({ epnCampaignId: '5339245312', mockToken: 'plan-build' });
+  const engine = new EbayHighYieldDiscoveryEngine({ apiClient: helperClient, outDir: outDir109b });
+  const priorDoneSweeps = collectPriorDoneSweeps(ROOT);
+  const sweeps = engine.buildPhase109bSweepTasks({ priorDoneSweeps });
+  const planAudit = auditSweepPlan(sweeps);
+  if (!planAudit.valid) {
+    throw new Error(`Phase 109B sweep plan is invalid: ${JSON.stringify(planAudit.invalid[0] || planAudit.gaps[0] || planAudit.overlaps[0] || planAudit.duplicates[0])}`);
+  }
+  const sellerSweepsCount = sweeps.filter(s => s.seller && s.seller !== 'ALL').length;
+  writeJsonAtomic(path.join(outDir109b, 'sweep_plan_109b.json'), {
+    generated_at: new Date().toISOString(),
+    phase: '109B',
+    pagination_contract: buildPaginationContract(),
+    excludes_original_58_sweeps: true,
+    prior_checkpoint_sweeps_considered: Object.keys(priorDoneSweeps).length,
+    total_sweeps: sweeps.length,
+    seller_paginated_sweeps: sellerSweepsCount,
+    oem_prefix_sweeps: sweeps.length - sellerSweepsCount,
+    validation: summarizePlanAudit(planAudit),
+    sweeps
+  }, 2);
+  console.log(JSON.stringify({
+    sweep_plan_109b: path.relative(ROOT, path.join(outDir109b, 'sweep_plan_109b.json')).replace(/\\/g, '/'),
+    total_sweeps: sweeps.length,
+    seller_paginated_sweeps: sellerSweepsCount,
+    oem_prefix_sweeps: sweeps.length - sellerSweepsCount,
+    prior_checkpoint_sweeps_considered: Object.keys(priorDoneSweeps).length,
+    validation: summarizePlanAudit(planAudit)
+  }, null, 2));
+}
+
 async function runLive(outDir) {
   const startupRss = rssMb();
   process.env.EBAY_ENABLED = 'true';
@@ -587,13 +655,18 @@ async function runLive(outDir) {
     const swDoc = readJsonSafe(path.resolve(ROOT, sweepsArg), { sweeps: [] });
     sweepTasks = Array.isArray(swDoc) ? swDoc : (swDoc.sweeps || []);
   } else if (phaseMode === '109b') {
-    const plan109bPath = path.join(ROOT, 'output', 'phase109b', 'sweep_plan_109b.json');
     const priorDoneSweeps = collectPriorDoneSweeps(ROOT);
-    if (fs.existsSync(plan109bPath)) {
-      const swDoc = readJsonSafe(plan109bPath, { sweeps: [] });
-      sweepTasks = (swDoc.sweeps || []).filter(t => !priorDoneSweeps[t.id]);
-    } else {
-      sweepTasks = runner.buildPhase109bSweepTasks({ priorDoneSweeps });
+    // Phase 109B.1 — rebuild the work list from the real checkpoints on every
+    // run. The committed plan is the audited artefact; replaying it would both
+    // repeat ranges the checkpoints already covered and keep any historical
+    // invalid offset alive in production.
+    sweepTasks = runner.buildPhase109bSweepTasks({ priorDoneSweeps });
+    const planAudit = auditSweepPlan(sweepTasks);
+    console.log(`[phase109b] coverage-aware sweep plan: ${sweepTasks.length} pages in ${planAudit.groups} groups (valid=${planAudit.valid})`);
+    if (!planAudit.valid) {
+      console.error(JSON.stringify({ status: 'INVALID_SWEEP_PLAN', audit: planAudit }, null, 2));
+      process.exitCode = 2;
+      return;
     }
   }
 
@@ -693,6 +766,10 @@ async function main() {
   }
   if (mode === 'build_109b') {
     await runBuild109b(path.join(ROOT, 'output', 'phase109b'));
+    return;
+  }
+  if (mode === 'build_109b_plan') {
+    await runBuild109bPlan(path.join(ROOT, 'output', 'phase109b'));
     return;
   }
   throw new Error(`Unsupported mode: ${mode}`);
