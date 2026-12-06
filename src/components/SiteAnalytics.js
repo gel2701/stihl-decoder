@@ -203,6 +203,11 @@
       'border-top:1px solid #262626',
       'padding:14px 16px',
       'box-shadow:0 -8px 30px rgba(0,0,0,.35)',
+      // A phone screen must keep showing the page behind the notice: cap the
+      // height and let long copy scroll instead of covering the content.
+      'max-height:45vh',
+      'overflow-y:auto',
+      'overscroll-behavior:contain',
       'font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif',
       'font-size:13px'
     ].join(';');
