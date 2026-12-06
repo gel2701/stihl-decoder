@@ -52,7 +52,7 @@ const reportMd = fs.readFileSync(path.join(ROOT, 'output/phase104_amazon/PHASE10
 
 const activeOffers = registryDoc.offers.filter(o => o.status === 'ACTIVE');
 const phase104Offers = activeOffers.filter(o => /^Phase 104:/.test(o.status_reason || ''));
-const prePhase104Offers = activeOffers.filter(o => !/^Phase 10[4-9]:/.test(o.status_reason || ''));
+const prePhase104Offers = activeOffers.filter(o => !/^Phase 1(?:0[4-9]|1[0-9]):/.test(o.status_reason || ''));
 
 test('Phase 104 — 1. preserves all 3,279 baseline Amazon & 7,894 eBay ACTIVE offers and expands cleanly', () => {
   assert.strictEqual(baseline.amazon.active_total, 3279);

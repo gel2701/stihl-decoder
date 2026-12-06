@@ -26,7 +26,11 @@ import { STRONG_MULTIPACK_RE } from './phase95_screener.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const OUT104 = path.join(ROOT, 'output', 'phase104_amazon');
+// Later Amazon phases reuse this engine by overriding the output directory, so every
+// phase keeps its own queue, ledger, caches and batch reports without touching earlier ones.
+const PHASE_OUT_DIR = process.env.AMAZON_PHASE_OUT_DIR || 'output/phase104_amazon';
+const OUT104 = path.join(ROOT, PHASE_OUT_DIR);
+const PHASE_NAME = process.env.AMAZON_PHASE_NAME || '104_amazon';
 fs.mkdirSync(OUT104, { recursive: true });
 
 const readOpt = (rel, fb = {}) => {
@@ -239,7 +243,7 @@ function main() {
 
   // Merge all historical search/check/dealer caches through Phase 103
   const shNl = {}, shDe = {}, ckNl = {}, ckDe = {}, dealerMerged = {};
-  const cachePhases = ['phase87', 'phase87_1', 'phase87_2', 'phase87_3', 'phase88', 'phase89', 'phase90', 'phase92', 'phase93', 'phase94', 'phase95', 'phase100_amazon', 'phase101_amazon', 'phase102_amazon', 'phase103_amazon'];
+  const cachePhases = ['phase87', 'phase87_1', 'phase87_2', 'phase87_3', 'phase88', 'phase89', 'phase90', 'phase92', 'phase93', 'phase94', 'phase95', 'phase100_amazon', 'phase101_amazon', 'phase102_amazon', 'phase103_amazon', 'phase104_amazon'];
   for (const ph of cachePhases) {
     Object.assign(shNl, readOpt(`output/${ph}/search_hits_amazon_nl.json`, {}));
     Object.assign(shDe, readOpt(`output/${ph}/search_hits_amazon_de.json`, {}));
@@ -256,10 +260,17 @@ function main() {
     ? fs.readdirSync(batchesDir103).filter(f => f.endsWith('.json'))
         .sort((a, b) => fs.statSync(path.join(batchesDir103, b)).mtimeMs - fs.statSync(path.join(batchesDir103, a)).mtimeMs)
     : [];
+  const batchesDir104 = path.join(ROOT, 'output', 'phase104_amazon', 'batches');
+  const batchFiles104 = fs.existsSync(batchesDir104)
+    ? fs.readdirSync(batchesDir104).filter(f => f.endsWith('.json'))
+        .sort((a, b) => fs.statSync(path.join(batchesDir104, b)).mtimeMs - fs.statSync(path.join(batchesDir104, a)).mtimeMs)
+    : [];
 
   const openNeSlots = new Map();
-  // Start from latest Phase 103 batch (matches remaining_needs_evidence_slots=564) and merge earlier Phase 103/102 NE entries
+  // Rebuild the open NEEDS_EVIDENCE pool from the newest recorded batches (Phase 104 newest,
+  // then Phase 103/102) so a later phase continues the same backlog instead of re-deriving it.
   const neFiles = [
+    ...batchFiles104.map(f => `output/phase104_amazon/batches/${f}`),
     ...batchFiles103.map(f => `output/phase103_amazon/batches/${f}`),
     'output/phase102_amazon/batches/batch_search_group_a_reserve_0_200_amazon.de.json'
   ];
@@ -275,7 +286,9 @@ function main() {
       }
     }
   }
-  const latest103Doc = batchFiles103.length ? readOpt(`output/phase103_amazon/batches/${batchFiles103[0]}`, { needs_evidence: [] }) : { needs_evidence: [] };
+  const latestBatchDir = batchFiles104.length ? 'phase104_amazon' : 'phase103_amazon';
+  const latestBatchFile = batchFiles104.length ? batchFiles104[0] : (batchFiles103[0] || null);
+  const latest103Doc = latestBatchFile ? readOpt(`output/${latestBatchDir}/batches/${latestBatchFile}`, { needs_evidence: [] }) : { needs_evidence: [] };
   const latest103OpenSet = new Set();
   for (const x of (latest103Doc.needs_evidence || [])) {
     const pn = norm(x.part_number);
@@ -495,7 +508,7 @@ function main() {
   // 3. Baseline & Persistent Evidence Ledger
   // =========================================================================
   const baseline = {
-    phase: '104_amazon',
+    phase: PHASE_NAME,
     generated_at: new Date().toISOString(),
     amazon: {
       active_total: amActive.length,
@@ -535,7 +548,7 @@ function main() {
   };
 
   const ledger = {
-    phase: '104_amazon',
+    phase: PHASE_NAME,
     updated_at: new Date().toISOString(),
     blocked_routes: prevLedger.blocked_routes || {},
     strategy_metrics: prevLedger.strategy_metrics || {},
@@ -603,7 +616,7 @@ function main() {
   };
 
   const queueDoc = {
-    phase: '104_amazon',
+    phase: PHASE_NAME,
     generated_at: new Date().toISOString(),
     baseline,
     summary,
