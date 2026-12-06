@@ -33,7 +33,12 @@
     "activate:de2": "EBAY_ENABLED=true node scripts/de2_activate_ebay_de.mjs",
     "activate:de2b": "EBAY_ENABLED=true node scripts/de2b_enrich_ebay_de.mjs",
     "audit:de2b": "node scripts/de2b_audit_de_active.mjs",
-    "test:de2": "node tests/de2_de_activation.test.js"
+    "test:de2": "node tests/de2_de_activation.test.js",
+    "audit:de3": "node scripts/de3_launch_readiness.mjs",
+    "audit:de3:launch": "node scripts/de3_launch_readiness.mjs --require-launch",
+    "coverage:de3": "node scripts/de3_pilot_de_coverage.mjs",
+    "amazon:de3": "node scripts/de3_amazon_creators_probe.mjs",
+    "test:de3": "node tests/de3_german_launch_readiness.test.js"
   },
   "keywords": [
     "stihl",

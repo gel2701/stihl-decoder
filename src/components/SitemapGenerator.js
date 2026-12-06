@@ -95,6 +95,8 @@ export function generateSitemapXml(baseUrl = PRIMARY_ORIGIN, database = {}) {
   // URL count is unchanged and no unapproved page is advertised to crawlers.
   if (isDeIndexApproved()) {
     urls.push({ loc: `${baseUrl}/de/`, priority: '0.9', changefreq: 'weekly' });
+    urls.push({ loc: `${baseUrl}/de/impressum/`, priority: '0.3', changefreq: 'yearly' });
+    urls.push({ loc: `${baseUrl}/de/datenschutz/`, priority: '0.3', changefreq: 'yearly' });
     getDePublishedModels(database).forEach((model) => {
       const deModelPath = getDeModelPath(model);
       const dePartsPath = getDeModelPartsPath(model);

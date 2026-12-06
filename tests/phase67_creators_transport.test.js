@@ -22,9 +22,9 @@ async function run() {
   assert.equal(calls[0].options.redirect, 'manual');
   assert.ok(calls[0].options.signal instanceof AbortSignal);
   assert.equal(calls[1].url, 'https://creatorsapi.amazon/catalog/v1/getItems');
-  assert.deepEqual(JSON.parse(calls[1].options.body), { itemIds: [item.asin], itemIdType: 'ASIN', marketplace: 'www.amazon.nl', partnerTag: 'my-tag', resources: ['itemInfo.title'] });
+  assert.deepEqual(JSON.parse(calls[1].options.body), { itemIds: [item.asin], itemIdType: 'ASIN', marketplace: 'amazon.nl', partnerTag: 'my-tag', resources: ['itemInfo.title'] });
   assert.equal(calls[1].options.headers.Authorization, 'Bearer private-token');
-  assert.equal(calls[1].options.headers['x-marketplace'], 'www.amazon.nl');
+  assert.equal(calls[1].options.headers['x-marketplace'], 'amazon.nl');
   assert.equal((await client.searchItems({ keywords: 'saw', resources: ['itemInfo.title'] })).searchResult.items[0].detailPageURL, item.detailPageURL);
   assert.equal(calls.length, 3);
   assert.equal(calls[2].url, 'https://creatorsapi.amazon/catalog/v1/searchItems');
@@ -73,7 +73,7 @@ async function run() {
   await assert.rejects(badToken(request), { code: 'CREATORS_INVALID_RESPONSE' });
   const de = createAmazonCreatorsTransport({ ...config, marketplace: 'amazon.de', fetch });
   await de({ ...request, marketplace: 'amazon.de' });
-  assert.equal(calls.at(-1).options.headers['x-marketplace'], 'www.amazon.de');
+  assert.equal(calls.at(-1).options.headers['x-marketplace'], 'amazon.de');
   console.log('Phase 67 Creators transport: PASS');
 }
 

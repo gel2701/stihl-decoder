@@ -120,6 +120,7 @@ import {
   renderGermanLegalPage,
   renderGermanNotFoundPage
 } from './src/components/de/GermanPages.js';
+import { renderGermanImprintPage, renderGermanPrivacyPage } from './src/components/de/GermanLegalPages.js';
 import { isDePilotModel, isDeIndexApproved } from './src/i18n/dePublication.js';
 import { validateFeedbackSubmission, saveFeedbackEntry } from './src/feedback/FeedbackStore.js';
 
@@ -457,7 +458,8 @@ const server = http.createServer(async (req, res) => {
     }
 
     // Canonical trailing-slash form for the fixed German entry points.
-    if (pathname === '/de/modelle' || pathname === '/de/seriennummer' || pathname === '/de/rechtliches') {
+    if (pathname === '/de/modelle' || pathname === '/de/seriennummer' || pathname === '/de/rechtliches' ||
+        pathname === '/de/impressum' || pathname === '/de/datenschutz') {
       res.writeHead(301, { Location: `${PRIMARY_ORIGIN}${pathname}/` });
       res.end();
       return;
@@ -478,6 +480,19 @@ const server = http.createServer(async (req, res) => {
 
     if (pathname === '/de/rechtliches/') {
       sendGermanHtml(renderGermanLegalPage());
+      return;
+    }
+
+    // Phase DE-3: full Anbieterkennzeichnung (§ 5 DDG) and Datenschutzerklärung.
+    // Both read the operator identity from the environment; a missing mandatory
+    // field is rendered as a visible blocker, never as an invented value.
+    if (pathname === '/de/impressum/') {
+      sendGermanHtml(renderGermanImprintPage());
+      return;
+    }
+
+    if (pathname === '/de/datenschutz/') {
+      sendGermanHtml(renderGermanPrivacyPage());
       return;
     }
 

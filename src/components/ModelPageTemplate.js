@@ -16,7 +16,7 @@ import { renderModelKnowledgeBlockHtml } from './ModelKnowledgeBlock.js';
 import { renderModelSearchIntentBlockHtml } from './ModelSearchIntentBlock.js';
 import { buildModelSeoProfile } from '../seo/ModelSeoProfile.js';
 import { buildAlternatePaths } from '../i18n/locales.js';
-import { getDeModelPath } from '../i18n/dePublication.js';
+import { getDeModelPath, isDeIndexApproved } from '../i18n/dePublication.js';
 import { getSearchIntentSignalsForModel } from '../seo/KeywordIntelligence.js';
 import {
   buildPublicEvidenceFields,
@@ -197,7 +197,11 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
   // Phase DE-1: only models published in the German pilot get hreflang alternates
   // and a language switch, so no alternate points to a non-existent German page.
   const germanModelPath = getDeModelPath(model);
-  const alternatePaths = germanModelPath && categorySlug ? buildAlternatePaths(`/${categorySlug}/${slug}/`) : null;
+  // hreflang is reciprocal: it is only emitted once the German twin may be
+  // indexed, so the Dutch head never advertises a noindex page.
+  const alternatePaths = isDeIndexApproved() && germanModelPath && categorySlug
+    ? buildAlternatePaths(`/${categorySlug}/${slug}/`)
+    : null;
   const safeModelPath = getSafeModelPath(model);
   const safePartsPath = getSafeModelPartsPath(model);
   const hasParts = Boolean(safePartsPath && PartCatalogResolver.hasPartsForModel(model, database));
