@@ -1,0 +1,121 @@
+{
+  "phase": "DE-3",
+  "generated_at": "2026-12-06T18:45:19.304Z",
+  "mode": "MOCK",
+  "marketplace": "www.amazon.de",
+  "credentials": {
+    "configured": false,
+    "missing_env_vars": [
+      "AMAZON_CREATORS_CLIENT_ID",
+      "AMAZON_CREATORS_CLIENT_SECRET",
+      "AMAZON_CREATORS_PARTNER_TAG_DE",
+      "AMAZON_CREATORS_CREDENTIAL_VERSION"
+    ],
+    "credential_version_required": "3.2",
+    "partner_tag_present": true
+  },
+  "request": {
+    "operations": [
+      "GetItems",
+      "SearchItems"
+    ],
+    "rate_limit": {
+      "per_second": 2,
+      "daily": 5000
+    },
+    "error": null
+  },
+  "sample": {
+    "requested_asins": [
+      "B00LAHKLBU",
+      "B077X8JMG9",
+      "B071J6WTSR"
+    ],
+    "returned_items": [
+      {
+        "asin": "B00LAHKLBU",
+        "title": "STIHL Ersatzteil Beispiel 1",
+        "availability": "Auf Lager",
+        "detail_page": "https://www.amazon.de/dp/B00LAHKLBU"
+      },
+      {
+        "asin": "B077X8JMG9",
+        "title": "STIHL Ersatzteil Beispiel 2",
+        "availability": "Auf Lager",
+        "detail_page": "https://www.amazon.de/dp/B077X8JMG9"
+      },
+      {
+        "asin": "B071J6WTSR",
+        "title": "STIHL Ersatzteil Beispiel 3",
+        "availability": "Auf Lager",
+        "detail_page": "https://www.amazon.de/dp/B071J6WTSR"
+      }
+    ],
+    "search_results": 1
+  },
+  "evaluation": {
+    "without_german_shipping_proof": {
+      "status": "NEEDS_EVIDENCE",
+      "activatable": false,
+      "reason": "Availability aus der Creators API ist kein Liefernachweis nach Deutschland."
+    },
+    "with_german_shipping_proof": {
+      "status": "ELIGIBLE_FOR_TWO_GATE",
+      "activatable": true,
+      "reason": "ASIN-Identität + DE-Liefernachweis vorhanden."
+    },
+    "shipping_evidence_available_from_api": false
+  },
+  "checks": [
+    {
+      "id": "creators.request_ok",
+      "ok": true,
+      "detail": "GetItems en SearchItems uitgevoerd."
+    },
+    {
+      "id": "creators.get_items_shape",
+      "ok": true,
+      "detail": "GetItems leverde 3 item(s)."
+    },
+    {
+      "id": "creators.search_shape",
+      "ok": true,
+      "detail": "SearchItems leverde 1 item(s)."
+    },
+    {
+      "id": "creators.oauth_grant",
+      "ok": true,
+      "detail": "Tokenaanvraag gebruikt client_credentials met scope creatorsapi::default."
+    },
+    {
+      "id": "creators.marketplace_header",
+      "ok": true,
+      "detail": "Marketplace in request = amazon.de"
+    },
+    {
+      "id": "creators.partner_tag",
+      "ok": true,
+      "detail": "Partner-tag wordt per request meegegeven."
+    },
+    {
+      "id": "amazon.availability_is_not_shipping",
+      "ok": true,
+      "detail": "„Auf Lager\" alleen maakt een Amazon.de-kandidaat niet activeerbaar."
+    },
+    {
+      "id": "amazon.identity_and_shipping_split",
+      "ok": true,
+      "detail": "Pas ASIN-identiteit + apart DE-leveringsbewijs geeft een activeerbare kandidaat."
+    }
+  ],
+  "summary": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0
+  },
+  "notes": [
+    "De Creators API levert product- en beschikbaarheidsgegevens; een Duitse leveringsbevestiging moet apart worden vastgesteld.",
+    "In MOCK-modus is geen enkel netwerkverzoek naar Amazon gedaan en is geen sleutel gebruikt.",
+    "Zet de vier env-variabelen in de productieomgeving (nooit in Git) en draai dit script met --real voor de echte controle."
+  ]
+}

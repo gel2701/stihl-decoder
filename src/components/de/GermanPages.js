@@ -31,6 +31,7 @@ import { decodeStihlCode } from '../../decoder.js';
 import { renderAffiliateDisclosureHtml } from '../../affiliate/AffiliateDisclosure.js';
 import { MARKET_SHIPPING_STATUS } from '../../affiliate/MarketContext.js';
 import { DE_PREFIX } from '../../i18n/locales.js';
+import { getGermanLegalProfile, getGermanLegalBlockers } from '../../legal/germanLegalProfile.js';
 
 const t = (key, vars) => translate('de-DE', key, vars);
 
@@ -431,12 +432,28 @@ export function renderGermanModelPage(model, database = {}) {
     ${renderAffiliateDisclosureHtml({ locale: 'de-DE' })}
   `;
 
-  const jsonLdData = buildGermanJsonLd({
+    const jsonLdData = buildGermanJsonLd({
     path,
     name: `STIHL ${model.model_name}`,
     description: t('model.description', { model: model.model_name }),
     breadcrumbs: renderGermanBreadcrumbItems(breadcrumbItems)
   });
+
+  // FAQ structured data is added only for the question that is visibly answered
+  // on this page, so the markup never asserts content the visitor cannot read.
+  if (hasMachineSerial(model) && Array.isArray(jsonLdData['@graph'])) {
+    jsonLdData['@graph'].push({
+      '@type': 'FAQPage',
+      mainEntity: [{
+        '@type': 'Question',
+        name: t('model.serialLocation'),
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: getDeSerialLocationAnswer(categorySlug)
+        }
+      }]
+    });
+  }
 
   return renderGermanDocument({
     title: `${t('model.title', { model: model.model_name })}: ${t('model.specs')} & ${t('common.parts')} | STIHLDecoder`,
@@ -482,7 +499,15 @@ export function renderGermanModelPartsPage(model, database = {}) {
   const sectionsHtml = sections.length > 0
     ? sections.map((section, sectionIndex) => `
       <section class="space-y-3" data-de-parts-section="${escapeHtml(section.name || section.key || 'section')}">
-        <h2 class="text-lg font-bold text-white border-b border-gray-800 pb-2">${escapeHtml(t('parts.section'))}: ${escapeHtml(section.name || t('parts.section'))}</h2>
+        <h2 class="text-lg font-bold text-white border-b border-gray-800 pb-2">${(() => {
+          const sectionLabel = String(section.name || '').trim();
+          const genericLabel = t('parts.section');
+          // Never render "Baugruppe: Baugruppe" when the catalog section is unnamed
+          // or already carries the generic label.
+          return sectionLabel && sectionLabel.toLowerCase() !== String(genericLabel).toLowerCase()
+            ? `${escapeHtml(genericLabel)}: ${escapeHtml(sectionLabel)}`
+            : escapeHtml(genericLabel);
+        })()}</h2>
         <div class="space-y-2">
           ${(section.parts || []).map((part, index) => `
             <article class="bg-gray-900 border border-gray-800 rounded-xl p-3 space-y-2" data-de-part="${escapeHtml(part.part_number || '')}">
@@ -784,6 +809,23 @@ export function renderGermanDecoderPage(database = {}, { input = '' } = {}) {
  * @returns {string}
  */
 export function renderGermanLegalPage() {
+  const profile = getGermanLegalProfile();
+  const openBlockers = getGermanLegalBlockers(profile).filter(blocker => blocker.mandatory);
+  const providerHtml = `
+      <div class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-2 text-xs" data-legal-provider="${profile.ready ? 'complete' : 'incomplete'}">
+        <h2 class="text-lg font-bold text-white">${escapeHtml(t('legal.imprintHeading'))}</h2>
+        <p class="text-gray-200"><strong>${escapeHtml(profile.companyName || profile.operatorName)}</strong></p>
+        ${profile.addressLines.length > 0
+          ? `<p class="text-gray-300">${profile.addressLines.map(line => escapeHtml(line)).join('<br>')}</p>`
+          : `<p class="text-amber-300/90">${escapeHtml(t('legal.valueMissing'))}</p>`}
+        <p class="text-gray-300">E-Mail: ${profile.email ? escapeHtml(profile.email) : `<span class="text-amber-300/90">${escapeHtml(t('legal.valueMissing'))}</span>`}</p>
+        ${openBlockers.length > 0 ? `<p class="text-2xs text-amber-200/80">${escapeHtml(t('legal.blockerBody'))}</p>` : ''}
+        <div class="flex flex-wrap gap-2 pt-1 text-2xs">
+          <a href="/de/impressum/" class="px-3 py-2 rounded-lg bg-orange-600 hover:bg-orange-500 text-white font-bold transition">${escapeHtml(t('legal.imprintTitle'))} →</a>
+          <a href="/de/datenschutz/" class="px-3 py-2 rounded-lg bg-gray-900 hover:bg-gray-800 border border-gray-700 text-gray-200 font-semibold transition">${escapeHtml(t('legal.privacyTitle'))} →</a>
+        </div>
+      </div>`;
+
   const body = `
     <section class="space-y-3">
       ${renderGermanBreadcrumbs([
@@ -797,20 +839,13 @@ export function renderGermanLegalPage() {
 
     ${renderAffiliateDisclosureHtml({ locale: 'de-DE' })}
 
+    ${providerHtml}
+
     <section class="space-y-3 text-xs">
-      <div class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-2">
-        <h2 class="text-lg font-bold text-white">${escapeHtml(t('legal.affiliateHeading'))}</h2>
-        <p class="text-gray-300 leading-relaxed">${escapeHtml(t('affiliate.disclosureText'))}</p>
-        <p class="text-gray-300 leading-relaxed">${escapeHtml(t('affiliate.amazon'))}</p>
-      </div>
-      <div class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-2">
-        <h2 class="text-lg font-bold text-white">${escapeHtml(t('legal.imprintHeading'))}</h2>
-        <p class="text-gray-300 leading-relaxed">${escapeHtml(t('legal.imprintBody'))}</p>
-      </div>
       <div class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-2">
         <h2 class="text-lg font-bold text-white">${escapeHtml(t('legal.privacyHeading'))}</h2>
         <p class="text-gray-300 leading-relaxed">${escapeHtml(t('legal.privacyBody'))}</p>
-        <a href="/privacy" hreflang="nl-NL" lang="nl" class="text-orange-400 hover:underline">${escapeHtml(t('affiliate.privacyLink'))} →</a>
+        <a href="/de/datenschutz/" class="text-orange-400 hover:underline">${escapeHtml(t('legal.privacyTitle'))} →</a>
       </div>
       <div class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-2">
         <h2 class="text-lg font-bold text-white">${escapeHtml(t('legal.liabilityHeading'))}</h2>

@@ -259,19 +259,30 @@ test('sitemap keeps the Dutch set unchanged and adds German URLs only after appr
 });
 
 // --------------------------------------------------------------- German rendering
-test('German homepage renders German HTML with canonical, hreflang and noindex preview', () => {
+test('German homepage renders German HTML with canonical, noindex and gated hreflang', () => {
   delete process.env.DE_INDEX_APPROVED;
   const html = renderGermanHomePage(database);
   assert.ok(html.startsWith('<!DOCTYPE html>'));
   assert.ok(html.includes('<html lang="de"'));
   assert.ok(html.includes('<link rel="canonical" href="https://www.stihldecoder.nl/de/">'));
-  assert.ok(html.includes('hreflang="nl-NL" href="https://www.stihldecoder.nl/"'));
-  assert.ok(html.includes('hreflang="de-DE" href="https://www.stihldecoder.nl/de/"'));
-  assert.ok(html.includes('hreflang="x-default"'));
+  // hreflang may only point at indexable twins: while the German page is
+  // noindex, no alternate is emitted in either direction (DE-3).
+  assert.equal(html.includes('<link rel="alternate" hreflang="de-DE"'), false);
   assert.ok(html.includes('<meta name="robots" content="noindex, follow">'));
   assert.ok(html.includes('Ersatzteile'));
   assert.ok(html.includes('Motorsägen'));
   assert.ok(html.includes('Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.'));
+
+  process.env.DE_INDEX_APPROVED = 'true';
+  try {
+    const approved = renderGermanHomePage(database);
+    assert.ok(approved.includes('hreflang="nl-NL" href="https://www.stihldecoder.nl/"'));
+    assert.ok(approved.includes('hreflang="de-DE" href="https://www.stihldecoder.nl/de/"'));
+    assert.ok(approved.includes('hreflang="x-default"'));
+    assert.ok(approved.includes('<meta name="robots" content="index, follow">'));
+  } finally {
+    delete process.env.DE_INDEX_APPROVED;
+  }
 });
 
 test('German model page shows canonical values unchanged and links the German parts page', () => {
@@ -341,12 +352,22 @@ test('German legal page and 404 page render, and 404 is always noindex', () => {
 });
 
 // ------------------------------------------------------------- Dutch regression
-test('Dutch model page keeps its URL, canonical and language, and gains German alternates only for pilot models', () => {
+test('Dutch model page keeps its URL, canonical and language, and gains German alternates only for approved pilot models', () => {
+  delete process.env.DE_INDEX_APPROVED;
   const pilotHtml = renderModelPageHtml(ms170, database, 'https://www.stihldecoder.nl');
   assert.ok(pilotHtml.includes('<html lang="nl"'));
   assert.ok(pilotHtml.includes('<link rel="canonical" href="https://www.stihldecoder.nl/kettingzagen/ms-170/">'));
-  assert.ok(pilotHtml.includes('hreflang="de-DE" href="https://www.stihldecoder.nl/de/kettingzagen/ms-170/"'));
+  assert.equal(pilotHtml.includes('<link rel="alternate" hreflang="de-DE"'), false,
+    'no alternate to a noindex German page');
   assert.ok(pilotHtml.includes('Bevestigde compatibiliteit') || pilotHtml.includes('Serienummer'));
+
+  process.env.DE_INDEX_APPROVED = 'true';
+  try {
+    const approvedHtml = renderModelPageHtml(ms170, database, 'https://www.stihldecoder.nl');
+    assert.ok(approvedHtml.includes('hreflang="de-DE" href="https://www.stihldecoder.nl/de/kettingzagen/ms-170/"'));
+  } finally {
+    delete process.env.DE_INDEX_APPROVED;
+  }
 
   const outsidePilot = database.models.find(model => model.slug === 'ms-150');
   if (outsidePilot) {
