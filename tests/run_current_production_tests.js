@@ -195,6 +195,7 @@ export const currentProductionSuites = [
   'tests/de1_german_market.test.js',
   'tests/de2_de_activation.test.js',
   'tests/de3_german_launch_readiness.test.js',
+  'tests/de4_german_production_launch.test.js',
   'tests/passport_model_data_integrity.test.js'
 ];
 

@@ -66,7 +66,7 @@ export const SITE_ANALYTICS_TAGS = `
       }
     })();
   </script>
-  <script defer src="/src/components/SiteAnalytics.js?v=de3-1" data-stihl-site-analytics="1"></script>`;
+  <script defer src="/src/components/SiteAnalytics.js?v=de4-1" data-stihl-site-analytics="1"></script>`;
 
 export function injectSiteAnalyticsIntoHtml(html, testMode = false) {
   if (typeof html !== 'string' || !html) return html;
