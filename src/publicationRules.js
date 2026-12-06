@@ -117,17 +117,27 @@ export function getFuelTypeCode(model) {
       ? model.power_source.toUpperCase()
       : (typeof model?.basic_classification?.power_source === 'string' ? model.basic_classification.power_source.toUpperCase() : null));
 
-  if (powerSource === 'BATTERY' || (rawFuelType && rawFuelType.startsWith('BATTERY'))) {
+  const engineType = typeof model?.engine_type === 'string'
+    ? model.engine_type.toUpperCase()
+    : (typeof model?.basic_classification?.engine_type === 'string' ? model.basic_classification.engine_type.toUpperCase() : null);
+  const fuelLabel = typeof model?.fuel_type_label === 'string' ? model.fuel_type_label : '';
+
+  if (powerSource === 'BATTERY' || (rawFuelType && rawFuelType.startsWith('BATTERY')) || /\baccu\b/i.test(fuelLabel)) {
     return 'BATTERY';
   }
-  if (powerSource === 'ELECTRIC' || (rawFuelType && rawFuelType.startsWith('ELECTRIC'))) {
+  if (powerSource === 'ELECTRIC' || powerSource === 'ELECTRIC_CORDED' || (rawFuelType && (rawFuelType.startsWith('ELECTRIC') || rawFuelType === 'MAINS_ELECTRIC' || rawFuelType === 'CORDED_ELECTRIC'))) {
     return 'ELECTRIC';
   }
-  if (powerSource === 'GASOLINE' || powerSource === 'PETROL' || rawFuelType === 'PETROL_2STROKE' || rawFuelType === 'PETROL_OIL_MIX') {
+  if (rawFuelType === 'PETROL_4MIX' || engineType === 'STIHL_4_MIX' || /4-MIX/i.test(fuelLabel)) {
+    return 'PETROL_4MIX';
+  }
+  if (rawFuelType === 'PETROL_2STROKE' || rawFuelType === 'PETROL_OIL_MIX' || engineType === 'COMBUSTION_2_STROKE') {
     return 'PETROL_2STROKE';
   }
-  if (rawFuelType === 'PETROL_4MIX') {
-    return 'PETROL_4MIX';
+  if (powerSource === 'GASOLINE' || powerSource === 'PETROL' || rawFuelType === 'PETROL') {
+    return model?.machine_type && /MOWER|TILLER|PUMP|SHREDDER/i.test(String(model.machine_type))
+      ? 'PETROL'
+      : 'PETROL_2STROKE';
   }
 
   // Phase 56L: Fallback to verified STIHL model-family drive resolution

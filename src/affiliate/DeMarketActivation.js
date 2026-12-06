@@ -109,6 +109,56 @@ export function isDeEvidenceFresh(evidence, now = Date.now(), maxAgeMs = DE_EVID
  * @param {string} rawUrl
  * @returns {boolean}
  */
+function formatPart(part) {
+  return `${part.slice(0, 4)} ${part.slice(4, 7)} ${part.slice(7)}`;
+}
+
+function titleQuery(title, part) {
+  const tokens = String(title || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9äöüß\s]/gi, ' ')
+    .split(/\s+/)
+    .filter(token => token.length >= 4 && !/^\d+$/.test(token) && token !== 'stihl');
+  const unique = [...new Set(tokens)].slice(0, 3);
+  if (!unique.length) return '';
+  return `${unique.join(' ')} ${formatPart(part)}`;
+}
+
+/**
+ * Phase DE-2B — query ladder for a candidate the first (part-number) lookup did
+ * not return as deliverable to Germany. Every rung is a different search, never
+ * a repetition of one already tried, so a candidate is only re-examined with new
+ * information.
+ *
+ * @param {Object} params
+ * @param {string} params.partNumber 11-digit part number
+ * @param {string} [params.title] listing title
+ * @param {string} [params.gtin] stored GTIN/EAN
+ * @param {boolean} [params.gtinValid] caller validated the GTIN syntax
+ * @param {string[]} [params.triedStrategies] strategies already attempted
+ * @param {number} [params.maxQueries=3]
+ * @returns {Array<{ strategy: string, query: string }>}
+ */
+export function buildDeQueryLadder(params = {}) {
+  const part = String(params.partNumber || '').replace(/[\s-]/g, '');
+  if (!/^\d{11}$/.test(part)) return [];
+  const tried = new Set(Array.isArray(params.triedStrategies) ? params.triedStrategies : []);
+  const maxQueries = Math.max(1, Math.min(4, Number(params.maxQueries) || 3));
+  const ladder = [];
+  if (!tried.has('part')) ladder.push({ strategy: 'part', query: formatPart(part) });
+  const gtin = String(params.gtin || '').trim();
+  if (params.gtinValid === true && /^\d{8,14}$/.test(gtin) && !tried.has('gtin')) {
+    ladder.push({ strategy: 'gtin', query: gtin });
+  }
+  if (!tried.has('stihl-part')) ladder.push({ strategy: 'stihl-part', query: `STIHL ${part}` });
+  if (!tried.has('dashed')) ladder.push({ strategy: 'dashed', query: `${part.slice(0, 4)}-${part.slice(4, 7)}-${part.slice(7)}` });
+  if (!tried.has('title')) {
+    const query = titleQuery(params.title, part);
+    if (query) ladder.push({ strategy: 'title', query });
+  }
+  return ladder.slice(0, maxQueries);
+}
+
 export function isGermanAffiliateUrl(rawUrl) {
   const result = validateEbayAffiliateUrl(rawUrl);
   if (!result || result.valid !== true) return false;

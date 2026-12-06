@@ -31,6 +31,8 @@
     "report:de1": "node scripts/de1_market_report.mjs",
     "test:de1": "node tests/de1_german_market.test.js",
     "activate:de2": "EBAY_ENABLED=true node scripts/de2_activate_ebay_de.mjs",
+    "activate:de2b": "EBAY_ENABLED=true node scripts/de2b_enrich_ebay_de.mjs",
+    "audit:de2b": "node scripts/de2b_audit_de_active.mjs",
     "test:de2": "node tests/de2_de_activation.test.js"
   },
   "keywords": [
