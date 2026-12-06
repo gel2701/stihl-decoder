@@ -1,0 +1,377 @@
+{
+  "phase": "DE-3",
+  "generated_at": "2026-12-06T18:55:47.395Z",
+  "de_index_approved": false,
+  "inventory": {
+    "ebay_records": 7894,
+    "active_total": 11358,
+    "active_nl": 11340,
+    "active_de": 2031,
+    "ebay_active_de": 2031,
+    "ebay_de_parts": 908,
+    "amazon_records": 3520,
+    "amazon_active": 3464,
+    "pilot_models": 24
+  },
+  "legal": {
+    "ready": false,
+    "blockers": [
+      {
+        "field": "address",
+        "label_de": "Ladungsfähige Postanschrift",
+        "env_var": "LEGAL_POSTAL_ADDRESS",
+        "mandatory": true
+      },
+      {
+        "field": "email",
+        "label_de": "E-Mail-Adresse",
+        "env_var": "LEGAL_CONTACT_EMAIL",
+        "mandatory": true
+      },
+      {
+        "field": "phone",
+        "label_de": "Telefonnummer (optional)",
+        "env_var": "LEGAL_PHONE",
+        "mandatory": false
+      },
+      {
+        "field": "registry",
+        "label_de": "Handelsregistereintrag (falls vorhanden)",
+        "env_var": "LEGAL_COMMERCIAL_REGISTER",
+        "mandatory": false
+      },
+      {
+        "field": "vatId",
+        "label_de": "Umsatzsteuer-Identifikationsnummer (falls vorhanden)",
+        "env_var": "LEGAL_VAT_ID",
+        "mandatory": false
+      },
+      {
+        "field": "responsiblePerson",
+        "label_de": "Verantwortliche Person nach § 18 Abs. 2 MStV",
+        "env_var": "LEGAL_RESPONSIBLE_PERSON",
+        "mandatory": false
+      }
+    ],
+    "operator_name": "Gellius Snippe",
+    "site": "https://www.stihldecoder.nl"
+  },
+  "checks": [
+    {
+      "id": "inventory.de_active_min",
+      "ok": true,
+      "detail": "DE ACTIVE = 2031 (verwacht ≥ 2.031)"
+    },
+    {
+      "id": "inventory.de_parts_min",
+      "ok": true,
+      "detail": "Unieke onderdelen met DE-link = 908 (verwacht ≥ 908)"
+    },
+    {
+      "id": "inventory.nl_active_min",
+      "ok": true,
+      "detail": "NL ACTIVE = 11340 (verwacht ≥ 11.328)"
+    },
+    {
+      "id": "inventory.pilot_models",
+      "ok": true,
+      "detail": "Pilotmodellen = 24 (verwacht 24)"
+    },
+    {
+      "id": "legal.profile_complete",
+      "ok": false,
+      "detail": "Ontbrekende verplichte gegevens: LEGAL_POSTAL_ADDRESS, LEGAL_CONTACT_EMAIL",
+      "blockers": [
+        {
+          "field": "address",
+          "label_de": "Ladungsfähige Postanschrift",
+          "env_var": "LEGAL_POSTAL_ADDRESS",
+          "mandatory": true
+        },
+        {
+          "field": "email",
+          "label_de": "E-Mail-Adresse",
+          "env_var": "LEGAL_CONTACT_EMAIL",
+          "mandatory": true
+        },
+        {
+          "field": "phone",
+          "label_de": "Telefonnummer (optional)",
+          "env_var": "LEGAL_PHONE",
+          "mandatory": false
+        },
+        {
+          "field": "registry",
+          "label_de": "Handelsregistereintrag (falls vorhanden)",
+          "env_var": "LEGAL_COMMERCIAL_REGISTER",
+          "mandatory": false
+        },
+        {
+          "field": "vatId",
+          "label_de": "Umsatzsteuer-Identifikationsnummer (falls vorhanden)",
+          "env_var": "LEGAL_VAT_ID",
+          "mandatory": false
+        },
+        {
+          "field": "responsiblePerson",
+          "label_de": "Verantwortliche Person nach § 18 Abs. 2 MStV",
+          "env_var": "LEGAL_RESPONSIBLE_PERSON",
+          "mandatory": false
+        }
+      ],
+      "launchBlockerOnly": true
+    },
+    {
+      "id": "legal.imprint_http",
+      "ok": true,
+      "detail": "GET /de/impressum/ = 200"
+    },
+    {
+      "id": "legal.imprint_required_sections",
+      "ok": true,
+      "detail": "Impressum bevat Anbieterkennzeichnung, Anschrift, Kontakt en verantwoordelijke persoon."
+    },
+    {
+      "id": "legal.privacy_http",
+      "ok": true,
+      "detail": "GET /de/datenschutz/ = 200"
+    },
+    {
+      "id": "legal.privacy_required_sections",
+      "ok": true,
+      "detail": "Datenschutz noemt DSGVO-grondslagen, GA4, Clarity, affiliate-links, lokale opslag en rechten."
+    },
+    {
+      "id": "legal.hub_links",
+      "ok": true,
+      "detail": "Rechtliches-hub linkt naar Impressum en Datenschutz."
+    },
+    {
+      "id": "legal.no_invented_address",
+      "ok": true,
+      "detail": "Geen voorbeeldadres in de juridische pagina's."
+    },
+    {
+      "id": "seo.home.title",
+      "ok": true,
+      "detail": "Titel (71 tekens): STIHLDecoder — unabhängiger STIHL Seriennummern- und Ersatzteil-Decoder"
+    },
+    {
+      "id": "seo.home.description",
+      "ok": true,
+      "detail": "Description (149 tekens)."
+    },
+    {
+      "id": "seo.home.canonical",
+      "ok": true,
+      "detail": "Canonical = https://www.stihldecoder.nl/de/"
+    },
+    {
+      "id": "seo.home.robots",
+      "ok": true,
+      "detail": "Meta robots = noindex, follow (DE_INDEX_APPROVED=false)"
+    },
+    {
+      "id": "seo.home.h1",
+      "ok": true,
+      "detail": "Aantal h1 = 1"
+    },
+    {
+      "id": "seo.home.jsonld",
+      "ok": true,
+      "detail": "JSON-LD blokken = 1"
+    },
+    {
+      "id": "seo.home.http",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "seo.model.title",
+      "ok": true,
+      "detail": "Titel (59 tekens): STIHL MS 261: Technische Daten & Ersatzteile | STIHLDecoder"
+    },
+    {
+      "id": "seo.model.description",
+      "ok": true,
+      "detail": "Description (148 tekens)."
+    },
+    {
+      "id": "seo.model.canonical",
+      "ok": true,
+      "detail": "Canonical = https://www.stihldecoder.nl/de/kettingzagen/ms-261/"
+    },
+    {
+      "id": "seo.model.robots",
+      "ok": true,
+      "detail": "Meta robots = noindex, follow (DE_INDEX_APPROVED=false)"
+    },
+    {
+      "id": "seo.model.h1",
+      "ok": true,
+      "detail": "Aantal h1 = 1"
+    },
+    {
+      "id": "seo.model.jsonld",
+      "ok": true,
+      "detail": "JSON-LD blokken = 1"
+    },
+    {
+      "id": "seo.model.http",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "seo.parts.title",
+      "ok": true,
+      "detail": "Titel (24 tekens): STIHL MS 261 Ersatzteile"
+    },
+    {
+      "id": "seo.parts.description",
+      "ok": true,
+      "detail": "Description (166 tekens)."
+    },
+    {
+      "id": "seo.parts.canonical",
+      "ok": true,
+      "detail": "Canonical = https://www.stihldecoder.nl/de/kettingzagen/ms-261/ersatzteile/"
+    },
+    {
+      "id": "seo.parts.robots",
+      "ok": true,
+      "detail": "Meta robots = noindex, follow (DE_INDEX_APPROVED=false)"
+    },
+    {
+      "id": "seo.parts.h1",
+      "ok": true,
+      "detail": "Aantal h1 = 1"
+    },
+    {
+      "id": "seo.parts.jsonld",
+      "ok": true,
+      "detail": "JSON-LD blokken = 1"
+    },
+    {
+      "id": "seo.parts.http",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "seo.de_header_noindex",
+      "ok": true,
+      "detail": "X-Robots-Tag = noindex, follow"
+    },
+    {
+      "id": "seo.search_noindex",
+      "ok": true,
+      "detail": "Zoekresultaten blijven noindex."
+    },
+    {
+      "id": "seo.decoder_query_noindex",
+      "ok": true,
+      "detail": "Decoderuitkomsten blijven noindex."
+    },
+    {
+      "id": "seo.decoder_bare_noindex",
+      "ok": true,
+      "detail": "Ook het lege decoderformulier blijft noindex tot vrijgave."
+    },
+    {
+      "id": "seo.hreflang_gate",
+      "ok": true,
+      "detail": "Geen hreflang naar noindex DE-pagina's (gevonden: 0)."
+    },
+    {
+      "id": "duplicates.canonical_unique",
+      "ok": true,
+      "detail": "Unieke canonicals: 10/10"
+    },
+    {
+      "id": "duplicates.query_canonicalizes",
+      "ok": true,
+      "detail": "Zoekquery → https://www.stihldecoder.nl/de/modelle/ · decoderquery → https://www.stihldecoder.nl/de/seriennummer/"
+    },
+    {
+      "id": "duplicates.redirect_imprint",
+      "ok": true,
+      "detail": "GET /de/impressum = 301"
+    },
+    {
+      "id": "duplicates.redirect_legal",
+      "ok": true,
+      "detail": "GET /de/rechtliches = 301"
+    },
+    {
+      "id": "duplicates.404",
+      "ok": true,
+      "detail": "Onbekend model = HTTP 404, noindex."
+    },
+    {
+      "id": "affiliate.ebay_de_links",
+      "ok": true,
+      "detail": "Directe eBay.de-links op MS 261 = 35"
+    },
+    {
+      "id": "affiliate.ebay_de_parameters",
+      "ok": true,
+      "detail": "Foutieve eBay.de-links = 0"
+    },
+    {
+      "id": "affiliate.amazon_de_parameters",
+      "ok": true,
+      "detail": "Foutieve Amazon.de-links = 0"
+    },
+    {
+      "id": "affiliate.rel_all",
+      "ok": true,
+      "detail": "Alle marktplaatslinks hebben rel=\"sponsored nofollow\"."
+    },
+    {
+      "id": "shipping.summary_present",
+      "ok": true,
+      "detail": "Bevestigde verzendregels = 35, zoekonly-meldingen = 247"
+    },
+    {
+      "id": "shipping.direct_groups_marked",
+      "ok": true,
+      "detail": "Directe groepen = 35, bevestigde blokken = 35"
+    },
+    {
+      "id": "shipping.no_unproven_as_confirmed",
+      "ok": true,
+      "detail": "Onbevestigde zoeklinks staan niet in de directe koopgroep."
+    },
+    {
+      "id": "nl.home_http",
+      "ok": true,
+      "detail": "GET / = 200"
+    },
+    {
+      "id": "nl.model_http",
+      "ok": true,
+      "detail": "GET /kettingzagen/ms-261/ = 200"
+    },
+    {
+      "id": "nl.affiliate_present",
+      "ok": true,
+      "detail": "NL-onderdelenpagina bevat NL-marktplaatslinks (HTTP 200)."
+    },
+    {
+      "id": "nl.sitemap_no_de",
+      "ok": true,
+      "detail": "Aantal /de/-URL's in sitemap = 0"
+    }
+  ],
+  "summary": {
+    "total": 53,
+    "passed": 52,
+    "failed": 0,
+    "open_blockers": 1,
+    "launch_blocked": true
+  },
+  "remaining_launch_blockers": [
+    "Ontbrekend verplicht gegeven: Ladungsfähige Postanschrift (LEGAL_POSTAL_ADDRESS)",
+    "Ontbrekend verplicht gegeven: E-Mail-Adresse (LEGAL_CONTACT_EMAIL)",
+    "DE_INDEX_APPROVED staat op false: Duitse pagina's blijven noindex tot de inhoudelijke en juridische vrijgave."
+  ]
+}

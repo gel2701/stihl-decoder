@@ -195,6 +195,7 @@ export const currentProductionSuites = [
   'tests/phase91_model_recovery_passport.test.js',
   'tests/de1_german_market.test.js',
   'tests/de2_de_activation.test.js',
+  'tests/de3_german_launch_readiness.test.js',
   'tests/passport_model_data_integrity.test.js'
 ];
 
@@ -220,6 +221,9 @@ for (const suite of currentProductionSuites) {
     results.push({ suite, status: 'PASS', duration });
   } else {
     console.error(`❌ ${suite} FAILED with exit code ${res.status} (${duration}ms)\n`);
+    // Surface the failing suite in the GitHub Actions annotation, so a red
+    // run names the suite without downloading a 20-minute log.
+    console.error(`::error title=Suite failed::${suite} exited with ${res.status}`);
     results.push({ suite, status: 'FAIL', duration, exitCode: res.status });
     totalFailures++;
   }

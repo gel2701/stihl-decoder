@@ -21,6 +21,8 @@ import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
 import { PartNormalizer } from '../parts/PartNormalizer.js';
 import { getPartAffiliateOffers } from '../search/IntelligentPartsSearchEngine.js';
 import { renderMultiMarketplaceButtonsHtml } from './MarketplaceButtons.js';
+import { getDeModelPartsPath, isDeIndexApproved } from '../i18n/dePublication.js';
+import { buildAlternatePaths } from '../i18n/locales.js';
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
 
 function renderSafeTechnicalValue(model, field, database, formatter) {
@@ -102,13 +104,22 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
     url: canonicalUrl
   });
 
+  // The German parts page only exists for pilot models; hreflang stays closed
+  // until German indexation is approved.
+  const dePartsPath = getDeModelPartsPath(model);
+  const nlPartsPath = getSafeModelPath(model) ? `${getSafeModelPath(model)}onderdelen/` : null;
+  const alternatePaths = isDeIndexApproved() && dePartsPath && nlPartsPath
+    ? buildAlternatePaths(nlPartsPath)
+    : null;
+
   const seoMetaHtml = renderSeoMeta({
     title: `STIHL ${model.model_name} Onderdelen & Tekeningposities Gids | STIHLDecoder`,
     description: metaDescription,
     canonicalUrl,
     ogType: 'article',
     robotsContent: hasRenderableParts ? 'index, follow' : 'noindex, follow',
-    jsonLdData
+    jsonLdData,
+    alternates: alternatePaths
   });
 
   const breadcrumbsHtml = renderBreadcrumbsHtml(breadcrumbs);

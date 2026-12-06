@@ -25,7 +25,7 @@ import {
 import { getPartAffiliateOffers } from '../../search/IntelligentPartsSearchEngine.js';
 import { escapeHtml, translate } from '../../i18n/index.js';
 import { buildAlternatePaths } from '../../i18n/locales.js';
-import { getDeRobotsContent } from '../../i18n/dePublication.js';
+import { getDeRobotsContent, isDeIndexApproved } from '../../i18n/dePublication.js';
 
 /**
  * Minimal German JSON-LD. Only facts present on the page are asserted.
@@ -124,8 +124,9 @@ function renderFooter({ neutralPath = '/' }) {
       <p class="font-medium text-gray-400">${escapeHtml(translate('de-DE', 'footer.tagline'))}</p>
       <p class="max-w-3xl mx-auto text-2xs leading-relaxed">${escapeHtml(translate('de-DE', 'footer.disclaimer'))}</p>
       <div class="flex flex-wrap justify-center gap-3 text-2xs">
+        <a href="/de/impressum/" class="text-orange-400 hover:underline">${escapeHtml(translate('de-DE', 'legal.imprintTitle'))}</a>
+        <a href="/de/datenschutz/" class="text-orange-400 hover:underline">${escapeHtml(translate('de-DE', 'legal.privacyTitle'))}</a>
         <a href="/de/rechtliches/" class="text-orange-400 hover:underline">${escapeHtml(translate('de-DE', 'footer.legal'))}</a>
-        <a href="/privacy" class="text-orange-400 hover:underline" hreflang="nl-NL" lang="nl">${escapeHtml(translate('de-DE', 'footer.privacy'))}</a>
         <a href="${escapeHtml(neutralPath || '/')}" hreflang="nl-NL" lang="nl" class="text-orange-400 hover:underline">${escapeHtml(translate('de-DE', 'model.switchToDutch'))}</a>
       </div>
       <p class="text-3xs text-gray-600">${escapeHtml(translate('de-DE', 'footer.previewNote'))}</p>
@@ -158,7 +159,10 @@ export function renderGermanDocument({
   robotsContent = null
 }) {
   const canonicalUrl = `${PRIMARY_ORIGIN}${path}`;
-  const alternates = existsInBothLanguages ? buildAlternatePaths(neutralPath) : null;
+  // hreflang may only point at indexable twins. While the German pages are
+  // noindex the alternate set stays closed on both sides, so the Dutch head
+  // never advertises an unapproved German URL.
+  const alternates = existsInBothLanguages && isDeIndexApproved() ? buildAlternatePaths(neutralPath) : null;
   const robots = robotsContent || getDeRobotsContent();
   const seoMetaHtml = renderSeoMeta({
     title,
@@ -206,6 +210,71 @@ export function renderGermanEvidenceChip(status) {
 }
 
 /**
+ * Formats a German date for the shipping evidence line.
+ * @param {string|null|undefined} value
+ * @returns {string|null}
+ */
+function formatGermanDate(value) {
+  if (!value) return null;
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return null;
+  return date.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
+}
+
+/**
+ * Shipping clarity for the German market: a visitor must see immediately that a
+ * direct button was proven to deliver to Germany, and that a search link was not.
+ *
+ * @param {Array<Object>} directOffers
+ * @param {Array<Object>} searchOffers
+ * @returns {string}
+ */
+export function renderGermanShippingSummary(directOffers = [], searchOffers = []) {
+  return `<div class="space-y-1" data-de-shipping-summary="true">${renderGermanShippingConfirmed(directOffers)}${renderGermanShippingSearchNotice(searchOffers)}</div>`;
+}
+
+/**
+ * Confirmed-delivery line for direct German offers (placed above the buttons).
+ * @param {Array<Object>} directOffers
+ * @returns {string}
+ */
+export function renderGermanShippingConfirmed(directOffers = []) {
+  const direct = Array.isArray(directOffers) ? directOffers : [];
+  if (direct.length === 0) return '';
+
+  let confirmedHtml = '';
+  if (direct.length > 0) {
+    const dates = direct
+      .map(offer => formatGermanDate(offer?.last_shipping_verified_de))
+      .filter(Boolean);
+    const latest = dates.length > 0
+      ? dates.sort((a, b) => {
+        const [da, ma, ya] = a.split('.').map(Number);
+        const [db, mb, yb] = b.split('.').map(Number);
+        return (yb - ya) || (mb - ma) || (db - da);
+      })[0]
+      : null;
+    confirmedHtml = `<p class="text-2xs text-emerald-300/90 leading-relaxed" data-de-shipping-confirmed="${direct.length}">
+      <strong>${escapeHtml(translate('de-DE', 'parts.shipsToDeConfirmed'))}</strong>
+      ${latest ? `— ${escapeHtml(translate('de-DE', 'parts.shipsToDeEvidence', { date: latest }))}` : ''}
+    </p>`;
+  }
+
+  return `<div class="space-y-1" data-de-shipping-confirmed-block="true">${confirmedHtml}</div>`;
+}
+
+/**
+ * What is still unproven: the search links, placed where they actually are.
+ * @param {Array<Object>} searchOffers
+ * @returns {string}
+ */
+export function renderGermanShippingSearchNotice(searchOffers = []) {
+  const search = Array.isArray(searchOffers) ? searchOffers : [];
+  if (search.length === 0) return '';
+  return `<p class="text-2xs text-amber-200/80 leading-relaxed" data-de-shipping-unconfirmed="${search.length}">${escapeHtml(translate('de-DE', 'parts.shipsToDeSearchOnly'))}</p>`;
+}
+
+/**
  * German commercial block for one part.
  *
  * Only offers whose German delivery evidence is confirmed are rendered as direct
@@ -247,16 +316,13 @@ export function renderGermanOfferBlock({ partNumber, partName = '', compact = fa
     ? `<p class="text-2xs text-amber-300/90 leading-relaxed" data-de-needs-evidence="${needsEvidenceCount}">${escapeHtml(translate('de-DE', 'parts.needsEvidenceCount', { count: needsEvidenceCount }))}</p>`
     : '';
 
-  const fallbackNote = directOffers.length === 0 && searchOffers.length > 0
-    ? `<p class="text-2xs text-gray-400 leading-relaxed"><strong class="text-gray-200">${escapeHtml(translate('de-DE', 'parts.noOffersTitle'))}:</strong> ${escapeHtml(translate('de-DE', 'parts.noOffersBody'))}</p>`
-    : '';
-
-  if (!buttonsHtml && !evidenceNote && !fallbackNote) return '';
+  if (!buttonsHtml && !evidenceNote) return '';
 
   return `
     <div class="space-y-2" data-de-offer-block="${escapeHtml(partNumber)}">
+      ${renderGermanShippingConfirmed(directOffers)}
       ${buttonsHtml}
-      ${fallbackNote}
+      ${renderGermanShippingSearchNotice(searchOffers)}
       ${evidenceNote}
       ${withDisclosure ? renderAffiliateDisclosureHtml({ locale: 'de-DE', className: 'mt-1' }) : ''}
     </div>`;
