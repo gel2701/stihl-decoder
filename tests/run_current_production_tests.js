@@ -220,6 +220,9 @@ for (const suite of currentProductionSuites) {
     results.push({ suite, status: 'PASS', duration });
   } else {
     console.error(`❌ ${suite} FAILED with exit code ${res.status} (${duration}ms)\n`);
+    // Surface the failing suite in the GitHub Actions annotation, so a red
+    // run names the suite without downloading a 20-minute log.
+    console.error(`::error title=Suite failed::${suite} exited with ${res.status}`);
     results.push({ suite, status: 'FAIL', duration, exitCode: res.status });
     totalFailures++;
   }
