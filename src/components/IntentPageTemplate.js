@@ -843,7 +843,7 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
     function buildTransientPassportInput(dossier, ev = null) {
       const variantName = dossier?.identity?.variant || dossier?.identity?.model_name;
       const baseName = dossier?.identity?.model_name;
-      const supplement = findPrimaryVariantSupplement(variantName, baseName);
+      const supplement = findPrimaryVariantSupplement(variantName, baseName, dossier?.machine?.serial_number || null);
       const cachedSpecs = ev?.technicalSpecs || {};
       const mergedSpecs = supplement
         ? { ...cachedSpecs, ...supplement.fields }
@@ -1612,7 +1612,7 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
       sourceBadge.textContent = ev.sourceStatusLabel || 'Geverifieerde bron';
       sourceMeta.textContent = 'Bronstatus: ' + (ev.sourceStatus || 'OFFICIAL_DOCUMENTED');
 
-      const variantSupplement = findPrimaryVariantSupplement(d.identity.variant || d.identity.model_name, d.identity.model_name);
+      const variantSupplement = findPrimaryVariantSupplement(d.identity.variant || d.identity.model_name, d.identity.model_name, d.machine?.serial_number || null);
       const specs = variantSupplement ? { ...(ev.technicalSpecs || {}), ...variantSupplement.fields } : (ev.technicalSpecs || {});
       const fields = ev.publicEvidenceFields || {};
       const detailDrive = (ev.driveClassification && ev.driveClassification.drive_type !== 'UNKNOWN')

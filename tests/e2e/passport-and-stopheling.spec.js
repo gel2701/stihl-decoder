@@ -100,3 +100,38 @@ test('Desktop: 161441572 MS 260 C-B specs, Mijn Machines passport & StopHeling d
 test('Mobile: 161441572 MS 260 C-B specs, Mijn Machines passport & StopHeling direct action', async ({ page }, testInfo) => {
   await runPassportAndStopHelingFlow(page, { width: 390, height: 844 }, testInfo);
 });
+
+test('Desktop: Ambiguous MS 260 dual revisions, evidence separation, and newly enriched BG 86 specs', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const reject = page.locator('#cookie-reject-btn');
+  if (await reject.isVisible()) await reject.click();
+
+  // 1. Ambiguous MS 260 must show BOTH documented revisions (48.7 cc / 2.4 kW and 50.2 cc / 2.6 kW)
+  await page.locator('#code-input').fill('MS 260');
+  await page.locator('#search-btn').click();
+  await expect(page.locator('#model-card')).toBeVisible({ timeout: 10000 });
+  await expect(page.locator('#model-revision-box')).toBeVisible();
+  await expect(page.locator('#model-revision-box')).toContainText('48,7 cm³');
+  await expect(page.locator('#model-revision-box')).toContainText('2,4 kW');
+  await expect(page.locator('#model-revision-box')).toContainText('50,2 cm³');
+  await expect(page.locator('#model-revision-box')).toContainText('2,6 kW');
+
+  // 2. 161441572 cleanly distinguishes imported MY STIHL & derived factory code
+  await page.locator('#code-input').fill('161441572');
+  await page.locator('#search-btn').click();
+  await expect(page.locator('#result-card')).toBeVisible({ timeout: 10000 });
+  await expect(page.locator('#res-country')).toContainText('afgeleid van fabriekscode');
+  await expect(page.locator('#serial-specs-badge')).toContainText('Geïmporteerd MY STIHL-bewijs');
+  await expect(page.locator('#serial-specs-badge')).toContainText('2026-11-30');
+
+  // 3. Newly enriched model page (/bladblazers/bg-86/) displays recovered official specs
+  await page.goto('/bladblazers/bg-86/');
+  await expect(page.locator('#technische-gegevens')).toContainText('27.2 cc');
+  await expect(page.locator('#technische-gegevens')).toContainText('0.8 kW');
+
+  // 4. Canonical /kettingzagen/ms-260/ page displays dual-revision ambiguity block
+  await page.goto('/kettingzagen/ms-260/');
+  await expect(page.locator('#technische-gegevens')).toContainText('48,7 cm³');
+  await expect(page.locator('#technische-gegevens')).toContainText('50,2 cm³');
+});

@@ -117,9 +117,9 @@ console.log('🧪 Running Machine Passport & Model Data Integrity Hotfix Suite..
   assert.equal(unverifiedSerialModel.evidenceStatuses.serialVerification.verified, false, 'Model docs must not mark serial verified');
 
   const noSpecDossier = createDossierObject({
-    model_slug: 'bg-56',
-    model_name: 'BG 56',
-    category: 'Bladblazer',
+    model_slug: 'hs-202',
+    model_name: 'HS 202',
+    category: 'Heggenschaar',
     identity_status: IDENTITY_STATUSES.USER_CONFIRMED_MODEL,
     identity_source: IDENTITY_SOURCES.MODEL_PAGE_SELECTION
   });
@@ -158,6 +158,57 @@ console.log('🧪 Running Machine Passport & Model Data Integrity Hotfix Suite..
   assert.equal(dec046.technicalSpecs.stroke_mm, undefined);
   assert.equal(dec046.publicEvidenceFields.stroke_mm.evidence_status, 'OFFICIAL_CONFLICTED');
   console.log('  ✅ 4. Full 507-model drive classification audit & variant technology checks passed');
+}
+
+// 5. MS 260 Dual-Revision Ambiguity, Evidence Classification (MY STIHL vs Derived vs Docs), Misattribution Fixes & Newly Enriched Models
+{
+  database.verified_specifications = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'verified_technical_specifications_registry.json'), 'utf8'));
+
+  // 5a. Generic ambiguous MS 260 keeps BOTH 48.7 cc / 2.4 kW and 50.2 cc / 2.6 kW without picking one arbitrarily
+  const genericMs260 = decodeStihlCode('MS 260', database);
+  assert.equal(genericMs260.technicalSpecs.displacement_cc, undefined, 'Ambiguous MS 260 must NOT arbitrarily assert single displacement');
+  assert.equal(genericMs260.technicalSpecs.power_kw, undefined, 'Ambiguous MS 260 must NOT arbitrarily assert single power');
+  assert.equal(genericMs260.technicalSpecs.stroke_mm, 32, 'Shared stroke_mm=32 still resolves');
+  assert.equal(genericMs260.publicEvidenceFields.displacement_cc.evidence_status, 'OFFICIAL_CONFLICTED');
+  assert.equal(genericMs260.publicEvidenceFields.power_kw.evidence_status, 'OFFICIAL_CONFLICTED');
+  assert.ok(genericMs260.revisionAmbiguity);
+  assert.equal(genericMs260.revisionAmbiguity.options.length, 2);
+  const optLabels = genericMs260.revisionAmbiguity.options.map((o) => o.label).join(' | ');
+  assert.ok(optLabels.includes('48,7 cm³') && optLabels.includes('2,4 kW'));
+  assert.ok(optLabels.includes('50,2 cm³') && optLabels.includes('2,6 kW'));
+
+  // 5b. 161441572 (MS 260 C-B, MY STIHL 2026-11-30) cleanly distinguishes imported MY STIHL vs derived factory location vs model documentation
+  const res161 = decodeStihlCode('161441572', database);
+  assert.equal(res161.technicalSpecs.displacement_cc, 50.2);
+  assert.equal(res161.technicalSpecs.power_kw, 2.6);
+  assert.equal(res161.evidenceStatuses.serialVerification.evidenceCategory, 'IMPORTED_MY_STIHL');
+  assert.equal(res161.evidenceStatuses.serialVerification.verificationDate, '2026-11-30');
+  assert.ok(res161.evidenceStatuses.serialVerification.label.includes('Geïmporteerd MY STIHL-bewijs'));
+  assert.ok(res161.evidenceStatuses.serialVerification.label.includes('2026-11-30'));
+  assert.equal(res161.evidenceStatuses.factoryLocation.verified, false, 'Digit-derived factory location must NEVER be marked officially verified');
+  assert.equal(res161.evidenceStatuses.factoryLocation.code, 'DERIVED_FROM_FACTORY_DIGIT');
+  assert.equal(res161.evidenceStatuses.factoryLocation.evidenceCategory, 'DERIVED_INFORMATION');
+  assert.ok(res161.evidenceStatuses.factoryLocation.label.includes('afgeleid van fabriekscode'));
+
+  // 5c. Fixed legacy misattributions (MS 400 C-M is 66.8 cc not 40 cc; FS 460 C-EM is 45.6 cc not 76.5 cc)
+  const ms400 = decodeStihlCode('MS 400 C-M', database);
+  assert.equal(ms400.technicalSpecs.displacement_cc, 66.8);
+  const fs460 = decodeStihlCode('FS 460 C-EM', database);
+  assert.equal(fs460.technicalSpecs.displacement_cc, 45.6);
+  assert.equal(fs460.technicalSpecs.power_kw, 2.2);
+
+  // 5d. Newly recovered GSC-priority & battery/electric models
+  const bg86 = decodeStihlCode('BG 86', database);
+  assert.equal(bg86.technicalSpecs.displacement_cc, 27.2);
+  assert.equal(bg86.technicalSpecs.power_kw, 0.8);
+  const ms880 = decodeStihlCode('MS 880', database);
+  assert.equal(ms880.technicalSpecs.displacement_cc, 121.6);
+  assert.equal(ms880.technicalSpecs.power_kw, 6.4);
+  const bge71 = decodeStihlCode('BGE 71', database);
+  assert.equal(bge71.technicalSpecs.weight_kg, 3.8);
+  const fsa45 = decodeStihlCode('FSA 45', database);
+  assert.equal(fsa45.technicalSpecs.voltage_v, 18);
+  console.log('  ✅ 5. Dual-revision MS 260, 5-way evidence integrity, misattribution fixes & recovered specs passed');
 }
 
 console.log('\n🎉 ALL PASSPORT & MODEL DATA INTEGRITY CHECKS PASSED!');
