@@ -14,30 +14,30 @@
     "PHASE59F1_ACTIVATION_CANDIDATES.json",
     "PHASE60_1_VERIFIED_OFFERS.json"
   ],
-  "input_fingerprint": "105c05318d3727c943d5b2c5abd4ba924479efd547dc850a08d966b927f7746f",
+  "input_fingerprint": "5469729adcc54251d2a17595bfffb959bcad91b66a5e92a4501b9b981821a5e7",
   "batch_size": 25,
   "counts": {
     "parts": 250,
     "unique_parts": 250,
-    "active_existing_verified": 106,
+    "active_existing_verified": 109,
     "new_verified": 0,
     "permitted_searches_performed": 0,
-    "unique_asins": 107,
-    "unique_mappings": 109,
+    "unique_asins": 110,
+    "unique_mappings": 112,
     "part_statuses": {
-      "VERIFIED": 106,
+      "VERIFIED": 109,
       "STAGED": 0,
       "REJECTED": 1,
-      "RESEARCH_REQUIRED": 143,
+      "RESEARCH_REQUIRED": 140,
       "NO_CANDIDATE": 0
     },
     "candidate_mappings": {
-      "VERIFIED": 106,
+      "VERIFIED": 109,
       "STAGED": 1,
       "REJECTED": 2
     },
     "manufacturers": {
-      "ANDREAS STIHL AG & Co. KG": 5,
+      "ANDREAS STIHL AG & Co. KG": 6,
       "AUMEL": 2,
       "Adefol": 2,
       "Allymoto": 1,
@@ -61,6 +61,7 @@
       "Husmax": 1,
       "Hyceker": 1,
       "Hyuduo": 1,
+      "ICOOYO (Verified Aftermarket)": 1,
       "ISE": 2,
       "ISE Crest": 1,
       "ISQJPVF (Verified Aftermarket)": 1,
@@ -77,7 +78,7 @@
       "ProPart": 1,
       "QHALEN": 2,
       "QINYUN": 1,
-      "QINYUN (Verified Aftermarket)": 2,
+      "QINYUN (Verified Aftermarket)": 3,
       "QOXEZY": 2,
       "RHFUUTCA": 1,
       "Rotary": 1,
@@ -106,7 +107,7 @@
       "vhbw": 1
     },
     "marketplaces": {
-      "amazon.nl": 109
+      "amazon.nl": 112
     },
     "categories": {
       "antivibratie": 9,
@@ -140,7 +141,6 @@
     "41331212700",
     "11411214730",
     "41804051000",
-    "00006421236",
     "41401490602",
     "41370202800",
     "41284051000",
@@ -152,7 +152,8 @@
     "11291620800",
     "11211623201",
     "11226495000",
-    "11251490601"
+    "11251490601",
+    "41801214800"
   ],
   "records": [
     {
@@ -1480,18 +1481,52 @@
       "search_profile": {
         "query": "STIHL 0000 642 1236 Stihl 00006421236 Rim Sprocket .325\" 7T",
         "marketplace": "amazon.nl",
-        "research_required": true,
+        "research_required": false,
         "searches_performed": 0
       },
       "catalog_sources": [
         "sparepartsworld",
         "ghs"
       ],
-      "candidates": [],
-      "status": "RESEARCH_REQUIRED",
-      "activation_state": "INACTIVE",
-      "research_status": "RESEARCH_REQUIRED",
-      "current_link_type": "SEARCH_FALLBACK",
+      "candidates": [
+        {
+          "asin": "B003RJMBNU",
+          "marketplace": "amazon.nl",
+          "status": "VERIFIED",
+          "activation_state": "ACTIVE",
+          "research_status": "EXISTING_REGISTRY_VERIFIED",
+          "source": "data/affiliate/verified_amazon_registry.json",
+          "source_timestamp": "2026-12-02",
+          "manufacturer": "ANDREAS STIHL AG & Co. KG",
+          "manufacturer_part_number": "0000 642 1236",
+          "ean_gtin": null,
+          "package_quantity": 1,
+          "evidence_sources": [
+            {
+              "type": "AMAZON_PRODUCT_PAGE",
+              "url": "https://www.amazon.nl/dp/B003RJMBNU",
+              "title": "Stihl 0000 642 1236 ringkettingwiel .325\" 7Z, 1 W, 1 V",
+              "claim": "Live amazon.nl-vermelding B003RJMBNU toont \"Stihl 0000 642 1236 ringkettingwiel .325\" 7Z, 1 W, 1 V\" met het exacte onderdeelnummer 0000 642 1236; de pagina bevestigt verzending naar Nederlands afleveradres op 2026-12-02.",
+              "checked_at": "2026-11-16T17:24:34.786Z",
+              "delivery_to_nl": true,
+              "seller_byline": "Merk: Stihl"
+            },
+            {
+              "type": "INDEPENDENT_DEALER_CATALOG",
+              "url": "https://www.gardenhirespares.co.uk/catalogsearch/result/?q=0000%20642%201236",
+              "title": "Genuine Stihl Rim Sprocket 0.325\" 7T - 0000 642 1236",
+              "claim": "Onafhankelijke STIHL-onderdelendealer vermeldt onderdeel 0000 642 1236 (\"Genuine Stihl Rim Sprocket 0.325\" 7T - 0000 642 1236\").",
+              "checked_at": "2026-11-16T00:37:29.400Z"
+            }
+          ],
+          "gate_1": "PASS",
+          "gate_2": "PASS"
+        }
+      ],
+      "status": "VERIFIED",
+      "activation_state": "ACTIVE",
+      "research_status": "EXISTING_REGISTRY_VERIFIED",
+      "current_link_type": "EXISTING_ACTIVE_REGISTRY_LINK",
       "search_fallback_url": "https://www.amazon.nl/s?k=STIHL%200000%20642%201236&tag=srihldecoder2-21"
     },
     {
@@ -6835,18 +6870,52 @@
       "search_profile": {
         "query": "STIHL 0000 642 1207 Stihl 00006421207 Rim Sprocket .404\" 7T",
         "marketplace": "amazon.nl",
-        "research_required": true,
+        "research_required": false,
         "searches_performed": 0
       },
       "catalog_sources": [
         "sparepartsworld",
         "ghs"
       ],
-      "candidates": [],
-      "status": "RESEARCH_REQUIRED",
-      "activation_state": "INACTIVE",
-      "research_status": "RESEARCH_REQUIRED",
-      "current_link_type": "SEARCH_FALLBACK",
+      "candidates": [
+        {
+          "asin": "B0CDRXV8PB",
+          "marketplace": "amazon.nl",
+          "status": "VERIFIED",
+          "activation_state": "ACTIVE",
+          "research_status": "EXISTING_REGISTRY_VERIFIED",
+          "source": "data/affiliate/verified_amazon_registry.json",
+          "source_timestamp": "2026-12-02",
+          "manufacturer": "ICOOYO (Verified Aftermarket)",
+          "manufacturer_part_number": "0000 642 1207",
+          "ean_gtin": null,
+          "package_quantity": 1,
+          "evidence_sources": [
+            {
+              "type": "AMAZON_PRODUCT_PAGE",
+              "url": "https://www.amazon.nl/dp/B0CDRXV8PB",
+              "title": "ICOOYO Velgtandwiel .404-7T voor Stihl 064 066 072 078 088 MS640 MS650 MS660 MS661 MS720 MS780 MS880",
+              "claim": "Live amazon.nl-vermelding B0CDRXV8PB toont \"ICOOYO Velgtandwiel .404-7T voor Stihl 064 066 072 078 088 MS640 MS650 MS660 MS661 MS720 MS780 MS880\" met het exacte onderdeelnummer 0000 642 1207; de pagina bevestigt verzending naar Nederlands afleveradres op 2026-12-02.",
+              "checked_at": "2026-11-18T16:52:34.512Z",
+              "delivery_to_nl": true,
+              "seller_byline": "Merk: ICOOYO"
+            },
+            {
+              "type": "INDEPENDENT_DEALER_CATALOG",
+              "url": "https://www.gardenhirespares.co.uk/catalogsearch/result/?q=0000%20642%201207",
+              "title": "Genuine Stihl 0.404\" 7T Rim Sprocket - 0000 642 1207",
+              "claim": "Onafhankelijke STIHL-onderdelendealer vermeldt onderdeel 0000 642 1207 (\"Genuine Stihl 0.404\" 7T Rim Sprocket - 0000 642 1207\").",
+              "checked_at": "2026-11-16T00:34:38.909Z"
+            }
+          ],
+          "gate_1": "PASS",
+          "gate_2": "PASS"
+        }
+      ],
+      "status": "VERIFIED",
+      "activation_state": "ACTIVE",
+      "research_status": "EXISTING_REGISTRY_VERIFIED",
+      "current_link_type": "EXISTING_ACTIVE_REGISTRY_LINK",
       "search_fallback_url": "https://www.amazon.nl/s?k=STIHL%200000%20642%201207&tag=srihldecoder2-21"
     },
     {
@@ -9191,18 +9260,52 @@
       "search_profile": {
         "query": "STIHL 1119 029 2302 Stihl Cylinder Gasket",
         "marketplace": "amazon.nl",
-        "research_required": true,
+        "research_required": false,
         "searches_performed": 0
       },
       "catalog_sources": [
         "sparepartsworld",
         "ghs"
       ],
-      "candidates": [],
-      "status": "RESEARCH_REQUIRED",
-      "activation_state": "INACTIVE",
-      "research_status": "RESEARCH_REQUIRED",
-      "current_link_type": "SEARCH_FALLBACK",
+      "candidates": [
+        {
+          "asin": "B0D2HB6YZM",
+          "marketplace": "amazon.nl",
+          "status": "VERIFIED",
+          "activation_state": "ACTIVE",
+          "research_status": "EXISTING_REGISTRY_VERIFIED",
+          "source": "data/affiliate/verified_amazon_registry.json",
+          "source_timestamp": "2026-12-03",
+          "manufacturer": "QINYUN (Verified Aftermarket)",
+          "manufacturer_part_number": "1119 029 2302",
+          "ean_gtin": null,
+          "package_quantity": 1,
+          "evidence_sources": [
+            {
+              "type": "AMAZON_PRODUCT_PAGE",
+              "url": "https://www.amazon.nl/dp/B0D2HB6YZM",
+              "title": "Cilinderpakking geschikt voor Stihl Home Garden Equipment Kettingzaag, blazer, bosmaaier, trimmer, afgesneden zaag, grasmaaier (1119-029-2302)",
+              "claim": "Live amazon.nl-vermelding B0D2HB6YZM toont \"Cilinderpakking geschikt voor Stihl Home Garden Equipment Kettingzaag, blazer, bosmaaier, trimmer, afgesneden zaag, grasmaaier (1119-029-230\" met het exacte onderdeelnummer 1119 029 2302; de pagina bevestigt verzending naar Nederlands afleveradres op 2026-12-03.",
+              "checked_at": "2026-12-03T19:55:19.017Z",
+              "delivery_to_nl": true,
+              "seller_byline": "Merk: QINYUN"
+            },
+            {
+              "type": "LOCAL_ARCHIVE_DEALER_LEDGER",
+              "url": "https://www.gardenhirespares.co.uk/st1119-029-2302-genuine-stihl-ms380-cylinder-head-gasket-1119-029-2302.html",
+              "title": "GHS STIHL Source Ledger (1119 029 2302)",
+              "claim": "Autoritatieve lokale dealercatalogus registreert STIHL-onderdeel 1119 029 2302 op https://www.gardenhirespares.co.uk/st1119-029-2302-genuine-stihl-ms380-cylinder-head-gasket-1119-029-2302.html.",
+              "checked_at": "2026-12-03T19:56:31.893Z"
+            }
+          ],
+          "gate_1": "PASS",
+          "gate_2": "PASS"
+        }
+      ],
+      "status": "VERIFIED",
+      "activation_state": "ACTIVE",
+      "research_status": "EXISTING_REGISTRY_VERIFIED",
+      "current_link_type": "EXISTING_ACTIVE_REGISTRY_LINK",
       "search_fallback_url": "https://www.amazon.nl/s?k=STIHL%201119%20029%202302&tag=srihldecoder2-21"
     },
     {

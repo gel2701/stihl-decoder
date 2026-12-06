@@ -14,7 +14,8 @@ import {
   isDeEvidenceFresh,
   isGermanAffiliateUrl,
   DE_SHIPPING_STATUS,
-  DE_ACTIVATION_REASONS
+  DE_ACTIVATION_REASONS,
+  buildDeQueryLadder
 } from '../src/affiliate/DeMarketActivation.js';
 import { toCanonicalEbayOffer } from '../src/affiliate/EbayOfferStore.js';
 import { EbayBrowseApiClient } from '../src/affiliate/EbayBrowseApiClient.js';
@@ -242,6 +243,20 @@ test('a rate-limited Browse response reports the 429 and its headers instead of 
   assert.strictEqual(result.rate_limited, true);
   assert.strictEqual(result.http_status, 429);
   assert.strictEqual(result.rate_limit.remaining, '0');
+});
+
+test('the DE query ladder never repeats a tried strategy and uses GTIN only when valid', () => {
+  const all = buildDeQueryLadder({ partNumber: '00006421239', title: 'STIHL Ölpumpe 0000 642 1239', gtin: '4045624001234', gtinValid: true, maxQueries: 4 });
+  assert.deepStrictEqual(all.map(rung => rung.strategy), ['part', 'gtin', 'stihl-part', 'dashed']);
+  assert.strictEqual(all[0].query, '0000 642 1239');
+
+  const afterPart = buildDeQueryLadder({ partNumber: '00006421239', title: 'STIHL Ölpumpe 0000 642 1239', gtin: '4045624001234', gtinValid: true, triedStrategies: ['part'], maxQueries: 4 });
+  assert.deepStrictEqual(afterPart.map(rung => rung.strategy), ['gtin', 'stihl-part', 'dashed', 'title']);
+
+  const invalidGtin = buildDeQueryLadder({ partNumber: '00006421239', title: 'STIHL Ölpumpe', gtin: '123', gtinValid: false, triedStrategies: ['part', 'stihl-part'] });
+  assert.deepStrictEqual(invalidGtin.map(rung => rung.strategy), ['dashed', 'title']);
+  assert.strictEqual(invalidGtin[0].query, '0000-642-1239');
+  assert.ok(invalidGtin[1].query.includes('0000 642 1239'));
 });
 
 let passed = 0;
