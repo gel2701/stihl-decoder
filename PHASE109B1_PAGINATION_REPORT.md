@@ -71,7 +71,11 @@ Daarnaast gold een zoekronde als afgerond zodra `progress.done_sweeps[task.id]` 
 11. de oorspronkelijke 58 pagina's gelden alleen als onderzocht mét checkpoint-bewijs;
 12. bestaande ACTIVE-aanbiedingen blijven intact en een checkpoint hervat na een callbudgetstop.
 
-Daarnaast groen: `npm run test:gate`, `tests/phase109_ebay_expansion.test.js`, `phase109a_memory_and_resilience`, `phase109c_checkpoint_durability`, `phase109b_high_yield_seller_expansion`.
+Daarnaast groen: `npm run test:gate`, `tests/phase109_ebay_expansion.test.js`, `phase109a_memory_and_resilience`, `phase109c_checkpoint_durability`, `tests/phase109b_high_yield_seller_expansion.test.js` (34 tests in de 109-suite).
+
+### Waarom het plan 143 pagina's telt en niet 181
+
+Het eerdere plan van **181** pagina's behandelde de 58 oorspronkelijke Phase 109-sweeps als onderzocht op hun `limit=50`-pagina zonder dat daar bewijs voor was. Na de bewijsgating starten die 38 groepen op offset 0 en dekken ze het eerste blok met één `limit=200`-pagina in plaats van met de fijnmazige 50/100-pagina's: **143 geldige pagina's** met dezelfde of grotere dekking, **0** ongeldige combinaties, **0** hiaten, **0** overlap en **0** duplicaten. Alle 143 pagina's zijn opnieuw gevalideerd; `saegenspezi_de` staat met `offset 0` en `200` in het plan. Zodra de productiecheckpoints een `DONE`-vermelding voor zo'n originele pagina bevatten, verschuift de runtime-planner die groep automatisch naar 50.
 
 ## 5. Productievervolg (Render Shell)
 
