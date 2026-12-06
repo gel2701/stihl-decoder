@@ -379,17 +379,6 @@ export function resolveTechnicalFields(context = {}, database = null, options = 
     ? buildPublicSourceSummary(evidenceTargetKey, database)
     : null;
 
-  const verificationStatus = baseModelObj?.provenance?.verification_status || baseModelObj?.data_status || null;
-  const hasExplicitDbDoc = Boolean(baseModelObj?.provenance?.source_document_number || baseModelObj?.provenance?.source_title);
-  const allowDbBase = Boolean(
-    hasPublicEvidence &&
-    baseModelObj &&
-    (verificationStatus === 'PRIMARY_SOURCE_LINKED' ||
-     verificationStatus === 'OFFICIAL_TS_DATA_AND_CATALOG' ||
-     baseModelObj.specs_verified === true) &&
-    hasExplicitDbDoc
-  );
-
   const technicalSpecs = {};
   const fieldProvenance = {};
   const resolvedPublicFields = { ...(peFields || {}) };
@@ -553,19 +542,43 @@ export function resolveTechnicalFields(context = {}, database = null, options = 
       continue;
     }
 
-    // Tier 3: Per-field verified DB fields ONLY (no blind inheritance from generic model provenance!)
+    // Tier 3: Per-field verified DB fields ONLY (no blind inheritance via generic model provenance!)
     const dbRawVal = baseModelObj?.[field];
     const fvEntry = baseModelObj?.field_verification?.[field];
     const fsEntry = baseModelObj?.field_sources?.[field];
-    const hasPerFieldDbProof = Boolean(fvEntry || fsEntry || allowDbBase);
+    const hasFvProof = Boolean(fvEntry && typeof fvEntry === 'object' && fvEntry.verified !== false && (fvEntry.source || fvEntry.source_title || fvEntry.document_number));
+    const hasFsProof = Boolean(fsEntry && ((typeof fsEntry === 'string' && fsEntry.trim().length > 0) || (typeof fsEntry === 'object' && fsEntry.verified !== false && (fsEntry.source_title || fsEntry.source || fsEntry.document_number))));
+    const hasPerFieldDbProof = Boolean(hasFvProof || hasFsProof);
     const fvVal = fvEntry && typeof fvEntry === 'object' ? fvEntry.value : undefined;
-    const candidateDbVal = dbRawVal !== undefined && dbRawVal !== null && dbRawVal !== '' ? dbRawVal : fvVal;
 
-    if (hasPublicEvidence && includeSeriesSpecs && hasPerFieldDbProof && candidateDbVal !== undefined && candidateDbVal !== null && candidateDbVal !== '') {
+    const valuesMatch = (a, b) => {
+      if (a === undefined || a === null || a === '' || b === undefined || b === null || b === '') return true;
+      const numA = typeof a === 'number' ? a : (typeof a === 'string' && /^-?\d+(?:[.,]\d+)?$/.test(a.trim()) ? Number(a.trim().replace(',', '.')) : NaN);
+      const numB = typeof b === 'number' ? b : (typeof b === 'string' && /^-?\d+(?:[.,]\d+)?$/.test(b.trim()) ? Number(b.trim().replace(',', '.')) : NaN);
+      if (Number.isFinite(numA) && Number.isFinite(numB)) return Math.abs(numA - numB) <= 1e-4;
+      return String(a).replace(/\s+/g, ' ').trim().toUpperCase() === String(b).replace(/\s+/g, ' ').trim().toUpperCase();
+    };
+
+    if (hasFvProof && !valuesMatch(dbRawVal, fvVal)) {
+      fieldProvenance[field] = {
+        tier: RESOLUTION_TIERS.UNKNOWN,
+        status: 'OFFICIAL_CONFLICTED',
+        conflictingValues: [
+          { label: 'Cataloguswaarde', value: dbRawVal },
+          { label: fvEntry.source || fvEntry.source_title || 'Veldverificatie', value: fvVal }
+        ]
+      };
+      continue;
+    }
+
+    const candidateDbVal = (fvVal !== undefined && fvVal !== null && fvVal !== '') ? fvVal : dbRawVal;
+    const perFieldSource = (typeof fsEntry === 'string' ? fsEntry.trim() : (fsEntry?.source_title || fsEntry?.source)) || fvEntry?.source || fvEntry?.source_title || null;
+
+    if (hasPublicEvidence && includeSeriesSpecs && hasPerFieldDbProof && perFieldSource && candidateDbVal !== undefined && candidateDbVal !== null && candidateDbVal !== '') {
       recordProvenanceFact(field, candidateDbVal, {
-        tier: allowDbBase ? RESOLUTION_TIERS.BASE_MODEL_VERIFIED : RESOLUTION_TIERS.SERIES_VERIFIED,
-        source: (typeof fsEntry === 'string' ? fsEntry : fsEntry?.source_title) || fvEntry?.source || baseModelObj.provenance?.source_title || baseModelObj.data_source || 'Officiële STIHL-bron',
-        documentNumber: baseModelObj.provenance?.source_document_number || baseModelObj.source_document_number || null
+        tier: RESOLUTION_TIERS.SERIES_VERIFIED,
+        source: perFieldSource,
+        documentNumber: fvEntry?.document_number || fsEntry?.document_number || baseModelObj.provenance?.source_document_number || null
       });
     }
   }
