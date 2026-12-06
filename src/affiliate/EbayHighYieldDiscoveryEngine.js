@@ -30,6 +30,20 @@ import {
 import { validateGtin } from './GtinValidator.js';
 import { loadSupersessionRelations } from './SupersessionOfferResolver.js';
 import { evaluateInstanceMemory, forceGarbageCollection } from './InstanceMemoryGuard.js';
+import {
+  appendSweepFailureHistory,
+  BROWSE_MAX_LIMIT,
+  buildCoverageIndex,
+  classifySweepFailure,
+  isDefinitiveSweepCompletion,
+  isRetryExhausted,
+  mergeCoverageIntervals,
+  nextSweepAttemptState,
+  planCoveragePages,
+  readReportedCount,
+  SWEEP_FAILURE_CATEGORIES,
+  validateBrowsePagination
+} from './EbayBrowsePagination.js';
 import { classifyPartCategory } from '../search/IntelligentPartsSearchEngine.js';
 
 const norm = p => PartNormalizer.normalizePartNumber(p);
@@ -111,96 +125,102 @@ export const HIGH_YIELD_SWEEP_TERMS = Object.freeze([
 /**
  * Phase 109B: Proven high-yield sellers prioritized from live ebay_offers.json
  * yield + new cross-marketplace sellers never swept in the original 58 sweeps.
+ *
+ * `blocks` is the number of 200-result blocks to plan (1 block = offsets
+ * 0-199). It is deliberately not an offset list: Phase 109B derived its
+ * offsets from the Phase 109 page size of 50 and then requested them with
+ * limit=200, producing 63 Browse requests eBay can only answer with HTTP 400.
  */
 export const PHASE109B_SELLER_ROUTES = Object.freeze({
   EBAY_NL: [
-    { seller: 'daltonsatvs', offsets: [50, 250, 450], priority: 220 },
-    { seller: 'die-moped-metzger', offsets: [50, 250, 450], priority: 218 },
-    { seller: 'qualitytools4sale', offsets: [50, 250, 450, 650], priority: 216 },
-    { seller: 'msg-parts', offsets: [0, 200], priority: 214 },
-    { seller: 'newgardenstore', offsets: [50, 250, 450], priority: 185 },
-    { seller: 'robzgarage', offsets: [50, 250], priority: 180 },
-    { seller: 'hatch4045', offsets: [50, 250], priority: 178 },
-    { seller: 'sawpartsbybechtold', offsets: [0, 200], priority: 174 },
-    { seller: 'customchainsawparts', offsets: [50, 250], priority: 170 },
-    { seller: 'soluzi56', offsets: [50, 250], priority: 168 },
-    { seller: 'shoresmallenginepartsandaccessories', offsets: [50, 250], priority: 166 },
-    { seller: 'dandrikop', offsets: [50, 250], priority: 164 },
+    { seller: 'daltonsatvs', blocks: 3, priority: 220 },
+    { seller: 'die-moped-metzger', blocks: 3, priority: 218 },
+    { seller: 'qualitytools4sale', blocks: 4, priority: 216 },
+    { seller: 'msg-parts', blocks: 2, priority: 214 },
+    { seller: 'newgardenstore', blocks: 3, priority: 185 },
+    { seller: 'robzgarage', blocks: 2, priority: 180 },
+    { seller: 'hatch4045', blocks: 2, priority: 178 },
+    { seller: 'sawpartsbybechtold', blocks: 2, priority: 174 },
+    { seller: 'customchainsawparts', blocks: 2, priority: 170 },
+    { seller: 'soluzi56', blocks: 2, priority: 168 },
+    { seller: 'shoresmallenginepartsandaccessories', blocks: 2, priority: 166 },
+    { seller: 'dandrikop', blocks: 2, priority: 164 },
     // Newly promoted proven sellers in ebay_offers.json (not in original 58 sweeps)
-    { seller: 'csservicecenter', offsets: [0, 200], priority: 160 },
-    { seller: 'dms62', offsets: [0, 200], priority: 158 },
-    { seller: 'suncoastcyclesports', offsets: [0, 200], priority: 156 },
-    { seller: 'eqsalesmiami', offsets: [0, 200], priority: 154 },
-    { seller: 'grocer_3749', offsets: [0, 200], priority: 152 },
-    { seller: 'adjusterc152-4', offsets: [0, 200], priority: 150 },
-    { seller: 'sawzillaparts', offsets: [0, 200], priority: 148 },
-    { seller: 'quality_parts_10906', offsets: [0, 200], priority: 146 },
-    { seller: 'kettenfaenger', offsets: [0, 200], priority: 144 },
-    { seller: 'hsparts1', offsets: [0, 200], priority: 142 },
-    { seller: 'baltic_forest_and_garden', offsets: [0], priority: 140 },
-    { seller: 'slick2228', offsets: [0], priority: 138 },
-    { seller: 'equipmentdepot305', offsets: [0], priority: 136 },
-    { seller: 'patriot_sales.jones_outdoor_services', offsets: [0], priority: 134 },
-    { seller: 'heke-2872', offsets: [0], priority: 132 },
-    { seller: 'coch-17', offsets: [0], priority: 130 },
-    { seller: 'atticstuff39', offsets: [0], priority: 128 },
-    { seller: 'tool_master', offsets: [0], priority: 126 },
-    { seller: 'nellys_minnesota', offsets: [0], priority: 124 },
-    { seller: 'wurknman', offsets: [0], priority: 122 }
+    { seller: 'csservicecenter', blocks: 2, priority: 160 },
+    { seller: 'dms62', blocks: 2, priority: 158 },
+    { seller: 'suncoastcyclesports', blocks: 2, priority: 156 },
+    { seller: 'eqsalesmiami', blocks: 2, priority: 154 },
+    { seller: 'grocer_3749', blocks: 2, priority: 152 },
+    { seller: 'adjusterc152-4', blocks: 2, priority: 150 },
+    { seller: 'sawzillaparts', blocks: 2, priority: 148 },
+    { seller: 'quality_parts_10906', blocks: 2, priority: 146 },
+    { seller: 'kettenfaenger', blocks: 2, priority: 144 },
+    { seller: 'hsparts1', blocks: 2, priority: 142 },
+    { seller: 'baltic_forest_and_garden', blocks: 1, priority: 140 },
+    { seller: 'slick2228', blocks: 1, priority: 138 },
+    { seller: 'equipmentdepot305', blocks: 1, priority: 136 },
+    { seller: 'patriot_sales.jones_outdoor_services', blocks: 1, priority: 134 },
+    { seller: 'heke-2872', blocks: 1, priority: 132 },
+    { seller: 'coch-17', blocks: 1, priority: 130 },
+    { seller: 'atticstuff39', blocks: 1, priority: 128 },
+    { seller: 'tool_master', blocks: 1, priority: 126 },
+    { seller: 'nellys_minnesota', blocks: 1, priority: 124 },
+    { seller: 'wurknman', blocks: 1, priority: 122 }
   ],
   EBAY_DE: [
-    { seller: 'msg-parts', offsets: [50, 250, 450], priority: 215 },
-    { seller: 'daltonsatvs', offsets: [50, 250, 450], priority: 213 },
-    { seller: 'die-moped-metzger', offsets: [50, 250, 450], priority: 211 },
-    { seller: 'qualitytools4sale', offsets: [0, 200, 400], priority: 209 },
-    { seller: 'newgardenstore', offsets: [50, 250, 450], priority: 183 },
-    { seller: 'sawpartsbybechtold', offsets: [50, 250], priority: 175 },
-    { seller: 'saegenspezi_de', offsets: [50, 250], priority: 173 },
-    { seller: 'kettenfaenger', offsets: [0, 200], priority: 165 },
-    { seller: 'hsparts1', offsets: [0, 200], priority: 162 },
-    { seller: 'robzgarage', offsets: [0], priority: 155 },
-    { seller: 'hatch4045', offsets: [0], priority: 153 },
-    { seller: 'baltic_forest_and_garden', offsets: [0], priority: 141 },
-    { seller: 'slick2228', offsets: [0], priority: 139 },
-    { seller: 'dandrikop', offsets: [0], priority: 137 }
+    { seller: 'msg-parts', blocks: 3, priority: 215 },
+    { seller: 'daltonsatvs', blocks: 3, priority: 213 },
+    { seller: 'die-moped-metzger', blocks: 3, priority: 211 },
+    { seller: 'qualitytools4sale', blocks: 3, priority: 209 },
+    { seller: 'newgardenstore', blocks: 3, priority: 183 },
+    { seller: 'sawpartsbybechtold', blocks: 2, priority: 175 },
+    { seller: 'saegenspezi_de', blocks: 2, priority: 173 },
+    { seller: 'kettenfaenger', blocks: 2, priority: 165 },
+    { seller: 'hsparts1', blocks: 2, priority: 162 },
+    { seller: 'robzgarage', blocks: 1, priority: 155 },
+    { seller: 'hatch4045', blocks: 1, priority: 153 },
+    { seller: 'baltic_forest_and_garden', blocks: 1, priority: 141 },
+    { seller: 'slick2228', blocks: 1, priority: 139 },
+    { seller: 'dandrikop', blocks: 1, priority: 137 }
   ]
 });
 
 /**
- * Phase 109B: Paginated offset=50 follow-ups for high-yield Phase 109 prefixes +
- * unsearched high-yield open OEM 4-digit STIHL prefixes (offset=0, limit=200).
+ * Phase 109B: Paginated follow-ups for high-yield Phase 109 prefixes (those
+ * pages were researched with limit=50, hence `follow_up`) plus unsearched
+ * high-yield open OEM 4-digit STIHL prefixes.
  */
 export const PHASE109B_OEM_SWEEP_TERMS = Object.freeze([
   // Follow-up pagination (offset=50) on Phase 109 high-yield prefixes
-  { query: 'STIHL 1145', family: 'MS_201_1145', priority: 112, offsets: [50] },
-  { query: 'STIHL 1141', family: 'MS_261_1141', priority: 110, offsets: [50] },
-  { query: 'STIHL 1124', family: 'MS_880_1124', priority: 108, offsets: [50] },
-  { query: 'STIHL 1129', family: 'MS_200_1129', priority: 106, offsets: [50] },
-  { query: 'STIHL 4180', family: 'FS_90_131_4180', priority: 104, offsets: [50] },
-  { query: 'STIHL 4282', family: 'BR_600_800_4282', priority: 102, offsets: [50] },
-  { query: 'STIHL 4147', family: 'FS_240_460_4147', priority: 100, offsets: [50] },
-  { query: 'STIHL 4237', family: 'HS_81_87_4237', priority: 98, offsets: [50] },
-  { query: 'STIHL 4244', family: 'BR_350_450_4244', priority: 96, offsets: [50] },
-  { query: 'STIHL 4224', family: 'TS_410_420_4224', priority: 94, offsets: [50] },
-  { query: 'STIHL 0000', family: 'UNIVERSAL_0000', priority: 92, offsets: [50] },
+  { query: 'STIHL 1145', family: 'MS_201_1145', priority: 112, blocks: 1, follow_up: true },
+  { query: 'STIHL 1141', family: 'MS_261_1141', priority: 110, blocks: 1, follow_up: true },
+  { query: 'STIHL 1124', family: 'MS_880_1124', priority: 108, blocks: 1, follow_up: true },
+  { query: 'STIHL 1129', family: 'MS_200_1129', priority: 106, blocks: 1, follow_up: true },
+  { query: 'STIHL 4180', family: 'FS_90_131_4180', priority: 104, blocks: 1, follow_up: true },
+  { query: 'STIHL 4282', family: 'BR_600_800_4282', priority: 102, blocks: 1, follow_up: true },
+  { query: 'STIHL 4147', family: 'FS_240_460_4147', priority: 100, blocks: 1, follow_up: true },
+  { query: 'STIHL 4237', family: 'HS_81_87_4237', priority: 98, blocks: 1, follow_up: true },
+  { query: 'STIHL 4244', family: 'BR_350_450_4244', priority: 96, blocks: 1, follow_up: true },
+  { query: 'STIHL 4224', family: 'TS_410_420_4224', priority: 94, blocks: 1, follow_up: true },
+  { query: 'STIHL 0000', family: 'UNIVERSAL_0000', priority: 92, blocks: 1, follow_up: true },
   // New high-yield open OEM prefixes with zero-link depth
-  { query: 'STIHL 1140', family: 'MS_362_1140', priority: 110, offsets: [0] },
-  { query: 'STIHL 1143', family: 'MS_231_251_1143', priority: 107, offsets: [0] },
-  { query: 'STIHL 1139', family: 'MS_171_211_1139', priority: 105, offsets: [0] },
-  { query: 'STIHL 1137', family: 'MS_192_193_1137', priority: 103, offsets: [0] },
-  { query: 'STIHL 1123', family: 'MS_210_250_1123', priority: 101, offsets: [0] },
-  { query: 'STIHL 1121', family: 'MS_240_260_1121', priority: 99, offsets: [0] },
-  { query: 'STIHL 1127', family: 'MS_290_390_1127', priority: 97, offsets: [0] },
-  { query: 'STIHL 1128', family: 'MS_440_460_1128', priority: 95, offsets: [0] },
-  { query: 'STIHL 1130', family: 'MS_170_180_1130', priority: 93, offsets: [0] },
-  { query: 'STIHL 1135', family: 'MS_361_1135', priority: 91, offsets: [0] },
-  { query: 'STIHL 1138', family: 'MS_441_1138', priority: 89, offsets: [0] },
-  { query: 'STIHL 4140', family: 'FS_38_55_4140', priority: 87, offsets: [0] },
-  { query: 'STIHL 4137', family: 'FS_75_85_4137', priority: 85, offsets: [0] },
-  { query: 'STIHL 4149', family: 'FS_94_KM94_4149', priority: 83, offsets: [0] },
-  { query: 'STIHL 4238', family: 'TS_410_420_BODY_4238', priority: 81, offsets: [0] },
-  { query: 'STIHL 4241', family: 'BG_56_86_4241', priority: 79, offsets: [0] },
-  { query: 'STIHL 4283', family: 'BR_800_4283', priority: 77, offsets: [0] }
+  { query: 'STIHL 1140', family: 'MS_362_1140', priority: 110, blocks: 1 },
+  { query: 'STIHL 1143', family: 'MS_231_251_1143', priority: 107, blocks: 1 },
+  { query: 'STIHL 1139', family: 'MS_171_211_1139', priority: 105, blocks: 1 },
+  { query: 'STIHL 1137', family: 'MS_192_193_1137', priority: 103, blocks: 1 },
+  { query: 'STIHL 1123', family: 'MS_210_250_1123', priority: 101, blocks: 1 },
+  { query: 'STIHL 1121', family: 'MS_240_260_1121', priority: 99, blocks: 1 },
+  { query: 'STIHL 1127', family: 'MS_290_390_1127', priority: 97, blocks: 1 },
+  { query: 'STIHL 1128', family: 'MS_440_460_1128', priority: 95, blocks: 1 },
+  { query: 'STIHL 1130', family: 'MS_170_180_1130', priority: 93, blocks: 1 },
+  { query: 'STIHL 1135', family: 'MS_361_1135', priority: 91, blocks: 1 },
+  { query: 'STIHL 1138', family: 'MS_441_1138', priority: 89, blocks: 1 },
+  { query: 'STIHL 4140', family: 'FS_38_55_4140', priority: 87, blocks: 1 },
+  { query: 'STIHL 4137', family: 'FS_75_85_4137', priority: 85, blocks: 1 },
+  { query: 'STIHL 4149', family: 'FS_94_KM94_4149', priority: 83, blocks: 1 },
+  { query: 'STIHL 4238', family: 'TS_410_420_BODY_4238', priority: 81, blocks: 1 },
+  { query: 'STIHL 4241', family: 'BG_56_86_4241', priority: 79, blocks: 1 },
+  { query: 'STIHL 4283', family: 'BR_800_4283', priority: 77, blocks: 1 }
 ]);
 
 const rssMb = () => Math.round(process.memoryUsage().rss / 1048576);
@@ -653,6 +673,10 @@ export class EbayHighYieldDiscoveryEngine {
     // offer) while the 24 MB store is rewritten only a handful of times per
     // batch instead of once per part (each rewrite costs ~8 MB RSS).
     this.checkpointEveryParts = Math.max(1, Number(options.checkpointEveryParts ?? 5));
+    // Phase 109B.1 — bounded per-sweep attempts. Only transient failures are
+    // retried, and the counter lives in the checkpoint so a restart cannot
+    // reset it into an endless retry loop.
+    this.maxSweepAttempts = Math.max(1, Number(options.maxSweepAttempts ?? 3));
     this.dryRun = options.dryRun === true;
     this.reset = options.reset === true;
     this.skipQuotaCheck = options.skipQuotaCheck === true;
@@ -1043,63 +1067,88 @@ export class EbayHighYieldDiscoveryEngine {
 
   /**
    * Builds Phase 109B paginated high-yield seller + targeted OEM sweep tasks.
-   * Strictly excludes the 58 original Phase 109 sweeps (offset 0) and any
-   * prior completed (marketplace, seller, query, offset) entries.
+   *
+   * Phase 109B.1: pages are derived from coverage, never from a hardcoded
+   * offset list. eBay Browse requires `offset === 0 || offset % limit === 0`,
+   * so the generator tiles the range with valid pages (limit=200 where the
+   * grid allows it, smaller valid pages to fill the gap behind a legacy
+   * limit=50 page) and skips ranges earlier checkpoints already covered.
+   *
+   * The 58 original Phase 109 sweeps only count as researched when
+   * `priorDoneSweeps` proves their page: a `DONE` limit=50 page covers `[0,50)`
+   * and the plan continues at 50. Without that evidence the plan starts at
+   * offset 0, because assuming the page ran would silently skip results 1-50.
+   * `priorDoneSweeps` is the real checkpoint map, so `DONE`/`SKIPPED` pages
+   * (and legacy ERROR entries) are respected per production state.
    */
   buildPhase109bSweepTasks(options = {}) {
-    const excludeKeys = new Set();
-    for (const orig of this.buildDefaultSweepTasks()) {
-      excludeKeys.add(`${orig.marketplace}|${orig.seller || 'ALL'}|${orig.query}|${Number(orig.offset || 0)}`);
-    }
-    if (options.priorDoneSweeps && typeof options.priorDoneSweeps === 'object') {
-      for (const [k, meta] of Object.entries(options.priorDoneSweeps)) {
-        if (!meta || (meta.status !== 'DONE' && meta.status !== 'SKIPPED_EXHAUSTED_PAGE')) continue;
-        if (meta.marketplace && meta.query) {
-          excludeKeys.add(`${meta.marketplace}|${meta.seller || 'ALL'}|${meta.query}|${Number(meta.offset || 0)}`);
-        }
-        excludeKeys.add(k);
-      }
-    }
-
+    const pageSize = BROWSE_MAX_LIMIT;
+    const coverageIndex = buildCoverageIndex(options.priorDoneSweeps || {});
     const tasks = [];
+    const seen = new Set();
+
+    const pagesFor = (marketplace, seller, query, blocks) => {
+      const group = `${marketplace}|${seller || 'ALL'}|${query}`;
+      const prior = coverageIndex.get(group) || { intervals: [], exhausted_at: null };
+      // Phase 109B.1 — the original Phase 109 sweeps only count as researched
+      // when a checkpoint proves their page. Without that evidence the plan
+      // starts at offset 0 instead of silently skipping results 1-50; the
+      // `DONE` coverage of a real limit=50 page still places the plan at 50.
+      const coverage = {
+        intervals: mergeCoverageIntervals([...(prior.intervals || [])]),
+        exhausted_at: prior.exhausted_at ?? null
+      };
+      const maxOffset = Math.max(1, Math.min(5, Number(blocks) || 1)) * pageSize;
+      return { group, coverage, pages: planCoveragePages({ coverage, maxOffset, pageSize }) };
+    };
+
     const pushTask = task => {
-      const dedupKey = `${task.marketplace}|${task.seller || 'ALL'}|${task.query}|${Number(task.offset || 0)}`;
-      if (excludeKeys.has(dedupKey) || excludeKeys.has(task.id)) return;
-      excludeKeys.add(dedupKey);
+      const dedupKey = `${task.marketplace}|${task.seller || 'ALL'}|${task.query}|${Number(task.offset)}`;
+      if (seen.has(dedupKey)) return;
+      seen.add(dedupKey);
       tasks.push(task);
     };
 
     for (const mkt of ['EBAY_NL', 'EBAY_DE']) {
       for (const spec of (PHASE109B_SELLER_ROUTES[mkt] || [])) {
-        for (const offset of (spec.offsets || [0])) {
-          const pageIdx = spec.offsets.indexOf(offset);
+        const { group, coverage, pages } = pagesFor(mkt, spec.seller, 'STIHL', spec.blocks);
+        pages.forEach((page, pageIdx) => {
           pushTask({
-            id: `109B:${mkt}:SELLER:${spec.seller}:STIHL:off${offset}`,
-            pagination_group: `${mkt}:SELLER:${spec.seller}:STIHL`,
+            id: `109B:${mkt}:SELLER:${spec.seller}:STIHL:off${page.offset}_l${page.limit}`,
+            pagination_group: group,
             route: `SELLER_${spec.seller}`,
             marketplace: mkt,
             seller: spec.seller,
             query: 'STIHL',
-            offset,
-            limit: 200,
+            offset: page.offset,
+            limit: page.limit,
+            page_index: pageIdx,
+            page_reason: page.reason,
+            overlaps_prior_coverage: page.overlaps_prior_coverage,
+            assumed_covered_ranges: coverage.intervals.slice(0, 20),
             base_priority: Math.max(50, spec.priority - pageIdx * 12)
           });
-        }
+        });
       }
       for (const term of PHASE109B_OEM_SWEEP_TERMS) {
-        for (const offset of (term.offsets || [0])) {
+        const { group, coverage, pages } = pagesFor(mkt, 'ALL', term.query, term.blocks);
+        pages.forEach((page, pageIdx) => {
           pushTask({
-            id: `109B:${mkt}:TERM:${term.family}:off${offset}`,
-            pagination_group: `${mkt}:TERM:${term.family}`,
+            id: `109B:${mkt}:TERM:${term.family}:off${page.offset}_l${page.limit}`,
+            pagination_group: group,
             route: term.family,
             marketplace: mkt,
             seller: 'ALL',
             query: term.query,
-            offset,
-            limit: 200,
-            base_priority: term.priority - (offset > 0 ? 5 : 0)
+            offset: page.offset,
+            limit: page.limit,
+            page_index: pageIdx,
+            page_reason: page.reason,
+            overlaps_prior_coverage: page.overlaps_prior_coverage,
+            assumed_covered_ranges: coverage.intervals.slice(0, 20),
+            base_priority: term.priority - (page.offset > 0 ? 5 : 0)
           });
-        }
+        });
       }
     }
     return tasks;
@@ -1402,6 +1451,9 @@ export class EbayHighYieldDiscoveryEngine {
       acceptedBeforeCount: progress.accepted_offers.length,
       doneSweepsBefore: Object.values(progress.done_sweeps).filter(x => x?.status === 'DONE').length,
       skippedSweepsBefore: Object.values(progress.done_sweeps).filter(x => x?.status === 'SKIPPED_EXHAUSTED_PAGE').length,
+      recoveredSweepsBefore: Object.values(progress.done_sweeps).filter(x => x?.recovered_from_errors === true).length,
+      attemptedSweepsBefore: Object.values(progress.done_sweeps).filter(x => Number(x?.attempts) > 0).length,
+      pendingSweepsBefore: Object.values(progress.done_sweeps).filter(x => !isDefinitiveSweepCompletion(x)).length,
       doneDirectBefore: progress.done_direct_parts.length,
       needsEvidenceBefore: progress.needs_evidence_candidates.length,
       apiCallsBefore: {
@@ -1433,6 +1485,19 @@ export class EbayHighYieldDiscoveryEngine {
     }
 
     const doneDirectSet = new Set(progress.done_direct_parts);
+    const allSweepTasks = sweepTasks || this.buildDefaultSweepTasks();
+    // Phase 109B.1 — mere presence in `done_sweeps` no longer counts as
+    // finished: only a DONE page or a page proven exhausted by a shallower one
+    // is definitive. ERROR/INVALID entries stay recoverable, and a task that
+    // exhausted its bounded transient retries is skipped in-run but remains
+    // unfinished (a valid replacement page resets it).
+    const isFinishedForRun = task => {
+      const entry = progress.done_sweeps[task.id];
+      if (isDefinitiveSweepCompletion(entry)) return true;
+      if (isRetryExhausted(entry)) return true;
+      if (entry && ['INVALID_REQUEST', 'INVALID_PAGINATION', 'AUTH_FAILED', 'QUOTA_BLOCKED'].includes(entry.status)) return true;
+      return false;
+    };
 
     // Phase 109C: recover checkpoint offers that never reached the persistent
     // store before a restart, using the existing evidence + safety checks.
@@ -1492,7 +1557,7 @@ export class EbayHighYieldDiscoveryEngine {
       // --- Stage 1: Multi-result inverted-index sweeps ---
       let sweepsRun = 0;
       if (runSweeps) {
-        const pendingSweeps = (sweepTasks || this.buildDefaultSweepTasks()).filter(t => !progress.done_sweeps[t.id]);
+        const pendingSweeps = allSweepTasks.filter(t => !isFinishedForRun(t));
         while (pendingSweeps.length > 0 && sweepsRun < this.maxSweeps) {
           const sweepMemStop = checkMemoryGuard();
           if (sweepMemStop) { stoppedReason = sweepMemStop; exitCode = 4; break; }
@@ -1504,14 +1569,47 @@ export class EbayHighYieldDiscoveryEngine {
           if (!task) break;
           sweepsRun += 1;
 
+          const reqLimit = task.limit || 50;
+          const reqOffset = Number(task.offset || 0);
+
+          // Phase 109B.1 — validate before a Browse call is spent. An offset
+          // that is not a multiple of the limit can only ever return HTTP 400,
+          // so it is recorded with the real reason and never sent.
+          const paginationCheck = validateBrowsePagination({ offset: reqOffset, limit: reqLimit });
+          if (!paginationCheck.valid) {
+            const previous = progress.done_sweeps[task.id];
+            const state = nextSweepAttemptState({
+              previous,
+              failure: {
+                category: SWEEP_FAILURE_CATEGORIES.INVALID_PAGINATION,
+                retryable: false,
+                code: paginationCheck.code,
+                message: paginationCheck.reason,
+                http_status: null
+              },
+              maxAttempts: this.maxSweepAttempts
+            });
+            progress.done_sweeps[task.id] = {
+              ...state,
+              marketplace: task.marketplace,
+              seller: task.seller,
+              query: task.query,
+              offset: reqOffset,
+              limit: reqLimit,
+              rejected_before_send: true,
+              error_history: appendSweepFailureHistory(previous?.error_history, state)
+            };
+            this.logger(`[phase109] sweep=${task.id} BLOCKED_INVALID_PAGINATION ${paginationCheck.reason}`);
+            durableCheckpoint();
+            continue;
+          }
+
           progress.api_calls.sweep_searches += 1;
           callsSpentThisRun += 1;
           const ry = progress.route_yields[task.route] || { calls: 0, summaries: 0, exact_mpn_hits: 0, offers: 0, first_links: 0 };
           ry.calls += 1;
           progress.route_yields[task.route] = ry;
 
-          const reqLimit = task.limit || 50;
-          const reqOffset = Number(task.offset || 0);
           const res = await this.apiClient.searchSweep({
             query: task.query,
             marketplace: task.marketplace,
@@ -1528,13 +1626,35 @@ export class EbayHighYieldDiscoveryEngine {
             break;
           }
           if (!res.success) {
-            progress.done_sweeps[task.id] = { status: 'ERROR', error: res.errors?.[0] || 'SWEEP_FAILED', at: new Date().toISOString() };
+            const previous = progress.done_sweeps[task.id];
+            const failure = classifySweepFailure(res);
+            const state = nextSweepAttemptState({ previous, failure, maxAttempts: this.maxSweepAttempts });
+            progress.done_sweeps[task.id] = {
+              ...state,
+              marketplace: task.marketplace,
+              seller: task.seller,
+              query: task.query,
+              offset: reqOffset,
+              limit: reqLimit,
+              ...(Array.isArray(res.ebay_errors) && res.ebay_errors.length > 0 ? { ebay_errors: res.ebay_errors } : {}),
+              ...(failure.category === SWEEP_FAILURE_CATEGORIES.INVALID_REQUEST ? { pagination_migration_required: true } : {}),
+              error_history: appendSweepFailureHistory(previous?.error_history, state)
+            };
+            this.logger(`[phase109] sweep=${task.id} FAILED ${state.status} category=${state.category} http=${state.http_status ?? 'n/a'} code=${state.error_code ?? 'n/a'} attempts=${state.attempts}`);
+            // Only a temporary failure is retried, and only up to the bounded
+            // attempt count. Invalid requests/quota never burn another call.
+            if (state.retryable) pendingSweeps.push(task);
             durableCheckpoint();
             continue;
           }
 
-          const rawCount = Number.isFinite(Number(res.raw_count)) ? Number(res.raw_count) : res.summaries.length;
-          const totalAvailable = Number.isFinite(Number(res.total)) ? Number(res.total) : null;
+          // Phase 109B.1 — only explicitly reported numbers count. `res.total`
+          // is null/undefined when eBay does not report it (and `Number(null)`
+          // would be 0, which used to fake an exhausted page).
+          const rawReported = readReportedCount(res.raw_count);
+          const summariesLength = Array.isArray(res.summaries) ? res.summaries.length : 0;
+          const rawCount = rawReported !== null ? rawReported : summariesLength;
+          const totalAvailable = readReportedCount(res.total);
           const pageExhausted = rawCount < reqLimit || (totalAvailable !== null && (reqOffset + rawCount) >= totalAvailable);
 
           ry.summaries += res.summaries.length;
@@ -1575,6 +1695,8 @@ export class EbayHighYieldDiscoveryEngine {
             break;
           }
           this.recordPromotions(batchPromoted, progress, campaignId, pendingStoreOffers, false);
+          const previousEntry = progress.done_sweeps[task.id];
+          const previousAttempts = Math.max(0, Number(previousEntry?.attempts) || 0);
           progress.done_sweeps[task.id] = {
             status: 'DONE',
             marketplace: task.marketplace,
@@ -1586,6 +1708,23 @@ export class EbayHighYieldDiscoveryEngine {
             total: totalAvailable,
             summaries: res.summaries.length,
             promoted: batchPromoted.length,
+            attempts: previousAttempts,
+            ...(previousAttempts > 0 ? {
+              recovered_from_errors: true,
+              previous_error: {
+                status: previousEntry.status || null,
+                error: previousEntry.error || null,
+                error_code: previousEntry.error_code || null,
+                error_message: previousEntry.error_message || null,
+                http_status: previousEntry.http_status ?? null,
+                at: previousEntry.at || null
+              },
+              // Reuse the recorded history instead of appending the same
+              // failure a second time when the retry succeeds.
+              error_history: (Array.isArray(previousEntry?.error_history) && previousEntry.error_history.length > 0)
+                ? previousEntry.error_history
+                : appendSweepFailureHistory([], previousEntry)
+            } : {}),
             at: new Date().toISOString()
           };
           if (pageExhausted && task.pagination_group) {
@@ -1596,6 +1735,11 @@ export class EbayHighYieldDiscoveryEngine {
                   status: 'SKIPPED_EXHAUSTED_PAGE',
                   reason: 'END_OF_RESULTS',
                   parent_task: task.id,
+                  marketplace: rem.marketplace || task.marketplace,
+                  seller: rem.seller || task.seller,
+                  query: rem.query || task.query,
+                  offset: Number(rem.offset || 0),
+                  limit: Number(rem.limit || 50),
                   at: new Date().toISOString()
                 };
                 pendingSweeps.splice(i, 1);
@@ -1724,7 +1868,10 @@ export class EbayHighYieldDiscoveryEngine {
     if (!this.skipQuotaCheck && !stoppedReason && typeof this.apiClient.getRateLimitQuota === 'function') {
       progress.quota_after = await this.apiClient.getRateLimitQuota();
     }
-    const sweepsAllDone = !runSweeps || (sweepTasks || this.buildDefaultSweepTasks()).every(t => Boolean(progress.done_sweeps[t.id]));
+    const sweepsAllDone = !runSweeps || allSweepTasks.every(t => isDefinitiveSweepCompletion(progress.done_sweeps[t.id]));
+    progress.pending_sweeps = runSweeps
+      ? allSweepTasks.filter(t => !isDefinitiveSweepCompletion(progress.done_sweeps[t.id])).map(t => t.id)
+      : [];
     const directAllDone = directParts.every(p => {
       const pn = norm(p?.part_number);
       return !pn || doneDirectSet.has(pn);
@@ -1759,6 +1906,8 @@ export class EbayHighYieldDiscoveryEngine {
     const peakRss = meta.peakRssMb ?? rssMb();
     const sweepsDoneTotal = Object.values(progress.done_sweeps).filter(x => x.status === 'DONE').length;
     const sweepsSkippedTotal = Object.values(progress.done_sweeps).filter(x => x.status === 'SKIPPED_EXHAUSTED_PAGE').length;
+    const sweepsRecoveredTotal = Object.values(progress.done_sweeps).filter(x => x?.recovered_from_errors === true).length;
+    const sweepsErrorTotal = Object.values(progress.done_sweeps).filter(x => x && !isDefinitiveSweepCompletion(x) && Number(x.attempts) > 0).length;
     const combinedAfter = meta.index?.combinedParts?.size ?? null;
     const distanceTo4000 = combinedAfter !== null ? Math.max(0, 4000 - combinedAfter) : null;
 
@@ -1812,6 +1961,9 @@ export class EbayHighYieldDiscoveryEngine {
       first_buy_links_per_100_calls: totalCalls > 0 ? Number(((firstLinks * 100) / totalCalls).toFixed(2)) : 0,
       sweeps_completed: sweepsDoneTotal,
       sweeps_skipped_exhausted: sweepsSkippedTotal,
+      sweeps_recovered_from_error: sweepsRecoveredTotal,
+      sweeps_error_total: sweepsErrorTotal,
+      sweeps_pending: Array.isArray(progress.pending_sweeps) ? progress.pending_sweeps.length : 0,
       direct_parts_completed: progress.done_direct_parts.length,
       needs_evidence_discovered: progress.needs_evidence_candidates.length,
       combined_buyable_after_run: combinedAfter,
@@ -1836,6 +1988,8 @@ export class EbayHighYieldDiscoveryEngine {
       first_buy_links_per_100_calls: runBrowseCalls > 0 ? Number(((runFirstLinks * 100) / runBrowseCalls).toFixed(2)) : 0,
       sweeps_completed: sweepsDoneTotal - baseline.doneSweepsBefore,
       sweeps_skipped_exhausted: sweepsSkippedTotal - baseline.skippedSweepsBefore,
+      sweeps_recovered_from_error: sweepsRecoveredTotal - (Number(baseline.recoveredSweepsBefore) || 0),
+      sweeps_pending: Array.isArray(progress.pending_sweeps) ? progress.pending_sweeps.length : 0,
       direct_parts_completed: progress.done_direct_parts.length - baseline.doneDirectBefore,
       needs_evidence_discovered: progress.needs_evidence_candidates.length - baseline.needsEvidenceBefore,
       activations_by_seller: runSellerStats,
@@ -1870,6 +2024,7 @@ export class EbayHighYieldDiscoveryEngine {
       activations_by_seller: progress.seller_stats,
       activations_by_category: progress.category_stats,
       route_yields: progress.route_yields,
+      pending_sweeps: Array.isArray(progress.pending_sweeps) ? progress.pending_sweeps : [],
       quota_before: progress.quota_before || null,
       quota_after: progress.quota_after || null,
       rate_limited: Boolean(progress.rate_limited),
