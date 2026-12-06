@@ -190,12 +190,20 @@ console.log('🧪 Running Machine Passport & Model Data Integrity Hotfix Suite..
   assert.equal(res161.evidenceStatuses.factoryLocation.evidenceCategory, 'DERIVED_INFORMATION');
   assert.ok(res161.evidenceStatuses.factoryLocation.label.includes('afgeleid van fabriekscode'));
 
-  // 5c. Fixed legacy misattributions (MS 400 C-M is 66.8 cc not 40 cc; FS 460 C-EM is 45.6 cc not 76.5 cc)
+  // 5c. Fixed legacy misattributions (MS 400 C-M suppresses 40 cc FS 400 bleed & keeps both 66.8 cc Gen 1 / 62.6 cc Gen 2; FS 460 C-EM is 45.6 cc not 76.5 cc)
   const ms400 = decodeStihlCode('MS 400 C-M', database);
-  assert.equal(ms400.technicalSpecs.displacement_cc, 66.8);
+  assert.equal(ms400.technicalSpecs.displacement_cc, undefined, 'Ambiguous MS 400 C-M must preserve both Gen 1 (66.8 cc) & Gen 2 (62.6 cc) revisions');
+  assert.ok(ms400.revisionAmbiguity && ms400.revisionAmbiguity.options.length === 2);
+  const ms400Labels = ms400.revisionAmbiguity.options.map((o) => o.label).join(' | ');
+  assert.ok(ms400Labels.includes('66,8 cm³') && ms400Labels.includes('62,6 cm³'));
   const fs460 = decodeStihlCode('FS 460 C-EM', database);
   assert.equal(fs460.technicalSpecs.displacement_cc, 45.6);
   assert.equal(fs460.technicalSpecs.power_kw, 2.2);
+
+  // Guard against multi-model PDF column bleed on popular chainsaws
+  assert.equal(decodeStihlCode('MS 180', database).technicalSpecs.displacement_cc, 31.8);
+  assert.equal(decodeStihlCode('MS 230', database).technicalSpecs.displacement_cc, 40.2);
+  assert.equal(decodeStihlCode('MS 250', database).technicalSpecs.displacement_cc, 45.4);
 
   // 5d. Newly recovered GSC-priority & battery/electric models
   const bg86 = decodeStihlCode('BG 86', database);
@@ -209,6 +217,106 @@ console.log('🧪 Running Machine Passport & Model Data Integrity Hotfix Suite..
   const fsa45 = decodeStihlCode('FSA 45', database);
   assert.equal(fsa45.technicalSpecs.voltage_v, 18);
   console.log('  ✅ 5. Dual-revision MS 260, 5-way evidence integrity, misattribution fixes & recovered specs passed');
+}
+
+// 6. Wave 2 Enrichment, Tier 3 Hardening, Multi-Revisions & Cross-Model Physics Checks
+{
+  // 6a. Wave 2 priority models: MSA 120, HSE 81, MS 500i, 051, 011, FS 200/250, HT 100, TS 510
+  const msa120 = decodeStihlCode('MSA 120', database);
+  assert.equal(msa120.technicalSpecs.battery_system, 'AK');
+  assert.equal(msa120.technicalSpecs.voltage_v, 36);
+  assert.equal(msa120.technicalSpecs.weight_kg, 2.3);
+  assert.equal(msa120.technicalSpecs.oil_tank_ml, 110);
+
+  const hse81 = decodeStihlCode('HSE 81', database);
+  assert.equal(hse81.technicalSpecs.voltage_v, 230);
+  assert.equal(hse81.technicalSpecs.power_kw, 0.65);
+
+  const ms500i = decodeStihlCode('MS 500i', database);
+  assert.equal(ms500i.technicalSpecs.displacement_cc, 79.2);
+  assert.equal(ms500i.technicalSpecs.power_kw, 5);
+
+  const dec051 = decodeStihlCode('051', database);
+  assert.equal(dec051.technicalSpecs.displacement_cc, 89);
+  assert.equal(dec051.technicalSpecs.bore_mm, 52);
+  assert.equal(dec051.technicalSpecs.stroke_mm, 42);
+
+  const dec011 = decodeStihlCode('011', database);
+  assert.equal(dec011.technicalSpecs.displacement_cc, 41);
+  assert.equal(dec011.technicalSpecs.bore_mm, 38);
+  assert.equal(dec011.technicalSpecs.stroke_mm, 36);
+
+  const decHt100 = decodeStihlCode('HT 100', database);
+  assert.equal(decHt100.technicalSpecs.power_kw, 1.05);
+  assert.equal(decHt100.technicalSpecs.power_hp, undefined, 'HT 100 mismatched 1.9 hp column bleed must stay pruned');
+
+  const decFs200 = decodeStihlCode('FS 200', database);
+  assert.equal(decFs200.technicalSpecs.displacement_cc, 36.3);
+  const decFs250 = decodeStihlCode('FS 250', database);
+  assert.equal(decFs250.technicalSpecs.displacement_cc, 40.2);
+
+  const decTs510 = decodeStihlCode('TS 510', database);
+  assert.equal(decTs510.technicalSpecs.displacement_cc, 89.2);
+  assert.equal(decTs510.technicalSpecs.bore_mm, 52);
+  assert.equal(decTs510.technicalSpecs.stroke_mm, 42);
+
+  // 6b. Multi-revision historical chainsaw preservation (e.g. 038: 61 cc vs 72.2 cc Magnum)
+  const dec038 = decodeStihlCode('038', database);
+  assert.ok(dec038.revisionAmbiguity);
+  assert.ok(dec038.revisionAmbiguity.options.length >= 2);
+  assert.equal(dec038.technicalSpecs.displacement_cc, undefined, 'Ambiguous 038 revisions must not pick one displacement arbitrarily');
+
+  // 6c. Tier 3 hardening: generic model provenance NEVER grants per-field proof, and fv disagreement fails closed
+  const fakeDb = {
+    models: [
+      {
+        model_name: 'TEST-MOD',
+        slug: 'test-mod',
+        category: 'Kettingzaag',
+        fuel_type: 'PETROL',
+        provenance: { verification_status: 'PRIMARY_SOURCE_LINKED', source_title: 'Generic catalog' },
+        displacement_cc: 55.5,
+        power_kw: 3.0,
+        field_verification: {
+          power_kw: { value: 2.5, verified: true, source: 'Conflict Doc' }
+        }
+      }
+    ],
+    public_evidence: {
+      facts: [
+        { model_slug: 'test-mod', field_name: 'series_code', field_value: '9999', evidence_status: 'OFFICIAL_VERIFIED', source_title: 'Test series', source_document_id: 'DOC-1', source_locator: 'p1' }
+      ]
+    },
+    verified_specifications: { models: {} }
+  };
+  const hardened = resolveTechnicalFields(
+    { variant: 'TEST-MOD', baseModel: 'TEST-MOD', model_slug: 'test-mod', category: 'Kettingzaag', exactModelObj: fakeDb.models[0], modelObj: fakeDb.models[0] },
+    fakeDb
+  );
+  assert.equal(hardened.technicalSpecs.displacement_cc, undefined, 'Removed allowDbBase must block unverified catalog fields without field_verification');
+  assert.equal(hardened.technicalSpecs.power_kw, undefined, 'Disagreement between DB value and field_verification must fail closed');
+  assert.equal(hardened.fieldProvenance.power_kw.status, 'OFFICIAL_CONFLICTED');
+
+  // 6d. Coverage threshold & global bore/stroke geometry integrity check across all 507 catalog models
+  let coveredCount = 0;
+  const geomAnomalies = [];
+  for (const m of database.models) {
+    const r = resolveTechnicalFields(
+      { variant: m.model_name, baseModel: m.model_name, model_slug: m.slug, category: m.category, exactModelObj: m, modelObj: m },
+      database
+    );
+    const sp = r.technicalSpecs || {};
+    if (Object.keys(sp).length > 0) coveredCount++;
+    if (sp.displacement_cc && sp.bore_mm && sp.stroke_mm) {
+      const calc = (Math.PI / 4) * sp.bore_mm * sp.bore_mm * sp.stroke_mm / 1000;
+      if (Math.abs(calc - sp.displacement_cc) > Math.max(2.0, sp.displacement_cc * 0.05)) {
+        geomAnomalies.push({ slug: m.slug, d: sp.displacement_cc, b: sp.bore_mm, s: sp.stroke_mm, calc: Number(calc.toFixed(1)) });
+      }
+    }
+  }
+  assert.ok(coveredCount >= 350, `Expected >= 350 verified models with technicalSpecs, got ${coveredCount}`);
+  assert.equal(geomAnomalies.length, 0, `Expected 0 geometry anomalies across 507 models, found: ${JSON.stringify(geomAnomalies)}`);
+  console.log(`  ✅ 6. Wave 2 recovery (${coveredCount}/507 verified models), Tier 3 hardening & 0-anomaly physics audit passed`);
 }
 
 console.log('\n🎉 ALL PASSPORT & MODEL DATA INTEGRITY CHECKS PASSED!');
