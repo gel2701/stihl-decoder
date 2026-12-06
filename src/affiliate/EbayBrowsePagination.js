@@ -63,6 +63,27 @@ export function isRetryExhausted(entry) {
 }
 
 /**
+ * Reads a count that eBay or a checkpoint explicitly reported.
+ *
+ * `null`, `undefined`, an empty string, `NaN` and negative values all mean
+ * "unknown" — never zero. `Number(null) === 0` is exactly the trap that let a
+ * `DONE` page with `total: null` look like an exhausted result set and hide the
+ * remaining pages (Phase 109B.1 correction).
+ *
+ * An explicit `0` stays `0`: it is a real report of zero results.
+ *
+ * @param {*} value
+ * @returns {number|null} non-negative integer or null when unknown
+ */
+export function readReportedCount(value) {
+  if (value === null || value === undefined) return null;
+  if (typeof value === 'string' && value.trim() === '') return null;
+  const num = Number(value);
+  if (!Number.isFinite(num) || num < 0) return null;
+  return Math.floor(num);
+}
+
+/**
  * @param {{offset: number, limit: number}} params
  * @returns {{valid: boolean, offset: number, limit: number, code: string|null, reason: string|null}}
  */
@@ -199,11 +220,14 @@ export function buildCoverageIndex(doneSweeps = {}) {
     if (!group) continue;
     const offset = Math.max(0, Number(meta.offset) || 0);
     const limit = Math.max(1, Math.min(BROWSE_MAX_LIMIT, Number(meta.limit) || 50));
-    const rawCandidate = Number.isFinite(Number(meta.raw_count))
-      ? Number(meta.raw_count)
-      : (Number.isFinite(Number(meta.summaries)) ? Number(meta.summaries) : null);
-    const rawCount = rawCandidate === null ? null : Math.max(0, Math.min(rawCandidate, limit));
-    const total = Number.isFinite(Number(meta.total)) ? Number(meta.total) : null;
+    // Only an explicitly reported count is evidence. A missing raw_count must
+    // never become 0 (which would look like an empty page), and a missing total
+    // must never become 0 (which would mark the group exhausted).
+    const rawReported = readReportedCount(meta.raw_count);
+    const summariesReported = readReportedCount(meta.summaries);
+    const rawCandidate = rawReported !== null ? rawReported : summariesReported;
+    const rawCount = rawCandidate === null ? null : Math.min(rawCandidate, limit);
+    const total = readReportedCount(meta.total);
     const bucket = ensure(group);
     bucket.pages.push({
       id,
@@ -216,7 +240,9 @@ export function buildCoverageIndex(doneSweeps = {}) {
     });
 
     if (meta.status !== 'DONE') continue;
-    const covered = rawCount === null ? limit : rawCount;
+    // An unproven page covers nothing: it may be searched again rather than
+    // hiding results behind an assumed full page.
+    const covered = rawCount === null ? 0 : rawCount;
     if (covered > 0) bucket.intervals.push({ start: offset, end: offset + covered });
     const exhausted = (rawCount !== null && rawCount < limit) || (total !== null && offset + covered >= total);
     if (exhausted) {
@@ -462,6 +488,41 @@ export function appendSweepFailureHistory(history, entry, maxEntries = 5) {
     attempts: entry?.attempts || null
   });
   return list.slice(-Math.max(1, Number(maxEntries) || 5));
+}
+
+/**
+ * Reports, for the 58 original Phase 109 sweeps, whether the plan still has to
+ * (re)read their first page. That is the case when no checkpoint proves their
+ * `limit=50` offset-0 page was completed: a plan may not treat them as
+ * researched without evidence.
+ *
+ * A group that is not part of the plan at all is neither researched nor
+ * re-read; it is reported separately as `not_planned` and never counted as
+ * evidence.
+ *
+ * @param {Array<Object>} tasks planned sweeps
+ * @param {Array<string>} originalGroups `marketplace|seller|query` keys of the original sweeps
+ * @returns {{total: number, planned: number, with_evidence: number, without_evidence: Array<string>, not_planned: Array<string>, excludes_original_58_sweeps: boolean}}
+ */
+export function describeOriginalSweepCoverage(tasks = [], originalGroups = []) {
+  const groups = new Set(originalGroups);
+  const planned = new Set();
+  const withoutEvidence = new Set();
+  for (const task of tasks) {
+    const group = task.pagination_group || paginationGroupKey(task);
+    if (!group || !groups.has(group)) continue;
+    planned.add(group);
+    if (Number(task.offset) === 0) withoutEvidence.add(group);
+  }
+  const notPlanned = [...groups].filter(group => !planned.has(group)).sort();
+  return {
+    total: groups.size,
+    planned: planned.size,
+    with_evidence: planned.size - withoutEvidence.size,
+    without_evidence: [...withoutEvidence].sort(),
+    not_planned: notPlanned,
+    excludes_original_58_sweeps: withoutEvidence.size === 0
+  };
 }
 
 /**

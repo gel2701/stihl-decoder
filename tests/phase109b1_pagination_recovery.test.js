@@ -30,10 +30,12 @@ import {
   auditSweepPlan,
   buildCoverageIndex,
   classifySweepFailure,
+  describeOriginalSweepCoverage,
   isDefinitiveSweepCompletion,
   migrateSweepPagination,
   nextSweepAttemptState,
   planCoveragePages,
+  readReportedCount,
   validateBrowsePagination
 } from '../src/affiliate/EbayBrowsePagination.js';
 import { EbayHighYieldDiscoveryEngine, loadCompactDiscoveryIndex } from '../src/affiliate/EbayHighYieldDiscoveryEngine.js';
@@ -145,13 +147,17 @@ test('109B.1 — 2. Generator only plans valid pages that tile each group withou
   assert.equal(audit.gaps.length, 0);
   assert.equal(audit.overlaps.length, 0);
 
-  // Original Phase 109 sweeps ran at limit=50. Their page is assumed covered,
-  // so the plan must continue at 50 instead of repeating offset 0.
+  // Without checkpoint evidence for the original limit=50 sweep, the plan must
+  // start at offset 0 and tile the whole range instead of assuming it was read.
   const dalton = tasks.filter(t => t.pagination_group === SELLER_GROUP).sort((a, b) => a.offset - b.offset);
   assert.ok(dalton.length > 0);
-  assert.equal(dalton[0].offset, 50);
-  assert.ok(dalton.every(t => t.offset !== 0), 'Original offset=0 sweeps must never be repeated');
-  assert.ok(dalton[0].assumed_covered_ranges.some(r => r.start === 0 && r.end === 50));
+  assert.equal(dalton[0].offset, 0);
+  assert.equal(dalton[0].limit, 200);
+  let cursor = 0;
+  for (const page of dalton) {
+    assert.equal(page.offset, cursor, 'Pages must tile the group without a gap');
+    cursor += page.limit;
+  }
 });
 
 test('109B.1 — 3. Committed 109B plan contains no invalid offset/limit combination', () => {
@@ -167,7 +173,18 @@ test('109B.1 — 3. Committed 109B plan contains no invalid offset/limit combina
   assert.equal(audit.duplicates.length, 0);
   assert.equal(plan.validation.valid, true);
   assert.equal(plan.validation.pages, plan.sweeps.length);
-  assert.equal(plan.excludes_original_58_sweeps, true);
+  assert.equal(plan.excludes_original_58_sweeps, plan.original_sweep_evidence.without_evidence.length === 0);
+  assert.equal(plan.original_sweep_evidence.total, 58);
+  assert.equal(
+    plan.original_sweep_evidence.with_evidence +
+      plan.original_sweep_evidence.without_evidence.length +
+      plan.original_sweep_evidence.not_planned.length,
+    58
+  );
+  assert.ok(
+    plan.sweeps.some(s => s.seller === 'saegenspezi_de'),
+    'saegenspezi_de must stay in the 109B plan'
+  );
 });
 
 test('109B.1 — 4. A legacy limit=50 DONE page never counts as a researched limit=200 page', () => {
@@ -374,7 +391,96 @@ test('109B.1 — 8. DONE and SKIPPED_EXHAUSTED_PAGE sweeps are not repeated on a
   assert.equal(run2.run_metrics.total_browse_calls, 0);
 }));
 
-test('109B.1 — 9. Existing ACTIVE offers stay intact and checkpoints resume after a call budget stop', withTempStore(async ({ tmpDir, tmpStore, index }) => {
+test('109B.1 — 9. null/undefined counts never prove zero results', () => {
+  const base = {
+    status: 'DONE', marketplace: 'EBAY_NL', seller: 'daltonsatvs', query: 'STIHL', offset: 0, limit: 200
+  };
+
+  for (const total of [null, undefined, '', Number.NaN]) {
+    const coverage = buildCoverageIndex({ a: { ...base, raw_count: 200, total } }).get(SELLER_GROUP);
+    assert.equal(coverage.exhausted_at, null, `total=${String(total)} must not mark the group exhausted`);
+    assert.deepEqual(coverage.intervals, [{ start: 0, end: 200 }]);
+    assert.deepEqual(
+      planCoveragePages({ coverage, maxOffset: 600 }).map(p => [p.offset, p.limit]),
+      [[200, 200], [400, 200]],
+      'a full page with an unknown total must keep the follow-up pages'
+    );
+  }
+
+  // Missing raw_count, summaries and total prove nothing at all: no coverage,
+  // no exhaustion, the page is searched again.
+  const unknown = buildCoverageIndex({
+    a: { ...base, raw_count: null, summaries: undefined, total: null }
+  }).get(SELLER_GROUP);
+  assert.deepEqual(unknown.intervals, []);
+  assert.equal(unknown.exhausted_at, null);
+  assert.deepEqual(
+    planCoveragePages({ coverage: unknown, maxOffset: 400 }).map(p => [p.offset, p.limit]),
+    [[0, 200], [200, 200]]
+  );
+
+  // An explicit total: 0 is a real empty result set.
+  const zero = buildCoverageIndex({ a: { ...base, raw_count: 0, total: 0 } }).get(SELLER_GROUP);
+  assert.equal(zero.exhausted_at, 0);
+  assert.deepEqual(planCoveragePages({ coverage: zero, maxOffset: 600 }), []);
+
+  assert.equal(readReportedCount(null), null);
+  assert.equal(readReportedCount(undefined), null);
+  assert.equal(readReportedCount(''), null);
+  assert.equal(readReportedCount(Number.NaN), null);
+  assert.equal(readReportedCount(-1), null);
+  assert.equal(readReportedCount(0), 0);
+  assert.equal(readReportedCount('200'), 200);
+});
+
+test('109B.1 — 10. A full page with an unknown total keeps the next page in the run', withTempStore(async ({ tmpDir, tmpStore, index }) => {
+  const sent = [];
+  const client = baseClient(async ({ offset, limit }) => {
+    sent.push(offset);
+    return { success: true, raw_count: limit, total: null, summaries: [] };
+  });
+  const sweeps = [pageTask(0, 200, 'A'), pageTask(200, 200, 'B')];
+
+  const r = await makeEngine({ tmpDir, tmpStore, batchId: 'p109b1_unknown_total', client })
+    .run({ index, sweepTasks: sweeps, runSweeps: true });
+
+  assert.deepEqual(sent, [0, 200], 'An unknown total must not skip the follow-up page');
+  assert.equal(r.run_metrics.sweeps_skipped_exhausted, 0);
+  assert.equal(r.complete, true);
+  const progress = JSON.parse(fs.readFileSync(path.join(tmpDir, 'batches', 'p109b1_unknown_total_progress.json'), 'utf8'));
+  assert.equal(progress.done_sweeps.A.total, null);
+  assert.equal(progress.done_sweeps.A.status, 'DONE');
+}));
+
+test('109B.1 — 11. Original 58 pages only count as researched with checkpoint evidence', () => {
+  const helperClient = new EbayBrowseApiClient({ epnCampaignId: CAMPAIGN, mockToken: 'plan' });
+  const engine = new EbayHighYieldDiscoveryEngine({ apiClient: helperClient, outDir: path.join(ROOT, 'output', 'phase109b') });
+  const originalGroups = engine.buildDefaultSweepTasks().map(t => `${t.marketplace}|${t.seller || 'ALL'}|${t.query}`);
+
+  const withoutEvidence = engine.buildPhase109bSweepTasks({});
+  const daltonNoEvidence = withoutEvidence.filter(t => t.pagination_group === SELLER_GROUP).sort((a, b) => a.offset - b.offset);
+  assert.equal(daltonNoEvidence[0].offset, 0, 'Without evidence the planned page starts at 0');
+  const noEvidenceSummary = describeOriginalSweepCoverage(withoutEvidence, originalGroups);
+  assert.equal(noEvidenceSummary.total, 58);
+  assert.ok(noEvidenceSummary.without_evidence.includes(SELLER_GROUP));
+  assert.equal(noEvidenceSummary.with_evidence, 0);
+
+  const withEvidence = engine.buildPhase109bSweepTasks({
+    priorDoneSweeps: {
+      legacy: {
+        status: 'DONE', marketplace: 'EBAY_NL', seller: 'daltonsatvs', query: 'STIHL',
+        offset: 0, limit: 50, raw_count: 50, total: null
+      }
+    }
+  });
+  const daltonWithEvidence = withEvidence.filter(t => t.pagination_group === SELLER_GROUP).sort((a, b) => a.offset - b.offset);
+  assert.equal(daltonWithEvidence[0].offset, 50, 'A proven limit=50 page lets the plan continue at 50');
+  const evidenceSummary = describeOriginalSweepCoverage(withEvidence, originalGroups);
+  assert.ok(evidenceSummary.with_evidence >= 1);
+  assert.equal(evidenceSummary.without_evidence.includes(SELLER_GROUP), false);
+});
+
+test('109B.1 — 12. Existing ACTIVE offers stay intact and checkpoints resume after a call budget stop', withTempStore(async ({ tmpDir, tmpStore, index }) => {
   const before = loadEbayStoreSummary(tmpStore, { includeRows: false });
   const sent = [];
   const client = baseClient(async ({ offset, limit }) => {

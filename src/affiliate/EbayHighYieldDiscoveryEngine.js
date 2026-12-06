@@ -40,6 +40,7 @@ import {
   mergeCoverageIntervals,
   nextSweepAttemptState,
   planCoveragePages,
+  readReportedCount,
   SWEEP_FAILURE_CATEGORIES,
   validateBrowsePagination
 } from './EbayBrowsePagination.js';
@@ -1073,17 +1074,15 @@ export class EbayHighYieldDiscoveryEngine {
    * grid allows it, smaller valid pages to fill the gap behind a legacy
    * limit=50 page) and skips ranges earlier checkpoints already covered.
    *
-   * The 58 original Phase 109 sweeps are never repeated: their limit=50 page
-   * at offset 0 is seeded as covered `[0,50)`, so a plan continues at 50
-   * instead of pretending the first 200 results were already researched.
+   * The 58 original Phase 109 sweeps only count as researched when
+   * `priorDoneSweeps` proves their page: a `DONE` limit=50 page covers `[0,50)`
+   * and the plan continues at 50. Without that evidence the plan starts at
+   * offset 0, because assuming the page ran would silently skip results 1-50.
    * `priorDoneSweeps` is the real checkpoint map, so `DONE`/`SKIPPED` pages
    * (and legacy ERROR entries) are respected per production state.
    */
   buildPhase109bSweepTasks(options = {}) {
     const pageSize = BROWSE_MAX_LIMIT;
-    const originalGroups = new Set(
-      this.buildDefaultSweepTasks().map(t => `${t.marketplace}|${t.seller || 'ALL'}|${t.query}`)
-    );
     const coverageIndex = buildCoverageIndex(options.priorDoneSweeps || {});
     const tasks = [];
     const seen = new Set();
@@ -1091,12 +1090,12 @@ export class EbayHighYieldDiscoveryEngine {
     const pagesFor = (marketplace, seller, query, blocks) => {
       const group = `${marketplace}|${seller || 'ALL'}|${query}`;
       const prior = coverageIndex.get(group) || { intervals: [], exhausted_at: null };
-      // A legacy limit=50 page proves only its own 50 results. Seeding it keeps
-      // the original sweeps untouched while the planner fills [50,200) with
-      // valid pages instead of re-requesting an invalid offset.
-      const seeds = originalGroups.has(group) ? [{ start: 0, end: 50 }] : [];
+      // Phase 109B.1 — the original Phase 109 sweeps only count as researched
+      // when a checkpoint proves their page. Without that evidence the plan
+      // starts at offset 0 instead of silently skipping results 1-50; the
+      // `DONE` coverage of a real limit=50 page still places the plan at 50.
       const coverage = {
-        intervals: mergeCoverageIntervals([...(prior.intervals || []), ...seeds]),
+        intervals: mergeCoverageIntervals([...(prior.intervals || [])]),
         exhausted_at: prior.exhausted_at ?? null
       };
       const maxOffset = Math.max(1, Math.min(5, Number(blocks) || 1)) * pageSize;
@@ -1649,8 +1648,13 @@ export class EbayHighYieldDiscoveryEngine {
             continue;
           }
 
-          const rawCount = Number.isFinite(Number(res.raw_count)) ? Number(res.raw_count) : res.summaries.length;
-          const totalAvailable = Number.isFinite(Number(res.total)) ? Number(res.total) : null;
+          // Phase 109B.1 — only explicitly reported numbers count. `res.total`
+          // is null/undefined when eBay does not report it (and `Number(null)`
+          // would be 0, which used to fake an exhausted page).
+          const rawReported = readReportedCount(res.raw_count);
+          const summariesLength = Array.isArray(res.summaries) ? res.summaries.length : 0;
+          const rawCount = rawReported !== null ? rawReported : summariesLength;
+          const totalAvailable = readReportedCount(res.total);
           const pageExhausted = rawCount < reqLimit || (totalAvailable !== null && (reqOffset + rawCount) >= totalAvailable);
 
           ry.summaries += res.summaries.length;

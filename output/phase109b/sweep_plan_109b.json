@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T19:49:21.432Z",
+  "generated_at": "2026-12-06T21:28:43.785Z",
   "phase": "109B",
   "pagination_contract": {
     "rule": "offset === 0 || offset % limit === 0",
@@ -9,14 +9,81 @@
     "coverage_aware": true,
     "legacy_limit_50_pages_are_not_full_pages": true
   },
-  "excludes_original_58_sweeps": true,
+  "excludes_original_58_sweeps": false,
+  "original_sweep_evidence": {
+    "total": 58,
+    "planned": 38,
+    "with_evidence": 0,
+    "without_evidence": [
+      "EBAY_DE|ALL|STIHL 0000",
+      "EBAY_DE|ALL|STIHL 1124",
+      "EBAY_DE|ALL|STIHL 1129",
+      "EBAY_DE|ALL|STIHL 1141",
+      "EBAY_DE|ALL|STIHL 1145",
+      "EBAY_DE|ALL|STIHL 4147",
+      "EBAY_DE|ALL|STIHL 4180",
+      "EBAY_DE|ALL|STIHL 4224",
+      "EBAY_DE|ALL|STIHL 4237",
+      "EBAY_DE|ALL|STIHL 4244",
+      "EBAY_DE|ALL|STIHL 4282",
+      "EBAY_DE|daltonsatvs|STIHL",
+      "EBAY_DE|die-moped-metzger|STIHL",
+      "EBAY_DE|msg-parts|STIHL",
+      "EBAY_DE|newgardenstore|STIHL",
+      "EBAY_DE|saegenspezi_de|STIHL",
+      "EBAY_DE|sawpartsbybechtold|STIHL",
+      "EBAY_NL|ALL|STIHL 0000",
+      "EBAY_NL|ALL|STIHL 1124",
+      "EBAY_NL|ALL|STIHL 1129",
+      "EBAY_NL|ALL|STIHL 1141",
+      "EBAY_NL|ALL|STIHL 1145",
+      "EBAY_NL|ALL|STIHL 4147",
+      "EBAY_NL|ALL|STIHL 4180",
+      "EBAY_NL|ALL|STIHL 4224",
+      "EBAY_NL|ALL|STIHL 4237",
+      "EBAY_NL|ALL|STIHL 4244",
+      "EBAY_NL|ALL|STIHL 4282",
+      "EBAY_NL|customchainsawparts|STIHL",
+      "EBAY_NL|daltonsatvs|STIHL",
+      "EBAY_NL|dandrikop|STIHL",
+      "EBAY_NL|die-moped-metzger|STIHL",
+      "EBAY_NL|hatch4045|STIHL",
+      "EBAY_NL|newgardenstore|STIHL",
+      "EBAY_NL|qualitytools4sale|STIHL",
+      "EBAY_NL|robzgarage|STIHL",
+      "EBAY_NL|shoresmallenginepartsandaccessories|STIHL",
+      "EBAY_NL|soluzi56|STIHL"
+    ],
+    "not_planned": [
+      "EBAY_DE|ALL|STIHL Carburateur",
+      "EBAY_DE|ALL|STIHL Dichtung",
+      "EBAY_DE|ALL|STIHL Kettenrad",
+      "EBAY_DE|ALL|STIHL Kupplung",
+      "EBAY_DE|ALL|STIHL Luftfilter",
+      "EBAY_DE|ALL|STIHL Starter",
+      "EBAY_DE|ALL|STIHL Vergaser",
+      "EBAY_DE|ALL|STIHL Zylinder",
+      "EBAY_DE|ALL|STIHL Zündspule",
+      "EBAY_DE|ALL|STIHL Ölpumpe",
+      "EBAY_NL|ALL|STIHL Carburateur",
+      "EBAY_NL|ALL|STIHL Dichtung",
+      "EBAY_NL|ALL|STIHL Kettenrad",
+      "EBAY_NL|ALL|STIHL Kupplung",
+      "EBAY_NL|ALL|STIHL Luftfilter",
+      "EBAY_NL|ALL|STIHL Starter",
+      "EBAY_NL|ALL|STIHL Vergaser",
+      "EBAY_NL|ALL|STIHL Zylinder",
+      "EBAY_NL|ALL|STIHL Zündspule",
+      "EBAY_NL|ALL|STIHL Ölpumpe"
+    ]
+  },
   "prior_checkpoint_sweeps_considered": 0,
-  "total_sweeps": 181,
-  "seller_paginated_sweeps": 103,
-  "oem_prefix_sweeps": 78,
+  "total_sweeps": 143,
+  "seller_paginated_sweeps": 87,
+  "oem_prefix_sweeps": 56,
   "validation": {
     "valid": true,
-    "pages": 181,
+    "pages": 143,
     "groups": 102,
     "invalid_pages": 0,
     "gaps": 0,
@@ -25,44 +92,19 @@
   },
   "sweeps": [
     {
-      "id": "109B:EBAY_NL:SELLER:daltonsatvs:STIHL:off50_l50",
+      "id": "109B:EBAY_NL:SELLER:daltonsatvs:STIHL:off0_l200",
       "pagination_group": "EBAY_NL|daltonsatvs|STIHL",
       "route": "SELLER_daltonsatvs",
       "marketplace": "EBAY_NL",
       "seller": "daltonsatvs",
       "query": "STIHL",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
+      "assumed_covered_ranges": [],
       "base_priority": 220
-    },
-    {
-      "id": "109B:EBAY_NL:SELLER:daltonsatvs:STIHL:off100_l100",
-      "pagination_group": "EBAY_NL|daltonsatvs|STIHL",
-      "route": "SELLER_daltonsatvs",
-      "marketplace": "EBAY_NL",
-      "seller": "daltonsatvs",
-      "query": "STIHL",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 208
     },
     {
       "id": "109B:EBAY_NL:SELLER:daltonsatvs:STIHL:off200_l200",
@@ -73,16 +115,11 @@
       "query": "STIHL",
       "offset": 200,
       "limit": 200,
-      "page_index": 2,
+      "page_index": 1,
       "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 196
+      "assumed_covered_ranges": [],
+      "base_priority": 208
     },
     {
       "id": "109B:EBAY_NL:SELLER:daltonsatvs:STIHL:off400_l200",
@@ -93,56 +130,26 @@
       "query": "STIHL",
       "offset": 400,
       "limit": 200,
-      "page_index": 3,
+      "page_index": 2,
       "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 184
+      "assumed_covered_ranges": [],
+      "base_priority": 196
     },
     {
-      "id": "109B:EBAY_NL:SELLER:die-moped-metzger:STIHL:off50_l50",
+      "id": "109B:EBAY_NL:SELLER:die-moped-metzger:STIHL:off0_l200",
       "pagination_group": "EBAY_NL|die-moped-metzger|STIHL",
       "route": "SELLER_die-moped-metzger",
       "marketplace": "EBAY_NL",
       "seller": "die-moped-metzger",
       "query": "STIHL",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
+      "assumed_covered_ranges": [],
       "base_priority": 218
-    },
-    {
-      "id": "109B:EBAY_NL:SELLER:die-moped-metzger:STIHL:off100_l100",
-      "pagination_group": "EBAY_NL|die-moped-metzger|STIHL",
-      "route": "SELLER_die-moped-metzger",
-      "marketplace": "EBAY_NL",
-      "seller": "die-moped-metzger",
-      "query": "STIHL",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 206
     },
     {
       "id": "109B:EBAY_NL:SELLER:die-moped-metzger:STIHL:off200_l200",
@@ -153,16 +160,11 @@
       "query": "STIHL",
       "offset": 200,
       "limit": 200,
-      "page_index": 2,
+      "page_index": 1,
       "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 194
+      "assumed_covered_ranges": [],
+      "base_priority": 206
     },
     {
       "id": "109B:EBAY_NL:SELLER:die-moped-metzger:STIHL:off400_l200",
@@ -173,56 +175,26 @@
       "query": "STIHL",
       "offset": 400,
       "limit": 200,
-      "page_index": 3,
+      "page_index": 2,
       "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 182
+      "assumed_covered_ranges": [],
+      "base_priority": 194
     },
     {
-      "id": "109B:EBAY_NL:SELLER:qualitytools4sale:STIHL:off50_l50",
+      "id": "109B:EBAY_NL:SELLER:qualitytools4sale:STIHL:off0_l200",
       "pagination_group": "EBAY_NL|qualitytools4sale|STIHL",
       "route": "SELLER_qualitytools4sale",
       "marketplace": "EBAY_NL",
       "seller": "qualitytools4sale",
       "query": "STIHL",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
+      "assumed_covered_ranges": [],
       "base_priority": 216
-    },
-    {
-      "id": "109B:EBAY_NL:SELLER:qualitytools4sale:STIHL:off100_l100",
-      "pagination_group": "EBAY_NL|qualitytools4sale|STIHL",
-      "route": "SELLER_qualitytools4sale",
-      "marketplace": "EBAY_NL",
-      "seller": "qualitytools4sale",
-      "query": "STIHL",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 204
     },
     {
       "id": "109B:EBAY_NL:SELLER:qualitytools4sale:STIHL:off200_l200",
@@ -233,16 +205,11 @@
       "query": "STIHL",
       "offset": 200,
       "limit": 200,
-      "page_index": 2,
+      "page_index": 1,
       "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 192
+      "assumed_covered_ranges": [],
+      "base_priority": 204
     },
     {
       "id": "109B:EBAY_NL:SELLER:qualitytools4sale:STIHL:off400_l200",
@@ -253,16 +220,11 @@
       "query": "STIHL",
       "offset": 400,
       "limit": 200,
-      "page_index": 3,
+      "page_index": 2,
       "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 180
+      "assumed_covered_ranges": [],
+      "base_priority": 192
     },
     {
       "id": "109B:EBAY_NL:SELLER:qualitytools4sale:STIHL:off600_l200",
@@ -273,16 +235,11 @@
       "query": "STIHL",
       "offset": 600,
       "limit": 200,
-      "page_index": 4,
+      "page_index": 3,
       "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 168
+      "assumed_covered_ranges": [],
+      "base_priority": 180
     },
     {
       "id": "109B:EBAY_NL:SELLER:msg-parts:STIHL:off0_l200",
@@ -315,44 +272,19 @@
       "base_priority": 202
     },
     {
-      "id": "109B:EBAY_NL:SELLER:newgardenstore:STIHL:off50_l50",
+      "id": "109B:EBAY_NL:SELLER:newgardenstore:STIHL:off0_l200",
       "pagination_group": "EBAY_NL|newgardenstore|STIHL",
       "route": "SELLER_newgardenstore",
       "marketplace": "EBAY_NL",
       "seller": "newgardenstore",
       "query": "STIHL",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
+      "assumed_covered_ranges": [],
       "base_priority": 185
-    },
-    {
-      "id": "109B:EBAY_NL:SELLER:newgardenstore:STIHL:off100_l100",
-      "pagination_group": "EBAY_NL|newgardenstore|STIHL",
-      "route": "SELLER_newgardenstore",
-      "marketplace": "EBAY_NL",
-      "seller": "newgardenstore",
-      "query": "STIHL",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 173
     },
     {
       "id": "109B:EBAY_NL:SELLER:newgardenstore:STIHL:off200_l200",
@@ -363,16 +295,11 @@
       "query": "STIHL",
       "offset": 200,
       "limit": 200,
-      "page_index": 2,
+      "page_index": 1,
       "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 161
+      "assumed_covered_ranges": [],
+      "base_priority": 173
     },
     {
       "id": "109B:EBAY_NL:SELLER:newgardenstore:STIHL:off400_l200",
@@ -383,56 +310,26 @@
       "query": "STIHL",
       "offset": 400,
       "limit": 200,
-      "page_index": 3,
+      "page_index": 2,
       "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 149
+      "assumed_covered_ranges": [],
+      "base_priority": 161
     },
     {
-      "id": "109B:EBAY_NL:SELLER:robzgarage:STIHL:off50_l50",
+      "id": "109B:EBAY_NL:SELLER:robzgarage:STIHL:off0_l200",
       "pagination_group": "EBAY_NL|robzgarage|STIHL",
       "route": "SELLER_robzgarage",
       "marketplace": "EBAY_NL",
       "seller": "robzgarage",
       "query": "STIHL",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
+      "assumed_covered_ranges": [],
       "base_priority": 180
-    },
-    {
-      "id": "109B:EBAY_NL:SELLER:robzgarage:STIHL:off100_l100",
-      "pagination_group": "EBAY_NL|robzgarage|STIHL",
-      "route": "SELLER_robzgarage",
-      "marketplace": "EBAY_NL",
-      "seller": "robzgarage",
-      "query": "STIHL",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 168
     },
     {
       "id": "109B:EBAY_NL:SELLER:robzgarage:STIHL:off200_l200",
@@ -443,56 +340,26 @@
       "query": "STIHL",
       "offset": 200,
       "limit": 200,
-      "page_index": 2,
+      "page_index": 1,
       "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 156
+      "assumed_covered_ranges": [],
+      "base_priority": 168
     },
     {
-      "id": "109B:EBAY_NL:SELLER:hatch4045:STIHL:off50_l50",
+      "id": "109B:EBAY_NL:SELLER:hatch4045:STIHL:off0_l200",
       "pagination_group": "EBAY_NL|hatch4045|STIHL",
       "route": "SELLER_hatch4045",
       "marketplace": "EBAY_NL",
       "seller": "hatch4045",
       "query": "STIHL",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
+      "assumed_covered_ranges": [],
       "base_priority": 178
-    },
-    {
-      "id": "109B:EBAY_NL:SELLER:hatch4045:STIHL:off100_l100",
-      "pagination_group": "EBAY_NL|hatch4045|STIHL",
-      "route": "SELLER_hatch4045",
-      "marketplace": "EBAY_NL",
-      "seller": "hatch4045",
-      "query": "STIHL",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 166
     },
     {
       "id": "109B:EBAY_NL:SELLER:hatch4045:STIHL:off200_l200",
@@ -503,16 +370,11 @@
       "query": "STIHL",
       "offset": 200,
       "limit": 200,
-      "page_index": 2,
+      "page_index": 1,
       "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 154
+      "assumed_covered_ranges": [],
+      "base_priority": 166
     },
     {
       "id": "109B:EBAY_NL:SELLER:sawpartsbybechtold:STIHL:off0_l200",
@@ -545,44 +407,19 @@
       "base_priority": 162
     },
     {
-      "id": "109B:EBAY_NL:SELLER:customchainsawparts:STIHL:off50_l50",
+      "id": "109B:EBAY_NL:SELLER:customchainsawparts:STIHL:off0_l200",
       "pagination_group": "EBAY_NL|customchainsawparts|STIHL",
       "route": "SELLER_customchainsawparts",
       "marketplace": "EBAY_NL",
       "seller": "customchainsawparts",
       "query": "STIHL",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
+      "assumed_covered_ranges": [],
       "base_priority": 170
-    },
-    {
-      "id": "109B:EBAY_NL:SELLER:customchainsawparts:STIHL:off100_l100",
-      "pagination_group": "EBAY_NL|customchainsawparts|STIHL",
-      "route": "SELLER_customchainsawparts",
-      "marketplace": "EBAY_NL",
-      "seller": "customchainsawparts",
-      "query": "STIHL",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 158
     },
     {
       "id": "109B:EBAY_NL:SELLER:customchainsawparts:STIHL:off200_l200",
@@ -593,56 +430,26 @@
       "query": "STIHL",
       "offset": 200,
       "limit": 200,
-      "page_index": 2,
+      "page_index": 1,
       "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 146
+      "assumed_covered_ranges": [],
+      "base_priority": 158
     },
     {
-      "id": "109B:EBAY_NL:SELLER:soluzi56:STIHL:off50_l50",
+      "id": "109B:EBAY_NL:SELLER:soluzi56:STIHL:off0_l200",
       "pagination_group": "EBAY_NL|soluzi56|STIHL",
       "route": "SELLER_soluzi56",
       "marketplace": "EBAY_NL",
       "seller": "soluzi56",
       "query": "STIHL",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
+      "assumed_covered_ranges": [],
       "base_priority": 168
-    },
-    {
-      "id": "109B:EBAY_NL:SELLER:soluzi56:STIHL:off100_l100",
-      "pagination_group": "EBAY_NL|soluzi56|STIHL",
-      "route": "SELLER_soluzi56",
-      "marketplace": "EBAY_NL",
-      "seller": "soluzi56",
-      "query": "STIHL",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 156
     },
     {
       "id": "109B:EBAY_NL:SELLER:soluzi56:STIHL:off200_l200",
@@ -653,56 +460,26 @@
       "query": "STIHL",
       "offset": 200,
       "limit": 200,
-      "page_index": 2,
+      "page_index": 1,
       "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 144
+      "assumed_covered_ranges": [],
+      "base_priority": 156
     },
     {
-      "id": "109B:EBAY_NL:SELLER:shoresmallenginepartsandaccessories:STIHL:off50_l50",
+      "id": "109B:EBAY_NL:SELLER:shoresmallenginepartsandaccessories:STIHL:off0_l200",
       "pagination_group": "EBAY_NL|shoresmallenginepartsandaccessories|STIHL",
       "route": "SELLER_shoresmallenginepartsandaccessories",
       "marketplace": "EBAY_NL",
       "seller": "shoresmallenginepartsandaccessories",
       "query": "STIHL",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
+      "assumed_covered_ranges": [],
       "base_priority": 166
-    },
-    {
-      "id": "109B:EBAY_NL:SELLER:shoresmallenginepartsandaccessories:STIHL:off100_l100",
-      "pagination_group": "EBAY_NL|shoresmallenginepartsandaccessories|STIHL",
-      "route": "SELLER_shoresmallenginepartsandaccessories",
-      "marketplace": "EBAY_NL",
-      "seller": "shoresmallenginepartsandaccessories",
-      "query": "STIHL",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 154
     },
     {
       "id": "109B:EBAY_NL:SELLER:shoresmallenginepartsandaccessories:STIHL:off200_l200",
@@ -713,56 +490,26 @@
       "query": "STIHL",
       "offset": 200,
       "limit": 200,
-      "page_index": 2,
+      "page_index": 1,
       "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 142
+      "assumed_covered_ranges": [],
+      "base_priority": 154
     },
     {
-      "id": "109B:EBAY_NL:SELLER:dandrikop:STIHL:off50_l50",
+      "id": "109B:EBAY_NL:SELLER:dandrikop:STIHL:off0_l200",
       "pagination_group": "EBAY_NL|dandrikop|STIHL",
       "route": "SELLER_dandrikop",
       "marketplace": "EBAY_NL",
       "seller": "dandrikop",
       "query": "STIHL",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
+      "assumed_covered_ranges": [],
       "base_priority": 164
-    },
-    {
-      "id": "109B:EBAY_NL:SELLER:dandrikop:STIHL:off100_l100",
-      "pagination_group": "EBAY_NL|dandrikop|STIHL",
-      "route": "SELLER_dandrikop",
-      "marketplace": "EBAY_NL",
-      "seller": "dandrikop",
-      "query": "STIHL",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 152
     },
     {
       "id": "109B:EBAY_NL:SELLER:dandrikop:STIHL:off200_l200",
@@ -773,16 +520,11 @@
       "query": "STIHL",
       "offset": 200,
       "limit": 200,
-      "page_index": 2,
+      "page_index": 1,
       "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 140
+      "assumed_covered_ranges": [],
+      "base_priority": 152
     },
     {
       "id": "109B:EBAY_NL:SELLER:csservicecenter:STIHL:off0_l200",
@@ -1235,444 +977,169 @@
       "base_priority": 122
     },
     {
-      "id": "109B:EBAY_NL:TERM:MS_201_1145:off50_l50",
+      "id": "109B:EBAY_NL:TERM:MS_201_1145:off0_l200",
       "pagination_group": "EBAY_NL|ALL|STIHL 1145",
       "route": "MS_201_1145",
       "marketplace": "EBAY_NL",
       "seller": "ALL",
       "query": "STIHL 1145",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 107
+      "assumed_covered_ranges": [],
+      "base_priority": 112
     },
     {
-      "id": "109B:EBAY_NL:TERM:MS_201_1145:off100_l100",
-      "pagination_group": "EBAY_NL|ALL|STIHL 1145",
-      "route": "MS_201_1145",
-      "marketplace": "EBAY_NL",
-      "seller": "ALL",
-      "query": "STIHL 1145",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 107
-    },
-    {
-      "id": "109B:EBAY_NL:TERM:MS_261_1141:off50_l50",
+      "id": "109B:EBAY_NL:TERM:MS_261_1141:off0_l200",
       "pagination_group": "EBAY_NL|ALL|STIHL 1141",
       "route": "MS_261_1141",
       "marketplace": "EBAY_NL",
       "seller": "ALL",
       "query": "STIHL 1141",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 105
+      "assumed_covered_ranges": [],
+      "base_priority": 110
     },
     {
-      "id": "109B:EBAY_NL:TERM:MS_261_1141:off100_l100",
-      "pagination_group": "EBAY_NL|ALL|STIHL 1141",
-      "route": "MS_261_1141",
-      "marketplace": "EBAY_NL",
-      "seller": "ALL",
-      "query": "STIHL 1141",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 105
-    },
-    {
-      "id": "109B:EBAY_NL:TERM:MS_880_1124:off50_l50",
+      "id": "109B:EBAY_NL:TERM:MS_880_1124:off0_l200",
       "pagination_group": "EBAY_NL|ALL|STIHL 1124",
       "route": "MS_880_1124",
       "marketplace": "EBAY_NL",
       "seller": "ALL",
       "query": "STIHL 1124",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 103
+      "assumed_covered_ranges": [],
+      "base_priority": 108
     },
     {
-      "id": "109B:EBAY_NL:TERM:MS_880_1124:off100_l100",
-      "pagination_group": "EBAY_NL|ALL|STIHL 1124",
-      "route": "MS_880_1124",
-      "marketplace": "EBAY_NL",
-      "seller": "ALL",
-      "query": "STIHL 1124",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 103
-    },
-    {
-      "id": "109B:EBAY_NL:TERM:MS_200_1129:off50_l50",
+      "id": "109B:EBAY_NL:TERM:MS_200_1129:off0_l200",
       "pagination_group": "EBAY_NL|ALL|STIHL 1129",
       "route": "MS_200_1129",
       "marketplace": "EBAY_NL",
       "seller": "ALL",
       "query": "STIHL 1129",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 101
+      "assumed_covered_ranges": [],
+      "base_priority": 106
     },
     {
-      "id": "109B:EBAY_NL:TERM:MS_200_1129:off100_l100",
-      "pagination_group": "EBAY_NL|ALL|STIHL 1129",
-      "route": "MS_200_1129",
-      "marketplace": "EBAY_NL",
-      "seller": "ALL",
-      "query": "STIHL 1129",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 101
-    },
-    {
-      "id": "109B:EBAY_NL:TERM:FS_90_131_4180:off50_l50",
+      "id": "109B:EBAY_NL:TERM:FS_90_131_4180:off0_l200",
       "pagination_group": "EBAY_NL|ALL|STIHL 4180",
       "route": "FS_90_131_4180",
       "marketplace": "EBAY_NL",
       "seller": "ALL",
       "query": "STIHL 4180",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 99
+      "assumed_covered_ranges": [],
+      "base_priority": 104
     },
     {
-      "id": "109B:EBAY_NL:TERM:FS_90_131_4180:off100_l100",
-      "pagination_group": "EBAY_NL|ALL|STIHL 4180",
-      "route": "FS_90_131_4180",
-      "marketplace": "EBAY_NL",
-      "seller": "ALL",
-      "query": "STIHL 4180",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 99
-    },
-    {
-      "id": "109B:EBAY_NL:TERM:BR_600_800_4282:off50_l50",
+      "id": "109B:EBAY_NL:TERM:BR_600_800_4282:off0_l200",
       "pagination_group": "EBAY_NL|ALL|STIHL 4282",
       "route": "BR_600_800_4282",
       "marketplace": "EBAY_NL",
       "seller": "ALL",
       "query": "STIHL 4282",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 97
+      "assumed_covered_ranges": [],
+      "base_priority": 102
     },
     {
-      "id": "109B:EBAY_NL:TERM:BR_600_800_4282:off100_l100",
-      "pagination_group": "EBAY_NL|ALL|STIHL 4282",
-      "route": "BR_600_800_4282",
-      "marketplace": "EBAY_NL",
-      "seller": "ALL",
-      "query": "STIHL 4282",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 97
-    },
-    {
-      "id": "109B:EBAY_NL:TERM:FS_240_460_4147:off50_l50",
+      "id": "109B:EBAY_NL:TERM:FS_240_460_4147:off0_l200",
       "pagination_group": "EBAY_NL|ALL|STIHL 4147",
       "route": "FS_240_460_4147",
       "marketplace": "EBAY_NL",
       "seller": "ALL",
       "query": "STIHL 4147",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 95
+      "assumed_covered_ranges": [],
+      "base_priority": 100
     },
     {
-      "id": "109B:EBAY_NL:TERM:FS_240_460_4147:off100_l100",
-      "pagination_group": "EBAY_NL|ALL|STIHL 4147",
-      "route": "FS_240_460_4147",
-      "marketplace": "EBAY_NL",
-      "seller": "ALL",
-      "query": "STIHL 4147",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 95
-    },
-    {
-      "id": "109B:EBAY_NL:TERM:HS_81_87_4237:off50_l50",
+      "id": "109B:EBAY_NL:TERM:HS_81_87_4237:off0_l200",
       "pagination_group": "EBAY_NL|ALL|STIHL 4237",
       "route": "HS_81_87_4237",
       "marketplace": "EBAY_NL",
       "seller": "ALL",
       "query": "STIHL 4237",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 93
+      "assumed_covered_ranges": [],
+      "base_priority": 98
     },
     {
-      "id": "109B:EBAY_NL:TERM:HS_81_87_4237:off100_l100",
-      "pagination_group": "EBAY_NL|ALL|STIHL 4237",
-      "route": "HS_81_87_4237",
-      "marketplace": "EBAY_NL",
-      "seller": "ALL",
-      "query": "STIHL 4237",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 93
-    },
-    {
-      "id": "109B:EBAY_NL:TERM:BR_350_450_4244:off50_l50",
+      "id": "109B:EBAY_NL:TERM:BR_350_450_4244:off0_l200",
       "pagination_group": "EBAY_NL|ALL|STIHL 4244",
       "route": "BR_350_450_4244",
       "marketplace": "EBAY_NL",
       "seller": "ALL",
       "query": "STIHL 4244",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 91
+      "assumed_covered_ranges": [],
+      "base_priority": 96
     },
     {
-      "id": "109B:EBAY_NL:TERM:BR_350_450_4244:off100_l100",
-      "pagination_group": "EBAY_NL|ALL|STIHL 4244",
-      "route": "BR_350_450_4244",
-      "marketplace": "EBAY_NL",
-      "seller": "ALL",
-      "query": "STIHL 4244",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 91
-    },
-    {
-      "id": "109B:EBAY_NL:TERM:TS_410_420_4224:off50_l50",
+      "id": "109B:EBAY_NL:TERM:TS_410_420_4224:off0_l200",
       "pagination_group": "EBAY_NL|ALL|STIHL 4224",
       "route": "TS_410_420_4224",
       "marketplace": "EBAY_NL",
       "seller": "ALL",
       "query": "STIHL 4224",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 89
+      "assumed_covered_ranges": [],
+      "base_priority": 94
     },
     {
-      "id": "109B:EBAY_NL:TERM:TS_410_420_4224:off100_l100",
-      "pagination_group": "EBAY_NL|ALL|STIHL 4224",
-      "route": "TS_410_420_4224",
-      "marketplace": "EBAY_NL",
-      "seller": "ALL",
-      "query": "STIHL 4224",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 89
-    },
-    {
-      "id": "109B:EBAY_NL:TERM:UNIVERSAL_0000:off50_l50",
+      "id": "109B:EBAY_NL:TERM:UNIVERSAL_0000:off0_l200",
       "pagination_group": "EBAY_NL|ALL|STIHL 0000",
       "route": "UNIVERSAL_0000",
       "marketplace": "EBAY_NL",
       "seller": "ALL",
       "query": "STIHL 0000",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 87
-    },
-    {
-      "id": "109B:EBAY_NL:TERM:UNIVERSAL_0000:off100_l100",
-      "pagination_group": "EBAY_NL|ALL|STIHL 0000",
-      "route": "UNIVERSAL_0000",
-      "marketplace": "EBAY_NL",
-      "seller": "ALL",
-      "query": "STIHL 0000",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 87
+      "assumed_covered_ranges": [],
+      "base_priority": 92
     },
     {
       "id": "109B:EBAY_NL:TERM:MS_362_1140:off0_l200",
@@ -1930,44 +1397,19 @@
       "base_priority": 77
     },
     {
-      "id": "109B:EBAY_DE:SELLER:msg-parts:STIHL:off50_l50",
+      "id": "109B:EBAY_DE:SELLER:msg-parts:STIHL:off0_l200",
       "pagination_group": "EBAY_DE|msg-parts|STIHL",
       "route": "SELLER_msg-parts",
       "marketplace": "EBAY_DE",
       "seller": "msg-parts",
       "query": "STIHL",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
+      "assumed_covered_ranges": [],
       "base_priority": 215
-    },
-    {
-      "id": "109B:EBAY_DE:SELLER:msg-parts:STIHL:off100_l100",
-      "pagination_group": "EBAY_DE|msg-parts|STIHL",
-      "route": "SELLER_msg-parts",
-      "marketplace": "EBAY_DE",
-      "seller": "msg-parts",
-      "query": "STIHL",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 203
     },
     {
       "id": "109B:EBAY_DE:SELLER:msg-parts:STIHL:off200_l200",
@@ -1978,16 +1420,11 @@
       "query": "STIHL",
       "offset": 200,
       "limit": 200,
-      "page_index": 2,
+      "page_index": 1,
       "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 191
+      "assumed_covered_ranges": [],
+      "base_priority": 203
     },
     {
       "id": "109B:EBAY_DE:SELLER:msg-parts:STIHL:off400_l200",
@@ -1998,56 +1435,26 @@
       "query": "STIHL",
       "offset": 400,
       "limit": 200,
-      "page_index": 3,
+      "page_index": 2,
       "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 179
+      "assumed_covered_ranges": [],
+      "base_priority": 191
     },
     {
-      "id": "109B:EBAY_DE:SELLER:daltonsatvs:STIHL:off50_l50",
+      "id": "109B:EBAY_DE:SELLER:daltonsatvs:STIHL:off0_l200",
       "pagination_group": "EBAY_DE|daltonsatvs|STIHL",
       "route": "SELLER_daltonsatvs",
       "marketplace": "EBAY_DE",
       "seller": "daltonsatvs",
       "query": "STIHL",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
+      "assumed_covered_ranges": [],
       "base_priority": 213
-    },
-    {
-      "id": "109B:EBAY_DE:SELLER:daltonsatvs:STIHL:off100_l100",
-      "pagination_group": "EBAY_DE|daltonsatvs|STIHL",
-      "route": "SELLER_daltonsatvs",
-      "marketplace": "EBAY_DE",
-      "seller": "daltonsatvs",
-      "query": "STIHL",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 201
     },
     {
       "id": "109B:EBAY_DE:SELLER:daltonsatvs:STIHL:off200_l200",
@@ -2058,16 +1465,11 @@
       "query": "STIHL",
       "offset": 200,
       "limit": 200,
-      "page_index": 2,
+      "page_index": 1,
       "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 189
+      "assumed_covered_ranges": [],
+      "base_priority": 201
     },
     {
       "id": "109B:EBAY_DE:SELLER:daltonsatvs:STIHL:off400_l200",
@@ -2078,56 +1480,26 @@
       "query": "STIHL",
       "offset": 400,
       "limit": 200,
-      "page_index": 3,
+      "page_index": 2,
       "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 177
+      "assumed_covered_ranges": [],
+      "base_priority": 189
     },
     {
-      "id": "109B:EBAY_DE:SELLER:die-moped-metzger:STIHL:off50_l50",
+      "id": "109B:EBAY_DE:SELLER:die-moped-metzger:STIHL:off0_l200",
       "pagination_group": "EBAY_DE|die-moped-metzger|STIHL",
       "route": "SELLER_die-moped-metzger",
       "marketplace": "EBAY_DE",
       "seller": "die-moped-metzger",
       "query": "STIHL",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
+      "assumed_covered_ranges": [],
       "base_priority": 211
-    },
-    {
-      "id": "109B:EBAY_DE:SELLER:die-moped-metzger:STIHL:off100_l100",
-      "pagination_group": "EBAY_DE|die-moped-metzger|STIHL",
-      "route": "SELLER_die-moped-metzger",
-      "marketplace": "EBAY_DE",
-      "seller": "die-moped-metzger",
-      "query": "STIHL",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 199
     },
     {
       "id": "109B:EBAY_DE:SELLER:die-moped-metzger:STIHL:off200_l200",
@@ -2138,16 +1510,11 @@
       "query": "STIHL",
       "offset": 200,
       "limit": 200,
-      "page_index": 2,
+      "page_index": 1,
       "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 187
+      "assumed_covered_ranges": [],
+      "base_priority": 199
     },
     {
       "id": "109B:EBAY_DE:SELLER:die-moped-metzger:STIHL:off400_l200",
@@ -2158,16 +1525,11 @@
       "query": "STIHL",
       "offset": 400,
       "limit": 200,
-      "page_index": 3,
+      "page_index": 2,
       "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 175
+      "assumed_covered_ranges": [],
+      "base_priority": 187
     },
     {
       "id": "109B:EBAY_DE:SELLER:qualitytools4sale:STIHL:off0_l200",
@@ -2215,44 +1577,19 @@
       "base_priority": 185
     },
     {
-      "id": "109B:EBAY_DE:SELLER:newgardenstore:STIHL:off50_l50",
+      "id": "109B:EBAY_DE:SELLER:newgardenstore:STIHL:off0_l200",
       "pagination_group": "EBAY_DE|newgardenstore|STIHL",
       "route": "SELLER_newgardenstore",
       "marketplace": "EBAY_DE",
       "seller": "newgardenstore",
       "query": "STIHL",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
+      "assumed_covered_ranges": [],
       "base_priority": 183
-    },
-    {
-      "id": "109B:EBAY_DE:SELLER:newgardenstore:STIHL:off100_l100",
-      "pagination_group": "EBAY_DE|newgardenstore|STIHL",
-      "route": "SELLER_newgardenstore",
-      "marketplace": "EBAY_DE",
-      "seller": "newgardenstore",
-      "query": "STIHL",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 171
     },
     {
       "id": "109B:EBAY_DE:SELLER:newgardenstore:STIHL:off200_l200",
@@ -2263,16 +1600,11 @@
       "query": "STIHL",
       "offset": 200,
       "limit": 200,
-      "page_index": 2,
+      "page_index": 1,
       "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 159
+      "assumed_covered_ranges": [],
+      "base_priority": 171
     },
     {
       "id": "109B:EBAY_DE:SELLER:newgardenstore:STIHL:off400_l200",
@@ -2283,56 +1615,26 @@
       "query": "STIHL",
       "offset": 400,
       "limit": 200,
-      "page_index": 3,
+      "page_index": 2,
       "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 147
+      "assumed_covered_ranges": [],
+      "base_priority": 159
     },
     {
-      "id": "109B:EBAY_DE:SELLER:sawpartsbybechtold:STIHL:off50_l50",
+      "id": "109B:EBAY_DE:SELLER:sawpartsbybechtold:STIHL:off0_l200",
       "pagination_group": "EBAY_DE|sawpartsbybechtold|STIHL",
       "route": "SELLER_sawpartsbybechtold",
       "marketplace": "EBAY_DE",
       "seller": "sawpartsbybechtold",
       "query": "STIHL",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
+      "assumed_covered_ranges": [],
       "base_priority": 175
-    },
-    {
-      "id": "109B:EBAY_DE:SELLER:sawpartsbybechtold:STIHL:off100_l100",
-      "pagination_group": "EBAY_DE|sawpartsbybechtold|STIHL",
-      "route": "SELLER_sawpartsbybechtold",
-      "marketplace": "EBAY_DE",
-      "seller": "sawpartsbybechtold",
-      "query": "STIHL",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 163
     },
     {
       "id": "109B:EBAY_DE:SELLER:sawpartsbybechtold:STIHL:off200_l200",
@@ -2343,56 +1645,26 @@
       "query": "STIHL",
       "offset": 200,
       "limit": 200,
-      "page_index": 2,
+      "page_index": 1,
       "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 151
+      "assumed_covered_ranges": [],
+      "base_priority": 163
     },
     {
-      "id": "109B:EBAY_DE:SELLER:saegenspezi_de:STIHL:off50_l50",
+      "id": "109B:EBAY_DE:SELLER:saegenspezi_de:STIHL:off0_l200",
       "pagination_group": "EBAY_DE|saegenspezi_de|STIHL",
       "route": "SELLER_saegenspezi_de",
       "marketplace": "EBAY_DE",
       "seller": "saegenspezi_de",
       "query": "STIHL",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
+      "assumed_covered_ranges": [],
       "base_priority": 173
-    },
-    {
-      "id": "109B:EBAY_DE:SELLER:saegenspezi_de:STIHL:off100_l100",
-      "pagination_group": "EBAY_DE|saegenspezi_de|STIHL",
-      "route": "SELLER_saegenspezi_de",
-      "marketplace": "EBAY_DE",
-      "seller": "saegenspezi_de",
-      "query": "STIHL",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 161
     },
     {
       "id": "109B:EBAY_DE:SELLER:saegenspezi_de:STIHL:off200_l200",
@@ -2403,16 +1675,11 @@
       "query": "STIHL",
       "offset": 200,
       "limit": 200,
-      "page_index": 2,
+      "page_index": 1,
       "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 149
+      "assumed_covered_ranges": [],
+      "base_priority": 161
     },
     {
       "id": "109B:EBAY_DE:SELLER:kettenfaenger:STIHL:off0_l200",
@@ -2550,444 +1817,169 @@
       "base_priority": 137
     },
     {
-      "id": "109B:EBAY_DE:TERM:MS_201_1145:off50_l50",
+      "id": "109B:EBAY_DE:TERM:MS_201_1145:off0_l200",
       "pagination_group": "EBAY_DE|ALL|STIHL 1145",
       "route": "MS_201_1145",
       "marketplace": "EBAY_DE",
       "seller": "ALL",
       "query": "STIHL 1145",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 107
+      "assumed_covered_ranges": [],
+      "base_priority": 112
     },
     {
-      "id": "109B:EBAY_DE:TERM:MS_201_1145:off100_l100",
-      "pagination_group": "EBAY_DE|ALL|STIHL 1145",
-      "route": "MS_201_1145",
-      "marketplace": "EBAY_DE",
-      "seller": "ALL",
-      "query": "STIHL 1145",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 107
-    },
-    {
-      "id": "109B:EBAY_DE:TERM:MS_261_1141:off50_l50",
+      "id": "109B:EBAY_DE:TERM:MS_261_1141:off0_l200",
       "pagination_group": "EBAY_DE|ALL|STIHL 1141",
       "route": "MS_261_1141",
       "marketplace": "EBAY_DE",
       "seller": "ALL",
       "query": "STIHL 1141",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 105
+      "assumed_covered_ranges": [],
+      "base_priority": 110
     },
     {
-      "id": "109B:EBAY_DE:TERM:MS_261_1141:off100_l100",
-      "pagination_group": "EBAY_DE|ALL|STIHL 1141",
-      "route": "MS_261_1141",
-      "marketplace": "EBAY_DE",
-      "seller": "ALL",
-      "query": "STIHL 1141",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 105
-    },
-    {
-      "id": "109B:EBAY_DE:TERM:MS_880_1124:off50_l50",
+      "id": "109B:EBAY_DE:TERM:MS_880_1124:off0_l200",
       "pagination_group": "EBAY_DE|ALL|STIHL 1124",
       "route": "MS_880_1124",
       "marketplace": "EBAY_DE",
       "seller": "ALL",
       "query": "STIHL 1124",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 103
+      "assumed_covered_ranges": [],
+      "base_priority": 108
     },
     {
-      "id": "109B:EBAY_DE:TERM:MS_880_1124:off100_l100",
-      "pagination_group": "EBAY_DE|ALL|STIHL 1124",
-      "route": "MS_880_1124",
-      "marketplace": "EBAY_DE",
-      "seller": "ALL",
-      "query": "STIHL 1124",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 103
-    },
-    {
-      "id": "109B:EBAY_DE:TERM:MS_200_1129:off50_l50",
+      "id": "109B:EBAY_DE:TERM:MS_200_1129:off0_l200",
       "pagination_group": "EBAY_DE|ALL|STIHL 1129",
       "route": "MS_200_1129",
       "marketplace": "EBAY_DE",
       "seller": "ALL",
       "query": "STIHL 1129",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 101
+      "assumed_covered_ranges": [],
+      "base_priority": 106
     },
     {
-      "id": "109B:EBAY_DE:TERM:MS_200_1129:off100_l100",
-      "pagination_group": "EBAY_DE|ALL|STIHL 1129",
-      "route": "MS_200_1129",
-      "marketplace": "EBAY_DE",
-      "seller": "ALL",
-      "query": "STIHL 1129",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 101
-    },
-    {
-      "id": "109B:EBAY_DE:TERM:FS_90_131_4180:off50_l50",
+      "id": "109B:EBAY_DE:TERM:FS_90_131_4180:off0_l200",
       "pagination_group": "EBAY_DE|ALL|STIHL 4180",
       "route": "FS_90_131_4180",
       "marketplace": "EBAY_DE",
       "seller": "ALL",
       "query": "STIHL 4180",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 99
+      "assumed_covered_ranges": [],
+      "base_priority": 104
     },
     {
-      "id": "109B:EBAY_DE:TERM:FS_90_131_4180:off100_l100",
-      "pagination_group": "EBAY_DE|ALL|STIHL 4180",
-      "route": "FS_90_131_4180",
-      "marketplace": "EBAY_DE",
-      "seller": "ALL",
-      "query": "STIHL 4180",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 99
-    },
-    {
-      "id": "109B:EBAY_DE:TERM:BR_600_800_4282:off50_l50",
+      "id": "109B:EBAY_DE:TERM:BR_600_800_4282:off0_l200",
       "pagination_group": "EBAY_DE|ALL|STIHL 4282",
       "route": "BR_600_800_4282",
       "marketplace": "EBAY_DE",
       "seller": "ALL",
       "query": "STIHL 4282",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 97
+      "assumed_covered_ranges": [],
+      "base_priority": 102
     },
     {
-      "id": "109B:EBAY_DE:TERM:BR_600_800_4282:off100_l100",
-      "pagination_group": "EBAY_DE|ALL|STIHL 4282",
-      "route": "BR_600_800_4282",
-      "marketplace": "EBAY_DE",
-      "seller": "ALL",
-      "query": "STIHL 4282",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 97
-    },
-    {
-      "id": "109B:EBAY_DE:TERM:FS_240_460_4147:off50_l50",
+      "id": "109B:EBAY_DE:TERM:FS_240_460_4147:off0_l200",
       "pagination_group": "EBAY_DE|ALL|STIHL 4147",
       "route": "FS_240_460_4147",
       "marketplace": "EBAY_DE",
       "seller": "ALL",
       "query": "STIHL 4147",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 95
+      "assumed_covered_ranges": [],
+      "base_priority": 100
     },
     {
-      "id": "109B:EBAY_DE:TERM:FS_240_460_4147:off100_l100",
-      "pagination_group": "EBAY_DE|ALL|STIHL 4147",
-      "route": "FS_240_460_4147",
-      "marketplace": "EBAY_DE",
-      "seller": "ALL",
-      "query": "STIHL 4147",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 95
-    },
-    {
-      "id": "109B:EBAY_DE:TERM:HS_81_87_4237:off50_l50",
+      "id": "109B:EBAY_DE:TERM:HS_81_87_4237:off0_l200",
       "pagination_group": "EBAY_DE|ALL|STIHL 4237",
       "route": "HS_81_87_4237",
       "marketplace": "EBAY_DE",
       "seller": "ALL",
       "query": "STIHL 4237",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 93
+      "assumed_covered_ranges": [],
+      "base_priority": 98
     },
     {
-      "id": "109B:EBAY_DE:TERM:HS_81_87_4237:off100_l100",
-      "pagination_group": "EBAY_DE|ALL|STIHL 4237",
-      "route": "HS_81_87_4237",
-      "marketplace": "EBAY_DE",
-      "seller": "ALL",
-      "query": "STIHL 4237",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 93
-    },
-    {
-      "id": "109B:EBAY_DE:TERM:BR_350_450_4244:off50_l50",
+      "id": "109B:EBAY_DE:TERM:BR_350_450_4244:off0_l200",
       "pagination_group": "EBAY_DE|ALL|STIHL 4244",
       "route": "BR_350_450_4244",
       "marketplace": "EBAY_DE",
       "seller": "ALL",
       "query": "STIHL 4244",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 91
+      "assumed_covered_ranges": [],
+      "base_priority": 96
     },
     {
-      "id": "109B:EBAY_DE:TERM:BR_350_450_4244:off100_l100",
-      "pagination_group": "EBAY_DE|ALL|STIHL 4244",
-      "route": "BR_350_450_4244",
-      "marketplace": "EBAY_DE",
-      "seller": "ALL",
-      "query": "STIHL 4244",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 91
-    },
-    {
-      "id": "109B:EBAY_DE:TERM:TS_410_420_4224:off50_l50",
+      "id": "109B:EBAY_DE:TERM:TS_410_420_4224:off0_l200",
       "pagination_group": "EBAY_DE|ALL|STIHL 4224",
       "route": "TS_410_420_4224",
       "marketplace": "EBAY_DE",
       "seller": "ALL",
       "query": "STIHL 4224",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 89
+      "assumed_covered_ranges": [],
+      "base_priority": 94
     },
     {
-      "id": "109B:EBAY_DE:TERM:TS_410_420_4224:off100_l100",
-      "pagination_group": "EBAY_DE|ALL|STIHL 4224",
-      "route": "TS_410_420_4224",
-      "marketplace": "EBAY_DE",
-      "seller": "ALL",
-      "query": "STIHL 4224",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 89
-    },
-    {
-      "id": "109B:EBAY_DE:TERM:UNIVERSAL_0000:off50_l50",
+      "id": "109B:EBAY_DE:TERM:UNIVERSAL_0000:off0_l200",
       "pagination_group": "EBAY_DE|ALL|STIHL 0000",
       "route": "UNIVERSAL_0000",
       "marketplace": "EBAY_DE",
       "seller": "ALL",
       "query": "STIHL 0000",
-      "offset": 50,
-      "limit": 50,
+      "offset": 0,
+      "limit": 200,
       "page_index": 0,
-      "page_reason": "GAP_FILL",
+      "page_reason": "FULL_PAGE",
       "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 87
-    },
-    {
-      "id": "109B:EBAY_DE:TERM:UNIVERSAL_0000:off100_l100",
-      "pagination_group": "EBAY_DE|ALL|STIHL 0000",
-      "route": "UNIVERSAL_0000",
-      "marketplace": "EBAY_DE",
-      "seller": "ALL",
-      "query": "STIHL 0000",
-      "offset": 100,
-      "limit": 100,
-      "page_index": 1,
-      "page_reason": "GAP_FILL",
-      "overlaps_prior_coverage": false,
-      "assumed_covered_ranges": [
-        {
-          "start": 0,
-          "end": 50
-        }
-      ],
-      "base_priority": 87
+      "assumed_covered_ranges": [],
+      "base_priority": 92
     },
     {
       "id": "109B:EBAY_DE:TERM:MS_362_1140:off0_l200",

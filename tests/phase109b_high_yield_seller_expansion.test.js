@@ -65,7 +65,14 @@ function makeCanonicalOffer(partNumber, itemId, marketplace = 'EBAY_NL') {
 
 test('Phase 109B — 1. 109B sweep plan never repeats original 58 sweeps and prioritizes proven sellers', () => {
   const plan109b = JSON.parse(fs.readFileSync(SWEEP_PLAN_109B_PATH, 'utf8'));
-  assert.equal(plan109b.excludes_original_58_sweeps, true);
+  const noEvidenceGroups = new Set(plan109b.original_sweep_evidence.without_evidence);
+  assert.equal(plan109b.excludes_original_58_sweeps, noEvidenceGroups.size === 0);
+  assert.equal(
+    plan109b.original_sweep_evidence.with_evidence +
+      plan109b.original_sweep_evidence.without_evidence.length +
+      plan109b.original_sweep_evidence.not_planned.length,
+    plan109b.original_sweep_evidence.total
+  );
   assert.ok(plan109b.total_sweeps >= 100, `Expected >= 100 new 109B sweeps, got ${plan109b.total_sweeps}`);
 
   const helperClient = new EbayBrowseApiClient({ epnCampaignId: CAMPAIGN, mockToken: 't' });
@@ -73,8 +80,12 @@ test('Phase 109B — 1. 109B sweep plan never repeats original 58 sweeps and pri
   const origKeys = new Set(helper.buildDefaultSweepTasks().map(t => `${t.marketplace}|${t.seller || 'ALL'}|${t.query}|0`));
 
   for (const t of plan109b.sweeps) {
-    const k = `${t.marketplace}|${t.seller || 'ALL'}|${t.query}|${Number(t.offset || 0)}`;
-    assert.equal(origKeys.has(k), false, `Sweep ${t.id} repeats an original Phase 109 sweep (${k})`);
+    const origKey = `${t.marketplace}|${t.seller || 'ALL'}|${t.query}|0`;
+    if (origKeys.has(origKey)) {
+      // Re-reading an original Phase 109 page is only allowed when no
+      // checkpoint proves it was completed (Phase 109B.1 evidence gate).
+      assert.ok(noEvidenceGroups.has(t.pagination_group), `Sweep ${t.id} repeats original Phase 109 sweep ${origKey} without evidence`);
+    }
     const pagination = validateBrowsePagination({ offset: t.offset, limit: t.limit });
     assert.equal(pagination.valid, true, `Sweep ${t.id} has invalid pagination ${t.offset}/${t.limit}: ${pagination.reason}`);
   }
