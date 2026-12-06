@@ -39,7 +39,12 @@ import {
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const OUT104 = path.join(ROOT, 'output', 'phase104_amazon');
+// Later Amazon phases reuse this same engine; the output directory, phase label and
+// kill-switch namespace are overridable so each phase stays self-contained.
+const PHASE_OUT_DIR = process.env.AMAZON_PHASE_OUT_DIR || 'output/phase104_amazon';
+const PHASE_TAG = process.env.AMAZON_PHASE_TAG || '104';
+const PHASE_NAME = process.env.AMAZON_PHASE_NAME || '104_amazon';
+const OUT104 = path.join(ROOT, PHASE_OUT_DIR);
 const BATCH_DIR = path.join(OUT104, 'batches');
 const LEDGER_PATH = path.join(OUT104, 'evidence_ledger.json');
 fs.mkdirSync(BATCH_DIR, { recursive: true });
@@ -123,7 +128,10 @@ function loadMergedCaches() {
   const phases = [
     'phase87', 'phase87_1', 'phase87_2', 'phase87_3',
     'phase88', 'phase89', 'phase90', 'phase92', 'phase93', 'phase94', 'phase95',
-    'phase100_amazon', 'phase101_amazon', 'phase102_amazon', 'phase103_amazon'
+    'phase100_amazon', 'phase101_amazon', 'phase102_amazon', 'phase103_amazon', 'phase104_amazon',
+    // Phase 110A — previously unread bulk/recovery caches. Existing evidence only;
+    // every candidate still passes Gate 1 + Gate 2 in this engine.
+    'phase105_bulk', 'phase106_bulk', 'phase108'
   ];
   const searchMerged = { 'amazon.nl': {}, 'amazon.de': {} };
   const checksMerged = { 'amazon.nl': {}, 'amazon.de': {} };
@@ -311,11 +319,11 @@ function buildOfferRecord({ pn, mkt, asin, brand, classification, check, matched
   }
 
   const mktCode = mkt === 'amazon.de' ? 'DE' : 'NL';
-  let ksSuffix = 104;
-  let killSwitchId = `KILL-P104-${mktCode}-${pn}-${asin}`;
+  let ksSuffix = Number(PHASE_TAG) || 104;
+  let killSwitchId = `KILL-P${PHASE_TAG}-${mktCode}-${pn}-${asin}`;
   if (usedKillSwitches.has(killSwitchId)) {
-    while (usedKillSwitches.has(`KILL-P104-${mktCode}-${pn}-${asin}-${ksSuffix}`)) ksSuffix++;
-    killSwitchId = `KILL-P104-${mktCode}-${pn}-${asin}-${ksSuffix}`;
+    while (usedKillSwitches.has(`KILL-P${PHASE_TAG}-${mktCode}-${pn}-${asin}-${ksSuffix}`)) ksSuffix++;
+    killSwitchId = `KILL-P${PHASE_TAG}-${mktCode}-${pn}-${asin}-${ksSuffix}`;
   }
 
   const compatibilityProof = `${mkt}-vermelding ${asin} (${brand}) koppelt "${listingTitle.slice(0, 110)}" expliciet aan het STIHL-nummer ${formatted}${models.length ? ` (compatibele modellen o.a. ${models.slice(0, 4).join(', ')})` : ''}.`;
@@ -364,7 +372,7 @@ function buildOfferRecord({ pn, mkt, asin, brand, classification, check, matched
       http_status: 200
     },
     status: 'ACTIVE',
-    status_reason: `Phase 104: ${mkt}-vermelding met exact STIHL-nummer ${formatted}${matchedGtin ? ` en extern gecorroboreerde GTIN ${matchedGtin}` : ''}${dealerHit || ghsArchiveUrl ? ' en archief-/dealercatalogus-onderbouwing' : ''} en bevestigde NL-levering.${existingNote ? ' ' + existingNote : ''}`,
+    status_reason: `Phase ${PHASE_TAG}: ${mkt}-vermelding met exact STIHL-nummer ${formatted}${matchedGtin ? ` en extern gecorroboreerde GTIN ${matchedGtin}` : ''}${dealerHit || ghsArchiveUrl ? ' en archief-/dealercatalogus-onderbouwing' : ''} en bevestigde NL-levering.${existingNote ? ' ' + existingNote : ''}`,
     supersedes_asin: null,
     updated_at: NOW
   };
@@ -596,7 +604,7 @@ function evaluateAndActivate({ batchId, partMktAsins, scopedPartSet, queueMetaBy
   const afterDe = activeAll.filter(o => o.marketplace === 'amazon.de').length;
   const afterUniqueSet = new Set(activeAll.map(o => o.part_number));
 
-  registry.phase = '104_amazon';
+  registry.phase = PHASE_NAME;
   registry.generated_at = new Date().toISOString();
   registry.policy = {
     ...registry.policy,
@@ -1008,7 +1016,7 @@ async function main() {
   const queue = readJson(path.join(OUT104, 'queue.json'), {});
 
   const queueMetaByPart = new Map();
-  for (const x of [...(queue.priority_a_gsc_new || []), ...(queue.priority_a_reserve || []), ...(queue.priority_b_recovery || [])]) {
+  for (const x of [...(queue.priority_a_gsc_new || []), ...(queue.priority_a_reserve || []), ...(queue.priority_b_recovery || []), ...(queue.listing_title_mpn_matches || [])]) {
     queueMetaByPart.set(x.part_number, x);
   }
   const scopedPartSet = new Set(queueMetaByPart.keys());
