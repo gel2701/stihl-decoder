@@ -128,6 +128,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PORT = process.env.PORT || 3000;
 const publicEvidencePath = path.join(__dirname, 'data', 'public_evidence_facts.json');
+const verifiedSpecsPath = path.join(__dirname, 'data', 'verified_technical_specifications_registry.json');
 
 // Load database (JSON or SQLite fallback)
 const jsonPath = path.join(__dirname, 'data', 'stihl_database.json');
@@ -150,6 +151,16 @@ try {
 } catch (err) {
   database.public_evidence = null;
   console.error('⚠️ Could not load public_evidence_facts.json, continuing in canonical-only mode:', err.message);
+}
+
+try {
+  if (fs.existsSync(verifiedSpecsPath)) {
+    database.verified_specifications = JSON.parse(fs.readFileSync(verifiedSpecsPath, 'utf8'));
+    console.log(`✅ Verified technical specifications registry loaded (${database.verified_specifications.registry_model_count || 0} models).`);
+  }
+} catch (err) {
+  database.verified_specifications = null;
+  console.error('⚠️ Could not load verified_technical_specifications_registry.json:', err.message);
 }
 
 const MIME_TYPES = {
@@ -193,6 +204,7 @@ const PUBLIC_EXACT_FILES = new Set([
   '/src/publicEvidence.js',
   '/src/plantResolver.js',
   '/src/TechnicalFieldResolver.js',
+  '/src/data/verifiedTechSpecsRegistry.js',
   '/src/modelRelationships.js',
   '/src/ModelFamilyDriveRegistry.js',
   '/src/ModelMachineEligibilityRegistry.js',

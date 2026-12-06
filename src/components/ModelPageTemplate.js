@@ -18,6 +18,7 @@ import { buildModelSeoProfile } from '../seo/ModelSeoProfile.js';
 import { buildAlternatePaths } from '../i18n/locales.js';
 import { getDeModelPath, isDeIndexApproved } from '../i18n/dePublication.js';
 import { getSearchIntentSignalsForModel } from '../seo/KeywordIntelligence.js';
+import { resolveTechnicalFields } from '../TechnicalFieldResolver.js';
 import {
   buildPublicEvidenceFields,
   buildPublicEvidenceFieldMap,
@@ -186,8 +187,20 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
   const categorySlug = getSafeCategorySlug(model);
   const slug = model.slug || model.id.replace(/_/g, '-');
   const publicFieldMap = buildPublicEvidenceFieldMap(slug, database);
-  const publicFields = buildPublicEvidenceFields(slug, database);
-  const publicSummary = buildPublicSourceSummary(slug, database);
+  const rawPublicFields = buildPublicEvidenceFields(slug, database);
+  const resolvedFields = resolveTechnicalFields({
+    exactModelObj: model,
+    model_slug: slug,
+    model: model.model_name,
+    baseModel: model.model_name,
+    resolvedModel: model.model_name,
+    identityStatus: 'MODEL_CONFIRMED',
+    category: model.category
+  }, database);
+  const publicFields = (resolvedFields?.publicEvidenceFields && Object.keys(resolvedFields.publicEvidenceFields).length > 0)
+    ? resolvedFields.publicEvidenceFields
+    : rawPublicFields;
+  const publicSummary = resolvedFields?.publicSourceSummary || buildPublicSourceSummary(slug, database);
   const powerFact = getSingleValuePublicFact(publicFieldMap.power_kw || []) || getPreferredPublicFact(publicFieldMap.power_kw || []);
   const displacementFact = getSingleValuePublicFact(publicFieldMap.displacement_cc || []) || getPreferredPublicFact(publicFieldMap.displacement_cc || []);
   const sparkFact = getPreferredPublicFact(publicFieldMap.spark_plug || []);
@@ -423,18 +436,42 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
         <span class="text-xs font-normal text-gray-400">${verification.badgeLabel}</span>
       </h2>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-        <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-800 space-y-1">
-          <span class="text-gray-400 block">Motorvermogen:</span>
-          <span class="text-base font-bold text-white">${powerFact && powerFact.public_evidence_status !== 'OFFICIAL_CONFLICTED' ? `${powerFact.normalized_value} kW` : 'Nog niet betrouwbaar gedocumenteerd'}</span>
-          ${renderFactEvidenceLine(powerFact)}
+      ${resolvedFields?.revisionAmbiguity ? `
+        <div class="bg-amber-950/30 border border-amber-500/40 rounded-xl p-4 space-y-2 text-xs text-amber-100">
+          <div class="font-bold text-amber-300">Meerdere officiële motorrevisies gedocumenteerd (${model.model_name})</div>
+          <p class="text-gray-200 leading-relaxed">${resolvedFields.revisionAmbiguity.explanation}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+            ${resolvedFields.revisionAmbiguity.options.map((opt) => `
+              <div class="rounded-lg border border-amber-500/20 bg-gray-950/80 p-3 space-y-1">
+                <div class="font-bold text-white">${opt.label}</div>
+                <div class="text-2xs text-gray-300">${opt.description || ''}</div>
+                <div class="text-2xs font-mono text-amber-300">${opt.sourceDocumentId || ''}</div>
+              </div>
+            `).join('')}
+          </div>
         </div>
+      ` : ''}
 
-        <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-800 space-y-1">
-          <span class="text-gray-400 block">Cilinderinhoud / Aandrijving:</span>
-          <span class="text-base font-bold text-white">${displacementFact && displacementFact.public_evidence_status !== 'OFFICIAL_CONFLICTED' ? `${displacementFact.normalized_value} cc` : fuelDriveLabel}</span>
-          ${renderFactEvidenceLine(displacementFact)}
-        </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+        ${publicFields.power_kw?.evidence_status === 'OFFICIAL_CONFLICTED'
+          ? renderConflictBlock('Motorvermogen', publicFields.power_kw)
+          : `
+            <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-800 space-y-1">
+              <span class="text-gray-400 block">Motorvermogen:</span>
+              <span class="text-base font-bold text-white">${publicFields.power_kw?.single_value_eligible ? `${publicFields.power_kw.value} kW` : (powerFact && powerFact.public_evidence_status !== 'OFFICIAL_CONFLICTED' ? `${powerFact.normalized_value} kW` : 'Nog niet betrouwbaar gedocumenteerd')}</span>
+              ${renderFactEvidenceLine(powerFact) || (publicFields.power_kw?.sourceDocumentTitle ? `<p class="text-2xs text-gray-400 pt-1 border-t border-gray-800/70">${publicFields.power_kw.sourceDocumentTitle}</p>` : '')}
+            </div>
+          `}
+
+        ${!isBattery && publicFields.displacement_cc?.evidence_status === 'OFFICIAL_CONFLICTED'
+          ? renderConflictBlock('Cilinderinhoud / Aandrijving', publicFields.displacement_cc)
+          : `
+            <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-800 space-y-1">
+              <span class="text-gray-400 block">Cilinderinhoud / Aandrijving:</span>
+              <span class="text-base font-bold text-white">${!isBattery && publicFields.displacement_cc?.single_value_eligible ? `${publicFields.displacement_cc.value} cc` : (!isBattery && displacementFact && displacementFact.public_evidence_status !== 'OFFICIAL_CONFLICTED' ? `${displacementFact.normalized_value} cc` : fuelDriveLabel)}</span>
+              ${renderFactEvidenceLine(displacementFact) || (!isBattery && publicFields.displacement_cc?.sourceDocumentTitle ? `<p class="text-2xs text-gray-400 pt-1 border-t border-gray-800/70">${publicFields.displacement_cc.sourceDocumentTitle}</p>` : '')}
+            </div>
+          `}
 
         ${isPetrol ? `
           ${publicFields.spark_plug?.single_value_eligible || publicFields.electrode_gap_mm?.single_value_eligible ? `
@@ -456,15 +493,18 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
         ${renderSingleValueField('Boring', publicFields.bore_mm)}
         ${renderSingleValueField('Slag', publicFields.stroke_mm)}
         ${renderSingleValueField('Stationair toerental', publicFields.idle_speed_rpm)}
-        ${renderSingleValueField('Maximaal toerental', publicFields.max_speed_rpm)}
-        ${renderSingleValueField('Brandstoftank', publicFields.fuel_tank_capacity_cm3)}
-        ${isChainsaw ? renderSingleValueField('Kettingolietank', publicFields.oil_tank_capacity_cm3) : ''}
+        ${renderSingleValueField('Maximaal toerental', publicFields.max_speed_rpm || publicFields.max_engine_speed_rpm)}
+        ${renderSingleValueField('Brandstoftank', publicFields.fuel_tank_l || publicFields.fuel_tank_capacity_cm3 || (publicFields.fuel_tank_ml ? { ...publicFields.fuel_tank_ml, unit: 'ml' } : null))}
+        ${isChainsaw ? renderSingleValueField('Kettingolietank', publicFields.oil_tank_l || publicFields.oil_tank_capacity_cm3 || (publicFields.oil_tank_ml ? { ...publicFields.oil_tank_ml, unit: 'ml' } : null)) : ''}
+        ${isPetrol ? renderSingleValueField('Oliemengverhouding', publicFields.oil_mix_ratio) : ''}
+        ${isBattery ? renderSingleValueField('Accusysteem', publicFields.battery_system) : ''}
+        ${(isBattery || !isPetrol) ? renderSingleValueField('Nominale spanning', publicFields.voltage_v ? { ...publicFields.voltage_v, unit: 'V' } : null) : ''}
         ${renderSingleValueField('Carburateur H-stelschroef', publicFields.carb_h_setting)}
         ${renderSingleValueField('Carburateur L-stelschroef', publicFields.carb_l_setting)}
         ${renderSingleValueField('Carburateur LA-stelschroef', publicFields.carb_la_setting)}
-        ${(categorySlug === 'bladblazers' || categorySlug === 'nevelspuiten') ? renderSingleValueField('Blaaskracht', publicFields.blowing_force_n) : ''}
+        ${(categorySlug === 'bladblazers' || categorySlug === 'nevelspuiten') ? renderSingleValueField('Blaaskracht', publicFields.blowing_force_n ? { ...publicFields.blowing_force_n, unit: 'N' } : null) : ''}
         ${isChainsaw ? renderSingleValueField('Kettingsteek', publicFields.chain_pitch) : ''}
-        ${isChainsaw ? renderSingleValueField('Groefbreedte (aandrijfschakel)', publicFields.chain_gauge_mm) : ''}
+        ${isChainsaw ? renderSingleValueField('Groefbreedte (aandrijfschakel)', publicFields.chain_gauge_mm ? { ...publicFields.chain_gauge_mm, unit: 'mm' } : null) : ''}
       </div>
     </section>
 
