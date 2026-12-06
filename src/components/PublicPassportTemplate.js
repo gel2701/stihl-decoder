@@ -127,6 +127,8 @@ export function renderPublicPassportHtml(record, database = {}, baseUrl = 'https
     variant: data.variant || data.model_name,
     model: data.model_name,
     baseModel: matchedModel.model_name,
+    model_slug: matchedModel.slug || data.model_slug,
+    serialNumber: data.serial_number || null,
     exactModelObj: matchedModel,
     identityStatus: data.variant_unconfirmed ? 'VARIANT_UNCONFIRMED' : 'MODEL_CONFIRMED',
     category: matchedModel.category
@@ -144,7 +146,12 @@ export function renderPublicPassportHtml(record, database = {}, baseUrl = 'https
   const evidenceStatuses = buildSeparatedEvidenceStatuses({
     modelIdentityStatus: data.variant_unconfirmed ? 'VARIANT_UNCONFIRMED' : 'MODEL_CONFIRMED',
     serial_status: data.serial_status,
+    cleanedSerial: data.serial_masked || null,
+    evidenceCapture: data.evidence_capture || null,
+    verificationDate: data.verification_date || null,
+    officialAnchorSource: data.source || null,
     technicalSpecs: techSpecs,
+    revisionAmbiguity: resolvedFields?.revisionAmbiguity || null,
     owner_declared_year: data.owner_declared_year
   }, resolvedFields);
 
@@ -288,6 +295,13 @@ export function renderPublicPassportHtml(record, database = {}, baseUrl = 'https
       ` : `
         <p class="text-xs text-gray-400">Voor dit model zijn nog geen afzonderlijke technische fabrieksspecificaties vastgesteld in onze bronnen; controleer het typeplaatje of de originele handleiding.</p>
       `}
+      ${resolvedFields?.revisionAmbiguity ? `
+        <div class="mt-3 p-3 rounded-xl bg-amber-950/30 border border-amber-500/40 text-xs text-amber-100 space-y-1">
+          <div class="font-bold text-amber-300">Meerdere officiële motorrevisies gedocumenteerd</div>
+          <p class="text-gray-200">${escapeHtml(resolvedFields.revisionAmbiguity.explanation)}</p>
+          ${resolvedFields.revisionAmbiguity.options.map((opt) => `<div class="font-mono text-amber-300">• ${escapeHtml(opt.label)} (${escapeHtml(opt.sourceDocumentId || '')})</div>`).join('')}
+        </div>
+      ` : ''}
     </section>
 
     ${data.photos && data.photos.length > 0 ? `

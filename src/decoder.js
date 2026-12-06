@@ -601,6 +601,7 @@ export function analyzeModelQuery(modelStr, database, options = {}) {
     model: resolvedModelName,
     baseModel: matchedModelSpec?.model_name || norm.baseModel || resolvedModelName,
     resolvedModel: resolvedModelName,
+    model_slug: matchedModelSpec?.slug || overlayModel?.slug || null,
     exactModelObj: matchedModelSpec || overlayModel,
     identityStatus,
     modelIdentityStatus: identityStatus,
@@ -622,12 +623,18 @@ export function analyzeModelQuery(modelStr, database, options = {}) {
     ? resolvedFields.publicFacts
     : overlaySpecs.publicFacts;
   const publicSourceSummary = resolvedFields.publicSourceSummary || (specsTarget ? buildPublicSourceSummary(specsTarget, database) : null);
-  const sourceStatus = publicSourceSummary?.primaryStatus || (verification ? verification.dataStatus : 'PRIMARY_SOURCE_PENDING');
-  const sourceStatusLabel = publicSourceSummary?.display_fact_count
-    ? `Bronstatus: ${publicSourceSummary.summaryLabel}`
-    : verification
-      ? `Bronstatus: ${verification.badgeLabel}`
-      : 'Bronstatus: Nog niet betrouwbaar gedocumenteerd';
+  const sourceStatus = resolvedFields.revisionAmbiguity
+    ? 'OFFICIAL_CONFLICTED'
+    : (publicSourceSummary?.primaryStatus || (verification ? verification.dataStatus : 'PRIMARY_SOURCE_PENDING'));
+  const sourceStatusLabel = resolvedFields.revisionAmbiguity
+    ? 'Bronstatus: Meerdere officiële motorrevisies gedocumenteerd (kies uitvoering of serienummer)'
+    : (publicSourceSummary?.display_fact_count
+      ? `Bronstatus: ${publicSourceSummary.summaryLabel}`
+      : (resolvedFields.hasVerifiedSpecs
+        ? 'Bronstatus: Officiële STIHL-documentatie gekoppeld'
+        : (verification
+          ? `Bronstatus: ${verification.badgeLabel}`
+          : 'Bronstatus: Nog niet betrouwbaar gedocumenteerd')));
   const resolvedSeriesCode = relationship
     ? relationship.series_code
     : (resolvedFields.seriesCode || (matchedModelSpec ? matchedModelSpec.series_code : null));
@@ -706,6 +713,9 @@ export function analyzeModelQuery(modelStr, database, options = {}) {
       notes: relationship.notes
     } : null,
     technicalSpecs: mergedTechnicalSpecs,
+    revisionAmbiguity: resolvedFields.revisionAmbiguity || null,
+    revisionOptions: resolvedFields.revisionOptions || null,
+    revisionSummary: resolvedFields.revisionSummary || null,
     fieldResolution: {
       tier: resolvedFields.resolutionTier,
       fields: resolvedFields.fieldProvenance
@@ -739,9 +749,11 @@ export function analyzeSerialNumber(serialStr, database, counterfeitEvaluation, 
       code: factoryDigit,
       country: plantRecord.country || plantRecord.country_name || null,
       location: factoryLocation,
-      details: plantRecord.details || plantRecord.notes || 'STIHL Fabriekslocatie',
-      confidence: isLocationVerified ? (plantRecord.confidence || 'MEDIUM') : 'UNVERIFIED',
-      sourceStatus: isLocationVerified ? (plantRecord.source_status || 'ESTABLISHED') : 'UNVERIFIED',
+      details: plantRecord.details || plantRecord.notes || 'Afgeleide STIHL fabriekscode-indicatie',
+      confidence: isLocationVerified ? 'LOW' : 'UNVERIFIED',
+      sourceStatus: isLocationVerified ? (plantRecord.source_status || 'DERIVED_FROM_FACTORY_DIGIT') : 'UNVERIFIED',
+      derivedFromDigit: Boolean(isLocationVerified),
+      individuallyVerified: false,
       sourceRef: isLocationVerified ? (plantRecord.source_ref || null) : null
     } : {
       code: factoryDigit,
@@ -874,6 +886,9 @@ export function analyzeSerialNumber(serialStr, database, counterfeitEvaluation, 
         model: modelName,
         baseModel: (anchorCanonicalModel || modelData)?.model_name || resolvedModelName,
         resolvedModel: resolvedModelName,
+        model_slug: (anchorCanonicalModel || modelData)?.slug || null,
+        serialNumber: serialStr,
+        cleanedSerial: serialStr,
         exactModelObj: anchorCanonicalModel || modelData || null,
         identityStatus,
         modelIdentityStatus: identityStatus,
@@ -1034,6 +1049,9 @@ export function analyzeSerialNumber(serialStr, database, counterfeitEvaluation, 
       source: officialAnchor.source,
       verificationStatus: officialAnchor.verification_status,
       verifiedAt: officialAnchor.verification_date || officialAnchor.verified_at || null,
+      evidenceCapture: officialAnchor.evidence_capture || null,
+      sourceUrl: officialAnchor.source_url || null,
+      officialProductText: officialAnchor.official_product_text || null,
       canonicalModelId: officialAnchor.canonical_model_id || null,
       modelName: officialAnchor.model_name
     } : null,
@@ -1116,6 +1134,9 @@ export function analyzeSerialNumber(serialStr, database, counterfeitEvaluation, 
     technicalSpecs: isModelConfirmedOrIdentified
       ? mergedSerialSpecs
       : {},
+    revisionAmbiguity: isModelConfirmedOrIdentified ? (resolvedSerialFields?.revisionAmbiguity || null) : null,
+    revisionOptions: isModelConfirmedOrIdentified ? (resolvedSerialFields?.revisionOptions || null) : null,
+    revisionSummary: isModelConfirmedOrIdentified ? (resolvedSerialFields?.revisionSummary || null) : null,
     fieldResolution: resolvedSerialFields ? {
       tier: resolvedSerialFields.resolutionTier,
       fields: resolvedSerialFields.fieldProvenance
@@ -1124,6 +1145,9 @@ export function analyzeSerialNumber(serialStr, database, counterfeitEvaluation, 
       cleanedSerial: serialStr,
       modelIdentityStatus: identityStatus,
       identitySource,
+      officialAnchorSource: officialAnchor?.source || null,
+      evidenceCapture: officialAnchor?.evidence_capture || null,
+      verificationDate: officialAnchor?.verification_date || officialAnchor?.verified_at || null,
       estimatedYears,
       factory: factoryData,
       technicalSpecs: isModelConfirmedOrIdentified ? mergedSerialSpecs : {}

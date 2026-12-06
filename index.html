@@ -540,6 +540,12 @@
             </span>
           </summary>
 
+          <div id="model-revision-box" class="hidden mt-4 p-4 rounded-xl bg-amber-950/30 border border-amber-500/40 text-xs text-amber-100 space-y-2">
+            <div class="font-bold text-amber-300">Meerdere officiële motorrevisies gedocumenteerd</div>
+            <p id="model-revision-explanation" class="text-gray-200 leading-relaxed"></p>
+            <div id="model-revision-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </div>
+
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 mt-4 border-t border-gray-800/80">
             <!-- Section 1: Motor -->
             <div id="model-sec-motor" class="bg-gray-950 rounded-xl p-4 sm:p-5 border border-gray-800 space-y-3">
@@ -619,6 +625,10 @@
                 <div id="model-blowing-force-box">
                   <span class="text-gray-400 block text-2xs">Blaaskracht:</span>
                   <span id="model-spec-blowing-force" class="font-semibold text-gray-200">-</span>
+                </div>
+                <div id="model-battery-box" class="hidden">
+                  <span class="text-gray-400 block text-2xs">Accusysteem / Spanning:</span>
+                  <span id="model-spec-battery" class="font-semibold text-gray-200">-</span>
                 </div>
               </div>
             </div>
@@ -806,6 +816,13 @@
                 <span class="text-gray-400 block text-2xs">Vermogen:</span>
                 <span id="spec-power" class="text-sm font-bold text-gray-100">Niet vastgesteld</span>
               </div>
+            </div>
+
+            <!-- Revision ambiguity panel for serial decode -->
+            <div id="serial-revision-box" class="hidden p-4 rounded-xl bg-amber-950/30 border border-amber-500/40 text-xs text-amber-100 space-y-2">
+              <div class="font-bold text-amber-300">Meerdere officiële motorrevisies gedocumenteerd</div>
+              <p id="serial-revision-explanation" class="text-gray-200 leading-relaxed"></p>
+              <div id="serial-revision-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
             </div>
 
             <!-- Specs Grid (Groepeert Motor, Brandstof, Machine, Zaag) -->
@@ -2207,12 +2224,16 @@
           const gapVal = specs.electrode_gap_mm || specs.spark_plug_gap_mm;
           const hasGap = setSpecField('model-spec-gap-box', 'model-spec-electrode-gap', gapVal, (v) => `${v} mm`);
 
-          const fuelTankVal = specs.fuel_tank_l ? `${specs.fuel_tank_l} l` : (specs.fuel_tank_capacity_cm3 ? `${specs.fuel_tank_capacity_cm3} cm³` : null);
+          const fuelTankVal = specs.fuel_tank_l
+            ? `${specs.fuel_tank_l} l`
+            : (specs.fuel_tank_capacity_cm3 ? `${specs.fuel_tank_capacity_cm3} cm³` : (specs.fuel_tank_ml ? `${specs.fuel_tank_ml} ml` : null));
           const hasFuelTank = setSpecField('model-spec-tank-box', 'model-spec-fuel-tank', fuelTankVal);
 
           let hasOilTank = false;
-          if (isChainsaw && (specs.oil_tank_l || specs.oil_tank_capacity_cm3)) {
-            const oilTankVal = specs.oil_tank_l ? `${specs.oil_tank_l} l` : (specs.oil_tank_capacity_cm3 ? `${specs.oil_tank_capacity_cm3} cm³` : null);
+          if (isChainsaw && (specs.oil_tank_l || specs.oil_tank_capacity_cm3 || specs.oil_tank_ml)) {
+            const oilTankVal = specs.oil_tank_l
+              ? `${specs.oil_tank_l} l`
+              : (specs.oil_tank_capacity_cm3 ? `${specs.oil_tank_capacity_cm3} cm³` : (specs.oil_tank_ml ? `${specs.oil_tank_ml} ml` : null));
             hasOilTank = setSpecField('model-spec-oiltank-box', 'model-spec-oil-tank', oilTankVal);
           } else {
             setVisibility(document.getElementById('model-spec-oiltank-box'), false);
@@ -2231,7 +2252,32 @@
           } else {
             setVisibility(document.getElementById('model-blowing-force-box'), false);
           }
-          setVisibility(document.getElementById('model-sec-machine'), hasWeight || hasBlowing);
+          const batStr = specs.battery_system
+            ? `${specs.battery_system}${specs.voltage_v ? ` (${specs.voltage_v} V)` : ''}`
+            : (specs.voltage_v ? `${specs.voltage_v} V` : null);
+          const hasBatterySpec = setSpecField('model-battery-box', 'model-spec-battery', batStr);
+          setVisibility(document.getElementById('model-sec-machine'), hasWeight || hasBlowing || hasBatterySpec);
+
+          const modelRevBox = document.getElementById('model-revision-box');
+          const modelRevExp = document.getElementById('model-revision-explanation');
+          const modelRevOpts = document.getElementById('model-revision-options');
+          if (modelRevBox) {
+            if (res.revisionAmbiguity) {
+              if (modelRevExp) modelRevExp.innerText = res.revisionAmbiguity.explanation || '';
+              if (modelRevOpts) {
+                modelRevOpts.innerHTML = (res.revisionAmbiguity.options || []).map((o) => `
+                  <div class="rounded-lg border border-amber-500/20 bg-gray-950/80 p-3 space-y-1">
+                    <div class="font-bold text-white">${escapeHtml(o.label)}</div>
+                    <div class="text-2xs text-gray-300">${escapeHtml(o.description || '')}</div>
+                    <div class="text-2xs font-mono text-amber-300">${escapeHtml(o.sourceDocumentId || '')}</div>
+                  </div>
+                `).join('');
+              }
+              modelRevBox.classList.remove('hidden');
+            } else {
+              modelRevBox.classList.add('hidden');
+            }
+          }
 
           // Section 4: Zaaguitrusting
           let hasPitch = false;
@@ -2297,15 +2343,17 @@
             hasDisp, hasPower, hasBoreStroke, hasRpm,
             hasSpark, hasGap, hasFuelTank, hasOilTank,
             hasCarbH, hasCarbL, hasCarbLa,
-            hasWeight, hasBlowing, hasPitch || hasGauge
+            hasWeight, hasBlowing, hasBatterySpec, hasPitch || hasGauge
           ].filter(Boolean).length;
           const modelSpecsBadge = document.getElementById('model-specs-count-badge');
           if (modelSpecsBadge) {
-            modelSpecsBadge.innerText = `${totalModelSpecs} van 14 specificaties beschikbaar`;
+            modelSpecsBadge.innerText = res.revisionAmbiguity
+              ? `${totalModelSpecs} gedeelde specificaties · meerdere motorrevisies`
+              : `${totalModelSpecs} specificaties beschikbaar`;
           }
 
           const modelSpecsDetails = document.getElementById('model-specs-details');
-          if (modelSpecsDetails) modelSpecsDetails.open = false;
+          if (modelSpecsDetails) modelSpecsDetails.open = Boolean(res.revisionAmbiguity);
 
           modelCard.classList.remove('hidden');
           const hasDirectPartsVisible = modelDirectPartsSec && !modelDirectPartsSec.classList.contains('hidden');
@@ -2514,7 +2562,10 @@
         if (stopHelingCopyBtnLabel) {
           stopHelingCopyBtnLabel.textContent = 'Controleer nu via StopHeling ↗';
         }
-        document.getElementById('res-country').innerText = res.factory ? `${res.factory.country || 'Niet vastgesteld'}${res.factory.location ? ` (${res.factory.location})` : ''}` : 'Niet vastgesteld';
+        const derivedPlantLabel = res.evidenceStatuses?.factoryLocation?.label;
+        document.getElementById('res-country').innerText = derivedPlantLabel && derivedPlantLabel !== 'Niet vastgesteld'
+          ? derivedPlantLabel
+          : (res.factory ? `${res.factory.country || 'Niet vastgesteld'}${res.factory.location ? ` (${res.factory.location})` : ''}` : 'Niet vastgesteld');
 
         const prodPeriod = res.productionPeriod || {};
         currentYearsFormatted = res.estimatedYears && res.estimatedYears !== 'UNKNOWN' ? res.estimatedYears : (prodPeriod.yearRangeFormatted || 'Niet vastgesteld');
@@ -2577,8 +2628,10 @@
               : 'Specificaties voor geïdentificeerd model';
           }
           if (specsBadgeEl) {
-            specsBadgeEl.innerText = res.modelIdentitySource === 'OFFICIAL_STIHL_LOOKUP'
-              ? 'Officieel via STIHL geverifieerd'
+            specsBadgeEl.innerText = res.evidenceStatuses?.serialVerification?.verified
+              ? (res.evidenceStatuses.serialVerification.evidenceCategory === 'IMPORTED_MY_STIHL'
+                ? `Geïmporteerd MY STIHL-bewijs (${res.evidenceStatuses.serialVerification.verificationDate || 'geregistreerd'})`
+                : 'Direct officieel via STIHL geverifieerd')
               : (res.modelIdentityStatus === 'USER_CONFIRMED_MODEL'
                 ? 'Model door gebruiker bevestigd'
                 : 'Exact model geverifieerd');
@@ -2640,8 +2693,12 @@
           gapVal = specs.spark_plug_gap_mm;
         }
 
-        const fuelTankVal = specs.fuel_tank_l ? `${specs.fuel_tank_l} l` : (specs.fuel_tank_capacity_cm3 ? `${specs.fuel_tank_capacity_cm3} cm³` : null);
-        const oilTankVal = isChainsaw ? (specs.oil_tank_l ? `${specs.oil_tank_l} l` : (specs.oil_tank_capacity_cm3 ? `${specs.oil_tank_capacity_cm3} cm³` : null)) : null;
+        const fuelTankVal = specs.fuel_tank_l
+          ? `${specs.fuel_tank_l} l`
+          : (specs.fuel_tank_capacity_cm3 ? `${specs.fuel_tank_capacity_cm3} cm³` : (specs.fuel_tank_ml ? `${specs.fuel_tank_ml} ml` : null));
+        const oilTankVal = isChainsaw
+          ? (specs.oil_tank_l ? `${specs.oil_tank_l} l` : (specs.oil_tank_capacity_cm3 ? `${specs.oil_tank_capacity_cm3} cm³` : (specs.oil_tank_ml ? `${specs.oil_tank_ml} ml` : null)))
+          : null;
 
         let chainInfo = '';
         if (specs.chain_pitch && specs.chain_gauge_mm) {
@@ -2655,13 +2712,39 @@
         const dispBox = document.getElementById('res-disp-box');
         const powerBox = document.getElementById('spec-power-box');
 
+        const serialRevBox = document.getElementById('serial-revision-box');
+        const serialRevExp = document.getElementById('serial-revision-explanation');
+        const serialRevOpts = document.getElementById('serial-revision-options');
+        if (serialRevBox) {
+          if (res.revisionAmbiguity && hasExactModel) {
+            if (serialRevExp) serialRevExp.innerText = res.revisionAmbiguity.explanation || '';
+            if (serialRevOpts) {
+              serialRevOpts.innerHTML = (res.revisionAmbiguity.options || []).map((o) => `
+                <div class="rounded-lg border border-amber-500/20 bg-gray-950/80 p-3 space-y-1">
+                  <div class="font-bold text-white">${escapeHtml(o.label)}</div>
+                  <div class="text-2xs text-gray-300">${escapeHtml(o.description || '')}</div>
+                  <div class="text-2xs font-mono text-amber-300">${escapeHtml(o.sourceDocumentId || '')}</div>
+                </div>
+              `).join('');
+            }
+            serialRevBox.classList.remove('hidden');
+          } else {
+            serialRevBox.classList.add('hidden');
+          }
+        }
+
         if (isBattery) {
           setVisibility(dispBox, false);
-          setVisibility(powerBox, false);
+          setVisibility(powerBox, Boolean(powerStr));
+          if (powerStr) setSpecField('spec-power-box', 'spec-power', powerStr);
           setVisibility(document.getElementById('serial-sec-motor'), false);
           setVisibility(document.getElementById('serial-sec-fuel'), false);
-          setVisibility(document.getElementById('serial-sec-machine'), false);
-          setVisibility(document.getElementById('serial-sec-chainsaw'), false);
+          const hasWeightBat = setSpecField('serial-weight-box', 'serial-spec-weight', specs.weight_kg, (v) => `${v} kg`);
+          const hasBlowingBat = isBlower && setSpecField('serial-blowing-force-box', 'serial-spec-blowing-force', specs.blowing_force_n, (v) => `${v} N`);
+          setVisibility(document.getElementById('serial-sec-machine'), hasWeightBat || hasBlowingBat);
+          const hasPitchBat = isChainsaw && setSpecField('serial-spec-pitch-box', 'serial-spec-pitch', specs.chain_pitch);
+          const hasGaugeBat = isChainsaw && setSpecField('serial-spec-gauge-box', 'serial-spec-gauge', specs.chain_gauge_mm, (v) => `${v} mm`);
+          setVisibility(document.getElementById('serial-sec-chainsaw'), isChainsaw && (hasPitchBat || hasGaugeBat));
         } else {
           // Left column hero fields
           setSpecField('res-disp-box', 'spec-disp', specs.displacement_cc, (value) => `${value} cc`);
