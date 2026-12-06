@@ -2,15 +2,22 @@
  * Central Technical Field Resolver & Evidence Status Separation Layer
  *
  * Implements the 5-tier field resolution order per technical field:
- *   1. EXACT_VARIANT_VERIFIED  (official variant/primary manual record)
- *   2. BASE_MODEL_VERIFIED     (proven non-conflicted shared base model evidence)
- *   3. SERIES_VERIFIED         (proven series / catalog specs demonstrably applicable to variant)
+ *   1. EXACT_VARIANT_VERIFIED  (official variant/revision manual record matched by variant & serial range)
+ *   2. BASE_MODEL_VERIFIED     (proven non-conflicted shared base model evidence / central registry)
+ *   3. SERIES_VERIFIED         (per-field evidenced series/catalog values demonstrably applicable to variant)
  *   4. CLASSIFICATION_RULES    (verified drive & machine family classification rules)
  *   5. UNKNOWN                 ('Niet vastgesteld')
  *
- * Keeps evidence categories strictly separated so an unverified serial number
- * never hides proven model technical specs, while model documentation never
- * upgrades individual serial verification status.
+ * All model specifications, multi-revision definitions, and legacy suppression rules live
+ * in data/verified_technical_specifications_registry.json (compiled into
+ * src/data/verifiedTechSpecsRegistry.js for browser safety), never hardcoded here.
+ *
+ * Keeps evidence categories strictly separated across 5 dimensions:
+ *   - DIRECT_OFFICIAL_STIHL
+ *   - IMPORTED_MY_STIHL
+ *   - MODEL_DOCUMENTATION
+ *   - DERIVED_INFORMATION
+ *   - USER_PROVIDED
  */
 
 import {
@@ -18,8 +25,9 @@ import {
   buildPublicSourceSummary,
   getPublicEvidenceFactsForModel
 } from './publicEvidence.js';
-import { resolveMachineClassification, getClassificationContextLabel } from './driveClassification.js';
+import { resolveMachineClassification } from './driveClassification.js';
 import { resolveModelRelationship } from './modelRelationships.js';
+import { VERIFIED_TECH_SPECS_REGISTRY } from './data/verifiedTechSpecsRegistry.js';
 
 export const RESOLUTION_TIERS = Object.freeze({
   EXACT_VARIANT_VERIFIED: 'EXACT_VARIANT_VERIFIED',
@@ -29,102 +37,14 @@ export const RESOLUTION_TIERS = Object.freeze({
   UNKNOWN: 'UNKNOWN'
 });
 
-/**
- * Verified primary manual specifications not yet hashed into legacy public_evidence_facts.json.
- * Source: Official STIHL Bedieningshandleiding 0458-172-0121-A_ZBA_03_01.pdf
- *   - Chapter 36 Specifications (pp. 42-43): MS 260, MS 260 C
- *   - Chapter 40 EC Declaration of Conformity (p. 44): Series MS 260, MS 260 C, MS 260 C-B,
- *     MS 260 C-B W, MS 260-DW, MS 260-N, MS 260-W, MS 260-VW, Serial identification number: 1121,
- *     Displacement: 50.2 cm3
- */
-export const VERIFIED_PRIMARY_MODEL_SUPPLEMENTS = Object.freeze({
-  'MS 260 C-B': Object.freeze({
-    baseModel: 'MS 260',
-    series_code: '1121',
-    category: 'Kettingzaag',
-    source_document_id: '0458-172-0121-A',
-    source_title: 'STIHL MS 260 / MS 260 C / MS 260 C-B Bedieningshandleiding (0458-172-0121-A)',
-    source_locator: '0458-172-0121-A_ZBA_03_01.pdf, Hfst. 36 & 40 (pp. 42-44)',
-    supersedes_early_revision: true,
-    fields: Object.freeze({
-      displacement_cc: 50.2,
-      bore_mm: 44.7,
-      stroke_mm: 32,
-      power_kw: 2.6,
-      power_hp: 3.5,
-      idle_speed_rpm: 2800,
-      weight_kg: 4.9,
-      spark_plug: 'Bosch WSR 6 F / NGK BPMR 7 A',
-      electrode_gap_mm: 0.5,
-      fuel_tank_ml: 460,
-      oil_tank_ml: 290,
-      chain_pitch: '.325"',
-      chain_gauge_mm: 1.6,
-      sound_pressure_db: 99,
-      sound_power_db: 113,
-      vibration_left: 3.6,
-      vibration_right: 4.1,
-      oil_mix_ratio: '1:50'
-    })
-  }),
-  'MS 260 C': Object.freeze({
-    baseModel: 'MS 260',
-    series_code: '1121',
-    category: 'Kettingzaag',
-    source_document_id: '0458-172-0121-A',
-    source_title: 'STIHL MS 260 / MS 260 C Bedieningshandleiding (0458-172-0121-A)',
-    source_locator: '0458-172-0121-A_ZBA_03_01.pdf, Hfst. 36 & 40 (pp. 42-44)',
-    supersedes_early_revision: true,
-    fields: Object.freeze({
-      displacement_cc: 50.2,
-      bore_mm: 44.7,
-      stroke_mm: 32,
-      power_kw: 2.6,
-      power_hp: 3.5,
-      idle_speed_rpm: 2800,
-      weight_kg: 4.9,
-      spark_plug: 'Bosch WSR 6 F / NGK BPMR 7 A',
-      electrode_gap_mm: 0.5,
-      fuel_tank_ml: 460,
-      oil_tank_ml: 290,
-      chain_pitch: '.325"',
-      chain_gauge_mm: 1.6,
-      sound_pressure_db: 99,
-      sound_power_db: 113,
-      vibration_left: 3.6,
-      vibration_right: 4.1,
-      oil_mix_ratio: '1:50'
-    })
-  }),
-  'MS 260': Object.freeze({
-    baseModel: 'MS 260',
-    series_code: '1121',
-    category: 'Kettingzaag',
-    source_document_id: '0458-172-0121-A',
-    source_title: 'STIHL MS 260 / MS 260 C Bedieningshandleiding (0458-172-0121-A)',
-    source_locator: '0458-172-0121-A_ZBA_03_01.pdf, Hfst. 36 & 40 (pp. 42-44)',
-    supersedes_early_revision: true,
-    fields: Object.freeze({
-      displacement_cc: 50.2,
-      bore_mm: 44.7,
-      stroke_mm: 32,
-      power_kw: 2.6,
-      power_hp: 3.5,
-      idle_speed_rpm: 2800,
-      weight_kg: 4.8,
-      spark_plug: 'Bosch WSR 6 F / NGK BPMR 7 A',
-      electrode_gap_mm: 0.5,
-      fuel_tank_ml: 460,
-      oil_tank_ml: 290,
-      chain_pitch: '.325"',
-      chain_gauge_mm: 1.6,
-      sound_pressure_db: 99,
-      sound_power_db: 111,
-      vibration_left: 3.6,
-      vibration_right: 4.1,
-      oil_mix_ratio: '1:50'
-    })
-  })
+export const EVIDENCE_CATEGORIES = Object.freeze({
+  DIRECT_OFFICIAL_STIHL: 'DIRECT_OFFICIAL_STIHL',
+  IMPORTED_MY_STIHL: 'IMPORTED_MY_STIHL',
+  MODEL_DOCUMENTATION: 'MODEL_DOCUMENTATION',
+  DERIVED_INFORMATION: 'DERIVED_INFORMATION',
+  USER_PROVIDED: 'USER_PROVIDED',
+  EXTERNAL_CHECK: 'EXTERNAL_CHECK',
+  UNKNOWN: 'UNKNOWN'
 });
 
 export const TECHNICAL_SPEC_KEYS = Object.freeze([
@@ -137,6 +57,9 @@ export const TECHNICAL_SPEC_KEYS = Object.freeze([
   'spark_plug',
   'electrode_gap_mm',
   'idle_speed_rpm',
+  'max_speed_rpm',
+  'max_engine_speed_rpm',
+  'clutch_speed_rpm',
   'carb_h_setting',
   'carb_l_setting',
   'carb_la_setting',
@@ -147,6 +70,7 @@ export const TECHNICAL_SPEC_KEYS = Object.freeze([
   'oil_tank_l',
   'fuel_tank_ml',
   'oil_tank_ml',
+  'blowing_force_n',
   'sound_pressure_db',
   'sound_power_db',
   'vibration_left',
@@ -162,15 +86,20 @@ const COMBUSTION_ONLY_FIELDS = new Set([
   'spark_plug',
   'electrode_gap_mm',
   'idle_speed_rpm',
+  'max_speed_rpm',
+  'max_engine_speed_rpm',
+  'clutch_speed_rpm',
   'carb_h_setting',
   'carb_l_setting',
   'carb_la_setting',
   'oil_mix_ratio',
-  'fuel_tank_ml'
+  'fuel_tank_ml',
+  'fuel_tank_l'
 ]);
 
-const BATTERY_ONLY_FIELDS = new Set(['battery_system', 'voltage_v']);
-const CHAINSAW_ONLY_FIELDS = new Set(['chain_pitch', 'chain_gauge_mm', 'oil_tank_ml']);
+const BATTERY_ONLY_FIELDS = new Set(['battery_system']);
+const ELECTRIC_OR_BATTERY_VOLTAGE = new Set(['voltage_v']);
+const CHAINSAW_ONLY_FIELDS = new Set(['chain_pitch', 'chain_gauge_mm', 'oil_tank_ml', 'oil_tank_l']);
 
 function normalizeKey(value) {
   return String(value || '')
@@ -199,24 +128,133 @@ function flattenValue(value) {
   return value;
 }
 
-/**
- * Finds an official primary manual supplement by variant name first, then base model name.
- */
-export function findPrimaryVariantSupplement(variantName, baseModelName) {
+function getRegistryModelsMap(database) {
+  if (database?.verified_specifications?.models && typeof database.verified_specifications.models === 'object') {
+    return database.verified_specifications.models;
+  }
+  return VERIFIED_TECH_SPECS_REGISTRY;
+}
+
+export function findRegistryEntry(variantName, baseModelName, slug, database = null) {
+  const modelsMap = getRegistryModelsMap(database);
+  if (!modelsMap) return null;
+  if (slug && modelsMap[slug]) return modelsMap[slug];
+
   const candidates = [variantName, baseModelName].filter(Boolean);
   for (const candidate of candidates) {
     const norm = normalizeKey(candidate);
-    if (VERIFIED_PRIMARY_MODEL_SUPPLEMENTS[norm]) {
-      return VERIFIED_PRIMARY_MODEL_SUPPLEMENTS[norm];
-    }
     const compact = normalizeCompactKey(candidate);
-    for (const [key, entry] of Object.entries(VERIFIED_PRIMARY_MODEL_SUPPLEMENTS)) {
-      if (normalizeCompactKey(key) === compact) {
+    const slugGuess = norm.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    if (modelsMap[slugGuess]) return modelsMap[slugGuess];
+    for (const entry of Object.values(modelsMap)) {
+      if (normalizeCompactKey(entry.model_name) === compact || normalizeCompactKey(entry.slug) === compact) {
         return entry;
       }
     }
   }
   return null;
+}
+
+/**
+ * Resolves applicability of multi-revision specifications by explicit variant designation,
+ * production serial number range, and documented revision metadata.
+ */
+function resolveApplicableRevisions(regEntry, { variantName, baseModelName, serialNumber } = {}) {
+  if (!regEntry || !Array.isArray(regEntry.revisions) || regEntry.revisions.length === 0) {
+    return { mode: 'NONE', selectedRevision: null, revisions: [], isAmbiguous: false };
+  }
+
+  const varNorm = normalizeKey(variantName);
+  const baseNorm = normalizeKey(baseModelName || regEntry.model_name);
+  const serialClean = String(serialNumber || '').replace(/\s+/g, '');
+  const serialNum = /^\d{8,10}$/.test(serialClean) ? parseInt(serialClean, 10) : null;
+  const hasDiscriminatingVariant = Boolean(varNorm && baseNorm && varNorm !== baseNorm);
+
+  const matching = regEntry.revisions.filter((rev) => {
+    const variantsList = Array.isArray(rev.applies_to_variants) ? rev.applies_to_variants.map(normalizeKey) : [];
+    const exactVarMatch = hasDiscriminatingVariant && variantsList.some((v) => v === varNorm || normalizeCompactKey(v) === normalizeCompactKey(varNorm));
+
+    if (hasDiscriminatingVariant) {
+      if (variantsList.length > 0 && !exactVarMatch) {
+        // Explicit discriminating variant (e.g. MS 260 C-B) excludes early base-only revision
+        return false;
+      }
+      return exactVarMatch;
+    }
+
+    if (serialNum !== null) {
+      if (rev.serial_min != null && serialNum < rev.serial_min) return false;
+      if (rev.serial_max != null && serialNum > rev.serial_max) return false;
+      return true;
+    }
+
+    return true;
+  });
+
+  if (matching.length === 1) {
+    return {
+      mode: 'UNIQUE_REVISION',
+      selectedRevision: matching[0],
+      revisions: regEntry.revisions,
+      isAmbiguous: false
+    };
+  }
+
+  if (matching.length > 1) {
+    return {
+      mode: 'REVISION_AMBIGUOUS',
+      selectedRevision: null,
+      revisions: matching,
+      isAmbiguous: true
+    };
+  }
+
+  // Fail closed to all documented revisions if an unknown custom variant matched neither
+  return {
+    mode: 'REVISION_AMBIGUOUS',
+    selectedRevision: null,
+    revisions: regEntry.revisions,
+    isAmbiguous: regEntry.revisions.length > 1
+  };
+}
+
+/**
+ * Data-driven lookup for Mijn Machines / Passport UI, returning unambiguous series_code & fields
+ * from the central verified technical specifications registry (never hardcoded in code).
+ */
+export function findPrimaryVariantSupplement(variantName, baseModelName, serialNumber = null, database = null) {
+  const regEntry = findRegistryEntry(variantName, baseModelName, null, database);
+  if (!regEntry) return null;
+  const revState = resolveApplicableRevisions(regEntry, {
+    variantName,
+    baseModelName: baseModelName || regEntry.model_name,
+    serialNumber
+  });
+  const fields = {};
+  for (const [k, rawVal] of Object.entries(regEntry.fields || {})) {
+    const val = (rawVal && typeof rawVal === 'object' && !Array.isArray(rawVal) && 'value' in rawVal) ? rawVal.value : rawVal;
+    if (val !== undefined && val !== null && val !== '') fields[k] = val;
+  }
+  if (revState.mode === 'UNIQUE_REVISION' && revState.selectedRevision?.fields) {
+    Object.assign(fields, revState.selectedRevision.fields);
+    return {
+      series_code: regEntry.series_code || null,
+      source_document_id: revState.selectedRevision.source_document_id || null,
+      source_title: revState.selectedRevision.source_title || null,
+      fields
+    };
+  }
+  if (revState.isAmbiguous && Array.isArray(regEntry.revision_fields)) {
+    for (const rf of regEntry.revision_fields) delete fields[rf];
+  }
+  return Object.keys(fields).length > 0 || regEntry.series_code
+    ? {
+        series_code: regEntry.series_code || null,
+        source_document_id: null,
+        source_title: null,
+        fields
+      }
+    : null;
 }
 
 /**
@@ -230,6 +268,7 @@ export function isFieldApplicableToMachine(field, { category = '', driveClassifi
 
   if (isElectric && COMBUSTION_ONLY_FIELDS.has(field)) return false;
   if (!isBattery && BATTERY_ONLY_FIELDS.has(field)) return false;
+  if (!isElectric && ELECTRIC_OR_BATTERY_VOLTAGE.has(field)) return false;
 
   if (CHAINSAW_ONLY_FIELDS.has(field)) {
     const allowsChain = catLower.includes('kettingzaag') ||
@@ -258,8 +297,8 @@ function findModelInDb(database, query) {
 }
 
 /**
- * Resolves a machine's technical fields, series code, drive classification, and per-field provenance
- * using strict 5-tier precedence and fail-closed conflict checks.
+ * Resolves a machine's technical fields, series code, drive classification, revision state,
+ * and per-field provenance using strict 5-tier precedence and fail-closed conflict checks.
  */
 export function resolveTechnicalFields(context = {}, database = null, options = {}) {
   const identityStatus = context.modelIdentityStatus || context.identityStatus || null;
@@ -267,8 +306,16 @@ export function resolveTechnicalFields(context = {}, database = null, options = 
   const variantName = context.variant || context.exactModel || context.model || context.resolvedModel || null;
   const baseModelObj = context.exactModelObj || context.modelObj || findModelInDb(database, context.baseModel || context.model_slug || variantName);
   const baseModelName = context.baseModel || baseModelObj?.model_name || context.resolvedModel || context.model || null;
+  const modelSlug = context.model_slug || baseModelObj?.slug || null;
   const category = context.category || baseModelObj?.category || 'UNKNOWN';
-  const hasPublicEvidence = Boolean(database?.public_evidence || (Array.isArray(context.publicEvidenceFacts) && context.publicEvidenceFacts.length > 0));
+  const serialNumber = context.serialNumber || context.cleanedSerial || context.machine?.serial_number || null;
+
+  const hasPublicEvidence = Boolean(
+    database?.public_evidence ||
+    database?.verified_specifications ||
+    options.useVerifiedRegistry ||
+    (Array.isArray(context.publicEvidenceFacts) && context.publicEvidenceFacts.length > 0)
+  );
   const includeSeriesSpecs = options.includeSeriesSpecs !== undefined ? options.includeSeriesSpecs : hasPublicEvidence;
 
   const isGateBlocked =
@@ -289,11 +336,17 @@ export function resolveTechnicalFields(context = {}, database = null, options = 
       });
 
   const seriesRelationship = baseModelName ? resolveModelRelationship(baseModelName) : null;
-  const variantSupplement = isGateBlocked ? null : findPrimaryVariantSupplement(variantName, baseModelName);
+  const regEntry = isGateBlocked || !hasPublicEvidence ? null : findRegistryEntry(variantName, baseModelName, modelSlug, database);
+  const revisionState = resolveApplicableRevisions(regEntry, {
+    variantName,
+    baseModelName,
+    serialNumber
+  });
+
   const seriesCode =
     context.seriesCode ||
     context.series_code ||
-    variantSupplement?.series_code ||
+    regEntry?.series_code ||
     baseModelObj?.series_code ||
     seriesRelationship?.series_code ||
     null;
@@ -307,12 +360,14 @@ export function resolveTechnicalFields(context = {}, database = null, options = 
       publicFacts: [],
       publicSourceSummary: null,
       fieldProvenance: {},
+      revisionAmbiguity: null,
+      revisionOptions: null,
+      revisionSummary: null,
       resolutionTier: identityStatus === 'PROBABLE_MODEL_SERIES' ? RESOLUTION_TIERS.CLASSIFICATION_RULES : RESOLUTION_TIERS.UNKNOWN,
       hasVerifiedSpecs: false
     };
   }
 
-  // Tier 2: Public Evidence Facts (shared base/variant facts + conflict detection)
   const evidenceTargetKey = baseModelObj?.slug || baseModelObj?.model_name || baseModelName || variantName;
   const publicFacts = Array.isArray(context.publicEvidenceFacts) && context.publicEvidenceFacts.length > 0
     ? context.publicEvidenceFacts
@@ -325,69 +380,120 @@ export function resolveTechnicalFields(context = {}, database = null, options = 
     : null;
 
   const verificationStatus = baseModelObj?.provenance?.verification_status || baseModelObj?.data_status || null;
+  const hasExplicitDbDoc = Boolean(baseModelObj?.provenance?.source_document_number || baseModelObj?.provenance?.source_title);
   const allowDbBase = Boolean(
     hasPublicEvidence &&
     baseModelObj &&
     (verificationStatus === 'PRIMARY_SOURCE_LINKED' ||
      verificationStatus === 'OFFICIAL_TS_DATA_AND_CATALOG' ||
-     baseModelObj.specs_verified === true ||
-     (baseModelObj.field_sources && Object.keys(baseModelObj.field_sources).length > 0))
-  );
-  const allowDbSeries = Boolean(
-    hasPublicEvidence &&
-    includeSeriesSpecs &&
-    baseModelObj &&
-    (allowDbBase || verificationStatus === 'SERIES_SOURCE_LINKED' || verificationStatus === 'CATALOG_IDENTITY_ONLY' || verificationStatus === 'IMPORTED_EVIDENCED_MODEL' || verificationStatus === 'MULTI_SOURCE_CATALOG_VERIFIED')
+     baseModelObj.specs_verified === true) &&
+    hasExplicitDbDoc
   );
 
   const technicalSpecs = {};
   const fieldProvenance = {};
   const resolvedPublicFields = { ...(peFields || {}) };
   const resolvedPublicFacts = Array.isArray(publicFacts) ? [...publicFacts] : [];
+  const suppressedFields = new Set(regEntry?.suppressed_legacy?.fields || []);
+  const revisionFieldSet = new Set(regEntry?.revision_fields || []);
+
+  // Remove any suppressed misattributed legacy PE fields so they cannot leak into specs or conflict views
+  for (const supField of suppressedFields) {
+    delete resolvedPublicFields[supField];
+  }
+
+  const recordProvenanceFact = (field, value, prov) => {
+    const flatVal = flattenValue(value);
+    if (flatVal == null || flatVal === '') return;
+    technicalSpecs[field] = flatVal;
+    fieldProvenance[field] = prov;
+    resolvedPublicFields[field] = {
+      value: flatVal,
+      evidence_status: 'OFFICIAL_DOCUMENTED',
+      single_value_eligible: true,
+      display_eligible: true,
+      sourceDocumentId: prov.documentNumber || prov.seriesCode || null,
+      sourceDocumentTitle: prov.source || null
+    };
+    const factObj = {
+      field,
+      normalized_value: flatVal,
+      public_evidence_status: 'OFFICIAL_DOCUMENTED',
+      evidence_status: 'OFFICIAL_DOCUMENTED',
+      display_eligible: true,
+      single_value_eligible: true,
+      field_semantic_status: 'VALID',
+      conflict_status: 'CLEAR',
+      source_document_id: prov.documentNumber || null,
+      source_document_title: prov.source || 'Officiële STIHL-bron',
+      printed_page: null
+    };
+    const existingIdx = resolvedPublicFacts.findIndex((f) => f?.field === field);
+    if (existingIdx >= 0) resolvedPublicFacts[existingIdx] = factObj;
+    else resolvedPublicFacts.push(factObj);
+  };
 
   for (const field of TECHNICAL_SPEC_KEYS) {
     if (!isFieldApplicableToMachine(field, { category, driveClassification })) {
       continue;
     }
 
-    const peField = peFields[field];
-    const isConflictedInPe = peField && peField.evidence_status === 'OFFICIAL_CONFLICTED';
+    const peField = suppressedFields.has(field) ? null : peFields[field];
+    const isConflictedInPe = Boolean(peField && peField.evidence_status === 'OFFICIAL_CONFLICTED');
 
-    // Tier 1: Exact variant verified primary supplement (may supersede legacy early revision when explicit)
-    const tier1Val = variantSupplement?.fields?.[field];
-    const canTier1Apply = tier1Val !== undefined && tier1Val !== null && (!isConflictedInPe || variantSupplement.supersedes_early_revision);
-    if (canTier1Apply) {
-      const flatTier1 = flattenValue(tier1Val);
-      technicalSpecs[field] = flatTier1;
-      fieldProvenance[field] = {
+    // Tier 1A: Ambiguous multi-revision field -> preserve all documented revision alternatives, NEVER guess one!
+    if (revisionState.isAmbiguous && revisionFieldSet.has(field)) {
+      const optionsForField = revisionState.revisions
+        .filter((rev) => rev.fields && rev.fields[field] !== undefined && rev.fields[field] !== null)
+        .map((rev) => ({
+          revisionId: rev.revision_id,
+          label: rev.label,
+          value: rev.fields[field],
+          sourceLabel: rev.source_title,
+          sourceDocumentId: rev.source_document_id,
+          locator: rev.source_locator
+        }));
+      if (optionsForField.length >= 2) {
+        fieldProvenance[field] = {
+          tier: RESOLUTION_TIERS.UNKNOWN,
+          status: 'OFFICIAL_REVISION_AMBIGUOUS',
+          conflictingValues: optionsForField
+        };
+        resolvedPublicFields[field] = {
+          evidence_status: 'OFFICIAL_CONFLICTED',
+          revision_ambiguous: true,
+          single_value_eligible: false,
+          display_eligible: true,
+          values: optionsForField
+        };
+        const conflictFact = {
+          field,
+          normalized_value: null,
+          public_evidence_status: 'OFFICIAL_CONFLICTED',
+          evidence_status: 'OFFICIAL_CONFLICTED',
+          display_eligible: true,
+          single_value_eligible: false,
+          field_semantic_status: 'CONFLICTED',
+          conflict_status: 'CONFLICTED',
+          conflicting_values: optionsForField
+        };
+        const idx = resolvedPublicFacts.findIndex((f) => f?.field === field);
+        if (idx >= 0) resolvedPublicFacts[idx] = conflictFact;
+        else resolvedPublicFacts.push(conflictFact);
+        continue;
+      }
+    }
+
+    // Tier 1B: Unique matching official revision (e.g. MS 260 C-B / serial 161441572 -> ms260_late_50_2)
+    if (revisionState.mode === 'UNIQUE_REVISION' && revisionState.selectedRevision?.fields?.[field] !== undefined) {
+      const rev = revisionState.selectedRevision;
+      recordProvenanceFact(field, rev.fields[field], {
         tier: RESOLUTION_TIERS.EXACT_VARIANT_VERIFIED,
-        source: variantSupplement.source_title,
-        documentNumber: variantSupplement.source_document_id,
-        locator: variantSupplement.source_locator
-      };
-      const tier1Fact = {
-        field,
-        normalized_value: flatTier1,
-        public_evidence_status: 'OFFICIAL_DOCUMENTED',
-        evidence_status: 'OFFICIAL_DOCUMENTED',
-        display_eligible: true,
-        single_value_eligible: true,
-        field_semantic_status: 'VALID',
-        conflict_status: 'CLEAR',
-        source_document_id: variantSupplement.source_document_id,
-        source_document_title: variantSupplement.source_title,
-        printed_page: 42
-      };
-      const existingIdx = resolvedPublicFacts.findIndex((f) => f?.field === field);
-      if (existingIdx >= 0) resolvedPublicFacts[existingIdx] = tier1Fact;
-      else resolvedPublicFacts.push(tier1Fact);
-      resolvedPublicFields[field] = {
-        value: flatTier1,
-        evidence_status: 'OFFICIAL_DOCUMENTED',
-        display_eligible: true,
-        sourceDocumentId: variantSupplement.source_document_id,
-        printedPage: 42
-      };
+        source: rev.source_title,
+        documentNumber: rev.source_document_id,
+        locator: rev.source_locator,
+        revisionId: rev.revision_id
+      });
       continue;
     }
 
@@ -401,7 +507,7 @@ export function resolveTechnicalFields(context = {}, database = null, options = 
       continue;
     }
 
-    // Tier 2a: Proven non-conflicted public evidence single value (preferred official manual fact first via peFields)
+    // Tier 2a: Proven non-conflicted public evidence single value
     if (peField && peField.single_value_eligible !== false && peField.value != null && peField.value !== '') {
       const flatPref = flattenValue(peField.value);
       if (flatPref != null && flatPref !== '') {
@@ -415,7 +521,9 @@ export function resolveTechnicalFields(context = {}, database = null, options = 
       }
     }
 
-    const peFact = publicFacts.find((f) => f.field === field && f.single_value_eligible !== false && f.conflict_status !== 'CONFLICTED' && f.field_semantic_status === 'VALID' && f.normalized_value != null);
+    const peFact = suppressedFields.has(field)
+      ? null
+      : publicFacts.find((f) => f.field === field && f.single_value_eligible !== false && f.conflict_status !== 'CONFLICTED' && f.field_semantic_status === 'VALID' && f.normalized_value != null);
     if (peFact) {
       const flat = flattenValue(peFact.normalized_value);
       if (flat != null && flat !== '') {
@@ -429,30 +537,36 @@ export function resolveTechnicalFields(context = {}, database = null, options = 
       }
     }
 
-    // Tier 2b: Primary-source-linked / field_sources canonical database values
-    const dbRawVal = baseModelObj?.[field];
-    const fvEntry = baseModelObj?.field_verification?.[field];
-    const fvVal = fvEntry && typeof fvEntry === 'object' ? fvEntry.value : undefined;
-    const candidateDbVal = dbRawVal !== undefined && dbRawVal !== null && dbRawVal !== '' ? dbRawVal : fvVal;
-
-    if (allowDbBase && candidateDbVal !== undefined && candidateDbVal !== null && candidateDbVal !== '') {
-      technicalSpecs[field] = flattenValue(candidateDbVal);
-      fieldProvenance[field] = {
-        tier: RESOLUTION_TIERS.BASE_MODEL_VERIFIED,
-        source: baseModelObj.provenance?.source_title || baseModelObj.data_source || 'Officiële STIHL-bron',
-        documentNumber: baseModelObj.provenance?.source_document_number || null
-      };
+    // Tier 2b: Central Verified Technical Specifications Registry (recovered workshop/instruction manuals, SCS, STIHL pages)
+    // Supports both JSON schema (fields[f] = { value, source_title, ... }) and compact JS registry ({ fields[f], provenance[f] })
+    const rawRegField = regEntry?.fields?.[field];
+    const isRichRegObj = rawRegField && typeof rawRegField === 'object' && !Array.isArray(rawRegField) && ('value' in rawRegField);
+    const regFieldVal = isRichRegObj ? rawRegField.value : rawRegField;
+    const regFieldProv = isRichRegObj ? rawRegField : regEntry?.provenance?.[field];
+    if (hasPublicEvidence && regFieldVal !== undefined && regFieldVal !== null && regFieldVal !== '' && regFieldProv) {
+      recordProvenanceFact(field, regFieldVal, {
+        tier: regFieldProv.evidence_tier === 'OFFICIAL_CATALOG_RECORD' ? RESOLUTION_TIERS.SERIES_VERIFIED : RESOLUTION_TIERS.BASE_MODEL_VERIFIED,
+        source: regFieldProv.source_title || 'Officiële STIHL-documentatie',
+        documentNumber: regFieldProv.document_number || null,
+        locator: regFieldProv.locator || null
+      });
       continue;
     }
 
-    // Tier 3: Proven series or catalog-linked model values (only when applicable to variant)
-    if (allowDbSeries && candidateDbVal !== undefined && candidateDbVal !== null && candidateDbVal !== '') {
-      technicalSpecs[field] = flattenValue(candidateDbVal);
-      fieldProvenance[field] = {
-        tier: RESOLUTION_TIERS.SERIES_VERIFIED,
-        source: fvEntry?.source || baseModelObj.provenance?.source_title || baseModelObj.data_source || 'Serie- / catalogusbron',
-        seriesCode
-      };
+    // Tier 3: Per-field verified DB fields ONLY (no blind inheritance from generic model provenance!)
+    const dbRawVal = baseModelObj?.[field];
+    const fvEntry = baseModelObj?.field_verification?.[field];
+    const fsEntry = baseModelObj?.field_sources?.[field];
+    const hasPerFieldDbProof = Boolean(fvEntry || fsEntry || allowDbBase);
+    const fvVal = fvEntry && typeof fvEntry === 'object' ? fvEntry.value : undefined;
+    const candidateDbVal = dbRawVal !== undefined && dbRawVal !== null && dbRawVal !== '' ? dbRawVal : fvVal;
+
+    if (hasPublicEvidence && includeSeriesSpecs && hasPerFieldDbProof && candidateDbVal !== undefined && candidateDbVal !== null && candidateDbVal !== '') {
+      recordProvenanceFact(field, candidateDbVal, {
+        tier: allowDbBase ? RESOLUTION_TIERS.BASE_MODEL_VERIFIED : RESOLUTION_TIERS.SERIES_VERIFIED,
+        source: (typeof fsEntry === 'string' ? fsEntry : fsEntry?.source_title) || fvEntry?.source || baseModelObj.provenance?.source_title || baseModelObj.data_source || 'Officiële STIHL-bron',
+        documentNumber: baseModelObj.provenance?.source_document_number || baseModelObj.source_document_number || null
+      });
     }
   }
 
@@ -467,15 +581,56 @@ export function resolveTechnicalFields(context = {}, database = null, options = 
           ? RESOLUTION_TIERS.CLASSIFICATION_RULES
           : RESOLUTION_TIERS.UNKNOWN);
 
-  const enrichedSourceSummary = variantSupplement
+  const docTitles = new Set(publicSourceSummary?.source_titles || []);
+  const docLocators = new Set(publicSourceSummary?.source_locators || []);
+  let primaryDocId = publicSourceSummary?.source_document_id || null;
+  if (revisionState.selectedRevision) {
+    docTitles.add(revisionState.selectedRevision.source_title);
+    docLocators.add(revisionState.selectedRevision.source_locator);
+    primaryDocId = revisionState.selectedRevision.source_document_id || primaryDocId;
+  } else if (regEntry) {
+    const provSource = regEntry.provenance || regEntry.fields || {};
+    for (const p of Object.values(provSource)) {
+      if (!p || typeof p !== 'object') continue;
+      if (p.source_title) docTitles.add(p.source_title);
+      if (p.locator) docLocators.add(p.locator);
+      if (!primaryDocId && p.document_number) primaryDocId = p.document_number;
+    }
+  }
+
+  const hasNonCatalogRegDoc = regEntry
+    ? Object.values(regEntry.provenance || regEntry.fields || {}).some((p) => p && typeof p === 'object' && p.evidence_tier && p.evidence_tier !== 'OFFICIAL_CATALOG_RECORD')
+    : false;
+
+  const enrichedSourceSummary = (docTitles.size > 0 || publicSourceSummary)
     ? {
         ...(publicSourceSummary || {}),
-        has_primary_document: true,
-        source_document_id: variantSupplement.source_document_id,
-        source_titles: [...new Set([variantSupplement.source_title, ...(publicSourceSummary?.source_titles || [])])],
-        source_locators: [...new Set([variantSupplement.source_locator, ...(publicSourceSummary?.source_locators || [])])]
+        has_primary_document: Boolean(publicSourceSummary?.has_primary_document || revisionState.selectedRevision || hasNonCatalogRegDoc),
+        source_document_id: primaryDocId,
+        source_titles: [...docTitles].slice(0, 6),
+        source_locators: [...docLocators].slice(0, 6)
       }
-    : publicSourceSummary;
+    : null;
+
+  const revisionOptions = regEntry?.revisions
+    ? regEntry.revisions.map((r) => ({
+        revisionId: r.revision_id,
+        label: r.label,
+        description: r.description,
+        sourceDocumentId: r.source_document_id,
+        sourceTitle: r.source_title,
+        fields: r.fields,
+        selected: revisionState.selectedRevision?.revision_id === r.revision_id
+      }))
+    : null;
+
+  let revisionSummary = null;
+  if (revisionState.isAmbiguous && revisionOptions?.length > 1) {
+    const revLabels = revisionOptions.map((r) => r.label).join(' of ');
+    revisionSummary = `Voor de ${baseModelName || regEntry.model_name} zijn meerdere officiële motorrevisies gedocumenteerd (${revLabels}). Kies de exacte uitvoering of vul het serienummer in om de juiste revisie vast te stellen.`;
+  } else if (revisionState.selectedRevision && regEntry?.revisions?.length > 1) {
+    revisionSummary = `${revisionState.selectedRevision.label} geselecteerd op basis van uitvoering/serienummer. In de ${baseModelName || regEntry.model_name}-reeks zijn meerdere officiële motorrevisies gedocumenteerd.`;
+  }
 
   return {
     technicalSpecs,
@@ -485,93 +640,160 @@ export function resolveTechnicalFields(context = {}, database = null, options = 
     publicFacts: resolvedPublicFacts,
     publicSourceSummary: enrichedSourceSummary,
     fieldProvenance,
+    revisionAmbiguity: revisionState.isAmbiguous ? {
+      baseModel: baseModelName || regEntry.model_name,
+      ambiguousFields: regEntry.revision_fields || [],
+      explanation: revisionSummary,
+      options: revisionOptions
+    } : null,
+    revisionOptions,
+    revisionSummary,
     resolutionTier,
     hasVerifiedSpecs: Object.keys(technicalSpecs).length > 0
   };
 }
 
 /**
- * Produces strictly separated evidence statuses across the 6 independent dimensions:
- * Modelidentificatie, Serienummerverificatie, Technische modelgegevens,
- * Productiejaar, Productielocatie, and StopHeling-status.
+ * Produces strictly separated evidence statuses across all independent dimensions
+ * and distinguishes:
+ *   1. Direct official STIHL verification
+ *   2. Imported MY STIHL capture (screenshot / screen text + original verification date)
+ *   3. Official STIHL model documentation
+ *   4. Derived rule information (digit factory location, breakpoint year, prefix drive)
+ *   5. User-provided context (purchase year, manual model selection, StopHeling check)
  */
 export function buildSeparatedEvidenceStatuses(data = {}, resolved = null) {
   const hasSerial = Boolean(data.cleanedSerial || data.serialNumber || data.machine?.serial_number);
   const serialStatusRaw = data.serial_status || data.serialVerificationStatus || data.verification?.serial_verification_status || (hasSerial ? (data.identitySource === 'OFFICIAL_STIHL_LOOKUP' || data.modelIdentitySource === 'OFFICIAL_STIHL_LOOKUP' ? 'SERIAL_OFFICIALLY_VERIFIED' : 'SERIAL_UNVERIFIED') : 'SERIAL_NOT_PROVIDED');
   const identityStatusRaw = data.modelIdentityStatus || data.identityStatus || data.identity?.identity_status || 'MODEL_NOT_IDENTIFIED';
   const identitySourceRaw = data.modelIdentitySource || data.identitySource || data.identity?.identity_source || null;
+  const evidenceCapture = data.evidenceCapture || data.evidence_capture || data.verification?.evidence_capture || data.identity?.evidence_capture || null;
+  const verificationDate = data.verificationDate || data.verification_date || data.officialAnchor?.verifiedAt || data.identity?.verified_at || null;
+  const officialAnchorSource = data.officialAnchorSource || data.officialAnchor?.source || data.source || null;
 
   const isSerialOfficial = serialStatusRaw === 'SERIAL_OFFICIALLY_VERIFIED' || identitySourceRaw === 'OFFICIAL_STIHL_LOOKUP';
+  const isImportedMyStihl = Boolean(
+    isSerialOfficial && (
+      evidenceCapture === 'USER_SUPPLIED_MY_STIHL_SCREENSHOT' ||
+      evidenceCapture === 'USER_SUPPLIED_MY_STIHL_SCREEN_TEXT' ||
+      officialAnchorSource === 'MY_STIHL'
+    )
+  );
+  const serialEvidenceCategory = !isSerialOfficial
+    ? (hasSerial ? EVIDENCE_CATEGORIES.DERIVED_INFORMATION : EVIDENCE_CATEGORIES.UNKNOWN)
+    : (isImportedMyStihl ? EVIDENCE_CATEGORIES.IMPORTED_MY_STIHL : EVIDENCE_CATEGORIES.DIRECT_OFFICIAL_STIHL);
+
   const isModelRecognized = identityStatusRaw === 'EXACT_MODEL_IDENTIFIED' || identityStatusRaw === 'MODEL_CONFIRMED' || identityStatusRaw === 'USER_CONFIRMED_MODEL';
   const hasSpecs = Boolean(resolved?.hasVerifiedSpecs || (data.technicalSpecs && Object.keys(data.technicalSpecs).length > 0));
+  const hasRevisionAmbiguity = Boolean(resolved?.revisionAmbiguity || data.revisionAmbiguity);
   const tier = resolved?.resolutionTier || (hasSpecs ? RESOLUTION_TIERS.BASE_MODEL_VERIFIED : RESOLUTION_TIERS.UNKNOWN);
 
   const estimatedYears = data.estimatedYears || data.productionPeriod || null;
   const ownerYear = data.ownerDeclaredYear || data.owner_declared_year || data.purchaseYear || data.machine?.owner_declared_year || data.machine?.purchase_year || null;
   const factoryCountry = data.factory?.country || data.plantInfo?.country || null;
   const factoryLocation = data.factory?.location || data.plantInfo?.location || null;
-  const factoryStatus = data.factory?.sourceStatus || (factoryCountry && factoryCountry !== 'Onbekend' && !String(factoryCountry).toLowerCase().includes('niet bevestigd') ? 'ESTABLISHED' : 'UNVERIFIED');
+  const factoryCode = data.factory?.code || data.plantInfo?.code || null;
+  const individuallyVerifiedFactory = Boolean(data.factory?.individuallyVerified === true);
+  const rawFactoryStatus = data.factory?.sourceStatus;
+  const hasDerivedPlant = Boolean(factoryCountry && factoryCountry !== 'Onbekend' && !String(factoryCountry).toLowerCase().includes('niet bevestigd'));
+  const factoryStatus = individuallyVerifiedFactory && rawFactoryStatus === 'ESTABLISHED'
+    ? 'ESTABLISHED'
+    : (hasDerivedPlant ? 'DERIVED_FROM_FACTORY_DIGIT' : 'UNVERIFIED');
 
   const stopHelingChecked = Boolean(data.stopHelingCheckedByUser || data.stopheling_checked_by_user || data.stopHelingStatus === 'USER_CHECKED_NO_RECORD');
+
+  const serialLabel = isSerialOfficial
+    ? (isImportedMyStihl
+        ? `Geïmporteerd MY STIHL-bewijs (${evidenceCapture === 'USER_SUPPLIED_MY_STIHL_SCREENSHOT' ? 'screenshot-opname' : 'schermtekst'}${verificationDate ? `, gecontroleerd op ${verificationDate}` : ''})`
+        : `Directe officiële STIHL-verificatie${verificationDate ? ` (${verificationDate})` : ''}`)
+    : hasSerial
+      ? 'Geen officiële serienummer-modelkoppeling; wel geldig serienummerformaat'
+      : 'Geen serienummer opgegeven';
+
+  const modelIdLabel = isSerialOfficial
+    ? (isImportedMyStihl
+        ? `Exact model bevestigd via geïmporteerd MY STIHL-bewijs${verificationDate ? ` (${verificationDate})` : ''}`
+        : 'Exact model herkend via directe officiële STIHL-verificatie')
+    : identityStatusRaw === 'EXACT_MODEL_IDENTIFIED' || identityStatusRaw === 'MODEL_CONFIRMED'
+      ? 'Model herkend in catalogus (modeldocumentatie)'
+      : identityStatusRaw === 'USER_CONFIRMED_MODEL'
+        ? 'Model opgegeven / bevestigd door gebruiker'
+        : identityStatusRaw === 'PROBABLE_MODEL_SERIES'
+          ? 'Waarschijnlijke modelreeks (afgeleid uit serienummerreeks, niet bevestigd)'
+          : 'Niet vastgesteld';
 
   return {
     modelIdentification: {
       code: identityStatusRaw,
+      evidenceCategory: isSerialOfficial
+        ? serialEvidenceCategory
+        : identityStatusRaw === 'USER_CONFIRMED_MODEL'
+          ? EVIDENCE_CATEGORIES.USER_PROVIDED
+          : identityStatusRaw === 'PROBABLE_MODEL_SERIES'
+            ? EVIDENCE_CATEGORIES.DERIVED_INFORMATION
+            : isModelRecognized
+              ? EVIDENCE_CATEGORIES.MODEL_DOCUMENTATION
+              : EVIDENCE_CATEGORIES.UNKNOWN,
       verified: isModelRecognized,
-      label: isSerialOfficial
-        ? 'Exact model herkend (officiële serienummerkoppeling)'
-        : identityStatusRaw === 'EXACT_MODEL_IDENTIFIED' || identityStatusRaw === 'MODEL_CONFIRMED'
-          ? 'Model herkend in catalogus'
-          : identityStatusRaw === 'USER_CONFIRMED_MODEL'
-            ? 'Model bevestigd door gebruiker'
-            : identityStatusRaw === 'PROBABLE_MODEL_SERIES'
-              ? 'Waarschijnlijke modelreeks (niet bevestigd)'
-              : 'Niet vastgesteld'
+      label: modelIdLabel
     },
     serialVerification: {
       code: isSerialOfficial ? 'SERIAL_OFFICIALLY_VERIFIED' : (hasSerial ? 'SERIAL_FORMAT_VALIDATED_NO_MODEL_PROOF' : 'SERIAL_NOT_PROVIDED'),
+      evidenceCategory: serialEvidenceCategory,
       verified: isSerialOfficial,
-      label: isSerialOfficial
-        ? 'Serienummer-modelkoppeling officieel bevestigd'
-        : hasSerial
-          ? 'Geen officiële serienummer-modelkoppeling; wel geldig serienummerformaat'
-          : 'Geen serienummer opgegeven'
+      source: officialAnchorSource,
+      evidenceCapture,
+      verificationDate,
+      label: serialLabel
     },
     technicalData: {
-      code: hasSpecs ? tier : 'NO_VERIFIED_SPECS',
+      code: hasRevisionAmbiguity ? 'REVISION_AMBIGUOUS' : (hasSpecs ? tier : 'NO_VERIFIED_SPECS'),
+      evidenceCategory: (hasSpecs || hasRevisionAmbiguity) ? EVIDENCE_CATEGORIES.MODEL_DOCUMENTATION : EVIDENCE_CATEGORIES.UNKNOWN,
       hasSpecs,
+      hasRevisionAmbiguity,
       tier,
-      label: hasSpecs
-        ? (tier === RESOLUTION_TIERS.EXACT_VARIANT_VERIFIED
-          ? 'Officiële variant- en modeldocumentatie gekoppeld'
-          : tier === RESOLUTION_TIERS.BASE_MODEL_VERIFIED
-            ? 'Bewezen modeldocumentatie gekoppeld (onafhankelijk van serienummerbewijs)'
-            : 'Bewezen serie- en catalogusgegevens gekoppeld')
-        : 'Geen volledige technische specificaties beschikbaar'
+      label: hasRevisionAmbiguity
+        ? 'Meerdere officiële motorrevisies gedocumenteerd — kies uitvoering of vul serienummer in'
+        : hasSpecs
+          ? (tier === RESOLUTION_TIERS.EXACT_VARIANT_VERIFIED
+            ? 'Officiële variant- en revisiedocumentatie gekoppeld (onafhankelijk van serienummerbewijs)'
+            : tier === RESOLUTION_TIERS.BASE_MODEL_VERIFIED
+              ? 'Bewezen modeldocumentatie gekoppeld (onafhankelijk van serienummerbewijs)'
+              : 'Bewezen serie- en catalogusgegevens gekoppeld')
+          : 'Geen volledige technische specificaties beschikbaar'
     },
     productionYear: {
       code: estimatedYears && estimatedYears !== 'UNKNOWN' && !String(estimatedYears).includes('Niet afleidbaar')
         ? 'BREAKPOINT_ESTIMATED'
         : (ownerYear ? 'OWNER_DECLARED_ONLY' : 'UNKNOWN'),
+      evidenceCategory: estimatedYears && estimatedYears !== 'UNKNOWN' && !String(estimatedYears).includes('Niet afleidbaar')
+        ? EVIDENCE_CATEGORIES.DERIVED_INFORMATION
+        : (ownerYear ? EVIDENCE_CATEGORIES.USER_PROVIDED : EVIDENCE_CATEGORIES.UNKNOWN),
       verified: false,
       label: estimatedYears && estimatedYears !== 'UNKNOWN' && !String(estimatedYears).includes('Niet afleidbaar')
-        ? `${estimatedYears} (indicatie op basis van serienummerreeks)`
-        : (ownerYear ? `Aankoopjaar ${ownerYear} (eigen opgave, geen fabrieksbouwjaar)` : 'Niet vastgesteld')
+        ? `${estimatedYears} (afgeleide indicatie op basis van serienummerreeks)`
+        : (ownerYear ? `Aankoopjaar ${ownerYear} (gebruikersopgave, geen fabrieksbouwjaar)` : 'Niet vastgesteld')
     },
     factoryLocation: {
       code: factoryStatus,
+      evidenceCategory: factoryStatus === 'ESTABLISHED'
+        ? EVIDENCE_CATEGORIES.DIRECT_OFFICIAL_STIHL
+        : (factoryStatus === 'DERIVED_FROM_FACTORY_DIGIT' ? EVIDENCE_CATEGORIES.DERIVED_INFORMATION : EVIDENCE_CATEGORIES.UNKNOWN),
       verified: factoryStatus === 'ESTABLISHED',
       label: factoryStatus === 'ESTABLISHED' && factoryCountry
         ? `${factoryLocation ? `${factoryLocation}, ` : ''}${factoryCountry}`
-        : (data.factory?.code ? `Fabriekscode ${data.factory.code} — locatie niet bevestigd` : 'Niet vastgesteld')
+        : factoryStatus === 'DERIVED_FROM_FACTORY_DIGIT' && factoryCountry
+          ? `${factoryLocation ? `${factoryLocation}, ` : ''}${factoryCountry} (afgeleid van fabriekscode ${factoryCode || '1-5'}, niet individueel bevestigd)`
+          : (factoryCode ? `Fabriekscode ${factoryCode} — locatie niet bevestigd` : 'Niet vastgesteld')
     },
     stopHeling: {
       code: stopHelingChecked ? 'USER_CHECKED_EXTERNAL' : 'EXTERNAL_CHECK_AVAILABLE',
+      evidenceCategory: stopHelingChecked ? EVIDENCE_CATEGORIES.USER_PROVIDED : EVIDENCE_CATEGORIES.EXTERNAL_CHECK,
       verified: false,
       url: 'https://www.stopheling.nl/',
       checkedByUser: stopHelingChecked,
       label: stopHelingChecked
-        ? 'Zelf gecontroleerd door gebruiker op StopHeling.nl (geen garantie)'
+        ? 'Zelf gecontroleerd door gebruiker op StopHeling.nl (gebruikersopgave, geen garantie)'
         : 'Niet automatisch gecontroleerd — controleer zelf via StopHeling.nl',
       disclaimer: 'Een negatieve zoekuitslag op StopHeling is geen garantie dat de machine niet gestolen is.'
     }

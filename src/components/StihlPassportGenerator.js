@@ -5,7 +5,7 @@
 
 import { normalizeCategorySlug, CATEGORY_TYPES } from '../categoryWhitelist.js';
 import { getClassificationContextLabel, resolveMachineClassification } from '../driveClassification.js';
-import { resolveTechnicalFields, buildSeparatedEvidenceStatuses } from '../TechnicalFieldResolver.js';
+import { resolveTechnicalFields, buildSeparatedEvidenceStatuses, RESOLUTION_TIERS } from '../TechnicalFieldResolver.js';
 import { buildModelRecommendations, renderPassportRecommendationSlotsHtml } from '../modelRecommendations.js';
 import { resolvePlantRecord } from '../plantResolver.js';
 import { isPublicDisplayEligibleFact, getPublicEvidenceFactsForModel, buildPublicEvidenceFields } from '../publicEvidence.js';
@@ -37,7 +37,8 @@ export function getFactSourceTag(field, data = {}) {
   if (!fact) return ''; // Geen concrete eligible fact -> GEEN official badge/tag!
 
   const meta = fact.meta || fact;
-  const docId = meta.sourceDocumentId || meta.source_document_id || fact.source_document_id;
+  const rawDocId = meta.sourceDocumentId || meta.source_document_id || fact.source_document_id;
+  const docId = rawDocId && /_body$/i.test(String(rawDocId)) ? 'SCS Technische Dataset' : rawDocId;
   const edition = meta.sourceEdition || meta.source_edition || fact.source_edition;
   const printedPage = meta.printedPage || meta.printed_page || fact.printed_page;
 
@@ -188,7 +189,10 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
       if (resolvedPlant && (resolvedPlant.country || resolvedPlant.country_name)) {
         const c = resolvedPlant.country_name || resolvedPlant.country;
         const loc = resolvedPlant.plant_location || resolvedPlant.location || resolvedPlant.facility;
-        country = loc ? `${c} (${loc})` : c;
+        const basePlantLabel = loc ? `${c} (${loc})` : c;
+        country = data.factory?.individuallyVerified === true
+          ? basePlantLabel
+          : `${basePlantLabel} · afgeleid van fabriekscode ${factoryCode} (niet individueel bevestigd)`;
       } else {
         country = 'Niet vastgesteld';
       }
@@ -281,6 +285,8 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
         baseModel: canonicalModelName || model,
         model_slug: modelSlug,
         resolvedModel: canonicalModelName || model,
+        serialNumber: hasSerial ? serial : null,
+        cleanedSerial: hasSerial ? serial : null,
         identityStatus,
         modelIdentityStatus: identityStatus,
         category: categoryStr,
@@ -288,12 +294,12 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
         seriesCode: data.seriesCode || data.series_code || data.identity?.series_code || null,
         publicEvidenceFacts: data.publicEvidenceFacts,
         publicEvidenceFields: data.publicEvidenceFields
-      }, db, { includeSeriesSpecs: true })
+      }, db, { includeSeriesSpecs: true, useVerifiedRegistry: !db || Boolean(db?.public_evidence || db?.verified_specifications) })
     : null;
 
-  const effectiveTechnicalSpecs = (data.technicalSpecs && Object.keys(data.technicalSpecs).length > 0)
-    ? data.technicalSpecs
-    : (centralResolved?.technicalSpecs || {});
+  const effectiveTechnicalSpecs = (centralResolved?.resolutionTier === RESOLUTION_TIERS.EXACT_VARIANT_VERIFIED)
+    ? { ...(data.technicalSpecs || {}), ...(centralResolved?.technicalSpecs || {}) }
+    : { ...(centralResolved?.technicalSpecs || {}), ...(data.technicalSpecs || {}) };
   const resolvedSeriesCode = seriesCode || centralResolved?.seriesCode || null;
   const driveClassification = (baseDriveClassification && baseDriveClassification.drive_type !== 'UNKNOWN')
     ? baseDriveClassification
@@ -321,15 +327,32 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
   const technicalSpecRows = buildSafePassportSpecRows(enrichedData);
   const hasTechnicalSpecs = technicalSpecRows.length > 0;
 
+  const evidenceCapture = data.officialAnchor?.evidenceCapture || data.evidenceCapture || data.evidence_capture || data.identity?.evidence_capture || null;
+  const verificationDate = data.officialAnchor?.verifiedAt || data.verificationDate || data.verification_date || data.identity?.verified_at || null;
+  const officialAnchorSource = data.officialAnchor?.source || data.officialAnchorSource || data.source || null;
+  const isImportedMyStihl = Boolean(
+    isOfficialAnchor && (
+      evidenceCapture === 'USER_SUPPLIED_MY_STIHL_SCREENSHOT' ||
+      evidenceCapture === 'USER_SUPPLIED_MY_STIHL_SCREEN_TEXT' ||
+      officialAnchorSource === 'MY_STIHL'
+    )
+  );
+
+  const hasRevisionAmbiguity = Boolean(centralResolved?.revisionAmbiguity || data.revisionAmbiguity);
+
   // Keep identityExplanation honest and consistent with actual resolved specs & serial separation
-  if (!hasTechnicalSpecs) {
+  if (hasRevisionAmbiguity && !hasTechnicalSpecs) {
+    identityExplanation = centralResolved?.revisionAmbiguity?.explanation || 'Meerdere officiële motorrevisies gedocumenteerd; kies uitvoering of serienummer.';
+  } else if (!hasTechnicalSpecs) {
     if (identityStatus === 'PROBABLE_MODEL_SERIES' || identityStatus === 'MODEL_NOT_IDENTIFIED') {
       identityExplanation = 'Technische specificaties worden pas gekoppeld zodra het exacte machinemodel is bevestigd.';
     } else {
       identityExplanation = 'Nog geen volledige technische fabrieksspecificaties vastgesteld; wel vastgestelde model- en aandrijvingsgegevens worden weergegeven.';
     }
+  } else if (isImportedMyStihl) {
+    identityExplanation = `Serienummer en modeluitvoering zijn gekoppeld via geïmporteerd MY STIHL-bewijs${verificationDate ? ` (gecontroleerd op ${verificationDate})` : ''}; technische gegevens komen uit officiële modeldocumentatie.`;
   } else if (passportMode === 'OFFICIAL_SERIAL_VERIFIED') {
-    identityExplanation = 'Serienummer en modeluitvoering zijn officieel bevestigd; model- en technische specificaties komen uit officiële documentatie.';
+    identityExplanation = 'Serienummer en modeluitvoering zijn direct officieel bevestigd; model- en technische specificaties komen uit officiële documentatie.';
   } else if (identityStatus === 'EXACT_MODEL_IDENTIFIED' || identityStatus === 'MODEL_CONFIRMED') {
     identityExplanation = 'Technische specificaties komen uit modeldocumentatie (onafhankelijk van eventuele individuele serienummerverificatie).';
   } else {
@@ -365,6 +388,9 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
     modelIdentityStatus: identityStatus,
     identityStatus,
     identitySource: data.identitySource || data.modelIdentitySource || data.identity?.identity_source,
+    officialAnchorSource,
+    evidenceCapture,
+    verificationDate,
     serial_status: serialStatus,
     estimatedYears: data.estimatedYears,
     ownerDeclaredYear: userYear,
@@ -372,9 +398,13 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
       country: data.machine?.factory_country || data.factory_country || data.plantInfo?.country || data.factory?.country || (hasSerial ? country : null),
       location: data.machine?.factory_location || data.factory_location || data.plantInfo?.location || data.factory?.location || null,
       code: data.factory?.code || (hasSerial ? serial.charAt(0) : null),
-      sourceStatus: country && country !== 'Niet vastgesteld' && !country.startsWith('Nog niet') ? 'ESTABLISHED' : 'UNVERIFIED'
+      individuallyVerified: Boolean(data.factory?.individuallyVerified === true),
+      sourceStatus: data.factory?.individuallyVerified === true
+        ? 'ESTABLISHED'
+        : (country && country !== 'Niet vastgesteld' && !country.startsWith('Nog niet') ? 'DERIVED_FROM_FACTORY_DIGIT' : 'UNVERIFIED')
     },
     technicalSpecs: effectiveTechnicalSpecs,
+    revisionAmbiguity: centralResolved?.revisionAmbiguity || data.revisionAmbiguity || null,
     stopHelingCheckedByUser: Boolean(theftCheck?.userSelfReported || data.stopHelingCheckedByUser)
   }, centralResolved);
 
@@ -430,6 +460,8 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
     technicalSpecs: effectiveTechnicalSpecs,
     technicalSpecRows,
     hasTechnicalSpecs,
+    revisionAmbiguity: centralResolved?.revisionAmbiguity || data.revisionAmbiguity || null,
+    revisionSummary: centralResolved?.revisionSummary || data.revisionSummary || null,
     theftCheck,
     stopHelingAction: {
       url: 'https://www.stopheling.nl/',
@@ -665,6 +697,7 @@ export function renderStihlPassportHtml(data, databaseOrResult = null) {
         <div class="bg-neutral-900/90 p-3 rounded-xl border border-neutral-800">
           <span class="text-2xs text-neutral-400 block font-medium">Herkomst / Fabriek</span>
           <span class="text-sm font-bold text-white">${country}</span>
+          ${hasSerial && passport.evidenceStatuses?.factoryLocation ? `<span class="text-3xs text-neutral-400 block mt-0.5">${passport.evidenceStatuses.factoryLocation.verified ? 'Officieel bevestigd' : 'Afgeleide regelindicatie (niet individueel officieel bevestigd)'}</span>` : ''}
         </div>
         <div class="bg-neutral-900/90 p-3 rounded-xl border border-neutral-800">
           <span class="text-2xs text-neutral-400 block font-medium">Bouwjaar</span>
@@ -699,6 +732,13 @@ export function renderStihlPassportHtml(data, databaseOrResult = null) {
             ${hasTechnicalSpecs
               ? `<div class="space-y-1 mt-1">${technicalSpecRows.map((row) => `<span class="text-sm font-bold text-orange-300 font-mono block">${row}</span>`).join('')}</div>`
               : `<span class="text-sm font-semibold text-neutral-300">${identityExplanation}</span>`}
+            ${passport.revisionAmbiguity ? `
+              <div class="mt-2 p-2.5 rounded-lg bg-amber-950/30 border border-amber-500/30 text-2xs text-amber-200 space-y-1">
+                <span class="font-bold block">Meerdere officiële motorrevisies gedocumenteerd:</span>
+                <span>${passport.revisionAmbiguity.explanation}</span>
+                ${passport.revisionAmbiguity.options.map((o) => `<span class="block font-mono text-amber-300">• ${o.label} (${o.sourceDocumentId})</span>`).join('')}
+              </div>
+            ` : (passport.revisionSummary ? `<span class="text-3xs text-neutral-400 block mt-1.5">${passport.revisionSummary}</span>` : '')}
           </div>
         </div>
       </div>
