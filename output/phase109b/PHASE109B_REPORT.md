@@ -9,9 +9,10 @@
 
 ## 2. Fase 109B Paginering, Verkopers & OEM-sweeps
 
-- **Totaal geplande 109B-sweeps**: **143** (`limit=200`, `filter=deliveryCountry:NL`, **0** overlap met de oorspronkelijke 58 sweeps)
-  - Gepagineerde verkopersroutes (`offset >= 50` voor eerder gesweepte routes, `offset >= 0` voor nieuwe verkopers): **87**
-  - Gerichte OEM-onderdeelprefixen (`offset >= 50` vervolg + nieuwe open 4-cijferige prefixen): **56**
+- **Totaal geplande 109B-sweeps**: **143** geldige pagina's (`filter=deliveryCountry:NL`, **0** overlap met de oorspronkelijke 58 sweeps)
+  - Gepagineerde verkopersroutes: **87**
+  - Gerichte OEM-onderdeelprefixen (vervolg + nieuwe open 4-cijferige prefixen): **56**
+- **Paginering sinds Fase 109B.1**: elke pagina voldoet aan `offset === 0 || offset % limit === 0`, dekt een aaneengesloten bereik zonder hiaten en slaat bereiken over die een eerdere checkpoint al dekte. De oorspronkelijke 143 pagina's bevatten **63 ongeldige** offset/limit-combinaties in **38** groepen; die zijn vervangen door geldige pagina's (zie `PHASE109B1_PAGINATION_REPORT.md`).
 - **Hoogst geprioriteerde verkopers**: `daltonsatvs`, `die-moped-metzger`, `qualitytools4sale`, `msg-parts`, gevolgd door `newgardenstore`, `robzgarage`, `hatch4045`, `sawpartsbybechtold` en nieuwe bewezen verkopers (`kettenfaenger`, `csservicecenter`, `dms62`, `suncoastcyclesports`, `eqsalesmiami`, `hsparts1` e.a.).
 
 ## 3. Oplossingen voor Rapportage & Veiligheid

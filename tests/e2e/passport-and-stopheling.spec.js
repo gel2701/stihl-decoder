@@ -134,4 +134,20 @@ test('Desktop: Ambiguous MS 260 dual revisions, evidence separation, and newly e
   await page.goto('/kettingzagen/ms-260/');
   await expect(page.locator('#technische-gegevens')).toContainText('48,7 cm³');
   await expect(page.locator('#technische-gegevens')).toContainText('50,2 cm³');
+
+  // 5. Wave 2 newly enriched battery, electric, historic chainsaw & dual-gen models render cleanly
+  await page.goto('/kettingzagen/msa-120/');
+  await expect(page.locator('#technische-gegevens')).toContainText('36 V');
+  await expect(page.locator('#technische-gegevens')).toContainText('2.3 kg');
+
+  await page.goto('/heggenscharen/hse-81/');
+  await expect(page.locator('#technische-gegevens')).toContainText('230 V');
+  await expect(page.locator('#technische-gegevens')).toContainText('0.65 kW');
+
+  await page.goto('/kettingzagen/051/');
+  await expect(page.locator('#technische-gegevens')).toContainText('89 cc');
+
+  await page.goto('/kettingzagen/ms-400/');
+  await expect(page.locator('#technische-gegevens')).toContainText('66,8 cm³');
+  await expect(page.locator('#technische-gegevens')).toContainText('62,6 cm³');
 });

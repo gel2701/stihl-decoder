@@ -25,6 +25,7 @@ import {
   evaluateShippingEvidence,
   SHIPPING_STATUS
 } from './EbayShippingEvidence.js';
+import { validateBrowsePagination } from './EbayBrowsePagination.js';
 
 const MPN_ASPECT_NAME = /^(?:mpn|manufacturer\s*part\s*number|hersteller-?nummer|herstellernummer|artikelnummer|referenznummer|part\s*number|teilenummer|onderdeelnummer)$/i;
 const GTIN_ASPECT_NAME = /^(?:gtin(?:-?13|-?14)?|ean(?:-?code)?|upc|isbn)$/i;
@@ -54,6 +55,40 @@ function readRateLimitHeaders(response) {
   };
   if (info.retry_after == null && info.limit == null && info.remaining == null && info.reset == null) return null;
   return info;
+}
+
+/**
+ * Reads the eBay error payload of a failed Browse call so the real `errorId`
+ * and message survive into the checkpoints (Phase 109B.1, requirement 6).
+ * Missing or unreadable bodies yield nulls — nothing is invented.
+ *
+ * @param {Object} response fetch Response
+ * @returns {Promise<{error_code: string|null, error_message: string|null, errors: Array<Object>}>}
+ */
+async function readEbayErrorPayload(response) {
+  const empty = { error_code: null, error_message: null, errors: [] };
+  if (!response || typeof response.json !== 'function') return empty;
+  try {
+    const body = await response.json();
+    const list = Array.isArray(body?.errors) ? body.errors : [];
+    const first = list[0] || null;
+    const errorCode = first?.errorId != null ? String(first.errorId) : null;
+    const message = first
+      ? ([first.message, first.longMessage].filter(Boolean).join(' — ') || null)
+      : (body?.message ? String(body.message) : null);
+    return {
+      error_code: errorCode,
+      error_message: message,
+      errors: list.map(e => ({
+        error_id: e?.errorId != null ? String(e.errorId) : null,
+        message: e?.message || null,
+        long_message: e?.longMessage || null,
+        parameters: Array.isArray(e?.parameters) ? e.parameters : []
+      }))
+    };
+  } catch {
+    return empty;
+  }
 }
 
 /**
@@ -488,6 +523,21 @@ export class EbayBrowseApiClient {
     const query = String(params.query || '').trim();
     if (!query) return fail('Valid sweep query required.');
 
+    // Phase 109B.1 — one central gate before any OAuth token or Browse call:
+    // eBay rejects `offset % limit !== 0` with HTTP 400, so an unservable
+    // request must never leave this process.
+    const pagination = validateBrowsePagination({ offset: params.offset ?? 0, limit: params.limit ?? 50 });
+    if (!pagination.valid) {
+      return fail(`Invalid Browse pagination: ${pagination.reason}`, {
+        pagination_rejected: true,
+        pagination_error: { code: pagination.code, reason: pagination.reason, offset: pagination.offset, limit: pagination.limit },
+        error_code: pagination.code,
+        error_message: pagination.reason,
+        http_status: null,
+        rate_limited: false
+      });
+    }
+
     const token = await this.getAccessToken();
     if (!token) return fail(this.lastAuthError || 'Unable to acquire OAuth token for eBay Browse API.');
 
@@ -515,8 +565,12 @@ export class EbayBrowseApiClient {
         }
       });
       if (!response.ok) {
+        const ebayError = await readEbayErrorPayload(response);
         return fail(`eBay Browse API returned HTTP ${response.status}`, {
           http_status: response.status,
+          error_code: ebayError.error_code,
+          error_message: ebayError.error_message,
+          ebay_errors: ebayError.errors,
           rate_limit: readRateLimitHeaders(response)
         });
       }

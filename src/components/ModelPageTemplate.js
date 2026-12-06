@@ -483,17 +483,17 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
           ` : ''}
         ` : ''}
 
-        ${renderSingleValueField('Gewicht (Kaal motorblok)', publicFields.weight_kg, `
+        ${renderSingleValueField('Gewicht (Kaal motorblok)', publicFields.weight_kg ? { ...publicFields.weight_kg, unit: publicFields.weight_kg.unit || 'kg' } : null, `
           <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-800 space-y-1">
             <span class="text-gray-400 block">Gewicht (Kaal motorblok):</span>
             <span class="text-base font-bold text-white">Nog niet betrouwbaar gedocumenteerd</span>
           </div>
         `)}
 
-        ${renderSingleValueField('Boring', publicFields.bore_mm)}
-        ${renderSingleValueField('Slag', publicFields.stroke_mm)}
-        ${renderSingleValueField('Stationair toerental', publicFields.idle_speed_rpm)}
-        ${renderSingleValueField('Maximaal toerental', publicFields.max_speed_rpm || publicFields.max_engine_speed_rpm)}
+        ${renderSingleValueField('Boring', publicFields.bore_mm ? { ...publicFields.bore_mm, unit: publicFields.bore_mm.unit || 'mm' } : null)}
+        ${renderSingleValueField('Slag', publicFields.stroke_mm ? { ...publicFields.stroke_mm, unit: publicFields.stroke_mm.unit || 'mm' } : null)}
+        ${renderSingleValueField('Stationair toerental', publicFields.idle_speed_rpm ? { ...publicFields.idle_speed_rpm, unit: publicFields.idle_speed_rpm.unit || 't/min' } : null)}
+        ${renderSingleValueField('Maximaal toerental', (publicFields.max_speed_rpm || publicFields.max_engine_speed_rpm) ? { ...(publicFields.max_speed_rpm || publicFields.max_engine_speed_rpm), unit: (publicFields.max_speed_rpm || publicFields.max_engine_speed_rpm).unit || 't/min' } : null)}
         ${renderSingleValueField('Brandstoftank', publicFields.fuel_tank_l || publicFields.fuel_tank_capacity_cm3 || (publicFields.fuel_tank_ml ? { ...publicFields.fuel_tank_ml, unit: 'ml' } : null))}
         ${isChainsaw ? renderSingleValueField('Kettingolietank', publicFields.oil_tank_l || publicFields.oil_tank_capacity_cm3 || (publicFields.oil_tank_ml ? { ...publicFields.oil_tank_ml, unit: 'ml' } : null)) : ''}
         ${isPetrol ? renderSingleValueField('Oliemengverhouding', publicFields.oil_mix_ratio) : ''}
