@@ -462,9 +462,14 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
           </div>
           <div>
             <span class="text-2xs text-neutral-500 block">Serienummer (door gebruiker ingevoerd)</span>
-            <div class="flex items-center gap-2 mt-0.5">
+            <div class="flex flex-wrap items-center gap-2 mt-0.5">
               <span id="detail-serial-text" class="font-mono text-white font-bold"></span>
+              <button type="button" id="btn-detail-copy-serial" class="hidden text-3xs bg-neutral-800 hover:bg-neutral-700 text-neutral-200 border border-neutral-700 px-2 py-0.5 rounded cursor-pointer">Kopieer SN</button>
               <button type="button" id="btn-detail-add-serial" class="hidden text-3xs text-orange-400 hover:text-orange-300 underline cursor-pointer">+ Toevoegen</button>
+            </div>
+            <div class="mt-2 pt-2 border-t border-neutral-800/80 flex flex-wrap items-center gap-2">
+              <a id="btn-detail-stopheling" href="https://www.stopheling.nl/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/40 text-3xs font-bold transition no-underline">Controleer nu via StopHeling ↗</a>
+              <span class="text-3xs text-neutral-500">Geen zoekresultaat ≠ geen diefstal</span>
             </div>
           </div>
           <div>
@@ -825,11 +830,72 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
       renderStihlPassportHtml,
       downloadStihlPassportImage
     } from '/src/components/StihlPassportGenerator.js';
+    import { resolveMachineClassification } from '/src/driveClassification.js';
+    import { findPrimaryVariantSupplement } from '/src/TechnicalFieldResolver.js';
 
     let activeDossierId = null;
     let currentFilter = 'all'; // 'all' | 'soon' | 'overdue'
     let pendingCompleteReminderId = null;
     let pendingUploadedPhotos = [];
+    const hydratedEvidenceByDossier = new Map();
+    const stopHelingCheckedInSession = new Set();
+
+    function buildTransientPassportInput(dossier, ev = null) {
+      const variantName = dossier?.identity?.variant || dossier?.identity?.model_name;
+      const baseName = dossier?.identity?.model_name;
+      const supplement = findPrimaryVariantSupplement(variantName, baseName);
+      const cachedSpecs = ev?.technicalSpecs || {};
+      const mergedSpecs = supplement
+        ? { ...cachedSpecs, ...supplement.fields }
+        : cachedSpecs;
+      const driveCls = (ev?.driveClassification && ev.driveClassification.drive_type && ev.driveClassification.drive_type !== 'UNKNOWN')
+        ? ev.driveClassification
+        : resolveMachineClassification({
+            identityStatus: dossier?.identity?.identity_status || 'USER_CONFIRMED_MODEL',
+            resolvedModel: baseName,
+            modelKey: variantName || baseName,
+            category: dossier?.identity?.category
+          });
+      return {
+        ...dossier,
+        seriesCode: supplement?.series_code || ev?.seriesCode || dossier?.identity?.series_code || null,
+        driveClassification: driveCls,
+        technicalSpecs: mergedSpecs,
+        publicEvidenceFields: ev?.publicEvidenceFields || {},
+        publicEvidenceFacts: ev?.publicEvidenceFacts || [],
+        publicEvidenceSummary: ev?.publicEvidenceSummary || null,
+        stopHelingCheckedByUser: stopHelingCheckedInSession.has(dossier?.dossier_id)
+      };
+    }
+
+    function bindPassportModalStopHeling(container, dossierId) {
+      if (!container) return;
+      const copyBtn = container.querySelector('[data-passport-copy-serial]');
+      if (copyBtn) {
+        copyBtn.onclick = async () => {
+          const clean = String(copyBtn.getAttribute('data-passport-copy-serial') || '').replace(/[^A-Z0-9]/gi, '');
+          if (!clean) return;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(clean);
+            }
+            const orig = copyBtn.textContent;
+            copyBtn.textContent = 'Serienummer gekopieerd ✓';
+            setTimeout(() => { copyBtn.textContent = orig || 'Kopieer serienummer'; }, 2000);
+          } catch {}
+        };
+      }
+      const stopLink = container.querySelector('[data-passport-stopheling-link]');
+      if (stopLink) {
+        if (stopHelingCheckedInSession.has(dossierId)) {
+          stopLink.textContent = 'Opnieuw controleren ↗';
+        }
+        stopLink.onclick = () => {
+          stopHelingCheckedInSession.add(dossierId);
+          stopLink.textContent = 'Opnieuw controleren ↗';
+        };
+      }
+    }
 
     function renderPhotoStrip() {
       const strip = document.getElementById('photo-preview-strip');
@@ -1003,6 +1069,15 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
           serialP.textContent = 'Serienummer: Nog niet toegevoegd';
         }
 
+        const driveP = document.createElement('p');
+        const listDrive = resolveMachineClassification({
+          identityStatus: d.identity.identity_status || 'USER_CONFIRMED_MODEL',
+          resolvedModel: d.identity.model_name,
+          modelKey: d.identity.variant || d.identity.model_name,
+          category: d.identity.category
+        });
+        driveP.textContent = 'Aandrijving: ' + (listDrive?.display_label || 'Niet vastgesteld');
+
         const effectiveDate = calculateEffectiveLastServiceDate(d);
         const serviceP = document.createElement('p');
         serviceP.textContent = 'Laatste onderhoud: ' + (effectiveDate || 'Nog geen');
@@ -1013,6 +1088,7 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
         const remP = document.createElement('p');
         remP.textContent = 'Gepland onderhoud: ' + activeReminders.length;
 
+        metaDiv.appendChild(driveP);
         metaDiv.appendChild(serialP);
         metaDiv.appendChild(serviceP);
         metaDiv.appendChild(remP);
@@ -1052,6 +1128,38 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
           }, 100);
         };
         actionsDiv.appendChild(maintBtn);
+
+        const stopHelingLink = document.createElement('a');
+        stopHelingLink.href = 'https://www.stopheling.nl/';
+        stopHelingLink.target = '_blank';
+        stopHelingLink.rel = 'noopener noreferrer';
+        stopHelingLink.className = 'bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/40 text-2xs font-bold py-2 px-2.5 rounded-xl transition cursor-pointer text-center whitespace-nowrap no-underline';
+        stopHelingLink.textContent = stopHelingCheckedInSession.has(d.dossier_id)
+          ? 'Opnieuw controleren ↗'
+          : 'Controleer nu via StopHeling ↗';
+        stopHelingLink.onclick = () => {
+          stopHelingCheckedInSession.add(d.dossier_id);
+          stopHelingLink.textContent = 'Opnieuw controleren ↗';
+        };
+        actionsDiv.appendChild(stopHelingLink);
+
+        if (d.machine && d.machine.serial_number) {
+          const copySnBtn = document.createElement('button');
+          copySnBtn.type = 'button';
+          copySnBtn.className = 'bg-neutral-800 hover:bg-neutral-700 text-neutral-300 border border-neutral-700 text-2xs font-bold py-2 px-2.5 rounded-xl transition cursor-pointer whitespace-nowrap';
+          copySnBtn.textContent = 'Kopieer SN';
+          copySnBtn.onclick = async () => {
+            const cleanSn = String(d.machine.serial_number).replace(/[^A-Z0-9]/gi, '');
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(cleanSn);
+              }
+              copySnBtn.textContent = 'SN gekopieerd ✓';
+              setTimeout(() => { copySnBtn.textContent = 'Kopieer SN'; }, 1800);
+            } catch {}
+          };
+          actionsDiv.appendChild(copySnBtn);
+        }
 
         const viewBtn = document.createElement('button');
         viewBtn.type = 'button';
@@ -1322,13 +1430,32 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
       const dossiers = loadDossiers();
       const d = dossiers.find((item) => item.dossier_id === dossierId);
       if (!d) return;
-      activePassportDossier = d;
+      const cachedEv = hydratedEvidenceByDossier.get(dossierId) || null;
+      const transient = buildTransientPassportInput(d, cachedEv);
+      activePassportDossier = transient;
       const container = document.getElementById('passport-preview-container');
       if (container) {
-        container.innerHTML = renderStihlPassportHtml(d);
+        container.innerHTML = renderStihlPassportHtml(transient);
+        bindPassportModalStopHeling(container, dossierId);
       }
       showShareBanner(d.share?.share_url || null);
       document.getElementById('modal-passport')?.classList.remove('hidden');
+
+      if (!cachedEv) {
+        hydrateDossierEvidence(d).then((res) => {
+          if (!res.success || !res.evidence) return;
+          hydratedEvidenceByDossier.set(dossierId, res.evidence);
+          const modalEl = document.getElementById('modal-passport');
+          if (activePassportDossier?.dossier_id === dossierId) {
+            const enriched = buildTransientPassportInput(d, res.evidence);
+            activePassportDossier = enriched;
+            if (container && modalEl && !modalEl.classList.contains('hidden')) {
+              container.innerHTML = renderStihlPassportHtml(enriched);
+              bindPassportModalStopHeling(container, dossierId);
+            }
+          }
+        }).catch(() => {});
+      }
     }
 
     function openEnrichSerialModal(dossierId) {
@@ -1376,6 +1503,37 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
         } else {
           detailAddSerialBtn.classList.add('hidden');
         }
+      }
+
+      const detailCopySerialBtn = document.getElementById('btn-detail-copy-serial');
+      if (detailCopySerialBtn) {
+        if (d.machine && d.machine.serial_number) {
+          detailCopySerialBtn.classList.remove('hidden');
+          detailCopySerialBtn.textContent = 'Kopieer SN';
+          detailCopySerialBtn.onclick = async () => {
+            const cleanSn = String(d.machine.serial_number).replace(/[^A-Z0-9]/gi, '');
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(cleanSn);
+              }
+              detailCopySerialBtn.textContent = 'Gekopieerd ✓';
+              setTimeout(() => { detailCopySerialBtn.textContent = 'Kopieer SN'; }, 1800);
+            } catch {}
+          };
+        } else {
+          detailCopySerialBtn.classList.add('hidden');
+        }
+      }
+
+      const detailStopHelingLink = document.getElementById('btn-detail-stopheling');
+      if (detailStopHelingLink) {
+        detailStopHelingLink.textContent = stopHelingCheckedInSession.has(d.dossier_id)
+          ? 'Opnieuw controleren ↗'
+          : 'Controleer nu via StopHeling ↗';
+        detailStopHelingLink.onclick = () => {
+          stopHelingCheckedInSession.add(d.dossier_id);
+          detailStopHelingLink.textContent = 'Opnieuw controleren ↗';
+        };
       }
 
       const detailViewPassBtn = document.getElementById('btn-detail-view-passport');
@@ -1450,25 +1608,40 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
       }
 
       const ev = res.evidence;
+      hydratedEvidenceByDossier.set(d.dossier_id, ev);
       sourceBadge.textContent = ev.sourceStatusLabel || 'Geverifieerde bron';
       sourceMeta.textContent = 'Bronstatus: ' + (ev.sourceStatus || 'OFFICIAL_DOCUMENTED');
 
-      const specs = ev.technicalSpecs || {};
+      const variantSupplement = findPrimaryVariantSupplement(d.identity.variant || d.identity.model_name, d.identity.model_name);
+      const specs = variantSupplement ? { ...(ev.technicalSpecs || {}), ...variantSupplement.fields } : (ev.technicalSpecs || {});
       const fields = ev.publicEvidenceFields || {};
+      const detailDrive = (ev.driveClassification && ev.driveClassification.drive_type !== 'UNKNOWN')
+        ? ev.driveClassification
+        : resolveMachineClassification({
+            identityStatus: d.identity.identity_status || 'USER_CONFIRMED_MODEL',
+            resolvedModel: d.identity.model_name,
+            modelKey: d.identity.variant || d.identity.model_name,
+            category: d.identity.category
+          });
+      const resolvedSeries = variantSupplement?.series_code || ev.seriesCode || d.identity.series_code || null;
 
       // Category specs
       const specList = [
-        { key: 'displacement_cc', label: 'Cilinderinhoud', unit: 'cc' },
+        { key: '__drive__', label: 'Aandrijvingstype', unit: '', valueOverride: detailDrive?.display_label || 'Niet vastgesteld' },
+        { key: '__series__', label: 'Typeserie', unit: '', valueOverride: resolvedSeries ? ('Serie ' + resolvedSeries) : null },
+        { key: 'displacement_cc', label: 'Cilinderinhoud', unit: 'cm³' },
         { key: 'power_kw', label: 'Vermogen', unit: 'kW' },
         { key: 'power_hp', label: 'Vermogen', unit: 'pk' },
         { key: 'bore_mm', label: 'Boring', unit: 'mm' },
         { key: 'stroke_mm', label: 'Slag', unit: 'mm' },
-        { key: 'weight_kg', label: 'Gewicht', unit: 'kg' }
+        { key: 'weight_kg', label: 'Gewicht', unit: 'kg' },
+        { key: 'battery_system', label: 'Accusysteem', unit: '' }
       ];
 
       let renderedSpecCount = 0;
       for (const item of specList) {
-        if (specs[item.key] !== undefined) {
+        const displayVal = item.valueOverride !== undefined ? item.valueOverride : (specs[item.key] !== undefined ? (specs[item.key] + (item.unit ? ' ' + item.unit : '')) : null);
+        if (displayVal !== null && displayVal !== undefined && displayVal !== '') {
           const row = document.createElement('div');
           row.className = 'flex justify-between items-center py-1 border-b border-neutral-900 text-xs';
 
@@ -1478,7 +1651,7 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
 
           const vSpan = document.createElement('span');
           vSpan.className = 'font-mono text-white font-bold';
-          vSpan.textContent = specs[item.key] + ' ' + item.unit;
+          vSpan.textContent = String(displayVal);
 
           row.appendChild(lSpan);
           row.appendChild(vSpan);
@@ -1956,7 +2129,10 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
             const upd = updateDossierFields(d.dossier_id, { share: shareMeta });
             if (upd.success && upd.dossier) activePassportDossier = upd.dossier;
             const container = document.getElementById('passport-preview-container');
-            if (container) container.innerHTML = renderStihlPassportHtml(activePassportDossier);
+            if (container) {
+              container.innerHTML = renderStihlPassportHtml(activePassportDossier);
+              bindPassportModalStopHeling(container, activePassportDossier.dossier_id);
+            }
             showShareBanner(data.shareUrl);
             renderDossierList();
           }

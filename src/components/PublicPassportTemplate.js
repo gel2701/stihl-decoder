@@ -5,6 +5,7 @@
  */
 
 import { renderQrSvg } from '../utils/qrCode.js';
+import { resolveTechnicalFields, buildSeparatedEvidenceStatuses } from '../TechnicalFieldResolver.js';
 import { getPublicEvidenceFactsForModel, buildPublicTechnicalSpecs } from '../publicEvidence.js';
 import { getSafeModelPath, getSafeModelPartsPath, getSafeCategorySlug, getFuelDriveLabel } from '../publicationRules.js';
 import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
@@ -122,9 +123,30 @@ export function renderPublicPassportHtml(record, database = {}, baseUrl = 'https
   const hasParts = matchedModel ? PartCatalogResolver.hasPartsForModel(matchedModel, database) : false;
   const partsPath = matchedModel && hasParts ? getSafeModelPartsPath(matchedModel) : null;
 
-  const techSpecs = matchedModel ? buildPublicTechnicalSpecs(matchedModel, database) : {};
-  const publicFacts = matchedModel ? getPublicEvidenceFactsForModel(matchedModel, database) : [];
-  const fuelLabel = matchedModel ? getFuelDriveLabel(matchedModel) : 'Niet vastgesteld';
+  const resolvedFields = matchedModel ? resolveTechnicalFields({
+    variant: data.variant || data.model_name,
+    model: data.model_name,
+    baseModel: matchedModel.model_name,
+    exactModelObj: matchedModel,
+    identityStatus: data.variant_unconfirmed ? 'VARIANT_UNCONFIRMED' : 'MODEL_CONFIRMED',
+    category: matchedModel.category
+  }, database) : null;
+  const techSpecs = resolvedFields?.technicalSpecs && Object.keys(resolvedFields.technicalSpecs).length > 0
+    ? resolvedFields.technicalSpecs
+    : (matchedModel ? buildPublicTechnicalSpecs(matchedModel, database) : {});
+  const publicFacts = resolvedFields?.publicFacts && resolvedFields.publicFacts.length > 0
+    ? resolvedFields.publicFacts
+    : (matchedModel ? getPublicEvidenceFactsForModel(matchedModel, database) : []);
+  const fuelLabel = (resolvedFields?.driveClassification?.display_label && resolvedFields.driveClassification.display_label !== 'Niet vastgesteld')
+    ? resolvedFields.driveClassification.display_label
+    : (matchedModel ? getFuelDriveLabel(matchedModel) : 'Niet vastgesteld');
+  const resolvedSeriesCode = resolvedFields?.seriesCode || matchedModel?.series_code || null;
+  const evidenceStatuses = buildSeparatedEvidenceStatuses({
+    modelIdentityStatus: data.variant_unconfirmed ? 'VARIANT_UNCONFIRMED' : 'MODEL_CONFIRMED',
+    serial_status: data.serial_status,
+    technicalSpecs: techSpecs,
+    owner_declared_year: data.owner_declared_year
+  }, resolvedFields);
 
   const recommendations = matchedModel
     ? buildModelRecommendations(matchedModel, techSpecs, { compatibilityEvidence: publicFacts })
@@ -144,11 +166,13 @@ export function renderPublicPassportHtml(record, database = {}, baseUrl = 'https
     : '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-gray-800 text-gray-300 border border-gray-700">SERIAL_UNVERIFIED · Geen officiële serienummerverificatie</span>';
 
   const specItems = [];
-  if (techSpecs.displacement_cc) specItems.push(['Cilinderinhoud', `${techSpecs.displacement_cc} cc`]);
-  if (techSpecs.power_kw) specItems.push(['Vermogen', `${techSpecs.power_kw} kW${techSpecs.power_hp ? ` (${techSpecs.power_hp} pk)` : ''}`]);
+  if (techSpecs.displacement_cc) specItems.push(['Cilinderinhoud', `${String(techSpecs.displacement_cc).replace('.', ',')} cm³`]);
+  if (techSpecs.power_kw) specItems.push(['Vermogen', `${String(techSpecs.power_kw).replace('.', ',')} kW${techSpecs.power_hp ? ` (${String(techSpecs.power_hp).replace('.', ',')} pk)` : ''}`]);
   if (techSpecs.spark_plug) specItems.push(['Bougie', `${techSpecs.spark_plug}${techSpecs.electrode_gap_mm ? ` (${techSpecs.electrode_gap_mm} mm)` : ''}`]);
-  if (techSpecs.weight_kg) specItems.push(['Gewicht', `${techSpecs.weight_kg} kg`]);
+  if (techSpecs.weight_kg) specItems.push(['Gewicht', `${String(techSpecs.weight_kg).replace('.', ',')} kg`]);
+  if (resolvedSeriesCode) specItems.push(['Typeserie', `${resolvedSeriesCode}`]);
   if (techSpecs.chain_pitch) specItems.push(['Kettingsteek', `${techSpecs.chain_pitch}`]);
+  if (techSpecs.battery_system) specItems.push(['Accusysteem', `${techSpecs.battery_system}${techSpecs.voltage_v ? ` (${techSpecs.voltage_v}V)` : ''}`]);
 
   return `<!DOCTYPE html>
 <html lang="nl" class="dark">
@@ -223,11 +247,27 @@ export function renderPublicPassportHtml(record, database = {}, baseUrl = 'https
         </div>
       </div>
 
-      <!-- Action links -->
-      <div class="flex flex-wrap gap-3 pt-2 border-t border-gray-800 text-xs font-bold">
+      <!-- Action links & StopHeling Direct Action -->
+      <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-gray-800 text-xs font-bold">
         ${modelPath ? `<a href="${escapeHtml(modelPath)}" class="px-4 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-white border border-gray-700">📖 Modelpagina STIHL ${escapeHtml(data.model_name)}</a>` : ''}
         ${partsPath ? `<a href="${escapeHtml(partsPath)}" class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white">🔧 Passende onderdelen bekijken →</a>` : ''}
+        <a href="https://www.stopheling.nl/" target="_blank" rel="noopener noreferrer" data-stopheling-public-btn="true" onclick="this.textContent='Opnieuw controleren ↗'; this.dataset.checked='true';" class="px-4 py-2 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/40 transition">Controleer nu via StopHeling ↗</a>
       </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 text-[11px] text-gray-300">
+        <div class="bg-gray-950/80 border border-gray-800 rounded-lg px-3 py-2">
+          <span class="text-gray-500 block">Modelidentificatie</span>
+          <span class="font-semibold text-gray-200">${escapeHtml(evidenceStatuses.modelIdentification.label)}</span>
+        </div>
+        <div class="bg-gray-950/80 border border-gray-800 rounded-lg px-3 py-2">
+          <span class="text-gray-500 block">Technische modelgegevens</span>
+          <span class="font-semibold text-gray-200">${escapeHtml(evidenceStatuses.technicalData.label)}</span>
+        </div>
+        <div class="bg-gray-950/80 border border-gray-800 rounded-lg px-3 py-2">
+          <span class="text-gray-500 block">StopHeling-status</span>
+          <span class="font-semibold text-gray-200">${escapeHtml(evidenceStatuses.stopHeling.label)}</span>
+        </div>
+      </div>
+      <p class="text-[11px] text-gray-400">${escapeHtml(evidenceStatuses.stopHeling.disclaimer)} Referentie: <a href="https://www.stopheling.nl/" target="_blank" rel="noopener noreferrer" class="underline text-blue-300">https://www.stopheling.nl/</a></p>
     </section>
 
     <!-- Verified Factory Technical Specifications -->
