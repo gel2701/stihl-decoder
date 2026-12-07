@@ -484,7 +484,8 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
     hasTechnicalSpecs,
     revisionAmbiguity: centralResolved?.revisionAmbiguity || data.revisionAmbiguity || null,
     revisionSummary: centralResolved?.revisionSummary || data.revisionSummary || null,
-    variantIntelligence: decodeStihlVariant(enteredVariant || model, { category: categoryStr, model_name: model, slug: modelSlug }),
+    repairIntelligence: centralResolved?.repairIntelligence || null,
+    variantIntelligence: decodeStihlVariant(enteredVariant || model, { category: categoryStr, model_name: model, slug: modelSlug, drive_type: baseDriveClassification?.drive_type }),
     theftCheck,
     stopHelingAction: {
       url: 'https://www.stopheling.nl/',
@@ -769,6 +770,32 @@ export function renderStihlPassportHtml(data, databaseOrResult = null) {
                 ${passport.variantIntelligence.inheritance_note ? `<span class="block text-3xs text-amber-300/90 mt-1">${passport.variantIntelligence.inheritance_note}</span>` : ''}
               </div>
             ` : ''}
+            ${(() => {
+              const ri = passport.repairIntelligence || {};
+              const hasRi = Boolean(
+                ri.valve_clearance_mm ||
+                (ri.tightening_torques && ri.tightening_torques.length) ||
+                (ri.service_kits && ri.service_kits.length) ||
+                passport.technicalSpecs?.carburetor_type ||
+                passport.technicalSpecs?.ignition_air_gap_mm
+              );
+              if (!hasRi) return '';
+              const parts = [];
+              if (passport.technicalSpecs?.carburetor_type) parts.push(`Carburateur: ${passport.technicalSpecs.carburetor_type}`);
+              if (passport.technicalSpecs?.ignition_air_gap_mm) parts.push(`Luchtspleet: ${passport.technicalSpecs.ignition_air_gap_mm}`);
+              if (ri.valve_clearance_mm) parts.push(`Klepspeling: ${ri.valve_clearance_mm}`);
+              if (ri.tightening_torques?.length) parts.push(`Aanhaalmomenten (${ri.tightening_torques.length} waarden, bijv. ${ri.tightening_torques[0].fastener}: ${ri.tightening_torques[0].torque_nm} Nm)`);
+              if (ri.service_kits?.length) parts.push(`Service Kit: ${ri.service_kits.map(k => k.kit_number ? `Kit ${k.kit_number} (${k.part_number || ''})` : k.part_number).filter(Boolean).slice(0, 2).join(', ')}`);
+              return `
+                <div class="mt-2 p-2.5 rounded-lg bg-neutral-900 border border-neutral-800 text-2xs text-neutral-300 space-y-1" data-passport-repair-intel="wave5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-white">🔧 Afstel- &amp; Werkplaatsoverzicht</span>
+                    ${passport.canonicalPublicModelUrl ? `<a href="${passport.canonicalPublicModelUrl}#reparatie-gegevens" class="text-orange-400 hover:underline font-semibold">Volledige werkplaatsdata →</a>` : ''}
+                  </div>
+                  ${parts.map((line) => `<span class="block text-neutral-300">• ${line}</span>`).join('')}
+                </div>
+              `;
+            })()}
           </div>
         </div>
       </div>

@@ -844,6 +844,7 @@ function mapEvidenceTierToResolutionTier(evTier) {
     } : null,
     revisionOptions,
     revisionSummary,
+    repairIntelligence: regEntry?.repair_intelligence || null,
     resolutionTier,
     hasVerifiedSpecs: Object.keys(technicalSpecs).length > 0
   };
