@@ -35,6 +35,11 @@ import { spawn } from 'node:child_process';
 import { getGermanLegalProfile, getGermanLegalBlockers } from '../src/legal/germanLegalProfile.js';
 import { DE_PILOT_MODELS } from '../src/i18n/dePublication.js';
 import { auditOffersByMarket } from '../src/affiliate/MarketContext.js';
+import {
+  DEFAULT_REFRESH_WARNING_DAYS,
+  isEvidenceRefreshDue,
+  summarizeGermanEvidence
+} from '../src/affiliate/DeEvidenceRefresh.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -188,6 +193,19 @@ record('inventory.nl_active_min', inventory.active_nl >= 11328,
   `NL ACTIVE = ${inventory.active_nl} (verwacht ≥ 11.328)`);
 record('inventory.pilot_models', inventory.pilot_models === 24,
   `Pilotmodellen = ${inventory.pilot_models} (verwacht 24)`);
+
+// DE-4C: the German buy links exist only while their delivery proof is fresh.
+// This makes the 30-day cliff visible before it removes the links from the site.
+const evidenceSummary = summarizeGermanEvidence(ebayOffers, { windowDays: DEFAULT_REFRESH_WARNING_DAYS });
+record('evidence.de_fresh', evidenceSummary.total > 0 && evidenceSummary.usable === evidenceSummary.total,
+  `${evidenceSummary.usable}/${evidenceSummary.total} Duitse bewijzen geldig · ${evidenceSummary.expired} verlopen · ${evidenceSummary.invalid} onvolledig`,
+  { evidence: evidenceSummary });
+record('evidence.de_refresh_runway',
+  evidenceSummary.runway_days !== null && evidenceSummary.runway_days >= DEFAULT_REFRESH_WARNING_DAYS && evidenceSummary.usable > 0,
+  evidenceSummary.next_expiry
+    ? `Eerste bewijs verloopt ${evidenceSummary.next_expiry.slice(0, 10)} (nog ${evidenceSummary.runway_days} dagen; waarschuwing onder ${DEFAULT_REFRESH_WARNING_DAYS})`
+    : 'Geen bruikbaar Duits bewijs gevonden',
+  { evidence: evidenceSummary });
 
 const legalProfile = getGermanLegalProfile();
 const legalBlockers = getGermanLegalBlockers(legalProfile);
@@ -382,6 +400,25 @@ const report = {
     blockers: legalBlockers,
     operator_name: legalProfile.operatorName,
     site: legalProfile.origin
+  },
+  evidence: {
+    ...evidenceSummary,
+    refresh_due: isEvidenceRefreshDue(evidenceSummary),
+    automatic_refresh: (() => {
+      const reportPath = path.join(rootDir, 'data', 'affiliate', 'de4c_refresh_report.json');
+      if (!fs.existsSync(reportPath)) return { status: 'NOT_RUN' };
+      try {
+        const last = JSON.parse(fs.readFileSync(reportPath, 'utf8'));
+        return {
+          last_run: last.generated_at || null,
+          last_mode: last.mode || null,
+          last_status: last.status || null,
+          next_expiry_after_run: last.evidence_after?.next_expiry || null
+        };
+      } catch {
+        return { status: 'UNREADABLE' };
+      }
+    })()
   },
   checks,
   summary: {
