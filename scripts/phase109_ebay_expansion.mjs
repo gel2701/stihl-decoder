@@ -38,8 +38,13 @@ import {
   buildZeroLinkMpnIndex,
   buildPrioritizedDiscoveryQueues,
   exportCompactDiscoveryIndex,
-  loadCompactDiscoveryIndex
+  loadCompactDiscoveryIndex,
+  normalizeMarketplaceId
 } from '../src/affiliate/EbayHighYieldDiscoveryEngine.js';
+import {
+  summarizeEvidenceBlockers,
+  renderEvidenceBlockerTable
+} from '../src/affiliate/EbayEvidenceBlockerClassifier.js';
 import { loadEbayStoreSummary } from '../src/affiliate/EbayOfferStore.js';
 import { getEbayOfferStorePath, getPhase109OutputDir } from '../src/affiliate/AffiliateStoragePaths.js';
 
@@ -370,9 +375,11 @@ function collectPriorDoneSweeps(rootDir) {
     '/var/data/phase109/batches',
     '/var/data/phase109b/batches',
     '/var/data/phase109d/batches',
+    '/var/data/phase109e/batches',
     path.join(rootDir, 'output', 'phase109', 'batches'),
     path.join(rootDir, 'output', 'phase109b', 'batches'),
-    path.join(rootDir, 'output', 'phase109d', 'batches')
+    path.join(rootDir, 'output', 'phase109d', 'batches'),
+    path.join(rootDir, 'output', 'phase109e', 'batches')
   ];
   for (const dir of dirs) {
     if (!fs.existsSync(dir)) continue;
@@ -405,9 +412,11 @@ function collectPriorNeedsEvidence(rootDir) {
     '/var/data/phase109/batches',
     '/var/data/phase109b/batches',
     '/var/data/phase109d/batches',
+    '/var/data/phase109e/batches',
     path.join(rootDir, 'output', 'phase109', 'batches'),
     path.join(rootDir, 'output', 'phase109b', 'batches'),
-    path.join(rootDir, 'output', 'phase109d', 'batches')
+    path.join(rootDir, 'output', 'phase109d', 'batches'),
+    path.join(rootDir, 'output', 'phase109e', 'batches')
   ];
   const byKey = new Map();
   for (const dir of dirs) {
@@ -737,6 +746,294 @@ async function runBuild109dPlan(outDir109d) {
   }, null, 2));
 }
 
+/**
+ * Phase 109E — reads every checkpoint that can carry NEEDS_EVIDENCE candidates
+ * and merges the resolutions of the newest files. The audit therefore works on
+ * the real production backlog; it never invents a candidate.
+ */
+function collectNeedsEvidenceAuditInput(rootDir) {
+  const dirs = [
+    '/var/data/phase109/batches',
+    '/var/data/phase109b/batches',
+    '/var/data/phase109d/batches',
+    '/var/data/phase109e/batches',
+    path.join(rootDir, 'output', 'phase109', 'batches'),
+    path.join(rootDir, 'output', 'phase109b', 'batches'),
+    path.join(rootDir, 'output', 'phase109d', 'batches'),
+    path.join(rootDir, 'output', 'phase109e', 'batches')
+  ];
+  const candidates = new Map();
+  const resolutions = {};
+  const batches = [];
+
+  for (const dir of dirs) {
+    if (!fs.existsSync(dir)) continue;
+    let files = [];
+    try {
+      files = fs.readdirSync(dir).filter(f => f.endsWith('_result.json') || f.endsWith('_progress.json'));
+    } catch { continue; }
+    const entries = [];
+    for (const f of files) {
+      const full = path.join(dir, f);
+      try {
+        if (f.endsWith('_progress.json') && fs.statSync(full).size > 4 * 1024 * 1024) continue;
+        entries.push({ full, f, mtime: fs.statSync(full).mtimeMs });
+      } catch { continue; }
+    }
+    // Oldest first, so the newest checkpoint wins for every resolution.
+    entries.sort((a, b) => a.mtime - b.mtime);
+    for (const entry of entries) {
+      const doc = readJsonSafe(entry.full, null);
+      if (!doc) continue;
+      const batchId = doc.batch_id || entry.f.replace(/_(result|progress)\.json$/, '');
+      let candidateCount = 0;
+      for (const candidate of (doc.needs_evidence_candidates || [])) {
+        const pn = norm(candidate?.part_number);
+        if (!pn) continue;
+        const marketplace = normalizeMarketplaceId(candidate.marketplace || candidate.marketplaceId);
+        const key = `${pn}|${marketplace}|${candidate.item_id || ''}`;
+        const existing = candidates.get(key) || {};
+        candidates.set(key, {
+          ...existing,
+          part_number: pn,
+          marketplace,
+          item_id: candidate.item_id || existing.item_id || null,
+          first_blocking_step: candidate.first_blocking_step || existing.first_blocking_step || null,
+          reason_codes: [...new Set([
+            ...(Array.isArray(existing.reason_codes) ? existing.reason_codes : []),
+            ...(Array.isArray(candidate.reason_codes) ? candidate.reason_codes : [])
+          ])],
+          source: existing.source || `CHECKPOINT:${batchId}`
+        });
+        candidateCount += 1;
+      }
+      const batchResolutions = doc.needs_evidence_resolutions && typeof doc.needs_evidence_resolutions === 'object'
+        ? doc.needs_evidence_resolutions
+        : {};
+      Object.assign(resolutions, batchResolutions);
+      batches.push({
+        file: entry.full,
+        batch_id: batchId,
+        candidates: candidateCount,
+        resolutions: Object.keys(batchResolutions).length,
+        updated_at: doc.updated_at || doc.generated_at || null
+      });
+    }
+  }
+
+  return {
+    candidates: [...candidates.values()],
+    resolutions,
+    batches,
+    searched_dirs: dirs
+  };
+}
+
+/**
+ * Phase 109E — `--mode audit_evidence`.
+ *
+ * Classifies the real NEEDS_EVIDENCE backlog by its first blocking condition.
+ * Reads checkpoints only: zero Browse calls, no gate changed.
+ */
+async function runAuditEvidence(outDir109e) {
+  const input = collectNeedsEvidenceAuditInput(ROOT);
+  if (input.batches.length === 0) {
+    console.error(JSON.stringify({
+      status: 'NO_CHECKPOINTS_FOUND',
+      searched_dirs: input.searched_dirs,
+      browse_calls: 0,
+      message: 'Geen productiecheckpoints gevonden: niets geclassificeerd, geen aantallen verzonnen.'
+    }, null, 2));
+    process.exitCode = 2;
+    return;
+  }
+
+  const compact = readJsonSafe(COMPACT_INDEX_PATH, null);
+  const gscByPart = new Map();
+  for (const [pn, entry] of Object.entries(compact?.targets || {})) {
+    if (!entry?.gp) continue;
+    const models = Array.isArray(entry.m)
+      ? entry.m.map(index => compact.models?.[index]).filter(Boolean)
+      : [];
+    gscByPart.set(norm(pn), { gscPriority: true, models });
+  }
+
+  const summary = summarizeEvidenceBlockers(input.candidates, input.resolutions, {
+    gscByPart,
+    keyOf: candidate => `${norm(candidate.part_number)}|${normalizeMarketplaceId(candidate.marketplace)}|${candidate.item_id || ''}`
+  });
+  summary.source = 'REAL_PRODUCTION_CHECKPOINTS';
+  summary.browse_calls = 0;
+  summary.checkpoint_batches = input.batches.map(batch => ({
+    batch_id: batch.batch_id,
+    candidates: batch.candidates,
+    resolutions: batch.resolutions,
+    updated_at: batch.updated_at,
+    file: path.relative(ROOT, batch.file).replace(/\\/g, '/') || batch.file
+  }));
+
+  writeJsonAtomic(path.join(outDir109e, 'NEEDS_EVIDENCE_BLOCKERS.json'), summary, 2);
+
+  const gscModels = {};
+  for (const row of summary.by_blocker) {
+    for (const model of row.gsc_priority_models) {
+      gscModels[model.model] = (gscModels[model.model] || 0) + model.count;
+    }
+  }
+  const topModels = Object.entries(gscModels)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 15);
+  const md = [
+    '# Fase 109E — NEEDS_EVIDENCE-blokkades',
+    '',
+    `Gemeten uit de echte checkpoints (${summary.checkpoint_batches.length} bestanden):`,
+    '',
+    `- Kandidaten: **${summary.candidates_total}**`,
+    `- Nog open: **${summary.open_candidates}**`,
+    `- Opgelost: **${summary.resolved_candidates}**`,
+    `- Open met GSC-prioriteit: **${summary.gsc_priority_open}**`,
+    `- Automatisch oplosbaar zonder poortversoepeling: **${summary.automatically_resolvable_open}**`,
+    '',
+    'Classificatie: de **eerste** blokkade uit het bestaande Two-Gate-verdict. Geen poort is versoepeld en er is geen nieuw bewijs verzonnen.',
+    '',
+    renderEvidenceBlockerTable(summary),
+    '',
+    '## GSC-prioriteitsmodellen in de open stapel',
+    '',
+    topModels.length > 0
+      ? ['| Model | Kandidaten |', '|---|---:|', ...topModels.map(([model, count]) => `| ${model} | ${count} |`)].join('\n')
+      : 'Geen GSC-prioriteitsmodellen in de open stapel.',
+    ''
+  ].join('\n');
+  fs.writeFileSync(path.join(outDir109e, 'NEEDS_EVIDENCE_BLOCKERS.md'), md, 'utf8');
+
+  console.log(JSON.stringify({
+    status: 'OK',
+    candidates_total: summary.candidates_total,
+    open_candidates: summary.open_candidates,
+    resolved_candidates: summary.resolved_candidates,
+    gsc_priority_open: summary.gsc_priority_open,
+    automatically_resolvable_open: summary.automatically_resolvable_open,
+    by_blocker: summary.by_blocker.map(row => ({
+      blocker: row.blocker,
+      count: row.count,
+      gsc_priority_count: row.gsc_priority_count
+    })),
+    browse_calls: 0
+  }, null, 2));
+}
+
+/**
+ * Phase 109E — builds the coverage-aware expansion plan plus the GSC-priority
+ * direct-search plan. Derived from the real checkpoints that are visible on the
+ * host; no live credentials and no SQLite needed.
+ */
+async function runBuild109ePlan(outDir109e) {
+  const helperClient = new EbayBrowseApiClient({ epnCampaignId: '5339245312', mockToken: 'plan-build' });
+  const engine = new EbayHighYieldDiscoveryEngine({ apiClient: helperClient, outDir: outDir109e });
+  const priorDoneSweeps = collectPriorDoneSweeps(ROOT);
+  const sweeps = engine.buildPhase109ESweepTasks({ priorDoneSweeps });
+  const planAudit = auditSweepPlan(sweeps);
+  if (!planAudit.valid) {
+    throw new Error(`Phase 109E sweep plan is invalid: ${JSON.stringify(planAudit.invalid[0] || planAudit.gaps[0] || planAudit.overlaps[0] || planAudit.duplicates[0])}`);
+  }
+  const seedNeedsEvidence = collectPriorNeedsEvidence(ROOT);
+  const index = loadCompactDiscoveryIndex({ compactIndexPath: COMPACT_INDEX_PATH, includeAmazonOnly: true });
+  const gscPlan = engine.buildPhase109EDirectParts(index, { maxParts: 2000 });
+
+  const byMarketplace = {};
+  const bySeller = {};
+  for (const task of sweeps) {
+    byMarketplace[task.marketplace] = (byMarketplace[task.marketplace] || 0) + 1;
+    const key = `${task.marketplace}|${task.seller}`;
+    if (!bySeller[key]) bySeller[key] = { marketplace: task.marketplace, seller: task.seller, pages: 0, offsets: [] };
+    bySeller[key].pages += 1;
+    bySeller[key].offsets.push(task.offset);
+  }
+  for (const entry of Object.values(bySeller)) entry.offsets.sort((a, b) => a - b);
+
+  const gscByModel = {};
+  for (const part of gscPlan.parts) {
+    for (const model of part.gsc_priority_models) {
+      gscByModel[model] = (gscByModel[model] || 0) + 1;
+    }
+  }
+
+  const planDoc = {
+    generated_at: new Date().toISOString(),
+    phase: '109E',
+    goal_unique_buyable_parts: 7500,
+    pagination_contract: buildPaginationContract(),
+    coverage_policy: {
+      source: 'REAL_CHECKPOINTS_ONLY',
+      done_page_covers: '[offset, offset + min(raw_count, limit))',
+      null_or_missing_count_proves_nothing: true,
+      error_or_missing_evidence_is_not_completed: true,
+      duplicate_research_avoided: true,
+      gsc_direct_parts_exclude: 'already_researched_direct'
+    },
+    prior_checkpoint_sweeps_considered: Object.keys(priorDoneSweeps).length,
+    seed_needs_evidence_count: seedNeedsEvidence.length,
+    total_sweeps: sweeps.length,
+    seller_routes: Object.values(bySeller),
+    marketplace_counts: byMarketplace,
+    gsc_direct_plan: {
+      total_eligible: gscPlan.total_eligible,
+      selected_total: gscPlan.selected_total,
+      by_model: Object.entries(gscByModel).sort((a, b) => b[1] - a[1]).map(([model, count]) => ({ model, count })),
+      sample_parts: gscPlan.parts.slice(0, 25).map(part => ({
+        part_number: part.part_number,
+        part_name: part.part_name,
+        gsc_score: part.gsc_score,
+        gsc_priority_models: part.gsc_priority_models
+      }))
+    },
+    validation: summarizePlanAudit(planAudit),
+    sweeps
+  };
+  writeJsonAtomic(path.join(outDir109e, 'sweep_plan_109e.json'), planDoc, 2);
+
+  writeJsonAtomic(path.join(outDir109e, 'PHASE109E_EXPANSION.json'), {
+    phase: '109E',
+    generated_at: planDoc.generated_at,
+    goal_unique_buyable_parts: 7500,
+    sweep_plan: {
+      file: 'output/phase109e/sweep_plan_109e.json',
+      total_sweeps: sweeps.length,
+      seller_routes: Object.values(bySeller).length,
+      marketplace_counts: byMarketplace
+    },
+    gsc_direct_plan: {
+      total_eligible: gscPlan.total_eligible,
+      selected_total: gscPlan.selected_total,
+      by_model: planDoc.gsc_direct_plan.by_model.slice(0, 20)
+    },
+    evidence_recovery: {
+      seeds_from_prior_checkpoints: seedNeedsEvidence.length,
+      repeated_get_item_prevention: 'NEGATIVE_EVIDENCE_AND_GROUNDED_RETRY_ONLY',
+      activation_rule: 'EXISTING_TWO_GATE_AND_MARKETPLACE_GATES_UNCHANGED',
+      missing_evidence_stays: 'NEEDS_EVIDENCE'
+    },
+    render_shell_commands: [
+      'cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode audit_evidence --phase 109e',
+      'cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode live --phase 109e --max-sweeps 25 --max-calls 500 --max-gsc-parts 100 --safety-margin 500 --memory-budget-mb 512 --max-extra-rss-mb 150 --memory-limit-mb 2048 --memory-headroom-mb 256',
+      'cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode reconcile'
+    ]
+  }, 2);
+
+  console.log(JSON.stringify({
+    sweep_plan_109e: path.relative(ROOT, path.join(outDir109e, 'sweep_plan_109e.json')).replace(/\\/g, '/'),
+    total_sweeps: sweeps.length,
+    seller_routes: Object.values(bySeller).length,
+    marketplace_counts: byMarketplace,
+    gsc_direct_eligible: gscPlan.total_eligible,
+    gsc_direct_selected: gscPlan.selected_total,
+    seed_needs_evidence_count: seedNeedsEvidence.length,
+    prior_checkpoint_sweeps_considered: Object.keys(priorDoneSweeps).length,
+    validation: summarizePlanAudit(planAudit)
+  }, null, 2));
+}
+
 async function runLive(outDir) {
   const startupRss = rssMb();
   process.env.EBAY_ENABLED = 'true';
@@ -765,9 +1062,11 @@ async function runLive(outDir) {
   const directBatch = inputArg ? readJsonSafe(path.resolve(ROOT, inputArg), { parts: [] }) : { parts: [] };
   const directParts = Array.isArray(directBatch) ? directBatch : (directBatch.parts || []);
   const maxParts = argVal('--max-parts', null) ? Number(argVal('--max-parts')) : directParts.length;
-  const defaultBatchId = phaseMode === '109d'
-    ? 'phase109d_live'
-    : (phaseMode === '109b' ? 'phase109b_live' : 'phase109_live');
+  const defaultBatchId = phaseMode === '109e'
+    ? 'phase109e_live'
+    : (phaseMode === '109d'
+      ? 'phase109d_live'
+      : (phaseMode === '109b' ? 'phase109b_live' : 'phase109_live'));
   const batchId = argVal('--batch-id', defaultBatchId);
   const safetyMarginCalls = Number(argVal('--safety-margin', '500'));
   const maxApiCalls = argVal('--max-calls', null) ? Number(argVal('--max-calls')) : Infinity;
@@ -833,20 +1132,40 @@ async function runLive(outDir) {
       process.exitCode = 2;
       return;
     }
+  } else if (phaseMode === '109e') {
+    const priorDoneSweeps = collectPriorDoneSweeps(ROOT);
+    sweepTasks = runner.buildPhase109ESweepTasks({ priorDoneSweeps });
+    const planAudit = auditSweepPlan(sweepTasks);
+    console.log(`[phase109e] coverage-aware expansion plan: ${sweepTasks.length} pages in ${planAudit.groups} groups (valid=${planAudit.valid})`);
+    if (!planAudit.valid) {
+      console.error(JSON.stringify({ status: 'INVALID_SWEEP_PLAN', audit: planAudit }, null, 2));
+      process.exitCode = 2;
+      return;
+    }
   }
 
-  const seedNeedsEvidence = phaseMode === '109d' ? collectPriorNeedsEvidence(ROOT) : [];
-  if (phaseMode === '109d') {
-    console.log(`[phase109d] preserved NEEDS_EVIDENCE seeds: ${seedNeedsEvidence.length}`);
+  const evidencePhase = phaseMode === '109d' || phaseMode === '109e';
+  const seedNeedsEvidence = evidencePhase ? collectPriorNeedsEvidence(ROOT) : [];
+  if (evidencePhase) {
+    console.log(`[phase${phaseMode}] preserved NEEDS_EVIDENCE seeds: ${seedNeedsEvidence.length}`);
   }
+
+  // Phase 109E.1 — the GSC range is selected INSIDE `run()` after the checkpoint
+  // is loaded, and executed before the sweeps. Consecutive runs therefore pick
+  // the next unresearched parts (never the same first 100), and a full sweep
+  // backlog cannot starve the GSC range.
+  const gscDirectPartsMax = phaseMode === '109e'
+    ? Math.max(0, Number(argVal('--max-gsc-parts', '100')))
+    : 0;
 
   const result = await runner.run({
     index,
     sweepTasks,
     directParts: directParts.slice(0, maxParts),
+    gscDirectPartsMax,
     runSweeps,
     recoveryOnly,
-    runEvidenceRecovery: phaseMode === '109d',
+    runEvidenceRecovery: evidencePhase,
     seedNeedsEvidence
   });
 
@@ -857,6 +1176,7 @@ async function runLive(outDir) {
     rate_limited: result.rate_limited,
     startup_rss_mb: startupRss,
     run_metrics: result.run_metrics,
+    gsc_direct_plan: result.gsc_direct_plan || null,
     metrics: result.metrics,
     store: result.store,
     activations_by_seller: result.run_metrics?.activations_by_seller || result.activations_by_seller,
@@ -887,9 +1207,17 @@ async function runLive(outDir) {
 async function main() {
   const startupRss = rssMb();
   const mode = argVal('--mode', 'build_queue');
-  const phaseMode = String(argVal('--phase', mode === 'build_109b' ? '109b' : (mode === 'build_109d_plan' ? '109d' : '109'))).toLowerCase();
+  const phaseMode = String(argVal('--phase', mode === 'build_109b'
+    ? '109b'
+    : (mode === 'build_109d_plan'
+      ? '109d'
+      : (['build_109e_plan', 'audit_evidence'].includes(mode) ? '109e' : '109')))).toLowerCase();
   const explicitOutDir = argVal('--out-dir', null);
-  const phaseDirName = phaseMode === '109b' ? 'phase109b' : (phaseMode === '109d' ? 'phase109d' : 'phase109');
+  const phaseDirName = phaseMode === '109b'
+    ? 'phase109b'
+    : (phaseMode === '109d'
+      ? 'phase109d'
+      : (phaseMode === '109e' ? 'phase109e' : 'phase109'));
   const outDir = explicitOutDir
     ? path.resolve(ROOT, explicitOutDir)
     : getPhase109OutputDir(phaseDirName);
@@ -947,6 +1275,14 @@ async function main() {
   }
   if (mode === 'build_109d_plan') {
     await runBuild109dPlan(path.join(ROOT, 'output', 'phase109d'));
+    return;
+  }
+  if (mode === 'build_109e_plan') {
+    await runBuild109ePlan(path.join(ROOT, 'output', 'phase109e'));
+    return;
+  }
+  if (mode === 'audit_evidence') {
+    await runAuditEvidence(outDir);
     return;
   }
   throw new Error(`Unsupported mode: ${mode}`);
