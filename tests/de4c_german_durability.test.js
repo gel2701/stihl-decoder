@@ -30,12 +30,14 @@ const {
   applyGermanEvidenceRefreshResult,
   shouldAcceptRefreshedEvidence,
   resolveRefreshBudget,
+  planGermanRefreshCapacity,
   isEvidenceRefreshDue,
   germanEvidenceOffers
 } = await import('../src/affiliate/DeEvidenceRefresh.js');
 
 const {
-  runGermanEvidenceRefresh
+  runGermanEvidenceRefresh,
+  buildRefreshQueries
 } = await import('../scripts/de4c_refresh_de_evidence.mjs');
 
 const {
@@ -247,6 +249,99 @@ await test('the refresh budget follows the measured Browse quota', () => {
   assert.equal(exhausted.limit, 0);
 });
 
+// ------------------------------------------------------- capacity and scheduling
+await test('the refresh capacity spreads a due backlog over the days that are left', () => {
+  const offers = [];
+  for (let index = 0; index < 40; index += 1) {
+    offers.push(deRecord(`A|${index}|0`, `0000642${String(1000 + index)}`, iso(21 * DAY)));
+  }
+  const plan = planGermanEvidenceRefresh(offers, { now: NOW, windowDays: 14 });
+  assert.equal(plan.parts_due, 40);
+  const capacity = planGermanRefreshCapacity(plan, {
+    now: NOW,
+    queriesPerPart: 3,
+    quota: { search_quota: { remaining: 5000 } }
+  });
+  assert.equal(capacity.days_left, 9, 'proof written 21 days ago expires in 9 days');
+  assert.equal(capacity.parts_per_day_required, 5, '40 parts in 9 days is five parts per day');
+  assert.equal(capacity.parts_planned, 5);
+  assert.equal(capacity.calls_planned, 15);
+  assert.equal(capacity.sufficient, true);
+  assert.equal(capacity.daily_runs_required, true);
+});
+
+await test('the capacity planner reports an insufficient quota instead of silently skipping evidence', () => {
+  const offers = [];
+  for (let index = 0; index < 20; index += 1) {
+    offers.push(deRecord(`B|${index}|0`, `0000643${String(1000 + index)}`, iso(28 * DAY)));
+  }
+  const plan = planGermanEvidenceRefresh(offers, { now: NOW, windowDays: 14 });
+  const capacity = planGermanRefreshCapacity(plan, {
+    now: NOW,
+    queriesPerPart: 3,
+    quota: { search_quota: { remaining: 80 } }
+  });
+  assert.equal(capacity.calls_available, 30, 'a 50-call reserve is kept free');
+  assert.equal(capacity.parts_per_day_required, 10);
+  assert.equal(capacity.calls_planned, 30);
+  assert.equal(capacity.sufficient, true, 'exactly the available quota is still sufficient');
+
+  const tight = planGermanRefreshCapacity(plan, {
+    now: NOW,
+    queriesPerPart: 4,
+    perDay: 'all',
+    quota: { search_quota: { remaining: 80 } }
+  });
+  assert.equal(tight.calls_planned, 80);
+  assert.equal(tight.sufficient, false, 'an 80-call backlog may not be planned against 30 available calls');
+});
+
+await test('parts that would lose their only German buy link are refreshed first', () => {
+  const offers = [
+    deRecord('A|1|0', '00006421239', iso(40 * DAY)),
+    deRecord('B|2|0', '00006421239', iso(40 * DAY)),
+    deRecord('C|3|0', '00006421240', iso(29 * DAY)),
+    deRecord('D|4|0', '00006421241', iso(27 * DAY))
+  ];
+  const plan = planGermanEvidenceRefresh(offers, { now: NOW, windowDays: 14 });
+  assert.equal(plan.verify[0].part_number, '00006421240', 'the single-link part comes before the two-link part');
+  assert.equal(plan.verify[0].single_listing, true);
+  assert.equal(plan.verify[2].part_number, '00006421239');
+  assert.equal(plan.verify[2].single_listing, false);
+  assert.equal(plan.verify[0].german_buy_links, 1);
+  assert.equal(plan.verify[2].german_buy_links, 2);
+});
+
+await test('the query ladder keeps every additional variant a part with several listings needs', () => {
+  const offers = [deRecord('A|1|0', '00006421239', iso(40 * DAY))];
+  const queries = buildRefreshQueries(offers, 6);
+  assert.deepEqual(queries, [
+    '0000 642 1239',
+    'STIHL 00006421239',
+    '0000-642-1239',
+    'ersatzteil 0000 642 1239',
+    '00006421239'
+  ]);
+  // The first proven query stays first, so a refresh repeats the search that
+  // already returned the listing before falling back to broader variants.
+  const withHistory = buildRefreshQueries([
+    deRecord('A|1|0', '00006421239', iso(40 * DAY), {
+      shipping_evidence_de: { confirmed: true, confirmed_at: iso(40 * DAY), query: '00006421239 ersatzteil' }
+    })
+  ], 6);
+  assert.equal(withHistory[0], '00006421239 ersatzteil');
+});
+
+await test('the query ladder uses the GTIN and title variants instead of cutting them off', () => {
+  const offers = [deRecord('A|1|0', '00006421239', iso(40 * DAY), { gtin: '4006381333931' })];
+  const queries = buildRefreshQueries(offers, 6);
+  assert.ok(queries.includes('4006381333931'), 'a valid GTIN must be one of the searched variants');
+  assert.ok(queries.includes('ersatzteil 0000 642 1239'), 'the title-words rung must survive the cap');
+  assert.equal(new Set(queries).size, queries.length, 'no variant may be repeated');
+  assert.ok(queries.length <= 6, 'the ladder stays bounded');
+  assert.equal(buildRefreshQueries(offers, 2).length, 2, 'an explicit smaller cap is still honoured');
+});
+
 // -------------------------------------------------------------- refresh runner
 function tempStore(offers) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'de4c-refresh-'));
@@ -373,6 +468,120 @@ await test('a store that is not due is left completely alone', async () => {
   });
   assert.equal(report.status, 'NO_WORK');
   assert.equal(fs.readFileSync(storePath, 'utf8'), before);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+await test('a part with several listings keeps querying until every listing is proven', async () => {
+  const expiredAt = iso(40 * DAY);
+  const offers = [
+    deRecord('A|1|0', '00006421239', expiredAt),
+    deRecord('B|2|0', '00006421239', expiredAt)
+  ];
+  const { dir, storePath, reportPath } = tempStore(offers);
+  const seen = [];
+  const report = await runGermanEvidenceRefresh({
+    storePath,
+    reportPath,
+    apply: true,
+    now: NOW,
+    queriesPerPart: 4,
+    client: fakeClient(async ({ query }) => {
+      seen.push(query);
+      if (query === '0000 642 1239') return browseAnswer(['A|1|0']);
+      if (query === '0000-642-1239') return browseAnswer(['B|2|0']);
+      return browseAnswer([]);
+    })
+  });
+
+  assert.deepEqual(seen, ['0000 642 1239', 'STIHL 00006421239', '0000-642-1239'],
+    'every distinct variant must run until the listing the first answer did not return is proven');
+  assert.equal(seen.length, 3, 'and the runner stops as soon as all targeted listings are proven');
+  assert.equal(report.results.api_calls, 3);
+  assert.equal(report.results.items_refreshed, 2);
+  assert.equal(report.parts[0].outcome, 'REFRESHED');
+  assert.equal(report.parts[0].items_not_returned, 0);
+  const stored = readStore(storePath).offers;
+  assert.equal(stored.length, 2);
+  assert.ok(stored.every(offer => classifyGermanEvidence(offer, NOW) === 'USABLE'));
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+await test('a part whose listings never come back stays expired after all query variants', async () => {
+  const expiredAt = iso(40 * DAY);
+  const offers = [deRecord('A|1|0', '00006421239', expiredAt)];
+  const { dir, storePath, reportPath } = tempStore(offers);
+  const before = fs.readFileSync(storePath, 'utf8');
+  const report = await runGermanEvidenceRefresh({
+    storePath,
+    reportPath,
+    apply: true,
+    now: NOW,
+    queriesPerPart: 3,
+    client: fakeClient(async () => browseAnswer([]))
+  });
+  assert.equal(report.results.api_calls, 3, 'all three variants are tried before giving up');
+  assert.equal(report.parts[0].outcome, 'NOT_RETURNED');
+  assert.equal(fs.readFileSync(storePath, 'utf8'), before, 'nothing is written without new proof');
+  assert.equal(classifyGermanEvidence(readStore(storePath).offers[0], NOW), 'EXPIRED');
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+await test('a daily run refreshes its share and the next run continues where the previous stopped', async () => {
+  const records = [];
+  for (let index = 0; index < 10; index += 1) {
+    records.push(deRecord(`C|${index}|0`, `0000644${String(1000 + index)}`, iso(25 * DAY)));
+  }
+  const { dir, storePath, reportPath } = tempStore(records);
+  const byPart = new Map(records.map(record => [record.part_number, record.item_id]));
+  const client = fakeClient(async ({ partNumber }) => browseAnswer([byPart.get(partNumber)]));
+
+  const runs = [];
+  for (let attempt = 0; attempt < 15; attempt += 1) {
+    const report = await runGermanEvidenceRefresh({ storePath, reportPath, apply: true, now: NOW, client });
+    runs.push(report);
+    if (report.status === 'NO_WORK') break;
+  }
+
+  assert.equal(runs[0].status, 'REFRESHED');
+  assert.equal(runs[0].plan.parts_checked, 2, 'the backlog is spread: 10 parts over 5 days is 2 per run');
+  assert.equal(runs[0].plan.parts_remaining, 8);
+  const last = runs[runs.length - 1];
+  assert.equal(last.status, 'NO_WORK', 'the work is finished instead of looping forever');
+  assert.ok(runs.every(run => run.plan.parts_checked <= 5), 'no run refreshes the whole cliff at once');
+  assert.equal(runs.reduce((total, run) => total + run.results.items_refreshed, 0), 10);
+  const stored = readStore(storePath).offers;
+  assert.equal(stored.length, 10);
+  assert.ok(stored.every(offer => classifyGermanEvidence(offer, NOW) === 'USABLE'));
+  assert.ok(stored.every(offer => offer.shipping_evidence_de.confirmed_at !== iso(25 * DAY)),
+    'every listing was re-proven at run time');
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+await test('a run stopped by the budget can be restarted and skips what it already proved', async () => {
+  const expiredAt = iso(40 * DAY);
+  const offers = [
+    deRecord('A|1|0', '00006421239', expiredAt),
+    deRecord('B|2|0', '00006421240', expiredAt)
+  ];
+  const { dir, storePath, reportPath } = tempStore(offers);
+  const client = fakeClient(async ({ partNumber }) => browseAnswer([
+    offers.find(offer => offer.part_number === partNumber).item_id
+  ]));
+
+  const first = await runGermanEvidenceRefresh({
+    storePath, reportPath, apply: true, now: NOW, budget: 1, queriesPerPart: 2, perDay: 'all', client
+  });
+  assert.equal(first.status, 'REFRESHED');
+  assert.equal(first.results.api_calls, 1);
+  assert.equal(first.plan.parts_remaining, 1);
+
+  const second = await runGermanEvidenceRefresh({
+    storePath, reportPath, apply: true, now: NOW, budget: 4, queriesPerPart: 2, perDay: 'all', client
+  });
+  assert.equal(second.plan.parts_due, 1, 'the first part is no longer due');
+  assert.equal(second.results.items_refreshed, 1);
+  assert.equal(second.plan.parts_remaining, 0);
+  assert.ok(readStore(storePath).offers.every(offer => classifyGermanEvidence(offer, NOW) === 'USABLE'));
   fs.rmSync(dir, { recursive: true, force: true });
 });
 

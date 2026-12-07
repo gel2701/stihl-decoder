@@ -26,6 +26,13 @@ import { hasValidGermanEvidence } from './GermanRepositoryEvidence.js';
 export const DEFAULT_REFRESH_WINDOW_DAYS = 7;
 export const DEFAULT_REFRESH_WARNING_DAYS = 14;
 export const DEFAULT_MAX_API_CALLS = 200;
+// Every meaningful search variant for one part: the query that proved the
+// listing before, the formatted part number, the GTIN when it is valid, the
+// `STIHL <part>` form, the dashed form and a title-words query. The refresh may
+// not stop at the first three: a part with several listings regularly needs the
+// later variants to bring the remaining listings back.
+export const MAX_QUERIES_PER_PART = 6;
+export const DEFAULT_QUERIES_PER_PART = 4;
 export const QUOTA_RESERVE = 50;
 export const DE_EVIDENCE_REFRESH_SOURCE = 'BROWSE_DELIVERY_COUNTRY_FILTER_REFRESH';
 
@@ -204,11 +211,20 @@ export function planGermanEvidenceRefresh(offers, options = {}) {
       reason: expiredCount > 0 ? 'EXPIRED' : 'EXPIRING',
       offers: records,
       item_ids: records.map(record => String(record.item_id || '')).filter(Boolean),
+      german_buy_links: records.length,
+      // A part with one listing loses its entire German buy surface when this
+      // proof expires; a part with several listings keeps the others.
+      single_listing: records.length === 1,
       earliest_expiry: earliest === null ? null : new Date(earliest).toISOString()
     });
   }
 
   verify.sort((a, b) => {
+    // 1. Parts that would lose their only German buy link come first.
+    if (a.single_listing !== b.single_listing) return a.single_listing ? -1 : 1;
+    // 2. Proof that already expired must be re-proven before it can come back.
+    if (a.reason !== b.reason) return a.reason === 'EXPIRED' ? -1 : 1;
+    // 3. Then the proof that runs out first.
     const left = Date.parse(a.earliest_expiry || '') || 0;
     const right = Date.parse(b.earliest_expiry || '') || 0;
     return left - right || a.part_number.localeCompare(b.part_number);
@@ -224,6 +240,85 @@ export function planGermanEvidenceRefresh(offers, options = {}) {
     parts_due: verify.length,
     parts_fresh: freshParts,
     offers_due: dueOffers
+  };
+}
+
+/**
+ * Translates the due backlog into a per-run batch and tells whether the
+ * remaining eBay quota can carry it before the earliest proof expires.
+ *
+ * The 30-day evidence lifetime is a rolling window: a store whose proof was all
+ * written on one day becomes due on one day. Planning only "everything that is
+ * due" on a weekly cadence therefore cannot clear that backlog in time. This
+ * spreads the backlog over the days that are actually left, so a daily run
+ * refreshes `parts_per_day_required` parts instead of the whole cliff at once.
+ *
+ * @param {{ verify?: Array<Object>, parts_due?: number, parts_total?: number, offers_due?: number }} plan
+ * @param {{ now?: number, maxAgeMs?: number, queriesPerPart?: number, quotaRemaining?: number|null, quota?: Object|null, reserve?: number, perDay?: 'auto'|'all'|number }} [options]
+ */
+export function planGermanRefreshCapacity(plan, options = {}) {
+  const now = options.now ?? Date.now();
+  const maxAgeMs = options.maxAgeMs ?? DE_EVIDENCE_MAX_AGE_MS;
+  const maxAgeDays = Math.max(1, Math.round(maxAgeMs / DAY_MS));
+  const queriesPerPart = Math.max(1, Math.min(MAX_QUERIES_PER_PART, Math.floor(Number(options.queriesPerPart) || DEFAULT_QUERIES_PER_PART)));
+  const reserve = Number.isFinite(Number(options.reserve)) ? Math.max(0, Number(options.reserve)) : QUOTA_RESERVE;
+  const quota = options.quota && typeof options.quota === 'object' ? options.quota : null;
+  const quotaRemaining = Number.isFinite(Number(options.quotaRemaining))
+    ? Number(options.quotaRemaining)
+    : (quota && quota.search_quota && Number.isFinite(Number(quota.search_quota.remaining)) ? Number(quota.search_quota.remaining) : null);
+  const callsAvailable = quotaRemaining === null ? null : Math.max(0, quotaRemaining - reserve);
+
+  const entries = plan && Array.isArray(plan.verify) ? plan.verify : [];
+  const partsDue = Number.isFinite(Number(plan && plan.parts_due)) ? Number(plan.parts_due) : entries.length;
+  const partsTotal = Number.isFinite(Number(plan && plan.parts_total)) ? Number(plan.parts_total) : partsDue;
+  const offersDue = Number.isFinite(Number(plan && plan.offers_due)) ? Number(plan.offers_due) : 0;
+
+  let earliest = null;
+  let lastExpiry = null;
+  for (const entry of entries) {
+    const at = Date.parse(entry && entry.earliest_expiry ? entry.earliest_expiry : '');
+    if (!Number.isFinite(at)) continue;
+    if (earliest === null || at < earliest) earliest = at;
+    if (lastExpiry === null || at > lastExpiry) lastExpiry = at;
+  }
+
+  const daysLeft = earliest === null ? null : Math.floor((earliest - now) / DAY_MS);
+  const horizonDays = daysLeft === null || daysLeft < 1 ? 1 : daysLeft;
+  const partsPerDayRequired = partsDue === 0 ? 0 : Math.ceil(partsDue / horizonDays);
+  const perDay = options.perDay ?? 'auto';
+  const partsPlanned = partsDue === 0
+    ? 0
+    : Math.min(
+      partsDue,
+      perDay === 'all'
+        ? partsDue
+        : (typeof perDay === 'number' && Number.isFinite(perDay) && perDay > 0
+          ? Math.floor(perDay)
+          : Math.max(1, partsPerDayRequired))
+    );
+  const callsPlanned = partsPlanned * queriesPerPart;
+
+  return {
+    parts_total: partsTotal,
+    parts_due: partsDue,
+    offers_due: offersDue,
+    days_left: daysLeft,
+    horizon_days: horizonDays,
+    parts_per_day_required: partsPerDayRequired,
+    // Steady state: with evidence spread evenly, this many parts must be
+    // re-proven every day to keep the whole set inside the lifetime.
+    parts_per_day_sustainable: Math.ceil(partsTotal / maxAgeDays),
+    parts_planned: partsPlanned,
+    calls_per_part: queriesPerPart,
+    calls_planned: callsPlanned,
+    quota_remaining: quotaRemaining,
+    reserve,
+    calls_available: callsAvailable,
+    sufficient: callsAvailable === null ? null : callsPlanned <= callsAvailable,
+    max_age_days: maxAgeDays,
+    earliest_expiry: earliest === null ? null : new Date(earliest).toISOString(),
+    last_expiry: lastExpiry === null ? null : new Date(lastExpiry).toISOString(),
+    daily_runs_required: partsPerDayRequired > 0 && (daysLeft === null || daysLeft < maxAgeDays)
   };
 }
 
