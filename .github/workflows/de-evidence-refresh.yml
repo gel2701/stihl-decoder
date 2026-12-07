@@ -3,11 +3,24 @@ name: DE evidence refresh
 # Houdt de Duitse kooplinks duurzaam beschikbaar.
 #
 # De Duitse buy-links verschijnen alleen zolang hun `deliveryCountry:DE`-bewijs
-# vers is (30 dagen). Deze job ververst wekelijks alleen de onderdelen waarvan
-# het bewijs bijna verloopt, met de bestaande productmatches, en opent een PR
+# vers is (30 dagen). Deze job draait dagelijks en ververst alleen de onderdelen
+# waarvan het bewijs verloopt, met de bestaande productmatches, en opent een PR
 # met het nieuwe bewijs. Zonder eBay-secrets doet de job niets en meldt dat
 # expliciet: bestaand bewijs blijft dan staan en verlopen bewijs wordt nooit als
 # actueel gepresenteerd.
+#
+# Waarom dagelijks: 2.031 bevestigingen op 908 onderdelen zijn op één dag
+# geschreven en verlopen dus ook op één dag (4 januari 2027). Een wekelijkse run
+# met een klein budget haalt die piek niet (dat was de P2-bevinding). Twee
+# maatregelen halen de piek weg:
+#   - het venster is 28 dagen (de bewijslifetime is 30 dagen), zodat elk onderdeel
+#     ruim vóór zijn vervaldatum aan de beurt komt en er 2 dagen marge overblijft;
+#   - de runner spreidt de achterstand over de resterende dagen: vandaag 33
+#     onderdelen, in stabiele toestand 31 per dag (908 / 30).
+# Dat is 31-33 onderdelen per dag maal maximaal 6 zoekvarianten = ongeveer 200
+# Browse-calls per dag, ruim binnen het eBay-quotum. De run is herstartbaar en
+# idempotent: opnieuw bevestigd bewijs wordt de volgende run overgeslagen,
+# mislukte of niet-teruggeziene listings blijven verlopen.
 #
 # Benodigde repository-secrets:
 #   EBAY_CLIENT_ID, EBAY_CLIENT_SECRET, EBAY_EPN_CAMPAIGN_ID
@@ -17,17 +30,25 @@ name: DE evidence refresh
 
 on:
   schedule:
-    - cron: '20 4 * * 1'
+    - cron: '20 4 * * *'
   workflow_dispatch:
     inputs:
       window_days:
-        description: 'Onderdelen verversen die binnen dit aantal dagen verlopen'
+        description: 'Onderdelen verversen die binnen dit aantal dagen verlopen (28 = 2 dagen marge onder de 30-daagse bewijslifetime)'
         required: false
-        default: '10'
+        default: '28'
       budget:
         description: 'Maximaal aantal eBay Browse-calls in deze run'
         required: false
-        default: '200'
+        default: '1200'
+      per_day:
+        description: "'auto' spreidt de achterstand over de resterende dagen; 'all' ververser alles wat due is"
+        required: false
+        default: 'auto'
+      queries_per_part:
+        description: 'Zoekvarianten per onderdeel (max 6: eerdere query, onderdeelnummer, GTIN, STIHL-vorm, dashed, titelwoorden)'
+        required: false
+        default: '6'
 
 permissions:
   contents: write
@@ -46,8 +67,11 @@ jobs:
       EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
       EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
       EBAY_EPN_CAMPAIGN_ID: ${{ secrets.EBAY_EPN_CAMPAIGN_ID }}
-      DE_REFRESH_WINDOW_DAYS: ${{ github.event.inputs.window_days || '10' }}
-      DE_REFRESH_MAX_API_CALLS: ${{ github.event.inputs.budget || '200' }}
+      DE_REFRESH_WINDOW_DAYS: ${{ github.event.inputs.window_days || '28' }}
+      DE_REFRESH_MAX_API_CALLS: ${{ github.event.inputs.budget || '1200' }}
+      DE_REFRESH_PER_DAY: ${{ github.event.inputs.per_day || 'auto' }}
+      DE_REFRESH_QUERIES_PER_PART: ${{ github.event.inputs.queries_per_part || '6' }}
+      DE_REFRESH_DELAY_MS: '200'
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -68,7 +92,10 @@ jobs:
           node scripts/de4c_refresh_de_evidence.mjs \
             --apply \
             --window-days="$DE_REFRESH_WINDOW_DAYS" \
-            --budget="$DE_REFRESH_MAX_API_CALLS"
+            --budget="$DE_REFRESH_MAX_API_CALLS" \
+            --per-day="$DE_REFRESH_PER_DAY" \
+            --queries-per-part="$DE_REFRESH_QUERIES_PER_PART" \
+            --delay-ms="$DE_REFRESH_DELAY_MS"
 
       - name: Audit the committed evidence
         run: node scripts/de4c_evidence_audit.mjs
@@ -85,7 +112,13 @@ jobs:
             'items_refreshed: ' + r.results.items_refreshed,
             'items_not_returned: ' + r.results.items_not_returned,
             'usable_after: ' + r.evidence_after.usable + '/' + r.evidence_after.total,
-            'next_expiry_after: ' + r.evidence_after.next_expiry
+            'next_expiry_after: ' + r.evidence_after.next_expiry,
+            'parts_planned: ' + r.plan.parts_planned,
+            'parts_remaining: ' + r.plan.parts_remaining,
+            'parts_per_day_required: ' + r.capacity.parts_per_day_required,
+            'parts_per_day_sustainable: ' + r.capacity.parts_per_day_sustainable,
+            'days_left: ' + r.capacity.days_left,
+            'quota_sufficient: ' + r.capacity.sufficient
           ];
           console.log(lines.join('\n'));
           require('fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY, '### DE evidence refresh\n' + lines.map(l => '- ' + l).join('\n') + '\n');
@@ -123,6 +156,7 @@ jobs:
               --body "Automatische verversing van het Duitse verzendbewijs.
 
 - alleen onderdelen waarvan het bewijs binnen $DE_REFRESH_WINDOW_DAYS dagen verloopt zijn opnieuw geverifieerd;
+- de achterstand is over de resterende dagen gespreid (capaciteit en quota staan in `data/affiliate/de4c_refresh_report.json`);
 - nieuwe bevestiging alleen bij een HTTP 200 \`deliveryCountry:DE\`-antwoord dat de listing daadwerkelijk teruggaf;
 - productmatches, prijzen, titels en affiliate-URL's zijn ongewijzigd;
 - geen Nederlandse aanbieding is aangepast en er is geen record toegevoegd of verwijderd;
