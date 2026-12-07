@@ -1,0 +1,87 @@
+# Centraal release- en mergeprotocol
+
+Vastgesteld op 7 december 2026 naar aanleiding van de Wave 3-release (PR #239).
+Geldt voor elke wijziging op `main` van `gel2701/stihl-decoder`.
+
+## Waarom dit protocol
+
+De ruleset op `main` (id `24070855`) eist drie verplichte statuschecks
+(`node-contract-tests`, `browser-e2e`, `trust-audit`) **en** een up-to-date
+branch (`strict_required_status_checks_policy: true`). Daardoor maakt elke
+merge op `main` alle andere open PR's "behind"; elke agent die zijn branch
+bijwerkt, start een nieuwe CI-ronde op alle PR's. Bij parallel werk ontstaat zo
+een cyclus van rebases en CI-runs waarin niemand meer vooraan staat.
+
+## GitHub Merge Queue: niet beschikbaar
+
+GitHub merge queue is alleen beschikbaar voor publieke repositories die eigendom
+zijn van een **organisatie**, en voor private repositories van organisaties op
+GitHub Enterprise Cloud. `gel2701/stihl-decoder` is een publieke repository van
+een **persoonlijk account** (`owner.type: User`). Merge queue is hier dus niet te
+activeren; de ruleset bevat ook geen `merge_queue`-regel.
+
+Zou het repository later naar een organisatie verhuizen, dan is de voorbereiding:
+
+1. `merge_group` toevoegen aan elke workflow die een verplichte check levert
+   (`on: merge_group: types: [checks_requested], branches: [main]`);
+2. in de ruleset de merge queue aanzetten met dezelfde drie verplichte checks en
+   squash als merge-methode;
+3. `strict_required_status_checks_policy` kan daarna uit, want de queue test
+   tegen de nieuwste `main` plus de PR's die al in de wachtrij staan.
+
+Tot die tijd geldt het protocol hieronder.
+
+## Rollen
+
+- **Releasecoördinator (één tegelijk).** De enige die `main` laat bijwerken en
+  die de squash-merge uitvoert. Er is nooit meer dan één coördinator actief.
+- **Agents.** Ontwikkelen, testen en bereiden PR's voor op hun eigen
+  featurebranch. Zij mergen niet en forceren geen branch-updates op andermans
+  PR's.
+
+## Statussen van een PR in de wachtrij
+
+| Status | Betekenis | Wie zet hem |
+| --- | --- | --- |
+| `PREPARED` | Branch gepusht, PR aangemaakt, nog geen groene CI | agent |
+| `GREEN` | Alle drie verplichte checks groen op de huidige head | agent |
+| `QUEUED` | Aangemeld bij de coördinator; volgorde = prioriteit, dan FIFO | coördinator |
+| `HEAD` | Enige PR die op dit moment zijn branch mag bijwerken en mergen | coördinator |
+| `MERGING` | Squash-merge uitgevoerd, deploy loopt | coördinator |
+| `VERIFIED` | Productie gecontroleerd na de deploy | coördinator |
+
+## Procedure per release
+
+1. De agent levert een PR met groene CI en meldt hem aan als `QUEUED`.
+2. De coördinator kiest de PR met de hoogste prioriteit (expliciete
+   owner-opdracht gaat voor; anders FIFO op het moment van `GREEN`).
+3. Alleen die PR wordt `HEAD`: branch bijwerken met `main`, wachten tot de drie
+   verplichte checks groen zijn op de nieuwe head. Andere PR's blijven
+   onaangeroerd; zij rebasen pas als zij `HEAD` worden.
+4. Squash-merge met de verwachte head-SHA. Geen merge-commit, geen rebase-merge,
+   geen force push, geen directe push naar `main`, geen auto-merge.
+5. Na de merge: Render-deploy afwachten (auto-deploy vanaf `main`, circa twee
+   minuten) en productie valideren met de bestaande controles
+   (`node scripts/de4_production_verification.mjs`, launch-readiness en een
+   HTTP-controle van de gewijzigde route).
+6. Pas na `VERIFIED` wordt de volgende PR `HEAD`. Mislukt de deploy of de
+   productiecontrole, dan gaat de release terug naar de agent en staat de
+   wachtrij stil tot dat is opgelost.
+
+## Vaste regels
+
+- Branch protection, verplichte checks, trust-audit en affiliatevoorwaarden
+  blijven ongewijzigd; dit protocol versoepelt niets.
+- Geen enkele agent verhoogt zijn rechten, zet checks uit of slaat een check
+  over om sneller te mergen.
+- Een PR die niet groen is, is niet `QUEUED`; "later fixen" bestaat niet.
+- Een PR die langer dan één release in de wachtrij staat, wordt door de eigenaar
+  van de branch bijgewerkt zodra hij `HEAD` is; tussentijds rebasen is
+  toegestaan maar levert geen nieuwe CI-claim op de wachtrijpositie.
+- Bij een noodgeval (productie stuk) mag de coördinator één hotfix-PR voordringen;
+  dat wordt in het releaselog vastgelegd.
+
+## Releaselog
+
+Elke release noteert: PR-nummer, head-SHA vóór merge, squash-SHA op `main`,
+uitkomst van de productiecontrole en de eerstvolgende PR die `HEAD` wordt.
