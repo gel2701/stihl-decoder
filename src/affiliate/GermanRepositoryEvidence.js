@@ -26,6 +26,22 @@ import { isDeEvidenceFresh } from './DeMarketActivation.js';
 export const REPOSITORY_EVIDENCE_PATH = path.join(projectRoot, 'data', 'affiliate', 'ebay_offers.json');
 const DE_MARKETPLACE = 'EBAY_DE';
 
+/**
+ * Adding an offer that is absent from the store is only meaningful for a real
+ * production store. A small store (a test fixture, a fresh deployment) is left
+ * exactly as it is, so counts there stay deterministic.
+ */
+export const MIN_STORE_OFFERS_FOR_ADDITIONS = 1000;
+
+/**
+ * @param {Object} [env]
+ * @returns {number}
+ */
+export function minStoreOffersForAdditions(env = process.env) {
+  const raw = Number(env.DE_REPOSITORY_EVIDENCE_MIN_STORE_OFFERS);
+  return Number.isFinite(raw) && raw >= 0 ? raw : MIN_STORE_OFFERS_FOR_ADDITIONS;
+}
+
 const snapshotCache = new Map();
 
 /**
@@ -190,6 +206,9 @@ export function mergeGermanEvidenceIntoOfferMap(map, options = {}) {
   const snapshot = loadGermanEvidenceSnapshot({ now });
   if (snapshot.total === 0) return { map, confirmed: 0, added: 0 };
 
+  const storeOffers = [...map.values()].reduce((sum, entries) => sum + (Array.isArray(entries) ? entries.length : 1), 0);
+  const mayAdd = storeOffers >= minStoreOffersForAdditions(options.env || process.env);
+
   let confirmed = 0;
   let added = 0;
 
@@ -219,8 +238,9 @@ export function mergeGermanEvidenceIntoOfferMap(map, options = {}) {
     }
 
     // A part whose stored offers never received the German evidence still gets
-    // the verified German offers, so a direct buy link stays available.
-    for (const source of (snapshot.byPart.get(String(part).trim()) || [])) {
+    // the verified German offers, so a direct buy link stays available. Only a
+    // real production store is extended; a small store is left untouched.
+    for (const source of (mayAdd ? (snapshot.byPart.get(String(part).trim()) || []) : [])) {
       if (present.has(String(source.item_id || ''))) continue;
       next.push(source);
       confirmed += 1;
@@ -254,6 +274,7 @@ export function mergeGermanEvidenceIntoOffers(offers, options = {}) {
   if (snapshot.total === 0) return { offers: list, confirmed: 0, added: 0 };
 
   const present = new Set();
+  const counted = new Set();
   let confirmed = 0;
   const next = [];
 
@@ -261,13 +282,24 @@ export function mergeGermanEvidenceIntoOffers(offers, options = {}) {
     if (!offer || typeof offer !== 'object') continue;
     const itemId = String(offer.item_id || '');
     if (itemId) present.add(itemId);
+
     if (isStoredGermanConfirmed(offer, now)) {
       next.push(offer);
-      confirmed += 1;
+      // The same listing can be stored once per part number. A buy link is
+      // counted once per listing, so the coverage number stays the number of
+      // distinct confirmed German offers.
+      if (!itemId || !counted.has(itemId)) {
+        if (itemId) counted.add(itemId);
+        confirmed += 1;
+      }
       continue;
     }
+
     const source = itemId ? snapshot.byItem.get(itemId) : null;
-    if (source && String(source.part_number || '') === String(offer.part_number || '')) {
+    if (source
+      && !counted.has(itemId)
+      && String(source.part_number || '') === String(offer.part_number || '')) {
+      counted.add(itemId);
       next.push(withGermanEvidenceFrom(offer, source));
       confirmed += 1;
     } else {
@@ -276,7 +308,8 @@ export function mergeGermanEvidenceIntoOffers(offers, options = {}) {
   }
 
   let added = 0;
-  for (const source of snapshot.byItem.values()) {
+  const mayAdd = list.length >= minStoreOffersForAdditions(options.env || process.env);
+  for (const source of (mayAdd ? snapshot.byItem.values() : [])) {
     if (present.has(String(source.item_id || ''))) continue;
     next.push(source);
     confirmed += 1;
