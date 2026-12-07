@@ -114,6 +114,38 @@ test('legal profile is complete when the operator supplies the environment value
   assert.equal(profile.email, 'info@example.org');
 });
 
+test('the owner-confirmed operator profile supplies the mandatory § 5 DDG data without any environment variable', () => {
+  const profile = getGermanLegalProfile();
+  assert.equal(profile.ready, true);
+  assert.equal(profile.companyName, 'Snip-life');
+  assert.equal(profile.email, 'support@snip-life.nl');
+  assert.deepEqual(profile.addressLines, ['Marga Klompéstraat 35', '7741 ZR Coevorden', 'Niederlande']);
+  assert.equal(profile.responsiblePerson, 'Gellius Snippe');
+  assert.equal(profile.phone, null);
+  assert.equal(profile.registry, null);
+  assert.equal(profile.vatId, null);
+
+  const html = renderGermanImprintPage(profile);
+  assert.match(html, /Marga Klompéstraat 35/);
+  assert.match(html, /7741 ZR Coevorden/);
+  assert.match(html, /support@snip-life\.nl/);
+  assert.match(html, /Gellius Snippe/);
+  assert.doesNotMatch(html, /data-legal-blocker-count/);
+});
+
+test('an environment variable overrides the confirmed operator profile', () => {
+  const backup = process.env[LEGAL_ENV_KEYS.email];
+  process.env[LEGAL_ENV_KEYS.email] = 'override@example.org';
+  try {
+    assert.equal(getGermanLegalProfile().email, 'override@example.org');
+    process.env[LEGAL_ENV_KEYS.email] = '';
+    assert.equal(getGermanLegalProfile().email, 'support@snip-life.nl');
+  } finally {
+    if (backup === undefined) delete process.env[LEGAL_ENV_KEYS.email];
+    else process.env[LEGAL_ENV_KEYS.email] = backup;
+  }
+});
+
 test('imprint renders all § 5 DDG sections, the responsible person and the blocker box when data is missing', () => {
   const missingHtml = renderGermanImprintPage(getGermanLegalProfile({}));
   assert.match(missingHtml, /§ 5 DDG/);
@@ -165,7 +197,8 @@ test('legal hub links to imprint and privacy, and the German footer links both',
   const hub = renderGermanLegalPage();
   assert.match(hub, /href="\/de\/impressum\/"/);
   assert.match(hub, /href="\/de\/datenschutz\/"/);
-  assert.match(hub, /data-legal-provider="incomplete"/);
+  assert.match(hub, /data-legal-provider="complete"/);
+  assert.match(hub, /Marga Klompéstraat 35/);
 });
 
 // ------------------------------------------------------- shipping clarity UX
