@@ -283,9 +283,9 @@ test('Phase 56B - Test 8: UI Hierarchy & Content Safety', () => {
   assert.ok(offersIdx < modelsIdx, 'Commercial CTA must appear before the full model list (Phase 79B)');
 
   // Search fallback copy check
-  assert.match(html, /Zoek op Amazon\.nl/);
+  assert.match(html, /Zoek op Amazon/);
   assert.match(html, /Amazon-zoekopdracht/);
-  assert.match(html, /De beschikbaarheid en exacte overeenkomst zijn niet vooraf bevestigd/);
+  assert.match(html, /beschikbaarheid en exacte overeenkomst zijn niet vooraf bevestigd/i);
 
   // Price & stock claims check
   assert.strictEqual(html.includes('Op voorraad'), false);

@@ -218,7 +218,11 @@ describe('Phase 75: Commercial Expansion to Milestone 50 Verified Offers', () =>
       'EfforPrac', 'hauertzx', 'HSR PARTS', 'LJLParts', 'Stens',
       'Top Industrieteile', 'YCSOZMM',
       // Phase 111 Wave 5 verified single-unit listings carrying the exact STIHL number:
-      'falcon', 'LOHFGTAR', 'XQBJHGNHM'
+      'falcon', 'LOHFGTAR', 'XQBJHGNHM',
+      // Phase 112 Wave 6 verified single-unit listings carrying the exact STIHL number:
+      'ECSiNG', 'LT Easiyl', 'YINETTECH', 'perfektGarten', 'VRRBAHK',
+      'HASME', 'SGBTB', 'essie', 'Luxuypon', 'Moliuoly',
+      'LCCOZMD', 'JXKYGMD', 'CCJOZMD', 'ZLLYGMD', 'Spacnana', 'KUENCE'
     ]);
 
     for (const offer of activeOffers) {

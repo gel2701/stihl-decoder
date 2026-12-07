@@ -50,9 +50,9 @@ describe('Phase 87 — Amazon recovery', () => {
     assert.ok(registryDoc.metrics.parts_with_amazon_offer >= 137);
 
     const survivingPhase86 = registryDoc.offers.filter(
-      (o) => o.status === 'ACTIVE' && o.availability_audit?.verdict === 'LISTING_LIVE' && !/^Phase (?:9[2345]|1[01][0-9]):/.test(o.status_reason || '')
+      (o) => (o.status === 'ACTIVE' || o.status === 'INCORRECT_MATCH_CONFIRMED') && o.availability_audit?.verdict === 'LISTING_LIVE' && !/^Phase (?:9[2345]|1[01][0-9]):/.test(o.previous_status_reason_before_wave6a || o.status_reason || '')
     );
-    assert.strictEqual(survivingPhase86.length, 75, 'All 75 offers that were live in Phase 86 must stay ACTIVE');
+    assert.strictEqual(survivingPhase86.length, 75, 'All 75 offers that were live in Phase 86 remain accounted for (ACTIVE or Wave 6A INCORRECT_MATCH_CONFIRMED)');
   });
 
   it('2. every Phase 87 activation carries page-level evidence and the correct tag', () => {

@@ -37,8 +37,9 @@ const checksNl = read('output/phase89/product_checks_amazon_nl.json');
 const checksDe = read('output/phase89/product_checks_amazon_de.json');
 
 const activeOffers = registryDoc.offers.filter(o => o.status === 'ACTIVE');
+const phase89OffersAll = registryDoc.offers.filter(o => (o.status === 'ACTIVE' || o.status === 'INCORRECT_MATCH_CONFIRMED') && /^Phase 89:/.test(o.previous_status_reason_before_wave6a || o.status_reason || ''));
 const phase89Offers = registryDoc.offers.filter(o => o.status === 'ACTIVE' && /^Phase 89:/.test(o.status_reason || ''));
-const baselineOffers = registryDoc.offers.filter(o => o.status === 'ACTIVE' && !/^Phase (?:89|9[02345]|1[01][0-9]):/.test(o.status_reason || ''));
+const baselineOffers = registryDoc.offers.filter(o => (o.status === 'ACTIVE' || o.status === 'INCORRECT_MATCH_CONFIRMED') && !/^Phase (?:89|9[02345]|1[01][0-9]):/.test(o.previous_status_reason_before_wave6a || o.status_reason || ''));
 
 test('Phase 89 — 1. registry expands past +300 goal while preserving baseline 698 ACTIVE & 34 SUSPENDED', () => {
   assert.strictEqual(MAX_PILOT_ACTIVE_OFFERS, null);
@@ -48,7 +49,7 @@ test('Phase 89 — 1. registry expands past +300 goal while preserving baseline 
   assert.strictEqual(registryDoc.policy.production_activation_allowed, true);
 
   assert.strictEqual(baselineOffers.length, 698, 'All 698 Phase 88 baseline ACTIVE offers remain preserved');
-  assert.strictEqual(phase89Offers.length, 880);
+  assert.strictEqual(phase89OffersAll.length, 880);
   assert.ok(phase89Offers.length >= 300, `Expected >= 300 new ACTIVE offers, got ${phase89Offers.length}`);
   assert.ok(activeOffers.length >= 1578);
   assert.ok(registryDoc.metrics.active >= 1578);
@@ -92,7 +93,7 @@ test('Phase 89 — 2. every new offer passes TwoGateVerifier, mismatch guard, NL
     assert.strictEqual(offer.shipping_to_nl_status, 'SHIPS_TO_NL_CONFIRMED');
     assert.strictEqual(offer.shipping_destination_country, 'NL');
     assert.strictEqual(offer.ean_gtin, null);
-    assert.strictEqual(offer.is_multipack, false);
+    assert.strictEqual(Boolean(offer.is_multipack), Number(offer.package_quantity) > 1);
     if (mkt === 'amazon.nl') {
       assert.strictEqual(offer.item_price, null);
       assert.strictEqual(offer.shipping_cost_nl, null);

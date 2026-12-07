@@ -4,6 +4,7 @@ import crypto from 'crypto';
 import zlib from 'zlib';
 
 import { PartNormalizer, FITMENT_SCOPES } from './PartNormalizer.js';
+import { PartNameNormalizer } from './PartNameNormalizer.js';
 import { SparePartsWorldSource } from './sources/SparePartsWorldSource.js';
 import { OfficialStihlSource } from './sources/OfficialStihlSource.js';
 import { DiySparePartsSource } from './sources/DiySparePartsSource.js';
@@ -550,7 +551,7 @@ export class PartsHarvesterEngine {
             part_number: pNum,
             part_number_display: p.part_number_display,
             part_name: p.part_name_raw,
-            part_name_normalized: p.part_name_normalized,
+            part_name_normalized: PartNameNormalizer.normalizeDisplayName(p.part_name_raw, pNum) || p.part_name_normalized,
             source_count: 1,
             sources: [p.source_id]
           });
@@ -582,7 +583,7 @@ export class PartsHarvesterEngine {
 
           if (p.source_id === 'official_stihl') {
             existing.part_name = p.part_name_raw;
-            existing.part_name_normalized = p.part_name_normalized;
+            existing.part_name_normalized = PartNameNormalizer.normalizeDisplayName(p.part_name_raw, pNum) || p.part_name_normalized;
           }
         }
 
@@ -748,6 +749,8 @@ export class PartsHarvesterEngine {
         fs.mkdirSync(this.outputDir, { recursive: true });
       }
       fs.writeFileSync(path.join(this.outputDir, 'parts_catalog.json'), JSON.stringify(partsCatalogDoc, null, 2), 'utf8');
+      const localizationBacklog = PartNameNormalizer.collectTranslationBacklog(sortedParts);
+      fs.writeFileSync(path.join(this.outputDir, 'parts_translation_backlog.json'), JSON.stringify(localizationBacklog, null, 2), 'utf8');
       fs.writeFileSync(path.join(this.outputDir, 'model_part_fitments.json'), JSON.stringify(modelPartFitmentsDoc, null, 2), 'utf8');
       fs.writeFileSync(path.join(this.outputDir, 'part_fitment_evidence.json'), JSON.stringify(partFitmentEvidenceDoc, null, 2), 'utf8');
       fs.writeFileSync(path.join(this.outputDir, 'parts_sources.json'), JSON.stringify(partsSourcesDoc, null, 2), 'utf8');
@@ -1084,7 +1087,7 @@ export class PartsHarvesterEngine {
                 part_number: pNum,
                 part_number_display: p.part_number_display,
                 part_name: p.part_name_raw,
-                part_name_normalized: p.part_name_normalized,
+                part_name_normalized: PartNameNormalizer.normalizeDisplayName(p.part_name_raw, pNum) || p.part_name_normalized,
                 source_count: 1,
                 sources: ['sparepartsworld']
               });
@@ -1219,7 +1222,7 @@ export class PartsHarvesterEngine {
             part_number: pNum,
             part_number_display: op.part_number_display,
             part_name: op.part_name_raw,
-            part_name_normalized: op.part_name_normalized,
+            part_name_normalized: PartNameNormalizer.normalizeDisplayName(op.part_name_raw, pNum) || op.part_name_normalized,
             source_count: 1,
             sources: ['official_stihl']
           });
@@ -1231,7 +1234,7 @@ export class PartsHarvesterEngine {
           }
           // Official source name precedence
           existing.part_name = op.part_name_raw;
-          existing.part_name_normalized = op.part_name_normalized;
+          existing.part_name_normalized = PartNameNormalizer.normalizeDisplayName(op.part_name_raw, pNum) || op.part_name_normalized;
         }
 
         // Canonical Fitment Entry with Official Precedence
@@ -1439,6 +1442,8 @@ export class PartsHarvesterEngine {
         'parts',
         sortedParts
       );
+      const localizationBacklog = PartNameNormalizer.collectTranslationBacklog(sortedParts);
+      fs.writeFileSync(path.join(this.outputDir, 'parts_translation_backlog.json'), JSON.stringify(localizationBacklog, null, 2), 'utf8');
 
       await writeGzipJsonlShardedArray(
         this.outputDir,

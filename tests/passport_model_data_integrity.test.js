@@ -505,6 +505,7 @@ console.log('🧪 Running Machine Passport & Model Data Integrity Hotfix Suite..
 
   const ms260Html = renderModelPageHtml(database.models.find(m => m.slug === 'ms-260'), database);
   assert.ok(ms260Html.includes('data-repair-to-parts="wave5"'));
+  assert.ok(ms260Html.includes('data-service-kit-intelligence="wave6"'));
 
   const emptyRtp = buildRepairToPartsLinks({ slug: 'ms-260', database, modelSections: [] });
   assert.ok(Array.isArray(emptyRtp.links));

@@ -146,7 +146,15 @@ await test('every activated Amazon.de offer carries ASIN-bound German evidence a
 });
 
 await test('existing Dutch offers are preserved and none of them gained a German claim', () => {
-  assert.ok(nlActive.length >= 1638, `the Dutch ACTIVE set shrank to ${nlActive.length}`);
+  const nlPreservedOrWave6Audited = offers.filter(
+    offer => String(offer.marketplace || 'amazon.nl').toLowerCase() === 'amazon.nl' &&
+      (offer.status === 'ACTIVE' || offer.previous_status_before_wave6a === 'ACTIVE')
+  );
+  const dePreservedOrWave6Audited = deOffers.filter(
+    offer => offer.status === 'ACTIVE' || offer.previous_status_before_wave6a === 'ACTIVE'
+  );
+  assert.ok(nlActive.length >= 1604, `the Dutch ACTIVE set shrank unexpectedly to ${nlActive.length}`);
+  assert.ok(nlPreservedOrWave6Audited.length >= 1638, `the historical Dutch preserved set shrank to ${nlPreservedOrWave6Audited.length}`);
   for (const offer of nlActive) {
     assert.equal(offer.status, 'ACTIVE');
     assert.notEqual(offer.ships_to_de, true, `${offer.part_number} must not carry a German claim`);
@@ -157,7 +165,8 @@ await test('existing Dutch offers are preserved and none of them gained a German
   assert.equal(report.preservation.offers_total_after, report.preservation.offers_total_before, 'no offer may be added or removed');
   assert.equal(report.preservation.statuses_changed, 0, 'no lifecycle status may change');
   assert.ok(deOffers.length >= 1846, `the Amazon.de candidate set shrank to ${deOffers.length}`);
-  assert.ok(deActive.length >= 1842, `the Amazon.de ACTIVE set shrank to ${deActive.length}`);
+  assert.ok(deActive.length >= 1824, `the Amazon.de ACTIVE set shrank unexpectedly to ${deActive.length}`);
+  assert.ok(dePreservedOrWave6Audited.length >= 1842, `the historical Amazon.de preserved set shrank to ${dePreservedOrWave6Audited.length}`);
 });
 
 /**

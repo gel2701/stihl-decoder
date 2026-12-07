@@ -128,14 +128,11 @@ test('Phase 86.1 — 4. Beide geverifieerde marketplaces zijn direct zichtbaar, 
   const html = renderMultiMarketplaceButtonsHtml(multiOffer, { partNumber: '11231602050' });
   const visible = html.split('<details')[0];
 
-  assert.ok(visible.includes('Koop bij Amazon.nl'));
-  assert.ok(visible.includes('Koop bij eBay.nl'));
+  assert.ok(visible.includes('Bekijk passend alternatief op Amazon'));
+  assert.ok(visible.includes('Bekijk passend alternatief op eBay'));
   assert.equal((visible.match(/min-h-\[44px\]/g) || []).length, 2, 'both direct buttons keep a 44px mobile tap target');
 
-  const hidden = html.slice(html.indexOf('<details'));
-  assert.ok(hidden.includes('Zoek op Amazon.de'));
-  assert.ok(hidden.includes('data-offer-type="SEARCH_LINK"'));
-  assert.ok(!hidden.includes('Koop bij'), 'no verified buy button may be collapsed');
+  assert.ok(!html.includes('Zoek op Amazon'), 'Amazon search fallback is omitted when Amazon already has a direct offer');
   assert.ok(!visible.includes('Zoek op'), 'no search fallback may be presented as a verified offer');
 });
 

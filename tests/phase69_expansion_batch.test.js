@@ -169,9 +169,9 @@ test('Phase 69D: 4. Unlimited production capacity and 18+ active verified offers
     '00003503500'  // fuel filter
   ];
   for (const kp of keyParts) {
-    const offer = registry.offers.find(o => o.part_number === kp);
-    assert.ok(offer, `Expansion part ${kp} must be active in registry`);
-    assert.equal(offer.status, 'ACTIVE');
+    const activeOffer = registry.offers.find(o => o.part_number === kp && o.status === 'ACTIVE');
+    assert.ok(activeOffer, `Expansion part ${kp} must have an ACTIVE offer in registry`);
+    assert.equal(activeOffer.status, 'ACTIVE');
   }
 
   // Verify audit corrections: UNVERIFIABLE parts recorded and not in active registry

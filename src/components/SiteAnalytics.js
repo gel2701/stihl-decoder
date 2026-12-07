@@ -92,14 +92,30 @@
         var deviceType = isMobile ? 'mobile' : 'desktop';
         var placement = (data && data.placement) || ((data && data.product_verified) ? 'verified_product_card' : 'guide_content');
         var eventId = 'aff_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
+        var linkType = (data && data.link_type) || ((data && data.offer_type === 'SEARCH_LINK') ? 'SEARCH_FALLBACK' : 'DIRECT_OFFER');
+        var offerPosition = (data && data.offer_position != null) ? Number(data.offer_position) : null;
+        var sectionContext = (data && data.section_context) || null;
+        var modelName = (data && data.model) || null;
+        var marketplace = (data && data.marketplace) || 'amazon.nl';
+        var partNumber = (data && data.part_number) || '';
+        var isGenuineOem = (data && typeof data.is_genuine_oem === 'boolean') ? data.is_genuine_oem : (data && data.condition === 'ORIGINAL' ? true : null);
+        var packageClass = (data && data.package_class) || null;
         var payload = JSON.stringify({
           event_id: eventId,
           provider: (data && data.provider) || 'amazon',
-          marketplace: (data && data.marketplace) || 'amazon.nl',
-          part_number: (data && data.part_number) || '',
+          marketplace: marketplace,
+          part_number: partNumber,
+          model: modelName,
+          model_slug: (data && data.model_slug) || null,
+          section_context: sectionContext,
+          wave_identifier: (data && data.wave_identifier) || null,
           offer_type: (data && data.offer_type) || 'MANUAL_ASIN',
           match_type: (data && data.match_type) || 'MANUAL_ASIN',
-          offer_position: (data && data.offer_position != null) ? Number(data.offer_position) : null,
+          link_type: linkType,
+          offer_position: offerPosition,
+          is_genuine_oem: isGenuineOem,
+          package_class: packageClass,
+          revenue_status: 'OUTBOUND_CLICK_UNCONFIRMED',
           asin_if_known: (data && data.asin_if_known) || null,
           product_verified: Boolean(data && data.product_verified),
           destination_url: el ? el.href : null,
@@ -109,6 +125,21 @@
           is_mobile: isMobile,
           is_test: isTest ? 1 : 0
         });
+        if (!testMode && typeof window.gtag === 'function') {
+          window.gtag('event', 'affiliate_click', {
+            event_category: 'commercial_outbound',
+            model: modelName || '',
+            part_number: partNumber,
+            marketplace: marketplace,
+            offer_position: offerPosition,
+            section_context: sectionContext || placement,
+            link_type: linkType,
+            is_genuine_oem: isGenuineOem,
+            package_class: packageClass || '',
+            revenue_status: 'OUTBOUND_CLICK_UNCONFIRMED',
+            transport_type: 'beacon'
+          });
+        }
         if (navigator.sendBeacon) {
           navigator.sendBeacon('/api/affiliate/track', new Blob([payload], { type: 'application/json' }));
         } else if (window.fetch) {

@@ -71,8 +71,8 @@ test('84.1 an eBay buy button is labelled and tracked as eBay, not Amazon', () =
   assert.ok(anchors.length > 0, 'eBay link must be rendered');
 
   for (const anchor of anchors) {
-    assert.ok(!anchor.includes('Bekijk op Amazon'), 'eBay button must not be labelled Amazon');
-    assert.ok(anchor.includes('Bekijk op ebay.nl'), `label must name ebay.nl: ${anchor.slice(0, 200)}`);
+    assert.ok(!anchor.includes('Amazon'), 'eBay button must not be labelled Amazon');
+    assert.ok(/op eBay|ebay\.nl/i.test(anchor), `label must name eBay: ${anchor.slice(0, 200)}`);
     assert.ok(anchor.includes('data-provider="ebay"'));
     assert.ok(anchor.includes('data-marketplace="ebay.nl"'));
     assert.ok(anchor.includes(`campid=${CAMPAIGN}`));
@@ -100,8 +100,8 @@ test('84.3 a mixed card shows both providers with their own labels', () => {
   const html = render([ebayOffer, amazonOffer]);
   const ebayAnchors = anchorFor(html, 'ebay.nl/itm/400708060362');
   const amazonAnchors = anchorFor(html, 'tag=srihldecoder2-21');
-  assert.ok(ebayAnchors.every(anchor => !anchor.includes('Bekijk op Amazon')));
-  assert.ok(ebayAnchors.some(anchor => anchor.includes('Bekijk op ebay.nl')));
+  assert.ok(!ebayAnchors.some(anchor => anchor.includes('Amazon')));
+  assert.ok(ebayAnchors.some(anchor => /op eBay|ebay\.nl/i.test(anchor)));
   assert.ok(amazonAnchors.every(anchor => !anchor.includes('ebay.nl')));
   assert.ok(html.includes('data-provider="ebay"'));
   assert.ok(html.includes('data-provider="amazon"'));

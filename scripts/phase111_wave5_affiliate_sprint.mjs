@@ -182,25 +182,37 @@ function loadMergedAmazonCaches() {
 
 function loadEbayGtinsAndActive() {
   const store = loadEbayOfferStore(path.join(ROOT, 'data', 'affiliate', 'ebay_offers.json'));
-  const gtins = new Map();
+  const gtins = new Map(); // pn -> Map(gtin -> { gtin, source_url, title, checked_at })
+  const activeOffersByPart = new Map();
   const activeParts = new Set();
   for (const o of (store.offers || [])) {
     if (o.status !== 'ACTIVE') continue;
     const pn = PartNormalizer.normalizePartNumber(o.part_number);
     if (!pn) continue;
     activeParts.add(pn);
+    if (!activeOffersByPart.has(pn)) activeOffersByPart.set(pn, o);
     const g = String(o.gtin || '').replace(/\D/g, '');
     if (g && validateGtin(g).valid) {
-      if (!gtins.has(pn)) gtins.set(pn, new Set());
-      gtins.get(pn).add(g);
+      if (!gtins.has(pn)) gtins.set(pn, new Map());
+      if (!gtins.get(pn).has(g)) {
+        const indUrl = (Array.isArray(o.verifiable_evidence_sources) ? o.verifiable_evidence_sources.find(s => s?.url && !/amazon\./i.test(s.url))?.url : null)
+          || o.ebay_url || o.offer_url || o.affiliate_url || null;
+        gtins.get(pn).set(g, {
+          gtin: g,
+          source_url: indUrl,
+          title: o.title || o.product_title || `eBay vermelding STIHL ${formatPart(pn)}`,
+          checked_at: o.checked_at || o.updated_at || null
+        });
+      }
     }
   }
-  return { gtins, activeParts, ebayTotalActive: (store.offers || []).filter(o => o.status === 'ACTIVE').length };
+  return { gtins, activeOffersByPart, activeParts, ebayTotalActive: (store.offers || []).filter(o => o.status === 'ACTIVE').length };
 }
 
 function loadArchiveDossiers() {
   const p94 = readJson(path.join(ROOT, 'output', 'phase94', 'evidence_enrichment.json'), { dossiers: {} }).dossiers || {};
   const ghsRecords = readJson(path.join(ROOT, 'data', 'sources', 'ghs_stihl_source_ledger.json'), { records: [] }).records || [];
+  const skCache = readJson(path.join(ROOT, 'data', 'candidate_evidence', 'wave5_service_kits_cache.json'), { kits: [] });
   const merged = { ...p94 };
   for (const r of ghsRecords) {
     const pn = PartNormalizer.normalizePartNumber(r.part_number || r.mpn);
@@ -210,16 +222,31 @@ function loadArchiveDossiers() {
         ...(merged[pn] || {}),
         part_number: pn,
         ghs_source_url: r.source_url || r.original_source_url,
-        ghs_snapshot_url: r.archive_snapshot_url || null
+        ghs_snapshot_url: r.archive_snapshot_url || null,
+        retrieved_at: r.retrieved_at || r.snapshot_timestamp || r.checked_at || null
       };
     }
+  }
+  for (const kit of (skCache.kits || [])) {
+    const pn = PartNormalizer.normalizePartNumber(kit.part_number);
+    if (!pn || !kit.url) continue;
+    merged[pn] = {
+      ...(merged[pn] || {}),
+      official_kit_url: kit.url,
+      official_kit_title: kit.title || `STIHL Service Kit ${kit.kit_number || ''}`,
+      official_kit_checked_at: skCache.fetched_at || null
+    };
   }
   return merged;
 }
 
-function buildOfferRecord({ pn, mkt, asin, brand, classification, check, matchedGtin, dealerRec, archiveDossier, catalogNames, partModelsMap, usedKillSwitches, existingNote }) {
-  const TODAY = new Date().toISOString().split('T')[0];
+function buildOfferRecord({ pn, mkt, asin, brand, classification, check, matchedGtinMeta, dealerRec, archiveDossier, ebayOffer, catalogNames, partModelsMap, usedKillSwitches, existingNote, activateAllowed = true }) {
   const NOW = new Date().toISOString();
+  const evidenceTs = check.checked_at || null;
+  const evidenceDate = evidenceTs ? String(evidenceTs).split('T')[0] : NOW.split('T')[0];
+  const shippingCheckedTs = check.shipping_checked_at || evidenceTs || null;
+  const shippingCheckedDate = shippingCheckedTs ? String(shippingCheckedTs).split('T')[0] : evidenceDate;
+  const matchedGtin = matchedGtinMeta?.gtin || null;
   const formatted = formatPart(pn);
   const catalogName = catalogNames[pn] || `STIHL onderdeel ${formatted}`;
   const listingTitle = scrubGeoSafe(check.title || '');
@@ -232,22 +259,33 @@ function buildOfferRecord({ pn, mkt, asin, brand, classification, check, matched
 
   const dealerHit = Array.isArray(dealerRec?.hits) && dealerRec.hits.length > 0 ? dealerRec.hits[0] : null;
   const ghsArchiveUrl = archiveDossier?.ghs_source_url || null;
+  const officialKitUrl = archiveDossier?.official_kit_url || null;
+  const ebayIndUrl = ebayOffer ? (ebayOffer.ebay_url || ebayOffer.offer_url || ebayOffer.affiliate_url || null) : null;
+
   const sources = [{
     type: 'AMAZON_PRODUCT_PAGE',
     url: AMAZON_URL(mkt, asin),
     title: listingTitle.slice(0, 180),
-    claim: `Live ${mkt}-vermelding ${asin} toont "${listingTitle.slice(0, 140)}"${matchedGtin ? ` met extern geverifieerde GTIN ${matchedGtin} en STIHL-vermelding ${formatted}` : ` met het exacte onderdeelnummer ${formatted}`}; de pagina bevestigt verzending naar Nederlands afleveradres op ${TODAY}.`,
-    checked_at: check.checked_at || NOW,
+    claim: `Live ${mkt}-vermelding ${asin} toont "${listingTitle.slice(0, 140)}"${matchedGtin ? ` met extern geverifieerde GTIN ${matchedGtin} en STIHL-vermelding ${formatted}` : ` met het exacte onderdeelnummer ${formatted}`}; de pagina bevestigde verzending naar Nederlands afleveradres op ${shippingCheckedDate}.`,
+    checked_at: evidenceTs,
     delivery_to_nl: true,
     seller_byline: scrubGeoSafe(check.byline || brand)
   }];
-  if (dealerHit && dealerRec.source_url) {
+  if (officialKitUrl) {
+    sources.push({
+      type: 'OFFICIAL_MANUFACTURER_CATALOG',
+      url: officialKitUrl,
+      title: archiveDossier.official_kit_title || `STIHL Onderhoudsset ${formatted}`,
+      claim: `Officiële STIHL-documentatie koppelt onderhoudssetnummer ${formatted} direct aan de bijbehorende machines.`,
+      checked_at: archiveDossier.official_kit_checked_at || '2026-12-07T00:00:00.000Z'
+    });
+  } else if (dealerHit && dealerRec.source_url) {
     sources.push({
       type: 'INDEPENDENT_DEALER_CATALOG',
       url: dealerRec.source_url,
       title: String(dealerHit).slice(0, 160),
       claim: `Onafhankelijke STIHL-onderdelendealer vermeldt onderdeel ${formatted}.`,
-      checked_at: dealerRec.checked_at || NOW
+      checked_at: dealerRec.checked_at || dealerRec.fetched_at || null
     });
   } else if (ghsArchiveUrl) {
     sources.push({
@@ -255,17 +293,28 @@ function buildOfferRecord({ pn, mkt, asin, brand, classification, check, matched
       url: ghsArchiveUrl,
       title: `GHS STIHL Source Ledger (${formatted})`,
       claim: `Autoritatieve lokale dealercatalogus registreert STIHL-onderdeel ${formatted}.`,
-      checked_at: NOW
+      checked_at: archiveDossier.retrieved_at || null
+    });
+  } else if (ebayIndUrl) {
+    sources.push({
+      type: 'INDEPENDENT_EBAY_OEM_CORROBORATION',
+      url: ebayIndUrl,
+      title: ebayOffer.title || `STIHL ${formatted} eBay-referentie`,
+      claim: `Onafhankelijk geverifieerde eBay-aanbieding bevestigt STIHL OEM-onderdeelnummer ${formatted}.`,
+      checked_at: ebayOffer.checked_at || ebayOffer.updated_at || null
     });
   }
   if (matchedGtin) {
-    sources.push({
-      type: 'INDEPENDENT_EAN_GTIN_CORROBORATION',
-      url: AMAZON_URL(mkt, asin),
-      title: `GS1 GTIN ${matchedGtin} voor STIHL ${formatted}`,
-      claim: `Onafhankelijk geverifieerde GTIN/EAN ${matchedGtin} komt overeen tussen externe STIHL-vermelding en ${asin}.`,
-      checked_at: TODAY
-    });
+    const gtinSourceUrl = matchedGtinMeta.source_url || ghsArchiveUrl || officialKitUrl || (dealerHit && dealerRec.source_url) || null;
+    if (gtinSourceUrl) {
+      sources.push({
+        type: 'INDEPENDENT_EAN_GTIN_CORROBORATION',
+        url: gtinSourceUrl,
+        title: `GS1 GTIN ${matchedGtin} voor STIHL ${formatted} (${matchedGtinMeta.title || 'onafhankelijke bron'})`.slice(0, 180),
+        claim: `Onafhankelijk geregistreerde GTIN/EAN ${matchedGtin} komt overeen tussen externe STIHL-vermelding en Amazon-vermelding ${asin}.`,
+        checked_at: matchedGtinMeta.checked_at || null
+      });
+    }
   }
 
   const mktCode = mkt === 'amazon.de' ? 'DE' : 'NL';
@@ -276,6 +325,7 @@ function buildOfferRecord({ pn, mkt, asin, brand, classification, check, matched
     killSwitchId = `KILL-P111-${mktCode}-${pn}-${asin}-${ksSuffix}`;
   }
 
+  const independentEvidenceUrl = officialKitUrl || (dealerHit && dealerRec.source_url) || ghsArchiveUrl || matchedGtinMeta?.source_url || ebayIndUrl || AMAZON_URL(mkt, asin);
   const record = {
     part_number: pn,
     part_number_formatted: formatted,
@@ -298,28 +348,30 @@ function buildOfferRecord({ pn, mkt, asin, brand, classification, check, matched
     model_compatibility: models,
     machine_compatibility: [...models],
     pilot_eligible: true,
-    pilot_active: true,
+    pilot_active: activateAllowed,
     kill_switch_id: killSwitchId,
     compatibility_proof: `${mkt}-vermelding ${asin} (${brand}) koppelt "${listingTitle.slice(0, 110)}" expliciet aan STIHL ${formatted}.`,
-    asin_product_identity_proof: `Controle van ${AMAZON_URL(mkt, asin)} bevestigt ASIN ${asin}, merk ${brand} en exact onderdeelnummer ${formatted}${matchedGtin ? ` + GTIN ${matchedGtin}` : ''}.`,
-    independent_evidence_url: (dealerHit && dealerRec.source_url) || ghsArchiveUrl || AMAZON_URL(mkt, asin),
+    asin_product_identity_proof: `Controle van ${AMAZON_URL(mkt, asin)} (${evidenceDate}) bevestigt ASIN ${asin}, merk ${brand} en exact onderdeelnummer ${formatted}${matchedGtin ? ` + GTIN ${matchedGtin}` : ''}.`,
+    independent_evidence_url: independentEvidenceUrl,
     direct_affiliate_url: `${AMAZON_URL(mkt, asin)}?tag=${tag}`,
     search_fallback_url: `https://www.${mkt}/s?k=STIHL+${encodeURIComponent(formatted)}&tag=${tag}`,
     verifiable_evidence_sources: sources,
-    verification_date: TODAY,
+    verification_date: evidenceDate,
+    adjudicated_at: NOW,
+    activated_at: activateAllowed ? NOW : null,
     shipping_to_nl_status: 'SHIPS_TO_NL_CONFIRMED',
     shipping_destination_country: 'NL',
-    shipping_checked_at: TODAY,
+    shipping_checked_at: shippingCheckedDate,
     shipping_evidence_url: AMAZON_URL(mkt, asin),
     shipping_evidence_description: `${mkt}-vermelding bevestigt levering naar Nederlands postcodegebied (${delivRaw.slice(0, 90)}).`,
     availability_audit: {
       verdict: 'LISTING_LIVE',
-      method: 'CACHED_TWO_GATE_WAVE5_SPRINT',
-      checked_at: check.checked_at || NOW,
+      method: check.checked_at && !check._isLiveRun ? 'CACHED_TWO_GATE_WAVE5_SPRINT' : 'LIVE_TWO_GATE_CHECK',
+      checked_at: evidenceTs,
       http_status: 200
     },
-    status: 'ACTIVE',
-    status_reason: `Phase 111: Wave 5 ${mkt}-vermelding met exact STIHL-nummer ${formatted}${matchedGtin ? ` en gecorroboreerde GTIN ${matchedGtin}` : ''} en bevestigde NL-levering.${existingNote ? ' ' + existingNote : ''}`,
+    status: activateAllowed ? 'ACTIVE' : 'VERIFIED',
+    status_reason: `Phase 111: ${mkt}-vermelding met exact STIHL-nummer ${formatted}${matchedGtin ? ` en extern gecorroboreerde GTIN ${matchedGtin}` : ''} en bevestigde NL-levering (${evidenceDate}).${existingNote ? ' ' + existingNote : ''}`,
     supersedes_asin: null,
     updated_at: NOW
   };
@@ -330,11 +382,24 @@ function buildOfferRecord({ pn, mkt, asin, brand, classification, check, matched
   return record;
 }
 
-function adjudicateCandidates({ registry, catalogSet, catalogNames, partModelsMap, checks, searches, dealer, ebayGtins, archiveDossiers }) {
+function adjudicateCandidates({ registry, catalogSet, catalogNames, partModelsMap, checks, searches, dealer, ebayGtins, ebayOffersByPart, archiveDossiers }) {
   const beforeActive = registry.offers.filter(o => o.status === 'ACTIVE');
   const beforeUnique = new Set(beforeActive.map(o => o.part_number));
   const beforeNl = beforeActive.filter(o => !o.marketplace || o.marketplace === 'amazon.nl').length;
   const beforeDe = beforeActive.filter(o => o.marketplace === 'amazon.de').length;
+
+  const activateAllowed = registry.policy?.production_activation_allowed === true;
+  const globalCap = typeof registry.policy?.max_active_offers_allowed === 'number' ? registry.policy.max_active_offers_allowed : null;
+  const perMktCap = {
+    'amazon.nl': typeof registry.policy?.max_active_offers_per_marketplace?.['amazon.nl'] === 'number'
+      ? registry.policy.max_active_offers_per_marketplace['amazon.nl']
+      : globalCap,
+    'amazon.de': typeof registry.policy?.max_active_offers_per_marketplace?.['amazon.de'] === 'number'
+      ? registry.policy.max_active_offers_per_marketplace['amazon.de']
+      : globalCap
+  };
+  let curTotalActive = beforeActive.length;
+  const curMktActive = { 'amazon.nl': beforeNl, 'amazon.de': beforeDe };
 
   const activeBySlot = new Map();
   const activeByAsin = new Map();
@@ -387,13 +452,14 @@ function adjudicateCandidates({ registry, catalogSet, catalogNames, partModelsMa
       const hasDirectMpn = digits(fullText).includes(pn);
       const mentionsStihl = /\bstihl\b/i.test(fullText);
 
-      let matchedGtin = null;
+      let matchedGtinMeta = null;
       const candGtins = ebayGtins.get(pn);
       if (candGtins && candGtins.size > 0 && mentionsStihl) {
         for (const num of (fullText.match(/\b\d{8,14}\b/g) || [])) {
-          if (candGtins.has(num) && validateGtin(num).valid) { matchedGtin = num; break; }
+          if (candGtins.has(num) && validateGtin(num).valid) { matchedGtinMeta = candGtins.get(num); break; }
         }
       }
+      const matchedGtin = matchedGtinMeta?.gtin || null;
 
       if (COMPLETE_MACHINE_RE.test(check.title || '') && !/\b(?:onderdeel|part|spare|ersatz)\b/i.test(check.title || '')) {
         bumpRej('COMPLETE_MACHINE_NOT_PART');
@@ -435,6 +501,10 @@ function adjudicateCandidates({ registry, catalogSet, catalogNames, partModelsMa
       }
       if (!check.hasAddCart) { bumpRej('NO_ADD_CART'); continue; }
 
+      const capReached = (globalCap !== null && curTotalActive >= globalCap)
+        || (perMktCap[mkt] !== null && curMktActive[mkt] >= perMktCap[mkt]);
+      const allowPromoteActive = activateAllowed && !capReached;
+
       const classification = classifyBrand(brand, check);
       const previous = registry.offers.find(
         o => o.part_number === pn &&
@@ -443,10 +513,12 @@ function adjudicateCandidates({ registry, catalogSet, catalogNames, partModelsMa
       );
       const existingNote = (previous && previous.asin !== asin) ? `Vervangt eerdere vermelding ${previous.asin}.` : '';
       const record = buildOfferRecord({
-        pn, mkt, asin, brand, classification, check: checkWithSpecs, matchedGtin,
+        pn, mkt, asin, brand, classification, check: checkWithSpecs, matchedGtinMeta,
         dealerRec: dealer[pn] || null,
         archiveDossier: archiveDossiers[pn] || null,
-        catalogNames, partModelsMap, usedKillSwitches, existingNote
+        ebayOffer: ebayOffersByPart.get(pn) || null,
+        catalogNames, partModelsMap, usedKillSwitches, existingNote,
+        activateAllowed: allowPromoteActive
       });
 
       const verif = TwoGateVerifier.verifyOffer(record, { catalogPartMap: catalogSet, expectedTag: TAGS[mkt] });
@@ -455,8 +527,12 @@ function adjudicateCandidates({ registry, catalogSet, catalogNames, partModelsMa
       record.gate_1_technical = verif.gate1;
       record.gate_2_product = verif.gate2;
       usedKillSwitches.add(record.kill_switch_id);
-      activeBySlot.set(slot, asin);
-      activeByAsin.set(`${mkt}|${asin}`, pn);
+      if (allowPromoteActive) {
+        activeBySlot.set(slot, asin);
+        activeByAsin.set(`${mkt}|${asin}`, pn);
+        curTotalActive++;
+        curMktActive[mkt] = (curMktActive[mkt] || 0) + 1;
+      }
 
       const exIdx = registry.offers.findIndex(o => o.part_number === pn && (o.marketplace || 'amazon.nl') === mkt && o.asin === asin);
       if (exIdx >= 0) registry.offers[exIdx] = record;
@@ -611,24 +687,74 @@ async function liveProbeMissingPriorityParts({ catalogSet, checks, searches, reg
 async function main() {
   const { catalogSet, catalogNames, partModelsMap } = await loadCatalogAndFitments();
   const { checks, searches, dealer } = loadMergedAmazonCaches();
-  const { gtins: ebayGtins, activeParts: ebayActiveParts, ebayTotalActive } = loadEbayGtinsAndActive();
+  const { gtins: ebayGtins, activeOffersByPart: ebayOffersByPart, activeParts: ebayActiveParts, ebayTotalActive } = loadEbayGtinsAndActive();
   const archiveDossiers = loadArchiveDossiers();
   const registry = readJson(REGISTRY_PATH, { offers: [], policy: {}, metrics: {} });
 
-  const liveResult = await liveProbeMissingPriorityParts({ catalogSet, checks, searches, registry });
-  const outcome = adjudicateCandidates({ registry, catalogSet, catalogNames, partModelsMap, checks, searches, dealer, ebayGtins, archiveDossiers });
+  const repairOnly = process.argv.includes('--repair-phase111');
+  let repairedCount = 0;
+  const repairedDetails = [];
+  if (repairOnly) {
+    const usedKs = new Set();
+    for (let i = 0; i < registry.offers.length; i++) {
+      const orig = registry.offers[i];
+      if (!String(orig.kill_switch_id || '').startsWith('KILL-P111')) continue;
+      const mkt = orig.marketplace || 'amazon.nl';
+      const check = checks[mkt]?.[orig.asin];
+      if (!check) continue;
+      const pn = orig.part_number;
+      const rebuilt = buildOfferRecord({
+        pn,
+        mkt,
+        asin: orig.asin,
+        brand: orig.brand,
+        classification: orig.oem_brand_classification,
+        check,
+        matchedGtinMeta: orig.ean_gtin && ebayGtins.get(pn)?.get(orig.ean_gtin) ? ebayGtins.get(pn).get(orig.ean_gtin) : null,
+        dealerRec: dealer[pn] || null,
+        archiveDossier: archiveDossiers[pn] || null,
+        ebayOffer: ebayOffersByPart.get(pn) || null,
+        catalogNames,
+        partModelsMap,
+        usedKillSwitches: usedKs,
+        existingNote: '',
+        activateAllowed: orig.status === 'ACTIVE'
+      });
+      rebuilt.kill_switch_id = orig.kill_switch_id;
+      rebuilt.supersedes_asin = orig.supersedes_asin || null;
+      const verif = TwoGateVerifier.verifyOffer(rebuilt, { catalogPartMap: catalogSet, expectedTag: TAGS[mkt] });
+      if (verif.passed) {
+        rebuilt.gate_1_technical = verif.gate1;
+        rebuilt.gate_2_product = verif.gate2;
+        registry.offers[i] = rebuilt;
+        repairedCount++;
+        repairedDetails.push({
+          part_number: pn,
+          asin: orig.asin,
+          marketplace: mkt,
+          old_verification_date: orig.verification_date,
+          new_verification_date: rebuilt.verification_date,
+          shipping_checked_at: rebuilt.shipping_checked_at,
+          sources: rebuilt.verifiable_evidence_sources.map(s => s.type)
+        });
+      }
+    }
+    if (repairedCount > 0) writeJsonAtomic(REGISTRY_PATH, registry);
+    console.log(JSON.stringify({ repairOnly: true, repairedCount, repairedDetails }, null, 2));
+    return;
+  }
 
-  // Update registry metadata preserving existing policy structure
+  const liveResult = await liveProbeMissingPriorityParts({ catalogSet, checks, searches, registry });
+  const outcome = adjudicateCandidates({ registry, catalogSet, catalogNames, partModelsMap, checks, searches, dealer, ebayGtins, ebayOffersByPart, archiveDossiers });
+
+  // Respect existing policy flags and limits — never mutate authorization or ceiling policy!
   const activeAll = registry.offers.filter(o => o.status === 'ACTIVE');
   const activeUniqueSet = new Set(activeAll.map(o => o.part_number));
   registry.phase = '111_wave5';
   registry.generated_at = new Date().toISOString();
   registry.policy = {
     ...registry.policy,
-    production_activation_allowed: true,
-    pilot_activated_parts: Array.from(activeUniqueSet).sort(),
-    max_active_offers_allowed: null,
-    max_active_offers_per_marketplace: { 'amazon.nl': null, 'amazon.de': null }
+    pilot_activated_parts: Array.from(activeUniqueSet).sort()
   };
   registry.metrics = {
     total_registered: registry.offers.length,

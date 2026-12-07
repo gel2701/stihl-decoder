@@ -89,6 +89,12 @@ export const WHITELISTED_METADATA_KEYS = [
   'is_mobile',
   'click_target',
   'offer_reference',
+  'offer_position',
+  'link_type',
+  'is_genuine_oem',
+  'package_class',
+  'revenue_status',
+  'event_id',
   'automation_reason',
   'visibility_state'
 ];

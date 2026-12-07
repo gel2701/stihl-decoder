@@ -288,7 +288,7 @@ test('Phase 59E — 9. Server-Side Rendering (SSR) HTML Simulation', async () =>
   // 1. Default disabled state: must render Search Fallback
   const defaultHtml = renderPartDetailPageHtml(partItem, database);
   assert.ok(defaultHtml.includes('Zoek dit onderdeel online'), 'Default SSR must show Search Fallback header');
-  assert.ok(defaultHtml.includes('Zoek op Amazon.nl'), 'Default SSR button must say Zoek op Amazon.nl');
+  assert.ok(defaultHtml.includes('Zoek op Amazon'), 'Default SSR button must say Zoek op Amazon');
   assert.ok(defaultHtml.includes('amazon.nl/s?k=STIHL'), 'Default SSR must point to search URL');
   assert.strictEqual(defaultHtml.includes('amazon.nl/dp/B0068M5NAG'), false, 'Default SSR must NOT leak direct /dp/ link');
   assert.ok(defaultHtml.includes('data-tracking-url="/api/affiliate/track"'), 'Beacon tracking must be present');

@@ -15,6 +15,7 @@ import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
 import { AffiliateOfferResolver } from '../affiliate/AffiliateOfferResolver.js';
 import { buildModelVariantIntelligence } from '../VariantIntelligence.js';
 import { buildRepairToPartsLinks } from '../RepairToPartsIntelligence.js';
+import { consolidateOffersForDisplay } from '../search/IntelligentPartsSearchEngine.js';
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
 import { renderModelKnowledgeBlockHtml } from './ModelKnowledgeBlock.js';
 import { renderModelSearchIntentBlockHtml } from './ModelSearchIntentBlock.js';
@@ -599,10 +600,39 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
           modelSections,
           offerLookup
         });
+        const serviceKitIntel = Array.isArray(repairToParts.service_kit_intelligence) ? repairToParts.service_kit_intelligence : [];
+        const hasAnyServiceKits = hasServiceKits || serviceKitIntel.length > 0;
         const validPartsLinks = repairToParts.links.map((l) => ({
           ...l,
           catalogVerified: Boolean(l.corroborated_by_fitment || PartCatalogResolver.resolvePartNumber(l.part_number, database))
         }));
+        const hasPlugLink = validPartsLinks.some(l => l.group === 'ONDERHOUD_BOUGIE');
+        const hasCarbLink = validPartsLinks.some(l => l.group === 'CARBURATEUR_REVISIE');
+        const hasCylinderLink = validPartsLinks.some(l => l.group === 'CILINDER_ZUIGER');
+        const hasAnyBuyLink = validPartsLinks.some(l => l.has_direct_offer) || serviceKitIntel.some(sk => sk.has_direct_offer);
+
+        const escapeAttr = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/'/g, '&#39;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const renderTrackedMarketplaceButtons = (offers = [], partNumber, partName, sectionContext) => {
+          if (!Array.isArray(offers) || offers.length === 0) return '';
+          const consolidated = consolidateOffersForDisplay(offers, { locale: 'nl-NL' }).direct_offers;
+          const toRender = consolidated.length > 0 ? consolidated : offers;
+          return `<div class="flex flex-wrap items-center gap-1.5" data-multi-marketplace-repair="true">
+            ${toRender.map((offer, idx) => {
+              const provLower = String(offer.provider || 'amazon').toLowerCase();
+              const provLabel = provLower === 'ebay' ? 'eBay' : 'Amazon';
+              const mpLabel = offer.marketplace || (provLower === 'ebay' ? 'ebay.nl' : 'amazon.nl');
+              const isGenuine = Boolean(offer.is_genuine_oem);
+              const pkgClass = offer.package_class || (sectionContext === 'service_kit_intelligence' ? 'SERVICE_KIT' : 'SINGLE_UNIT');
+              const ctaText = offer.cta_label || (pkgClass === 'SERVICE_KIT'
+                ? `Bekijk onderhoudsset op ${provLabel}`
+                : (isGenuine ? `Bekijk origineel product op ${provLabel}` : `Bekijk passend alternatief op ${provLabel}`));
+              const originBadge = isGenuine ? 'Origineel STIHL' : (offer.oem_label || 'Aftermarket');
+              const pos = idx + 1;
+              const payloadExpr = `{provider:'${escapeAttr(provLower)}',marketplace:'${escapeAttr(mpLabel)}',part_number:'${escapeAttr(partNumber)}',model:'${escapeAttr(model.model_name)}',model_slug:'${escapeAttr(slug)}',offer_type:'${escapeAttr(offer.offer_type || 'MANUAL_ASIN')}',match_type:'${escapeAttr(offer.match_type || offer.offer_type || 'MANUAL_ASIN')}',link_type:'DIRECT_OFFER',is_genuine_oem:${isGenuine},package_class:'${escapeAttr(pkgClass)}',offer_position:${pos},section_context:'${escapeAttr(sectionContext)}',wave_identifier:'wave6',asin_if_known:'${escapeAttr(offer.asin || '')}',product_verified:true}`;
+              return `<a href="${escapeAttr(offer.url)}" target="_blank" rel="sponsored nofollow noopener" data-part-number="${escapeAttr(partNumber)}" data-provider="${escapeAttr(provLower)}" data-marketplace="${escapeAttr(mpLabel)}" data-offer-position="${pos}" data-section-context="${escapeAttr(sectionContext)}" data-link-type="DIRECT_OFFER" onclick="if(window.handleAffiliateClick){window.handleAffiliateClick(this, event, ${payloadExpr});}" title="${escapeAttr(originBadge)} · via ${escapeAttr(mpLabel)}" class="px-2.5 py-1 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-600/30 text-3xs font-bold inline-flex items-center gap-1 transition">${escapeAttr(ctaText)} ↗</a>`;
+            }).join('')}
+          </div>`;
+        };
 
         if (
           repairCards.length === 0 &&
@@ -610,7 +640,7 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
           !hasWearLimits &&
           !hasSpecialTools &&
           !hasTimetables &&
-          !hasServiceKits &&
+          !hasAnyServiceKits &&
           !hasMaint &&
           validPartsLinks.length === 0
         ) {
@@ -623,6 +653,14 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
               <span>Afstel-, Onderhouds- &amp; Werkplaatsgegevens STIHL ${model.model_name}</span>
               <span class="text-2xs font-normal text-gray-400">Geverifieerde servicewaarden (SCS / werkplaatshandboek)</span>
             </h3>
+            <nav class="flex flex-wrap items-center gap-2 text-2xs" aria-label="Snelle reparatie- en onderdelennavigatie" data-repair-contextual-ctas="wave6">
+              ${hasParts ? `<a href="/${categorySlug}/${slug}/onderdelen/" class="px-3 py-1.5 rounded-lg bg-orange-600/20 border border-orange-500/40 text-orange-300 hover:bg-orange-600/30 font-semibold transition">Bekijk passende onderdelen →</a>` : ''}
+              ${hasAnyServiceKits ? `<a href="#service-kit-intelligence" class="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-gray-200 hover:border-orange-500/50 font-semibold transition">Bekijk onderhoudsset ↓</a>` : ''}
+              ${hasPlugLink ? `<a href="#reparatie-kop-bougie" class="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-gray-200 hover:border-orange-500/50 font-semibold transition">Bekijk passende bougie ↓</a>` : ''}
+              ${hasCarbLink ? `<a href="#reparatie-kop-carburateur" class="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-gray-200 hover:border-orange-500/50 font-semibold transition">Bekijk carburateuronderdelen ↓</a>` : ''}
+              ${hasCylinderLink ? `<a href="#reparatie-kop-cilinder" class="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-gray-200 hover:border-orange-500/50 font-semibold transition">Bekijk cilinder en zuiger ↓</a>` : ''}
+              ${hasAnyBuyLink ? `<a href="#reparatie-koppelingen" class="px-3 py-1.5 rounded-lg bg-emerald-600/15 border border-emerald-500/35 text-emerald-300 hover:bg-emerald-600/25 font-semibold transition">Bekijk koopmogelijkheden ↓</a>` : ''}
+            </nav>
             ${repairCards.length > 0 ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">${repairCards.join('')}</div>` : ''}
 
             ${(hasTorquesTable || hasTestPressures || hasBearingsSeals || hasValveClearance || hasWearLimits || hasSpecialTools || hasTimetables) ? `
@@ -699,11 +737,11 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
             </details>
             ` : ''}
 
-            ${(hasMaint || hasServiceKits) ? `
-            <details class="bg-gray-900/60 border border-gray-800 rounded-xl p-4 space-y-3 text-xs">
+            ${(hasMaint || hasAnyServiceKits) ? `
+            <details open id="service-kit-intelligence" class="bg-gray-900/60 border border-gray-800 rounded-xl p-4 space-y-3 text-xs" data-service-kit-intelligence="wave6">
               <summary class="cursor-pointer font-bold text-white flex items-center justify-between gap-2 select-none">
                 <span>🛠️ Onderhoudsschema &amp; Officiële Service Kits</span>
-                <span class="text-2xs font-mono text-gray-400">${hasServiceKits ? `${repairIntel.service_kits.length} service kits` : 'Onderhoudsinterval'}</span>
+                <span class="text-2xs font-mono text-gray-400">${hasAnyServiceKits ? `${serviceKitIntel.length || repairIntel.service_kits.length} complete onderhoudssets` : 'Onderhoudsinterval'}</span>
               </summary>
               <div class="space-y-3 pt-2 border-t border-gray-800/80">
                 ${hasMaint ? `
@@ -711,15 +749,40 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
                     ${repairIntel.maintenance_intervals.map((mi) => `<li class="bg-gray-950/70 border border-gray-800/70 rounded-lg p-2"><strong class="text-orange-300">${mi.interval}:</strong> ${mi.task}</li>`).join('')}
                   </ul>
                 ` : ''}
-                ${hasServiceKits ? `
-                  <div class="space-y-1.5">
-                    <span class="text-gray-400 font-bold block">Officiële STIHL Service Kits voor STIHL ${model.model_name}:</span>
-                    <div class="flex flex-wrap gap-2">
-                      ${repairIntel.service_kits.map((sk) => {
+                ${serviceKitIntel.length > 0 ? `
+                  <div class="space-y-2.5">
+                    <span class="text-gray-400 font-bold block">Officiële complete STIHL Service Kits voor STIHL ${model.model_name}:</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      ${serviceKitIntel.map((sk) => {
                         const catalogMatch = sk.part_number && PartCatalogResolver.resolvePartNumber(sk.part_number, database);
-                        return catalogMatch
-                          ? `<a href="/onderdeelnummer/${sk.part_number}/" class="px-3 py-1.5 rounded-lg bg-orange-600/15 border border-orange-500/30 text-orange-300 hover:bg-orange-600/25 font-mono text-2xs font-bold">${sk.kit_number ? `Service Kit ${sk.kit_number} · ` : ''}${sk.part_number} →</a>`
-                          : `<span class="px-3 py-1.5 rounded-lg bg-gray-950 border border-gray-800 text-gray-200 font-mono text-2xs">${sk.kit_number ? `Service Kit ${sk.kit_number} · ` : ''}${sk.part_number || sk.title}</span>`;
+                        return `
+                          <div class="bg-gray-950/85 border border-gray-800 rounded-lg p-3 space-y-2" data-complete-service-kit="${sk.part_number || ''}">
+                            <div class="flex items-center justify-between gap-2">
+                              <span class="px-2 py-0.5 rounded bg-orange-500/15 border border-orange-500/30 text-orange-300 text-3xs font-bold uppercase tracking-wide">Complete Onderhoudsset (OEM)</span>
+                              ${sk.kit_number ? `<span class="text-3xs font-mono text-gray-400">Kit ${sk.kit_number}</span>` : ''}
+                            </div>
+                            <div class="text-xs font-bold text-white">${sk.title}</div>
+                            ${sk.contents?.length ? `<div class="text-2xs text-gray-300">Inhoud: ${sk.contents.join(', ')}</div>` : ''}
+                            ${sk.variants?.length ? `<div class="text-3xs text-amber-300/90">Uitvoeringen: ${sk.variants.join(', ')}</div>` : ''}
+                            ${sk.revision_restrictions?.length ? `<div class="text-3xs text-amber-200/80">Let op: ${sk.revision_restrictions[0]}</div>` : ''}
+                            <div class="flex flex-wrap items-center gap-2 pt-1">
+                              ${(catalogMatch && sk.part_number)
+                                ? `<a href="/onderdeelnummer/${sk.part_number}/" class="text-2xs font-mono font-bold text-orange-300 hover:underline">OEM ${sk.part_number_display || sk.part_number} →</a>`
+                                : (sk.part_number ? `<span class="text-2xs font-mono text-gray-300">OEM ${sk.part_number_display || sk.part_number}</span>` : '')}
+                              ${sk.part_number ? renderTrackedMarketplaceButtons(sk.available_offers || [], sk.part_number, sk.title, 'service_kit_intelligence') : ''}
+                            </div>
+                            ${sk.loose_parts?.length ? `
+                              <div class="pt-2 border-t border-gray-800/70 space-y-1">
+                                <span class="text-3xs text-gray-400 font-semibold block">Bijbehorende losse onderdelen (géén complete kit):</span>
+                                <div class="flex flex-wrap gap-1.5">
+                                  ${sk.loose_parts.slice(0, 4).map((lp) => lp.in_catalog
+                                    ? `<a href="/onderdeelnummer/${lp.part_number}/" class="px-2 py-0.5 rounded bg-gray-900 border border-gray-700 text-gray-300 hover:border-orange-500/40 text-3xs font-mono">${lp.role || lp.part_name}: ${lp.part_number} →</a>`
+                                    : `<span class="px-2 py-0.5 rounded bg-gray-900 border border-gray-800 text-gray-400 text-3xs font-mono">${lp.role || lp.part_name}: ${lp.part_number}</span>`).join('')}
+                                </div>
+                              </div>
+                            ` : ''}
+                          </div>
+                        `;
                       }).join('')}
                     </div>
                   </div>
@@ -729,7 +792,7 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
             ` : ''}
 
             ${validPartsLinks.length > 0 ? `
-            <details open class="bg-gray-900/60 border border-gray-800 rounded-xl p-4 space-y-3 text-xs" data-repair-to-parts="wave5">
+            <details open id="reparatie-koppelingen" class="bg-gray-900/60 border border-gray-800 rounded-xl p-4 space-y-3 text-xs" data-repair-to-parts="wave5">
               <summary class="cursor-pointer font-bold text-white flex items-center justify-between gap-2 select-none">
                 <span>🔗 Gekoppelde Reparatie-onderdelen (Repair-to-Parts Intelligence)</span>
                 <span class="text-2xs font-mono text-emerald-400">${validPartsLinks.length} geverifieerde koppelingen</span>
@@ -737,8 +800,23 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
               <div class="space-y-2.5 pt-2 border-t border-gray-800/80">
                 <p class="text-2xs text-gray-400">Onderstaande onderdeelnummers zijn gekoppeld op basis van bestaande bewezen modelfitments of officiële STIHL-documentatie. Maatgegevens dienen alleen als ondersteunend bewijs; controleer altijd uitvoering en serienummer.</p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  ${validPartsLinks.slice(0, 8).map((item) => `
-                    <div class="bg-gray-950/80 border border-gray-800 rounded-lg p-3 space-y-1.5">
+                  ${validPartsLinks.slice(0, 12).map((item, idx, arr) => {
+                    const anchorMap = {
+                      ONDERHOUD_BOUGIE: 'reparatie-kop-bougie',
+                      CARBURATEUR_REVISIE: 'reparatie-kop-carburateur',
+                      CILINDER_ZUIGER: 'reparatie-kop-cilinder',
+                      KRUKASLAGERS_KEERRINGEN: 'reparatie-kop-lagers',
+                      FILTERS_ONDERHOUD: 'reparatie-kop-filters',
+                      ONTSTEKING: 'reparatie-kop-ontsteking'
+                    };
+                    const anchorId = anchorMap[item.group] && arr.findIndex(x => x.group === item.group) === idx ? `id="${anchorMap[item.group]}"` : '';
+                    const offersToRender = Array.isArray(item.available_offers) && item.available_offers.length > 0
+                      ? item.available_offers
+                      : (item.has_direct_offer && item.direct_offer_url
+                        ? [{ provider: item.marketplace?.includes('ebay') ? 'ebay' : 'amazon', marketplace: item.marketplace || 'amazon.nl', url: item.direct_offer_url, offer_type: 'MANUAL_ASIN', is_genuine_oem: false, oem_label: 'Direct bestellen', offer_position: 1 }]
+                        : []);
+                    return `
+                    <div ${anchorId} class="bg-gray-950/80 border border-gray-800 rounded-lg p-3 space-y-1.5">
                       <div class="flex items-center justify-between gap-2">
                         <span class="text-3xs uppercase tracking-wide text-orange-400 font-bold">${item.spec_label}</span>
                         <span class="text-3xs font-mono text-gray-400">${item.spec_value}</span>
@@ -749,12 +827,10 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
                         ${item.catalogVerified
                           ? `<a href="${item.part_href}" class="text-2xs font-mono font-bold text-orange-300 hover:underline">OEM ${item.part_number_display} →</a>`
                           : `<span class="text-2xs font-mono text-gray-300">OEM ${item.part_number_display}</span>`}
-                        ${item.has_direct_offer && item.direct_offer_url
-                          ? `<a href="${item.direct_offer_url}" target="_blank" rel="sponsored nofollow noopener" class="px-2 py-0.5 rounded bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-3xs font-bold hover:bg-emerald-600/30">Direct bestellen (${item.marketplace}) ↗</a>`
-                          : ''}
+                        ${renderTrackedMarketplaceButtons(offersToRender, item.part_number, item.part_name, 'repair_to_parts')}
                       </div>
                     </div>
-                  `).join('')}
+                  `;}).join('')}
                 </div>
               </div>
             </details>
