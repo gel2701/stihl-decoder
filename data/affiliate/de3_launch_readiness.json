@@ -1,6 +1,6 @@
 {
   "phase": "DE-3",
-  "generated_at": "2026-12-07T03:16:51.406Z",
+  "generated_at": "2026-12-07T05:08:49.882Z",
   "de_index_approved": false,
   "inventory": {
     "ebay_records": 7894,
@@ -14,20 +14,8 @@
     "pilot_models": 24
   },
   "legal": {
-    "ready": false,
+    "ready": true,
     "blockers": [
-      {
-        "field": "address",
-        "label_de": "Ladungsfähige Postanschrift",
-        "env_var": "LEGAL_POSTAL_ADDRESS",
-        "mandatory": true
-      },
-      {
-        "field": "email",
-        "label_de": "E-Mail-Adresse",
-        "env_var": "LEGAL_CONTACT_EMAIL",
-        "mandatory": true
-      },
       {
         "field": "phone",
         "label_de": "Telefonnummer (optional)",
@@ -44,12 +32,6 @@
         "field": "vatId",
         "label_de": "Umsatzsteuer-Identifikationsnummer (falls vorhanden)",
         "env_var": "LEGAL_VAT_ID",
-        "mandatory": false
-      },
-      {
-        "field": "responsiblePerson",
-        "label_de": "Verantwortliche Person nach § 18 Abs. 2 MStV",
-        "env_var": "LEGAL_RESPONSIBLE_PERSON",
         "mandatory": false
       }
     ],
@@ -140,21 +122,9 @@
     },
     {
       "id": "legal.profile_complete",
-      "ok": false,
-      "detail": "Ontbrekende verplichte gegevens: LEGAL_POSTAL_ADDRESS, LEGAL_CONTACT_EMAIL",
+      "ok": true,
+      "detail": "Alle verplichte § 5 DDG-gegevens zijn aanwezig.",
       "blockers": [
-        {
-          "field": "address",
-          "label_de": "Ladungsfähige Postanschrift",
-          "env_var": "LEGAL_POSTAL_ADDRESS",
-          "mandatory": true
-        },
-        {
-          "field": "email",
-          "label_de": "E-Mail-Adresse",
-          "env_var": "LEGAL_CONTACT_EMAIL",
-          "mandatory": true
-        },
         {
           "field": "phone",
           "label_de": "Telefonnummer (optional)",
@@ -171,12 +141,6 @@
           "field": "vatId",
           "label_de": "Umsatzsteuer-Identifikationsnummer (falls vorhanden)",
           "env_var": "LEGAL_VAT_ID",
-          "mandatory": false
-        },
-        {
-          "field": "responsiblePerson",
-          "label_de": "Verantwortliche Person nach § 18 Abs. 2 MStV",
-          "env_var": "LEGAL_RESPONSIBLE_PERSON",
           "mandatory": false
         }
       ],
@@ -425,14 +389,12 @@
   ],
   "summary": {
     "total": 55,
-    "passed": 54,
+    "passed": 55,
     "failed": 0,
-    "open_blockers": 1,
-    "launch_blocked": true
+    "open_blockers": 0,
+    "launch_blocked": false
   },
   "remaining_launch_blockers": [
-    "Ontbrekend verplicht gegeven: Ladungsfähige Postanschrift (LEGAL_POSTAL_ADDRESS)",
-    "Ontbrekend verplicht gegeven: E-Mail-Adresse (LEGAL_CONTACT_EMAIL)",
     "DE_INDEX_APPROVED staat op false: Duitse pagina's blijven noindex tot de inhoudelijke en juridische vrijgave."
   ]
 }

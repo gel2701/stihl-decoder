@@ -18,6 +18,7 @@
  */
 
 import { SITE_AUTHOR, PRIMARY_HOST, PRIMARY_ORIGIN } from '../config.js';
+import { CONFIRMED_OPERATOR_PROFILE } from './confirmedOperatorProfile.js';
 
 export const LEGAL_ENV_KEYS = Object.freeze({
   companyName: 'LEGAL_COMPANY_NAME',
@@ -62,7 +63,37 @@ function clean(value) {
 }
 
 /**
- * Reads the operator identity from the environment.
+ * Resolves the operator identity: the owner-confirmed profile supplies the
+ * baseline, an environment variable overrides it when it is set and non-empty.
+ *
+ * @param {Record<string, string|undefined>} [env]
+ * @returns {Record<string, string|null>}
+ */
+export function resolveOperatorLegalEnv(env = process.env) {
+  const confirmed = CONFIRMED_OPERATOR_PROFILE;
+  const pick = (key, fallback) => {
+    const value = env[key];
+    return value === undefined || value === null || String(value).trim() === '' ? fallback : value;
+  };
+
+  return {
+    [LEGAL_ENV_KEYS.companyName]: pick(LEGAL_ENV_KEYS.companyName, confirmed.companyName),
+    [LEGAL_ENV_KEYS.address]: pick(LEGAL_ENV_KEYS.address, confirmed.postalAddress),
+    [LEGAL_ENV_KEYS.email]: pick(LEGAL_ENV_KEYS.email, confirmed.contactEmail),
+    [LEGAL_ENV_KEYS.phone]: pick(LEGAL_ENV_KEYS.phone, confirmed.phone),
+    [LEGAL_ENV_KEYS.registry]: pick(LEGAL_ENV_KEYS.registry, confirmed.commercialRegister),
+    [LEGAL_ENV_KEYS.vatId]: pick(LEGAL_ENV_KEYS.vatId, confirmed.vatId),
+    [LEGAL_ENV_KEYS.responsiblePerson]: pick(LEGAL_ENV_KEYS.responsiblePerson, confirmed.responsiblePerson),
+    [LEGAL_ENV_KEYS.responsibleAddress]: pick(LEGAL_ENV_KEYS.responsibleAddress, confirmed.responsibleAddress)
+  };
+}
+
+/**
+ * Reads the operator identity.
+ *
+ * Calling without an argument uses the confirmed profile plus the environment
+ * overrides. Passing an explicit object bypasses the confirmed profile, which
+ * is what the tests use to exercise the "nothing supplied" state.
  *
  * @param {Record<string, string|undefined>} [env]
  * @returns {{
@@ -83,15 +114,16 @@ function clean(value) {
  *   ready: boolean
  * }}
  */
-export function getGermanLegalProfile(env = process.env) {
-  const companyName = clean(env[LEGAL_ENV_KEYS.companyName]);
-  const addressLines = splitAddress(env[LEGAL_ENV_KEYS.address]);
-  const email = clean(env[LEGAL_ENV_KEYS.email]);
-  const phone = clean(env[LEGAL_ENV_KEYS.phone]);
-  const registry = clean(env[LEGAL_ENV_KEYS.registry]);
-  const vatId = clean(env[LEGAL_ENV_KEYS.vatId]);
-  const responsiblePerson = clean(env[LEGAL_ENV_KEYS.responsiblePerson]);
-  const responsibleAddressLines = splitAddress(env[LEGAL_ENV_KEYS.responsibleAddress]);
+export function getGermanLegalProfile(env) {
+  const source = env === undefined ? resolveOperatorLegalEnv(process.env) : env;
+  const companyName = clean(source[LEGAL_ENV_KEYS.companyName]);
+  const addressLines = splitAddress(source[LEGAL_ENV_KEYS.address]);
+  const email = clean(source[LEGAL_ENV_KEYS.email]);
+  const phone = clean(source[LEGAL_ENV_KEYS.phone]);
+  const registry = clean(source[LEGAL_ENV_KEYS.registry]);
+  const vatId = clean(source[LEGAL_ENV_KEYS.vatId]);
+  const responsiblePerson = clean(source[LEGAL_ENV_KEYS.responsiblePerson]);
+  const responsibleAddressLines = splitAddress(source[LEGAL_ENV_KEYS.responsibleAddress]);
 
   const values = { addressLines, email, phone, registry, vatId, responsiblePerson, responsibleAddressLines };
   const missing = [];
