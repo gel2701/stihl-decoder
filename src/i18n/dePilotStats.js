@@ -15,6 +15,7 @@ import { fileURLToPath } from 'url';
 import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
 import { auditOffersByMarket } from '../affiliate/MarketContext.js';
 import { getEbayOfferStorePath } from '../affiliate/AffiliateStoragePaths.js';
+import { mergeGermanEvidenceIntoOffers } from '../affiliate/GermanRepositoryEvidence.js';
 import { getDePublishedModels } from './dePublication.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -90,7 +91,11 @@ export function collectGermanPilotStats(database = {}) {
     });
   }
 
-  const committedOffers = loadCommittedOffers();
+  // The numbers must describe what the pages can actually serve, so the same
+  // read-only German evidence fallback used by the provider is applied here.
+  const committedOffers = mergeGermanEvidenceIntoOffers(loadCommittedOffers(), {
+    storePath: getEbayOfferStorePath()
+  }).offers;
   const offers = committedOffers.length > 0
     ? {
       ...auditOffersByMarket(committedOffers),

@@ -184,7 +184,7 @@ test('canonical and alternate counters ignore language-switch anchors', () => {
 });
 
 // ------------------------------------------- coverage numbers follow the store
-test('German coverage reports the runtime store, not the repository store', async () => {
+test('a runtime store without German evidence is completed by the read-only fallback', async () => {
   const { collectGermanPilotStats, resetGermanPilotStatsCache } = await import('../src/i18n/dePilotStats.js');
   const repositoryStore = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'affiliate', 'ebay_offers.json'), 'utf8'));
 
@@ -196,17 +196,27 @@ test('German coverage reports the runtime store, not the repository store', asyn
     offers: (repositoryStore.offers || []).map(offer => ({ ...offer, ships_to_de: false }))
   }));
 
-  const previous = process.env.AFFILIATE_DATA_DIR;
+  const previousDir = process.env.AFFILIATE_DATA_DIR;
+  const previousSwitch = process.env.DE_REPOSITORY_EVIDENCE_FALLBACK;
   process.env.AFFILIATE_DATA_DIR = tempDir;
   try {
+    delete process.env.DE_REPOSITORY_EVIDENCE_FALLBACK;
     resetGermanPilotStatsCache();
-    const statsWithoutEvidence = collectGermanPilotStats({});
-    assert.ok(statsWithoutEvidence.offers, 'coverage must be available');
-    assert.equal(statsWithoutEvidence.offers.DE.confirmed, 0,
-      'a production store without German evidence must not claim confirmed German offers');
+    const withFallback = collectGermanPilotStats({});
+    assert.ok(withFallback.offers, 'coverage must be available');
+    assert.equal(withFallback.offers.DE.confirmed, 2031,
+      'the verified repository evidence must be counted, because the pages can serve it');
+
+    process.env.DE_REPOSITORY_EVIDENCE_FALLBACK = 'false';
+    resetGermanPilotStatsCache();
+    const withoutFallback = collectGermanPilotStats({});
+    assert.equal(withoutFallback.offers.DE.confirmed, 0,
+      'with the fallback switched off, a store without German evidence must not claim confirmed offers');
   } finally {
-    if (previous === undefined) delete process.env.AFFILIATE_DATA_DIR;
-    else process.env.AFFILIATE_DATA_DIR = previous;
+    if (previousDir === undefined) delete process.env.AFFILIATE_DATA_DIR;
+    else process.env.AFFILIATE_DATA_DIR = previousDir;
+    if (previousSwitch === undefined) delete process.env.DE_REPOSITORY_EVIDENCE_FALLBACK;
+    else process.env.DE_REPOSITORY_EVIDENCE_FALLBACK = previousSwitch;
     resetGermanPilotStatsCache();
     fs.rmSync(tempDir, { recursive: true, force: true });
   }
@@ -214,6 +224,86 @@ test('German coverage reports the runtime store, not the repository store', asyn
   const statsWithRepository = collectGermanPilotStats({});
   assert.ok(statsWithRepository.offers.DE.confirmed >= 2031,
     `repository store keeps its confirmed German offers, got ${statsWithRepository.offers.DE.confirmed}`);
+});
+
+// ------------------------------------ repository evidence fallback (DE-4B)
+function germanOffer(overrides = {}) {
+  const confirmedAt = overrides.confirmed_at || new Date().toISOString();
+  return {
+    part_number: '00006421239',
+    item_id: 'v1|296803077798|0',
+    marketplace: 'EBAY_DE',
+    marketplace_id: 'EBAY_DE',
+    status: 'ACTIVE',
+    decision: 'ACCEPT',
+    title: 'STIHL Kraftstofftankdeckel 0000 642 1239',
+    affiliate_url: `https://www.ebay.de/itm/296803077798?mkrid=${DE_EBAY_MKRID}&campid=${EPN_CAMPAIGN_ID}`,
+    ships_to_de: true,
+    shipping_status_de: 'SHIPS_TO_DE_CONFIRMED',
+    shipping_evidence_de: { source: 'BROWSE_DELIVERY_COUNTRY_FILTER', delivery_country: 'DE', confirmed: true, confirmed_at: confirmedAt },
+    last_shipping_verified_de: confirmedAt,
+    ...overrides
+  };
+}
+
+test('German evidence is only accepted when the whole chain is present and fresh', async () => {
+  const { hasValidGermanEvidence } = await import('../src/affiliate/GermanRepositoryEvidence.js');
+  const now = Date.parse('2026-12-07T00:00:00Z');
+  assert.equal(hasValidGermanEvidence(germanOffer(), now), true);
+  assert.equal(hasValidGermanEvidence(germanOffer({ confirmed_at: '2026-10-01T00:00:00Z' }), now), false,
+    'evidence older than 30 days must not be republished as confirmed');
+  assert.equal(hasValidGermanEvidence(germanOffer({ shipping_evidence_de: { delivery_country: 'NL', confirmed: true, confirmed_at: new Date(now).toISOString(), last: null } }), now), false);
+  assert.equal(hasValidGermanEvidence(germanOffer({ shipping_status_de: 'NEEDS_EVIDENCE' }), now), false);
+  assert.equal(hasValidGermanEvidence(germanOffer({ ships_to_de: false }), now), false);
+  assert.equal(hasValidGermanEvidence(germanOffer({ marketplace: 'EBAY_NL' }), now), false);
+  assert.equal(hasValidGermanEvidence(germanOffer({ decision: 'REVIEW' }), now), false);
+  assert.equal(hasValidGermanEvidence(germanOffer({ last_shipping_verified_de: '2026-12-01T00:00:00Z' }), now), false,
+    'timestamps that disagree are not proof');
+});
+
+test('the fallback map merge confirms a stored offer without touching its Dutch facts', async () => {
+  const { mergeGermanEvidenceIntoOfferMap } = await import('../src/affiliate/GermanRepositoryEvidence.js');
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'de4-fallback-'));
+  const storeDir = path.join(tempDir, 'affiliate');
+  fs.mkdirSync(storeDir, { recursive: true });
+  const storePath = path.join(storeDir, 'ebay_offers.json');
+  fs.writeFileSync(storePath, JSON.stringify({ offers: [] }));
+
+  const stored = {
+    part_number: '00006421239',
+    item_id: 'v1|296803077798|0',
+    marketplace: 'EBAY_DE',
+    marketplace_id: 'EBAY_DE',
+    status: 'ACTIVE',
+    decision: 'ACCEPT',
+    title: 'STIHL Kraftstofftankdeckel',
+    item_price: 19.99,
+    affiliate_url: 'https://www.ebay.de/itm/296803077798?mkrid=707-53477-19255-0&campid=5339245312&toolid=10049',
+    ships_to_de: false,
+    ships_to_nl: true,
+    shipping_status: 'CONFIRMED'
+  };
+
+  const map = new Map([['00006421239', [stored]]]);
+  const result = mergeGermanEvidenceIntoOfferMap(map, { storePath });
+  const merged = result.map.get('00006421239')[0];
+  assert.equal(merged.ships_to_de, true);
+  assert.equal(merged.shipping_status_de, 'SHIPS_TO_DE_CONFIRMED');
+  assert.equal(merged.item_price, 19.99, 'the stored price must be kept');
+  assert.equal(merged.ships_to_nl, true, 'the Dutch fact must be kept');
+  assert.equal(merged.de_activation.evidence_source, 'REPOSITORY_EVIDENCE_FALLBACK');
+
+  assert.equal(mergeGermanEvidenceIntoOfferMap(new Map(), { storePath }).confirmed, 0,
+    'an empty store must not be populated by the fallback');
+  fs.rmSync(tempDir, { recursive: true, force: true });
+});
+
+test('the fallback stays off when the active store is the repository store itself', async () => {
+  const { mergeGermanEvidenceIntoOfferMap, isRuntimeStore } = await import('../src/affiliate/GermanRepositoryEvidence.js');
+  assert.equal(isRuntimeStore(path.join(rootDir, 'data', 'affiliate', 'ebay_offers.json')), false);
+  const map = new Map([['00006421239', [{ item_id: 'x', part_number: '00006421239', ships_to_de: false }]]]);
+  const result = mergeGermanEvidenceIntoOfferMap(map, { storePath: path.join(rootDir, 'data', 'affiliate', 'ebay_offers.json') });
+  assert.equal(result.confirmed, 0);
 });
 
 // ------------------------------------------------- mobile consent readability
