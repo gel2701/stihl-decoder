@@ -33,7 +33,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { EbayBrowseApiClient } from '../src/affiliate/EbayBrowseApiClient.js';
-import { buildDeQueryLadder, buildDeTitleQuery } from '../src/affiliate/DeMarketActivation.js';
+import { buildDeTitleQuery } from '../src/affiliate/DeMarketActivation.js';
 import { validateGtin } from '../src/affiliate/GtinValidator.js';
 import {
   DEFAULT_MAX_API_CALLS,
@@ -147,7 +147,7 @@ export function writeStoreAtomically(filePath, doc) {
  * @param {number} [maxQueries]
  * @returns {string[]}
  */
-export function buildRefreshQueries(offers, maxQueries = MAX_QUERIES_PER_PART) {
+export function buildRefreshQueryPlan(offers, maxQueries = MAX_QUERIES_PER_PART) {
   const list = Array.isArray(offers) ? offers : [];
   const first = list[0] || {};
   const part = toPartKey(first.part_number);
@@ -160,13 +160,6 @@ export function buildRefreshQueries(offers, maxQueries = MAX_QUERIES_PER_PART) {
       gtinValid = false;
     }
   }
-  const ladder = buildDeQueryLadder({
-    partNumber: part,
-    title: first.title,
-    gtin,
-    gtinValid,
-    maxQueries: 4
-  });
   const formatted = part.length === 11 ? `${part.slice(0, 4)} ${part.slice(4, 7)} ${part.slice(7)}` : part;
   const dashed = part.length === 11 ? `${part.slice(0, 4)}-${part.slice(4, 7)}-${part.slice(7)}` : '';
   const original = list
@@ -175,25 +168,90 @@ export function buildRefreshQueries(offers, maxQueries = MAX_QUERIES_PER_PART) {
       : ''))
     .filter(Boolean);
 
-  const candidates = [
-    ...original,
-    ...ladder.map(step => step.query),
-    formatted,
-    gtinValid ? gtin : '',
-    `STIHL ${part}`,
-    dashed,
-    part,
-    buildDeTitleQuery(first.title, part)
-  ];
+  const byStrategy = {
+    previous: original,
+    part: formatted ? [formatted] : [],
+    gtin: gtinValid ? [gtin] : [],
+    'stihl-part': part ? [`STIHL ${part}`] : [],
+    dashed: dashed ? [dashed] : [],
+    title: part ? [buildDeTitleQuery(first.title, part)].filter(Boolean) : [],
+    'part-raw': part ? [part] : []
+  };
 
-  const unique = [];
-  for (const query of candidates) {
-    const value = String(query || '').trim();
-    if (!value || unique.includes(value)) continue;
-    unique.push(value);
+  const ordered = [];
+  const seen = new Set();
+  for (const strategy of REFRESH_QUERY_STRATEGIES) {
+    for (const raw of byStrategy[strategy] || []) {
+      const query = String(raw || '').trim();
+      const key = query.toLowerCase();
+      if (!query || seen.has(key)) continue;
+      seen.add(key);
+      ordered.push({ strategy, query });
+    }
   }
+
   const limit = Math.max(1, Math.min(MAX_QUERIES_PER_PART, Math.floor(Number(maxQueries) || MAX_QUERIES_PER_PART)));
-  return unique.slice(0, limit);
+  return selectRefreshQueries(ordered, limit);
+}
+
+/**
+ * The variants in descending order of yield. `previous` is the query that
+ * already returned a listing of this part; the part, GTIN and title variants
+ * identify the part itself; the remaining rungs are alternate spellings.
+ */
+export const REFRESH_QUERY_STRATEGIES = Object.freeze([
+  'previous',
+  'part',
+  'gtin',
+  'stihl-part',
+  'dashed',
+  'title',
+  'part-raw'
+]);
+
+/**
+ * The identity variants that must stay reachable inside the cap, because they
+ * are the only rungs that carry new identifying information instead of another
+ * spelling of the part number.
+ */
+export const MANDATORY_REFRESH_STRATEGIES = Object.freeze(['part', 'gtin', 'title']);
+
+/**
+ * Takes at most `limit` variants out of the ordered candidate plan, but never
+ * silently loses the identity variants.
+ *
+ * A part with several listings records one proven query per listing; those
+ * push the GTIN and title rungs past the cap. When that happens the least
+ * promising optional rung (from the end: the compact duplicate first) makes way
+ * for the missing identity variant, so a cap of six still reaches the GTIN and
+ * the German title words.
+ *
+ * @param {Array<{ strategy: string, query: string }>} ordered
+ * @param {number} limit
+ * @returns {Array<{ strategy: string, query: string }>}
+ */
+export function selectRefreshQueries(ordered, limit) {
+  const list = Array.isArray(ordered) ? ordered.slice() : [];
+  const cap = Math.max(1, Math.min(MAX_QUERIES_PER_PART, Math.floor(Number(limit) || MAX_QUERIES_PER_PART)));
+  const selected = list.slice(0, cap);
+  const isMandatory = entry => MANDATORY_REFRESH_STRATEGIES.includes(entry.strategy);
+  const missing = list.slice(cap).filter(isMandatory);
+
+  for (let index = selected.length - 1; index >= 0 && missing.length > 0; index -= 1) {
+    if (isMandatory(selected[index])) continue;
+    selected.splice(index, 1);
+    selected.push(missing.shift());
+  }
+  return selected;
+}
+
+/**
+ * @param {Array<Object>} offers
+ * @param {number} [maxQueries]
+ * @returns {string[]}
+ */
+export function buildRefreshQueries(offers, maxQueries = MAX_QUERIES_PER_PART) {
+  return buildRefreshQueryPlan(offers, maxQueries).map(entry => entry.query);
 }
 
 /**
@@ -353,19 +411,22 @@ export async function runGermanEvidenceRefresh(options = {}) {
 
   for (const entry of queue) {
     if (budgetUsed >= budget.limit) break;
-    const queries = buildRefreshQueries(entry.offers, queriesPerPart);
+    const queryPlan = buildRefreshQueryPlan(entry.offers, queriesPerPart);
+    const queries = queryPlan.map(item => item.query);
     const partResult = {
       part_number: entry.part_number,
       reason: entry.reason,
       single_listing: entry.single_listing === true,
       german_buy_links: entry.german_buy_links ?? entry.offers.length,
       queries: [],
+      query_strategies: [],
       outcome: 'NOT_CHECKED',
       items_refreshed: 0,
       items_not_returned: entry.offers.length,
       http_status: null,
       error: null
     };
+    partResult.query_strategies = queryPlan.map(item => item.strategy);
 
     // Listings of this part that still lack a confirmed answer. The next query
     // variant is only used for these, so a partial first answer never ends the

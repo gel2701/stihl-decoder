@@ -32,12 +32,14 @@ const {
   resolveRefreshBudget,
   planGermanRefreshCapacity,
   isEvidenceRefreshDue,
-  germanEvidenceOffers
+  germanEvidenceOffers,
+  mergeNewerGermanEvidence
 } = await import('../src/affiliate/DeEvidenceRefresh.js');
 
 const {
   runGermanEvidenceRefresh,
-  buildRefreshQueries
+  buildRefreshQueries,
+  buildRefreshQueryPlan
 } = await import('../scripts/de4c_refresh_de_evidence.mjs');
 
 const {
@@ -622,6 +624,81 @@ await test('the committed German evidence passes the audit', () => {
   assert.equal(report.evidence.unique_items, 2031);
   assert.equal(report.evidence.unique_parts, 908);
   assert.equal(germanEvidenceOffers(doc.offers).length, 2031);
+});
+
+// ------------------------------------- DE-4E query selection and evidence carry-over
+await test('the six-query cap drops the compact duplicate, never the GTIN or the title words', () => {
+  const offers = [deRecord('A|1|0', '00006421239', iso(40 * DAY), {
+    gtin: '4006381333931',
+    shipping_evidence_de: { confirmed: true, confirmed_at: iso(40 * DAY), query: '00006421239 ersatzteil' }
+  })];
+  const plan = buildRefreshQueryPlan(offers, 6);
+  const strategies = plan.map(entry => entry.strategy);
+
+  assert.equal(plan.length, 6, 'the ladder stays bounded to six queries');
+  assert.equal(strategies[0], 'previous', 'the query that proved the listing stays first');
+  for (const required of ['part', 'gtin', 'title']) {
+    assert.ok(strategies.includes(required), `${required} must stay reachable within six queries`);
+  }
+  assert.ok(!strategies.includes('part-raw'), 'only the compact duplicate may fall off the ladder');
+  assert.equal(new Set(plan.map(entry => entry.query.toLowerCase())).size, plan.length,
+    'no variant may be searched twice');
+});
+
+await test('a part with several earlier queries still keeps the GTIN and title variants', () => {
+  const offers = ['00006421239 ersatzteil', 'stihl 0000 642 1239', 'kettensage 00006421239'].map((query, index) =>
+    deRecord(`A|${index}|0`, '00006421239', iso(40 * DAY), {
+      gtin: '4006381333931',
+      shipping_evidence_de: { confirmed: true, confirmed_at: iso(40 * DAY), query }
+    })
+  );
+  const plan = buildRefreshQueryPlan(offers, 6);
+  const strategies = plan.map(entry => entry.strategy);
+
+  assert.equal(plan.length, 6);
+  assert.equal(plan[0].strategy, 'previous');
+  assert.ok(strategies.includes('gtin'), 'the GTIN may not be pushed out by earlier queries');
+  assert.ok(strategies.includes('title'), 'the title words may not be pushed out by earlier queries');
+  assert.deepEqual(plan.map(entry => entry.strategy).slice(-3).sort(), ['gtin', 'part', 'title'].sort(),
+    'the identity variants are the ones pulled forward');
+});
+
+await test('an open refresh branch carries its newer evidence instead of being overwritten', () => {
+  const base = [
+    deRecord('A|1|0', '00006421239', iso(20 * DAY)),
+    deRecord('B|2|0', '00006421240', iso(1 * DAY))
+  ];
+  const incoming = [
+    deRecord('A|1|0', '00006421239', iso(2 * DAY), { item_price: 99, title: 'andere titel' }),
+    deRecord('B|2|0', '00006421240', iso(20 * DAY)),
+    deRecord('C|3|0', '00006421241', iso(2 * DAY))
+  ];
+  const merged = mergeNewerGermanEvidence(base, incoming);
+
+  assert.equal(merged.adopted, 1, 'exactly the record with newer proof is carried over');
+  assert.equal(merged.kept, 1, 'a newer proof in the base store is never replaced');
+  assert.equal(merged.offers.length, 2, 'no record may be added or removed');
+
+  const a = merged.offers.find(offer => offer.item_id === 'A|1|0');
+  assert.equal(a.shipping_evidence_de.confirmed_at, iso(2 * DAY));
+  assert.equal(classifyGermanEvidence(a, NOW), 'USABLE');
+  assert.equal(a.item_price, 19.99, 'only the German fields may be carried over');
+  assert.equal(a.title, 'STIHL Ersatzteil 00006421239', 'the product title must stay unchanged');
+
+  const b = merged.offers.find(offer => offer.item_id === 'B|2|0');
+  assert.equal(b.shipping_evidence_de.confirmed_at, iso(1 * DAY));
+});
+
+await test('the daily workflow carries over an open refresh branch before it writes new evidence', () => {
+  const workflow = fs.readFileSync(path.join(rootDir, '.github/workflows/de-evidence-refresh.yml'), 'utf8');
+  const carryIndex = workflow.indexOf('de4e_carry_over_evidence.mjs');
+  const refreshIndex = workflow.indexOf('de4c_refresh_de_evidence.mjs');
+
+  assert.ok(carryIndex > 0, 'the workflow must carry over the open refresh branch');
+  assert.ok(refreshIndex > 0, 'the workflow must still run the refresh');
+  assert.ok(carryIndex < refreshIndex, 'carry-over must run before the refresh writes anything');
+  assert.ok(/DE_REFRESH_AUTO_MERGE/.test(workflow), 'merging stays behind an explicit opt-in switch');
+  assert.ok(/workflow_dispatch/.test(workflow), 'the workflow stays manually dispatchable');
 });
 
 console.log('===============================================================');
