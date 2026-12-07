@@ -110,7 +110,14 @@ export const TECHNICAL_SPEC_KEYS = Object.freeze([
   'vibration_left',
   'vibration_right',
   'battery_system',
-  'voltage_v'
+  'voltage_v',
+  'carburetor_type',
+  'ignition_air_gap_mm',
+  'starter_rope_spec',
+  'torque_flywheel_nm',
+  'torque_clutch_nm',
+  'torque_cylinder_nm',
+  'oil_pump_feed_rate'
 ]);
 
 const COMBUSTION_ONLY_FIELDS = new Set([
@@ -128,12 +135,19 @@ const COMBUSTION_ONLY_FIELDS = new Set([
   'carb_la_setting',
   'oil_mix_ratio',
   'fuel_tank_ml',
-  'fuel_tank_l'
+  'fuel_tank_l',
+  'carburetor_type',
+  'ignition_air_gap_mm',
+  'starter_rope_spec',
+  'torque_flywheel_nm',
+  'torque_clutch_nm',
+  'torque_cylinder_nm',
+  'oil_pump_feed_rate'
 ]);
 
 const BATTERY_ONLY_FIELDS = new Set(['battery_system']);
 const ELECTRIC_OR_BATTERY_VOLTAGE = new Set(['voltage_v']);
-const CHAINSAW_ONLY_FIELDS = new Set(['chain_pitch', 'chain_gauge_mm', 'oil_tank_ml', 'oil_tank_l']);
+const CHAINSAW_ONLY_FIELDS = new Set(['chain_pitch', 'chain_gauge_mm', 'oil_tank_ml', 'oil_tank_l', 'oil_pump_feed_rate']);
 
 function normalizeKey(value) {
   return String(value || '')

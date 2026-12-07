@@ -8,6 +8,7 @@ import { getClassificationContextLabel, resolveMachineClassification } from '../
 import { resolveTechnicalFields, buildSeparatedEvidenceStatuses, RESOLUTION_TIERS } from '../TechnicalFieldResolver.js';
 import { buildModelRecommendations, renderPassportRecommendationSlotsHtml } from '../modelRecommendations.js';
 import { resolvePlantRecord } from '../plantResolver.js';
+import { decodeStihlVariant } from '../VariantIntelligence.js';
 import { isPublicDisplayEligibleFact, getPublicEvidenceFactsForModel, buildPublicEvidenceFields } from '../publicEvidence.js';
 import { renderQrSvg, drawQrToCanvas } from '../utils/qrCode.js';
 
@@ -86,6 +87,12 @@ export function buildSafePassportSpecRows(data = {}) {
     rows.push(`Kettingsteek: ${specs.chain_pitch} @ ${specs.chain_gauge_mm} mm${chainSuffix}`.trim());
   }
   addRow('Accusysteem', specs.battery_system ? `${specs.battery_system}${specs.voltage_v ? ` (${specs.voltage_v}V)` : ''}` : (specs.voltage_v ? `${specs.voltage_v}V` : null), null, 'battery_system');
+  addRow('Carburateur', specs.carburetor_type, null, 'carburetor_type');
+  addRow('Luchtspleet ontsteking', specs.ignition_air_gap_mm, null, 'ignition_air_gap_mm');
+  addRow('Startkoord', specs.starter_rope_spec, null, 'starter_rope_spec');
+  addRow('Aandraaimoment vliegwiel', specs.torque_flywheel_nm, 'Nm', 'torque_flywheel_nm');
+  addRow('Aandraaimoment koppeling', specs.torque_clutch_nm, 'Nm', 'torque_clutch_nm');
+  addRow('Oliepompopbrengst', specs.oil_pump_feed_rate, null, 'oil_pump_feed_rate');
 
   return rows;
 }
@@ -477,6 +484,7 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
     hasTechnicalSpecs,
     revisionAmbiguity: centralResolved?.revisionAmbiguity || data.revisionAmbiguity || null,
     revisionSummary: centralResolved?.revisionSummary || data.revisionSummary || null,
+    variantIntelligence: decodeStihlVariant(enteredVariant || model, { category: categoryStr, model_name: model, slug: modelSlug }),
     theftCheck,
     stopHelingAction: {
       url: 'https://www.stopheling.nl/',
@@ -754,6 +762,13 @@ export function renderStihlPassportHtml(data, databaseOrResult = null) {
                 ${passport.revisionAmbiguity.options.map((o) => `<span class="block font-mono text-amber-300">• ${o.label} (${o.sourceDocumentId})</span>`).join('')}
               </div>
             ` : (passport.revisionSummary ? `<span class="text-3xs text-neutral-400 block mt-1.5">${passport.revisionSummary}</span>` : '')}
+            ${passport.variantIntelligence?.features?.length ? `
+              <div class="mt-2 p-2.5 rounded-lg bg-neutral-900 border border-neutral-800 text-2xs text-neutral-300 space-y-1" data-passport-variant-intel="wave4">
+                <span class="font-bold text-white block">Uitvoering-aanduiding (${passport.variantIntelligence.variant_name}):</span>
+                ${passport.variantIntelligence.features.map((f) => `<span class="block">• <strong class="text-orange-300">${f.code}:</strong> ${f.label}</span>`).join('')}
+                ${passport.variantIntelligence.inheritance_note ? `<span class="block text-3xs text-amber-300/90 mt-1">${passport.variantIntelligence.inheritance_note}</span>` : ''}
+              </div>
+            ` : ''}
           </div>
         </div>
       </div>

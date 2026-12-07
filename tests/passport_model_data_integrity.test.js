@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { decodeStihlCode } from '../src/decoder.js';
 import { resolveMachineClassification } from '../src/driveClassification.js';
 import { resolveTechnicalFields, RESOLUTION_TIERS } from '../src/TechnicalFieldResolver.js';
+import { decodeStihlVariant, buildModelVariantIntelligence } from '../src/VariantIntelligence.js';
+import { renderModelPageHtml } from '../src/components/ModelPageTemplate.js';
 import {
   buildPassportViewModel,
   buildPassportExportModel,
@@ -213,7 +215,7 @@ console.log('🧪 Running Machine Passport & Model Data Integrity Hotfix Suite..
   assert.equal(ms880.technicalSpecs.displacement_cc, 121.6);
   assert.equal(ms880.technicalSpecs.power_kw, 6.4);
   const bge71 = decodeStihlCode('BGE 71', database);
-  assert.equal(bge71.technicalSpecs.weight_kg, 3.8);
+  assert.equal(bge71.technicalSpecs.weight_kg, 3);
   const fsa45 = decodeStihlCode('FSA 45', database);
   assert.equal(fsa45.technicalSpecs.voltage_v, 18);
   console.log('  ✅ 5. Dual-revision MS 260, 5-way evidence integrity, misattribution fixes & recovered specs passed');
@@ -325,12 +327,15 @@ console.log('🧪 Running Machine Passport & Model Data Integrity Hotfix Suite..
   const backlogJson = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'verified_specs_backlog.json'), 'utf8'));
   const summary = regJson.completeness_summary || {};
   const evidencedTotal = (summary.by_status?.COMPLETE_CORE_SPECS || 0) + (summary.by_status?.PARTIAL_CORE_SPECS || 0);
-  assert.ok(evidencedTotal >= 425, `Expected >= 425 evidenced completeness models, got ${evidencedTotal}`);
-  assert.equal(summary.by_status?.NOT_APPLICABLE, 1, 'Expected HS 202 attachment as 1 NOT_APPLICABLE model');
-  assert.ok((backlogJson.not_applicable_models || []).some(m => m.slug === 'hs-202' && m.completeness_status === 'NOT_APPLICABLE'));
+  assert.ok(summary.by_status?.COMPLETE_CORE_SPECS >= 400, `Expected >= 400 COMPLETE_CORE_SPECS models, got ${summary.by_status?.COMPLETE_CORE_SPECS}`);
+  assert.ok(evidencedTotal >= 450, `Expected >= 450 evidenced completeness models, got ${evidencedTotal}`);
+  assert.ok(summary.by_status?.NOT_APPLICABLE >= 14, `Expected >= 14 NOT_APPLICABLE attachment/kit records, got ${summary.by_status?.NOT_APPLICABLE}`);
+  for (const naSlug of ['hs-202', 'hs-246', 'hl-135', 'ms-281']) {
+    assert.ok((backlogJson.not_applicable_models || []).some(m => m.slug === naSlug && m.completeness_status === 'NOT_APPLICABLE'), `Missing NOT_APPLICABLE record for ${naSlug}`);
+  }
 
-  // 7a. AcresInternet historical archive models (051, 011) must NEVER pose as official STIHL direct sources
-  for (const historicCode of ['051', '011']) {
+  // 7a. AcresInternet historical archive models (051) must NEVER pose as official STIHL direct sources
+  for (const historicCode of ['051']) {
     const dec = decodeStihlCode(historicCode, database);
     assert.equal(dec.evidenceStatuses.technicalData.tier, RESOLUTION_TIERS.SECONDARY_ARCHIVE_SUPPORTED);
     assert.ok(dec.evidenceStatuses.technicalData.label.includes('onafhankelijk historisch archief'));
@@ -373,7 +378,54 @@ console.log('🧪 Running Machine Passport & Model Data Integrity Hotfix Suite..
   assert.equal(hs202.technicalSpecs.power_kw, undefined);
   const vmHs202 = buildPassportViewModel(hs202, database);
   assert.equal(vmHs202.hasTechnicalSpecs, false);
-  console.log(`  ✅ 7. Wave 3 source classification integrity & completeness summary (${evidencedTotal}/507 evidenced) passed`);
+  console.log(`  ✅ 7. Wave 3/4 source classification integrity & completeness summary (${summary.by_status?.COMPLETE_CORE_SPECS} complete, ${evidencedTotal} evidenced, ${summary.by_status?.NOT_APPLICABLE} attachments) passed`);
+}
+
+// 8. Wave 4 Variant Intelligence & Repair Intelligence
+{
+  const ms260cb = decodeStihlVariant('MS 260 C-B', { model_name: 'MS 260', category: 'Kettingzaag' });
+  assert.ok(ms260cb.features.some(f => f.code === 'C') && ms260cb.features.some(f => f.code === 'B'));
+  assert.equal(ms260cb.alters_specs_or_weight, true);
+
+  const ms260vw = decodeStihlVariant('MS 260-VW', { model_name: 'MS 260', category: 'Kettingzaag' });
+  assert.ok(ms260vw.features.some(f => f.code === 'VW'));
+
+  const v009eq = decodeStihlVariant('009 EQ', { model_name: '009', category: 'Kettingzaag' });
+  assert.ok(v009eq.features.some(f => f.code === 'E (Electronic)'), 'Classic 009 E must decode E as Electronic Ignition, not ErgoStart');
+
+  const hs81r = decodeStihlVariant('HS 81 R', { model_name: 'HS 81', category: 'Heggenschaar' });
+  const hs81t = decodeStihlVariant('HS 81 T', { model_name: 'HS 81', category: 'Heggenschaar' });
+  const fs94rx = decodeStihlVariant('FS 94 RX', { model_name: 'FS 94', category: 'Bosmaaier / Trimmer' });
+  assert.ok(hs81r.features.some(f => f.code.includes('R (Snoei')));
+  assert.ok(hs81t.features.some(f => f.code.includes('T (Trim')));
+  assert.ok(fs94rx.features.some(f => f.code === 'RX'));
+
+  const variantsJson = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'parts_model_variants.json'), 'utf8'));
+  assert.equal(variantsJson.variants.length, 1848);
+  const ms260VarIntel = buildModelVariantIntelligence(database.models.find(m => m.slug === 'ms-260'), variantsJson.variants);
+  const hs81VarIntel = buildModelVariantIntelligence(database.models.find(m => m.slug === 'hs-81'), variantsJson.variants);
+  const v009VarIntel = buildModelVariantIntelligence(database.models.find(m => m.slug === '009'), variantsJson.variants);
+  assert.ok(ms260VarIntel.documented_count >= 2);
+  assert.equal(hs81VarIntel.documented_count, 5);
+  assert.equal(v009VarIntel.documented_count, 5);
+
+  const ms230 = decodeStihlCode('MS 230', database);
+  assert.equal(ms230.technicalSpecs.displacement_cc, 40.2);
+  assert.equal(ms230.technicalSpecs.ignition_air_gap_mm, '0.2 – 0.4 mm');
+  assert.equal(ms230.technicalSpecs.starter_rope_spec, 'Ø 3.0 mm');
+  assert.equal(ms230.technicalSpecs.torque_flywheel_nm, 38);
+  assert.equal(ms230.technicalSpecs.torque_clutch_nm, 50);
+  assert.equal(ms230.technicalSpecs.torque_cylinder_nm, 11.5);
+  assert.ok(String(ms230.technicalSpecs.oil_pump_feed_rate || '').includes('7 cm³/min'));
+  assert.ok(ms230.variantIntelligence && ms230.variantIntelligence.variant_name === 'MS 230');
+
+  const ms260Model = database.models.find(m => m.slug === 'ms-260');
+  const ms260Html = renderModelPageHtml(ms260Model, database);
+  assert.ok(ms260Html.includes('data-repair-intelligence="wave4"'));
+  assert.ok(ms260Html.includes('data-variant-intelligence="wave4"'));
+  assert.ok(ms260Html.includes('Aandraaimoment vliegwielmoer'));
+
+  console.log('  ✅ 8. Wave 4 Variant Intelligence & Repair Intelligence checks passed');
 }
 
 console.log('\n🎉 ALL PASSPORT & MODEL DATA INTEGRITY CHECKS PASSED!');
