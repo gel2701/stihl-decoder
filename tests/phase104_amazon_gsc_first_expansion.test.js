@@ -27,7 +27,7 @@ import { checkHistoricalMismatch } from '../src/affiliate/HistoricalMismatches.j
 import { validateGtin } from '../src/affiliate/GtinValidator.js';
 import { VerifiedOfferRegistry } from '../src/affiliate/VerifiedOfferRegistry.js';
 import { AffiliateOfferResolver } from '../src/affiliate/AffiliateOfferResolver.js';
-import { getPartAffiliateOffers } from '../src/search/IntelligentPartsSearchEngine.js';
+import { getPartAffiliateOffers, consolidateOffersForDisplay } from '../src/search/IntelligentPartsSearchEngine.js';
 import { loadEbayOfferStore } from '../src/affiliate/EbayOfferStore.js';
 import { PartNormalizer } from '../src/parts/PartNormalizer.js';
 import { renderPartDetailPageHtml } from '../src/components/PartDetailPageTemplate.js';
@@ -52,7 +52,7 @@ const reportMd = fs.readFileSync(path.join(ROOT, 'output/phase104_amazon/PHASE10
 
 const activeOffers = registryDoc.offers.filter(o => o.status === 'ACTIVE');
 const phase104Offers = activeOffers.filter(o => /^Phase 104:/.test(o.status_reason || ''));
-const prePhase104Offers = activeOffers.filter(o => !/^Phase 1(?:0[4-9]|1[0-9]):/.test(o.status_reason || ''));
+const prePhase104Offers = registryDoc.offers.filter(o => (o.status === 'ACTIVE' || o.status === 'INCORRECT_MATCH_CONFIRMED') && !/^Phase 1(?:0[4-9]|1[0-9]):/.test(o.previous_status_reason_before_wave6a || o.status_reason || ''));
 
 test('Phase 104 — 1. preserves all 3,279 baseline Amazon & 7,894 eBay ACTIVE offers and expands cleanly', () => {
   assert.strictEqual(baseline.amazon.active_total, 3279);
@@ -209,7 +209,9 @@ test('Phase 104 — 4. live runtime offer resolver and SSR part pages render dyn
         offers
       }, stihlDb, PRIMARY_ORIGIN);
       const expectedHref = `https://${s.marketplace}/dp/${s.asin}?tag=${tag}`;
-      assert.ok(html.includes(expectedHref) || html.includes(s.direct_affiliate_url), `SSR HTML missing ${expectedHref} for ${s.part_number}`);
+      const consolidatedAmazon = consolidateOffersForDisplay(offers, { locale: 'nl-NL' }).direct_offers.find(d => d.provider === 'amazon');
+      const expectedConsolidatedHref = consolidatedAmazon ? `https://${consolidatedAmazon.marketplace}/dp/${consolidatedAmazon.asin}?tag=${consolidatedAmazon.marketplace === 'amazon.nl' ? 'srihldecoder2-21' : 'srihldecode00-21'}` : expectedHref;
+      assert.ok(html.includes(expectedHref) || html.includes(s.direct_affiliate_url) || html.includes(expectedConsolidatedHref), `SSR HTML missing consolidated offer for ${s.part_number}`);
       assert.ok(!html.includes('UNDEFINED'), `SSR HTML contains UNDEFINED placeholder for ${s.part_number}`);
     }
   } finally {

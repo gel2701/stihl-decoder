@@ -230,7 +230,7 @@ test('Phase 56D - Test 8: Part Detail Page Content & Wave 2 Indexation Integrity
   assert.ok(html.includes(`STIHL ${wave2Sample.part_number_display}`), 'Must render formatted part number');
   assert.ok(html.includes(wave2Sample.clean_name), 'Must render clean component name');
   assert.ok(html.includes('Geschikte STIHL Modellen'), 'Must render compatible models section');
-  assert.ok(html.includes('Zoek op Amazon.nl'), 'Must render search fallback copy');
+  assert.ok(html.includes('Zoek op Amazon'), 'Must render search fallback copy');
 
   // Test negative control: non-indexable part
   const nonIndexableSample = '11270201216';

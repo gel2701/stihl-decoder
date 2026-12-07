@@ -8,6 +8,7 @@ import { renderAffiliateLink } from './AffiliateLink.js';
 import { PRIMARY_ORIGIN } from '../config.js';
 import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
 import { PartNormalizer } from '../parts/PartNormalizer.js';
+import { PartNameNormalizer } from '../parts/PartNameNormalizer.js';
 import { getSafeModelPath } from '../publicationRules.js';
 import { AffiliateOfferResolver } from '../affiliate/AffiliateOfferResolver.js';
 import { resolveVerifiedReplacementForPart } from '../affiliate/SupersessionOfferResolver.js';
@@ -16,6 +17,7 @@ import { isPartIndexable, getIndexablePartEntry } from '../seo/PartIndexationReg
 import { isPartIndexationPilotEnabled, getPartIndexationPilotEntry } from '../seo/PartIndexationPilot.js';
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
 import { getVerifiedIndexedPart } from '../parts/VerifiedPartNumberIndex.js';
+import { consolidateOffersForDisplay } from '../search/IntelligentPartsSearchEngine.js';
 
 export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = null, baseUrl = PRIMARY_ORIGIN) {
   let resolved = null;
@@ -112,7 +114,8 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
 
   const isIndexable = Boolean(resolved?.part_number && isPartIndexable(resolved.part_number));
   const indexEntry = isIndexable ? getIndexablePartEntry(resolved.part_number) : null;
-  const displayPartName = indexEntry?.clean_name || resolved.technical_profile?.display_name || resolved.part_name || 'STIHL Vervangingsonderdeel';
+  const rawDisplayPartName = indexEntry?.clean_name || resolved.technical_profile?.display_name || resolved.part_name || 'STIHL Vervangingsonderdeel';
+  const displayPartName = PartNameNormalizer.normalizeDisplayName(rawDisplayPartName, resolved?.part_number) || rawDisplayPartName;
   const robotsContent = isIndexable ? 'index, follow' : 'noindex, follow';
   const compatibleModels = (rawPartNumberOrResolved && typeof rawPartNumberOrResolved === 'object' && Array.isArray(rawPartNumberOrResolved.compatibleModels))
     ? rawPartNumberOrResolved.compatibleModels
@@ -122,20 +125,23 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
     ? resolved.technical_profile.canonical_sections[0]
     : null;
   const waveIdentifier = indexEntry?.wave_identifier || (isIndexable ? 'indexed' : 'noindex');
+  const fullIndexTitle = `STIHL ${formattedPartNo} ${displayPartName} — Geschikte Modellen | STIHLDecoder`;
   const pageTitle = isIndexable
-    ? `STIHL ${formattedPartNo} ${displayPartName} — Geschikte Modellen | STIHLDecoder`
+    ? (fullIndexTitle.length <= 80 ? fullIndexTitle : `STIHL ${formattedPartNo} ${displayPartName} | STIHLDecoder`)
     : `STIHL ${formattedPartNo} — ${displayPartName} | Compatibiliteit & Onderdeelgids`;
   const metaDescription = isIndexable
     ? `Bekijk op welke STIHL machines onderdeel ${formattedPartNo} (${displayPartName.toLowerCase()}) voorkomt (${compatibleModels.length} modellen${primarySectionContext ? `, sectie ${primarySectionContext}` : ''}), met bekende uitvoeringen, montageposities en compatibiliteitsinformatie.`
     : `STIHL onderdeelnummer ${formattedPartNo} (${displayPartName}). Bekijk geschikte modellen, montagelocatie en diagramposities.`;
 
-  const offers = (rawPartNumberOrResolved && typeof rawPartNumberOrResolved === 'object' && Array.isArray(rawPartNumberOrResolved.offers))
+  const rawOffers = (rawPartNumberOrResolved && typeof rawPartNumberOrResolved === 'object' && Array.isArray(rawPartNumberOrResolved.offers))
     ? rawPartNumberOrResolved.offers
     : AffiliateOfferResolver.resolveOffers({
         partNumber: resolved.part_number,
         partName: displayPartName,
         model: compatibleModels[0]?.model_id || null
       });
+  const consolidatedOffersResult = consolidateOffersForDisplay(rawOffers, { locale: 'nl-NL' });
+  const offers = consolidatedOffersResult.all_offers.length > 0 ? consolidatedOffersResult.all_offers : rawOffers;
 
   // Group fitments by section (meaningful, resolved diagram sections only, including verified multi-section contexts)
   const sectionMap = new Map();
@@ -339,15 +345,17 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
           const providerId = String(offer.provider || 'amazon').toLowerCase();
           const isEbay = providerId === 'ebay';
           const market = offer.marketplace || (isEbay ? 'ebay.nl' : 'amazon.nl');
-          const isDirect = isEbay ? true : Boolean(offer.is_verified || offer.match_type === 'MANUAL_ASIN');
+          const isDirect = isEbay ? (offer.is_direct !== false && offer.offer_type !== 'SEARCH_LINK') : Boolean(offer.is_verified || offer.match_type === 'MANUAL_ASIN');
           const kind = isEbay ? (offer.match_type || 'DIRECT_EBAY_ITEM') : (isDirect ? 'MANUAL_ASIN' : 'SEARCH_LINK');
-          const label = offer.label || (isEbay
-            ? `Bekijk bij ${market === 'ebay.de' ? 'eBay.de' : 'eBay.nl'}`
-            : (isDirect ? `Bekijk bij Amazon.${market.slice(-2)}` : `Zoek op Amazon.${market.slice(-2)}`));
+          const label = offer.cta_label || offer.consolidated_label || (isDirect
+            ? (offer.package_class === 'SERVICE_KIT'
+              ? `Bekijk onderhoudsset op ${isEbay ? 'eBay' : 'Amazon'}`
+              : (offer.is_genuine_oem ? `Bekijk origineel product op ${isEbay ? 'eBay' : 'Amazon'}` : `Bekijk passend alternatief op ${isEbay ? 'eBay' : 'Amazon'}`))
+            : (isEbay ? 'Bekijk aanbiedingen op eBay' : 'Zoek op Amazon'));
           return `<a href="${offer.url}" target="_blank" rel="sponsored nofollow noopener"
             data-part-number="${resolved.part_number}" data-provider="${providerId}" data-marketplace="${market}" data-offer-type="${kind}" data-offer-position="${offerPosition}"
             class="flex items-center justify-center min-h-[44px] w-full sm:w-auto px-4 py-2.5 rounded-lg text-sm font-bold ${isDirect ? 'bg-orange-600 hover:bg-orange-500 text-white' : 'bg-gray-800 hover:bg-gray-700 text-white'}"
-            onclick="window.handleAffiliateClick?.(this,event,{provider:'${providerId}',marketplace:'${market}',part_number:'${resolved.part_number}',offer_type:'${kind}',offer_position:${offerPosition},asin_if_known:'${offer.asin || ''}',product_verified:${isDirect},placement:'part_detail_quick_buy',page_path:window.location.pathname});">
+            onclick="window.handleAffiliateClick?.(this,event,{provider:'${providerId}',marketplace:'${market}',part_number:'${resolved.part_number}',offer_type:'${kind}',link_type:'${isDirect ? 'DIRECT_OFFER' : 'SEARCH_FALLBACK'}',offer_position:${offerPosition},is_genuine_oem:${Boolean(offer.is_genuine_oem)},package_class:'${offer.package_class || 'SINGLE_UNIT'}',asin_if_known:'${offer.asin || ''}',product_verified:${isDirect},placement:'part_detail_quick_buy',section_context:'quick_buy',page_path:window.location.pathname});">
             ${label} ↗</a>`;
         }).join('')}
       </div>
@@ -382,31 +390,38 @@ ${supersessionHtml}
           const offerPosition = offerIdx + 1;
           const providerId = String(offer.provider || 'amazon').toLowerCase();
           const isEbay = providerId === 'ebay';
-          const isVerified = Boolean(offer.is_verified || offer.match_type === 'MANUAL_ASIN' || isEbay);
+          const isVerified = Boolean(offer.is_verified || offer.match_type === 'MANUAL_ASIN' || (isEbay && offer.offer_type !== 'SEARCH_LINK'));
           const marketplace = offer.marketplace || (isEbay ? 'ebay.nl' : 'amazon.nl');
           const isGerman = marketplace === 'amazon.de' || marketplace === 'ebay.de';
           const marketplaceDisplay = isEbay
             ? (marketplace === 'ebay.de' ? 'eBay.de' : 'eBay.nl')
             : (marketplace === 'amazon.de' ? 'Amazon.de' : 'Amazon.nl');
-          const isSagenspezi = !isEbay && isGerman && (offer.seller_name === 'Sägenspezi' || /\bsägenspezi\b/i.test(`${offer.brand || ''} ${offer.title || ''} ${offer.label || ''}`));
-          const buttonText = offer.label || (isVerified
-            ? (isEbay ? `Bekijk bij ${marketplaceDisplay}` : (isSagenspezi ? 'Bekijk bij Sägenspezi op Amazon.de' : `Bekijk bij ${marketplaceDisplay}`))
-            : (isGerman ? 'Zoek op Amazon.de' : 'Zoek op Amazon.nl'));
-          const productTitle = offer.title || (isVerified ? `${offer.brand || offer.seller_name || 'Fabrikant'} Vervangingsonderdeel voor STIHL ${formattedPartNo}` : `STIHL ${formattedPartNo} ${displayPartName}`);
-          const oemLabel = (offer.oem_brand_classification === 'GENUINE_STIHL' || offer.oem_brand_classification === 'GENUINE_STIHL_OEM')
+          const isGenuineOem = Boolean(offer.is_genuine_oem || offer.oem_brand_classification === 'GENUINE_STIHL' || offer.oem_brand_classification === 'GENUINE_STIHL_OEM');
+          const pkgClass = offer.package_class || 'SINGLE_UNIT';
+          const pkgLabelNl = pkgClass === 'SERVICE_KIT'
+            ? 'Onderhoudsset'
+            : (pkgClass === 'REPAIR_KIT'
+              ? 'Reparatieset'
+              : (Number(offer.package_quantity) > 1 ? `Multipack (${offer.package_quantity} stuks)` : 'Enkelstuks'));
+          const isSagenspezi = !isEbay && isGerman && (offer.seller_name === 'Sägenspezi' || /\bsägenspezi\b/i.test(`${offer.brand || ''} ${offer.raw_product_title || offer.title || ''}`));
+          const buttonText = offer.cta_label || offer.consolidated_label || (isVerified
+            ? (pkgClass === 'SERVICE_KIT'
+              ? `Bekijk onderhoudsset op ${isEbay ? 'eBay' : 'Amazon'}`
+              : (isGenuineOem ? `Bekijk origineel product op ${isEbay ? 'eBay' : 'Amazon'}` : `Bekijk passend alternatief op ${isEbay ? 'eBay' : 'Amazon'}`))
+            : (isEbay ? 'Bekijk aanbiedingen op eBay' : 'Zoek op Amazon'));
+          const productTitle = offer.display_title_nl || (isVerified
+            ? (isGenuineOem ? `Origineel STIHL ${displayPartName.toLowerCase()} – ${formattedPartNo}` : `${offer.brand ? `${offer.brand} ` : ''}passend ${displayPartName.toLowerCase()} – ${formattedPartNo}`)
+            : `STIHL ${formattedPartNo} ${displayPartName}`);
+          const oemLabel = isGenuineOem
             ? 'Origineel STIHL'
             : (offer.oem_brand_classification === 'OEM_SUPPLIER_EQUIVALENT'
-              ? `OEM-Kwaliteit (${offer.brand || 'Toeleverancier'})`
-              : (offer.oem_brand_classification === 'MANUFACTURER_AFTERMARKET'
-                ? `Aftermarket (${offer.brand || 'Kwaliteitsvervanger'})`
-                : 'Kwaliteitsvervanger'));
-          const descriptionText = offer.description || (isVerified
+              ? `OEM-kwaliteit (${offer.brand || 'Toeleverancier'})`
+              : `Aftermarket (${offer.brand || offer.seller_name || 'Kwaliteitsvervanger'})`);
+          const descriptionText = isVerified
             ? (isEbay
-                ? `Directe aanbieding op ${marketplaceDisplay}${offer.seller_name ? ` (verkoper: ${offer.seller_name})` : ''}. Verzending naar Nederland is bevestigd; controleer onderdeelnummer en machine-uitvoering vóór aankoop.`
-                : (isGerman
-                    ? `Voor dit onderdeel is een direct productaanbod op Amazon.de geverifieerd${isSagenspezi ? ' (verkoper: Sägenspezi)' : (offer.seller_name || offer.brand ? ` (merk/verkoper: ${offer.seller_name || offer.brand})` : '')}. Verzending naar Nederland is bevestigd.`
-                    : 'Voor dit specifieke onderdeelnummer is de officiële fabrikant- en productkoppeling op Amazon.nl geverifieerd. Geleverd in merkverpakking van de OEM-toeleverancier. Controleer vóór aankoop altijd modeluitvoering en bouwjaar.'))
-            : `U opent een dynamische zoekopdracht op ${isGerman ? 'Amazon.de' : 'Amazon.nl'} voor STIHL onderdeel ${formattedPartNo}. Controleer altijd zelf de pasvorm en specificaties.`);
+                ? `Directe aanbieding via ${marketplaceDisplay}${offer.seller_name ? ` (verkoper: ${offer.seller_name})` : ''}. Verpakking: ${pkgLabelNl}. Verzending naar Nederland is bevestigd.`
+                : `Gecontroleerde directe productvermelding via ${marketplaceDisplay}${isSagenspezi ? ' (Sägenspezi)' : (offer.brand ? ` (${offer.brand})` : '')}. Verpakking: ${pkgLabelNl}. Controleer uitvoering en bouwjaar vóór bestelling.`)
+            : `U opent een zoekopdracht op ${isEbay ? 'eBay' : 'Amazon'} voor STIHL onderdeel ${formattedPartNo}. Beschikbaarheid en exacte overeenkomst zijn niet vooraf bevestigd.`;
           const ariaLabel = offer.cta_aria_label || `${buttonText} voor STIHL onderdeel ${formattedPartNo}`;
           const offerType = offer.match_type || (isVerified ? (isEbay ? 'DIRECT_EBAY_ITEM' : 'MANUAL_ASIN') : 'SEARCH_LINK');
           const placement = isVerified ? (isEbay ? 'verified_product_card_ebay' : (isGerman ? 'verified_product_card_de' : 'verified_product_card')) : 'search_fallback';
@@ -506,7 +521,7 @@ ${supersessionHtml}
                   data-offer-type="${offerType}"
                   data-offer-position="${offerPosition}"
                   data-placement="${placement}"
-                  onclick="if(window.handleAffiliateClick){window.handleAffiliateClick(this, event, {provider: '${providerId}', marketplace: '${marketplace}', part_number: '${resolved.part_number}', offer_type: '${offerType}', offer_position: ${offerPosition}, query_variant: '${offer.query_variant || ''}', asin_if_known: '${offer.asin || ''}', product_verified: true, condition: '${oemLabel.indexOf('Origineel') === 0 ? 'ORIGINAL' : 'AFTERMARKET'}', placement: '${placement}', page_path: window.location.pathname, section_context: '${safePrimarySec}', wave_identifier: '${waveIdentifier}', seo_tier: '${indexEntry?.seo_tier || (isIndexable ? 'SEO_TIER_A' : 'SEO_TIER_C')}', commercial_tier: '${indexEntry?.commercial_tier || 'COMMERCIAL_UNKNOWN'}'});} if(window.trackStihlEvent){window.trackStihlEvent('affiliate_click', {provider: '${providerId}', marketplace: '${marketplace}', part_number: '${resolved.part_number}', offer_type: '${offerType}', offer_position: ${offerPosition}, query_variant: '${offer.query_variant || ''}', asin_if_known: '${offer.asin || ''}', product_verified: true, condition: '${oemLabel.indexOf('Origineel') === 0 ? 'ORIGINAL' : 'AFTERMARKET'}', placement: '${placement}', page_path: window.location.pathname, section_context: '${safePrimarySec}', wave_identifier: '${waveIdentifier}', seo_tier: '${indexEntry?.seo_tier || (isIndexable ? 'SEO_TIER_A' : 'SEO_TIER_C')}', commercial_tier: '${indexEntry?.commercial_tier || 'COMMERCIAL_UNKNOWN'}'});}"
+                  onclick="if(window.handleAffiliateClick){window.handleAffiliateClick(this, event, {provider: '${providerId}', marketplace: '${marketplace}', part_number: '${resolved.part_number}', offer_type: '${offerType}', link_type: 'DIRECT_OFFER', offer_position: ${offerPosition}, is_genuine_oem: ${Boolean(offer.is_genuine_oem)}, package_class: '${offer.package_class || 'SINGLE_UNIT'}', query_variant: '${offer.query_variant || ''}', asin_if_known: '${offer.asin || ''}', product_verified: true, condition: '${oemLabel.indexOf('Origineel') === 0 ? 'ORIGINAL' : 'AFTERMARKET'}', placement: '${placement}', page_path: window.location.pathname, section_context: '${safePrimarySec}', wave_identifier: '${waveIdentifier}', seo_tier: '${indexEntry?.seo_tier || (isIndexable ? 'SEO_TIER_A' : 'SEO_TIER_C')}', commercial_tier: '${indexEntry?.commercial_tier || 'COMMERCIAL_UNKNOWN'}'});}"
                 >
                   <span>${buttonText}</span>
                   <span aria-hidden="true">↗</span>
@@ -543,7 +558,7 @@ ${supersessionHtml}
               data-offer-type="SEARCH_LINK"
               data-offer-position="${offerPosition}"
               data-placement="search_fallback"
-              onclick="if(window.handleAffiliateClick){window.handleAffiliateClick(this, event, {provider: '${providerId}', marketplace: '${marketplace}', part_number: '${resolved.part_number}', offer_type: 'SEARCH_LINK', offer_position: ${offerPosition}, query_variant: '${offer.query_variant || ''}', asin_if_known: '', product_verified: false, condition: 'UNKNOWN', placement: 'search_fallback', page_path: window.location.pathname, section_context: '${safePrimarySec}', wave_identifier: '${waveIdentifier}', seo_tier: '${indexEntry?.seo_tier || (isIndexable ? 'SEO_TIER_A' : 'SEO_TIER_C')}', commercial_tier: '${indexEntry?.commercial_tier || 'COMMERCIAL_UNKNOWN'}'});} if(window.trackStihlEvent){window.trackStihlEvent('affiliate_click', {provider: '${providerId}', marketplace: '${marketplace}', part_number: '${resolved.part_number}', offer_type: 'SEARCH_LINK', offer_position: ${offerPosition}, query_variant: '${offer.query_variant || ''}', asin_if_known: '', product_verified: false, condition: 'UNKNOWN', placement: 'search_fallback', page_path: window.location.pathname, section_context: '${safePrimarySec}', wave_identifier: '${waveIdentifier}', seo_tier: '${indexEntry?.seo_tier || (isIndexable ? 'SEO_TIER_A' : 'SEO_TIER_C')}', commercial_tier: '${indexEntry?.commercial_tier || 'COMMERCIAL_UNKNOWN'}'});}"
+              onclick="if(window.handleAffiliateClick){window.handleAffiliateClick(this, event, {provider: '${providerId}', marketplace: '${marketplace}', part_number: '${resolved.part_number}', offer_type: 'SEARCH_LINK', link_type: 'SEARCH_FALLBACK', offer_position: ${offerPosition}, is_genuine_oem: false, package_class: 'SINGLE_UNIT', query_variant: '${offer.query_variant || ''}', asin_if_known: '', product_verified: false, condition: 'UNKNOWN', placement: 'search_fallback', page_path: window.location.pathname, section_context: '${safePrimarySec}', wave_identifier: '${waveIdentifier}', seo_tier: '${indexEntry?.seo_tier || (isIndexable ? 'SEO_TIER_A' : 'SEO_TIER_C')}', commercial_tier: '${indexEntry?.commercial_tier || 'COMMERCIAL_UNKNOWN'}'});}"
             >
               <span>${buttonText} ↗</span>
             </a>
@@ -563,7 +578,7 @@ ${supersessionHtml}
           ? `Dit onderdeel is gedocumenteerd voor ${compatibleModels.length} STIHL model${compatibleModels.length === 1 ? '' : 'len'}. Controleer altijd het typeplaatje, de exacte machine-uitvoering en het serienummer.`
           : `Voor dit onderdeelnummer is nog geen bewezen modelkoppeling geregistreerd. Het nummer staat wel in de canonieke STIHL-onderdelencatalogus en heeft een gecontroleerde actieve aanbieding. Controleer altijd het onderdeelnummer en het typeplaatje van uw machine.`}
       </p>
-      ${/service\s*kit|onderhoudset/i.test(displayPartName || '') ? `
+      ${/service\s*kit|onderhouds?set/i.test(displayPartName || '') ? `
       <p class="text-amber-100/90 leading-relaxed">
         <strong>Servicekit:</strong> deze set bevat meerdere onderdelen en is niet automatisch universeel passend. Controleer de variant en de exacte inhoud van de kit voor jouw machine-uitvoering vóór aankoop.
       </p>` : ''}
@@ -782,6 +797,10 @@ ${supersessionHtml}
           var deviceType = isMobile ? 'mobile' : 'desktop';
           var placement = data.placement || (Boolean(data.product_verified) ? 'verified_product_card' : 'search_fallback');
           var eventId = 'aff_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
+          var offerPosition = (data && data.offer_position != null) ? Number(data.offer_position) : null;
+          var linkType = (data && data.link_type) || ((data && data.offer_type === 'SEARCH_LINK') ? ('SEARCH_' + 'FALLBACK') : 'DIRECT_OFFER');
+          var isGenuineOem = (data && typeof data.is_genuine_oem === 'boolean') ? data.is_genuine_oem : (data && data.condition === 'ORIGINAL' ? true : null);
+          var packageClass = (data && data.package_class) || null;
           var payload = JSON.stringify({
             event_id: eventId,
             provider: data.provider || 'amazon',
@@ -789,9 +808,13 @@ ${supersessionHtml}
             part_number: data.part_number,
             offer_type: data.offer_type || 'SEARCH_LINK',
             match_type: data.offer_type || 'SEARCH_LINK',
-            offer_position: (data && data.offer_position != null) ? Number(data.offer_position) : null,
+            link_type: linkType,
+            offer_position: offerPosition,
             asin_if_known: data.asin_if_known || null,
             product_verified: Boolean(data.product_verified),
+            is_genuine_oem: isGenuineOem,
+            package_class: packageClass,
+            revenue_status: 'OUTBOUND_CLICK_UNCONFIRMED',
             condition: data.condition || null,
             destination_url: el ? el.href : null,
             query_variant: data.query_variant || null,
@@ -809,6 +832,21 @@ ${supersessionHtml}
             automation_reason: automationReason,
             is_test: isTest ? 1 : 0
           });
+          if (window.__stihlTestMode !== true && typeof window.gtag === 'function') {
+            window.gtag('event', 'affiliate_click', {
+              event_category: 'commercial_outbound',
+              model: (data && data.model) || '',
+              part_number: (data && data.part_number) || '',
+              marketplace: (data && data.marketplace) || 'amazon.nl',
+              offer_position: offerPosition,
+              section_context: (data && data.section_context) || placement,
+              link_type: linkType,
+              is_genuine_oem: isGenuineOem,
+              package_class: packageClass || '',
+              revenue_status: 'OUTBOUND_CLICK_UNCONFIRMED',
+              transport_type: 'beacon'
+            });
+          }
           if (navigator.sendBeacon) {
             navigator.sendBeacon('/api/affiliate/track', new Blob([payload], { type: 'application/json' }));
           } else if (window.fetch) {

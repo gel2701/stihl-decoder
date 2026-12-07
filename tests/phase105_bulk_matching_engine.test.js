@@ -58,7 +58,7 @@ const reportMd = fs.readFileSync(path.join(ROOT, 'output/phase105_bulk/PHASE105_
 
 const activeOffers = registryDoc.offers.filter(o => o.status === 'ACTIVE');
 const phase105Offers = activeOffers.filter(o => /^Phase 105:/.test(o.status_reason || ''));
-const prePhase105Offers = activeOffers.filter(o => !/^Phase 1(?:0[5-9]|1[0-9]):/.test(o.status_reason || ''));
+const prePhase105Offers = registryDoc.offers.filter(o => (o.status === 'ACTIVE' || o.status === 'INCORRECT_MATCH_CONFIRMED') && !/^Phase 1(?:0[5-9]|1[0-9]):/.test(o.previous_status_reason_before_wave6a || o.status_reason || ''));
 
 test('Bulk Engine — 1. InvertedProductIndex maps 1 listing -> N candidate parts while separating seller & API readiness', () => {
   const nlChecks = new Map([

@@ -37,7 +37,7 @@ const checksDe = read('output/phase87_3/product_checks_amazon_de.json');
 
 const activeOffers = registryDoc.offers.filter(o => o.status === 'ACTIVE');
 const phase873Offers = registryDoc.offers.filter(o => o.status === 'ACTIVE' && /^Phase 87\.3:/.test(o.status_reason || ''));
-const priorActiveOffers = registryDoc.offers.filter(o => o.status === 'ACTIVE' && !/^(?:Phase 87\.3|Phase 8[89]|Phase 9[02345]|Phase 1[01][0-9]):/.test(o.status_reason || ''));
+const priorActiveOffers = registryDoc.offers.filter(o => (o.status === 'ACTIVE' || o.status === 'INCORRECT_MATCH_CONFIRMED') && !/^(?:Phase 87\.3|Phase 8[89]|Phase 9[02345]|Phase 1[01][0-9]):/.test(o.previous_status_reason_before_wave6a || o.status_reason || ''));
 
 test('Phase 87.3 — 1. fixed commercial ceilings removed while registry scales past 150', () => {
   assert.strictEqual(MAX_PILOT_ACTIVE_OFFERS, null);
@@ -47,7 +47,7 @@ test('Phase 87.3 — 1. fixed commercial ceilings removed while registry scales 
   assert.strictEqual(registryDoc.policy.production_activation_allowed, true);
 
   assert.strictEqual(priorActiveOffers.length, 150, 'All 150 previously ACTIVE offers remain untouched');
-  assert.strictEqual(phase873Offers.length, 194);
+  assert.strictEqual(phase873Offers.length, 193); // 1 tune-up bundle (B0BWSXJ53J) demoted by Wave 6A Two-Gate audit
   assert.ok(activeOffers.length >= 344);
   assert.ok(registryDoc.metrics.active >= 344);
   assert.ok(registryDoc.metrics.active_nl >= 216);

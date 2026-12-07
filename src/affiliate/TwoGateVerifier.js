@@ -28,6 +28,95 @@ export const GATE_STATUSES = {
   FAIL: 'FAIL'
 };
 
+const SELF_CERTIFYING_HOST_RE = /(?:^|\.)(?:amazon|ebay)\.[a-z.]+$/i;
+const SCRAPED_MODEL_NOISE_RE = /\b(?:MS|FS|BG|BR|TS|HT|HS|KM|FC|FR|0\d{2})\s*\d*[A-Z\-]*\s+(?:MS|LUC|KET|TER|REC|ERS|SPA|REP|CHI|SCH|PIST|AIR|OIL|SAW|SPR)\b/i;
+
+export function extractStihlPartNumbers(text) {
+  if (!text || typeof text !== 'string') return [];
+  const found = new Set();
+  for (const m of text.matchAll(/\b(\d{4})[\s.-]?(\d{3})[\s.-]?(\d{4})\b/g)) {
+    found.add(`${m[1]}${m[2]}${m[3]}`);
+  }
+  return [...found];
+}
+
+export function isSelfReferentialMarketplaceUrl(urlStr) {
+  if (!urlStr || typeof urlStr !== 'string') return false;
+  try {
+    const u = new URL(urlStr.trim());
+    return SELF_CERTIFYING_HOST_RE.test(u.hostname);
+  } catch {
+    return /(?:amazon\.|ebay\.)/i.test(urlStr);
+  }
+}
+
+export function classifyPackagingFromText(rawText = '', offer = {}) {
+  const titleLc = String(rawText || '').toLowerCase();
+  const pkgLc = String(offer.package_type || '').toLowerCase();
+  const lc = `${titleLc} ${pkgLc}`.trim();
+  const indicators = [];
+
+  // Match explicit multi-pack quantities in product title ONLY (never concatenate rawText + "Stück" package_type across model numbers!)
+  const mpMatch = titleLc.match(/\b(?:pack\s+(?:of|van)\s+([2-9]|1\d|2[0-5])|set\s+(?:of|van)\s+([2-9]|1\d|2[0-5])|([2-9]|1\d|2[0-5])[- ]?(?:pack|pk|er-?pack|st[uü]ck|stuks|pieces|pcs))\b/i)
+    || titleLc.match(/\b([2-9]|1\d)\s*x\s+(?=[a-zäöü])/i)
+    || titleLc.match(/\bbox\s+of\s+([2-9]|1\d|2[0-5])\b/i);
+  const countNum = mpMatch ? Number(mpMatch[1] || mpMatch[2] || mpMatch[3]) : null;
+  const isQtyMulti = Number.isInteger(countNum) && countNum >= 2;
+  if (isQtyMulti) indicators.push(`MULTI_${countNum}`);
+
+  const isTuneUpOrMultiComponent =
+    /\b(?:tune[\s-]?up(?:[\s-]?kit)?|tuning[\s-]?kit|instelset|wartungskit|wartungsset|service\s*kit|onderhouds?set|filter\s*kit|luchtfilterkit|brandstoffilter\s*kit|fuel\s*filter\s*kit|kraftstofffilter\s*kit|luchtfilterlampenset|kit\s+d['’]entretien)\b/i.test(lc) ||
+    /\bsingle\s+piece\s+with\s+spark\s+plug\b/i.test(lc) ||
+    /\b(?:luchtfilter(?:reiniger|element)?|air\s*filter(?:\s*cleaner)?|luftfilter(?:reiniger|einsatz)?|bobine|ignition\s*coil|z[uü]ndspule)\b.*(?:\b(?:with|met|mit|en|und|and)\b|\+|,|&)\s*(?:spark\s*plug|bougie|z[uü]ndkerze|fuel\s*filter|brandstoffilter|kraftstofffilter)\b/i.test(titleLc) ||
+    /\b(?:carburateur|carburett?or|vergaser)\b.*\b(?:with|met|mit)\b.*\b(?:luchtfilter|air\s*filter|luftfilter|bougie|spark\s*plug|z[uü]ndkerze)\b.*\b(?:bougie|spark\s*plug|z[uü]ndkerze|brandstoffilter|fuel\s*filter|kraftstofffilter)\b/i.test(titleLc);
+  if (isTuneUpOrMultiComponent) indicators.push('TUNE_UP_OR_MULTI_COMPONENT');
+
+  const isRepairKit = /\b(?:repair\s*kit|reparatieset|revisieset|reparatursatz|diaphragm\s*kit|membraanset|membransatz|gasket\s*(?:kit|set)|pakkingset|dichtsatz)\b/i.test(lc);
+  if (isRepairKit) indicators.push('REPAIR_KIT');
+
+  const isCompleteAssembly = /\b(?:cylinder\s*(?:and|&|\+)?\s*piston|cilinderkit|cilinder\s*(?:en\s*)?zuiger|zylinderkolben|piston\s*kit|complete\s*assembly)\b/i.test(lc);
+  if (isCompleteAssembly) indicators.push('COMPLETE_ASSEMBLY');
+
+  let package_class = 'SINGLE_UNIT';
+  if (/\b(?:service\s*kit|onderhouds?set|wartungsset)\b/i.test(lc)) {
+    package_class = 'SERVICE_KIT';
+  } else if (isTuneUpOrMultiComponent) {
+    package_class = 'TUNE_UP_KIT';
+  } else if (isRepairKit) {
+    package_class = 'REPAIR_KIT';
+  } else if (isCompleteAssembly) {
+    package_class = 'COMPLETE_ASSEMBLY';
+  } else if (isQtyMulti) {
+    package_class = 'MULTIPACK';
+  }
+
+  return {
+    package_class,
+    is_bundle_or_kit: package_class !== 'SINGLE_UNIT' && package_class !== 'MULTIPACK',
+    is_multipack: isQtyMulti || /\b(?:box\s+of\s+10|zk\s*c\s*10)\b/i.test(lc),
+    detected_quantity: isQtyMulti ? countNum : null,
+    indicators
+  };
+}
+
+export function sanitizeModelCompatibility(models = []) {
+  if (!Array.isArray(models)) return [];
+  const cleaned = [];
+  const seen = new Set();
+  for (const m of models) {
+    const val = String(m || '').replace(/\s+/g, ' ').trim();
+    if (!val) continue;
+    if (SCRAPED_MODEL_NOISE_RE.test(val)) continue;
+    if (/^(?:MS|FS|BG|BR|TS|HT|HS|KM|FC|FR)\d+\s+[A-Z]{2,4}$/i.test(val) && !/\s(?:C|E|M|R|T|L|Z|X|D|F|K|S|Q|W|I|BE|CB|CE|EM|RZ|RM|RC|AV)\b/i.test(val)) continue;
+    const key = val.toUpperCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      cleaned.push(val);
+    }
+  }
+  return cleaned;
+}
+
 export const VALID_OEM_BRAND_CLASSIFICATIONS = new Set([
   'GENUINE_STIHL',
   'OEM_SUPPLIER_EQUIVALENT',
@@ -229,7 +318,10 @@ export class TwoGateVerifier {
       candidate.verification_status === 'AMAZON_LISTING_COMPATIBLE' ||
       candidate.evidence_type === 'AMAZON_LISTING_COMPATIBLE';
 
-    // 0. Technical Conflict & Unproven Guard
+    // 0. Public Display Block, Technical Conflict & Unproven Guard
+    if (candidate.public_display_blocked === true) {
+      errors.push(`PUBLIC_DISPLAY_BLOCKED: ${candidate.public_display_blocked_reason || 'Offer blocked by Wave 6A integrity audit.'}`);
+    }
     if (candidate.blocker === 'BLOCKED_CONFLICT' || candidate.status === 'BLOCKED_CONFLICT' || candidate.has_technical_conflict === true) {
       errors.push(`BLOCKED_CONFLICT: ${candidate.blocker_reason || candidate.conflict_reason || 'Conflicting technical specifications detected (e.g. pitch, spline or dimension mismatch).'}`);
     }
@@ -344,7 +436,6 @@ export class TwoGateVerifier {
           }
           if (errors.length === 0) {
             checks.asin_product_identity_proof = true;
-            checks.independent_sources_corroborated = true;
           }
         }
       }
@@ -446,10 +537,12 @@ export class TwoGateVerifier {
       checks.volatile_facts_absent = true;
     }
 
-    // 7. Packaging & Quantity Verification
+    // 7. Packaging & Quantity Verification (Single vs Multipack vs Service/Tune-Up Kit vs Repair Kit)
     const titleText = (candidate.product_title || candidate.matched_title || candidate.title || candidate.product || '').toLowerCase();
     const proofText = (asinProof || '').toLowerCase();
+    const pkgTypeText = String(candidate.package_type || '').toLowerCase();
     const combinedText = `${titleText} ${proofText}`;
+    const pkgAnalysis = classifyPackagingFromText(titleText, candidate);
     const qty = candidate.package_quantity !== undefined && candidate.package_quantity !== null
       ? Number(candidate.package_quantity)
       : null;
@@ -462,36 +555,59 @@ export class TwoGateVerifier {
       }
     }
 
-    const indicatesMultiPack = /\b(?:pack\s+of\s+\d+|10[- ]?pack|10\s*st[uü]ck|10\s*stuks|box\s+of\s+10|zk\s*c\s*10|\d+\s*pk)\b/i.test(combinedText);
+    const indicatesMultiPack = pkgAnalysis.is_multipack || /\b(?:pack\s+of\s+\d+|10[- ]?pack|10\s*st[uü]ck|10\s*stuks|box\s+of\s+10|zk\s*c\s*10|\d+\s*pk)\b/i.test(combinedText);
     const indicatesSingle = /\b(?:single\s+piece|single\s+plug|1[- ]?pack|1\s*st[uü]ck|enkelstuks)\b/i.test(combinedText);
 
     if (indicatesMultiPack && qty === 1) {
+      checks.packaging_valid = false;
       errors.push(`PACKAGE_QUANTITY_MISMATCH: Product description indicates a multi-pack, but candidate package_quantity is 1.`);
     }
     if (indicatesSingle && qty && qty > 1) {
+      checks.packaging_valid = false;
       errors.push(`PACKAGE_QUANTITY_MISMATCH: Product description indicates a single piece, but candidate package_quantity is ${qty}.`);
     }
+    const refPartName = String(context.catalogPartName || candidate.catalog_part_name || candidate.part_name || '').trim();
+    const isCatalogKitPart = /\b(?:kit|set|satz|onderhouds?set|wartungs?kit|maintenance)\b/i.test(refPartName);
+    if (/\bsingle\s+piece\s+with\s+spark\s+plug\b/i.test(pkgTypeText) || (/^(?:enkelstuks|single_unit)$/i.test(pkgTypeText) && (pkgAnalysis.package_class === 'TUNE_UP_KIT' || (pkgAnalysis.package_class === 'SERVICE_KIT' && refPartName && !isCatalogKitPart)))) {
+      checks.packaging_valid = false;
+      errors.push(`PACKAGING_CLASSIFICATION_CONTRADICTION: Candidate claims single-unit packaging ("${candidate.package_type}") while product is a multi-component kit/bundle.`);
+    }
 
-    // 8. Independent External Sources Corroborated
-    if (isAmazonListingCompatible) {
-      if (checks.asin_product_identity_proof) {
+    // 7b. Optional Strict Component/Bore Consistency Guard (only genuine cylinder kits with explicit >=25mm bore)
+    if (refPartName && /\b(?:cylinder|cilinder|zylinder)\b/i.test(refPartName)) {
+      const catBore = (refPartName.match(/\b(\d{2}(?:[.,]\d+)?)\s*mm\b/i) || [])[1]?.replace(',', '.');
+      const titleBore = (titleText.match(/\b(\d{2}(?:[.,]\d+)?)\s*mm\b/i) || [])[1]?.replace(',', '.');
+      if (catBore && titleBore && Number(catBore) >= 25 && Number(titleBore) >= 25 && Math.abs(parseFloat(catBore) - parseFloat(titleBore)) >= 0.4) {
+        checks.known_mismatch_absent = false;
+        errors.push(`BORE_DIMENSION_MISMATCH: Catalog bore ${catBore} mm conflicts with product title ${titleBore} mm.`);
+      }
+    }
+
+    // 8. Independent External Sources Corroborated (Prevent Marketplace Self-Certification!)
+    const nonMarketplaceUrls = allUrls.filter(u => !isSelfReferentialMarketplaceUrl(u));
+    const hasUntrustedUrl = allUrls.some(u => /(?:random-blog|forum\.|reddit\.com|fake-proof|generic-store\.example)/i.test(u));
+    const nonMarketplaceSourceEntries = sources.filter(s => s && typeof s.url === 'string' && /^https?:\/\//i.test(s.url) && s.claim && !isSelfReferentialMarketplaceUrl(s.url));
+    const hasValidIndepUrl = typeof candidate.independent_evidence_url === 'string' && /^https?:\/\//i.test(candidate.independent_evidence_url) && !isSelfReferentialMarketplaceUrl(candidate.independent_evidence_url);
+
+    if (hasUntrustedUrl) {
+      errors.push('One or more evidence sources point to an untrusted domain.');
+    } else if (nonMarketplaceUrls.length === 0) {
+      errors.push('SELF_CERTIFIED_INDEPENDENT_EVIDENCE_REJECTED: Independent evidence cannot consist solely of Amazon/eBay marketplace URLs.');
+    } else if (isAmazonListingCompatible) {
+      if (checks.asin_product_identity_proof && (hasValidIndepUrl || nonMarketplaceSourceEntries.length > 0)) {
         checks.independent_sources_corroborated = true;
       } else {
-        errors.push('Missing verifiable Amazon product listing URL or proof.');
+        errors.push('Missing verifiable non-marketplace independent evidence URL or claim.');
       }
     } else if (sources.length > 0) {
       const validSources = sources.every(s => s && typeof s.url === 'string' && /^https?:\/\//i.test(s.url) && s.claim);
-      if (validSources && !allUrls.some(u => /(?:random-blog|forum\.|fake-proof)/i.test(u))) {
+      if (validSources && (hasValidIndepUrl || nonMarketplaceSourceEntries.length > 0)) {
         checks.independent_sources_corroborated = true;
       } else {
-        errors.push('One or more evidence sources lack a valid HTTPS URL, claim description, or use an untrusted domain.');
+        errors.push('One or more evidence sources lack a valid HTTPS URL, claim description, or independent external source.');
       }
-    } else if (typeof candidate.independent_evidence_url === 'string' && /^https?:\/\//i.test(candidate.independent_evidence_url)) {
-      if (!allUrls.some(u => /(?:random-blog|forum\.|fake-proof)/i.test(u))) {
-        checks.independent_sources_corroborated = true;
-      } else {
-        errors.push('Evidence source URL points to an untrusted domain.');
-      }
+    } else if (hasValidIndepUrl) {
+      checks.independent_sources_corroborated = true;
     } else {
       errors.push('Missing verifiable external evidence source URL.');
     }

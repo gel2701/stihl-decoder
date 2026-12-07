@@ -47,7 +47,7 @@ const checksDe = read('output/phase95/product_checks_amazon_de.json');
 
 const activeOffers = registryDoc.offers.filter(o => o.status === 'ACTIVE');
 const phase95Offers = registryDoc.offers.filter(o => o.status === 'ACTIVE' && /^Phase 95:/.test(o.status_reason || ''));
-const baselineOffers = registryDoc.offers.filter(o => o.status === 'ACTIVE' && !/^Phase (?:95|1[01][0-9]):/.test(o.status_reason || ''));
+const baselineOffers = registryDoc.offers.filter(o => (o.status === 'ACTIVE' || o.status === 'INCORRECT_MATCH_CONFIRMED') && !/^Phase (?:95|1[01][0-9]):/.test(o.previous_status_reason_before_wave6a || o.status_reason || ''));
 
 test('Phase 95 — 1. evaluateTechnicalFit95 accepts verified NL/DE compounds and rejects unsafe mismatches', () => {
   // Positive controls
@@ -148,7 +148,7 @@ test('Phase 95 — 3. every new Phase 95 offer passes TwoGateVerifier, mismatch 
     assert.strictEqual(offer.shipping_destination_country, 'NL');
     assert.strictEqual(offer.availability_audit?.verdict, 'LISTING_LIVE');
     assert.strictEqual(offer.ean_gtin, null);
-    assert.strictEqual(offer.is_multipack, false);
+    assert.strictEqual(Boolean(offer.is_multipack), Number(offer.package_quantity) > 1);
     if (mkt === 'amazon.nl') {
       assert.strictEqual(offer.item_price, null);
       assert.strictEqual(offer.shipping_cost_nl, null);

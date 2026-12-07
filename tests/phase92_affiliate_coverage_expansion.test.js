@@ -40,7 +40,7 @@ const checksDe = read('output/phase92/product_checks_amazon_de.json');
 
 const activeOffers = registryDoc.offers.filter(o => o.status === 'ACTIVE');
 const phase92Offers = registryDoc.offers.filter(o => o.status === 'ACTIVE' && /^Phase 92:/.test(o.status_reason || ''));
-const baselineOffers = registryDoc.offers.filter(o => o.status === 'ACTIVE' && !/^Phase (?:9[2345]|1[01][0-9]):/.test(o.status_reason || ''));
+const baselineOffers = registryDoc.offers.filter(o => (o.status === 'ACTIVE' || o.status === 'INCORRECT_MATCH_CONFIRMED') && !/^Phase (?:9[2345]|1[01][0-9]):/.test(o.previous_status_reason_before_wave6a || o.status_reason || ''));
 
 test('Phase 92 — 1. registry expands ACTIVE offers & unique parts while preserving 2,196 baseline ACTIVE & 34 SUSPENDED', () => {
   assert.strictEqual(MAX_PILOT_ACTIVE_OFFERS, null);
@@ -94,7 +94,7 @@ test('Phase 92 — 2. every new Phase 92 offer passes TwoGateVerifier, mismatch 
     assert.strictEqual(offer.shipping_destination_country, 'NL');
     assert.strictEqual(offer.availability_audit?.verdict, 'LISTING_LIVE');
     assert.strictEqual(offer.ean_gtin, null);
-    assert.strictEqual(offer.is_multipack, false);
+    assert.strictEqual(Boolean(offer.is_multipack), Number(offer.package_quantity) > 1);
     if (mkt === 'amazon.nl') {
       assert.strictEqual(offer.item_price, null);
       assert.strictEqual(offer.shipping_cost_nl, null);

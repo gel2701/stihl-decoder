@@ -147,10 +147,14 @@ test('Phase 79B - Test 4: mandatory parts resolve to the exact ASIN, marketplace
     '11300074100': [{ asin: 'B094WCY9ZY', marketplace: 'amazon.de', tag: DE_TAG }],
     // Zaagblad — Amazon.de only
     '30050003905': [{ asin: 'B001FUATK0', marketplace: 'amazon.de', tag: DE_TAG }],
-    // Ontstekingsmodule — Amazon.de only
-    '11304001302': [{ asin: 'B00LAHQD8A', marketplace: 'amazon.de', tag: DE_TAG }],
-    // Kettingwiel — two Amazon.de offers
+    // Ontstekingsmodule — Amazon.nl (Phase 112) en Amazon.de
+    '11304001302': [
+      { asin: 'B098BBLRH2', marketplace: 'amazon.nl', tag: NL_TAG },
+      { asin: 'B00LAHQD8A', marketplace: 'amazon.de', tag: DE_TAG }
+    ],
+    // Kettingwiel — Amazon.nl (Phase 112 OEM) + twee Amazon.de aanbiedingen
     '11236402003': [
+      { asin: 'B003RJNSQ4', marketplace: 'amazon.nl', tag: NL_TAG },
       { asin: 'B006WVO0QQ', marketplace: 'amazon.de', tag: DE_TAG },
       { asin: 'B00LAHPOEO', marketplace: 'amazon.de', tag: DE_TAG }
     ]
@@ -287,11 +291,10 @@ test('Phase 79B - Test 10: rendered HTML keeps exact ASINs, marketplaces and tag
     ],
     '11300074100': [{ asin: 'B094WCY9ZY', marketplace: 'amazon.de', tag: DE_TAG }],
     '30050003905': [{ asin: 'B001FUATK0', marketplace: 'amazon.de', tag: DE_TAG }],
-    '11304001302': [{ asin: 'B00LAHQD8A', marketplace: 'amazon.de', tag: DE_TAG }],
-    '11236402003': [
-      { asin: 'B006WVO0QQ', marketplace: 'amazon.de', tag: DE_TAG },
-      { asin: 'B00LAHPOEO', marketplace: 'amazon.de', tag: DE_TAG }
-    ]
+    // Wave 6C aftermarket consolidation: 11304001302 shows Amazon.nl C·T·S rather than duplicating DE Sägenspezi
+    '11304001302': [{ asin: 'B098BBLRH2', marketplace: 'amazon.nl', tag: NL_TAG }],
+    // Wave 6C OEM consolidation: 11236402003 shows Amazon.nl OEM STIHL B003RJNSQ4 cleanly
+    '11236402003': [{ asin: 'B003RJNSQ4', marketplace: 'amazon.nl', tag: NL_TAG }]
   };
 
   for (const [partNumber, offers] of Object.entries(pages)) {

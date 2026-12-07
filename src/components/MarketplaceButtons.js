@@ -4,6 +4,8 @@
  * and visually separated search fallback buttons for marketplaces without direct offers.
  */
 
+import { consolidateOffersForDisplay } from '../search/IntelligentPartsSearchEngine.js';
+
 function escapeAttr(str) {
   return String(str || '')
     .replace(/&/g, '&amp;')
@@ -64,25 +66,25 @@ function renderSingleButton(offer, ctx, tier = 'primary', offerPosition = 1) {
   const posNum = Number.isInteger(Number(offerPosition)) && Number(offerPosition) > 0 ? Number(offerPosition) : 1;
 
   const localeText = getLocaleText(ctx.locale);
-  const isGerman = ctx.locale === 'de-DE';
-  const fallbackMarket = marketplace === 'amazon.de'
-    ? 'Amazon.de'
-    : (marketplace === 'ebay.de' ? 'eBay.de' : (provider === 'ebay' ? 'eBay.nl' : 'Amazon.nl'));
-  const displayMarketplace = offer.display_marketplace || fallbackMarket;
-  const label = isGerman
-    ? (isDirect ? `${localeText.buy} ${displayMarketplace}` : `${localeText.search} ${displayMarketplace}`)
-    : (offer.label || (isDirect ? `${localeText.buy} ${displayMarketplace}` : `${localeText.search} ${displayMarketplace}`));
+  const label = offer.cta_label || offer.consolidated_label || (isDirect
+    ? (provider === 'ebay'
+      ? ((offer.is_genuine_oem || offer.oem_brand_classification === 'GENUINE_STIHL') ? 'Bekijk origineel product op eBay' : 'Bekijk passend alternatief op eBay')
+      : (offer.package_class === 'SERVICE_KIT'
+        ? 'Bekijk onderhoudsset op Amazon'
+        : ((offer.is_genuine_oem || offer.oem_brand_classification === 'GENUINE_STIHL') ? 'Bekijk origineel product op Amazon' : 'Bekijk passend alternatief op Amazon')))
+    : (provider === 'ebay' ? 'Bekijk aanbiedingen op eBay' : 'Zoek op Amazon'));
 
   const title = isDirect
-    ? `${localeText.directTitle} ${displayMarketplace}`
-    : `${localeText.searchTitle} ${displayMarketplace} ${localeText.searchSuffix}`;
+    ? `${label} (${offer.marketplace === 'amazon.de' || offer.marketplace === 'ebay.de' ? 'via Duitse marketplace, verzending naar NL' : (offer.marketplace || provider)})`
+    : `${label} — zoekopdracht (${offer.marketplace || provider} — geen vooraf bevestigd aanbod)`;
 
   let onclickAttr = '';
   if (ctx.trackingMode === 'model_table') {
     onclickAttr = `window.trackModelAffiliateClick?.(this,event,'${escapeJsStr(partNumber)}','${escapeJsStr(sectionContext)}','${escapeJsStr(marketplace)}','${escapeJsStr(offerType)}','${escapeJsStr(offer.asin || '')}',${isDirect},'${escapeJsStr(provider)}',${posNum})`;
   } else {
     const modelProp = modelContext ? `, model: '${escapeJsStr(modelContext)}'` : '';
-    onclickAttr = `if(window.handleAffiliateClick){window.handleAffiliateClick(this, event, {provider: '${escapeJsStr(provider)}', marketplace: '${escapeJsStr(marketplace)}', part_number: '${escapeJsStr(partNumber)}', offer_type: '${escapeJsStr(offerType)}', offer_position: ${posNum}, asin_if_known: '${escapeJsStr(offer.asin || '')}', product_verified: ${isDirect}, page_path: window.location.pathname, section_context: '${escapeJsStr(sectionContext)}'${modelProp}});}`;
+    const oemProp = `, is_genuine_oem: ${Boolean(offer.is_genuine_oem || offer.oem_brand_classification === 'GENUINE_STIHL')}, package_class: '${escapeJsStr(offer.package_class || 'SINGLE_UNIT')}'`;
+    onclickAttr = `if(window.handleAffiliateClick){window.handleAffiliateClick(this, event, {provider: '${escapeJsStr(provider)}', marketplace: '${escapeJsStr(marketplace)}', part_number: '${escapeJsStr(partNumber)}', offer_type: '${escapeJsStr(offerType)}', link_type: '${isDirect ? 'DIRECT_OFFER' : 'SEARCH_FALLBACK'}', offer_position: ${posNum}, asin_if_known: '${escapeJsStr(offer.asin || '')}', product_verified: ${isDirect}, page_path: window.location.pathname, section_context: '${escapeJsStr(sectionContext)}'${modelProp}${oemProp}});} `;
   }
 
   const sizeClass = compact
@@ -119,8 +121,9 @@ function renderSingleButton(offer, ctx, tier = 'primary', offerPosition = 1) {
  */
 export function renderMultiMarketplaceButtonsHtml(multiOffer, ctx = {}) {
   if (!multiOffer) return '';
-  const directOffers = Array.isArray(multiOffer.direct_offers) ? multiOffer.direct_offers : [];
-  const searchOffers = Array.isArray(multiOffer.search_offers) ? multiOffer.search_offers : [];
+  const consolidated = consolidateOffersForDisplay(multiOffer, { locale: ctx.locale });
+  const directOffers = consolidated.direct_offers;
+  const searchOffers = consolidated.search_offers;
   if (directOffers.length === 0 && searchOffers.length === 0) return '';
 
   const alignEnd = ctx.align === 'end';
@@ -130,31 +133,19 @@ export function renderMultiMarketplaceButtonsHtml(multiOffer, ctx = {}) {
 
   const hasDirect = directOffers.length > 0;
 
-  // All verified direct offers are visible and equally usable. Marketplace
-  // order is deterministic (NL before DE, Amazon before eBay), never weighted
-  // by expected commission.
+  // Consolidated direct offers by origin & version (never duplicate country buttons).
   const primaryHtml = hasDirect
     ? `<div class="flex flex-wrap items-center ${alignClass} gap-1.5" data-offer-group="direct" aria-label="${escapeAttr(localeText.directGroup)}">${directOffers.map((o, idx) => renderSingleButton(o, ctx, 'primary', idx + 1)).join('')}</div>`
     : `<div class="flex flex-wrap items-center ${alignClass} gap-1.5" data-offer-group="search">${renderSingleButton(searchOffers[0], ctx, 'search-primary', 1)}</div>`;
 
-  // Search fallbacks are never presented as verified direct offers: they stay
-  // visually separated and, when a direct offer exists, collapsed.
+  // Search fallback ONLY for other providers without direct offer (at most 1 per provider).
   const extraSearch = hasDirect ? searchOffers : searchOffers.slice(1);
   const extraSearchBase = hasDirect ? directOffers.length : 1;
 
   let secondaryHtml = '';
   if (extraSearch.length > 0) {
-    const summaryLabel = `${localeText.moreSearch} (+${extraSearch.length})`;
-
-    const extraSearchHtml = `<div class="flex flex-wrap items-center ${alignClass} gap-1.5 ${hasDirect ? 'pt-1.5 border-t border-gray-800/60' : 'pt-1.5'}" data-offer-group="search">${extraSearch.map((o, idx) => renderSingleButton(o, ctx, 'search-secondary', extraSearchBase + idx + 1)).join('')}</div>`;
-
-    secondaryHtml = `<details class="${alignEnd ? 'w-auto' : 'w-full'}">
-      <summary class="cursor-pointer select-none inline-flex items-center justify-between gap-2 text-2xs font-medium text-gray-400 hover:text-gray-200 px-2.5 py-1.5 rounded-lg border border-gray-800 bg-gray-950/70 hover:bg-gray-900 transition min-h-[36px] ${alignEnd ? '' : 'w-full'} focus:outline-none focus:ring-2 focus:ring-orange-500/70">
-        <span>${escapeAttr(summaryLabel)}</span>
-        <span class="text-3xs opacity-70" aria-hidden="true">▾</span>
-      </summary>
-      <div class="space-y-1.5">${extraSearchHtml}</div>
-    </details>`;
+    const extraSearchHtml = `<div class="flex flex-wrap items-center ${alignClass} gap-1.5" data-offer-group="search">${extraSearch.map((o, idx) => renderSingleButton(o, ctx, 'search-secondary', extraSearchBase + idx + 1)).join('')}</div>`;
+    secondaryHtml = extraSearchHtml;
   }
 
   return `<div class="flex flex-col ${itemsAlignClass} gap-1.5" data-multi-marketplace-buttons="true">${primaryHtml}${secondaryHtml}</div>`;

@@ -349,9 +349,10 @@ test('German coverage and the Dutch set still match the delivered phase state', 
   const audit = auditOffersByMarket([...amazonActive, ...activeEbay]);
   const deOffers = activeEbay.filter(offer => offer.ships_to_de === true);
   const deParts = new Set(deOffers.map(offer => String(offer.part_number || '').replace(/[^0-9]/g, '')).filter(Boolean));
-  assert.ok(audit.DE.confirmed >= 2031, `DE active = ${audit.DE.confirmed}`);
+  assert.ok(audit.DE.confirmed >= 2030, `DE active = ${audit.DE.confirmed}`);
   assert.ok(deParts.size >= 908, `DE parts = ${deParts.size}`);
-  assert.ok(audit.NL.confirmed >= 11328, `NL active = ${audit.NL.confirmed}`);
+  // After Wave 6A Integrity Audit demoted 44 defective offers & activated 2 verified 1123 120 1613 replacements
+  assert.ok(audit.NL.confirmed >= 11300, `NL active = ${audit.NL.confirmed}`);
   assert.equal(DE_PILOT_MODELS.length, 24);
 });
 

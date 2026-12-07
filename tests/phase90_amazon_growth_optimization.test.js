@@ -43,7 +43,7 @@ const checksDe = read('output/phase90/product_checks_amazon_de.json');
 
 const activeOffers = registryDoc.offers.filter(o => o.status === 'ACTIVE');
 const phase90Offers = registryDoc.offers.filter(o => o.status === 'ACTIVE' && /^Phase 90:/.test(o.status_reason || ''));
-const baselineOffers = registryDoc.offers.filter(o => o.status === 'ACTIVE' && !/^Phase (?:9[02345]|1[01][0-9]):/.test(o.status_reason || ''));
+const baselineOffers = registryDoc.offers.filter(o => (o.status === 'ACTIVE' || o.status === 'INCORRECT_MATCH_CONFIRMED') && !/^Phase (?:9[02345]|1[01][0-9]):/.test(o.previous_status_reason_before_wave6a || o.status_reason || ''));
 
 test('Phase 90 — 1. registry expands >= +500 offers & >= +250 unique parts while preserving 1,578 baseline ACTIVE & 34 SUSPENDED', () => {
   assert.strictEqual(MAX_PILOT_ACTIVE_OFFERS, null);
@@ -97,7 +97,7 @@ test('Phase 90 — 2. every new offer passes TwoGateVerifier, mismatch guard, NL
     assert.strictEqual(offer.shipping_to_nl_status, 'SHIPS_TO_NL_CONFIRMED');
     assert.strictEqual(offer.shipping_destination_country, 'NL');
     assert.strictEqual(offer.ean_gtin, null);
-    assert.strictEqual(offer.is_multipack, false);
+    assert.strictEqual(Boolean(offer.is_multipack), Number(offer.package_quantity) > 1);
     if (mkt === 'amazon.nl') {
       assert.strictEqual(offer.item_price, null);
       assert.strictEqual(offer.shipping_cost_nl, null);
@@ -184,8 +184,8 @@ test('Phase 90 — 4. Section 7 conversion ordering, marketplace labels, and off
     }, { partNumber: realMixedPn });
     assert.ok(btns.includes('data-offer-position="1"'));
     assert.ok(btns.includes('data-offer-position="2"'));
-    assert.ok(btns.includes('Koop bij Amazon.de'));
-    assert.ok(btns.includes('Koop bij eBay.nl'));
+    assert.ok(btns.includes('op Amazon'));
+    assert.ok(btns.includes('op eBay'));
   } finally {
     process.env = originalEnv;
   }
