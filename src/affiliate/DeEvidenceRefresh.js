@@ -376,6 +376,22 @@ export function refreshedGermanRecord(offer, entry, result, now = Date.now()) {
 }
 
 /**
+ * Identity of the record a German proof belongs to.
+ *
+ * The marketplace is part of the key on purpose: the store holds the same eBay
+ * listing once per marketplace (EBAY_NL and EBAY_DE). Without it, refreshing the
+ * German twin would also stamp the Dutch record with `ships_to_de: true` and
+ * German evidence, which was never verified for that marketplace record.
+ *
+ * @param {Object} offer
+ * @returns {string}
+ */
+function germanEvidenceKey(offer) {
+  const marketplace = String((offer && offer.marketplace) || '').toUpperCase();
+  return `${String((offer && offer.item_id) || '')}|${toPartKey(offer && offer.part_number)}|${marketplace}`;
+}
+
+/**
  * Applies one Browse answer to the flat offer list.
  *
  * Records whose listing the answer did not return keep their old evidence
@@ -405,13 +421,13 @@ export function applyGermanEvidenceRefreshResult(offers, entry, result, options 
   const returned = new Set(result.items
     .map(item => (item && typeof item === 'object' ? String(item.item_id || '') : ''))
     .filter(Boolean));
-  const targets = new Set(entryOffers.map(offer => `${String(offer.item_id || '')}|${toPartKey(offer.part_number)}`));
+  const targets = new Set(entryOffers.map(germanEvidenceKey));
 
   let refreshed = 0;
   let notReturned = 0;
   const next = list.map((offer) => {
     if (!offer || typeof offer !== 'object') return offer;
-    const key = `${String(offer.item_id || '')}|${toPartKey(offer.part_number)}`;
+    const key = germanEvidenceKey(offer);
     if (!targets.has(key)) return offer;
     if (!returned.has(String(offer.item_id || ''))) {
       notReturned += 1;
@@ -507,7 +523,7 @@ export function mergeNewerGermanEvidence(baseOffers, incomingOffers) {
     if (!itemId || !part) continue;
     const at = germanEvidenceTimestamp(offer);
     if (at === null) continue;
-    const key = `${itemId}|${part}`;
+    const key = germanEvidenceKey(offer);
     const existing = best.get(key);
     if (!existing || at > existing.at) best.set(key, { offer, at });
   }
@@ -519,7 +535,7 @@ export function mergeNewerGermanEvidence(baseOffers, incomingOffers) {
 
   const offers = base.map((offer) => {
     if (!offer || typeof offer !== 'object') return offer;
-    const key = `${String(offer.item_id || '')}|${toPartKey(offer.part_number)}`;
+    const key = germanEvidenceKey(offer);
     const candidate = best.get(key);
     if (!candidate) {
       unknown += 1;
