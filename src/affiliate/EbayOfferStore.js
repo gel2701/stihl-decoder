@@ -24,6 +24,7 @@ import { MATCH_TYPES, OFFER_STATUSES } from './OfferEvidenceMatcher.js';
 import { SHIPPING_STATUS } from './EbayShippingEvidence.js';
 import { DE_SHIPPING_STATUS, isGermanAffiliateUrl } from './DeMarketActivation.js';
 import { getEbayOfferStorePath } from './AffiliateStoragePaths.js';
+import { mergeGermanEvidenceIntoOfferMap } from './GermanRepositoryEvidence.js';
 
 export const EBAY_OFFER_STORE_SCHEMA_VERSION = '1.0.0';
 
@@ -688,5 +689,9 @@ export function loadEbayCachedOffers(filePath = getEbayOfferStorePath()) {
     if (!map.has(part)) map.set(part, []);
     map.get(part).push(offer);
   }
+  // A persistent store can lag behind the committed German evidence. The
+  // fallback only adds the verified German fact (read-only); it never rewrites
+  // a stored record and never touches the Dutch facts.
+  mergeGermanEvidenceIntoOfferMap(map, { storePath: filePath });
   return map;
 }
