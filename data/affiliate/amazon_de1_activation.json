@@ -1,11 +1,11 @@
 {
   "phase": "AMAZON-DE-1",
-  "generated_at": "2026-12-07T21:09:39.377Z",
+  "generated_at": "2026-12-07T21:24:59.425Z",
   "dry_run": false,
   "evidence": {
-    "checked_asins": 440,
-    "usable_german_evidence": 397,
-    "rejected": 43,
+    "checked_asins": 741,
+    "usable_german_evidence": 664,
+    "rejected": 77,
     "rejected_reasons": [
       {
         "asin": "B0HG1RKH9Y",
@@ -178,17 +178,45 @@
       {
         "asin": "B0HG213RYX",
         "reason": "NO_GERMAN_DELIVERY_PROOF"
+      },
+      {
+        "asin": "B0HKHJS25F",
+        "reason": "NO_GERMAN_DELIVERY_PROOF"
+      },
+      {
+        "asin": "B0F8N7VH7L",
+        "reason": "NO_GERMAN_DELIVERY_PROOF"
+      },
+      {
+        "asin": "B0HHF5LHC6",
+        "reason": "NO_GERMAN_DELIVERY_PROOF"
+      },
+      {
+        "asin": "B0HLDPN8SR",
+        "reason": "NO_GERMAN_DELIVERY_PROOF"
+      },
+      {
+        "asin": "B0DPKNCJ6B",
+        "reason": "NO_GERMAN_DELIVERY_PROOF"
+      },
+      {
+        "asin": "B0HKW2TR7J",
+        "reason": "NO_GERMAN_DELIVERY_PROOF"
+      },
+      {
+        "asin": "B0HLDWY9MJ",
+        "reason": "NO_GERMAN_DELIVERY_PROOF"
       }
     ]
   },
   "activation": {
-    "offers_activated_for_germany": 397,
+    "offers_activated_for_germany": 664,
     "offers_already_had_german_proof": 0,
     "skipped": 0,
     "skip_reasons": [],
-    "parts_with_new_german_amazon_link": 392,
-    "parts_with_first_amazon_de_direct_link": 392,
-    "parts_with_first_german_buy_link_any_channel": 392
+    "parts_with_new_german_amazon_link": 659,
+    "parts_with_first_amazon_de_direct_link": 659,
+    "parts_with_first_german_buy_link_any_channel": 583
   },
   "preservation": {
     "offers_total_before": 3536,
@@ -200,8 +228,8 @@
   "registry_after": {
     "amazon_de_offers": 1846,
     "amazon_de_active": 1842,
-    "amazon_de_with_german_delivery_proof": 397,
-    "amazon_de_active_without_german_proof": 1445,
+    "amazon_de_with_german_delivery_proof": 664,
+    "amazon_de_active_without_german_proof": 1178,
     "amazon_nl_active": 1638
   }
 }
