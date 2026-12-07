@@ -46,6 +46,7 @@ const {
 } = await import('../src/components/de/GermanLegalPages.js');
 const { renderGermanShippingSummary } = await import('../src/components/de/GermanLayout.js');
 const {
+  renderGermanHomePage,
   renderGermanModelPage,
   renderGermanModelPartsPage,
   renderGermanLegalPage,
@@ -278,6 +279,21 @@ test('opening DE_INDEX_APPROVED flips robots, sitemap and hreflang together', ()
     assert.ok(sitemap.includes('https://www.stihldecoder.nl/de/impressum/'));
     const nlModel = renderModelPageHtml(ms261, database, 'https://www.stihldecoder.nl');
     assert.match(nlModel, /<link rel="alternate" hreflang="de-DE"/);
+  } finally {
+    delete process.env.DE_INDEX_APPROVED;
+  }
+});
+
+test('German pages carry no preview, pilot or "not indexed" wording after launch', () => {
+  process.env.DE_INDEX_APPROVED = 'true';
+  try {
+    const previewWording = /Vorschau|Vorabversion|Pilotversion|Testversion|Pilotbetrieb|noch nicht freigegeben|nicht indexiert/i;
+    assert.doesNotMatch(renderGermanHomePage(database), previewWording);
+    assert.doesNotMatch(renderGermanModelPage(ms261, database), previewWording);
+    assert.doesNotMatch(renderGermanModelPartsPage(ms261, database), previewWording);
+    assert.doesNotMatch(renderGermanLegalPage(), previewWording);
+    assert.doesNotMatch(renderGermanModelSearchPage(database, { query: 'MS 261' }), previewWording);
+    assert.doesNotMatch(renderGermanPrivacyPage(getGermanLegalProfile(COMPLETE_ENV)), /toegestaan|geweigerd/i);
   } finally {
     delete process.env.DE_INDEX_APPROVED;
   }

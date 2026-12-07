@@ -262,7 +262,10 @@ try {
       !/Musterstra(ss|ß)e|Beispielstra(ss|ß)e|12345 Musterstadt/i.test(imprintText + privacy.text),
       'Geen voorbeeldadres in de juridische pagina\'s.');
 
-    // 2. SEO per page
+    // 2. SEO per page. Once the owner opens the German indexation the same
+    // contract is checked against the launched state instead of the preview.
+    const deIndexApproved = process.env.DE_INDEX_APPROVED === 'true';
+    const expectedDeRobots = deIndexApproved ? 'index, follow' : 'noindex, follow';
     const seoPages = [
       ['home', '/de/', home],
       ['model', '/de/kettingzagen/ms-261/', model],
@@ -281,25 +284,28 @@ try {
         `Description (${description ? description.length : 0} tekens).`);
       record(`seo.${name}.canonical`, canonical === `https://www.stihldecoder.nl${expectedPath}`,
         `Canonical = ${canonical || 'ontbreekt'}`);
-      record(`seo.${name}.robots`, robots === 'noindex, follow',
-        `Meta robots = ${robots || 'ontbreekt'} (DE_INDEX_APPROVED=${process.env.DE_INDEX_APPROVED === 'true'})`);
+      record(`seo.${name}.robots`, robots === expectedDeRobots,
+        `Meta robots = ${robots || 'ontbreekt'} (verwacht: ${expectedDeRobots}; DE_INDEX_APPROVED=${deIndexApproved})`);
       record(`seo.${name}.h1`, h1Count === 1, `Aantal h1 = ${h1Count}`);
       record(`seo.${name}.jsonld`, jsonLd.ok && jsonLd.count >= 1, `JSON-LD blokken = ${jsonLd.count}`);
       record(`seo.${name}.http`, page.status === 200, `HTTP ${page.status}`);
     }
 
-    record('seo.de_header_noindex',
-      String(home.headers.get('x-robots-tag') || '').includes('noindex'),
-      `X-Robots-Tag = ${home.headers.get('x-robots-tag') || 'ontbreekt'}`);
+    const deHeaderRobots = String(home.headers.get('x-robots-tag') || '');
+    record('seo.de_header_robots',
+      deIndexApproved ? !deHeaderRobots.includes('noindex') : deHeaderRobots.includes('noindex'),
+      `X-Robots-Tag = ${deHeaderRobots || 'ontbreekt'} (DE_INDEX_APPROVED=${deIndexApproved})`);
     record('seo.search_noindex',
       readTag(searchQuery.text, /<meta name="robots" content="([^"]*)"/) === 'noindex, follow',
       'Zoekresultaten blijven noindex.');
     record('seo.decoder_query_noindex',
       readTag(decoderQuery.text, /<meta name="robots" content="([^"]*)"/) === 'noindex, follow',
       'Decoderuitkomsten blijven noindex.');
-    record('seo.decoder_bare_noindex',
-      readTag(decoderBare.text, /<meta name="robots" content="([^"]*)"/) === 'noindex, follow',
-      'Ook het lege decoderformulier blijft noindex tot vrijgave.');
+    record('seo.decoder_bare_robots',
+      readTag(decoderBare.text, /<meta name="robots" content="([^"]*)"/) === expectedDeRobots,
+      deIndexApproved
+        ? 'Het lege decoderformulier is indexeerbaar na vrijgave.'
+        : 'Ook het lege decoderformulier blijft noindex tot vrijgave.');
 
     // 3. hreflang reciprocity while DE is not approved
     // Only <link rel="alternate" hreflang> counts as a search-engine alternate;
@@ -370,8 +376,10 @@ try {
     const nlParts = await fetchPage(`${reportBase}/kettingzagen/ms-261/onderdelen/`);
     record('nl.affiliate_present', /ebay\.nl|amazon\.nl/.test(nlParts.text),
       `NL-onderdelenpagina bevat NL-marktplaatslinks (HTTP ${nlParts.status}).`);
-    record('nl.sitemap_no_de', countMatches(sitemap.text, /<loc>[^<]*\/de\//g) === 0,
-      `Aantal /de/-URL's in sitemap = ${countMatches(sitemap.text, /<loc>[^<]*\/de\//g)}`);
+    const deSitemapUrls = countMatches(sitemap.text, /<loc>[^<]*\/de\//g);
+    record('seo.sitemap_de_gate',
+      deIndexApproved ? deSitemapUrls >= 24 : deSitemapUrls === 0,
+      `Aantal /de/-URL's in sitemap = ${deSitemapUrls} (DE_INDEX_APPROVED=${deIndexApproved})`);
   } else {
     record('http.skipped', true, 'HTTP-controle overgeslagen met --no-http.');
   }

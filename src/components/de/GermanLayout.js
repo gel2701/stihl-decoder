@@ -94,10 +94,7 @@ function renderHeader({ neutralPath = '/' }) {
       <a href="/de/" class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-lg bg-orange-600 flex items-center justify-center font-black text-xl text-white shadow-lg shadow-orange-600/30">S</div>
         <div>
-          <span class="text-lg font-bold tracking-tight text-white flex flex-wrap items-center gap-2">
-            STIHL Decoder
-            <span class="text-2xs font-mono font-medium px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-400 border border-orange-500/30">${escapeHtml(translate('de-DE', 'common.previewBadge'))}</span>
-          </span>
+          <span class="text-lg font-bold tracking-tight text-white">STIHL Decoder</span>
           <p class="text-2xs text-gray-400">Seriennummern, Ersatzteile &amp; Quellenlage</p>
         </div>
       </a>

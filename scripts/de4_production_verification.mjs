@@ -312,23 +312,35 @@ async function main() {
     record(`production.${name}.status`, responses[name].ok, `HTTP ${responses[name].status} voor ${pathname}`);
   }
 
+  // After the owner opens the German indexation the same surfaces must be
+  // indexable and carry reciprocal alternates; before that they must not.
+  const deIndexApproved = process.env.DE_INDEX_APPROVED === 'true';
   for (const name of ['home', 'search', 'decoder', 'legalHub', 'imprint', 'privacy']) {
     const response = responses[name];
     if (!response.ok) continue;
     record(`production.${name}.canonical`, getCanonical(response.html) === `${BASE_URL}${surfaces[name]}`,
       `canonical ${getCanonical(response.html)}`);
-    record(`production.${name}.noindex`, isNoindex(response.html, response.headers),
-      'Duitse pagina moet noindex zijn zolang DE_INDEX_APPROVED=false');
-    record(`production.${name}.no_alternates`, countAlternateLinks(response.html) === 0,
-      'geen hreflang-alternates naar noindex-tweeling');
+    const pageNoindex = isNoindex(response.html, response.headers);
+    record(`production.${name}.index_state`, deIndexApproved ? !pageNoindex : pageNoindex,
+      deIndexApproved
+        ? 'Duitse pagina is indexeerbaar na vrijgave'
+        : 'Duitse pagina moet noindex zijn zolang DE_INDEX_APPROVED=false');
+    const alternates = countAlternateLinks(response.html);
+    record(`production.${name}.alternates`, deIndexApproved ? alternates >= 2 : alternates === 0,
+      deIndexApproved
+        ? `${alternates} hreflang-alternates aanwezig`
+        : 'geen hreflang-alternates naar noindex-tweeling');
   }
 
   const sitemap = await fetchPage(`${BASE_URL}/sitemap.xml`, { timeoutMs: 45000 });
   const sitemapLocCount = countMatches(sitemap.html, /<loc>/g);
   const sitemapDeCount = countMatches(sitemap.html, /https:\/\/[^<]*\/de\//g);
   record('production.sitemap.status', sitemap.ok, `HTTP ${sitemap.status}, ${sitemapLocCount} URLs`);
-  record('production.sitemap.no_de_urls', sitemapDeCount === 0,
-    `${sitemapDeCount} Duitse URL('s) in de sitemap terwijl de gate gesloten is`);
+  record('production.sitemap.de_urls',
+    deIndexApproved ? sitemapDeCount >= 24 : sitemapDeCount === 0,
+    deIndexApproved
+      ? `${sitemapDeCount} Duitse URL('s) in de sitemap na vrijgave`
+      : `${sitemapDeCount} Duitse URL('s) in de sitemap terwijl de gate gesloten is`);
 
   const robots = await fetchPage(`${BASE_URL}/robots.txt`);
   record('production.robots.status', robots.ok, `HTTP ${robots.status}`);
