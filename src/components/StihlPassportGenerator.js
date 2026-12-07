@@ -339,6 +339,11 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
   );
 
   const hasRevisionAmbiguity = Boolean(centralResolved?.revisionAmbiguity || data.revisionAmbiguity);
+  const specSourceKind = centralResolved?.resolutionTier === RESOLUTION_TIERS.SECONDARY_ARCHIVE_SUPPORTED
+    ? 'SECONDARY_ARCHIVE'
+    : centralResolved?.resolutionTier === RESOLUTION_TIERS.OFFICIAL_THIRD_PARTY_HOSTED
+      ? 'THIRD_PARTY_OFFICIAL'
+      : 'OFFICIAL_DIRECT';
 
   // Keep identityExplanation honest and consistent with actual resolved specs & serial separation
   if (hasRevisionAmbiguity && !hasTechnicalSpecs) {
@@ -350,11 +355,21 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
       identityExplanation = 'Nog geen volledige technische fabrieksspecificaties vastgesteld; wel vastgestelde model- en aandrijvingsgegevens worden weergegeven.';
     }
   } else if (isImportedMyStihl) {
-    identityExplanation = `Serienummer en modeluitvoering zijn gekoppeld via geïmporteerd MY STIHL-bewijs${verificationDate ? ` (gecontroleerd op ${verificationDate})` : ''}; technische gegevens komen uit officiële modeldocumentatie.`;
+    identityExplanation = specSourceKind === 'SECONDARY_ARCHIVE'
+      ? `Serienummer en modeluitvoering zijn gekoppeld via geïmporteerd MY STIHL-bewijs${verificationDate ? ` (gecontroleerd op ${verificationDate})` : ''}; aanvullende modelgegevens komen uit een onafhankelijk historisch archief (geen officiële STIHL-bron).`
+      : specSourceKind === 'THIRD_PARTY_OFFICIAL'
+        ? `Serienummer en modeluitvoering zijn gekoppeld via geïmporteerd MY STIHL-bewijs${verificationDate ? ` (gecontroleerd op ${verificationDate})` : ''}; modelgegevens komen uit een officiële STIHL-handleiding (extern documentarchief).`
+        : `Serienummer en modeluitvoering zijn gekoppeld via geïmporteerd MY STIHL-bewijs${verificationDate ? ` (gecontroleerd op ${verificationDate})` : ''}; technische gegevens komen uit officiële modeldocumentatie.`;
   } else if (passportMode === 'OFFICIAL_SERIAL_VERIFIED') {
-    identityExplanation = 'Serienummer en modeluitvoering zijn direct officieel bevestigd; model- en technische specificaties komen uit officiële documentatie.';
+    identityExplanation = specSourceKind === 'SECONDARY_ARCHIVE'
+      ? 'Serienummer en modeluitvoering zijn direct officieel bevestigd; getoonde basisspecificaties komen uit een onafhankelijk historisch archief (geen officiële STIHL-bron).'
+      : 'Serienummer en modeluitvoering zijn direct officieel bevestigd; model- en technische specificaties komen uit officiële documentatie.';
   } else if (identityStatus === 'EXACT_MODEL_IDENTIFIED' || identityStatus === 'MODEL_CONFIRMED') {
-    identityExplanation = 'Technische specificaties komen uit modeldocumentatie (onafhankelijk van eventuele individuele serienummerverificatie).';
+    identityExplanation = specSourceKind === 'SECONDARY_ARCHIVE'
+      ? 'Technische specificaties komen uit een onafhankelijk historisch archief of secundaire bron (geen officiële STIHL-documentatie).'
+      : specSourceKind === 'THIRD_PARTY_OFFICIAL'
+        ? 'Technische specificaties komen uit een officiële STIHL-handleiding (gehost via extern documentarchief, onafhankelijk van serienummerverificatie).'
+        : 'Technische specificaties komen uit modeldocumentatie (onafhankelijk van eventuele individuele serienummerverificatie).';
   } else {
     identityExplanation = 'Technische specificaties zijn gekoppeld op basis van het geselecteerde model.';
   }

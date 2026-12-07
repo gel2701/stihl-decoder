@@ -15,7 +15,8 @@ import { getModelVerificationSummary } from './canonicalData.js';
 import { resolveMachineClassification } from './driveClassification.js';
 import {
   resolveTechnicalFields,
-  buildSeparatedEvidenceStatuses
+  buildSeparatedEvidenceStatuses,
+  RESOLUTION_TIERS
 } from './TechnicalFieldResolver.js';
 import {
   buildPublicEvidenceFields,
@@ -631,7 +632,13 @@ export function analyzeModelQuery(modelStr, database, options = {}) {
     : (publicSourceSummary?.display_fact_count
       ? `Bronstatus: ${publicSourceSummary.summaryLabel}`
       : (resolvedFields.hasVerifiedSpecs
-        ? 'Bronstatus: Officiële STIHL-documentatie gekoppeld'
+        ? (resolvedFields.resolutionTier === RESOLUTION_TIERS.SECONDARY_ARCHIVE_SUPPORTED
+          ? 'Bronstatus: Technische gegevens uit onafhankelijk archief / secundaire bron (geen STIHL-bron)'
+          : resolvedFields.resolutionTier === RESOLUTION_TIERS.OFFICIAL_THIRD_PARTY_HOSTED
+            ? 'Bronstatus: Officiële STIHL-handleiding gekoppeld (extern documentarchief)'
+            : resolvedFields.resolutionTier === RESOLUTION_TIERS.SERIES_VERIFIED
+              ? 'Bronstatus: Serie-/catalogusregistratie gekoppeld'
+              : 'Bronstatus: Officiële STIHL-documentatie gekoppeld')
         : (verification
           ? `Bronstatus: ${verification.badgeLabel}`
           : 'Bronstatus: Nog niet betrouwbaar gedocumenteerd')));
@@ -1084,7 +1091,13 @@ export function analyzeSerialNumber(serialStr, database, counterfeitEvaluation, 
         : ((modelData && !confirmedModel)
           ? ['Controleer het typeplaatje en STIHL voor bevestiging.']
           : confirmedModel
-            ? ['Model bevestigd door gebruiker. Technische specificaties gekoppeld uit officiële bronnen.']
+            ? [
+                resolvedSerialFields?.resolutionTier === RESOLUTION_TIERS.SECONDARY_ARCHIVE_SUPPORTED
+                  ? 'Model bevestigd door gebruiker. Aanwezige specificaties komen uit onafhankelijke/secundaire bronnen (geen officiële STIHL-documentatie).'
+                  : resolvedSerialFields?.resolutionTier === RESOLUTION_TIERS.OFFICIAL_THIRD_PARTY_HOSTED
+                    ? 'Model bevestigd door gebruiker. Technische specificaties komen uit een officiële STIHL-handleiding (gehost via extern documentarchief).'
+                    : 'Model bevestigd door gebruiker. Technische specificaties gekoppeld uit officiële bronnen.'
+              ]
             : ['Weet je welk model dit is? Vul het model van het typeplaatje in voor volledige specificaties.'])
     },
     modelAssistAvailable: !officialAnchor && !confirmedModel && (!modelData || identityStatus !== 'EXACT_MODEL_IDENTIFIED'),

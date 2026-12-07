@@ -150,4 +150,22 @@ test('Desktop: Ambiguous MS 260 dual revisions, evidence separation, and newly e
   await page.goto('/kettingzagen/ms-400/');
   await expect(page.locator('#technische-gegevens')).toContainText('66,8 cm³');
   await expect(page.locator('#technische-gegevens')).toContainText('62,6 cm³');
+
+  // 6. Wave 3 source classification honesty & newly recovered models
+  await page.goto('/kettingzagen/051/');
+  await expect(page.locator('#technische-gegevens')).toContainText('89 cc');
+  await expect(page.locator('#technische-gegevens')).toContainText('Onafhankelijk historisch archief');
+  await expect(page.locator('#bron-status')).toContainText('AcresInternet');
+
+  await page.goto('/kettingzagen/ms-380/');
+  await expect(page.locator('#technische-gegevens')).toContainText('72.2 cc');
+  await expect(page.locator('#technische-gegevens')).toContainText('3.9 kW');
+  await expect(page.locator('#bron-status')).toContainText('extern');
+
+  await page.goto('/bosmaaiers/fs-311/');
+  await expect(page.locator('#technische-gegevens')).toContainText('36.3 cc');
+  await expect(page.locator('#technische-gegevens')).toContainText('1.4 kW');
+
+  await page.goto('/heggenscharen/hs-202/');
+  await expect(page.locator('h1')).toContainText('HS 202');
 });

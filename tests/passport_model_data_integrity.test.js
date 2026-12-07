@@ -314,9 +314,66 @@ console.log('🧪 Running Machine Passport & Model Data Integrity Hotfix Suite..
       }
     }
   }
-  assert.ok(coveredCount >= 350, `Expected >= 350 verified models with technicalSpecs, got ${coveredCount}`);
+  assert.ok(coveredCount >= 425, `Expected >= 425 verified models with technicalSpecs, got ${coveredCount}`);
   assert.equal(geomAnomalies.length, 0, `Expected 0 geometry anomalies across 507 models, found: ${JSON.stringify(geomAnomalies)}`);
-  console.log(`  ✅ 6. Wave 2 recovery (${coveredCount}/507 verified models), Tier 3 hardening & 0-anomaly physics audit passed`);
+  console.log(`  ✅ 6. Wave 2/3 recovery (${coveredCount}/507 verified models), Tier 3 hardening & 0-anomaly physics audit passed`);
+}
+
+// 7. Wave 3 Source Classification Integrity, Completeness Summary & Attachment Semantics
+{
+  const regJson = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'verified_technical_specifications_registry.json'), 'utf8'));
+  const backlogJson = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'verified_specs_backlog.json'), 'utf8'));
+  const summary = regJson.completeness_summary || {};
+  const evidencedTotal = (summary.by_status?.COMPLETE_CORE_SPECS || 0) + (summary.by_status?.PARTIAL_CORE_SPECS || 0);
+  assert.ok(evidencedTotal >= 425, `Expected >= 425 evidenced completeness models, got ${evidencedTotal}`);
+  assert.equal(summary.by_status?.NOT_APPLICABLE, 1, 'Expected HS 202 attachment as 1 NOT_APPLICABLE model');
+  assert.ok((backlogJson.not_applicable_models || []).some(m => m.slug === 'hs-202' && m.completeness_status === 'NOT_APPLICABLE'));
+
+  // 7a. AcresInternet historical archive models (051, 011) must NEVER pose as official STIHL direct sources
+  for (const historicCode of ['051', '011']) {
+    const dec = decodeStihlCode(historicCode, database);
+    assert.equal(dec.evidenceStatuses.technicalData.tier, RESOLUTION_TIERS.SECONDARY_ARCHIVE_SUPPORTED);
+    assert.ok(dec.evidenceStatuses.technicalData.label.includes('onafhankelijk historisch archief'));
+    const tech = resolveTechnicalFields({
+      variant: historicCode, baseModel: historicCode, model_slug: historicCode, category: 'Kettingzaag',
+      exactModelObj: database.models.find(m => m.slug === historicCode),
+      modelObj: database.models.find(m => m.slug === historicCode)
+    }, database);
+    assert.equal(tech.publicSourceSummary.source_classification, 'INDEPENDENT_HISTORICAL_ARCHIVE');
+    assert.equal(tech.publicSourceSummary.has_direct_official_document, false);
+    const vm = buildPassportViewModel(dec, database);
+    assert.equal(vm.evidenceStatuses.technicalData.tier, RESOLUTION_TIERS.SECONDARY_ARCHIVE_SUPPORTED);
+    assert.ok(vm.identityExplanation.includes('onafhankelijk historisch archief'));
+  }
+
+  // 7b. Genuine STIHL manuals hosted on third-party archives (MS 380, FS 311, HLE 71) must classify as OFFICIAL_THIRD_PARTY_HOSTED
+  for (const [query, expDisp, expKw] of [['MS 380', 72.2, 3.9], ['FS 311', 36.3, 1.4], ['HLE 71', null, 0.6]]) {
+    const dec = decodeStihlCode(query, database);
+    assert.equal(dec.evidenceStatuses.technicalData.tier, RESOLUTION_TIERS.OFFICIAL_THIRD_PARTY_HOSTED, `${query} must be OFFICIAL_THIRD_PARTY_HOSTED`);
+    if (expDisp != null) assert.equal(dec.technicalSpecs.displacement_cc, expDisp);
+    if (expKw != null) assert.equal(dec.technicalSpecs.power_kw, expKw);
+    const vm = buildPassportViewModel(dec, database);
+    assert.equal(vm.evidenceStatuses.technicalData.tier, RESOLUTION_TIERS.OFFICIAL_THIRD_PARTY_HOSTED);
+    assert.ok(vm.identityExplanation.includes('extern documentarchief'));
+  }
+
+  // 7c. Dealer / Secondary sources (FC 70, E 10, SG 21) classify honestly as SECONDARY_ARCHIVE_SUPPORTED (not direct official STIHL)
+  for (const code of ['fc-70', 'e-10', 'sg-21']) {
+    const m = database.models.find(x => x.slug === code);
+    const dec = decodeStihlCode(m.model_name, database);
+    assert.equal(dec.evidenceStatuses.technicalData.tier, RESOLUTION_TIERS.SECONDARY_ARCHIVE_SUPPORTED);
+    const vm = buildPassportViewModel(dec, database);
+    assert.equal(vm.evidenceStatuses.technicalData.tier, RESOLUTION_TIERS.SECONDARY_ARCHIVE_SUPPORTED);
+    assert.ok(vm.identityExplanation.includes('onafhankelijk historisch archief of secundaire bron'));
+  }
+
+  // 7d. Non-motorized attachment (HS 202) preserves NOT_APPLICABLE status with no fabricated engine specs
+  const hs202 = decodeStihlCode('HS 202', database);
+  assert.equal(hs202.technicalSpecs.displacement_cc, undefined);
+  assert.equal(hs202.technicalSpecs.power_kw, undefined);
+  const vmHs202 = buildPassportViewModel(hs202, database);
+  assert.equal(vmHs202.hasTechnicalSpecs, false);
+  console.log(`  ✅ 7. Wave 3 source classification integrity & completeness summary (${evidencedTotal}/507 evidenced) passed`);
 }
 
 console.log('\n🎉 ALL PASSPORT & MODEL DATA INTEGRITY CHECKS PASSED!');
