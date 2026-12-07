@@ -294,6 +294,20 @@ export class VerifiedOfferRegistry {
       shipping_evidence_description: offer.shipping_evidence_description || null,
       fulfillment_context: offer.fulfillment_context || null,
       shipping_cost_nl: (typeof offer.shipping_cost_nl === 'number') ? offer.shipping_cost_nl : null,
+      // Phase AMAZON-DE-1: the German delivery fact is a separate fact with its
+      // own evidence, carried through the registry record so the German market
+      // layer can evaluate it. It is never derived from the Dutch facts above and
+      // a bare boolean without evidence stays fail-closed in MarketContext.
+      ships_to_de: offer.ships_to_de === true ? true : (offer.ships_to_de === false ? false : null),
+      shipping_status_de: typeof offer.shipping_status_de === 'string' ? offer.shipping_status_de : null,
+      shipping_evidence_de: (offer.shipping_evidence_de && typeof offer.shipping_evidence_de === 'object' && !Array.isArray(offer.shipping_evidence_de))
+        ? offer.shipping_evidence_de
+        : null,
+      last_shipping_verified_de: typeof offer.last_shipping_verified_de === 'string' ? offer.last_shipping_verified_de : null,
+      shipping_destinations_de: Array.isArray(offer.shipping_destinations_de) ? offer.shipping_destinations_de : null,
+      german_delivery_activation: (offer.german_delivery_activation && typeof offer.german_delivery_activation === 'object')
+        ? offer.german_delivery_activation
+        : null,
       item_price: (typeof offer.item_price === 'number') ? offer.item_price : (typeof offer.price === 'number' ? offer.price : null),
       currency: offer.currency || 'EUR',
       verifiable_evidence_sources: offer.verifiable_evidence_sources || [
