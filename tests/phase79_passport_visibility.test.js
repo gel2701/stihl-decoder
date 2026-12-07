@@ -172,6 +172,21 @@ assert(!quickPassport.publicUrl.includes('161441572'), 'QR cannot leak serial nu
 assert(indexHtml.includes('id="res-download-passport-btn"'), 'Serial result must display direct PNG button');
 assert(indexHtml.includes('simplePassport: true'), 'Serial result must request simplified export');
 
+const selfReportedQuickExport = buildPassportExportModel({
+  model: 'MS 260 C-B',
+  cleanedSerial: '161441572',
+  modelIdentityStatus: 'EXACT_MODEL_IDENTIFIED',
+  modelIdentitySource: 'OFFICIAL_STIHL_LOOKUP',
+  theftCheck: { userSelfReported: true, status: 'USER_REPORTED_CLEAN',
+    checkedAt: '02-12-2026', statusLabel: 'Door gebruiker zelf gecontroleerd; niet door STIHLDecoder geverifieerd' }
+}, { simplePassport: true });
+assert.strictEqual(selfReportedQuickExport.passport.theftCheck.userSelfReported, true);
+assert.strictEqual(selfReportedQuickExport.passport.theftCheck.status, 'USER_REPORTED_CLEAN');
+assert.strictEqual(selfReportedQuickExport.evidenceState, PASSPORT_EVIDENCE_STATES.SERIAL_OFFICIAL);
+assert.strictEqual(selfReportedQuickExport.serialMasked, true);
+assert(indexHtml.includes('id="res-stopheling-selfchecked-passport"'), 'Quick export should expose voluntary StopHeling self-report');
+assert(indexHtml.includes('status: \'USER_REPORTED_CLEAN\''), 'Quick export must pass separately labeled user self-report to PNG');
+
 const shownExport = buildPassportExportModel(serialDossier, { showSerial: true });
 assert.strictEqual(shownExport.showSerial, true, 'Explicit choice must show the serial');
 assert.strictEqual(shownExport.serialText, '1 845 923 01', 'Shown serial must be the formatted serial');

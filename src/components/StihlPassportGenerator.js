@@ -858,6 +858,12 @@ export function downloadStihlPassportImage(data, options = {}) {
       ctx.fillStyle = '#ffffff';
       ctx.font = '600 19px sans-serif';
       ctx.fillText(fitCanvasText(ctx, exportModel.evidenceLabel, 980, '600 19px sans-serif', 15), 90, 236);
+      // A voluntary check must be distinguished from an independently verified result.
+      if (theftCheck.userSelfReported === true) {
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '15px sans-serif';
+        ctx.fillText('StopHeling: door gebruiker zelf gecontroleerd (niet geverifieerd)', 90, 248);
+      }
     } else {
     // Stop Heling Banner Box
     ctx.fillStyle = '#171717';
