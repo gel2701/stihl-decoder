@@ -220,12 +220,15 @@ function loadGermanEvidence() {
     .filter(offer => String(offer.marketplace || '').toLowerCase() === 'amazon.de');
   const confirmedAmazon = amazonOffers.filter(offer => offer.ships_to_de === true
     && offer.shipping_evidence_de
-    && offer.asin);
+    && offer.asin
+    && String(offer.status || 'ACTIVE') === 'ACTIVE');
 
   const ebay = readJson('data/affiliate/ebay_offers.json');
   const ebayOffers = (Array.isArray(ebay.offers) ? ebay.offers : [])
     .filter(offer => /de/i.test(String(offer.marketplace || '')));
-  const confirmedEbay = ebayOffers.filter(offer => offer.ships_to_de === true && offer.item_id);
+  const confirmedEbay = ebayOffers.filter(offer => offer.ships_to_de === true
+    && offer.item_id
+    && String(offer.status || 'ACTIVE') === 'ACTIVE');
 
   return {
     amazonByAsin: new Map(confirmedAmazon.map(offer => [String(offer.asin).toUpperCase(), offer])),
@@ -428,13 +431,23 @@ async function main() {
           || link.target !== '_blank';
       });
 
+    // A direct button is only proven when the offer in the registry belongs to
+    // the part that is rendered next to it, is ACTIVE and carries the German
+    // delivery evidence. A globally known ASIN is not enough.
+    const partDigits = value => String(value || '').replace(/[^0-9]/g, '');
+    const recordMatchesPart = (record, link) => {
+      if (!record) return false;
+      const recordPart = partDigits(record.part_number);
+      const renderedPart = partDigits(link.partNumber);
+      return Boolean(recordPart) && Boolean(renderedPart) && recordPart === renderedPart;
+    };
     const unprovenAmazon = directAmazon.filter((link) => {
       const asin = asinFromUrl(link.href);
-      return !asin || !evidence.amazonByAsin.has(asin.toUpperCase());
+      return !asin || !recordMatchesPart(evidence.amazonByAsin.get(asin.toUpperCase()), link);
     });
     const unprovenEbay = directEbay.filter((link) => {
       const itemId = itemIdFromUrl(link.href);
-      return !itemId || !evidence.ebayByItemId.has(itemId);
+      return !itemId || !recordMatchesPart(evidence.ebayByItemId.get(itemId), link);
     });
     // A part can be documented in more than one assembly, so the same offer may
     // appear again for that part elsewhere on the page. Only a second identical
