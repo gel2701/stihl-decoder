@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { PartNormalizer } from '../src/parts/PartNormalizer.js';
+import { PartNameNormalizer } from '../src/parts/PartNameNormalizer.js';
 import { StihlModelIdentityParser } from '../src/parts/StihlModelIdentityParser.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -245,6 +246,27 @@ export function auditAndQueueCatalog(options = {}) {
   fs.writeFileSync(auditFile, JSON.stringify(auditDoc, null, 2), 'utf8');
   fs.writeFileSync(queueFile, JSON.stringify(queueDoc, null, 2), 'utf8');
   fs.writeFileSync(identityAuditFile, JSON.stringify(identityAuditDoc, null, 2), 'utf8');
+
+  // Keep Dutch localization & backlog in sync whenever canonical parts_catalog.json is present
+  const canonicalPartsPath = path.join(rootDir, 'data', 'parts_catalog.json');
+  if (fs.existsSync(canonicalPartsPath)) {
+    const partsCatalogDoc = JSON.parse(fs.readFileSync(canonicalPartsPath, 'utf8'));
+    if (Array.isArray(partsCatalogDoc.parts)) {
+      let updatedNorm = 0;
+      for (const p of partsCatalogDoc.parts) {
+        const nl = PartNameNormalizer.normalizeDisplayName(p.part_name, p.part_number);
+        if (nl && nl !== p.part_name_normalized) {
+          p.part_name_normalized = nl;
+          updatedNorm++;
+        }
+      }
+      if (updatedNorm > 0) {
+        fs.writeFileSync(canonicalPartsPath, JSON.stringify(partsCatalogDoc, null, 2).replace(/\r\n/g, '\n') + '\n', 'utf8');
+      }
+      const backlog = PartNameNormalizer.collectTranslationBacklog(partsCatalogDoc.parts);
+      fs.writeFileSync(path.join(rootDir, 'data', 'parts_translation_backlog.json'), JSON.stringify(backlog, null, 2).replace(/\r\n/g, '\n') + '\n', 'utf8');
+    }
+  }
 
   console.log(`✅ Model Identity & Catalog Audit Complete:`);
   console.log(`   Total Index Entries:   ${auditStats.total_index_entries}`);

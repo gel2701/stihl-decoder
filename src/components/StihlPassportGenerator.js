@@ -9,6 +9,7 @@ import { resolveTechnicalFields, buildSeparatedEvidenceStatuses, RESOLUTION_TIER
 import { buildModelRecommendations, renderPassportRecommendationSlotsHtml } from '../modelRecommendations.js';
 import { resolvePlantRecord } from '../plantResolver.js';
 import { decodeStihlVariant } from '../VariantIntelligence.js';
+import { SERVICE_KITS_REGISTRY } from '../data/serviceKitsRegistry.js';
 import { isPublicDisplayEligibleFact, getPublicEvidenceFactsForModel, buildPublicEvidenceFields } from '../publicEvidence.js';
 import { renderQrSvg, drawQrToCanvas } from '../utils/qrCode.js';
 
@@ -772,10 +773,17 @@ export function renderStihlPassportHtml(data, databaseOrResult = null) {
             ` : ''}
             ${(() => {
               const ri = passport.repairIntelligence || {};
+              const regKits = (passport.modelSlug && SERVICE_KITS_REGISTRY?.by_model_slug?.[passport.modelSlug]) || [];
+              const mergedKits = [...(ri.service_kits || [])];
+              for (const rk of regKits) {
+                if (!mergedKits.some(k => k.part_number === rk.part_number && k.kit_number === rk.kit_number)) {
+                  mergedKits.push(rk);
+                }
+              }
               const hasRi = Boolean(
                 ri.valve_clearance_mm ||
                 (ri.tightening_torques && ri.tightening_torques.length) ||
-                (ri.service_kits && ri.service_kits.length) ||
+                mergedKits.length ||
                 passport.technicalSpecs?.carburetor_type ||
                 passport.technicalSpecs?.ignition_air_gap_mm
               );
@@ -785,7 +793,7 @@ export function renderStihlPassportHtml(data, databaseOrResult = null) {
               if (passport.technicalSpecs?.ignition_air_gap_mm) parts.push(`Luchtspleet: ${passport.technicalSpecs.ignition_air_gap_mm}`);
               if (ri.valve_clearance_mm) parts.push(`Klepspeling: ${ri.valve_clearance_mm}`);
               if (ri.tightening_torques?.length) parts.push(`Aanhaalmomenten (${ri.tightening_torques.length} waarden, bijv. ${ri.tightening_torques[0].fastener}: ${ri.tightening_torques[0].torque_nm} Nm)`);
-              if (ri.service_kits?.length) parts.push(`Service Kit: ${ri.service_kits.map(k => k.kit_number ? `Kit ${k.kit_number} (${k.part_number || ''})` : k.part_number).filter(Boolean).slice(0, 2).join(', ')}`);
+              if (mergedKits.length) parts.push(`Complete Onderhoudsset (OEM): ${mergedKits.map(k => k.kit_number ? `Service Kit ${k.kit_number}${k.part_number ? ` (${k.part_number})` : ''}` : k.part_number).filter(Boolean).slice(0, 2).join(', ')}`);
               return `
                 <div class="mt-2 p-2.5 rounded-lg bg-neutral-900 border border-neutral-800 text-2xs text-neutral-300 space-y-1" data-passport-repair-intel="wave5">
                   <div class="flex items-center justify-between gap-2">

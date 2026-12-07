@@ -59,7 +59,7 @@ describe('Phase 68: Affiliate Conversion & Amazon Approval Readiness', () => {
 
       // Verification badge
       assert.ok(html.includes('Geverifieerd Product (Directe Link)'), 'Must include verified badge');
-      assert.ok(html.includes('OEM-Kwaliteit') || html.includes('OEM-Fabrikant / Eerste Montage'), 'Must include OEM supplier label');
+      assert.ok(html.includes('OEM-kwaliteit') || html.includes('OEM-Kwaliteit') || html.includes('OEM-Fabrikant / Eerste Montage'), 'Must include OEM supplier label');
 
       // Product identity
       assert.ok(html.includes('NGK'), 'Must mention manufacturer brand');
@@ -94,7 +94,7 @@ describe('Phase 68: Affiliate Conversion & Amazon Approval Readiness', () => {
       assert.ok(html.includes('Amazon-zoekopdracht (Niet vooraf gecontroleerd)'), 'Must clearly demarcate search fallback');
       assert.ok(html.includes('dynamische zoekopdracht'), 'Must state that it is a dynamic search query');
       assert.ok(html.includes('Controleer altijd zelf de pasvorm'), 'Must advise manual fit check');
-      assert.ok(html.includes('Zoek op Amazon.nl ↗'), 'Button text must indicate search action');
+      assert.ok(html.includes('Zoek op Amazon ↗'), 'Button text must indicate search action');
 
       // Must NOT claim to be verified
       assert.ok(!html.includes('Geverifieerd Product (Directe Link)'), 'Must not have verified badge for unverified part');

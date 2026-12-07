@@ -15,7 +15,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 import { PartNormalizer } from '../parts/PartNormalizer.js';
-import { TwoGateVerifier, VALID_OFFER_STATUSES } from './TwoGateVerifier.js';
+import { TwoGateVerifier, VALID_OFFER_STATUSES, classifyPackagingFromText } from './TwoGateVerifier.js';
 import {
   AMAZON_MATCH_TYPES,
   COMMERCIAL_TIERS,
@@ -686,7 +686,7 @@ export class VerifiedOfferRegistry {
     const reqMkt = marketplace ? marketplace.toLowerCase() : null;
     const cleanAsin = asin ? asin.trim().toUpperCase() : null;
     const activeCandidates = this.getOffers(normPart)
-      .filter(o => o.status === 'ACTIVE')
+      .filter(o => o.status === 'ACTIVE' && o.public_display_blocked !== true)
       .filter(o => !reqMkt || (o.marketplace || this.defaultMarketplace).toLowerCase() === reqMkt)
       .filter(o => !cleanAsin || String(o.asin || '').trim().toUpperCase() === cleanAsin)
       .sort((a, b) => compareOffersBestFirst(a, b, reqMkt || this.defaultMarketplace));
@@ -736,7 +736,7 @@ export class VerifiedOfferRegistry {
     }
 
     const candidateOffers = [...this.getOffers(normPart)]
-      .filter(o => o.status === 'ACTIVE')
+      .filter(o => o.status === 'ACTIVE' && o.public_display_blocked !== true)
       .sort((a, b) => compareOffersBestFirst(a, b, null));
     const activeOffers = [];
     const seenKeys = new Set();
@@ -885,6 +885,22 @@ export class VerifiedOfferRegistry {
       const directUrl = `https://${activeOffer.marketplace}/dp/${activeOffer.asin}?tag=${encodeURIComponent(tag)}`;
       const taxonomy = VerifiedOfferRegistry.getTaxonomyDisplayMeta(activeOffer);
       const isAmazonListingCompatible = activeOffer.evidence_classification === 'AMAZON_LISTING_COMPATIBLE';
+      const isGenuineOem = activeOffer.oem_brand_classification === 'GENUINE_STIHL' || /^stihl$/i.test(String(activeOffer.brand || '').trim());
+      const pkgInfo = classifyPackagingFromText(activeOffer.product_title || '', activeOffer);
+      const pkgClass = pkgInfo.package_class || 'SINGLE_UNIT';
+      const pkgQty = Number(activeOffer.package_quantity) > 1 ? Number(activeOffer.package_quantity) : (pkgInfo.detected_quantity || 1);
+      const cleanNlBase = String(params.partName || activeOffer.part_name_normalized || '').replace(/^(?:genuine\s+|origineel\s+)?stihl\s+/i, '').replace(new RegExp(`^${canonicalPart}\\s*`, 'i'), '').trim();
+      const baseNlLower = (cleanNlBase || 'onderdeel').charAt(0).toLowerCase() + (cleanNlBase || 'onderdeel').slice(1);
+      const pkgTag = pkgClass === 'SERVICE_KIT'
+        ? 'onderhoudsset'
+        : (pkgClass === 'REPAIR_KIT' ? 'reparatieset' : (pkgQty > 1 ? `${baseNlLower} (${pkgQty}-pack)` : baseNlLower));
+      const brandClean = activeOffer.brand && !/^stihl$/i.test(String(activeOffer.brand).trim()) ? String(activeOffer.brand).trim() : '';
+      const displayTitleNl = isGenuineOem
+        ? `Origineel STIHL ${pkgTag} – ${formattedPart}`
+        : `${brandClean ? `${brandClean} ` : ''}passend ${pkgTag} – ${formattedPart}`;
+      const consolidatedLabel = pkgClass === 'SERVICE_KIT'
+        ? 'Bekijk onderhoudsset op Amazon'
+        : (isGenuineOem ? 'Bekijk origineel product op Amazon' : 'Bekijk passend alternatief op Amazon');
 
       const itemPrice = (typeof activeOffer.item_price === 'number')
         ? activeOffer.item_price
@@ -910,13 +926,21 @@ export class VerifiedOfferRegistry {
         offer_type: 'MANUAL_ASIN',
         match_type: AMAZON_MATCH_TYPES.MANUAL_ASIN,
         is_verified: true,
+        is_genuine_oem: isGenuineOem,
+        package_class: pkgClass,
+        package_type: activeOffer.package_type || pkgClass,
+        package_quantity: pkgQty,
+        is_multipack: Boolean(activeOffer.is_multipack || pkgQty > 1),
         verification_status: isAmazonListingCompatible ? 'AMAZON_LISTING_COMPATIBLE' : 'VERIFIED_EXACT_MATCH',
         evidence_classification: activeOffer.evidence_classification || null,
         oem_brand_classification: activeOffer.oem_brand_classification,
         manufacturer: activeOffer.manufacturer,
         brand: activeOffer.brand,
         mpn: activeOffer.manufacturer_part_number,
-        title: activeOffer.product_title || `STIHL ${formattedPart}`,
+        title: displayTitleNl,
+        display_title_nl: displayTitleNl,
+        raw_product_title: activeOffer.product_title || null,
+        consolidated_label: consolidatedLabel,
         price: itemPrice,
         item_price: itemPrice,
         shipping_cost_nl: shippingCost,

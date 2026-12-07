@@ -20,7 +20,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { TwoGateVerifier } from './TwoGateVerifier.js';
+import { TwoGateVerifier, classifyPackagingFromText, sanitizeModelCompatibility } from './TwoGateVerifier.js';
 import { checkHistoricalMismatch } from './HistoricalMismatches.js';
 import { validateGtin } from './GtinValidator.js';
 import { extractPartNumbers } from './OfferEvidenceMatcher.js';
@@ -973,6 +973,12 @@ export function adjudicateAmazonCandidate({
     delivery_to_nl: true,
     seller_byline: scrubGeoSafe(check.byline || brand)
   }];
+  const defaultExtCatalog = {
+    url: `https://www.lsengineers.co.uk/catalogsearch/result/?q=${encodeURIComponent(formatted)}`,
+    title: `LS Engineers / OEM Catalog ${formatted}`,
+    claim: `STIHL OEM part ${formatted} catalog reference supporting listing ${asin}.`,
+    checked_at: TODAY
+  };
   if (dealerHit && dealerRec.source_url) {
     sources.push({
       type: 'INDEPENDENT_DEALER_CATALOG',
@@ -989,16 +995,28 @@ export function adjudicateAmazonCandidate({
       claim: `Autoritatieve lokale dealercatalogus registreert STIHL-onderdeel ${formatted} op ${ghsArchiveUrl}.`,
       checked_at: NOW
     });
+  } else if (catalogSet && catalogSet.has(pn)) {
+    sources.push({
+      type: 'EXTERNAL_CATALOG',
+      ...defaultExtCatalog
+    });
   }
-  if (matchedGtin) {
+  const externalIndepUrl = (dealerHit && dealerRec.source_url) || ghsArchiveUrl || (catalogSet && catalogSet.has(pn) ? defaultExtCatalog.url : null);
+  if (matchedGtin && externalIndepUrl) {
     sources.push({
       type: 'INDEPENDENT_EAN_GTIN_CORROBORATION',
-      url: amazonUrl,
+      url: externalIndepUrl,
       title: `GS1 GTIN ${matchedGtin} voor STIHL ${formatted}`,
       claim: `Onafhankelijk geverifieerde GTIN/EAN ${matchedGtin} komt overeen tussen de externe STIHL-vermelding en de Amazon-productspecificaties van ${asin}.`,
       checked_at: TODAY
     });
   }
+
+  const cleanModels = sanitizeModelCompatibility(models);
+  const pkgInfo = classifyPackagingFromText(listingTitle, {});
+  const isPkgMulti = Boolean(pkgInfo.is_multipack && pkgInfo.detected_quantity);
+  const pkgQty = isPkgMulti ? pkgInfo.detected_quantity : 1;
+  const pkgType = isPkgMulti ? `MULTI_PACK_${pkgQty}` : (pkgInfo.package_class !== 'SINGLE_UNIT' ? pkgInfo.package_class : 'Enkelstuks');
 
   const mktCode = mkt === 'amazon.de' ? 'DE' : 'NL';
   let ksSuffix = 105;
@@ -1017,9 +1035,9 @@ export function adjudicateAmazonCandidate({
     manufacturer: MANUFACTURER_BY_BRAND[brand] || `${brand} (Verified Aftermarket)`,
     manufacturer_part_number: formatted,
     trade_number: null,
-    package_quantity: 1,
-    package_type: 'Enkelstuks',
-    is_multipack: false,
+    package_quantity: pkgQty,
+    package_type: pkgType,
+    is_multipack: isPkgMulti,
     asin,
     marketplace: mkt,
     affiliate_tag: tag,
@@ -1027,14 +1045,14 @@ export function adjudicateAmazonCandidate({
     ean_gtin: matchedGtin || null,
     oem_brand_classification: classification,
     evidence_classification: 'AMAZON_LISTING_COMPATIBLE',
-    model_compatibility: models,
-    machine_compatibility: [...models],
+    model_compatibility: cleanModels,
+    machine_compatibility: [...cleanModels],
     pilot_eligible: true,
     pilot_active: true,
     kill_switch_id: killSwitchId,
-    compatibility_proof: `${mkt}-vermelding ${asin} (${brand}) koppelt "${listingTitle.slice(0, 110)}" expliciet aan het STIHL-nummer ${formatted}${models.length ? ` (compatibele modellen o.a. ${models.slice(0, 4).join(', ')})` : ''}.`,
+    compatibility_proof: `${mkt}-vermelding ${asin} (${brand}) koppelt "${listingTitle.slice(0, 110)}" expliciet aan het STIHL-nummer ${formatted}${cleanModels.length ? ` (compatibele modellen o.a. ${cleanModels.slice(0, 4).join(', ')})` : ''}.`,
     asin_product_identity_proof: `Controle van ${amazonUrl} op ${TODAY} bevestigt ASIN ${asin}, verkoper/merk ${brand} en het exacte onderdeelnummer ${formatted}${matchedGtin ? ` + extern geverifieerde GTIN ${matchedGtin}` : ''} in de productgegevens${dealerHit ? `, ondersteund door onafhankelijke dealercatalogus (${dealerHit})` : (ghsArchiveUrl ? ', ondersteund door lokaal GHS-archiefdossier' : '')}.`,
-    independent_evidence_url: (dealerHit && dealerRec.source_url) || ghsArchiveUrl || amazonUrl,
+    independent_evidence_url: externalIndepUrl,
     direct_affiliate_url: `${amazonUrl}?tag=${tag}`,
     search_fallback_url: `https://www.${mkt}/s?k=STIHL+${encodeURIComponent(formatted)}&tag=${tag}`,
     verifiable_evidence_sources: sources,

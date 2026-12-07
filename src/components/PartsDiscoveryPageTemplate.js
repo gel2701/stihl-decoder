@@ -473,7 +473,7 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
                   </span>
                 </div>
                 <a href="${p.part_detail_url}" class="text-sm font-semibold text-gray-100 hover:text-orange-300 transition block line-clamp-2 leading-snug">
-                  ${p.part_name}
+                  ${p.part_name_normalized || p.part_name}
                 </a>
                 <div class="text-2xs text-gray-400 flex flex-wrap items-center gap-x-2 gap-y-0.5">
                   <span class="text-emerald-400/90 font-medium">${p.compatibility_badge || '✓ Bevestigde compatibiliteit'}</span>
@@ -532,7 +532,7 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
                   </td>
                   <td class="py-2.5 px-3 text-gray-200">
                     <a href="${p.part_detail_url}" class="hover:text-white hover:underline font-semibold block">
-                      ${p.part_name}
+                      ${p.part_name_normalized || p.part_name}
                     </a>
                     <span class="text-2xs text-gray-400 block pt-0.5">${p.category_label || 'Vervangingsonderdeel'}</span>
                   </td>
@@ -744,6 +744,10 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
             setTimeout(function() { el.dataset.clickedRecently = '0'; }, 1200);
           }
           var isTest = window.location.search.indexOf('test=1') !== -1 || Boolean(data && data.is_test);
+          var offerPosition = (data && data.offer_position != null) ? Number(data.offer_position) : null;
+          var linkType = (data && data.link_type) || ((data && data.offer_type === 'SEARCH_LINK') ? 'SEARCH_FALLBACK' : 'DIRECT_OFFER');
+          var isGenuineOem = (data && typeof data.is_genuine_oem === 'boolean') ? data.is_genuine_oem : (data && data.condition === 'ORIGINAL' ? true : null);
+          var packageClass = (data && data.package_class) || null;
           var eventId = 'aff_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
           var payload = JSON.stringify({
             event_id: eventId,
@@ -752,9 +756,13 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
             part_number: data.part_number,
             offer_type: data.offer_type || 'SEARCH_LINK',
             match_type: data.offer_type || 'SEARCH_LINK',
-            offer_position: (data && data.offer_position != null) ? Number(data.offer_position) : null,
+            link_type: linkType,
+            offer_position: offerPosition,
             asin_if_known: data.asin_if_known || null,
             product_verified: Boolean(data.product_verified),
+            is_genuine_oem: isGenuineOem,
+            package_class: packageClass,
+            revenue_status: 'OUTBOUND_CLICK_UNCONFIRMED',
             destination_url: el ? el.href : null,
             query_variant: data.query_variant || null,
             section_context: data.section_context || null,
@@ -762,6 +770,21 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
             page_path: window.location.pathname,
             is_test: isTest ? 1 : 0
           });
+          if (window.__stihlTestMode !== true && typeof window.gtag === 'function') {
+            window.gtag('event', 'affiliate_click', {
+              event_category: 'commercial_outbound',
+              model: (data && data.model) || '',
+              part_number: (data && data.part_number) || '',
+              marketplace: (data && data.marketplace) || 'amazon.nl',
+              offer_position: offerPosition,
+              section_context: (data && data.section_context) || null,
+              link_type: linkType,
+              is_genuine_oem: isGenuineOem,
+              package_class: packageClass || '',
+              revenue_status: 'OUTBOUND_CLICK_UNCONFIRMED',
+              transport_type: 'beacon'
+            });
+          }
           if (navigator.sendBeacon) {
             navigator.sendBeacon('/api/affiliate/track', new Blob([payload], { type: 'application/json' }));
           } else if (window.fetch) {

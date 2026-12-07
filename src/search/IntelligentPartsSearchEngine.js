@@ -18,7 +18,9 @@ import { fileURLToPath } from 'node:url';
 
 import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
 import { PartNormalizer } from '../parts/PartNormalizer.js';
+import { PartNameNormalizer } from '../parts/PartNameNormalizer.js';
 import { defaultVerifiedOfferRegistry } from '../affiliate/VerifiedOfferRegistry.js';
+import { classifyPackagingFromText } from '../affiliate/TwoGateVerifier.js';
 import { AmazonAffiliateProvider, COMMERCIAL_TIERS, extractTargetedSearchKeywords } from '../affiliate/AmazonAffiliateProvider.js';
 import { EbayAffiliateProvider } from '../affiliate/EbayAffiliateProvider.js';
 import { defaultResolverInstance } from '../affiliate/AffiliateOfferResolver.js';
@@ -81,31 +83,31 @@ export function classifyPartCategory(partName = '') {
   const name = String(partName || '').toLowerCase();
 
   // Fasteners & hardware checked early so titles with "Chainsaw Parts - M5 Nut" or "Screw for guide bar" are classified as hardware
-  if (/schroef|screw|schraube|moer|nut|mutter|sluitring|washer|scheibe|borgring|circlip|sprengring|klem|clip|bout|bolt|tapeind|stud|cylindrical pin|snap ring|grooved ball bearing|needle cage|helicoil/i.test(name)) {
+  if (/schroef|torxschroef|zeskantschroef|zeskantbout|kraagschroef|screw|schraube|moer|opsteekmoer|vierkantmoer|drukmoer|nut|mutter|sluitring|washer|scheibe|borgring|borgclip|circlip|sprengring|klem|clip|bout|bolt|tapeind|stud|cylindrical pin|snap ring|grooved ball bearing|groefkogellager|kogellager|naaldlager|needle cage|helicoil/i.test(name)) {
     return PART_CATEGORIES.HARDWARE;
   }
-  if (/luchtfilter|air filter|luftfilter|brandstoffilter|fuel filter|kraftstofffilter|filterelement|filter element|filter|saugkopf|pickup body|service kit|onderhoudset/i.test(name)) {
+  if (/luchtfilter|air filter|luftfilter|brandstoffilter|fuel filter|kraftstofffilter|filterelement|filter element|filter|filterzak|saugkopf|pickup body|zuigkop|service kit|onderhoudsset|onderhoudset/i.test(name)) {
     return PART_CATEGORIES.FILTERS;
   }
-  if (/bougie|spark plug|zündkerze|zundkerze|ontsteking|ignition|stecker|bougiedop|flywheel|vliegwiel|control unit|wiring harness|contactveer|cable harness|lead retainer/i.test(name)) {
+  if (/bougie|spark plug|zündkerze|zundkerze|ontsteking|ignition|stecker|bougiedop|kortsluitkabel|vliegwiel|flywheel|control unit|wiring harness|kabelboom|contactveer|cable harness|lead retainer/i.test(name)) {
     return PART_CATEGORIES.IGNITION;
   }
-  if (/carburateur|carburetor|carburettor|vergaser|membraan|diaphragm|pakking|gasket|dichtung|revisieset|carb set|fixed jet|inlet control|strainer|spindle|fuel tank|brandstoftank|tank vent|filler cap|fuel hose|tankdop/i.test(name)) {
+  if (/carburateur|carburetor|carburettor|vergaser|membraan|diaphragm|pakking|pakkingset|gasket|dichtung|revisieset|carb set|fixed jet|vaste sproeier|vlotter|doseerventiel|inlet control|strainer|spindle|fuel tank|brandstoftank|tank vent|filler cap|fuel hose|brandstofslang|tankdop|inlaatspruitstuk/i.test(name)) {
     return PART_CATEGORIES.CARBURETOR;
   }
   if (/zaagketting|saw chain|sägekette|sagekette|ketting(?!enzaag)|\bchain(?!saw)\b|zaagblad|guide bar|schwert|spreader|kettingspanner|chain tensioner/i.test(name)) {
     return PART_CATEGORIES.CUTTING_EQUIPMENT;
   }
-  if (/maaikop|mowing head|autocut|trimmer|maaidraad|trimmer line|polycut|duocut|slagmes|mowing blade|cutter blade|rider plate|limit stop|deflector|thrust plate|skirt|protection|guard ring/i.test(name)) {
+  if (/maaikop|mowing head|autocut|trimmer|maaidraad|trimmer line|polycut|duocut|slagmes|messenset|snijmes|maaibalk|mowing blade|cutter blade|rider plate|limit stop|deflector|thrust plate|skirt|protection|guard ring/i.test(name)) {
     return PART_CATEGORIES.TRIMMER_EQUIPMENT;
   }
-  if (/starter|recoil|anwerfer|startkoord|starter rope|startveer|rewind spring|seilrolle|starter grip|pawl/i.test(name)) {
+  if (/starter|repeteerstarter|trekstarter|handstarter|recoil|anwerfer|startkoord|starter rope|startveer|terugloopveer|starterklink|rewind spring|seilrolle|starter grip|pawl/i.test(name)) {
     return PART_CATEGORIES.STARTER;
   }
-  if (/koppeling|clutch|kupplung|kettingwiel|sprocket|kettenrad|rim sprocket|rondsel|aandrijfwiel|clutch drum|drive shaft|pinion|flexible liner/i.test(name)) {
+  if (/koppeling|koppelingstrommel|clutch|kupplung|kettingwiel|ringkettingwiel|sprocket|kettenrad|rim sprocket|rondsel|aandrijfwiel|clutch drum|drive shaft|pinion|flexible liner/i.test(name)) {
     return PART_CATEGORIES.CLUTCH;
   }
-  if (/cilinder|cylinder|zylinder|zuiger|piston|kolben|zuigerveer|piston ring|crankshaft|krukas|krukaslager|drijfstang|crankcase|carter|uitlaat|muffler|auspuff|cooling plate/i.test(name)) {
+  if (/cilinder|cylinder|zylinder|zuiger|zuigerset|piston|kolben|zuigerveer|zuigerpen|piston ring|keerring|oliekeerring|oil seal|crankshaft|krukas|krukaslager|drijfstang|crankcase|carter|uitlaat|uitlaatkap|muffler|auspuff|cooling plate/i.test(name)) {
     return PART_CATEGORIES.ENGINE;
   }
   if (/oliepomp|oil pump|ölpumpe|olpumpe|olieslang|wormwiel|worm gear|schneckentrieb|grease|vet|lubricant|smeermiddel/i.test(name)) {
@@ -426,6 +428,20 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
       if (!directByMarketplace.has(marketplace)) {
         const tag = offer.affiliate_tag || getAmazonTagForMarketplace(marketplace);
         const displayMkt = marketplace === 'amazon.de' ? 'Amazon.de' : 'Amazon.nl';
+        const isGenuineOem = offer.oem_brand_classification === 'GENUINE_STIHL' || /^stihl$/i.test(String(offer.brand || '').trim());
+        const pkgInfo = classifyPackagingFromText(offer.product_title || '', offer);
+        const pkgClass = pkgInfo.package_class || 'SINGLE_UNIT';
+        const pkgQty = Number(offer.package_quantity) > 1 ? Number(offer.package_quantity) : (pkgInfo.detected_quantity || 1);
+        const formattedNo = PartNormalizer.formatPartNumber(norm) || norm;
+        const cleanNlBase = PartNameNormalizer.normalizeDisplayName(partName || offer.part_name_normalized || '', norm).replace(/^stihl\s+/i, '').trim() || 'onderdeel';
+        const nlLower = cleanNlBase.charAt(0).toLowerCase() + cleanNlBase.slice(1);
+        const brandClean = offer.brand && !/^stihl$/i.test(String(offer.brand).trim()) ? String(offer.brand).trim() : '';
+        const displayTitleNl = isGenuineOem
+          ? `Origineel STIHL ${pkgClass === 'SERVICE_KIT' ? 'onderhoudsset' : (pkgQty > 1 ? `${nlLower} (${pkgQty}-pack)` : nlLower)} – ${formattedNo}`
+          : `${brandClean ? `${brandClean} ` : ''}passend ${pkgClass === 'SERVICE_KIT' ? 'onderhoudsset' : (pkgQty > 1 ? `${nlLower} (${pkgQty}-pack)` : nlLower)} – ${formattedNo}`;
+        const consolidatedLabel = pkgClass === 'SERVICE_KIT'
+          ? 'Bekijk onderhoudsset op Amazon'
+          : (isGenuineOem ? 'Bekijk origineel product op Amazon' : 'Bekijk passend alternatief op Amazon');
         directByMarketplace.set(marketplace, {
           type: 'DIRECT_ASIN',
           provider: 'amazon',
@@ -437,6 +453,14 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
           url: `https://${marketplace}/dp/${asin}?tag=${encodeURIComponent(tag)}`,
           brand: offer.brand || offer.manufacturer || null,
           oem_brand_classification: offer.oem_brand_classification || null,
+          is_genuine_oem: isGenuineOem,
+          package_class: pkgClass,
+          package_type: offer.package_type || pkgClass,
+          package_quantity: pkgQty,
+          is_multipack: Boolean(offer.is_multipack || pkgQty > 1),
+          title: displayTitleNl,
+          display_title_nl: displayTitleNl,
+          raw_product_title: offer.product_title || null,
           shipping_to_nl_status: offer.shipping_to_nl_status || null,
           // Phase DE-1: carry both markets' shipping facts through the offer so
           // the German layer can evaluate them without re-reading the registry.
@@ -445,6 +469,7 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
           shipping_evidence_de: offer.shipping_evidence_de ?? null,
           last_shipping_verified_de: offer.last_shipping_verified_de ?? null,
           label: `Koop bij ${displayMkt}`,
+          consolidated_label: consolidatedLabel,
           is_direct: true,
           is_verified: true,
           offer_type: 'DIRECT_ASIN'
@@ -470,6 +495,18 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
     const displayMkt = marketplace === 'ebay.de' ? 'eBay.de' : 'eBay.nl';
 
     if (!directByMarketplace.has(marketplace)) {
+      const isEbayOem = /^stihl$/i.test(String(offer.brand || '').trim()) || /\b(?:genuine|original|origineel)\s+stihl\b/i.test(String(offer.title || ''));
+      const ebayPkg = classifyPackagingFromText(offer.title || '', offer);
+      const ebayPkgClass = offer.package_class || ebayPkg.package_class || 'SINGLE_UNIT';
+      const formattedNo = PartNormalizer.formatPartNumber(norm) || norm;
+      const cleanNlBase = PartNameNormalizer.normalizeDisplayName(partName || '', norm).replace(/^stihl\s+/i, '').trim() || 'onderdeel';
+      const nlLower = cleanNlBase.charAt(0).toLowerCase() + cleanNlBase.slice(1);
+      const displayTitleNl = isEbayOem
+        ? `Origineel STIHL ${nlLower} – ${formattedNo}`
+        : `Passend ${nlLower} (${offer.brand || offer.seller_name || 'eBay'}) – ${formattedNo}`;
+      const consolidatedLabel = ebayPkgClass === 'SERVICE_KIT'
+        ? 'Bekijk onderhoudsset op eBay'
+        : (isEbayOem ? 'Bekijk origineel product op eBay' : 'Bekijk passend alternatief op eBay');
       directByMarketplace.set(marketplace, {
         type: 'DIRECT_EBAY_ITEM',
         provider: 'ebay',
@@ -480,6 +517,14 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
         tag: null,
         url: offer.url || offer.affiliate_url,
         brand: offer.brand || offer.seller_name || null,
+        oem_brand_classification: isEbayOem ? 'GENUINE_STIHL' : 'MANUFACTURER_AFTERMARKET',
+        is_genuine_oem: isEbayOem,
+        package_class: ebayPkgClass,
+        package_quantity: ebayPkg.detected_quantity || 1,
+        is_multipack: Boolean(ebayPkg.is_multipack),
+        title: displayTitleNl,
+        display_title_nl: displayTitleNl,
+        raw_product_title: offer.title || null,
         seller_name: offer.seller_name || '',
         item_price: offer.item_price ?? offer.price ?? null,
         currency: offer.currency || 'EUR',
@@ -492,6 +537,7 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
         shipping_evidence_de: offer.shipping_evidence_de || null,
         last_shipping_verified_de: offer.last_shipping_verified_de || null,
         label: `Koop bij ${displayMkt}`,
+        consolidated_label: consolidatedLabel,
         is_direct: true,
         is_verified: true,
         offer_type: 'DIRECT_EBAY_ITEM'
@@ -571,6 +617,112 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
     primary_offer: direct_offers[0] || search_offers[0] || null,
     direct_marketplace_count: direct_offers.length,
     has_direct_offers: direct_offers.length > 0
+  };
+}
+
+/**
+ * Wave 6C Marketplace Consolidation (Amazon & eBay):
+ * Presents unified provider/origin/packaging options rather than duplicate country-by-country
+ * buttons while preserving all underlying ASINs, eBay item IDs, tags, and marketplace proofs.
+ */
+export function consolidateOffersForDisplay(multiOfferOrArray, options = {}) {
+  const locale = options.locale === 'de-DE' ? 'de-DE' : 'nl-NL';
+  const isGerman = locale === 'de-DE';
+  const preferredSuffix = isGerman ? '.de' : '.nl';
+
+  let rawDirect = [];
+  let rawSearch = [];
+  if (Array.isArray(multiOfferOrArray)) {
+    for (const o of multiOfferOrArray) {
+      if (!o) continue;
+      if (o.is_direct === true || o.is_verified === true || o.match_type === 'MANUAL_ASIN' || o.match_type === 'EBAY_ACTIVE' || o.offer_type === 'DIRECT_EBAY_ITEM' || o.offer_type === 'DIRECT_ASIN') {
+        rawDirect.push(o);
+      } else {
+        rawSearch.push(o);
+      }
+    }
+  } else if (multiOfferOrArray && typeof multiOfferOrArray === 'object') {
+    rawDirect = Array.isArray(multiOfferOrArray.direct_offers) ? multiOfferOrArray.direct_offers : [];
+    rawSearch = Array.isArray(multiOfferOrArray.search_offers) ? multiOfferOrArray.search_offers : [];
+  }
+
+  const labelFor = (offer, isDirect) => {
+    const prov = String(offer.provider || 'amazon').toLowerCase() === 'ebay' ? 'eBay' : 'Amazon';
+    const isGenuine = Boolean(
+      offer.is_genuine_oem ||
+      offer.oem_brand_classification === 'GENUINE_STIHL' ||
+      /^stihl$/i.test(String(offer.brand || '').trim())
+    );
+    const pkg = String(offer.package_class || classifyPackagingFromText(offer.raw_product_title || offer.title || '', offer).package_class).toUpperCase();
+    if (!isDirect) {
+      if (isGerman) {
+        return prov === 'eBay' ? 'Angebote bei eBay ansehen' : 'Bei Amazon suchen';
+      }
+      return prov === 'eBay' ? 'Bekijk aanbiedingen op eBay' : 'Zoek op Amazon';
+    }
+    if (isGerman) {
+      if (pkg === 'SERVICE_KIT') return `Wartungsset bei ${prov} ansehen`;
+      return isGenuine ? `Originalprodukt bei ${prov} ansehen` : `Passende Alternative bei ${prov} ansehen`;
+    }
+    if (pkg === 'SERVICE_KIT') return `Bekijk onderhoudsset op ${prov}`;
+    return isGenuine ? `Bekijk origineel product op ${prov}` : `Bekijk passend alternatief op ${prov}`;
+  };
+
+  const sortedDirect = [...rawDirect].sort((a, b) => {
+    const provA = String(a.provider || 'amazon').toLowerCase();
+    const provB = String(b.provider || 'amazon').toLowerCase();
+    if (provA !== provB) return provA === 'amazon' ? -1 : 1;
+    const oemA = (a.is_genuine_oem || a.oem_brand_classification === 'GENUINE_STIHL') ? 0 : 1;
+    const oemB = (b.is_genuine_oem || b.oem_brand_classification === 'GENUINE_STIHL') ? 0 : 1;
+    if (oemA !== oemB) return oemA - oemB;
+    const mktA = String(a.marketplace || '').toLowerCase();
+    const mktB = String(b.marketplace || '').toLowerCase();
+    const prefA = mktA.endsWith(preferredSuffix) ? 0 : 1;
+    const prefB = mktB.endsWith(preferredSuffix) ? 0 : 1;
+    return prefA - prefB;
+  });
+
+  const seenSlots = new Set();
+  const directOffers = [];
+  const directProviders = new Set();
+  for (const o of sortedDirect) {
+    const prov = String(o.provider || 'amazon').toLowerCase();
+    const oemTier = (o.is_genuine_oem || o.oem_brand_classification === 'GENUINE_STIHL') ? 'OEM' : 'AFTERMARKET';
+    const pkgKey = o.package_class || (Number(o.package_quantity) > 1 ? `MULTI_${o.package_quantity}` : 'SINGLE');
+    const slotKey = `${prov}::${oemTier}::${pkgKey}`;
+    if (seenSlots.has(slotKey)) continue;
+    seenSlots.add(slotKey);
+    directProviders.add(prov);
+    directOffers.push({
+      ...o,
+      cta_label: labelFor(o, true)
+    });
+  }
+
+  const sortedSearch = [...rawSearch].sort((a, b) => {
+    const mktA = String(a.marketplace || '').toLowerCase();
+    const mktB = String(b.marketplace || '').toLowerCase();
+    const prefA = mktA.endsWith(preferredSuffix) ? 0 : 1;
+    const prefB = mktB.endsWith(preferredSuffix) ? 0 : 1;
+    return prefA - prefB;
+  });
+
+  const searchOffers = [];
+  const seenSearchProv = new Set();
+  for (const s of sortedSearch) {
+    const prov = String(s.provider || 'amazon').toLowerCase();
+    if (directProviders.has(prov) || seenSearchProv.has(prov)) continue;
+    seenSearchProv.add(prov);
+    searchOffers.push({
+      ...s,
+      cta_label: labelFor(s, false)
+    });
+  }
+
+  return {
+    direct_offers: directOffers,
+    search_offers: searchOffers,
+    all_offers: [...directOffers, ...searchOffers]
   };
 }
 

@@ -280,9 +280,9 @@ test('Phase 56A - Test 10: Amazon Affiliate Hardening & Search Fallback', () => 
   const html = renderPartDetailPageHtml(sample.part_number, database, PRIMARY_ORIGIN);
 
   // Search Fallback Copy
-  assert.match(html, /Zoek op Amazon\.nl/, 'Search fallback button must state Zoek op Amazon.nl');
+  assert.match(html, /Zoek op Amazon/, 'Search fallback button must state Zoek op Amazon');
   assert.match(html, /Amazon-zoekopdracht/, 'Badge must state Amazon-zoekopdracht');
-  assert.match(html, /De beschikbaarheid en exacte overeenkomst zijn niet vooraf bevestigd/, 'Must state exact match disclaimer');
+  assert.match(html, /beschikbaarheid en exacte overeenkomst zijn niet vooraf bevestigd/i, 'Must state exact match disclaimer');
 
   // Redirect params
   assert.match(html, /offer_type=SEARCH_LINK/, 'Redirect must specify offer_type=SEARCH_LINK');

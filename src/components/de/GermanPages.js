@@ -26,6 +26,7 @@ import {
 } from '../../i18n/dePublication.js';
 import { getSafeModelSlug, getSafeCategorySlug } from '../../publicationRules.js';
 import { PartCatalogResolver } from '../../parts/PartCatalogResolver.js';
+import { PartNameNormalizer } from '../../parts/PartNameNormalizer.js';
 import { getPublicTechnicalDisplayState } from '../../publicEvidence.js';
 import { decodeStihlCode } from '../../decoder.js';
 import { renderAffiliateDisclosureHtml } from '../../affiliate/AffiliateDisclosure.js';
@@ -509,12 +510,14 @@ export function renderGermanModelPartsPage(model, database = {}) {
             : escapeHtml(genericLabel);
         })()}</h2>
         <div class="space-y-2">
-          ${(section.parts || []).map((part, index) => `
+          ${(section.parts || []).map((part, index) => {
+            const dePartLabel = part.part_name_de || PartNameNormalizer.normalizeGermanDisplayName(part.part_name_raw || part.part_name, part.part_number);
+            return `
             <article class="bg-gray-900 border border-gray-800 rounded-xl p-3 space-y-2" data-de-part="${escapeHtml(part.part_number || '')}">
               <div class="flex flex-wrap items-baseline justify-between gap-2">
                 <div class="space-y-0.5">
                   <a href="${escapeHtml(getDePartPath(part.part_number))}" class="font-mono text-sm font-bold text-white hover:text-orange-400 hover:underline">${escapeHtml(part.part_number_display || part.part_number)}</a>
-                  <p class="text-2xs text-gray-300">${escapeHtml(part.part_name || '')}</p>
+                  <p class="text-2xs text-gray-300">${escapeHtml(dePartLabel || '')}</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2 text-2xs text-gray-400">
                   <span>${escapeHtml(t('parts.position'))}: <span class="font-mono text-gray-200">${escapeHtml(getPartDiagramPosition(part))}</span></span>
@@ -523,11 +526,12 @@ export function renderGermanModelPartsPage(model, database = {}) {
               </div>
               ${renderGermanOfferBlock({
                 partNumber: part.part_number,
-                partName: part.part_name,
+                partName: dePartLabel,
                 compact: true,
                 withDisclosure: sectionIndex === 0 && index === 0
               })}
-            </article>`).join('')}
+            </article>`;
+          }).join('')}
         </div>
       </section>`).join('')
     : `<div class="bg-gray-900 border border-gray-800 rounded-2xl p-5 space-y-2 text-xs">
@@ -609,7 +613,7 @@ export function renderGermanPartPage(partNumber, database = {}) {
     });
   }
 
-  const partName = resolved.part_name || resolved.part_name_normalized || '';
+  const partName = resolved.part_name_de || PartNameNormalizer.normalizeGermanDisplayName(resolved.part_name_raw || resolved.part_name || resolved.part_name_normalized || '', resolved.part_number || normalized);
   const compatibleModels = Array.isArray(resolved.compatible_models) ? resolved.compatible_models : [];
   const pilotModels = compatibleModels
     .map(entry => findModelBySlug(entry.slug || entry.model_slug || '', database))
@@ -693,7 +697,7 @@ function renderDecoderResult(result, database) {
   } else if (result.type === 'PART_NUMBER') {
     push(t('common.partNumber'), result.formattedPartNo || result.cleaned);
     push(t('decoder.partFamily'), result.familyDetails?.modelGroup || result.modelGroup);
-    push('Katalog', result.catalogPart?.part_name);
+    push('Katalog', result.catalogPart?.part_name_de || PartNameNormalizer.normalizeGermanDisplayName(result.catalogPart?.part_name_raw || result.catalogPart?.part_name || '', result.catalogPart?.part_number || result.cleaned || ''));
   } else if (result.type === 'MODEL_DECODE') {
     push(t('common.model'), result.model);
     push(t('model.seriesCode'), result.seriesCode);
