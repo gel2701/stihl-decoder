@@ -1,0 +1,91 @@
+{
+  "phase": "109B",
+  "generated_at": "2026-12-05T20:24:10.114Z",
+  "goal_unique_buyable_parts": 4000,
+  "phase109_baseline_context": {
+    "phase109_reported_first_buy_links": 191,
+    "phase109_reported_browse_calls": 415,
+    "original_58_sweeps_status": "COMPLETED_EXCLUDED_IN_109B",
+    "local_archive_combined_buyable": 3554,
+    "distance_to_4000_local_archive": 446
+  },
+  "sweep_plan": {
+    "file": "output/phase109b/sweep_plan_109b.json",
+    "total_sweeps": 143,
+    "seller_paginated_sweeps": 87,
+    "oem_prefix_sweeps": 56,
+    "prioritized_sellers": [
+      "daltonsatvs",
+      "die-moped-metzger",
+      "qualitytools4sale",
+      "msg-parts",
+      "newgardenstore",
+      "robzgarage",
+      "hatch4045",
+      "kettenfaenger",
+      "hsparts1"
+    ],
+    "pagination_contract": {
+      "rule": "offset === 0 || offset % limit === 0",
+      "max_limit": 200,
+      "coverage_aware": true
+    },
+    "repaired_in": "PHASE_109B.1",
+    "original_sweep_evidence": {
+      "total": 58,
+      "planned": 38,
+      "with_evidence": 0,
+      "without_evidence_count": 38,
+      "not_planned": 20,
+      "note": "originelen gelden alleen als onderzocht bij checkpoint-bewijs"
+    }
+  },
+  "batches": [
+    {
+      "batch_id": "phase109b_batch_01_200",
+      "file": "output/phase109b/batches/phase109b_batch_01_200.json",
+      "part_count": 200,
+      "gsc_priority_count": 200,
+      "repair_wear_count": 200,
+      "ghs_backed_count": 105
+    },
+    {
+      "batch_id": "phase109b_batch_02_200",
+      "file": "output/phase109b/batches/phase109b_batch_02_200.json",
+      "part_count": 200,
+      "gsc_priority_count": 200,
+      "repair_wear_count": 64,
+      "ghs_backed_count": 81
+    },
+    {
+      "batch_id": "phase109b_batch_03_200",
+      "file": "output/phase109b/batches/phase109b_batch_03_200.json",
+      "part_count": 200,
+      "gsc_priority_count": 200,
+      "repair_wear_count": 0,
+      "ghs_backed_count": 100
+    },
+    {
+      "batch_id": "phase109b_batch_04_200",
+      "file": "output/phase109b/batches/phase109b_batch_04_200.json",
+      "part_count": 200,
+      "gsc_priority_count": 200,
+      "repair_wear_count": 0,
+      "ghs_backed_count": 0
+    },
+    {
+      "batch_id": "phase109b_batch_05_200",
+      "file": "output/phase109b/batches/phase109b_batch_05_200.json",
+      "part_count": 200,
+      "gsc_priority_count": 121,
+      "repair_wear_count": 79,
+      "ghs_backed_count": 79
+    }
+  ],
+  "render_shell_commands": [
+    "cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode reconcile",
+    "cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode live --phase 109b --safety-margin 500 --max-calls 40 --batch-id phase109b_smoke",
+    "cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode live --phase 109b --safety-margin 500 --max-calls 250 --batch-id phase109b_sellers_r1",
+    "cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode verify_public"
+  ]
+}

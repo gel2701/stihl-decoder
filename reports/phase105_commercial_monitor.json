@@ -1,0 +1,125 @@
+{
+  "phase": "105",
+  "generated_at": "2026-12-03T08:50:19.426Z",
+  "environment": "LOCAL_ENVIRONMENT",
+  "baseline": {
+    "source": "Amazon Associates-dashboard (handmatige export)",
+    "marketplace": "amazon.nl",
+    "period": {
+      "start": "2026-11-02",
+      "end": "2026-12-01"
+    },
+    "clicks": 1913,
+    "ordered": 2,
+    "shipped": 2,
+    "commission": 3.54,
+    "commission_currency": "EUR"
+  },
+  "monetization": {
+    "data_status": "MEASURED_OFFICIAL_MARKETPLACE_REPORT_BASELINE",
+    "period": {
+      "start": "2026-11-02",
+      "end": "2026-12-01"
+    },
+    "registered_clicks": 1913,
+    "ordered_items": 2,
+    "shipped_items": 2,
+    "commission": 3.54,
+    "commission_currency": "EUR",
+    "conversion": {
+      "status": "MEASURED",
+      "reason": null,
+      "ordered_conversion_percent": 0.1045,
+      "shipped_conversion_percent": 0.1045,
+      "commission_per_click": 0.00185,
+      "commission_per_ordered_item": 1.77,
+      "commission_per_shipped_item": 1.77
+    },
+    "by_marketplace": [],
+    "unmapped_tracking_ids": [],
+    "note": "Geregistreerde marketplace-klik is geen verkoop en niet hetzelfde als een eigen gemeten uitgaande klik."
+  },
+  "first_party_outbound_clicks": {
+    "data_status": "NO_EVENTS_AVAILABLE",
+    "outbound_clicks": 0,
+    "events_considered": 0,
+    "excluded": {
+      "test_or_automated": 0
+    },
+    "by_marketplace": [],
+    "by_provider": [],
+    "by_placement": [],
+    "by_device_type": [],
+    "unique_parts_clicked": 0,
+    "top_clicked_parts": [],
+    "note": "Alleen klikken met consent en zonder test-/automatiseringsmarkering tellen als commerciële uitgaande klik; een marketplace-verkoop is hier niet uit af te leiden."
+  },
+  "traffic_reconciliation": {
+    "data_status": "CROSS_SYSTEM_NOT_ATTRIBUTABLE",
+    "period_basis": "Amazon-klikken en GSC-klikken uit verschillende meetsystemen en perioden; een verschil is geen fout in één systeem.",
+    "attribution_note": "De twee tellingen staan naast elkaar; er wordt geen aandeel van het ene systeem aan het andere toegekend.",
+    "amazon_registered_clicks": 1913,
+    "google_organic_clicks": 143,
+    "google_organic_share_percent": null,
+    "other_sources_share_percent": null,
+    "other_sources_status": "NOT_OBSERVABLE",
+    "other_sources_explanation": "Amazon telt elke aankomst met de affiliatietag, uit alle bronnen. GSC telt alleen Google-organisch. Het resterende deel is niet te splitsen zonder een analytics-export of marketplace-logboeken.",
+    "unattributable_categories": [
+      {
+        "category": "ANDERE_VERWIJZERS_EN_DIRECT_VERKEER",
+        "status": "NOT_OBSERVABLE"
+      },
+      {
+        "category": "BOTS_EN_CRAWLERS",
+        "status": "NOT_OBSERVABLE"
+      },
+      {
+        "category": "PREFETCH_EN_PRERENDER",
+        "status": "NOT_OBSERVABLE"
+      },
+      {
+        "category": "MEERDERE_KLIKKEN_PER_BEZOEKER",
+        "status": "NOT_OBSERVABLE"
+      }
+    ],
+    "own_automated_checks": {
+      "data_status": "NO_EVENTS_AVAILABLE",
+      "excluded_test_or_automated_events": 0,
+      "note": "Uitsluitend wat de eigen eerste-partijmeting kan onderscheiden; marketplace-tellingen zijn niet in te zien."
+    }
+  },
+  "coverage": {
+    "data_status": "MEASURED_FROM_ACTIVE_SET",
+    "canonical_parts": null,
+    "amazon_active": 3279,
+    "ebay_active": 7894,
+    "unique_parts_with_any_buy_option": 3395,
+    "priority_totals": {
+      "models": 20,
+      "parts_total": 5579,
+      "parts_with_any_buy_option": 3777,
+      "parts_without_buy_option": 1802,
+      "parts_with_amazon": 1790,
+      "parts_with_ebay": 3020,
+      "parts_with_both": 1033,
+      "fully_covered_models": 0,
+      "coverage_percent": 67.7
+    }
+  },
+  "notes": [
+    "Technische wijzigingen zijn geen bewijs van omzetgroei.",
+    "Verkochte eenheden en commissie komen uitsluitend uit de officiële marketplace-rapportage.",
+    "De eigen uitgaande klikmeting is geen marketplace-verkoop en vervangt die rapportage niet."
+  ],
+  "sources": {
+    "baseline": "reports/phase105_commercial_baseline.json",
+    "associates_export": null,
+    "gsc": "reports/phase104b_gsc_analysis.json",
+    "coverage": "reports/phase105_affiliate_coverage.json",
+    "outbound_clicks": "LOCAL_ENVIRONMENT analytics_events (niet productie)"
+  },
+  "source_notes": [
+    "Geen officiële Associates-export opgegeven; verkochte eenheden en commissie blijven NOT_MEASURED.",
+    "Geen nieuwe export: de vastgelegde officiële baseline is de laatst gemeten stand (geen nieuwe meting)."
+  ]
+}

@@ -162,6 +162,9 @@ export function checkPartSupersession(canonicalPartNo) {
       target_part: forward.to_part,
       target_part_formatted: `${forward.to_part.slice(0, 4)} ${forward.to_part.slice(4, 7)} ${forward.to_part.slice(7)}`,
       component: forward.component,
+      provenance_status: forward.provenance_status || null,
+      applicability: forward.applicability || null,
+      scope: forward.scope || null,
       source_document: forward.source_document,
       source_text: forward.source_text,
       label: `Vervangen door onderdeel ${forward.to_part.slice(0, 4)} ${forward.to_part.slice(4, 7)} ${forward.to_part.slice(7)}`
@@ -176,6 +179,9 @@ export function checkPartSupersession(canonicalPartNo) {
       target_part: backward.from_part,
       target_part_formatted: `${backward.from_part.slice(0, 4)} ${backward.from_part.slice(4, 7)} ${backward.from_part.slice(7)}`,
       component: backward.component,
+      provenance_status: backward.provenance_status || null,
+      applicability: backward.applicability || null,
+      scope: backward.scope || null,
       source_document: backward.source_document,
       source_text: backward.source_text,
       label: `Vervangt vorig onderdeel ${backward.from_part.slice(0, 4)} ${backward.from_part.slice(4, 7)} ${backward.from_part.slice(7)}`
@@ -432,6 +438,12 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
           brand: offer.brand || offer.manufacturer || null,
           oem_brand_classification: offer.oem_brand_classification || null,
           shipping_to_nl_status: offer.shipping_to_nl_status || null,
+          // Phase DE-1: carry both markets' shipping facts through the offer so
+          // the German layer can evaluate them without re-reading the registry.
+          ships_to_nl: offer.ships_to_nl ?? (offer.shipping_to_nl_status === 'SHIPS_TO_NL_CONFIRMED' ? true : null),
+          ships_to_de: offer.ships_to_de ?? null,
+          shipping_evidence_de: offer.shipping_evidence_de ?? null,
+          last_shipping_verified_de: offer.last_shipping_verified_de ?? null,
           label: `Koop bij ${displayMkt}`,
           is_direct: true,
           is_verified: true,
@@ -471,6 +483,14 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
         seller_name: offer.seller_name || '',
         item_price: offer.item_price ?? offer.price ?? null,
         currency: offer.currency || 'EUR',
+        marketplace_id: offer.marketplace_id || null,
+        // Phase DE-1: never let a Dutch shipping proof stand in for a German one.
+        ships_to_nl: offer.ships_to_nl ?? (offer.shipping_status === 'SHIPS_TO_NL_CONFIRMED' ? true : null),
+        ships_to_de: offer.ships_to_de ?? null,
+        shipping_status: offer.shipping_status || null,
+        shipping_status_de: offer.shipping_status_de || null,
+        shipping_evidence_de: offer.shipping_evidence_de || null,
+        last_shipping_verified_de: offer.last_shipping_verified_de || null,
         label: `Koop bij ${displayMkt}`,
         is_direct: true,
         is_verified: true,

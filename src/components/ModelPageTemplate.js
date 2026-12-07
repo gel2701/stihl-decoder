@@ -12,6 +12,13 @@ import { ModelFamilyDriveRegistry } from '../ModelFamilyDriveRegistry.js';
 import { PRIMARY_ORIGIN } from '../config.js';
 import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
+import { renderModelKnowledgeBlockHtml } from './ModelKnowledgeBlock.js';
+import { renderModelSearchIntentBlockHtml } from './ModelSearchIntentBlock.js';
+import { buildModelSeoProfile } from '../seo/ModelSeoProfile.js';
+import { buildAlternatePaths } from '../i18n/locales.js';
+import { getDeModelPath, isDeIndexApproved } from '../i18n/dePublication.js';
+import { getSearchIntentSignalsForModel } from '../seo/KeywordIntelligence.js';
+import { resolveTechnicalFields } from '../TechnicalFieldResolver.js';
 import {
   buildPublicEvidenceFields,
   buildPublicEvidenceFieldMap,
@@ -78,10 +85,20 @@ function renderConflictBlock(label, publicField) {
 
 function renderSingleValueField(label, publicField, fallbackMarkup = '') {
   if (publicField?.single_value_eligible) {
+    const statusLabel = publicField.evidence_status ? getPublicStatusLabel(publicField.evidence_status) : null;
+    const isSecondary = publicField.evidence_status === 'INDEPENDENT_HISTORICAL_ARCHIVE' ||
+      publicField.evidence_status === 'RELIABLE_SECONDARY_SOURCE' ||
+      publicField.evidence_status === 'COMMERCIAL_SUPPLIER';
+    const isThirdPartyOfficial = publicField.evidence_status === 'OFFICIAL_THIRD_PARTY_HOSTED_MANUAL';
+    const metaParts = [publicField.sourceDocumentTitle, publicField.sourceDocumentId].filter(Boolean);
+    const provenanceHtml = (isSecondary || isThirdPartyOfficial || metaParts.length > 0)
+      ? `<p class="text-2xs ${isSecondary ? 'text-amber-300/90' : 'text-gray-400'} pt-1 border-t border-gray-800/70">${statusLabel ? `${statusLabel} · ` : ''}${metaParts.join(' · ')}</p>`
+      : '';
     return `
       <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-800 space-y-1">
         <span class="text-gray-400 block">${label}:</span>
         <span class="text-base font-bold text-white">${publicField.value}${publicField.unit ? ` ${publicField.unit}` : ''}</span>
+        ${provenanceHtml}
       </div>
     `;
   }
@@ -102,19 +119,127 @@ function renderComparisonValue(modelSlug, field, database, formatter) {
   return 'Niet betrouwbaar gedocumenteerd';
 }
 
+const SOURCE_TYPE_LABELS = {
+  series_workshop_manual: 'Serie-/werkplaatshandboek',
+  series_service_manual: 'Serie-servicehandboek',
+  series_technical_data_sheet: 'Serie-technische gegevensfiche',
+  official_stihl_instruction_manual: 'Officiële STIHL handleiding',
+  OFFICIAL_INSTRUCTION_MANUAL: 'Officiële STIHL handleiding',
+  official_manufacturer_catalog: 'Officiële fabrikantcatalogus',
+  official_evidence_store: 'Officiële bronregistratie',
+  phase91_verified_local_import: 'Lokale bronimport (fase 91)',
+  legacy_repository_entry: 'Repositoryregistratie zonder primaire bron'
+};
+
+function getSourceTypeLabel(sourceType) {
+  if (!sourceType) return null;
+  // Onbekende brontypes blijven letterlijk zichtbaar; er wordt niets verzonnen.
+  return SOURCE_TYPE_LABELS[sourceType] || sourceType;
+}
+
+/**
+ * Visible source/verification block. Renders only fields that actually exist on
+ * the model record; no dates are derived or invented.
+ */
+function renderSourceStatusSection(model, verification, publicSummary = null) {
+  const provenance = model.provenance || {};
+  const PLACEHOLDER_TITLES = new Set([
+    'Legacy repository entry awaiting primary source review',
+    'Primaire STIHL bron nog niet gekoppeld'
+  ]);
+  const rawSourceTitle = provenance.source_title || provenance.legacy_reference || null;
+  const resolvedFallbackTitle = (publicSummary?.source_titles && publicSummary.source_titles[0]) || null;
+  const summarySourceType = publicSummary?.primaryStatus === 'OFFICIAL_THIRD_PARTY_HOSTED_MANUAL'
+    ? 'Officiële STIHL-handleiding (extern documentarchief)'
+    : publicSummary?.primaryStatus === 'INDEPENDENT_HISTORICAL_ARCHIVE'
+      ? 'Onafhankelijk historisch archief (geen officiële STIHL-fabrikantbron)'
+      : publicSummary?.primaryStatus === 'RELIABLE_SECONDARY_SOURCE'
+        ? 'Betrouwbare secundaire technische bron (geen officiële STIHL-bron)'
+        : publicSummary?.primaryStatus === 'COMMERCIAL_SUPPLIER'
+          ? 'Commerciële leveranciersbron (geen officiële STIHL-bron)'
+          : null;
+  const sourceTypeLabel = (summarySourceType && (!provenance.source_type || provenance.source_type === 'legacy_repository_entry'))
+    ? summarySourceType
+    : getSourceTypeLabel(provenance.source_type || verification?.sourceType);
+  const sourceTitle = (rawSourceTitle && !PLACEHOLDER_TITLES.has(rawSourceTitle)) ? rawSourceTitle : resolvedFallbackTitle;
+  const verificationStatus = (publicSummary?.display_fact_count && (!provenance.verification_status || provenance.verification_status === 'PRIMARY_SOURCE_PENDING'))
+    ? publicSummary.primaryStatus
+    : (provenance.verification_status || null);
+  const confidence = provenance.confidence || null;
+  const note = provenance.note || null;
+  const hasProvenance = Boolean(
+    (model.provenance && (sourceTypeLabel || sourceTitle || verificationStatus || confidence || note)) ||
+    (publicSummary && publicSummary.display_fact_count > 0)
+  );
+
+  const rows = [];
+  if (sourceTypeLabel) rows.push({ label: 'Brontype', value: sourceTypeLabel });
+  if (sourceTitle) rows.push({ label: 'Bron', value: sourceTitle });
+  if (verificationStatus) rows.push({ label: 'Verificatiestatus', value: verificationStatus });
+  if (confidence) rows.push({ label: 'Betrouwbaarheid', value: confidence });
+  if (model.data_status) rows.push({ label: 'Datastatus', value: model.data_status });
+  if (typeof model.specs_verified === 'boolean') {
+    rows.push({ label: 'Specificaties gecontroleerd', value: model.specs_verified ? 'Ja' : 'Nee' });
+  }
+
+  const rowsHtml = rows.map((row) => `
+        <div class="bg-gray-950 p-3 rounded-xl border border-gray-800/80 space-y-0.5">
+          <dt class="text-3xs uppercase tracking-wide text-gray-500 font-bold">${row.label}</dt>
+          <dd class="text-gray-200 font-semibold break-words">${row.value}</dd>
+        </div>`).join('');
+
+  return `
+    <!-- Source, Status & Verification (Phase 103 GEO Authority) -->
+    <section id="bron-status" class="bg-gray-900/60 border border-gray-800 p-5 rounded-2xl space-y-3 text-xs">
+      <h3 class="text-sm font-bold text-white">Bron, status en verificatie</h3>
+      ${hasProvenance
+        ? `<dl class="grid grid-cols-1 sm:grid-cols-2 gap-3">${rowsHtml}
+      </dl>`
+        : `<p class="text-gray-300 leading-relaxed">Voor dit model is nog geen expliciete primaire STIHL-bron gekoppeld. De modelgegevens zijn afkomstig uit de repositoryregistratie en wachten op primaire bronverwijzing.</p>`}
+      ${note ? `<p class="text-2xs text-gray-400 leading-relaxed">${note}</p>` : ''}
+      <p class="text-2xs text-gray-400 leading-relaxed">
+        Hoe wij bronnen beoordelen staat in de <a href="/methodologie/" class="text-orange-400 hover:underline">onderzoeksmethodologie</a>;
+        een overzicht van de gebruikte broncategorieën staat in het <a href="/bronnen/" class="text-orange-400 hover:underline">bronnenoverzicht</a>.
+      </p>
+      <p class="text-2xs text-gray-400">
+        Technische inhoud: <a href="/auteur/" class="text-orange-400 hover:underline">Gellius Snippe</a>
+      </p>
+    </section>`;
+}
+
 export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
   const verification = getModelVerificationSummary(model);
   const categorySlug = getSafeCategorySlug(model);
   const slug = model.slug || model.id.replace(/_/g, '-');
   const publicFieldMap = buildPublicEvidenceFieldMap(slug, database);
-  const publicFields = buildPublicEvidenceFields(slug, database);
-  const publicSummary = buildPublicSourceSummary(slug, database);
+  const rawPublicFields = buildPublicEvidenceFields(slug, database);
+  const resolvedFields = resolveTechnicalFields({
+    exactModelObj: model,
+    model_slug: slug,
+    model: model.model_name,
+    baseModel: model.model_name,
+    resolvedModel: model.model_name,
+    identityStatus: 'MODEL_CONFIRMED',
+    category: model.category
+  }, database);
+  const publicFields = (resolvedFields?.publicEvidenceFields && Object.keys(resolvedFields.publicEvidenceFields).length > 0)
+    ? resolvedFields.publicEvidenceFields
+    : rawPublicFields;
+  const publicSummary = resolvedFields?.publicSourceSummary || buildPublicSourceSummary(slug, database);
   const powerFact = getSingleValuePublicFact(publicFieldMap.power_kw || []) || getPreferredPublicFact(publicFieldMap.power_kw || []);
   const displacementFact = getSingleValuePublicFact(publicFieldMap.displacement_cc || []) || getPreferredPublicFact(publicFieldMap.displacement_cc || []);
   const sparkFact = getPreferredPublicFact(publicFieldMap.spark_plug || []);
   const gapFact = getPreferredPublicFact(publicFieldMap.electrode_gap_mm || []);
   const weightFact = getSingleValuePublicFact(publicFieldMap.weight_kg || []) || getPreferredPublicFact(publicFieldMap.weight_kg || []);
   const canonicalUrl = categorySlug ? `${baseUrl}/${categorySlug}/${slug}/` : `${baseUrl}/modellen-onbekend/${slug}/`;
+  // Phase DE-1: only models published in the German pilot get hreflang alternates
+  // and a language switch, so no alternate points to a non-existent German page.
+  const germanModelPath = getDeModelPath(model);
+  // hreflang is reciprocal: it is only emitted once the German twin may be
+  // indexed, so the Dutch head never advertises a noindex page.
+  const alternatePaths = isDeIndexApproved() && germanModelPath && categorySlug
+    ? buildAlternatePaths(`/${categorySlug}/${slug}/`)
+    : null;
   const safeModelPath = getSafeModelPath(model);
   const safePartsPath = getSafeModelPartsPath(model);
   const hasParts = Boolean(safePartsPath && PartCatalogResolver.hasPartsForModel(model, database));
@@ -138,25 +263,39 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
     url: canonicalUrl
   });
 
-  const metaTitle = hasParts
-    ? `STIHL ${model.model_name} Serienummer Decoder, Bouwjaar, Onderdelen & Specificaties | STIHLDecoder`
-    : `STIHL ${model.model_name} Serienummer Decoder, Bouwjaar & Modelinformatie | STIHLDecoder`;
+  const modelPartCount = modelSections.reduce((acc, section) => acc + section.parts.length, 0);
+  const intentSignals = getSearchIntentSignalsForModel(model.model_name);
+  const seoProfile = buildModelSeoProfile(model, database, {
+    hasParts: modelSections.length > 0,
+    sectionCount: modelSections.length,
+    partCount: modelPartCount,
+    intents: intentSignals.status === 'MEASURED_GSC' ? intentSignals.intents : [],
+    primaryIntent: intentSignals.primaryIntent
+  });
 
-  const metaDescription = hasParts
-    ? `Bekijk modeldata, technische specificaties en onderdelen voor de STIHL ${model.model_name}. Vind passende filters, bougies, slijtagedelen en directe aankoopmogelijkheden met serienummercontrole.`
-    : `Bekijk de bekende modeldata voor STIHL ${model.model_name}, inclusief bronstatus, onderdeleninformatie en aanwijzingen voor controle via typeplaatje en serienummer.`;
+  const metaTitle = seoProfile?.metaTitle
+    || (hasParts
+      ? `STIHL ${model.model_name} Serienummer Decoder, Bouwjaar, Onderdelen & Specificaties | STIHLDecoder`
+      : `STIHL ${model.model_name} Serienummer Decoder, Bouwjaar & Modelinformatie | STIHLDecoder`);
+
+  const metaDescription = seoProfile?.metaDescription
+    || (hasParts
+      ? `Bekijk modeldata, technische specificaties en onderdelen voor de STIHL ${model.model_name}. Vind passende filters, bougies, slijtagedelen en directe aankoopmogelijkheden met serienummercontrole.`
+      : `Bekijk de bekende modeldata voor STIHL ${model.model_name}, inclusief bronstatus, onderdeleninformatie en aanwijzingen voor controle via typeplaatje en serienummer.`);
 
   const seoMetaHtml = renderSeoMeta({
     title: metaTitle,
     description: metaDescription,
     canonicalUrl,
     ogType: 'article',
-    jsonLdData
+    jsonLdData,
+    alternates: alternatePaths
   });
 
   const breadcrumbsHtml = renderBreadcrumbsHtml(breadcrumbs);
   const relatedModels = getRelatedModels(model, database);
   const relatedModelsHtml = renderRelatedModelsHtml(relatedModels, database);
+  const sourceStatusHtml = renderSourceStatusSection(model, verification, publicSummary);
 
   const isPetrol = isPetrolModel(model);
   const isBattery = isBatteryModel(model);
@@ -217,6 +356,7 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
         </div>
       </a>
       <div class="flex items-center gap-4">
+        ${germanModelPath ? `<a href="${germanModelPath}" hreflang="de-DE" lang="de" class="text-xs text-gray-300 font-bold hover:text-white transition">Deutsch</a>` : ''}
         <a href="/stihl-paspoort/" class="text-xs text-orange-400 font-bold hover:underline flex items-center gap-1">📋 Mijn machines</a>
         <a href="/" class="text-xs text-gray-400 font-bold hover:text-white transition">← Terug naar Zoeken</a>
       </div>
@@ -245,10 +385,10 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
       </div>
 
       <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-        STIHL ${model.model_name} Serienummer Decoder, Specificaties &amp; Onderdelen
+        ${seoProfile?.h1 || `STIHL ${model.model_name} Serienummer Decoder, Specificaties &amp; Onderdelen`}
       </h1>
       <p class="text-sm text-gray-300 leading-relaxed max-w-3xl">
-        Bekijk de momenteel bekende modeldata, technische fabrieksspecificaties en compatibele onderdelen van de STIHL ${model.model_name}. Gebruik het serienummer voor formaat- en herkomstcontrole en bevestig model en uitvoering altijd via typeplaatje of primaire handleiding.
+        ${seoProfile?.intro || `Bekijk de momenteel bekende modeldata, technische fabrieksspecificaties en compatibele onderdelen van de STIHL ${model.model_name}. Gebruik het serienummer voor formaat- en herkomstcontrole en bevestig model en uitvoering altijd via typeplaatje of primaire handleiding.`}
       </p>
     </header>
 
@@ -303,25 +443,71 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
       </div>
     </section>
 
+    ${renderModelKnowledgeBlockHtml(model, database, {
+      hasParts,
+      sectionCount: modelSections.length,
+      partCount: modelSections.reduce((acc, section) => acc + section.parts.length, 0),
+      comparison: (comparisonPartner && comparisonSlug)
+        ? { href: `/vergelijk/${comparisonSlug}/`, label: `Vergelijking met STIHL ${comparisonPartner.model_name}` }
+        : null
+    })}
+
+    ${renderModelSearchIntentBlockHtml(model)}
+
     <!-- Technical Specifications Grid -->
     <section id="technische-gegevens" class="space-y-4">
-      <h2 class="text-2xl font-black border-b border-gray-800 pb-2 text-white flex items-center justify-between">
+      <h2 class="text-2xl font-black border-b border-gray-800 pb-2 text-white flex flex-wrap items-center justify-between gap-2">
         <span>Fabrieksspecificaties STIHL ${model.model_name}</span>
-        <span class="text-xs font-normal text-gray-400">${verification.badgeLabel}</span>
+        <span class="text-xs font-normal ${publicSummary?.has_secondary_archive && !publicSummary?.has_primary_document ? 'text-amber-300' : 'text-gray-400'}">${(publicSummary?.display_fact_count > 0 && publicSummary?.badgeLabel) ? publicSummary.badgeLabel : verification.badgeLabel}</span>
       </h2>
+      ${publicSummary?.primaryStatus === 'INDEPENDENT_HISTORICAL_ARCHIVE' || publicSummary?.primaryStatus === 'RELIABLE_SECONDARY_SOURCE' || publicSummary?.primaryStatus === 'COMMERCIAL_SUPPLIER' ? `
+        <div class="bg-amber-950/30 border border-amber-500/40 rounded-xl p-3 text-xs text-amber-100">
+          <strong class="text-amber-300">Bronvermelding (geen officiële STIHL-fabrikantbron):</strong>
+          De getoonde specificaties voor dit model zijn afkomstig uit een onafhankelijk historisch archief of secundaire bron${publicSummary?.source_titles?.length ? ` (${publicSummary.source_titles[0]})` : ''} en niet uit officiële STIHL-documentatie.
+        </div>
+      ` : (publicSummary?.primaryStatus === 'OFFICIAL_THIRD_PARTY_HOSTED_MANUAL' ? `
+        <div class="bg-cyan-950/30 border border-cyan-500/40 rounded-xl p-3 text-xs text-cyan-100">
+          <strong class="text-cyan-300">Officiële STIHL-handleiding via extern archief:</strong>
+          Deze specificaties komen uit een oorspronkelijke STIHL-fabrikantspublicatie${publicSummary?.source_document_id ? ` (${publicSummary.source_document_id})` : ''}, geraadpleegd via een extern documentarchief.
+        </div>
+      ` : '')}
+
+      ${resolvedFields?.revisionAmbiguity ? `
+        <div class="bg-amber-950/30 border border-amber-500/40 rounded-xl p-4 space-y-2 text-xs text-amber-100">
+          <div class="font-bold text-amber-300">Meerdere officiële motorrevisies gedocumenteerd (${model.model_name})</div>
+          <p class="text-gray-200 leading-relaxed">${resolvedFields.revisionAmbiguity.explanation}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+            ${resolvedFields.revisionAmbiguity.options.map((opt) => `
+              <div class="rounded-lg border border-amber-500/20 bg-gray-950/80 p-3 space-y-1">
+                <div class="font-bold text-white">${opt.label}</div>
+                <div class="text-2xs text-gray-300">${opt.description || ''}</div>
+                <div class="text-2xs font-mono text-amber-300">${opt.sourceDocumentId || ''}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : ''}
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-        <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-800 space-y-1">
-          <span class="text-gray-400 block">Motorvermogen:</span>
-          <span class="text-base font-bold text-white">${powerFact && powerFact.public_evidence_status !== 'OFFICIAL_CONFLICTED' ? `${powerFact.normalized_value} kW` : 'Nog niet betrouwbaar gedocumenteerd'}</span>
-          ${renderFactEvidenceLine(powerFact)}
-        </div>
+        ${publicFields.power_kw?.evidence_status === 'OFFICIAL_CONFLICTED'
+          ? renderConflictBlock('Motorvermogen', publicFields.power_kw)
+          : `
+            <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-800 space-y-1">
+              <span class="text-gray-400 block">Motorvermogen:</span>
+              <span class="text-base font-bold text-white">${publicFields.power_kw?.single_value_eligible ? `${publicFields.power_kw.value} kW` : (powerFact && powerFact.public_evidence_status !== 'OFFICIAL_CONFLICTED' ? `${powerFact.normalized_value} kW` : 'Nog niet betrouwbaar gedocumenteerd')}</span>
+              ${renderFactEvidenceLine(powerFact) || (publicFields.power_kw?.sourceDocumentTitle ? `<p class="text-2xs text-gray-400 pt-1 border-t border-gray-800/70">${publicFields.power_kw.sourceDocumentTitle}</p>` : '')}
+            </div>
+          `}
 
-        <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-800 space-y-1">
-          <span class="text-gray-400 block">Cilinderinhoud / Aandrijving:</span>
-          <span class="text-base font-bold text-white">${displacementFact && displacementFact.public_evidence_status !== 'OFFICIAL_CONFLICTED' ? `${displacementFact.normalized_value} cc` : fuelDriveLabel}</span>
-          ${renderFactEvidenceLine(displacementFact)}
-        </div>
+        ${!isBattery && publicFields.displacement_cc?.evidence_status === 'OFFICIAL_CONFLICTED'
+          ? renderConflictBlock('Cilinderinhoud / Aandrijving', publicFields.displacement_cc)
+          : `
+            <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-800 space-y-1">
+              <span class="text-gray-400 block">Cilinderinhoud / Aandrijving:</span>
+              <span class="text-base font-bold text-white">${!isBattery && publicFields.displacement_cc?.single_value_eligible ? `${publicFields.displacement_cc.value} cc` : (!isBattery && displacementFact && displacementFact.public_evidence_status !== 'OFFICIAL_CONFLICTED' ? `${displacementFact.normalized_value} cc` : fuelDriveLabel)}</span>
+              ${renderFactEvidenceLine(displacementFact) || (!isBattery && publicFields.displacement_cc?.sourceDocumentTitle ? `<p class="text-2xs text-gray-400 pt-1 border-t border-gray-800/70">${publicFields.displacement_cc.sourceDocumentTitle}</p>` : '')}
+            </div>
+          `}
 
         ${isPetrol ? `
           ${publicFields.spark_plug?.single_value_eligible || publicFields.electrode_gap_mm?.single_value_eligible ? `
@@ -333,25 +519,28 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
           ` : ''}
         ` : ''}
 
-        ${renderSingleValueField('Gewicht (Kaal motorblok)', publicFields.weight_kg, `
+        ${renderSingleValueField('Gewicht (Kaal motorblok)', publicFields.weight_kg ? { ...publicFields.weight_kg, unit: publicFields.weight_kg.unit || 'kg' } : null, `
           <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-800 space-y-1">
             <span class="text-gray-400 block">Gewicht (Kaal motorblok):</span>
             <span class="text-base font-bold text-white">Nog niet betrouwbaar gedocumenteerd</span>
           </div>
         `)}
 
-        ${renderSingleValueField('Boring', publicFields.bore_mm)}
-        ${renderSingleValueField('Slag', publicFields.stroke_mm)}
-        ${renderSingleValueField('Stationair toerental', publicFields.idle_speed_rpm)}
-        ${renderSingleValueField('Maximaal toerental', publicFields.max_speed_rpm)}
-        ${renderSingleValueField('Brandstoftank', publicFields.fuel_tank_capacity_cm3)}
-        ${isChainsaw ? renderSingleValueField('Kettingolietank', publicFields.oil_tank_capacity_cm3) : ''}
+        ${renderSingleValueField('Boring', publicFields.bore_mm ? { ...publicFields.bore_mm, unit: publicFields.bore_mm.unit || 'mm' } : null)}
+        ${renderSingleValueField('Slag', publicFields.stroke_mm ? { ...publicFields.stroke_mm, unit: publicFields.stroke_mm.unit || 'mm' } : null)}
+        ${renderSingleValueField('Stationair toerental', publicFields.idle_speed_rpm ? { ...publicFields.idle_speed_rpm, unit: publicFields.idle_speed_rpm.unit || 't/min' } : null)}
+        ${renderSingleValueField('Maximaal toerental', (publicFields.max_speed_rpm || publicFields.max_engine_speed_rpm) ? { ...(publicFields.max_speed_rpm || publicFields.max_engine_speed_rpm), unit: (publicFields.max_speed_rpm || publicFields.max_engine_speed_rpm).unit || 't/min' } : null)}
+        ${renderSingleValueField('Brandstoftank', publicFields.fuel_tank_l || publicFields.fuel_tank_capacity_cm3 || (publicFields.fuel_tank_ml ? { ...publicFields.fuel_tank_ml, unit: 'ml' } : null))}
+        ${isChainsaw ? renderSingleValueField('Kettingolietank', publicFields.oil_tank_l || publicFields.oil_tank_capacity_cm3 || (publicFields.oil_tank_ml ? { ...publicFields.oil_tank_ml, unit: 'ml' } : null)) : ''}
+        ${isPetrol ? renderSingleValueField('Oliemengverhouding', publicFields.oil_mix_ratio) : ''}
+        ${isBattery ? renderSingleValueField('Accusysteem', publicFields.battery_system) : ''}
+        ${(isBattery || !isPetrol) ? renderSingleValueField('Nominale spanning', publicFields.voltage_v ? { ...publicFields.voltage_v, unit: 'V' } : null) : ''}
         ${renderSingleValueField('Carburateur H-stelschroef', publicFields.carb_h_setting)}
         ${renderSingleValueField('Carburateur L-stelschroef', publicFields.carb_l_setting)}
         ${renderSingleValueField('Carburateur LA-stelschroef', publicFields.carb_la_setting)}
-        ${(categorySlug === 'bladblazers' || categorySlug === 'nevelspuiten') ? renderSingleValueField('Blaaskracht', publicFields.blowing_force_n) : ''}
+        ${(categorySlug === 'bladblazers' || categorySlug === 'nevelspuiten') ? renderSingleValueField('Blaaskracht', publicFields.blowing_force_n ? { ...publicFields.blowing_force_n, unit: 'N' } : null) : ''}
         ${isChainsaw ? renderSingleValueField('Kettingsteek', publicFields.chain_pitch) : ''}
-        ${isChainsaw ? renderSingleValueField('Groefbreedte (aandrijfschakel)', publicFields.chain_gauge_mm) : ''}
+        ${isChainsaw ? renderSingleValueField('Groefbreedte (aandrijfschakel)', publicFields.chain_gauge_mm ? { ...publicFields.chain_gauge_mm, unit: 'mm' } : null) : ''}
       </div>
     </section>
 
@@ -373,7 +562,7 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
         </div>
         <div class="space-y-0.5">
           <span class="text-gray-400 block">Hoofdfunctie</span>
-          <span class="text-white font-bold">${{SAWING:'Zagen',BLOWING:'Blazen',TRIMMING:'Maaien',HEDGE_TRIMMING:'Heggensnede',CUTTING:'Snoeien',PRUNING:'Snoeien',CLEANING:'Reinigen',SPRAYING:'Besproeien'}[model.basic_classification.primary_function] || model.basic_classification.primary_function}</span>
+          <span class="text-white font-bold">${{SAWING:'Zagen',BLOWING:'Blazen',TRIMMING:'Maaien',HEDGE_TRIMMING:'Heggensnede',CUTTING:'Snoeien',PRUNING:'Snoeien',CLEANING:'Reinigen',SPRAYING:'Besproeien'}[model.basic_classification.primary_function] || model.basic_classification.primary_function || 'Niet vastgesteld'}</span>
         </div>
       </div>
     </section>
@@ -566,11 +755,30 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
       </div>
     </section>
 
+    ${sourceStatusHtml}
+
+    ${seoProfile && seoProfile.siblingPages.length > 0 ? `
+    <!-- Phase 104B: variant-aware internal links -->
+    <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-3 text-xs" data-model-variants="phase104b">
+      <h2 class="text-lg font-bold text-white border-b border-gray-800 pb-2">Andere uitvoeringen in de ${seoProfile.family}-serie</h2>
+      <p class="text-gray-300 leading-relaxed">
+        Elke uitvoering is een afzonderlijke machine met eigen specificaties, onderdelenkoppelingen en bronbewijs.
+      </p>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        ${seoProfile.siblingPages.map((sibling) => `<li><a href="${sibling.href}" class="text-orange-400 font-bold hover:underline">STIHL ${sibling.model}</a></li>`).join('')}
+      </ul>
+    </section>` : ''}
+
     <!-- Visible FAQs Section -->
     <section class="space-y-4 pt-4 border-t border-gray-800">
       <h3 class="text-xl font-bold text-white">Veelgestelde Vragen over STIHL ${model.model_name}</h3>
 
       <div class="space-y-3 text-xs">
+        ${seoProfile ? seoProfile.faqs.map((faq) => `
+        <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-800 space-y-1" data-model-faq="${faq.key}">
+          <h4 class="font-bold text-white">${faq.question}</h4>
+          <p class="text-gray-300">${faq.answer}</p>
+        </div>`).join('') : ''}
         ${(() => {
           const knownPeriod = model.production_years || (model.production_start_year ? `${model.production_start_year} - ${model.production_end_year || 'heden'}` : null) || model.year_introduced || model.production_period || null;
           if (!knownPeriod) return '';

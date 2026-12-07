@@ -3,12 +3,22 @@ export const PUBLIC_EVIDENCE_SCHEMA = 'public-evidence-v1';
 export const DISPLAY_ELIGIBLE_STATUSES = new Set([
   'CANONICAL_VERIFIED',
   'OFFICIAL_DOCUMENTED',
+  'OFFICIAL_THIRD_PARTY_HOSTED_MANUAL',
+  'SERIES_CATALOG_DOCUMENTED',
+  'INDEPENDENT_HISTORICAL_ARCHIVE',
+  'RELIABLE_SECONDARY_SOURCE',
+  'COMMERCIAL_SUPPLIER',
   'OFFICIAL_CONFLICTED'
 ]);
 
 export const SINGLE_VALUE_ELIGIBLE_STATUSES = new Set([
   'CANONICAL_VERIFIED',
-  'OFFICIAL_DOCUMENTED'
+  'OFFICIAL_DOCUMENTED',
+  'OFFICIAL_THIRD_PARTY_HOSTED_MANUAL',
+  'SERIES_CATALOG_DOCUMENTED',
+  'INDEPENDENT_HISTORICAL_ARCHIVE',
+  'RELIABLE_SECONDARY_SOURCE',
+  'COMMERCIAL_SUPPLIER'
 ]);
 
 export const TECHNICAL_PUBLIC_FIELDS = new Set([
@@ -57,13 +67,21 @@ const SPARK_STOP_TOKENS = [
 const STATUS_LABELS = {
   CANONICAL_VERIFIED: 'Meerdere bronnen bevestigd',
   OFFICIAL_DOCUMENTED: 'Officiële STIHL-bron',
+  OFFICIAL_THIRD_PARTY_HOSTED_MANUAL: 'Officiële STIHL-handleiding (extern archief)',
+  SERIES_CATALOG_DOCUMENTED: 'Serie-/catalogusregistratie',
+  INDEPENDENT_HISTORICAL_ARCHIVE: 'Onafhankelijk historisch archief (geen STIHL-bron)',
+  RELIABLE_SECONDARY_SOURCE: 'Secundaire technische bron (geen STIHL-bron)',
+  COMMERCIAL_SUPPLIER: 'Commerciële leveranciersbron (geen STIHL-bron)',
   OFFICIAL_CONFLICTED: 'Bronverschil gevonden',
   SUPPORTED_ESTIMATE: 'Onderbouwde indicatie',
   UNKNOWN: 'Nog niet betrouwbaar gedocumenteerd'
 };
 
 export function normalizePublicEvidenceModelKey(value) {
-  return String(value || '')
+  const raw = value && typeof value === 'object'
+    ? (value.slug || value.model_name || value.id || '')
+    : value;
+  return String(raw || '')
     .trim()
     .toLowerCase()
     .replace(/^stihl\s+/i, '')
@@ -556,11 +574,15 @@ export function buildPublicSourceBadge(factOrStatus) {
     ? 'emerald'
     : status === 'OFFICIAL_DOCUMENTED'
       ? 'blue'
-      : status === 'OFFICIAL_CONFLICTED'
-        ? 'amber'
-        : status === 'SUPPORTED_ESTIMATE'
-          ? 'slate'
-          : 'gray';
+      : status === 'OFFICIAL_THIRD_PARTY_HOSTED_MANUAL'
+        ? 'cyan'
+        : (status === 'INDEPENDENT_HISTORICAL_ARCHIVE' || status === 'RELIABLE_SECONDARY_SOURCE' || status === 'COMMERCIAL_SUPPLIER')
+          ? 'amber'
+          : status === 'OFFICIAL_CONFLICTED'
+            ? 'amber'
+            : status === 'SUPPORTED_ESTIMATE'
+              ? 'slate'
+              : 'gray';
 
   return {
     status,

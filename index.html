@@ -6,6 +6,9 @@
   <title>STIHL Serienummer Decoder — Bouwjaar & Model Checker</title>
   <meta name="description" content="Controleer STIHL serienummers en onderdeelnummers, bekijk herkomstsignalen en zie welke modeldata al aan primaire bronverwijzingen is gekoppeld.">
   <link rel="canonical" href="https://www.stihldecoder.nl/">
+  <link rel="alternate" hreflang="nl-NL" href="https://www.stihldecoder.nl/">
+  <link rel="alternate" hreflang="de-DE" href="https://www.stihldecoder.nl/de/">
+  <link rel="alternate" hreflang="x-default" href="https://www.stihldecoder.nl/">
   <meta name="robots" content="index, follow">
 
   <!-- Favicon & Web App Branding Assets -->
@@ -83,6 +86,44 @@
   <link rel="stylesheet" href="/css/tailwind.css">
 
   <!-- Canonical client config -->
+  <!-- Schema.org Organization & Person JSON-LD (Phase 103 authority layer) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.stihldecoder.nl/#organization",
+        "name": "STIHLDecoder.nl",
+        "url": "https://www.stihldecoder.nl/",
+        "logo": "https://www.stihldecoder.nl/favicon-192x192.png",
+        "description": "Onafhankelijke technische naslag voor STIHL serienummers, onderdeelnummers en modeldata met zichtbare bronstatus. Niet verbonden aan of goedgekeurd door STIHL.",
+        "disambiguatingDescription": "STIHLDecoder.nl is een onafhankelijke website zonder officiële band met de STIHL Groep. Merknamen zijn eigendom van hun respectieve eigenaren.",
+        "knowsAbout": [
+          "STIHL serienummers",
+          "STIHL onderdeelnummers",
+          "STIHL modelidentificatie",
+          "gietklokken op gietstukken",
+          "bronverificatie van technische documentatie"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.stihldecoder.nl/auteur/#person",
+        "name": "Gellius Snippe",
+        "url": "https://www.stihldecoder.nl/auteur/",
+        "description": "Beheerder en onderhouder van de technische inhoud en de bronverificatie bij STIHLDecoder.nl.",
+        "knowsAbout": [
+          "STIHL serienummers",
+          "STIHL onderdeelnummers",
+          "reparatie en verkoop van gemotoriseerde tuinmachines"
+        ],
+        "worksFor": { "@id": "https://www.stihldecoder.nl/#organization" }
+      }
+    ]
+  }
+  </script>
+
   <script>
     window.STIHL_CLIENT_CONFIG = {
       decodeEndpoint: '/api/decode'
@@ -114,6 +155,7 @@
       </div>
       <div class="hidden sm:flex items-center gap-4 text-xs font-medium text-gray-400">
         <a href="/stihl-paspoort/" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-600/20 hover:bg-orange-600/30 text-orange-400 border border-orange-500/30 transition text-xs font-semibold">📋 Mijn machines</a>
+        <a href="/de/" hreflang="de-DE" lang="de" class="px-2.5 py-1.5 rounded-lg bg-gray-900 hover:bg-gray-800 text-gray-300 border border-gray-700 transition text-xs font-semibold">Deutsch</a>
         <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Breakpoint-gebaseerde serienummeranalyse</span>
         <span class="flex items-center gap-1.5 text-orange-400"><span class="w-2 h-2 rounded-full bg-orange-500"></span> Bronstatus zichtbaar</span>
       </div>
@@ -431,6 +473,7 @@
             <button type="button" id="model-card-save-btn" class="px-3.5 py-2.5 bg-gray-900 hover:bg-gray-800 text-gray-300 border border-gray-800 font-medium text-xs rounded-xl flex items-center gap-1.5 transition cursor-pointer min-h-[44px]" aria-label="Bewaar in Mijn machines">
               <span>💾 Bewaar in Mijn machines</span>
             </button>
+            <a id="model-card-stopheling-link" href="https://www.stopheling.nl/" target="_blank" rel="noopener noreferrer" onclick="this.textContent='Opnieuw controleren ↗';" class="px-3.5 py-2.5 bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/40 font-bold text-xs rounded-xl flex items-center gap-1.5 transition cursor-pointer min-h-[44px] no-underline" aria-label="Controleer machine via StopHeling">Controleer nu via StopHeling ↗</a>
           </div>
         </div>
 
@@ -496,6 +539,12 @@
               Specificaties beschikbaar
             </span>
           </summary>
+
+          <div id="model-revision-box" class="hidden mt-4 p-4 rounded-xl bg-amber-950/30 border border-amber-500/40 text-xs text-amber-100 space-y-2">
+            <div class="font-bold text-amber-300">Meerdere officiële motorrevisies gedocumenteerd</div>
+            <p id="model-revision-explanation" class="text-gray-200 leading-relaxed"></p>
+            <div id="model-revision-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 mt-4 border-t border-gray-800/80">
             <!-- Section 1: Motor -->
@@ -576,6 +625,10 @@
                 <div id="model-blowing-force-box">
                   <span class="text-gray-400 block text-2xs">Blaaskracht:</span>
                   <span id="model-spec-blowing-force" class="font-semibold text-gray-200">-</span>
+                </div>
+                <div id="model-battery-box" class="hidden">
+                  <span class="text-gray-400 block text-2xs">Accusysteem / Spanning:</span>
+                  <span id="model-spec-battery" class="font-semibold text-gray-200">-</span>
                 </div>
               </div>
             </div>
@@ -665,8 +718,11 @@
                 <input type="checkbox" id="res-show-serial-on-passport" class="w-4 h-4 rounded border-gray-700 bg-gray-900 text-orange-500 focus:ring-orange-500">
                 Serienummer tonen op PNG
               </label>
-              <button type="button" id="res-check-stopheling-btn" class="px-3 py-2.5 bg-gray-900 hover:bg-gray-800 text-gray-300 border border-gray-700 font-medium text-xs rounded-xl min-h-[44px] cursor-pointer" aria-label="Controleer serienummer bij StopHeling (optioneel)">
-                StopHeling controleren (optioneel) ↗
+              <a id="res-check-stopheling-btn" href="https://www.stopheling.nl/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/40 font-bold text-xs rounded-xl flex items-center gap-1.5 transition cursor-pointer min-h-[44px] no-underline" aria-label="Controleer serienummer via StopHeling">
+                Controleer nu via StopHeling ↗
+              </a>
+              <button type="button" id="res-copy-serial-btn" class="px-3 py-2.5 bg-gray-900 hover:bg-gray-800 text-gray-200 border border-gray-700 font-medium text-xs rounded-xl min-h-[44px] cursor-pointer" aria-label="Kopieer serienummer zonder spaties">
+                Kopieer serienummer
               </button>
               <label class="flex items-start gap-1.5 text-xs text-gray-300 cursor-pointer min-h-[44px]">
                 <input type="checkbox" id="res-stopheling-selfchecked-passport" class="mt-0.5 w-4 h-4 rounded border-gray-700 bg-gray-900 text-orange-500 focus:ring-orange-500">
@@ -754,6 +810,7 @@
                 <span class="text-gray-400 block text-2xs">Aandrijvingstype:</span>
                 <div id="res-fuel-type" class="text-sm font-bold text-emerald-400 mt-0.5">🔥 Benzine (2-Takt M-Tronic)</div>
                 <div id="res-fuel-evidence" class="text-3xs text-gray-500 mt-0.5 hidden"></div>
+                <div id="res-series-chip" class="text-3xs text-orange-300 font-mono mt-0.5 hidden"></div>
               </div>
               <div id="res-disp-box">
                 <span class="text-gray-400 block text-2xs">Cilinderinhoud:</span>
@@ -763,6 +820,13 @@
                 <span class="text-gray-400 block text-2xs">Vermogen:</span>
                 <span id="spec-power" class="text-sm font-bold text-gray-100">Niet vastgesteld</span>
               </div>
+            </div>
+
+            <!-- Revision ambiguity panel for serial decode -->
+            <div id="serial-revision-box" class="hidden p-4 rounded-xl bg-amber-950/30 border border-amber-500/40 text-xs text-amber-100 space-y-2">
+              <div class="font-bold text-amber-300">Meerdere officiële motorrevisies gedocumenteerd</div>
+              <p id="serial-revision-explanation" class="text-gray-200 leading-relaxed"></p>
+              <div id="serial-revision-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
             </div>
 
             <!-- Specs Grid (Groepeert Motor, Brandstof, Machine, Zaag) -->
@@ -975,9 +1039,10 @@
                   aria-label="Kopieer serienummer naar klembord en open StopHeling.nl"
                 >
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-                  <span>Kopieer & open StopHeling</span>
+                  <span>Controleer nu via StopHeling ↗</span>
                 </button>
               </div>
+              <p class="text-2xs text-gray-400">Een negatieve zoekuitslag op StopHeling is geen garantie dat de machine niet gestolen is.</p>
 
               <!-- User Self-Check Checkbox & Note -->
               <div class="border-t border-blue-500/20 pt-2.5 flex flex-col gap-2">
@@ -1224,6 +1289,71 @@
       </div>
     </section>
 
+    <!-- Antwoordblokken: serienummer, onderdeelnummer en bronstatus -->
+    <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-6 sm:p-8 space-y-6 text-gray-300">
+      <div class="space-y-2">
+        <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Veelgestelde vragen over STIHL serienummers</h2>
+        <p class="text-sm text-gray-400 leading-relaxed">
+          Korte, zelfstandige antwoorden op de vragen die het vaakst binnenkomen over serienummers, onderdeelnummers en de bronstatus van modeldata.
+        </p>
+      </div>
+
+      <div class="space-y-5 text-sm">
+        <div class="bg-gray-950 p-5 rounded-xl border border-gray-800 space-y-2">
+          <h3 class="text-sm font-bold text-white">Hoe werkt het controleren van een STIHL serienummer?</h3>
+          <p class="text-gray-400 leading-relaxed">
+            Veel STIHL machines gebruiken een cijferreeks als serienummer. Het eerste cijfer kan helpen bij het bepalen van de fabriek of regio van herkomst. De vervolgcijfers geven hooguit een breakpoint-gebaseerde indicatie van de productiereeks en niet automatisch een exact model of bouwjaar. De decoder toont daarom per nummer welke interpretatie door bronnen wordt ondersteund en welke niet.
+          </p>
+        </div>
+
+        <div class="bg-gray-950 p-5 rounded-xl border border-gray-800 space-y-2">
+          <h3 class="text-sm font-bold text-white">Wat is het verschil tussen een serienummer, onderdeelnummer en gietklok?</h3>
+          <p class="text-gray-400 leading-relaxed">
+            Een serienummer verwijst naar de complete machine. Een onderdeelnummer van 11 cijfers, bijvoorbeeld 1121 021 0800, verwijst naar een vervangingsonderdeel of behuizing. Een gietklok op kunststof of magnesium gietstukken kan maand en jaar van dat losse onderdeel aangeven. Deze drie nummers hebben een verschillende betekenis en zijn daarom niet onderling uitwisselbaar bij het vaststellen van model of bouwjaar.
+          </p>
+        </div>
+
+        <div class="bg-gray-950 p-5 rounded-xl border border-gray-800 space-y-2">
+          <h3 class="text-sm font-bold text-white">Wat betekent bronstatus op STIHLDecoder?</h3>
+          <p class="text-gray-400 leading-relaxed">
+            Bronstatus laat zien of modeldata aan een primaire handleiding, een familiehandboek of nog aan geen expliciete bron is gekoppeld. Een bronstring op zichzelf telt niet als volledig verificatiebewijs. Pas wanneer een technische eigenschap aantoonbaar uit een bron volgt, wordt die als bevestigd getoond; anders blijft de status zichtbaar als indicatie of als ontbrekend. Zo blijft het verschil tussen bewezen compatibiliteit en een aanname controleerbaar.
+          </p>
+        </div>
+
+        <div class="bg-gray-950 p-5 rounded-xl border border-gray-800 space-y-2">
+          <h3 class="text-sm font-bold text-white">Hoe controleer ik of een tweedehands STIHL machine niet gestolen is?</h3>
+          <p class="text-gray-400 leading-relaxed">
+            Via de StopHeling-knop kopieert u het serienummer en opent u StopHeling.nl voor uw eigen controle. STIHLDecoder voert die controle niet zelf uit en noteert hooguit een door de gebruiker bevestigde uitkomst. Een ontbrekende melding in een extern register is geen garantie; gebruik het als aanvulling op een fysieke inspectie en op de documenten die bij de machine horen.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bronnen, methode en verantwoording -->
+    <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-6 sm:p-8 space-y-5 text-gray-300">
+      <div class="space-y-2">
+        <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Bronnen, methode en verantwoording</h2>
+        <p class="text-sm text-gray-400 leading-relaxed">
+          Elke technische eigenschap op deze site is gekoppeld aan een zichtbare bronstatus. Onderdeelcompatibiliteit wordt aangeduid als <strong>bevestigde compatibiliteit</strong> wanneer een bron dat ondersteunt, en nooit als garantie dat een onderdeel past. Ontbreekt een primaire bron, dan blijft dat zichtbaar in plaats van te worden aangevuld met aannames. Hoe die afweging tot stand komt, staat in de methodologie; welke bronsoorten worden gebruikt, staat in het bronnenoverzicht.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-x-4 gap-y-2 text-xs">
+        <a href="/methodologie/" class="text-orange-400 hover:text-orange-300 transition font-medium">Onderzoeksmethodologie</a>
+        <a href="/bronnen/" class="text-orange-400 hover:text-orange-300 transition font-medium">Bronnenoverzicht</a>
+        <a href="/over/" class="text-orange-400 hover:text-orange-300 transition font-medium">Over STIHLDecoder</a>
+        <a href="/auteur/" class="text-orange-400 hover:text-orange-300 transition font-medium">Auteursprofiel</a>
+        <a href="/onafhankelijkheid/" class="text-orange-400 hover:text-orange-300 transition font-medium">Onafhankelijkheid</a>
+        <a href="/affiliate-transparantie/" class="text-orange-400 hover:text-orange-300 transition font-medium">Affiliate-transparantie</a>
+        <a href="/correcties/" class="text-orange-400 hover:text-orange-300 transition font-medium">Correcties en feedback</a>
+        <a href="/privacy/" class="text-orange-400 hover:text-orange-300 transition font-medium">Privacy en cookies</a>
+      </div>
+
+      <p class="text-xs text-gray-500 pt-1 border-t border-gray-800">
+        Technische inhoud beheerd door <a href="/auteur/" class="text-gray-300 underline hover:text-orange-400">Gellius Snippe</a> · laatst bijgewerkt 2 december 2026
+      </p>
+    </section>
+
   </main>
 
   <!-- Footer with Legal Disclaimer -->
@@ -1239,6 +1369,16 @@
         <a href="/stihl-paspoort/" class="text-gray-400 hover:text-orange-400 transition">Mijn machines</a>
         <a href="/privacy" class="text-gray-400 hover:text-orange-400 transition">Privacy & Cookies</a>
       </div>
+      <nav aria-label="Over deze site" class="inline-flex flex-wrap justify-center gap-x-4 gap-y-2 text-2xs text-gray-500">
+        <a href="/over/" class="hover:text-orange-400 transition">Over ons</a>
+        <a href="/contact/" class="hover:text-orange-400 transition">Contact</a>
+        <a href="/methodologie/" class="hover:text-orange-400 transition">Methodologie</a>
+        <a href="/bronnen/" class="hover:text-orange-400 transition">Bronnen</a>
+        <a href="/auteur/" class="hover:text-orange-400 transition">Auteur</a>
+        <a href="/onafhankelijkheid/" class="hover:text-orange-400 transition">Onafhankelijkheid</a>
+        <a href="/affiliate-transparantie/" class="hover:text-orange-400 transition">Affiliate-transparantie</a>
+        <a href="/correcties/" class="hover:text-orange-400 transition">Correcties &amp; feedback</a>
+      </nav>
       <p class="font-medium text-gray-400">STIHL Machine & Serienummer Decoder Tool</p>
       <p class="max-w-3xl mx-auto text-gray-500 text-2xs leading-relaxed">
         <strong>Disclaimer:</strong> Deze webapplicatie is een onafhankelijk informatief hulpmiddel voor reparateurs, hoveniers en verzamelaars. Deze site is niet gelieerd aan, gesponsord door of goedgekeurd door ANDREAS STIHL AG & Co. KG. Alle merk- en modelnamen zijn eigendom van hun respectievelijke merkhouders.
@@ -2088,12 +2228,16 @@
           const gapVal = specs.electrode_gap_mm || specs.spark_plug_gap_mm;
           const hasGap = setSpecField('model-spec-gap-box', 'model-spec-electrode-gap', gapVal, (v) => `${v} mm`);
 
-          const fuelTankVal = specs.fuel_tank_l ? `${specs.fuel_tank_l} l` : (specs.fuel_tank_capacity_cm3 ? `${specs.fuel_tank_capacity_cm3} cm³` : null);
+          const fuelTankVal = specs.fuel_tank_l
+            ? `${specs.fuel_tank_l} l`
+            : (specs.fuel_tank_capacity_cm3 ? `${specs.fuel_tank_capacity_cm3} cm³` : (specs.fuel_tank_ml ? `${specs.fuel_tank_ml} ml` : null));
           const hasFuelTank = setSpecField('model-spec-tank-box', 'model-spec-fuel-tank', fuelTankVal);
 
           let hasOilTank = false;
-          if (isChainsaw && (specs.oil_tank_l || specs.oil_tank_capacity_cm3)) {
-            const oilTankVal = specs.oil_tank_l ? `${specs.oil_tank_l} l` : (specs.oil_tank_capacity_cm3 ? `${specs.oil_tank_capacity_cm3} cm³` : null);
+          if (isChainsaw && (specs.oil_tank_l || specs.oil_tank_capacity_cm3 || specs.oil_tank_ml)) {
+            const oilTankVal = specs.oil_tank_l
+              ? `${specs.oil_tank_l} l`
+              : (specs.oil_tank_capacity_cm3 ? `${specs.oil_tank_capacity_cm3} cm³` : (specs.oil_tank_ml ? `${specs.oil_tank_ml} ml` : null));
             hasOilTank = setSpecField('model-spec-oiltank-box', 'model-spec-oil-tank', oilTankVal);
           } else {
             setVisibility(document.getElementById('model-spec-oiltank-box'), false);
@@ -2112,7 +2256,32 @@
           } else {
             setVisibility(document.getElementById('model-blowing-force-box'), false);
           }
-          setVisibility(document.getElementById('model-sec-machine'), hasWeight || hasBlowing);
+          const batStr = specs.battery_system
+            ? `${specs.battery_system}${specs.voltage_v ? ` (${specs.voltage_v} V)` : ''}`
+            : (specs.voltage_v ? `${specs.voltage_v} V` : null);
+          const hasBatterySpec = setSpecField('model-battery-box', 'model-spec-battery', batStr);
+          setVisibility(document.getElementById('model-sec-machine'), hasWeight || hasBlowing || hasBatterySpec);
+
+          const modelRevBox = document.getElementById('model-revision-box');
+          const modelRevExp = document.getElementById('model-revision-explanation');
+          const modelRevOpts = document.getElementById('model-revision-options');
+          if (modelRevBox) {
+            if (res.revisionAmbiguity) {
+              if (modelRevExp) modelRevExp.innerText = res.revisionAmbiguity.explanation || '';
+              if (modelRevOpts) {
+                modelRevOpts.innerHTML = (res.revisionAmbiguity.options || []).map((o) => `
+                  <div class="rounded-lg border border-amber-500/20 bg-gray-950/80 p-3 space-y-1">
+                    <div class="font-bold text-white">${escapeHtml(o.label)}</div>
+                    <div class="text-2xs text-gray-300">${escapeHtml(o.description || '')}</div>
+                    <div class="text-2xs font-mono text-amber-300">${escapeHtml(o.sourceDocumentId || '')}</div>
+                  </div>
+                `).join('');
+              }
+              modelRevBox.classList.remove('hidden');
+            } else {
+              modelRevBox.classList.add('hidden');
+            }
+          }
 
           // Section 4: Zaaguitrusting
           let hasPitch = false;
@@ -2178,15 +2347,17 @@
             hasDisp, hasPower, hasBoreStroke, hasRpm,
             hasSpark, hasGap, hasFuelTank, hasOilTank,
             hasCarbH, hasCarbL, hasCarbLa,
-            hasWeight, hasBlowing, hasPitch || hasGauge
+            hasWeight, hasBlowing, hasBatterySpec, hasPitch || hasGauge
           ].filter(Boolean).length;
           const modelSpecsBadge = document.getElementById('model-specs-count-badge');
           if (modelSpecsBadge) {
-            modelSpecsBadge.innerText = `${totalModelSpecs} van 14 specificaties beschikbaar`;
+            modelSpecsBadge.innerText = res.revisionAmbiguity
+              ? `${totalModelSpecs} gedeelde specificaties · meerdere motorrevisies`
+              : `${totalModelSpecs} specificaties beschikbaar`;
           }
 
           const modelSpecsDetails = document.getElementById('model-specs-details');
-          if (modelSpecsDetails) modelSpecsDetails.open = false;
+          if (modelSpecsDetails) modelSpecsDetails.open = Boolean(res.revisionAmbiguity);
 
           modelCard.classList.remove('hidden');
           const hasDirectPartsVisible = modelDirectPartsSec && !modelDirectPartsSec.classList.contains('hidden');
@@ -2377,7 +2548,28 @@
           fuelEvidenceEl.innerText = driveEvidenceLabel;
           fuelEvidenceEl.classList.toggle('hidden', !driveEvidenceLabel);
         }
-        document.getElementById('res-country').innerText = res.factory ? `${res.factory.country || 'Niet vastgesteld'}${res.factory.location ? ` (${res.factory.location})` : ''}` : 'Niet vastgesteld';
+        const seriesChipEl = document.getElementById('res-series-chip');
+        if (seriesChipEl) {
+          seriesChipEl.innerText = res.seriesCode ? `Typeserie: ${res.seriesCode}` : '';
+          seriesChipEl.classList.toggle('hidden', !res.seriesCode);
+        }
+        const resStopBtn = document.getElementById('res-check-stopheling-btn');
+        if (resStopBtn) {
+          resStopBtn.textContent = 'Controleer nu via StopHeling ↗';
+        }
+        const resCopyBtn = document.getElementById('res-copy-serial-btn');
+        if (resCopyBtn) {
+          resCopyBtn.classList.toggle('hidden', !currentSerial);
+          resCopyBtn.textContent = 'Kopieer serienummer';
+        }
+        const stopHelingCopyBtnLabel = document.querySelector('#stopheling-copy-btn span');
+        if (stopHelingCopyBtnLabel) {
+          stopHelingCopyBtnLabel.textContent = 'Controleer nu via StopHeling ↗';
+        }
+        const derivedPlantLabel = res.evidenceStatuses?.factoryLocation?.label;
+        document.getElementById('res-country').innerText = derivedPlantLabel && derivedPlantLabel !== 'Niet vastgesteld'
+          ? derivedPlantLabel
+          : (res.factory ? `${res.factory.country || 'Niet vastgesteld'}${res.factory.location ? ` (${res.factory.location})` : ''}` : 'Niet vastgesteld');
 
         const prodPeriod = res.productionPeriod || {};
         currentYearsFormatted = res.estimatedYears && res.estimatedYears !== 'UNKNOWN' ? res.estimatedYears : (prodPeriod.yearRangeFormatted || 'Niet vastgesteld');
@@ -2440,8 +2632,10 @@
               : 'Specificaties voor geïdentificeerd model';
           }
           if (specsBadgeEl) {
-            specsBadgeEl.innerText = res.modelIdentitySource === 'OFFICIAL_STIHL_LOOKUP'
-              ? 'Officieel via STIHL geverifieerd'
+            specsBadgeEl.innerText = res.evidenceStatuses?.serialVerification?.verified
+              ? (res.evidenceStatuses.serialVerification.evidenceCategory === 'IMPORTED_MY_STIHL'
+                ? `Geïmporteerd MY STIHL-bewijs (${res.evidenceStatuses.serialVerification.verificationDate || 'geregistreerd'})`
+                : 'Direct officieel via STIHL geverifieerd')
               : (res.modelIdentityStatus === 'USER_CONFIRMED_MODEL'
                 ? 'Model door gebruiker bevestigd'
                 : 'Exact model geverifieerd');
@@ -2503,8 +2697,12 @@
           gapVal = specs.spark_plug_gap_mm;
         }
 
-        const fuelTankVal = specs.fuel_tank_l ? `${specs.fuel_tank_l} l` : (specs.fuel_tank_capacity_cm3 ? `${specs.fuel_tank_capacity_cm3} cm³` : null);
-        const oilTankVal = isChainsaw ? (specs.oil_tank_l ? `${specs.oil_tank_l} l` : (specs.oil_tank_capacity_cm3 ? `${specs.oil_tank_capacity_cm3} cm³` : null)) : null;
+        const fuelTankVal = specs.fuel_tank_l
+          ? `${specs.fuel_tank_l} l`
+          : (specs.fuel_tank_capacity_cm3 ? `${specs.fuel_tank_capacity_cm3} cm³` : (specs.fuel_tank_ml ? `${specs.fuel_tank_ml} ml` : null));
+        const oilTankVal = isChainsaw
+          ? (specs.oil_tank_l ? `${specs.oil_tank_l} l` : (specs.oil_tank_capacity_cm3 ? `${specs.oil_tank_capacity_cm3} cm³` : (specs.oil_tank_ml ? `${specs.oil_tank_ml} ml` : null)))
+          : null;
 
         let chainInfo = '';
         if (specs.chain_pitch && specs.chain_gauge_mm) {
@@ -2518,13 +2716,39 @@
         const dispBox = document.getElementById('res-disp-box');
         const powerBox = document.getElementById('spec-power-box');
 
+        const serialRevBox = document.getElementById('serial-revision-box');
+        const serialRevExp = document.getElementById('serial-revision-explanation');
+        const serialRevOpts = document.getElementById('serial-revision-options');
+        if (serialRevBox) {
+          if (res.revisionAmbiguity && hasExactModel) {
+            if (serialRevExp) serialRevExp.innerText = res.revisionAmbiguity.explanation || '';
+            if (serialRevOpts) {
+              serialRevOpts.innerHTML = (res.revisionAmbiguity.options || []).map((o) => `
+                <div class="rounded-lg border border-amber-500/20 bg-gray-950/80 p-3 space-y-1">
+                  <div class="font-bold text-white">${escapeHtml(o.label)}</div>
+                  <div class="text-2xs text-gray-300">${escapeHtml(o.description || '')}</div>
+                  <div class="text-2xs font-mono text-amber-300">${escapeHtml(o.sourceDocumentId || '')}</div>
+                </div>
+              `).join('');
+            }
+            serialRevBox.classList.remove('hidden');
+          } else {
+            serialRevBox.classList.add('hidden');
+          }
+        }
+
         if (isBattery) {
           setVisibility(dispBox, false);
-          setVisibility(powerBox, false);
+          setVisibility(powerBox, Boolean(powerStr));
+          if (powerStr) setSpecField('spec-power-box', 'spec-power', powerStr);
           setVisibility(document.getElementById('serial-sec-motor'), false);
           setVisibility(document.getElementById('serial-sec-fuel'), false);
-          setVisibility(document.getElementById('serial-sec-machine'), false);
-          setVisibility(document.getElementById('serial-sec-chainsaw'), false);
+          const hasWeightBat = setSpecField('serial-weight-box', 'serial-spec-weight', specs.weight_kg, (v) => `${v} kg`);
+          const hasBlowingBat = isBlower && setSpecField('serial-blowing-force-box', 'serial-spec-blowing-force', specs.blowing_force_n, (v) => `${v} N`);
+          setVisibility(document.getElementById('serial-sec-machine'), hasWeightBat || hasBlowingBat);
+          const hasPitchBat = isChainsaw && setSpecField('serial-spec-pitch-box', 'serial-spec-pitch', specs.chain_pitch);
+          const hasGaugeBat = isChainsaw && setSpecField('serial-spec-gauge-box', 'serial-spec-gauge', specs.chain_gauge_mm, (v) => `${v} mm`);
+          setVisibility(document.getElementById('serial-sec-chainsaw'), isChainsaw && (hasPitchBat || hasGaugeBat));
         } else {
           // Left column hero fields
           setSpecField('res-disp-box', 'spec-disp', specs.displacement_cc, (value) => `${value} cc`);
@@ -2764,18 +2988,42 @@
         });
       });
 
-      // 1-CLICK COPY & OPEN STOPHELING
+      // 1-CLICK COPY & OPEN STOPHELING (never upgrades evidence status on click)
+      function markStopHelingButtonsChecked() {
+        const resStopBtn = document.getElementById('res-check-stopheling-btn');
+        if (resStopBtn) resStopBtn.textContent = 'Opnieuw controleren ↗';
+        const copyOpenSpan = document.querySelector('#stopheling-copy-btn span');
+        if (copyOpenSpan) copyOpenSpan.textContent = 'Opnieuw controleren ↗';
+      }
+
       const stopHelingCopyBtn = document.getElementById('stopheling-copy-btn');
       if (stopHelingCopyBtn) {
         stopHelingCopyBtn.addEventListener('click', () => {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(currentSerial).then(() => {
-              showToast(`Serienummer ${currentSerial} gekopieerd! Plak (Ctrl+V) direct op StopHeling.`);
+          const cleanCopy = String(currentSerial || '').replace(/[^A-Z0-9]/gi, '');
+          if (cleanCopy && navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(cleanCopy).then(() => {
+              showToast(`Serienummer ${cleanCopy} gekopieerd! Plak (Ctrl+V) direct op StopHeling.`);
             }).catch(() => {});
           }
-          window.open('https://www.stopheling.nl', '_blank');
+          markStopHelingButtonsChecked();
+          window.open('https://www.stopheling.nl/', '_blank', 'noopener,noreferrer');
         });
       }
+
+      document.getElementById('res-copy-serial-btn')?.addEventListener('click', () => {
+        const cleanCopy = String(currentSerial || '').replace(/[^A-Z0-9]/gi, '');
+        if (!cleanCopy) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(cleanCopy).then(() => {
+            showToast(`Serienummer ${cleanCopy} (zonder spaties) gekopieerd!`);
+          }).catch(() => {});
+        }
+        const copyBtn = document.getElementById('res-copy-serial-btn');
+        if (copyBtn) {
+          copyBtn.textContent = 'Serienummer gekopieerd ✓';
+          setTimeout(() => { copyBtn.textContent = 'Kopieer serienummer'; }, 2000);
+        }
+      });
 
       // Checkbox self-check handler
       const userCheckbox = document.getElementById('stopheling-user-checkbox');
@@ -3176,9 +3424,13 @@
       });
 
       document.getElementById('res-check-stopheling-btn')?.addEventListener('click', () => {
-        if (!currentSerial) return;
-        // Reuse the existing manual copy-and-open workflow; never claim an automated check.
-        document.getElementById('stopheling-copy-btn')?.click();
+        const cleanCopy = String(currentSerial || '').replace(/[^A-Z0-9]/gi, '');
+        if (cleanCopy && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(cleanCopy).then(() => {
+            showToast(`Serienummer ${cleanCopy} gekopieerd! Plak (Ctrl+V) direct op StopHeling.`);
+          }).catch(() => {});
+        }
+        markStopHelingButtonsChecked();
       });
 
       const resSaveDossierBtn = document.getElementById('res-save-dossier-btn');
@@ -3201,13 +3453,13 @@
           }
 
           const isExact = currentDecodeResult.modelIdentityStatus === 'EXACT_MODEL_IDENTIFIED';
-          const targetSlug = (currentDecodeResult.model_slug || currentDecodeResult.slug || currentModelName || '').toLowerCase().replace(/\s+/g, '-');
+          const targetSlug = (currentDecodeResult.modelSlug || currentDecodeResult.model_slug || currentDecodeResult.slug || currentModelName || '').toLowerCase().replace(/\s+/g, '-');
           openSaveModal({
             modelName: currentModelName,
             modelSlug: targetSlug,
             serialNumber: currentSerial,
             identityStatus: isExact ? 'EXACT_MODEL_IDENTIFIED' : 'USER_CONFIRMED_MODEL',
-            identitySource: isExact ? 'SERIAL_DECODE' : 'SERIAL_DECODE_ASSIST_CONFIRMED',
+            identitySource: currentDecodeResult.modelIdentitySource || (isExact ? 'SERIAL_DECODE' : 'SERIAL_DECODE_ASSIST_CONFIRMED'),
             requireConfirmation: false
           });
         });
@@ -3243,10 +3495,12 @@
             const dossier = createDossierObject({
               model_name: modelName,
               model_slug: modelSlug,
-              variant: currentDecodeResult?.enteredVariant || currentDecodeResult?.variantSuffix || null,
+              category: currentDecodeResult?.category || 'Kettingzaag',
+              seriesCode: currentDecodeResult?.seriesCode || null,
+              variant: currentDecodeResult?.enteredVariant || currentDecodeResult?.exactModel || currentDecodeResult?.variantSuffix || null,
               variant_unconfirmed: Boolean(currentDecodeResult?.variantUnconfirmed || identityStatus === 'VARIANT_UNCONFIRMED'),
               serial_number: serialNumber || null,
-              serial_status: currentDecodeResult?.officialAnchor ? 'SERIAL_OFFICIALLY_VERIFIED' : 'SERIAL_UNVERIFIED',
+              serial_status: (currentDecodeResult?.modelIdentitySource === 'OFFICIAL_STIHL_LOOKUP' || currentDecodeResult?.officialAnchor) ? 'SERIAL_OFFICIALLY_VERIFIED' : 'SERIAL_UNVERIFIED',
               nickname: nickname || null,
               purchase_year: isNaN(purchaseYearVal) ? null : purchaseYearVal,
               owner_declared_year: isNaN(purchaseYearVal) ? null : purchaseYearVal,

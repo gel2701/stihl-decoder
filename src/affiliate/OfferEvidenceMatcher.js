@@ -63,7 +63,12 @@ const MODEL_ASPECT_PATTERN = /(modell|model|kompatib|compatib|passt\s*f(?:ü|ue)
 export function extractPartNumbers(text) {
   if (typeof text !== 'string' || !text) return [];
   const found = new Set();
-  const formatted = /(?<!\d)(\d{4})[\s-]*(\d{3})[\s-]*(\d{4})(?!\d)/g;
+  // STIHL part numbers appear as 4-3-4 groups. Sellers use spaces, hyphens,
+  // dots and slashes between the groups ("1140/020/2950"); a slash form used to
+  // fall through to PART_NUMBER_MISMATCH even though the title names the exact
+  // target number. Only the grouping characters are extended: the identity
+  // decision still needs an exact 11-digit match.
+  const formatted = /(?<!\d)(\d{4})[\s\-./]*(\d{3})[\s\-./]*(\d{4})(?!\d)/g;
   let m;
   while ((m = formatted.exec(text))) found.add(`${m[1]}${m[2]}${m[3]}`);
   const compact = /(?<!\d)(\d{11})(?!\d)/g;
@@ -187,6 +192,26 @@ export function corroborateProductIdentity(params = {}) {
     }
   }
 
+  const normalizedCatalogGtins = new Set((Array.isArray(params.catalogGtins) ? params.catalogGtins : [])
+    .map(g => String(g || '').replace(/\D/g, ''))
+    .filter(g => g.length >= 8));
+  if (normalizedCatalogGtins.size > 0) {
+    const gtinAspectPattern = /^(?:gtin(?:-?13|-?14)?|ean(?:-?code)?|upc)$/i;
+    const itemGtins = new Set([
+      params.gtin,
+      ...(Array.isArray(params.gtins) ? params.gtins : []),
+      ...aspects.filter(a => gtinAspectPattern.test(a.name)).map(a => a.value)
+    ].map(g => String(g || '').replace(/\D/g, '')).filter(g => g.length >= 8));
+    const matchedGtins = [...itemGtins].filter(g => normalizedCatalogGtins.has(g));
+    if (matchedGtins.length > 0) {
+      corroboration.push({
+        source: 'EBAY_ITEM_GTIN_CORROBORATED',
+        detail: `gtin=${matchedGtins.join(',')}`,
+        matched: matchedGtins
+      });
+    }
+  }
+
   return corroboration;
 }
 
@@ -282,7 +307,10 @@ export function classifyOffer(params = {}) {
   const corroboration = corroborateProductIdentity({
     targetPart,
     aspects: params.aspects,
-    catalogModels: params.catalogModels
+    catalogModels: params.catalogModels,
+    gtin: params.gtin,
+    gtins: params.gtins,
+    catalogGtins: params.catalogGtins
   });
   if (corroboration.length > 0) {
     return result(MATCH_TYPES.EXACT_PART_NUMBER_WITH_CORROBORATION, corroboration);

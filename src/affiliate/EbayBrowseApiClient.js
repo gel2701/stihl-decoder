@@ -25,6 +25,7 @@ import {
   evaluateShippingEvidence,
   SHIPPING_STATUS
 } from './EbayShippingEvidence.js';
+import { validateBrowsePagination } from './EbayBrowsePagination.js';
 
 const MPN_ASPECT_NAME = /^(?:mpn|manufacturer\s*part\s*number|hersteller-?nummer|herstellernummer|artikelnummer|referenznummer|part\s*number|teilenummer|onderdeelnummer)$/i;
 const GTIN_ASPECT_NAME = /^(?:gtin(?:-?13|-?14)?|ean(?:-?code)?|upc|isbn)$/i;
@@ -54,6 +55,40 @@ function readRateLimitHeaders(response) {
   };
   if (info.retry_after == null && info.limit == null && info.remaining == null && info.reset == null) return null;
   return info;
+}
+
+/**
+ * Reads the eBay error payload of a failed Browse call so the real `errorId`
+ * and message survive into the checkpoints (Phase 109B.1, requirement 6).
+ * Missing or unreadable bodies yield nulls — nothing is invented.
+ *
+ * @param {Object} response fetch Response
+ * @returns {Promise<{error_code: string|null, error_message: string|null, errors: Array<Object>}>}
+ */
+async function readEbayErrorPayload(response) {
+  const empty = { error_code: null, error_message: null, errors: [] };
+  if (!response || typeof response.json !== 'function') return empty;
+  try {
+    const body = await response.json();
+    const list = Array.isArray(body?.errors) ? body.errors : [];
+    const first = list[0] || null;
+    const errorCode = first?.errorId != null ? String(first.errorId) : null;
+    const message = first
+      ? ([first.message, first.longMessage].filter(Boolean).join(' — ') || null)
+      : (body?.message ? String(body.message) : null);
+    return {
+      error_code: errorCode,
+      error_message: message,
+      errors: list.map(e => ({
+        error_id: e?.errorId != null ? String(e.errorId) : null,
+        message: e?.message || null,
+        long_message: e?.longMessage || null,
+        parameters: Array.isArray(e?.parameters) ? e.parameters : []
+      }))
+    };
+  } catch {
+    return empty;
+  }
 }
 
 /**
@@ -286,7 +321,7 @@ export class EbayBrowseApiClient {
         // Phase 80: deliveryCountry:NL restricts results to items that can be
         // delivered to NL; the successful response is recorded as evidence.
         url.searchParams.set('filter', filter);
-        url.searchParams.set('limit', String(Math.max(1, Math.min(10, Number(searchParams.limit) || 10))));
+        url.searchParams.set('limit', String(Math.max(1, Math.min(200, Number(searchParams.limit) || 10))));
         this.lastQueryAt = Date.now();
         const response = await this.fetchFn(url.toString(), {
           headers: {
@@ -359,6 +394,251 @@ export class EbayBrowseApiClient {
   }
 
   /**
+   * Phase DE-2: one Browse search restricted to a delivery country, returning
+   * the raw item summaries instead of NL-adjudicated offers.
+   *
+   * It exists so German delivery eligibility can be proven with the same class
+   * of evidence the Dutch pipeline uses (`deliveryCountry:<CC>`), without ever
+   * writing a Dutch fact from a German response. The caller owns the decision.
+   *
+   * @param {Object} params
+   * @param {string} params.partNumber 11-digit canonical part number
+   * @param {string} [params.country='DE'] ISO-2 delivery country
+   * @param {string} [params.marketplace='EBAY_DE'] EBAY_DE | EBAY_NL
+   * @param {string} [params.seller='ALL'] eBay seller filter
+   * @param {number} [params.limit=100]
+   * @param {string} [params.query] explicit query (defaults to the part number)
+   * @returns {Promise<{ success: boolean, items: Array<Object>, total: number, filter: string|null, query: string|null, marketplace: string|null, http_status: number|null, end_user_context: string|null, rate_limit: Object|null, rate_limited: boolean, errors: string[] }>}
+   */
+  async searchPartSummariesForDelivery(params = {}) {
+    const fail = (error, extra = {}) => ({
+      success: false,
+      items: [],
+      total: 0,
+      filter: null,
+      query: null,
+      marketplace: null,
+      http_status: null,
+      end_user_context: null,
+      rate_limit: null,
+      rate_limited: false,
+      errors: [error],
+      ...extra
+    });
+    if (process.env.EBAY_ENABLED !== 'true') return fail('eBay disabled.');
+    if (!this.isConfigured() || !this.hasAffiliateConfig()) return fail('eBay Browse API not configured.');
+    const country = String(params.country || 'DE').toUpperCase();
+    if (!/^[A-Z]{2}$/.test(country)) return fail('country must be an ISO-2 code.');
+    const marketplaceId = ['EBAY_DE', 'EBAY_NL'].includes(params.marketplace) ? params.marketplace : this.marketplaceId;
+    const part = String(params.partNumber ?? '').replace(/[\s-]/g, '');
+    if (!/^\d{11}$/.test(part)) return fail('Valid partNumber required.');
+    const token = await this.getAccessToken();
+    if (!token) return fail(this.lastAuthError || 'Unable to acquire OAuth token for eBay Browse API.');
+
+    const seller = Object.prototype.hasOwnProperty.call(params, 'seller') ? params.seller : 'ALL';
+    const sellerFilter = seller && seller !== 'ALL' ? `,sellers:{${seller}}` : '';
+    const filter = `deliveryCountry:${country}${sellerFilter}`;
+    const query = typeof params.query === 'string' && params.query.trim()
+      ? params.query.trim()
+      : `${part.slice(0, 4)} ${part.slice(4, 7)} ${part.slice(7)}`;
+    const limit = Math.max(1, Math.min(200, Number(params.limit) || 100));
+    const endUserContext = `affiliateCampaignId=${this.epnCampaignId},contextualLocation=country%3D${country}`;
+
+    try {
+      const wait = 1000 - (Date.now() - this.lastQueryAt);
+      if (this.lastQueryAt && wait > 0) await this.sleepFn(wait);
+      const url = new URL(this.browseApiEndpoint);
+      url.searchParams.set('q', query);
+      url.searchParams.set('filter', filter);
+      url.searchParams.set('limit', String(limit));
+      this.lastQueryAt = Date.now();
+      const response = await this.fetchFn(url.toString(), {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'X-EBAY-C-MARKETPLACE-ID': marketplaceId,
+          'X-EBAY-C-ENDUSERCTX': endUserContext
+        }
+      });
+      const rateLimit = response.ok ? null : readRateLimitHeaders(response);
+      if (!response.ok) {
+        return fail(`eBay Browse API returned HTTP ${response.status}`, {
+          filter,
+          query,
+          marketplace: marketplaceId,
+          http_status: Number(response.status) || null,
+          end_user_context: endUserContext,
+          rate_limit: rateLimit,
+          rate_limited: Number(response.status) === 429
+        });
+      }
+      const body = await response.json();
+      const summaries = Array.isArray(body?.itemSummaries) ? body.itemSummaries : [];
+      const items = summaries
+        .filter(raw => raw && typeof raw.itemId === 'string' && raw.itemId)
+        .map(raw => ({
+          item_id: raw.itemId,
+          title: typeof raw.title === 'string' ? raw.title : '',
+          price: Number.isFinite(Number(raw.price?.value)) ? Number(raw.price.value) : null,
+          currency: raw.price?.currency || null,
+          seller_name: typeof raw.seller?.username === 'string' ? raw.seller.username : null,
+          shipping_options: Array.isArray(raw.shippingOptions) ? raw.shippingOptions : [],
+          buying_options: Array.isArray(raw.buyingOptions) ? raw.buyingOptions : []
+        }));
+      return {
+        success: true,
+        items,
+        total: items.length,
+        filter,
+        query,
+        marketplace: marketplaceId,
+        http_status: 200,
+        end_user_context: endUserContext,
+        rate_limit: null,
+        rate_limited: false,
+        errors: []
+      };
+    } catch {
+      return fail('eBay Browse API request failed.', { filter, query, marketplace: marketplaceId, end_user_context: endUserContext });
+    }
+  }
+
+  /**
+   * Multi-result Browse sweep (up to 200 items per API call) for high-yield
+   * seller / series / category discovery via the inverted MPN index.
+   * Always enforces `deliveryCountry:NL` and valid EPN campaign URLs.
+   *
+   * @param {Object} params
+   * @param {string} params.query
+   * @param {string} [params.marketplace] EBAY_NL | EBAY_DE
+   * @param {string|null} [params.seller] seller username or 'ALL'
+   * @param {number} [params.limit=50]
+   * @param {number} [params.offset=0]
+   */
+  async searchSweep(params = {}) {
+    const fail = (error, extra = {}) => ({ success: false, summaries: [], total: 0, errors: [error], ...extra });
+    if (process.env.EBAY_ENABLED !== 'true') return fail('eBay disabled.');
+    if (!this.isConfigured() || !this.hasAffiliateConfig()) return fail('eBay Browse API not configured.');
+    const marketplaceId = ['EBAY_DE', 'EBAY_NL'].includes(params.marketplace) ? params.marketplace : this.marketplaceId;
+    if (!['EBAY_DE', 'EBAY_NL'].includes(marketplaceId)) return fail('Unsupported eBay marketplace.');
+    const query = String(params.query || '').trim();
+    if (!query) return fail('Valid sweep query required.');
+
+    // Phase 109B.1 — one central gate before any OAuth token or Browse call:
+    // eBay rejects `offset % limit !== 0` with HTTP 400, so an unservable
+    // request must never leave this process.
+    const pagination = validateBrowsePagination({ offset: params.offset ?? 0, limit: params.limit ?? 50 });
+    if (!pagination.valid) {
+      return fail(`Invalid Browse pagination: ${pagination.reason}`, {
+        pagination_rejected: true,
+        pagination_error: { code: pagination.code, reason: pagination.reason, offset: pagination.offset, limit: pagination.limit },
+        error_code: pagination.code,
+        error_message: pagination.reason,
+        http_status: null,
+        rate_limited: false
+      });
+    }
+
+    const token = await this.getAccessToken();
+    if (!token) return fail(this.lastAuthError || 'Unable to acquire OAuth token for eBay Browse API.');
+
+    const seller = Object.prototype.hasOwnProperty.call(params, 'seller') ? params.seller : 'ALL';
+    const sellerFilter = seller && seller !== 'ALL' ? `,sellers:{${seller}}` : '';
+    const filter = `${BROWSE_DELIVERY_FILTER}${sellerFilter}`;
+    const endUserContext = this.buildEndUserContext();
+    const limit = Math.max(1, Math.min(200, Number(params.limit) || 50));
+    const offset = Math.max(0, Number(params.offset) || 0);
+
+    try {
+      const wait = 1000 - (Date.now() - this.lastQueryAt);
+      if (this.lastQueryAt && wait > 0) await this.sleepFn(wait);
+      const url = new URL(this.browseApiEndpoint);
+      url.searchParams.set('q', query);
+      url.searchParams.set('filter', filter);
+      url.searchParams.set('limit', String(limit));
+      if (offset > 0) url.searchParams.set('offset', String(offset));
+      this.lastQueryAt = Date.now();
+      const response = await this.fetchFn(url.toString(), {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'X-EBAY-C-MARKETPLACE-ID': marketplaceId,
+          'X-EBAY-C-ENDUSERCTX': endUserContext
+        }
+      });
+      if (!response.ok) {
+        const ebayError = await readEbayErrorPayload(response);
+        return fail(`eBay Browse API returned HTTP ${response.status}`, {
+          http_status: response.status,
+          error_code: ebayError.error_code,
+          error_message: ebayError.error_message,
+          ebay_errors: ebayError.errors,
+          rate_limit: readRateLimitHeaders(response)
+        });
+      }
+      const body = await response.json();
+      const rawSummaries = Array.isArray(body.itemSummaries) ? body.itemSummaries : [];
+      const deliveryEvidence = buildBrowseDeliveryEvidence({
+        marketplaceId,
+        filter,
+        httpStatus: 200,
+        applied: true,
+        itemCount: rawSummaries.length,
+        queries: [query],
+        endUserContext
+      });
+      const summaries = [];
+      for (const item of rawSummaries) {
+        if (!item?.itemId) continue;
+        const affiliateUrl = this.buildAffiliateUrl(item.itemAffiliateWebUrl);
+        if (!affiliateUrl) continue;
+        if (item.estimatedAvailabilities?.some(a => a?.estimatedAvailabilityStatus === 'OUT_OF_STOCK')) continue;
+        const shipping = evaluateShippingEvidence({
+          shippingOptions: item.shippingOptions,
+          browseDeliveryEvidence: deliveryEvidence
+        });
+        if (shipping.status === SHIPPING_STATUS.DOES_NOT_SHIP) continue;
+        const logistics = collectShippingDestinations(item.shippingOptions);
+        summaries.push({
+          item_id: item.itemId,
+          title: String(item.title || ''),
+          mpn: item.mpn ?? '',
+          brand: item.brand ?? '',
+          manufacturer: item.manufacturer ?? '',
+          gtin: item.gtin ?? null,
+          aspects: Array.isArray(item.localizedAspects) ? item.localizedAspects : [],
+          seller_name: item.seller?.username ?? '',
+          item_price: this.parseAmount(item.price?.value),
+          currency: item.price?.currency ?? null,
+          shipping_cost_nl: shipping.shipping_cost_nl,
+          ships_to_nl: shipping.confirmed_to_nl,
+          shipping_status: shipping.status,
+          shipping_destinations: logistics.destinations,
+          shipping_evidence: { browse_delivery: deliveryEvidence },
+          evidence: { shipping: shipping.evidence },
+          item_url: affiliateUrl,
+          affiliate_url: affiliateUrl,
+          itemAffiliateWebUrl: affiliateUrl,
+          image_url: item.image?.imageUrl ?? null,
+          condition: item.condition ?? null,
+          quantity: Number.isFinite(Number(item.quantity)) ? Number(item.quantity) : null,
+          marketplace: marketplaceId,
+          marketplaceId: marketplaceId
+        });
+      }
+      return {
+        success: true,
+        summaries,
+        raw_count: rawSummaries.length,
+        total: Number.isFinite(Number(body.total)) ? Number(body.total) : rawSummaries.length,
+        delivery_evidence: deliveryEvidence,
+        rate_limit: readRateLimitHeaders(response),
+        errors: []
+      };
+    } catch {
+      return fail('eBay Browse API request failed.');
+    }
+  }
+
+  /**
    * Fetches full item detail (getItem) and normalizes the fields that matter for
    * activation: MPN, GTIN, brand, product aspects, shipping, quantity, affiliate URL.
    *
@@ -372,7 +652,7 @@ export class EbayBrowseApiClient {
    * @returns {Promise<{ success: boolean, item: Object|null, cached: boolean, errors: string[] }>}
    */
   async getItem(itemId, options = {}) {
-    const fail = error => ({ success: false, item: null, cached: false, errors: [error] });
+    const fail = (error, extra = {}) => ({ success: false, item: null, cached: false, errors: [error], ...extra });
     if (typeof itemId !== 'string' || !itemId) return fail('itemId required.');
     if (process.env.EBAY_ENABLED !== 'true') return fail('eBay disabled.');
     if (!this.isConfigured() || !this.hasAffiliateConfig()) return fail('eBay Browse API not configured.');
@@ -393,7 +673,7 @@ export class EbayBrowseApiClient {
           'X-EBAY-C-ENDUSERCTX': this.buildEndUserContext()
         }
       });
-      if (!response.ok) return fail(`eBay getItem returned HTTP ${response.status}`);
+      if (!response.ok) return fail(`eBay getItem returned HTTP ${response.status}`, { http_status: response.status, rate_limit: readRateLimitHeaders(response) });
       const body = await response.json();
       if (!body || body.errors || !body.itemId) return fail('eBay getItem returned no item.');
       const detail = this.parseItemDetail(body, marketplaceId);
@@ -402,6 +682,78 @@ export class EbayBrowseApiClient {
       return { success: true, item: detail, cached: false, errors: [] };
     } catch {
       return fail('eBay getItem request failed.');
+    }
+  }
+
+  /**
+   * Queries eBay Developer Analytics `/rate_limit/` (read-only; spends 0 Browse calls)
+   * to measure remaining Browse quota before starting a live batch.
+   *
+   * @returns {Promise<{ measured_at: string, source: string, status: string, http_status: number|null, browse: Array<Object>, search_quota: Object|null, item_bulk_quota: Object|null, blocked: boolean|null, resume_after: string|null, error: string|null }>}
+   */
+  async getRateLimitQuota() {
+    const measuredAt = new Date().toISOString();
+    const base = {
+      measured_at: measuredAt,
+      source: 'eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit',
+      status: 'UNAVAILABLE',
+      http_status: null,
+      browse: [],
+      search_quota: null,
+      item_bulk_quota: null,
+      blocked: null,
+      resume_after: null,
+      error: null
+    };
+    if (process.env.EBAY_ENABLED !== 'true' || !this.isConfigured() || !this.hasAffiliateConfig()) {
+      return { ...base, error: 'eBay Browse API not configured.' };
+    }
+    const token = await this.getAccessToken();
+    if (!token) return { ...base, error: this.lastAuthError || 'OAuth token unavailable.' };
+    try {
+      const response = await this.fetchFn('https://api.ebay.com/developer/analytics/v1_beta/rate_limit/', {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      base.http_status = Number(response.status) || null;
+      if (!response.ok) {
+        return {
+          ...base,
+          status: response.status === 429 ? 'RATE_LIMITED' : 'UNAVAILABLE',
+          blocked: response.status === 429 ? true : null,
+          error: `Analytics rate_limit returned HTTP ${response.status}`
+        };
+      }
+      const doc = await response.json();
+      const browse = [];
+      for (const api of (Array.isArray(doc?.rateLimits) ? doc.rateLimits : [])) {
+        if (!/browse/i.test(api?.apiName || '')) continue;
+        for (const resource of (Array.isArray(api.resources) ? api.resources : [])) {
+          for (const rate of (Array.isArray(resource.rates) ? resource.rates : [])) {
+            browse.push({
+              api: api.apiName,
+              resource: resource.name,
+              count: Number(rate.count ?? 0),
+              limit: Number(rate.limit ?? 0),
+              remaining: Number(rate.remaining ?? 0),
+              reset: rate.reset || null,
+              time_window_seconds: Number(rate.timeWindow ?? 86400)
+            });
+          }
+        }
+      }
+      const searchQuota = browse.find(entry => entry.resource === 'buy.browse') || null;
+      const bulkQuota = browse.find(entry => entry.resource === 'buy.browse.item.bulk') || null;
+      return {
+        ...base,
+        status: 'OK',
+        browse,
+        search_quota: searchQuota,
+        item_bulk_quota: bulkQuota,
+        blocked: searchQuota ? Number(searchQuota.remaining) <= 0 : null,
+        resume_after: searchQuota?.reset || null
+      };
+    } catch (err) {
+      return { ...base, error: String(err?.message || 'Analytics rate_limit request failed.') };
     }
   }
 

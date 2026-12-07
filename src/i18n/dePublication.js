@@ -1,0 +1,274 @@
+/**
+ * src/i18n/dePublication.js
+ *
+ * Phase DE-1 — Publication gate for the German pilot.
+ *
+ * The pilot set is deliberately explicit: only models whose canonical record
+ * exists, whose parts catalog is documented and whose offers are already
+ * adjudicated are published on /de/. Everything else routes to the Dutch page
+ * so no thin or unverified German page is created.
+ *
+ * Indexation is a separate decision from existence: German pages are served as
+ * `noindex, follow` until `DE_INDEX_APPROVED=true` is set after an editorial
+ * review. This keeps the preview out of Google without deleting the routes.
+ */
+
+import { getSafeCategorySlug, getSafeModelSlug, getSafeModelPath, isPetrolModel, isBatteryModel } from '../publicationRules.js';
+import { DE_PREFIX } from './locales.js';
+import { translate } from './index.js';
+
+/**
+ * 24 models validated on 2026-12-05 against:
+ *  - canonical model record in data/stihl_database.json,
+ *  - documented parts catalog (PartCatalogResolver),
+ *  - adjudicated offers in the Amazon and eBay stores,
+ *  - expected German search demand for the model family.
+ *
+ * `parts_documented` and `offers_documented` are audit values from
+ * scripts/de1_market_report.mjs; update them when the catalog grows.
+ */
+export const DE_PILOT_MODELS = Object.freeze([
+  { slug: 'ms-170', model: 'MS 170' },
+  { slug: 'ms-180', model: 'MS 180' },
+  { slug: 'ms-211', model: 'MS 211' },
+  { slug: 'ms-230', model: 'MS 230' },
+  { slug: 'ms-240', model: 'MS 240' },
+  { slug: 'ms-250', model: 'MS 250' },
+  { slug: 'ms-260', model: 'MS 260' },
+  { slug: 'ms-261', model: 'MS 261' },
+  { slug: 'ms-361', model: 'MS 361' },
+  { slug: 'ms-362', model: 'MS 362' },
+  { slug: '044', model: '044' },
+  { slug: 'ms-440', model: 'MS 440' },
+  { slug: '046', model: '046' },
+  { slug: 'ms-461', model: 'MS 461' },
+  { slug: 'ms-660', model: 'MS 660' },
+  { slug: 'fs-55', model: 'FS 55' },
+  { slug: 'fs-100', model: 'FS 100' },
+  { slug: 'fs-130', model: 'FS 130' },
+  { slug: 'fs-240', model: 'FS 240' },
+  { slug: 'fs-350', model: 'FS 350' },
+  { slug: 'hs-45', model: 'HS 45' },
+  { slug: 'bg-56', model: 'BG 56' },
+  { slug: 'bg-86', model: 'BG 86' },
+  { slug: 'br-600', model: 'BR 600' }
+].map(entry => Object.freeze(entry)));
+
+const DE_PILOT_SLUGS = new Set(DE_PILOT_MODELS.map(entry => entry.slug));
+
+/**
+ * German category labels. The interface catalog is the single source of truth
+ * (category.<slug> keys); this map only documents the supported slugs.
+ */
+export const DE_CATEGORY_SLUGS = Object.freeze([
+  'kettingzagen',
+  'bosmaaiers',
+  'bladblazers',
+  'heggenscharen',
+  'doorslijpers',
+  'nevelspuiten',
+  'accu-kettingzagen'
+]);
+
+const DE_CATEGORY_FALLBACK_LABELS = Object.freeze({
+  'kettingzagen': 'Motorsägen',
+  'bosmaaiers': 'Motorsensen',
+  'bladblazers': 'Laubbläser',
+  'heggenscharen': 'Heckenscheren',
+  'doorslijpers': 'Trennschleifer',
+  'nevelspuiten': 'Sprühgeräte',
+  'accu-kettingzagen': 'Akku-Motorsägen'
+});
+
+/**
+ * German label for a category slug. Unknown slugs return the raw slug so no
+ * category is silently relabelled.
+ * @param {string} categorySlug
+ * @returns {string|null}
+ */
+export function getDeCategoryLabel(categorySlug) {
+  if (!categorySlug) return null;
+  const key = `category.${categorySlug}`;
+  const translated = translate('de-DE', key);
+  if (translated && translated !== key) return translated;
+  return DE_CATEGORY_FALLBACK_LABELS[categorySlug] || categorySlug;
+}
+
+/**
+ * @param {Object} model
+ * @returns {boolean}
+ */
+export function isDePilotModel(model) {
+  if (!model) return false;
+  const slug = getSafeModelSlug(model);
+  return Boolean(slug && DE_PILOT_SLUGS.has(slug));
+}
+
+/**
+ * @param {string} slug
+ * @returns {boolean}
+ */
+export function isDePilotSlug(slug) {
+  return DE_PILOT_SLUGS.has(String(slug || ''));
+}
+
+/**
+ * @returns {number}
+ */
+export function getDePilotModelCount() {
+  return DE_PILOT_MODELS.length;
+}
+
+/**
+ * German pages stay out of the index unless the editorial gate is opened.
+ * @returns {boolean}
+ */
+export function isDeIndexApproved() {
+  return process.env.DE_INDEX_APPROVED === 'true';
+}
+
+/**
+ * @returns {string}
+ */
+export function getDeRobotsContent() {
+  return isDeIndexApproved() ? 'index, follow' : 'noindex, follow';
+}
+
+/**
+ * Canonical German path for a model, or null when the model is not publishable
+ * in German. The slug and category are reused from the canonical Dutch route so
+ * a German URL never drifts into a different model identity.
+ *
+ * @param {Object} model
+ * @returns {string|null}
+ */
+export function getDeModelPath(model) {
+  if (!isDePilotModel(model)) return null;
+  const basePath = getSafeModelPath(model);
+  return basePath ? `${DE_PREFIX}${basePath}` : null;
+}
+
+/**
+ * @param {Object} model
+ * @returns {string|null}
+ */
+export function getDeModelPartsPath(model) {
+  const modelPath = getDeModelPath(model);
+  if (!modelPath) return null;
+  // German URL segment ("/ersatzteile/") instead of the Dutch "/onderdelen/".
+  // The canonical Dutch parts route below is unchanged and keeps working.
+  return `${modelPath}ersatzteile/`;
+}
+
+/**
+ * @param {string} partNumber
+ * @returns {string}
+ */
+export function getDePartPath(partNumber) {
+  return `${DE_PREFIX}/ersatzteil/${String(partNumber || '').replace(/[^0-9]/g, '')}/`;
+}
+
+/**
+ * Whether this model is a powered machine whose serial number guidance applies.
+ * Kept beside the pilot list so the German pages never ask for a serial number
+ * on a category where the field does not exist.
+ * @param {Object} model
+ * @returns {boolean}
+ */
+export function hasMachineSerial(model) {
+  return isPetrolModel(model) || isBatteryModel(model);
+}
+
+/**
+ * German guidance on where to find the serial number. Written natively for the
+ * German page; the Dutch publicationRules copy is not machine-translated because
+ * inspection guidance must stay precise.
+ *
+ * @param {string} categorySlug
+ * @returns {string}
+ */
+export function getDeSerialLocationAnswer(categorySlug) {
+  if (categorySlug === 'kettingzagen' || categorySlug === 'accu-kettingzagen') {
+    return 'Die Seriennummer ist bei STIHL Motorsägen in der Regel in das Metall des Kurbelgehäuses eingeschlagen oder auf einem Typenschild angebracht. Häufige Prüfstellen sind das Gehäuse nahe der Auslassseite, der Kettenbremshebel oder der Handgriff. Entfernen Sie Sägespäne und Kettenöl vorsichtig, damit die Zeichen lesbar werden. Viele STIHL Maschinen verwenden eine 9-stellige Seriennummer. Eine 11-stellige STIHL Ersatzteilnummer bezeichnet ein Bauteil oder eine Baugruppe und ist nicht die Seriennummer der Maschine.';
+  }
+  if (categorySlug === 'bosmaaiers') {
+    return 'Die Seriennummer der Motorsense befindet sich häufig am Motor- oder Getriebegehäuse, eingeschlagen in das Kurbelgehäuse oder auf dem Typenschild an Maschine oder Führungsrohr. Reinigen Sie die Stelle vorsichtig von Schmutz und Fett. Eine 11-stellige Nummer ist eine Ersatzteilnummer und keine Maschinenseriennummer.';
+  }
+  if (categorySlug === 'bladblazers') {
+    return 'Die Seriennummer steht meist am Motorblock oder auf dem Typenschild an Gehäuse oder Rahmen des Laubbläsers. Achten Sie darauf, die Seriennummer nicht mit einer 11-stelligen Ersatzteilnummer zu verwechseln, die nur ein Bauteil bezeichnet.';
+  }
+  if (categorySlug === 'heggenscharen') {
+    return 'Die Seriennummer kann in das Antriebsgehäuse oder das Motorgehäuse eingeschlagen sein oder auf dem Typenschild nahe dem Bediengriff stehen. Prüfen Sie die vollständige Nummer an der Maschine; eine 11-stellige Nummer ist eine Ersatzteilnummer.';
+  }
+  if (categorySlug === 'doorslijpers') {
+    return 'Die Seriennummer ist in der Regel in das metallene Motorgehäuse eingeschlagen und zusätzlich auf dem Typenschild vermerkt. Bei intensiver Nutzung kann Stein- und Metallstaub die Zeichen verdecken; reinigen Sie die Stelle vorsichtig.';
+  }
+  return 'Die Seriennummer befindet sich je nach Modell und Generation an unterschiedlichen Stellen der Maschine, häufig auf einem Typenschild oder in das Gehäuse eingeschlagen. Eine 11-stellige STIHL Nummer ist eine Ersatzteilnummer und keine Maschinenseriennummer. Prüfen Sie im Zweifel die Betriebsanleitung Ihrer Ausführung.';
+}
+
+/**
+ * German labels for the documented factory codes. A code that is not listed is
+ * shown as returned by the decoder; nothing is inferred.
+ */
+export const DE_FACTORY_COUNTRY_LABELS = Object.freeze({
+  'Duitsland': 'Deutschland',
+  'Verenigde Staten': 'Vereinigte Staaten',
+  'Brazilië': 'Brasilien',
+  'Oostenrijk': 'Österreich',
+  'Zwitserland': 'Schweiz',
+  'China': 'China',
+  'Japan': 'Japan',
+  'Speciaal / Internationale Assemblage': 'Sonder- / internationale Montage'
+});
+
+/**
+ * @param {string} country
+ * @returns {string}
+ */
+export function getDeFactoryCountryLabel(country) {
+  if (!country) return '';
+  return DE_FACTORY_COUNTRY_LABELS[country] || country;
+}
+
+/**
+ * German labels for the fuel types used by the canonical model records.
+ * Values outside this map are shown as their raw technical code.
+ */
+export const DE_FUEL_TYPE_LABELS = Object.freeze({
+  PETROL_2STROKE: 'Benzin (2-Takt 1:50)',
+  PETROL_4MIX: 'Benzin (4-MIX)',
+  PETROL_OIL_MIX: 'Benzin-Öl-Gemisch',
+  PETROL: 'Benzin',
+  BATTERY: 'Akku',
+  ELECTRIC: 'Elektrisch'
+});
+
+/**
+ * @param {string} fuelType
+ * @returns {string|null}
+ */
+export function getDeFuelTypeLabel(fuelType) {
+  if (!fuelType) return null;
+  return DE_FUEL_TYPE_LABELS[fuelType] || String(fuelType);
+}
+
+/**
+ * Resolves the models that may be published in German from the live database.
+ * A pilot slug that is missing from the database is skipped, never invented.
+ *
+ * @param {Object} database
+ * @returns {Array<Object>}
+ */
+export function getDePublishedModels(database = {}) {
+  const models = Array.isArray(database.models) ? database.models : [];
+  const bySlug = new Map();
+  for (const model of models) {
+    const slug = getSafeModelSlug(model);
+    if (slug && DE_PILOT_SLUGS.has(slug)) {
+      bySlug.set(slug, model);
+    }
+  }
+  return DE_PILOT_MODELS
+    .map(entry => bySlug.get(entry.slug))
+    .filter(model => Boolean(model) && Boolean(getSafeCategorySlug(model)));
+}

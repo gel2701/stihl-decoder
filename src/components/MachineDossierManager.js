@@ -1350,12 +1350,15 @@ export async function hydrateDossierEvidence(dossier, fetchFn = null) {
       evidence: {
         model: data.model || dossier.identity.model_name,
         category: data.category || dossier.identity.category,
+        seriesCode: data.seriesCode || dossier.identity.series_code || null,
         sourceStatus: data.sourceStatus,
         sourceStatusLabel: data.sourceStatusLabel,
         technicalSpecs: data.technicalSpecs || {},
         publicEvidenceFields: data.publicEvidenceFields || {},
+        publicEvidenceFacts: data.publicEvidenceFacts || [],
         publicEvidenceSummary: data.publicEvidenceSummary || null,
-        driveClassification: data.driveClassification || null
+        driveClassification: data.driveClassification || null,
+        evidenceStatuses: data.evidenceStatuses || null
       }
     };
   } catch (err) {

@@ -1,0 +1,450 @@
+/**
+ * Phase 104B — Public Database Monitor (real coverage numbers only)
+ *
+ * Alle cijfers komen uit de bestaande databestanden en de canonieke database.
+ * Ontbrekende bestanden worden als "niet gemeten" gemarkeerd, nooit als 0.
+ * Er worden geen individuele serienummers, klantgegevens of vertrouwelijke
+ * gegevens gepubliceerd; alleen aantallen en de datum van de laatste update.
+ *
+ * VERIFIED en ACTIVE zijn bewust gescheiden: een geverifieerd Amazon-record is
+ * een record dat de bewijscontroles heeft doorlopen, een actieve aanbieding is
+ * een aanbieding die op dit moment volgens de bestaande runtime-regels getoond
+ * mag worden.
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+
+import { DATABASE_MONITOR_PATH, PRIMARY_ORIGIN } from './config.js';
+import { generateSitemapXml } from './components/SitemapGenerator.js';
+import { getAllIndexablePartsList } from './seo/PartIndexationRegistry.js';
+import { getPublishedCategories } from './publicationRules.js';
+import { loadKeywordBaseline, normalizePartNumber, parseModelName } from './seo/KeywordIntelligence.js';
+import { VerifiedOfferRegistry } from './affiliate/VerifiedOfferRegistry.js';
+import { getEbayOfferStorePath } from './affiliate/AffiliateStoragePaths.js';
+import { loadEbayOfferStore } from './affiliate/EbayOfferStore.js';
+
+export { DATABASE_MONITOR_PATH };
+
+const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+const TRACKED_SOURCES = Object.freeze([
+  {
+    id: 'parts_catalog',
+    label: 'Canonieke onderdelen',
+    file: 'data/parts_catalog.json',
+    description: 'Unieke STIHL-onderdeelnummers in de canonieke onderdelen catalogus.'
+  },
+  {
+    id: 'model_part_fitments',
+    label: 'Model-onderdeelkoppelingen',
+    file: 'data/model_part_fitments.json',
+    description: 'Gekoppelde combinaties van model, sectie en onderdeelnummer (gesharded opgeslagen).'
+  },
+  {
+    id: 'verified_amazon_registry',
+    label: 'Geverifieerde Amazon-records',
+    file: 'data/affiliate/verified_amazon_registry.json',
+    description: 'ASIN-records die de bestaande Two-Gate- en bewijscontroles hebben doorlopen.'
+  },
+  {
+    id: 'ebay_offers',
+    label: 'eBay-aanbiedingen',
+    file: 'data/affiliate/ebay_offers.json',
+    description: 'Aanbiedingen met een bewezen matchtype en bevestigde verzending naar Nederland.'
+  }
+]);
+
+const MONITOR_CACHE_TTL_MS = 5 * 60 * 1000;
+let monitorCache = null;
+let databaseHandle = null;
+
+function readMtimeMs(absPath) {
+  try {
+    return fs.statSync(absPath).mtimeMs;
+  } catch {
+    return null;
+  }
+}
+
+function readJsonFile(relativePath) {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(ROOT_DIR, relativePath), 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+function readUpdatedAt(relativePath) {
+  try {
+    return fs.statSync(path.join(ROOT_DIR, relativePath)).mtime;
+  } catch {
+    return null;
+  }
+}
+
+function countSitemapUrls(database) {
+  try {
+    const xml = generateSitemapXml(PRIMARY_ORIGIN, database);
+    const matches = xml.match(/<loc>/g);
+    return matches ? matches.length : null;
+  } catch {
+    return null;
+  }
+}
+
+function normalizePartKey(value) {
+  return normalizePartNumber(value) || String(value || '').replace(/[^0-9]/g, '');
+}
+
+/**
+ * Bepaalt welke Amazon-aanbiedingen de site daadwerkelijk toont. Gebruikt
+ * dezelfde registry-poort als de productiepagina's (kill-switch, Two-Gate,
+ * marketplacecaps, NL-verzending voor DE en een eventuele whitelist); zonder
+ * die poort zou de monitor aanbiedingen meetellen die nooit worden getoond.
+ */
+function resolveRuntimeActiveAmazonOffers(offers) {
+  const registry = new VerifiedOfferRegistry({
+    productionActivationAllowed: process.env.AMAZON_DIRECT_ASIN_ENABLED !== 'false'
+  });
+  registry.importRegistry({ offers });
+
+  const parts = new Set();
+  for (const offer of offers) {
+    const key = normalizePartKey(offer.part_number);
+    if (key) parts.add(key);
+  }
+
+  const active = [];
+  for (const part of parts) {
+    const eligible = registry.getActiveOffers(part);
+    if (eligible.length > 0) active.push(...eligible);
+  }
+  return active;
+}
+
+function countByMarketplace(offers, normalize) {
+  const counts = {};
+  for (const offer of offers) {
+    const key = normalize(offer);
+    if (!key) continue;
+    counts[key] = (counts[key] || 0) + 1;
+  }
+  return counts;
+}
+
+function getDatabaseHandle() {
+  if (databaseHandle !== null) return databaseHandle;
+  try {
+    const Database = require('better-sqlite3');
+    databaseHandle = new Database(path.join(ROOT_DIR, 'data', 'stihl_database.db'), { readonly: true });
+  } catch {
+    databaseHandle = false;
+  }
+  return databaseHandle;
+}
+
+function readFitmentEvidenceBreakdown() {
+  const db = getDatabaseHandle();
+  if (!db) return null;
+  try {
+    const rows = db.prepare('SELECT source_evidence_status, COUNT(*) AS count FROM model_part_fitments GROUP BY source_evidence_status').all();
+    return rows.map((row) => ({ status: row.source_evidence_status, count: row.count }));
+  } catch {
+    return null;
+  }
+}
+
+function readModelPartNumbers(canonicalModelIds) {
+  const db = getDatabaseHandle();
+  if (!db || canonicalModelIds.length === 0) return null;
+  try {
+    const placeholders = canonicalModelIds.map(() => '?').join(',');
+    const rows = db.prepare(`SELECT DISTINCT part_number FROM model_part_fitments WHERE canonical_model_id IN (${placeholders})`).all(...canonicalModelIds);
+    return new Set(rows.map((row) => normalizePartKey(row.part_number)));
+  } catch {
+    return null;
+  }
+}
+
+function familyCanonicalIds(familyEntry) {
+  const ids = new Set();
+  const parsedFamily = parseModelName(familyEntry.family);
+  if (parsedFamily && parsedFamily.prefix) {
+    ids.add(`${parsedFamily.prefix.toLowerCase()}_${parsedFamily.number}`);
+  } else if (parsedFamily) {
+    ids.add(parsedFamily.number);
+  }
+  for (const page of familyEntry.pages || []) {
+    if (page.slug) ids.add(page.slug.replace(/-/g, '_'));
+  }
+  return [...ids];
+}
+
+function buildGscPriorityCoverage(buyableParts) {
+  let baseline = null;
+  try {
+    baseline = loadKeywordBaseline();
+  } catch {
+    baseline = null;
+  }
+  if (!baseline || !Array.isArray(baseline.model_families) || baseline.model_families.length === 0) {
+    return null;
+  }
+
+  const families = new Map(baseline.model_families.map((family) => [family.family, family]));
+  const tiers = baseline.priority_models || {};
+  const models = [];
+
+  for (const tier of ['P1', 'P2', 'P3']) {
+    for (const model of tiers[tier] || []) {
+      const family = families.get(model) || null;
+      if (!family) {
+        models.push({ model, tier, page: false, parts: null, buyable_parts: null });
+        continue;
+      }
+      const partNumbers = readModelPartNumbers(familyCanonicalIds(family));
+      let buyable = null;
+      if (partNumbers && buyableParts) {
+        buyable = [...partNumbers].filter((part) => buyableParts.has(part)).length;
+      } else if (partNumbers) {
+        buyable = null;
+      }
+      models.push({
+        model,
+        tier,
+        page: true,
+        parts: partNumbers ? partNumbers.size : null,
+        buyable_parts: buyable
+      });
+    }
+  }
+
+  return {
+    total: models.length,
+    with_page: models.filter((entry) => entry.page).length,
+    with_parts: models.filter((entry) => (entry.parts || 0) > 0).length,
+    with_buy_option: models.filter((entry) => (entry.buyable_parts || 0) > 0).length,
+    models
+  };
+}
+
+/**
+ * Verzamelt de dekking van de database. Alleen aantallen en datums.
+ *
+ * @param {object} database Canonieke database (`database.models`).
+ * @param {object} options `cache: false` om de cache te omzeilen, `now` voor tests.
+ */
+export function collectDatabaseMonitorStats(database = {}, options = {}) {
+  const now = options.now instanceof Date ? options.now : new Date();
+  const useCache = options.cache !== false;
+  const ebayStorePath = getEbayOfferStorePath();
+  const currentEbayMtimeMs = readMtimeMs(ebayStorePath);
+
+  if (useCache
+    && monitorCache
+    && monitorCache.ebayStorePath === ebayStorePath
+    && monitorCache.ebayStoreMtimeMs === currentEbayMtimeMs
+    && now.getTime() - monitorCache.computedAt < MONITOR_CACHE_TTL_MS) {
+    return monitorCache.stats;
+  }
+
+  const unavailable = [];
+  const sources = [];
+
+  const catalog = readJsonFile('data/parts_catalog.json');
+  let canonicalPartCount = null;
+  if (catalog && Array.isArray(catalog.parts)) {
+    canonicalPartCount = Number.isFinite(catalog.parts_count)
+      ? catalog.parts_count
+      : catalog.parts.length;
+  } else if (catalog && typeof catalog === 'object') {
+    canonicalPartCount = Object.keys(catalog).length;
+  }
+  if (canonicalPartCount === null) unavailable.push('Canonieke onderdelen');
+
+  const fitments = readJsonFile('data/model_part_fitments.json');
+  const modelPartFitmentCount = fitments && Number.isFinite(fitments.fitments_count)
+    ? fitments.fitments_count
+    : null;
+  if (modelPartFitmentCount === null) unavailable.push('Model-onderdeelkoppelingen');
+
+  // Amazon: geverifieerde records en de werkelijk actieve aanbiedingen zijn
+  // verschillende grootheden en worden apart geteld. "Actief" betekent hier
+  // hetzelfde als op de site: status ACTIVE én de runtime-poort (kill-switch,
+  // Two-Gate, marketplacecaps, NL-verzending voor DE, eventuele whitelist).
+  // Een opgeslagen `pilot_active`-vlag is invoer, geen bewijs van weergave.
+  const verifiedRegistry = readJsonFile('data/affiliate/verified_amazon_registry.json');
+  const amazonOffers = verifiedRegistry && Array.isArray(verifiedRegistry.offers) ? verifiedRegistry.offers : null;
+  const verifiedAmazonOfferCount = amazonOffers ? amazonOffers.length : null;
+  if (verifiedAmazonOfferCount === null) unavailable.push('Geverifieerde Amazon-records');
+
+  const activeAmazonOffers = amazonOffers ? resolveRuntimeActiveAmazonOffers(amazonOffers) : null;
+  const activeAmazonOfferCount = activeAmazonOffers ? activeAmazonOffers.length : null;
+  const amazonMarketplaceCounts = activeAmazonOffers
+    ? countByMarketplace(activeAmazonOffers, (offer) => offer.marketplace || null)
+    : null;
+  const suspendedAmazonCount = amazonOffers
+    ? amazonOffers.filter((offer) => offer.status === 'SUSPENDED').length
+    : null;
+  const researchRequiredAmazonCount = amazonOffers
+    ? amazonOffers.filter((offer) => offer.status === 'RESEARCH_REQUIRED').length
+    : null;
+  const amazonActiveUniqueParts = activeAmazonOffers
+    ? new Set(activeAmazonOffers.map((offer) => normalizePartKey(offer.part_number)))
+    : null;
+
+  // eBay: lees de persistente store (/var/data op Render, data/ lokaal);
+  // alleen aanbiedingen met status ACTIVE tellen als actief.
+  const ebayOffers = fs.existsSync(ebayStorePath)
+    ? loadEbayOfferStore(ebayStorePath)
+    : readJsonFile('data/affiliate/ebay_offers.json');
+  const ebayOfferRows = ebayOffers && Array.isArray(ebayOffers.offers) ? ebayOffers.offers : null;
+  const ebayTotalOffers = ebayOffers && ebayOffers.metrics && Number.isFinite(ebayOffers.metrics.total)
+    ? ebayOffers.metrics.total
+    : (ebayOfferRows ? ebayOfferRows.length : null);
+  const ebayActiveRows = ebayOfferRows
+    ? ebayOfferRows.filter((offer) => offer.status === 'ACTIVE')
+    : null;
+  const ebayActiveOffers = ebayActiveRows
+    ? ebayActiveRows.length
+    : (ebayOffers && ebayOffers.metrics && Number.isFinite(ebayOffers.metrics.active) ? ebayOffers.metrics.active : null);
+  const ebayMarketplaceCounts = ebayActiveRows
+    ? countByMarketplace(ebayActiveRows, (offer) => offer.marketplace || null)
+    : null;
+  const ebayActiveUniqueParts = ebayActiveRows
+    ? new Set(ebayActiveRows.map((offer) => normalizePartKey(offer.part_number)))
+    : null;
+  if (ebayTotalOffers === null) unavailable.push('eBay-aanbiedingen');
+
+  let uniquePartsWithBuyOption = null;
+  if (amazonActiveUniqueParts && ebayActiveUniqueParts) {
+    uniquePartsWithBuyOption = new Set([...amazonActiveUniqueParts, ...ebayActiveUniqueParts]).size;
+  } else if (amazonActiveUniqueParts) {
+    uniquePartsWithBuyOption = amazonActiveUniqueParts.size;
+  } else if (ebayActiveUniqueParts) {
+    uniquePartsWithBuyOption = ebayActiveUniqueParts.size;
+  }
+
+  const marketplaceCoverage = [];
+  const addMarketplaceCoverage = (label, rows) => {
+    if (!Array.isArray(rows)) return;
+    const parts = new Set(rows.map((offer) => normalizePartKey(offer.part_number)));
+    marketplaceCoverage.push({
+      marketplace: label,
+      active_offers: rows.length,
+      unique_parts: parts.size,
+      coverage_of_catalog: canonicalPartCount ? parts.size / canonicalPartCount : null
+    });
+  };
+  if (activeAmazonOffers) {
+    addMarketplaceCoverage('Amazon.nl', activeAmazonOffers.filter((offer) => offer.marketplace === 'amazon.nl'));
+    addMarketplaceCoverage('Amazon.de', activeAmazonOffers.filter((offer) => offer.marketplace === 'amazon.de'));
+  }
+  if (ebayActiveRows) {
+    addMarketplaceCoverage('eBay.nl', ebayActiveRows.filter((offer) => offer.marketplace === 'EBAY_NL'));
+    addMarketplaceCoverage('eBay.de', ebayActiveRows.filter((offer) => offer.marketplace === 'EBAY_DE'));
+  }
+
+  const buyableParts = (amazonActiveUniqueParts && ebayActiveUniqueParts)
+    ? new Set([...amazonActiveUniqueParts, ...ebayActiveUniqueParts])
+    : (amazonActiveUniqueParts || ebayActiveUniqueParts || null);
+
+  const fitmentEvidenceBreakdown = readFitmentEvidenceBreakdown();
+  const officiallySourcedFitments = fitmentEvidenceBreakdown
+    ? fitmentEvidenceBreakdown
+      .filter((row) => ['GHS_STIHL_PRIMARY', 'OFFICIAL_STIHL', 'OFFICIAL_PRIMARY'].includes(row.status))
+      .reduce((total, row) => total + row.count, 0)
+    : null;
+
+  let indexableSeoPartCount = null;
+  try {
+    const list = getAllIndexablePartsList();
+    indexableSeoPartCount = Array.isArray(list) ? list.length : null;
+  } catch {
+    indexableSeoPartCount = null;
+  }
+  if (indexableSeoPartCount === null) unavailable.push('Geïndexeerde SEO-onderdelen');
+
+  const sitemapUrlCount = countSitemapUrls(database);
+  if (sitemapUrlCount === null) unavailable.push('Sitemap-URL\'s');
+
+  const modelCount = Array.isArray(database?.models) ? database.models.length : null;
+  if (modelCount === null) unavailable.push('Modellen');
+
+  let categoryCount = null;
+  try {
+    const categories = getPublishedCategories();
+    categoryCount = Array.isArray(categories) ? categories.length : null;
+  } catch {
+    categoryCount = null;
+  }
+  if (categoryCount === null) unavailable.push('Categorieën');
+
+  const gscPriorityCoverage = buildGscPriorityCoverage(buyableParts);
+  if (!gscPriorityCoverage) unavailable.push('GSC-prioriteitsdekking');
+
+  const sourceRows = TRACKED_SOURCES.map((source) => {
+    const updatedAt = source.id === 'ebay_offers' && currentEbayMtimeMs !== null
+      ? new Date(currentEbayMtimeMs)
+      : readUpdatedAt(source.file);
+    return {
+      ...source,
+      updatedAt: updatedAt ? updatedAt.toISOString() : null
+    };
+  });
+
+  const updateTimestamps = sourceRows
+    .map((row) => (row.updatedAt ? new Date(row.updatedAt).getTime() : null))
+    .filter((value) => Number.isFinite(value));
+  const lastUpdateMs = updateTimestamps.length > 0 ? Math.max(...updateTimestamps) : null;
+  const lastDataUpdate = lastUpdateMs ? new Date(lastUpdateMs).toISOString().slice(0, 10) : null;
+
+  const stats = {
+    generatedAt: now.toISOString(),
+    lastDataUpdate,
+    lastDataUpdateIso: lastUpdateMs ? new Date(lastUpdateMs).toISOString() : null,
+    modelCount,
+    categoryCount,
+    canonicalPartCount,
+    modelPartFitmentCount,
+    officiallySourcedFitmentCount: officiallySourcedFitments,
+    fitmentEvidenceBreakdown,
+    indexableSeoPartCount,
+    sitemapUrlCount,
+    verifiedAmazonOfferCount,
+    activeAmazonOfferCount,
+    amazonMarketplaceCounts,
+    amazonActiveUniquePartCount: amazonActiveUniqueParts ? amazonActiveUniqueParts.size : null,
+    suspendedAmazonCount,
+    researchRequiredAmazonCount,
+    ebayTotalOffers,
+    ebayActiveOffers: ebayActiveOffers ?? null,
+    ebayMarketplaceCounts,
+    ebayActiveUniquePartCount: ebayActiveUniqueParts ? ebayActiveUniqueParts.size : null,
+    uniquePartsWithBuyOption,
+    marketplaceCoverage,
+    gscPriorityCoverage,
+    sources: sourceRows,
+    unavailable
+  };
+
+  monitorCache = { computedAt: now.getTime(), ebayStorePath, ebayStoreMtimeMs: currentEbayMtimeMs, stats };
+  return stats;
+}
+
+export function resetDatabaseMonitorCache() {
+  monitorCache = null;
+  if (databaseHandle && databaseHandle !== false) {
+    try {
+      databaseHandle.close();
+    } catch {
+      // Sluiten is best effort.
+    }
+  }
+  databaseHandle = null;
+}

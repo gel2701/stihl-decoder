@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "phase": "DE-2B",
+  "generated_at": "2026-12-05T23:10:08.547Z",
+  "batch": "de2b-2026-12-05-j5cjyg",
+  "duration_seconds": 26,
+  "dry_run": false,
+  "policy": {
+    "delivery_destination_is_decisive": true,
+    "de_evidence_source": "eBay Browse API filter=deliveryCountry:DE (HTTP 200)",
+    "query_strategies": [
+      "part",
+      "gtin",
+      "stihl-part",
+      "title"
+    ],
+    "nl_evidence_reused_for_de": false,
+    "de_index_approved": false
+  },
+  "ebay_de": {
+    "candidates_pending_before": 245,
+    "parts_selected": 119,
+    "parts_without_de_link": 16,
+    "parts_processed": 119,
+    "new_active": 1,
+    "parts_with_first_de_link": 0,
+    "new_shipping_evidence": 1,
+    "strategy_hits": {
+      "dashed": 1
+    },
+    "api_calls": 103,
+    "rate_limited": false,
+    "stopped_by_budget": false,
+    "errors": [],
+    "saved": {
+      "written": 22,
+      "updated": 22,
+      "rejected": 0,
+      "conflicts": 0
+    }
+  },
+  "totals": {
+    "active_nl": 11328,
+    "active_de": 2031,
+    "active_in_both_markets": 2031,
+    "active_offers_total": 11346,
+    "parts_with_de_link": 908,
+    "de_needs_evidence_offers": 9071,
+    "de_needs_evidence_parts": 3428
+  },
+  "german_pilot": {
+    "models": 24,
+    "documented_parts": 2590,
+    "parts_with_de_link": 620
+  },
+  "quota": {
+    "before": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 3800,
+      "limit": 5000,
+      "remaining": 1200,
+      "reset": "2026-12-06T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "after": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 3890,
+      "limit": 5000,
+      "remaining": 1110,
+      "reset": "2026-12-06T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "remaining_before": 1200,
+    "browse_calls_this_batch": 103,
+    "budget": 476
+  },
+  "amazon_de": {
+    "authorization": {
+      "present": false,
+      "missing": [
+        "AMAZON_CREATORS_API_KEY",
+        "AMAZON_CREATORS_API_SECRET"
+      ]
+    },
+    "candidates": 1833,
+    "new_active": 0
+  }
+}

@@ -88,7 +88,7 @@ export function getSerialLocationAnswer(categorySlug) {
     return 'Het serienummer staat doorgaans ingeslagen in het metaal van het carter of op een typeplaatjessticker van de machine. Veelvoorkomende inspectiepunten zijn het carter nabij de uitlaatzijde, de kettingremhendel of de handgreep. Reinig eventueel zaagsel en kettingolie voorzichtig om de tekens goed af te lezen. Veel STIHL-machines gebruiken een 9-cijferig serienummer. Een 11-cijferig STIHL onderdeelnummer identificeert een onderdeel, component of samenstelling en is niet het unieke serienummer van de complete machine. De exacte locatie verschilt per model en generatie; controleer bij twijfel de handleiding van uw specifieke uitvoering.';
   }
   if (categorySlug === 'bosmaaiers') {
-    return 'Het serienummer kan zich bevinden op het motorhuis, ingeslagen op het carter of op de identificatiesticker van de machine of stuurboom. Verwijder vuil en vet voorzichtig om het nummer goed af te lezen. Veel STIHL-machines hebben een 9-cijferig serienummer. Een 11-cijferig STIHL onderdeelnummer identificeert een onderdeel, component of samenstelling en is niet het unieke serienummer van de complete machine. De exacte positie verschilt per model en bouwjaarrevisie.';
+    return 'Het serienummer van de bosmaaier kan zich bevinden op het motorhuis, ingeslagen op het carter of op de identificatiesticker van de machine of stuurboom. Verwijder vuil en vet voorzichtig om het nummer goed af te lezen. Veel STIHL-machines hebben een 9-cijferig serienummer. Een 11-cijferig STIHL onderdeelnummer identificeert een onderdeel, component of samenstelling en is niet het unieke serienummer van de complete machine. De exacte positie verschilt per model en bouwjaarrevisie.';
   }
   if (categorySlug === 'bladblazers') {
     return 'Het serienummer bevindt zich veelal op het motorblok of op de typeplaatsticker op de behuizing of het frame van de blazer. Zorg dat het oppervlak schoon is om het serienummer te onderscheiden van een 11-cijferig onderdeelnummer (dat een los onderdeel of samenstelling aanduidt). De exacte locatie verschilt per model en generatie.';
@@ -117,17 +117,27 @@ export function getFuelTypeCode(model) {
       ? model.power_source.toUpperCase()
       : (typeof model?.basic_classification?.power_source === 'string' ? model.basic_classification.power_source.toUpperCase() : null));
 
-  if (powerSource === 'BATTERY' || (rawFuelType && rawFuelType.startsWith('BATTERY'))) {
+  const engineType = typeof model?.engine_type === 'string'
+    ? model.engine_type.toUpperCase()
+    : (typeof model?.basic_classification?.engine_type === 'string' ? model.basic_classification.engine_type.toUpperCase() : null);
+  const fuelLabel = typeof model?.fuel_type_label === 'string' ? model.fuel_type_label : '';
+
+  if (powerSource === 'BATTERY' || (rawFuelType && rawFuelType.startsWith('BATTERY')) || /\baccu\b/i.test(fuelLabel)) {
     return 'BATTERY';
   }
-  if (powerSource === 'ELECTRIC' || (rawFuelType && rawFuelType.startsWith('ELECTRIC'))) {
+  if (powerSource === 'ELECTRIC' || powerSource === 'ELECTRIC_CORDED' || (rawFuelType && (rawFuelType.startsWith('ELECTRIC') || rawFuelType === 'MAINS_ELECTRIC' || rawFuelType === 'CORDED_ELECTRIC'))) {
     return 'ELECTRIC';
   }
-  if (powerSource === 'GASOLINE' || powerSource === 'PETROL' || rawFuelType === 'PETROL_2STROKE' || rawFuelType === 'PETROL_OIL_MIX') {
+  if (rawFuelType === 'PETROL_4MIX' || engineType === 'STIHL_4_MIX' || /4-MIX/i.test(fuelLabel)) {
+    return 'PETROL_4MIX';
+  }
+  if (rawFuelType === 'PETROL_2STROKE' || rawFuelType === 'PETROL_OIL_MIX' || engineType === 'COMBUSTION_2_STROKE') {
     return 'PETROL_2STROKE';
   }
-  if (rawFuelType === 'PETROL_4MIX') {
-    return 'PETROL_4MIX';
+  if (powerSource === 'GASOLINE' || powerSource === 'PETROL' || rawFuelType === 'PETROL') {
+    return model?.machine_type && /MOWER|TILLER|PUMP|SHREDDER/i.test(String(model.machine_type))
+      ? 'PETROL'
+      : 'PETROL_2STROKE';
   }
 
   // Phase 56L: Fallback to verified STIHL model-family drive resolution

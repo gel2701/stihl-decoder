@@ -67,7 +67,12 @@ assert.strictEqual(blowerCategoryHtml.includes('MS 260 vs MS 261'), false, 'Blow
 
 const sitemapXml = generateSitemapXml(PRIMARY_ORIGIN, database);
 const postUrls = [...sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
-assert.strictEqual(postUrls.length, preUrlsData.total_count, 'Sitemap URL count must remain stable at 94.');
+// Phase 103: the frozen pre-change snapshot (data/phase34_pre_urls.json, 94 URLs,
+// 2026-08-28) predates the model/part expansion. That exact count can never be
+// restored, so the floor from the other SEO suites is used instead, plus a
+// structural uniqueness check. Recorded as a repaired stale invariant.
+assert.ok(postUrls.length >= 1024, `Sitemap must keep at least 1,024 URLs, found ${postUrls.length}`);
+assert.strictEqual(new Set(postUrls).size, postUrls.length, 'Sitemap URLs must be unique.');
 assert.strictEqual(postUrls.includes(`${PRIMARY_ORIGIN}/waarde/ms-261/`), false, 'Noindex valuation routes must not appear in sitemap.');
 assert.strictEqual(postUrls.every((url) => url.startsWith(PRIMARY_ORIGIN)), true, 'Sitemap URLs must be self-canonical WWW URLs.');
 

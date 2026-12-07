@@ -3,7 +3,7 @@ import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { PRIMARY_HOST, PRIMARY_ORIGIN, SITE_URL, buildCanonicalUrl, getTrustedDeploymentHosts } from './src/config.js';
+import { PRIMARY_HOST, PRIMARY_ORIGIN, SITE_URL, buildCanonicalUrl, getTrustedDeploymentHosts, SITE_AUTHOR, SITE_CONTENT_REVIEWED } from './src/config.js';
 import {
   getDatabaseHealthSnapshot,
   getDatabasePath,
@@ -35,6 +35,7 @@ import { generateSeoAuditReport } from './src/components/SeoAuditEngine.js';
 import { renderInternalQualityDashboardHtml } from './src/components/InternalQualityDashboardTemplate.js';
 import { measureCatalogCoverage } from './scripts/measure_catalog_coverage.mjs';
 import { logStihlEvent, EVENT_TYPES } from './src/components/AnalyticsTracker.js';
+import { detectAutomatedClient } from './src/analytics/AffiliateClickIntegrity.js';
 import { renderBreadcrumbsHtml } from './src/components/Breadcrumbs.js';
 import { AffiliateOfferResolver } from './src/affiliate/AffiliateOfferResolver.js';
 import { defaultVerifiedOfferRegistry } from './src/affiliate/VerifiedOfferRegistry.js';
@@ -96,12 +97,38 @@ import {
 } from './src/publicationRules.js';
 import { getPartIndexationPilotList, isPartIndexationPilotEnabled } from './src/seo/PartIndexationPilot.js';
 import { isPartIndexable, getAllIndexablePartsList, getIndexablePartEntry } from './src/seo/PartIndexationRegistry.js';
+import {
+  getVerifiedPartsBySeries,
+  hasVerifiedIndexSeries,
+  getVerifiedIndexPartsForSeries
+} from './src/parts/VerifiedPartNumberIndex.js';
 import { installSiteAnalyticsResponseInjection } from './src/components/SiteAnalyticsInjector.js';
+import { installSecurityHeaders } from './src/components/SecurityHeaders.js';
+import { AUTHORITY_PAGES, renderAuthorityPageHtml } from './src/components/AuthorityPagesTemplate.js';
+import { generateLlmsTxt } from './src/components/LlmsTxtGenerator.js';
+import { collectDatabaseMonitorStats, DATABASE_MONITOR_PATH } from './src/databaseMonitor.js';
+import { renderDatabaseMonitorHtml } from './src/components/DatabaseMonitorTemplate.js';
+import { buildStructuredData } from './src/components/StructuredData.js';
+// Phase DE-1: German preview pages under /de/ (same data layer, German market).
+import {
+  renderGermanHomePage,
+  renderGermanModelSearchPage,
+  renderGermanModelPage,
+  renderGermanModelPartsPage,
+  renderGermanPartPage,
+  renderGermanDecoderPage,
+  renderGermanLegalPage,
+  renderGermanNotFoundPage
+} from './src/components/de/GermanPages.js';
+import { renderGermanImprintPage, renderGermanPrivacyPage } from './src/components/de/GermanLegalPages.js';
+import { isDePilotModel, isDeIndexApproved } from './src/i18n/dePublication.js';
+import { validateFeedbackSubmission, saveFeedbackEntry } from './src/feedback/FeedbackStore.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PORT = process.env.PORT || 3000;
 const publicEvidencePath = path.join(__dirname, 'data', 'public_evidence_facts.json');
+const verifiedSpecsPath = path.join(__dirname, 'data', 'verified_technical_specifications_registry.json');
 
 // Load database (JSON or SQLite fallback)
 const jsonPath = path.join(__dirname, 'data', 'stihl_database.json');
@@ -124,6 +151,16 @@ try {
 } catch (err) {
   database.public_evidence = null;
   console.error('⚠️ Could not load public_evidence_facts.json, continuing in canonical-only mode:', err.message);
+}
+
+try {
+  if (fs.existsSync(verifiedSpecsPath)) {
+    database.verified_specifications = JSON.parse(fs.readFileSync(verifiedSpecsPath, 'utf8'));
+    console.log(`✅ Verified technical specifications registry loaded (${database.verified_specifications.registry_model_count || 0} models).`);
+  }
+} catch (err) {
+  database.verified_specifications = null;
+  console.error('⚠️ Could not load verified_technical_specifications_registry.json:', err.message);
 }
 
 const MIME_TYPES = {
@@ -166,6 +203,9 @@ const PUBLIC_EXACT_FILES = new Set([
   '/src/modelRecommendations.js',
   '/src/publicEvidence.js',
   '/src/plantResolver.js',
+  '/src/TechnicalFieldResolver.js',
+  '/src/data/verifiedTechSpecsRegistry.js',
+  '/src/modelRelationships.js',
   '/src/ModelFamilyDriveRegistry.js',
   '/src/ModelMachineEligibilityRegistry.js',
   '/src/utils/qrCode.js'
@@ -190,6 +230,23 @@ function checkRateLimit(req) {
 const observationRateLimitMap = new Map();
 const OBS_RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const OBS_MAX_REQUESTS_PER_WINDOW = 10;
+
+// Phase 103: feedback/correction intake is rate limited per client to prevent abuse.
+const feedbackRateLimitMap = new Map();
+const FEEDBACK_RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const FEEDBACK_MAX_REQUESTS_PER_WINDOW = 5;
+
+function checkFeedbackRateLimit(req) {
+  const ip = getTrustedClientIp(req);
+  const now = Date.now();
+  const entry = feedbackRateLimitMap.get(ip);
+  if (!entry || (now - entry.startTime > FEEDBACK_RATE_LIMIT_WINDOW_MS)) {
+    feedbackRateLimitMap.set(ip, { count: 1, startTime: now });
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > FEEDBACK_MAX_REQUESTS_PER_WINDOW;
+}
 
 function getTrustedClientIp(req) {
   // On Render deployments, Render sets the first X-Forwarded-For entry to the verified client IP.
@@ -317,6 +374,7 @@ function isSameOriginRequest(req) {
 
 const server = http.createServer(async (req, res) => {
   installSiteAnalyticsResponseInjection(res, process.env.NODE_ENV === 'test' && new URL(req.url, 'http://localhost').searchParams.get('test') === '1');
+  installSecurityHeaders(res);
   try {
   const forwardedHost = (req.headers['x-forwarded-host'] || req.headers.host || PRIMARY_HOST).toLowerCase();
   const forwardedProto = (req.headers['x-forwarded-proto'] || 'https').toLowerCase();
@@ -338,6 +396,14 @@ const server = http.createServer(async (req, res) => {
     const sitemapXml = generateSitemapXml(PRIMARY_ORIGIN, database);
     res.writeHead(200, { 'Content-Type': 'application/xml; charset=UTF-8', 'X-Robots-Tag': 'noindex' });
     res.end(sitemapXml);
+    return;
+  }
+
+  // 1b. Dynamic Route: GET /llms.txt (experimental AI-crawler index, Phase 103)
+  if (pathname === '/llms.txt') {
+    const llmsTxt = generateLlmsTxt(database, PRIMARY_ORIGIN);
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=UTF-8', 'X-Robots-Tag': 'noindex' });
+    res.end(llmsTxt);
     return;
   }
 
@@ -374,6 +440,118 @@ const server = http.createServer(async (req, res) => {
 
 
 
+  // 2c. Phase DE-1: German preview under /de/.
+  //
+  // One application, one parts database. These routes reuse the canonical data
+  // and the shared affiliate resolver, and evaluate offers against the German
+  // delivery market only. The Dutch routes below are untouched.
+  // Every German page answers with X-Robots-Tag: noindex until the editorial
+  // gate DE_INDEX_APPROVED is opened.
+  if (pathname === '/de' || pathname === '/de/' || pathname.startsWith('/de/')) {
+    const germanHeaders = { 'Content-Type': 'text/html; charset=UTF-8' };
+    if (!isDeIndexApproved()) {
+      germanHeaders['X-Robots-Tag'] = 'noindex, follow';
+    }
+    const sendGermanHtml = (html, status = 200) => {
+      res.writeHead(status, germanHeaders);
+      res.end(html);
+      return;
+    };
+
+    if (pathname === '/de') {
+      res.writeHead(301, { Location: `${PRIMARY_ORIGIN}/de/` });
+      res.end();
+      return;
+    }
+
+    if (pathname === '/de/') {
+      sendGermanHtml(renderGermanHomePage(database));
+      return;
+    }
+
+    // Canonical trailing-slash form for the fixed German entry points.
+    if (pathname === '/de/modelle' || pathname === '/de/seriennummer' || pathname === '/de/rechtliches' ||
+        pathname === '/de/impressum' || pathname === '/de/datenschutz') {
+      res.writeHead(301, { Location: `${PRIMARY_ORIGIN}${pathname}/` });
+      res.end();
+      return;
+    }
+
+    if (pathname === '/de/modelle/') {
+      sendGermanHtml(renderGermanModelSearchPage(database, {
+        query: urlObj.searchParams.get('q') || '',
+        category: urlObj.searchParams.get('kategorie') || ''
+      }));
+      return;
+    }
+
+    if (pathname === '/de/seriennummer/') {
+      sendGermanHtml(renderGermanDecoderPage(database, { input: urlObj.searchParams.get('nr') || '' }));
+      return;
+    }
+
+    if (pathname === '/de/rechtliches/') {
+      sendGermanHtml(renderGermanLegalPage());
+      return;
+    }
+
+    // Phase DE-3: full Anbieterkennzeichnung (§ 5 DDG) and Datenschutzerklärung.
+    // Both read the operator identity from the environment; a missing mandatory
+    // field is rendered as a visible blocker, never as an invented value.
+    if (pathname === '/de/impressum/') {
+      sendGermanHtml(renderGermanImprintPage());
+      return;
+    }
+
+    if (pathname === '/de/datenschutz/') {
+      sendGermanHtml(renderGermanPrivacyPage());
+      return;
+    }
+
+    if (pathname.startsWith('/de/ersatzteil/')) {
+      const rawGermanPart = pathname.slice('/de/ersatzteil/'.length).replace(/\/$/, '');
+      const germanPartDigits = rawGermanPart.replace(/[^0-9]/g, '');
+      if (germanPartDigits.length === 11) {
+        const resolvedGermanPart = PartCatalogResolver.resolvePartNumber(germanPartDigits, database);
+        const html = renderGermanPartPage(germanPartDigits, database);
+        sendGermanHtml(html, resolvedGermanPart ? 200 : 404);
+        return;
+      }
+      sendGermanHtml(renderGermanNotFoundPage({ path: pathname }), 404);
+      return;
+    }
+
+    // /de/:category/:slug/ and /de/:category/:slug/ersatzteile/
+    const germanParts = pathname.split('/').filter(Boolean);
+    if (germanParts.length === 3 || germanParts.length === 4) {
+      const germanCategorySlug = germanParts[1];
+      const germanModelSlug = germanParts[2];
+      const germanPartsSegment = germanParts[3] || null;
+      const germanModel = findModelBySlug(germanModelSlug, database);
+
+      if (germanModel && getSafeCategorySlug(germanModel) === germanCategorySlug && isDePilotModel(germanModel)) {
+        if (!germanPartsSegment) {
+          logStihlEvent(EVENT_TYPES.MODEL_PAGE_VIEW, {
+            model: germanModel.model_name,
+            model_slug: germanModelSlug,
+            page_path: pathname,
+            locale: 'de-DE',
+            market: 'DE'
+          }, req.headers['user-agent']);
+          sendGermanHtml(renderGermanModelPage(germanModel, database));
+          return;
+        }
+        if (germanPartsSegment === 'ersatzteile') {
+          sendGermanHtml(renderGermanModelPartsPage(germanModel, database));
+          return;
+        }
+      }
+    }
+
+    sendGermanHtml(renderGermanNotFoundPage({ path: pathname }), 404);
+    return;
+  }
+
   // 3. REST API v1: POST /api/v1/decode
   if (pathname === '/api/v1/decode' && req.method === 'POST') {
     if (checkRateLimit(req)) {
@@ -401,6 +579,44 @@ const server = http.createServer(async (req, res) => {
   }
 
   // 4. REST API Lead Submission MVP Routes (Deprecated / Decommissioned in Phase 49A)
+  // 5a-ter. REST API: POST /api/v1/feedback (Phase 103 correction & feedback intake)
+  if (pathname === '/api/v1/feedback') {
+    if (req.method !== 'POST') {
+      res.writeHead(405, { 'Content-Type': 'application/json; charset=UTF-8', 'Allow': 'POST' });
+      res.end(JSON.stringify({ success: false, error: 'METHOD_NOT_ALLOWED' }));
+      return;
+    }
+
+    if (checkFeedbackRateLimit(req)) {
+      res.writeHead(429, { 'Content-Type': 'application/json; charset=UTF-8' });
+      res.end(JSON.stringify({ success: false, error: 'Te veel meldingen. Probeer het later opnieuw.' }));
+      return;
+    }
+
+    const feedbackBody = await readJsonBody(req, res);
+    if (feedbackBody === null) return;
+
+    const validation = validateFeedbackSubmission(feedbackBody);
+    if (!validation.ok) {
+      res.writeHead(400, { 'Content-Type': 'application/json; charset=UTF-8' });
+      res.end(JSON.stringify({ success: false, error: validation.errors.join('; ') }));
+      return;
+    }
+
+    const stored = saveFeedbackEntry(validation.entry);
+    if (!stored.stored) {
+      console.error('[feedback] could not persist submission:', stored.error);
+      res.writeHead(500, { 'Content-Type': 'application/json; charset=UTF-8' });
+      res.end(JSON.stringify({ success: false, error: 'Melding kon niet worden opgeslagen.' }));
+      return;
+    }
+
+    console.log(`[feedback] stored ${validation.entry.type} submission ${stored.id}`);
+    res.writeHead(202, { 'Content-Type': 'application/json; charset=UTF-8' });
+    res.end(JSON.stringify({ success: true, id: stored.id, persistent: stored.persistent }));
+    return;
+  }
+
   if (pathname === '/api/v1/leads/repair' || pathname === '/api/v1/leads/sell') {
     res.writeHead(410, { 'Content-Type': 'application/json; charset=UTF-8', 'Access-Control-Allow-Origin': '*' });
     res.end(JSON.stringify({ success: false, error: 'SERVICE_NOT_AVAILABLE' }));
@@ -769,6 +985,56 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // 5a-bis. Editorial authority pages (E-E-A-T, Phase 103)
+  const authorityMatch = /^\/([a-z-]+)\/?$/.exec(pathname);
+  if (authorityMatch) {
+    const authorityPage = AUTHORITY_PAGES.find((page) => page.slug === authorityMatch[1]);
+    if (authorityPage) {
+      if (!pathname.endsWith('/')) {
+        res.writeHead(301, { 'Location': `${PRIMARY_ORIGIN}/${authorityPage.slug}/` });
+        res.end();
+        return;
+      }
+      const authorityCanonical = `${PRIMARY_ORIGIN}/${authorityPage.slug}/`;
+      const authorityJsonLd = buildStructuredData({
+        pageType: 'authority',
+        authoritySlug: authorityPage.slug,
+        pageTitle: authorityPage.title,
+        pageDescription: authorityPage.description,
+        dateModified: SITE_CONTENT_REVIEWED,
+        breadcrumbs: [
+          { name: 'Home', url: '/' },
+          { name: authorityPage.navLabel || authorityPage.title, url: `/${authorityPage.slug}/` }
+        ],
+        url: authorityCanonical
+      });
+      const authorityHtml = renderAuthorityPageHtml(authorityPage.slug, {
+        origin: PRIMARY_ORIGIN,
+        jsonLd: authorityJsonLd
+      });
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=UTF-8' });
+      res.end(authorityHtml);
+      return;
+    }
+  }
+
+  // 5a-ter. Public Database Monitor (Phase 104, real coverage numbers only)
+  if (pathname === DATABASE_MONITOR_PATH || pathname === DATABASE_MONITOR_PATH.replace(/\/$/, '')) {
+    if (!pathname.endsWith('/')) {
+      res.writeHead(301, { Location: `${PRIMARY_ORIGIN}${DATABASE_MONITOR_PATH}` });
+      res.end();
+      return;
+    }
+    const monitorStats = collectDatabaseMonitorStats(database);
+    const monitorHtml = renderDatabaseMonitorHtml(monitorStats, PRIMARY_ORIGIN);
+    res.writeHead(200, {
+      'Content-Type': 'text/html; charset=UTF-8',
+      'Cache-Control': 'public, max-age=300'
+    });
+    res.end(monitorHtml);
+    return;
+  }
+
   // 5b. Privacy Policy & Cookie Statement (Phase 59B Legal Compliance Route)
   if (pathname === '/privacy' || pathname === '/privacy/' || pathname === '/cookiebeleid' || pathname === '/cookiebeleid/') {
     const html = renderPrivacyPolicyHtml(PRIMARY_ORIGIN);
@@ -873,11 +1139,15 @@ const server = http.createServer(async (req, res) => {
       const offerType = data.offer_type || (isProductVerified ? 'MANUAL_ASIN' : 'SEARCH_LINK');
       const linkType = data.link_type || (offerType === 'MANUAL_ASIN' ? 'DIRECT_ASIN' : 'SEARCH_FALLBACK');
 
-      const isTestClick = process.env.NODE_ENV === 'test' && data.is_test === 1;
       const rawOfferPos = Number(data.offer_position);
       const offerPosition = Number.isInteger(rawOfferPos) && rawOfferPos > 0 && rawOfferPos <= 50 ? rawOfferPos : null;
 
       const ua = req.headers['user-agent'] || '';
+      // Phase 105: geautomatiseerd verkeer (WebDriver, automation-UA, verborgen
+      // pagina) wordt als testmeting opgeslagen en nooit als commerciële klik.
+      const automation = detectAutomatedClient({ userAgent: ua, visibilityState: data.visibility_state || 'visible' });
+      const automationReason = automation.automated ? automation.reasons.join('+') : null;
+      const isTestClick = automation.automated || (process.env.NODE_ENV === 'test' && data.is_test === 1);
       const isMobileUa = /mobile|android|iphone|ipad|ipod|blackberry|opera mini|iemobile/i.test(ua);
       const deviceType = data.device_type || (isMobileUa ? 'mobile' : 'desktop');
       const placement = data.placement || (isProductVerified ? 'verified_product_card' : 'search_fallback');
@@ -904,6 +1174,9 @@ const server = http.createServer(async (req, res) => {
         is_mobile: deviceType === 'mobile',
         seo_tier: data.seo_tier || null,
         commercial_tier: data.commercial_tier || null,
+        offer_reference: data.offer_reference || null,
+        condition: data.condition || null,
+        automation_reason: automationReason,
         event_id: data.event_id || null
       }, req.headers['user-agent'], isTestClick);
 
@@ -933,6 +1206,9 @@ const server = http.createServer(async (req, res) => {
         is_mobile: deviceType === 'mobile',
         seo_tier: data.seo_tier || null,
         commercial_tier: data.commercial_tier || null,
+        offer_reference: data.offer_reference || null,
+        condition: data.condition || null,
+        automation_reason: automationReason,
         event_id: data.event_id ? `${data.event_id}_spec` : null
       }, req.headers['user-agent'], isTestClick);
 
@@ -1053,7 +1329,8 @@ const server = http.createServer(async (req, res) => {
           return;
         }
         const selectedConfig = urlObj.searchParams.get('config') || null;
-        const partsHtml = renderModelPartsPageHtml(targetModel, database, PRIMARY_ORIGIN, { configurationKey: selectedConfig });
+        const selectedVariant = urlObj.searchParams.get('variant') || null;
+        const partsHtml = renderModelPartsPageHtml(targetModel, database, PRIMARY_ORIGIN, { configurationKey: selectedConfig, variantKey: selectedVariant });
         logStihlEvent(EVENT_TYPES.PART_SEARCH, { model: targetModel.model_name }, req.headers['user-agent']);
         res.writeHead(200, { 'Content-Type': 'text/html; charset=UTF-8' });
         res.end(partsHtml);
@@ -1282,7 +1559,8 @@ const server = http.createServer(async (req, res) => {
     const seriesCode = rawTarget.replace(/^stihl-/, '');
     const hasSeries = Boolean(
       (database.part_family_prefixes && database.part_family_prefixes[seriesCode]) ||
-      (database.models || []).some((model) => model.series_code === seriesCode)
+      (database.models || []).some((model) => model.series_code === seriesCode) ||
+      hasVerifiedIndexSeries(seriesCode)
     );
     if (!hasSeries) {
       // Check if it resolves to a canonical part number directly
@@ -1463,14 +1741,20 @@ const server = http.createServer(async (req, res) => {
 
 
 function renderPartNumberHubHtml(database, baseUrl) {
-  const seriesCodes = getCanonicalPartSeriesCodes(database);
+  const verifiedSeries = getVerifiedPartsBySeries();
+  const seriesCodes = [...new Set([...getCanonicalPartSeriesCodes(database), ...verifiedSeries.keys()])].sort();
   const seriesCards = seriesCodes.map((code) => {
     const models = (database.models || []).filter((m) => m.series_code === code);
+    const verifiedPartCount = (verifiedSeries.get(code) || []).length;
     const modelPreview = models.slice(0, 3).map((m) => m.model_name).join(', ') + (models.length > 3 ? '...' : '');
+    const preview = modelPreview || (verifiedPartCount > 0
+      ? `${verifiedPartCount} geverifieerde onderdelen met actieve aanbieding`
+      : 'STIHL Machines');
     return `
       <a href="/onderdeelnummer/stihl-${code}/" class="bg-gray-950 p-3 rounded-xl border border-gray-800 hover:border-orange-500 block">
         <span class="font-mono font-bold text-orange-400">Serie ${code}</span>
-        <span class="text-gray-400 block text-2xs truncate">${modelPreview || 'STIHL Machines'}</span>
+        <span class="text-gray-400 block text-2xs truncate">${preview}</span>
+        ${verifiedPartCount > 0 ? `<span class="text-2xs text-emerald-400 block">${verifiedPartCount} geverifieerde onderdelen</span>` : ''}
       </a>
     `;
   }).join('');
@@ -1558,7 +1842,7 @@ ${JSON.stringify(jsonLd, null, 2)}
       <div class="space-y-2">
         <h1 class="text-3xl font-extrabold text-white">STIHL Onderdeelnummer Opzoeken & Onderdelengids</h1>
         <p class="text-xs text-gray-300">
-          STIHL onderdeelnummers (11 cijfers) beginnen met een 4-cijferige serie-prefix die de machinetechnische familie aanduidt.
+          STIHL onderdeelnummers (11 cijfers) beginnen met een 4-cijferige serie-prefix die de machinetechnische familie aanduidt. Deze pagina is de ingang van de STIHL onderdelen catalogus: doorzoek de onderdelenlijst per serie, of gebruik de centrale onderdelenzoeker om een STIHL onderdeelnummer op te zoeken en te zien bij welke modellen het past. Een onderdeelnummer is iets anders dan het serienummer van de machine; controleer dat serienummer via de decoder op de homepage.
         </p>
         <div class="mt-3 p-4 rounded-xl bg-gradient-to-r from-orange-950/40 to-gray-900 border border-orange-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
           <div>
@@ -1639,7 +1923,7 @@ function renderPartNumberSeriesHtml(seriesCode, database, baseUrl) {
           </li>`;
         }).join('')}
       </ul>`
-    : `<p class="text-gray-400 text-xs italic">Voor deze serie is momenteel nog geen betrouwbare modelkoppeling beschikbaar in de database.</p>`;
+    : `<p class="text-gray-400 text-xs italic">Voor deze serie is momenteel nog geen betrouwbare modelkoppeling beschikbaar in de database. De geverifieerde onderdeelnummers hieronder zijn wel rechtstreeks te openen via hun eigen onderdelennummer.</p>`;
 
   const breadcrumbs = [
     { name: 'Home', url: '/' },
@@ -1684,10 +1968,21 @@ function renderPartNumberSeriesHtml(seriesCode, database, baseUrl) {
     ]
   };
 
-  const seriesParts = getAllIndexablePartsList().filter(p => p.part_number.startsWith(seriesCode));
+  const indexableSeriesParts = getAllIndexablePartsList().filter(p => p.part_number.startsWith(seriesCode));
+  const listedPartNumbers = new Set(indexableSeriesParts.map(p => p.part_number));
+  const extraVerifiedParts = getVerifiedIndexPartsForSeries(seriesCode)
+    .filter(p => !listedPartNumbers.has(p.part_number))
+    .map(p => ({
+      part_number: p.part_number,
+      part_number_display: p.part_number_display,
+      clean_name: p.part_name,
+      category: p.amazon_active && p.ebay_active ? 'Amazon & eBay' : (p.amazon_active ? 'Amazon' : 'eBay')
+    }));
+  const seriesParts = [...indexableSeriesParts, ...extraVerifiedParts];
   const seriesPartsHtml = seriesParts.length > 0 ? `
       <div class="bg-gray-950 p-4 rounded-xl border border-gray-800 text-xs space-y-3">
         <h3 class="font-bold text-white text-sm">Gedocumenteerde Onderdelen in Serie ${seriesCode}:</h3>
+        <p class="text-2xs text-gray-400 leading-relaxed">Onderdelen met een gecontroleerde actieve aanbieding open je rechtstreeks via hun eigen onderdeelnummer. Deze index maakt onderdelen bereikbaar; hij claimt geen modelcompatibiliteit.</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           ${seriesParts.map(p => `
             <div class="bg-gray-900/70 p-3 rounded-lg border border-gray-800 flex justify-between items-center">

@@ -10,10 +10,12 @@ import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
 import { PartNormalizer } from '../parts/PartNormalizer.js';
 import { getSafeModelPath } from '../publicationRules.js';
 import { AffiliateOfferResolver } from '../affiliate/AffiliateOfferResolver.js';
+import { resolveVerifiedReplacementForPart } from '../affiliate/SupersessionOfferResolver.js';
 import { renderAffiliateDisclosureHtml } from '../affiliate/AffiliateDisclosure.js';
 import { isPartIndexable, getIndexablePartEntry } from '../seo/PartIndexationRegistry.js';
 import { isPartIndexationPilotEnabled, getPartIndexationPilotEntry } from '../seo/PartIndexationPilot.js';
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
+import { getVerifiedIndexedPart } from '../parts/VerifiedPartNumberIndex.js';
 
 export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = null, baseUrl = PRIMARY_ORIGIN) {
   let resolved = null;
@@ -181,16 +183,34 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
       noticeText = `Volgens officiële STIHL technische documentatie (${supersession.source_document || 'TI'}) is dit onderdeelnummer <strong>vervangen door</strong>: ${targetLinkHtml}.`;
     }
 
+    const replacementRes = resolveVerifiedReplacementForPart(resolved.part_number);
+    const replacementOffersHtml = (replacementRes.has_supersession && replacementRes.replacement_offers.length > 0)
+      ? `<div id="officiele-vervanger" class="mt-3 pt-3 border-t border-amber-500/20 space-y-2">
+          <div class="text-2xs font-bold text-amber-200 uppercase tracking-wide">Bewezen officiële vervanger (${replacementRes.to_part_formatted} — vervangt ${formattedPartNo})</div>
+          <p class="text-2xs text-gray-300 leading-relaxed">${replacementRes.difference_summary_nl}</p>
+          <div class="flex flex-wrap gap-2">
+            ${replacementRes.replacement_offers.slice(0, 4).map((ro, idx) => `
+              <a href="${ro.url}" target="_blank" rel="sponsored nofollow noopener"
+                data-part-number="${resolved.part_number}" data-replacement-part="${ro.replacement_part_number}" data-provider="${ro.provider}" data-marketplace="${ro.marketplace}" data-offer-type="VERIFIED_REPLACEMENT" data-offer-position="${idx + 1}"
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-amber-600/90 hover:bg-amber-500 text-white font-bold text-xs transition">
+                <span>${ro.label}</span>
+                <span aria-hidden="true">↗</span>
+              </a>`).join('')}
+          </div>
+        </div>`
+      : '';
+
     if (noticeText) {
       supersessionHtml = `
     <!-- Superseded Part Notice Banner -->
     <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-3 text-left">
       <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center shrink-0">ℹ</div>
-      <div class="space-y-1">
+      <div class="space-y-1 flex-1">
         <div class="text-sm font-bold text-amber-300">Vervangen onderdeelnummer</div>
         <p class="text-xs text-gray-300 leading-relaxed">
           ${noticeText}
         </p>
+        ${replacementOffersHtml}
       </div>
     </div>`;
     }
@@ -298,6 +318,9 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
       <p class="text-xs text-gray-400 leading-relaxed max-w-3xl">
         Canonieke referentie voor STIHL onderdeelnummer <strong>${formattedPartNo}</strong>. Controleer altijd het typeplaatje en de specifieke machine-uitvoering vóór montage.
       </p>
+      ${getVerifiedIndexedPart(resolved.part_number) ? `<p class="text-xs">
+        <a href="/onderdeelnummer/stihl-${resolved.part_number.slice(0, 4)}/" class="text-orange-400 font-semibold hover:underline">Alle geverifieerde onderdelen in serie ${resolved.part_number.slice(0, 4)} →</a>
+      </p>` : ''}
     </header>
     <!-- Compact purchase actions: visible immediately on mobile before technical details. -->
     ${offers.length > 0 ? `
@@ -483,7 +506,7 @@ ${supersessionHtml}
                   data-offer-type="${offerType}"
                   data-offer-position="${offerPosition}"
                   data-placement="${placement}"
-                  onclick="if(window.handleAffiliateClick){window.handleAffiliateClick(this, event, {provider: '${providerId}', marketplace: '${marketplace}', part_number: '${resolved.part_number}', offer_type: '${offerType}', offer_position: ${offerPosition}, query_variant: '${offer.query_variant || ''}', asin_if_known: '${offer.asin || ''}', product_verified: true, placement: '${placement}', page_path: window.location.pathname, section_context: '${safePrimarySec}', wave_identifier: '${waveIdentifier}', seo_tier: '${indexEntry?.seo_tier || (isIndexable ? 'SEO_TIER_A' : 'SEO_TIER_C')}', commercial_tier: '${indexEntry?.commercial_tier || 'COMMERCIAL_UNKNOWN'}'});} if(window.trackStihlEvent){window.trackStihlEvent('affiliate_click', {provider: '${providerId}', marketplace: '${marketplace}', part_number: '${resolved.part_number}', offer_type: '${offerType}', offer_position: ${offerPosition}, query_variant: '${offer.query_variant || ''}', asin_if_known: '${offer.asin || ''}', product_verified: true, placement: '${placement}', page_path: window.location.pathname, section_context: '${safePrimarySec}', wave_identifier: '${waveIdentifier}', seo_tier: '${indexEntry?.seo_tier || (isIndexable ? 'SEO_TIER_A' : 'SEO_TIER_C')}', commercial_tier: '${indexEntry?.commercial_tier || 'COMMERCIAL_UNKNOWN'}'});}"
+                  onclick="if(window.handleAffiliateClick){window.handleAffiliateClick(this, event, {provider: '${providerId}', marketplace: '${marketplace}', part_number: '${resolved.part_number}', offer_type: '${offerType}', offer_position: ${offerPosition}, query_variant: '${offer.query_variant || ''}', asin_if_known: '${offer.asin || ''}', product_verified: true, condition: '${oemLabel.indexOf('Origineel') === 0 ? 'ORIGINAL' : 'AFTERMARKET'}', placement: '${placement}', page_path: window.location.pathname, section_context: '${safePrimarySec}', wave_identifier: '${waveIdentifier}', seo_tier: '${indexEntry?.seo_tier || (isIndexable ? 'SEO_TIER_A' : 'SEO_TIER_C')}', commercial_tier: '${indexEntry?.commercial_tier || 'COMMERCIAL_UNKNOWN'}'});} if(window.trackStihlEvent){window.trackStihlEvent('affiliate_click', {provider: '${providerId}', marketplace: '${marketplace}', part_number: '${resolved.part_number}', offer_type: '${offerType}', offer_position: ${offerPosition}, query_variant: '${offer.query_variant || ''}', asin_if_known: '${offer.asin || ''}', product_verified: true, condition: '${oemLabel.indexOf('Origineel') === 0 ? 'ORIGINAL' : 'AFTERMARKET'}', placement: '${placement}', page_path: window.location.pathname, section_context: '${safePrimarySec}', wave_identifier: '${waveIdentifier}', seo_tier: '${indexEntry?.seo_tier || (isIndexable ? 'SEO_TIER_A' : 'SEO_TIER_C')}', commercial_tier: '${indexEntry?.commercial_tier || 'COMMERCIAL_UNKNOWN'}'});}"
                 >
                   <span>${buttonText}</span>
                   <span aria-hidden="true">↗</span>
@@ -520,7 +543,7 @@ ${supersessionHtml}
               data-offer-type="SEARCH_LINK"
               data-offer-position="${offerPosition}"
               data-placement="search_fallback"
-              onclick="if(window.handleAffiliateClick){window.handleAffiliateClick(this, event, {provider: '${providerId}', marketplace: '${marketplace}', part_number: '${resolved.part_number}', offer_type: 'SEARCH_LINK', offer_position: ${offerPosition}, query_variant: '${offer.query_variant || ''}', asin_if_known: '', product_verified: false, placement: 'search_fallback', page_path: window.location.pathname, section_context: '${safePrimarySec}', wave_identifier: '${waveIdentifier}', seo_tier: '${indexEntry?.seo_tier || (isIndexable ? 'SEO_TIER_A' : 'SEO_TIER_C')}', commercial_tier: '${indexEntry?.commercial_tier || 'COMMERCIAL_UNKNOWN'}'});} if(window.trackStihlEvent){window.trackStihlEvent('affiliate_click', {provider: '${providerId}', marketplace: '${marketplace}', part_number: '${resolved.part_number}', offer_type: 'SEARCH_LINK', offer_position: ${offerPosition}, query_variant: '${offer.query_variant || ''}', asin_if_known: '', product_verified: false, placement: 'search_fallback', page_path: window.location.pathname, section_context: '${safePrimarySec}', wave_identifier: '${waveIdentifier}', seo_tier: '${indexEntry?.seo_tier || (isIndexable ? 'SEO_TIER_A' : 'SEO_TIER_C')}', commercial_tier: '${indexEntry?.commercial_tier || 'COMMERCIAL_UNKNOWN'}'});}"
+              onclick="if(window.handleAffiliateClick){window.handleAffiliateClick(this, event, {provider: '${providerId}', marketplace: '${marketplace}', part_number: '${resolved.part_number}', offer_type: 'SEARCH_LINK', offer_position: ${offerPosition}, query_variant: '${offer.query_variant || ''}', asin_if_known: '', product_verified: false, condition: 'UNKNOWN', placement: 'search_fallback', page_path: window.location.pathname, section_context: '${safePrimarySec}', wave_identifier: '${waveIdentifier}', seo_tier: '${indexEntry?.seo_tier || (isIndexable ? 'SEO_TIER_A' : 'SEO_TIER_C')}', commercial_tier: '${indexEntry?.commercial_tier || 'COMMERCIAL_UNKNOWN'}'});} if(window.trackStihlEvent){window.trackStihlEvent('affiliate_click', {provider: '${providerId}', marketplace: '${marketplace}', part_number: '${resolved.part_number}', offer_type: 'SEARCH_LINK', offer_position: ${offerPosition}, query_variant: '${offer.query_variant || ''}', asin_if_known: '', product_verified: false, condition: 'UNKNOWN', placement: 'search_fallback', page_path: window.location.pathname, section_context: '${safePrimarySec}', wave_identifier: '${waveIdentifier}', seo_tier: '${indexEntry?.seo_tier || (isIndexable ? 'SEO_TIER_A' : 'SEO_TIER_C')}', commercial_tier: '${indexEntry?.commercial_tier || 'COMMERCIAL_UNKNOWN'}'});}"
             >
               <span>${buttonText} ↗</span>
             </a>
@@ -536,13 +559,17 @@ ${supersessionHtml}
     <section class="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-5 text-xs text-amber-200 space-y-2">
       <h2 class="font-bold text-amber-400 text-sm">Controleer compatibiliteit vóór aankoop</h2>
       <p class="leading-relaxed">
-        Dit onderdeel is gedocumenteerd voor ${compatibleModels.length} STIHL model${compatibleModels.length === 1 ? '' : 'len'}. Controleer altijd het typeplaatje, de exacte machine-uitvoering en het serienummer.
+        ${compatibleModels.length > 0
+          ? `Dit onderdeel is gedocumenteerd voor ${compatibleModels.length} STIHL model${compatibleModels.length === 1 ? '' : 'len'}. Controleer altijd het typeplaatje, de exacte machine-uitvoering en het serienummer.`
+          : `Voor dit onderdeelnummer is nog geen bewezen modelkoppeling geregistreerd. Het nummer staat wel in de canonieke STIHL-onderdelencatalogus en heeft een gecontroleerde actieve aanbieding. Controleer altijd het onderdeelnummer en het typeplaatje van uw machine.`}
       </p>
       ${/service\s*kit|onderhoudset/i.test(displayPartName || '') ? `
       <p class="text-amber-100/90 leading-relaxed">
         <strong>Servicekit:</strong> deze set bevat meerdere onderdelen en is niet automatisch universeel passend. Controleer de variant en de exacte inhoud van de kit voor jouw machine-uitvoering vóór aankoop.
       </p>` : ''}
-      <a href="#geschikte-modellen" class="inline-block text-amber-300 underline font-semibold hover:text-amber-200">Bekijk de volledige lijst geschikte modellen →</a>
+      ${compatibleModels.length > 0
+        ? `<a href="#geschikte-modellen" class="inline-block text-amber-300 underline font-semibold hover:text-amber-200">Bekijk de volledige lijst geschikte modellen →</a>`
+        : `<a href="/onderdeelnummer/stihl-${resolved.part_number.slice(0, 4)}/" class="inline-block text-amber-300 underline font-semibold hover:text-amber-200">Bekijk onderdeelnummers in serie ${resolved.part_number.slice(0, 4)} →</a>`}
     </section>
 
     <!-- Compact technical reference -->
@@ -723,7 +750,34 @@ ${supersessionHtml}
             el.dataset.clickedRecently = '1';
             setTimeout(function() { el.dataset.clickedRecently = '0'; }, 1200);
           }
-          var isTest = window.location.search.indexOf('test=1') !== -1 || Boolean(data && data.is_test);
+          // Phase 105: geautomatiseerde browsers, crawlers en verborgen pagina's
+          // worden nooit als commerciële klik geregistreerd. De klik gaat gewoon
+          // door naar de marketplace; alleen de meting wordt als test gemarkeerd.
+          var automated = false;
+          var visibilityState = 'visible';
+          var automationReason = null;
+          try {
+            visibilityState = (typeof document !== 'undefined' && document && document.visibilityState) ? document.visibilityState : 'visible';
+            if (typeof navigator !== 'undefined' && navigator && navigator.webdriver === true) {
+              automationReason = 'WEBDRIVER_FLAG';
+            } else if (typeof navigator !== 'undefined' && navigator && /playwright|puppeteer|headlesschrome|headless firefox|lighthouse|internal-test|selenium|webdriverio/i.test(navigator.userAgent || '')) {
+              automationReason = 'AUTOMATION_USER_AGENT';
+            } else if (visibilityState === 'hidden' || (typeof document !== 'undefined' && document && document.hidden === true)) {
+              visibilityState = 'hidden';
+              automationReason = 'HIDDEN_PAGE';
+            }
+            automated = automationReason !== null;
+          } catch (e) {
+            automated = false;
+          }
+          var offerReference = null;
+          try {
+            var referenceMatch = el && typeof el.href === 'string' ? /\\/itm\\/(\\d{6,})/.exec(el.href) : null;
+            if (referenceMatch) offerReference = referenceMatch[1];
+          } catch (e) {
+            offerReference = null;
+          }
+          var isTest = automated || window.location.search.indexOf('test=1') !== -1 || Boolean(data && data.is_test);
           var isMobile = /mobile|android|iphone|ipad|ipod|blackberry|opera mini|iemobile/i.test(navigator.userAgent || '');
           var deviceType = isMobile ? 'mobile' : 'desktop';
           var placement = data.placement || (Boolean(data.product_verified) ? 'verified_product_card' : 'search_fallback');
@@ -738,6 +792,7 @@ ${supersessionHtml}
             offer_position: (data && data.offer_position != null) ? Number(data.offer_position) : null,
             asin_if_known: data.asin_if_known || null,
             product_verified: Boolean(data.product_verified),
+            condition: data.condition || null,
             destination_url: el ? el.href : null,
             query_variant: data.query_variant || null,
             section_context: data.section_context || null,
@@ -749,6 +804,9 @@ ${supersessionHtml}
             placement: placement,
             device_type: deviceType,
             is_mobile: isMobile,
+            offer_reference: offerReference,
+            visibility_state: visibilityState,
+            automation_reason: automationReason,
             is_test: isTest ? 1 : 0
           });
           if (navigator.sendBeacon) {

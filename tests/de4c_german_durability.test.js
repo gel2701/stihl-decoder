@@ -1,0 +1,421 @@
+/**
+ * tests/de4c_german_durability.test.js
+ *
+ * Phase DE-4C — contract tests for the durable German delivery evidence:
+ *  - freshness is measured per record, and expired proof is never "usable",
+ *  - a refresh only queries the part numbers whose proof is due,
+ *  - new proof is accepted only from a successful HTTP 200 German search that
+ *    actually returned that listing,
+ *  - a refresh never adds, removes or rewrites Dutch facts, prices or URLs,
+ *  - without API access nothing is written and expired proof stays expired,
+ *  - the commit audit detects duplicates and mixed marketplace parameters.
+ *
+ * Run: node tests/de4c_german_durability.test.js
+ */
+
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const rootDir = path.resolve(__dirname, '..');
+
+const {
+  classifyGermanEvidence,
+  summarizeGermanEvidence,
+  planGermanEvidenceRefresh,
+  applyGermanEvidenceRefreshResult,
+  shouldAcceptRefreshedEvidence,
+  resolveRefreshBudget,
+  isEvidenceRefreshDue,
+  germanEvidenceOffers
+} = await import('../src/affiliate/DeEvidenceRefresh.js');
+
+const {
+  runGermanEvidenceRefresh
+} = await import('../scripts/de4c_refresh_de_evidence.mjs');
+
+const {
+  auditGermanEvidenceStore,
+  auditGermanAffiliateUrl
+} = await import('../scripts/de4c_evidence_audit.mjs');
+
+const NOW = Date.parse('2026-12-07T00:00:00Z');
+const DAY = 24 * 60 * 60 * 1000;
+
+const results = [];
+let failures = 0;
+
+async function test(name, fn) {
+  try {
+    await fn();
+    results.push({ name, ok: true });
+    console.log(`✅ ${name}`);
+  } catch (error) {
+    failures += 1;
+    results.push({ name, ok: false, error: error.message });
+    console.error(`❌ ${name}`);
+    console.error(`   ${error.message}`);
+  }
+}
+
+/**
+ * A record that satisfies the complete German evidence contract.
+ */
+function deRecord(itemId, partNumber, confirmedAt, overrides = {}) {
+  return {
+    part_number: partNumber,
+    item_id: itemId,
+    marketplace: 'EBAY_DE',
+    marketplace_id: 'EBAY_DE',
+    status: 'ACTIVE',
+    decision: 'ACCEPT',
+    match_type: 'EXACT_MPN',
+    title: `STIHL Ersatzteil ${partNumber}`,
+    item_price: 19.99,
+    ships_to_nl: true,
+    affiliate_url: 'https://www.ebay.de/itm/296803077798?mkrid=707-53477-19255-0&campid=5339245312&toolid=10049',
+    ships_to_de: true,
+    shipping_status_de: 'SHIPS_TO_DE_CONFIRMED',
+    shipping_evidence_de: {
+      source: 'BROWSE_DELIVERY_COUNTRY_FILTER',
+      delivery_country: 'DE',
+      filter: 'deliveryCountry:DE',
+      confirmed: true,
+      confirmed_at: confirmedAt
+    },
+    last_shipping_verified_de: confirmedAt,
+    de_activation: { status: 'SHIPS_TO_DE_CONFIRMED', attempts: 1 },
+    ...overrides
+  };
+}
+
+function iso(offsetMs) {
+  return new Date(NOW - offsetMs).toISOString();
+}
+
+// ------------------------------------------------------------ freshness model
+await test('freshness separates usable, expiring, expired and incomplete proof', () => {
+  const offers = [
+    deRecord('A|1|0', '00006421239', iso(2 * DAY)),
+    deRecord('B|2|0', '00006421240', iso(25 * DAY)), // expires in 5 days
+    deRecord('C|3|0', '00006421241', iso(40 * DAY)), // expired
+    deRecord('D|4|0', '00006421242', iso(40 * DAY), {
+      shipping_evidence_de: { delivery_country: 'DE', confirmed: true }
+    }) // incomplete chain
+  ];
+  const summary = summarizeGermanEvidence(offers, { now: NOW, windowDays: 7 });
+  assert.equal(summary.total, 4);
+  assert.equal(summary.usable, 2);
+  assert.equal(summary.expiring, 1);
+  assert.equal(summary.expired, 1);
+  assert.equal(summary.invalid, 1);
+  assert.equal(summary.due, 3);
+  assert.equal(summary.unique_items, 4);
+  assert.equal(summary.unique_parts, 4);
+  assert.equal(summary.next_expiry, new Date(NOW + 5 * DAY).toISOString());
+  assert.equal(summary.runway_days, 5);
+  assert.equal(isEvidenceRefreshDue(summary), true, 'a five-day runway must be treated as due');
+});
+
+await test('expired proof is classified as expired instead of usable', () => {
+  assert.equal(classifyGermanEvidence(deRecord('A|1|0', '00006421239', iso(40 * DAY)), NOW), 'EXPIRED');
+  assert.equal(classifyGermanEvidence(deRecord('A|1|0', '00006421239', iso(1 * DAY)), NOW), 'USABLE');
+  assert.equal(classifyGermanEvidence({ ships_to_de: true, marketplace: 'EBAY_DE' }, NOW), 'INVALID');
+});
+
+await test('a healthy store has no refresh due and a long runway', () => {
+  const offers = [deRecord('A|1|0', '00006421239', iso(2 * DAY))];
+  const summary = summarizeGermanEvidence(offers, { now: NOW, windowDays: 7 });
+  assert.equal(summary.usable, 1);
+  assert.equal(summary.due, 0);
+  assert.equal(summary.runway_days, 28);
+  assert.equal(isEvidenceRefreshDue(summary), false);
+});
+
+// --------------------------------------------------------------- refresh plan
+await test('the refresh plan only selects part numbers whose proof is due', () => {
+  const offers = [
+    deRecord('A|1|0', '00006421239', iso(2 * DAY)), // fresh
+    deRecord('B|2|0', '00006421240', iso(25 * DAY)), // expiring within 7 days
+    deRecord('C|3|0', '00006421241', iso(40 * DAY)) // expired
+  ];
+  const plan = planGermanEvidenceRefresh(offers, { now: NOW, windowDays: 7 });
+  assert.equal(plan.parts_total, 3);
+  assert.equal(plan.parts_fresh, 1);
+  assert.equal(plan.parts_due, 2);
+  assert.equal(plan.offers_due, 2);
+  assert.deepEqual(plan.verify.map(entry => entry.part_number).sort(), ['00006421240', '00006421241']);
+  const expired = plan.verify.find(entry => entry.part_number === '00006421241');
+  assert.equal(expired.reason, 'EXPIRED');
+});
+
+await test('the plan can be limited to explicit part numbers and a maximum', () => {
+  const offers = [
+    deRecord('A|1|0', '00006421239', iso(40 * DAY)),
+    deRecord('B|2|0', '00006421240', iso(40 * DAY))
+  ];
+  const limited = planGermanEvidenceRefresh(offers, { now: NOW, maxParts: 1 });
+  assert.equal(limited.verify.length, 1);
+  const explicit = planGermanEvidenceRefresh(offers, { now: NOW, partNumbers: ['00006421240'] });
+  assert.deepEqual(explicit.verify.map(entry => entry.part_number), ['00006421240']);
+});
+
+// ------------------------------------------------------------- refresh apply
+function browseAnswer(itemIds, overrides = {}) {
+  return {
+    success: true,
+    http_status: 200,
+    filter: 'deliveryCountry:DE',
+    marketplace: 'EBAY_DE',
+    query: '0000 642 1239',
+    items: itemIds.map(itemId => ({ item_id: itemId })),
+    total: itemIds.length,
+    errors: [],
+    ...overrides
+  };
+}
+
+await test('only the listings the German search returned receive a new proof', () => {
+  const expiredAt = iso(40 * DAY);
+  const offers = [
+    deRecord('A|1|0', '00006421239', expiredAt),
+    deRecord('B|2|0', '00006421239', expiredAt)
+  ];
+  const plan = planGermanEvidenceRefresh(offers, { now: NOW });
+  const entry = plan.verify[0];
+  const applied = applyGermanEvidenceRefreshResult(offers, entry, browseAnswer(['A|1|0']), { now: NOW });
+
+  assert.equal(applied.accepted, true);
+  assert.equal(applied.refreshed, 1);
+  assert.equal(applied.not_returned, 1);
+  const refreshed = applied.offers.find(offer => offer.item_id === 'A|1|0');
+  const untouched = applied.offers.find(offer => offer.item_id === 'B|2|0');
+  assert.equal(refreshed.shipping_evidence_de.confirmed_at, new Date(NOW).toISOString());
+  assert.equal(refreshed.last_shipping_verified_de, new Date(NOW).toISOString());
+  assert.equal(refreshed.de_activation.refresh_reason, 'EXPIRED');
+  assert.equal(untouched.shipping_evidence_de.confirmed_at, expiredAt,
+    'an unreturned listing must keep its old (expired) timestamp');
+  assert.equal(classifyGermanEvidence(untouched, NOW), 'EXPIRED',
+    'unreturned evidence must stay expired, never become current');
+  assert.equal(applied.offers.length, offers.length, 'no record may be added');
+});
+
+await test('a failed or non-200 answer never extends any evidence', () => {
+  const expiredAt = iso(40 * DAY);
+  const offers = [deRecord('A|1|0', '00006421239', expiredAt)];
+  const entry = planGermanEvidenceRefresh(offers, { now: NOW }).verify[0];
+
+  for (const answer of [
+    browseAnswer([], { success: false, errors: ['eBay Browse API returned HTTP 429'] }),
+    browseAnswer([], { http_status: 500 }),
+    browseAnswer(['A|1|0'], { http_status: 204 }),
+    null
+  ]) {
+    const applied = applyGermanEvidenceRefreshResult(offers, entry, answer, { now: NOW });
+    assert.equal(applied.accepted, false);
+    assert.equal(applied.refreshed, 0);
+    assert.deepEqual(applied.offers[0], offers[0], 'the record must be byte-identical');
+  }
+  assert.equal(shouldAcceptRefreshedEvidence(browseAnswer(['A|1|0'])), true);
+});
+
+await test('a refresh keeps the product match, price, title, Dutch facts and URL', () => {
+  const offers = [deRecord('A|1|0', '00006421239', iso(40 * DAY))];
+  const entry = planGermanEvidenceRefresh(offers, { now: NOW }).verify[0];
+  const applied = applyGermanEvidenceRefreshResult(offers, entry, browseAnswer(['A|1|0']), { now: NOW });
+  const next = applied.offers[0];
+  for (const field of ['part_number', 'item_id', 'title', 'item_price', 'affiliate_url', 'match_type', 'decision', 'ships_to_nl', 'marketplace']) {
+    assert.deepEqual(next[field], offers[0][field], `${field} must be copied unchanged`);
+  }
+  assert.equal(Object.keys(next).length, Object.keys(offers[0]).length, 'no extra fields may appear on the record');
+});
+
+await test('the refresh budget follows the measured Browse quota', () => {
+  const open = resolveRefreshBudget({ budget: 500, quota: null });
+  assert.equal(open.limit, 500);
+  assert.equal(open.source, 'REQUESTED');
+
+  const measured = resolveRefreshBudget({ budget: 500, quota: { search_quota: { remaining: 100 } } });
+  assert.equal(measured.limit, 50, 'a 50-call reserve must be kept free');
+  assert.equal(measured.source, 'QUOTA_AWARE');
+
+  const exhausted = resolveRefreshBudget({ budget: 500, quota: { search_quota: { remaining: 20 } } });
+  assert.equal(exhausted.limit, 0);
+});
+
+// -------------------------------------------------------------- refresh runner
+function tempStore(offers) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'de4c-refresh-'));
+  const storePath = path.join(dir, 'ebay_offers.json');
+  fs.writeFileSync(storePath, JSON.stringify({ updated_at: '2026-12-05T00:00:00Z', offers }, null, 2));
+  return { dir, storePath, reportPath: path.join(dir, 'report.json') };
+}
+
+function fakeClient(handler) {
+  return {
+    preflight: () => ({ enabled: true, ready: true, missing: [] }),
+    isConfigured: () => true,
+    getRateLimitQuota: async () => ({ status: 'OK', search_quota: { remaining: 5000 } }),
+    searchPartSummariesForDelivery: handler
+  };
+}
+
+function readStore(storePath) {
+  return JSON.parse(fs.readFileSync(storePath, 'utf8'));
+}
+
+await test('a dry run reports new proof without writing the store', async () => {
+  const expiredAt = iso(40 * DAY);
+  const { dir, storePath, reportPath } = tempStore([deRecord('A|1|0', '00006421239', expiredAt)]);
+  const before = fs.readFileSync(storePath, 'utf8');
+  const report = await runGermanEvidenceRefresh({
+    storePath,
+    reportPath,
+    apply: false,
+    now: NOW,
+    client: fakeClient(async () => browseAnswer(['A|1|0']))
+  });
+
+  assert.equal(report.status, 'REFRESHED');
+  assert.equal(report.results.items_refreshed, 1);
+  assert.equal(report.store_written, false);
+  assert.equal(fs.readFileSync(storePath, 'utf8'), before, 'a dry run must not change the store');
+  assert.equal(report.evidence_after.usable, 1, 'the report still shows the result of the run');
+  assert.ok(fs.existsSync(reportPath), 'the run must leave a report');
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+await test('--apply writes the store atomically with a backup', async () => {
+  const expiredAt = iso(40 * DAY);
+  const { dir, storePath, reportPath } = tempStore([deRecord('A|1|0', '00006421239', expiredAt)]);
+  const report = await runGermanEvidenceRefresh({
+    storePath,
+    reportPath,
+    apply: true,
+    now: NOW,
+    client: fakeClient(async () => browseAnswer(['A|1|0']))
+  });
+
+  assert.equal(report.status, 'REFRESHED');
+  assert.equal(report.store_written, true);
+  assert.ok(report.backup_path && fs.existsSync(report.backup_path), 'a backup must exist');
+  const stored = readStore(storePath).offers[0];
+  assert.equal(stored.shipping_evidence_de.confirmed_at, new Date(NOW).toISOString());
+  assert.equal(stored.item_price, 19.99, 'the price must be unchanged');
+  assert.equal(classifyGermanEvidence(stored, NOW), 'USABLE');
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+await test('without API access nothing is written and expired proof stays expired', async () => {
+  const expiredAt = iso(40 * DAY);
+  const { dir, storePath, reportPath } = tempStore([deRecord('A|1|0', '00006421239', expiredAt)]);
+  const before = fs.readFileSync(storePath, 'utf8');
+  const report = await runGermanEvidenceRefresh({
+    storePath,
+    reportPath,
+    apply: true,
+    now: NOW,
+    client: {
+      preflight: () => ({ enabled: false, ready: false, missing: ['EBAY_CLIENT_ID', 'EBAY_CLIENT_SECRET'] }),
+      isConfigured: () => false,
+      searchPartSummariesForDelivery: async () => {
+        throw new Error('the refresh must not call the API without access');
+      }
+    }
+  });
+
+  assert.equal(report.status, 'BLOCKED_NO_CREDENTIALS');
+  assert.equal(report.store_written, false);
+  assert.equal(fs.readFileSync(storePath, 'utf8'), before);
+  assert.equal(classifyGermanEvidence(readStore(storePath).offers[0], NOW), 'EXPIRED');
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+await test('a rate-limited answer stops the run without extending evidence', async () => {
+  const expiredAt = iso(40 * DAY);
+  const { dir, storePath, reportPath } = tempStore([deRecord('A|1|0', '00006421239', expiredAt)]);
+  const before = fs.readFileSync(storePath, 'utf8');
+  const report = await runGermanEvidenceRefresh({
+    storePath,
+    reportPath,
+    apply: true,
+    now: NOW,
+    client: fakeClient(async () => ({
+      success: false,
+      items: [],
+      http_status: 429,
+      rate_limited: true,
+      errors: ['eBay Browse API returned HTTP 429']
+    }))
+  });
+
+  assert.equal(report.status, 'RATE_LIMITED');
+  assert.equal(report.results.rate_limited, true);
+  assert.equal(fs.readFileSync(storePath, 'utf8'), before);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+await test('a store that is not due is left completely alone', async () => {
+  const { dir, storePath, reportPath } = tempStore([deRecord('A|1|0', '00006421239', iso(2 * DAY))]);
+  const before = fs.readFileSync(storePath, 'utf8');
+  const report = await runGermanEvidenceRefresh({
+    storePath,
+    reportPath,
+    apply: true,
+    now: NOW,
+    client: fakeClient(async () => {
+      throw new Error('no API call may be made for fresh evidence');
+    })
+  });
+  assert.equal(report.status, 'NO_WORK');
+  assert.equal(fs.readFileSync(storePath, 'utf8'), before);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+// ---------------------------------------------------------------------- audit
+await test('the audit flags duplicates, broken timestamps and mixed marketplace parameters', () => {
+  const record = deRecord('A|1|0', '00006421239', iso(2 * DAY));
+  const report = auditGermanEvidenceStore({
+    offers: [
+      record,
+      { ...record }, // duplicate
+      deRecord('B|2|0', '00006421240', iso(2 * DAY), {
+        affiliate_url: 'https://www.ebay.de/itm/2?mkrid=1346-53482-19255-0&campid=5339245312'
+      }),
+      deRecord('C|3|0', '00006421241', iso(2 * DAY), { last_shipping_verified_de: iso(10 * DAY) })
+    ]
+  }, { now: NOW, runtimeDoc: null, runtimePath: null });
+
+  assert.equal(report.status, 'VIOLATIONS');
+  assert.equal(report.duplicates.item_part.length, 1);
+  const codes = report.violations.map(violation => violation.code);
+  assert.ok(codes.includes('NL_ROTATION_IN_DE_LINK'));
+  assert.ok(codes.includes('EVIDENCE_TIMESTAMPS_DISAGREE'));
+  assert.equal(report.exit_code, 2);
+});
+
+await test('the German affiliate URL audit accepts only the German rotation and campaign', () => {
+  assert.equal(auditGermanAffiliateUrl('https://www.ebay.de/itm/1?mkrid=707-53477-19255-0&campid=5339245312').ok, true);
+  assert.equal(auditGermanAffiliateUrl('https://www.ebay.nl/itm/1?mkrid=707-53477-19255-0&campid=5339245312').ok, false);
+  assert.equal(auditGermanAffiliateUrl('https://www.ebay.de/itm/1?mkrid=707-53477-19255-0&campid=1').ok, false);
+  assert.equal(auditGermanAffiliateUrl('').ok, false);
+});
+
+await test('the committed German evidence passes the audit', () => {
+  const doc = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'affiliate', 'ebay_offers.json'), 'utf8'));
+  const report = auditGermanEvidenceStore(doc, { runtimeDoc: null, runtimePath: null });
+  assert.equal(report.violations.length, 0, `unexpected violations: ${JSON.stringify(report.violations.slice(0, 5))}`);
+  assert.equal(report.evidence.total, 2031);
+  assert.equal(report.evidence.unique_items, 2031);
+  assert.equal(report.evidence.unique_parts, 908);
+  assert.equal(germanEvidenceOffers(doc.offers).length, 2031);
+});
+
+console.log('===============================================================');
+console.log(`DE-4C suites: ${results.length} | passed: ${results.length - failures} | failed: ${failures}`);
+console.log('===============================================================');
+process.exit(failures > 0 ? 1 : 0);

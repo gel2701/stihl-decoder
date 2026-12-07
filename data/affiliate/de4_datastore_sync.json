@@ -1,0 +1,31 @@
+{
+  "phase": "DE-4",
+  "generated_at": "2026-12-06T22:57:47.553Z",
+  "mode": "APPLY",
+  "storage": {
+    "root": "/workspace/chats/970505035018ff6fe86a9a0b/data",
+    "source": "PROJECT_DATA",
+    "persistent": false
+  },
+  "source_path": "/workspace/chats/970505035018ff6fe86a9a0b/data/affiliate/ebay_offers.json",
+  "target_path": "/tmp/de4-prodstore/affiliate/ebay_offers.json",
+  "target_exists": true,
+  "same_path": false,
+  "before": {
+    "target_offers": 7894,
+    "target_de_confirmed": 0,
+    "source_de_confirmed": 2031
+  },
+  "plan": {
+    "added": 0,
+    "patched": 2031,
+    "already_confirmed": 0,
+    "changed": 2031
+  },
+  "backup_path": "/tmp/de4-prodstore/affiliate/ebay_offers.json.bak-2026-12-06T22-57-47-560Z",
+  "after": {
+    "target_offers": 7894,
+    "target_de_confirmed": 2031
+  },
+  "written_to": "/tmp/de4-prodstore/affiliate/ebay_offers.json"
+}

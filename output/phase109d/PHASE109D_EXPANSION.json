@@ -1,0 +1,23 @@
+{
+  "phase": "109D",
+  "generated_at": "2026-12-07T01:00:30.923Z",
+  "goal_unique_buyable_parts": 7500,
+  "sweep_plan": {
+    "file": "output/phase109d/sweep_plan_109d.json",
+    "total_sweeps": 136,
+    "seller_routes": 26,
+    "marketplace_counts": {
+      "EBAY_NL": 68,
+      "EBAY_DE": 68
+    }
+  },
+  "evidence_recovery": {
+    "seeds_from_prior_checkpoints": 0,
+    "activation_rule": "EXISTING_TWO_GATE_AND_MARKETPLACE_GATES_UNCHANGED",
+    "missing_evidence_stays": "NEEDS_EVIDENCE"
+  },
+  "render_shell_commands": [
+    "cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode live --phase 109d --max-sweeps 25 --max-calls 500 --safety-margin 500 --memory-limit-mb 2048 --memory-headroom-mb 256",
+    "cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode reconcile"
+  ]
+}

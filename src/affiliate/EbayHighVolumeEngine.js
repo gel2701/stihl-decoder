@@ -245,6 +245,13 @@ export class EbayHighVolumeEngine {
       brand: item.brand ?? detail?.brand ?? '',
       manufacturer: item.manufacturer ?? detail?.manufacturer ?? '',
       gtin: item.gtin ?? detail?.gtin ?? null,
+      gtins: [...new Set([
+        item.gtin,
+        ...(Array.isArray(item.gtins) ? item.gtins : []),
+        detail?.gtin,
+        ...(Array.isArray(detail?.gtins) ? detail.gtins : []),
+        ...(Array.isArray(detail?.product?.gtins) ? detail.product.gtins : [])
+      ].filter(v => typeof v === 'string' && v.trim()))],
       aspects,
       marketplace: item.marketplace || item.marketplaceId || detail?.marketplace || null,
       shippingEvidence: priorDeliveryEvidence(item, detail, {
@@ -263,16 +270,20 @@ export class EbayHighVolumeEngine {
       title: norm.title,
       mpn: norm.mpn,
       gtin: norm.gtin,
+      gtins: norm.gtins,
       aspects: norm.aspects,
       brand: norm.brand,
       manufacturer: norm.manufacturer,
       catalogModels: Array.isArray(classification.models) ? classification.models : [],
+      catalogGtins: Array.isArray(classification.validatedGtins) ? classification.validatedGtins : (Array.isArray(classification.gtins) ? classification.gtins : []),
       verifiedReplacements: norm.verifiedReplacements
     });
     for (const code of identity.reason_codes) add(code);
 
     // Rule 1 (diagnostic): target part number must be an explicit reference.
-    const separatorRegex = targetFormatted.replace(/\s/g, '[\\s-]*');
+    // Sellers separate the 4-3-4 groups with spaces, hyphens, dots or slashes.
+    // The exact 11 digits still have to match; only the separators are widened.
+    const separatorRegex = targetFormatted.replace(/\s/g, '[\\s\\-./]*');
     const inMpn = Boolean(norm.mpn) && new RegExp(`(^|\\D)${separatorRegex}(\\D|$)`).test(String(norm.mpn).toLowerCase());
     const inTitle = new RegExp(`(^|\\D)${separatorRegex}(\\D|$)`).test(title);
     if (!inMpn && !inTitle) add('PART_NUMBER_MISMATCH');

@@ -21,6 +21,8 @@ import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
 import { PartNormalizer } from '../parts/PartNormalizer.js';
 import { getPartAffiliateOffers } from '../search/IntelligentPartsSearchEngine.js';
 import { renderMultiMarketplaceButtonsHtml } from './MarketplaceButtons.js';
+import { getDeModelPartsPath, isDeIndexApproved } from '../i18n/dePublication.js';
+import { buildAlternatePaths } from '../i18n/locales.js';
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
 
 function renderSafeTechnicalValue(model, field, database, formatter) {
@@ -49,15 +51,38 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
   const canonicalUrl = categorySlug ? `${baseUrl}/${categorySlug}/${slug}/onderdelen/` : `${baseUrl}/onderdelen-onbekend/${slug}/`;
   const modelPath = getSafeModelPath(model);
 
-  const selectedConfig = options.configurationKey || null;
+  const requestedConfig = options.configurationKey || null;
+  const requestedVariant = options.variantKey
+    ? String(options.variantKey).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '')
+    : null;
+  // Verified production variants (uitvoeringen) of this family, with the
+  // variant name that the variant registry itself documents.
+  const variantViews = PartCatalogResolver.getVerifiedVariantsForModel(model, database);
+  const selectedVariant = requestedVariant
+    ? (variantViews.find((variant) => variant.variant_key === requestedVariant) || null)
+    : null;
   const configurations = PartCatalogResolver.getConfigurationsForModel(model, database);
-  const sections = PartCatalogResolver.getSectionsForModel(model, null, selectedConfig, database);
+  const baseSections = PartCatalogResolver.getSectionsForModel(model, null, requestedConfig, database);
+  // Parts registered only per exact configuration (e.g. top-handle diagrams) are
+  // still this model's verified catalog: show its first configuration instead of
+  // an empty base view.
+  const autoConfig = !requestedConfig && !selectedVariant && baseSections.length === 0 && configurations.length > 0
+    ? configurations[0].configuration_key
+    : null;
+  const selectedConfig = requestedConfig || autoConfig;
+  // A variant view renders only the fitments registered for that verified
+  // uitvoering; it never widens the compatibility scope of this page.
+  const sections = selectedVariant
+    ? PartCatalogResolver.getSectionsForModel(model, selectedVariant.variant_key, requestedConfig, database)
+    : (autoConfig
+      ? PartCatalogResolver.getSectionsForModel(model, null, autoConfig, database)
+      : baseSections);
   const totalPartsCount = sections.reduce((acc, s) => acc + s.parts.length, 0);
   const allModelSections = PartCatalogResolver.getSectionsForModel(model, null, null, database);
   const catalogTotalPartsCount = configurations.length > 0
     ? configurations.reduce((acc, c) => acc + c.part_count, 0)
     : allModelSections.reduce((acc, s) => acc + s.parts.length, 0);
-  const hasRenderableParts = PartCatalogResolver.hasPartsForModel(model, database);
+  const hasRenderableParts = PartCatalogResolver.hasPartsForModel(model, database) || Boolean(selectedVariant && sections.length > 0);
 
   const breadcrumbs = [
     { name: 'Home', url: '/' },
@@ -79,13 +104,22 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
     url: canonicalUrl
   });
 
+  // The German parts page only exists for pilot models; hreflang stays closed
+  // until German indexation is approved.
+  const dePartsPath = getDeModelPartsPath(model);
+  const nlPartsPath = getSafeModelPath(model) ? `${getSafeModelPath(model)}onderdelen/` : null;
+  const alternatePaths = isDeIndexApproved() && dePartsPath && nlPartsPath
+    ? buildAlternatePaths(nlPartsPath)
+    : null;
+
   const seoMetaHtml = renderSeoMeta({
     title: `STIHL ${model.model_name} Onderdelen & Tekeningposities Gids | STIHLDecoder`,
     description: metaDescription,
     canonicalUrl,
     ogType: 'article',
     robotsContent: hasRenderableParts ? 'index, follow' : 'noindex, follow',
-    jsonLdData
+    jsonLdData,
+    alternates: alternatePaths
   });
 
   const breadcrumbsHtml = renderBreadcrumbsHtml(breadcrumbs);
@@ -106,20 +140,23 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
   // Relevant public links for this specific machine context
   const relevantLinks = getRelevantPublicLinks(model, database);
 
-  const configTabsHtml = configurations.length > 0 ? `
+  const configTabsHtml = (configurations.length > 0 || variantViews.length > 0) ? `
     <div class="bg-gray-900 border border-gray-800 rounded-2xl p-5 space-y-3">
       <div class="flex items-center justify-between">
         <h2 class="text-sm font-bold text-white flex items-center gap-2">
           <span>⚙️ Beschikbare Uitvoeringen & Configuraties</span>
-          <span class="text-2xs font-mono text-orange-400 bg-orange-500/10 px-2 py-0.5 rounded">${configurations.length} uitvoeringen</span>
+          <span class="text-2xs font-mono text-orange-400 bg-orange-500/10 px-2 py-0.5 rounded">${configurations.length + variantViews.length} uitvoeringen</span>
         </h2>
-        ${selectedConfig ? `<a href="?" class="text-2xs text-orange-400 hover:underline">Toon basisuitvoering</a>` : ''}
+        ${(selectedConfig || selectedVariant) ? `<a href="?" class="text-2xs text-orange-400 hover:underline">Toon basisuitvoering</a>` : ''}
       </div>
       <p class="text-xs text-gray-400">
         Voor de STIHL ${model.model_name} bestaan verschillende productieversies of configuraties. Selecteer uw specifieke uitvoering om uitsluitend passende onderdelen te zien.
       </p>
+      ${selectedVariant ? `<p class="text-2xs text-amber-200 bg-amber-500/10 border border-amber-500/30 rounded-xl px-3 py-2">
+        Deze onderdelen zijn gedocumenteerd voor de <strong class="text-amber-100">${selectedVariant.variant_name}</strong> uitvoering. Controleer het typeplaatje of serienummer van uw machine voordat u bestelt.
+      </p>` : ''}
       <div class="flex flex-wrap gap-2 pt-1">
-        <a href="?" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition border ${!selectedConfig ? 'bg-orange-600 text-white border-orange-500 shadow-md shadow-orange-600/30' : 'bg-gray-950 text-gray-300 border-gray-800 hover:border-gray-700'}">
+        <a href="?" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition border ${!selectedConfig && !selectedVariant ? 'bg-orange-600 text-white border-orange-500 shadow-md shadow-orange-600/30' : 'bg-gray-950 text-gray-300 border-gray-800 hover:border-gray-700'}">
           Standaard / Basisuitvoering
         </a>
         ${configurations.map(c => {
@@ -128,6 +165,15 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
             <a href="?config=${encodeURIComponent(c.configuration_key)}" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition border flex items-center gap-1.5 ${isCurrent ? 'bg-orange-600 text-white border-orange-500 shadow-md shadow-orange-600/30' : 'bg-gray-950 text-gray-300 border-gray-800 hover:border-gray-700'}">
               <span>${c.display_label}</span>
               <span class="px-1.5 py-0.2 rounded-full text-2xs ${isCurrent ? 'bg-orange-700 text-white' : 'bg-gray-800 text-gray-400'}">${c.part_count}</span>
+            </a>
+          `;
+        }).join('')}
+        ${variantViews.map(variant => {
+          const isCurrent = Boolean(selectedVariant && selectedVariant.variant_key === variant.variant_key);
+          return `
+            <a href="?variant=${encodeURIComponent(variant.variant_key)}" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition border flex items-center gap-1.5 ${isCurrent ? 'bg-orange-600 text-white border-orange-500 shadow-md shadow-orange-600/30' : 'bg-gray-950 text-gray-300 border-gray-800 hover:border-gray-700'}">
+              <span>${variant.display_label}</span>
+              <span class="px-1.5 py-0.2 rounded-full text-2xs ${isCurrent ? 'bg-orange-700 text-white' : 'bg-gray-800 text-gray-400'}">${variant.part_count}</span>
             </a>
           `;
         }).join('')}
@@ -277,6 +323,10 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
                       compact: true,
                       align: 'end'
                     });
+                    // Phase 105: een rij zonder enkele gecontroleerde aanbieding is geen
+                    // dood spoor; de bezoeker gaat naar de onderdeelpagina met de
+                    // compatibiliteitscontext. Er wordt geen beschikbaarheid geclaimd.
+                    const buyCellHtml = buttonsHtml || `<a href="/onderdeelnummer/${p.part_number}/" class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 text-2xs min-h-[36px] rounded-lg border border-gray-800 bg-gray-950 text-gray-400 hover:text-gray-200 transition whitespace-nowrap" onclick="${clickHandler}" title="Geen directe aanbieding; bekijk de onderdeelpagina">Bekijk onderdeel ↗</a>`;
                     return `
                     <tr class="hover:bg-gray-800/40 transition">
                       <td class="py-2 pr-3 font-mono text-gray-400">${(p.diagram_position && PartNormalizer.isMeaningfulDiagramPosition(p.diagram_position)) ? p.diagram_position : '—'}</td>
@@ -290,7 +340,7 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
                       </td>
                       <td class="py-2 px-3 text-center font-mono text-gray-400">${p.quantity || 1}</td>
                       <td class="py-2 pl-3 text-right">
-                        ${buttonsHtml}
+                        ${buyCellHtml}
                       </td>
                     </tr>
                   `;}).join('')}
@@ -556,7 +606,34 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
             el.dataset.clickedRecently = '1';
             setTimeout(function() { el.dataset.clickedRecently = '0'; }, 1200);
           }
-          var isTest = window.location.search.indexOf('test=1') !== -1 || Boolean(data && data.is_test);
+          // Phase 105: geautomatiseerde browsers, crawlers en verborgen pagina's
+          // worden nooit als commerciële klik geregistreerd. De klik gaat gewoon
+          // door naar de marketplace; alleen de meting wordt als test gemarkeerd.
+          var automated = false;
+          var visibilityState = 'visible';
+          var automationReason = null;
+          try {
+            visibilityState = (typeof document !== 'undefined' && document && document.visibilityState) ? document.visibilityState : 'visible';
+            if (typeof navigator !== 'undefined' && navigator && navigator.webdriver === true) {
+              automationReason = 'WEBDRIVER_FLAG';
+            } else if (typeof navigator !== 'undefined' && navigator && /playwright|puppeteer|headlesschrome|headless firefox|lighthouse|internal-test|selenium|webdriverio/i.test(navigator.userAgent || '')) {
+              automationReason = 'AUTOMATION_USER_AGENT';
+            } else if (visibilityState === 'hidden' || (typeof document !== 'undefined' && document && document.hidden === true)) {
+              visibilityState = 'hidden';
+              automationReason = 'HIDDEN_PAGE';
+            }
+            automated = automationReason !== null;
+          } catch (e) {
+            automated = false;
+          }
+          var offerReference = null;
+          try {
+            var referenceMatch = el && typeof el.href === 'string' ? /\\/itm\\/(\\d{6,})/.exec(el.href) : null;
+            if (referenceMatch) offerReference = referenceMatch[1];
+          } catch (e) {
+            offerReference = null;
+          }
+          var isTest = automated || window.location.search.indexOf('test=1') !== -1 || Boolean(data && data.is_test);
           var eventId = 'aff_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
           var payload = JSON.stringify({
             event_id: eventId,
@@ -573,6 +650,9 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
             section_context: data.section_context || null,
             model: data.model || null,
             page_path: window.location.pathname,
+            offer_reference: offerReference,
+            visibility_state: visibilityState,
+            automation_reason: automationReason,
             is_test: isTest ? 1 : 0
           });
           if (navigator.sendBeacon) {

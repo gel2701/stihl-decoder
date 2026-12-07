@@ -165,13 +165,40 @@ export const currentProductionSuites = [
   'tests/phase97_ebay_store_refresh.test.js',
   'tests/phase100_ebay_partial_failure.test.js',
   'tests/phase101_filter_diagnostics.test.js',
+  'tests/phase100_amazon_affiliate_expansion.test.js',
+  'tests/phase101_amazon_evidence_recovery.test.js',
+  'tests/phase102_amazon_evidence_recovery.test.js',
+  'tests/phase103_amazon_evidence_activation.test.js',
+  'tests/phase104_amazon_gsc_first_expansion.test.js',
+  'tests/phase104_geo_knowledge.test.js',
+  'tests/phase104b_gsc_activation.test.js',
+  'tests/phase104c_gsc_growth.test.js',
+  'tests/phase105_affiliate_revenue.test.js',
+  'tests/phase107_public_parts_recovery.test.js',
+  'tests/phase107b_public_variant_parts.test.js',
+  'tests/phase107c_public_coverage.test.js',
+  'tests/phase105_bulk_matching_engine.test.js',
+  'tests/phase106_bulk_expansion_engine.test.js',
+  'tests/phase108_ebay_recovery.test.js',
+  'tests/phase108c_ebay_live_recovery.test.js',
+  'tests/phase109_ebay_expansion.test.js',
+  'tests/phase109a_memory_and_resilience.test.js',
+  'tests/phase109b_high_yield_seller_expansion.test.js',
+  'tests/phase109b1_pagination_recovery.test.js',
+  'tests/phase109c_checkpoint_durability.test.js',
   'tests/phase86_1_affiliate_click_recovery.test.js',
   'tests/phase81_1_offer_visibility.test.js',
   'tests/phase81_2_homepage_parts_ux.test.js',
   'tests/phase79b_amazon_buy_buttons.test.js',
   'tests/phase79_passport_visibility.test.js',
   'tests/multi_marketplace_buttons.test.js',
-  'tests/phase91_model_recovery_passport.test.js'
+  'tests/phase91_model_recovery_passport.test.js',
+  'tests/de1_german_market.test.js',
+  'tests/de2_de_activation.test.js',
+  'tests/de3_german_launch_readiness.test.js',
+  'tests/de4_german_production_launch.test.js',
+  'tests/de4c_german_durability.test.js',
+  'tests/passport_model_data_integrity.test.js'
 ];
 
 console.log('===============================================================');
@@ -196,6 +223,9 @@ for (const suite of currentProductionSuites) {
     results.push({ suite, status: 'PASS', duration });
   } else {
     console.error(`❌ ${suite} FAILED with exit code ${res.status} (${duration}ms)\n`);
+    // Surface the failing suite in the GitHub Actions annotation, so a red
+    // run names the suite without downloading a 20-minute log.
+    console.error(`::error title=Suite failed::${suite} exited with ${res.status}`);
     results.push({ suite, status: 'FAIL', duration, exitCode: res.status });
     totalFailures++;
   }

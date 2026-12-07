@@ -199,7 +199,24 @@ describe('Phase 75: Commercial Expansion to Milestone 50 Verified Offers', () =>
       'EpheyFIF', 'Gwyzax', 'HAOHAO', 'HEPENG', 'HOBXMFY', 'HOHOVYVY',
       'HTkdPEZe', 'Jodriva', 'KAGOUKA', 'MANGRY', 'NaningLxh', 'OUZRYWSDP',
       'QASULER', 'Reinica', 'SPERTEK', 'VAINELY', 'WDSMGSDL', 'YHLXXM',
-      'YUANTUO', 'ZHANGPYOZ', 'ZJNGCJLJAD', 'oipwtfbq'
+      'YUANTUO', 'ZHANGPYOZ', 'ZJNGCJLJAD', 'oipwtfbq',
+      // Phase 100 Amazon expansion brands: verified live single-unit listings carrying the exact STIHL number.
+      'BIBIJIE', 'ERYUE', 'Glewi', 'Hasaller', 'HouseVibe', 'Iggniopt', 'Minhe', 'OUKENS', 'SagaSave',
+      // Phase 101 Amazon evidence recovery & expansion brands: verified live single-unit listings carrying the exact STIHL number.
+      'Carylozet', 'ERDHFG', 'GOIPKO', 'KHIronHive', 'WMParts USA',
+      // Phase 102 Amazon first-purchase & recovery brands: verified live single-unit listings carrying exact STIHL number.
+      'MEXWLOP', 'Taotalhomy', 'XEDLAMP',
+      // Phase 103 Amazon evidence-to-activation & GSC expansion brands:
+      'HWXMUGLXL', 'Sileduove',
+      // Phase 104 Amazon GSC-first direct buy expansion brands:
+      'AS Axis Spindleon', 'Auratrove', 'Eawfgtuw', 'KLHYTGFA', 'Luxuyvarna',
+      // Phase 105 Bulk Matching Engine verified single-unit aftermarket brands:
+      'BAIJAC', 'Caps Viking', 'Kelawoly', 'KUZA', 'PawwJoy',
+      'PETSTIBLE', 'TOP-MAX', 'Yiekea', 'ZFEAdecB', 'banapoy',
+      // Phase 106 Bulk Affiliate Engine 2 verified single-unit aftermarket brands:
+      'Autilyshop', 'Briny River', 'CHJYGMH', 'deawater', 'Durashmall',
+      'EfforPrac', 'hauertzx', 'HSR PARTS', 'LJLParts', 'Stens',
+      'Top Industrieteile', 'YCSOZMM'
     ]);
 
     for (const offer of activeOffers) {

@@ -1,7 +1,11 @@
 const TOKEN_URL = 'https://api.amazon.co.uk/auth/o2/token';
 const API_URL = 'https://creatorsapi.amazon/catalog/v1/';
 const MAX_BYTES = 1024 * 1024;
-const MARKETPLACES = { 'amazon.nl': 'www.amazon.nl', 'amazon.de': 'www.amazon.de' };
+// Creators API marketplace values are the bare locale domains; the documentation
+// (Locale Reference) lists `amazon.de` and `amazon.nl`, not the `www.` host forms
+// used by the public shop URLs. The same value is sent in the body and in the
+// x-marketplace header.
+const MARKETPLACES = { 'amazon.nl': 'amazon.nl', 'amazon.de': 'amazon.de' };
 
 function fail(code) {
   const error = new Error(code);

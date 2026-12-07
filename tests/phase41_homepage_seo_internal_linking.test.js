@@ -71,7 +71,16 @@ console.log('  PASS: All 3 tool links present');
 
 // ─── Test 7: Popular model links valid ──────────────────────────────────
 console.log('Test 7: Popular model links...');
-const modelLinks = [...targets].filter(t => t.match(/^\/(kettingzagen|bosmaaiers|bladblazers|heggenscharen|doorslijpers)\/[^/]+\/$/));
+// Phase 103: count model links inside the "Populaire STIHL modellen" block only.
+// The page-wide set also contains a model link from another section (comparison),
+// which made this gate fail on any homepage that links a model outside that block.
+const popularBlockStart = html.indexOf('Populaire STIHL modellen');
+const popularBlockHtml = popularBlockStart === -1 ? '' : html.slice(popularBlockStart, html.indexOf('</section>', popularBlockStart));
+const popularTargets = new Set();
+for (const m of popularBlockHtml.matchAll(/<a\s+href="([^"]+)"/gi)) {
+  popularTargets.add(m[1]);
+}
+const modelLinks = [...popularTargets].filter(t => t.match(/^\/(kettingzagen|bosmaaiers|bladblazers|heggenscharen|doorslijpers)\/[^/]+\/$/));
 assert.ok(modelLinks.length >= 4, `Expected >= 4 popular model links, found ${modelLinks.length}`);
 assert.ok(modelLinks.length <= 8, `Expected <= 8 popular model links, found ${modelLinks.length}`);
 console.log(`  PASS: ${modelLinks.length} popular model links`);

@@ -1,0 +1,101 @@
+name: GSC weekly processing
+
+# Wekelijkse GSC-verwerking in twee stappen:
+# 1. `scripts/phase104c_gsc_sync.mjs` haalt met leesrechten (webmasters.readonly)
+#    de laatste 7 en 28 definitieve dagen op plus de vergelijkbare perioden
+#    daarvoor, splitst naar zoekwoord en landingspagina en bewaart een gedateerde
+#    snapshot + exportbestand.
+# 2. `scripts/phase104b_gsc_weekly.mjs` verwerkt de nieuwste export tot het
+#    weekrapport (delta's, kansen, prioriteitsdekking).
+#
+# Zonder GSC-autorisatie stopt stap 1 met BLOCKED_NO_CREDENTIALS; de job gaat dan
+# door met de laatst beschikbare export en rapporteert dat expliciet. Er wordt
+# nooit een gesynchroniseerde periode geclaimd die niet is opgehaald.
+#
+# Benodigde secrets (één set):
+#   GSC_SERVICE_ACCOUNT_JSON            volledige service-account-JSON met leesrecht
+#   GSC_CLIENT_EMAIL + GSC_PRIVATE_KEY  service account uit losse variabelen
+#   GSC_CLIENT_ID + GSC_CLIENT_SECRET + GSC_REFRESH_TOKEN  OAuth-refresh-token
+# Optioneel: GSC_PROPERTY (standaard sc-domain:stihldecoder.nl)
+
+on:
+  schedule:
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gsc-weekly:
+    name: gsc-weekly
+    runs-on: ubuntu-latest
+    env:
+      GSC_PROPERTY: sc-domain:stihldecoder.nl
+      GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+      GSC_CLIENT_EMAIL: ${{ secrets.GSC_CLIENT_EMAIL }}
+      GSC_PRIVATE_KEY: ${{ secrets.GSC_PRIVATE_KEY }}
+      GSC_CLIENT_ID: ${{ secrets.GSC_CLIENT_ID }}
+      GSC_CLIENT_SECRET: ${{ secrets.GSC_CLIENT_SECRET }}
+      GSC_REFRESH_TOKEN: ${{ secrets.GSC_REFRESH_TOKEN }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies (clean checkout)
+        run: npm ci
+
+      - name: Sync Search Console API (read-only)
+        id: sync
+        continue-on-error: true
+        run: node scripts/phase104c_gsc_sync.mjs
+
+      - name: Report sync status
+        run: |
+          node -e "
+          const r = require('./reports/phase104c_gsc_sync.json');
+          console.log(JSON.stringify({
+            status: r.status,
+            property: r.property,
+            period: r.windows && r.windows.last28,
+            auth_mode: r.auth && r.auth.mode,
+            synced: r.synced,
+            counts: r.counts || null,
+            freshness: r.freshness || null,
+            needed: r.status === 'BLOCKED_NO_CREDENTIALS' ? r.needed : undefined
+          }, null, 1));
+          if (r.status === 'BLOCKED_NO_CREDENTIALS') {
+            console.log('Geen GSC-autorisatie: de job verwerkt de laatst beschikbare export en claimt geen synchronisatie.');
+          }
+          "
+
+      - name: Verify the newest GSC export is present
+        run: |
+          if ! ls data/gsc/gsc_export_*.json >/dev/null 2>&1; then
+            echo "Geen GSC-export in data/gsc/. Er is niets verwerkt; voeg eerst een exportbestand toe."
+            exit 1
+          fi
+          ls -1 data/gsc/gsc_export_*.json
+
+      - name: Process the newest GSC export
+        run: node scripts/phase104b_gsc_weekly.mjs
+
+      - name: Show measured totals
+        run: |
+          node -e "const r=require('./reports/phase104b_gsc_weekly.json');console.log(JSON.stringify({period:r.source.period,totals:r.totals,deltas:r.deltas.status},null,1))"
+
+      - name: Upload weekly report, snapshots and sync status
+        uses: actions/upload-artifact@v4
+        with:
+          name: gsc-weekly-${{ github.run_id }}
+          path: |
+            reports/phase104c_gsc_sync.json
+            reports/phase104b_gsc_weekly.json
+            data/gsc/
+          retention-days: 90

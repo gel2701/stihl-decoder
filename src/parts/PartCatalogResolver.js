@@ -17,6 +17,7 @@ const defaultFitmentsPath = path.resolve(__dirname, '..', '..', 'data', 'model_p
 const defaultConfigurationsPath = path.resolve(__dirname, '..', '..', 'data', 'parts_model_configurations.json');
 const defaultSupersessionsPath = path.resolve(__dirname, '..', '..', 'data', 'parts_supersessions.json');
 const defaultFitmentModelIndexPath = path.resolve(__dirname, '..', '..', 'data', 'fitment_model_index.json');
+const defaultVariantsPath = path.resolve(__dirname, '..', '..', 'data', 'parts_model_variants.json');
 
 /**
  * Lightweight precomputed index of canonical model IDs with verified renderable catalog parts or configurations.
@@ -56,6 +57,8 @@ let cachedFitmentsByPartMap = null;
 let cachedFitmentsByModelMap = null;
 let cachedConfigurations = null;
 let cachedSupersessionsMap = null;
+let cachedVariantToBaseMap = null;
+let cachedVariantNames = null;
 
 function loadDefaultSupersessionsData() {
   if (cachedSupersessionsMap === null) {
@@ -284,6 +287,75 @@ function loadDefaultConfigurationsData() {
   }
 }
 
+function normalizeModelKey(value) {
+  return String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+}
+
+/**
+ * Verified variant registry: maps a composed variant id (e.g. ms_201_t) to its
+ * base family and explicit variant key. Source diagrams sometimes key parts per
+ * variant id while every fitment is stored on the base family.
+ */
+function loadDefaultVariantData() {
+  if (cachedVariantToBaseMap === null) {
+    cachedVariantToBaseMap = new Map();
+    try {
+      if (fs.existsSync(defaultVariantsPath)) {
+        const doc = JSON.parse(fs.readFileSync(defaultVariantsPath, 'utf8'));
+        const variants = Array.isArray(doc) ? doc : (Array.isArray(doc.variants) ? doc.variants : []);
+        for (const variant of variants) {
+          const baseId = normalizeModelKey(variant.canonical_model_id);
+          const variantKey = normalizeModelKey(variant.variant_key);
+          if (!baseId || !variantKey || variantKey === 'base') continue;
+          const composedId = `${baseId}_${variantKey}`;
+          if (!cachedVariantToBaseMap.has(composedId)) {
+            cachedVariantToBaseMap.set(composedId, { base_model_id: baseId, variant_key: variantKey });
+          }
+        }
+      }
+    } catch (_) {
+      cachedVariantToBaseMap = new Map();
+    }
+  }
+  return cachedVariantToBaseMap;
+}
+
+function resolveVariantFamilyEntry(rawValue) {
+  const key = normalizeModelKey(rawValue);
+  if (!key) return null;
+  return loadDefaultVariantData().get(key) || null;
+}
+
+/**
+ * Registered variant names: maps a composed variant id (e.g. ms_180_c_e) to the
+ * variant name that the verified variant registry itself documents. Only entries
+ * with an explicit variant name are returned, so a uitvoering label is never
+ * derived from a slug or invented.
+ */
+function loadDefaultVariantNames() {
+  if (cachedVariantNames === null) {
+    cachedVariantNames = new Map();
+    try {
+      if (fs.existsSync(defaultVariantsPath)) {
+        const doc = JSON.parse(fs.readFileSync(defaultVariantsPath, 'utf8'));
+        const variants = Array.isArray(doc) ? doc : (Array.isArray(doc.variants) ? doc.variants : []);
+        for (const variant of variants) {
+          const baseId = normalizeModelKey(variant.canonical_model_id);
+          const variantKey = normalizeModelKey(variant.variant_key);
+          if (!baseId || !variantKey || variantKey === 'base') continue;
+          const composedId = `${baseId}_${variantKey}`;
+          if (variant.variant_name && !cachedVariantNames.has(composedId)) {
+            cachedVariantNames.set(composedId, variant.variant_name);
+          }
+        }
+      }
+    } catch (_) {
+      cachedVariantNames = new Map();
+    }
+  }
+  return cachedVariantNames;
+}
+
 function filterFitmentsForModel(allModelFitments, variantKey, configurationKey) {
   const cleanVar = variantKey && variantKey !== 'base' ? variantKey.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '') : null;
   const cleanCfg = configurationKey && configurationKey !== 'base' ? configurationKey.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '') : null;
@@ -312,6 +384,25 @@ function filterFitmentsForModel(allModelFitments, variantKey, configurationKey) 
     if (fVar !== 'base') return false;
     if (fCfg && fCfg !== 'base') return false;
     return f.fitment_scope === FITMENT_SCOPES.BASE_MODEL_CONFIRMED;
+  });
+}
+
+/**
+ * Matches fitments for a model, variant and optional configuration. When the
+ * source only registers parts per exact configuration (no variant-level rows),
+ * those verified configuration fitments are the variant's catalog instead of an
+ * empty list.
+ */
+function resolveMatchingFitments(allModelFitments, variantKey, configurationKey) {
+  const matchingFitments = filterFitmentsForModel(allModelFitments, variantKey, configurationKey);
+  if (matchingFitments.length > 0 || !variantKey || configurationKey) return matchingFitments;
+
+  const cleanVar = normalizeModelKey(variantKey);
+  if (!cleanVar) return matchingFitments;
+
+  return allModelFitments.filter((f) => {
+    const fitmentVar = (f.variant_key || 'base').toLowerCase().replace(/[^a-z0-9]+/g, '_');
+    return fitmentVar === cleanVar && f.fitment_scope === FITMENT_SCOPES.EXACT_CONFIGURATION;
   });
 }
 
@@ -834,13 +925,18 @@ export class PartCatalogResolver {
       if (database && Array.isArray(database.model_part_fitments)) {
         return database.model_part_fitments.some(f => f.canonical_model_id === key);
       }
-      if (RENDERABLE_CATALOG_MODELS.has(key)) {
-        return true;
-      }
       if (cachedFitmentsByModelMap) {
         return cachedFitmentsByModelMap.has(key);
       }
-      return false;
+      return RENDERABLE_CATALOG_MODELS.has(key);
+    };
+
+    // A composed variant id (e.g. ms_201_t) is not a fitment store of its own;
+    // every verified fitment lives on the base family with an explicit variant
+    // key. Resolve to the base family that actually holds fitments.
+    const resolveBaseFamily = (key) => {
+      const variantEntry = resolveVariantFamilyEntry(key);
+      return variantEntry && hasFitments(variantEntry.base_model_id) ? variantEntry.base_model_id : null;
     };
 
     if (typeof modelInput === 'object') {
@@ -854,20 +950,26 @@ export class PartCatalogResolver {
       ].filter(Boolean);
 
       for (const cand of candidates) {
-        const norm = String(cand).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+        const norm = normalizeModelKey(cand);
+        const baseFamily = resolveBaseFamily(norm);
+        if (baseFamily) return baseFamily;
         if (hasFitments(norm)) return norm;
       }
-      return String(modelInput.slug || modelInput.model_name || modelInput.id || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+      return normalizeModelKey(modelInput.slug || modelInput.model_name || modelInput.id);
     }
 
-    const directNorm = String(modelInput).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+    const directNorm = normalizeModelKey(modelInput);
+    const directBaseFamily = resolveBaseFamily(directNorm);
+    if (directBaseFamily) return directBaseFamily;
     if (hasFitments(directNorm)) return directNorm;
 
     // Check composite names with slash, e.g. "MS 200 / 020 T" -> "MS 200"
     if (String(modelInput).includes('/')) {
       const parts = String(modelInput).split('/');
       for (const p of parts) {
-        const pNorm = p.trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+        const pNorm = normalizeModelKey(p);
+        const pBaseFamily = resolveBaseFamily(pNorm);
+        if (pBaseFamily) return pBaseFamily;
         if (hasFitments(pNorm)) return pNorm;
       }
     }
@@ -898,7 +1000,9 @@ export class PartCatalogResolver {
           match.id
         ].filter(Boolean);
         for (const c of cand) {
-          const norm = String(c).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+          const norm = normalizeModelKey(c);
+          const baseFamily = resolveBaseFamily(norm);
+          if (baseFamily) return baseFamily;
           if (hasFitments(norm)) return norm;
         }
       }
@@ -928,6 +1032,75 @@ export class PartCatalogResolver {
   }
 
   /**
+   * Returns the verified production variants (uitvoeringen) of a model family
+   * that have verified fitments and a registered variant name.
+   *
+   * Alleen varianten uit de bestaande variantregistry komen terug: er wordt geen
+   * variantcompatibiliteit afgeleid uit een slug of modelnaam en geen variant
+   * verzonnen. Een variant die de pagina zelf al is (bijv. ms-201-t) wordt
+   * overgeslagen, zodat de eigen weergave niet dubbel verschijnt.
+   */
+  static getVerifiedVariantsForModel(modelInput, database = null) {
+    if (!modelInput) return [];
+    const variantNames = loadDefaultVariantNames();
+    if (variantNames.size === 0) return [];
+
+    const normId = PartCatalogResolver.resolveCanonicalModelId(modelInput, database);
+    if (!normId) return [];
+    const ownVariantKey = PartCatalogResolver.resolveVariantKey(modelInput, database);
+
+    loadDefaultPartsData();
+    const modelFitments = (database && Array.isArray(database.model_part_fitments))
+      ? database.model_part_fitments.filter(f => f.canonical_model_id === normId)
+      : (cachedFitmentsByModelMap?.get(normId) || []);
+
+    const variants = new Map();
+    for (const fitment of modelFitments) {
+      const variantKey = normalizeModelKey(fitment.variant_key);
+      if (!variantKey || variantKey === 'base') continue;
+      if (ownVariantKey && variantKey === ownVariantKey) continue;
+      const scopeIsVariant = fitment.fitment_scope === FITMENT_SCOPES.EXACT_VARIANT
+        || fitment.fitment_scope === FITMENT_SCOPES.MULTI_VARIANT_EXPLICIT;
+      // A source that only registers parts per exact configuration (for example
+      // the MS 201 T Tophandle diagram) still documents a verified uitvoering:
+      // the variant-level catalog resolves those configuration rows through
+      // resolveMatchingFitments(), so the uitvoering is not derived from a slug.
+      const scopeIsConfigurationOnly = fitment.fitment_scope === FITMENT_SCOPES.EXACT_CONFIGURATION
+        && Boolean(fitment.configuration_key);
+      if (!scopeIsVariant && !scopeIsConfigurationOnly) continue;
+      const variantName = variantNames.get(`${normId}_${variantKey}`);
+      if (!variantName) continue;
+      if (!variants.has(variantKey)) {
+        variants.set(variantKey, {
+          variant_key: variantKey,
+          variant_name: variantName,
+          display_label: variantName,
+          part_count: 0
+        });
+      }
+      variants.get(variantKey).part_count += 1;
+    }
+
+    return Array.from(variants.values());
+  }
+
+  /**
+   * Derives the verified variant key encoded in a model name, slug, id or model
+   * object (e.g. "MS 201 TC-M" -> "tc_m") using the variant registry.
+   */
+  static resolveVariantKey(modelInput, database = null) {
+    if (!modelInput) return null;
+    const candidates = typeof modelInput === 'object'
+      ? [modelInput.model_name, modelInput.slug, modelInput.canonical_model_id, modelInput.id]
+      : [modelInput];
+    for (const candidate of candidates) {
+      const entry = resolveVariantFamilyEntry(candidate);
+      if (entry && entry.variant_key) return entry.variant_key;
+    }
+    return null;
+  }
+
+  /**
    * Retrieves all verified parts and diagram sections for a specific model ID and optional variant/configuration.
    */
   static getPartsForModel(modelId, variantKey = null, configurationKey = null, database = null) {
@@ -938,12 +1111,28 @@ export class PartCatalogResolver {
       configurationKey = null;
     }
 
+    loadDefaultPartsData();
     const normId = PartCatalogResolver.resolveCanonicalModelId(modelId, database);
+    const explicitVariantKey = Boolean(variantKey);
+    const inferredVariantKey = variantKey || PartCatalogResolver.resolveVariantKey(modelId, database);
+    const resolveFitments = (allModelFitments) => {
+      const baseMatched = resolveMatchingFitments(allModelFitments, variantKey, configurationKey);
+      const matched = resolveMatchingFitments(allModelFitments, inferredVariantKey, configurationKey);
+      if (matched.length === 0) return baseMatched;
+      if (!inferredVariantKey || configurationKey || explicitVariantKey) return matched;
+      // Keep the base-family catalog that was already public on this page and
+      // add the variant's own verified rows; never hide a verified part.
+      const combined = [...matched];
+      for (const fitment of baseMatched) {
+        if (!combined.includes(fitment)) combined.push(fitment);
+      }
+      return combined;
+    };
 
     if (database && Array.isArray(database.parts) && Array.isArray(database.model_part_fitments)) {
       const partsMap = new Map(database.parts.map(p => [p.part_number, p]));
       const allModelFitments = database.model_part_fitments.filter(f => f.canonical_model_id === normId);
-      const matchingFitments = filterFitmentsForModel(allModelFitments, variantKey, configurationKey);
+      const matchingFitments = resolveFitments(allModelFitments);
 
       return matchingFitments.map(f => {
         const part = partsMap.get(f.part_number);
@@ -980,9 +1169,8 @@ export class PartCatalogResolver {
       });
     }
 
-    loadDefaultPartsData();
     const allModelFitments = cachedFitmentsByModelMap?.get(normId) || [];
-    const matchingFitments = filterFitmentsForModel(allModelFitments, variantKey, configurationKey);
+    const matchingFitments = resolveFitments(allModelFitments);
 
     return matchingFitments.map(f => {
       const part = cachedPartsMap?.get(f.part_number);
@@ -1024,7 +1212,9 @@ export class PartCatalogResolver {
    */
   static getConfigurationsForModel(modelId, database = null) {
     if (!modelId) return [];
+    loadDefaultPartsData();
     const normId = PartCatalogResolver.resolveCanonicalModelId(modelId, database);
+    const inferredVariantKey = PartCatalogResolver.resolveVariantKey(modelId, database);
 
     let modelConfigs = [];
     if (database && Array.isArray(database.parts_model_configurations)) {
@@ -1037,9 +1227,12 @@ export class PartCatalogResolver {
     }
 
     loadDefaultPartsData();
-    const fitments = (database && Array.isArray(database.model_part_fitments))
+    const modelFitments = (database && Array.isArray(database.model_part_fitments))
       ? database.model_part_fitments.filter(f => f.canonical_model_id === normId)
       : (cachedFitmentsByModelMap?.get(normId) || []);
+    const fitments = inferredVariantKey
+      ? modelFitments.filter(f => (f.variant_key || 'base').toLowerCase().replace(/[^a-z0-9]+/g, '_') === inferredVariantKey)
+      : modelFitments;
 
     const configMap = new Map();
     for (const f of fitments) {

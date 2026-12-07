@@ -87,7 +87,10 @@ export const WHITELISTED_METADATA_KEYS = [
   'placement',
   'device_type',
   'is_mobile',
-  'click_target'
+  'click_target',
+  'offer_reference',
+  'automation_reason',
+  'visibility_state'
 ];
 
 const BOT_USER_AGENTS_REGEX = /googlebot|bingbot|yandexbot|ahrefsbot|semrushbot|baiduspider|playwright|headlesschrome|internal-test|lighthouse/i;

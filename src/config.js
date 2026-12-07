@@ -7,6 +7,23 @@ export const PRIMARY_HOST = 'www.stihldecoder.nl';
 export const PRIMARY_ORIGIN = `https://${PRIMARY_HOST}`;
 export const SITE_URL = process.env.SITE_URL || PRIMARY_ORIGIN;
 
+// Public coverage page (Phase 104). Counts only; no individual serial numbers.
+export const DATABASE_MONITOR_PATH = '/database-monitor/';
+
+// Public author identity. Only facts already present in the repository (package.json
+// author) plus the role this site actually assigns; no credentials, certifications
+// or company details are asserted here.
+export const SITE_AUTHOR = Object.freeze({
+  name: 'Gellius Snippe',
+  path: '/auteur/',
+  role: 'Beheerder en onderhouder van de technische inhoud en de bronverificatie'
+});
+
+// Date on which the editorial/authority layer of this site was set up and the
+// model pages were extended with visible source status. Used for visible
+// "laatst bijgewerkt" lines and schema dateModified on those pages only.
+export const SITE_CONTENT_REVIEWED = '2026-12-02';
+
 export function buildCanonicalUrl(pathStr = '') {
   const cleanPath = pathStr.startsWith('/') ? pathStr : `/${pathStr}`;
   return `${PRIMARY_ORIGIN}${cleanPath}`;
