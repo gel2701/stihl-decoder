@@ -41,7 +41,10 @@
     "test:de3": "node tests/de3_german_launch_readiness.test.js",
     "audit:de4": "node scripts/de4_production_verification.mjs",
     "sync:de4": "node scripts/de4_datastore_sync.mjs",
-    "test:de4": "node tests/de4_german_production_launch.test.js"
+    "test:de4": "node tests/de4_german_production_launch.test.js",
+    "audit:de4c": "node scripts/de4c_evidence_audit.mjs",
+    "refresh:de4c": "node scripts/de4c_refresh_de_evidence.mjs",
+    "test:de4c": "node tests/de4c_german_durability.test.js"
   },
   "keywords": [
     "stihl",

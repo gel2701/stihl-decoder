@@ -1,0 +1,55 @@
+{
+  "phase": "DE-4C",
+  "generated_at": "2026-12-07T03:16:47.846Z",
+  "committed_store": {
+    "path": "/workspace/chats/970505035018ff6fe86a9a0b/data/affiliate/ebay_offers.json",
+    "offers_total": 7894,
+    "de_confirmed_records": 2031
+  },
+  "evidence": {
+    "total": 2031,
+    "usable": 2031,
+    "expiring": 0,
+    "expired": 0,
+    "invalid": 0,
+    "due": 0,
+    "unique_items": 2031,
+    "unique_parts": 908,
+    "window_days": 14,
+    "max_age_days": 30,
+    "next_expiry": "2027-01-04T22:20:16.220Z",
+    "last_expiry": "2027-01-04T23:09:41.365Z",
+    "runway_days": 28,
+    "refresh_due": false
+  },
+  "freshness": {
+    "usable": 2031,
+    "expiring_within_window": 0,
+    "expired": 0,
+    "invalid": 0,
+    "next_expiry": "2027-01-04T22:20:16.220Z",
+    "last_expiry": "2027-01-04T23:09:41.365Z",
+    "runway_days": 28,
+    "window_days": 14
+  },
+  "duplicates": {
+    "item_part": [],
+    "item_claimed_for_multiple_parts": 0
+  },
+  "runtime": {
+    "path": "/workspace/chats/970505035018ff6fe86a9a0b/data/affiliate/ebay_offers.json",
+    "exists": true,
+    "de_confirmed_offers": 2031,
+    "same_as_committed": true,
+    "fallback_required": false
+  },
+  "violations": [],
+  "warnings": [],
+  "warning_counts": {
+    "expired_evidence": 0,
+    "item_claimed_for_multiple_parts": 0,
+    "other": 0
+  },
+  "status": "OK",
+  "exit_code": 0
+}
