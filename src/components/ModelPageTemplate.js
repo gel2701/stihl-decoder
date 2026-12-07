@@ -12,7 +12,9 @@ import { getModelVerificationSummary } from '../canonicalData.js';
 import { ModelFamilyDriveRegistry } from '../ModelFamilyDriveRegistry.js';
 import { PRIMARY_ORIGIN } from '../config.js';
 import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
+import { AffiliateOfferResolver } from '../affiliate/AffiliateOfferResolver.js';
 import { buildModelVariantIntelligence } from '../VariantIntelligence.js';
+import { buildRepairToPartsLinks } from '../RepairToPartsIntelligence.js';
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
 import { renderModelKnowledgeBlockHtml } from './ModelKnowledgeBlock.js';
 import { renderModelSearchIntentBlockHtml } from './ModelSearchIntentBlock.js';
@@ -46,6 +48,15 @@ import {
   isBatteryModel,
   getRelevantPublicLinks
 } from '../publicationRules.js';
+
+let sharedAffiliateResolver = null;
+function getSharedAffiliateResolver() {
+  if (!sharedAffiliateResolver) {
+    sharedAffiliateResolver = new AffiliateOfferResolver();
+    sharedAffiliateResolver.ensureLoaded();
+  }
+  return sharedAffiliateResolver;
+}
 
 let cachedVariantsCatalog = null;
 function getVariantsCatalog() {
@@ -559,6 +570,7 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
       </div>
 
       ${(() => {
+        const repairIntel = resolvedFields?.repairIntelligence || {};
         const repairCards = [
           renderSingleValueField('Carburateurtype', publicFields.carburetor_type),
           renderSingleValueField('Ontsteking luchtspleet', publicFields.ignition_air_gap_mm),
@@ -569,16 +581,184 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
           renderSingleValueField('Aandraaimoment cilindervoet', publicFields.torque_cylinder_nm ? { ...publicFields.torque_cylinder_nm, unit: 'Nm' } : null),
           isChainsaw ? renderSingleValueField('Oliepompopbrengst', publicFields.oil_pump_feed_rate) : ''
         ].filter(Boolean);
-        if (repairCards.length === 0) return '';
+
+        const hasTorquesTable = Array.isArray(repairIntel.tightening_torques) && repairIntel.tightening_torques.length > 0;
+        const hasWearLimits = Array.isArray(repairIntel.wear_limits) && repairIntel.wear_limits.length > 0;
+        const hasSpecialTools = Array.isArray(repairIntel.special_tools) && repairIntel.special_tools.length > 0;
+        const hasTimetables = Array.isArray(repairIntel.repair_timetables) && repairIntel.repair_timetables.length > 0;
+        const hasServiceKits = Array.isArray(repairIntel.service_kits) && repairIntel.service_kits.length > 0;
+        const hasMaint = Array.isArray(repairIntel.maintenance_intervals) && repairIntel.maintenance_intervals.length > 0;
+        const hasTestPressures = Boolean(repairIntel.test_pressures && (repairIntel.test_pressures.crankcase_overpressure || repairIntel.test_pressures.crankcase_vacuum || repairIntel.test_pressures.carburetor_pressure));
+        const hasBearingsSeals = Boolean(repairIntel.bearings_and_seals && (repairIntel.bearings_and_seals.oil_seals?.length || repairIntel.bearings_and_seals.crankshaft_bearings?.length));
+        const hasValveClearance = Boolean(repairIntel.valve_clearance_mm);
+        const offerLookup = (pn, name) => getSharedAffiliateResolver().resolveOffers({ partNumber: pn, partName: name });
+        const repairToParts = buildRepairToPartsLinks({
+          slug,
+          technicalSpecs: resolvedFields?.technicalSpecs,
+          database,
+          modelSections,
+          offerLookup
+        });
+        const validPartsLinks = repairToParts.links.map((l) => ({
+          ...l,
+          catalogVerified: Boolean(l.corroborated_by_fitment || PartCatalogResolver.resolvePartNumber(l.part_number, database))
+        }));
+
+        if (
+          repairCards.length === 0 &&
+          !hasTorquesTable &&
+          !hasWearLimits &&
+          !hasSpecialTools &&
+          !hasTimetables &&
+          !hasServiceKits &&
+          !hasMaint &&
+          validPartsLinks.length === 0
+        ) {
+          return '';
+        }
+
         return `
-          <div class="pt-4 space-y-3" data-repair-intelligence="wave4">
+          <div id="reparatie-gegevens" class="pt-4 space-y-3" data-repair-intelligence="wave4">
             <h3 class="text-lg font-bold text-white border-b border-gray-800 pb-1.5 flex flex-wrap items-center justify-between gap-2">
-              <span>Onderhouds- & Werkplaatsgegevens STIHL ${model.model_name}</span>
+              <span>Afstel-, Onderhouds- &amp; Werkplaatsgegevens STIHL ${model.model_name}</span>
               <span class="text-2xs font-normal text-gray-400">Geverifieerde servicewaarden (SCS / werkplaatshandboek)</span>
             </h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
-              ${repairCards.join('')}
-            </div>
+            ${repairCards.length > 0 ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">${repairCards.join('')}</div>` : ''}
+
+            ${(hasTorquesTable || hasTestPressures || hasBearingsSeals || hasValveClearance || hasWearLimits || hasSpecialTools || hasTimetables) ? `
+            <details open class="bg-gray-900/60 border border-gray-800 rounded-xl p-4 space-y-3 text-xs">
+              <summary class="cursor-pointer font-bold text-white flex items-center justify-between gap-2 select-none">
+                <span>🔧 Werkplaats- &amp; Reparatiegegevens (aanhaalmomenten, druktest, lagers &amp; richttijden)</span>
+                <span class="text-2xs font-mono text-orange-400">${[hasTorquesTable ? `${repairIntel.tightening_torques.length} momenten` : null, hasTimetables ? `${repairIntel.repair_timetables.length} RT-codes` : null, hasSpecialTools ? `${repairIntel.special_tools.length} speciaalgereedschappen` : null].filter(Boolean).join(' · ') || 'Details'}</span>
+              </summary>
+              <div class="space-y-3 pt-2 border-t border-gray-800/80">
+                ${hasValveClearance ? `<div class="bg-gray-950/80 border border-gray-800 rounded-lg p-3"><span class="text-gray-400 block">Klepspeling (4-MIX):</span><strong class="text-white">${repairIntel.valve_clearance_mm}</strong></div>` : ''}
+                ${hasTestPressures ? `
+                  <div class="bg-gray-950/80 border border-gray-800 rounded-lg p-3 space-y-1">
+                    <span class="text-gray-400 font-bold block">Lek- &amp; druktest (carter / carburateur):</span>
+                    <div class="flex flex-wrap gap-3 text-gray-200">
+                      ${repairIntel.test_pressures.crankcase_overpressure ? `<span>Carter overdruk: <strong class="text-white">${repairIntel.test_pressures.crankcase_overpressure}</strong></span>` : ''}
+                      ${repairIntel.test_pressures.crankcase_vacuum ? `<span>Carter onderdruk (vacuüm): <strong class="text-white">${repairIntel.test_pressures.crankcase_vacuum}</strong></span>` : ''}
+                      ${repairIntel.test_pressures.carburetor_pressure ? `<span>Carburateur afpersdruk: <strong class="text-white">${repairIntel.test_pressures.carburetor_pressure}</strong></span>` : ''}
+                    </div>
+                  </div>
+                ` : ''}
+                ${hasBearingsSeals ? `
+                  <div class="bg-gray-950/80 border border-gray-800 rounded-lg p-3 space-y-1">
+                    <span class="text-gray-400 font-bold block">Krukaslagers &amp; keerringen:</span>
+                    ${repairIntel.bearings_and_seals.crankshaft_bearings?.length ? `<p class="text-gray-200">Lagers: ${repairIntel.bearings_and_seals.crankshaft_bearings.join(' · ')}</p>` : ''}
+                    ${repairIntel.bearings_and_seals.oil_seals?.length ? `<p class="text-gray-200">Asafdichtingen (keerringen): ${repairIntel.bearings_and_seals.oil_seals.join(' · ')}</p>` : ''}
+                  </div>
+                ` : ''}
+                ${hasTorquesTable ? `
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-2xs">
+                      <thead><tr class="border-b border-gray-800 text-gray-400"><th class="py-1.5 pr-3">Onderdeel / boutverbinding</th><th class="py-1.5 pr-3">Moment</th><th class="py-1.5">Conditie / bron</th></tr></thead>
+                      <tbody class="divide-y divide-gray-800/60">
+                        ${repairIntel.tightening_torques.slice(0, 8).map((t) => `
+                          <tr>
+                            <td class="py-1.5 pr-3 text-white font-semibold">${t.fastener}</td>
+                            <td class="py-1.5 pr-3 font-mono text-orange-300 font-bold">${t.torque_nm} Nm</td>
+                            <td class="py-1.5 text-gray-400">${t.condition} (${t.source_doc})</td>
+                          </tr>
+                        `).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                ` : ''}
+                ${hasWearLimits ? `
+                  <div class="space-y-1">
+                    <span class="text-gray-400 font-bold block">Slijtagegrenzen (werkplaatshandboek):</span>
+                    <ul class="list-disc pl-5 space-y-0.5 text-gray-300 text-2xs">
+                      ${repairIntel.wear_limits.slice(0, 4).map((w) => `<li>${w.description} <span class="text-gray-500">(${w.source_doc})</span></li>`).join('')}
+                    </ul>
+                  </div>
+                ` : ''}
+                ${hasTimetables ? `
+                  <div class="space-y-1">
+                    <span class="text-gray-400 font-bold block">Officiële STIHL-reparatierichttijden (tienden van uren, 0.1 = 6 min):</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      ${repairIntel.repair_timetables.slice(0, 6).map((rt) => `
+                        <div class="bg-gray-950/70 border border-gray-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2 text-2xs">
+                          <span class="text-gray-200">${rt.operation}</span>
+                          <span class="font-mono text-orange-300 shrink-0">${rt.rt_hours_tenths} RT</span>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+                ${hasSpecialTools ? `
+                  <div class="space-y-1">
+                    <span class="text-gray-400 font-bold block">STIHL speciaal werkplaatsgereedschap (OEM-referenties):</span>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${repairIntel.special_tools.slice(0, 8).map((st) => `<span class="px-2 py-0.5 rounded bg-gray-950 border border-gray-800 font-mono text-2xs text-gray-200">${st.part_number}${st.label ? ` · ${st.label}` : ''}</span>`).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            </details>
+            ` : ''}
+
+            ${(hasMaint || hasServiceKits) ? `
+            <details class="bg-gray-900/60 border border-gray-800 rounded-xl p-4 space-y-3 text-xs">
+              <summary class="cursor-pointer font-bold text-white flex items-center justify-between gap-2 select-none">
+                <span>🛠️ Onderhoudsschema &amp; Officiële Service Kits</span>
+                <span class="text-2xs font-mono text-gray-400">${hasServiceKits ? `${repairIntel.service_kits.length} service kits` : 'Onderhoudsinterval'}</span>
+              </summary>
+              <div class="space-y-3 pt-2 border-t border-gray-800/80">
+                ${hasMaint ? `
+                  <ul class="space-y-1.5 text-2xs text-gray-300">
+                    ${repairIntel.maintenance_intervals.map((mi) => `<li class="bg-gray-950/70 border border-gray-800/70 rounded-lg p-2"><strong class="text-orange-300">${mi.interval}:</strong> ${mi.task}</li>`).join('')}
+                  </ul>
+                ` : ''}
+                ${hasServiceKits ? `
+                  <div class="space-y-1.5">
+                    <span class="text-gray-400 font-bold block">Officiële STIHL Service Kits voor STIHL ${model.model_name}:</span>
+                    <div class="flex flex-wrap gap-2">
+                      ${repairIntel.service_kits.map((sk) => {
+                        const catalogMatch = sk.part_number && PartCatalogResolver.resolvePartNumber(sk.part_number, database);
+                        return catalogMatch
+                          ? `<a href="/onderdeelnummer/${sk.part_number}/" class="px-3 py-1.5 rounded-lg bg-orange-600/15 border border-orange-500/30 text-orange-300 hover:bg-orange-600/25 font-mono text-2xs font-bold">${sk.kit_number ? `Service Kit ${sk.kit_number} · ` : ''}${sk.part_number} →</a>`
+                          : `<span class="px-3 py-1.5 rounded-lg bg-gray-950 border border-gray-800 text-gray-200 font-mono text-2xs">${sk.kit_number ? `Service Kit ${sk.kit_number} · ` : ''}${sk.part_number || sk.title}</span>`;
+                      }).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            </details>
+            ` : ''}
+
+            ${validPartsLinks.length > 0 ? `
+            <details open class="bg-gray-900/60 border border-gray-800 rounded-xl p-4 space-y-3 text-xs" data-repair-to-parts="wave5">
+              <summary class="cursor-pointer font-bold text-white flex items-center justify-between gap-2 select-none">
+                <span>🔗 Gekoppelde Reparatie-onderdelen (Repair-to-Parts Intelligence)</span>
+                <span class="text-2xs font-mono text-emerald-400">${validPartsLinks.length} geverifieerde koppelingen</span>
+              </summary>
+              <div class="space-y-2.5 pt-2 border-t border-gray-800/80">
+                <p class="text-2xs text-gray-400">Onderstaande onderdeelnummers zijn gekoppeld op basis van bestaande bewezen modelfitments of officiële STIHL-documentatie. Maatgegevens dienen alleen als ondersteunend bewijs; controleer altijd uitvoering en serienummer.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${validPartsLinks.slice(0, 8).map((item) => `
+                    <div class="bg-gray-950/80 border border-gray-800 rounded-lg p-3 space-y-1.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-3xs uppercase tracking-wide text-orange-400 font-bold">${item.spec_label}</span>
+                        <span class="text-3xs font-mono text-gray-400">${item.spec_value}</span>
+                      </div>
+                      <div class="text-xs font-bold text-white">${item.part_name}</div>
+                      <div class="text-2xs text-gray-400">${item.evidence_note}</div>
+                      <div class="flex flex-wrap items-center gap-2 pt-1">
+                        ${item.catalogVerified
+                          ? `<a href="${item.part_href}" class="text-2xs font-mono font-bold text-orange-300 hover:underline">OEM ${item.part_number_display} →</a>`
+                          : `<span class="text-2xs font-mono text-gray-300">OEM ${item.part_number_display}</span>`}
+                        ${item.has_direct_offer && item.direct_offer_url
+                          ? `<a href="${item.direct_offer_url}" target="_blank" rel="sponsored nofollow noopener" class="px-2 py-0.5 rounded bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-3xs font-bold hover:bg-emerald-600/30">Direct bestellen (${item.marketplace}) ↗</a>`
+                          : ''}
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </details>
+            ` : ''}
           </div>
         `;
       })()}

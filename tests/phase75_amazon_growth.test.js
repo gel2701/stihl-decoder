@@ -216,7 +216,9 @@ describe('Phase 75: Commercial Expansion to Milestone 50 Verified Offers', () =>
       // Phase 106 Bulk Affiliate Engine 2 verified single-unit aftermarket brands:
       'Autilyshop', 'Briny River', 'CHJYGMH', 'deawater', 'Durashmall',
       'EfforPrac', 'hauertzx', 'HSR PARTS', 'LJLParts', 'Stens',
-      'Top Industrieteile', 'YCSOZMM'
+      'Top Industrieteile', 'YCSOZMM',
+      // Phase 111 Wave 5 verified single-unit listings carrying the exact STIHL number:
+      'falcon', 'LOHFGTAR', 'XQBJHGNHM'
     ]);
 
     for (const offer of activeOffers) {

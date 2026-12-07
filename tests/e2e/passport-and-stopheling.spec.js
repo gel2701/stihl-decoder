@@ -173,4 +173,15 @@ test('Desktop: Ambiguous MS 260 dual revisions, evidence separation, and newly e
   await page.goto('/kettingzagen/ms-260/');
   await expect(page.locator('[data-repair-intelligence="wave4"]')).toContainText('30 Nm');
   await expect(page.locator('[data-variant-intelligence="wave4"]')).toContainText('MS 260');
+
+  // 8. Wave 5 Repair-to-Parts, 2-MIX Variant Accuracy & Newly Recovered Models
+  await expect(page.locator('[data-repair-to-parts="wave5"]')).toBeVisible();
+  await expect(page.locator('[data-repair-to-parts="wave5"] a[href*="/onderdeelnummer/"]').first()).toBeVisible();
+  await page.goto('/bosmaaiers/fs-55/');
+  await expect(page.locator('h1')).toContainText('FS 55');
+  await expect(page.locator('[data-variant-intelligence="wave4"]')).toContainText('2-MIX:');
+  await expect(page.locator('[data-variant-intelligence="wave4"]')).toContainText('géén M-Tronic');
+  await expect(page.locator('[data-variant-intelligence="wave4"]')).not.toContainText('M-Tronic:');
+  await page.goto('/bladblazers/br-500/');
+  await expect(page.locator('#technische-gegevens')).toContainText('64.8');
 });

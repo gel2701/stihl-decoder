@@ -18,6 +18,7 @@ import { execSync } from 'child_process';
 import { createRequire } from 'module';
 import { fileURLToPath } from 'url';
 import { extractWave4VerifiedEvidence } from './lib/wave4_evidence_extractor.mjs';
+import { extractWave5VerifiedEvidence, attachWave5RepairIntelligence } from './lib/wave5_evidence_extractor.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -246,6 +247,7 @@ const sourceStats = {
   wave3_pdf_catalog_and_manuals: { files: 0, extractedModels: new Set(), facts: 0 },
   wave3_dealer_and_secondary: { files: 0, extractedModels: new Set(), facts: 0 },
   wave4_verified_sources: { files: 0, extractedModels: new Set(), facts: 0 },
+  wave5_verified_sources: { files: 0, extractedModels: new Set(), facts: 0 },
   historic_acres_specs: { files: 0, extractedModels: new Set(), facts: 0 },
   db_catalog_evidenced: { models: 0, facts: 0 },
 };
@@ -2138,6 +2140,10 @@ console.log('5i/7 Extracting Wave 4 Verified Catalogs, Service Manuals, TI Bulle
 extractWave4VerifiedEvidence({ addCandidate, addSeriesCandidate, resolveDbModel, modelBySlug, sourceStats, rootDir });
 console.log('   Wave 4 Verified Sources:', { files: sourceStats.wave4_verified_sources.files, models: sourceStats.wave4_verified_sources.extractedModels.size, facts: sourceStats.wave4_verified_sources.facts });
 
+console.log('5j/7 Extracting Wave 5 Verified Manuals, Catalogs, Carburetors & Workshop Data...');
+extractWave5VerifiedEvidence({ addCandidate, addSeriesCandidate, resolveDbModel, modelBySlug, sourceStats, rootDir });
+console.log('   Wave 5 Verified Sources:', { files: sourceStats.wave5_verified_sources.files, models: sourceStats.wave5_verified_sources.extractedModels.size, facts: sourceStats.wave5_verified_sources.facts });
+
 console.log('6/7 Auditing remaining shared STIHL powerhead variants & non-engine attachments (HS 202)...');
 const CATALOG_FIELDS = ['displacement_cc', 'power_kw', 'power_hp', 'weight_kg', 'spark_plug', 'electrode_gap_mm', 'idle_speed_rpm', 'carb_h_setting', 'carb_l_setting', 'carb_la_setting', 'chain_pitch', 'chain_gauge_mm', 'oil_mix_ratio', 'battery_system', 'voltage_v', 'fuel_tank_l', 'oil_tank_l', 'bore_mm', 'stroke_mm'];
 for (const m of models) {
@@ -2686,6 +2692,8 @@ for (const cEntry of modelCompletenessList) {
   }
 }
 
+attachWave5RepairIntelligence({ REGISTRY_MODELS, modelBySlug, resolveDbModel, rootDir });
+
 // Emit output files
 const outputRegistry = {
   schema_version: '2.1.0',
@@ -2708,6 +2716,7 @@ const outputRegistry = {
     wave3_pdf_catalog_and_manuals: { files: sourceStats.wave3_pdf_catalog_and_manuals.files, models: sourceStats.wave3_pdf_catalog_and_manuals.extractedModels.size, facts: sourceStats.wave3_pdf_catalog_and_manuals.facts },
     wave3_dealer_and_secondary: { files: sourceStats.wave3_dealer_and_secondary.files, models: sourceStats.wave3_dealer_and_secondary.extractedModels.size, facts: sourceStats.wave3_dealer_and_secondary.facts },
     wave4_verified_sources: { files: sourceStats.wave4_verified_sources.files, models: sourceStats.wave4_verified_sources.extractedModels.size, facts: sourceStats.wave4_verified_sources.facts },
+    wave5_verified_sources: { files: sourceStats.wave5_verified_sources.files, models: sourceStats.wave5_verified_sources.extractedModels.size, facts: sourceStats.wave5_verified_sources.facts },
     historic_acres_specs: { files: sourceStats.historic_acres_specs.files, models: sourceStats.historic_acres_specs.extractedModels.size, facts: sourceStats.historic_acres_specs.facts },
     db_catalog_evidenced: sourceStats.db_catalog_evidenced
   },
@@ -2783,6 +2792,7 @@ for (const [slug, entry] of Object.entries(REGISTRY_MODELS)) {
     fields: flatFields,
     provenance,
     ...(entry.revisions ? { revision_fields: entry.revision_fields, revisions: entry.revisions } : {}),
+    ...(entry.repair_intelligence ? { repair_intelligence: entry.repair_intelligence } : {}),
     ...(Object.keys(entry.conflicts || {}).length ? { conflicts: entry.conflicts } : {}),
     ...(entry.suppressed_legacy ? { suppressed_legacy: entry.suppressed_legacy } : {})
   };
