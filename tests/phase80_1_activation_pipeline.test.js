@@ -89,15 +89,15 @@ test('80.1.1 storage paths: local default, explicit override, Render disk and /v
   assert.equal(isPersistentStorageConfigured({}, () => false), false);
 
   assert.equal(resolveStorageRoot({ AFFILIATE_DATA_DIR: '/tmp/aff' }, () => false).persistent, true);
-  assert.equal(getEbayOfferStorePath({ AFFILIATE_DATA_DIR: '/tmp/aff' }, () => false), '/tmp/aff/affiliate/ebay_offers.json');
-  assert.equal(getPhase80OutputDir({ AFFILIATE_DATA_DIR: '/tmp/aff' }, () => false), '/tmp/aff/phase80');
+  assert.equal(getEbayOfferStorePath({ AFFILIATE_DATA_DIR: '/tmp/aff' }, () => false), path.join(path.resolve('/tmp/aff'), 'affiliate', 'ebay_offers.json'));
+  assert.equal(getPhase80OutputDir({ AFFILIATE_DATA_DIR: '/tmp/aff' }, () => false), path.join(path.resolve('/tmp/aff'), 'phase80'));
 
-  assert.equal(getEbayOfferStorePath({ RENDER_DISK_PATH: '/var/data' }, () => false), '/var/data/affiliate/ebay_offers.json');
-  assert.equal(getEbayEvidenceRegistryPath({ RENDER_DISK_PATH: '/var/data' }, () => false), '/var/data/affiliate/ebay_evidence_registry.json');
-  assert.equal(getPhase80OutputDir({ RENDER_DISK_PATH: '/var/data' }, () => false), '/var/data/phase80');
+  assert.equal(getEbayOfferStorePath({ RENDER_DISK_PATH: '/var/data' }, () => false), path.join(path.resolve('/var/data'), 'affiliate', 'ebay_offers.json'));
+  assert.equal(getEbayEvidenceRegistryPath({ RENDER_DISK_PATH: '/var/data' }, () => false), path.join(path.resolve('/var/data'), 'affiliate', 'ebay_evidence_registry.json'));
+  assert.equal(getPhase80OutputDir({ RENDER_DISK_PATH: '/var/data' }, () => false), path.join(path.resolve('/var/data'), 'phase80'));
 
   assert.equal(resolveStorageRoot({}, p => p === '/var/data').source, '/var/data');
-  assert.equal(getEbayOfferStorePath({ EBAY_OFFER_STORE_PATH: '/tmp/custom.json' }, () => false), '/tmp/custom.json');
+  assert.equal(getEbayOfferStorePath({ EBAY_OFFER_STORE_PATH: '/tmp/custom.json' }, () => false), path.resolve('/tmp/custom.json'));
 });
 
 test('80.1.2 a restart keeps ACTIVE offers and the resolver reads the same persistent store', () => {

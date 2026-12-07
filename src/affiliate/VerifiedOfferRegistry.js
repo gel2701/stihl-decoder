@@ -166,6 +166,7 @@ export class VerifiedOfferRegistry {
           : null);
     this.offers = new OfferMap(); // compositeKey -> record (with normPart fallback lookup)
     this.partIndex = new Map(); // normPart -> Array<record>
+    this._loadedFileState = null; // { filePath, mtimeMs, size, productionActivationAllowed }
   }
 
   /**
@@ -1091,18 +1092,44 @@ export class VerifiedOfferRegistry {
   }
 
   /**
-   * Loads registry from file.
+   * Loads registry from file, skipping redundant reloads when file path, size,
+   * mtime, and productionActivationAllowed flag are unchanged.
+   * @param {string} [filePath]
+   * @param {Object} [options]
+   * @param {boolean} [options.force=false]
+   * @returns {boolean} true if reloaded from disk, false if served from cache
    */
-  loadFromFile(filePath = this.registryPath) {
+  loadFromFile(filePath = this.registryPath, options = {}) {
     try {
-      if (fs.existsSync(filePath)) {
-        const raw = fs.readFileSync(filePath, 'utf8');
+      const targetPath = path.resolve(filePath);
+      if (fs.existsSync(targetPath)) {
+        const stat = fs.statSync(targetPath);
+        if (
+          !options.force &&
+          this._loadedFileState &&
+          this._loadedFileState.filePath === targetPath &&
+          this._loadedFileState.mtimeMs === stat.mtimeMs &&
+          this._loadedFileState.size === stat.size &&
+          this._loadedFileState.productionActivationAllowed === this.productionActivationAllowed &&
+          this.offers.size > 0
+        ) {
+          return false;
+        }
+        const raw = fs.readFileSync(targetPath, 'utf8');
         const doc = JSON.parse(raw);
         this.importRegistry(doc);
+        this._loadedFileState = {
+          filePath: targetPath,
+          mtimeMs: stat.mtimeMs,
+          size: stat.size,
+          productionActivationAllowed: this.productionActivationAllowed
+        };
+        return true;
       }
     } catch (err) {
       console.warn(`[VerifiedOfferRegistry] Warning loading registry from ${filePath}: ${err.message}`);
     }
+    return false;
   }
 
   /**

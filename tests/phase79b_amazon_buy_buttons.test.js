@@ -47,15 +47,19 @@ const tagOf = (offer) => {
   return match ? decodeURIComponent(match[1]) : null;
 };
 
+let _cachedResolver = null;
 function activateAll() {
   defaultVerifiedOfferRegistry.productionActivationAllowed = true;
   defaultVerifiedOfferRegistry.activeWhitelist = null;
   defaultVerifiedOfferRegistry.loadFromFile();
+  _cachedResolver = new AffiliateOfferResolver({ verifiedRegistry: defaultVerifiedOfferRegistry });
 }
 
 function resolveAll(partNumber) {
-  const resolver = new AffiliateOfferResolver({ verifiedRegistry: defaultVerifiedOfferRegistry });
-  return resolver.resolveOffers({ partNumber, partName: 'test' });
+  if (!_cachedResolver) {
+    _cachedResolver = new AffiliateOfferResolver({ verifiedRegistry: defaultVerifiedOfferRegistry });
+  }
+  return _cachedResolver.resolveOffers({ partNumber, partName: 'test' });
 }
 
 test('Phase 79B - Test 1: production activation is no longer pinned to the 3-part pilot whitelist', () => {
