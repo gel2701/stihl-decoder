@@ -701,6 +701,42 @@ await test('the daily workflow carries over an open refresh branch before it wri
   assert.ok(/workflow_dispatch/.test(workflow), 'the workflow stays manually dispatchable');
 });
 
+await test('a refresh of the German twin never stamps the Dutch record of the same listing', () => {
+  // The store holds the same eBay listing once per marketplace. Only the
+  // EBAY_DE record is planned for a German refresh, so only that record may
+  // receive German proof; the EBAY_NL record must stay byte-identical.
+  const german = deRecord('X|9|0', '00001958200', iso(40 * DAY));
+  const dutch = {
+    ...german,
+    marketplace: 'EBAY_NL',
+    marketplace_id: 'EBAY_NL',
+    ships_to_de: undefined,
+    shipping_status_de: undefined,
+    shipping_evidence_de: undefined,
+    last_shipping_verified_de: undefined,
+    de_activation: undefined
+  };
+  const offers = [german, dutch];
+  const entry = planGermanEvidenceRefresh(offers, { now: NOW }).verify[0];
+  const applied = applyGermanEvidenceRefreshResult(offers, entry, browseAnswer(['X|9|0']), { now: NOW });
+
+  assert.equal(applied.refreshed, 1, 'only the German record is refreshed');
+  assert.equal(applied.offers[1].ships_to_de, undefined, 'the Dutch record keeps no German shipping claim');
+  assert.equal(applied.offers[1].shipping_evidence_de, undefined, 'the Dutch record keeps no German evidence');
+  assert.deepEqual(applied.offers[1], dutch, 'the Dutch record must be byte-identical');
+});
+
+await test('the carry-over never copies German evidence onto the Dutch twin of a listing', () => {
+  const older = iso(30 * DAY);
+  const dutch = deRecord('Y|7|0', '00006421239', older, { marketplace: 'EBAY_NL', marketplace_id: 'EBAY_NL' });
+  const base = [{ ...dutch, ships_to_de: undefined, shipping_status_de: undefined, shipping_evidence_de: undefined, last_shipping_verified_de: undefined, de_activation: undefined }];
+  const incoming = [{ ...dutch, marketplace: 'EBAY_DE', shipping_evidence_de: { ...dutch.shipping_evidence_de, confirmed_at: iso(1 * DAY) } }];
+
+  const merged = mergeNewerGermanEvidence(base, incoming);
+  assert.equal(merged.adopted, 0, 'cross-marketplace evidence is not adopted');
+  assert.deepEqual(merged.offers[0], base[0], 'the Dutch record stays unchanged');
+});
+
 console.log('===============================================================');
 console.log(`DE-4C suites: ${results.length} | passed: ${results.length - failures} | failed: ${failures}`);
 console.log('===============================================================');
