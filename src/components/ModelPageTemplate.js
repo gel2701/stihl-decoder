@@ -3,6 +3,7 @@
  * Phase 30 Strategic Models & Troubleshooting Guides Interlinking
  */
 
+import fs from 'fs';
 import { buildStructuredData } from './StructuredData.js';
 import { renderSeoMeta } from './SeoMeta.js';
 import { renderBreadcrumbsHtml } from './Breadcrumbs.js';
@@ -11,6 +12,7 @@ import { getModelVerificationSummary } from '../canonicalData.js';
 import { ModelFamilyDriveRegistry } from '../ModelFamilyDriveRegistry.js';
 import { PRIMARY_ORIGIN } from '../config.js';
 import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
+import { buildModelVariantIntelligence } from '../VariantIntelligence.js';
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
 import { renderModelKnowledgeBlockHtml } from './ModelKnowledgeBlock.js';
 import { renderModelSearchIntentBlockHtml } from './ModelSearchIntentBlock.js';
@@ -44,6 +46,19 @@ import {
   isBatteryModel,
   getRelevantPublicLinks
 } from '../publicationRules.js';
+
+let cachedVariantsCatalog = null;
+function getVariantsCatalog() {
+  if (cachedVariantsCatalog !== null) return cachedVariantsCatalog;
+  try {
+    const raw = fs.readFileSync(new URL('../../data/parts_model_variants.json', import.meta.url), 'utf8');
+    const parsed = JSON.parse(raw);
+    cachedVariantsCatalog = Array.isArray(parsed.variants) ? parsed.variants : [];
+  } catch {
+    cachedVariantsCatalog = [];
+  }
+  return cachedVariantsCatalog;
+}
 
 function renderFactEvidenceLine(fact) {
   if (!fact) return '';
@@ -542,6 +557,31 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
         ${isChainsaw ? renderSingleValueField('Kettingsteek', publicFields.chain_pitch) : ''}
         ${isChainsaw ? renderSingleValueField('Groefbreedte (aandrijfschakel)', publicFields.chain_gauge_mm ? { ...publicFields.chain_gauge_mm, unit: 'mm' } : null) : ''}
       </div>
+
+      ${(() => {
+        const repairCards = [
+          renderSingleValueField('Carburateurtype', publicFields.carburetor_type),
+          renderSingleValueField('Ontsteking luchtspleet', publicFields.ignition_air_gap_mm),
+          renderSingleValueField('Startkoord (diameter/lengte)', publicFields.starter_rope_spec),
+          renderSingleValueField('Koppeling-aangrijptoerental', publicFields.clutch_speed_rpm ? { ...publicFields.clutch_speed_rpm, unit: publicFields.clutch_speed_rpm.unit || 't/min' } : null),
+          renderSingleValueField('Aandraaimoment vliegwielmoer', publicFields.torque_flywheel_nm ? { ...publicFields.torque_flywheel_nm, unit: 'Nm' } : null),
+          renderSingleValueField('Aandraaimoment koppeling', publicFields.torque_clutch_nm ? { ...publicFields.torque_clutch_nm, unit: 'Nm' } : null),
+          renderSingleValueField('Aandraaimoment cilindervoet', publicFields.torque_cylinder_nm ? { ...publicFields.torque_cylinder_nm, unit: 'Nm' } : null),
+          isChainsaw ? renderSingleValueField('Oliepompopbrengst', publicFields.oil_pump_feed_rate) : ''
+        ].filter(Boolean);
+        if (repairCards.length === 0) return '';
+        return `
+          <div class="pt-4 space-y-3" data-repair-intelligence="wave4">
+            <h3 class="text-lg font-bold text-white border-b border-gray-800 pb-1.5 flex flex-wrap items-center justify-between gap-2">
+              <span>Onderhouds- & Werkplaatsgegevens STIHL ${model.model_name}</span>
+              <span class="text-2xs font-normal text-gray-400">Geverifieerde servicewaarden (SCS / werkplaatshandboek)</span>
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+              ${repairCards.join('')}
+            </div>
+          </div>
+        `;
+      })()}
     </section>
 
     ${model.basic_classification ? `
@@ -768,6 +808,36 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
         ${seoProfile.siblingPages.map((sibling) => `<li><a href="${sibling.href}" class="text-orange-400 font-bold hover:underline">STIHL ${sibling.model}</a></li>`).join('')}
       </ul>
     </section>` : ''}
+
+    ${(() => {
+      const variantIntel = buildModelVariantIntelligence(model, getVariantsCatalog());
+      const nonBaseVariants = variantIntel.variants.filter((v) => v.features.length > 0 || v.suffix);
+      if (nonBaseVariants.length === 0) return '';
+      return `
+        <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-3 text-xs" data-variant-intelligence="wave4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 pb-2">
+            <h2 class="text-lg font-bold text-white">Uitvoeringen & Suffix-betekenis STIHL ${model.model_name}</h2>
+            <span class="text-2xs font-mono text-gray-400">${variantIntel.documented_count} catalogusvarianten</span>
+          </div>
+          <p class="text-gray-300 leading-relaxed">
+            Onderstaande coderingen zijn geregistreerd in het onderdelencatalogusbestand voor de ${model.model_name}-reeks. Uitvoeringen met gewicht- of configuratiewijzigende codes (zoals E = ErgoStart, B = snelspanner, W/VW = verwarming) worden inhoudelijk onderscheiden en nemen afwijkende specificaties niet blind van het basismodel over.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${nonBaseVariants.slice(0, 12).map((v) => `
+              <div class="rounded-xl border border-gray-800 bg-gray-950/70 p-3 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono font-bold text-orange-300">STIHL ${v.variant_name}</span>
+                  ${v.alters_specs_or_weight ? `<span class="text-3xs px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30">Kan gewicht/specs wijzigen</span>` : ''}
+                </div>
+                ${v.features.length > 0
+                  ? v.features.map((f) => `<p class="text-2xs text-gray-300"><strong class="text-white">${f.code}:</strong> ${f.explanation}</p>`).join('')
+                  : `<p class="text-2xs text-gray-400">Uitvoeringscode geregistreerd zonder afzonderlijke motorspecificatiewijziging.</p>`}
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    })()}
 
     <!-- Visible FAQs Section -->
     <section class="space-y-4 pt-4 border-t border-gray-800">

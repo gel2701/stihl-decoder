@@ -168,4 +168,9 @@ test('Desktop: Ambiguous MS 260 dual revisions, evidence separation, and newly e
 
   await page.goto('/heggenscharen/hs-202/');
   await expect(page.locator('h1')).toContainText('HS 202');
+
+  // 7. Wave 4 Repair & Variant Intelligence on model pages
+  await page.goto('/kettingzagen/ms-260/');
+  await expect(page.locator('[data-repair-intelligence="wave4"]')).toContainText('30 Nm');
+  await expect(page.locator('[data-variant-intelligence="wave4"]')).toContainText('MS 260');
 });

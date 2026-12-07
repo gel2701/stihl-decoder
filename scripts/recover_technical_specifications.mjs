@@ -17,6 +17,7 @@ import path from 'path';
 import { execSync } from 'child_process';
 import { createRequire } from 'module';
 import { fileURLToPath } from 'url';
+import { extractWave4VerifiedEvidence } from './lib/wave4_evidence_extractor.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -212,9 +213,19 @@ function isFieldPlausible(field, val, modelObj) {
     const s = String(val).trim();
     if (s.length < 4 || s.length > 52 || !/(?:BOSCH|NGK|CHAMPION|STIHL|ZK|WSR|BPMR|CMR|USR|L7T|RCJ|CJ)/i.test(s)) return false;
   }
-  if (field === 'chain_pitch') {
-    if (!/(?:1\/4|3\/8|\.325|\.404)/i.test(String(val))) return false;
+  if (field === 'carburetor_type') {
+    const s = String(val).trim();
+    if (s.length < 3 || s.length > 56) return false;
   }
+  if (['torque_flywheel_nm', 'torque_clutch_nm', 'torque_cylinder_nm'].includes(field) && typeof val === 'number') {
+    if (field === 'torque_flywheel_nm' && (val < 10 || val > 60)) return false;
+    if (field === 'torque_clutch_nm' && (val < 10 || val > 70)) return false;
+    if (field === 'torque_cylinder_nm' && (val < 4 || val > 25)) return false;
+  }
+  if ((isBattery || isCorded) && ['ignition_air_gap_mm', 'starter_rope_spec', 'carburetor_type', 'torque_flywheel_nm', 'torque_clutch_nm', 'torque_cylinder_nm', 'oil_pump_feed_rate'].includes(field)) {
+    return false;
+  }
+  if (!isChainsawLike && field === 'oil_pump_feed_rate') return false;
   return true;
 }
 
@@ -234,6 +245,7 @@ const sourceStats = {
   archive_org_stihl_specs: { files: 0, extractedModels: new Set(), facts: 0 },
   wave3_pdf_catalog_and_manuals: { files: 0, extractedModels: new Set(), facts: 0 },
   wave3_dealer_and_secondary: { files: 0, extractedModels: new Set(), facts: 0 },
+  wave4_verified_sources: { files: 0, extractedModels: new Set(), facts: 0 },
   historic_acres_specs: { files: 0, extractedModels: new Set(), facts: 0 },
   db_catalog_evidenced: { models: 0, facts: 0 },
 };
@@ -1155,6 +1167,13 @@ if (fs.existsSync(tsDataDir)) {
     const gapM = clean.match(/7\s+Spark plug electrode\s+gap\s+(?:mm\s+in\s+)?(\d+(?:\.\d+)?)/i);
     const idleM = clean.match(/11\s+Idle speed(?:\s+@\s*r\.p\.m\.)?\s+(\d{1,2}[.,]\d{3})/i);
     const maxM = clean.match(/12\s+Maximum attainable RPM[^0-9]{0,120}(\d+(?:\.\d+)?)(?:\s*-\s*(\d+(?:\.\d+)?))?/i);
+    const airGapM = clean.match(/5\s+Air\s+gap\s+between\s+arms\s+of\s+ignition\s+module\s+and\s+flywheel\s+magnets(?:\s+mm\s+in)?\s+(\d+(?:\.\d+)?(?:\s*[-–]\s*\d+(?:\.\d+)?)?)/i);
+    const ropeDiaM = clean.match(/9\s+Diameter\s+and\s+length\s+of\s+starter\s+rope(?:\s+mm\s+dia\.\s+in\s+L)?\s+(\d+(?:\.\d+)?)\b/i);
+    const fwM = clean.match(/\bTightening\s+torque\s+of\s+flywheel\s+nut\s+(?:Nm\s+lbf\.ft\.\s+)?(\d+(?:\.\d+)?)\b/i);
+    const clM = clean.match(/\bTightening\s+torque\s+of\s+clutch\s+(?:carrier|nut)\s+(?:Nm\s+lbf\.ft\.\s+)?(\d+(?:\.\d+)?)\b/i);
+    const cylM = clean.match(/\bTightening\s+torque\s+of\s+cylinder\s+base\s+screws\s+(?:Nm\s+lbf\.ft\.\s+)?(\d+(?:\.\d+)?)\b/i);
+    const oilRateM = clean.match(/\bOil\s+pump\s+feed\s+rate\s+at\s+10,000\s+rpm[\s\S]{0,160}?cc\/min\s+oz\/min\s+@\s*10,000\s+r\.p\.m\.\s+(\d+(?:\.\d+)?(?:\s*[-–]\s*\d+(?:\.\d+)?)?)/i);
+    const carbHL = clean.match(/10\s+Standard\s+setting\s+of\s+carburetor\s+L\s+and\s+H\s+adjusting\s+screws\s+H\s*(?:\d+\s*\))?\s*L\s*(?:\d+\s*\))?\s+([^\s]+)\s+([^\s]+)/i);
 
     const parsed = {};
     if (dispM) parsed.displacement_cc = Number(dispM[1]);
@@ -1163,6 +1182,18 @@ if (fs.existsSync(tsDataDir)) {
     if (pwrM) { parsed.power_kw = Number(pwrM[1]); parsed.power_hp = Number(pwrM[2]); }
     if (gapM) parsed.electrode_gap_mm = Number(gapM[1]);
     if (idleM) parsed.idle_speed_rpm = Number(idleM[1].replace(/[.,]/g, ''));
+    if (airGapM) parsed.ignition_air_gap_mm = `${airGapM[1].replace(/\s+/g, ' ').trim()} mm`;
+    if (ropeDiaM) parsed.starter_rope_spec = `Ø ${ropeDiaM[1]} mm`;
+    if (fwM) parsed.torque_flywheel_nm = Number(fwM[1]);
+    if (clM) parsed.torque_clutch_nm = Number(clM[1]);
+    if (cylM) parsed.torque_cylinder_nm = Number(cylM[1]);
+    if (oilRateM) parsed.oil_pump_feed_rate = `${oilRateM[1].replace(/\s+/g, ' ').trim()} cm³/min (@ 10.000 tpm)`;
+    if (carbHL) {
+      const hTok = carbHL[1].trim();
+      const lTok = carbHL[2].trim();
+      if (/^\d+(?:\/\d+)?$/.test(hTok)) parsed.carb_h_setting = `${hTok} omw. (fabrieksbasis)`;
+      if (/^\d+(?:\/\d+)?$/.test(lTok)) parsed.carb_l_setting = `${lTok} omw. (fabrieksbasis)`;
+    }
     if (maxM) {
       let mx = Number(maxM[2] || maxM[1]);
       if (mx > 0 && mx < 20) mx = Math.round(mx * 1000);
@@ -1336,6 +1367,9 @@ if (fs.existsSync(officialWebPath)) {
       } else if (/^(?:Nominale spanning|Rated voltage|Nominal voltage|Nennspannung|Tensión nominal|Tension nominale|Napięcie znamionowe|Jmenovité napětí|Névleges feszültség|Tensiune nominală|Mærkespænding)\b/i.test(label)) {
         const vM = val.match(/(\d+(?:[.,]\d+)?)(?:\s*[-–]\s*\d+(?:[.,]\d+)?)?\s*V\b/);
         if (vM) addWeb('voltage_v', Number(vM[1].replace(',', '.')));
+        else if (String(dbModel.fuel_type || '').toUpperCase() === 'BATTERY' && /^\d{2}$/.test(val)) {
+          addWeb('voltage_v', Number(val));
+        }
       } else if (/^(?:Accusysteem|Akku-System|System akumulatorowy|Sistema de batería|Cordless power system|Sistem acumulator|Aku systém|Akkumulátorrendszer|Battery system|Système de batterie)\b/i.test(label)) {
         const sysM = val.match(/\b(AK|AP|AS|AR|AI)\b/i);
         if (sysM) addWeb('battery_system', sysM[1].toUpperCase());
@@ -1344,7 +1378,7 @@ if (fs.existsSync(officialWebPath)) {
         if (recSys && !candidatesBySlug.get(dbModel.slug)?.has('battery_system')) {
           addWeb('battery_system', recSys[1].toUpperCase());
         }
-      } else if (/^(?:Gewicht(?:\s+apparaat)?|Device weight|Poids(?:\s+unitaire)?|Gerätegewicht|Peso(?:\s+(?:de la unidad|do dispositivo|unitario))?|Ciężar urządzenia|Greutate unitară|Hmotnost zařízení|Gép tömege|Weight|Vægt)\b/i.test(label)) {
+      } else if (/^(?:Gewicht(?:\s+apparaat)?|Device weight|Poids(?:\s+unitaire)?|Gerätegewicht|Peso(?:\s+(?:de la unidad|do dispositivo|unitario))?|Ciężar urządzenia|Greutate unitară|Hmotnost zařízení|Gép tömege|Μοναδιαίο βάρος|Weight|Vægt)\b/i.test(label)) {
         if (!/\//.test(val) && !/lbs?/i.test(val)) {
           const wM = val.match(/(\d+(?:[.,]\d+)?)\s*(?:kg|kilograms?)\b/i);
           if (wM) addWeb('weight_kg', Number(wM[1].replace(',', '.')));
@@ -1697,7 +1731,9 @@ if (fs.existsSync(archiveOrgPath)) {
       const mW = txt.match(new RegExp(`(?:Dry\\s*weight|Weight|Peso|Gewicht)[^]{0,360}?\\b${mEsc}[^:]{0,18}:\\s*(?:[0-9.,]+\\s*lbs?\\.?\\s*\\(\\s*)?(\\d+(?:[.,]\\d+)?)\\s*kg`, 'i'));
       if (mW) addAo(slug, 'weight_kg', numTok(mW[1]));
     };
-    for (const dbm of matchedDbs) aoModelMetric(dbm.slug, dbm.model_name);
+    if (rec.identifier !== 'manualzilla-id-6096516') {
+      for (const dbm of matchedDbs) aoModelMetric(dbm.slug, dbm.model_name);
+    }
 
     // A2) Portuguese Dados técnicos block sections (FS 160, FS 220, FS 280, FS 290)
     if (/\bFS\s*160\b[\s\S]{0,600}?\bFS\s*220\b/i.test(txt)) {
@@ -2098,6 +2134,10 @@ if (fs.existsSync(wave3DealerPath)) {
 }
 console.log('   Wave 3 Dealer & Secondary:', { files: sourceStats.wave3_dealer_and_secondary.files, models: sourceStats.wave3_dealer_and_secondary.extractedModels.size, facts: sourceStats.wave3_dealer_and_secondary.facts });
 
+console.log('5i/7 Extracting Wave 4 Verified Catalogs, Service Manuals, TI Bulletins & Archives...');
+extractWave4VerifiedEvidence({ addCandidate, addSeriesCandidate, resolveDbModel, modelBySlug, sourceStats, rootDir });
+console.log('   Wave 4 Verified Sources:', { files: sourceStats.wave4_verified_sources.files, models: sourceStats.wave4_verified_sources.extractedModels.size, facts: sourceStats.wave4_verified_sources.facts });
+
 console.log('6/7 Auditing remaining shared STIHL powerhead variants & non-engine attachments (HS 202)...');
 const CATALOG_FIELDS = ['displacement_cc', 'power_kw', 'power_hp', 'weight_kg', 'spark_plug', 'electrode_gap_mm', 'idle_speed_rpm', 'carb_h_setting', 'carb_l_setting', 'carb_la_setting', 'chain_pitch', 'chain_gauge_mm', 'oil_mix_ratio', 'battery_system', 'voltage_v', 'fuel_tank_l', 'oil_tank_l', 'bore_mm', 'stroke_mm'];
 for (const m of models) {
@@ -2437,8 +2477,25 @@ for (const [childSlug, parentSlug, copyFields, twinNote] of VERIFIED_PLATFORM_TW
   }
 }
 
-// Non-engine / Attachment classification record (HS 202 = 4206 hedge trimmer attachment for 020 / 020 AV)
-const NON_ENGINE_ATTACHMENTS = new Set(['hs-202', 'bg-km', 'bf-km']);
+const NON_ENGINE_ATTACHMENT_NOTES = new Map([
+  ['hs-202', 'Niet-gemotoriseerd opzetstuk (HS 202 heggenschaar-opzetstuk 4206 voor STIHL 020 / 020 AV); afzonderlijke motorspecificaties zijn niet van toepassing.'],
+  ['bg-km', 'Niet-gemotoriseerd KombiTool-opzetstuk (BG-KM bladblazer-opzetstuk); aangedreven door een KombiMotor.'],
+  ['bf-km', 'Niet-gemotoriseerd KombiTool-opzetstuk (BF-KM bodemfrees-opzetstuk); aangedreven door een KombiMotor.'],
+  ['hs-246', 'Niet-gemotoriseerd opzetstuk (HS 246 heggenschaar-opzetstuk 4213 voor STIHL MS 240 / MS 260); afzonderlijke motorspecificaties zijn niet van toepassing.'],
+  ['hs-242', 'Niet-gemotoriseerd opzetstuk (HS 242 heggenschaar-opzetstuk 4213 voor STIHL 024 / 026); afzonderlijke motorspecificaties zijn niet van toepassing.'],
+  ['hs-151', 'Niet-gemotoriseerd opzetstuk (HS 151 heggenschaar-opzetstuk voor STIHL 015-motorblok); afzonderlijke motorspecificaties zijn niet van toepassing.'],
+  ['hl-135', 'Niet-gemotoriseerd verstelbaar opzetstuk / steelkop (HL 135° / HL-KM 135°); afzonderlijke motorspecificaties zijn niet van toepassing.'],
+  ['hl-145', 'Niet-gemotoriseerd verstelbaar opzetstuk / steelkop (HL 145° / HL-KM 145°); afzonderlijke motorspecificaties zijn niet van toepassing.'],
+  ['km-25', 'KombiTool-aandrijfbuis / opzetstukonderdeel (4243 / 4601); geen zelfstandig motorblok.'],
+  ['km-30', 'KombiTool-aandrijfbuis / opzetstuk; afzonderlijke motorspecificaties zijn niet van toepassing.'],
+  ['km-135', 'KombiTool-heggenschaaropzetstuk (HL-KM 135°, serie 4230); geen zelfstandig motorblok.'],
+  ['km-145', 'KombiTool-heggenschaaropzetstuk (HL-KM 145°, serie 4243); geen zelfstandig motorblok.'],
+  ['sp-112', 'Niet-gemotoriseerde telescoopsteel / onderste buis (SP 112 A, onderdeel 0000 881 4139); geen zelfstandig motorblok.'],
+  ['sp-117', 'Niet-gemotoriseerde telescoopsteel / bovenste buis (SP 117 C, onderdeel 0000 881 4137); geen zelfstandig motorblok.'],
+  ['sp-122', 'Niet-gemotoriseerde handvatbekleding voor oogstmachine (SP 122, onderdeel 0000 881 4140); geen zelfstandig motorblok.'],
+  ['ms-281', 'Kettingslijpset-referentie (5605 007 1028); geen STIHL-kettingzaagmodel.']
+]);
+const NON_ENGINE_ATTACHMENTS = new Set(NON_ENGINE_ATTACHMENT_NOTES.keys());
 
 // ============================================================================
 // CATEGORY-DEPENDENT DATA COMPLETENESS EVALUATOR (5 EXACT STATUSES)
@@ -2448,7 +2505,7 @@ function getMachineCompletenessCategory(m) {
   const fuel = String(m.fuel_type || '').toUpperCase();
   const name = String(m.model_name || '').toUpperCase();
   const cat = String(m.category || '').toLowerCase();
-  if (fuel === 'MANUAL' || /^SG\s*\d+/i.test(name) || cat.includes('handspuit')) return 'MANUAL_SPRAYER';
+  if (fuel === 'MANUAL' || (/^SG\s*\d+/i.test(name) && m.slug !== 'sg-17') || cat.includes('handspuit')) return 'MANUAL_SPRAYER';
   if (fuel === 'BATTERY' || /\b(?:BGA|FSA|HSA|MSA|RMA|SHA|HLA|HTA|KMA|KGA|TSA|SEA|REA)\b/i.test(name)) return 'BATTERY';
   if (fuel === 'ELECTRIC' || /\b(?:BGE|FSE|HSE|HLE|MSE|SHE|RME)\b|^E\s*\d+/i.test(name) || cat.includes('elektrisch')) return 'CORDED_ELECTRIC';
   return 'COMBUSTION';
@@ -2500,7 +2557,7 @@ function evaluateModelCompleteness(m) {
       has_direct_official: false,
       has_third_party_official: false,
       has_secondary_archive: false,
-      note: 'Niet-gemotoriseerd opzetstuk (HS 202 heggenschaar-opzetstuk 4206 voor STIHL 020 / 020 AV); afzonderlijke motorspecificaties zijn niet van toepassing.'
+      note: NON_ENGINE_ATTACHMENT_NOTES.get(m.slug) || 'Niet-gemotoriseerd opzetstuk; afzonderlijke motorspecificaties zijn niet van toepassing.'
     };
   }
 
@@ -2650,6 +2707,7 @@ const outputRegistry = {
     eu_manuals_web_specs: { files: sourceStats.eu_manuals_web_specs.files, models: sourceStats.eu_manuals_web_specs.extractedModels.size, facts: sourceStats.eu_manuals_web_specs.facts },
     wave3_pdf_catalog_and_manuals: { files: sourceStats.wave3_pdf_catalog_and_manuals.files, models: sourceStats.wave3_pdf_catalog_and_manuals.extractedModels.size, facts: sourceStats.wave3_pdf_catalog_and_manuals.facts },
     wave3_dealer_and_secondary: { files: sourceStats.wave3_dealer_and_secondary.files, models: sourceStats.wave3_dealer_and_secondary.extractedModels.size, facts: sourceStats.wave3_dealer_and_secondary.facts },
+    wave4_verified_sources: { files: sourceStats.wave4_verified_sources.files, models: sourceStats.wave4_verified_sources.extractedModels.size, facts: sourceStats.wave4_verified_sources.facts },
     historic_acres_specs: { files: sourceStats.historic_acres_specs.files, models: sourceStats.historic_acres_specs.extractedModels.size, facts: sourceStats.historic_acres_specs.facts },
     db_catalog_evidenced: sourceStats.db_catalog_evidenced
   },

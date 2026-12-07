@@ -13,6 +13,7 @@ import { OfficialSerialAnchorResolver } from './OfficialSerialAnchorResolver.js'
 import { OfficialSerialAliasResolver } from './OfficialSerialAliasResolver.js';
 import { getModelVerificationSummary } from './canonicalData.js';
 import { resolveMachineClassification } from './driveClassification.js';
+import { decodeStihlVariant } from './VariantIntelligence.js';
 import {
   resolveTechnicalFields,
   buildSeparatedEvidenceStatuses,
@@ -728,6 +729,12 @@ export function analyzeModelQuery(modelStr, database, options = {}) {
       fields: resolvedFields.fieldProvenance
     },
     evidenceStatuses: modelEvidenceStatuses,
+    variantIntelligence: resolvedModelName
+      ? decodeStihlVariant(
+          variantUnconfirmed ? resolvedModelName : (enteredVariant || canonicalModelObj?.model_name || resolvedModelName),
+          canonicalModelObj || { category, model_name: resolvedModelName }
+        )
+      : null,
     safeTechnicalPreview: { available: false, mode: 'PROBABLE_SERIES_PREVIEW', fields: [] },
     basic_classification: basicClassification,
     typoNotice: options.typoNotice || null
@@ -1166,6 +1173,7 @@ export function analyzeSerialNumber(serialStr, database, counterfeitEvaluation, 
       technicalSpecs: isModelConfirmedOrIdentified ? mergedSerialSpecs : {}
     }, resolvedSerialFields),
     safeTechnicalPreview,
+    variantIntelligence: isModelConfirmedOrIdentified ? decodeStihlVariant(confirmedModel || exactModel || resolvedModel || modelName, modelData || {}) : null,
     basic_classification: isModelConfirmedOrIdentified ? basicClassification : null,
     counterfeitCheck: counterfeitEvaluation || { isCounterfeit: false, riskLevel: 'LOW', reason: 'Geen risico gedetecteerd.' },
     notes: officialAnchor

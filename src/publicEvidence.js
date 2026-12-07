@@ -28,10 +28,22 @@ export const TECHNICAL_PUBLIC_FIELDS = new Set([
   'stroke_mm',
   'weight_kg',
   'idle_speed_rpm',
+  'max_speed_rpm',
+  'clutch_speed_rpm',
   'spark_plug',
   'electrode_gap_mm',
   'fuel_tank_l',
-  'oil_tank_l'
+  'oil_tank_l',
+  'carburetor_type',
+  'carb_h_setting',
+  'carb_l_setting',
+  'carb_la_setting',
+  'ignition_air_gap_mm',
+  'starter_rope_spec',
+  'torque_flywheel_nm',
+  'torque_clutch_nm',
+  'torque_cylinder_nm',
+  'oil_pump_feed_rate'
 ]);
 
 export const MEASUREMENT_DEFINITIONS = {
@@ -41,10 +53,22 @@ export const MEASUREMENT_DEFINITIONS = {
   stroke_mm: ['PISTON_STROKE'],
   weight_kg: ['MACHINE_DRY_WEIGHT', 'POWERHEAD_WEIGHT'],
   idle_speed_rpm: ['ENGINE_IDLE_SPEED'],
+  max_speed_rpm: ['MAX_ENGINE_RPM'],
+  clutch_speed_rpm: ['CLUTCH_ENGAGEMENT_RPM'],
   spark_plug: ['NOT_APPLICABLE'],
   electrode_gap_mm: ['SPARK_PLUG_ELECTRODE_GAP'],
   fuel_tank_l: ['FUEL_TANK_CAPACITY'],
-  oil_tank_l: ['CHAIN_OIL_TANK_CAPACITY']
+  oil_tank_l: ['CHAIN_OIL_TANK_CAPACITY'],
+  carburetor_type: ['NOT_APPLICABLE'],
+  carb_h_setting: ['NOT_APPLICABLE'],
+  carb_l_setting: ['NOT_APPLICABLE'],
+  carb_la_setting: ['NOT_APPLICABLE'],
+  ignition_air_gap_mm: ['IGNITION_AIR_GAP'],
+  starter_rope_spec: ['STARTER_ROPE_SPEC'],
+  torque_flywheel_nm: ['TORQUE_FLYWHEEL_NM'],
+  torque_clutch_nm: ['TORQUE_CLUTCH_NM'],
+  torque_cylinder_nm: ['TORQUE_CYLINDER_NM'],
+  oil_pump_feed_rate: ['OIL_PUMP_FEED_RATE']
 };
 
 const SPARK_STOP_TOKENS = [
