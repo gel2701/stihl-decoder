@@ -85,10 +85,20 @@ function renderConflictBlock(label, publicField) {
 
 function renderSingleValueField(label, publicField, fallbackMarkup = '') {
   if (publicField?.single_value_eligible) {
+    const statusLabel = publicField.evidence_status ? getPublicStatusLabel(publicField.evidence_status) : null;
+    const isSecondary = publicField.evidence_status === 'INDEPENDENT_HISTORICAL_ARCHIVE' ||
+      publicField.evidence_status === 'RELIABLE_SECONDARY_SOURCE' ||
+      publicField.evidence_status === 'COMMERCIAL_SUPPLIER';
+    const isThirdPartyOfficial = publicField.evidence_status === 'OFFICIAL_THIRD_PARTY_HOSTED_MANUAL';
+    const metaParts = [publicField.sourceDocumentTitle, publicField.sourceDocumentId].filter(Boolean);
+    const provenanceHtml = (isSecondary || isThirdPartyOfficial || metaParts.length > 0)
+      ? `<p class="text-2xs ${isSecondary ? 'text-amber-300/90' : 'text-gray-400'} pt-1 border-t border-gray-800/70">${statusLabel ? `${statusLabel} · ` : ''}${metaParts.join(' · ')}</p>`
+      : '';
     return `
       <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-800 space-y-1">
         <span class="text-gray-400 block">${label}:</span>
         <span class="text-base font-bold text-white">${publicField.value}${publicField.unit ? ` ${publicField.unit}` : ''}</span>
+        ${provenanceHtml}
       </div>
     `;
   }
@@ -131,20 +141,35 @@ function getSourceTypeLabel(sourceType) {
  * Visible source/verification block. Renders only fields that actually exist on
  * the model record; no dates are derived or invented.
  */
-function renderSourceStatusSection(model, verification) {
+function renderSourceStatusSection(model, verification, publicSummary = null) {
   const provenance = model.provenance || {};
   const PLACEHOLDER_TITLES = new Set([
     'Legacy repository entry awaiting primary source review',
     'Primaire STIHL bron nog niet gekoppeld'
   ]);
   const rawSourceTitle = provenance.source_title || provenance.legacy_reference || null;
-  const sourceTypeLabel = getSourceTypeLabel(provenance.source_type || verification?.sourceType);
-  const sourceTitle = rawSourceTitle && !PLACEHOLDER_TITLES.has(rawSourceTitle) ? rawSourceTitle : null;
-  const verificationStatus = provenance.verification_status || null;
+  const resolvedFallbackTitle = (publicSummary?.source_titles && publicSummary.source_titles[0]) || null;
+  const summarySourceType = publicSummary?.primaryStatus === 'OFFICIAL_THIRD_PARTY_HOSTED_MANUAL'
+    ? 'Officiële STIHL-handleiding (extern documentarchief)'
+    : publicSummary?.primaryStatus === 'INDEPENDENT_HISTORICAL_ARCHIVE'
+      ? 'Onafhankelijk historisch archief (geen officiële STIHL-fabrikantbron)'
+      : publicSummary?.primaryStatus === 'RELIABLE_SECONDARY_SOURCE'
+        ? 'Betrouwbare secundaire technische bron (geen officiële STIHL-bron)'
+        : publicSummary?.primaryStatus === 'COMMERCIAL_SUPPLIER'
+          ? 'Commerciële leveranciersbron (geen officiële STIHL-bron)'
+          : null;
+  const sourceTypeLabel = (summarySourceType && (!provenance.source_type || provenance.source_type === 'legacy_repository_entry'))
+    ? summarySourceType
+    : getSourceTypeLabel(provenance.source_type || verification?.sourceType);
+  const sourceTitle = (rawSourceTitle && !PLACEHOLDER_TITLES.has(rawSourceTitle)) ? rawSourceTitle : resolvedFallbackTitle;
+  const verificationStatus = (publicSummary?.display_fact_count && (!provenance.verification_status || provenance.verification_status === 'PRIMARY_SOURCE_PENDING'))
+    ? publicSummary.primaryStatus
+    : (provenance.verification_status || null);
   const confidence = provenance.confidence || null;
   const note = provenance.note || null;
   const hasProvenance = Boolean(
-    model.provenance && (sourceTypeLabel || sourceTitle || verificationStatus || confidence || note)
+    (model.provenance && (sourceTypeLabel || sourceTitle || verificationStatus || confidence || note)) ||
+    (publicSummary && publicSummary.display_fact_count > 0)
   );
 
   const rows = [];
@@ -270,7 +295,7 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
   const breadcrumbsHtml = renderBreadcrumbsHtml(breadcrumbs);
   const relatedModels = getRelatedModels(model, database);
   const relatedModelsHtml = renderRelatedModelsHtml(relatedModels, database);
-  const sourceStatusHtml = renderSourceStatusSection(model, verification);
+  const sourceStatusHtml = renderSourceStatusSection(model, verification, publicSummary);
 
   const isPetrol = isPetrolModel(model);
   const isBattery = isBatteryModel(model);
@@ -431,10 +456,21 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
 
     <!-- Technical Specifications Grid -->
     <section id="technische-gegevens" class="space-y-4">
-      <h2 class="text-2xl font-black border-b border-gray-800 pb-2 text-white flex items-center justify-between">
+      <h2 class="text-2xl font-black border-b border-gray-800 pb-2 text-white flex flex-wrap items-center justify-between gap-2">
         <span>Fabrieksspecificaties STIHL ${model.model_name}</span>
-        <span class="text-xs font-normal text-gray-400">${verification.badgeLabel}</span>
+        <span class="text-xs font-normal ${publicSummary?.has_secondary_archive && !publicSummary?.has_primary_document ? 'text-amber-300' : 'text-gray-400'}">${(publicSummary?.display_fact_count > 0 && publicSummary?.badgeLabel) ? publicSummary.badgeLabel : verification.badgeLabel}</span>
       </h2>
+      ${publicSummary?.primaryStatus === 'INDEPENDENT_HISTORICAL_ARCHIVE' || publicSummary?.primaryStatus === 'RELIABLE_SECONDARY_SOURCE' || publicSummary?.primaryStatus === 'COMMERCIAL_SUPPLIER' ? `
+        <div class="bg-amber-950/30 border border-amber-500/40 rounded-xl p-3 text-xs text-amber-100">
+          <strong class="text-amber-300">Bronvermelding (geen officiële STIHL-fabrikantbron):</strong>
+          De getoonde specificaties voor dit model zijn afkomstig uit een onafhankelijk historisch archief of secundaire bron${publicSummary?.source_titles?.length ? ` (${publicSummary.source_titles[0]})` : ''} en niet uit officiële STIHL-documentatie.
+        </div>
+      ` : (publicSummary?.primaryStatus === 'OFFICIAL_THIRD_PARTY_HOSTED_MANUAL' ? `
+        <div class="bg-cyan-950/30 border border-cyan-500/40 rounded-xl p-3 text-xs text-cyan-100">
+          <strong class="text-cyan-300">Officiële STIHL-handleiding via extern archief:</strong>
+          Deze specificaties komen uit een oorspronkelijke STIHL-fabrikantspublicatie${publicSummary?.source_document_id ? ` (${publicSummary.source_document_id})` : ''}, geraadpleegd via een extern documentarchief.
+        </div>
+      ` : '')}
 
       ${resolvedFields?.revisionAmbiguity ? `
         <div class="bg-amber-950/30 border border-amber-500/40 rounded-xl p-4 space-y-2 text-xs text-amber-100">
