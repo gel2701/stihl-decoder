@@ -126,7 +126,13 @@ positie op. Verdere uitbreiding loopt na de Duitse lancering door.
   het productpagina-bewijs de enige toegestane bron, en dat is per ASIN één paginabezoek.
 - **Render API:** de integratie geeft `Unauthorized` (`RENDER_LIST_SERVICES`,
   `RENDER_UPDATE_ENV_VAR`). Daardoor kan `DE_INDEX_APPROVED=true` niet via de
-  Render-API worden gezet; de vlag is daarom in `render.yaml` vastgelegd.
+  Render-API worden gezet.
+- **Render-dashboard:** de vlag staat inmiddels in `render.yaml`, maar de
+  productie-service `stihl-decoder` neemt `envVars` uit dat bestand niet over
+  (deploy `a998eec` draait wel, de Duitse pagina's bleven `noindex, follow`).
+  De vlag moet daarom één keer in het Render-dashboard worden gezet:
+  service `stihl-decoder` → *Environment* → `DE_INDEX_APPROVED` = `true` →
+  *Save* (Render herstart de service).
 
 ## 10. Mijlpaal A — Amazon.de end-to-end op productie
 
@@ -162,6 +168,10 @@ Voorbeeldlink: `https://amazon.de/dp/B01BBV75KE?tag=srihldecode00-21`.
   aanbiedingsgroepen.
 
 **Conclusie:** inhoudelijk, juridisch en technisch is Duitsland groen; de enige
-reststap was de indexatievlag. Die is met deze wijziging in `render.yaml` gezet
-(`DE_INDEX_APPROVED=true`), waarna de Duitse pagina's `index, follow` krijgen,
-`/de/`-URL's in de sitemap verschijnen en hreflang NL↔DE opent.
+reststap is de indexatievlag. Die is in `render.yaml` vastgelegd
+(`DE_INDEX_APPROVED=true`), maar de Render-service neemt die `envVars` niet over:
+na de deploy van `a998eec` sturen de Duitse pagina's nog steeds
+`noindex, follow` en ontbreekt `/de/` in de sitemap. Zodra de vlag in het
+Render-dashboard staat, krijgt de site `index, follow`, komen de Duitse URL's in
+de sitemap en opent hreflang NL↔DE (flipgedrag gedekt door
+`tests/de3_german_launch_readiness.test.js`, 24/24 groen).
