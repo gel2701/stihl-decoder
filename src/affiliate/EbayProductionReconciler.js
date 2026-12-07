@@ -169,12 +169,14 @@ export function reconcileEbayProductionStore(options = {}) {
   const checkpointDirs = Array.isArray(options.checkpointDirs)
     ? options.checkpointDirs
     : [
+      '/var/data/phase109e/batches',
       '/var/data/phase109d/batches',
       '/var/data/phase109b/batches',
       '/var/data/phase109/batches',
       '/var/data/phase108/batches',
       '/var/data/phase107/batches',
       '/var/data/phase80/batches',
+      path.join(rootDir, 'output', 'phase109e', 'batches'),
       path.join(rootDir, 'output', 'phase109d', 'batches'),
       path.join(rootDir, 'output', 'phase109b', 'batches'),
       path.join(rootDir, 'output', 'phase109', 'batches'),

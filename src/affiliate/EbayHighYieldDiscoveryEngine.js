@@ -18,7 +18,7 @@ import { PartNormalizer } from '../parts/PartNormalizer.js';
 import { extractAllRaw11DigitMpns, formatPart, STRONG_MULTIPACK_RE } from './BulkMatchingEngine.js';
 import { OFFER_STATUSES, isBundleTitle } from './OfferEvidenceMatcher.js';
 import { EbayHighVolumeEngine } from './EbayHighVolumeEngine.js';
-import { EbayEvidenceRegistry } from './EbayEvidenceRegistry.js';
+import { EbayEvidenceRegistry, classifyGetItemFailure } from './EbayEvidenceRegistry.js';
 import { EbayShippingEvidenceRegistry } from './EbayShippingEvidenceRegistry.js';
 import { SHIPPING_STATUS } from './EbayShippingEvidence.js';
 import { ebayOfferKey, loadEbayStoreSummary, saveEbayOfferStoreStreaming } from './EbayOfferStore.js';
@@ -267,6 +267,110 @@ export const PHASE109D_SELLER_ROUTES = Object.freeze({
     { seller: 'saegenspezi_de', maxOffset: 800, priority: 259 }
   ]
 });
+
+/**
+ * Phase 109E — How long a spent alternative-listing search stays valid.
+ *
+ * Phase 109D re-ran the same 4-8 alternative searches on every consecutive run
+ * without new evidence. A candidate's alternative search is therefore recorded
+ * in its resolution and only repeated after this window, or immediately when
+ * this run actually fetched a new detail for it.
+ */
+export const EVIDENCE_ALTERNATIVE_SEARCH_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
+/**
+ * Normalizes every marketplace spelling older checkpoints may contain
+ * ('NL', 'ebay_nl', 'EBAY-NL') to the Browse marketplace id. Without this a
+ * stored detail could look like it belongs to another marketplace and be
+ * re-fetched on every run.
+ *
+ * @param {string} [value]
+ * @returns {string} EBAY_NL | EBAY_DE | normalized input
+ */
+export function normalizeMarketplaceId(value) {
+  const raw = String(value || '').trim().toUpperCase().replace(/[\s-]+/g, '_');
+  if (!raw) return 'EBAY_NL';
+  if (['EBAY_NL', 'NL', 'EBAY_NL_NL', 'WWW_EBAY_NL', 'EBAY_COM_NL'].includes(raw)) return 'EBAY_NL';
+  if (['EBAY_DE', 'DE', 'EBAY_DE_DE', 'WWW_EBAY_DE'].includes(raw)) return 'EBAY_DE';
+  return raw;
+}
+
+/**
+ * Phase 109E — Widens the catalogue instead of re-walking it.
+ *
+ * The 13 proven 109D sellers keep the highest priority, but their `maxOffset`
+ * is extended beyond the 109D ceiling; the sellers that already proved yield in
+ * 109B and were never deepened get their missing page ranges. `maxOffset` is an
+ * exclusive upper bound and the coverage-aware planner only adds pages that no
+ * real checkpoint proves, so nothing already covered is researched again.
+ */
+export const PHASE109E_SELLER_ROUTES = Object.freeze({
+  EBAY_NL: [
+    { seller: 'daltonsatvs', maxOffset: 2000, priority: 430 },
+    { seller: 'die-moped-metzger', maxOffset: 2000, priority: 428 },
+    { seller: 'kettenfaenger', maxOffset: 2000, priority: 426 },
+    { seller: 'newgardenstore', maxOffset: 2000, priority: 424 },
+    { seller: 'msg-parts', maxOffset: 1600, priority: 422 },
+    { seller: 'adjusterc152-4', maxOffset: 1600, priority: 420 },
+    { seller: 'robzgarage', maxOffset: 1600, priority: 418 },
+    { seller: 'shoresmallenginepartsandaccessories', maxOffset: 1600, priority: 416 },
+    { seller: 'suncoastcyclesports', maxOffset: 1600, priority: 414 },
+    { seller: 'eqsalesmiami', maxOffset: 1600, priority: 412 },
+    { seller: 'grocer_3749', maxOffset: 1600, priority: 410 },
+    { seller: 'qualitytools4sale', maxOffset: 1600, priority: 408 },
+    { seller: 'saegenspezi_de', maxOffset: 1200, priority: 360 },
+    // Proven 109B sellers that Phase 109D never deepened.
+    { seller: 'hatch4045', maxOffset: 1000, priority: 340 },
+    { seller: 'sawpartsbybechtold', maxOffset: 1000, priority: 338 },
+    { seller: 'customchainsawparts', maxOffset: 1000, priority: 336 },
+    { seller: 'soluzi56', maxOffset: 1000, priority: 334 },
+    { seller: 'dandrikop', maxOffset: 1000, priority: 332 },
+    { seller: 'csservicecenter', maxOffset: 1000, priority: 330 },
+    { seller: 'dms62', maxOffset: 1000, priority: 328 },
+    { seller: 'sawzillaparts', maxOffset: 1000, priority: 326 },
+    { seller: 'quality_parts_10906', maxOffset: 1000, priority: 324 },
+    { seller: 'hsparts1', maxOffset: 1000, priority: 322 }
+  ],
+  EBAY_DE: [
+    { seller: 'daltonsatvs', maxOffset: 2000, priority: 429 },
+    { seller: 'die-moped-metzger', maxOffset: 2000, priority: 427 },
+    { seller: 'kettenfaenger', maxOffset: 2000, priority: 425 },
+    { seller: 'newgardenstore', maxOffset: 2000, priority: 423 },
+    { seller: 'msg-parts', maxOffset: 1600, priority: 421 },
+    { seller: 'adjusterc152-4', maxOffset: 1600, priority: 419 },
+    { seller: 'robzgarage', maxOffset: 1600, priority: 417 },
+    { seller: 'shoresmallenginepartsandaccessories', maxOffset: 1600, priority: 415 },
+    { seller: 'suncoastcyclesports', maxOffset: 1600, priority: 413 },
+    { seller: 'eqsalesmiami', maxOffset: 1600, priority: 411 },
+    { seller: 'grocer_3749', maxOffset: 1600, priority: 409 },
+    { seller: 'qualitytools4sale', maxOffset: 1600, priority: 407 },
+    { seller: 'saegenspezi_de', maxOffset: 1200, priority: 359 },
+    { seller: 'hatch4045', maxOffset: 1000, priority: 339 },
+    { seller: 'sawpartsbybechtold', maxOffset: 1000, priority: 337 },
+    { seller: 'customchainsawparts', maxOffset: 1000, priority: 335 },
+    { seller: 'soluzi56', maxOffset: 1000, priority: 333 },
+    { seller: 'dandrikop', maxOffset: 1000, priority: 331 },
+    { seller: 'csservicecenter', maxOffset: 1000, priority: 329 },
+    { seller: 'dms62', maxOffset: 1000, priority: 327 },
+    { seller: 'sawzillaparts', maxOffset: 1000, priority: 325 },
+    { seller: 'quality_parts_10906', maxOffset: 1000, priority: 323 },
+    { seller: 'hsparts1', maxOffset: 1000, priority: 321 }
+  ]
+});
+
+/**
+ * Phase 109E — the proven 109B OEM-prefix sweeps get one more result block in
+ * both marketplaces. Coverage-aware: an exhausted or already DONE prefix plans
+ * nothing extra.
+ */
+export const PHASE109E_OEM_SWEEP_TERMS = Object.freeze(
+  PHASE109B_OEM_SWEEP_TERMS.map(term => Object.freeze({
+    ...term,
+    blocks: 2,
+    priority: Math.min(300, term.priority + 200),
+    phase: '109E'
+  }))
+);
 
 const rssMb = () => Math.round(process.memoryUsage().rss / 1048576);
 
@@ -1133,7 +1237,10 @@ export class EbayHighYieldDiscoveryEngine {
     // The evidence caches only change when a getItem detail was fetched. Writing
     // the ~23 MB registry on every checkpoint was pure memory/IO churn on the
     // 512 MiB container, so only a dirty cache is flushed to disk.
-    const evidenceRecorded = Number(this.evidenceRegistry?.stats?.recorded || 0);
+    // `changes` also counts negative (failed getItem) records: they are real
+    // evidence and must survive a restart, otherwise every run buys the same
+    // dead listing again — the Phase 109D leak.
+    const evidenceRecorded = Number(this.evidenceRegistry?.stats?.changes ?? this.evidenceRegistry?.stats?.recorded ?? 0);
     if (evidenceRecorded !== (this.savedEvidenceRecorded ?? 0)) {
       this.evidenceRegistry.save(this.evidencePath);
       this.savedEvidenceRecorded = evidenceRecorded;
@@ -1321,6 +1428,143 @@ export class EbayHighYieldDiscoveryEngine {
   }
 
   /**
+   * Phase 109E — coverage-aware expansion plan.
+   *
+   * Priority 1 is the GSC-priority catalogue range: those parts are fed to the
+   * resumable direct-search stage (`buildPhase109EDirectParts`), not to this
+   * plan. This plan covers the seller depth and OEM-prefix ranges that follow,
+   * and only adds a page when no checkpoint proves that range.
+   *
+   * @param {Object} [options]
+   * @param {Object} [options.priorDoneSweeps]
+   * @returns {Array<Object>} sweep tasks
+   */
+  buildPhase109ESweepTasks(options = {}) {
+    const pageSize = BROWSE_MAX_LIMIT;
+    const coverageIndex = buildCoverageIndex(options.priorDoneSweeps || {});
+    const tasks = [];
+    const seen = new Set();
+
+    const planGroup = (task, group, spec, page, pageIdx) => {
+      const dedupKey = `${task.marketplace}|${task.seller || 'ALL'}|${task.query}|${page.offset}`;
+      if (seen.has(dedupKey)) return;
+      seen.add(dedupKey);
+      tasks.push({
+        id: `109E:${task.marketplace}:${spec.kind}:${spec.key}:off${page.offset}_l${page.limit}`,
+        phase: '109E',
+        pagination_group: group,
+        route: spec.route,
+        marketplace: task.marketplace,
+        seller: task.seller,
+        query: task.query,
+        offset: page.offset,
+        limit: page.limit,
+        page_index: pageIdx,
+        page_reason: page.reason,
+        overlaps_prior_coverage: page.overlaps_prior_coverage,
+        assumed_covered_ranges: task.coverage.intervals.slice(0, 20),
+        base_priority: Math.max(30, spec.priority - pageIdx * 6 - (task.marketplace === 'EBAY_DE' ? 2 : 0))
+      });
+    };
+
+    for (const mkt of ['EBAY_NL', 'EBAY_DE']) {
+      for (const sellerSpec of (PHASE109E_SELLER_ROUTES[mkt] || [])) {
+        const group = `${mkt}|${sellerSpec.seller}|STIHL`;
+        const prior = coverageIndex.get(group) || { intervals: [], exhausted_at: null };
+        const coverage = {
+          intervals: mergeCoverageIntervals([...(prior.intervals || [])]),
+          exhausted_at: prior.exhausted_at ?? null
+        };
+        const maxOffset = Math.max(pageSize, Math.min(BROWSE_MAX_OFFSET, Number(sellerSpec.maxOffset) || 1000));
+        const pages = planCoveragePages({ coverage, maxOffset, pageSize });
+        pages.forEach((page, pageIdx) => planGroup(
+          { marketplace: mkt, seller: sellerSpec.seller, query: 'STIHL', coverage },
+          group,
+          { kind: 'SELLER', key: sellerSpec.seller, route: `SELLER_${sellerSpec.seller}`, priority: sellerSpec.priority },
+          page,
+          pageIdx
+        ));
+      }
+
+      for (const term of PHASE109E_OEM_SWEEP_TERMS) {
+        const group = `${mkt}|ALL|${term.query}`;
+        const prior = coverageIndex.get(group) || { intervals: [], exhausted_at: null };
+        const coverage = {
+          intervals: mergeCoverageIntervals([...(prior.intervals || [])]),
+          exhausted_at: prior.exhausted_at ?? null
+        };
+        const maxOffset = Math.max(pageSize, Math.min(BROWSE_MAX_OFFSET, Math.max(1, Number(term.blocks) || 2) * pageSize));
+        const pages = planCoveragePages({ coverage, maxOffset, pageSize });
+        pages.forEach((page, pageIdx) => planGroup(
+          { marketplace: mkt, seller: 'ALL', query: term.query, coverage },
+          group,
+          { kind: 'TERM', key: term.family, route: term.family, priority: term.priority },
+          page,
+          pageIdx
+        ));
+      }
+    }
+    return tasks;
+  }
+
+  /**
+   * Phase 109E — the unresearched GSC-priority catalogue range.
+   *
+   * Uses the existing resumable direct-search stage (`done_direct_parts`), so a
+   * restarted run continues instead of re-querying a part. No gate is changed:
+   * every result still goes through `evaluateSummaryForMatches`.
+   *
+   * @param {Object} index compact discovery index
+   * @param {Object} [options]
+   * @param {number} [options.maxParts]
+   * @param {number} [options.minScore]
+   * @returns {{ total_eligible: number, selected_total: number, parts: Array<Object> }}
+   */
+  buildPhase109EDirectParts(index, options = {}) {
+    const maxParts = Math.max(1, Number(options.maxParts) || 900);
+    const minScore = Number(options.minScore) || 0;
+    // Phase 109E.1 — a repeated run must continue where the previous one
+    // stopped. `excludeParts` carries the persistent checkpoint's
+    // `done_direct_parts`; an ACTIVE buy link is excluded as well, so a part can
+    // never be researched twice (and no Browse call is spent on it again).
+    const excludeParts = options.excludeParts instanceof Set
+      ? new Set([...options.excludeParts].map(norm).filter(Boolean))
+      : new Set((options.excludeParts ? Array.from(options.excludeParts) : []).map(norm).filter(Boolean));
+    const activeParts = index?.ebayParts instanceof Set
+      ? index.ebayParts
+      : new Set(Array.from(index?.ebayParts || []).map(norm).filter(Boolean));
+    const candidates = [];
+    for (const entry of (index?.byPart?.values?.() || [])) {
+      if (!entry.is_zero_link) continue;
+      if (entry.already_researched_direct) continue;
+      if (entry.in_142_needs_evidence) continue;
+      if (!entry.gsc_priority_model) continue;
+      if (Number(entry.gsc_score) < minScore) continue;
+      if (excludeParts.has(entry.part_number)) continue;
+      if (activeParts.has(entry.part_number)) continue;
+      let priority = 10000 + Math.min(5000, Number(entry.gsc_score) || 0);
+      if (entry.is_repair_wear) priority += 2500;
+      if (entry.ghs_source_url) priority += 600;
+      if (Array.isArray(entry.validated_gtins) && entry.validated_gtins.length > 0) priority += 400;
+      if (Array.isArray(entry.verified_replacements) && entry.verified_replacements.length > 0) priority += 300;
+      priority += Math.min(500, (Number(entry.model_count) || 0) * 25);
+      candidates.push({
+        part_number: entry.part_number,
+        part_name: entry.part_name,
+        category: entry.category,
+        gsc_priority_model: true,
+        gsc_priority_models: Array.isArray(entry.gsc_priority_models) ? entry.gsc_priority_models : [],
+        gsc_score: Number(entry.gsc_score) || 0,
+        models: Array.isArray(entry.models) ? entry.models : [],
+        priority_score: priority
+      });
+    }
+    candidates.sort((a, b) => b.priority_score - a.priority_score || a.part_number.localeCompare(b.part_number));
+    const parts = candidates.slice(0, maxParts);
+    return { total_eligible: candidates.length, selected_total: parts.length, parts };
+  }
+
+  /**
    * Dynamically scores remaining tasks based on live yield observed so far.
    * Prefers lower offsets within the same pagination_group first so page
    * exhaustion can skip deeper offsets cleanly.
@@ -1348,7 +1592,7 @@ export class EbayHighYieldDiscoveryEngine {
    */
   needsEvidenceKey(candidate = {}) {
     const pn = norm(candidate.part_number);
-    const marketplace = candidate.marketplace || candidate.marketplaceId || 'EBAY_NL';
+    const marketplace = normalizeMarketplaceId(candidate.marketplace || candidate.marketplaceId);
     return `${pn}|${marketplace}|${candidate.item_id || ''}`;
   }
 
@@ -1456,6 +1700,12 @@ export class EbayHighYieldDiscoveryEngine {
       evidence_reused: 0,
       detail_fetched: 0,
       detail_unavailable: 0,
+      detail_unavailable_cached: 0,
+      detail_unavailable_missing_item_id: 0,
+      marketplace_mismatch_refetch: 0,
+      get_item_failures: {},
+      alternative_searches_skipped: 0,
+      browse_calls_saved: 0,
       activated: 0,
       rejected: 0,
       needs_evidence: 0,
@@ -1477,11 +1727,22 @@ export class EbayHighYieldDiscoveryEngine {
     for (const candidate of (progress.needs_evidence_candidates || [])) {
       const pn = norm(candidate?.part_number);
       if (!pn) continue;
-      const marketplace = candidate.marketplace || candidate.marketplaceId || 'EBAY_NL';
+      const marketplace = normalizeMarketplaceId(candidate.marketplace || candidate.marketplaceId);
       candidate.marketplace = marketplace;
       const key = this.needsEvidenceKey(candidate);
       const previous = resolutions[key];
       if (previous && previous.status !== 'NEEDS_EVIDENCE') continue;
+
+      // Grounded-reason memory: a search that already ran inside the evidence
+      // freshness window is not repeated unless this run brings new evidence.
+      const priorSearch = previous?.alternative_search || null;
+      const priorSearchAt = priorSearch ? Date.parse(priorSearch.at || '') : NaN;
+      const priorSearchedBoth = Boolean(priorSearch)
+        && Array.isArray(priorSearch.marketplaces)
+        && priorSearch.marketplaces.length >= 2;
+      const searchStillFresh = Number.isFinite(priorSearchAt)
+        && (Date.now() - priorSearchAt) < EVIDENCE_ALTERNATIVE_SEARCH_TTL_MS;
+      let alternativeSearchRecord = priorSearch;
 
       if (index.ebayParts.has(pn)) {
         resolutions[key] = { status: 'COVERED_BY_EXISTING_ACTIVE', at: nowIso(), resolved_by: 'EXISTING_ACTIVE_EBAY_OFFER' };
@@ -1503,11 +1764,36 @@ export class EbayHighYieldDiscoveryEngine {
 
       // 1. Reuse independently stored evidence first: no Browse call.
       let detail = candidate.item_id ? this.evidenceRegistry.get(candidate.item_id) : null;
-      if (detail && detail.marketplace && detail.marketplace !== marketplace) detail = null;
-      if (detail) summary.evidence_reused += 1;
+      if (detail && detail.marketplace && normalizeMarketplaceId(detail.marketplace) !== marketplace) {
+        // Evidence fetched for another marketplace proves nothing about this
+        // listing. The refetch is grounded, but counted separately so a
+        // marketplace-identity bug can never hide as "new evidence".
+        summary.marketplace_mismatch_refetch += 1;
+        detail = null;
+      }
+      if (detail) {
+        summary.evidence_reused += 1;
+        progress.api_calls.get_item_reused = (progress.api_calls.get_item_reused || 0) + 1;
+      }
 
-      // 2. Only a missing detail is fetched, with the existing PRODUCT group.
-      if (!detail && candidate.item_id) {
+      // 1b. A previous failed getItem is remembered. Re-asking eBay for the
+      // same dead listing on every run was the Phase 109D leak: ~136 calls per
+      // run without a single new activation.
+      const unavailable = (!detail && candidate.item_id && typeof this.evidenceRegistry.isUnavailable === 'function')
+        ? this.evidenceRegistry.isUnavailable(candidate.item_id)
+        : null;
+      if (unavailable) {
+        summary.detail_unavailable_cached += 1;
+        summary.browse_calls_saved += 1;
+      }
+      if (!detail && !unavailable && !candidate.item_id) {
+        summary.detail_unavailable_missing_item_id += 1;
+      }
+      let detailFetchedThisCandidate = false;
+
+      // 2. Only a missing, not-known-dead detail is fetched, with the existing
+      // PRODUCT group.
+      if (!detail && !unavailable && candidate.item_id) {
         const stop = typeof canSpendCall === 'function' ? canSpendCall() : true;
         if (stop !== true) {
           summary.deferred += 1;
@@ -1525,11 +1811,21 @@ export class EbayHighYieldDiscoveryEngine {
           break;
         }
         if (res.success && res.item) {
-          detail = { ...res.item, marketplace: res.item.marketplace || marketplace };
+          detail = { ...res.item, marketplace: normalizeMarketplaceId(res.item.marketplace || marketplace) };
           this.evidenceRegistry.record(candidate.item_id, detail);
           summary.detail_fetched += 1;
+          detailFetchedThisCandidate = true;
         } else {
+          const failure = classifyGetItemFailure(res);
           summary.detail_unavailable += 1;
+          summary.get_item_failures[failure.code] = (summary.get_item_failures[failure.code] || 0) + 1;
+          if (typeof this.evidenceRegistry.recordUnavailable === 'function') {
+            this.evidenceRegistry.recordUnavailable(candidate.item_id, {
+              reason: failure.code,
+              marketplace,
+              retryAfterMs: failure.retry_after_ms
+            });
+          }
         }
       }
 
@@ -1591,8 +1887,14 @@ export class EbayHighYieldDiscoveryEngine {
         continue;
       }
 
-      // 3. Alternative eBay listings for the exact canonical number.
-      if (alternativeSearches < maxAlternativeSearches && !index.ebayParts.has(pn)) {
+      // 3. Alternative eBay listings for the exact canonical number. Only a
+      // grounded reason reopens a search that already ran inside the window:
+      // a new detail for this listing, or an expired search memory.
+      const groundedAlternativeRetry = detailFetchedThisCandidate;
+      const searchedMarketplaces = [];
+      if (alternativeSearches < maxAlternativeSearches
+        && !index.ebayParts.has(pn)
+        && !(priorSearchedBoth && searchStillFresh && !groundedAlternativeRetry)) {
         const markets = [...new Set([marketplace, marketplace === 'EBAY_NL' ? 'EBAY_DE' : 'EBAY_NL'])];
         for (const mkt of markets) {
           if (alternativeSearches >= maxAlternativeSearches) break;
@@ -1604,6 +1906,7 @@ export class EbayHighYieldDiscoveryEngine {
           }
           alternativeSearches += 1;
           summary.alternative_searches += 1;
+          searchedMarketplaces.push(mkt);
           progress.api_calls.sweep_searches += 1;
           const routeKey = 'EVIDENCE_ALTERNATIVE_LISTING';
           const ry = progress.route_yields[routeKey] || { calls: 0, summaries: 0, exact_mpn_hits: 0, offers: 0, first_links: 0 };
@@ -1654,10 +1957,23 @@ export class EbayHighYieldDiscoveryEngine {
           this.recordPromotions(promoted, progress, campaignId, pendingStoreOffers, true);
           if (index.ebayParts.has(pn)) break;
         }
+        if (searchedMarketplaces.length > 0) {
+          alternativeSearchRecord = { at: nowIso(), marketplaces: searchedMarketplaces };
+        }
+      } else if (priorSearchedBoth && searchStillFresh && !index.ebayParts.has(pn)) {
+        summary.alternative_searches_skipped += 1;
+        // Both marketplaces would have been searched: that is two Browse calls
+        // avoided, not one.
+        summary.browse_calls_saved += new Set([marketplace, marketplace === 'EBAY_NL' ? 'EBAY_DE' : 'EBAY_NL']).size;
       }
 
       if (index.ebayParts.has(pn)) {
-        resolutions[key] = { status: 'ACTIVE', at: nowIso(), resolved_by: 'ALTERNATIVE_LISTING' };
+        resolutions[key] = {
+          status: 'ACTIVE',
+          at: nowIso(),
+          resolved_by: 'ALTERNATIVE_LISTING',
+          ...(alternativeSearchRecord ? { alternative_search: alternativeSearchRecord } : {})
+        };
         candidate.last_resolution = 'ACTIVE';
         summary.activated += 1;
         summary.activated_keys.push(key);
@@ -1674,7 +1990,16 @@ export class EbayHighYieldDiscoveryEngine {
         status: 'NEEDS_EVIDENCE',
         at: nowIso(),
         reason: verdict?.first_blocking_step || 'PRODUCT_IDENTITY_EVIDENCE_MISSING',
-        reason_codes: Array.isArray(verdict?.reason_codes) ? verdict.reason_codes : []
+        first_blocking_step: verdict?.first_blocking_step || previous?.first_blocking_step || null,
+        reason_codes: Array.isArray(verdict?.reason_codes) ? verdict.reason_codes : (previous?.reason_codes || []),
+        // Evidence fingerprint: what was known when this candidate was judged.
+        // An unchanged fingerprint means a retry has no grounded reason.
+        detail_available: Boolean(detail),
+        detail_fetched_at: detail?.fetched_at || null,
+        detail_reused: detail?.reused === true,
+        get_item_unavailable_reason: unavailable?.reason || null,
+        get_item_retry_after_at: unavailable?.retry_after_at || null,
+        ...(alternativeSearchRecord ? { alternative_search: alternativeSearchRecord } : {})
       };
       candidate.first_blocking_step = verdict?.first_blocking_step || candidate.first_blocking_step || 'PRODUCT_IDENTITY_EVIDENCE_MISSING';
       candidate.reason_codes = Array.isArray(verdict?.reason_codes) ? verdict.reason_codes : (candidate.reason_codes || []);
@@ -1760,7 +2085,14 @@ export class EbayHighYieldDiscoveryEngine {
           detail = null;
         }
 
-        if (!detail) {
+        const knownUnavailable = !detail && typeof this.evidenceRegistry.isUnavailable === 'function'
+          ? this.evidenceRegistry.isUnavailable(summary.item_id)
+          : null;
+        if (knownUnavailable) {
+          // The same dead listing as a previous run: reuse the negative evidence
+          // instead of buying the same 404 again.
+          progress.api_calls.get_item_reused += 1;
+        } else if (!detail) {
           const detailStopReason = typeof canSpendCall === 'function' ? canSpendCall() : true;
           if (detailStopReason !== true) {
             return {
@@ -1777,9 +2109,18 @@ export class EbayHighYieldDiscoveryEngine {
             return { promoted, rateLimited: true, rate_limit: res.rate_limit || null };
           }
           if (res.success && res.item) {
-            detail = { ...res.item, marketplace: res.item.marketplace || summary.marketplace };
+            detail = { ...res.item, marketplace: normalizeMarketplaceId(res.item.marketplace || summary.marketplace) };
             this.evidenceRegistry.record(summary.item_id, detail);
             detailFetchedThisItem = detail;
+          } else {
+            const failure = classifyGetItemFailure(res);
+            if (typeof this.evidenceRegistry.recordUnavailable === 'function') {
+              this.evidenceRegistry.recordUnavailable(summary.item_id, {
+                reason: failure.code,
+                marketplace: normalizeMarketplaceId(summary.marketplace),
+                retryAfterMs: failure.retry_after_ms
+              });
+            }
           }
         }
 
@@ -1879,7 +2220,7 @@ export class EbayHighYieldDiscoveryEngine {
   /**
    * Executes quota-guarded multi-result sweeps + optional prioritized direct batch parts.
    */
-  async run({ index, sweepTasks = null, directParts = [], runSweeps = true, recoveryOnly = false, runEvidenceRecovery = false, seedNeedsEvidence = [] } = {}) {
+  async run({ index, sweepTasks = null, directParts = [], gscDirectPartsMax = 0, runSweeps = true, recoveryOnly = false, runEvidenceRecovery = false, seedNeedsEvidence = [] } = {}) {
     const startedAt = Date.now();
     const preflight = this.apiClient.preflight();
     if (!preflight.ready) {
@@ -2071,7 +2412,43 @@ export class EbayHighYieldDiscoveryEngine {
       });
     }
 
+    // Phase 109E.1 — select the GSC range AFTER the checkpoint is loaded, so a
+    // resumed run selects the NEXT unresearched parts instead of the same first
+    // 100 from the compact index. Parts that are done in this checkpoint or
+    // already buyable are excluded before truncation.
+    let gscDirectParts = [];
+    if (gscDirectPartsMax > 0) {
+      const activeParts = index?.ebayParts instanceof Set ? index.ebayParts : new Set(index?.ebayParts || []);
+      const selection = this.buildPhase109EDirectParts(index, {
+        maxParts: gscDirectPartsMax,
+        excludeParts: new Set([...progress.done_direct_parts.map(norm), ...activeParts])
+      });
+      gscDirectParts = selection.parts;
+      progress.gsc_direct_plan = {
+        selected_total: selection.selected_total,
+        total_eligible: selection.total_eligible,
+        already_completed: progress.done_direct_parts.length,
+        excluded_active_parts: activeParts.size,
+        selected_parts: gscDirectParts.map(part => part.part_number),
+        selection_rule: 'EXCLUDES_CHECKPOINT_DONE_AND_ACTIVE_BUY_LINKS'
+      };
+      this.logger(`[phase109] gsc_direct eligible=${selection.total_eligible} selected=${selection.selected_total} already_done=${progress.done_direct_parts.length}`);
+      this.persist(progress);
+    }
+
     try {
+      // --- Stage 0: Phase 109E GSC-priority range -------------------------
+      // Runs BEFORE the sweep plan, so a full sweep backlog can never starve the
+      // GSC range. Every call still passes the shared --max-calls cap, the eBay
+      // quota safety margin and the memory guard.
+      let directThisRun = 0;
+      if (gscDirectParts.length > 0) {
+        await runDirectPartsList.call(this, gscDirectParts);
+        flushPendingStoreOffers();
+        this.persist(progress);
+        this.logger(`[phase109] gsc_direct done=${directThisRun} calls=${callsSpentThisRun} stopped=${stoppedReason || 'none'}`);
+      }
+
       // --- Stage 1: Multi-result inverted-index sweeps ---
       let sweepsRun = 0;
       // Keep a bounded part of the total sweep budget for alternative-listing
@@ -2279,8 +2656,11 @@ export class EbayHighYieldDiscoveryEngine {
       }
 
       // --- Stage 2: Direct resumable high-yield batches (single query first across EBAY_NL & EBAY_DE) ---
-      let directThisRun = 0;
-      for (const partEntry of directParts) {
+      // Phase 109E.1 — one implementation serves the GSC stage above and this
+      // stage. A function declaration is hoisted inside this block, so the GSC
+      // stage can call it before its textual position.
+      async function runDirectPartsList(parts) {
+      for (const partEntry of parts) {
         if (stoppedReason) break;
         const pn = norm(partEntry?.part_number);
         if (!pn || doneDirectSet.has(pn)) continue;
@@ -2379,14 +2759,20 @@ export class EbayHighYieldDiscoveryEngine {
           directThisRun += 1;
         }
         maybeDurableCheckpoint();
-        if (directThisRun > 0 && (directThisRun % 10 === 0 || directThisRun === directParts.length)) {
+        if (directThisRun > 0 && (directThisRun % 10 === 0 || directThisRun === parts.length)) {
           const curRss = rssMb();
           peakRssMb = Math.max(peakRssMb, curRss);
-          this.logger(`[phase109] direct=${doneDirectSet.size}/${directParts.length} offers=${progress.accepted_offers.length} calls=${callsSpentThisRun} rss=${curRss}MiB (+${curRss - startupRssMb}MiB)`);
+          this.logger(`[phase109] direct=${doneDirectSet.size}/${parts.length} offers=${progress.accepted_offers.length} calls=${callsSpentThisRun} rss=${curRss}MiB (+${curRss - startupRssMb}MiB)`);
         }
       }
+      }
 
-      // --- Stage 3: Phase 109D automatic evidence recovery for NEEDS_EVIDENCE ---
+      if (directParts.length > 0) {
+        await runDirectPartsList.call(this, directParts);
+        flushPendingStoreOffers();
+      }
+
+      // --- Stage 3: Phase 109D/109E automatic evidence recovery for NEEDS_EVIDENCE ---
       // Runs even after a call-budget stop, because reusing the evidence
       // registry is free; every real Browse call is guarded by canSpendCall.
       if (runEvidenceRecovery && progress.rate_limited !== true && stoppedReason !== 'EBAY_RATE_LIMITED') {
@@ -2409,7 +2795,7 @@ export class EbayHighYieldDiscoveryEngine {
           checkMemory: checkMemoryGuard,
           maxAlternativeSearches: Math.min(this.maxEvidenceSearches, remainingSweeps)
         });
-        this.logger(`[phase109] evidence candidates=${evidence.candidates} attempted=${evidence.attempted} reused=${evidence.evidence_reused} fetched=${evidence.detail_fetched} activated=${evidence.activated} rejected=${evidence.rejected} needs_evidence=${evidence.needs_evidence} alternate_searches=${evidence.alternative_searches}`);
+        this.logger(`[phase109] evidence candidates=${evidence.candidates} attempted=${evidence.attempted} reused=${evidence.evidence_reused} fetched=${evidence.detail_fetched} unavailable_cached=${evidence.detail_unavailable_cached} activated=${evidence.activated} rejected=${evidence.rejected} needs_evidence=${evidence.needs_evidence} alternate_searches=${evidence.alternative_searches} searches_skipped=${evidence.alternative_searches_skipped} browse_calls_saved=${evidence.browse_calls_saved}`);
         if (evidence.rate_limited) {
           stoppedReason = 'EBAY_RATE_LIMITED';
           exitCode = 3;
@@ -2430,10 +2816,16 @@ export class EbayHighYieldDiscoveryEngine {
     progress.pending_sweeps = runSweeps
       ? allSweepTasks.filter(t => !isDefinitiveSweepCompletion(progress.done_sweeps[t.id])).map(t => t.id)
       : [];
+    // Phase 109E.1 — the batch is only complete when the selected GSC range is
+    // done AND no eligible GSC part is left for a next run.
+    const gscBacklog = Number(progress.gsc_direct_plan?.total_eligible || 0)
+      > Number(progress.gsc_direct_plan?.selected_total || 0);
     const directAllDone = directParts.every(p => {
       const pn = norm(p?.part_number);
       return !pn || doneDirectSet.has(pn);
-    });
+    })
+      && gscDirectParts.every(p => doneDirectSet.has(norm(p?.part_number)))
+      && !gscBacklog;
     progress.stopped = stoppedReason;
     progress.complete = sweepsAllDone && directAllDone && !stoppedReason;
     this.persist(progress);
@@ -2625,6 +3017,7 @@ export class EbayHighYieldDiscoveryEngine {
       activations_by_category: progress.category_stats,
       route_yields: progress.route_yields,
       pending_sweeps: Array.isArray(progress.pending_sweeps) ? progress.pending_sweeps : [],
+      gsc_direct_plan: progress.gsc_direct_plan || null,
       quota_before: progress.quota_before || null,
       quota_after: progress.quota_after || null,
       rate_limited: Boolean(progress.rate_limited),
