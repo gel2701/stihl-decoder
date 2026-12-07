@@ -458,6 +458,95 @@ export function resolveRefreshBudget(options = {}) {
 }
 
 /**
+ * The only fields a refresh or a carry-over may ever change on a record.
+ * Product match, price, title, affiliate URL and every Dutch fact stay as they
+ * are: the German delivery fact is the single fact this pipeline owns.
+ */
+export const DE_EVIDENCE_FIELDS = Object.freeze([
+  'ships_to_de',
+  'shipping_status_de',
+  'shipping_evidence_de',
+  'last_shipping_verified_de',
+  'de_activation'
+]);
+
+/**
+ * @param {Object} offer
+ * @returns {number|null} epoch ms of the confirmed German proof, null when absent
+ */
+export function germanEvidenceTimestamp(offer) {
+  const evidence = offer && typeof offer === 'object' ? offer.shipping_evidence_de : null;
+  const at = Date.parse(evidence && evidence.confirmed_at ? evidence.confirmed_at : '');
+  return Number.isFinite(at) ? at : null;
+}
+
+/**
+ * Carries the German evidence of an earlier, not yet merged refresh into the
+ * base store before a new run starts.
+ *
+ * The daily job opens a pull request. Until that pull request is merged the
+ * evidence it proved lives only on the automation branch. A next run that
+ * starts from `main` would silently overwrite it, so the newest confirmation of
+ * every listing is copied over first. Only the German fields of a record that
+ * already exists on both sides can change: a newer proof wins, an older or
+ * incomplete one is ignored, and no record is added or removed.
+ *
+ * @param {Array<Object>} baseOffers offers of the store the run starts from
+ * @param {Array<Object>} incomingOffers offers of the open refresh branch
+ * @returns {{ offers: Array<Object>, adopted: number, kept: number, without_proof: number, unknown: number }}
+ */
+export function mergeNewerGermanEvidence(baseOffers, incomingOffers) {
+  const base = Array.isArray(baseOffers) ? baseOffers : [];
+  const incoming = Array.isArray(incomingOffers) ? incomingOffers : [];
+  const best = new Map();
+
+  for (const offer of incoming) {
+    if (!offer || typeof offer !== 'object') continue;
+    const itemId = String(offer.item_id || '');
+    const part = toPartKey(offer.part_number);
+    if (!itemId || !part) continue;
+    const at = germanEvidenceTimestamp(offer);
+    if (at === null) continue;
+    const key = `${itemId}|${part}`;
+    const existing = best.get(key);
+    if (!existing || at > existing.at) best.set(key, { offer, at });
+  }
+
+  let adopted = 0;
+  let kept = 0;
+  let withoutProof = 0;
+  let unknown = 0;
+
+  const offers = base.map((offer) => {
+    if (!offer || typeof offer !== 'object') return offer;
+    const key = `${String(offer.item_id || '')}|${toPartKey(offer.part_number)}`;
+    const candidate = best.get(key);
+    if (!candidate) {
+      unknown += 1;
+      return offer;
+    }
+    const currentAt = germanEvidenceTimestamp(offer);
+    if (currentAt !== null && candidate.at <= currentAt) {
+      kept += 1;
+      return offer;
+    }
+    const carried = candidate.offer;
+    if (carried.shipping_evidence_de && carried.shipping_evidence_de.confirmed !== true) {
+      withoutProof += 1;
+      return offer;
+    }
+    adopted += 1;
+    const next = { ...offer };
+    for (const field of DE_EVIDENCE_FIELDS) {
+      if (Object.prototype.hasOwnProperty.call(carried, field)) next[field] = carried[field];
+    }
+    return next;
+  });
+
+  return { offers, adopted, kept, without_proof: withoutProof, unknown };
+}
+
+/**
  * True when the German evidence must be refreshed before the current proof
  * runs out (used by the launch-readiness report).
  *

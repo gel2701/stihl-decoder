@@ -25,8 +25,14 @@ name: DE evidence refresh
 # Benodigde repository-secrets:
 #   EBAY_CLIENT_ID, EBAY_CLIENT_SECRET, EBAY_EPN_CAMPAIGN_ID
 #
-# De PR wordt nooit automatisch gemerged; een groene CI + menselijke merge
-# blijft de voorwaarde.
+# De PR wordt nooit ongetest gemerged. Standaard doet de job niets met de PR;
+# zet de repository-variabele DE_REFRESH_AUTO_MERGE op 'true' om GitHub de PR te
+# laten mergen zodra alle verplichte checks groen zijn (auto-merge wacht zelf op
+# de branch protection, dus nooit op een ongeteste head).
+#
+# Een openstaande PR gaat niet verloren: vóór de refresh wordt het nieuwste
+# Duitse bewijs van `automation/de-evidence-refresh` overgedragen aan de
+# werkboom, zodat een volgende dag de vorige bevestigingen niet overschrijft.
 
 on:
   schedule:
@@ -87,6 +93,21 @@ jobs:
       - name: Install dependencies (clean checkout)
         run: npm ci
 
+
+      - name: Carry over an open refresh branch
+        run: |
+          set -euo pipefail
+          branch='automation/de-evidence-refresh'
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
+            git fetch --no-tags origin "$branch"
+            git show FETCH_HEAD:data/affiliate/ebay_offers.json > "$RUNNER_TEMP/open-refresh-store.json"
+            node scripts/de4e_carry_over_evidence.mjs \
+              --from="$RUNNER_TEMP/open-refresh-store.json" \
+              --apply
+          else
+            echo 'Geen openstaande verversingsbranch; niets over te dragen.'
+          fi
+
       - name: Refresh the German delivery evidence
         run: |
           node scripts/de4c_refresh_de_evidence.mjs \
@@ -142,8 +163,30 @@ jobs:
           git config user.email 'actions@users.noreply.github.com'
           git checkout -B "$branch"
           git add data/affiliate/ebay_offers.json data/affiliate/de4c_refresh_report.json
+
+          # De run mag niets anders aanraken dan het Duitse bewijs en het rapport.
+          staged=$(git diff --cached --name-only)
+          unexpected=$(printf '%s\n' "$staged" | grep -vE '^(data/affiliate/ebay_offers\.json|data/affiliate/de4c_refresh_report\.json)$' || true)
+          if [ -n "$unexpected" ]; then
+            echo "Onverwachte wijziging buiten het bewijs: $unexpected"
+            exit 1
+          fi
+
           git commit -m "chore(de-4c): refresh verified German delivery evidence"
           git push --force-with-lease origin "$branch"
+
+          body=$(printf '%s\n' \
+            'Automatische verversing van het Duitse verzendbewijs.' \
+            '' \
+            "- alleen onderdelen waarvan het bewijs binnen $DE_REFRESH_WINDOW_DAYS dagen verloopt zijn opnieuw geverifieerd;" \
+            '- de achterstand is over de resterende dagen gespreid; capaciteit en quota staan in `data/affiliate/de4c_refresh_report.json`;' \
+            '- nieuwe bevestiging alleen bij een HTTP 200 `deliveryCountry:DE`-antwoord dat de listing daadwerkelijk teruggaf;' \
+            "- productmatches, prijzen, titels en affiliate-URL's zijn ongewijzigd;" \
+            '- geen Nederlandse aanbieding is aangepast en er is geen record toegevoegd of verwijderd;' \
+            '- de audit (`node scripts/de4c_evidence_audit.mjs`) is groen;' \
+            '- bewijs van een nog openstaande verversingsbranch is eerst overgedragen, zodat geen dag verversing verloren gaat.' \
+            '' \
+            'CI moet groen zijn voordat dit wordt gemerged.')
 
           existing=$(gh pr list --head "$branch" --state open --json number --jq '.[0].number')
           if [ -n "$existing" ]; then
@@ -153,14 +196,24 @@ jobs:
               --base main \
               --head "$branch" \
               --title 'chore(de-4c): ververs geverifieerd Duits leveringsbewijs' \
-              --body "Automatische verversing van het Duitse verzendbewijs.
+              --body "$body" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
 
-- alleen onderdelen waarvan het bewijs binnen $DE_REFRESH_WINDOW_DAYS dagen verloopt zijn opnieuw geverifieerd;
-- de achterstand is over de resterende dagen gespreid (capaciteit en quota staan in `data/affiliate/de4c_refresh_report.json`);
-- nieuwe bevestiging alleen bij een HTTP 200 \`deliveryCountry:DE\`-antwoord dat de listing daadwerkelijk teruggaf;
-- productmatches, prijzen, titels en affiliate-URL's zijn ongewijzigd;
-- geen Nederlandse aanbieding is aangepast en er is geen record toegevoegd of verwijderd;
-- de audit (\`node scripts/de4c_evidence_audit.mjs\`) is groen.
-
-CI moet groen zijn voordat dit wordt gemerged." | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Enable merge after green CI
+        if: vars.DE_REFRESH_AUTO_MERGE == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          number=$(gh pr list --head 'automation/de-evidence-refresh' --state open --json number --jq '.[0].number')
+          if [ -z "$number" ]; then
+            echo 'Geen openstaande PR om te mergen.'
+            exit 0
+          fi
+          # Auto-merge wacht op de verplichte checks en de up-to-date branch;
+          # GitHub merget dus nooit een ongeteste head.
+          if gh pr merge --auto --squash "$number"; then
+            echo "Auto-merge ingeschakeld voor #$number (wacht op groene CI)." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Auto-merge kon niet worden ingeschakeld voor #$number; de PR blijft open voor handmatige merge." | tee -a "$GITHUB_STEP_SUMMARY"
           fi
