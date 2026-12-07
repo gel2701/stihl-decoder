@@ -330,8 +330,9 @@ test('109E — 4. Marketplace identity is normalized, but cross-marketplace evid
     assert.ok(legacy.needs_evidence_resolutions[`${target.part_number}|EBAY_NL|${itemId}`]);
     assert.equal(normalizeMarketplaceId('ebay-NL'), 'EBAY_NL');
 
-    // Evidence stored for another marketplace proves nothing: the refetch is
-    // grounded and counted.
+    // Evidence stored for another marketplace proves nothing about this
+    // listing. Phase 109F: that is a deterministic fact, so the pair is not
+    // bought again on every run (it used to be one getItem per run forever).
     const otherPart = [...index.byPart.values()]
       .filter(entry => entry.is_zero_link && entry.category === 'filters' && entry.part_number !== target.part_number)[0];
     const otherItem = 'v1|920000002|0';
@@ -357,8 +358,14 @@ test('109E — 4. Marketplace identity is normalized, but cross-marketplace evid
       runEvidenceRecovery: true,
       seedNeedsEvidence: [{ part_number: otherPart.part_number, marketplace: 'EBAY_NL', item_id: otherItem }]
     });
-    assert.equal(crossCalls.get_item, 1);
-    assert.equal(cross.evidence_recovery.marketplace_mismatch_refetch, 1);
+    assert.equal(crossCalls.get_item, 0, 'A fresh cross-marketplace detail is not re-bought');
+    assert.equal(cross.evidence_recovery.marketplace_mismatch_cached, 1);
+    assert.equal(cross.evidence_recovery.marketplace_mismatch_refetch, 0);
+    assert.equal(
+      cross.needs_evidence_resolutions[`${otherPart.part_number}|EBAY_NL|${otherItem}`].status,
+      'NEEDS_EVIDENCE',
+      'The candidate stays blocked instead of being rejected'
+    );
   } finally {
     process.env.EBAY_EPN_CAMPAIGN_ID = prevCampaign;
     fs.rmSync(tmpDir, { recursive: true, force: true });

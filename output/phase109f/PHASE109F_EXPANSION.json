@@ -1,0 +1,81 @@
+{
+  "phase": "109F",
+  "generated_at": "2026-12-07T20:09:16.484Z",
+  "goal_unique_buyable_parts": 7500,
+  "sweep_plan": {
+    "file": "output/phase109f/sweep_plan_109f.json",
+    "total_sweeps": 96,
+    "seller_routes": 36,
+    "marketplace_counts": {
+      "EBAY_NL": 58,
+      "EBAY_DE": 38
+    }
+  },
+  "gsc_direct_plan": {
+    "total_eligible": 921,
+    "selected_total": 921,
+    "by_model": [
+      {
+        "model": "ms_201",
+        "count": 203
+      },
+      {
+        "model": "MS 261",
+        "count": 152
+      },
+      {
+        "model": "MS 880",
+        "count": 143
+      },
+      {
+        "model": "MS 181",
+        "count": 92
+      },
+      {
+        "model": "FS 90",
+        "count": 77
+      },
+      {
+        "model": "BR 800",
+        "count": 62
+      },
+      {
+        "model": "BR 500",
+        "count": 24
+      },
+      {
+        "model": "MS 210",
+        "count": 5
+      }
+    ]
+  },
+  "amazon_candidates": {
+    "total_registered": 3536,
+    "active": 3480,
+    "activatable": 0,
+    "activatable_candidates": [],
+    "blocked": {
+      "SHIPPING_UNCONFIRMED": 2,
+      "NOT_ONE_TO_ONE": 1,
+      "RESEARCH_REQUIRED": 19,
+      "SUSPENDED": 34,
+      "NO_ASIN": 0
+    },
+    "blocked_total": 56,
+    "partial_asin_families": 847,
+    "policy": "TWO_GATE_UNCHANGED_NO_ACTIVATION_WITHOUT_CONFIRMED_NL_SHIPPING"
+  },
+  "evidence_recovery": {
+    "seeds_from_prior_checkpoints": 0,
+    "repeated_get_item_prevention": "NEGATIVE_EVIDENCE_FRESH_DETAIL_REUSE_AND_UNCHANGED_RETRY_SUPPRESSION",
+    "shipping_recovery": "DELIVERY_COUNTRY_NL_FILTER_ON_THE_EXACT_PART_ONLY",
+    "shipping_recovery_default_limit": 25,
+    "activation_rule": "EXISTING_TWO_GATE_AND_MARKETPLACE_GATES_UNCHANGED",
+    "missing_evidence_stays": "NEEDS_EVIDENCE"
+  },
+  "render_shell_commands": [
+    "cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode audit_evidence --phase 109f",
+    "cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode live --phase 109f --max-sweeps 25 --max-calls 500 --max-gsc-parts 100 --max-shipping-recoveries 25 --safety-margin 500 --memory-budget-mb 512 --max-extra-rss-mb 150 --memory-limit-mb 2048 --memory-headroom-mb 256",
+    "cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode reconcile"
+  ]
+}
