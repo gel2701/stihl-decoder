@@ -74,9 +74,17 @@ function renderSingleButton(offer, ctx, tier = 'primary', offerPosition = 1) {
         : ((offer.is_genuine_oem || offer.oem_brand_classification === 'GENUINE_STIHL') ? 'Bekijk origineel product op Amazon' : 'Bekijk passend alternatief op Amazon')))
     : (provider === 'ebay' ? 'Bekijk aanbiedingen op eBay' : 'Zoek op Amazon'));
 
-  const title = isDirect
-    ? `${label} (${offer.marketplace === 'amazon.de' || offer.marketplace === 'ebay.de' ? 'via Duitse marketplace, verzending naar NL' : (offer.marketplace || provider)})`
-    : `${label} — zoekopdracht (${offer.marketplace || provider} — geen vooraf bevestigd aanbod)`;
+  // The tooltip follows the page language. A German page must never carry Dutch
+  // copy, and a German direct offer must never claim Dutch delivery.
+  const isGerman = ctx.locale === 'de-DE';
+  const isGermanMarketplace = offer.marketplace === 'amazon.de' || offer.marketplace === 'ebay.de';
+  const title = isGerman
+    ? (isDirect
+      ? `${label} (${isGermanMarketplace ? 'über den deutschen Marktplatz, Lieferung nach Deutschland bestätigt' : (offer.marketplace || provider)})`
+      : `${label} — Suchanfrage (${offer.marketplace || provider} — kein vorab bestätigtes Angebot)`)
+    : (isDirect
+      ? `${label} (${isGermanMarketplace ? 'via Duitse marketplace, verzending naar NL' : (offer.marketplace || provider)})`
+      : `${label} — zoekopdracht (${offer.marketplace || provider} — geen vooraf bevestigd aanbod)`);
 
   let onclickAttr = '';
   if (ctx.trackingMode === 'model_table') {

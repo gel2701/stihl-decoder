@@ -294,6 +294,11 @@ test('German pages carry no preview, pilot or "not indexed" wording after launch
     assert.doesNotMatch(renderGermanLegalPage(), previewWording);
     assert.doesNotMatch(renderGermanModelSearchPage(database, { query: 'MS 261' }), previewWording);
     assert.doesNotMatch(renderGermanPrivacyPage(getGermanLegalProfile(COMPLETE_ENV)), /toegestaan|geweigerd/i);
+    // Buy buttons and their tooltips are German too, and a German direct offer
+    // never advertises Dutch delivery.
+    const parts = renderGermanModelPartsPage(ms261, database);
+    assert.doesNotMatch(parts, /verzending|zoekopdracht|Duitse marketplace|Bekijk|geen vooraf bevestigd/i);
+    assert.match(parts, /Lieferung nach Deutschland bestätigt/);
   } finally {
     delete process.env.DE_INDEX_APPROVED;
   }
