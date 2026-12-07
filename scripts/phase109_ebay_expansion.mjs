@@ -46,6 +46,7 @@ import {
   renderEvidenceBlockerTable
 } from '../src/affiliate/EbayEvidenceBlockerClassifier.js';
 import { loadEbayStoreSummary } from '../src/affiliate/EbayOfferStore.js';
+import { analyzeAmazonCandidates } from '../src/affiliate/AmazonCandidateAudit.js';
 import { getEbayOfferStorePath, getPhase109OutputDir } from '../src/affiliate/AffiliateStoragePaths.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -376,10 +377,12 @@ function collectPriorDoneSweeps(rootDir) {
     '/var/data/phase109b/batches',
     '/var/data/phase109d/batches',
     '/var/data/phase109e/batches',
+    '/var/data/phase109f/batches',
     path.join(rootDir, 'output', 'phase109', 'batches'),
     path.join(rootDir, 'output', 'phase109b', 'batches'),
     path.join(rootDir, 'output', 'phase109d', 'batches'),
-    path.join(rootDir, 'output', 'phase109e', 'batches')
+    path.join(rootDir, 'output', 'phase109e', 'batches'),
+    path.join(rootDir, 'output', 'phase109f', 'batches')
   ];
   for (const dir of dirs) {
     if (!fs.existsSync(dir)) continue;
@@ -413,10 +416,12 @@ function collectPriorNeedsEvidence(rootDir) {
     '/var/data/phase109b/batches',
     '/var/data/phase109d/batches',
     '/var/data/phase109e/batches',
+    '/var/data/phase109f/batches',
     path.join(rootDir, 'output', 'phase109', 'batches'),
     path.join(rootDir, 'output', 'phase109b', 'batches'),
     path.join(rootDir, 'output', 'phase109d', 'batches'),
-    path.join(rootDir, 'output', 'phase109e', 'batches')
+    path.join(rootDir, 'output', 'phase109e', 'batches'),
+    path.join(rootDir, 'output', 'phase109f', 'batches')
   ];
   const byKey = new Map();
   for (const dir of dirs) {
@@ -757,10 +762,12 @@ function collectNeedsEvidenceAuditInput(rootDir) {
     '/var/data/phase109b/batches',
     '/var/data/phase109d/batches',
     '/var/data/phase109e/batches',
+    '/var/data/phase109f/batches',
     path.join(rootDir, 'output', 'phase109', 'batches'),
     path.join(rootDir, 'output', 'phase109b', 'batches'),
     path.join(rootDir, 'output', 'phase109d', 'batches'),
-    path.join(rootDir, 'output', 'phase109e', 'batches')
+    path.join(rootDir, 'output', 'phase109e', 'batches'),
+    path.join(rootDir, 'output', 'phase109f', 'batches')
   ];
   const candidates = new Map();
   const resolutions = {};
@@ -1034,6 +1041,150 @@ async function runBuild109ePlan(outDir109e) {
   }, null, 2));
 }
 
+/**
+ * Phase 109F — builds the coverage-aware plan for the proven sellers and OEM
+ * prefixes that no earlier phase ever swept, plus the remaining GSC range.
+ *
+ * The 109E seller pages are exhausted (0 remaining), so this plan does not
+ * deepen 109E routes again: it only adds sellers that already produced active
+ * buy links without ever being swept, and unused OEM prefixes with proven
+ * zero-link depth. Every page is coverage-checked against the real checkpoints.
+ */
+async function runBuild109fPlan(outDir109f) {
+  const helperClient = new EbayBrowseApiClient({ epnCampaignId: '5339245312', mockToken: 'plan-build' });
+  const engine = new EbayHighYieldDiscoveryEngine({ apiClient: helperClient, outDir: outDir109f });
+  const priorDoneSweeps = collectPriorDoneSweeps(ROOT);
+  const sweeps = engine.buildPhase109FSweepTasks({ priorDoneSweeps });
+  const planAudit = auditSweepPlan(sweeps);
+  // Phase 109F — Amazon.nl/.de candidates: audit only, no activation. A record
+  // without confirmed NL delivery (or without a 1:1 identity) stays inactive.
+  const amazonAudit = analyzeAmazonCandidates(
+    readJsonSafe(path.join(ROOT, 'data', 'affiliate', 'verified_amazon_registry.json'), { offers: [] })
+  );
+  if (!planAudit.valid) {
+    throw new Error(`Phase 109F sweep plan is invalid: ${JSON.stringify(planAudit.invalid[0] || planAudit.gaps[0] || planAudit.overlaps[0] || planAudit.duplicates[0])}`);
+  }
+  const seedNeedsEvidence = collectPriorNeedsEvidence(ROOT);
+  const index = loadCompactDiscoveryIndex({ compactIndexPath: COMPACT_INDEX_PATH, includeAmazonOnly: true });
+  const gscPlan = engine.buildPhase109EDirectParts(index, { maxParts: 2000 });
+
+  const byMarketplace = {};
+  const bySeller = {};
+  for (const task of sweeps) {
+    byMarketplace[task.marketplace] = (byMarketplace[task.marketplace] || 0) + 1;
+    const key = `${task.marketplace}|${task.seller}`;
+    if (!bySeller[key]) bySeller[key] = { marketplace: task.marketplace, seller: task.seller, pages: 0, offsets: [] };
+    bySeller[key].pages += 1;
+    bySeller[key].offsets.push(task.offset);
+  }
+  for (const entry of Object.values(bySeller)) entry.offsets.sort((a, b) => a - b);
+
+  const gscByModel = {};
+  for (const part of gscPlan.parts) {
+    for (const model of part.gsc_priority_models) {
+      gscByModel[model] = (gscByModel[model] || 0) + 1;
+    }
+  }
+
+  const planDoc = {
+    generated_at: new Date().toISOString(),
+    phase: '109F',
+    goal_unique_buyable_parts: 7500,
+    pagination_contract: buildPaginationContract(),
+    coverage_policy: {
+      source: 'REAL_CHECKPOINTS_ONLY',
+      done_page_covers: '[offset, offset + min(raw_count, limit))',
+      null_or_missing_count_proves_nothing: true,
+      error_or_missing_evidence_is_not_completed: true,
+      duplicate_research_avoided: true,
+      seller_routes: 'ONLY_PROVEN_SELLERS_NEVER_SWEPT_BEFORE',
+      oem_routes: 'ONLY_PREFIXES_WITH_PROVEN_ZERO_LINK_DEPTH_NEVER_SWEPT',
+      gsc_direct_parts_exclude: 'already_researched_direct'
+    },
+    prior_checkpoint_sweeps_considered: Object.keys(priorDoneSweeps).length,
+    seed_needs_evidence_count: seedNeedsEvidence.length,
+    total_sweeps: sweeps.length,
+    seller_routes: Object.values(bySeller),
+    marketplace_counts: byMarketplace,
+    gsc_direct_plan: {
+      total_eligible: gscPlan.total_eligible,
+      selected_total: gscPlan.selected_total,
+      by_model: Object.entries(gscByModel).sort((a, b) => b[1] - a[1]).map(([model, count]) => ({ model, count })),
+      sample_parts: gscPlan.parts.slice(0, 25).map(part => ({
+        part_number: part.part_number,
+        part_name: part.part_name,
+        gsc_score: part.gsc_score,
+        gsc_priority_models: part.gsc_priority_models
+      }))
+    },
+    amazon_candidates: {
+      total_registered: amazonAudit.total_registered,
+      active: amazonAudit.active,
+      active_nl: amazonAudit.active_nl,
+      active_de: amazonAudit.active_de,
+      active_unique_parts: amazonAudit.active_unique_parts,
+      activatable: amazonAudit.activatable,
+      blocked: amazonAudit.blocked,
+      policy: amazonAudit.policy
+    },
+    validation: summarizePlanAudit(planAudit),
+    sweeps
+  };
+  writeJsonAtomic(path.join(outDir109f, 'sweep_plan_109f.json'), planDoc, 2);
+
+  writeJsonAtomic(path.join(outDir109f, 'PHASE109F_EXPANSION.json'), {
+    phase: '109F',
+    generated_at: planDoc.generated_at,
+    goal_unique_buyable_parts: 7500,
+    sweep_plan: {
+      file: 'output/phase109f/sweep_plan_109f.json',
+      total_sweeps: sweeps.length,
+      seller_routes: Object.values(bySeller).length,
+      marketplace_counts: byMarketplace
+    },
+    gsc_direct_plan: {
+      total_eligible: gscPlan.total_eligible,
+      selected_total: gscPlan.selected_total,
+      by_model: planDoc.gsc_direct_plan.by_model.slice(0, 20)
+    },
+    amazon_candidates: {
+      total_registered: amazonAudit.total_registered,
+      active: amazonAudit.active,
+      activatable: amazonAudit.activatable,
+      activatable_candidates: amazonAudit.activatable_candidates,
+      blocked: amazonAudit.blocked,
+      blocked_total: amazonAudit.blocked_total,
+      partial_asin_families: amazonAudit.partial_asin_families,
+      policy: amazonAudit.policy
+    },
+    evidence_recovery: {
+      seeds_from_prior_checkpoints: seedNeedsEvidence.length,
+      repeated_get_item_prevention: 'NEGATIVE_EVIDENCE_FRESH_DETAIL_REUSE_AND_UNCHANGED_RETRY_SUPPRESSION',
+      shipping_recovery: 'DELIVERY_COUNTRY_NL_FILTER_ON_THE_EXACT_PART_ONLY',
+      shipping_recovery_default_limit: 25,
+      activation_rule: 'EXISTING_TWO_GATE_AND_MARKETPLACE_GATES_UNCHANGED',
+      missing_evidence_stays: 'NEEDS_EVIDENCE'
+    },
+    render_shell_commands: [
+      'cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode audit_evidence --phase 109f',
+      'cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode live --phase 109f --max-sweeps 25 --max-calls 500 --max-gsc-parts 100 --max-shipping-recoveries 25 --safety-margin 500 --memory-budget-mb 512 --max-extra-rss-mb 150 --memory-limit-mb 2048 --memory-headroom-mb 256',
+      'cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode reconcile'
+    ]
+  }, 2);
+
+  console.log(JSON.stringify({
+    sweep_plan_109f: path.relative(ROOT, path.join(outDir109f, 'sweep_plan_109f.json')).replace(/\\/g, '/'),
+    total_sweeps: sweeps.length,
+    seller_routes: Object.values(bySeller).length,
+    marketplace_counts: byMarketplace,
+    gsc_direct_eligible: gscPlan.total_eligible,
+    gsc_direct_selected: gscPlan.selected_total,
+    seed_needs_evidence_count: seedNeedsEvidence.length,
+    prior_checkpoint_sweeps_considered: Object.keys(priorDoneSweeps).length,
+    validation: summarizePlanAudit(planAudit)
+  }, null, 2));
+}
+
 async function runLive(outDir) {
   const startupRss = rssMb();
   process.env.EBAY_ENABLED = 'true';
@@ -1062,11 +1213,13 @@ async function runLive(outDir) {
   const directBatch = inputArg ? readJsonSafe(path.resolve(ROOT, inputArg), { parts: [] }) : { parts: [] };
   const directParts = Array.isArray(directBatch) ? directBatch : (directBatch.parts || []);
   const maxParts = argVal('--max-parts', null) ? Number(argVal('--max-parts')) : directParts.length;
-  const defaultBatchId = phaseMode === '109e'
-    ? 'phase109e_live'
-    : (phaseMode === '109d'
-      ? 'phase109d_live'
-      : (phaseMode === '109b' ? 'phase109b_live' : 'phase109_live'));
+  const defaultBatchId = phaseMode === '109f'
+    ? 'phase109f_live'
+    : (phaseMode === '109e'
+      ? 'phase109e_live'
+      : (phaseMode === '109d'
+        ? 'phase109d_live'
+        : (phaseMode === '109b' ? 'phase109b_live' : 'phase109_live')));
   const batchId = argVal('--batch-id', defaultBatchId);
   const safetyMarginCalls = Number(argVal('--safety-margin', '500'));
   const maxApiCalls = argVal('--max-calls', null) ? Number(argVal('--max-calls')) : Infinity;
@@ -1142,9 +1295,22 @@ async function runLive(outDir) {
       process.exitCode = 2;
       return;
     }
+  } else if (phaseMode === '109f') {
+    // Phase 109F — the 109E seller pages are exhausted, so this plan only adds
+    // proven-but-never-swept sellers and unused OEM prefixes. Coverage-aware:
+    // a page that a real checkpoint proves DONE is never planned again.
+    const priorDoneSweeps = collectPriorDoneSweeps(ROOT);
+    sweepTasks = runner.buildPhase109FSweepTasks({ priorDoneSweeps });
+    const planAudit = auditSweepPlan(sweepTasks);
+    console.log(`[phase109f] coverage-aware expansion plan: ${sweepTasks.length} pages in ${planAudit.groups} groups (valid=${planAudit.valid})`);
+    if (!planAudit.valid) {
+      console.error(JSON.stringify({ status: 'INVALID_SWEEP_PLAN', audit: planAudit }, null, 2));
+      process.exitCode = 2;
+      return;
+    }
   }
 
-  const evidencePhase = phaseMode === '109d' || phaseMode === '109e';
+  const evidencePhase = phaseMode === '109d' || phaseMode === '109e' || phaseMode === '109f';
   const seedNeedsEvidence = evidencePhase ? collectPriorNeedsEvidence(ROOT) : [];
   if (evidencePhase) {
     console.log(`[phase${phaseMode}] preserved NEEDS_EVIDENCE seeds: ${seedNeedsEvidence.length}`);
@@ -1154,8 +1320,14 @@ async function runLive(outDir) {
   // is loaded, and executed before the sweeps. Consecutive runs therefore pick
   // the next unresearched parts (never the same first 100), and a full sweep
   // backlog cannot starve the GSC range.
-  const gscDirectPartsMax = phaseMode === '109e'
+  const gscDirectPartsMax = ['109e', '109f'].includes(phaseMode)
     ? Math.max(0, Number(argVal('--max-gsc-parts', '100')))
+    : 0;
+  // Phase 109F — SHIPPING_NOT_CONFIRMED candidates are retried with the
+  // existing deliveryCountry:NL Browse filter for the exact part. Bounded per
+  // run and paid from the same --max-calls/--max-sweeps budget.
+  const maxShippingRecoveries = evidencePhase
+    ? Math.max(0, Number(argVal('--max-shipping-recoveries', '25')))
     : 0;
 
   const result = await runner.run({
@@ -1166,7 +1338,8 @@ async function runLive(outDir) {
     runSweeps,
     recoveryOnly,
     runEvidenceRecovery: evidencePhase,
-    seedNeedsEvidence
+    seedNeedsEvidence,
+    maxShippingRecoveries
   });
 
   console.log(JSON.stringify({
@@ -1194,6 +1367,8 @@ async function runLive(outDir) {
       resume_after: result.quota_after.resume_after
     } : null,
     recovery: result.recovery || null,
+    evidence_recovery: result.evidence_recovery || null,
+    get_item_diagnosis: result.get_item_diagnosis || null,
     pending_recovery_offers: result.pending_recovery_offers ?? 0,
     store_durability: result.store_durability || null,
     memory_guard: result.memory_guard || null
@@ -1211,13 +1386,15 @@ async function main() {
     ? '109b'
     : (mode === 'build_109d_plan'
       ? '109d'
-      : (['build_109e_plan', 'audit_evidence'].includes(mode) ? '109e' : '109')))).toLowerCase();
+      : (mode === 'build_109f_plan'
+        ? '109f'
+        : (['build_109e_plan', 'audit_evidence'].includes(mode) ? '109e' : '109'))))).toLowerCase();
   const explicitOutDir = argVal('--out-dir', null);
   const phaseDirName = phaseMode === '109b'
     ? 'phase109b'
     : (phaseMode === '109d'
       ? 'phase109d'
-      : (phaseMode === '109e' ? 'phase109e' : 'phase109'));
+      : (phaseMode === '109e' ? 'phase109e' : (phaseMode === '109f' ? 'phase109f' : 'phase109')));
   const outDir = explicitOutDir
     ? path.resolve(ROOT, explicitOutDir)
     : getPhase109OutputDir(phaseDirName);
@@ -1279,6 +1456,10 @@ async function main() {
   }
   if (mode === 'build_109e_plan') {
     await runBuild109ePlan(path.join(ROOT, 'output', 'phase109e'));
+    return;
+  }
+  if (mode === 'build_109f_plan') {
+    await runBuild109fPlan(path.join(ROOT, 'output', 'phase109f'));
     return;
   }
   if (mode === 'audit_evidence') {
