@@ -2,9 +2,12 @@ name: CI
 
 on:
   push:
-    branches: [ main, 'feat/**', 'fix/**', 'audit/**' ]
+    branches: [ main, 'feat/**', 'fix/**', 'audit/**', 'automation/**' ]
   pull_request:
     branches: [ main ]
+  # Nodig voor de bewijsverversing: een PR die met GITHUB_TOKEN is aangemaakt
+  # start zelf geen pull_request-workflow, dus die job dispatcht CI expliciet.
+  workflow_dispatch:
 
 jobs:
   quality-gate:

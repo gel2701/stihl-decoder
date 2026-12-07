@@ -204,6 +204,8 @@ const PUBLIC_EXACT_FILES = new Set([
   '/src/publicEvidence.js',
   '/src/plantResolver.js',
   '/src/TechnicalFieldResolver.js',
+  '/src/VariantIntelligence.js',
+  '/src/RepairToPartsIntelligence.js',
   '/src/data/verifiedTechSpecsRegistry.js',
   '/src/modelRelationships.js',
   '/src/ModelFamilyDriveRegistry.js',

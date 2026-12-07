@@ -150,4 +150,38 @@ test('Desktop: Ambiguous MS 260 dual revisions, evidence separation, and newly e
   await page.goto('/kettingzagen/ms-400/');
   await expect(page.locator('#technische-gegevens')).toContainText('66,8 cm³');
   await expect(page.locator('#technische-gegevens')).toContainText('62,6 cm³');
+
+  // 6. Wave 3 source classification honesty & newly recovered models
+  await page.goto('/kettingzagen/051/');
+  await expect(page.locator('#technische-gegevens')).toContainText('89 cc');
+  await expect(page.locator('#technische-gegevens')).toContainText('Onafhankelijk historisch archief');
+  await expect(page.locator('#bron-status')).toContainText('AcresInternet');
+
+  await page.goto('/kettingzagen/ms-380/');
+  await expect(page.locator('#technische-gegevens')).toContainText('72.2 cc');
+  await expect(page.locator('#technische-gegevens')).toContainText('3.9 kW');
+  await expect(page.locator('#bron-status')).toContainText('extern');
+
+  await page.goto('/bosmaaiers/fs-311/');
+  await expect(page.locator('#technische-gegevens')).toContainText('36.3 cc');
+  await expect(page.locator('#technische-gegevens')).toContainText('1.4 kW');
+
+  await page.goto('/heggenscharen/hs-202/');
+  await expect(page.locator('h1')).toContainText('HS 202');
+
+  // 7. Wave 4 Repair & Variant Intelligence on model pages
+  await page.goto('/kettingzagen/ms-260/');
+  await expect(page.locator('[data-repair-intelligence="wave4"]')).toContainText('30 Nm');
+  await expect(page.locator('[data-variant-intelligence="wave4"]')).toContainText('MS 260');
+
+  // 8. Wave 5 Repair-to-Parts, 2-MIX Variant Accuracy & Newly Recovered Models
+  await expect(page.locator('[data-repair-to-parts="wave5"]')).toBeVisible();
+  await expect(page.locator('[data-repair-to-parts="wave5"] a[href*="/onderdeelnummer/"]').first()).toBeVisible();
+  await page.goto('/bosmaaiers/fs-55/');
+  await expect(page.locator('h1')).toContainText('FS 55');
+  await expect(page.locator('[data-variant-intelligence="wave4"]')).toContainText('2-MIX:');
+  await expect(page.locator('[data-variant-intelligence="wave4"]')).toContainText('géén M-Tronic');
+  await expect(page.locator('[data-variant-intelligence="wave4"]')).not.toContainText('M-Tronic:');
+  await page.goto('/bladblazers/br-500/');
+  await expect(page.locator('#technische-gegevens')).toContainText('64.8');
 });

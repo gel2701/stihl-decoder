@@ -35,6 +35,13 @@ function buildSafeProductProperties(publicEvidenceFields = {}) {
   addProperty('Elektrodenafstand', 'electrode_gap_mm', (value) => `${value} mm`);
   addProperty('Brandstoftank', 'fuel_tank_l', (value) => `${value} l`);
   addProperty('Kettingolietank', 'oil_tank_l', (value) => `${value} l`);
+  addProperty('Ontsteking luchtspleet', 'ignition_air_gap_mm', (value) => `${value}`);
+  addProperty('Startkoord', 'starter_rope_spec', (value) => `${value}`);
+  addProperty('Carburateur', 'carburetor_type', (value) => `${value}`);
+  addProperty('Carburateur H-instelling', 'carb_h_setting', (value) => `${value}`);
+  addProperty('Carburateur L-instelling', 'carb_l_setting', (value) => `${value}`);
+  addProperty('Aandraaimoment vliegwiel', 'torque_flywheel_nm', (value) => `${value} Nm`);
+  addProperty('Aandraaimoment koppeling', 'torque_clutch_nm', (value) => `${value} Nm`);
 
   const sparkPlug = publicEvidenceFields.spark_plug;
   if (sparkPlug?.single_value_eligible && sparkPlug.value) {

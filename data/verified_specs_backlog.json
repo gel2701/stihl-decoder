@@ -1,64 +1,273 @@
 {
-  "schema_version": "1.0.0",
-  "generated_at": "2026-12-06T21:25:07.392Z",
+  "schema_version": "2.0.0",
+  "generated_at": "2026-12-07T17:29:24.296Z",
   "models_total": 507,
-  "registry_models_covered": 355,
+  "registry_models_covered": 475,
+  "completeness_summary": {
+    "total_models": 507,
+    "by_status": {
+      "COMPLETE_CORE_SPECS": 451,
+      "PARTIAL_CORE_SPECS": 22,
+      "BASIC_CLASSIFICATION_ONLY": 1,
+      "NEEDS_EVIDENCE": 19,
+      "NOT_APPLICABLE": 14
+    },
+    "by_source_classification": {
+      "official_manufacturer_direct_models": 365,
+      "official_third_party_hosted_only_models": 69,
+      "secondary_or_independent_archive_only_models": 29
+    },
+    "average_core_completeness_pct": 76.1,
+    "by_category": {
+      "COMBUSTION": {
+        "total": 373,
+        "complete": 332,
+        "partial": 22,
+        "evidenced_specs_models": 354,
+        "not_applicable": 0,
+        "avg_completeness_pct": 71.1
+      },
+      "BATTERY": {
+        "total": 72,
+        "complete": 72,
+        "partial": 0,
+        "evidenced_specs_models": 72,
+        "not_applicable": 0,
+        "avg_completeness_pct": 85.8
+      },
+      "CORDED_ELECTRIC": {
+        "total": 40,
+        "complete": 39,
+        "partial": 0,
+        "evidenced_specs_models": 39,
+        "not_applicable": 0,
+        "avg_completeness_pct": 91.7
+      },
+      "MANUAL_SPRAYER": {
+        "total": 8,
+        "complete": 8,
+        "partial": 0,
+        "evidenced_specs_models": 8,
+        "not_applicable": 0,
+        "avg_completeness_pct": 100
+      },
+      "ATTACHMENT": {
+        "total": 14,
+        "complete": 0,
+        "partial": 0,
+        "evidenced_specs_models": 0,
+        "not_applicable": 14,
+        "avg_completeness_pct": 100
+      }
+    }
+  },
+  "not_applicable_models": [
+    {
+      "slug": "hl-135",
+      "model_name": "HL 135",
+      "category": "Heggenschaar",
+      "completeness_category": "ATTACHMENT",
+      "completeness_status": "NOT_APPLICABLE",
+      "required_core_fields": [],
+      "present_core_fields": [],
+      "completeness_pct": 100,
+      "has_direct_official": false,
+      "has_third_party_official": false,
+      "has_secondary_archive": false,
+      "note": "Niet-gemotoriseerd verstelbaar opzetstuk / steelkop (HL 135° / HL-KM 135°); afzonderlijke motorspecificaties zijn niet van toepassing."
+    },
+    {
+      "slug": "hl-145",
+      "model_name": "HL 145",
+      "category": "Heggenschaar",
+      "completeness_category": "ATTACHMENT",
+      "completeness_status": "NOT_APPLICABLE",
+      "required_core_fields": [],
+      "present_core_fields": [],
+      "completeness_pct": 100,
+      "has_direct_official": false,
+      "has_third_party_official": false,
+      "has_secondary_archive": false,
+      "note": "Niet-gemotoriseerd verstelbaar opzetstuk / steelkop (HL 145° / HL-KM 145°); afzonderlijke motorspecificaties zijn niet van toepassing."
+    },
+    {
+      "slug": "hs-151",
+      "model_name": "HS 151",
+      "category": "Heggenschaar",
+      "completeness_category": "ATTACHMENT",
+      "completeness_status": "NOT_APPLICABLE",
+      "required_core_fields": [],
+      "present_core_fields": [],
+      "completeness_pct": 100,
+      "has_direct_official": false,
+      "has_third_party_official": false,
+      "has_secondary_archive": false,
+      "note": "Niet-gemotoriseerd opzetstuk (HS 151 heggenschaar-opzetstuk voor STIHL 015-motorblok); afzonderlijke motorspecificaties zijn niet van toepassing."
+    },
+    {
+      "slug": "hs-202",
+      "model_name": "HS 202",
+      "category": "Heggenschaar",
+      "completeness_category": "ATTACHMENT",
+      "completeness_status": "NOT_APPLICABLE",
+      "required_core_fields": [],
+      "present_core_fields": [],
+      "completeness_pct": 100,
+      "has_direct_official": false,
+      "has_third_party_official": false,
+      "has_secondary_archive": false,
+      "note": "Niet-gemotoriseerd opzetstuk (HS 202 heggenschaar-opzetstuk 4206 voor STIHL 020 / 020 AV); afzonderlijke motorspecificaties zijn niet van toepassing."
+    },
+    {
+      "slug": "hs-242",
+      "model_name": "HS 242",
+      "category": "Heggenschaar",
+      "completeness_category": "ATTACHMENT",
+      "completeness_status": "NOT_APPLICABLE",
+      "required_core_fields": [],
+      "present_core_fields": [],
+      "completeness_pct": 100,
+      "has_direct_official": false,
+      "has_third_party_official": false,
+      "has_secondary_archive": false,
+      "note": "Niet-gemotoriseerd opzetstuk (HS 242 heggenschaar-opzetstuk 4213 voor STIHL 024 / 026); afzonderlijke motorspecificaties zijn niet van toepassing."
+    },
+    {
+      "slug": "hs-246",
+      "model_name": "HS 246",
+      "category": "Heggenschaar",
+      "completeness_category": "ATTACHMENT",
+      "completeness_status": "NOT_APPLICABLE",
+      "required_core_fields": [],
+      "present_core_fields": [],
+      "completeness_pct": 100,
+      "has_direct_official": false,
+      "has_third_party_official": false,
+      "has_secondary_archive": false,
+      "note": "Niet-gemotoriseerd opzetstuk (HS 246 heggenschaar-opzetstuk 4213 voor STIHL MS 240 / MS 260); afzonderlijke motorspecificaties zijn niet van toepassing."
+    },
+    {
+      "slug": "km-25",
+      "model_name": "KM 25",
+      "category": "CombiMotor",
+      "completeness_category": "ATTACHMENT",
+      "completeness_status": "NOT_APPLICABLE",
+      "required_core_fields": [],
+      "present_core_fields": [],
+      "completeness_pct": 100,
+      "has_direct_official": false,
+      "has_third_party_official": false,
+      "has_secondary_archive": false,
+      "note": "KombiTool-aandrijfbuis / opzetstukonderdeel (4243 / 4601); geen zelfstandig motorblok."
+    },
+    {
+      "slug": "km-30",
+      "model_name": "KM 30",
+      "category": "CombiMotor",
+      "completeness_category": "ATTACHMENT",
+      "completeness_status": "NOT_APPLICABLE",
+      "required_core_fields": [],
+      "present_core_fields": [],
+      "completeness_pct": 100,
+      "has_direct_official": false,
+      "has_third_party_official": false,
+      "has_secondary_archive": false,
+      "note": "KombiTool-aandrijfbuis / opzetstuk; afzonderlijke motorspecificaties zijn niet van toepassing."
+    },
+    {
+      "slug": "km-135",
+      "model_name": "KM 135",
+      "category": "CombiMotor",
+      "completeness_category": "ATTACHMENT",
+      "completeness_status": "NOT_APPLICABLE",
+      "required_core_fields": [],
+      "present_core_fields": [],
+      "completeness_pct": 100,
+      "has_direct_official": false,
+      "has_third_party_official": false,
+      "has_secondary_archive": false,
+      "note": "KombiTool-heggenschaaropzetstuk (HL-KM 135°, serie 4230); geen zelfstandig motorblok."
+    },
+    {
+      "slug": "km-145",
+      "model_name": "KM 145",
+      "category": "CombiMotor",
+      "completeness_category": "ATTACHMENT",
+      "completeness_status": "NOT_APPLICABLE",
+      "required_core_fields": [],
+      "present_core_fields": [],
+      "completeness_pct": 100,
+      "has_direct_official": false,
+      "has_third_party_official": false,
+      "has_secondary_archive": false,
+      "note": "KombiTool-heggenschaaropzetstuk (HL-KM 145°, serie 4243); geen zelfstandig motorblok."
+    },
+    {
+      "slug": "ms-281",
+      "model_name": "MS 281",
+      "category": "Kettingzaag",
+      "completeness_category": "ATTACHMENT",
+      "completeness_status": "NOT_APPLICABLE",
+      "required_core_fields": [],
+      "present_core_fields": [],
+      "completeness_pct": 100,
+      "has_direct_official": false,
+      "has_third_party_official": false,
+      "has_secondary_archive": false,
+      "note": "Kettingslijpset-referentie (5605 007 1028); geen STIHL-kettingzaagmodel."
+    },
+    {
+      "slug": "sp-112",
+      "model_name": "SP 112",
+      "category": "Bosmaaier / Trimmer",
+      "completeness_category": "ATTACHMENT",
+      "completeness_status": "NOT_APPLICABLE",
+      "required_core_fields": [],
+      "present_core_fields": [],
+      "completeness_pct": 100,
+      "has_direct_official": false,
+      "has_third_party_official": false,
+      "has_secondary_archive": false,
+      "note": "Niet-gemotoriseerde telescoopsteel / onderste buis (SP 112 A, onderdeel 0000 881 4139); geen zelfstandig motorblok."
+    },
+    {
+      "slug": "sp-117",
+      "model_name": "SP 117",
+      "category": "Bosmaaier / Trimmer",
+      "completeness_category": "ATTACHMENT",
+      "completeness_status": "NOT_APPLICABLE",
+      "required_core_fields": [],
+      "present_core_fields": [],
+      "completeness_pct": 100,
+      "has_direct_official": false,
+      "has_third_party_official": false,
+      "has_secondary_archive": false,
+      "note": "Niet-gemotoriseerde telescoopsteel / bovenste buis (SP 117 C, onderdeel 0000 881 4137); geen zelfstandig motorblok."
+    },
+    {
+      "slug": "sp-122",
+      "model_name": "SP 122",
+      "category": "Bosmaaier / Trimmer",
+      "completeness_category": "ATTACHMENT",
+      "completeness_status": "NOT_APPLICABLE",
+      "required_core_fields": [],
+      "present_core_fields": [],
+      "completeness_pct": 100,
+      "has_direct_official": false,
+      "has_third_party_official": false,
+      "has_secondary_archive": false,
+      "note": "Niet-gemotoriseerde handvatbekleding voor oogstmachine (SP 122, onderdeel 0000 881 4140); geen zelfstandig motorblok."
+    }
+  ],
   "unresolved_models": [
-    {
-      "slug": "ms-400",
-      "model_name": "MS 400 C-M",
-      "category": "Kettingzaag",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": "1140",
-      "existing_fields": [
-        "spark_plug",
-        "electrode_gap_mm",
-        "carb_h_setting",
-        "carb_l_setting",
-        "carb_la_setting",
-        "chain_pitch",
-        "chain_gauge_mm",
-        "oil_mix_ratio"
-      ]
-    },
-    {
-      "slug": "fs-410-c-m",
-      "model_name": "FS 410 C-M",
-      "category": "Bosmaaier",
-      "fuel_type": null,
-      "series_code": "4147",
-      "existing_fields": []
-    },
-    {
-      "slug": "ms-251-c",
-      "model_name": "MS 251 C",
-      "category": "Kettingzaag",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "bg-17",
-      "model_name": "BG 17",
-      "category": "Handbladblazer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "bg-46",
-      "model_name": "BG 46",
-      "category": "Handbladblazer",
-      "fuel_type": "PETROL",
-      "series_code": "4229",
-      "existing_fields": []
-    },
     {
       "slug": "bg-60",
       "model_name": "BG 60",
       "category": "Handbladblazer",
       "fuel_type": "PETROL",
       "series_code": null,
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "NEEDS_EVIDENCE",
       "existing_fields": []
     },
     {
@@ -67,46 +276,8 @@
       "category": "Handbladblazer",
       "fuel_type": "PETROL",
       "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "bg-72",
-      "model_name": "BG 72",
-      "category": "Handbladblazer",
-      "fuel_type": "PETROL",
-      "series_code": "4227",
-      "existing_fields": []
-    },
-    {
-      "slug": "bg-75",
-      "model_name": "BG 75",
-      "category": "Handbladblazer",
-      "fuel_type": "PETROL",
-      "series_code": "4227",
-      "existing_fields": []
-    },
-    {
-      "slug": "bga-45",
-      "model_name": "BGA 45",
-      "category": "Accu-bladblazer",
-      "fuel_type": "BATTERY",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "bge-60",
-      "model_name": "BGE 60",
-      "category": "Elektrische bladblazer",
-      "fuel_type": "ELECTRIC",
-      "series_code": "4807",
-      "existing_fields": []
-    },
-    {
-      "slug": "bge-61",
-      "model_name": "BGE 61",
-      "category": "Elektrische bladblazer",
-      "fuel_type": "ELECTRIC",
-      "series_code": null,
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "NEEDS_EVIDENCE",
       "existing_fields": []
     },
     {
@@ -115,19 +286,10 @@
       "category": "Ruggedragen bladblazer",
       "fuel_type": "PETROL",
       "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "br-380",
-      "model_name": "BR 380",
-      "category": "Ruggedragen bladblazer",
-      "fuel_type": "PETROL",
-      "series_code": null,
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "NEEDS_EVIDENCE",
       "existing_fields": [
-        "bore_mm",
-        "stroke_mm",
-        "spark_plug",
-        "electrode_gap_mm"
+        "carburetor_type"
       ]
     },
     {
@@ -136,6 +298,8 @@
       "category": "Ruggedragen bladblazer",
       "fuel_type": "PETROL",
       "series_code": null,
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "NEEDS_EVIDENCE",
       "existing_fields": []
     },
     {
@@ -144,23 +308,11 @@
       "category": "Grondboor",
       "fuel_type": "PETROL",
       "series_code": "4311",
-      "existing_fields": []
-    },
-    {
-      "slug": "bt-308",
-      "model_name": "BT 308",
-      "category": "Grondboor",
-      "fuel_type": "PETROL",
-      "series_code": "4308",
-      "existing_fields": []
-    },
-    {
-      "slug": "bt-309",
-      "model_name": "BT 309",
-      "category": "Grondboor",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "BASIC_CLASSIFICATION_ONLY",
+      "existing_fields": [
+        "carburetor_type"
+      ]
     },
     {
       "slug": "bt-310",
@@ -168,6 +320,8 @@
       "category": "Grondboor",
       "fuel_type": "PETROL",
       "series_code": null,
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "NEEDS_EVIDENCE",
       "existing_fields": []
     },
     {
@@ -176,206 +330,8 @@
       "category": "Grondboor",
       "fuel_type": "PETROL",
       "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "bt-360",
-      "model_name": "BT 360",
-      "category": "Grondboor",
-      "fuel_type": "PETROL",
-      "series_code": "4308",
-      "existing_fields": []
-    },
-    {
-      "slug": "e-10",
-      "model_name": "E 10",
-      "category": "Elektrische kettingzaag",
-      "fuel_type": "ELECTRIC",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "e-14",
-      "model_name": "E 14",
-      "category": "Elektrische kettingzaag",
-      "fuel_type": "ELECTRIC",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "e-15",
-      "model_name": "E 15",
-      "category": "Elektrische kettingzaag",
-      "fuel_type": "ELECTRIC",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "e-20",
-      "model_name": "E 20",
-      "category": "Elektrische kettingzaag",
-      "fuel_type": "ELECTRIC",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "e-30",
-      "model_name": "E 30",
-      "category": "Elektrische kettingzaag",
-      "fuel_type": "ELECTRIC",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "e-220",
-      "model_name": "E 220",
-      "category": "Elektrische kettingzaag",
-      "fuel_type": "ELECTRIC",
-      "series_code": "1207",
-      "existing_fields": []
-    },
-    {
-      "slug": "fc-70",
-      "model_name": "FC 70",
-      "category": "Kantenmaaier",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fc-72",
-      "model_name": "FC 72",
-      "category": "Kantenmaaier",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fc-90",
-      "model_name": "FC 90",
-      "category": "Kantenmaaier",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fc-95",
-      "model_name": "FC 95",
-      "category": "Kantenmaaier",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": [
-        "spark_plug",
-        "electrode_gap_mm",
-        "fuel_tank_ml"
-      ]
-    },
-    {
-      "slug": "fc-96",
-      "model_name": "FC 96",
-      "category": "Kantenmaaier",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fc-110",
-      "model_name": "FC 110",
-      "category": "Kantenmaaier",
-      "fuel_type": "PETROL",
-      "series_code": "4180",
-      "existing_fields": [
-        "spark_plug",
-        "electrode_gap_mm",
-        "fuel_tank_ml"
-      ]
-    },
-    {
-      "slug": "fc-111",
-      "model_name": "FC 111",
-      "category": "Kantenmaaier",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fr-85",
-      "model_name": "FR 85",
-      "category": "Ruggedragen bosmaaier",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fr-106",
-      "model_name": "FR 106",
-      "category": "Ruggedragen bosmaaier",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fr-108",
-      "model_name": "FR 108",
-      "category": "Ruggedragen bosmaaier",
-      "fuel_type": "PETROL",
-      "series_code": "4135",
-      "existing_fields": []
-    },
-    {
-      "slug": "fr-125",
-      "model_name": "FR 125",
-      "category": "Ruggedragen bosmaaier",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fr-130",
-      "model_name": "FR 130",
-      "category": "Ruggedragen bosmaaier",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fr-135",
-      "model_name": "FR 135",
-      "category": "Ruggedragen bosmaaier",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fr-145",
-      "model_name": "FR 145",
-      "category": "Ruggedragen bosmaaier",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fr-220",
-      "model_name": "FR 220",
-      "category": "Ruggedragen bosmaaier",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fr-230",
-      "model_name": "FR 230",
-      "category": "Ruggedragen bosmaaier",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fr-480",
-      "model_name": "FR 480",
-      "category": "Ruggedragen bosmaaier",
-      "fuel_type": "PETROL",
-      "series_code": null,
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "NEEDS_EVIDENCE",
       "existing_fields": []
     },
     {
@@ -384,38 +340,8 @@
       "category": "Bosmaaier / Trimmer",
       "fuel_type": "PETROL",
       "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fs-25",
-      "model_name": "FS 25",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fs-44",
-      "model_name": "FS 44",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": "4130",
-      "existing_fields": []
-    },
-    {
-      "slug": "fs-48",
-      "model_name": "FS 48",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fs-50",
-      "model_name": "FS 50",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": "4144",
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "NEEDS_EVIDENCE",
       "existing_fields": []
     },
     {
@@ -424,14 +350,8 @@
       "category": "Bosmaaier / Trimmer",
       "fuel_type": "PETROL",
       "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fs-52",
-      "model_name": "FS 52",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "NEEDS_EVIDENCE",
       "existing_fields": []
     },
     {
@@ -440,6 +360,8 @@
       "category": "Bosmaaier / Trimmer",
       "fuel_type": "PETROL",
       "series_code": null,
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "NEEDS_EVIDENCE",
       "existing_fields": []
     },
     {
@@ -448,230 +370,8 @@
       "category": "Bosmaaier / Trimmer",
       "fuel_type": "PETROL",
       "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fs-62",
-      "model_name": "FS 62",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fs-65",
-      "model_name": "FS 65",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fs-66",
-      "model_name": "FS 66",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fs-72",
-      "model_name": "FS 72",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": "4133",
-      "existing_fields": []
-    },
-    {
-      "slug": "fs-74",
-      "model_name": "FS 74",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fs-76",
-      "model_name": "FS 76",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fs-81",
-      "model_name": "FS 81",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fs-86",
-      "model_name": "FS 86",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fs-87",
-      "model_name": "FS 87",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": "4180",
-      "existing_fields": []
-    },
-    {
-      "slug": "fs-96",
-      "model_name": "FS 96",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fs-106",
-      "model_name": "FS 106",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fs-150",
-      "model_name": "FS 150",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fs-151",
-      "model_name": "FS 151",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fs-160",
-      "model_name": "FS 160",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fs-180",
-      "model_name": "FS 180",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fs-202",
-      "model_name": "FS 202",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fs-220",
-      "model_name": "FS 220",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fs-280",
-      "model_name": "FS 280",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fs-290",
-      "model_name": "FS 290",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fs-300",
-      "model_name": "FS 300",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": "4134",
-      "existing_fields": []
-    },
-    {
-      "slug": "fs-311",
-      "model_name": "FS 311",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fs-380",
-      "model_name": "FS 380",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fs-400",
-      "model_name": "FS 400",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": "4128",
-      "existing_fields": []
-    },
-    {
-      "slug": "fs-420",
-      "model_name": "FS 420",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fs-480",
-      "model_name": "FS 480",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": "4128",
-      "existing_fields": []
-    },
-    {
-      "slug": "fsa-65",
-      "model_name": "FSA 65",
-      "category": "Accu-bosmaaier / Trimmer",
-      "fuel_type": "BATTERY",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fsa-86",
-      "model_name": "FSA 86",
-      "category": "Accu-bosmaaier / Trimmer",
-      "fuel_type": "BATTERY",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "fse-31",
-      "model_name": "FSE 31",
-      "category": "Elektrische trimmer",
-      "fuel_type": "ELECTRIC",
-      "series_code": null,
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "NEEDS_EVIDENCE",
       "existing_fields": []
     },
     {
@@ -680,30 +380,8 @@
       "category": "Elektrische trimmer",
       "fuel_type": "ELECTRIC",
       "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "hl-56",
-      "model_name": "HL 56",
-      "category": "Heggenschaar",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "hl-90",
-      "model_name": "HL 90",
-      "category": "Heggenschaar",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "hl-95",
-      "model_name": "HL 95",
-      "category": "Heggenschaar",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
+      "completeness_category": "CORDED_ELECTRIC",
+      "completeness_status": "NEEDS_EVIDENCE",
       "existing_fields": []
     },
     {
@@ -712,126 +390,8 @@
       "category": "Heggenschaar",
       "fuel_type": "PETROL_2STROKE",
       "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "hl-135",
-      "model_name": "HL 135",
-      "category": "Heggenschaar",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "hl-145",
-      "model_name": "HL 145",
-      "category": "Heggenschaar",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "hla-65",
-      "model_name": "HLA 65",
-      "category": "Accu-heggenschaar",
-      "fuel_type": "BATTERY",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "hla-85",
-      "model_name": "HLA 85",
-      "category": "Accu-heggenschaar",
-      "fuel_type": "BATTERY",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "hle-71",
-      "model_name": "HLE 71",
-      "category": "Elektrische heggenschaar",
-      "fuel_type": "ELECTRIC",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "hs-52",
-      "model_name": "HS 52",
-      "category": "Heggenschaar",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "hs-60",
-      "model_name": "HS 60",
-      "category": "Heggenschaar",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "hs-61",
-      "model_name": "HS 61",
-      "category": "Heggenschaar",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "hs-72",
-      "model_name": "HS 72",
-      "category": "Heggenschaar",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "hs-74",
-      "model_name": "HS 74",
-      "category": "Heggenschaar",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "hs-76",
-      "model_name": "HS 76",
-      "category": "Heggenschaar",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "hs-151",
-      "model_name": "HS 151",
-      "category": "Heggenschaar",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "hs-202",
-      "model_name": "HS 202",
-      "category": "Heggenschaar",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "hs-242",
-      "model_name": "HS 242",
-      "category": "Heggenschaar",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "hs-246",
-      "model_name": "HS 246",
-      "category": "Heggenschaar",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "NEEDS_EVIDENCE",
       "existing_fields": []
     },
     {
@@ -840,203 +400,8 @@
       "category": "Heggenschaar",
       "fuel_type": "PETROL_2STROKE",
       "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "hsa-65",
-      "model_name": "HSA 65",
-      "category": "Accu-heggenschaar",
-      "fuel_type": "BATTERY",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "hsa-85",
-      "model_name": "HSA 85",
-      "category": "Accu-heggenschaar",
-      "fuel_type": "BATTERY",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "hsa-94",
-      "model_name": "HSA 94",
-      "category": "Accu-heggenschaar",
-      "fuel_type": "BATTERY",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "hse-41",
-      "model_name": "HSE 41",
-      "category": "Elektrische heggenschaar",
-      "fuel_type": "ELECTRIC",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "hse-51",
-      "model_name": "HSE 51",
-      "category": "Elektrische heggenschaar",
-      "fuel_type": "ELECTRIC",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "hse-60",
-      "model_name": "HSE 60",
-      "category": "Elektrische heggenschaar",
-      "fuel_type": "ELECTRIC",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "hse-70",
-      "model_name": "HSE 70",
-      "category": "Elektrische heggenschaar",
-      "fuel_type": "ELECTRIC",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "ht-101",
-      "model_name": "HT 101",
-      "category": "Hoogsnoeier",
-      "fuel_type": "PETROL",
-      "series_code": "4180",
-      "existing_fields": [
-        "spark_plug",
-        "electrode_gap_mm",
-        "fuel_tank_ml",
-        "oil_tank_ml"
-      ]
-    },
-    {
-      "slug": "ht-102",
-      "model_name": "HT 102",
-      "category": "Hoogsnoeier",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "ht-132",
-      "model_name": "HT 132",
-      "category": "Hoogsnoeier",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "km-25",
-      "model_name": "KM 25",
-      "category": "CombiMotor",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "km-30",
-      "model_name": "KM 30",
-      "category": "CombiMotor",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "km-91",
-      "model_name": "KM 91",
-      "category": "CombiMotor",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "km-100",
-      "model_name": "KM 100",
-      "category": "CombiMotor",
-      "fuel_type": "PETROL",
-      "series_code": "4180",
-      "existing_fields": []
-    },
-    {
-      "slug": "km-135",
-      "model_name": "KM 135",
-      "category": "CombiMotor",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "km-145",
-      "model_name": "KM 145",
-      "category": "CombiMotor",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "ms-190",
-      "model_name": "MS 190",
-      "category": "Kettingzaag",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "ms-193",
-      "model_name": "MS 193",
-      "category": "Kettingzaag",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "ms-281",
-      "model_name": "MS 281",
-      "category": "Kettingzaag",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "ms-380",
-      "model_name": "MS 380",
-      "category": "Kettingzaag",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "ms-381",
-      "model_name": "MS 381",
-      "category": "Kettingzaag",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "ms-500",
-      "model_name": "MS 500",
-      "category": "Kettingzaag",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "ms-640",
-      "model_name": "MS 640",
-      "category": "Kettingzaag",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": "1122",
-      "existing_fields": []
-    },
-    {
-      "slug": "ms-720",
-      "model_name": "MS 720",
-      "category": "Kettingzaag",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "NEEDS_EVIDENCE",
       "existing_fields": []
     },
     {
@@ -1045,134 +410,8 @@
       "category": "Kettingzaag",
       "fuel_type": "PETROL_2STROKE",
       "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "mse-140",
-      "model_name": "MSE 140",
-      "category": "Elektrische kettingzaag",
-      "fuel_type": "ELECTRIC",
-      "series_code": "1208",
-      "existing_fields": []
-    },
-    {
-      "slug": "mse-160",
-      "model_name": "MSE 160",
-      "category": "Elektrische kettingzaag",
-      "fuel_type": "ELECTRIC",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "mse-180",
-      "model_name": "MSE 180",
-      "category": "Elektrische kettingzaag",
-      "fuel_type": "ELECTRIC",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "mse-190",
-      "model_name": "MSE 190",
-      "category": "Elektrische kettingzaag",
-      "fuel_type": "ELECTRIC",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "mse-200",
-      "model_name": "MSE 200",
-      "category": "Elektrische kettingzaag",
-      "fuel_type": "ELECTRIC",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "mse-210",
-      "model_name": "MSE 210",
-      "category": "Elektrische kettingzaag",
-      "fuel_type": "ELECTRIC",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "mse-230",
-      "model_name": "MSE 230",
-      "category": "Elektrische kettingzaag",
-      "fuel_type": "ELECTRIC",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "sg-10",
-      "model_name": "SG 10",
-      "category": "Nevelspuit",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "sg-11",
-      "model_name": "SG 11",
-      "category": "Nevelspuit",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "sg-17",
-      "model_name": "SG 17",
-      "category": "Nevelspuit",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "sg-20",
-      "model_name": "SG 20",
-      "category": "Nevelspuit",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "sg-21",
-      "model_name": "SG 21",
-      "category": "Nevelspuit",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "sg-31",
-      "model_name": "SG 31",
-      "category": "Nevelspuit",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "sg-51",
-      "model_name": "SG 51",
-      "category": "Nevelspuit",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "sg-71",
-      "model_name": "SG 71",
-      "category": "Nevelspuit",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "she-71",
-      "model_name": "SHE 71",
-      "category": "Elektrische bladblazer",
-      "fuel_type": "ELECTRIC",
-      "series_code": null,
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "NEEDS_EVIDENCE",
       "existing_fields": []
     },
     {
@@ -1181,6 +420,8 @@
       "category": "Bosmaaier / Trimmer",
       "fuel_type": "PETROL",
       "series_code": null,
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "NEEDS_EVIDENCE",
       "existing_fields": []
     },
     {
@@ -1189,6 +430,8 @@
       "category": "Bosmaaier / Trimmer",
       "fuel_type": "PETROL",
       "series_code": null,
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "NEEDS_EVIDENCE",
       "existing_fields": []
     },
     {
@@ -1197,94 +440,8 @@
       "category": "Bosmaaier / Trimmer",
       "fuel_type": "PETROL",
       "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "sp-85",
-      "model_name": "SP 85",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "sp-90",
-      "model_name": "SP 90",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "sp-112",
-      "model_name": "SP 112",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "sp-117",
-      "model_name": "SP 117",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "sp-122",
-      "model_name": "SP 122",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "sp-400",
-      "model_name": "SP 400",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "sp-401",
-      "model_name": "SP 401",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "sp-450",
-      "model_name": "SP 450",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "sp-451",
-      "model_name": "SP 451",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "sp-471",
-      "model_name": "SP 471",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "sp-481",
-      "model_name": "SP 481",
-      "category": "Bosmaaier / Trimmer",
-      "fuel_type": "PETROL",
-      "series_code": null,
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "NEEDS_EVIDENCE",
       "existing_fields": []
     },
     {
@@ -1293,14 +450,8 @@
       "category": "Nevelspuit",
       "fuel_type": "PETROL_2STROKE",
       "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "sr-440",
-      "model_name": "SR 440",
-      "category": "Nevelspuit",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "NEEDS_EVIDENCE",
       "existing_fields": []
     },
     {
@@ -1309,104 +460,305 @@
       "category": "Doorslijper",
       "fuel_type": "PETROL_2STROKE",
       "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "ts-360",
-      "model_name": "TS 360",
-      "category": "Doorslijper",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": "4201",
-      "existing_fields": []
-    },
-    {
-      "slug": "ts-480",
-      "model_name": "TS 480",
-      "category": "Doorslijper",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "ts-500",
-      "model_name": "TS 500",
-      "category": "Doorslijper",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
-      "existing_fields": []
-    },
-    {
-      "slug": "ts-710",
-      "model_name": "TS 710",
-      "category": "Doorslijper",
-      "fuel_type": "PETROL_2STROKE",
-      "series_code": null,
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "NEEDS_EVIDENCE",
       "existing_fields": []
     }
   ],
   "partial_models_missing_primary_metric": [
     {
-      "slug": "br-500",
-      "model_name": "BR 500",
-      "category": "Bladblazer",
-      "fuel_type": null,
-      "existing_fields": [
-        "blowing_force_n"
-      ]
-    },
-    {
-      "slug": "fsa-130",
-      "model_name": "FSA 130",
-      "category": "Accu-bosmaaier / Trimmer",
-      "fuel_type": "BATTERY",
-      "existing_fields": [
-        "battery_system",
-        "weight_kg"
-      ]
-    },
-    {
-      "slug": "hla-135",
-      "model_name": "HLA 135",
-      "category": "Accu-heggenschaar",
-      "fuel_type": "BATTERY",
-      "existing_fields": [
-        "weight_kg"
-      ]
-    },
-    {
-      "slug": "hsa-66",
-      "model_name": "HSA 66",
-      "category": "Accu-heggenschaar",
-      "fuel_type": "BATTERY",
-      "existing_fields": [
-        "battery_system"
-      ]
-    },
-    {
-      "slug": "hsa-86",
-      "model_name": "HSA 86",
-      "category": "Accu-heggenschaar",
-      "fuel_type": "BATTERY",
-      "existing_fields": [
-        "battery_system"
-      ]
-    },
-    {
-      "slug": "ht-103",
-      "model_name": "HT 103",
-      "category": "Hoogsnoeier",
+      "slug": "bg-46",
+      "model_name": "BG 46",
+      "category": "Handbladblazer",
       "fuel_type": "PETROL",
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "PARTIAL_CORE_SPECS",
+      "completeness_pct": 50,
       "existing_fields": [
+        "spark_plug",
+        "electrode_gap_mm",
+        "fuel_tank_ml",
+        "displacement_cc",
         "weight_kg"
       ]
     },
     {
-      "slug": "kma-130",
-      "model_name": "KMA 130",
-      "category": "Accu-bosmaaier / Trimmer",
-      "fuel_type": "BATTERY",
+      "slug": "fc-72",
+      "model_name": "FC 72",
+      "category": "Kantenmaaier",
+      "fuel_type": "PETROL",
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "PARTIAL_CORE_SPECS",
+      "completeness_pct": 33,
       "existing_fields": [
-        "weight_kg"
+        "carburetor_type",
+        "displacement_cc",
+        "power_kw",
+        "power_hp"
+      ]
+    },
+    {
+      "slug": "fr-106",
+      "model_name": "FR 106",
+      "category": "Ruggedragen bosmaaier",
+      "fuel_type": "PETROL",
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "PARTIAL_CORE_SPECS",
+      "completeness_pct": 17,
+      "existing_fields": [
+        "carburetor_type",
+        "power_kw",
+        "power_hp"
+      ]
+    },
+    {
+      "slug": "fr-125",
+      "model_name": "FR 125",
+      "category": "Ruggedragen bosmaaier",
+      "fuel_type": "PETROL",
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "PARTIAL_CORE_SPECS",
+      "completeness_pct": 17,
+      "existing_fields": [
+        "spark_plug"
+      ]
+    },
+    {
+      "slug": "fr-135",
+      "model_name": "FR 135",
+      "category": "Ruggedragen bosmaaier",
+      "fuel_type": "PETROL",
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "PARTIAL_CORE_SPECS",
+      "completeness_pct": 17,
+      "existing_fields": [
+        "spark_plug"
+      ]
+    },
+    {
+      "slug": "fr-145",
+      "model_name": "FR 145",
+      "category": "Ruggedragen bosmaaier",
+      "fuel_type": "PETROL",
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "PARTIAL_CORE_SPECS",
+      "completeness_pct": 17,
+      "existing_fields": [
+        "spark_plug"
+      ]
+    },
+    {
+      "slug": "fs-48",
+      "model_name": "FS 48",
+      "category": "Bosmaaier / Trimmer",
+      "fuel_type": "PETROL",
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "PARTIAL_CORE_SPECS",
+      "completeness_pct": 17,
+      "existing_fields": [
+        "spark_plug"
+      ]
+    },
+    {
+      "slug": "fs-52",
+      "model_name": "FS 52",
+      "category": "Bosmaaier / Trimmer",
+      "fuel_type": "PETROL",
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "PARTIAL_CORE_SPECS",
+      "completeness_pct": 17,
+      "existing_fields": [
+        "spark_plug"
+      ]
+    },
+    {
+      "slug": "fs-62",
+      "model_name": "FS 62",
+      "category": "Bosmaaier / Trimmer",
+      "fuel_type": "PETROL",
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "PARTIAL_CORE_SPECS",
+      "completeness_pct": 17,
+      "existing_fields": [
+        "spark_plug"
+      ]
+    },
+    {
+      "slug": "fs-66",
+      "model_name": "FS 66",
+      "category": "Bosmaaier / Trimmer",
+      "fuel_type": "PETROL",
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "PARTIAL_CORE_SPECS",
+      "completeness_pct": 17,
+      "existing_fields": [
+        "spark_plug"
+      ]
+    },
+    {
+      "slug": "fs-81",
+      "model_name": "FS 81",
+      "category": "Bosmaaier / Trimmer",
+      "fuel_type": "PETROL",
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "PARTIAL_CORE_SPECS",
+      "completeness_pct": 50,
+      "existing_fields": [
+        "displacement_cc",
+        "bore_mm",
+        "stroke_mm",
+        "carburetor_type"
+      ]
+    },
+    {
+      "slug": "fs-96",
+      "model_name": "FS 96",
+      "category": "Bosmaaier / Trimmer",
+      "fuel_type": "PETROL",
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "PARTIAL_CORE_SPECS",
+      "completeness_pct": 67,
+      "existing_fields": [
+        "carburetor_type",
+        "bore_mm",
+        "stroke_mm",
+        "displacement_cc",
+        "spark_plug"
+      ]
+    },
+    {
+      "slug": "fs-106",
+      "model_name": "FS 106",
+      "category": "Bosmaaier / Trimmer",
+      "fuel_type": "PETROL",
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "PARTIAL_CORE_SPECS",
+      "completeness_pct": 17,
+      "existing_fields": [
+        "carburetor_type",
+        "spark_plug"
+      ]
+    },
+    {
+      "slug": "fs-150",
+      "model_name": "FS 150",
+      "category": "Bosmaaier / Trimmer",
+      "fuel_type": "PETROL",
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "PARTIAL_CORE_SPECS",
+      "completeness_pct": 50,
+      "existing_fields": [
+        "displacement_cc",
+        "bore_mm",
+        "stroke_mm"
+      ]
+    },
+    {
+      "slug": "fs-151",
+      "model_name": "FS 151",
+      "category": "Bosmaaier / Trimmer",
+      "fuel_type": "PETROL",
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "PARTIAL_CORE_SPECS",
+      "completeness_pct": 50,
+      "existing_fields": [
+        "displacement_cc",
+        "bore_mm",
+        "stroke_mm"
+      ]
+    },
+    {
+      "slug": "fs-180",
+      "model_name": "FS 180",
+      "category": "Bosmaaier / Trimmer",
+      "fuel_type": "PETROL",
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "PARTIAL_CORE_SPECS",
+      "completeness_pct": 17,
+      "existing_fields": [
+        "carburetor_type",
+        "spark_plug",
+        "starter_rope_spec"
+      ]
+    },
+    {
+      "slug": "fs-202",
+      "model_name": "FS 202",
+      "category": "Bosmaaier / Trimmer",
+      "fuel_type": "PETROL",
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "PARTIAL_CORE_SPECS",
+      "completeness_pct": 33,
+      "existing_fields": [
+        "bore_mm",
+        "spark_plug"
+      ]
+    },
+    {
+      "slug": "fs-420",
+      "model_name": "FS 420",
+      "category": "Bosmaaier / Trimmer",
+      "fuel_type": "PETROL",
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "PARTIAL_CORE_SPECS",
+      "completeness_pct": 17,
+      "existing_fields": [
+        "carburetor_type",
+        "spark_plug",
+        "starter_rope_spec"
+      ]
+    },
+    {
+      "slug": "hs-60",
+      "model_name": "HS 60",
+      "category": "Heggenschaar",
+      "fuel_type": "PETROL_2STROKE",
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "PARTIAL_CORE_SPECS",
+      "completeness_pct": 33,
+      "existing_fields": [
+        "carburetor_type",
+        "bore_mm",
+        "spark_plug"
+      ]
+    },
+    {
+      "slug": "hs-61",
+      "model_name": "HS 61",
+      "category": "Heggenschaar",
+      "fuel_type": "PETROL_2STROKE",
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "PARTIAL_CORE_SPECS",
+      "completeness_pct": 33,
+      "existing_fields": [
+        "carburetor_type",
+        "bore_mm",
+        "spark_plug"
+      ]
+    },
+    {
+      "slug": "ms-190",
+      "model_name": "MS 190",
+      "category": "Kettingzaag",
+      "fuel_type": "PETROL_2STROKE",
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "PARTIAL_CORE_SPECS",
+      "completeness_pct": 17,
+      "existing_fields": [
+        "spark_plug"
+      ]
+    },
+    {
+      "slug": "sp-85",
+      "model_name": "SP 85",
+      "category": "Bosmaaier / Trimmer",
+      "fuel_type": "PETROL",
+      "completeness_category": "COMBUSTION",
+      "completeness_status": "PARTIAL_CORE_SPECS",
+      "completeness_pct": 33,
+      "existing_fields": [
+        "bore_mm",
+        "spark_plug"
       ]
     }
   ]

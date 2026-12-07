@@ -83,7 +83,7 @@ export function buildGermanImprintSections(profile) {
       heading: 'Angaben gemäß § 5 DDG',
       html: `<dl class="grid grid-cols-1 sm:grid-cols-[200px_1fr] gap-x-4 gap-y-2">
         <dt class="text-gray-400">Betreiber</dt>
-        <dd class="text-gray-100">${renderValue(p.companyName || p.operatorName)}</dd>
+        <dd class="text-gray-100">${renderValue(p.companyName || p.operatorName)}${p.companyName && p.operatorName ? `<br><span class="text-gray-300">${escapeHtml(p.operatorName)}</span>` : ''}</dd>
         <dt class="text-gray-400">Anschrift</dt>
         <dd class="text-gray-100" data-legal-field="address">${renderAddressBlock(p.addressLines)}</dd>
         <dt class="text-gray-400">Website</dt>

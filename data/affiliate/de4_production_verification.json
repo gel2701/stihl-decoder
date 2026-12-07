@@ -1,6 +1,6 @@
 {
   "phase": "DE-4",
-  "generated_at": "2026-12-07T03:16:55.955Z",
+  "generated_at": "2026-12-07T05:16:54.977Z",
   "base_url": "https://www.stihldecoder.nl",
   "datastore": {
     "de_confirmed_offers": 2031,
@@ -842,24 +842,18 @@
       "detail": "Nederlandse rotatie en Amazon.nl-tag ongewijzigd"
     }
   ],
-  "blockers": [
-    {
-      "id": "legal.profile_complete",
-      "detail": "Ontbrekende verplichte § 5 DDG-gegevens: LEGAL_POSTAL_ADDRESS, LEGAL_CONTACT_EMAIL",
-      "action": "Lever de bedrijfsgegevens aan als omgevingsvariabelen; DE_INDEX_APPROVED blijft false tot die compleet zijn."
-    }
-  ],
+  "blockers": [],
   "advisories": [
     {
       "id": "legal.recommended_fields",
-      "detail": "Aanbevolen maar niet verplicht: LEGAL_PHONE, LEGAL_COMMERCIAL_REGISTER, LEGAL_VAT_ID, LEGAL_RESPONSIBLE_PERSON"
+      "detail": "Aanbevolen maar niet verplicht: LEGAL_PHONE, LEGAL_COMMERCIAL_REGISTER, LEGAL_VAT_ID"
     }
   ],
   "summary": {
     "checks_total": 35,
     "checks_passed": 35,
     "structural_failures": 0,
-    "open_blockers": 1,
+    "open_blockers": 0,
     "production_de_evidence_in_sync": true
   }
 }

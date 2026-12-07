@@ -13,9 +13,11 @@ import { OfficialSerialAnchorResolver } from './OfficialSerialAnchorResolver.js'
 import { OfficialSerialAliasResolver } from './OfficialSerialAliasResolver.js';
 import { getModelVerificationSummary } from './canonicalData.js';
 import { resolveMachineClassification } from './driveClassification.js';
+import { decodeStihlVariant } from './VariantIntelligence.js';
 import {
   resolveTechnicalFields,
-  buildSeparatedEvidenceStatuses
+  buildSeparatedEvidenceStatuses,
+  RESOLUTION_TIERS
 } from './TechnicalFieldResolver.js';
 import {
   buildPublicEvidenceFields,
@@ -631,7 +633,13 @@ export function analyzeModelQuery(modelStr, database, options = {}) {
     : (publicSourceSummary?.display_fact_count
       ? `Bronstatus: ${publicSourceSummary.summaryLabel}`
       : (resolvedFields.hasVerifiedSpecs
-        ? 'Bronstatus: Officiële STIHL-documentatie gekoppeld'
+        ? (resolvedFields.resolutionTier === RESOLUTION_TIERS.SECONDARY_ARCHIVE_SUPPORTED
+          ? 'Bronstatus: Technische gegevens uit onafhankelijk archief / secundaire bron (geen STIHL-bron)'
+          : resolvedFields.resolutionTier === RESOLUTION_TIERS.OFFICIAL_THIRD_PARTY_HOSTED
+            ? 'Bronstatus: Officiële STIHL-handleiding gekoppeld (extern documentarchief)'
+            : resolvedFields.resolutionTier === RESOLUTION_TIERS.SERIES_VERIFIED
+              ? 'Bronstatus: Serie-/catalogusregistratie gekoppeld'
+              : 'Bronstatus: Officiële STIHL-documentatie gekoppeld')
         : (verification
           ? `Bronstatus: ${verification.badgeLabel}`
           : 'Bronstatus: Nog niet betrouwbaar gedocumenteerd')));
@@ -721,6 +729,12 @@ export function analyzeModelQuery(modelStr, database, options = {}) {
       fields: resolvedFields.fieldProvenance
     },
     evidenceStatuses: modelEvidenceStatuses,
+    variantIntelligence: resolvedModelName
+      ? decodeStihlVariant(
+          variantUnconfirmed ? resolvedModelName : (enteredVariant || canonicalModelObj?.model_name || resolvedModelName),
+          canonicalModelObj || { category, model_name: resolvedModelName }
+        )
+      : null,
     safeTechnicalPreview: { available: false, mode: 'PROBABLE_SERIES_PREVIEW', fields: [] },
     basic_classification: basicClassification,
     typoNotice: options.typoNotice || null
@@ -1084,7 +1098,13 @@ export function analyzeSerialNumber(serialStr, database, counterfeitEvaluation, 
         : ((modelData && !confirmedModel)
           ? ['Controleer het typeplaatje en STIHL voor bevestiging.']
           : confirmedModel
-            ? ['Model bevestigd door gebruiker. Technische specificaties gekoppeld uit officiële bronnen.']
+            ? [
+                resolvedSerialFields?.resolutionTier === RESOLUTION_TIERS.SECONDARY_ARCHIVE_SUPPORTED
+                  ? 'Model bevestigd door gebruiker. Aanwezige specificaties komen uit onafhankelijke/secundaire bronnen (geen officiële STIHL-documentatie).'
+                  : resolvedSerialFields?.resolutionTier === RESOLUTION_TIERS.OFFICIAL_THIRD_PARTY_HOSTED
+                    ? 'Model bevestigd door gebruiker. Technische specificaties komen uit een officiële STIHL-handleiding (gehost via extern documentarchief).'
+                    : 'Model bevestigd door gebruiker. Technische specificaties gekoppeld uit officiële bronnen.'
+              ]
             : ['Weet je welk model dit is? Vul het model van het typeplaatje in voor volledige specificaties.'])
     },
     modelAssistAvailable: !officialAnchor && !confirmedModel && (!modelData || identityStatus !== 'EXACT_MODEL_IDENTIFIED'),
@@ -1153,6 +1173,7 @@ export function analyzeSerialNumber(serialStr, database, counterfeitEvaluation, 
       technicalSpecs: isModelConfirmedOrIdentified ? mergedSerialSpecs : {}
     }, resolvedSerialFields),
     safeTechnicalPreview,
+    variantIntelligence: isModelConfirmedOrIdentified ? decodeStihlVariant(confirmedModel || exactModel || resolvedModel || modelName, modelData || {}) : null,
     basic_classification: isModelConfirmedOrIdentified ? basicClassification : null,
     counterfeitCheck: counterfeitEvaluation || { isCounterfeit: false, riskLevel: 'LOW', reason: 'Geen risico gedetecteerd.' },
     notes: officialAnchor

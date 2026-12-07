@@ -3,6 +3,7 @@
  * Phase 30 Strategic Models & Troubleshooting Guides Interlinking
  */
 
+import fs from 'fs';
 import { buildStructuredData } from './StructuredData.js';
 import { renderSeoMeta } from './SeoMeta.js';
 import { renderBreadcrumbsHtml } from './Breadcrumbs.js';
@@ -11,6 +12,9 @@ import { getModelVerificationSummary } from '../canonicalData.js';
 import { ModelFamilyDriveRegistry } from '../ModelFamilyDriveRegistry.js';
 import { PRIMARY_ORIGIN } from '../config.js';
 import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
+import { AffiliateOfferResolver } from '../affiliate/AffiliateOfferResolver.js';
+import { buildModelVariantIntelligence } from '../VariantIntelligence.js';
+import { buildRepairToPartsLinks } from '../RepairToPartsIntelligence.js';
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
 import { renderModelKnowledgeBlockHtml } from './ModelKnowledgeBlock.js';
 import { renderModelSearchIntentBlockHtml } from './ModelSearchIntentBlock.js';
@@ -44,6 +48,28 @@ import {
   isBatteryModel,
   getRelevantPublicLinks
 } from '../publicationRules.js';
+
+let sharedAffiliateResolver = null;
+function getSharedAffiliateResolver() {
+  if (!sharedAffiliateResolver) {
+    sharedAffiliateResolver = new AffiliateOfferResolver();
+    sharedAffiliateResolver.ensureLoaded();
+  }
+  return sharedAffiliateResolver;
+}
+
+let cachedVariantsCatalog = null;
+function getVariantsCatalog() {
+  if (cachedVariantsCatalog !== null) return cachedVariantsCatalog;
+  try {
+    const raw = fs.readFileSync(new URL('../../data/parts_model_variants.json', import.meta.url), 'utf8');
+    const parsed = JSON.parse(raw);
+    cachedVariantsCatalog = Array.isArray(parsed.variants) ? parsed.variants : [];
+  } catch {
+    cachedVariantsCatalog = [];
+  }
+  return cachedVariantsCatalog;
+}
 
 function renderFactEvidenceLine(fact) {
   if (!fact) return '';
@@ -85,10 +111,20 @@ function renderConflictBlock(label, publicField) {
 
 function renderSingleValueField(label, publicField, fallbackMarkup = '') {
   if (publicField?.single_value_eligible) {
+    const statusLabel = publicField.evidence_status ? getPublicStatusLabel(publicField.evidence_status) : null;
+    const isSecondary = publicField.evidence_status === 'INDEPENDENT_HISTORICAL_ARCHIVE' ||
+      publicField.evidence_status === 'RELIABLE_SECONDARY_SOURCE' ||
+      publicField.evidence_status === 'COMMERCIAL_SUPPLIER';
+    const isThirdPartyOfficial = publicField.evidence_status === 'OFFICIAL_THIRD_PARTY_HOSTED_MANUAL';
+    const metaParts = [publicField.sourceDocumentTitle, publicField.sourceDocumentId].filter(Boolean);
+    const provenanceHtml = (isSecondary || isThirdPartyOfficial || metaParts.length > 0)
+      ? `<p class="text-2xs ${isSecondary ? 'text-amber-300/90' : 'text-gray-400'} pt-1 border-t border-gray-800/70">${statusLabel ? `${statusLabel} · ` : ''}${metaParts.join(' · ')}</p>`
+      : '';
     return `
       <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-800 space-y-1">
         <span class="text-gray-400 block">${label}:</span>
         <span class="text-base font-bold text-white">${publicField.value}${publicField.unit ? ` ${publicField.unit}` : ''}</span>
+        ${provenanceHtml}
       </div>
     `;
   }
@@ -131,20 +167,35 @@ function getSourceTypeLabel(sourceType) {
  * Visible source/verification block. Renders only fields that actually exist on
  * the model record; no dates are derived or invented.
  */
-function renderSourceStatusSection(model, verification) {
+function renderSourceStatusSection(model, verification, publicSummary = null) {
   const provenance = model.provenance || {};
   const PLACEHOLDER_TITLES = new Set([
     'Legacy repository entry awaiting primary source review',
     'Primaire STIHL bron nog niet gekoppeld'
   ]);
   const rawSourceTitle = provenance.source_title || provenance.legacy_reference || null;
-  const sourceTypeLabel = getSourceTypeLabel(provenance.source_type || verification?.sourceType);
-  const sourceTitle = rawSourceTitle && !PLACEHOLDER_TITLES.has(rawSourceTitle) ? rawSourceTitle : null;
-  const verificationStatus = provenance.verification_status || null;
+  const resolvedFallbackTitle = (publicSummary?.source_titles && publicSummary.source_titles[0]) || null;
+  const summarySourceType = publicSummary?.primaryStatus === 'OFFICIAL_THIRD_PARTY_HOSTED_MANUAL'
+    ? 'Officiële STIHL-handleiding (extern documentarchief)'
+    : publicSummary?.primaryStatus === 'INDEPENDENT_HISTORICAL_ARCHIVE'
+      ? 'Onafhankelijk historisch archief (geen officiële STIHL-fabrikantbron)'
+      : publicSummary?.primaryStatus === 'RELIABLE_SECONDARY_SOURCE'
+        ? 'Betrouwbare secundaire technische bron (geen officiële STIHL-bron)'
+        : publicSummary?.primaryStatus === 'COMMERCIAL_SUPPLIER'
+          ? 'Commerciële leveranciersbron (geen officiële STIHL-bron)'
+          : null;
+  const sourceTypeLabel = (summarySourceType && (!provenance.source_type || provenance.source_type === 'legacy_repository_entry'))
+    ? summarySourceType
+    : getSourceTypeLabel(provenance.source_type || verification?.sourceType);
+  const sourceTitle = (rawSourceTitle && !PLACEHOLDER_TITLES.has(rawSourceTitle)) ? rawSourceTitle : resolvedFallbackTitle;
+  const verificationStatus = (publicSummary?.display_fact_count && (!provenance.verification_status || provenance.verification_status === 'PRIMARY_SOURCE_PENDING'))
+    ? publicSummary.primaryStatus
+    : (provenance.verification_status || null);
   const confidence = provenance.confidence || null;
   const note = provenance.note || null;
   const hasProvenance = Boolean(
-    model.provenance && (sourceTypeLabel || sourceTitle || verificationStatus || confidence || note)
+    (model.provenance && (sourceTypeLabel || sourceTitle || verificationStatus || confidence || note)) ||
+    (publicSummary && publicSummary.display_fact_count > 0)
   );
 
   const rows = [];
@@ -270,7 +321,7 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
   const breadcrumbsHtml = renderBreadcrumbsHtml(breadcrumbs);
   const relatedModels = getRelatedModels(model, database);
   const relatedModelsHtml = renderRelatedModelsHtml(relatedModels, database);
-  const sourceStatusHtml = renderSourceStatusSection(model, verification);
+  const sourceStatusHtml = renderSourceStatusSection(model, verification, publicSummary);
 
   const isPetrol = isPetrolModel(model);
   const isBattery = isBatteryModel(model);
@@ -431,10 +482,21 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
 
     <!-- Technical Specifications Grid -->
     <section id="technische-gegevens" class="space-y-4">
-      <h2 class="text-2xl font-black border-b border-gray-800 pb-2 text-white flex items-center justify-between">
+      <h2 class="text-2xl font-black border-b border-gray-800 pb-2 text-white flex flex-wrap items-center justify-between gap-2">
         <span>Fabrieksspecificaties STIHL ${model.model_name}</span>
-        <span class="text-xs font-normal text-gray-400">${verification.badgeLabel}</span>
+        <span class="text-xs font-normal ${publicSummary?.has_secondary_archive && !publicSummary?.has_primary_document ? 'text-amber-300' : 'text-gray-400'}">${(publicSummary?.display_fact_count > 0 && publicSummary?.badgeLabel) ? publicSummary.badgeLabel : verification.badgeLabel}</span>
       </h2>
+      ${publicSummary?.primaryStatus === 'INDEPENDENT_HISTORICAL_ARCHIVE' || publicSummary?.primaryStatus === 'RELIABLE_SECONDARY_SOURCE' || publicSummary?.primaryStatus === 'COMMERCIAL_SUPPLIER' ? `
+        <div class="bg-amber-950/30 border border-amber-500/40 rounded-xl p-3 text-xs text-amber-100">
+          <strong class="text-amber-300">Bronvermelding (geen officiële STIHL-fabrikantbron):</strong>
+          De getoonde specificaties voor dit model zijn afkomstig uit een onafhankelijk historisch archief of secundaire bron${publicSummary?.source_titles?.length ? ` (${publicSummary.source_titles[0]})` : ''} en niet uit officiële STIHL-documentatie.
+        </div>
+      ` : (publicSummary?.primaryStatus === 'OFFICIAL_THIRD_PARTY_HOSTED_MANUAL' ? `
+        <div class="bg-cyan-950/30 border border-cyan-500/40 rounded-xl p-3 text-xs text-cyan-100">
+          <strong class="text-cyan-300">Officiële STIHL-handleiding via extern archief:</strong>
+          Deze specificaties komen uit een oorspronkelijke STIHL-fabrikantspublicatie${publicSummary?.source_document_id ? ` (${publicSummary.source_document_id})` : ''}, geraadpleegd via een extern documentarchief.
+        </div>
+      ` : '')}
 
       ${resolvedFields?.revisionAmbiguity ? `
         <div class="bg-amber-950/30 border border-amber-500/40 rounded-xl p-4 space-y-2 text-xs text-amber-100">
@@ -506,6 +568,200 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
         ${isChainsaw ? renderSingleValueField('Kettingsteek', publicFields.chain_pitch) : ''}
         ${isChainsaw ? renderSingleValueField('Groefbreedte (aandrijfschakel)', publicFields.chain_gauge_mm ? { ...publicFields.chain_gauge_mm, unit: 'mm' } : null) : ''}
       </div>
+
+      ${(() => {
+        const repairIntel = resolvedFields?.repairIntelligence || {};
+        const repairCards = [
+          renderSingleValueField('Carburateurtype', publicFields.carburetor_type),
+          renderSingleValueField('Ontsteking luchtspleet', publicFields.ignition_air_gap_mm),
+          renderSingleValueField('Startkoord (diameter/lengte)', publicFields.starter_rope_spec),
+          renderSingleValueField('Koppeling-aangrijptoerental', publicFields.clutch_speed_rpm ? { ...publicFields.clutch_speed_rpm, unit: publicFields.clutch_speed_rpm.unit || 't/min' } : null),
+          renderSingleValueField('Aandraaimoment vliegwielmoer', publicFields.torque_flywheel_nm ? { ...publicFields.torque_flywheel_nm, unit: 'Nm' } : null),
+          renderSingleValueField('Aandraaimoment koppeling', publicFields.torque_clutch_nm ? { ...publicFields.torque_clutch_nm, unit: 'Nm' } : null),
+          renderSingleValueField('Aandraaimoment cilindervoet', publicFields.torque_cylinder_nm ? { ...publicFields.torque_cylinder_nm, unit: 'Nm' } : null),
+          isChainsaw ? renderSingleValueField('Oliepompopbrengst', publicFields.oil_pump_feed_rate) : ''
+        ].filter(Boolean);
+
+        const hasTorquesTable = Array.isArray(repairIntel.tightening_torques) && repairIntel.tightening_torques.length > 0;
+        const hasWearLimits = Array.isArray(repairIntel.wear_limits) && repairIntel.wear_limits.length > 0;
+        const hasSpecialTools = Array.isArray(repairIntel.special_tools) && repairIntel.special_tools.length > 0;
+        const hasTimetables = Array.isArray(repairIntel.repair_timetables) && repairIntel.repair_timetables.length > 0;
+        const hasServiceKits = Array.isArray(repairIntel.service_kits) && repairIntel.service_kits.length > 0;
+        const hasMaint = Array.isArray(repairIntel.maintenance_intervals) && repairIntel.maintenance_intervals.length > 0;
+        const hasTestPressures = Boolean(repairIntel.test_pressures && (repairIntel.test_pressures.crankcase_overpressure || repairIntel.test_pressures.crankcase_vacuum || repairIntel.test_pressures.carburetor_pressure));
+        const hasBearingsSeals = Boolean(repairIntel.bearings_and_seals && (repairIntel.bearings_and_seals.oil_seals?.length || repairIntel.bearings_and_seals.crankshaft_bearings?.length));
+        const hasValveClearance = Boolean(repairIntel.valve_clearance_mm);
+        const offerLookup = (pn, name) => getSharedAffiliateResolver().resolveOffers({ partNumber: pn, partName: name });
+        const repairToParts = buildRepairToPartsLinks({
+          slug,
+          technicalSpecs: resolvedFields?.technicalSpecs,
+          database,
+          modelSections,
+          offerLookup
+        });
+        const validPartsLinks = repairToParts.links.map((l) => ({
+          ...l,
+          catalogVerified: Boolean(l.corroborated_by_fitment || PartCatalogResolver.resolvePartNumber(l.part_number, database))
+        }));
+
+        if (
+          repairCards.length === 0 &&
+          !hasTorquesTable &&
+          !hasWearLimits &&
+          !hasSpecialTools &&
+          !hasTimetables &&
+          !hasServiceKits &&
+          !hasMaint &&
+          validPartsLinks.length === 0
+        ) {
+          return '';
+        }
+
+        return `
+          <div id="reparatie-gegevens" class="pt-4 space-y-3" data-repair-intelligence="wave4">
+            <h3 class="text-lg font-bold text-white border-b border-gray-800 pb-1.5 flex flex-wrap items-center justify-between gap-2">
+              <span>Afstel-, Onderhouds- &amp; Werkplaatsgegevens STIHL ${model.model_name}</span>
+              <span class="text-2xs font-normal text-gray-400">Geverifieerde servicewaarden (SCS / werkplaatshandboek)</span>
+            </h3>
+            ${repairCards.length > 0 ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">${repairCards.join('')}</div>` : ''}
+
+            ${(hasTorquesTable || hasTestPressures || hasBearingsSeals || hasValveClearance || hasWearLimits || hasSpecialTools || hasTimetables) ? `
+            <details open class="bg-gray-900/60 border border-gray-800 rounded-xl p-4 space-y-3 text-xs">
+              <summary class="cursor-pointer font-bold text-white flex items-center justify-between gap-2 select-none">
+                <span>🔧 Werkplaats- &amp; Reparatiegegevens (aanhaalmomenten, druktest, lagers &amp; richttijden)</span>
+                <span class="text-2xs font-mono text-orange-400">${[hasTorquesTable ? `${repairIntel.tightening_torques.length} momenten` : null, hasTimetables ? `${repairIntel.repair_timetables.length} RT-codes` : null, hasSpecialTools ? `${repairIntel.special_tools.length} speciaalgereedschappen` : null].filter(Boolean).join(' · ') || 'Details'}</span>
+              </summary>
+              <div class="space-y-3 pt-2 border-t border-gray-800/80">
+                ${hasValveClearance ? `<div class="bg-gray-950/80 border border-gray-800 rounded-lg p-3"><span class="text-gray-400 block">Klepspeling (4-MIX):</span><strong class="text-white">${repairIntel.valve_clearance_mm}</strong></div>` : ''}
+                ${hasTestPressures ? `
+                  <div class="bg-gray-950/80 border border-gray-800 rounded-lg p-3 space-y-1">
+                    <span class="text-gray-400 font-bold block">Lek- &amp; druktest (carter / carburateur):</span>
+                    <div class="flex flex-wrap gap-3 text-gray-200">
+                      ${repairIntel.test_pressures.crankcase_overpressure ? `<span>Carter overdruk: <strong class="text-white">${repairIntel.test_pressures.crankcase_overpressure}</strong></span>` : ''}
+                      ${repairIntel.test_pressures.crankcase_vacuum ? `<span>Carter onderdruk (vacuüm): <strong class="text-white">${repairIntel.test_pressures.crankcase_vacuum}</strong></span>` : ''}
+                      ${repairIntel.test_pressures.carburetor_pressure ? `<span>Carburateur afpersdruk: <strong class="text-white">${repairIntel.test_pressures.carburetor_pressure}</strong></span>` : ''}
+                    </div>
+                  </div>
+                ` : ''}
+                ${hasBearingsSeals ? `
+                  <div class="bg-gray-950/80 border border-gray-800 rounded-lg p-3 space-y-1">
+                    <span class="text-gray-400 font-bold block">Krukaslagers &amp; keerringen:</span>
+                    ${repairIntel.bearings_and_seals.crankshaft_bearings?.length ? `<p class="text-gray-200">Lagers: ${repairIntel.bearings_and_seals.crankshaft_bearings.join(' · ')}</p>` : ''}
+                    ${repairIntel.bearings_and_seals.oil_seals?.length ? `<p class="text-gray-200">Asafdichtingen (keerringen): ${repairIntel.bearings_and_seals.oil_seals.join(' · ')}</p>` : ''}
+                  </div>
+                ` : ''}
+                ${hasTorquesTable ? `
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-2xs">
+                      <thead><tr class="border-b border-gray-800 text-gray-400"><th class="py-1.5 pr-3">Onderdeel / boutverbinding</th><th class="py-1.5 pr-3">Moment</th><th class="py-1.5">Conditie / bron</th></tr></thead>
+                      <tbody class="divide-y divide-gray-800/60">
+                        ${repairIntel.tightening_torques.slice(0, 8).map((t) => `
+                          <tr>
+                            <td class="py-1.5 pr-3 text-white font-semibold">${t.fastener}</td>
+                            <td class="py-1.5 pr-3 font-mono text-orange-300 font-bold">${t.torque_nm} Nm</td>
+                            <td class="py-1.5 text-gray-400">${t.condition} (${t.source_doc})</td>
+                          </tr>
+                        `).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                ` : ''}
+                ${hasWearLimits ? `
+                  <div class="space-y-1">
+                    <span class="text-gray-400 font-bold block">Slijtagegrenzen (werkplaatshandboek):</span>
+                    <ul class="list-disc pl-5 space-y-0.5 text-gray-300 text-2xs">
+                      ${repairIntel.wear_limits.slice(0, 4).map((w) => `<li>${w.description} <span class="text-gray-500">(${w.source_doc})</span></li>`).join('')}
+                    </ul>
+                  </div>
+                ` : ''}
+                ${hasTimetables ? `
+                  <div class="space-y-1">
+                    <span class="text-gray-400 font-bold block">Officiële STIHL-reparatierichttijden (tienden van uren, 0.1 = 6 min):</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      ${repairIntel.repair_timetables.slice(0, 6).map((rt) => `
+                        <div class="bg-gray-950/70 border border-gray-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2 text-2xs">
+                          <span class="text-gray-200">${rt.operation}</span>
+                          <span class="font-mono text-orange-300 shrink-0">${rt.rt_hours_tenths} RT</span>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+                ${hasSpecialTools ? `
+                  <div class="space-y-1">
+                    <span class="text-gray-400 font-bold block">STIHL speciaal werkplaatsgereedschap (OEM-referenties):</span>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${repairIntel.special_tools.slice(0, 8).map((st) => `<span class="px-2 py-0.5 rounded bg-gray-950 border border-gray-800 font-mono text-2xs text-gray-200">${st.part_number}${st.label ? ` · ${st.label}` : ''}</span>`).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            </details>
+            ` : ''}
+
+            ${(hasMaint || hasServiceKits) ? `
+            <details class="bg-gray-900/60 border border-gray-800 rounded-xl p-4 space-y-3 text-xs">
+              <summary class="cursor-pointer font-bold text-white flex items-center justify-between gap-2 select-none">
+                <span>🛠️ Onderhoudsschema &amp; Officiële Service Kits</span>
+                <span class="text-2xs font-mono text-gray-400">${hasServiceKits ? `${repairIntel.service_kits.length} service kits` : 'Onderhoudsinterval'}</span>
+              </summary>
+              <div class="space-y-3 pt-2 border-t border-gray-800/80">
+                ${hasMaint ? `
+                  <ul class="space-y-1.5 text-2xs text-gray-300">
+                    ${repairIntel.maintenance_intervals.map((mi) => `<li class="bg-gray-950/70 border border-gray-800/70 rounded-lg p-2"><strong class="text-orange-300">${mi.interval}:</strong> ${mi.task}</li>`).join('')}
+                  </ul>
+                ` : ''}
+                ${hasServiceKits ? `
+                  <div class="space-y-1.5">
+                    <span class="text-gray-400 font-bold block">Officiële STIHL Service Kits voor STIHL ${model.model_name}:</span>
+                    <div class="flex flex-wrap gap-2">
+                      ${repairIntel.service_kits.map((sk) => {
+                        const catalogMatch = sk.part_number && PartCatalogResolver.resolvePartNumber(sk.part_number, database);
+                        return catalogMatch
+                          ? `<a href="/onderdeelnummer/${sk.part_number}/" class="px-3 py-1.5 rounded-lg bg-orange-600/15 border border-orange-500/30 text-orange-300 hover:bg-orange-600/25 font-mono text-2xs font-bold">${sk.kit_number ? `Service Kit ${sk.kit_number} · ` : ''}${sk.part_number} →</a>`
+                          : `<span class="px-3 py-1.5 rounded-lg bg-gray-950 border border-gray-800 text-gray-200 font-mono text-2xs">${sk.kit_number ? `Service Kit ${sk.kit_number} · ` : ''}${sk.part_number || sk.title}</span>`;
+                      }).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            </details>
+            ` : ''}
+
+            ${validPartsLinks.length > 0 ? `
+            <details open class="bg-gray-900/60 border border-gray-800 rounded-xl p-4 space-y-3 text-xs" data-repair-to-parts="wave5">
+              <summary class="cursor-pointer font-bold text-white flex items-center justify-between gap-2 select-none">
+                <span>🔗 Gekoppelde Reparatie-onderdelen (Repair-to-Parts Intelligence)</span>
+                <span class="text-2xs font-mono text-emerald-400">${validPartsLinks.length} geverifieerde koppelingen</span>
+              </summary>
+              <div class="space-y-2.5 pt-2 border-t border-gray-800/80">
+                <p class="text-2xs text-gray-400">Onderstaande onderdeelnummers zijn gekoppeld op basis van bestaande bewezen modelfitments of officiële STIHL-documentatie. Maatgegevens dienen alleen als ondersteunend bewijs; controleer altijd uitvoering en serienummer.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${validPartsLinks.slice(0, 8).map((item) => `
+                    <div class="bg-gray-950/80 border border-gray-800 rounded-lg p-3 space-y-1.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-3xs uppercase tracking-wide text-orange-400 font-bold">${item.spec_label}</span>
+                        <span class="text-3xs font-mono text-gray-400">${item.spec_value}</span>
+                      </div>
+                      <div class="text-xs font-bold text-white">${item.part_name}</div>
+                      <div class="text-2xs text-gray-400">${item.evidence_note}</div>
+                      <div class="flex flex-wrap items-center gap-2 pt-1">
+                        ${item.catalogVerified
+                          ? `<a href="${item.part_href}" class="text-2xs font-mono font-bold text-orange-300 hover:underline">OEM ${item.part_number_display} →</a>`
+                          : `<span class="text-2xs font-mono text-gray-300">OEM ${item.part_number_display}</span>`}
+                        ${item.has_direct_offer && item.direct_offer_url
+                          ? `<a href="${item.direct_offer_url}" target="_blank" rel="sponsored nofollow noopener" class="px-2 py-0.5 rounded bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-3xs font-bold hover:bg-emerald-600/30">Direct bestellen (${item.marketplace}) ↗</a>`
+                          : ''}
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </details>
+            ` : ''}
+          </div>
+        `;
+      })()}
     </section>
 
     ${model.basic_classification ? `
@@ -732,6 +988,36 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
         ${seoProfile.siblingPages.map((sibling) => `<li><a href="${sibling.href}" class="text-orange-400 font-bold hover:underline">STIHL ${sibling.model}</a></li>`).join('')}
       </ul>
     </section>` : ''}
+
+    ${(() => {
+      const variantIntel = buildModelVariantIntelligence(model, getVariantsCatalog());
+      const nonBaseVariants = variantIntel.variants.filter((v) => v.features.length > 0 || v.suffix);
+      if (nonBaseVariants.length === 0) return '';
+      return `
+        <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-3 text-xs" data-variant-intelligence="wave4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 pb-2">
+            <h2 class="text-lg font-bold text-white">Uitvoeringen & Suffix-betekenis STIHL ${model.model_name}</h2>
+            <span class="text-2xs font-mono text-gray-400">${variantIntel.documented_count} catalogusvarianten</span>
+          </div>
+          <p class="text-gray-300 leading-relaxed">
+            Onderstaande coderingen zijn geregistreerd in het onderdelencatalogusbestand voor de ${model.model_name}-reeks. Uitvoeringen met gewicht- of configuratiewijzigende codes (zoals E = ErgoStart, B = snelspanner, W/VW = verwarming) worden inhoudelijk onderscheiden en nemen afwijkende specificaties niet blind van het basismodel over.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${nonBaseVariants.slice(0, 12).map((v) => `
+              <div class="rounded-xl border border-gray-800 bg-gray-950/70 p-3 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono font-bold text-orange-300">STIHL ${v.variant_name}</span>
+                  ${v.alters_specs_or_weight ? `<span class="text-3xs px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30">Kan gewicht/specs wijzigen</span>` : ''}
+                </div>
+                ${v.features.length > 0
+                  ? v.features.map((f) => `<p class="text-2xs text-gray-300"><strong class="text-white">${f.code}:</strong> ${f.explanation}</p>`).join('')
+                  : `<p class="text-2xs text-gray-400">Uitvoeringscode geregistreerd zonder afzonderlijke motorspecificatiewijziging.</p>`}
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    })()}
 
     <!-- Visible FAQs Section -->
     <section class="space-y-4 pt-4 border-t border-gray-800">

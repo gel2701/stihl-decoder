@@ -8,6 +8,7 @@ import { getClassificationContextLabel, resolveMachineClassification } from '../
 import { resolveTechnicalFields, buildSeparatedEvidenceStatuses, RESOLUTION_TIERS } from '../TechnicalFieldResolver.js';
 import { buildModelRecommendations, renderPassportRecommendationSlotsHtml } from '../modelRecommendations.js';
 import { resolvePlantRecord } from '../plantResolver.js';
+import { decodeStihlVariant } from '../VariantIntelligence.js';
 import { isPublicDisplayEligibleFact, getPublicEvidenceFactsForModel, buildPublicEvidenceFields } from '../publicEvidence.js';
 import { renderQrSvg, drawQrToCanvas } from '../utils/qrCode.js';
 
@@ -86,6 +87,12 @@ export function buildSafePassportSpecRows(data = {}) {
     rows.push(`Kettingsteek: ${specs.chain_pitch} @ ${specs.chain_gauge_mm} mm${chainSuffix}`.trim());
   }
   addRow('Accusysteem', specs.battery_system ? `${specs.battery_system}${specs.voltage_v ? ` (${specs.voltage_v}V)` : ''}` : (specs.voltage_v ? `${specs.voltage_v}V` : null), null, 'battery_system');
+  addRow('Carburateur', specs.carburetor_type, null, 'carburetor_type');
+  addRow('Luchtspleet ontsteking', specs.ignition_air_gap_mm, null, 'ignition_air_gap_mm');
+  addRow('Startkoord', specs.starter_rope_spec, null, 'starter_rope_spec');
+  addRow('Aandraaimoment vliegwiel', specs.torque_flywheel_nm, 'Nm', 'torque_flywheel_nm');
+  addRow('Aandraaimoment koppeling', specs.torque_clutch_nm, 'Nm', 'torque_clutch_nm');
+  addRow('Oliepompopbrengst', specs.oil_pump_feed_rate, null, 'oil_pump_feed_rate');
 
   return rows;
 }
@@ -339,6 +346,11 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
   );
 
   const hasRevisionAmbiguity = Boolean(centralResolved?.revisionAmbiguity || data.revisionAmbiguity);
+  const specSourceKind = centralResolved?.resolutionTier === RESOLUTION_TIERS.SECONDARY_ARCHIVE_SUPPORTED
+    ? 'SECONDARY_ARCHIVE'
+    : centralResolved?.resolutionTier === RESOLUTION_TIERS.OFFICIAL_THIRD_PARTY_HOSTED
+      ? 'THIRD_PARTY_OFFICIAL'
+      : 'OFFICIAL_DIRECT';
 
   // Keep identityExplanation honest and consistent with actual resolved specs & serial separation
   if (hasRevisionAmbiguity && !hasTechnicalSpecs) {
@@ -350,11 +362,21 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
       identityExplanation = 'Nog geen volledige technische fabrieksspecificaties vastgesteld; wel vastgestelde model- en aandrijvingsgegevens worden weergegeven.';
     }
   } else if (isImportedMyStihl) {
-    identityExplanation = `Serienummer en modeluitvoering zijn gekoppeld via geïmporteerd MY STIHL-bewijs${verificationDate ? ` (gecontroleerd op ${verificationDate})` : ''}; technische gegevens komen uit officiële modeldocumentatie.`;
+    identityExplanation = specSourceKind === 'SECONDARY_ARCHIVE'
+      ? `Serienummer en modeluitvoering zijn gekoppeld via geïmporteerd MY STIHL-bewijs${verificationDate ? ` (gecontroleerd op ${verificationDate})` : ''}; aanvullende modelgegevens komen uit een onafhankelijk historisch archief (geen officiële STIHL-bron).`
+      : specSourceKind === 'THIRD_PARTY_OFFICIAL'
+        ? `Serienummer en modeluitvoering zijn gekoppeld via geïmporteerd MY STIHL-bewijs${verificationDate ? ` (gecontroleerd op ${verificationDate})` : ''}; modelgegevens komen uit een officiële STIHL-handleiding (extern documentarchief).`
+        : `Serienummer en modeluitvoering zijn gekoppeld via geïmporteerd MY STIHL-bewijs${verificationDate ? ` (gecontroleerd op ${verificationDate})` : ''}; technische gegevens komen uit officiële modeldocumentatie.`;
   } else if (passportMode === 'OFFICIAL_SERIAL_VERIFIED') {
-    identityExplanation = 'Serienummer en modeluitvoering zijn direct officieel bevestigd; model- en technische specificaties komen uit officiële documentatie.';
+    identityExplanation = specSourceKind === 'SECONDARY_ARCHIVE'
+      ? 'Serienummer en modeluitvoering zijn direct officieel bevestigd; getoonde basisspecificaties komen uit een onafhankelijk historisch archief (geen officiële STIHL-bron).'
+      : 'Serienummer en modeluitvoering zijn direct officieel bevestigd; model- en technische specificaties komen uit officiële documentatie.';
   } else if (identityStatus === 'EXACT_MODEL_IDENTIFIED' || identityStatus === 'MODEL_CONFIRMED') {
-    identityExplanation = 'Technische specificaties komen uit modeldocumentatie (onafhankelijk van eventuele individuele serienummerverificatie).';
+    identityExplanation = specSourceKind === 'SECONDARY_ARCHIVE'
+      ? 'Technische specificaties komen uit een onafhankelijk historisch archief of secundaire bron (geen officiële STIHL-documentatie).'
+      : specSourceKind === 'THIRD_PARTY_OFFICIAL'
+        ? 'Technische specificaties komen uit een officiële STIHL-handleiding (gehost via extern documentarchief, onafhankelijk van serienummerverificatie).'
+        : 'Technische specificaties komen uit modeldocumentatie (onafhankelijk van eventuele individuele serienummerverificatie).';
   } else {
     identityExplanation = 'Technische specificaties zijn gekoppeld op basis van het geselecteerde model.';
   }
@@ -462,6 +484,8 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
     hasTechnicalSpecs,
     revisionAmbiguity: centralResolved?.revisionAmbiguity || data.revisionAmbiguity || null,
     revisionSummary: centralResolved?.revisionSummary || data.revisionSummary || null,
+    repairIntelligence: centralResolved?.repairIntelligence || null,
+    variantIntelligence: decodeStihlVariant(enteredVariant || model, { category: categoryStr, model_name: model, slug: modelSlug, drive_type: baseDriveClassification?.drive_type }),
     theftCheck,
     stopHelingAction: {
       url: 'https://www.stopheling.nl/',
@@ -739,6 +763,39 @@ export function renderStihlPassportHtml(data, databaseOrResult = null) {
                 ${passport.revisionAmbiguity.options.map((o) => `<span class="block font-mono text-amber-300">• ${o.label} (${o.sourceDocumentId})</span>`).join('')}
               </div>
             ` : (passport.revisionSummary ? `<span class="text-3xs text-neutral-400 block mt-1.5">${passport.revisionSummary}</span>` : '')}
+            ${passport.variantIntelligence?.features?.length ? `
+              <div class="mt-2 p-2.5 rounded-lg bg-neutral-900 border border-neutral-800 text-2xs text-neutral-300 space-y-1" data-passport-variant-intel="wave4">
+                <span class="font-bold text-white block">Uitvoering-aanduiding (${passport.variantIntelligence.variant_name}):</span>
+                ${passport.variantIntelligence.features.map((f) => `<span class="block">• <strong class="text-orange-300">${f.code}:</strong> ${f.label}</span>`).join('')}
+                ${passport.variantIntelligence.inheritance_note ? `<span class="block text-3xs text-amber-300/90 mt-1">${passport.variantIntelligence.inheritance_note}</span>` : ''}
+              </div>
+            ` : ''}
+            ${(() => {
+              const ri = passport.repairIntelligence || {};
+              const hasRi = Boolean(
+                ri.valve_clearance_mm ||
+                (ri.tightening_torques && ri.tightening_torques.length) ||
+                (ri.service_kits && ri.service_kits.length) ||
+                passport.technicalSpecs?.carburetor_type ||
+                passport.technicalSpecs?.ignition_air_gap_mm
+              );
+              if (!hasRi) return '';
+              const parts = [];
+              if (passport.technicalSpecs?.carburetor_type) parts.push(`Carburateur: ${passport.technicalSpecs.carburetor_type}`);
+              if (passport.technicalSpecs?.ignition_air_gap_mm) parts.push(`Luchtspleet: ${passport.technicalSpecs.ignition_air_gap_mm}`);
+              if (ri.valve_clearance_mm) parts.push(`Klepspeling: ${ri.valve_clearance_mm}`);
+              if (ri.tightening_torques?.length) parts.push(`Aanhaalmomenten (${ri.tightening_torques.length} waarden, bijv. ${ri.tightening_torques[0].fastener}: ${ri.tightening_torques[0].torque_nm} Nm)`);
+              if (ri.service_kits?.length) parts.push(`Service Kit: ${ri.service_kits.map(k => k.kit_number ? `Kit ${k.kit_number} (${k.part_number || ''})` : k.part_number).filter(Boolean).slice(0, 2).join(', ')}`);
+              return `
+                <div class="mt-2 p-2.5 rounded-lg bg-neutral-900 border border-neutral-800 text-2xs text-neutral-300 space-y-1" data-passport-repair-intel="wave5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-white">🔧 Afstel- &amp; Werkplaatsoverzicht</span>
+                    ${passport.canonicalPublicModelUrl ? `<a href="${passport.canonicalPublicModelUrl}#reparatie-gegevens" class="text-orange-400 hover:underline font-semibold">Volledige werkplaatsdata →</a>` : ''}
+                  </div>
+                  ${parts.map((line) => `<span class="block text-neutral-300">• ${line}</span>`).join('')}
+                </div>
+              `;
+            })()}
           </div>
         </div>
       </div>
@@ -843,6 +900,12 @@ export function downloadStihlPassportImage(data, options = {}) {
       ctx.fillStyle = '#ffffff';
       ctx.font = '600 19px sans-serif';
       ctx.fillText(fitCanvasText(ctx, exportModel.evidenceLabel, 980, '600 19px sans-serif', 15), 90, 236);
+      // A voluntary check must be distinguished from an independently verified result.
+      if (theftCheck.userSelfReported === true) {
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '15px sans-serif';
+        ctx.fillText('StopHeling: door gebruiker zelf gecontroleerd (niet geverifieerd)', 90, 248);
+      }
     } else {
     // Stop Heling Banner Box
     ctx.fillStyle = '#171717';
