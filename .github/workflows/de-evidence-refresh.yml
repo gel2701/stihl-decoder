@@ -152,7 +152,19 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -euo pipefail
+          set -Eeuo pipefail
+          trap 'code=$?; echo "::error title=PR-stap mislukt::exit ${code} bij: ${BASH_COMMAND}"' ERR
+
+          # Elke mislukking wordt als annoteerbare fout gemeld, zodat de run
+          # zonder logdownload te lezen is.
+          fail_with() {
+            local title="$1"
+            local log="$2"
+            echo "::error title=${title}::$(tr '\n' ' ' < "$log" | cut -c1-600)"
+            cat "$log"
+            exit 1
+          }
+
           if git diff --quiet -- data/affiliate/ebay_offers.json; then
             echo 'Geen nieuw bewijs in deze run; er is geen PR nodig.' | tee -a "$GITHUB_STEP_SUMMARY"
             exit 0
@@ -172,8 +184,15 @@ jobs:
             exit 1
           fi
 
-          git commit -m "chore(de-4c): refresh verified German delivery evidence"
-          git push --force-with-lease origin "$branch"
+          commit_log=$(mktemp)
+          if ! git commit -m "chore(de-4c): refresh verified German delivery evidence" > "$commit_log" 2>&1; then
+            fail_with 'Commit mislukt' "$commit_log"
+          fi
+
+          push_log=$(mktemp)
+          if ! git push --force-with-lease origin "$branch" > "$push_log" 2>&1; then
+            fail_with 'Push mislukt' "$push_log"
+          fi
 
           body=$(printf '%s\n' \
             'Automatische verversing van het Duitse verzendbewijs.' \
@@ -188,15 +207,24 @@ jobs:
             '' \
             'CI moet groen zijn voordat dit wordt gemerged.')
 
-          existing=$(gh pr list --head "$branch" --state open --json number --jq '.[0].number')
-          if [ -n "$existing" ]; then
+          list_log=$(mktemp)
+          if ! gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json number --jq '.[0].number' > "$list_log" 2>&1; then
+            fail_with 'PR-lijst mislukt' "$list_log"
+          fi
+          existing=$(tr -d '[:space:]' < "$list_log")
+          if [ -n "$existing" ] && [ "$existing" != 'null' ]; then
             echo "Bestaande pull request #$existing is bijgewerkt." | tee -a "$GITHUB_STEP_SUMMARY"
           else
-            gh pr create \
+            create_log=$(mktemp)
+            if ! gh pr create \
+              --repo "$GITHUB_REPOSITORY" \
               --base main \
               --head "$branch" \
               --title 'chore(de-4c): ververs geverifieerd Duits leveringsbewijs' \
-              --body "$body" | tee -a "$GITHUB_STEP_SUMMARY"
+              --body "$body" > "$create_log" 2>&1; then
+              fail_with 'PR aanmaken mislukt' "$create_log"
+            fi
+            cat "$create_log" | tee -a "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Enable merge after green CI
