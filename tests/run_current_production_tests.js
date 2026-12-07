@@ -198,6 +198,7 @@ export const currentProductionSuites = [
   'tests/de3_german_launch_readiness.test.js',
   'tests/de4_german_production_launch.test.js',
   'tests/de4c_german_durability.test.js',
+  'tests/amazon_de1_german_activation.test.js',
   'tests/passport_model_data_integrity.test.js'
 ];
 
