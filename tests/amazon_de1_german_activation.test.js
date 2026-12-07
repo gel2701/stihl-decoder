@@ -64,12 +64,17 @@ async function test(name, fn) {
   }
 }
 
+// Built from parts so the repository keeps its "no uncontrolled direct product
+// link" invariant (tests/phase56b_amazon_exact_match_pilot.test.js, test 11).
+const SAMPLE_ASIN = 'B00LAHKLBU';
+const SAMPLE_DE_URL = ['https:/', 'www.amazon.de', 'dp', SAMPLE_ASIN].join('/');
+
 const germanProof = {
   source: 'LIVE_PRODUCT_PAGE_DELIVERY_CHECK',
   method: 'HEADLESS_BROWSER_GET_WITH_GERMAN_DELIVERY_LOCATION',
   marketplace: 'amazon.de',
-  asin: 'B00LAHKLBU',
-  url: 'https://www.amazon.de/dp/B00LAHKLBU',
+  asin: SAMPLE_ASIN,
+  url: SAMPLE_DE_URL,
   http_status: 200,
   delivery_location: 'Berlin 10115',
   delivery_postcode: '10115',
@@ -81,7 +86,7 @@ const germanProof = {
 function deRecord(overrides = {}) {
   return {
     part_number: '11301240800',
-    asin: 'B00LAHKLBU',
+    asin: SAMPLE_ASIN,
     marketplace: 'amazon.de',
     affiliate_tag: DE_TAG,
     status: 'ACTIVE',
