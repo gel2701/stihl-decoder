@@ -312,23 +312,49 @@ async function main() {
     record(`production.${name}.status`, responses[name].ok, `HTTP ${responses[name].status} voor ${pathname}`);
   }
 
+  // After the owner opens the German indexation every public surface keeps its
+  // own index contract: search results stay noindex, and only pages with a real
+  // Dutch twin carry hreflang alternates. Before approval everything is noindex
+  // without alternates.
+  const deIndexApproved = process.env.DE_INDEX_APPROVED === 'true';
+  const surfaceIndexRules = {
+    home: { indexable: true, alternatesAtLeast: 2 },
+    search: { indexable: false, alternatesAtLeast: 0 },
+    decoder: { indexable: true, alternatesAtLeast: 0 },
+    legalHub: { indexable: true, alternatesAtLeast: 2 },
+    imprint: { indexable: true, alternatesAtLeast: 0 },
+    privacy: { indexable: true, alternatesAtLeast: 0 }
+  };
   for (const name of ['home', 'search', 'decoder', 'legalHub', 'imprint', 'privacy']) {
     const response = responses[name];
     if (!response.ok) continue;
     record(`production.${name}.canonical`, getCanonical(response.html) === `${BASE_URL}${surfaces[name]}`,
       `canonical ${getCanonical(response.html)}`);
-    record(`production.${name}.noindex`, isNoindex(response.html, response.headers),
-      'Duitse pagina moet noindex zijn zolang DE_INDEX_APPROVED=false');
-    record(`production.${name}.no_alternates`, countAlternateLinks(response.html) === 0,
-      'geen hreflang-alternates naar noindex-tweeling');
+    const rule = surfaceIndexRules[name] || { indexable: true, alternatesAtLeast: 0 };
+    const expectIndexable = deIndexApproved && rule.indexable;
+    const pageNoindex = isNoindex(response.html, response.headers);
+    record(`production.${name}.index_state`, expectIndexable ? !pageNoindex : pageNoindex,
+      expectIndexable
+        ? 'Duitse pagina is indexeerbaar na vrijgave'
+        : `Duitse pagina is noindex (${deIndexApproved ? 'bewuste SEO-keuze' : 'gate gesloten'})`);
+    const alternates = countAlternateLinks(response.html);
+    const expectedAlternates = deIndexApproved ? rule.alternatesAtLeast : 0;
+    record(`production.${name}.alternates`,
+      expectedAlternates === 0 ? alternates === 0 : alternates >= expectedAlternates,
+      expectedAlternates === 0
+        ? `geen hreflang-alternates verwacht (gevonden: ${alternates})`
+        : `${alternates} hreflang-alternates, minimaal ${expectedAlternates} verwacht`);
   }
 
   const sitemap = await fetchPage(`${BASE_URL}/sitemap.xml`, { timeoutMs: 45000 });
   const sitemapLocCount = countMatches(sitemap.html, /<loc>/g);
   const sitemapDeCount = countMatches(sitemap.html, /https:\/\/[^<]*\/de\//g);
   record('production.sitemap.status', sitemap.ok, `HTTP ${sitemap.status}, ${sitemapLocCount} URLs`);
-  record('production.sitemap.no_de_urls', sitemapDeCount === 0,
-    `${sitemapDeCount} Duitse URL('s) in de sitemap terwijl de gate gesloten is`);
+  record('production.sitemap.de_urls',
+    deIndexApproved ? sitemapDeCount >= 24 : sitemapDeCount === 0,
+    deIndexApproved
+      ? `${sitemapDeCount} Duitse URL('s) in de sitemap na vrijgave`
+      : `${sitemapDeCount} Duitse URL('s) in de sitemap terwijl de gate gesloten is`);
 
   const robots = await fetchPage(`${BASE_URL}/robots.txt`);
   record('production.robots.status', robots.ok, `HTTP ${robots.status}`);

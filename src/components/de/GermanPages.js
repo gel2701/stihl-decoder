@@ -304,7 +304,7 @@ export function renderGermanModelSearchPage(database = {}, { query = '', categor
       ])}
       <h1 class="text-3xl font-extrabold text-white tracking-tight">${escapeHtml(t('search.title'))}</h1>
       <p class="text-sm text-gray-300 max-w-3xl leading-relaxed">${escapeHtml(t('search.lead'))}</p>
-      <p class="text-2xs text-gray-400">${escapeHtml(t('search.pilotOnly', { count: published.length }))}</p>
+      <p class="text-2xs text-gray-400">${escapeHtml(t('search.availableCount', { count: published.length }))}</p>
       ${normalizedQuery ? `<p class="text-2xs text-gray-500">${escapeHtml(t('search.queryFor', { query }))}</p>` : ''}
     </section>
 
@@ -388,11 +388,9 @@ export function renderGermanModelPage(model, database = {}) {
       <div class="flex flex-wrap items-center gap-2">
         <span class="text-2xs font-mono font-bold px-2.5 py-1 rounded-full bg-orange-500/20 text-orange-400 border border-orange-500/30">${escapeHtml(categoryLabel || '')}</span>
         ${model.series_code ? `<span class="text-2xs font-mono px-2.5 py-1 rounded-full bg-gray-800 text-gray-300 border border-gray-700">${escapeHtml(t('model.seriesCode'))} ${escapeHtml(model.series_code)}</span>` : ''}
-        <span class="text-2xs font-mono px-2.5 py-1 rounded-full bg-gray-800 text-gray-300 border border-gray-700">${escapeHtml(t('common.previewBadge'))}</span>
       </div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">STIHL ${escapeHtml(model.model_name)}</h1>
       <p class="text-sm text-gray-300 max-w-3xl leading-relaxed">${escapeHtml(t('model.lead'))}</p>
-      <p class="text-2xs text-gray-500">${escapeHtml(t('model.previewNote'))}</p>
     </section>
 
     <section class="space-y-3">
@@ -838,7 +836,6 @@ export function renderGermanLegalPage() {
       ])}
       <h1 class="text-3xl font-extrabold text-white tracking-tight">${escapeHtml(t('legal.title'))}</h1>
       <p class="text-sm text-gray-300 max-w-3xl leading-relaxed">${escapeHtml(t('legal.lead'))}</p>
-      <p class="text-2xs text-amber-300/90">${escapeHtml(t('legal.previewNote'))}</p>
     </section>
 
     ${renderAffiliateDisclosureHtml({ locale: 'de-DE' })}

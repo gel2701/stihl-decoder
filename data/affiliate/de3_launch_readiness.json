@@ -1,16 +1,16 @@
 {
   "phase": "DE-3",
-  "generated_at": "2026-12-07T05:16:50.070Z",
-  "de_index_approved": false,
+  "generated_at": "2026-12-07T23:11:18.377Z",
+  "de_index_approved": true,
   "inventory": {
     "ebay_records": 7894,
-    "active_total": 11358,
-    "active_nl": 11340,
-    "active_de": 2031,
+    "active_total": 11374,
+    "active_nl": 11356,
+    "active_de": 2695,
     "ebay_active_de": 2031,
     "ebay_de_parts": 908,
-    "amazon_records": 3520,
-    "amazon_active": 3464,
+    "amazon_records": 3536,
+    "amazon_active": 3480,
     "pilot_models": 24
   },
   "legal": {
@@ -50,18 +50,21 @@
     "window_days": 14,
     "max_age_days": 30,
     "next_expiry": "2027-01-04T22:20:16.220Z",
-    "last_expiry": "2027-01-04T23:09:41.365Z",
-    "runway_days": 28,
+    "last_expiry": "2027-01-06T17:36:12.226Z",
+    "runway_days": 27,
     "refresh_due": false,
     "automatic_refresh": {
-      "status": "NOT_RUN"
+      "last_run": "2026-12-07T17:36:12.226Z",
+      "last_mode": "APPLY",
+      "last_status": "REFRESHED",
+      "next_expiry_after_run": "2027-01-04T22:20:16.220Z"
     }
   },
   "checks": [
     {
       "id": "inventory.de_active_min",
       "ok": true,
-      "detail": "DE ACTIVE = 2031 (verwacht ≥ 2.031)"
+      "detail": "DE ACTIVE = 2695 (verwacht ≥ 2.031)"
     },
     {
       "id": "inventory.de_parts_min",
@@ -71,7 +74,7 @@
     {
       "id": "inventory.nl_active_min",
       "ok": true,
-      "detail": "NL ACTIVE = 11340 (verwacht ≥ 11.328)"
+      "detail": "NL ACTIVE = 11356 (verwacht ≥ 11.328)"
     },
     {
       "id": "inventory.pilot_models",
@@ -94,15 +97,15 @@
         "window_days": 14,
         "max_age_days": 30,
         "next_expiry": "2027-01-04T22:20:16.220Z",
-        "last_expiry": "2027-01-04T23:09:41.365Z",
-        "runway_days": 28,
+        "last_expiry": "2027-01-06T17:36:12.226Z",
+        "runway_days": 27,
         "refresh_due": false
       }
     },
     {
       "id": "evidence.de_refresh_runway",
       "ok": true,
-      "detail": "Eerste bewijs verloopt 2027-01-04 (nog 28 dagen; waarschuwing onder 14)",
+      "detail": "Eerste bewijs verloopt 2027-01-04 (nog 27 dagen; waarschuwing onder 14)",
       "evidence": {
         "total": 2031,
         "usable": 2031,
@@ -115,8 +118,8 @@
         "window_days": 14,
         "max_age_days": 30,
         "next_expiry": "2027-01-04T22:20:16.220Z",
-        "last_expiry": "2027-01-04T23:09:41.365Z",
-        "runway_days": 28,
+        "last_expiry": "2027-01-06T17:36:12.226Z",
+        "runway_days": 27,
         "refresh_due": false
       }
     },
@@ -194,7 +197,7 @@
     {
       "id": "seo.home.robots",
       "ok": true,
-      "detail": "Meta robots = noindex, follow (DE_INDEX_APPROVED=false)"
+      "detail": "Meta robots = index, follow (verwacht: index, follow; DE_INDEX_APPROVED=true)"
     },
     {
       "id": "seo.home.h1",
@@ -229,7 +232,7 @@
     {
       "id": "seo.model.robots",
       "ok": true,
-      "detail": "Meta robots = noindex, follow (DE_INDEX_APPROVED=false)"
+      "detail": "Meta robots = index, follow (verwacht: index, follow; DE_INDEX_APPROVED=true)"
     },
     {
       "id": "seo.model.h1",
@@ -264,7 +267,7 @@
     {
       "id": "seo.parts.robots",
       "ok": true,
-      "detail": "Meta robots = noindex, follow (DE_INDEX_APPROVED=false)"
+      "detail": "Meta robots = index, follow (verwacht: index, follow; DE_INDEX_APPROVED=true)"
     },
     {
       "id": "seo.parts.h1",
@@ -282,9 +285,9 @@
       "detail": "HTTP 200"
     },
     {
-      "id": "seo.de_header_noindex",
+      "id": "seo.de_header_robots",
       "ok": true,
-      "detail": "X-Robots-Tag = noindex, follow"
+      "detail": "X-Robots-Tag = ontbreekt (DE_INDEX_APPROVED=true)"
     },
     {
       "id": "seo.search_noindex",
@@ -297,14 +300,14 @@
       "detail": "Decoderuitkomsten blijven noindex."
     },
     {
-      "id": "seo.decoder_bare_noindex",
+      "id": "seo.decoder_bare_robots",
       "ok": true,
-      "detail": "Ook het lege decoderformulier blijft noindex tot vrijgave."
+      "detail": "Het lege decoderformulier is indexeerbaar na vrijgave."
     },
     {
       "id": "seo.hreflang_gate",
       "ok": true,
-      "detail": "Geen hreflang naar noindex DE-pagina's (gevonden: 0)."
+      "detail": "hreflang de-DE aanwezig = 2"
     },
     {
       "id": "duplicates.canonical_unique",
@@ -354,12 +357,12 @@
     {
       "id": "shipping.summary_present",
       "ok": true,
-      "detail": "Bevestigde verzendregels = 35, zoekonly-meldingen = 247"
+      "detail": "Bevestigde verzendregels = 97, zoekonly-meldingen = 239"
     },
     {
       "id": "shipping.direct_groups_marked",
       "ok": true,
-      "detail": "Directe groepen = 35, bevestigde blokken = 35"
+      "detail": "Directe groepen = 97, bevestigde blokken = 97"
     },
     {
       "id": "shipping.no_unproven_as_confirmed",
@@ -382,9 +385,9 @@
       "detail": "NL-onderdelenpagina bevat NL-marktplaatslinks (HTTP 200)."
     },
     {
-      "id": "nl.sitemap_no_de",
+      "id": "seo.sitemap_de_gate",
       "ok": true,
-      "detail": "Aantal /de/-URL's in sitemap = 0"
+      "detail": "Aantal /de/-URL's in sitemap = 51 (DE_INDEX_APPROVED=true)"
     }
   ],
   "summary": {
@@ -394,7 +397,5 @@
     "open_blockers": 0,
     "launch_blocked": false
   },
-  "remaining_launch_blockers": [
-    "DE_INDEX_APPROVED staat op false: Duitse pagina's blijven noindex tot de inhoudelijke en juridische vrijgave."
-  ]
+  "remaining_launch_blockers": []
 }
