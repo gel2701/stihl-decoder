@@ -24,7 +24,21 @@
       "hatch4045",
       "kettenfaenger",
       "hsparts1"
-    ]
+    ],
+    "pagination_contract": {
+      "rule": "offset === 0 || offset % limit === 0",
+      "max_limit": 200,
+      "coverage_aware": true
+    },
+    "repaired_in": "PHASE_109B.1",
+    "original_sweep_evidence": {
+      "total": 58,
+      "planned": 38,
+      "with_evidence": 0,
+      "without_evidence_count": 38,
+      "not_planned": 20,
+      "note": "originelen gelden alleen als onderzocht bij checkpoint-bewijs"
+    }
   },
   "batches": [
     {

@@ -30,6 +30,7 @@ import {
 import { saveEbayOfferStoreStreaming } from '../src/affiliate/EbayOfferStore.js';
 import { reconcileEbayProductionStore } from '../src/affiliate/EbayProductionReconciler.js';
 import { EbayBrowseApiClient } from '../src/affiliate/EbayBrowseApiClient.js';
+import { validateBrowsePagination } from '../src/affiliate/EbayBrowsePagination.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -64,7 +65,14 @@ function makeCanonicalOffer(partNumber, itemId, marketplace = 'EBAY_NL') {
 
 test('Phase 109B — 1. 109B sweep plan never repeats original 58 sweeps and prioritizes proven sellers', () => {
   const plan109b = JSON.parse(fs.readFileSync(SWEEP_PLAN_109B_PATH, 'utf8'));
-  assert.equal(plan109b.excludes_original_58_sweeps, true);
+  const noEvidenceGroups = new Set(plan109b.original_sweep_evidence.without_evidence);
+  assert.equal(plan109b.excludes_original_58_sweeps, noEvidenceGroups.size === 0);
+  assert.equal(
+    plan109b.original_sweep_evidence.with_evidence +
+      plan109b.original_sweep_evidence.without_evidence.length +
+      plan109b.original_sweep_evidence.not_planned.length,
+    plan109b.original_sweep_evidence.total
+  );
   assert.ok(plan109b.total_sweeps >= 100, `Expected >= 100 new 109B sweeps, got ${plan109b.total_sweeps}`);
 
   const helperClient = new EbayBrowseApiClient({ epnCampaignId: CAMPAIGN, mockToken: 't' });
@@ -72,9 +80,14 @@ test('Phase 109B — 1. 109B sweep plan never repeats original 58 sweeps and pri
   const origKeys = new Set(helper.buildDefaultSweepTasks().map(t => `${t.marketplace}|${t.seller || 'ALL'}|${t.query}|0`));
 
   for (const t of plan109b.sweeps) {
-    const k = `${t.marketplace}|${t.seller || 'ALL'}|${t.query}|${Number(t.offset || 0)}`;
-    assert.equal(origKeys.has(k), false, `Sweep ${t.id} repeats an original Phase 109 sweep (${k})`);
-    assert.equal(t.limit, 200);
+    const origKey = `${t.marketplace}|${t.seller || 'ALL'}|${t.query}|0`;
+    if (origKeys.has(origKey)) {
+      // Re-reading an original Phase 109 page is only allowed when no
+      // checkpoint proves it was completed (Phase 109B.1 evidence gate).
+      assert.ok(noEvidenceGroups.has(t.pagination_group), `Sweep ${t.id} repeats original Phase 109 sweep ${origKey} without evidence`);
+    }
+    const pagination = validateBrowsePagination({ offset: t.offset, limit: t.limit });
+    assert.equal(pagination.valid, true, `Sweep ${t.id} has invalid pagination ${t.offset}/${t.limit}: ${pagination.reason}`);
   }
 
   // Top prioritized sellers must sit above general OEM/secondary seller sweeps
@@ -116,8 +129,8 @@ test('Phase 109B — 2. Safe pagination skips exhausted pages & measures first_b
       getRateLimitQuota: async () => ({ status: 'OK', blocked: false, search_quota: { remaining: 4000 } }),
       searchSweep: async ({ marketplace, seller, query, offset = 0, limit = 200 }) => {
         sweepCalls.push({ marketplace, seller, query, offset, limit });
-        if (seller === 'daltonsatvs' && offset === 50) {
-          // Simulate only 120 items left -> exhausts pagination group before offset 250 / 450
+        if (seller === 'daltonsatvs' && offset === 200) {
+          // Simulate only 120 items left -> exhausts pagination group before offset 400 / 600
           return {
             success: true,
             raw_count: 120,
@@ -172,10 +185,10 @@ test('Phase 109B — 2. Safe pagination skips exhausted pages & measures first_b
     };
 
     const customSweeps = [
-      { id: '109B:NL:dalton:off50', pagination_group: 'NL:dalton:STIHL', route: 'SELLER_daltonsatvs', marketplace: 'EBAY_NL', seller: 'daltonsatvs', query: 'STIHL', offset: 50, limit: 200, base_priority: 220 },
-      { id: '109B:NL:dalton:off250', pagination_group: 'NL:dalton:STIHL', route: 'SELLER_daltonsatvs', marketplace: 'EBAY_NL', seller: 'daltonsatvs', query: 'STIHL', offset: 250, limit: 200, base_priority: 208 },
-      { id: '109B:NL:dalton:off450', pagination_group: 'NL:dalton:STIHL', route: 'SELLER_daltonsatvs', marketplace: 'EBAY_NL', seller: 'daltonsatvs', query: 'STIHL', offset: 450, limit: 200, base_priority: 196 },
-      { id: '109B:DE:msg:off50', pagination_group: 'DE:msg:STIHL', route: 'SELLER_msg-parts', marketplace: 'EBAY_DE', seller: 'msg-parts', query: 'STIHL', offset: 50, limit: 200, base_priority: 215 }
+      { id: '109B:NL:dalton:off200', pagination_group: 'NL:dalton:STIHL', route: 'SELLER_daltonsatvs', marketplace: 'EBAY_NL', seller: 'daltonsatvs', query: 'STIHL', offset: 200, limit: 200, base_priority: 220 },
+      { id: '109B:NL:dalton:off400', pagination_group: 'NL:dalton:STIHL', route: 'SELLER_daltonsatvs', marketplace: 'EBAY_NL', seller: 'daltonsatvs', query: 'STIHL', offset: 400, limit: 200, base_priority: 208 },
+      { id: '109B:NL:dalton:off600', pagination_group: 'NL:dalton:STIHL', route: 'SELLER_daltonsatvs', marketplace: 'EBAY_NL', seller: 'daltonsatvs', query: 'STIHL', offset: 600, limit: 200, base_priority: 196 },
+      { id: '109B:DE:msg:off200', pagination_group: 'DE:msg:STIHL', route: 'SELLER_msg-parts', marketplace: 'EBAY_DE', seller: 'msg-parts', query: 'STIHL', offset: 200, limit: 200, base_priority: 215 }
     ];
 
     const runner = new EbayHighYieldDiscoveryEngine({
@@ -191,7 +204,7 @@ test('Phase 109B — 2. Safe pagination skips exhausted pages & measures first_b
 
     const res = await runner.run({ index, sweepTasks: customSweeps, runSweeps: true });
     assert.equal(res.complete, true);
-    assert.equal(sweepCalls.length, 2, 'Exhausted pagination group must skip off250 and off450');
+    assert.equal(sweepCalls.length, 2, 'Exhausted pagination group must skip off400 and off600');
     assert.equal(res.run_metrics.sweeps_completed, 2);
     assert.equal(res.run_metrics.sweeps_skipped_exhausted, 2);
     assert.equal(res.run_metrics.new_first_buy_links, 2);
@@ -223,7 +236,7 @@ test('Phase 109B — 3. CALL_BUDGET_REACHED vs QUOTA_SAFETY_MARGIN_REACHED & run
       marketplace: 'EBAY_NL',
       seller: 'qualitytools4sale',
       query: 'STIHL',
-      offset: i * 50,
+      offset: i * 200,
       limit: 200,
       base_priority: 210 - i
     }));
