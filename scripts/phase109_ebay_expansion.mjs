@@ -1016,7 +1016,7 @@ async function runBuild109ePlan(outDir109e) {
     },
     render_shell_commands: [
       'cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode audit_evidence --phase 109e',
-      'cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode live --phase 109e --max-sweeps 25 --max-calls 500 --max-gsc-parts 100 --safety-margin 500 --memory-limit-mb 2048 --memory-headroom-mb 256',
+      'cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode live --phase 109e --max-sweeps 25 --max-calls 500 --max-gsc-parts 100 --safety-margin 500 --memory-budget-mb 512 --max-extra-rss-mb 150 --memory-limit-mb 2048 --memory-headroom-mb 256',
       'cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode reconcile'
     ]
   }, 2);
@@ -1150,27 +1150,19 @@ async function runLive(outDir) {
     console.log(`[phase${phaseMode}] preserved NEEDS_EVIDENCE seeds: ${seedNeedsEvidence.length}`);
   }
 
-  // Phase 109E — priority 1 of the expansion is the unresearched GSC-priority
-  // catalogue range. It runs through the existing resumable direct-search stage
-  // (`done_direct_parts`), so a restart continues instead of re-querying.
-  let phaseDirectParts = directParts.slice(0, maxParts);
-  if (phaseMode === '109e') {
-    const gscPlan = runner.buildPhase109EDirectParts(index, {
-      maxParts: Math.max(1, Number(argVal('--max-gsc-parts', '100')))
-    });
-    const merged = new Map();
-    for (const part of [...phaseDirectParts, ...gscPlan.parts]) {
-      const pn = norm(part?.part_number);
-      if (pn && !merged.has(pn)) merged.set(pn, { ...part, part_number: pn });
-    }
-    phaseDirectParts = [...merged.values()];
-    console.log(`[phase109e] GSC-priority direct parts: ${gscPlan.selected_total}/${gscPlan.total_eligible} selected (${phaseDirectParts.length} direct parts this run)`);
-  }
+  // Phase 109E.1 — the GSC range is selected INSIDE `run()` after the checkpoint
+  // is loaded, and executed before the sweeps. Consecutive runs therefore pick
+  // the next unresearched parts (never the same first 100), and a full sweep
+  // backlog cannot starve the GSC range.
+  const gscDirectPartsMax = phaseMode === '109e'
+    ? Math.max(0, Number(argVal('--max-gsc-parts', '100')))
+    : 0;
 
   const result = await runner.run({
     index,
     sweepTasks,
-    directParts: phaseDirectParts,
+    directParts: directParts.slice(0, maxParts),
+    gscDirectPartsMax,
     runSweeps,
     recoveryOnly,
     runEvidenceRecovery: evidencePhase,
@@ -1184,6 +1176,7 @@ async function runLive(outDir) {
     rate_limited: result.rate_limited,
     startup_rss_mb: startupRss,
     run_metrics: result.run_metrics,
+    gsc_direct_plan: result.gsc_direct_plan || null,
     metrics: result.metrics,
     store: result.store,
     activations_by_seller: result.run_metrics?.activations_by_seller || result.activations_by_seller,

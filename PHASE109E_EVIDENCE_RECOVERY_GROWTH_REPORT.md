@@ -80,6 +80,18 @@ De veiligheidsmarge, het callbudget, de Two-Gate, MPN/GTIN-controles, NL-verzend
 - test 3: elke foutklasse krijgt het juiste retryvenster;
 - test 4: `NL` en `EBAY_NL` zijn dezelfde marktplaats (geen refetch), bewijs uit de andere marktplaats geeft één gegronde refetch.
 
+### 2.7 Aanvulling 109E.1 — correcties vóór merge
+
+Drie punten uit de review zijn aangepast binnen dezelfde PR:
+
+| Punt | Wijziging | Bewijs |
+|---|---|---|
+| GSC-voortgang over runs | De GSC-selectie gebeurt nu **binnen `run()`**, ná het laden van `phase109e_live`. Alle `done_direct_parts` en alle onderdelen met een ACTIVE-kooplink worden vóór de truncatie uitgesloten. Elke run pakt automatisch de volgende 100; geen reset, geen dubbele call. | Test 9: 250 kandidaten → 100 / 100 / 50, disjunct, 500 calls totaal (250 × 2 marktplaatsen) |
+| GSC werkelijk uitvoerbaar | De GSC-stage is **Stage 0** en draait vóór de sweeps. Een volle sweep-backlog kan het GSC-budget dus niet meer opeten. De gezamenlijke `--max-calls`, de 500-calls veiligheidsmarge en alle verificatiepoorten blijven gelden. | Test 10: 25 open sweeps, budget 20 calls, 10 GSC-onderdelen → 20 directe calls, 0 sweeps, 10 onderdelen verwerkt |
+| Render-opdracht | `--memory-budget-mb 512 --max-extra-rss-mb 150 --memory-limit-mb 2048 --memory-headroom-mb 256` toegevoegd (109D-bewezen combinatie), ongewijzigd 500 calls en 500 marge. | Commando in §6 en in `PHASE109E_EXPANSION.json` |
+
+De negative-evidence-cache, Two-Gate, MPN/GTIN-controles, NL-verzendbewijs en alle bestaande ACTIVE-links zijn ongewijzigd. `complete=true` wordt niet meer gemeld zolang er nog GSC-onderdelen voor een volgende run openstaan.
+
 ## 3. Opdracht 2 — de 363 blokkades inzichtelijk
 
 ### 3.1 Methode
@@ -128,7 +140,7 @@ Automatisch oplosbare blokkades worden door de bestaande recovery-route aangepak
 | Daarvan nog niet direct onderzocht (doelgroep 109E) | **921** |
 | Geselecteerd in het plan | **921** |
 
-De live run gebruikt `--max-gsc-parts` (standaard 100 per ronde) en de bestaande hervatbare direct-searchstage (`done_direct_parts`), zodat een herstart niet opnieuw zoekt.
+De live run gebruikt `--max-gsc-parts` (standaard 100 per ronde). De selectie leest het persistente checkpoint: onderdelen die daar al in `done_direct_parts` staan of inmiddels een ACTIVE-kooplink hebben, worden vóór de truncatie uitgesloten. Opeenvolgende runs gaan daardoor aantoonbaar verder (100 → 100 → 50 bij 250 kandidaten) zonder reset en zonder hetzelfde onderdeel twee keer te zoeken.
 
 ### 4.2 Prioriteit 2: nieuwe bewezen verkopers en aanvullende catalogusbereiken
 
@@ -194,7 +206,7 @@ cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode au
 Start de eerste gecontroleerde 109E-productieronde (max 25 sweeps, 500 calls, 100 GSC-directe onderdelen, 500 calls marge, 2.048 MiB met 256 MiB headroom):
 
 ```bash
-cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode live --phase 109e --max-sweeps 25 --max-calls 500 --max-gsc-parts 100 --safety-margin 500 --memory-limit-mb 2048 --memory-headroom-mb 256
+cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode live --phase 109e --max-sweeps 25 --max-calls 500 --max-gsc-parts 100 --safety-margin 500 --memory-budget-mb 512 --max-extra-rss-mb 150 --memory-limit-mb 2048 --memory-headroom-mb 256
 ```
 
 Hervatten mag met exact dezelfde opdracht (afzonderlijk checkpoint `/var/data/phase109e/batches/phase109e_live_progress.json`, batch-id `phase109e_live`). Daarna de definitieve meting:
@@ -213,8 +225,8 @@ cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode bu
 
 | Controle | Resultaat |
 |---|---|
-| Nieuwe suite `tests/phase109e_evidence_recovery.test.js` | **8/8 groen** |
-| Alle Phase 109-suites samen (109, 109A, 109B, 109B.1, 109C, 109D, 109E) | **47/47 groen** |
+| Nieuwe suite `tests/phase109e_evidence_recovery.test.js` | **10/10 groen** |
+| Alle Phase 109-suites samen (109, 109A, 109B, 109B.1, 109C, 109D, 109E) | **49/49 groen** |
 | Stage A `node scripts/check_affiliate_consistency.mjs` | 0 overtredingen, 0 GTIN-fouten, 0 ACTIVE-lekken |
 | Stage B `node tests/affiliate_quality_gate.test.js` | **7/7 groen** |
 | `git diff --check` | schoon |

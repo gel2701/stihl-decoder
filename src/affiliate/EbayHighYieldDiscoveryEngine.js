@@ -1523,6 +1523,16 @@ export class EbayHighYieldDiscoveryEngine {
   buildPhase109EDirectParts(index, options = {}) {
     const maxParts = Math.max(1, Number(options.maxParts) || 900);
     const minScore = Number(options.minScore) || 0;
+    // Phase 109E.1 — a repeated run must continue where the previous one
+    // stopped. `excludeParts` carries the persistent checkpoint's
+    // `done_direct_parts`; an ACTIVE buy link is excluded as well, so a part can
+    // never be researched twice (and no Browse call is spent on it again).
+    const excludeParts = options.excludeParts instanceof Set
+      ? new Set([...options.excludeParts].map(norm).filter(Boolean))
+      : new Set((options.excludeParts ? Array.from(options.excludeParts) : []).map(norm).filter(Boolean));
+    const activeParts = index?.ebayParts instanceof Set
+      ? index.ebayParts
+      : new Set(Array.from(index?.ebayParts || []).map(norm).filter(Boolean));
     const candidates = [];
     for (const entry of (index?.byPart?.values?.() || [])) {
       if (!entry.is_zero_link) continue;
@@ -1530,6 +1540,8 @@ export class EbayHighYieldDiscoveryEngine {
       if (entry.in_142_needs_evidence) continue;
       if (!entry.gsc_priority_model) continue;
       if (Number(entry.gsc_score) < minScore) continue;
+      if (excludeParts.has(entry.part_number)) continue;
+      if (activeParts.has(entry.part_number)) continue;
       let priority = 10000 + Math.min(5000, Number(entry.gsc_score) || 0);
       if (entry.is_repair_wear) priority += 2500;
       if (entry.ghs_source_url) priority += 600;
@@ -2208,7 +2220,7 @@ export class EbayHighYieldDiscoveryEngine {
   /**
    * Executes quota-guarded multi-result sweeps + optional prioritized direct batch parts.
    */
-  async run({ index, sweepTasks = null, directParts = [], runSweeps = true, recoveryOnly = false, runEvidenceRecovery = false, seedNeedsEvidence = [] } = {}) {
+  async run({ index, sweepTasks = null, directParts = [], gscDirectPartsMax = 0, runSweeps = true, recoveryOnly = false, runEvidenceRecovery = false, seedNeedsEvidence = [] } = {}) {
     const startedAt = Date.now();
     const preflight = this.apiClient.preflight();
     if (!preflight.ready) {
@@ -2400,7 +2412,43 @@ export class EbayHighYieldDiscoveryEngine {
       });
     }
 
+    // Phase 109E.1 — select the GSC range AFTER the checkpoint is loaded, so a
+    // resumed run selects the NEXT unresearched parts instead of the same first
+    // 100 from the compact index. Parts that are done in this checkpoint or
+    // already buyable are excluded before truncation.
+    let gscDirectParts = [];
+    if (gscDirectPartsMax > 0) {
+      const activeParts = index?.ebayParts instanceof Set ? index.ebayParts : new Set(index?.ebayParts || []);
+      const selection = this.buildPhase109EDirectParts(index, {
+        maxParts: gscDirectPartsMax,
+        excludeParts: new Set([...progress.done_direct_parts.map(norm), ...activeParts])
+      });
+      gscDirectParts = selection.parts;
+      progress.gsc_direct_plan = {
+        selected_total: selection.selected_total,
+        total_eligible: selection.total_eligible,
+        already_completed: progress.done_direct_parts.length,
+        excluded_active_parts: activeParts.size,
+        selected_parts: gscDirectParts.map(part => part.part_number),
+        selection_rule: 'EXCLUDES_CHECKPOINT_DONE_AND_ACTIVE_BUY_LINKS'
+      };
+      this.logger(`[phase109] gsc_direct eligible=${selection.total_eligible} selected=${selection.selected_total} already_done=${progress.done_direct_parts.length}`);
+      this.persist(progress);
+    }
+
     try {
+      // --- Stage 0: Phase 109E GSC-priority range -------------------------
+      // Runs BEFORE the sweep plan, so a full sweep backlog can never starve the
+      // GSC range. Every call still passes the shared --max-calls cap, the eBay
+      // quota safety margin and the memory guard.
+      let directThisRun = 0;
+      if (gscDirectParts.length > 0) {
+        await runDirectPartsList.call(this, gscDirectParts);
+        flushPendingStoreOffers();
+        this.persist(progress);
+        this.logger(`[phase109] gsc_direct done=${directThisRun} calls=${callsSpentThisRun} stopped=${stoppedReason || 'none'}`);
+      }
+
       // --- Stage 1: Multi-result inverted-index sweeps ---
       let sweepsRun = 0;
       // Keep a bounded part of the total sweep budget for alternative-listing
@@ -2608,8 +2656,11 @@ export class EbayHighYieldDiscoveryEngine {
       }
 
       // --- Stage 2: Direct resumable high-yield batches (single query first across EBAY_NL & EBAY_DE) ---
-      let directThisRun = 0;
-      for (const partEntry of directParts) {
+      // Phase 109E.1 — one implementation serves the GSC stage above and this
+      // stage. A function declaration is hoisted inside this block, so the GSC
+      // stage can call it before its textual position.
+      async function runDirectPartsList(parts) {
+      for (const partEntry of parts) {
         if (stoppedReason) break;
         const pn = norm(partEntry?.part_number);
         if (!pn || doneDirectSet.has(pn)) continue;
@@ -2708,11 +2759,17 @@ export class EbayHighYieldDiscoveryEngine {
           directThisRun += 1;
         }
         maybeDurableCheckpoint();
-        if (directThisRun > 0 && (directThisRun % 10 === 0 || directThisRun === directParts.length)) {
+        if (directThisRun > 0 && (directThisRun % 10 === 0 || directThisRun === parts.length)) {
           const curRss = rssMb();
           peakRssMb = Math.max(peakRssMb, curRss);
-          this.logger(`[phase109] direct=${doneDirectSet.size}/${directParts.length} offers=${progress.accepted_offers.length} calls=${callsSpentThisRun} rss=${curRss}MiB (+${curRss - startupRssMb}MiB)`);
+          this.logger(`[phase109] direct=${doneDirectSet.size}/${parts.length} offers=${progress.accepted_offers.length} calls=${callsSpentThisRun} rss=${curRss}MiB (+${curRss - startupRssMb}MiB)`);
         }
+      }
+      }
+
+      if (directParts.length > 0) {
+        await runDirectPartsList.call(this, directParts);
+        flushPendingStoreOffers();
       }
 
       // --- Stage 3: Phase 109D/109E automatic evidence recovery for NEEDS_EVIDENCE ---
@@ -2759,10 +2816,16 @@ export class EbayHighYieldDiscoveryEngine {
     progress.pending_sweeps = runSweeps
       ? allSweepTasks.filter(t => !isDefinitiveSweepCompletion(progress.done_sweeps[t.id])).map(t => t.id)
       : [];
+    // Phase 109E.1 — the batch is only complete when the selected GSC range is
+    // done AND no eligible GSC part is left for a next run.
+    const gscBacklog = Number(progress.gsc_direct_plan?.total_eligible || 0)
+      > Number(progress.gsc_direct_plan?.selected_total || 0);
     const directAllDone = directParts.every(p => {
       const pn = norm(p?.part_number);
       return !pn || doneDirectSet.has(pn);
-    });
+    })
+      && gscDirectParts.every(p => doneDirectSet.has(norm(p?.part_number)))
+      && !gscBacklog;
     progress.stopped = stoppedReason;
     progress.complete = sweepsAllDone && directAllDone && !stoppedReason;
     this.persist(progress);
@@ -2954,6 +3017,7 @@ export class EbayHighYieldDiscoveryEngine {
       activations_by_category: progress.category_stats,
       route_yields: progress.route_yields,
       pending_sweeps: Array.isArray(progress.pending_sweeps) ? progress.pending_sweeps : [],
+      gsc_direct_plan: progress.gsc_direct_plan || null,
       quota_before: progress.quota_before || null,
       quota_after: progress.quota_after || null,
       rate_limited: Boolean(progress.rate_limited),

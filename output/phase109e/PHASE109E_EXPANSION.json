@@ -1,6 +1,6 @@
 {
   "phase": "109E",
-  "generated_at": "2026-12-07T03:52:57.676Z",
+  "generated_at": "2026-12-07T04:22:12.022Z",
   "goal_unique_buyable_parts": 7500,
   "sweep_plan": {
     "file": "output/phase109e/sweep_plan_109e.json",
@@ -57,7 +57,7 @@
   },
   "render_shell_commands": [
     "cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode audit_evidence --phase 109e",
-    "cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode live --phase 109e --max-sweeps 25 --max-calls 500 --max-gsc-parts 100 --safety-margin 500 --memory-limit-mb 2048 --memory-headroom-mb 256",
+    "cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode live --phase 109e --max-sweeps 25 --max-calls 500 --max-gsc-parts 100 --safety-margin 500 --memory-budget-mb 512 --max-extra-rss-mb 150 --memory-limit-mb 2048 --memory-headroom-mb 256",
     "cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode reconcile"
   ]
 }

@@ -48,7 +48,7 @@ import {
   renderEvidenceBlockerTable
 } from '../src/affiliate/EbayEvidenceBlockerClassifier.js';
 import { EbayBrowseApiClient } from '../src/affiliate/EbayBrowseApiClient.js';
-import { loadEbayStoreSummary } from '../src/affiliate/EbayOfferStore.js';
+import { loadEbayStoreSummary, saveEbayOfferStoreStreaming } from '../src/affiliate/EbayOfferStore.js';
 import { auditSweepPlan, validateBrowsePagination } from '../src/affiliate/EbayBrowsePagination.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -82,7 +82,7 @@ function makeClient({ calls, getItem = null, searchSweep = null } = {}) {
   };
 }
 
-function makeEngine({ tmpDir, tmpStore, client, batchId, evidencePath }) {
+function makeEngine({ tmpDir, tmpStore, client, batchId, evidencePath, extra = {} }) {
   return new EbayHighYieldDiscoveryEngine({
     apiClient: client,
     storePath: tmpStore,
@@ -94,8 +94,57 @@ function makeEngine({ tmpDir, tmpStore, client, batchId, evidencePath }) {
     maxExtraRssMb: 250,
     evidencePath,
     shippingEvidencePath: path.join(tmpDir, 'ebay_shipping_evidence.json'),
-    logger: () => {}
+    logger: () => {},
+    ...extra
   });
+}
+
+/**
+ * Index with `count` GSC-priority zero-link parts, so the batch selection can
+ * be tested without the production catalogue.
+ */
+function fakeGscIndex(count, { active = [] } = {}) {
+  const byPart = new Map();
+  for (let i = 0; i < count; i += 1) {
+    const partNumber = String(10000000000 + i);
+    byPart.set(partNumber, {
+      part_number: partNumber,
+      part_name: `GSC onderdeel ${i}`,
+      category: 'filters',
+      is_zero_link: !active.includes(partNumber),
+      already_researched_direct: false,
+      in_142_needs_evidence: false,
+      gsc_priority_model: true,
+      gsc_priority_models: ['MS 261'],
+      gsc_score: 500 - i,
+      models: ['MS 261'],
+      model_count: 1,
+      is_repair_wear: false,
+      ghs_source_url: null,
+      validated_gtins: [],
+      verified_replacements: []
+    });
+  }
+  return {
+    stats: {
+      catalog_total: count,
+      combined_buyable_before: active.length,
+      zero_link_before: count - active.length,
+      indexed_targets: byPart.size,
+      indexed_lookup_mpns: 0
+    },
+    byPart,
+    byLookupMpn: new Map(),
+    ebayParts: new Set(active),
+    amazonParts: new Set(),
+    combinedParts: new Set(active)
+  };
+}
+
+function emptyStorePath(tmpDir) {
+  const tmpStore = path.join(tmpDir, 'gsc_store.json');
+  saveEbayOfferStoreStreaming(tmpStore, [], { campaignId: CAMPAIGN });
+  return tmpStore;
 }
 
 function prepareWorkspace(prefix) {
@@ -534,5 +583,107 @@ test('109E — 8. audit_evidence classifies a real checkpoint file into per-bloc
   } finally {
     fs.rmSync(fixturePath, { force: true });
     fs.rmSync(outDir, { recursive: true, force: true });
+  }
+});
+
+test('109E.1 — 9. Consecutive runs continue through 250 GSC parts in batches of 100', async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'p109e-gsc-progression-'));
+  process.env.EBAY_EPN_CAMPAIGN_ID = CAMPAIGN;
+  try {
+    const tmpStore = emptyStorePath(tmpDir);
+    const index = fakeGscIndex(250);
+    const calls = { get_item: 0, search: 0 };
+    const engine = makeEngine({
+      tmpDir,
+      tmpStore,
+      client: makeClient({ calls }),
+      batchId: 'p109e_gsc_progression',
+      evidencePath: path.join(tmpDir, 'evidence.json')
+    });
+
+    const plans = [];
+    for (let run = 0; run < 3; run += 1) {
+      const report = await engine.run({
+        index,
+        sweepTasks: [],
+        directParts: [],
+        gscDirectPartsMax: 100,
+        runSweeps: false
+      });
+      plans.push(report.gsc_direct_plan);
+    }
+
+    assert.deepEqual(plans.map(plan => plan.selected_total), [100, 100, 50], 'Each run takes the next unresearched batch');
+    assert.deepEqual(plans.map(plan => plan.total_eligible), [250, 150, 50], 'The eligible pool shrinks by exactly the processed parts');
+    const batches = plans.map(plan => new Set(plan.selected_parts));
+    assert.equal([...batches[0]].filter(pn => batches[1].has(pn)).length, 0, 'Run 2 must not repeat run 1');
+    assert.equal([...batches[1]].filter(pn => batches[2].has(pn)).length, 0, 'Run 3 must not repeat run 2');
+    assert.equal(new Set(plans.flatMap(plan => plan.selected_parts)).size, 250, 'All 250 parts are covered exactly once');
+    assert.equal(calls.search, 500, '250 parts × 2 marketplaces: no part is searched twice');
+    assert.equal(calls.get_item, 0);
+
+    const progress = JSON.parse(fs.readFileSync(path.join(tmpDir, 'batches', 'p109e_gsc_progression_progress.json'), 'utf8'));
+    assert.equal(progress.done_direct_parts.length, 250);
+    assert.equal(progress.api_calls.direct_searches, 500);
+    assert.equal(progress.gsc_direct_plan.selection_rule, 'EXCLUDES_CHECKPOINT_DONE_AND_ACTIVE_BUY_LINKS');
+
+    // A part that already has a buy link is excluded before truncation as well.
+    const withActive = fakeGscIndex(5, { active: ['10000000000'] });
+    const selection = engine.buildPhase109EDirectParts(withActive, { maxParts: 10 });
+    assert.equal(selection.total_eligible, 4);
+    assert.equal(selection.parts.some(part => part.part_number === '10000000000'), false);
+  } finally {
+    process.env.EBAY_EPN_CAMPAIGN_ID = prevCampaign;
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('109E.1 — 10. GSC parts are processed before an open sweep backlog can spend the budget', async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'p109e-gsc-first-'));
+  process.env.EBAY_EPN_CAMPAIGN_ID = CAMPAIGN;
+  try {
+    const tmpStore = emptyStorePath(tmpDir);
+    const index = fakeGscIndex(40);
+    const sweepTasks = Array.from({ length: 25 }, (_, i) => ({
+      id: `sweep_${i}`,
+      pagination_group: `EBAY_NL|proven_seller|STIHL`,
+      marketplace: i % 2 === 0 ? 'EBAY_NL' : 'EBAY_DE',
+      seller: 'proven_seller',
+      query: 'STIHL',
+      offset: (i % 10) * 200,
+      limit: 200,
+      route: 'SELLER_proven_seller',
+      base_priority: 100
+    }));
+    const calls = { get_item: 0, search: 0 };
+    const engine = makeEngine({
+      tmpDir,
+      tmpStore,
+      client: makeClient({ calls }),
+      batchId: 'p109e_gsc_first',
+      evidencePath: path.join(tmpDir, 'evidence.json'),
+      extra: { maxApiCallsThisRun: 20, maxSweeps: 25 }
+    });
+
+    const report = await engine.run({
+      index,
+      sweepTasks,
+      directParts: [],
+      gscDirectPartsMax: 10,
+      runSweeps: true
+    });
+    const progress = JSON.parse(fs.readFileSync(path.join(tmpDir, 'batches', 'p109e_gsc_first_progress.json'), 'utf8'));
+
+    assert.equal(progress.gsc_direct_plan.selected_total, 10);
+    assert.equal(progress.done_direct_parts.length, 10, 'All 10 selected GSC parts are processed');
+    assert.equal(progress.api_calls.direct_searches, 20, '20 calls: 10 parts × 2 marketplaces');
+    assert.equal(progress.api_calls.sweep_searches, 0, 'The GSC stage claimed the budget before any sweep');
+    assert.equal(calls.search, 20);
+    assert.equal(report.stopped, 'CALL_BUDGET_REACHED');
+    assert.equal(report.run_metrics.total_browse_calls, 20);
+    assert.equal(report.complete, false, 'A budget stop is never reported as complete');
+  } finally {
+    process.env.EBAY_EPN_CAMPAIGN_ID = prevCampaign;
+    fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
