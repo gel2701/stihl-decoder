@@ -369,8 +369,10 @@ function collectPriorDoneSweeps(rootDir) {
   const dirs = [
     '/var/data/phase109/batches',
     '/var/data/phase109b/batches',
+    '/var/data/phase109d/batches',
     path.join(rootDir, 'output', 'phase109', 'batches'),
-    path.join(rootDir, 'output', 'phase109b', 'batches')
+    path.join(rootDir, 'output', 'phase109b', 'batches'),
+    path.join(rootDir, 'output', 'phase109d', 'batches')
   ];
   for (const dir of dirs) {
     if (!fs.existsSync(dir)) continue;
@@ -390,6 +392,54 @@ function collectPriorDoneSweeps(rootDir) {
     }
   }
   return done;
+}
+
+/**
+ * Phase 109D — collects the preserved NEEDS_EVIDENCE candidates from the
+ * checkpoints of earlier phases so the new phase can recover their evidence
+ * without duplicating candidates. Scoped to candidate records only; accepted
+ * offers and sweep coverage keep their own existing sources.
+ */
+function collectPriorNeedsEvidence(rootDir) {
+  const dirs = [
+    '/var/data/phase109/batches',
+    '/var/data/phase109b/batches',
+    '/var/data/phase109d/batches',
+    path.join(rootDir, 'output', 'phase109', 'batches'),
+    path.join(rootDir, 'output', 'phase109b', 'batches'),
+    path.join(rootDir, 'output', 'phase109d', 'batches')
+  ];
+  const byKey = new Map();
+  for (const dir of dirs) {
+    if (!fs.existsSync(dir)) continue;
+    let files = [];
+    try {
+      files = fs.readdirSync(dir).filter(f => f.endsWith('_result.json') || f.endsWith('_progress.json'));
+    } catch { continue; }
+    for (const f of files) {
+      const full = path.join(dir, f);
+      try {
+        if (f.endsWith('_progress.json') && fs.statSync(full).size > 4 * 1024 * 1024) continue;
+      } catch { continue; }
+      const doc = readJsonSafe(full, null);
+      for (const candidate of (doc?.needs_evidence_candidates || [])) {
+        const pn = norm(candidate?.part_number);
+        if (!pn) continue;
+        const marketplace = candidate.marketplace || candidate.marketplaceId || 'EBAY_NL';
+        const key = `${pn}|${marketplace}|${candidate.item_id || ''}`;
+        if (byKey.has(key)) continue;
+        byKey.set(key, {
+          part_number: pn,
+          marketplace,
+          item_id: candidate.item_id || null,
+          first_blocking_step: candidate.first_blocking_step || null,
+          reason_codes: Array.isArray(candidate.reason_codes) ? candidate.reason_codes : [],
+          source: `PRIOR_PHASE_CHECKPOINT:${doc?.batch_id || f.replace(/_(result|progress)\.json$/, '')}`
+        });
+      }
+    }
+  }
+  return [...byKey.values()];
 }
 
 async function runBuild109b(outDir109b) {
@@ -605,6 +655,88 @@ async function runBuild109bPlan(outDir109b) {
   }, null, 2));
 }
 
+/**
+ * Phase 109D — builds the deepen plan for the proven high-yield sellers.
+ *
+ * No SQLite, compact-index rebuild or live credentials are needed: the plan is
+ * derived from the real checkpoints that are visible on the host, exactly like
+ * the runtime rebuild before a live run.
+ */
+async function runBuild109dPlan(outDir109d) {
+  const helperClient = new EbayBrowseApiClient({ epnCampaignId: '5339245312', mockToken: 'plan-build' });
+  const engine = new EbayHighYieldDiscoveryEngine({ apiClient: helperClient, outDir: outDir109d });
+  const priorDoneSweeps = collectPriorDoneSweeps(ROOT);
+  const sweeps = engine.buildPhase109DSweepTasks({ priorDoneSweeps });
+  const planAudit = auditSweepPlan(sweeps);
+  if (!planAudit.valid) {
+    throw new Error(`Phase 109D sweep plan is invalid: ${JSON.stringify(planAudit.invalid[0] || planAudit.gaps[0] || planAudit.overlaps[0] || planAudit.duplicates[0])}`);
+  }
+  const seedNeedsEvidence = collectPriorNeedsEvidence(ROOT);
+  const byMarketplace = {};
+  const bySeller = {};
+  for (const task of sweeps) {
+    byMarketplace[task.marketplace] = (byMarketplace[task.marketplace] || 0) + 1;
+    const key = `${task.marketplace}|${task.seller}`;
+    if (!bySeller[key]) bySeller[key] = { marketplace: task.marketplace, seller: task.seller, pages: 0, offsets: [] };
+    bySeller[key].pages += 1;
+    bySeller[key].offsets.push(task.offset);
+  }
+  for (const entry of Object.values(bySeller)) entry.offsets.sort((a, b) => a - b);
+
+  const planDoc = {
+    generated_at: new Date().toISOString(),
+    phase: '109D',
+    goal_unique_buyable_parts: 7500,
+    pagination_contract: buildPaginationContract(),
+    coverage_policy: {
+      source: 'REAL_CHECKPOINTS_ONLY',
+      done_page_covers: '[offset, offset + min(raw_count, limit))',
+      null_or_missing_count_proves_nothing: true,
+      error_or_missing_evidence_is_not_completed: true,
+      duplicate_research_avoided: true
+    },
+    prior_checkpoint_sweeps_considered: Object.keys(priorDoneSweeps).length,
+    seed_needs_evidence_count: seedNeedsEvidence.length,
+    total_sweeps: sweeps.length,
+    seller_routes: Object.values(bySeller),
+    marketplace_counts: byMarketplace,
+    validation: summarizePlanAudit(planAudit),
+    sweeps
+  };
+  writeJsonAtomic(path.join(outDir109d, 'sweep_plan_109d.json'), planDoc, 2);
+
+  writeJsonAtomic(path.join(outDir109d, 'PHASE109D_EXPANSION.json'), {
+    phase: '109D',
+    generated_at: planDoc.generated_at,
+    goal_unique_buyable_parts: 7500,
+    sweep_plan: {
+      file: 'output/phase109d/sweep_plan_109d.json',
+      total_sweeps: sweeps.length,
+      seller_routes: Object.values(bySeller).length,
+      marketplace_counts: byMarketplace
+    },
+    evidence_recovery: {
+      seeds_from_prior_checkpoints: seedNeedsEvidence.length,
+      activation_rule: 'EXISTING_TWO_GATE_AND_MARKETPLACE_GATES_UNCHANGED',
+      missing_evidence_stays: 'NEEDS_EVIDENCE'
+    },
+    render_shell_commands: [
+      'cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode live --phase 109d --max-sweeps 25 --max-calls 500 --safety-margin 500 --memory-limit-mb 2048 --memory-headroom-mb 256',
+      'cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode reconcile'
+    ]
+  }, 2);
+
+  console.log(JSON.stringify({
+    sweep_plan_109d: path.relative(ROOT, path.join(outDir109d, 'sweep_plan_109d.json')).replace(/\\/g, '/'),
+    total_sweeps: sweeps.length,
+    seller_routes: Object.values(bySeller).length,
+    marketplace_counts: byMarketplace,
+    seed_needs_evidence_count: seedNeedsEvidence.length,
+    prior_checkpoint_sweeps_considered: Object.keys(priorDoneSweeps).length,
+    validation: summarizePlanAudit(planAudit)
+  }, null, 2));
+}
+
 async function runLive(outDir) {
   const startupRss = rssMb();
   process.env.EBAY_ENABLED = 'true';
@@ -633,7 +765,9 @@ async function runLive(outDir) {
   const directBatch = inputArg ? readJsonSafe(path.resolve(ROOT, inputArg), { parts: [] }) : { parts: [] };
   const directParts = Array.isArray(directBatch) ? directBatch : (directBatch.parts || []);
   const maxParts = argVal('--max-parts', null) ? Number(argVal('--max-parts')) : directParts.length;
-  const defaultBatchId = phaseMode === '109b' ? 'phase109b_live' : 'phase109_live';
+  const defaultBatchId = phaseMode === '109d'
+    ? 'phase109d_live'
+    : (phaseMode === '109b' ? 'phase109b_live' : 'phase109_live');
   const batchId = argVal('--batch-id', defaultBatchId);
   const safetyMarginCalls = Number(argVal('--safety-margin', '500'));
   const maxApiCalls = argVal('--max-calls', null) ? Number(argVal('--max-calls')) : Infinity;
@@ -664,6 +798,8 @@ async function runLive(outDir) {
     memoryLimitMb: memoryLimitMb === 'null' ? null : Number(memoryLimitMb),
     memoryHeadroomMb: Number(memoryHeadroomMb),
     checkpointEveryParts,
+    compactIndexPath: COMPACT_INDEX_PATH,
+    maxEvidenceSearches: Number(argVal('--max-evidence-searches', '8')),
     dryRun,
     reset,
     skipQuotaCheck
@@ -687,6 +823,21 @@ async function runLive(outDir) {
       process.exitCode = 2;
       return;
     }
+  } else if (phaseMode === '109d') {
+    const priorDoneSweeps = collectPriorDoneSweeps(ROOT);
+    sweepTasks = runner.buildPhase109DSweepTasks({ priorDoneSweeps });
+    const planAudit = auditSweepPlan(sweepTasks);
+    console.log(`[phase109d] coverage-aware depth plan: ${sweepTasks.length} pages in ${planAudit.groups} groups (valid=${planAudit.valid})`);
+    if (!planAudit.valid) {
+      console.error(JSON.stringify({ status: 'INVALID_SWEEP_PLAN', audit: planAudit }, null, 2));
+      process.exitCode = 2;
+      return;
+    }
+  }
+
+  const seedNeedsEvidence = phaseMode === '109d' ? collectPriorNeedsEvidence(ROOT) : [];
+  if (phaseMode === '109d') {
+    console.log(`[phase109d] preserved NEEDS_EVIDENCE seeds: ${seedNeedsEvidence.length}`);
   }
 
   const result = await runner.run({
@@ -694,7 +845,9 @@ async function runLive(outDir) {
     sweepTasks,
     directParts: directParts.slice(0, maxParts),
     runSweeps,
-    recoveryOnly
+    recoveryOnly,
+    runEvidenceRecovery: phaseMode === '109d',
+    seedNeedsEvidence
   });
 
   console.log(JSON.stringify({
@@ -734,11 +887,12 @@ async function runLive(outDir) {
 async function main() {
   const startupRss = rssMb();
   const mode = argVal('--mode', 'build_queue');
-  const phaseMode = String(argVal('--phase', mode === 'build_109b' ? '109b' : '109')).toLowerCase();
+  const phaseMode = String(argVal('--phase', mode === 'build_109b' ? '109b' : (mode === 'build_109d_plan' ? '109d' : '109'))).toLowerCase();
   const explicitOutDir = argVal('--out-dir', null);
+  const phaseDirName = phaseMode === '109b' ? 'phase109b' : (phaseMode === '109d' ? 'phase109d' : 'phase109');
   const outDir = explicitOutDir
     ? path.resolve(ROOT, explicitOutDir)
-    : getPhase109OutputDir(phaseMode === '109b' ? 'phase109b' : 'phase109');
+    : getPhase109OutputDir(phaseDirName);
   fs.mkdirSync(outDir, { recursive: true });
 
   if (mode === 'live') {
@@ -789,6 +943,10 @@ async function main() {
   }
   if (mode === 'build_109b_plan') {
     await runBuild109bPlan(path.join(ROOT, 'output', 'phase109b'));
+    return;
+  }
+  if (mode === 'build_109d_plan') {
+    await runBuild109dPlan(path.join(ROOT, 'output', 'phase109d'));
     return;
   }
   throw new Error(`Unsupported mode: ${mode}`);
