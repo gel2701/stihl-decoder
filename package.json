@@ -44,7 +44,10 @@
     "test:de4": "node tests/de4_german_production_launch.test.js",
     "audit:de4c": "node scripts/de4c_evidence_audit.mjs",
     "refresh:de4c": "node scripts/de4c_refresh_de_evidence.mjs",
-    "test:de4c": "node tests/de4c_german_durability.test.js"
+    "test:de4c": "node tests/de4c_german_durability.test.js",
+    "amazon:de1:inventory": "node scripts/amazon_de1_inventory.mjs",
+    "amazon:de1:activate": "node scripts/amazon_de1_activate.mjs",
+    "test:amazon:de1": "node tests/amazon_de1_german_activation.test.js"
   },
   "keywords": [
     "stihl",

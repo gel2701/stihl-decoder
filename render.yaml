@@ -6,3 +6,9 @@ services:
     startCommand: node server.js
     plan: free
     autoDeploy: true
+    envVars:
+      # Duitsland is inhoudelijk, juridisch en technisch vrijgegeven (DE-3 55/55,
+      # DE-4 productie 35/35). Zonder deze vlag blijven de Duitse pagina's
+      # noindex en staat /de/ niet in de sitemap.
+      - key: DE_INDEX_APPROVED
+        value: true
