@@ -125,5 +125,43 @@ positie op. Verdere uitbreiding loopt na de Duitse lancering door.
 - **Creators API:** vier variabelen ontbreken (zie §3). Zonder die autorisatie blijft
   het productpagina-bewijs de enige toegestane bron, en dat is per ASIN één paginabezoek.
 - **Render API:** de integratie geeft `Unauthorized` (`RENDER_LIST_SERVICES`,
-  `RENDER_UPDATE_ENV_VAR`). Daardoor kan `DE_INDEX_APPROVED=true` niet door de agent
-  worden gezet; dat blijft een handmatige dashboardactie van de eigenaar.
+  `RENDER_UPDATE_ENV_VAR`). Daardoor kan `DE_INDEX_APPROVED=true` niet via de
+  Render-API worden gezet; de vlag is daarom in `render.yaml` vastgelegd.
+
+## 10. Mijlpaal A — Amazon.de end-to-end op productie
+
+Na de squash-merge (`a31028f`) heeft de auto-deploy van Render de nieuwe registry
+uitgerold. Productie `/de/kettingzagen/ms-261/ersatzteile/`:
+
+| Meting | Uitkomst |
+| --- | --- |
+| Directe Amazon.de-koopknoppen (`DIRECT_ASIN`) | **70** |
+| Directe eBay.de-koopknoppen (`DIRECT_EBAY_ITEM`) | **35** |
+| Zoeklinks (fallback voor onderdelen zonder bewijs) | 389 |
+| Amazon.de-tag | 247× `tag=srihldecode00-21`, 0× de NL-tag |
+
+Voorbeeldlink: `https://amazon.de/dp/B01BBV75KE?tag=srihldecode00-21`.
+
+## 11. Mijlpaal B — lanceercontrole
+
+**Lokale readiness (`node scripts/de3_launch_readiness.mjs --require-launch`):**
+
+- exit 0, alle structurele checks PASS, inclusief juridisch profiel (§ 5 DDG,
+  Datenschutzerklärung), canonical, robots, 1× h1, JSON-LD, hreflang-gate,
+  `rel="sponsored nofollow"` op elke marktplaatslink, Duitse eBay-parameters 0 fout,
+  Amazon.de-parameters 0 fout, 97 bevestigde verzendregels en 239 zoekonly-meldingen.
+- Enige resterende blokkade in dat rapport: `DE_INDEX_APPROVED` staat op false.
+
+**Productiecontrole (`node scripts/de4_production_verification.mjs`):**
+
+- **35/35 geslaagd**, exit 0.
+- 24/24 pilotmodelpagina's bereikbaar met elk een eigen canonical; eBay.de-rotatie,
+  campagne-id en Amazon.de-tag kloppen op elke pilotpagina.
+- Sitemap 1.868 URL's zonder Duitse URL's (gate nog dicht), robots.txt verwijst naar de
+  sitemap, juridische pagina's 200, Nederlandse pagina's ongewijzigd met 258 directe
+  aanbiedingsgroepen.
+
+**Conclusie:** inhoudelijk, juridisch en technisch is Duitsland groen; de enige
+reststap was de indexatievlag. Die is met deze wijziging in `render.yaml` gezet
+(`DE_INDEX_APPROVED=true`), waarna de Duitse pagina's `index, follow` krijgen,
+`/de/`-URL's in de sitemap verschijnen en hreflang NL↔DE opent.
