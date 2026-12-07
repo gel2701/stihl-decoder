@@ -1,6 +1,6 @@
 {
   "phase": "DE-3",
-  "generated_at": "2026-12-06T23:09:17.471Z",
+  "generated_at": "2026-12-07T03:16:51.406Z",
   "de_index_approved": false,
   "inventory": {
     "ebay_records": 7894,
@@ -56,6 +56,25 @@
     "operator_name": "Gellius Snippe",
     "site": "https://www.stihldecoder.nl"
   },
+  "evidence": {
+    "total": 2031,
+    "usable": 2031,
+    "expiring": 0,
+    "expired": 0,
+    "invalid": 0,
+    "due": 0,
+    "unique_items": 2031,
+    "unique_parts": 908,
+    "window_days": 14,
+    "max_age_days": 30,
+    "next_expiry": "2027-01-04T22:20:16.220Z",
+    "last_expiry": "2027-01-04T23:09:41.365Z",
+    "runway_days": 28,
+    "refresh_due": false,
+    "automatic_refresh": {
+      "status": "NOT_RUN"
+    }
+  },
   "checks": [
     {
       "id": "inventory.de_active_min",
@@ -76,6 +95,48 @@
       "id": "inventory.pilot_models",
       "ok": true,
       "detail": "Pilotmodellen = 24 (verwacht 24)"
+    },
+    {
+      "id": "evidence.de_fresh",
+      "ok": true,
+      "detail": "2031/2031 Duitse bewijzen geldig · 0 verlopen · 0 onvolledig",
+      "evidence": {
+        "total": 2031,
+        "usable": 2031,
+        "expiring": 0,
+        "expired": 0,
+        "invalid": 0,
+        "due": 0,
+        "unique_items": 2031,
+        "unique_parts": 908,
+        "window_days": 14,
+        "max_age_days": 30,
+        "next_expiry": "2027-01-04T22:20:16.220Z",
+        "last_expiry": "2027-01-04T23:09:41.365Z",
+        "runway_days": 28,
+        "refresh_due": false
+      }
+    },
+    {
+      "id": "evidence.de_refresh_runway",
+      "ok": true,
+      "detail": "Eerste bewijs verloopt 2027-01-04 (nog 28 dagen; waarschuwing onder 14)",
+      "evidence": {
+        "total": 2031,
+        "usable": 2031,
+        "expiring": 0,
+        "expired": 0,
+        "invalid": 0,
+        "due": 0,
+        "unique_items": 2031,
+        "unique_parts": 908,
+        "window_days": 14,
+        "max_age_days": 30,
+        "next_expiry": "2027-01-04T22:20:16.220Z",
+        "last_expiry": "2027-01-04T23:09:41.365Z",
+        "runway_days": 28,
+        "refresh_due": false
+      }
     },
     {
       "id": "legal.profile_complete",
@@ -363,8 +424,8 @@
     }
   ],
   "summary": {
-    "total": 53,
-    "passed": 52,
+    "total": 55,
+    "passed": 54,
     "failed": 0,
     "open_blockers": 1,
     "launch_blocked": true

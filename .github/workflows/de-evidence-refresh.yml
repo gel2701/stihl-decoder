@@ -1,0 +1,132 @@
+name: DE evidence refresh
+
+# Houdt de Duitse kooplinks duurzaam beschikbaar.
+#
+# De Duitse buy-links verschijnen alleen zolang hun `deliveryCountry:DE`-bewijs
+# vers is (30 dagen). Deze job ververst wekelijks alleen de onderdelen waarvan
+# het bewijs bijna verloopt, met de bestaande productmatches, en opent een PR
+# met het nieuwe bewijs. Zonder eBay-secrets doet de job niets en meldt dat
+# expliciet: bestaand bewijs blijft dan staan en verlopen bewijs wordt nooit als
+# actueel gepresenteerd.
+#
+# Benodigde repository-secrets:
+#   EBAY_CLIENT_ID, EBAY_CLIENT_SECRET, EBAY_EPN_CAMPAIGN_ID
+#
+# De PR wordt nooit automatisch gemerged; een groene CI + menselijke merge
+# blijft de voorwaarde.
+
+on:
+  schedule:
+    - cron: '20 4 * * 1'
+  workflow_dispatch:
+    inputs:
+      window_days:
+        description: 'Onderdelen verversen die binnen dit aantal dagen verlopen'
+        required: false
+        default: '10'
+      budget:
+        description: 'Maximaal aantal eBay Browse-calls in deze run'
+        required: false
+        default: '200'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: de-evidence-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: refresh-de-evidence
+    runs-on: ubuntu-latest
+    env:
+      EBAY_ENABLED: 'true'
+      EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+      EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+      EBAY_EPN_CAMPAIGN_ID: ${{ secrets.EBAY_EPN_CAMPAIGN_ID }}
+      DE_REFRESH_WINDOW_DAYS: ${{ github.event.inputs.window_days || '10' }}
+      DE_REFRESH_MAX_API_CALLS: ${{ github.event.inputs.budget || '200' }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies (clean checkout)
+        run: npm ci
+
+      - name: Refresh the German delivery evidence
+        run: |
+          node scripts/de4c_refresh_de_evidence.mjs \
+            --apply \
+            --window-days="$DE_REFRESH_WINDOW_DAYS" \
+            --budget="$DE_REFRESH_MAX_API_CALLS"
+
+      - name: Audit the committed evidence
+        run: node scripts/de4c_evidence_audit.mjs
+
+      - name: Summarise the run
+        run: |
+          node -e "
+          const r = require('./data/affiliate/de4c_refresh_report.json');
+          const lines = [
+            'status: ' + r.status,
+            'mode: ' + r.mode,
+            'credentials_present: ' + r.credentials.present,
+            'api_calls: ' + r.results.api_calls + '/' + r.budget.limit,
+            'items_refreshed: ' + r.results.items_refreshed,
+            'items_not_returned: ' + r.results.items_not_returned,
+            'usable_after: ' + r.evidence_after.usable + '/' + r.evidence_after.total,
+            'next_expiry_after: ' + r.evidence_after.next_expiry
+          ];
+          console.log(lines.join('\n'));
+          require('fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY, '### DE evidence refresh\n' + lines.map(l => '- ' + l).join('\n') + '\n');
+          if (r.status === 'BLOCKED_NO_CREDENTIALS') {
+            console.log('Geen eBay-API-toegang: bestaand bewijs is behouden, niets is als actueel gepresenteerd.');
+          }
+          "
+
+      - name: Open or update the refresh pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- data/affiliate/ebay_offers.json; then
+            echo 'Geen nieuw bewijs in deze run; er is geen PR nodig.' | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          branch='automation/de-evidence-refresh'
+          git config user.name 'STIHLDecoder evidence bot'
+          git config user.email 'actions@users.noreply.github.com'
+          git checkout -B "$branch"
+          git add data/affiliate/ebay_offers.json data/affiliate/de4c_refresh_report.json
+          git commit -m "chore(de-4c): refresh verified German delivery evidence"
+          git push --force-with-lease origin "$branch"
+
+          existing=$(gh pr list --head "$branch" --state open --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            echo "Bestaande pull request #$existing is bijgewerkt." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            gh pr create \
+              --base main \
+              --head "$branch" \
+              --title 'chore(de-4c): ververs geverifieerd Duits leveringsbewijs' \
+              --body "Automatische verversing van het Duitse verzendbewijs.
+
+- alleen onderdelen waarvan het bewijs binnen $DE_REFRESH_WINDOW_DAYS dagen verloopt zijn opnieuw geverifieerd;
+- nieuwe bevestiging alleen bij een HTTP 200 \`deliveryCountry:DE\`-antwoord dat de listing daadwerkelijk teruggaf;
+- productmatches, prijzen, titels en affiliate-URL's zijn ongewijzigd;
+- geen Nederlandse aanbieding is aangepast en er is geen record toegevoegd of verwijderd;
+- de audit (\`node scripts/de4c_evidence_audit.mjs\`) is groen.
+
+CI moet groen zijn voordat dit wordt gemerged." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
