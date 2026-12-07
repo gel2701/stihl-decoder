@@ -33,12 +33,17 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { EbayBrowseApiClient } from '../src/affiliate/EbayBrowseApiClient.js';
-import { buildDeQueryLadder } from '../src/affiliate/DeMarketActivation.js';
+import { buildDeQueryLadder, buildDeTitleQuery } from '../src/affiliate/DeMarketActivation.js';
+import { validateGtin } from '../src/affiliate/GtinValidator.js';
 import {
   DEFAULT_MAX_API_CALLS,
+  DEFAULT_QUERIES_PER_PART,
   DEFAULT_REFRESH_WINDOW_DAYS,
+  MAX_QUERIES_PER_PART,
+  QUOTA_RESERVE,
   applyGermanEvidenceRefreshResult,
   planGermanEvidenceRefresh,
+  planGermanRefreshCapacity,
   resolveRefreshBudget,
   summarizeGermanEvidence,
   toPartKey
@@ -56,6 +61,10 @@ function positiveInt(value, fallback = null) {
   return Number.isFinite(number) && number > 0 ? Math.floor(number) : fallback;
 }
 
+function sleep(ms) {
+  return new Promise(resolve => { setTimeout(resolve, ms); });
+}
+
 /**
  * @param {string[]} argv
  */
@@ -68,7 +77,9 @@ export function parseArgs(argv = []) {
     windowDays: DEFAULT_REFRESH_WINDOW_DAYS,
     budget: positiveInt(process.env.DE_REFRESH_MAX_API_CALLS, DEFAULT_MAX_API_CALLS),
     maxParts: null,
-    queriesPerPart: 2,
+    perDay: 'auto',
+    queriesPerPart: MAX_QUERIES_PER_PART,
+    delayMs: positiveInt(process.env.DE_REFRESH_DELAY_MS, 0) ?? 0,
     partNumbers: []
   };
   for (const raw of argv) {
@@ -80,7 +91,12 @@ export function parseArgs(argv = []) {
     else if (raw.startsWith('--window-days=')) args.windowDays = positiveInt(raw.slice('--window-days='.length), args.windowDays) ?? args.windowDays;
     else if (raw.startsWith('--budget=')) args.budget = positiveInt(raw.slice('--budget='.length), args.budget) ?? args.budget;
     else if (raw.startsWith('--parts=')) args.maxParts = positiveInt(raw.slice('--parts='.length), null);
+    else if (raw.startsWith('--per-day=')) {
+      const value = raw.slice('--per-day='.length);
+      args.perDay = value === 'all' || value === 'auto' ? value : (positiveInt(value, null) ?? args.perDay);
+    }
     else if (raw.startsWith('--queries-per-part=')) args.queriesPerPart = positiveInt(raw.slice('--queries-per-part='.length), args.queriesPerPart) ?? args.queriesPerPart;
+    else if (raw.startsWith('--delay-ms=')) args.delayMs = positiveInt(raw.slice('--delay-ms='.length), args.delayMs) ?? args.delayMs;
     else if (raw.startsWith('--part=')) {
       const part = toPartKey(raw.slice('--part='.length));
       if (part) args.partNumbers.push(part);
@@ -115,28 +131,69 @@ export function writeStoreAtomically(filePath, doc) {
 }
 
 /**
- * The query that originally proved the listing is preferred; when the group has
- * several listings the part-number query is the cheapest first attempt.
+ * Query variants for one part, cheapest and most specific first:
+ *  1. the query that originally proved a listing of this part,
+ *  2. the formatted part number, the GTIN (only when its check digit is valid),
+ *     `STIHL <part>`, the dashed form and the raw number,
+ *  3. the documented title-words rung.
+ *
+ * A part with several listings frequently needs more than one variant: the
+ * first query returns a subset, a later one returns the rest. Truncating the
+ * ladder left those listings expired forever (DE-4C P2), so every meaningful
+ * variant is kept here and the caller only stops once all targeted listings are
+ * proven or the list is exhausted.
  *
  * @param {Array<Object>} offers
- * @param {number} maxQueries
+ * @param {number} [maxQueries]
  * @returns {string[]}
  */
-function queriesForGroup(offers, maxQueries) {
-  const first = offers[0] || {};
+export function buildRefreshQueries(offers, maxQueries = MAX_QUERIES_PER_PART) {
+  const list = Array.isArray(offers) ? offers : [];
+  const first = list[0] || {};
   const part = toPartKey(first.part_number);
+  const gtin = String(first.gtin || '').trim();
+  let gtinValid = false;
+  if (gtin) {
+    try {
+      gtinValid = validateGtin(gtin).valid === true;
+    } catch {
+      gtinValid = false;
+    }
+  }
   const ladder = buildDeQueryLadder({
     partNumber: part,
     title: first.title,
-    gtin: first.gtin,
-    gtinValid: false,
-    maxQueries: Math.max(1, Math.min(4, maxQueries))
+    gtin,
+    gtinValid,
+    maxQueries: 4
   });
-  const queries = ladder.map(step => step.query).filter(Boolean);
-  if (queries.length === 0 && part.length === 11) {
-    queries.push(`${part.slice(0, 4)} ${part.slice(4, 7)} ${part.slice(7)}`);
+  const formatted = part.length === 11 ? `${part.slice(0, 4)} ${part.slice(4, 7)} ${part.slice(7)}` : part;
+  const dashed = part.length === 11 ? `${part.slice(0, 4)}-${part.slice(4, 7)}-${part.slice(7)}` : '';
+  const original = list
+    .map(offer => (offer && offer.shipping_evidence_de && typeof offer.shipping_evidence_de.query === 'string'
+      ? offer.shipping_evidence_de.query.trim()
+      : ''))
+    .filter(Boolean);
+
+  const candidates = [
+    ...original,
+    ...ladder.map(step => step.query),
+    formatted,
+    gtinValid ? gtin : '',
+    `STIHL ${part}`,
+    dashed,
+    part,
+    buildDeTitleQuery(first.title, part)
+  ];
+
+  const unique = [];
+  for (const query of candidates) {
+    const value = String(query || '').trim();
+    if (!value || unique.includes(value)) continue;
+    unique.push(value);
   }
-  return queries;
+  const limit = Math.max(1, Math.min(MAX_QUERIES_PER_PART, Math.floor(Number(maxQueries) || MAX_QUERIES_PER_PART)));
+  return unique.slice(0, limit);
 }
 
 /**
@@ -160,6 +217,9 @@ export async function runGermanEvidenceRefresh(options = {}) {
   const now = options.now ?? Date.now();
   const reportPath = options.reportPath === undefined ? REFRESH_REPORT_PATH : options.reportPath;
   const budgetRequested = positiveInt(options.budget, DEFAULT_MAX_API_CALLS) ?? DEFAULT_MAX_API_CALLS;
+  const queriesPerPart = Math.max(1, Math.min(MAX_QUERIES_PER_PART, positiveInt(options.queriesPerPart, DEFAULT_QUERIES_PER_PART) ?? DEFAULT_QUERIES_PER_PART));
+  const perDay = options.perDay ?? 'auto';
+  const delayMs = Math.max(0, positiveInt(options.delayMs, positiveInt(process.env.DE_REFRESH_DELAY_MS, 0) ?? 0) ?? 0);
 
   const doc = readStore(storePath);
   if (!doc || !Array.isArray(doc.offers)) {
@@ -173,6 +233,14 @@ export async function runGermanEvidenceRefresh(options = {}) {
     maxParts: options.maxParts ?? null,
     partNumbers: options.partNumbers || []
   });
+  // The backlog is spread over the days that are left before the earliest
+  // proof expires, so a daily run clears the 30-day cliff instead of facing it.
+  let capacity = planGermanRefreshCapacity(plan, {
+    now,
+    queriesPerPart,
+    perDay,
+    reserve: QUOTA_RESERVE
+  });
 
   const report = {
     phase: 'DE-4C',
@@ -185,6 +253,7 @@ export async function runGermanEvidenceRefresh(options = {}) {
     window_days: windowDays,
     credentials: { present: false, missing: [] },
     budget: { requested: budgetRequested, limit: 0, used: 0, source: 'NOT_RESOLVED', quota_remaining: null },
+    capacity,
     evidence_before: summaryBefore,
     evidence_after: summaryBefore,
     plan: {
@@ -192,7 +261,9 @@ export async function runGermanEvidenceRefresh(options = {}) {
       parts_due: plan.parts_due,
       parts_reused: plan.parts_fresh,
       offers_due: plan.offers_due,
-      parts_checked: 0
+      parts_planned: capacity.parts_planned,
+      parts_checked: 0,
+      parts_remaining: plan.parts_due
     },
     results: {
       api_calls: 0,
@@ -254,6 +325,22 @@ export async function runGermanEvidenceRefresh(options = {}) {
     source: budget.source,
     quota_remaining: budget.quota_remaining
   };
+  capacity = planGermanRefreshCapacity(plan, {
+    now,
+    queriesPerPart,
+    perDay,
+    reserve: QUOTA_RESERVE,
+    quota
+  });
+  // At most one part per available call: the loop itself stops on the budget,
+  // so a small budget must still be able to prove at least one part.
+  capacity.parts_planned = Math.min(capacity.parts_planned, budget.limit);
+  capacity.calls_planned = capacity.parts_planned * queriesPerPart;
+  capacity.sufficient = capacity.calls_available === null
+    ? capacity.parts_planned >= capacity.parts_per_day_required
+    : capacity.calls_planned <= capacity.calls_available;
+  report.capacity = capacity;
+  report.plan.parts_planned = capacity.parts_planned;
   if (budget.limit <= 0) {
     report.notes.push('Het beschikbare Browse-quotum staat geen verversing toe.');
     return finish('NO_BUDGET');
@@ -262,13 +349,16 @@ export async function runGermanEvidenceRefresh(options = {}) {
   let offers = doc.offers;
   let budgetUsed = 0;
   let stoppedByRateLimit = false;
+  const queue = plan.verify.slice(0, capacity.parts_planned);
 
-  for (const entry of plan.verify) {
+  for (const entry of queue) {
     if (budgetUsed >= budget.limit) break;
-    const queries = queriesForGroup(entry.offers, options.queriesPerPart ?? 2);
+    const queries = buildRefreshQueries(entry.offers, queriesPerPart);
     const partResult = {
       part_number: entry.part_number,
       reason: entry.reason,
+      single_listing: entry.single_listing === true,
+      german_buy_links: entry.german_buy_links ?? entry.offers.length,
       queries: [],
       outcome: 'NOT_CHECKED',
       items_refreshed: 0,
@@ -277,8 +367,14 @@ export async function runGermanEvidenceRefresh(options = {}) {
       error: null
     };
 
+    // Listings of this part that still lack a confirmed answer. The next query
+    // variant is only used for these, so a partial first answer never ends the
+    // work for a part with several listings and nothing is counted twice.
+    let outstanding = entry.offers.slice();
+
     for (const query of queries) {
-      if (budgetUsed >= budget.limit) break;
+      if (budgetUsed >= budget.limit || outstanding.length === 0) break;
+      if (delayMs > 0 && report.results.api_calls > 0) await sleep(delayMs);
       budgetUsed += 1;
       report.results.api_calls += 1;
       partResult.queries.push(query);
@@ -306,31 +402,45 @@ export async function runGermanEvidenceRefresh(options = {}) {
         continue;
       }
 
-      const applied = applyGermanEvidenceRefreshResult(offers, entry, answer, { now });
+      const applied = applyGermanEvidenceRefreshResult(offers, { ...entry, offers: outstanding }, answer, { now });
       offers = applied.offers;
-      if (applied.refreshed > 0) {
-        partResult.outcome = 'REFRESHED';
-        partResult.items_refreshed = applied.refreshed;
-        partResult.items_not_returned = applied.not_returned;
-        partResult.http_status = 200;
-        report.results.items_refreshed += applied.refreshed;
-        report.results.items_not_returned += applied.not_returned;
-        report.results.parts_refreshed += 1;
-        break;
-      }
-      partResult.outcome = 'NOT_RETURNED';
+      const returned = new Set((Array.isArray(answer.items) ? answer.items : [])
+        .map(item => (item && typeof item === 'object' ? String(item.item_id || '') : ''))
+        .filter(Boolean));
+      const provenNow = outstanding.filter(offer => returned.has(String(offer.item_id || '')));
+      outstanding = outstanding.filter(offer => !returned.has(String(offer.item_id || '')));
       partResult.http_status = 200;
-      partResult.items_not_returned = applied.not_returned;
+      if (provenNow.length > 0) {
+        partResult.items_refreshed += provenNow.length;
+        report.results.items_refreshed += provenNow.length;
+        partResult.outcome = outstanding.length === 0 ? 'REFRESHED' : 'PARTIAL';
+      } else if (partResult.outcome !== 'PARTIAL') {
+        partResult.outcome = 'NOT_RETURNED';
+      }
     }
 
+    partResult.items_not_returned = outstanding.length;
+    report.results.items_not_returned += outstanding.length;
+    if (partResult.items_refreshed > 0) report.results.parts_refreshed += 1;
     report.plan.parts_checked += 1;
     report.parts.push(partResult);
     if (stoppedByRateLimit) break;
   }
+  report.plan.parts_remaining = Math.max(0, plan.parts_due - report.results.parts_refreshed);
 
   report.results.rate_limited = stoppedByRateLimit;
   report.budget.used = budgetUsed;
   report.evidence_after = summarizeGermanEvidence(offers, { now, windowDays });
+
+  if (capacity.sufficient === false) {
+    report.notes.push(`Het beschikbare Browse-quotum (${capacity.quota_remaining}, reserve ${capacity.reserve}) is kleiner dan de ${capacity.calls_planned} calls die deze dag nodig zijn; ${report.plan.parts_remaining} onderdelen blijven voor de volgende run.`);
+  }
+  if (stoppedByRateLimit) {
+    report.notes.push('De API gaf HTTP 429: de run is gestopt en de resterende onderdelen wachten op de volgende run (cooldown).');
+  }
+  if (report.plan.parts_remaining > 0) {
+    report.notes.push(`Herstartbaar: nog ${report.plan.parts_remaining} van ${plan.parts_due} onderdelen te verversen; opnieuw bevestigd bewijs wordt bij de volgende run overgeslagen.`);
+  }
 
   if (report.results.items_refreshed > 0 && apply) {
     const nextDoc = {
@@ -368,7 +478,9 @@ async function main() {
       windowDays: args.windowDays,
       budget: args.budget,
       maxParts: args.maxParts,
+      perDay: args.perDay,
       queriesPerPart: args.queriesPerPart,
+      delayMs: args.delayMs,
       partNumbers: args.partNumbers,
       reportPath: args.reportPath
     });
@@ -391,6 +503,8 @@ async function main() {
   console.log(`Store:         ${report.store_path}`);
   console.log(`Bewijs vooraf: ${before.usable}/${before.total} bruikbaar · verloopt ${before.next_expiry || 'n.v.t.'} · ${before.expired} verlopen · ${before.invalid} onvolledig`);
   console.log(`Te verversen:  ${report.plan.parts_due} onderdelen (${report.plan.offers_due} aanbiedingen), ${report.plan.parts_reused} onderdelen nog ruim geldig`);
+  const cap = report.capacity;
+  console.log(`Capaciteit:    ${cap.parts_planned} onderdelen gepland · ${cap.parts_per_day_required}/dag nodig · ${cap.parts_per_day_sustainable}/dag houdbaar · ${cap.days_left === null ? 'geen einddatum' : `nog ${cap.days_left} dagen tot ${String(cap.earliest_expiry).slice(0, 10)}`} · quotum ${cap.sufficient === null ? 'onbekend' : (cap.sufficient ? 'voldoende' : 'onvoldoende')}`);
   console.log(`API:           ${report.results.api_calls} calls van budget ${report.budget.limit} (${report.budget.source}${report.budget.quota_remaining === null ? '' : `, resterend quotum ${report.budget.quota_remaining}`})`);
   console.log(`Resultaat:     ${report.results.items_refreshed} aanbiedingen opnieuw bevestigd, ${report.results.items_not_returned} niet teruggezien`);
   if (report.store_written) console.log(`Geschreven:    ${report.store_path}${report.backup_path ? ` (backup: ${path.basename(report.backup_path)})` : ''}`);

@@ -139,6 +139,21 @@ function titleQuery(title, part) {
  * @param {number} [params.maxQueries=3]
  * @returns {Array<{ strategy: string, query: string }>}
  */
+/**
+ * The title-words rung of the ladder, exported so a caller that needs every
+ * variant (for example the evidence refresh) can address it on its own instead
+ * of duplicating the token rules here.
+ *
+ * @param {string} title
+ * @param {string} partNumber
+ * @returns {string} empty when the title has no usable token
+ */
+export function buildDeTitleQuery(title, partNumber) {
+  const part = String(partNumber || '').replace(/[\s-]/g, '');
+  if (!/^\d{11}$/.test(part)) return '';
+  return titleQuery(title, part);
+}
+
 export function buildDeQueryLadder(params = {}) {
   const part = String(params.partNumber || '').replace(/[\s-]/g, '');
   if (!/^\d{11}$/.test(part)) return [];
