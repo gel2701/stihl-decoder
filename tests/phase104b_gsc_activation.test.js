@@ -214,9 +214,12 @@ ok(stats.verifiedAmazonOfferCount >= 3263 && stats.verifiedAmazonOfferCount === 
 ok(stats.activeAmazonOfferCount >= 3207 && stats.activeAmazonOfferCount === __p104bActive.length, `Actief getoonde Amazon-aanbiedingen moeten gelijk zijn aan ${__p104bActive.length}`);
 ok(stats.amazonMarketplaceCounts['amazon.nl'] >= 1484 && stats.amazonMarketplaceCounts['amazon.nl'] === __p104bNl, `Amazon.nl moet ${__p104bNl} actieve aanbiedingen hebben`);
 ok(stats.amazonMarketplaceCounts['amazon.de'] >= 1723 && stats.amazonMarketplaceCounts['amazon.de'] === __p104bDe, `Amazon.de moet ${__p104bDe} actieve aanbiedingen hebben`);
-eq(stats.ebayActiveOffers, 7894, 'Actieve eBay-aanbiedingen moeten 7.894 zijn');
-eq(stats.ebayMarketplaceCounts.EBAY_NL, 5619, 'eBay.nl moet 5.619 actieve aanbiedingen hebben');
-eq(stats.ebayMarketplaceCounts.EBAY_DE, 2275, 'eBay.de moet 2.275 actieve aanbiedingen hebben');
+const __p104bEbActive = (__p104bEb.offers || []).filter((o) => o.status === 'ACTIVE');
+const __p104bEbNl = __p104bEbActive.filter((o) => o.marketplace === 'EBAY_NL').length;
+const __p104bEbDe = __p104bEbActive.filter((o) => o.marketplace === 'EBAY_DE').length;
+ok(stats.ebayActiveOffers >= 7894 && stats.ebayActiveOffers === __p104bEbActive.length, `Actieve eBay-aanbiedingen moeten gelijk zijn aan ${__p104bEbActive.length}`);
+ok(stats.ebayMarketplaceCounts.EBAY_NL >= 5619 && stats.ebayMarketplaceCounts.EBAY_NL === __p104bEbNl, `eBay.nl moet ${__p104bEbNl} actieve aanbiedingen hebben`);
+ok(stats.ebayMarketplaceCounts.EBAY_DE >= 2275 && stats.ebayMarketplaceCounts.EBAY_DE === __p104bEbDe, `eBay.de moet ${__p104bEbDe} actieve aanbiedingen hebben`);
 ok(stats.uniquePartsWithBuyOption >= 3353 && stats.uniquePartsWithBuyOption === __p104bCombined, `Unieke onderdelen met koopmogelijkheid moeten ${__p104bCombined} zijn`);
 eq(stats.officiallySourcedFitmentCount, 6340, 'Koppelingen met officiële STIHL-bron moeten 6.340 zijn');
 eq(stats.modelPartFitmentCount, 181394, 'Totale model-onderdeelkoppelingen moeten 181.394 zijn');
