@@ -30,7 +30,7 @@ import { renderPrivacyPolicyHtml } from './src/components/PrivacyPolicyTemplate.
 import { PartCatalogResolver } from './src/parts/PartCatalogResolver.js';
 import { PartNormalizer } from './src/parts/PartNormalizer.js';
 import { renderGuidePageHtml } from './src/components/GuidePageTemplate.js';
-import { generateSitemapXml, generateRobotsTxt } from './src/components/SitemapGenerator.js';
+import { generateSitemapXml, generateSitemapIndexXml, generateNlSitemapXml, generateDeSitemapXml, generateRobotsTxt } from './src/components/SitemapGenerator.js';
 import { generateSeoAuditReport } from './src/components/SeoAuditEngine.js';
 import { renderInternalQualityDashboardHtml } from './src/components/InternalQualityDashboardTemplate.js';
 import { measureCatalogCoverage } from './scripts/measure_catalog_coverage.mjs';
@@ -394,9 +394,16 @@ const server = http.createServer(async (req, res) => {
   // 0. Render Alignment: Node.js serves 200 OK directly for all incoming requests.
   // Host redirects (apex -> www) are handled cleanly by Render Edge CDN without application-level conflict.
 
-  // 1. Dynamic Route: GET /sitemap.xml
-  if (pathname === '/sitemap.xml') {
-    const sitemapXml = generateSitemapXml(PRIMARY_ORIGIN, database);
+  // 1. Dynamic Routes: sitemaps (Phase DE-6).
+  //    /sitemap.xml      sitemap index -> /sitemap-nl.xml + /de/sitemap.xml
+  //    /sitemap-nl.xml   exclusively Dutch indexable URLs
+  //    /de/sitemap.xml   exclusively German indexable URLs
+  if (pathname === '/sitemap.xml' || pathname === '/sitemap-nl.xml' || pathname === '/de/sitemap.xml') {
+    const sitemapXml = pathname === '/sitemap.xml'
+      ? generateSitemapIndexXml(PRIMARY_ORIGIN, database)
+      : (pathname === '/sitemap-nl.xml'
+        ? generateNlSitemapXml(PRIMARY_ORIGIN, database)
+        : generateDeSitemapXml(PRIMARY_ORIGIN, database));
     res.writeHead(200, { 'Content-Type': 'application/xml; charset=UTF-8', 'X-Robots-Tag': 'noindex' });
     res.end(sitemapXml);
     return;

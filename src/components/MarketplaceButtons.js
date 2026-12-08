@@ -95,9 +95,11 @@ function renderSingleButton(offer, ctx, tier = 'primary', offerPosition = 1) {
     onclickAttr = `if(window.handleAffiliateClick){window.handleAffiliateClick(this, event, {provider: '${escapeJsStr(provider)}', marketplace: '${escapeJsStr(marketplace)}', part_number: '${escapeJsStr(partNumber)}', offer_type: '${escapeJsStr(offerType)}', link_type: '${isDirect ? 'DIRECT_OFFER' : 'SEARCH_FALLBACK'}', offer_position: ${posNum}, asin_if_known: '${escapeJsStr(offer.asin || '')}', product_verified: ${isDirect}, page_path: window.location.pathname, section_context: '${escapeJsStr(sectionContext)}'${modelProp}${oemProp}});} `;
   }
 
+  // Touch target: every buy/search button is at least 44 px high, so the parts
+  // pages stay usable on a phone without shrinking the button text.
   const sizeClass = compact
-    ? (tier === 'primary' ? 'px-3 py-2 text-xs min-h-[38px]' : 'px-2.5 py-1.5 text-2xs min-h-[36px]')
-    : (tier === 'primary' ? 'px-3.5 py-2 text-xs min-h-[44px]' : 'px-2.5 py-1.5 text-2xs min-h-[40px]');
+    ? (tier === 'primary' ? 'px-3 py-2 text-xs min-h-[44px]' : 'px-2.5 py-1.5 text-2xs min-h-[44px]')
+    : (tier === 'primary' ? 'px-3.5 py-2 text-xs min-h-[44px]' : 'px-2.5 py-1.5 text-2xs min-h-[44px]');
 
   let colorClass;
   if (isDirect && tier === 'primary') {

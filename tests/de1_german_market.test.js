@@ -221,7 +221,9 @@ test('market URL validation rejects a Dutch tag on a German link and vice versa'
 test('German pilot selects existing, documented models only', () => {
   const published = getDePublishedModels(database);
   assert.equal(published.length, DE_PILOT_MODELS.length);
-  assert.ok(published.length >= 20 && published.length <= 30, 'pilot must stay between 20 and 30 models');
+  // Phase DE-6 grew the published German catalog in controlled batches: 24 at
+  // launch, 36 after the first expansion. The bound keeps the list deliberate.
+  assert.ok(published.length >= 20 && published.length <= 60, 'German catalog must stay between 20 and 60 models');
   for (const model of published) {
     assert.ok(getDeModelPath(model), `${model.model_name} must have a German path`);
     assert.ok(getDeModelPartsPath(model), `${model.model_name} must have a German parts path`);
