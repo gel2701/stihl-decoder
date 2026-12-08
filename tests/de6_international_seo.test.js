@@ -38,6 +38,7 @@ const {
 } = await import('../src/i18n/dePublication.js');
 const { renderGermanModelPage, renderGermanModelPartsPage } = await import('../src/components/de/GermanPages.js');
 const { renderModelPageHtml } = await import('../src/components/ModelPageTemplate.js');
+const { renderModelPartsPageHtml } = await import('../src/components/ModelPartsPageTemplate.js');
 const {
   generateSitemapXml,
   generateSitemapIndexXml,
@@ -217,6 +218,11 @@ test('German parts pages declare their own German URL as the de-DE alternate', (
     assert.equal(byLang['de-DE'], partsUrl, `${model.slug}: de-DE alternate must be the German parts URL`);
     assert.equal(byLang['nl-NL'], `${BASE}/${model.category_slug}/${model.slug}/onderdelen/`);
     assert.equal(byLang['x-default'], `${BASE}/${model.category_slug}/${model.slug}/onderdelen/`);
+
+    // The Dutch parts page must point back at the German "/ersatzteile/" page.
+    const nlHtml = renderModelPartsPageHtml(model, database, BASE);
+    const nlAlternates = Object.fromEntries(alternateLinks(headBlock(nlHtml)).map(link => [link.hreflang, link.href]));
+    assert.equal(nlAlternates['de-DE'], partsUrl, `${model.slug}: the Dutch parts page must point back to the German parts URL`);
   }
 });
 
