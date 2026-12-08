@@ -23,7 +23,6 @@ import { PartNameNormalizer } from '../parts/PartNameNormalizer.js';
 import { getPartAffiliateOffers } from '../search/IntelligentPartsSearchEngine.js';
 import { renderMultiMarketplaceButtonsHtml } from './MarketplaceButtons.js';
 import { getDeModelPartsPath, isDeIndexApproved } from '../i18n/dePublication.js';
-import { buildAlternatePaths } from '../i18n/locales.js';
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
 
 function renderSafeTechnicalValue(model, field, database, formatter) {
@@ -106,11 +105,13 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
   });
 
   // The German parts page only exists for pilot models; hreflang stays closed
-  // until German indexation is approved.
+  // until German indexation is approved. The German alternate is the real
+  // "/ersatzteile/" path: deriving it from the Dutch "/onderdelen/" segment would
+  // advertise a German URL that does not exist (DE-7).
   const dePartsPath = getDeModelPartsPath(model);
   const nlPartsPath = getSafeModelPath(model) ? `${getSafeModelPath(model)}onderdelen/` : null;
   const alternatePaths = isDeIndexApproved() && dePartsPath && nlPartsPath
-    ? buildAlternatePaths(nlPartsPath)
+    ? { 'nl-NL': nlPartsPath, 'de-DE': dePartsPath }
     : null;
 
   const seoMetaHtml = renderSeoMeta({
