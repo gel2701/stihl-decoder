@@ -402,15 +402,22 @@ async function main() {
     .map(twin => twin.slug);
   record('live.nl_twins.hreflang', missingNlAlternates.length === 0,
     missingNlAlternates.length === 0
-      ? '24/24 Nederlandse tweelingen verwijzen met hreflang de-DE naar de Duitse pagina'
+      ? 'elke Nederlandse tweeling verwijst met hreflang de-DE naar de Duitse pagina'
       : `ontbreekt op ${missingNlAlternates.join(', ')}`);
 
   // 4. Sitemap: German URLs present, clean (no query, no search/decoder) and live.
+  // Phase DE-6 split the sitemap: /sitemap.xml is now the index, the German URLs
+  // live in /de/sitemap.xml. Both are checked so this audit keeps its meaning.
   const sitemap = await fetchPage(`${BASE_URL}/sitemap.xml`, { timeoutMs: 60000, language: 'nl-NL' });
-  const sitemapUrls = [...String(sitemap.html || '').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => decodeEntities(match[1]));
+  const indexUrls = [...String(sitemap.html || '').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => decodeEntities(match[1]));
+  record('live.sitemap.status', sitemap.status === 200, `HTTP ${sitemap.status}, ${indexUrls.length} sitemapverwijzingen`);
+  record('live.sitemap.index_references_language_sitemaps',
+    indexUrls.includes(`${BASE_URL}/sitemap-nl.xml`) && indexUrls.includes(`${BASE_URL}/de/sitemap.xml`),
+    indexUrls.join(', '));
+  const deSitemap = await fetchPage(`${BASE_URL}/de/sitemap.xml`, { timeoutMs: 60000 });
+  const sitemapUrls = [...String(deSitemap.html || '').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => decodeEntities(match[1]));
   const sitemapDeUrls = sitemapUrls.filter(url => url.includes('/de/'));
-  record('live.sitemap.status', sitemap.status === 200, `HTTP ${sitemap.status}, ${sitemapUrls.length} URL's`);
-  record('live.sitemap.de_urls', sitemapDeUrls.length >= 24, `${sitemapDeUrls.length} Duitse URL's in de sitemap`);
+  record('live.sitemap.de_urls', deSitemap.status === 200 && sitemapDeUrls.length >= 24, `${sitemapDeUrls.length} Duitse URL's in de sitemap`);
   const dirtyDeUrls = sitemapDeUrls.filter(url => url.includes('?')
     || /\/de\/(modelle|seriennummer)\/?(?:$|\?)/.test(url));
   record('live.sitemap.only_indexable', dirtyDeUrls.length === 0,
@@ -418,7 +425,7 @@ async function main() {
   const missingSitemapPages = modelPaths.filter(entry => !sitemapDeUrls.includes(`${BASE_URL}${entry.dePath}`)
     || !sitemapDeUrls.includes(`${BASE_URL}${entry.dePartsPath}`));
   record('live.sitemap.model_coverage', missingSitemapPages.length === 0,
-    missingSitemapPages.length === 0 ? 'alle 24 model- en onderdelenpagina\'s staan in de sitemap' : `ontbreekt: ${missingSitemapPages.map(entry => entry.slug).join(', ')}`);
+    missingSitemapPages.length === 0 ? `alle ${modelPaths.length} model- en onderdelenpagina\'s staan in de sitemap` : `ontbreekt: ${missingSitemapPages.map(entry => entry.slug).join(', ')}`);
 
   const sitemapSamples = await mapLimited(sitemapDeUrls.slice(0, 8), 4, async (url) => {
     const page = await fetchPage(url);

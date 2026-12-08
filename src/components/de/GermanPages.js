@@ -22,7 +22,8 @@ import {
   getDeFactoryCountryLabel,
   getDeFuelTypeLabel,
   hasMachineSerial,
-  isDePilotModel
+  isDePilotModel,
+  getDeEvidenceStatusLabel
 } from '../../i18n/dePublication.js';
 import { getSafeModelSlug, getSafeCategorySlug } from '../../publicationRules.js';
 import { PartCatalogResolver } from '../../parts/PartCatalogResolver.js';
@@ -415,7 +416,7 @@ export function renderGermanModelPage(model, database = {}) {
 
     <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-2 text-xs">
       <h2 class="text-lg font-bold text-white">${escapeHtml(t('model.evidenceNote'))}</h2>
-      <p class="text-gray-300">${escapeHtml(t('common.sourceLabel'))}: <span class="font-mono text-gray-200">${escapeHtml(model.data_status || 'UNKNOWN')}</span></p>
+      <p class="text-gray-300">${escapeHtml(t('common.sourceLabel'))}: <span class="text-gray-200 font-semibold" data-source-status="${escapeHtml(model.data_status || 'UNKNOWN')}">${escapeHtml(getDeEvidenceStatusLabel(model.data_status))}</span></p>
       ${model.provenance?.source_title ? `<p class="text-gray-400 text-2xs">${escapeHtml(model.provenance.source_title)}</p>` : ''}
       <p class="text-2xs text-gray-500 leading-relaxed">${escapeHtml(t('footer.disclaimer'))}</p>
     </section>
