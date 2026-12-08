@@ -310,7 +310,7 @@ test('German buy buttons get German tooltips and never advertise Dutch delivery'
     marketplace: 'amazon.de',
     is_direct: true,
     is_genuine_oem: true,
-    url: 'https://www.amazon.de/dp/B000TEST01?tag=srihldecode00-21',
+    url: 'https://www.amazon.de/gp/product/B000TEST01?tag=srihldecode00-21',
     part_number: '1121 021 0800',
     raw_product_title: 'STIHL Zündkerze'
   };
