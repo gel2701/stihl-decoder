@@ -1,0 +1,196 @@
+{
+  "schema_version": "wave7-amazon-sprint-v1",
+  "generated_at": "2026-12-08T21:01:30.081Z",
+  "mode": "live",
+  "workqueue_snapshot": {
+    "total_catalog_parts": 18480,
+    "state_counts": {
+      "LIVE_BUYABLE": 412,
+      "ACTIVE_EBAY_ONLY": 1382,
+      "ACTIVE_AMAZON_ONLY": 1759,
+      "ZERO_LINK_HIGH_DEMAND": 1277,
+      "DEMOTED_OR_BROKEN_LINK": 17,
+      "PENDING_EVIDENCE_INCOMPLETE": 9,
+      "UNCHECKED_OR_DEAD_SPLIT": 13624,
+      "REJECTED_OR_INCORRECT_MATCH": 0
+    },
+    "unchecked_or_dead_substatuses": {
+      "NOT_YET_CHECKED": 13622,
+      "EVIDENCE_EXPIRED": 0,
+      "TEMPORARILY_UNREACHABLE": 0,
+      "MARKETPLACE_BLOCKED": 0,
+      "CONFIRMED_UNAVAILABLE": 2
+    },
+    "tier_counts": {
+      "BROKEN_OR_DEMOTED_HIGH_VALUE": 17,
+      "SERVICE_KIT_ZERO_LINK": 14,
+      "HIGH_YIELD_MAINTENANCE_REPAIR": 1407,
+      "GSC_AND_SEO_DEMAND_ZERO_LINK": 161,
+      "UNVETTED_BRAND_CORROBORATION": 0,
+      "UNCHECKED_OR_DEAD_RECHECK": 13322,
+      "SINGLE_PROVIDER_UPGRADE": 3141,
+      "REMAINING_UNLINKED_CATALOG": 6
+    },
+    "unlinked_service_kits_total": 40
+  },
+  "live_probe": {
+    "dpProbed": 138,
+    "searchesRun": 64,
+    "liveHits": 78,
+    "liveChecks": 138,
+    "blockedRoutes": []
+  },
+  "before": {
+    "active_total": 3445,
+    "active_nl": 1617,
+    "active_de": 1828,
+    "unique_parts": 2171
+  },
+  "after": {
+    "active_total": 3446,
+    "active_nl": 1617,
+    "active_de": 1829,
+    "unique_parts": 2171
+  },
+  "delta_active_offers": 1,
+  "delta_unique_amazon_parts": 0,
+  "first_purchase_new_zero_link_parts": 0,
+  "newly_activated_count": 1,
+  "rejected_reasons_top15": [
+    [
+      "UNCHECKED_OR_DEAD",
+      68862
+    ],
+    [
+      "NO_MPN_OR_GTIN",
+      61405
+    ],
+    [
+      "COMPLETE_MACHINE_NOT_PART",
+      3316
+    ],
+    [
+      "AMBIGUOUS_SHORT_TITLE",
+      2381
+    ],
+    [
+      "NON_STIHL_PRODUCT",
+      1731
+    ],
+    [
+      "CONFLICTING_MPN",
+      1092
+    ],
+    [
+      "MULTIPACK_EXTRA",
+      350
+    ],
+    [
+      "UNVETTED_BRAND_HELD",
+      186
+    ],
+    [
+      "FIT:MULTIPACK_COUNT_EXPLICIT",
+      62
+    ],
+    [
+      "WAVE6A_BLOCKED_PAIR",
+      51
+    ],
+    [
+      "BAD_OR_MISSING_BRAND",
+      26
+    ],
+    [
+      "FIT:COMPONENT_TYPE_MISMATCH (expected spring)",
+      13
+    ],
+    [
+      "FIT:MULTIPACK_TITLE (2x)",
+      12
+    ],
+    [
+      "FIT:COMPONENT_TYPE_MISMATCH (expected piston)",
+      10
+    ],
+    [
+      "FIT:COMPONENT_TYPE_MISMATCH (single gasket vs kit)",
+      7
+    ]
+  ],
+  "unvetted_remaining_top15": [
+    [
+      "eMagTech",
+      9
+    ],
+    [
+      "UYTGFO",
+      7
+    ],
+    [
+      "ISQJPVF",
+      7
+    ],
+    [
+      "Comcapy",
+      6
+    ],
+    [
+      "SG Store",
+      5
+    ],
+    [
+      "PEGGYLIN",
+      5
+    ],
+    [
+      "VGOL",
+      5
+    ],
+    [
+      "DORFEY",
+      4
+    ],
+    [
+      "SAANICH",
+      4
+    ],
+    [
+      "HOHMI",
+      4
+    ],
+    [
+      "LATOOR",
+      4
+    ],
+    [
+      "RUURUU",
+      3
+    ],
+    [
+      "YAMASCO",
+      3
+    ],
+    [
+      "LXJBJHGLZLD",
+      3
+    ],
+    [
+      "JINFOLI",
+      3
+    ]
+  ],
+  "consistency_violations": 0,
+  "activated": [
+    {
+      "part_number": "11300074101",
+      "asin": "B094YS13QF",
+      "marketplace": "amazon.de",
+      "brand": "Stihl",
+      "part_name": "Service Kit 7 (Air Filter Fleece, Spark Plug Bosch WSR6F, Fuel Pickup Body)",
+      "tier": "Amazon_Only_Upgrade_Ebay",
+      "is_new_amazon_part": false,
+      "package_class": "SERVICE_KIT"
+    }
+  ]
+}

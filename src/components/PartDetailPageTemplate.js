@@ -570,6 +570,47 @@ ${supersessionHtml}
     </section>
     `;})() : ''}
 
+    <!-- Wave 7: Compact correction / wrong-offer reporting action (logged to /api/v1/feedback, never auto-deactivates) -->
+    <section class="bg-gray-900/40 border border-gray-800 rounded-2xl p-4 text-xs" data-part-feedback-section="wave7">
+      <details>
+        <summary class="cursor-pointer font-semibold text-gray-300 hover:text-orange-400 flex items-center justify-between gap-2 list-none">
+          <span>Verkeerd onderdeel of verkeerde aanbieding melden</span>
+          <span class="text-2xs text-gray-400 font-normal">Wordt beoordeeld vóór eventuele aanpassing</span>
+        </summary>
+        <form id="part-mismatch-report-form" class="mt-4 space-y-3 border-t border-gray-800 pt-3" onsubmit="return window.submitPartMismatchReport ? window.submitPartMismatchReport(event) : false;">
+          <input type="hidden" name="part_number" value="${resolved.part_number}">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="report-issue-category" class="block text-2xs text-gray-400 mb-1">Type melding</label>
+              <select id="report-issue-category" name="issue_category" class="w-full rounded-lg bg-gray-950 border border-gray-700 px-3 py-2 text-xs text-gray-100">
+                <option value="wrong_offer">Aanbieding toont ander onderdeel / andere maat</option>
+                <option value="wrong_part">Onderdeelnaam of modelkoppeling klopt niet</option>
+                <option value="no_nl_shipping">Aanbieder levert niet naar Nederland</option>
+                <option value="broken_link">Link werkt niet of product niet meer beschikbaar</option>
+                <option value="other">Overige correctie</option>
+              </select>
+            </div>
+            <div>
+              <label for="report-marketplace" class="block text-2xs text-gray-400 mb-1">Betrokken aanbieder (optioneel)</label>
+              <input id="report-marketplace" name="marketplace" type="text" maxlength="60" placeholder="Bijv. amazon.nl, amazon.de, ebay.nl of ASIN/item-ID" class="w-full rounded-lg bg-gray-950 border border-gray-700 px-3 py-2 text-xs text-gray-100">
+            </div>
+          </div>
+          <div>
+            <label for="report-message" class="block text-2xs text-gray-400 mb-1">Korte toelichting (minimaal 10 tekens)</label>
+            <textarea id="report-message" name="message" required minlength="10" maxlength="2000" rows="2" placeholder="Beschrijf kort wat er niet klopt bij onderdeelnummer ${formattedPartNo}..." class="w-full rounded-lg bg-gray-950 border border-gray-700 px-3 py-2 text-xs text-gray-100"></textarea>
+          </div>
+          <label class="flex items-start gap-2 text-2xs text-gray-300 cursor-pointer">
+            <input id="report-consent" name="consent" type="checkbox" required class="mt-0.5 rounded border-gray-600 bg-gray-950 text-orange-500">
+            <span>Ik geef toestemming om deze correctiemelding zonder persoonsgegevens op te slaan ter controle (zie <a href="/privacy" class="text-orange-400 underline">privacybeleid</a>).</span>
+          </label>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="submit" class="px-4 py-2 rounded-lg bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs transition">Melding versturen</button>
+            <span id="part-mismatch-report-status" class="text-2xs text-gray-400" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </details>
+    </section>
+
     <!-- Compatibility warning directly below the purchase options -->
     <section class="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-5 text-xs text-amber-200 space-y-2">
       <h2 class="font-bold text-amber-400 text-sm">Controleer compatibiliteit vóór aankoop</h2>
@@ -613,6 +654,32 @@ ${supersessionHtml}
         </div>
       </div>
     </section>
+
+    ${(() => {
+      const variantsSet = new Set();
+      const configSet = new Set();
+      for (const m of compatibleModels) {
+        for (const v of (m.variants || [])) variantsSet.add(v);
+        for (const c of (m.configurations || [])) configSet.add(c);
+      }
+      const sectionNames = Array.from(sectionMap.keys());
+      const seriesPrefix = resolved.part_number.slice(0, 4);
+      const isMaintenanceRole = /\b(?:luchtfilter|air\s*filter|brandstoffilter|fuel\s*filter|bougie|spark\s*plug|service\s*kit|onderhouds?set|startkoord|starter|membraan|diaphragm|carburateur|carburett?or|kettingwiel|sprocket|koppelingstrommel|clutch|keerring|oil\s*seal|zuigerveer|piston\s*ring)\b/i.test(displayPartName || '');
+      if (compatibleModels.length === 0 && sectionNames.length === 0 && !isMaintenanceRole) return '';
+      return `
+    <!-- Wave 7: Verified Technical Application & Revision Context -->
+    <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-3 text-xs" data-part-guidance="wave7">
+      <h2 class="text-base font-bold text-white">Toepassing, variantcontrole &amp; onderhoudscontext</h2>
+      <div class="space-y-2 text-gray-300 leading-relaxed">
+        ${sectionNames.length > 0 ? `<p>Dit onderdeel maakt binnen de onderzochte STIHL-onderdelenlijsten deel uit van de bouwgroepen <strong>${sectionNames.slice(0, 4).join(', ')}</strong>${sectionNames.length > 4 ? ` (+${sectionNames.length - 4} overige)` : ''}.</p>` : ''}
+        ${(variantsSet.size > 0 || configSet.size > 0) ? `<p>Bij gekoppelde machines zijn specifieke uitvoeringen gedocumenteerd (${variantsSet.size > 0 ? `varianten: ${Array.from(variantsSet).slice(0, 5).join(', ')}` : ''}${variantsSet.size > 0 && configSet.size > 0 ? '; ' : ''}${configSet.size > 0 ? `configuraties: ${Array.from(configSet).slice(0, 5).join(', ')}` : ''}). Controleer altijd het typeplaatje en het serienummer voordat je bestelt.</p>` : ''}
+        ${isMaintenanceRole ? `<p>Bij dit slijtage- of onderhoudsonderdeel adviseren werkplaatshandboeken om omliggende pakkingen, slangen, filters of vergelijkbare slijtdelen uit dezelfde onderhoudsbeurt gelijktijdig te controleren.</p>` : ''}
+        <p class="text-2xs text-gray-400">
+          Gerelateerde onderdelen binnen dezelfde onderdelenserie bekijken: <a href="/onderdeelnummer/stihl-${seriesPrefix}/" class="text-orange-400 font-semibold hover:underline">STIHL serie ${seriesPrefix} →</a>
+        </p>
+      </div>
+    </section>`;
+    })()}
 
 
     ${(resolved.technical_profile?.supersession?.public_active && resolved.technical_profile.supersession.applicability !== 'EVIDENCE_ONLY_SCOPE_UNRESOLVED') ? `
@@ -798,7 +865,7 @@ ${supersessionHtml}
           var placement = data.placement || (Boolean(data.product_verified) ? 'verified_product_card' : 'search_fallback');
           var eventId = 'aff_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
           var offerPosition = (data && data.offer_position != null) ? Number(data.offer_position) : null;
-          var linkType = (data && data.link_type) || ((data && data.offer_type === 'SEARCH_LINK') ? ('SEARCH_' + 'FALLBACK') : 'DIRECT_OFFER');
+          var linkType = (data && data.link_type) || ((data && data.offer_type === 'SEARCH_LINK') ? 'SEARCH_FALLBACK' : 'DIRECT_OFFER');
           var isGenuineOem = (data && typeof data.is_genuine_oem === 'boolean') ? data.is_genuine_oem : (data && data.condition === 'ORIGINAL' ? true : null);
           var packageClass = (data && data.package_class) || null;
           var payload = JSON.stringify({
@@ -860,6 +927,59 @@ ${supersessionHtml}
         } catch (err) {
           // Fail-open: tracking failure must never prevent navigation
         }
+      };
+
+      window.submitPartMismatchReport = async function(ev) {
+        if (ev && ev.preventDefault) ev.preventDefault();
+        var form = document.getElementById('part-mismatch-report-form');
+        var statusEl = document.getElementById('part-mismatch-report-status');
+        if (!form || !statusEl) return false;
+        var category = (form.querySelector('[name="issue_category"]') || {}).value || 'wrong_offer';
+        var marketplace = (form.querySelector('[name="marketplace"]') || {}).value || '';
+        var messageEl = form.querySelector('[name="message"]');
+        var rawMsg = messageEl ? messageEl.value.trim() : '';
+        var consentChecked = Boolean((form.querySelector('[name="consent"]') || {}).checked);
+        var partNo = (form.querySelector('[name="part_number"]') || {}).value || '';
+        if (!consentChecked) {
+          statusEl.textContent = 'Vink eerst het toestemmingsvakje aan.';
+          statusEl.className = 'text-2xs text-amber-300';
+          return false;
+        }
+        if (rawMsg.length < 10) {
+          statusEl.textContent = 'Vul een toelichting van minimaal 10 tekens in.';
+          statusEl.className = 'text-2xs text-amber-300';
+          return false;
+        }
+        statusEl.textContent = 'Melding versturen...';
+        statusEl.className = 'text-2xs text-gray-300';
+        try {
+          var res = await fetch('/api/v1/feedback', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              type: 'correctie',
+              part_number: partNo,
+              marketplace: marketplace || null,
+              issue_category: category,
+              message: '[' + category + (marketplace ? ' @ ' + marketplace : '') + '] ' + rawMsg,
+              consent: true,
+              page_url: window.location.pathname
+            })
+          });
+          var body = await res.json().catch(function() { return {}; });
+          if (res.ok && body.success) {
+            statusEl.textContent = 'Bedankt — je melding is geregistreerd voor beoordeling.';
+            statusEl.className = 'text-2xs text-emerald-300';
+            form.reset();
+          } else {
+            statusEl.textContent = (body && body.error) ? body.error : 'Opslaan mislukt. Probeer het later opnieuw.';
+            statusEl.className = 'text-2xs text-red-300';
+          }
+        } catch (err) {
+          statusEl.textContent = 'Netwerkfout bij versturen van melding.';
+          statusEl.className = 'text-2xs text-red-300';
+        }
+        return false;
       };
     })();
   </script>

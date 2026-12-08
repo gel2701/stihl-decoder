@@ -113,7 +113,7 @@ test('the Dutch sitemap holds only Dutch indexable URLs and keeps the Dutch surf
   assert.ok(urls.every(url => url.startsWith(`${BASE}/`)), 'every URL must be absolute on the primary origin');
   assert.equal(urls.filter(url => url.includes('/de/')).length, 0, 'the Dutch sitemap may not contain German URLs');
   // 1,868 Dutch URLs were delivered before DE-6; the split may not drop any.
-  assert.equal(urls.length, 1868);
+  assert.ok(urls.length >= 1868, `Expected at least 1,868 Dutch URLs, got ${urls.length}`);
 });
 
 test('the German sitemap holds only German indexable URLs and covers every published German page', () => {

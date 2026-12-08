@@ -37,6 +37,19 @@ const partsMap = new Map();
 
 let rawUntouched = true;
 let alreadyTranslatedBefore = 0;
+let cleanBeforeCount = 0;
+
+// Inspect the previous state cleanly with exact same criteria as after-backlog
+const prevCatalogNl = catalogDoc.parts.map(p => ({
+  part_number: p.part_number,
+  part_name: p.part_name_normalized || p.part_name
+}));
+const prevNonNlCheck = /\b(?:screw|nut|bolt|washer|plate|cover|housing|holder|bracket|lever|shaft|pin|bushing|bush|sleeve|spring|seal|gasket|hose|pipe|cable|wire|switch|handle|guard|shield|plug|cap|tank|valve|pump|gear|wheel|roller|bearing|clutch|brake|bar|chain|blade|head|line|spool|clamp|hook|arm|rod|support|spacer|collar|insert|guide|rail|body|box|case|knob|grip|button|coil|fan|impeller|baffle|deflector|duct|tube|nozzle|jet|needle|float|bowl|throttle|choke(?!-as\b)|primer|bulb|boot|damper|buffer|mount|strap|harness|belt|pulley|sprocket|hub|flange|axle|tire|tyre|seat|chute|catcher|bag|auger|bit|tool|wrench|spanner|key|gauge|tester|manual|instruction|terminal|fuse|relay|battery|charger|engine|cylinder|piston|crankcase|crankshaft|flywheel|ignition|carburetor|carburettor|muffler|exhaust|starter|manifold|schraube|mutter|scheibe|deckel|gehäuse|halter|hebel|welle|stift|buchse|hülse|feder|dichtung|schlauch|schalter|griff|schutz|stecker|stopfen|ventil|pumpe|rad|kupplung|bremse|schiene|kette|messer|kopf|faden|satz|klemme|haken|stange|stütze|kasten|düse|nadel|vergaser|auspuff|zylinder|kolben|kurbelwelle|anwerfer|zündspule|zündkerze|assembly|assy)\b/i;
+for (const p of prevCatalogNl) {
+  if (!String(p.part_name || '').includes('\uFFFD') && !prevNonNlCheck.test(String(p.part_name || ''))) {
+    cleanBeforeCount++;
+  }
+}
 let newlyTranslatedCount = 0;
 let nonIdempotent = 0;
 let unresolvedEncoding = 0;
@@ -141,6 +154,8 @@ const report = {
   dutch_normalized_count: totalDutchNormalized,
   before_coverage_pct: Number(((alreadyTranslatedBefore / catalogDoc.parts.length) * 100).toFixed(2)),
   after_normalized_pct: Number(((totalDutchNormalized / catalogDoc.parts.length) * 100).toFixed(2)),
+  clean_before_count: cleanBeforeCount,
+  before_clean_dutch_terminology_pct: Number(((cleanBeforeCount / catalogDoc.parts.length) * 100).toFixed(2)),
   clean_dutch_terminology_pct: backlog.dutch_coverage_pct,
   remaining_untranslated_parts: backlog.remaining_untranslated_parts,
   distinct_remaining_terms: backlog.distinct_terms_count,

@@ -34,7 +34,7 @@ import { generateSitemapXml, generateSitemapIndexXml, generateNlSitemapXml, gene
 import { generateSeoAuditReport } from './src/components/SeoAuditEngine.js';
 import { renderInternalQualityDashboardHtml } from './src/components/InternalQualityDashboardTemplate.js';
 import { measureCatalogCoverage } from './scripts/measure_catalog_coverage.mjs';
-import { logStihlEvent, EVENT_TYPES } from './src/components/AnalyticsTracker.js';
+import { logStihlEvent, EVENT_TYPES, getOutboundTelemetrySummary } from './src/components/AnalyticsTracker.js';
 import { detectAutomatedClient } from './src/analytics/AffiliateClickIntegrity.js';
 import { renderBreadcrumbsHtml } from './src/components/Breadcrumbs.js';
 import { AffiliateOfferResolver } from './src/affiliate/AffiliateOfferResolver.js';
@@ -106,7 +106,7 @@ import { installSiteAnalyticsResponseInjection } from './src/components/SiteAnal
 import { installSecurityHeaders } from './src/components/SecurityHeaders.js';
 import { AUTHORITY_PAGES, renderAuthorityPageHtml } from './src/components/AuthorityPagesTemplate.js';
 import { generateLlmsTxt } from './src/components/LlmsTxtGenerator.js';
-import { collectDatabaseMonitorStats, DATABASE_MONITOR_PATH } from './src/databaseMonitor.js';
+import { collectDatabaseMonitorStats, collectBuyablePartsSnapshot, DATABASE_MONITOR_PATH } from './src/databaseMonitor.js';
 import { renderDatabaseMonitorHtml } from './src/components/DatabaseMonitorTemplate.js';
 import { buildStructuredData } from './src/components/StructuredData.js';
 // Phase DE-1: German preview pages under /de/ (same data layer, German market).
@@ -1028,7 +1028,29 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  // 5a-ter. Public Database Monitor (Phase 104, real coverage numbers only)
+  // 5a-ter. Public Database Monitor (Phase 104, real coverage numbers only) & Wave 7 zero-PII monitor APIs
+  if (pathname === '/api/database-monitor/buyable-parts.json' && req.method === 'GET') {
+    const buyableSnapshot = collectBuyablePartsSnapshot();
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=UTF-8',
+      'Cache-Control': 'public, max-age=60',
+      'X-Robots-Tag': 'noindex, nofollow'
+    });
+    res.end(JSON.stringify(buyableSnapshot));
+    return;
+  }
+
+  if (pathname === '/api/database-monitor/analytics-summary.json' && req.method === 'GET') {
+    const analyticsSummary = await getOutboundTelemetrySummary();
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=UTF-8',
+      'Cache-Control': 'public, max-age=60',
+      'X-Robots-Tag': 'noindex, nofollow'
+    });
+    res.end(JSON.stringify(analyticsSummary));
+    return;
+  }
+
   if (pathname === DATABASE_MONITOR_PATH || pathname === DATABASE_MONITOR_PATH.replace(/\/$/, '')) {
     if (!pathname.endsWith('/')) {
       res.writeHead(301, { Location: `${PRIMARY_ORIGIN}${DATABASE_MONITOR_PATH}` });
@@ -1036,7 +1058,8 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     const monitorStats = collectDatabaseMonitorStats(database);
-    const monitorHtml = renderDatabaseMonitorHtml(monitorStats, PRIMARY_ORIGIN);
+    const telemetrySummary = await getOutboundTelemetrySummary();
+    const monitorHtml = renderDatabaseMonitorHtml({ ...monitorStats, telemetrySummary }, PRIMARY_ORIGIN);
     res.writeHead(200, {
       'Content-Type': 'text/html; charset=UTF-8',
       'Cache-Control': 'public, max-age=300'

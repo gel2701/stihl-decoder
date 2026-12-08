@@ -15,10 +15,12 @@ import crypto from 'crypto';
 import { resolveStorageRoot } from '../affiliate/AffiliateStoragePaths.js';
 
 export const FEEDBACK_TYPES = Object.freeze(['vraag', 'correctie', 'overig']);
+export const FEEDBACK_ISSUE_CATEGORIES = Object.freeze(['wrong_part', 'wrong_offer', 'no_nl_shipping', 'broken_link', 'other']);
 export const FEEDBACK_MESSAGE_MIN = 10;
 export const FEEDBACK_MESSAGE_MAX = 4000;
 export const FEEDBACK_CONTACT_MAX = 200;
 export const FEEDBACK_PAGE_URL_MAX = 500;
+export const FEEDBACK_META_MAX = 80;
 
 export function getFeedbackDir(env = process.env) {
   return path.join(resolveStorageRoot(env).root, 'feedback');
@@ -73,6 +75,31 @@ export function validateFeedbackSubmission(body) {
     }
   }
 
+  let partNumber = null;
+  if (payload.part_number != null && String(payload.part_number).trim() !== '') {
+    const cleanedPart = cleanText(payload.part_number).slice(0, FEEDBACK_META_MAX);
+    const digitsOnly = cleanedPart.replace(/\D/g, '');
+    partNumber = digitsOnly.length === 11 ? digitsOnly : cleanedPart;
+  }
+
+  let offerId = null;
+  if (payload.offer_id != null && String(payload.offer_id).trim() !== '') {
+    offerId = cleanText(payload.offer_id).slice(0, FEEDBACK_META_MAX);
+  }
+
+  let marketplace = null;
+  if (payload.marketplace != null && String(payload.marketplace).trim() !== '') {
+    marketplace = cleanText(payload.marketplace).slice(0, FEEDBACK_META_MAX);
+  }
+
+  let issueCategory = null;
+  if (payload.issue_category != null && String(payload.issue_category).trim() !== '') {
+    const rawCat = cleanText(payload.issue_category).toLowerCase();
+    if (FEEDBACK_ISSUE_CATEGORIES.includes(rawCat)) {
+      issueCategory = rawCat;
+    }
+  }
+
   if (errors.length > 0) return { ok: false, errors };
 
   return {
@@ -84,7 +111,11 @@ export function validateFeedbackSubmission(body) {
       type,
       message,
       contact,
-      page_url: pageUrl
+      page_url: pageUrl,
+      ...(partNumber ? { part_number: partNumber } : {}),
+      ...(offerId ? { offer_id: offerId } : {}),
+      ...(marketplace ? { marketplace } : {}),
+      ...(issueCategory ? { issue_category: issueCategory } : {})
     }
   };
 }

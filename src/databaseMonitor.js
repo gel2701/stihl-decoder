@@ -107,7 +107,7 @@ function normalizePartKey(value) {
  * marketplacecaps, NL-verzending voor DE en een eventuele whitelist); zonder
  * die poort zou de monitor aanbiedingen meetellen die nooit worden getoond.
  */
-function resolveRuntimeActiveAmazonOffers(offers) {
+export function resolveRuntimeActiveAmazonOffers(offers) {
   const registry = new VerifiedOfferRegistry({
     productionActivationAllowed: process.env.AMAZON_DIRECT_ASIN_ENABLED !== 'false'
   });
@@ -435,6 +435,74 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
 
   monitorCache = { computedAt: now.getTime(), ebayStorePath, ebayStoreMtimeMs: currentEbayMtimeMs, stats };
   return stats;
+}
+
+/**
+ * Returns a zero-PII snapshot of all parts that currently have at least one
+ * runtime-active offer across Amazon (verified_amazon_registry + runtime rules)
+ * or eBay (persistent store on Render or local data/affiliate/ebay_offers.json).
+ */
+export function collectBuyablePartsSnapshot() {
+  const ebayStorePath = getEbayOfferStorePath();
+  const verifiedRegistry = readJsonFile('data/affiliate/verified_amazon_registry.json');
+  const amazonOffers = verifiedRegistry && Array.isArray(verifiedRegistry.offers) ? verifiedRegistry.offers : [];
+  const activeAmazonOffers = resolveRuntimeActiveAmazonOffers(amazonOffers);
+
+  const ebayOffers = fs.existsSync(ebayStorePath)
+    ? loadEbayOfferStore(ebayStorePath)
+    : readJsonFile('data/affiliate/ebay_offers.json');
+  const ebayOfferRows = ebayOffers && Array.isArray(ebayOffers.offers) ? ebayOffers.offers : [];
+  const ebayActiveRows = ebayOfferRows.filter((offer) => offer.status === 'ACTIVE');
+
+  const marketplaceByPart = new Map();
+  const addPartMarket = (rawPn, mp) => {
+    const pn = normalizePartKey(rawPn);
+    if (!pn) return;
+    let set = marketplaceByPart.get(pn);
+    if (!set) {
+      set = new Set();
+      marketplaceByPart.set(pn, set);
+    }
+    if (mp) set.add(mp);
+  };
+
+  const amazonParts = new Set();
+  for (const o of activeAmazonOffers) {
+    const pn = normalizePartKey(o.part_number);
+    if (!pn) continue;
+    amazonParts.add(pn);
+    addPartMarket(pn, o.marketplace || 'amazon.nl');
+  }
+
+  const ebayParts = new Set();
+  for (const o of ebayActiveRows) {
+    const pn = normalizePartKey(o.part_number);
+    if (!pn) continue;
+    ebayParts.add(pn);
+    addPartMarket(pn, o.marketplace === 'EBAY_DE' ? 'ebay.de' : 'ebay.nl');
+  }
+
+  const buyableParts = [...marketplaceByPart.keys()].sort();
+  const serializedMarketplaces = {};
+  for (const pn of buyableParts) {
+    serializedMarketplaces[pn] = [...marketplaceByPart.get(pn)].sort();
+  }
+
+  return {
+    schema_version: 'wave7-buyable-parts-v1',
+    generatedAt: new Date().toISOString(),
+    unique_parts_count: buyableParts.length,
+    amazon_active_parts_count: amazonParts.size,
+    ebay_active_parts_count: ebayParts.size,
+    active_offers_total: activeAmazonOffers.length + ebayActiveRows.length,
+    amazon_active_offers_count: activeAmazonOffers.length,
+    ebay_active_offers_count: ebayActiveRows.length,
+    ebay_store_path_type: fs.existsSync(ebayStorePath) && ebayStorePath !== path.join(ROOT_DIR, 'data', 'affiliate', 'ebay_offers.json')
+      ? 'PERSISTENT_STORE'
+      : 'REPO_STORE',
+    buyable_part_numbers: buyableParts,
+    marketplace_by_part: serializedMarketplaces
+  };
 }
 
 export function resetDatabaseMonitorCache() {

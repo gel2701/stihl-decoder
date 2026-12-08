@@ -107,9 +107,11 @@ function normalizeSpecTail(spec = '') {
     .replace(/\s+/g, ' ')
     .replace(/\b(\d+(?:[.,]\d+)?)\s*Mm\b/g, '$1 mm')
     .replace(/\b(\d+(?:[.,]\d+)?)\s*Cm\b/g, '$1 cm')
+    .replace(/\b(\d+(?:[.,]\d+)?)\s*G\b/g, '$1 g')
+    .replace(/\b(\d{1,2}(?:[.,]\d+)?)\s*L(?:itres?|iters?)?\b/gi, '$1 liter')
     .replace(/\b(\d+(?:[.,]\d+)?)\s*[Μµu]f\b/gi, '$1 µF')
-    .replace(/\bDin(\d)/gi, 'DIN $1')
-    .replace(/\bDin\s+(\d)/gi, 'DIN $1')
+    .replace(/\bDin\s*(\d)/gi, 'DIN $1')
+    .replace(/\bIso\s*(\d)/gi, 'ISO $1')
     .replace(/\bIs-([A-Za-z0-9])/g, 'IS-$1')
     .trim();
   while (/(\d)X(\d)/.test(out)) {
@@ -118,8 +120,94 @@ function normalizeSpecTail(spec = '') {
   out = out
     .replace(/\bWithout\s+Rod\b/gi, 'zonder stang')
     .replace(/\bWith\s+Rod\b/gi, 'met stang')
+    .replace(/\b(\d+)\s+Links\b/gi, '$1 schakels')
+    .replace(/\b(\d+)\s+Teeth\b/gi, '$1-tands')
+    .replace(/\(\s*Set\s+Of\s+(\d+)\s*\)/gi, '(set van $1)')
+    .replace(/\bPitch\b/gi, 'steek')
+    .replace(/\bSet\s+Of\s+(\d+)\b/gi, 'set van $1')
+    .replace(/\b(\d+)\s+Pieces\b/gi, '$1 stuks')
+    .replace(/\bRed\b/gi, 'rood')
+    .replace(/\bBlue\b/gi, 'blauw')
+    .replace(/\bGreen\b/gi, 'groen')
+    .replace(/\bBlack\b/gi, 'zwart')
+    .replace(/\bOrange\b/gi, 'oranje')
+    .replace(/\bYellow\b/gi, 'geel')
+    .replace(/\bWhite\b/gi, 'wit')
+    .replace(/\bTransparent\b/gi, 'transparant')
     .replace(/\bSw(\d+)/gi, 'SW$1');
   return out;
+}
+
+const COMPOUND_PREFIX_NL = new Map([
+  ['pan head self-tapping', 'Zelftappende bolkop-'],
+  ['self-tapping pan head', 'Zelftappende bolkop-'],
+  ['self-tapping', 'Zelftappende'],
+  ['countersunk head', 'Verzonken'],
+  ['countersunk', 'Verzonken'],
+  ['hexagon head', 'Zeskant-'],
+  ['hexagon socket', 'Binnenzeskant-'],
+  ['hexagon', 'Zeskant-'],
+  ['angular contact', 'Hoekcontact-'],
+  ['narrow', 'Smalle'],
+  ['double-sided', 'Dubbelzijdige'],
+  ['single-sided', 'Enkelzijdige'],
+  ['steel-reinforced', 'Staalomvlochten'],
+  ['stainless steel', 'Roestvaststalen'],
+  ['heavy duty', 'Versterkte'],
+  ['high-pressure', 'Hogedruk-'],
+  ['high pressure', 'Hogedruk-'],
+  ['rotary', 'Roterende'],
+  ['adjustable', 'Verstelbare'],
+  ['adjusting', 'Stel-'],
+  ['clamping', 'Klem-'],
+  ['tensioning', 'Span-'],
+  ['locking', 'Borg-'],
+  ['retaining', 'Borg-'],
+  ['insulating', 'Isolatie-'],
+  ['sealing', 'Afdicht-'],
+  ['supporting', 'Steun-'],
+  ['support', 'Steun-'],
+  ['guiding', 'Geleidings-'],
+  ['guide', 'Geleidings-'],
+  ['threaded', 'Draad-'],
+  ['knurled', 'Kartel-'],
+  ['notched', 'Gekeepte'],
+  ['flat', 'Vlakke'],
+  ['rubber', 'Rubberen'],
+  ['plastic', 'Kunststof'],
+  ['aluminium', 'Aluminium'],
+  ['aluminum', 'Aluminium'],
+  ['brass', 'Messing'],
+  ['metal', 'Metalen'],
+  ['protective', 'Bescherm-'],
+  ['safety', 'Veiligheids-'],
+  ['splash', 'Spat-'],
+  ['muffler', 'Uitlaat-'],
+  ['exhaust', 'Uitlaat-'],
+  ['inlet', 'Inlaat-'],
+  ['outlet', 'Uitlaat-'],
+  ['swivel', 'Zwenk-'],
+  ['swivelling', 'Zwenkbare'],
+  ['inner', 'Binnenste'],
+  ['outer', 'Buitenste'],
+  ['upper', 'Bovenste'],
+  ['lower', 'Onderste'],
+  ['front', 'Voorste'],
+  ['rear', 'Achterste'],
+  ['middle', 'Middelste'],
+  ['additional', 'Extra'],
+  ['replacement', 'Vervangings-'],
+  ['complete', 'Complete'],
+  ['double', 'Dubbele'],
+  ['universal', 'Universele']
+]);
+
+function combineCompoundNl(modNl, headNl) {
+  const hLower = headNl.charAt(0).toLowerCase() + headNl.slice(1);
+  if (modNl.endsWith('-')) {
+    return `${modNl.slice(0, -1)}${hLower}`;
+  }
+  return `${modNl} ${hLower}`;
 }
 
 function lookupGlossary(text) {
@@ -128,13 +216,25 @@ function lookupGlossary(text) {
   return phraseMap.get(lc) || null;
 }
 
-function translateHeadAndModifiers(clean) {
-  if (!clean) return clean;
+const LEAD_DIM_RE = /^(\d+(?:[.,]\d+)?\s*(?:mm|cm|m|g|kg|l|ml|v|w|kw|µf|uf|inch|"|''|°)(?:\s*[x×]\s*\d+(?:[.,]\d+)?\s*(?:mm|cm|m)?)?)\s+(.+)$/i;
+const SERIES_TAIL_RE = /^(.+?)\s+((?:MS|MSA|MSE|FS|FSA|FSE|HS|HSA|HSE|HT|HTA|HL|HLA|BG|BGA|BGE|BR|BT|FC|FR|KM|MM|RE|RM|RMA|SE|SG|SH|SHA|SP|SR|TS|MB|MA|MI|RMI|HL-KM|HL-HM|FG)\s*\d*[A-Z0-9.,\-\/]*(?:\s+(?:C|CE|CB|BE|EM|M|R|T|TC|TX|VC|RT|RP|PLUS|[A-Z]\d?))*)$/i;
+
+function translateHeadAndModifiers(clean, depth = 0) {
+  if (!clean || depth > 8) return clean;
   const lc = clean.toLowerCase();
 
   // 1. Direct glossary match
   const exact = phraseMap.get(lc);
   if (exact) return exact;
+
+  // 1a. Lower / Upper Part Of <X>
+  const partOfMatch = clean.match(/^(lower|upper|inner|outer|front|rear)\s+part\s+of\s+(.+)$/i);
+  if (partOfMatch) {
+    const posWord = POSITION_QUALIFIERS_NL.get(partOfMatch[1].toLowerCase()) || partOfMatch[1].toLowerCase();
+    const restTr = lookupGlossary(partOfMatch[2].trim()) || translateHeadAndModifiers(partOfMatch[2].trim());
+    const adj = posWord === 'onder' ? 'Onderste' : (posWord === 'boven' ? 'Bovenste' : posWord.charAt(0).toUpperCase() + posWord.slice(1) + 'ste');
+    return `${adj} deel van ${restTr.charAt(0).toLowerCase() + restTr.slice(1)}`;
+  }
 
   // 1b. Servicing Kit N / Servicing Kit N (item1, item2, item3)
   const skMatch = clean.match(/^(?:servicing\s+kit|service\s+kit|onderhoudsset)\s+(\d+[A-Za-z]?)(?:\s*\(([^)]+)\))?$/i);
@@ -160,23 +260,33 @@ function translateHeadAndModifiers(clean) {
 
   // 1c. Chain loops, chainsaw bars, batteries & chargers (STIHL naming patterns)
   const chainMatch = clean.match(/^(.+?)\s+-?\s*Chain\b(.*)$/i);
-  if (chainMatch && /["']|0\.\d+|\.\d+|\bpro\b|pitch/i.test(chainMatch[1])) {
-    return `${chainMatch[1].trim().replace(/\s*-\s*$/, '')} Zaagketting${chainMatch[2]}`
-      .replace(/\bLinks\b/gi, 'schakels')
-      .replace(/\bPitch\b/gi, 'steek');
+  if (chainMatch && /["']|0\.\d+|\.\d+|\bpro\b|pitch|gbe|gbm|pmm3|picco/i.test(chainMatch[1] + clean)) {
+    return `${chainMatch[1].trim().replace(/\s*-\s*$/, '')} Zaagketting${normalizeSpecTail(chainMatch[2])}`;
   }
-  if (/^chain\s+(?:3\/8|1\/4|\.325|\.404)/i.test(clean)) {
-    return clean.replace(/^chain\b/i, 'Zaagketting').replace(/\bLinks\b/gi, 'schakels');
+  if (/^(?:14-inch\s+chain|chain(?!\s*(?:sprocket|oil|saw|brake|catcher|tensioner|tightener|guard|cover|wheel|guide|connector|lubricant|sharpen)))\b/i.test(clean)) {
+    return clean.replace(/^(?:14-inch\s+)?chain\b/i, 'Zaagketting').replace(/\b(\d+)\s+Links\b/gi, '$1 schakels');
+  }
+  if (/^(.+?)\s+(?:round|square)\s+mowing\s+line\b(.*)$/i.test(clean)) {
+    const ml = clean.match(/^(.+?)\s+(round|square)\s+mowing\s+line\b(.*)$/i);
+    const shape = ml[2].toLowerCase() === 'round' ? 'Ronde' : 'Vierkante';
+    return `${shape} maaidraad ${normalizeSpecTail(ml[1])}${ml[3] ? ` ${normalizeSpecTail(ml[3])}` : ''}`.trim();
+  }
+  if (/^(.+?)\s+square\s+strimmer\s+line\b(.*)$/i.test(clean)) {
+    const sl = clean.match(/^(.+?)\s+square\s+strimmer\s+line\b(.*)$/i);
+    return `Vierkante maaidraad ${normalizeSpecTail(sl[1])}${sl[2] ? ` ${normalizeSpecTail(sl[2])}` : ''}`.trim();
   }
   const barMatch = clean.match(/^(.+?)\s+-?\s*Guide\s+Bar\b(.*)$/i);
   if (barMatch) {
-    return `${barMatch[1].trim().replace(/\s*-\s*$/, '')} Zaagblad${barMatch[2]}`;
+    return `${barMatch[1].trim().replace(/\s*-\s*$/, '')} Zaagblad${normalizeSpecTail(barMatch[2])}`;
   }
-  if (/^chainsaw guide bar\b/i.test(clean)) {
-    return clean.replace(/^chainsaw guide bar\b/i, 'Zaagblad');
+  if (/^guide\s+bar\b/i.test(clean)) {
+    return clean.replace(/^guide\s+bar\b/i, 'Zaagblad');
   }
-  if (/^([A-Za-z0-9.\-]+(?:\s+[A-Za-z0-9.\-]+){0,2})\s+(?:Li-Ion\s+)?Battery$/i.test(clean)) {
-    return clean.replace(/\bBattery$/i, 'Accu');
+  if (/^chainsaw\s+guide\s+bar\b/i.test(clean)) {
+    return clean.replace(/^chainsaw\s+guide\s+bar\b/i, 'Zaagblad');
+  }
+  if (/^([A-Za-z0-9.\-]+(?:\s+[A-Za-z0-9.\-]+){0,2})\s+(?:Li-Ion\s+|Lithium\s+)?Battery$/i.test(clean)) {
+    return clean.replace(/\b(?:Li-Ion\s+|Lithium\s+)?Battery$/i, 'Accu');
   }
   if (/^([A-Za-z0-9.\-]+(?:\s+[A-Za-z0-9.\-]+){0,2})\s+Charger$/i.test(clean)) {
     return clean.replace(/\bCharger$/i, 'Oplader');
@@ -184,17 +294,52 @@ function translateHeadAndModifiers(clean) {
   if (/^filter bag\s*\(5 pieces\)$/i.test(clean)) {
     return 'Filterzak (5 stuks)';
   }
-  const mowHeadMatch = clean.match(/^((?:AutoCut|PolyCut|SuperCut|DuroCut|TrimCut|FixCut)\s+[A-Za-z0-9.,\-\s]+?)\s+Mowing\s+Head$/i);
+  const mowHeadMatch = clean.match(/^((?:AutoCut|PolyCut|SuperCut|DuroCut|TrimCut|FixCut)\s+[A-Za-z0-9.,\-\s]+?)\s+Mowing\s+(?:Line\s+)?Head(.*)$/i);
   if (mowHeadMatch) {
-    return `${mowHeadMatch[1].trim()} Maaikop`;
+    return `${mowHeadMatch[1].trim()} Maaikop${normalizeSpecTail(mowHeadMatch[2])}`;
+  }
+  const duroLineMatch = clean.match(/^DuroCut\s+([A-Za-z0-9\-]+(?:\s+XXL)?)\s+Mowing\s+Line(.*)$/i);
+  if (duroLineMatch) {
+    const tail = normalizeSpecTail(duroLineMatch[2].trim());
+    return `DuroCut ${duroLineMatch[1].trim()} maaidraad${tail ? ` ${tail}` : ''}`;
+  }
+  const repairForMatch = depth < 6 ? clean.match(/^Repair\s+Kit\s+for\s+(.+)$/i) : null;
+  if (repairForMatch) {
+    const target = repairForMatch[1].trim();
+    const specMatchR = target.match(/^(.+?)\s+((?:Ø\s*\d|\d).*)$/i);
+    const basePart = specMatchR ? specMatchR[1].trim() : target;
+    const specPart = specMatchR ? ` ${normalizeSpecTail(specMatchR[2].trim())}` : '';
+    const tTr = lookupGlossary(basePart) || translateHeadAndModifiers(basePart, depth + 1);
+    if (tTr && tTr !== basePart) return `Reparatieset voor ${tTr.charAt(0).toLowerCase()}${tTr.slice(1)}${specPart}`;
+  }
+  const carbPrefixMatch = clean.match(/^((?:WT|HDA|C1Q|C1M|WJ|WG|LB|WTE|WTF|WYL|LA|HU|HD)[-\sA-Z0-9]+)\s+(Carburett?or(?:\s+Parts)?)(.*)$/i);
+  if (carbPrefixMatch) {
+    const tail = normalizeSpecTail(carbPrefixMatch[3].trim());
+    return `Carburateur ${carbPrefixMatch[1].trim()}${tail ? ` ${tail}` : ''}`;
+  }
+  const guardForMatch = depth < 6 ? clean.match(/^(Guard|Protective\s+Cover|Cover)\s+for\s+(.+)$/i) : null;
+  if (guardForMatch) {
+    const target = guardForMatch[2].trim();
+    const tTr = lookupGlossary(target) || translateHeadAndModifiers(target, depth + 1);
+    const label = /^cover$/i.test(guardForMatch[1]) ? 'Kap voor' : 'Beschermkap voor';
+    if (tTr && tTr !== target) return `${label} ${tTr.charAt(0).toLowerCase()}${tTr.slice(1)}`;
   }
 
   // 1d. Strip leading compatible-model list prefix when the trailing component translates cleanly
-  const leadModelsMatch = clean.match(/^((?:(?:BG|BGE|BGA|BR|BT|FC|FR|FS|FSA|FSE|HL|HLA|HS|HSA|HSE|HT|KM|MM|MS|MSA|MSE|RM|RMA|SE|SG|SH|SHA|SP|SR|TS)\s*\d{2,3}[A-Z0-9\-\/]*|0\d{2})(?:[\s,\/]+(?:(?:BG|BGE|BGA|BR|BT|FC|FR|FS|FSA|FSE|HL|HLA|HS|HSA|HSE|HT|KM|MM|MS|MSA|MSE|RM|RMA|SE|SG|SH|SHA|SP|SR|TS)\s*\d{2,3}[A-Z0-9\-\/]*|0\d{2}))*)\s+(.+)$/i);
-  if (leadModelsMatch) {
+  const leadModelsMatch = clean.match(/^((?:(?:BG|BGE|BGA|BR|BT|FC|FR|FS|FSA|FSE|HL|HLA|HS|HSA|HSE|HT|HTA|KM|MM|MS|MSA|MSE|RM|RMA|SE|SG|SH|SHA|SP|SR|TS|MB|MA|MI|RMI|RE)\s*\d{2,3}[A-Z0-9.\-\/]*|0\d{2})(?:[\s,\/&]+(?:(?:BG|BGE|BGA|BR|BT|FC|FR|FS|FSA|FSE|HL|HLA|HS|HSA|HSE|HT|HTA|KM|MM|MS|MSA|MSE|RM|RMA|SE|SG|SH|SHA|SP|SR|TS|MB|MA|MI|RMI|RE)\s*\d{2,3}[A-Z0-9.\-\/]*|0\d{2}))*(?:\s+2-MIX)?)\s+(.+)$/i);
+  if (leadModelsMatch && !/\b(?:battery|charger|case|plate|hose)\b/i.test(leadModelsMatch[2].split(/\s+/)[0] || '')) {
     const remTr = translateHeadAndModifiers(leadModelsMatch[2].trim());
     if (remTr && remTr !== leadModelsMatch[2].trim()) {
       return `${leadModelsMatch[1].trim()} ${remTr}`;
+    }
+  }
+
+  // 1e. Leading dimension prefix: "<dim> <Head>" -> "<nl(Head)> <norm(dim)>"
+  const leadDim = clean.match(LEAD_DIM_RE);
+  if (leadDim) {
+    const headTr = lookupGlossary(leadDim[2].trim()) || translateHeadAndModifiers(leadDim[2].trim());
+    if (headTr && headTr !== leadDim[2].trim()) {
+      return `${headTr} ${normalizeSpecTail(leadDim[1])}`.trim();
     }
   }
 
@@ -213,51 +358,50 @@ function translateHeadAndModifiers(clean) {
   // 3. "<Head> with <Tail>" / "<Head> and <Tail>" (translate Tail recursively including specs)
   const withMatch = clean.match(/^(.+?)\s+(?:with|met)\s+(.+)$/i);
   if (withMatch) {
-    const headTr = lookupGlossary(withMatch[1]);
+    const headTr = lookupGlossary(withMatch[1]) || translateHeadAndModifiers(withMatch[1].trim());
     const tailTr = translateHeadAndModifiers(withMatch[2].trim());
-    if (headTr || tailTr !== withMatch[2].trim()) {
-      const h = headTr || withMatch[1].trim();
+    if (headTr !== withMatch[1].trim() || tailTr !== withMatch[2].trim()) {
       const t = tailTr.charAt(0).toLowerCase() + tailTr.slice(1);
-      return `${h} met ${t}`;
+      return `${headTr} met ${t}`;
     }
   }
 
   const andMatch = clean.match(/^(.+?)\s+(?:and|en)\s+(.+)$/i);
   if (andMatch) {
-    const headTr = lookupGlossary(andMatch[1]);
+    const headTr = lookupGlossary(andMatch[1]) || translateHeadAndModifiers(andMatch[1].trim());
     const tailTr = translateHeadAndModifiers(andMatch[2].trim());
-    if (headTr && tailTr !== andMatch[2].trim()) {
+    if (headTr !== andMatch[1].trim() && tailTr !== andMatch[2].trim()) {
       return `${headTr} en ${tailTr.charAt(0).toLowerCase() + tailTr.slice(1)}`;
     }
   }
 
   // 4. "<Head>, <Qualifier>" or "<Head> <position qualifier>"
-  const commaMatch = clean.match(/^(.+?),\s*([a-z\s\-]+)$/i);
+  const commaMatch = clean.match(/^(.+?)[,.]\s*([a-z\s\-]+)$/i);
   if (commaMatch) {
-    const headTr = lookupGlossary(commaMatch[1]);
+    const headTr = lookupGlossary(commaMatch[1]) || translateHeadAndModifiers(commaMatch[1].trim());
     const qLc = commaMatch[2].trim().toLowerCase();
     const qualTr = POSITION_QUALIFIERS_NL.get(qLc);
     if (headTr && qualTr) {
       return `${headTr} (${qualTr})`;
     }
-    const secTr = lookupGlossary(qLc);
-    if (headTr && secTr) {
+    const secTr = lookupGlossary(qLc) || translateHeadAndModifiers(qLc);
+    if (headTr !== commaMatch[1].trim() && secTr !== qLc) {
       return `${headTr}, ${secTr.charAt(0).toLowerCase() + secTr.slice(1)}`;
     }
   }
 
   const posTailMatch = clean.match(/^(.+?)\s+(left|right|upper|lower|outer|inner|front|rear)$/i);
   if (posTailMatch) {
-    const headTr = lookupGlossary(posTailMatch[1]);
+    const headTr = lookupGlossary(posTailMatch[1]) || translateHeadAndModifiers(posTailMatch[1].trim());
     const qualTr = POSITION_QUALIFIERS_NL.get(posTailMatch[2].toLowerCase());
     if (headTr && qualTr) {
       return `${headTr} (${qualTr})`;
     }
   }
 
-  // 5. "<Head> DIN..." / "<Head> IS-..." / "<Head> <technical dimension/model/series/spec>"
+  // 5. "<Head> DIN..." / "<Head> ISO..." / "<Head> IS-..." / "<Head> <technical dimension/model/series/spec>"
   const specMatch = clean.match(
-    /^(.+?)\s+((?:\(?DIN\s*\d|IS-[A-Z0-9]|Ø\s*\d|\d+(?:[.,\/x×]\d+)?\s*(?:mm|cm|m|v|w|a|kw|hz|µf|uf|t|dl|tg|z|"|')?|\d{3,4}\/\d+[a-z0-9\-]*|(?:Bosch|NGK|Champion|Walbro|Zama|Tillotson|Bing|Mahle|SW\d+|AAI|AP|AR|AK|AL|WT|HU|HD|HS|HT|RE|HSA|FSA|BGA|MSA|BG|FS|MS|BR|TS|HL|KM|STIHL)\b\s*[-A-Z0-9.\/]*|[A-Z]{1,4}\d+[A-Z0-9\-\/]*|M\d+(?:[.,x×]\d+)*|P\d+(?:[.,x×]\d+)*|d\d+).*)$/i
+    /^(.+?),?\s+((?:\(?(?:DIN(?:\s*EN)?|EN|ISO)\s*\d|IS[-\s/][A-Z0-9]|Ø\s*\d|\d+(?:[.,\/x×]\d+)?\s*(?:mm|cm|m|v|w|a|kw|hz|µf|uf|g|kg|l|t|dl|tg|z|"|'|litre|liters|liter)?|\d{3,4}\/\d+[a-z0-9\-]*|(?:Bosch|NGK|Champion|Walbro|Zama|Tillotson|Bing|Mahle|SW\d+|AAI|AP|AR|AK|AL|WT|HDA|C1Q|C1M|WJ|WG|LB|WTE|WTF|WYL|LA|HU|HD|HS|HT|HTA|HL|HLA|HSE|HSA|MSA|MSE|BGA|FSA|FSE|RMA|RM|MB|MI|RMI|RE|SE|SG|SH|SHA|SP|SR|BT|FC|FR|FS|BG|BR|MS|TS|KM|FG|STIHL)\b\s*[-A-Z0-9.\/]*|[A-Z]{1,4}\d+[A-Z0-9\-\/]*|-?M\d+(?:[.,x×]\d+)*|P\d+(?:[.,x×]\d+)*|DN\s*\d+|d\d+|\(\d+\/\d+\)|\.\d+"|\b(?:Standard\s+size|XXL\s+Version|One\s+Size|Size\s+(?:Small|Medium|Large)\s*(?:\([SML]\))?)\b).*)$/i
   );
   if (specMatch) {
     const headRaw = specMatch[1].trim();
@@ -267,6 +411,13 @@ function translateHeadAndModifiers(clean) {
     if (headTr && (headTr !== headRaw || normSpec !== specRaw)) {
       return `${headTr} ${normSpec}`.trim();
     }
+  }
+
+  // 5b. "<Head> <Series>" fallback
+  const serMatch = clean.match(SERIES_TAIL_RE);
+  if (serMatch) {
+    const h = lookupGlossary(serMatch[1].trim());
+    if (h) return `${h} ${normalizeSpecTail(serMatch[2].trim())}`;
   }
 
   // 6. "<Head> kit" / "<Head> assembly" / "<Head> assy" / "Set of <Head>"
@@ -281,8 +432,8 @@ function translateHeadAndModifiers(clean) {
 
   const kitMatch = clean.match(/^(.+?)\s+kit(?:\s+(.*))?$/i);
   if (kitMatch) {
-    const baseTr = lookupGlossary(kitMatch[1]);
-    if (baseTr) {
+    const baseTr = lookupGlossary(kitMatch[1]) || translateHeadAndModifiers(kitMatch[1]);
+    if (baseTr && baseTr !== kitMatch[1]) {
       const suffix = kitMatch[2] ? ` ${normalizeSpecTail(kitMatch[2])}` : '';
       const combined = baseTr.toLowerCase().endsWith('set') ? baseTr : `${baseTr}set`;
       return `${combined}${suffix}`;
@@ -291,8 +442,8 @@ function translateHeadAndModifiers(clean) {
 
   const assyMatch = clean.match(/^(.+?)\s+(?:assembly|assy\.?)(?:\s+(.*))?$/i);
   if (assyMatch) {
-    const baseTr = lookupGlossary(assyMatch[1]);
-    if (baseTr) {
+    const baseTr = lookupGlossary(assyMatch[1]) || translateHeadAndModifiers(assyMatch[1]);
+    if (baseTr && baseTr !== assyMatch[1]) {
       const suffix = assyMatch[2] ? ` ${normalizeSpecTail(assyMatch[2])}` : '';
       return `${baseTr} (compleet)${suffix}`;
     }
@@ -304,6 +455,27 @@ function translateHeadAndModifiers(clean) {
     const prefixTr = lookupGlossary(seriesSuffixMatch[1]);
     if (prefixTr) {
       return `${prefixTr} ${seriesSuffixMatch[2].trim().toUpperCase()}`;
+    }
+  }
+
+  // 8. Structured modifier + base noun composition
+  for (const [prefixEn, prefixNl] of COMPOUND_PREFIX_NL.entries()) {
+    if (lc.startsWith(`${prefixEn} `) && lc.length > prefixEn.length + 1) {
+      const remainder = clean.slice(prefixEn.length + 1).trim();
+      const headTr = lookupGlossary(remainder) || translateHeadAndModifiers(remainder);
+      if (headTr && headTr !== remainder) {
+        return combineCompoundNl(prefixNl, headTr);
+      }
+    }
+  }
+
+  // 9. Trailing "(...)" parenthetical translation
+  const parenMatch = clean.match(/^(.+?)\s*\(([^)]+)\)$/);
+  if (parenMatch) {
+    const baseTr = lookupGlossary(parenMatch[1].trim()) || translateHeadAndModifiers(parenMatch[1].trim());
+    const parenNorm = normalizeSpecTail(parenMatch[2].trim());
+    if (baseTr !== parenMatch[1].trim() || parenNorm !== parenMatch[2].trim()) {
+      return `${baseTr} (${parenNorm})`;
     }
   }
 
@@ -374,7 +546,7 @@ export class PartNameNormalizer {
    * @returns {Object}
    */
   static collectTranslationBacklog(parts = []) {
-    const NON_NL_RE = /\b(?:screw|nut|bolt|washer|plate|cover|housing|holder|bracket|lever|shaft|pin|bushing|bush|sleeve|spring|seal|gasket|hose|pipe|cable|wire|switch|handle|guard|shield|plug|cap|tank|valve|pump|gear|wheel|roller|bearing|clutch|brake|bar|chain|blade|head|line|spool|clamp|hook|arm|rod|support|spacer|collar|insert|guide|rail|body|box|case|knob|grip|button|coil|fan|impeller|baffle|deflector|duct|tube|nozzle|jet|needle|float|bowl|throttle|choke|primer|bulb|boot|damper|buffer|mount|strap|harness|belt|pulley|sprocket|hub|flange|axle|tire|tyre|seat|chute|catcher|bag|auger|bit|tool|wrench|spanner|key|gauge|tester|manual|instruction|terminal|fuse|relay|battery|charger|engine|cylinder|piston|crankcase|crankshaft|flywheel|ignition|carburetor|carburettor|muffler|exhaust|starter|manifold|schraube|mutter|scheibe|deckel|gehäuse|halter|hebel|welle|stift|buchse|hülse|feder|dichtung|schlauch|schalter|griff|schutz|stecker|stopfen|ventil|pumpe|rad|kupplung|bremse|schiene|kette|messer|kopf|faden|satz|klemme|haken|stange|stütze|kasten|düse|nadel|vergaser|auspuff|zylinder|kolben|kurbelwelle|anwerfer|zündspule|zündkerze|assembly|assy)\b/i;
+    const NON_NL_RE = /\b(?:screw|nut|bolt|washer|plate|cover|housing|holder|bracket|lever|shaft|pin|bushing|bush|sleeve|spring|seal|gasket|hose|pipe|cable|wire|switch|handle|guard|shield|plug|cap|tank|valve|pump|gear|wheel|roller|bearing|clutch|brake|bar|chain|blade|head|line|spool|clamp|hook|arm|rod|support|spacer|collar|insert|guide|rail|body|box|case|knob|grip|button|coil|fan|impeller|baffle|deflector|duct|tube|nozzle|jet|needle|float|bowl|throttle|choke(?!-as\b)|primer|bulb|boot|damper|buffer|mount|strap|harness|belt|pulley|sprocket|hub|flange|axle|tire|tyre|seat|chute|catcher|bag|auger|bit|tool|wrench|spanner|key|gauge|tester|manual|instruction|terminal|fuse|relay|battery|charger|engine|cylinder|piston|crankcase|crankshaft|flywheel|ignition|carburetor|carburettor|muffler|exhaust|starter|manifold|schraube|mutter|scheibe|deckel|gehäuse|halter|hebel|welle|stift|buchse|hülse|feder|dichtung|schlauch|schalter|griff|schutz|stecker|stopfen|ventil|pumpe|rad|kupplung|bremse|schiene|kette|messer|kopf|faden|satz|klemme|haken|stange|stütze|kasten|düse|nadel|vergaser|auspuff|zylinder|kolben|kurbelwelle|anwerfer|zündspule|zündkerze|assembly|assy)\b/i;
     const freq = new Map();
     const sampleByHead = new Map();
     let totalChecked = 0;
@@ -482,10 +654,13 @@ export class PartNameNormalizer {
     let changed = true;
     while (changed) {
       const prev = clean;
-      clean = clean.replace(/^(?:\(\s*NO LONGER AVAILABLE\s*\)|\[\s*NO LONGER AVAILABLE\s*\]|NO LONGER AVAILABLE)\s*/i, '');
+      clean = clean.replace(/^(?:\(\s*NO LONGER AVAILABLE\s*\)|\[\s*NO LONGER AVAILABLE\s*\]?|\[\s*NO LOMGER AVAILABLE\s*\]?|NO LONGER AVAILABLE|NO LOMGER AVAILABLE)\s*/i, '');
       clean = clean.replace(/^(?:genuine\s+)?stihl\s+/i, '');
+      clean = clean.replace(/^(?:&\s+Viking|Viking|STIHL\/Viking)\s+/i, '');
       clean = clean.replace(/^genuine\s+/i, '');
+      clean = clean.replace(/^ST\s*\d{4}[\s\-]?\d{3}[\s\-]?\d{4}\s*/i, '');
       clean = clean.replace(/^ST\s*(?=\d{4})/i, '');
+      clean = clean.replace(/^(?:0\d{2}(?:\s+[SC])?|(?:BG|BGE|BGA|BR|BT|FC|FR|FS|FSA|FSE|HL|HLA|HS|HSA|HSE|HT|HTA|KM|MM|MS|MSA|MSE|RM|RMA|SE|SG|SH|SHA|SP|SR|TS)\s*\d{2,3}[A-Z0-9\-\/]*)(?:\s+2-MIX)?(?:[\s,\/&]+(?:0\d{2}(?:\s+[SC])?|(?:BG|BGE|BGA|BR|BT|FC|FR|FS|FSA|FSE|HL|HLA|HS|HSA|HSE|HT|HTA|KM|MM|MS|MSA|MSE|RM|RMA|SE|SG|SH|SHA|SP|SR|TS)\s*\d{2,3}[A-Z0-9\-\/]*))*\s+(?=[A-Z0-9].*[a-zA-Z]{3})/g, '');
       if (partNumber) {
         const formattedPart = PartNormalizer.formatPartNumber(partNumber);
         clean = clean.replace(new RegExp(`^${partNumber}\\s*`, 'i'), '');
@@ -502,10 +677,17 @@ export class PartNameNormalizer {
     let stripChanged = true;
     while (stripChanged) {
       const prev = clean;
+      clean = clean.replace(/\s*-\s*See Note\s*$/i, '');
+      clean = clean.replace(/\s*-\s*ONLY \d+ LEFT\s*$/i, '');
+      clean = clean.replace(/\s*\(\s*Obsolete\s*\)\s*$/i, '');
+      clean = clean.replace(/\s*-\s*\d{4}\s+\d{3}\s+\d{4}\s*$/i, '');
       clean = clean.replace(/\s*\(\(\s*(?:For|Fits|Voor|Für)\b[^)]*\)\)\s*$/i, '');
       clean = clean.replace(/\s*\(\(\s*Qty\b.*$/i, '');
       clean = clean.replace(/\s+(?:for|fits)\s+(?:the\s+)?[A-Z0-9]{1,4}\s*\d*[a-z0-9\s\/\.,\-_]*$/i, '');
-      clean = clean.replace(/\s+(?:Chainsaw|Brushcutter|Hedgetrimmer|Hedge Trimmer|Blower|Trimmer|Clearing Saw|Disc Cutter)\s+Parts\b.*$/i, '');
+      clean = clean.replace(/\s+(?:for|fits)\s+(?:the\s+)?(?:RE|MS|HS|FS|RM|RMA|BT|BG|BR|TS|HL|HLA|HSA|HSE|KM|SE|SG|SH|SR|MM|HT|HTA|Viking|Spare|Petrol|Cordless)\b.*$/i, '');
+      clean = clean.replace(/\s*-\s*ST\d{4}[\s\-]?\d{3}[\s\-]?\d{4}$/i, '');
+      clean = clean.replace(/\s+(?:for|fits|voor|met)\s*$/i, '');
+      clean = clean.replace(/\s+(?:Chainsaw|Brushcutter|Hedgetrimmer|Hedge Trimmer|Blower|Trimmer|Clearing Saw|Disc Cutter|Cold Pressure Washer|Pressure Washer|Lawn\s*Mower|Kombi Engine|Electric Shredder)\s+Parts?\b.*$/i, '');
       clean = clean.replace(/\s+(?:(?:BG|BGE|BGA|BR|BT|FC|FR|FS|FSA|FSE|HL|HLA|HS|HSA|HSE|HT|KM|MM|MS|MSA|MSE|RM|RMA|SE|SG|SH|SHA|SP|SR|TS)\s*\d{2,3}[A-Z0-9\-\/]*|0\d{2}\s*\/\s*0\d{2})\b[\s,\/\-]+(?:[A-Z0-9,\s\/\-\.\|]*\bParts\b.*|(?:BG|BGE|BGA|BR|BT|FC|FR|FS|FSA|FSE|HL|HLA|HS|HSA|HSE|HT|KM|MM|MS|MSA|MSE|RM|RMA|SE|SG|SH|SHA|SP|SR|TS|0\d{2})\b.*)$/i, '');
       clean = clean.replace(/\s+(?:BG|BGE|BGA|BR|BT|FC|FR|FS|FSA|FSE|HL|HLA|HS|HSA|HSE|HT|KM|MM|MS|MSA|MSE|RM|RMA|SE|SG|SH|SHA|SP|SR|TS)\s*\d{2,3}[A-Z0-9\-]*\s*\/\s*(?:BG|BGE|BGA|BR|BT|FC|FR|FS|FSA|FSE|HL|HLA|HS|HSA|HSE|HT|KM|MM|MS|MSA|MSE|RM|RMA|SE|SG|SH|SHA|SP|SR|TS)\s*\d{2,3}[A-Z0-9\-]*$/i, '');
       clean = clean.replace(/\s+-\s*OEM\s*No\.?\s*[\d\s\-]+$/i, '');
@@ -513,12 +695,25 @@ export class PartNameNormalizer {
       clean = clean.replace(/\s*,\s*pack of \d+.*$/gi, '');
       clean = clean.replace(/\s+pack of \d+.*$/gi, '');
       clean = clean.replace(/\s*\|\s*Stihl\s*.*$/i, '');
+      clean = clean.replace(/\s+(?:for|fits|voor|met)\s*$/i, '');
       clean = clean.replace(/[\.\s\/]+$/, '').trim();
       stripChanged = (clean !== prev);
     }
 
     // 6. Central Dutch technical glossary + safe structural translation
     const translated = translateHeadAndModifiers(clean);
-    return translated || clean || rawName;
+    let out = translated || clean || rawName;
+    // Normalize units/standards once up front so outputs are strictly idempotent
+    out = out
+      .replace(/\b(\d+(?:[.,]\d+)?)\s*Mm\b/g, '$1 mm')
+      .replace(/\b(\d+(?:[.,]\d+)?)\s*Cm\b/g, '$1 cm')
+      .replace(/\bDin\s*(\d)/gi, 'DIN $1')
+      .replace(/\bIso\s*(\d)/gi, 'ISO $1')
+      .replace(/\(\s*Set\s+Of\s+(\d+)\s*\)/gi, '(set van $1)')
+      .replace(/\b(\d+)\s+Teeth\b/gi, '$1-tands');
+    while (/(\d)X(\d)/.test(out)) {
+      out = out.replace(/(\d)X(\d)/g, '$1x$2');
+    }
+    return out;
   }
 }
