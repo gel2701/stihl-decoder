@@ -187,7 +187,13 @@ async function main() {
   const notIndexable = pageResults.filter(result => !/(^|,\s*)index(\s*,|$)/.test(metaRobots(result.html)));
   record('de.pages.indexable', notIndexable.length === 0, notIndexable.slice(0, 5).map(result => [result.url, metaRobots(result.html)]));
 
-  const modelPages = pageResults.filter(result => modelSlugs.has(result.url.split('/').filter(Boolean)[2] || '') && !result.url.endsWith('/ersatzteile/'));
+  /** Path segments below the origin, e.g. ['de','kettingzagen','ms-170']. */
+  const pathParts = (url) => new URL(url).pathname.split('/').filter(Boolean);
+  const modelPages = pageResults.filter((result) => {
+    const parts = pathParts(result.url);
+    return parts.length === 3 && parts[0] === 'de' && modelSlugs.has(parts[2]);
+  });
+  record('de.model_pages.count', modelPages.length === models.length, `${modelPages.length}/${models.length}`);
   const titles = modelPages.map(result => titleOf(result.html));
   record('de.titles.unique', new Set(titles).size === titles.length, titles.length - new Set(titles).size);
   const multiH1 = modelPages.filter(result => countMatches(result.html, /<h1[\s>]/g) !== 1);
@@ -214,7 +220,7 @@ async function main() {
   // ------------------------------------------------------- hreflang/canonical
   const paired = [];
   for (const result of modelPages) {
-    const slug = result.url.split('/').filter(Boolean)[2];
+    const slug = pathParts(result.url)[2];
     const model = models.find(entry => entry.slug === slug);
     if (!model) continue;
     const alternates = Object.fromEntries(alternateLinks(headBlock(result.html)).map(link => [link.hreflang, link.href]));
