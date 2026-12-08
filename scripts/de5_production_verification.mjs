@@ -64,6 +64,22 @@ export const PREVIEW_TOKENS = Object.freeze([
   'noch nicht freigegeben'
 ]);
 
+/**
+ * Dutch interface leftovers. German pages must not contain any of these, in
+ * visible text, button labels or tooltips.
+ */
+export const DUTCH_UI_TOKENS = Object.freeze([
+  'verzending',
+  'zoekopdracht',
+  'Duitse marketplace',
+  'Bekijk ',
+  'aanbiedingen',
+  'geen vooraf bevestigd',
+  'origineel product',
+  'passend alternatief',
+  'onderhoudsset'
+]);
+
 const checks = [];
 function record(id, ok, detail) {
   checks.push({ id, ok: Boolean(ok), detail });
@@ -243,6 +259,11 @@ function previewTokensOn(html) {
   return PREVIEW_TOKENS.filter(token => text.includes(token));
 }
 
+function dutchTokensOn(html) {
+  const text = String(html || '');
+  return DUTCH_UI_TOKENS.filter(token => text.includes(token));
+}
+
 async function main() {
   const modelPaths = buildModelPaths();
   const evidence = loadGermanEvidence();
@@ -305,6 +326,7 @@ async function main() {
   const h1Issues = [];
   const jsonLdIssues = [];
   const previewIssues = [];
+  const dutchIssues = [];
   const titles = new Map();
   const descriptions = new Map();
 
@@ -330,6 +352,8 @@ async function main() {
       if (jsonLdBlocks(response.html) < 1) jsonLdIssues.push(`${page.slug}/${kind}`);
       const tokens = previewTokensOn(response.html);
       if (tokens.length > 0) previewIssues.push(`${page.slug}/${kind}: ${tokens.join(', ')}`);
+      const dutchTokens = dutchTokensOn(response.html);
+      if (dutchTokens.length > 0) dutchIssues.push(`${page.slug}/${kind}: ${dutchTokens.join(', ')}`);
       const title = readTag(response.html, /<title>([\s\S]*?)<\/title>/);
       const description = readTag(response.html, /<meta name="description" content="([^"]*)"/);
       if (!title || title.length < 15 || title.length > 75) titleIssues.push(`${page.slug}/${kind}`);
@@ -361,6 +385,10 @@ async function main() {
     previewIssues.length === 0
       ? `geen van ${PREVIEW_TOKENS.length} preview-/pilottermen op de Duitse pagina's`
       : `gevonden: ${previewIssues.slice(0, 5).join(' | ')}`);
+  record('live.copy.no_dutch_ui', dutchIssues.length === 0,
+    dutchIssues.length === 0
+      ? `geen van ${DUTCH_UI_TOKENS.length} Nederlandse interfacetermen (ook niet in tooltips)`
+      : `gevonden: ${dutchIssues.slice(0, 5).join(' | ')}`);
 
   // 3. Reciprocity from the Dutch side: the NL twin must advertise the German URL.
   const nlTwins = await mapLimited(modelPaths, 5, async (entry) => {

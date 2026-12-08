@@ -294,9 +294,46 @@ test('German pages carry no preview, pilot or "not indexed" wording after launch
     assert.doesNotMatch(renderGermanLegalPage(), previewWording);
     assert.doesNotMatch(renderGermanModelSearchPage(database, { query: 'MS 261' }), previewWording);
     assert.doesNotMatch(renderGermanPrivacyPage(getGermanLegalProfile(COMPLETE_ENV)), /toegestaan|geweigerd/i);
+    // Buy buttons and their tooltips are German too: no Dutch wording may reach
+    // a German parts page.
+    const parts = renderGermanModelPartsPage(ms261, database);
+    assert.doesNotMatch(parts, /verzending|zoekopdracht|Duitse marketplace|Bekijk|geen vooraf bevestigd/i);
   } finally {
     delete process.env.DE_INDEX_APPROVED;
   }
+});
+
+test('German buy buttons get German tooltips and never advertise Dutch delivery', async () => {
+  const { renderMultiMarketplaceButtonsHtml } = await import('../src/components/MarketplaceButtons.js');
+  const directOffer = {
+    provider: 'amazon',
+    marketplace: 'amazon.de',
+    is_direct: true,
+    is_genuine_oem: true,
+    url: 'https://www.amazon.de/gp/product/B000TEST01?tag=srihldecode00-21',
+    part_number: '1121 021 0800',
+    raw_product_title: 'STIHL Zündkerze'
+  };
+  const searchOffer = {
+    provider: 'amazon',
+    marketplace: 'amazon.de',
+    is_direct: false,
+    url: 'https://www.amazon.de/s?k=1121+021+0800&tag=srihldecode00-21',
+    part_number: '1121 021 0800',
+    raw_product_title: 'STIHL Zündkerze'
+  };
+
+  const germanDirect = renderMultiMarketplaceButtonsHtml({ direct_offers: [directOffer], search_offers: [] }, { locale: 'de-DE', partNumber: '1121 021 0800' });
+  assert.match(germanDirect, /Lieferung nach Deutschland bestätigt/, 'German direct buttons must state the confirmed German delivery');
+  assert.doesNotMatch(germanDirect, /verzending|Duitse marketplace|zoekopdracht|geen vooraf bevestigd/i, 'German direct buttons must not carry Dutch copy');
+
+  const germanSearch = renderMultiMarketplaceButtonsHtml({ direct_offers: [], search_offers: [searchOffer] }, { locale: 'de-DE', partNumber: '1121 021 0800' });
+  assert.match(germanSearch, /Suchanfrage/, 'German search buttons must be labelled as a search in German');
+  assert.doesNotMatch(germanSearch, /zoekopdracht|geen vooraf bevestigd|verzending/i, 'German search buttons must not carry Dutch copy');
+
+  // The Dutch renderer keeps its own wording.
+  const dutchDirect = renderMultiMarketplaceButtonsHtml({ direct_offers: [directOffer], search_offers: [] }, { locale: 'nl-NL', partNumber: '1121 021 0800' });
+  assert.match(dutchDirect, /verzending naar NL/, 'Dutch direct buttons keep the Dutch delivery wording');
 });
 
 test('search results and decoder queries are never indexable', () => {
