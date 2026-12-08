@@ -72,7 +72,8 @@ function main() {
       fetchText('/kettingzagen/ms-210/'),
       fetchText('/kettingzagen/'),
       fetchText('/database-monitor/'),
-      fetchText('/sitemap.xml'),
+      // /sitemap.xml is a sitemap index since DE-6; the page URLs are in the Dutch sitemap.
+      fetchText('/sitemap-nl.xml'),
       fetchText('/llms.txt'),
       fetchText('/methodologie/'),
       fetchText('/bronnen/'),
