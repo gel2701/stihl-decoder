@@ -59,8 +59,13 @@ function readJson(relativePath) {
  */
 export function isGermanDirectAmazonOffer(offer) {
   if (!offer || offer.marketplace !== AMAZON_DE_MARKETPLACE) return false;
-  if (offer.status && REJECTED_OFFER_STATUSES.has(String(offer.status).toUpperCase())) return false;
+  // Mirror VerifiedOfferRegistry.getActiveOffers(): only ACTIVE offers that are not
+  // hidden from public display can become a direct link, so a suspended or staged
+  // offer must never inflate the buyable-parts count.
+  if (String(offer.status || '').toUpperCase() !== 'ACTIVE') return false;
+  if (offer.public_display_blocked === true) return false;
   if (offer.pilot_active === false) return false;
+  if (REJECTED_OFFER_STATUSES.has(String(offer.status).toUpperCase())) return false;
   return offer.ships_to_de === true || offer.shipping_status_de === 'SHIPS_TO_DE_CONFIRMED';
 }
 
