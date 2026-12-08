@@ -571,8 +571,10 @@ async function main() {
   'Amazon.nl-links dragen de Nederlandse tag');
   record('live.nl.ebay_marketplace', nlLinks.some(link => /ebay\.nl/.test(link.href)) || nlLinks.some(link => /ebay\.de/.test(link.href)),
     'Nederlandse onderdelenpagina houdt zijn eBay-kooplinks');
-  const nlSitemapUrls = sitemapUrls.filter(url => !url.includes('/de/'));
-  record('live.nl.sitemap', nlSitemapUrls.length >= 1800, `${nlSitemapUrls.length} Nederlandse URL's in de sitemap`);
+  const nlSitemap = await fetchPage(`${BASE_URL}/sitemap-nl.xml`, { timeoutMs: 60000, language: 'nl-NL' });
+  const nlSitemapUrls = [...String(nlSitemap.html || '').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => decodeEntities(match[1]));
+  record('live.nl.sitemap', nlSitemap.status === 200 && nlSitemapUrls.length >= 1800,
+    `${nlSitemapUrls.length} Nederlandse URL's in /sitemap-nl.xml`);
 
   // Legal pages must stay complete while they are now indexable.
   for (const [name, tokens] of [
