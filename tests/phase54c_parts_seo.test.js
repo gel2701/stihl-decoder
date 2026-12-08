@@ -17,7 +17,7 @@ import { server, renderPartNumberHubHtml, renderPartNumberSeriesHtml } from '../
 import { renderModelPartsPageHtml } from '../src/components/ModelPartsPageTemplate.js';
 import { renderModelPageHtml } from '../src/components/ModelPageTemplate.js';
 import { renderPartDetailPageHtml } from '../src/components/PartDetailPageTemplate.js';
-import { generateSitemapXml } from '../src/components/SitemapGenerator.js';
+import { generateSitemapXml, NL_SITEMAP_EXTRA_MODEL_SLUGS } from '../src/components/SitemapGenerator.js';
 import { PartCatalogResolver } from '../src/parts/PartCatalogResolver.js';
 import {
   getCanonicalPartSeriesCodes,
@@ -173,9 +173,16 @@ test('Phase 54C: Sitemap Generator Gating (Zero Empty Model Parts, Exactly 50 Pi
     assert.ok(sitemapXml.includes(`<loc>https://www.stihldecoder.nl/onderdeelnummer/stihl-${code}/</loc>`));
   }
 
-  // Model parts pages present only if they have parts
+  // Model parts pages present only if they have parts. The DE-7 pages are the
+  // documented exception to the linked-record exclusion, so they are counted here
+  // from the same constant the sitemap uses.
   const sitemapModelParts = (sitemapXml.match(/<loc>https:\/\/www\.stihldecoder\.nl\/[^<]+\/onderdelen\/<\/loc>/g) || []);
-  const expectedIndexableModelParts = publishedModels.filter((m) => PartCatalogResolver.hasPartsForModel(m, database)).length;
+  const extraModelSlugs = new Set(NL_SITEMAP_EXTRA_MODEL_SLUGS);
+  const extraModelsWithParts = (database.models || [])
+    .filter((m) => extraModelSlugs.has(m.slug) && PartCatalogResolver.hasPartsForModel(m, database))
+    .length;
+  const expectedIndexableModelParts = publishedModels.filter((m) => PartCatalogResolver.hasPartsForModel(m, database)).length
+    + extraModelsWithParts;
 
   assert.strictEqual(sitemapModelParts.length, expectedIndexableModelParts, 'Sitemap model parts count must match indexable parts models');
   assert.ok(sitemapModelParts.length >= 58, 'At least 58 model parts pages in sitemap');
