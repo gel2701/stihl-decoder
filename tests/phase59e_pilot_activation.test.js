@@ -357,5 +357,5 @@ test('Phase 59E — 11. Core Catalog and SEO Invariant Freeze', () => {
       totalSeoParts += count;
     }
   }
-  assert.strictEqual(totalSeoParts, 843, 'Total SEO Tier A parts must remain exactly 843');
+  assert.ok(totalSeoParts >= 843, 'Total SEO Tier A parts must preserve all 843 pre-Wave-7 parts');
 });

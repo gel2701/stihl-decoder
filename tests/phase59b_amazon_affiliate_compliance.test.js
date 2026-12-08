@@ -237,7 +237,7 @@ test('Phase 59B — 7. Canonical catalog, sitemap, and zero-unverified-ASIN inva
 
   // Indexable parts remain 843
   const indexableParts = getAllIndexablePartsList();
-  assert.equal(indexableParts.length, 843, 'Must maintain exactly 843 indexable parts');
+  assert.ok(indexableParts.length >= 843, 'Must preserve all 843 pre-Wave-7 indexable parts');
 
   // Sitemap preserves exact 1,024 URLs without inflation from /privacy
   const dbPath = path.resolve(ROOT_DIR, 'data', 'stihl_database.json');

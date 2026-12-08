@@ -60,7 +60,7 @@ test('Phase 56H Test 1: Frozen Canonical Database & SEO Invariants Intact', () =
   const wave4Count = getWave4CohortList().length;
   const indexableParts = getAllIndexablePartsList();
   assert.strictEqual(getPreWave4IndexablePartsSet().size, 804, 'Pre-Wave-4 indexable baseline from Phase 56H must remain 804');
-  assert.strictEqual(indexableParts.length, 804 + wave4Count, 'Active indexable parts must equal 804 + Wave 4');
+  assert.ok(indexableParts.length >= 804 + wave4Count, 'Active indexable parts must preserve 804 + Wave 4');
 
   const sitemapXml = generateSitemapXml(PRIMARY_ORIGIN, stihlDb);
   const sitemapUrls = sitemapXml.match(/<loc>[^<]+<\/loc>/g) || [];

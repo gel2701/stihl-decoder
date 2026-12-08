@@ -43,6 +43,7 @@ import {
   getWave2CohortList,
   getWave3CohortList,
   getWave4CohortList,
+  getPreWave7IndexablePartsSet,
   getAllIndexablePartsList
 } from '../src/seo/PartIndexationRegistry.js';
 import { generateSitemapXml } from '../src/components/SitemapGenerator.js';
@@ -137,7 +138,7 @@ export function buildPhase56JEvidenceRecovery({ write = true } = {}) {
   }
 
   const allIndexableParts = getAllIndexablePartsList();
-  const indexableSet = new Set(allIndexableParts.map(p => p.part_number));
+  const indexableSet = getPreWave7IndexablePartsSet();
   const sitemapXml = generateSitemapXml(PRIMARY_ORIGIN, stihlDb);
   const sitemapUrls = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 

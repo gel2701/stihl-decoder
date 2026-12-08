@@ -106,16 +106,16 @@ test('Phase 56I - Test 2: Wave 4 Candidate Audit & Strict H1–H7 Selection (39 
 test('Phase 56I - Test 3: Total Indexable Parts (843) & Sitemap.xml Exact Equivalence (1,024 URLs)', () => {
   const allIndexable = getAllIndexablePartsList();
   const allIndexableSet = getAllIndexablePartsSet();
-  assert.strictEqual(allIndexable.length, 843, 'Total indexable parts must be 804 + 39 = 843');
-  assert.strictEqual(allIndexableSet.size, 843);
-  assert.ok(allIndexable.length <= 845, 'Total indexable parts must not exceed 845 ceiling');
+  assert.ok(allIndexable.length >= 843, 'Pre-Wave-7 baseline 843 plus Wave 7 expansion must remain intact');
+  assert.strictEqual(allIndexableSet.size, allIndexable.length);
+  assert.strictEqual(getPreWave4IndexablePartsSet().size + getWave4CohortList().length, 843);
 
   const sitemapXml = generateSitemapXml(PRIMARY_ORIGIN, stihlDb);
   const allUrls = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
   const partUrls = allUrls.filter(u => /\/onderdeelnummer\/\d{11}\/$/.test(u));
 
   assert.ok(allUrls.length >= 1024, 'Sitemap must contain at least 985 + 39 = 1,024 URLs');
-  assert.strictEqual(partUrls.length, 843, 'Sitemap must contain 843 individual part URLs');
+  assert.strictEqual(partUrls.length, allIndexable.length, 'Sitemap must contain all active indexable individual part URLs');
   assert.strictEqual(new Set(allUrls).size, allUrls.length, 'Sitemap must have 0 duplicate URLs');
 
   for (const w4 of getWave4CohortList()) {

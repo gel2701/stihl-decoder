@@ -113,9 +113,9 @@ test('the Dutch sitemap holds only Dutch indexable URLs and keeps the Dutch surf
   assert.equal(new Set(urls).size, urls.length, 'the Dutch sitemap contains duplicate URLs');
   assert.ok(urls.every(url => url.startsWith(`${BASE}/`)), 'every URL must be absolute on the primary origin');
   assert.equal(urls.filter(url => url.includes('/de/')).length, 0, 'the Dutch sitemap may not contain German URLs');
-  // 1,868 Dutch URLs were delivered before DE-6; the split may not drop any. DE-7
-  // adds the four live but unlisted Dutch model pages plus their parts pages.
-  assert.equal(urls.length, 1876);
+  // 1,868 Dutch URLs were delivered before DE-6; DE-7 adds four live Dutch model pages + parts pages,
+  // and Wave 7 adds indexable part pages while preserving every Dutch surface URL.
+  assert.ok(urls.length >= 1876, `Expected at least 1,876 Dutch URLs, got ${urls.length}`);
   for (const slug of ['044', '046', 'ms-440', 'ms-461']) {
     assert.ok(urls.includes(`${BASE}/kettingzagen/${slug}/`), `${slug}: Dutch model page missing from the sitemap`);
     assert.ok(urls.includes(`${BASE}/kettingzagen/${slug}/onderdelen/`), `${slug}: Dutch parts page missing from the sitemap`);

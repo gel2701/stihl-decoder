@@ -253,3 +253,104 @@ export function getContentGapReport(databaseModels = []) {
     topUnmappedModelSearches: unmapped.slice(0, 10)
   };
 }
+
+function summarizeAnalyticsRows(rows = []) {
+  const realRows = [];
+  const testRows = [];
+  for (const r of rows) {
+    if (Number(r.is_test) === 1 || r.is_test === true) testRows.push(r);
+    else realRows.push(r);
+  }
+
+  const countMap = (arr, fn) => {
+    const m = new Map();
+    for (const item of arr) {
+      const key = fn(item);
+      if (!key) continue;
+      m.set(key, (m.get(key) || 0) + 1);
+    }
+    return Object.fromEntries([...m.entries()].sort((a, b) => b[1] - a[1]));
+  };
+
+  const parsedRealClicks = [];
+  for (const r of realRows) {
+    if (r.event_type !== EVENT_TYPES.AFFILIATE_CLICK) continue;
+    let meta = {};
+    try { meta = JSON.parse(r.metadata_json || '{}'); } catch {}
+    parsedRealClicks.push({ row: r, meta });
+  }
+
+  const parsedTestClicks = [];
+  for (const r of testRows) {
+    if (r.event_type !== EVENT_TYPES.AFFILIATE_CLICK) continue;
+    let meta = {};
+    try { meta = JSON.parse(r.metadata_json || '{}'); } catch {}
+    parsedTestClicks.push({ row: r, meta });
+  }
+
+  const topEntries = (arr, fn, limit = 15) => {
+    const m = new Map();
+    for (const item of arr) {
+      const k = fn(item);
+      if (!k) continue;
+      m.set(k, (m.get(k) || 0) + 1);
+    }
+    return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, limit).map(([key, count]) => ({ key, count }));
+  };
+
+  const countRealType = (type) => realRows.filter(r => r.event_type === type).length;
+
+  return {
+    schema_version: 'wave7-analytics-summary-v1',
+    generatedAt: new Date().toISOString(),
+    revenue_status: 'OUTBOUND_CLICK_UNCONFIRMED',
+    revenue_note: 'Uitgaande kliks zijn nog niet bevestigde commissies; geen PII opgeslagen.',
+    totals: {
+      total_events: rows.length,
+      real_production_events: realRows.length,
+      test_or_bot_events: testRows.length,
+      real_affiliate_clicks: parsedRealClicks.length,
+      test_affiliate_clicks: parsedTestClicks.length,
+      real_decoder_uses: countRealType(EVENT_TYPES.DECODER_USED),
+      real_part_page_views: countRealType(EVENT_TYPES.PART_PAGE_VIEW),
+      real_model_page_views: countRealType(EVENT_TYPES.MODEL_PAGE_VIEW)
+    },
+    real_clicks_breakdown: {
+      by_provider: countMap(parsedRealClicks, x => x.meta.provider || 'unknown'),
+      by_marketplace: countMap(parsedRealClicks, x => x.meta.marketplace || 'unknown'),
+      by_link_type: countMap(parsedRealClicks, x => x.meta.link_type || 'UNKNOWN'),
+      by_offer_position: countMap(parsedRealClicks, x => x.meta.offer_position != null ? String(x.meta.offer_position) : 'unspecified'),
+      by_oem_status: countMap(parsedRealClicks, x => x.meta.is_genuine_oem === true ? 'ORIGINAL_OEM' : (x.meta.is_genuine_oem === false ? 'AFTERMARKET' : 'UNKNOWN')),
+      top_models: topEntries(parsedRealClicks, x => x.meta.model || x.row.model_slug || null, 15),
+      top_parts: topEntries(parsedRealClicks, x => x.meta.part_number || null, 15),
+      top_pages: topEntries(parsedRealClicks, x => x.meta.page_path || x.row.page_path || null, 15)
+    }
+  };
+}
+
+/**
+ * Zero-PII aggregated summary of analytics_events separating real production
+ * clicks (is_test = 0) from test/automated traffic (is_test = 1).
+ */
+export async function getOutboundTelemetrySummary() {
+  const db = getDatabaseConnection();
+  const dbHealth = getDatabaseHealthSnapshot();
+  if (db && (dbHealth.analyticsSchemaReady || dbHealth.connected) && typeof db.all === 'function') {
+    try {
+      const rows = await new Promise((resolve) => {
+        db.all(
+          `SELECT event_type, model_slug, page_path, metadata_json, is_test, created_at FROM analytics_events ORDER BY id DESC LIMIT 25000`,
+          [],
+          (err, result) => resolve(err || !Array.isArray(result) ? null : result)
+        );
+      });
+      if (Array.isArray(rows)) {
+        return { ...summarizeAnalyticsRows(rows), source: 'sqlite_analytics_events' };
+      }
+    } catch {
+      // Fallback safely below
+    }
+  }
+  const jsonRows = readAnalyticsEventsFromJson();
+  return { ...summarizeAnalyticsRows(jsonRows), source: jsonRows.length > 0 ? 'json_fallback' : 'empty' };
+}

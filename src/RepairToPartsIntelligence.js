@@ -288,6 +288,21 @@ export function buildRepairToPartsLinks({
     }
   }
 
+  // 4b. Clutch, Clutch Drum, Chain Brake & Oil Pump Drive (koppeling, kettingrem & oliepomp)
+  for (const p of provenList) {
+    if (/\b(?:clutch(?!\s*drum\s*kit)|koppeling(?!strommel)|clutch\s*drum|koppelingstrommel|kupplungstrommel|chain\s*brake|kettingrem|kettenbremse|brake\s*band|remband|bremsband|oil\s*pump|oliepomp|ölpumpe|worm\s*gear|wormwiel)\b/i.test(p.part_name)) {
+      pushLink(
+        'KETTINGREM_AANDRIJVING',
+        'Koppeling, kettingrem & oliepomp',
+        'Aandrijf- & veiligheidssysteem',
+        p,
+        'Bewezen aandrijf- of veiligheidscomponent uit de canonieke STIHL onderdelencatalogus.',
+        true
+      );
+      if (links.filter(l => l.group === 'KETTINGREM_AANDRIJVING').length >= 4) break;
+    }
+  }
+
   // 5. Chain pitch & gauge -> proven chain / guide bar / sprocket parts (never sole proof of compatibility!)
   const chainPitch = readSpec('chain_pitch');
   const chainGauge = readSpec('chain_gauge_mm');

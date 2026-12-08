@@ -91,7 +91,9 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
     { name: 'Onderdelen & Tekeningposities', url: categorySlug ? `/${categorySlug}/${slug}/onderdelen/` : canonicalUrl.replace(baseUrl, '') }
   ];
 
-  const metaDescription = `Bekijk STIHL ${model.model_name} onderdelen, onderdeelnummers, tekeningposities en compatibiliteit. Bekijk carburateur, luchtfilter, bougie, starter en toebehoren. Controleer uitvoering voor u bestelt.`;
+  const metaDescription = isBatteryModel(model)
+    ? `Bekijk STIHL ${model.model_name} onderdelen, onderdeelnummers, tekeningposities en compatibiliteit. Bekijk aandrijving, schakelaar, behuizing en toebehoren voor accugereedschap. Controleer uitvoering voor u bestelt.`
+    : `Bekijk STIHL ${model.model_name} onderdelen, onderdeelnummers, tekeningposities en compatibiliteit. Bekijk carburateur, luchtfilter, bougie, starter en toebehoren. Controleer uitvoering voor u bestelt.`;
 
   const jsonLdData = buildStructuredData({
     pageType: 'model-parts',

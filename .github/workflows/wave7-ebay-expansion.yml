@@ -1,0 +1,148 @@
+name: Wave 7 eBay Live Expansion & Evidence Refresh
+
+on:
+  workflow_dispatch:
+    inputs:
+      phase:
+        description: 'Discovery phase flag (e.g. 109f)'
+        required: true
+        default: '109f'
+        type: string
+      max_calls:
+        description: 'Maximum eBay Browse API calls per run'
+        required: true
+        default: '600'
+        type: string
+      max_sweeps:
+        description: 'Maximum sweep pages per run (109f has 96 planned pages)'
+        required: true
+        default: '100'
+        type: string
+      max_direct_parts:
+        description: 'Maximum Wave 7 zero-link direct parts to search'
+        required: true
+        default: '200'
+        type: string
+      max_gsc_parts:
+        description: 'Maximum GSC priority parts per run'
+        required: true
+        default: '150'
+        type: string
+      max_shipping_recoveries:
+        description: 'Maximum SHIPPING_NOT_CONFIRMED retry parts'
+        required: true
+        default: '40'
+        type: string
+      create_pr:
+        description: 'Open PR back to main when eBay store/evidence updates'
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  ebay-live-expansion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      EBAY_ENABLED: 'true'
+      EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+      EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+      EBAY_EPN_CAMPAIGN_ID: ${{ secrets.EBAY_EPN_CAMPAIGN_ID }}
+      NODE_OPTIONS: '--max-old-space-size=3072'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build CSS & seed SQLite DB
+        run: npm run build
+
+      - name: Fetch live production buyable parts snapshot & refresh Wave 7 workqueue input
+        run: |
+          node scripts/build_wave7_commercial_workqueue.mjs
+          node -e "
+            const fs = require('fs');
+            const wq = JSON.parse(fs.readFileSync('output/wave7/wave7_commercial_workqueue.json', 'utf8'));
+            const direct = [
+              ...(wq.unlinked_service_kits || []).map(k => ({ part_number: k.part_number, part_name: k.title, priority: 1 })),
+              ...(wq.zero_link_queue_top500 || []).map(p => ({ part_number: p.part_number, part_name: p.part_name_nl || p.part_name_raw, priority: p.priority_tier }))
+            ];
+            const seen = new Set();
+            const unique = [];
+            for (const row of direct) {
+              if (!row.part_number || seen.has(row.part_number)) continue;
+              seen.add(row.part_number);
+              unique.push(row);
+            }
+            fs.writeFileSync('output/wave7/wave7_ebay_direct_input.json', JSON.stringify({ parts: unique }, null, 2));
+            console.log('Wave 7 direct zero-link parts queued:', unique.length);
+          "
+
+      - name: Run authorized eBay Browse API expansion (109f + Wave 7 zero-link priority queue)
+        id: ebay_run
+        run: |
+          node scripts/phase109_ebay_expansion.mjs \
+            --mode live \
+            --phase "${{ inputs.phase }}" \
+            --input output/wave7/wave7_ebay_direct_input.json \
+            --max-parts "${{ inputs.max_direct_parts }}" \
+            --max-calls "${{ inputs.max_calls }}" \
+            --max-sweeps "${{ inputs.max_sweeps }}" \
+            --max-gsc-parts "${{ inputs.max_gsc_parts }}" \
+            --max-shipping-recoveries "${{ inputs.max_shipping_recoveries }}" \
+            --memory-limit-mb null | tee output/wave7/wave7_ebay_live_run.log
+
+      - name: Validate eBay store & affiliate consistency gates
+        run: |
+          node scripts/check_affiliate_consistency.mjs
+          node tests/wave6_commercial_and_integrity.test.js
+
+      - name: Upload Wave 7 eBay run outputs artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wave7-ebay-live-results-${{ github.run_id }}
+          path: |
+            data/affiliate/ebay_offers.json
+            data/affiliate/ebay_shipping_evidence.json
+            output/wave7/wave7_ebay_live_run.log
+            output/wave7/wave7_commercial_workqueue.json
+            output/phase109f/
+          retention-days: 14
+
+      - name: Open PR with new verified eBay offers (No auto-merge, No Codex Review)
+        if: inputs.create_pr && success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git status --porcelain data/affiliate/ebay_offers.json data/affiliate/ebay_shipping_evidence.json output/phase109f/ | grep -q .; then
+            BRANCH="automation/wave7-ebay-live-${GITHUB_RUN_NUMBER}"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git checkout -b "$BRANCH"
+            git add data/affiliate/ebay_offers.json data/affiliate/ebay_shipping_evidence.json output/phase109f/ output/wave7/
+            git commit -m "feat(wave7): geautoriseerde live eBay-uitbreiding & verzendbewijs (run #${GITHUB_RUN_NUMBER})"
+            git push -u origin "$BRANCH"
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "feat(wave7): live eBay-aanbiedingen & bewijsverversing (run #${GITHUB_RUN_NUMBER})" \
+              --body "Automatisch gegenereerde Wave 7 live eBay-uitbreiding via eBay Browse API (`phase=${{ inputs.phase }}`). Alle eBay-kwaliteitseisen (NL-verzending, canonieke MPN/GTIN-match, Two-Gate) zijn afgedwongen."
+          else
+            echo "No changes to eBay store or checkpoints."
+          fi
