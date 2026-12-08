@@ -1,15 +1,15 @@
 {
   "schema_version": "wave7-commercial-workqueue-v1",
-  "generated_at": "2026-12-08T20:41:49.411Z",
+  "generated_at": "2026-12-08T23:10:04.967Z",
   "live_snapshot_used": false,
   "live_unique_buyable_parts": null,
   "total_catalog_parts": 18480,
   "state_counts": {
     "LIVE_BUYABLE": 412,
     "ACTIVE_EBAY_ONLY": 1382,
-    "ACTIVE_AMAZON_ONLY": 1755,
+    "ACTIVE_AMAZON_ONLY": 1759,
     "ZERO_LINK_HIGH_DEMAND": 1277,
-    "DEMOTED_OR_BROKEN_LINK": 21,
+    "DEMOTED_OR_BROKEN_LINK": 17,
     "PENDING_EVIDENCE_INCOMPLETE": 9,
     "UNCHECKED_OR_DEAD_SPLIT": 13624,
     "REJECTED_OR_INCORRECT_MATCH": 0
@@ -22,16 +22,16 @@
     "CONFIRMED_UNAVAILABLE": 2
   },
   "tier_counts": {
-    "BROKEN_OR_DEMOTED_HIGH_VALUE": 21,
+    "BROKEN_OR_DEMOTED_HIGH_VALUE": 17,
     "SERVICE_KIT_ZERO_LINK": 14,
     "HIGH_YIELD_MAINTENANCE_REPAIR": 1407,
     "GSC_AND_SEO_DEMAND_ZERO_LINK": 161,
     "UNVETTED_BRAND_CORROBORATION": 0,
     "UNCHECKED_OR_DEAD_RECHECK": 13322,
-    "SINGLE_PROVIDER_UPGRADE": 3137,
+    "SINGLE_PROVIDER_UPGRADE": 3141,
     "REMAINING_UNLINKED_CATALOG": 6
   },
-  "zero_link_queue_total": 14931,
+  "zero_link_queue_total": 14927,
   "unlinked_service_kits_total": 40,
   "unlinked_service_kits": [
     {
@@ -641,57 +641,9 @@
       "score": 650
     },
     {
-      "part_number": "42371200618",
-      "part_name_nl": "Carburateur C1Q-S225B",
-      "part_name_raw": "Stihl Carburettor C1Q-S225B",
-      "state": "DEMOTED_OR_BROKEN_LINK",
-      "has_any_buy_link": false,
-      "has_live_amazon": false,
-      "has_live_ebay": false,
-      "fitment_count": 6,
-      "is_service_kit": false,
-      "is_high_wear": true,
-      "is_seo_target": false,
-      "priority_tier": 1,
-      "priority_reason": "Wave6_Demoted_Or_Broken",
-      "score": 640
-    },
-    {
-      "part_number": "11230212500",
-      "part_name_nl": "Motorcarterplaat",
-      "part_name_raw": "Stihl Engine Pan",
-      "state": "DEMOTED_OR_BROKEN_LINK",
-      "has_any_buy_link": false,
-      "has_live_amazon": false,
-      "has_live_ebay": false,
-      "fitment_count": 13,
-      "is_service_kit": false,
-      "is_high_wear": false,
-      "is_seo_target": true,
-      "priority_tier": 1,
-      "priority_reason": "Wave6_Demoted_Or_Broken",
-      "score": 595
-    },
-    {
       "part_number": "11430201201",
       "part_name_nl": "Cilinder en zuiger 41.5 mm",
       "part_name_raw": "Stihl Cylinder And Piston 41.5Mm",
-      "state": "DEMOTED_OR_BROKEN_LINK",
-      "has_any_buy_link": false,
-      "has_live_amazon": false,
-      "has_live_ebay": false,
-      "fitment_count": 3,
-      "is_service_kit": false,
-      "is_high_wear": true,
-      "is_seo_target": false,
-      "priority_tier": 1,
-      "priority_reason": "Wave6_Demoted_Or_Broken",
-      "score": 595
-    },
-    {
-      "part_number": "11430201207",
-      "part_name_nl": "Cilinder en zuiger 44 mm",
-      "part_name_raw": "Stihl Cylinder And Piston 44Mm",
       "state": "DEMOTED_OR_BROKEN_LINK",
       "has_any_buy_link": false,
       "has_live_amazon": false,
@@ -799,22 +751,6 @@
       "priority_tier": 1,
       "priority_reason": "Wave6_Demoted_Or_Broken",
       "score": 475
-    },
-    {
-      "part_number": "42421201800",
-      "part_name_nl": "Filter",
-      "part_name_raw": "Stihl Filter",
-      "state": "DEMOTED_OR_BROKEN_LINK",
-      "has_any_buy_link": false,
-      "has_live_amazon": false,
-      "has_live_ebay": false,
-      "fitment_count": 3,
-      "is_service_kit": false,
-      "is_high_wear": false,
-      "is_seo_target": false,
-      "priority_tier": 1,
-      "priority_reason": "Wave6_Demoted_Or_Broken",
-      "score": 445
     },
     {
       "part_number": "42820071020",
@@ -8495,6 +8431,70 @@
       "priority_tier": 3,
       "priority_reason": "Popular_Model_Repair_Wear",
       "score": 255
+    },
+    {
+      "part_number": "11466479400",
+      "part_name_nl": "Slang",
+      "part_name_raw": "Stihl Hose",
+      "state": "ZERO_LINK_HIGH_DEMAND",
+      "has_any_buy_link": false,
+      "has_live_amazon": false,
+      "has_live_ebay": false,
+      "fitment_count": 7,
+      "is_service_kit": false,
+      "is_high_wear": true,
+      "is_seo_target": false,
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "score": 255
+    },
+    {
+      "part_number": "11480071002",
+      "part_name_nl": "Kettingwiel set 1/4° 8t met koppeling",
+      "part_name_raw": "Stihl 11480071002 Chain sprocket set 1/4� 8t with coupling",
+      "state": "ZERO_LINK_HIGH_DEMAND",
+      "has_any_buy_link": false,
+      "has_live_amazon": false,
+      "has_live_ebay": false,
+      "fitment_count": 7,
+      "is_service_kit": false,
+      "is_high_wear": true,
+      "is_seo_target": false,
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "score": 255
+    },
+    {
+      "part_number": "11480292301",
+      "part_name_nl": "Cilinderpakking",
+      "part_name_raw": "Stihl 11480292301 Cylinder gasket",
+      "state": "ZERO_LINK_HIGH_DEMAND",
+      "has_any_buy_link": false,
+      "has_live_amazon": false,
+      "has_live_ebay": false,
+      "fitment_count": 7,
+      "is_service_kit": false,
+      "is_high_wear": true,
+      "is_seo_target": false,
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "score": 255
+    },
+    {
+      "part_number": "11483587700",
+      "part_name_nl": "Slang",
+      "part_name_raw": "Stihl 11483587700 Hose",
+      "state": "ZERO_LINK_HIGH_DEMAND",
+      "has_any_buy_link": false,
+      "has_live_amazon": false,
+      "has_live_ebay": false,
+      "fitment_count": 7,
+      "is_service_kit": false,
+      "is_high_wear": true,
+      "is_seo_target": false,
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "score": 255
     }
   ],
   "single_provider_upgrade_top250": [
@@ -8509,7 +8509,7 @@
       "fitment_count": 4,
       "is_service_kit": true,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 710
@@ -8525,7 +8525,7 @@
       "fitment_count": 3,
       "is_service_kit": true,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 695
@@ -8541,7 +8541,7 @@
       "fitment_count": 3,
       "is_service_kit": true,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 695
@@ -8557,7 +8557,7 @@
       "fitment_count": 3,
       "is_service_kit": true,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 695
@@ -8573,7 +8573,7 @@
       "fitment_count": 2,
       "is_service_kit": true,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 680
@@ -8589,7 +8589,7 @@
       "fitment_count": 2,
       "is_service_kit": true,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 680
@@ -8637,7 +8637,7 @@
       "fitment_count": 127,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -8829,7 +8829,7 @@
       "fitment_count": 86,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 400
@@ -8909,7 +8909,7 @@
       "fitment_count": 68,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 400
@@ -8973,7 +8973,7 @@
       "fitment_count": 60,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 400
@@ -9069,7 +9069,7 @@
       "fitment_count": 52,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 400
@@ -9085,7 +9085,7 @@
       "fitment_count": 50,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 400
@@ -9101,7 +9101,7 @@
       "fitment_count": 48,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 400
@@ -9117,7 +9117,7 @@
       "fitment_count": 47,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 400
@@ -9213,7 +9213,7 @@
       "fitment_count": 40,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -9261,7 +9261,7 @@
       "fitment_count": 38,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -9309,7 +9309,7 @@
       "fitment_count": 36,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 400
@@ -9325,7 +9325,7 @@
       "fitment_count": 36,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 400
@@ -9341,7 +9341,7 @@
       "fitment_count": 36,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -9437,7 +9437,7 @@
       "fitment_count": 33,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -9469,7 +9469,7 @@
       "fitment_count": 33,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 400
@@ -9485,7 +9485,7 @@
       "fitment_count": 33,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 400
@@ -9501,7 +9501,7 @@
       "fitment_count": 33,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 400
@@ -9565,7 +9565,7 @@
       "fitment_count": 32,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -9661,7 +9661,7 @@
       "fitment_count": 30,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 400
@@ -9693,7 +9693,7 @@
       "fitment_count": 30,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -9709,7 +9709,7 @@
       "fitment_count": 30,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -9757,7 +9757,7 @@
       "fitment_count": 29,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 400
@@ -9805,7 +9805,7 @@
       "fitment_count": 29,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 400
@@ -9821,7 +9821,7 @@
       "fitment_count": 28,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -9853,7 +9853,7 @@
       "fitment_count": 28,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 400
@@ -9869,7 +9869,7 @@
       "fitment_count": 27,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -9885,7 +9885,7 @@
       "fitment_count": 27,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 400
@@ -9933,7 +9933,7 @@
       "fitment_count": 26,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -9997,7 +9997,7 @@
       "fitment_count": 25,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -10029,7 +10029,7 @@
       "fitment_count": 25,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -10045,7 +10045,7 @@
       "fitment_count": 25,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -10061,7 +10061,7 @@
       "fitment_count": 25,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -10077,7 +10077,7 @@
       "fitment_count": 25,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -10093,7 +10093,7 @@
       "fitment_count": 25,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -10125,7 +10125,7 @@
       "fitment_count": 24,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 400
@@ -10173,7 +10173,7 @@
       "fitment_count": 24,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -10237,7 +10237,7 @@
       "fitment_count": 23,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -10253,7 +10253,7 @@
       "fitment_count": 23,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -10301,7 +10301,7 @@
       "fitment_count": 23,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 400
@@ -10349,7 +10349,7 @@
       "fitment_count": 22,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -10365,7 +10365,7 @@
       "fitment_count": 22,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -10429,7 +10429,7 @@
       "fitment_count": 22,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -10477,7 +10477,7 @@
       "fitment_count": 21,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 400
@@ -10493,7 +10493,7 @@
       "fitment_count": 21,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 400
@@ -10509,7 +10509,7 @@
       "fitment_count": 21,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 400
@@ -10525,7 +10525,7 @@
       "fitment_count": 21,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -10541,7 +10541,7 @@
       "fitment_count": 21,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 400
@@ -10573,7 +10573,7 @@
       "fitment_count": 20,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -10621,7 +10621,7 @@
       "fitment_count": 20,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -10733,7 +10733,7 @@
       "fitment_count": 19,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 400
@@ -10749,7 +10749,7 @@
       "fitment_count": 19,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 400
@@ -10765,7 +10765,7 @@
       "fitment_count": 19,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -10829,7 +10829,7 @@
       "fitment_count": 19,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -10845,7 +10845,7 @@
       "fitment_count": 19,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -10861,7 +10861,7 @@
       "fitment_count": 19,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 400
@@ -10909,7 +10909,7 @@
       "fitment_count": 18,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -10973,7 +10973,7 @@
       "fitment_count": 18,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -10989,7 +10989,7 @@
       "fitment_count": 18,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -11005,7 +11005,7 @@
       "fitment_count": 18,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -11037,7 +11037,7 @@
       "fitment_count": 18,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 400
@@ -11053,7 +11053,7 @@
       "fitment_count": 18,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -11069,7 +11069,7 @@
       "fitment_count": 18,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -11085,7 +11085,7 @@
       "fitment_count": 18,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -11181,7 +11181,7 @@
       "fitment_count": 18,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -11197,7 +11197,7 @@
       "fitment_count": 17,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -11213,7 +11213,7 @@
       "fitment_count": 17,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -11229,7 +11229,7 @@
       "fitment_count": 17,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -11245,7 +11245,7 @@
       "fitment_count": 17,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 400
@@ -11261,7 +11261,7 @@
       "fitment_count": 17,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -11277,7 +11277,7 @@
       "fitment_count": 17,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 400
@@ -11293,7 +11293,7 @@
       "fitment_count": 17,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 400
@@ -11309,7 +11309,7 @@
       "fitment_count": 17,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 400
@@ -11437,7 +11437,7 @@
       "fitment_count": 16,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 390
@@ -11469,7 +11469,7 @@
       "fitment_count": 16,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 390
@@ -11485,7 +11485,7 @@
       "fitment_count": 16,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 390
@@ -11501,7 +11501,7 @@
       "fitment_count": 16,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 390
@@ -11533,7 +11533,7 @@
       "fitment_count": 16,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 390
@@ -11581,7 +11581,7 @@
       "fitment_count": 16,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 390
@@ -11597,7 +11597,7 @@
       "fitment_count": 16,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 390
@@ -11629,7 +11629,7 @@
       "fitment_count": 15,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 375
@@ -11645,7 +11645,7 @@
       "fitment_count": 15,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 375
@@ -11661,7 +11661,7 @@
       "fitment_count": 15,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 375
@@ -11677,7 +11677,7 @@
       "fitment_count": 15,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 375
@@ -11709,7 +11709,7 @@
       "fitment_count": 15,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 375
@@ -11725,7 +11725,7 @@
       "fitment_count": 15,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 375
@@ -11741,7 +11741,7 @@
       "fitment_count": 15,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 375
@@ -11757,7 +11757,7 @@
       "fitment_count": 15,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 375
@@ -11773,7 +11773,7 @@
       "fitment_count": 15,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 375
@@ -11789,7 +11789,7 @@
       "fitment_count": 15,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 375
@@ -11821,7 +11821,7 @@
       "fitment_count": 15,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 375
@@ -11853,7 +11853,7 @@
       "fitment_count": 14,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 360
@@ -11869,7 +11869,7 @@
       "fitment_count": 14,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 360
@@ -11901,7 +11901,7 @@
       "fitment_count": 14,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 360
@@ -11917,7 +11917,7 @@
       "fitment_count": 14,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 360
@@ -11933,7 +11933,7 @@
       "fitment_count": 14,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 360
@@ -11965,7 +11965,7 @@
       "fitment_count": 14,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 360
@@ -12045,7 +12045,7 @@
       "fitment_count": 14,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 360
@@ -12061,7 +12061,7 @@
       "fitment_count": 14,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 360
@@ -12077,7 +12077,7 @@
       "fitment_count": 14,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 360
@@ -12093,7 +12093,7 @@
       "fitment_count": 14,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 360
@@ -12109,7 +12109,7 @@
       "fitment_count": 14,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 360
@@ -12125,7 +12125,7 @@
       "fitment_count": 14,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 360
@@ -12157,7 +12157,7 @@
       "fitment_count": 14,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 360
@@ -12173,7 +12173,7 @@
       "fitment_count": 14,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 360
@@ -12205,7 +12205,7 @@
       "fitment_count": 14,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 360
@@ -12221,7 +12221,7 @@
       "fitment_count": 14,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 360
@@ -12253,7 +12253,7 @@
       "fitment_count": 14,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 360
@@ -12269,7 +12269,7 @@
       "fitment_count": 14,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 360
@@ -12285,7 +12285,7 @@
       "fitment_count": 14,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 360
@@ -12301,7 +12301,7 @@
       "fitment_count": 14,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 360
@@ -12365,7 +12365,7 @@
       "fitment_count": 13,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 345
@@ -12381,7 +12381,7 @@
       "fitment_count": 13,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 345
@@ -12397,7 +12397,7 @@
       "fitment_count": 13,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 345
@@ -12413,7 +12413,7 @@
       "fitment_count": 13,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 345
@@ -12429,7 +12429,7 @@
       "fitment_count": 13,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Ebay_Only_Upgrade_Amazon",
       "score": 345
@@ -12445,7 +12445,7 @@
       "fitment_count": 13,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 345
@@ -12461,7 +12461,7 @@
       "fitment_count": 13,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 345
@@ -12477,7 +12477,7 @@
       "fitment_count": 13,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 345
@@ -12493,7 +12493,7 @@
       "fitment_count": 13,
       "is_service_kit": false,
       "is_high_wear": true,
-      "is_seo_target": false,
+      "is_seo_target": true,
       "priority_tier": 7,
       "priority_reason": "Amazon_Only_Upgrade_Ebay",
       "score": 345
