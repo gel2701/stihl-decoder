@@ -24,7 +24,7 @@ import {
 } from '../../affiliate/MarketContext.js';
 import { getPartAffiliateOffers } from '../../search/IntelligentPartsSearchEngine.js';
 import { escapeHtml, translate } from '../../i18n/index.js';
-import { buildAlternatePaths } from '../../i18n/locales.js';
+
 import { getDeRobotsContent, isDeIndexApproved } from '../../i18n/dePublication.js';
 
 /**
@@ -78,6 +78,19 @@ export function renderGermanBreadcrumbs(items = []) {
       : `<a href="${escapeHtml(item.path)}" class="text-orange-400 hover:underline">${escapeHtml(item.name)}</a>`;
   });
   return `<nav aria-label="Breadcrumb" class="text-2xs text-gray-400 flex flex-wrap items-center gap-1.5">${links.join('<span aria-hidden="true">›</span>')}</nav>`;
+}
+
+/**
+ * Ensures one leading and one trailing slash so an alternate URL matches the
+ * canonical form of the page it points at.
+ * @param {string} value
+ * @returns {string}
+ */
+function normalizeAlternatePath(value) {
+  const raw = String(value || '/');
+  const withLeading = raw.startsWith('/') ? raw : `/${raw}`;
+  if (withLeading === '/') return '/';
+  return withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
 }
 
 /**
@@ -159,7 +172,13 @@ export function renderGermanDocument({
   // hreflang may only point at indexable twins. While the German pages are
   // noindex the alternate set stays closed on both sides, so the Dutch head
   // never advertises an unapproved German URL.
-  const alternates = existsInBothLanguages && isDeIndexApproved() ? buildAlternatePaths(neutralPath) : null;
+  //
+  // The German alternate is the page's own path, never a path derived from the
+  // Dutch one: German parts pages live under "/ersatzteile/", so a derived
+  // "/de/.../onderdelen/" would advertise a URL that does not exist.
+  const alternates = existsInBothLanguages && isDeIndexApproved()
+    ? { 'nl-NL': normalizeAlternatePath(neutralPath), 'de-DE': path }
+    : null;
   const robots = robotsContent || getDeRobotsContent();
   const seoMetaHtml = renderSeoMeta({
     title,

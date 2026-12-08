@@ -390,7 +390,7 @@ export function renderGermanModelPage(model, database = {}) {
         <span class="text-2xs font-mono font-bold px-2.5 py-1 rounded-full bg-orange-500/20 text-orange-400 border border-orange-500/30">${escapeHtml(categoryLabel || '')}</span>
         ${model.series_code ? `<span class="text-2xs font-mono px-2.5 py-1 rounded-full bg-gray-800 text-gray-300 border border-gray-700">${escapeHtml(t('model.seriesCode'))} ${escapeHtml(model.series_code)}</span>` : ''}
       </div>
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">STIHL ${escapeHtml(model.model_name)}</h1>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">STIHL ${escapeHtml(model.model_name)}: ${escapeHtml(t('model.specs'))} &amp; ${escapeHtml(t('common.parts'))}</h1>
       <p class="text-sm text-gray-300 max-w-3xl leading-relaxed">${escapeHtml(t('model.lead'))}</p>
     </section>
 
@@ -571,7 +571,7 @@ export function renderGermanModelPartsPage(model, database = {}) {
   });
 
   return renderGermanDocument({
-    title: t('parts.title', { model: model.model_name }),
+    title: `${t('parts.metaTitle', { model: model.model_name })} | STIHLDecoder`,
     description: t('parts.description', { model: model.model_name }),
     path,
     neutralPath: `/${categorySlug}/${getSafeModelSlug(model)}/onderdelen/`,
@@ -874,9 +874,13 @@ export function renderGermanLegalPage() {
     title: `${t('legal.title')} | STIHLDecoder`,
     description: t('legal.description'),
     path: LEGAL_PATH,
-    neutralPath: '/privacy',
+    neutralPath: '/privacy/',
     bodyHtml: body,
-    jsonLdData
+    jsonLdData,
+    // The legal hub has no Dutch twin: /privacy/ answers `noindex, follow`, so it
+    // may not be offered as an hreflang alternate. A German-only page emits no
+    // alternate set at all.
+    existsInBothLanguages: false
   });
 }
 
