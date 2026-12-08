@@ -271,7 +271,9 @@ async function main() {
   // 1. Static German surfaces and their index contract.
   const surfaces = {
     home: { path: '/de/', expectIndex: true, alternates: true },
-    legalHub: { path: '/de/rechtliches/', expectIndex: true, alternates: true },
+    // DE-7: the legal hub has no indexable Dutch twin (/privacy/ is noindex), so
+    // it correctly emits no hreflang set at all.
+    legalHub: { path: '/de/rechtliches/', expectIndex: true, alternates: false },
     imprint: { path: '/de/impressum/', expectIndex: true, alternates: false },
     privacy: { path: '/de/datenschutz/', expectIndex: true, alternates: false },
     search: { path: '/de/modelle/', expectIndex: false, alternates: false },

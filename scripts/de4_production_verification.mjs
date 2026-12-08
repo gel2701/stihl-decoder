@@ -329,7 +329,9 @@ async function main() {
     home: { indexable: true, alternatesAtLeast: 2 },
     search: { indexable: false, alternatesAtLeast: 0 },
     decoder: { indexable: true, alternatesAtLeast: 0 },
-    legalHub: { indexable: true, alternatesAtLeast: 2 },
+    // DE-7: no hreflang on the legal hub, because the only Dutch equivalent
+    // (/privacy/) answers noindex and a derived /de/privacy does not exist.
+    legalHub: { indexable: true, alternatesAtLeast: 0 },
     imprint: { indexable: true, alternatesAtLeast: 0 },
     privacy: { indexable: true, alternatesAtLeast: 0 }
   };
