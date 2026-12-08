@@ -142,7 +142,13 @@ export default Object.freeze({
 
   // Parts overview
   'parts.title': 'STIHL {model} Ersatzteile',
-  'parts.description': 'Ersatzteile für STIHL {model}: Ersatzteilnummern, Baugruppen, Positionsnummern und bestätigte Kompatibilität. Die Lieferung nach Deutschland wird getrennt ausgewiesen.',
+  // DE-7: the parts page title carries the search terms that explain the page
+  // itself (part numbers, assemblies) and stays below the ~60 character display
+  // limit together with the brand suffix.
+  'parts.metaTitle': 'STIHL {model} Ersatzteile & Teilenummern',
+  // DE-7: trimmed to the meta description length Google still shows; the
+  // delivery note stays part of it.
+  'parts.description': 'Ersatzteile für STIHL {model}: Teilenummern, Baugruppen und Positionen aus dem geprüften Katalog. Lieferung nach Deutschland wird separat ausgewiesen.',
   'parts.lead': 'Ersatzteile aus dem geprüften Katalog, mit Baugruppe und Positionsnummer aus der Explosionszeichnung.',
   'parts.section': 'Baugruppe',
   'parts.position': 'Position',

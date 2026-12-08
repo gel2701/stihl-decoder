@@ -151,7 +151,9 @@ async function main() {
   const nlLocs = locs(nlResponse.text);
   const deLocs = locs(deResponse.text);
   record('sitemap.nl.status', nlResponse.status === 200, nlResponse.status);
-  record('sitemap.nl.count', nlLocs.length === 1868, nlLocs.length);
+  // 1,868 Dutch URLs after DE-6 plus the four verified DE-7 model pages and their
+  // four parts pages.
+  record('sitemap.nl.count', nlLocs.length === 1876, nlLocs.length);
   record('sitemap.nl.no_german_urls', nlLocs.every(url => !url.includes('/de/')), nlLocs.filter(url => url.includes('/de/')).length);
   record('sitemap.nl.no_duplicates', new Set(nlLocs).size === nlLocs.length, nlLocs.length - new Set(nlLocs).size);
 
@@ -304,7 +306,7 @@ async function main() {
     dutchChecks.filter(result => !/(^|,\s*)index/.test(metaRobots(result.text))).map(result => result.url));
   record('nl.affiliate.ebay_rotation', dutchChecks[3].text.includes(`mkrid=${NL_EBAY_MKRID}`), null);
   record('nl.affiliate.amazon_tag', dutchChecks[3].text.includes(`tag=${NL_AMAZON_TAG}`), null);
-  record('nl.sitemap.count_unchanged', nlLocs.length === 1868, nlLocs.length);
+  record('nl.sitemap.count_unchanged', nlLocs.length === 1876, nlLocs.length);
 
   // ---------------------------------------------------------------- report
   const failed = checks.filter(check => !check.ok);

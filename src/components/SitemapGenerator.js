@@ -9,6 +9,7 @@ import {
   getSafeCategorySlug,
   getSafeModelPartsPath,
   getSafeModelPath,
+  getSafeModelSlug,
   INDEXABLE_COMPARISONS,
   isGuidePublished,
   isIntentPublished,
@@ -45,6 +46,21 @@ export const SITEMAP_PATHS = Object.freeze({
   dutch: '/sitemap-nl.xml',
   german: '/de/sitemap.xml'
 });
+
+/**
+ * Phase DE-7 — Dutch model pages that are live, indexable and self-canonical but
+ * whose canonical record is `EVIDENCE_STORE_LINKED`, so the catalog-wide skip in
+ * `buildSitemapEntries` hid them from the Dutch sitemap.
+ *
+ * The list stays explicit on purpose. A linked record is not automatically a
+ * page worth advertising: only pages verified to answer HTTP 200, to carry
+ * `index, follow`, to canonicalise to themselves and to list a documented parts
+ * catalog belong here. That keeps the sitemap a curated set instead of a dump of
+ * every linked record.
+ */
+export const NL_SITEMAP_EXTRA_MODEL_SLUGS = Object.freeze(['044', '046', 'ms-440', 'ms-461']);
+
+const NL_SITEMAP_EXTRA_MODEL_SLUG_SET = new Set(NL_SITEMAP_EXTRA_MODEL_SLUGS);
 
 export function collectSitemapDiagnostics(database = {}) {
   const models = database.models || [];
@@ -99,7 +115,9 @@ function buildSitemapEntries(baseUrl = PRIMARY_ORIGIN, database = {}) {
   });
 
   models.forEach(m => {
-    if (m.data_status === 'EVIDENCE_STORE_LINKED') {
+    // A linked record normally stays out of the sitemap; the four DE-7 pages are
+    // the verified exception (see NL_SITEMAP_EXTRA_MODEL_SLUGS).
+    if (m.data_status === 'EVIDENCE_STORE_LINKED' && !NL_SITEMAP_EXTRA_MODEL_SLUG_SET.has(getSafeModelSlug(m))) {
       return;
     }
     const modelPath = getSafeModelPath(m);
