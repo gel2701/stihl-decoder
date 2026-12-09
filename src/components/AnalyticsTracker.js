@@ -115,7 +115,9 @@ export function trackEvent(eventType, metadata = {}, reqUserAgent = '', isTest =
   // 1. Bot Filtering (allow explicit test events with isTest=true to pass)
   const isBot = isBotUserAgent(reqUserAgent || metadata.userAgent || '');
   if (isBot && !isTest) {
-    console.log(`[EventTracked-BotFiltered] ${eventType} ignored`);
+    if (process.env.STIHL_AUDIT_SILENT_EVENTS !== '1') {
+      console.log(`[EventTracked-BotFiltered] ${eventType} ignored`);
+    }
     return { status: 'BOT_FILTERED' };
   }
 

@@ -2,6 +2,7 @@ name: Official Product Harvester Check
 
 on:
   push:
+    branches: [ main ]
     paths:
       - 'src/officialProductHarvester.js'
       - 'scripts/harvest_stihl_official_products.js'
@@ -9,6 +10,7 @@ on:
       - 'package.json'
       - '.github/workflows/official-product-harvester-check.yml'
   pull_request:
+    branches: [ main ]
     paths:
       - 'src/officialProductHarvester.js'
       - 'scripts/harvest_stihl_official_products.js'
@@ -16,6 +18,10 @@ on:
       - 'package.json'
       - '.github/workflows/official-product-harvester-check.yml'
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   harvester:
@@ -26,5 +32,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      - env:
+          SKIP_POSTINSTALL_SEED: '1'
+        run: npm ci
       - run: npm run test:official-harvester

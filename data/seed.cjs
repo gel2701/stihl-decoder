@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const zlib = require('zlib');
 
 let Database;
@@ -20,6 +21,71 @@ const dataDir = __dirname;
 const dbPath = path.join(dataDir, 'stihl_database.db');
 const jsonPath = path.join(dataDir, 'stihl_database.json');
 const manifestPath = path.join(dataDir, 'canonical_manifest.json');
+const stampPath = path.join(dataDir, '.seed_stamp.json');
+
+function collectSeedInputFiles() {
+  const files = [
+    __filename,
+    jsonPath,
+    manifestPath,
+    path.join(dataDir, 'official_serial_anchors.json'),
+    path.join(dataDir, 'official_serial_input_aliases.json'),
+    path.join(dataDir, 'parts_catalog.json'),
+    path.join(dataDir, 'parts_supersessions.json'),
+    path.join(dataDir, 'parts_section_enrichment.json'),
+    path.join(dataDir, 'parts_model_configurations.json'),
+    path.join(dataDir, 'model_part_fitment_section_contexts.json'),
+    path.join(dataDir, 'part_fitment_scope_resolutions.json'),
+    path.join(dataDir, 'harvest', 'phase54f', 'accepted_evidence.jsonl')
+  ];
+  for (const manifestFile of ['model_part_fitments.json', 'part_fitment_evidence.json']) {
+    const mPath = path.join(dataDir, manifestFile);
+    files.push(mPath);
+    if (fs.existsSync(mPath)) {
+      try {
+        const doc = JSON.parse(fs.readFileSync(mPath, 'utf8'));
+        for (const sFile of (doc.shard_files || [])) {
+          files.push(path.join(dataDir, sFile));
+        }
+      } catch {}
+    }
+  }
+  return [...new Set(files)].sort();
+}
+
+function computeSeedInputsHash() {
+  const hash = crypto.createHash('sha256');
+  for (const filePath of collectSeedInputFiles()) {
+    hash.update(path.relative(dataDir, filePath).replace(/\\/g, '/'));
+    if (fs.existsSync(filePath)) {
+      hash.update('1');
+      hash.update(fs.readFileSync(filePath));
+    } else {
+      hash.update('0');
+    }
+  }
+  return hash.digest('hex');
+}
+
+function isDatabaseUpToDate(inputsHash) {
+  if (!Database || !fs.existsSync(dbPath) || !fs.existsSync(stampPath)) return false;
+  try {
+    const stamp = JSON.parse(fs.readFileSync(stampPath, 'utf8'));
+    if (stamp.inputs_hash !== inputsHash) return false;
+    const db = new Database(dbPath, { readonly: true });
+    try {
+      const mCount = db.prepare('SELECT COUNT(*) AS c FROM models').get()?.c || 0;
+      const pCount = db.prepare('SELECT COUNT(*) AS c FROM parts').get()?.c || 0;
+      const fCount = db.prepare('SELECT COUNT(*) AS c FROM model_part_fitments').get()?.c || 0;
+      const qCheck = db.prepare('PRAGMA quick_check').get()?.quick_check;
+      return mCount >= 450 && pCount >= 18480 && fCount >= 175000 && qCheck === 'ok';
+    } finally {
+      db.close();
+    }
+  } catch {
+    return false;
+  }
+}
 
 function readCanonicalDatabase() {
   return JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
@@ -663,7 +729,19 @@ function recreateSqliteDatabase(database) {
   return false;
 }
 
-function seedDatabase() {
+function seedDatabase(options = {}) {
+  const force = Boolean(options.force || process.argv.includes('--force') || process.env.FORCE_SEED === '1');
+  if (!force && process.env.SKIP_POSTINSTALL_SEED === '1') {
+    console.log('SQLite rebuild skipped (SKIP_POSTINSTALL_SEED=1).');
+    return;
+  }
+
+  const inputsHash = computeSeedInputsHash();
+  if (!force && isDatabaseUpToDate(inputsHash)) {
+    console.log('SQLite database up-to-date (SHA-256 hash verified) at', dbPath);
+    return;
+  }
+
   const database = readCanonicalDatabase();
   const manifest = readCanonicalManifest(database);
   const sqliteWritten = recreateSqliteDatabase(database);
@@ -677,6 +755,15 @@ function seedDatabase() {
   });
 
   if (sqliteWritten) {
+    try {
+      const st = fs.statSync(dbPath);
+      fs.writeFileSync(stampPath, JSON.stringify({
+        inputs_hash: inputsHash,
+        db_size: st.size,
+        db_mtime_ms: st.mtimeMs,
+        seeded_at: new Date().toISOString()
+      }, null, 2) + '\n', 'utf8');
+    } catch {}
     console.log('SQLite database rebuilt from canonical JSON at', dbPath);
   } else {
     console.log('SQLite export skipped; canonical JSON remains the source of truth.');

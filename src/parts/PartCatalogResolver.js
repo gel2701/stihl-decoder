@@ -58,6 +58,8 @@ let cachedFitmentsByModelMap = null;
 let cachedConfigurations = null;
 let cachedSupersessionsMap = null;
 let cachedVariantToBaseMap = null;
+let cachedPartSummarySourceMap = null;
+let cachedPartCompatSummaryMap = new Map();
 let cachedVariantNames = null;
 
 function loadDefaultSupersessionsData() {
@@ -934,7 +936,7 @@ export class PartCatalogResolver {
     const fitments = cachedFitmentsByPartMap?.get(canonicalPartNo) || [];
 
     const modelMap = new Map();
-    for (const f of fitments) {
+    const fitmentSecStates = fitments.map((f) => {
       const mId = f.canonical_model_id;
       if (!modelMap.has(mId)) {
         modelMap.set(mId, {
@@ -954,7 +956,8 @@ export class PartCatalogResolver {
       for (const rs of secState.resolved_sections) {
         if (rs.section_name) mEntry.sections.add(rs.section_name);
       }
-    }
+      return secState;
+    });
 
     const compatibleModels = Array.from(modelMap.values()).map(m => ({
       model_id: m.model_id,
@@ -976,8 +979,8 @@ export class PartCatalogResolver {
       fitment_count: fitments.length,
       compatible_models: compatibleModels,
       technical_profile: techProfile,
-      fitments: fitments.map(f => {
-        const secState = SectionResolutionRegistry.resolveFitmentSections(f);
+      fitments: fitments.map((f, idx) => {
+        const secState = fitmentSecStates[idx];
         const isRealPos = PartNormalizer.isMeaningfulDiagramPosition(f.diagram_position);
         return {
           fitment_id: secState.fitment_id,
@@ -1002,6 +1005,64 @@ export class PartCatalogResolver {
         };
       })
     };
+  }
+
+  /**
+   * Lightweight cached summary of compatible_models and primary section for default catalog parts.
+   * Used by search result enrichment so listing cards avoid rebuilding full fitment + technical profiles.
+   */
+  static getPartCompatibilitySummary(rawPartNumber) {
+    const canonicalPartNo = PartNormalizer.normalizePartNumber(rawPartNumber);
+    if (!canonicalPartNo) return null;
+    loadDefaultPartsData();
+    if (cachedPartSummarySourceMap !== cachedFitmentsByPartMap) {
+      cachedPartCompatSummaryMap = new Map();
+      cachedPartSummarySourceMap = cachedFitmentsByPartMap;
+    }
+    if (cachedPartCompatSummaryMap.has(canonicalPartNo)) {
+      return cachedPartCompatSummaryMap.get(canonicalPartNo);
+    }
+    const fitments = cachedFitmentsByPartMap?.get(canonicalPartNo) || [];
+    const modelMap = new Map();
+    let primarySection = null;
+    for (const f of fitments) {
+      const mId = f.canonical_model_id;
+      if (!modelMap.has(mId)) {
+        modelMap.set(mId, {
+          model_id: mId,
+          model_name: mId.replace(/_/g, ' ').toUpperCase(),
+          variants: [],
+          configurations: [],
+          sections: [],
+          fitment_count: 0,
+          _v: new Set(),
+          _c: new Set(),
+          _s: new Set()
+        });
+      }
+      const mEntry = modelMap.get(mId);
+      mEntry.fitment_count++;
+      if (f.variant_key && f.variant_key !== 'base') mEntry._v.add(f.variant_key);
+      if (f.configuration_name) mEntry._c.add(f.configuration_name);
+      const secState = SectionResolutionRegistry.resolveFitmentSections(f);
+      for (const rs of secState.resolved_sections) {
+        if (rs.section_name) {
+          mEntry._s.add(rs.section_name);
+          if (!primarySection) primarySection = rs.section_name;
+        }
+      }
+    }
+    const compatibleModels = Array.from(modelMap.values()).map(m => ({
+      model_id: m.model_id,
+      model_name: m.model_name,
+      variants: Array.from(m._v),
+      configurations: Array.from(m._c),
+      sections: Array.from(m._s),
+      fitment_count: m.fitment_count
+    }));
+    const summary = { compatible_models: compatibleModels, primary_section: primarySection };
+    cachedPartCompatSummaryMap.set(canonicalPartNo, summary);
+    return summary;
   }
 
   /**
@@ -1671,21 +1732,28 @@ export class PartCatalogResolver {
     });
 
     function scorePart(part, term, trans, isModel) {
-      const nameRaw = (part.part_name || '').toLowerCase();
-      const nameNl = (part.part_name_normalized || PartNameNormalizer.normalizeDisplayName(part.part_name, part.part_number) || '').toLowerCase();
+      const nameRaw = (part._nameRawLower !== undefined)
+        ? part._nameRawLower
+        : (part._nameRawLower = (part.part_name || '').toLowerCase());
+      const nameNl = (part._nameNlLower !== undefined)
+        ? part._nameNlLower
+        : (part._nameNlLower = (part.part_name_normalized || PartNameNormalizer.normalizeDisplayName(part.part_name, part.part_number) || '').toLowerCase());
       let score = 0;
 
       for (const { term: cand, leadWordRe, boundaryRe } of termRegexes) {
+        const inRaw = nameRaw.includes(cand);
+        const inNl = nameNl.includes(cand);
+        if (!inRaw && !inNl) continue;
         let candScore = 0;
         if (nameRaw === cand || nameNl === cand) {
           candScore = 500;
-        } else if (leadWordRe.test(nameRaw) || leadWordRe.test(nameNl)) {
+        } else if ((inRaw && leadWordRe.test(nameRaw)) || (inNl && leadWordRe.test(nameNl))) {
           candScore = 320;
-        } else if (nameRaw.startsWith(cand) || nameNl.startsWith(cand)) {
+        } else if ((inRaw && nameRaw.startsWith(cand)) || (inNl && nameNl.startsWith(cand))) {
           candScore = 280;
-        } else if (boundaryRe.test(nameRaw) || boundaryRe.test(nameNl)) {
+        } else if ((inRaw && boundaryRe.test(nameRaw)) || (inNl && boundaryRe.test(nameNl))) {
           candScore = 200;
-        } else if (nameRaw.includes(cand) || nameNl.includes(cand)) {
+        } else {
           candScore = 80;
         }
         if (candScore > score) score = candScore;
