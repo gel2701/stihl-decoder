@@ -4,8 +4,17 @@ services:
     env: node
     buildCommand: npm install && npm run build
     startCommand: node server.js
-    plan: free
+    # The live service runs on Starter: it has a persistent disk on /var/data,
+    # and Render only allows that on a paid plan. This file said "free", so a
+    # blueprint sync could have downgraded a service that is already paid.
+    plan: starter
     autoDeploy: true
+    # /api/version is a read-only JSON probe: no authentication, no write, no
+    # German page rendering. It answers 200 in a few milliseconds, so a health
+    # check cannot flap on slow catalog work. DE-8 explains why this does not
+    # remove the deploy gap: one instance plus a persistent disk means Render
+    # restarts in place instead of overlapping two instances.
+    healthCheckPath: /api/version
     envVars:
       # Duitsland is inhoudelijk, juridisch en technisch vrijgegeven (DE-3 55/55,
       # DE-4 productie 35/35). Zonder deze vlag blijven de Duitse pagina's
