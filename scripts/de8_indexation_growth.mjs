@@ -45,8 +45,10 @@ const BASE_URL = String(
 ).replace(/\/+$/, '');
 const jsonOnly = args.includes('--json');
 
-const EXPECTED_NL_URLS = 1876;
-const EXPECTED_DE_URLS = 75;
+// The Dutch surface grows with each revenue wave (4.333 URLs on 9 Dec 2026).
+// DE-8 therefore never pins the Dutch total: it checks that no German URL
+// leaks into the Dutch sitemap and that the DE-7 model pages are still there.
+const NL_MUST_KEEP_PATHS = ['/kettingzagen/044/', '/kettingzagen/046/', '/kettingzagen/ms-440/', '/kettingzagen/ms-461/'];
 const DE_SUPPORTING_PATHS = ['/de/modelle/'];
 
 /**
@@ -68,8 +70,8 @@ const OWNER_GSC_REPORT = {
   sitemap: {
     submitted: true,
     submitted_on: '2026-12-08',
-    submitted_url: `${BASE_URL}/de/sitemap.xml`,
-    urls_received: EXPECTED_DE_URLS,
+    submitted_url: 'https://www.stihldecoder.nl/de/sitemap.xml',
+    urls_received: 75,
     errors: 0,
     warnings: 0
   },
@@ -186,8 +188,10 @@ async function main() {
   const robotsTxt = robotsPage.html;
 
   record('sitemap.index.lists_both', indexLocs.includes(`${BASE_URL}/sitemap-nl.xml`) && indexLocs.includes(`${BASE_URL}/de/sitemap.xml`), indexLocs);
-  record('sitemap.de.count', deLocs.length === EXPECTED_DE_URLS, deLocs.length);
-  record('sitemap.nl.count', nlLocs.length === EXPECTED_NL_URLS, nlLocs.length);
+  record('sitemap.de.count', deLocs.length === 3 + models.length * 2, deLocs.length);
+  record('sitemap.nl.keeps_german_out', nlLocs.every(url => !url.startsWith(`${BASE_URL}/de/`)), nlLocs.filter(url => url.startsWith(`${BASE_URL}/de/`)).length);
+  record('sitemap.nl.keeps_de7_models', NL_MUST_KEEP_PATHS.every(modelPath => nlLocs.includes(`${BASE_URL}${modelPath}`)),
+    NL_MUST_KEEP_PATHS.filter(modelPath => !nlLocs.includes(`${BASE_URL}${modelPath}`)));
   record('robots.allows_german', !/^Disallow:\s*\/de\/?\s*$/m.test(robotsTxt), robotsTxt.split('\n').filter(line => /^Disallow/.test(line)));
   record('robots.lists_sitemaps', robotsTxt.includes(`${BASE_URL}/sitemap.xml`) && robotsTxt.includes(`${BASE_URL}/de/sitemap.xml`), robotsTxt.split('\n').filter(line => line.startsWith('Sitemap')));
 

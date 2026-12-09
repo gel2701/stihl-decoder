@@ -100,7 +100,7 @@ test('a Dutch parts page shows no German link while the German gate is closed', 
 test('the German sitemap publishes no invented lastmod', () => {
   const xml = generateDeSitemapXml(BASE, database);
   assert.equal((xml.match(/<lastmod>/g) || []).length, 0, 'no German page has an authentic change date, so none may be published');
-  assert.equal((xml.match(/<loc>/g) || []).length, 75);
+  assert.equal((xml.match(/<loc>/g) || []).length, 3 + models.length * 2);
 });
 
 test('render.yaml declares the live Starter plan and a safe health check', () => {
