@@ -30,6 +30,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { getDePublishedModels, getDeModelPath, getDeModelPartsPath } from '../src/i18n/dePublication.js';
+import { generateNlSitemapXml } from '../src/components/SitemapGenerator.js';
 import { getSearchConsoleConfigState, fetchSitemaps, fetchSearchAnalytics, GSC_STATUSES } from '../src/seo/SearchConsoleClient.js';
 import { PartCatalogResolver } from '../src/parts/PartCatalogResolver.js';
 import { loadGermanDirectOfferIndex } from './de6_catalog_inventory.mjs';
@@ -47,8 +48,9 @@ const BASE_URL = String(
 ).replace(/\/+$/, '');
 const jsonOnly = args.includes('--json');
 
-/** Dutch URLs delivered after DE-6, plus the four DE-7 model pages and their parts pages. */
-const EXPECTED_NL_URLS = 1876;
+// The Dutch surface grows with every revenue wave (1.876 after DE-7, 4.333
+// after wave 7). The audit therefore compares the live Dutch sitemap with the
+// one the deployed code builds, instead of pinning a total that goes stale.
 
 const checks = [];
 function record(id, ok, detail) {
@@ -310,7 +312,10 @@ async function main() {
     && indexLocs.includes(`${BASE_URL}/de/sitemap.xml`), indexLocs);
 
   record('sitemap.nl.status', nlResponse.status === 200, nlResponse.status);
-  record('sitemap.nl.count', nlLocs.length === EXPECTED_NL_URLS, nlLocs.length);
+  const expectedNlLocs = locs(generateNlSitemapXml(BASE_URL, database));
+  record('sitemap.nl.matches_deployed_code',
+    expectedNlLocs.length === nlLocs.length && expectedNlLocs.every(url => nlLocs.includes(url)),
+    { live: nlLocs.length, expected: expectedNlLocs.length, missing: expectedNlLocs.filter(url => !nlLocs.includes(url)).slice(0, 5) });
   record('sitemap.nl.no_german_urls', nlLocs.every(url => !url.startsWith(`${BASE_URL}/de/`)), nlLocs.filter(url => url.startsWith(`${BASE_URL}/de/`)).length);
   record('sitemap.nl.no_duplicates', new Set(nlLocs).size === nlLocs.length, nlLocs.length - new Set(nlLocs).size);
 

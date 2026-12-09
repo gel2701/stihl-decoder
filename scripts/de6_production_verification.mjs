@@ -29,6 +29,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { getDePublishedModels, getDeModelPath, getDeModelPartsPath } from '../src/i18n/dePublication.js';
+import { generateNlSitemapXml } from '../src/components/SitemapGenerator.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -151,9 +152,15 @@ async function main() {
   const nlLocs = locs(nlResponse.text);
   const deLocs = locs(deResponse.text);
   record('sitemap.nl.status', nlResponse.status === 200, nlResponse.status);
-  // 1,868 Dutch URLs after DE-6 plus the four verified DE-7 model pages and their
-  // four parts pages.
-  record('sitemap.nl.count', nlLocs.length === 1876, nlLocs.length);
+  // The Dutch surface grows with every revenue wave (1.876 after DE-7, 4.333
+  // after wave 7). A fixed total therefore goes stale and hides a real loss.
+  // The deployed sitemap must instead equal the one the deployed code builds
+  // from the shipped database: that catches both a lost URL and an extra one.
+  const expectedNlLocs = locs(generateNlSitemapXml(BASE_URL, database));
+  const missingNlLocs = expectedNlLocs.filter(url => !nlLocs.includes(url));
+  const extraNlLocs = nlLocs.filter(url => !expectedNlLocs.includes(url));
+  record('sitemap.nl.matches_deployed_code', missingNlLocs.length === 0 && extraNlLocs.length === 0,
+    { live: nlLocs.length, expected: expectedNlLocs.length, missing: missingNlLocs.slice(0, 5), extra: extraNlLocs.slice(0, 5) });
   record('sitemap.nl.no_german_urls', nlLocs.every(url => !url.includes('/de/')), nlLocs.filter(url => url.includes('/de/')).length);
   record('sitemap.nl.no_duplicates', new Set(nlLocs).size === nlLocs.length, nlLocs.length - new Set(nlLocs).size);
 
@@ -306,7 +313,8 @@ async function main() {
     dutchChecks.filter(result => !/(^|,\s*)index/.test(metaRobots(result.text))).map(result => result.url));
   record('nl.affiliate.ebay_rotation', dutchChecks[3].text.includes(`mkrid=${NL_EBAY_MKRID}`), null);
   record('nl.affiliate.amazon_tag', dutchChecks[3].text.includes(`tag=${NL_AMAZON_TAG}`), null);
-  record('nl.sitemap.count_unchanged', nlLocs.length === 1876, nlLocs.length);
+  // DE-6 shipped 1.876 Dutch URLs; later waves may only add, never shrink.
+  record('nl.sitemap.no_loss_since_de6', nlLocs.length >= 1876, nlLocs.length);
 
   // ---------------------------------------------------------------- report
   const failed = checks.filter(check => !check.ok);
