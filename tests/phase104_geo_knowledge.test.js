@@ -106,7 +106,13 @@ ok(
   monitorStats.verifiedAmazonOfferCount >= 3263 && monitorStats.verifiedAmazonOfferCount === realAmazonRecordCount,
   `Geverifieerde Amazon-records moeten gelijk zijn aan het echte registerbestand (${realAmazonRecordCount})`
 );
-eq(monitorStats.ebayActiveOffers, 7894, 'Actieve eBay-aanbiedingen moeten exact 7.894 zijn');
+const realEbayActiveCount = JSON.parse(
+  fs.readFileSync(path.resolve(__p104Dir, '../data/affiliate/ebay_offers.json'), 'utf8')
+).offers.filter((o) => o && o.status === 'ACTIVE').length;
+ok(
+  monitorStats.ebayActiveOffers >= 7894 && monitorStats.ebayActiveOffers === realEbayActiveCount,
+  `Actieve eBay-aanbiedingen moeten gelijk zijn aan het echte eBay-register (${realEbayActiveCount})`
+);
 eq(monitorStats.modelPartFitmentCount, 181394, 'Model-onderdeelkoppelingen moeten exact 181.394 zijn');
 ok(Number.isFinite(monitorStats.sitemapUrlCount) && monitorStats.sitemapUrlCount >= 800, 'Sitemap moet de structurele URL-set bevatten');
 const sitemapXml = generateSitemapXml('https://www.stihldecoder.nl', { models: [baseModel] });

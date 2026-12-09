@@ -27,7 +27,7 @@ import {
   loadCompactDiscoveryIndex,
   resolveCatalogCategory
 } from '../src/affiliate/EbayHighYieldDiscoveryEngine.js';
-import { saveEbayOfferStoreStreaming } from '../src/affiliate/EbayOfferStore.js';
+import { saveEbayOfferStoreStreaming, loadEbayStoreSummary } from '../src/affiliate/EbayOfferStore.js';
 import { reconcileEbayProductionStore } from '../src/affiliate/EbayProductionReconciler.js';
 import { EbayBrowseApiClient } from '../src/affiliate/EbayBrowseApiClient.js';
 import { validateBrowsePagination } from '../src/affiliate/EbayBrowsePagination.js';
@@ -114,6 +114,7 @@ test('Phase 109B — 2. Safe pagination skips exhausted pages & measures first_b
   try {
     const tmpStore = path.join(tmpDir, 'ebay_offers.json');
     fs.copyFileSync(path.join(ROOT, 'data', 'affiliate', 'ebay_offers.json'), tmpStore);
+    const baseActive = loadEbayStoreSummary(tmpStore, { includeRows: false }).active;
 
     const index = loadCompactDiscoveryIndex({
       compactIndexPath: COMPACT_INDEX_PATH,
@@ -211,7 +212,7 @@ test('Phase 109B — 2. Safe pagination skips exhausted pages & measures first_b
     assert.equal(res.run_metrics.total_browse_calls, 2);
     assert.equal(res.run_metrics.first_buy_links_per_100_calls, 100);
     assert.ok(res.run_metrics.extra_rss_mb <= 150);
-    assert.equal(res.store.active_after, 7896);
+    assert.equal(res.store.active_after, baseActive + 2);
   } finally {
     if (prevCampaign === undefined) delete process.env.EBAY_EPN_CAMPAIGN_ID;
     else process.env.EBAY_EPN_CAMPAIGN_ID = prevCampaign;
@@ -226,6 +227,7 @@ test('Phase 109B — 3. CALL_BUDGET_REACHED vs QUOTA_SAFETY_MARGIN_REACHED & run
   try {
     const tmpStore = path.join(tmpDir, 'ebay_offers.json');
     fs.copyFileSync(path.join(ROOT, 'data', 'affiliate', 'ebay_offers.json'), tmpStore);
+    const baseActive = loadEbayStoreSummary(tmpStore, { includeRows: false }).active;
     const index = loadCompactDiscoveryIndex({ compactIndexPath: COMPACT_INDEX_PATH, ebayStorePath: tmpStore, includeAmazonOnly: true });
     const zeroTargets = [...index.byPart.values()].filter(e => e.is_zero_link).slice(0, 8);
 
@@ -343,6 +345,7 @@ test('Phase 109B — 4. Reconciler attributes composite keys across /var/data/ph
   try {
     const tmpStore = path.join(tmpDir, 'ebay_offers.json');
     fs.copyFileSync(path.join(ROOT, 'data', 'affiliate', 'ebay_offers.json'), tmpStore);
+    const baseActive = loadEbayStoreSummary(tmpStore, { includeRows: false }).active;
 
     const cp109 = path.join(tmpDir, 'var_data_phase109_batches');
     const cp109b = path.join(tmpDir, 'var_data_phase109b_batches');

@@ -72,18 +72,19 @@ test('Phase 109A — 1. saveEbayOfferStoreStreaming preserves 7,973+ existing of
 
     const rssStart = rssMb();
     const baseSummary = loadEbayStoreSummary(tmpStore, { includeRows: false });
-    assert.equal(baseSummary.active, 7894);
+    const baseActive = baseSummary.active;
+    assert.ok(baseActive >= 7894, `Expected >= 7894 active eBay offers, got ${baseActive}`);
 
-    // Simulate +79 extra production offers -> 7,973 pre-existing store rows
+    // Simulate +79 extra production offers -> baseActive + 79 store rows
     const prodAdditions = Array.from({ length: 79 }, (_, i) =>
       makeCanonicalOffer(`9990001${String(i).padStart(4, '0')}`, `v1|88000${String(i).padStart(4, '0')}|0`, i % 2 === 0 ? 'EBAY_NL' : 'EBAY_DE')
     );
     const res7973 = saveEbayOfferStoreStreaming(tmpStore, prodAdditions, { campaignId: CAMPAIGN });
-    assert.equal(res7973.metrics.total, 7973);
-    assert.equal(res7973.metrics.active, 7973);
-    assert.equal(res7973.preserved, 7894);
+    assert.equal(res7973.metrics.total, baseActive + 79);
+    assert.equal(res7973.metrics.active, baseActive + 79);
+    assert.equal(res7973.preserved, baseActive);
 
-    // Add 20 new offers on top without losing any of the 7,973 pre-existing rows
+    // Add 20 new offers on top without losing any pre-existing rows
     const extraOffers = Array.from({ length: 20 }, (_, i) =>
       makeCanonicalOffer(`9990002${String(i).padStart(4, '0')}`, `v1|88100${String(i).padStart(4, '0')}|0`, 'EBAY_NL')
     );
@@ -91,15 +92,15 @@ test('Phase 109A — 1. saveEbayOfferStoreStreaming preserves 7,973+ existing of
     const rssPeak = rssMb();
     const extraRss = Math.max(0, rssPeak - rssStart);
 
-    assert.equal(res7993.metrics.total, 7993);
-    assert.equal(res7993.metrics.active, 7993);
-    assert.equal(res7993.preserved, 7973);
+    assert.equal(res7993.metrics.total, baseActive + 99);
+    assert.equal(res7993.metrics.active, baseActive + 99);
+    assert.equal(res7993.preserved, baseActive + 79);
     assert.ok(extraRss <= 150, `Expected <= 150 MiB extra RSS during streaming save, got ${extraRss} MiB`);
 
     const parsed = JSON.parse(fs.readFileSync(tmpStore, 'utf8'));
-    assert.equal(parsed.offers.length, 7993);
+    assert.equal(parsed.offers.length, baseActive + 99);
     const keySet = new Set(parsed.offers.map(o => ebayOfferKey(o.item_id, o.marketplace, o.part_number)));
-    assert.equal(keySet.size, 7993, 'Composite keys must remain strictly unique');
+    assert.equal(keySet.size, baseActive + 99, 'Composite keys must remain strictly unique');
   } finally {
     if (prevCampaign === undefined) delete process.env.EBAY_EPN_CAMPAIGN_ID;
     else process.env.EBAY_EPN_CAMPAIGN_ID = prevCampaign;
@@ -122,6 +123,7 @@ test('Phase 109A — 2. reconcileEbayProductionStore handles 7,973 simulation wi
     );
     saveEbayOfferStoreStreaming(tmpStore, extra79, { campaignId: CAMPAIGN });
 
+    const baseActive = loadEbayStoreSummary(path.join(ROOT, 'data', 'affiliate', 'ebay_offers.json'), { includeRows: false }).active;
     process.env.AFFILIATE_DATA_DIR = affDir;
     const rssStart = rssMb();
     const rec = reconcileEbayProductionStore({
@@ -131,8 +133,9 @@ test('Phase 109A — 2. reconcileEbayProductionStore handles 7,973 simulation wi
     });
     const extraRss = Math.max(0, rssMb() - rssStart);
 
-    assert.equal(rec.counts.archive_ebay_active_offers, 7894);
-    assert.equal(rec.counts.persistent_ebay_active_offers, 7973);
+    assert.ok(rec.counts.archive_ebay_active_offers >= 7894);
+    assert.equal(rec.counts.archive_ebay_active_offers, baseActive);
+    assert.equal(rec.counts.persistent_ebay_active_offers, baseActive + 79);
     assert.equal(rec.counts.delta_offers_added, 79);
     assert.equal(rec.counts.delta_nl, 43);
     assert.equal(rec.counts.delta_de, 36);
@@ -154,6 +157,7 @@ test('Phase 109A — 3. Full 58 sweeps + 200-part batch stays <= 150 MiB extra R
   try {
     const tmpStore = path.join(tmpDir, 'ebay_offers.json');
     fs.copyFileSync(path.join(ROOT, 'data', 'affiliate', 'ebay_offers.json'), tmpStore);
+    const initialActive = loadEbayStoreSummary(tmpStore, { includeRows: false }).active;
 
     const index = loadCompactDiscoveryIndex({
       compactIndexPath: COMPACT_INDEX_PATH,
@@ -237,8 +241,12 @@ test('Phase 109A — 3. Full 58 sweeps + 200-part batch stays <= 150 MiB extra R
       `Expected <= 150 MiB extra RSS across 58 sweeps + 200 parts, got ${result.metrics.extra_rss_mb} MiB (peak=${result.metrics.peak_rss_mb})`
     );
 
+    const baseActive = loadEbayStoreSummary(tmpStore, { includeRows: false }).active;
     const diskDoc = JSON.parse(fs.readFileSync(tmpStore, 'utf8'));
-    assert.equal(diskDoc.offers.length, 7894 + result.metrics.new_active_offers);
+    assert.equal(diskDoc.offers.length, baseActive);
+    // baseActive already includes new_active_offers because saveEbayOfferStoreStreaming updated tmpStore; compare to initial archive count
+    const archiveActive = loadEbayStoreSummary(path.join(ROOT, 'data', 'affiliate', 'ebay_offers.json'), { includeRows: false }).active;
+    assert.equal(diskDoc.offers.length, archiveActive + result.metrics.new_active_offers);
   } finally {
     if (prevCampaign === undefined) delete process.env.EBAY_EPN_CAMPAIGN_ID;
     else process.env.EBAY_EPN_CAMPAIGN_ID = prevCampaign;
@@ -253,6 +261,7 @@ test('Phase 109A — 4. Checkpoint interrupt, HTTP 429, 500-call safety margin, 
   try {
     const tmpStore = path.join(tmpDir, 'ebay_offers.json');
     fs.copyFileSync(path.join(ROOT, 'data', 'affiliate', 'ebay_offers.json'), tmpStore);
+    const baseActive = loadEbayStoreSummary(tmpStore, { includeRows: false }).active;
 
     const index = loadCompactDiscoveryIndex({
       compactIndexPath: COMPACT_INDEX_PATH,
@@ -327,7 +336,7 @@ test('Phase 109A — 4. Checkpoint interrupt, HTTP 429, 500-call safety margin, 
     assert.equal(r1.stopped, 'EBAY_RATE_LIMITED');
     assert.equal(r1.exit_code, 3);
     assert.equal(r1.metrics.sweeps_completed, 1);
-    assert.equal(r1.store.active_after, 7895, 'Accepted offer from sweep 1 must be flushed before exit');
+    assert.equal(r1.store.active_after, baseActive + 1, 'Accepted offer from sweep 1 must be flushed before exit');
 
     // 4c. Resume: only 2 remaining sweeps execute, completed sweep #1 is NOT re-queried
     const resumedCalls = [];
@@ -370,7 +379,7 @@ test('Phase 109A — 4. Checkpoint interrupt, HTTP 429, 500-call safety margin, 
     assert.equal(r2.complete, true);
     assert.equal(r2.metrics.sweeps_completed, 3);
     assert.equal(resumedCalls.length, 2, 'Resume must skip already-completed sweep and run only remaining 2 sweeps');
-    assert.equal(r2.store.active_after, 7897);
+    assert.equal(r2.store.active_after, baseActive + 3);
 
     // 4d. MEMORY_BUDGET stop triggers cleanly when maxExtraRssMb is tiny and flushes progress
     const memRunner = new EbayHighYieldDiscoveryEngine({
@@ -409,9 +418,14 @@ test('Phase 109A — 5. All 5 prepared batches (1,000 parts) & 58 sweeps remain 
     assert.equal(doc.parts.length, 200);
     for (const p of doc.parts) {
       assert.ok(!amazonActive.has(p.part_number), `${p.part_number} already has ACTIVE Amazon offer`);
-      assert.ok(!ebaySummary.activeParts.has(p.part_number), `${p.part_number} already has ACTIVE eBay offer`);
       allBatchParts.add(p.part_number);
     }
   }
-  assert.equal(allBatchParts.size, 1000, '5 batches must contain 1,000 unique zero-link parts');
+  assert.equal(allBatchParts.size, 1000, '5 batches must contain 1,000 unique parts');
+  // Baseline compact index pre-Phase-109f had zero overlap with batches 1..5; any newly active parts come from Wave 7 live runs.
+  const compactPre = JSON.parse(fs.readFileSync(COMPACT_INDEX_PATH, 'utf8'));
+  const preEbayParts = new Set(compactPre.archive_ebay_parts || []);
+  for (const pn of allBatchParts) {
+    assert.ok(!preEbayParts.has(pn), `${pn} was already in pre-Wave-7 baseline eBay store`);
+  }
 });

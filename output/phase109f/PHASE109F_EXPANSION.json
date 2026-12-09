@@ -1,72 +1,673 @@
 {
   "phase": "109F",
-  "generated_at": "2026-12-07T20:09:16.484Z",
+  "generated_at": "2026-12-08T23:35:34.018Z",
   "goal_unique_buyable_parts": 7500,
   "sweep_plan": {
     "file": "output/phase109f/sweep_plan_109f.json",
-    "total_sweeps": 96,
-    "seller_routes": 36,
+    "total_sweeps": 60,
+    "seller_routes": 18,
     "marketplace_counts": {
-      "EBAY_NL": 58,
-      "EBAY_DE": 38
+      "EBAY_NL": 34,
+      "EBAY_DE": 26
     }
   },
   "gsc_direct_plan": {
-    "total_eligible": 921,
-    "selected_total": 921,
+    "total_eligible": 662,
+    "selected_total": 662,
     "by_model": [
       {
         "model": "ms_201",
-        "count": 203
-      },
-      {
-        "model": "MS 261",
-        "count": 152
+        "count": 136
       },
       {
         "model": "MS 880",
-        "count": 143
+        "count": 107
+      },
+      {
+        "model": "MS 261",
+        "count": 106
       },
       {
         "model": "MS 181",
-        "count": 92
+        "count": 76
       },
       {
         "model": "FS 90",
-        "count": 77
+        "count": 61
       },
       {
         "model": "BR 800",
-        "count": 62
+        "count": 56
       },
       {
         "model": "BR 500",
-        "count": 24
+        "count": 22
       },
       {
         "model": "MS 210",
-        "count": 5
+        "count": 3
       }
     ]
   },
   "amazon_candidates": {
-    "total_registered": 3536,
-    "active": 3480,
-    "activatable": 0,
-    "activatable_candidates": [],
+    "total_registered": 3579,
+    "active": 3446,
+    "activatable": 75,
+    "activatable_candidates": [
+      {
+        "part_number": "42281200608",
+        "asin": "B0H5BMS7CN",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0H5BMS7CN?tag=srihldecoder2-21",
+        "verification_date": "2026-11-16"
+      },
+      {
+        "part_number": "41401200623",
+        "asin": "B0FT3FRZZS",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0FT3FRZZS?tag=srihldecoder2-21",
+        "verification_date": "2026-11-16"
+      },
+      {
+        "part_number": "42381404401",
+        "asin": "B0BYDLNQXW",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B0BYDLNQXW?tag=srihldecode00-21",
+        "verification_date": "2026-11-16"
+      },
+      {
+        "part_number": "11270801802",
+        "asin": "B0HRD6DSDM",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0HRD6DSDM?tag=srihldecoder2-21",
+        "verification_date": "2026-11-16"
+      },
+      {
+        "part_number": "00001404407",
+        "asin": "B0DFTKQ3JT",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0DFTKQ3JT?tag=srihldecoder2-21",
+        "verification_date": "2026-11-16"
+      },
+      {
+        "part_number": "11280841400",
+        "asin": "B07P7FKFBN",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B07P7FKFBN?tag=srihldecode00-21",
+        "verification_date": "2026-11-16"
+      },
+      {
+        "part_number": "00009536605",
+        "asin": "B0BWT3SJWM",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B0BWT3SJWM?tag=srihldecode00-21",
+        "verification_date": "2026-11-16"
+      },
+      {
+        "part_number": "42411404404",
+        "asin": "B0DRNWRWCQ",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0DRNWRWCQ?tag=srihldecoder2-21",
+        "verification_date": "2026-11-16"
+      },
+      {
+        "part_number": "42411404404",
+        "asin": "B0CP7TXRVX",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B0CP7TXRVX?tag=srihldecode00-21",
+        "verification_date": "2026-11-16"
+      },
+      {
+        "part_number": "11401200600",
+        "asin": "B0B7BZ8FFS",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0B7BZ8FFS?tag=srihldecoder2-21",
+        "verification_date": "2026-11-16"
+      },
+      {
+        "part_number": "42411200623",
+        "asin": "B0CH16L8TV",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B0CH16L8TV?tag=srihldecode00-21",
+        "verification_date": "2026-11-16"
+      },
+      {
+        "part_number": "00009580923",
+        "asin": "B0BWT3TLZF",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B0BWT3TLZF?tag=srihldecode00-21",
+        "verification_date": "2026-11-16"
+      },
+      {
+        "part_number": "41341200653",
+        "asin": "B0CD7LJ2S3",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B0CD7LJ2S3?tag=srihldecode00-21",
+        "verification_date": "2026-11-16"
+      },
+      {
+        "part_number": "42034001301",
+        "asin": "B0B9JZLYHJ",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0B9JZLYHJ?tag=srihldecoder2-21",
+        "verification_date": "2026-11-16"
+      },
+      {
+        "part_number": "41801200610",
+        "asin": "B091DP6GBH",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B091DP6GBH?tag=srihldecoder2-21",
+        "verification_date": "2026-11-16"
+      },
+      {
+        "part_number": "41801200619",
+        "asin": "B0D9Q7HG3D",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B0D9Q7HG3D?tag=srihldecode00-21",
+        "verification_date": "2026-11-16"
+      },
+      {
+        "part_number": "42291200606",
+        "asin": "B0B5Z3BQTF",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0B5Z3BQTF?tag=srihldecoder2-21",
+        "verification_date": "2026-11-16"
+      },
+      {
+        "part_number": "42291200606",
+        "asin": "B0B5Z3BQTF",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B0B5Z3BQTF?tag=srihldecode00-21",
+        "verification_date": "2026-11-16"
+      },
+      {
+        "part_number": "11221200618",
+        "asin": "B0GLNH6XX8",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0GLNH6XX8?tag=srihldecoder2-21",
+        "verification_date": "2026-11-16"
+      },
+      {
+        "part_number": "11431200641",
+        "asin": "B0DSJ2QN52",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0DSJ2QN52?tag=srihldecoder2-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "46011200600",
+        "asin": "B09WXT7RK3",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B09WXT7RK3?tag=srihldecoder2-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "41403587702",
+        "asin": "B0F942FQ2T",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0F942FQ2T?tag=srihldecoder2-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "11211201618",
+        "asin": "B0BWSWMB8Q",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0BWSWMB8Q?tag=srihldecoder2-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "11211201618",
+        "asin": "B0B7NGK1JW",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B0B7NGK1JW?tag=srihldecode00-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "11430201201",
+        "asin": "B0FHD3XH8K",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B0FHD3XH8K?tag=srihldecode00-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "11430201207",
+        "asin": "B0BWSXJ53J",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0BWSXJ53J?tag=srihldecoder2-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "11430201207",
+        "asin": "B0BWSXJ53J",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B0BWSXJ53J?tag=srihldecode00-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "42371200618",
+        "asin": "B0BL1417JF",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0BL1417JF?tag=srihldecoder2-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "42371200618",
+        "asin": "B0BL1417JF",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B0BL1417JF?tag=srihldecode00-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "42371400600",
+        "asin": "B0FZ9V9ZLN",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0FZ9V9ZLN?tag=srihldecoder2-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "41191200602",
+        "asin": "B0H2HLJQF5",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0H2HLJQF5?tag=srihldecoder2-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "41281200607",
+        "asin": "B0DFT51BJ9",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0DFT51BJ9?tag=srihldecoder2-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "41281200651",
+        "asin": "B0F6YBJJVN",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0F6YBJJVN?tag=srihldecoder2-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "42411200632",
+        "asin": "B0C13N7QVF",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0C13N7QVF?tag=srihldecoder2-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "42411200632",
+        "asin": "B0C13N7QVF",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B0C13N7QVF?tag=srihldecode00-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "11390201200",
+        "asin": "B0BG8THQVR",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0BG8THQVR?tag=srihldecoder2-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "41801200617",
+        "asin": "B0GWGV4CY8",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B0GWGV4CY8?tag=srihldecode00-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "42371410300",
+        "asin": "B0DBQSQMGV",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0DBQSQMGV?tag=srihldecoder2-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "11231201612",
+        "asin": "B0DPKJSV2N",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0DPKJSV2N?tag=srihldecoder2-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "41344001301",
+        "asin": "B0F7LKRQW7",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B0F7LKRQW7?tag=srihldecode00-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "42034001302",
+        "asin": "B0D8BM9NZC",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B0D8BM9NZC?tag=srihldecode00-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "11231418600",
+        "asin": "B0C1Z6QN4C",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0C1Z6QN4C?tag=srihldecoder2-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "42831200601",
+        "asin": "B0DV53TT1W",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0DV53TT1W?tag=srihldecoder2-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "42831200601",
+        "asin": "B0DV53TT1W",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B0DV53TT1W?tag=srihldecode00-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "42831410300",
+        "asin": "B0DRYBWQGJ",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0DRYBWQGJ?tag=srihldecoder2-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "42831410300",
+        "asin": "B0F5474MLV",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B0F5474MLV?tag=srihldecode00-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "41444001309",
+        "asin": "B0FBGRLZWN",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0FBGRLZWN?tag=srihldecoder2-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "41491201800",
+        "asin": "B0FKGGYH3R",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0FKGGYH3R?tag=srihldecoder2-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "41491201800",
+        "asin": "B0FKGGYH3R",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B0FKGGYH3R?tag=srihldecode00-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "42371201800",
+        "asin": "B0DP9M3H79",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0DP9M3H79?tag=srihldecoder2-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "42371201800",
+        "asin": "B0DP9M3H79",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B0DP9M3H79?tag=srihldecode00-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "11430201203",
+        "asin": "B0FHD3XH8K",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0FHD3XH8K?tag=srihldecoder2-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "11400201201",
+        "asin": "B0HKJPGG6Z",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0HKJPGG6Z?tag=srihldecoder2-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "11400201206",
+        "asin": "B0H3VW6JFS",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0H3VW6JFS?tag=srihldecoder2-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "11400201206",
+        "asin": "B0H3VW6JFS",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B0H3VW6JFS?tag=srihldecode00-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "11410201203",
+        "asin": "B0HRL3LLYN",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0HRL3LLYN?tag=srihldecoder2-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "11330201200",
+        "asin": "B0FHH2DQKB",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0FHH2DQKB?tag=srihldecoder2-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "11330201200",
+        "asin": "B0BL2N6L3G",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B0BL2N6L3G?tag=srihldecode00-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "97710212580",
+        "asin": "B0GL9GNY2J",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0GL9GNY2J?tag=srihldecoder2-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "97710212580",
+        "asin": "B0GL9MTYC1",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B0GL9MTYC1?tag=srihldecode00-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "42291402801",
+        "asin": "B0DD37QR1H",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0DD37QR1H?tag=srihldecoder2-21",
+        "verification_date": "2026-11-17"
+      },
+      {
+        "part_number": "41341237500",
+        "asin": "B0HRDDGD48",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0HRDDGD48?tag=srihldecoder2-21",
+        "verification_date": "2026-11-18"
+      },
+      {
+        "part_number": "41801200615",
+        "asin": "B0DFPKJPQH",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B0DFPKJPQH?tag=srihldecode00-21",
+        "verification_date": "2026-11-18"
+      },
+      {
+        "part_number": "41341237500",
+        "asin": "B0HRDDGD48",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B0HRDDGD48?tag=srihldecode00-21",
+        "verification_date": "2026-11-18"
+      },
+      {
+        "part_number": "41401950601",
+        "asin": "B0HPMYN71G",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B0HPMYN71G?tag=srihldecode00-21",
+        "verification_date": "2026-11-18"
+      },
+      {
+        "part_number": "91040030960",
+        "asin": "B0HQC36SDD",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B0HQC36SDD?tag=srihldecode00-21",
+        "verification_date": "2026-11-18"
+      },
+      {
+        "part_number": "42384300501",
+        "asin": "B0HPLWWWY2",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B0HPLWWWY2?tag=srihldecode00-21",
+        "verification_date": "2026-11-18"
+      },
+      {
+        "part_number": "11410201203",
+        "asin": "B0HRL3LLYN",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B0HRL3LLYN?tag=srihldecode00-21",
+        "verification_date": "2026-11-18"
+      },
+      {
+        "part_number": "11217909909",
+        "asin": "B0FYFMRBQX",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0FYFMRBQX?tag=srihldecoder2-21",
+        "verification_date": "2026-11-18"
+      },
+      {
+        "part_number": "11191628925",
+        "asin": "B0FK284YKV",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B0FK284YKV?tag=srihldecode00-21",
+        "verification_date": "2026-11-18"
+      },
+      {
+        "part_number": "41400360300",
+        "asin": "B0HPNBR2D6",
+        "marketplace": "amazon.de",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.de/dp/B0HPNBR2D6?tag=srihldecode00-21",
+        "verification_date": "2026-11-18"
+      },
+      {
+        "part_number": "42421201800",
+        "asin": "B0DY4HG44N",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0DY4HG44N?tag=srihldecoder2-21",
+        "verification_date": "2026-11-18"
+      },
+      {
+        "part_number": "42271200600",
+        "asin": "B0DTPMVRK5",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0DTPMVRK5?tag=srihldecoder2-21",
+        "verification_date": "2026-11-18"
+      },
+      {
+        "part_number": "11211200610",
+        "asin": "B0CD7LTXHB",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0CD7LTXHB?tag=srihldecoder2-21",
+        "verification_date": "2026-11-18"
+      },
+      {
+        "part_number": "11230212500",
+        "asin": "B0BWT3B12V",
+        "marketplace": "amazon.nl",
+        "status": "INCORRECT_MATCH_CONFIRMED",
+        "direct_affiliate_url": "https://www.amazon.nl/dp/B0BWT3B12V?tag=srihldecoder2-21",
+        "verification_date": "2026-11-18"
+      }
+    ],
     "blocked": {
-      "SHIPPING_UNCONFIRMED": 2,
+      "SHIPPING_UNCONFIRMED": 4,
       "NOT_ONE_TO_ONE": 1,
       "RESEARCH_REQUIRED": 19,
       "SUSPENDED": 34,
       "NO_ASIN": 0
     },
-    "blocked_total": 56,
-    "partial_asin_families": 847,
+    "blocked_total": 58,
+    "partial_asin_families": 856,
     "policy": "TWO_GATE_UNCHANGED_NO_ACTIVATION_WITHOUT_CONFIRMED_NL_SHIPPING"
   },
   "evidence_recovery": {
-    "seeds_from_prior_checkpoints": 0,
+    "seeds_from_prior_checkpoints": 300,
     "repeated_get_item_prevention": "NEGATIVE_EVIDENCE_FRESH_DETAIL_REUSE_AND_UNCHANGED_RETRY_SUPPRESSION",
     "shipping_recovery": "DELIVERY_COUNTRY_NL_FILTER_ON_THE_EXACT_PART_ONLY",
     "shipping_recovery_default_limit": 25,
