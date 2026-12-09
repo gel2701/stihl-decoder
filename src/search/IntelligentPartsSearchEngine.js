@@ -248,11 +248,22 @@ function orderOffersByMarketplace(offers) {
  * All ACTIVE, verified direct offers (Amazon.nl, Amazon.de, eBay.nl, eBay.de) are returned.
  * Falls back to a compliant targeted search when no direct offer is eligible.
  */
+let cachedAmazonProvider = null;
+let cachedAmazonProviderTag = null;
+function getSharedAmazonProvider() {
+  const tag = process.env.AMAZON_ASSOCIATE_TAG || '';
+  if (!cachedAmazonProvider || cachedAmazonProviderTag !== tag) {
+    cachedAmazonProvider = new AmazonAffiliateProvider({ partnerTag: tag });
+    cachedAmazonProviderTag = tag;
+  }
+  return cachedAmazonProvider;
+}
+
 export function resolvePurchaseOffer(partNumber, partName = '', options = {}) {
   const norm = PartNormalizer.normalizePartNumber(partNumber);
   if (!norm) return null;
 
-  const provider = new AmazonAffiliateProvider({ partnerTag: process.env.AMAZON_ASSOCIATE_TAG || '' });
+  const provider = getSharedAmazonProvider();
 
   if (defaultVerifiedOfferRegistry.offers.size === 0) {
     try {
@@ -405,10 +416,12 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
   }
 
   const amazonEnabled = process.env.AMAZON_AFFILIATE_ENABLED !== 'false' && process.env.AMAZON_AFFILIATE_ENABLED !== '0';
-  const amazonProvider = new AmazonAffiliateProvider({
-    partnerTag: process.env.AMAZON_ASSOCIATE_TAG || '',
-    verifiedRegistry: registry
-  });
+  const amazonProvider = options.verifiedRegistry
+    ? new AmazonAffiliateProvider({
+        partnerTag: process.env.AMAZON_ASSOCIATE_TAG || '',
+        verifiedRegistry: registry
+      })
+    : getSharedAmazonProvider();
 
   const directByMarketplace = new Map();
   const seenAsin = new Set();
@@ -747,6 +760,14 @@ export function enrichSearchResultPart(partObj, database = null) {
 
   if (Array.isArray(partObj.compatible_models) && partObj.compatible_models.length > 0) {
     compatibleModels = partObj.compatible_models;
+  } else if (!(database && Array.isArray(database.model_part_fitments))) {
+    const summary = PartCatalogResolver.getPartCompatibilitySummary(partNo);
+    if (summary && Array.isArray(summary.compatible_models)) {
+      compatibleModels = summary.compatible_models;
+    }
+    if (!diagramSection && summary?.primary_section) {
+      diagramSection = summary.primary_section;
+    }
   } else {
     const resolved = PartCatalogResolver.resolvePartNumber(partNo, database);
     if (resolved && Array.isArray(resolved.compatible_models)) {
@@ -861,14 +882,14 @@ export function searchIntelligentParts(query = '', filters = {}, options = {}) {
     const hasPureModelQuery = modelExtraction && modelExtraction.canonical_model_id && !modelExtraction.component_query;
     const targetModelId = filters.model || (hasPureModelQuery ? modelExtraction.canonical_model_id : null);
 
-    const hasModelParts = Boolean(targetModelId && (
-      PartCatalogResolver.hasPartsForModel(targetModelId, database) ||
-      (PartCatalogResolver.getPartsForModel(targetModelId, null, null, database)?.length > 0)
-    ));
+    const preloadedModelParts = targetModelId
+      ? PartCatalogResolver.getPartsForModel(targetModelId, null, null, database)
+      : [];
+    const hasModelParts = Boolean(targetModelId && preloadedModelParts && preloadedModelParts.length > 0);
 
     if (hasModelParts && (!modelExtraction || !modelExtraction.component_query)) {
       // Return parts for this model
-      rawCandidates = PartCatalogResolver.getPartsForModel(targetModelId, null, null, database);
+      rawCandidates = preloadedModelParts;
     } else {
       // General / composite / text search
       rawCandidates = PartCatalogResolver.searchParts(rawQ, 150, {

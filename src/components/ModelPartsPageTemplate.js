@@ -78,7 +78,9 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
       ? PartCatalogResolver.getSectionsForModel(model, null, autoConfig, database)
       : baseSections);
   const totalPartsCount = sections.reduce((acc, s) => acc + s.parts.length, 0);
-  const allModelSections = PartCatalogResolver.getSectionsForModel(model, null, null, database);
+  const allModelSections = (!requestedConfig && !autoConfig)
+    ? baseSections
+    : PartCatalogResolver.getSectionsForModel(model, null, null, database);
   const catalogTotalPartsCount = configurations.length > 0
     ? configurations.reduce((acc, c) => acc + c.part_count, 0)
     : allModelSections.reduce((acc, s) => acc + s.parts.length, 0);

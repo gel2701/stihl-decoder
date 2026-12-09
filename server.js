@@ -34,7 +34,7 @@ import { generateSitemapXml, generateSitemapIndexXml, generateNlSitemapXml, gene
 import { generateSeoAuditReport } from './src/components/SeoAuditEngine.js';
 import { renderInternalQualityDashboardHtml } from './src/components/InternalQualityDashboardTemplate.js';
 import { measureCatalogCoverage } from './scripts/measure_catalog_coverage.mjs';
-import { logStihlEvent, EVENT_TYPES, getOutboundTelemetrySummary } from './src/components/AnalyticsTracker.js';
+import { logStihlEvent, EVENT_TYPES, getOutboundTelemetrySummary, isBotUserAgent } from './src/components/AnalyticsTracker.js';
 import { detectAutomatedClient } from './src/analytics/AffiliateClickIntegrity.js';
 import { renderBreadcrumbsHtml } from './src/components/Breadcrumbs.js';
 import { AffiliateOfferResolver } from './src/affiliate/AffiliateOfferResolver.js';
@@ -1323,22 +1323,24 @@ const server = http.createServer(async (req, res) => {
         page: parseInt(urlObj.searchParams.get('page') || '1', 10) || 1
       };
       const partsHtml = renderPartsDiscoveryPageHtml(q, database, PRIMARY_ORIGIN, partsOptions);
-      if (q && q.trim().length >= 2) {
-        const normNo = PartNormalizer.normalizePartNumber(q);
-        const resolvedPart = normNo ? PartCatalogResolver.resolvePartNumber(normNo, database) : null;
-        const searchRes = resolvedPart ? [resolvedPart] : (normNo ? [] : PartCatalogResolver.searchParts(q, 1));
-        if (searchRes.length > 0) {
-          logStihlEvent(EVENT_TYPES.PARTS_SEARCH_RESULTS, {
-            query_type: normNo ? 'part_number' : 'text_search',
-            result_count: searchRes.length
-          }, req.headers['user-agent']);
+      if (!isBotUserAgent(req.headers['user-agent'])) {
+        if (q && q.trim().length >= 2) {
+          const normNo = PartNormalizer.normalizePartNumber(q);
+          const resolvedPart = normNo ? PartCatalogResolver.resolvePartNumber(normNo, database) : null;
+          const searchRes = resolvedPart ? [resolvedPart] : (normNo ? [] : PartCatalogResolver.searchParts(q, 1));
+          if (searchRes.length > 0) {
+            logStihlEvent(EVENT_TYPES.PARTS_SEARCH_RESULTS, {
+              query_type: normNo ? 'part_number' : 'text_search',
+              result_count: searchRes.length
+            }, req.headers['user-agent']);
+          } else {
+            logStihlEvent(EVENT_TYPES.PARTS_SEARCH_NO_RESULTS, {
+              query_type: normNo ? 'part_number' : 'text_search'
+            }, req.headers['user-agent']);
+          }
         } else {
-          logStihlEvent(EVENT_TYPES.PARTS_SEARCH_NO_RESULTS, {
-            query_type: normNo ? 'part_number' : 'text_search'
-          }, req.headers['user-agent']);
+          logStihlEvent(EVENT_TYPES.PART_SEARCH, { query: q }, req.headers['user-agent']);
         }
-      } else {
-        logStihlEvent(EVENT_TYPES.PART_SEARCH, { query: q }, req.headers['user-agent']);
       }
       res.writeHead(200, { 'Content-Type': 'text/html; charset=UTF-8' });
       res.end(partsHtml);

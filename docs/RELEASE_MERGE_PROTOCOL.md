@@ -81,6 +81,22 @@ Tot die tijd geldt het protocol hieronder.
 - Bij een noodgeval (productie stuk) mag de coördinator één hotfix-PR voordringen;
   dat wordt in het releaselog vastgelegd.
 
+## Vereenvoudigde release- en testprocedure (verplicht voor alle agents)
+
+Om dubbele CI-runs en onnodige lokale volledige testsuites (181 suites / volledige trust-audit / volledige Playwright) te voorkomen, hanteren **alle** STIHLDecoder-agents (Amazon, eBay, SEO, Duitse markt en technisch beheer):
+
+1. **Wijziging implementeren** op een eigen featurebranch vanaf actueel `main`.
+2. **Alleen gerichte lokale tests** (streef naar 30–90 seconden):
+   - syntaxcontroles (`node --check`), `git diff --check` en snelle quality gate (`npm run test:gate`);
+   - uitsluitend relevante unit-/regressietests voor de gewijzigde modules en gerichte Playwright-specs voor gewijzigde UI-flows;
+   - bij een mislukking: eerst alleen de falende test en direct gerelateerde suites opnieuw draaien — **nooit** routinematig alle ~181 suites lokaal herhalen naast GitHub CI.
+3. **Commit en push** naar de featurebranch.
+4. **Eén volledige GitHub Actions CI-controle** op de actuele mergekandidaat:
+   - `ci.yml` triggert op `pull_request` (naar `main`), `push` op `main`, `merge_group` en `workflow_dispatch`, met `concurrency` (`cancel-in-progress: true` voor achterhaalde feature-/PR-runs, `false` op `main`) zodat push + PR geen dubbele CI-runs veroorzaken;
+   - `node-contract-tests` verdeelt alle 181 suites deterministisch over 6 parallelle runners (`node-contract-shard`) en valideert via één overkoepelende aggregatiecheck dat 100% van alle 181 suites groen is uitgevoerd zonder ontbrekende of overgeslagen tests.
+5. **Gecoördineerde merge** (`HEAD`-check met `main`, squash-merge, nooit auto-merge op ongeteste heads, geen Codex Review).
+6. **Live productie-smoketest** van de gewijzigde functionaliteit direct na de Render-deploy.
+
 ## Releaselog
 
 Elke release noteert: PR-nummer, head-SHA vóór merge, squash-SHA op `main`,
