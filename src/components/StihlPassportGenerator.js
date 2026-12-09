@@ -211,23 +211,101 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
     }
   }
 
-  // Years: Never calculate or estimate year without serial number!
-  const userYear = data.userProvidedYear || data.purchaseYear || data.purchase_year || (data.machine && data.machine.purchase_year) || null;
-  let years = 'Niet opgegeven';
-  if (userYear) {
-    years = `Opgegeven aankoopjaar: ${userYear} (👤 Door gebruiker opgegeven)`;
-  } else if (hasSerial) {
-    if (data.production && data.production.year) {
-      years = `${data.production.year} (geschat)`;
-    } else if (data.production && data.production.yearRange) {
-      years = data.production.yearRange;
-    } else if (data.manufacturingYearEstimate) {
-      years = `${data.manufacturingYearEstimate.yearStart} - ${data.manufacturingYearEstimate.yearEnd || 'Onbekend'}`;
-    } else if (data.estimatedYears) {
-      years = data.estimatedYears;
-    } else {
-      years = 'Niet vastgesteld';
-    }
+  // Years: five separate facts. One year is never copied into another.
+  // - verified_build_year: official confirmation
+  // - owner_declared_year: owner-declared build year (never upgraded to official)
+  // - estimated_build_year: derived or estimated
+  // - purchase_year: owner-declared purchase year
+  // - production_period_*: documented model production period
+  const yearMachine = (data.machine && typeof data.machine === 'object') ? data.machine : {};
+  const maxYear = new Date().getFullYear();
+  const parseYear = (value) => {
+    if (value === null || value === undefined || String(value).trim() === '') return null;
+    const text = String(value).trim();
+    if (!/^\d{4}$/.test(text)) return null;
+    const parsed = Number(text);
+    return parsed >= 1900 && parsed <= maxYear ? parsed : null;
+  };
+
+  const ownerBuildYear = parseYear(
+    data.build_year ?? data.buildYear ?? data.owner_declared_year ?? data.ownerDeclaredYear ??
+    yearMachine.owner_declared_year ?? yearMachine.build_year
+  );
+  const verifiedBuildYear = parseYear(
+    data.verified_build_year ?? data.verifiedBuildYear ?? yearMachine.verified_build_year
+  );
+  const explicitEstimatedBuildYear = parseYear(
+    data.estimated_build_year ?? data.estimatedBuildYear ?? yearMachine.estimated_build_year
+  );
+  const purchaseYear = parseYear(
+    data.userProvidedYear ?? data.purchaseYear ?? data.purchase_year ?? yearMachine.purchase_year
+  );
+  const productionStart = parseYear(
+    data.production_period_start ?? data.productionPeriodStart ?? yearMachine.production_period_start
+  );
+  const productionEnd = parseYear(
+    data.production_period_end ?? data.productionPeriodEnd ?? yearMachine.production_period_end
+  );
+
+  // A serial estimate is only a fallback when no structured build year exists.
+  let serialDerivedBuildYear = null;
+  if (hasSerial && !ownerBuildYear && !verifiedBuildYear) {
+    serialDerivedBuildYear = parseYear(data.production?.year)
+      || parseYear(data.manufacturingYearEstimate?.yearStart)
+      || parseYear(data.estimatedYears)
+      || null;
+  }
+  const estimatedBuildYear = explicitEstimatedBuildYear || serialDerivedBuildYear;
+  const buildYear = verifiedBuildYear || ownerBuildYear || estimatedBuildYear;
+  const buildYearSource = verifiedBuildYear
+    ? 'OFFICIAL_VERIFIED'
+    : (ownerBuildYear ? 'OWNER_DECLARED' : (estimatedBuildYear ? 'DERIVED_ESTIMATE' : null));
+
+  const yearLabels = PASSPORT_YEAR_LABELS[data.locale === 'de' ? 'de' : 'nl'];
+  const buildYearSourceLabel = buildYearSource === 'OFFICIAL_VERIFIED'
+    ? yearLabels.official
+    : (buildYearSource === 'OWNER_DECLARED'
+        ? yearLabels.ownerDeclared
+        : (buildYearSource === 'DERIVED_ESTIMATE' ? yearLabels.estimated : yearLabels.notProvided));
+  const buildYearText = buildYear
+    ? String(buildYear)
+    : (hasSerial ? yearLabels.notDetermined : yearLabels.notProvided);
+  const purchaseYearText = purchaseYear ? String(purchaseYear) : yearLabels.notProvided;
+  const productionPeriodText = (productionStart || productionEnd)
+    ? `${productionStart || '?'} - ${productionEnd || '?'}`
+    : null;
+  const ownerBuildYearDiffers = Boolean(ownerBuildYear && verifiedBuildYear && ownerBuildYear !== verifiedBuildYear);
+
+  const yearWarnings = [];
+  if (ownerBuildYearDiffers) {
+    yearWarnings.push(`Het door de eigenaar opgegeven bouwjaar (${ownerBuildYear}) wijkt af van het officieel geverifieerde bouwjaar (${verifiedBuildYear}). Beide blijven bewaard.`);
+  }
+  if (ownerBuildYear && purchaseYear && ownerBuildYear > purchaseYear) {
+    yearWarnings.push(`Het opgegeven bouwjaar (${ownerBuildYear}) ligt na het aankoopjaar (${purchaseYear}). Controleer de gegevens.`);
+  }
+  if (buildYear && productionStart && buildYear < productionStart) {
+    yearWarnings.push(`Het bouwjaar (${buildYear}) ligt vóór de gedocumenteerde productieperiode (vanaf ${productionStart}).`);
+  }
+  if (buildYear && productionEnd && buildYear > productionEnd) {
+    yearWarnings.push(`Het bouwjaar (${buildYear}) ligt na de gedocumenteerde productieperiode (tot ${productionEnd}).`);
+  }
+
+  const yearLines = [];
+  if (buildYear) {
+    yearLines.push(`${yearLabels.buildYear}: ${buildYear} — ${yearLabels.source}: ${buildYearSourceLabel}`);
+  }
+  if (ownerBuildYearDiffers) {
+    yearLines.push(`Door eigenaar opgegeven bouwjaar: ${ownerBuildYear} (apart bewaard)`);
+  }
+  if (productionPeriodText) {
+    yearLines.push(`${yearLabels.productionPeriod}: ${productionPeriodText}`);
+  }
+  if (purchaseYear) {
+    yearLines.push(`${yearLabels.purchaseYear}: ${purchaseYear} (${yearLabels.purchaseSource})`);
+  }
+  let years = yearLines.length ? yearLines.join('\n') : yearLabels.notProvided;
+  if (!yearLines.length && typeof data.years === 'string' && data.years.trim()) {
+    years = data.years;
   }
 
   // Identity Titles & Labels
@@ -416,7 +494,7 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
     verificationDate,
     serial_status: serialStatus,
     estimatedYears: data.estimatedYears,
-    ownerDeclaredYear: userYear,
+    ownerDeclaredYear: ownerBuildYear,
     factory: {
       country: data.machine?.factory_country || data.factory_country || data.plantInfo?.country || data.factory?.country || (hasSerial ? country : null),
       location: data.machine?.factory_location || data.factory_location || data.plantInfo?.location || data.factory?.location || null,
@@ -478,6 +556,20 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
     isChainsaw: catSlug === CATEGORY_TYPES.CHAINSAW || catSlug === CATEGORY_TYPES.ACCU_CHAINSAW,
     country,
     years,
+    buildYear,
+    buildYearText,
+    buildYearSource,
+    buildYearSourceLabel,
+    ownerBuildYear,
+    verifiedBuildYear,
+    estimatedBuildYear,
+    purchaseYear,
+    purchaseYearText,
+    productionPeriodStart: productionStart,
+    productionPeriodEnd: productionEnd,
+    productionPeriodText,
+    ownerBuildYearDiffers,
+    yearWarnings,
     driveClassification,
     driveContextLabel,
     technicalSpecs: effectiveTechnicalSpecs,
@@ -506,6 +598,35 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
     publicEvidenceFields: evidenceFields
   };
 }
+
+// Year labels for the Dutch and German passport versions. The labels only
+// describe the source of a year; they never upgrade it to official evidence.
+export const PASSPORT_YEAR_LABELS = Object.freeze({
+  nl: {
+    buildYear: 'Bouwjaar',
+    purchaseYear: 'Aankoopjaar',
+    source: 'Bron',
+    ownerDeclared: 'Door eigenaar opgegeven',
+    official: 'Officieel geverifieerd',
+    estimated: 'Afgeleid of geschat',
+    productionPeriod: 'Gedocumenteerde productieperiode',
+    purchaseSource: 'Door gebruiker opgegeven',
+    notProvided: 'Niet opgegeven',
+    notDetermined: 'Niet vastgesteld'
+  },
+  de: {
+    buildYear: 'Baujahr',
+    purchaseYear: 'Kaufjahr',
+    source: 'Quelle',
+    ownerDeclared: 'Vom Eigentümer angegeben',
+    official: 'Offiziell verifiziert',
+    estimated: 'Abgeleitet oder geschätzt',
+    productionPeriod: 'Dokumentierter Produktionszeitraum',
+    purchaseSource: 'Vom Benutzer angegeben',
+    notProvided: 'Nicht angegeben',
+    notDetermined: 'Nicht festgestellt'
+  }
+});
 
 // Phase 79: Shared-image evidence states. A shared passport must never claim a
 // stronger evidence level than the stored data justifies.
@@ -563,6 +684,7 @@ export function resolvePassportEvidenceState(passport = {}) {
  */
 export function buildPassportExportModel(data = {}, options = {}) {
   const passport = buildPassportViewModel(data, options.database || null);
+  const yearLabels = PASSPORT_YEAR_LABELS[data.locale === 'de' ? 'de' : 'nl'];
   const showSerial = options.showSerial === true && passport.hasSerial;
   const serialMasked = passport.hasSerial && !showSerial;
   const evidenceState = resolvePassportEvidenceState(passport);
@@ -588,6 +710,16 @@ export function buildPassportExportModel(data = {}, options = {}) {
     serialCaption: serialMasked ? 'Serienummer bewust verborgen op deze afbeelding' : '',
     originText: serialMasked ? 'Afgeschermd op deze afbeelding' : passport.country,
     yearsText: passport.years,
+    buildYearText: passport.buildYearText,
+    buildYearSourceText: passport.buildYear
+      ? `${yearLabels.source}: ${passport.buildYearSourceLabel}`
+      : '',
+    purchaseYearText: passport.purchaseYearText,
+    ownerBuildYear: passport.ownerBuildYear,
+    verifiedBuildYear: passport.verifiedBuildYear,
+    ownerBuildYearDiffers: passport.ownerBuildYearDiffers,
+    productionPeriodText: passport.productionPeriodText,
+    yearWarnings: passport.yearWarnings || [],
     driveLabel: passport.driveClassification?.display_label || 'Niet vastgesteld',
     seriesCode: passport.seriesCode || null,
     specLines: (passport.technicalSpecRows || []).slice(0, 4),
@@ -599,7 +731,8 @@ export function buildPassportExportModel(data = {}, options = {}) {
     qrUrl: passport.qrUrl,
     brandLine: PASSPORT_EXPORT_BRAND,
     disclaimer: PASSPORT_EXPORT_DISCLAIMER,
-    filename: `STIHL_Machinepaspoort_${safeModelSlug}_${dateStamp}.png`
+    filename: `STIHL_Machinepaspoort_${safeModelSlug}_${dateStamp}.png`,
+    pdfFilename: `STIHL_Machinepaspoort_${safeModelSlug}_${dateStamp}.pdf`
   };
 }
 
@@ -618,6 +751,14 @@ export function renderStihlPassportHtml(data, databaseOrResult = null) {
     identityExplanation,
     country,
     years,
+    buildYearText,
+    buildYearSourceLabel,
+    ownerBuildYearDiffers,
+    ownerBuildYear,
+    verifiedBuildYear,
+    purchaseYearText,
+    productionPeriodText,
+    yearWarnings,
     driveClassification,
     driveContextLabel,
     technicalSpecRows,
@@ -726,8 +867,25 @@ export function renderStihlPassportHtml(data, databaseOrResult = null) {
         </div>
         <div class="bg-neutral-900/90 p-3 rounded-xl border border-neutral-800">
           <span class="text-2xs text-neutral-400 block font-medium">Bouwjaar</span>
-          <span class="text-sm font-bold text-orange-400">${years}</span>
+          <span class="text-sm font-bold text-orange-400 block">${buildYearText}</span>
+          <span class="text-2xs text-neutral-300 block mt-0.5">Bron: ${buildYearSourceLabel}</span>
+          ${ownerBuildYearDiffers ? `
+            <span class="text-2xs text-amber-300 block mt-1">Officieel geverifieerd: ${verifiedBuildYear}. Door eigenaar opgegeven: ${ownerBuildYear} (blijft apart bewaard).</span>
+          ` : ''}
+          ${productionPeriodText ? `
+            <span class="text-2xs text-neutral-400 block mt-1">Gedocumenteerde productieperiode: ${productionPeriodText}</span>
+          ` : ''}
         </div>
+        <div class="bg-neutral-900/90 p-3 rounded-xl border border-neutral-800">
+          <span class="text-2xs text-neutral-400 block font-medium">Aankoopjaar</span>
+          <span class="text-sm font-bold text-white block">${purchaseYearText}</span>
+          <span class="text-2xs text-neutral-500 block mt-0.5">Door gebruiker opgegeven</span>
+        </div>
+        ${yearWarnings.length ? `
+          <div class="bg-amber-950/40 border border-amber-700/50 p-3 rounded-xl col-span-2 space-y-1">
+            ${yearWarnings.map((warning) => `<span class="text-2xs text-amber-300 font-semibold block">⚠️ ${warning}</span>`).join('')}
+          </div>
+        ` : ''}
         <div class="bg-neutral-900/90 p-3 rounded-xl border border-neutral-800 col-span-2">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <div>
@@ -964,7 +1122,7 @@ export function downloadStihlPassportImage(data, options = {}) {
     ctx.font = 'bold 26px sans-serif';
     ctx.fillText(fitCanvasText(ctx, exportModel.originText, 455, 'bold 26px sans-serif', 16), 645, 352);
 
-    // Card grid: year & evidence status
+    // Card grid: build year & purchase year. They stay separate on the image.
     ctx.fillStyle = '#171717';
     ctx.fillRect(60, 416, 525, 132);
     ctx.fillStyle = '#a3a3a3';
@@ -972,35 +1130,53 @@ export function downloadStihlPassportImage(data, options = {}) {
     ctx.fillText('Bouwjaar', 90, 448);
     ctx.fillStyle = '#fb923c';
     ctx.font = 'bold 26px sans-serif';
-    ctx.fillText(fitCanvasText(ctx, exportModel.yearsText, 455, 'bold 26px sans-serif', 15), 90, 500);
+    ctx.fillText(fitCanvasText(ctx, exportModel.buildYearText, 455, 'bold 26px sans-serif', 15), 90, 500);
+    ctx.fillStyle = '#d4d4d4';
+    ctx.font = '14px sans-serif';
+    ctx.fillText(fitCanvasText(ctx, exportModel.buildYearSourceText, 455, '14px sans-serif', 10), 90, 524);
+    if (exportModel.ownerBuildYearDiffers) {
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = '12px sans-serif';
+      ctx.fillText(`Officieel: ${exportModel.verifiedBuildYear}`, 90, 542);
+    }
 
     ctx.fillStyle = '#171717';
     ctx.fillRect(615, 416, 525, 132);
     ctx.fillStyle = '#a3a3a3';
     ctx.font = '16px sans-serif';
-    ctx.fillText('Aandrijving & Bewijsstatus', 645, 448);
+    ctx.fillText('Aankoopjaar', 645, 448);
     ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 22px sans-serif';
-    ctx.fillText(fitCanvasText(ctx, `${exportModel.driveLabel}${exportModel.seriesCode ? ` • Serie ${exportModel.seriesCode}` : ''}`, 455, 'bold 22px sans-serif', 14), 645, 488);
+    ctx.font = 'bold 26px sans-serif';
+    ctx.fillText(fitCanvasText(ctx, exportModel.purchaseYearText, 455, 'bold 26px sans-serif', 15), 645, 500);
     ctx.fillStyle = '#a3a3a3';
-    ctx.font = '15px sans-serif';
-    ctx.fillText(fitCanvasText(ctx, exportModel.evidenceLabel, 455, '15px sans-serif', 11), 645, 522);
+    ctx.font = '13px sans-serif';
+    ctx.fillText('Door gebruiker opgegeven', 645, 524);
 
     // Technical specifications (fitted so every line stays inside the card)
+    const technicalTop = (exportModel.yearWarnings && exportModel.yearWarnings.length) ? 574 : 564;
+    const technicalHeight = 730 - technicalTop - 4;
     ctx.fillStyle = '#171717';
-    ctx.fillRect(60, 564, 1080, 150);
+    ctx.fillRect(60, technicalTop, 1080, technicalHeight);
     ctx.fillStyle = '#a3a3a3';
     ctx.font = '16px sans-serif';
-    ctx.fillText(exportModel.hasTechnicalSpecs ? 'Technische specificaties' : 'Technische specificatiesstatus', 90, 596);
+    ctx.fillText(exportModel.hasTechnicalSpecs ? 'Technische specificaties' : 'Technische specificatiesstatus', 90, technicalTop + 32);
+    ctx.fillStyle = '#fb923c';
+    ctx.font = 'bold 14px sans-serif';
+    ctx.fillText(fitCanvasText(ctx, `${exportModel.driveLabel}${exportModel.seriesCode ? ` • Serie ${exportModel.seriesCode}` : ''} • ${exportModel.evidenceLabel}`, 500, 'bold 14px sans-serif', 10), 600, technicalTop + 32);
+    if (exportModel.yearWarnings && exportModel.yearWarnings.length) {
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillText(fitCanvasText(ctx, exportModel.yearWarnings[0], 1000, 'bold 12px sans-serif', 9), 90, 556);
+    }
     ctx.fillStyle = '#fb923c';
     if (exportModel.hasTechnicalSpecs) {
       ctx.font = 'bold 20px monospace';
       exportModel.specLines.forEach((row, index) => {
-        ctx.fillText(fitCanvasText(ctx, row, 1000, 'bold 20px monospace', 12), 90, 630 + (index * 26));
+        ctx.fillText(fitCanvasText(ctx, row, 1000, 'bold 20px monospace', 12), 90, technicalTop + 66 + (index * 26));
       });
     } else {
       ctx.font = '600 19px sans-serif';
-      ctx.fillText(fitCanvasText(ctx, exportModel.technicalFallback, 1000, '600 19px sans-serif', 13), 90, 646);
+      ctx.fillText(fitCanvasText(ctx, exportModel.technicalFallback, 1000, '600 19px sans-serif', 13), 90, technicalTop + 82);
     }
 
     // Footer Divider
@@ -1040,4 +1216,116 @@ export function downloadStihlPassportImage(data, options = {}) {
   }
 
   renderCanvasAndDownload();
+}
+
+/**
+ * Minimal, dependency-free PDF writer for the machine passport.
+ * The PDF shows the same separated year facts as the HTML passport and the
+ * PNG export. It never upgrades a user-provided year to an official one.
+ */
+function toPdfLiteral(value) {
+  return String(value ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^\x20-\x7E]/g, '?')
+    .replace(/\\/g, '\\\\')
+    .replace(/\(/g, '\\(')
+    .replace(/\)/g, '\\)');
+}
+
+export function buildPassportPdfContent(data = {}, options = {}) {
+  const exportModel = buildPassportExportModel(data, options);
+  const passport = exportModel.passport;
+  const lines = [];
+  const add = (text, { size = 11, font = 'F1', gapBefore = 0, gapAfter = 16 } = {}) => {
+    lines.push({ text: String(text ?? ''), size, font, gapBefore, gapAfter });
+  };
+
+  add('STIHL MACHINEPASPOORT', { size: 18, font: 'F2', gapAfter: 8 });
+  add(exportModel.modelTitle, { size: 24, font: 'F2', gapAfter: 8 });
+  add(exportModel.identityLine, { size: 10, gapAfter: 20 });
+  add(`Serienummer: ${exportModel.serialText}`, { gapAfter: 6 });
+  if (exportModel.serialCaption) add(exportModel.serialCaption, { size: 9, gapAfter: 6 });
+  add(`Bouwjaar: ${exportModel.buildYearText}`, { font: 'F2', gapAfter: 4 });
+  add(`Bron: ${passport.buildYearSourceLabel}`, { size: 10, gapAfter: 6 });
+  if (exportModel.ownerBuildYearDiffers) {
+    add(`Officieel geverifieerd bouwjaar: ${exportModel.verifiedBuildYear}`, { size: 10, gapAfter: 4 });
+    add(`Door eigenaar opgegeven bouwjaar: ${exportModel.ownerBuildYear}`, { size: 10, gapAfter: 6 });
+  }
+  if (exportModel.productionPeriodText) {
+    add(`Gedocumenteerde productieperiode: ${exportModel.productionPeriodText}`, { size: 10, gapAfter: 6 });
+  }
+  add(`Aankoopjaar: ${exportModel.purchaseYearText}`, { gapAfter: 4 });
+  add('Bron: Door gebruiker opgegeven', { size: 10, gapAfter: 16 });
+  add(`Bewijsstatus: ${exportModel.evidenceLabel}`, { size: 10, gapAfter: 6 });
+  add(`Aandrijving: ${exportModel.driveLabel}`, { size: 10, gapAfter: 16 });
+
+  for (const warning of exportModel.yearWarnings) {
+    add(`Let op: ${warning}`, { size: 9, gapAfter: 10 });
+  }
+
+  if (exportModel.hasTechnicalSpecs) {
+    add('Technische specificaties', { size: 12, font: 'F2', gapBefore: 6, gapAfter: 8 });
+    for (const row of (passport.technicalSpecRows || []).slice(0, 8)) {
+      add(row, { size: 10, gapAfter: 5 });
+    }
+  } else {
+    add('Technische specificatiesstatus', { size: 12, font: 'F2', gapBefore: 6, gapAfter: 8 });
+    add(exportModel.technicalFallback, { size: 10, gapAfter: 5 });
+  }
+
+  add('', { gapAfter: 10 });
+  add(exportModel.brandLine, { size: 11, font: 'F2', gapAfter: 4 });
+  add(exportModel.disclaimer, { size: 8, gapAfter: 4 });
+  add('www.stihldecoder.nl - onafhankelijk STIHL machinepaspoort', { size: 9, gapAfter: 0 });
+
+  let y = 800;
+  const contentParts = [];
+  for (const line of lines) {
+    y -= line.gapBefore;
+    if (y < 40) break;
+    const literal = toPdfLiteral(line.text);
+    contentParts.push(`BT /${line.font} ${line.size} Tf 0.1 0.1 0.1 rg 50 ${y} Td (${literal}) Tj ET`);
+    y -= line.size + line.gapAfter;
+  }
+  const content = `${contentParts.join('\n')}\n`;
+
+  const objects = [
+    '<< /Type /Catalog /Pages 2 0 R >>',
+    '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',
+    `<< /Length ${content.length} >>\nstream\n${content}endstream`
+  ];
+
+  let pdf = '%PDF-1.4\n';
+  const offsets = [];
+  objects.forEach((body, index) => {
+    offsets.push(pdf.length);
+    pdf += `${index + 1} 0 obj\n${body}\nendobj\n`;
+  });
+  const xrefOffset = pdf.length;
+  pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+  for (const offset of offsets) {
+    pdf += `${String(offset).padStart(10, '0')} 00000 n \n`;
+  }
+  pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`;
+  return pdf;
+}
+
+export function downloadStihlPassportPdf(data, options = {}) {
+  if (typeof document === 'undefined') return;
+  const exportModel = buildPassportExportModel(data, options);
+  const pdfContent = buildPassportPdfContent(data, options);
+  const blob = new Blob([pdfContent], { type: 'application/pdf' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.download = exportModel.pdfFilename;
+  link.href = url;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  // Revoke after the browser has started the download.
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
 }

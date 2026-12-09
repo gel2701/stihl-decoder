@@ -30,6 +30,15 @@ export const MAX_NICKNAME_LENGTH = 50;
 export const MAX_LABEL_LENGTH = 100;
 export const MAX_NOTE_LENGTH = 500;
 
+export const MIN_CALENDAR_YEAR = 1900;
+
+export const BUILD_YEAR_SOURCES = Object.freeze({
+  OWNER_DECLARED: 'OWNER_DECLARED',
+  OFFICIAL_VERIFIED: 'OFFICIAL_VERIFIED',
+  DERIVED_ESTIMATE: 'DERIVED_ESTIMATE',
+  MODEL_PRODUCTION_PERIOD: 'MODEL_PRODUCTION_PERIOD'
+});
+
 export const IDENTITY_STATUSES = Object.freeze({
   EXACT_MODEL_IDENTIFIED: 'EXACT_MODEL_IDENTIFIED',
   USER_CONFIRMED_MODEL: 'USER_CONFIRMED_MODEL',
@@ -111,6 +120,128 @@ export function getLocalTodayString() {
   const m = String(d.getMonth() + 1).padStart(2, '0');
   const day = String(d.getDate()).padStart(2, '0');
   return `${y}-${m}-${day}`;
+}
+
+/** Highest year that a build or purchase year may have. */
+export function getMaxCalendarYear(now = new Date()) {
+  return now.getFullYear();
+}
+
+/**
+ * Normalizes a four-digit calendar year. Returns null for empty, malformed,
+ * too old or future values. This helper never derives one year from another.
+ */
+export function normalizeCalendarYear(value, { min = MIN_CALENDAR_YEAR, max = getMaxCalendarYear() } = {}) {
+  if (value === null || value === undefined) return null;
+  const text = String(value).trim();
+  if (!/^\d{4}$/.test(text)) return null;
+  const year = Number(text);
+  if (year < min || year > max) return null;
+  return year;
+}
+
+/**
+ * Validates a user-entered year and returns a clear message when it is invalid.
+ * An empty value is valid and means "not provided".
+ */
+export function validateYearInput(value, { label = 'Jaartal', min = MIN_CALENDAR_YEAR, max = getMaxCalendarYear() } = {}) {
+  if (value === null || value === undefined || String(value).trim() === '') {
+    return { valid: true, year: null, error: null };
+  }
+  const text = String(value).trim();
+  if (!/^\d{4}$/.test(text)) {
+    return { valid: false, year: null, error: `${label} moet een getal van vier cijfers zijn.` };
+  }
+  const year = Number(text);
+  if (year < min) {
+    return { valid: false, year: null, error: `${label} kan niet vóór ${min} liggen.` };
+  }
+  if (year > max) {
+    return { valid: false, year: null, error: `${label} kan niet in de toekomst liggen (maximaal ${max}).` };
+  }
+  return { valid: true, year, error: null };
+}
+
+/** Alias used by callers that validate the owner-declared build year. */
+export function validateBuildYearInput(value, options = {}) {
+  return validateYearInput(value, { label: 'Bouwjaar', ...options });
+}
+
+function cleanYearOrThrow(value, label) {
+  if (value === null || value === undefined || String(value).trim() === '') return null;
+  const check = validateYearInput(value, { label });
+  if (!check.valid) throw new Error(check.error);
+  return check.year;
+}
+
+/**
+ * Returns non-blocking warnings when year data disagree. The stored values are
+ * never changed by this function.
+ */
+export function getBuildYearWarnings({
+  build_year = null,
+  owner_declared_year = null,
+  purchase_year = null,
+  verified_build_year = null,
+  production_period_start = null,
+  production_period_end = null
+} = {}) {
+  const warnings = [];
+  const buildYear = normalizeCalendarYear(build_year ?? owner_declared_year);
+  const purchaseYear = normalizeCalendarYear(purchase_year);
+  const verifiedYear = normalizeCalendarYear(verified_build_year);
+  const startYear = normalizeCalendarYear(production_period_start);
+  const endYear = normalizeCalendarYear(production_period_end);
+
+  if (buildYear && verifiedYear && buildYear !== verifiedYear) {
+    warnings.push(`Het door de eigenaar opgegeven bouwjaar (${buildYear}) wijkt af van het officieel geverifieerde bouwjaar (${verifiedYear}). Beide blijven bewaard.`);
+  }
+  if (buildYear && purchaseYear && buildYear > purchaseYear) {
+    warnings.push(`Het opgegeven bouwjaar (${buildYear}) ligt na het aankoopjaar (${purchaseYear}). Controleer de gegevens.`);
+  }
+  if (buildYear && startYear && buildYear < startYear) {
+    warnings.push(`Het opgegeven bouwjaar (${buildYear}) ligt vóór de gedocumenteerde productieperiode (vanaf ${startYear}).`);
+  }
+  if (buildYear && endYear && buildYear > endYear) {
+    warnings.push(`Het opgegeven bouwjaar (${buildYear}) ligt na de gedocumenteerde productieperiode (tot ${endYear}).`);
+  }
+  return warnings;
+}
+
+/** Fills missing year fields without ever copying one year into another. */
+export function ensureMachineYearFields(machine) {
+  if (!machine || typeof machine !== 'object') return machine;
+  // Older local records may carry an explicit build_year field. That field is
+  // a build year, never a purchase year, so it can be adopted safely.
+  if (!machine.owner_declared_year && machine.build_year !== undefined && machine.build_year !== null) {
+    const legacyBuildYear = normalizeCalendarYear(machine.build_year);
+    if (legacyBuildYear) {
+      machine.owner_declared_year = legacyBuildYear;
+      machine.build_year_source = BUILD_YEAR_SOURCES.OWNER_DECLARED;
+    }
+  }
+  const yearFields = [
+    'owner_declared_year',
+    'purchase_year',
+    'verified_build_year',
+    'estimated_build_year',
+    'production_period_start',
+    'production_period_end'
+  ];
+  for (const field of yearFields) {
+    if (machine[field] === undefined || machine[field] === null || machine[field] === '') {
+      machine[field] = null;
+    } else {
+      machine[field] = normalizeCalendarYear(machine[field]);
+    }
+  }
+  if (machine.build_year_source === undefined) {
+    machine.build_year_source = machine.owner_declared_year ? BUILD_YEAR_SOURCES.OWNER_DECLARED : null;
+  }
+  if (!machine.owner_declared_year && machine.build_year_source === BUILD_YEAR_SOURCES.OWNER_DECLARED) {
+    machine.build_year_source = null;
+  }
+  return machine;
 }
 
 /**
@@ -283,6 +414,16 @@ export function createDossierObject({
   condition = null,
   ownerDeclaredYear = null,
   owner_declared_year = null,
+  buildYear = null,
+  build_year = null,
+  verifiedBuildYear = null,
+  verified_build_year = null,
+  estimatedBuildYear = null,
+  estimated_build_year = null,
+  productionPeriodStart = null,
+  production_period_start = null,
+  productionPeriodEnd = null,
+  production_period_end = null,
   photos = [],
   share = null,
   notes = [],
@@ -297,6 +438,11 @@ export function createDossierObject({
   const sNum = serialNumber != null ? serialNumber : serial_number;
   const pYear = purchaseYear != null ? purchaseYear : purchase_year;
   const oYear = ownerDeclaredYear != null ? ownerDeclaredYear : owner_declared_year;
+  const bYearRaw = buildYear != null ? buildYear : (build_year != null ? build_year : oYear);
+  const vBuildRaw = verifiedBuildYear != null ? verifiedBuildYear : verified_build_year;
+  const eBuildRaw = estimatedBuildYear != null ? estimatedBuildYear : estimated_build_year;
+  const prodStartRaw = productionPeriodStart != null ? productionPeriodStart : production_period_start;
+  const prodEndRaw = productionPeriodEnd != null ? productionPeriodEnd : production_period_end;
   const sCode = seriesCode || series_code;
   const sDate = lastServiceDate || last_service_date || (maintenance && maintenance.last_service_date);
   const offProdName = officialProductName || official_product_name || null;
@@ -336,8 +482,13 @@ export function createDossierObject({
 
   const cleanSerial = sNum ? String(sNum).trim().substring(0, 30) : null;
   const cleanNickname = nickname ? String(nickname).trim().substring(0, MAX_NICKNAME_LENGTH) : null;
-  const cleanYear = pYear ? parseInt(pYear, 10) : null;
-  const cleanOwnerYear = oYear ? parseInt(oYear, 10) : null;
+  // Years are separate facts. Never copy the purchase year into the build year.
+  const cleanYear = cleanYearOrThrow(pYear, 'Aankoopjaar');
+  const cleanOwnerYear = cleanYearOrThrow(bYearRaw, 'Bouwjaar');
+  const cleanVerifiedBuildYear = normalizeCalendarYear(vBuildRaw);
+  const cleanEstimatedBuildYear = normalizeCalendarYear(eBuildRaw);
+  const cleanProductionPeriodStart = normalizeCalendarYear(prodStartRaw);
+  const cleanProductionPeriodEnd = normalizeCalendarYear(prodEndRaw);
   const cleanLastServiceDate = (sDate && isValidCalendarDate(String(sDate).trim())) ? String(sDate).trim() : null;
   const newId = generateDossierId();
 
@@ -382,8 +533,13 @@ export function createDossierObject({
       serial_status: resolvedSerialStatus,
       nickname: cleanNickname || null,
       condition: cleanCondition || null,
-      purchase_year: cleanYear && !isNaN(cleanYear) ? cleanYear : null,
-      owner_declared_year: cleanOwnerYear && !isNaN(cleanOwnerYear) ? cleanOwnerYear : null,
+      purchase_year: cleanYear,
+      owner_declared_year: cleanOwnerYear,
+      build_year_source: cleanOwnerYear ? BUILD_YEAR_SOURCES.OWNER_DECLARED : null,
+      verified_build_year: cleanVerifiedBuildYear,
+      estimated_build_year: cleanEstimatedBuildYear,
+      production_period_start: cleanProductionPeriodStart,
+      production_period_end: cleanProductionPeriodEnd,
       factory_country: fCountry,
       factory_location: fLocation,
       photos: safePhotos
@@ -429,8 +585,15 @@ function decorateDossierAliases(d) {
   d.serial_status = d.machine.serial_status || SERIAL_VERIFICATION_STATUSES.SERIAL_UNVERIFIED;
   d.nickname = d.machine.nickname;
   d.condition = d.machine.condition || null;
+  ensureMachineYearFields(d.machine);
   d.purchase_year = d.machine.purchase_year;
-  d.owner_declared_year = d.machine.owner_declared_year || d.machine.purchase_year || null;
+  d.owner_declared_year = d.machine.owner_declared_year || null;
+  d.build_year = d.machine.owner_declared_year || null;
+  d.build_year_source = d.machine.build_year_source || null;
+  d.verified_build_year = d.machine.verified_build_year || null;
+  d.estimated_build_year = d.machine.estimated_build_year || null;
+  d.production_period_start = d.machine.production_period_start || null;
+  d.production_period_end = d.machine.production_period_end || null;
   d.factory_country = d.machine.factory_country || null;
   d.factory_location = d.machine.factory_location || null;
   d.photos = Array.isArray(d.machine.photos) ? d.machine.photos : [];
@@ -508,7 +671,14 @@ export function migrateV1ToV2(storage) {
         machine: {
           serial_number: item.machine ? item.machine.serial_number : null,
           nickname: item.machine ? item.machine.nickname : null,
-          purchase_year: item.machine ? item.machine.purchase_year : null
+          // A legacy purchase year is never reinterpreted as a build year.
+          purchase_year: item.machine ? normalizeCalendarYear(item.machine.purchase_year) : null,
+          owner_declared_year: null,
+          build_year_source: null,
+          verified_build_year: null,
+          estimated_build_year: null,
+          production_period_start: null,
+          production_period_end: null
         },
         maintenance: {
           last_service_date: item.maintenance ? item.maintenance.last_service_date : null,
@@ -637,8 +807,15 @@ export function saveDossier(dossier, customStorage = null) {
         serial_status: dossier.machine.serial_status || SERIAL_VERIFICATION_STATUSES.SERIAL_UNVERIFIED,
         nickname: dossier.machine.nickname,
         condition: dossier.machine.condition || null,
-        purchase_year: dossier.machine.purchase_year,
-        owner_declared_year: dossier.machine.owner_declared_year || dossier.machine.purchase_year || null,
+        purchase_year: normalizeCalendarYear(dossier.machine.purchase_year),
+        owner_declared_year: normalizeCalendarYear(dossier.machine.owner_declared_year),
+        build_year_source: dossier.machine.owner_declared_year
+          ? (dossier.machine.build_year_source || BUILD_YEAR_SOURCES.OWNER_DECLARED)
+          : null,
+        verified_build_year: normalizeCalendarYear(dossier.machine.verified_build_year),
+        estimated_build_year: normalizeCalendarYear(dossier.machine.estimated_build_year),
+        production_period_start: normalizeCalendarYear(dossier.machine.production_period_start),
+        production_period_end: normalizeCalendarYear(dossier.machine.production_period_end),
         factory_country: dossier.machine.factory_country || null,
         factory_location: dossier.machine.factory_location || null,
         photos: Array.isArray(dossier.machine.photos)
@@ -735,10 +912,25 @@ export function updateDossierUserData(dossierId, updates = {}, customStorage = n
   if (updates.serial_number !== undefined) {
     target.machine.serial_number = updates.serial_number ? String(updates.serial_number).trim().substring(0, 30) : null;
   }
+  // Owner-declared build year and purchase year are separate facts.
+  // Setting one must never change the other, and neither may touch official or
+  // derived year fields.
+  const buildYearVal = updates.build_year !== undefined
+    ? updates.build_year
+    : (updates.buildYear !== undefined
+        ? updates.buildYear
+        : (updates.owner_declared_year !== undefined ? updates.owner_declared_year : undefined));
+  if (buildYearVal !== undefined) {
+    const check = validateBuildYearInput(buildYearVal);
+    if (!check.valid) return { success: false, error: check.error };
+    target.machine.owner_declared_year = check.year;
+    target.machine.build_year_source = check.year ? BUILD_YEAR_SOURCES.OWNER_DECLARED : null;
+  }
   const yearVal = updates.purchase_year !== undefined ? updates.purchase_year : updates.purchaseYear;
   if (yearVal !== undefined) {
-    const y = parseInt(yearVal, 10);
-    target.machine.purchase_year = !isNaN(y) ? y : null;
+    const check = validateYearInput(yearVal, { label: 'Aankoopjaar' });
+    if (!check.valid) return { success: false, error: check.error };
+    target.machine.purchase_year = check.year;
   }
   const serviceDateVal = updates.last_service_date !== undefined
     ? updates.last_service_date
@@ -1083,7 +1275,15 @@ export function exportDossierBackup(customStorage = null, exportedAt = new Date(
     machine: {
       serial_number: d.machine.serial_number,
       nickname: d.machine.nickname,
-      purchase_year: d.machine.purchase_year,
+      purchase_year: normalizeCalendarYear(d.machine.purchase_year),
+      owner_declared_year: normalizeCalendarYear(d.machine.owner_declared_year),
+      build_year_source: d.machine.owner_declared_year
+        ? (d.machine.build_year_source || BUILD_YEAR_SOURCES.OWNER_DECLARED)
+        : null,
+      verified_build_year: normalizeCalendarYear(d.machine.verified_build_year),
+      estimated_build_year: normalizeCalendarYear(d.machine.estimated_build_year),
+      production_period_start: normalizeCalendarYear(d.machine.production_period_start),
+      production_period_end: normalizeCalendarYear(d.machine.production_period_end),
       factory_country: d.machine.factory_country || null,
       factory_location: d.machine.factory_location || null
     },
@@ -1269,7 +1469,16 @@ export function importDossierBackup(backupInput, customStorage = null) {
       machine: {
         serial_number: item.machine.serial_number ? String(item.machine.serial_number).trim().substring(0, 30) : null,
         nickname: item.machine.nickname ? String(item.machine.nickname).trim().substring(0, MAX_NICKNAME_LENGTH) : null,
-        purchase_year: item.machine.purchase_year ? parseInt(item.machine.purchase_year, 10) : null,
+        purchase_year: normalizeCalendarYear(item.machine.purchase_year),
+        owner_declared_year: normalizeCalendarYear(item.machine.owner_declared_year ?? item.machine.build_year),
+        build_year_source: normalizeCalendarYear(item.machine.owner_declared_year ?? item.machine.build_year)
+          ? BUILD_YEAR_SOURCES.OWNER_DECLARED
+          : null,
+        // Keep the import line above as the only source of the owner build year.
+        verified_build_year: normalizeCalendarYear(item.machine.verified_build_year),
+        estimated_build_year: normalizeCalendarYear(item.machine.estimated_build_year),
+        production_period_start: normalizeCalendarYear(item.machine.production_period_start),
+        production_period_end: normalizeCalendarYear(item.machine.production_period_end),
         factory_country: item.machine.factory_country ? String(item.machine.factory_country).trim() : null,
         factory_location: item.machine.factory_location ? String(item.machine.factory_location).trim() : null
       },
@@ -1470,6 +1679,15 @@ export function enrichDossierWithSerial(dossierId, serialNumber, databaseOrResul
       target.identity.canonical_model_id = officialAnchor.canonicalModelId;
       target.identity.conflict = null;
 
+      // An officially verified build year is stored separately. It never
+      // overwrites or upgrades the owner-declared build year.
+      const officialBuildYear = normalizeCalendarYear(
+        officialAnchor.buildYear ?? officialAnchor.build_year ?? null
+      );
+      if (officialBuildYear) {
+        target.machine.verified_build_year = officialBuildYear;
+      }
+
       if (factoryInfo) {
         target.machine.factory_country = factoryInfo.country || null;
         target.machine.factory_location = factoryInfo.location || factoryInfo.facility || null;
@@ -1657,11 +1875,21 @@ export function updateDossierFields(dossierId, updates = {}, customStorage = nul
   if (updates.condition !== undefined) {
     target.machine.condition = updates.condition ? String(updates.condition).trim().substring(0, 40) : null;
   }
-  if (updates.owner_declared_year !== undefined || updates.purchase_year !== undefined) {
-    const rawYear = updates.owner_declared_year !== undefined ? updates.owner_declared_year : updates.purchase_year;
-    const parsedYear = rawYear ? parseInt(rawYear, 10) : null;
-    target.machine.owner_declared_year = parsedYear && !isNaN(parsedYear) ? parsedYear : null;
-    target.machine.purchase_year = target.machine.owner_declared_year;
+  // Build year and purchase year are written independently. No fallback and
+  // no equality coupling between them.
+  const buildYearUpdate = updates.build_year !== undefined
+    ? updates.build_year
+    : updates.owner_declared_year;
+  if (buildYearUpdate !== undefined) {
+    const check = validateBuildYearInput(buildYearUpdate);
+    if (!check.valid) return { success: false, error: check.error };
+    target.machine.owner_declared_year = check.year;
+    target.machine.build_year_source = check.year ? BUILD_YEAR_SOURCES.OWNER_DECLARED : null;
+  }
+  if (updates.purchase_year !== undefined) {
+    const check = validateYearInput(updates.purchase_year, { label: 'Aankoopjaar' });
+    if (!check.valid) return { success: false, error: check.error };
+    target.machine.purchase_year = check.year;
   }
   if (Array.isArray(updates.photos)) {
     target.machine.photos = updates.photos

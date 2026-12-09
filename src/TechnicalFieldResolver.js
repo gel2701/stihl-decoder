@@ -886,7 +886,10 @@ export function buildSeparatedEvidenceStatuses(data = {}, resolved = null) {
   const tier = resolved?.resolutionTier || (hasSpecs ? RESOLUTION_TIERS.BASE_MODEL_VERIFIED : RESOLUTION_TIERS.UNKNOWN);
 
   const estimatedYears = data.estimatedYears || data.productionPeriod || null;
-  const ownerYear = data.ownerDeclaredYear || data.owner_declared_year || data.purchaseYear || data.machine?.owner_declared_year || data.machine?.purchase_year || null;
+  // Only a declared build year counts here. The purchase year must never be
+  // used as a build year.
+  const ownerYear = data.ownerDeclaredYear || data.owner_declared_year || data.build_year ||
+    data.machine?.owner_declared_year || data.machine?.build_year || null;
   const factoryCountry = data.factory?.country || data.plantInfo?.country || null;
   const factoryLocation = data.factory?.location || data.plantInfo?.location || null;
   const factoryCode = data.factory?.code || data.plantInfo?.code || null;
