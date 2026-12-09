@@ -175,9 +175,17 @@ export function renderGermanHomePage(database = {}) {
             ${categoryModels.map((model) => {
               const slug = getSafeModelSlug(model);
               const entry = partsBySlug.get(slug);
+              // DE-8: the parts page is one click away from the homepage. Before
+              // this link the only inbound link to a German parts page was its
+              // own model page, which left 36 pages two hops from the homepage.
+              const dePartsPath = getDeModelPartsPath(model);
+              const partsLabel = entry ? `${entry.parts} ${escapeHtml(t('common.parts'))}` : '';
+              const partsHtml = dePartsPath && entry && entry.parts > 0
+                ? `<a href="${escapeHtml(dePartsPath)}" class="text-2xs text-orange-400 hover:text-orange-300 hover:underline whitespace-nowrap">${partsLabel} →</a>`
+                : `<span class="text-2xs text-gray-400">${partsLabel}</span>`;
               return `<li class="bg-gray-900 border border-gray-800 rounded-xl p-3 flex items-center justify-between gap-2">
                 <a href="${escapeHtml(getDeModelPath(model) || SEARCH_PATH)}" class="text-white font-bold hover:text-orange-400 hover:underline">STIHL ${escapeHtml(model.model_name)}</a>
-                <span class="text-2xs text-gray-400">${entry ? `${entry.parts} ${escapeHtml(t('common.parts'))}` : ''}</span>
+                ${partsHtml}
               </li>`;
             }).join('')}
           </ul>

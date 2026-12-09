@@ -386,6 +386,7 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
         </div>
       </a>
       <div class="flex items-center gap-3 text-xs">
+        ${alternatePaths ? `<a href="${dePartsPath}" hreflang="de-DE" lang="de" class="text-gray-300 font-bold hover:text-white transition">Deutsch</a>` : ''}
         <a href="/onderdelen/" class="text-gray-300 hover:text-white transition hidden sm:inline">
           Centrale Onderdelenzoeker
         </a>
