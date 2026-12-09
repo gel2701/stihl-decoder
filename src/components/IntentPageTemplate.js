@@ -406,10 +406,18 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
         </div>
 
         <div>
-          <label for="input-purchase-year" class="block font-bold text-neutral-300 mb-1">Aankoopjaar (optioneel)</label>
-          <input type="number" id="input-purchase-year" min="1950" max="2099" placeholder="bv. 2021" class="w-full bg-neutral-950 border border-neutral-700 rounded-xl px-3 py-2.5 text-white font-mono placeholder-neutral-500 focus:outline-none focus:border-orange-500">
-          <span class="block text-2xs text-neutral-400 mt-1">Let op: Wordt geregistreerd als <em>aankoopjaar</em> (door gebruiker opgegeven), géén fabrieksbouwjaar.</span>
+          <label for="input-build-year" class="block font-bold text-neutral-300 mb-1">Bouwjaar (optioneel)</label>
+          <input type="number" id="input-build-year" min="1900" max="2026" inputmode="numeric" placeholder="bv. 2016" class="w-full bg-neutral-950 border border-neutral-700 rounded-xl px-3 py-2.5 text-white font-mono placeholder-neutral-500 focus:outline-none focus:border-orange-500">
+          <span class="block text-2xs text-neutral-400 mt-1">Het jaar waarin de machine is gebouwd, als u dat weet. Werkt ook zonder serienummer. Blijft een eigen opgave.</span>
         </div>
+
+        <div>
+          <label for="input-purchase-year" class="block font-bold text-neutral-300 mb-1">Aankoopjaar (optioneel)</label>
+          <input type="number" id="input-purchase-year" min="1900" max="2026" inputmode="numeric" placeholder="bv. 2021" class="w-full bg-neutral-950 border border-neutral-700 rounded-xl px-3 py-2.5 text-white font-mono placeholder-neutral-500 focus:outline-none focus:border-orange-500">
+          <span class="block text-2xs text-neutral-400 mt-1">Wordt apart opgeslagen als <em>aankoopjaar</em> (door gebruiker opgegeven), nooit als bouwjaar.</span>
+        </div>
+
+        <div id="year-input-warning" class="hidden p-2.5 rounded-xl bg-amber-950/40 border border-amber-700/60 text-amber-300 text-2xs font-semibold space-y-1"></div>
 
         <div>
           <label for="input-last-service" class="block font-bold text-neutral-300 mb-1">Laatste onderhoud (optioneel)</label>
@@ -473,10 +481,16 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
             </div>
           </div>
           <div>
-            <span class="text-2xs text-neutral-500 block">Aankoopjaar (door gebruiker opgegeven)</span>
-            <span id="detail-year-text" class="text-neutral-300 font-semibold"></span>
-            <span class="text-3xs text-neutral-500 block">Géén onafhankelijk bouwjaar</span>
+            <span class="text-2xs text-neutral-500 block">Bouwjaar (door eigenaar opgegeven)</span>
+            <span id="detail-year-text" class="text-orange-400 font-semibold"></span>
+            <span id="detail-year-source" class="text-3xs text-neutral-500 block"></span>
           </div>
+          <div>
+            <span class="text-2xs text-neutral-500 block">Aankoopjaar (door gebruiker opgegeven)</span>
+            <span id="detail-purchase-year-text" class="text-neutral-300 font-semibold"></span>
+            <span class="text-3xs text-neutral-500 block">Apart opgeslagen, nooit als bouwjaar</span>
+          </div>
+          <div id="detail-year-warning" class="hidden sm:col-span-3 p-2.5 rounded-xl bg-amber-950/40 border border-amber-700/60 text-amber-300 text-2xs font-semibold space-y-1"></div>
           <div>
             <span class="text-2xs text-neutral-500 block">Laatste onderhoud (handmatig opgegeven)</span>
             <div class="flex items-center gap-2 mt-0.5">
@@ -714,6 +728,9 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
           <button id="btn-download-passport" type="button" class="bg-neutral-800 hover:bg-neutral-700 text-neutral-200 font-bold px-3 py-2 rounded-xl transition cursor-pointer text-xs flex items-center gap-1.5">
             <span>💾 Afbeelding downloaden</span>
           </button>
+          <button id="btn-download-passport-pdf" type="button" class="bg-neutral-800 hover:bg-neutral-700 text-neutral-200 font-bold px-3 py-2 rounded-xl transition cursor-pointer text-xs flex items-center gap-1.5">
+            <span>📄 PDF downloaden</span>
+          </button>
         </div>
         <button id="btn-close-passport-bottom" type="button" class="px-4 py-2 bg-neutral-800 hover:bg-neutral-700 text-white font-bold rounded-xl cursor-pointer">
           Sluiten
@@ -824,14 +841,64 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
       hydrateDossierEvidence,
       enrichDossierWithSerial,
       resolveDossierConflict,
-      updateDossierFields
+      updateDossierFields,
+      getBuildYearWarnings
     } from '/src/components/MachineDossierManager.js';
     import {
       renderStihlPassportHtml,
-      downloadStihlPassportImage
+      downloadStihlPassportImage,
+      downloadStihlPassportPdf
     } from '/src/components/StihlPassportGenerator.js';
     import { resolveMachineClassification } from '/src/driveClassification.js';
     import { findPrimaryVariantSupplement } from '/src/TechnicalFieldResolver.js';
+
+    const maxCalendarYear = new Date().getFullYear();
+    const formBuildYearInput = document.getElementById('input-build-year');
+    const formPurchaseYearInput = document.getElementById('input-purchase-year');
+    if (formBuildYearInput) formBuildYearInput.max = String(maxCalendarYear);
+    if (formPurchaseYearInput) formPurchaseYearInput.max = String(maxCalendarYear);
+
+    function showYearWarnings(warnings, containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      if (!warnings || warnings.length === 0) {
+        container.classList.add('hidden');
+        container.replaceChildren();
+        return;
+      }
+      container.replaceChildren();
+      for (const warning of warnings) {
+        const line = document.createElement('span');
+        line.className = 'block';
+        line.textContent = '⚠️ ' + warning;
+        container.appendChild(line);
+      }
+      container.classList.remove('hidden');
+    }
+
+    function getFormYearWarnings() {
+      const buildRaw = formBuildYearInput ? formBuildYearInput.value : '';
+      const purchaseRaw = formPurchaseYearInput ? formPurchaseYearInput.value : '';
+      const warnings = getBuildYearWarnings({
+        owner_declared_year: buildRaw,
+        purchase_year: purchaseRaw
+      });
+      const buildNum = Number(buildRaw);
+      if (buildRaw && buildNum > maxCalendarYear) {
+        warnings.unshift('Bouwjaar kan niet in de toekomst liggen (maximaal ' + maxCalendarYear + ').');
+      }
+      return warnings;
+    }
+
+    function renderYearWarnings(d) {
+      showYearWarnings(getBuildYearWarnings({
+        owner_declared_year: d.machine.owner_declared_year,
+        purchase_year: d.machine.purchase_year,
+        verified_build_year: d.machine.verified_build_year,
+        production_period_start: d.machine.production_period_start,
+        production_period_end: d.machine.production_period_end
+      }), 'detail-year-warning');
+    }
 
     let activeDossierId = null;
     let currentFilter = 'all'; // 'all' | 'soon' | 'overdue'
@@ -1554,7 +1621,9 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
           if (condEl) condEl.value = d.machine.condition || '';
           document.getElementById('input-nickname').value = d.machine.nickname || '';
           document.getElementById('input-serial').value = d.machine.serial_number || '';
-          document.getElementById('input-purchase-year').value = d.machine.owner_declared_year || d.machine.purchase_year || '';
+          const buildYearEl = document.getElementById('input-build-year');
+          if (buildYearEl) buildYearEl.value = d.machine.owner_declared_year || '';
+          document.getElementById('input-purchase-year').value = d.machine.purchase_year || '';
           const lastEl = document.getElementById('input-last-service');
           if (lastEl) lastEl.value = d.maintenance?.last_service_date || '';
           document.getElementById('check-confirm-model').checked = true;
@@ -1564,7 +1633,18 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
         };
       }
 
-      setSafeText(document.getElementById('detail-year-text'), d.machine.purchase_year ? String(d.machine.purchase_year) : 'Niet opgegeven');
+      const detailBuildYear = d.machine.owner_declared_year || d.machine.verified_build_year || null;
+      setSafeText(document.getElementById('detail-year-text'), detailBuildYear ? String(detailBuildYear) : 'Niet opgegeven');
+      const detailBuildSource = d.machine.owner_declared_year
+        ? 'Bron: Door eigenaar opgegeven'
+        : (d.machine.verified_build_year ? 'Bron: Officieel geverifieerd' : '');
+      if (d.machine.owner_declared_year && d.machine.verified_build_year && d.machine.owner_declared_year !== d.machine.verified_build_year) {
+        setSafeText(document.getElementById('detail-year-source'), detailBuildSource + ' · Officieel geverifieerd: ' + d.machine.verified_build_year + ' (blijft apart bewaard)');
+      } else {
+        setSafeText(document.getElementById('detail-year-source'), detailBuildSource || 'Geen bouwjaar bekend');
+      }
+      setSafeText(document.getElementById('detail-purchase-year-text'), d.machine.purchase_year ? String(d.machine.purchase_year) : 'Niet opgegeven');
+      renderYearWarnings(d);
       setSafeText(document.getElementById('detail-last-service-text'), (d.maintenance && d.maintenance.last_service_date) ? d.maintenance.last_service_date : 'Nog geen');
       setSafeText(document.getElementById('detail-effective-service-text'), calculateEffectiveLastServiceDate(d) || 'Nog geen');
       document.getElementById('edit-last-service-box')?.classList.add('hidden');
@@ -1825,6 +1905,10 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
         renderPhotoStrip();
       });
 
+      const updateFormYearWarnings = () => showYearWarnings(getFormYearWarnings(), 'year-input-warning');
+      formBuildYearInput?.addEventListener('input', updateFormYearWarnings);
+      formPurchaseYearInput?.addEventListener('input', updateFormYearWarnings);
+
       // Form Add / Edit Machine Submit
       document.getElementById('form-add-machine')?.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -1849,7 +1933,8 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
         const variant = document.getElementById('input-variant')?.value.trim() || null;
         const condition = document.getElementById('select-condition')?.value || null;
         const serial = document.getElementById('input-serial').value;
-        const year = document.getElementById('input-purchase-year').value;
+        const buildYear = document.getElementById('input-build-year')?.value || '';
+        const purchaseYear = document.getElementById('input-purchase-year').value;
         const lastService = document.getElementById('input-last-service')?.value || null;
 
         try {
@@ -1859,7 +1944,8 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
               serial_number: serial,
               nickname,
               condition,
-              owner_declared_year: year,
+              owner_declared_year: buildYear,
+              purchase_year: purchaseYear,
               photos: pendingUploadedPhotos
             });
             if (lastService) {
@@ -1883,8 +1969,8 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
               serialNumber: serial,
               nickname,
               condition,
-              purchaseYear: year,
-              ownerDeclaredYear: year,
+              purchaseYear: purchaseYear,
+              ownerDeclaredYear: buildYear,
               lastServiceDate: lastService,
               photos: pendingUploadedPhotos
             });
@@ -2107,7 +2193,9 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
             serial_status: d.machine.serial_status || 'SERIAL_UNVERIFIED',
             category: d.identity.category,
             condition: d.machine.condition || null,
-            owner_declared_year: d.machine.owner_declared_year || d.machine.purchase_year || null,
+            owner_declared_year: d.machine.owner_declared_year || null,
+            purchase_year: d.machine.purchase_year || null,
+            verified_build_year: d.machine.verified_build_year || null,
             nickname: d.machine.nickname || null,
             photos: Array.isArray(d.machine.photos) ? d.machine.photos : [],
             events: Array.isArray(d.maintenance?.events) ? d.maintenance.events : [],
@@ -2160,6 +2248,16 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
           downloadStihlPassportImage(activePassportDossier, { showSerial });
           if (window.trackStihlEvent) {
             window.trackStihlEvent('passport_download', { placement: 'passport_hub', serial_masked: !showSerial });
+          }
+        }
+      });
+
+      document.getElementById('btn-download-passport-pdf')?.addEventListener('click', () => {
+        if (activePassportDossier) {
+          const showSerial = document.getElementById('check-show-serial-export')?.checked === true;
+          downloadStihlPassportPdf(activePassportDossier, { showSerial });
+          if (window.trackStihlEvent) {
+            window.trackStihlEvent('passport_download', { placement: 'passport_hub_pdf', serial_masked: !showSerial });
           }
         }
       });

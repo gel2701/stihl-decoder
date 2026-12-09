@@ -34,6 +34,7 @@ export const currentProductionSuites = [
   'tests/passport_serial_enrichment.test.js',
   'tests/affiliate_foundation.test.js',
   'tests/passport_hardening.test.js',
+  'tests/wave7_build_purchase_year_separation.test.js',
   'tests/evidence_integrity_hardening.test.js',
   'tests/phase49a_user_trust.test.js',
   'tests/phase49a_drive_context.test.js',
