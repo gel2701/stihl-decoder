@@ -1,0 +1,187 @@
+name: Affiliate growth 109G
+
+# Phase 109G — geplande plan- en statuscontrole.
+#
+# Wat deze job standaard doet:
+#   1. het 109G-plan opnieuw afleiden uit de store en de catalogus;
+#   2. de live-status publiceren (`output/phase109g/live_status.json`);
+#   3. het plan en de status als artefact bewaren.
+#
+# Wat deze job standaard NIET doet: nieuwe kooplinks schrijven. De productie
+# store staat op de Render-schijf (`/var/data`), niet in deze repository. Een
+# batch op een GitHub-runner zou daarom een tweede, niet-productieve store
+# opleveren. De echte batch draait op Render met `--mode autonomous`; die leest
+# en schrijft de persistente store en wacht zelf op de dagelijkse quota-reset.
+#
+# Alleen wanneer de repository-variabele AFFILIATE_GROWTH_RUNNER op 'github'
+# staat, draait de live-batch hier ook en opent de job een PR. Dat is bedoeld
+# voor een omgeving waar de repository-store de bron is; het is nooit de
+# standaard, zodat er geen tweede productiestore ontstaat.
+#
+# Zonder eBay-secrets meldt de job expliciet dat er niets is uitgevoerd.
+
+on:
+  schedule:
+    - cron: '15 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      max_batches:
+        description: 'Aantal batches wanneer de live-runner aan staat'
+        required: false
+        default: '2'
+      max_calls:
+        description: 'Maximaal aantal Browse-calls per batch'
+        required: false
+        default: '500'
+      max_sweeps:
+        description: 'Maximaal aantal zoekpagina’s per batch'
+        required: false
+        default: '25'
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: affiliate-growth-109g
+  cancel-in-progress: false
+
+jobs:
+  plan-and-status:
+    name: plan-and-status
+    runs-on: ubuntu-latest
+    env:
+      EBAY_ENABLED: 'true'
+      EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+      EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+      EBAY_EPN_CAMPAIGN_ID: ${{ secrets.EBAY_EPN_CAMPAIGN_ID }}
+      GROWTH_MAX_BATCHES: ${{ github.event.inputs.max_batches || '2' }}
+      GROWTH_MAX_CALLS: ${{ github.event.inputs.max_calls || '500' }}
+      GROWTH_MAX_SWEEPS: ${{ github.event.inputs.max_sweeps || '25' }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies (clean checkout)
+        run: npm ci
+
+      - name: Rebuild the store-derived plan
+        run: node scripts/phase109_ebay_expansion.mjs --mode build_109g_plan
+
+      - name: Publish the live status
+        run: |
+          node scripts/phase109_ebay_expansion.mjs --mode status --phase 109g
+          node -e "
+          const s = require('./output/phase109g/live_status.json');
+          const lines = [
+            'status: ' + s.status,
+            'batch: ' + (s.current_batch ? s.current_batch.batch_id : 'geen'),
+            'nieuwe eBay-links NL/DE: ' + s.new_activations.ebay_nl + '/' + s.new_activations.ebay_de,
+            'nieuwe unieke koopbare onderdelen: ' + s.new_activations.unique_buyable_parts,
+            'Amazon geactiveerd: ' + s.new_activations.amazon,
+            'koopbaar totaal: ' + s.combined_buyable_parts,
+            'afstand tot doel: ' + s.distance_to_target,
+            'quotum: ' + (s.api_quota ? s.api_quota.remaining + '/' + s.api_quota.limit : 'onbekend'),
+            'kandidaten onderzocht/rest: ' + (s.candidates ? s.candidates.investigated + '/' + s.candidates.remaining : 'onbekend'),
+            'opgeloste bewijsblokkades: ' + s.needs_evidence.resolved_total,
+            'stopreden: ' + (s.stop_reason || 'geen'),
+            'hervat: ' + (s.resume ? s.resume.next_action + ' na ' + s.resume.resume_after : 'niet gepland')
+          ];
+          console.log(lines.join('\n'));
+          require('fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY, '### Affiliate growth 109G\n' + lines.map(l => '- ' + l).join('\n') + '\n');
+          "
+
+      - name: Upload plan and status
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase109g-plan-${{ github.run_id }}
+          path: |
+            output/phase109g/sweep_plan_109g.json
+            output/phase109g/PHASE109G_EXPANSION.json
+            output/phase109g/live_status.json
+          retention-days: 90
+
+      - name: Run the live batches (only when explicitly enabled)
+        if: vars.AFFILIATE_GROWTH_RUNNER == 'github'
+        run: |
+          node scripts/phase109_ebay_expansion.mjs --mode autonomous --phase 109g \
+            --max-batches="$GROWTH_MAX_BATCHES" \
+            --max-calls="$GROWTH_MAX_CALLS" \
+            --max-sweeps="$GROWTH_MAX_SWEEPS" \
+            --max-gsc-parts 100 \
+            --max-shipping-recoveries 25 \
+            --safety-margin 500 \
+            --memory-budget-mb 512 \
+            --max-extra-rss-mb 150 \
+            --memory-limit-mb 2048 \
+            --memory-headroom-mb 256
+
+      - name: Open or update the growth pull request (only when enabled)
+        if: vars.AFFILIATE_GROWTH_RUNNER == 'github'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -Eeuo pipefail
+          if git diff --quiet -- data/affiliate/ebay_offers.json output/phase109g; then
+            echo 'Geen nieuwe activaties of checkpoints in deze run; er is geen PR nodig.' | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          branch='automation/affiliate-growth'
+          git config user.name 'STIHLDecoder growth bot'
+          git config user.email 'actions@users.noreply.github.com'
+          git checkout -B "$branch"
+          git add data/affiliate/ebay_offers.json data/affiliate/ebay_evidence_registry.json data/affiliate/ebay_shipping_evidence.json output/phase109g
+
+          staged=$(git diff --cached --name-only)
+          unexpected=$(printf '%s\n' "$staged" | grep -vE '^(data/affiliate/(ebay_offers|ebay_evidence_registry|ebay_shipping_evidence)\.json|output/phase109g/)' || true)
+          if [ -n "$unexpected" ]; then
+            echo "Onverwachte wijziging buiten het groeibewijs: $unexpected"
+            exit 1
+          fi
+
+          git commit -m "chore(109g): groei-batch met bewezen kooplinks"
+          git push --force-with-lease origin "$branch"
+
+          body=$(printf '%s\n' \
+            'Groei-batch uit Phase 109G.' \
+            '' \
+            '- elke nieuwe ACTIVE-link is door de bestaande MPN-, Two-Gate-, verzend- en marktplaatscontroles gegaan;' \
+            '- de store is alleen aangevuld: geen bestaande ACTIVE-aanbieding is verwijderd of gewijzigd;' \
+            '- checkpoints en `output/phase109g/live_status.json` laten zien wat de volgende run doet.' \
+            '' \
+            'CI moet groen zijn voordat dit wordt gemerged.')
+
+          existing=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json number --jq '.[0].number')
+          if [ -n "$existing" ] && [ "$existing" != 'null' ]; then
+            echo "Bestaande pull request #$existing is bijgewerkt." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" \
+              --title 'chore(109g): affiliate-groei met bewezen kooplinks' \
+              --body "$body" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Start CI on the growth branch (only when enabled)
+        if: vars.AFFILIATE_GROWTH_RUNNER == 'github'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          branch='automation/affiliate-growth'
+          number=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json number --jq '.[0].number' 2>/dev/null || true)
+          if [ -z "$number" ] || [ "$number" = 'null' ]; then
+            echo 'Geen openstaande PR op de groeibranch; CI is niet nodig.' | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$branch" \
+            && echo "CI gestart voor #$number op $branch." | tee -a "$GITHUB_STEP_SUMMARY" \
+            || echo "::warning title=CI-dispatch mislukt::start ci.yml handmatig op $branch."

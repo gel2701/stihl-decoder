@@ -1,6 +1,6 @@
 {
   "phase": "109F",
-  "generated_at": "2026-12-08T23:35:34.018Z",
+  "generated_at": "2026-12-10T23:46:04.973Z",
   "goal_unique_buyable_parts": 7500,
   "sweep_plan": {
     "file": "output/phase109f/sweep_plan_109f.json",
@@ -12,8 +12,8 @@
     }
   },
   "gsc_direct_plan": {
-    "total_eligible": 662,
-    "selected_total": 662,
+    "total_eligible": 636,
+    "selected_total": 636,
     "by_model": [
       {
         "model": "ms_201",
@@ -25,7 +25,7 @@
       },
       {
         "model": "MS 261",
-        "count": 106
+        "count": 99
       },
       {
         "model": "MS 181",
@@ -45,7 +45,7 @@
       },
       {
         "model": "MS 210",
-        "count": 3
+        "count": 2
       }
     ]
   },
@@ -667,7 +667,7 @@
     "policy": "TWO_GATE_UNCHANGED_NO_ACTIVATION_WITHOUT_CONFIRMED_NL_SHIPPING"
   },
   "evidence_recovery": {
-    "seeds_from_prior_checkpoints": 300,
+    "seeds_from_prior_checkpoints": 324,
     "repeated_get_item_prevention": "NEGATIVE_EVIDENCE_FRESH_DETAIL_REUSE_AND_UNCHANGED_RETRY_SUPPRESSION",
     "shipping_recovery": "DELIVERY_COUNTRY_NL_FILTER_ON_THE_EXACT_PART_ONLY",
     "shipping_recovery_default_limit": 25,

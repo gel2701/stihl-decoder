@@ -40,7 +40,7 @@ import { renderBreadcrumbsHtml } from './src/components/Breadcrumbs.js';
 import { AffiliateOfferResolver } from './src/affiliate/AffiliateOfferResolver.js';
 import { defaultVerifiedOfferRegistry } from './src/affiliate/VerifiedOfferRegistry.js';
 import { reconcileEbayStoreFromArchive } from './src/affiliate/EbayStoreBootstrap.js';
-import { getEbayOfferStorePath, resolveStorageRoot } from './src/affiliate/AffiliateStoragePaths.js';
+import { getEbayOfferStorePath, getPhase109OutputDir, resolveStorageRoot } from './src/affiliate/AffiliateStoragePaths.js';
 
 // Phase 96: proven eBay offers are committed to data/affiliate/ebay_offers.json,
 // while the site reads the persistent store. Add the committed ACTIVE offers to
@@ -1518,6 +1518,53 @@ const server = http.createServer(async (req, res) => {
       'Cache-Control': 'no-store, no-cache, must-revalidate'
     });
     res.end(html);
+    return;
+  }
+
+  // 9c. Protected Affiliate Growth Status: GET /intern/affiliate-status
+  //
+  // Phase 109G — the batch runner writes `live_status.json` on the persistent
+  // disk. This route exposes that document to an operator only. It fails closed
+  // when no key is configured, uses the same constant-time comparison as the
+  // other internal routes, and is never indexable.
+  if (normalizedInternalPath === '/intern/affiliate-status') {
+    const expectedKey = process.env.INTERNAL_DASHBOARD_KEY || process.env.ADMIN_AUDIT_KEY || process.env.ADMIN_KEY || '';
+    const authHeader = req.headers['authorization'] || '';
+    const bearerKey = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : null;
+    const headerKey = req.headers['x-admin-key'] || req.headers['x-dashboard-key'] || null;
+    const queryKey = urlObj.searchParams.get('key');
+    const providedKey = headerKey || bearerKey || queryKey || '';
+    const noStore = {
+      'Content-Type': 'application/json; charset=UTF-8',
+      'X-Robots-Tag': 'noindex, nofollow',
+      'Cache-Control': 'no-store, no-cache, must-revalidate'
+    };
+
+    if (!expectedKey) {
+      res.writeHead(503, noStore);
+      res.end(JSON.stringify({ error: 'Beheerderstoegang tot de groeistatus is niet geconfigureerd op deze server.' }));
+      return;
+    }
+    if (!providedKey || !timingSafeEqual(providedKey, expectedKey)) {
+      res.writeHead(401, noStore);
+      res.end(JSON.stringify({ error: 'Geen toegang tot de groeistatus. Ongeldige of ontbrekende beheerderssleutel.' }));
+      return;
+    }
+
+    const statusPath = path.join(getPhase109OutputDir('phase109g'), 'live_status.json');
+    let statusDoc = null;
+    try {
+      if (fs.existsSync(statusPath)) statusDoc = JSON.parse(fs.readFileSync(statusPath, 'utf8'));
+    } catch {
+      statusDoc = null;
+    }
+    if (!statusDoc) {
+      res.writeHead(404, noStore);
+      res.end(JSON.stringify({ status: 'NO_STATUS_YET', message: 'Er is nog geen groeistatus geschreven op deze server.' }));
+      return;
+    }
+    res.writeHead(200, noStore);
+    res.end(JSON.stringify(statusDoc, null, 2));
     return;
   }
 

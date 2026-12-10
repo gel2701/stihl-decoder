@@ -1,0 +1,68 @@
+{
+  "phase": "109G",
+  "generated_at": "2026-12-10T23:46:06.250Z",
+  "goal_unique_buyable_parts": 7500,
+  "sweep_plan": {
+    "file": "output/phase109g/sweep_plan_109g.json",
+    "total_sweeps": 222,
+    "seller_routes": 62,
+    "marketplace_counts": {
+      "EBAY_NL": 111,
+      "EBAY_DE": 111
+    }
+  },
+  "route_derivation": {
+    "seller": {
+      "candidates": 888,
+      "candidates_by_marketplace": {
+        "EBAY_NL": 684,
+        "EBAY_DE": 204
+      },
+      "selected": {
+        "EBAY_NL": 30,
+        "EBAY_DE": 30
+      },
+      "excluded": {
+        "EBAY_NL": 654,
+        "EBAY_DE": 174
+      }
+    },
+    "oem": {
+      "families_considered": 509,
+      "eligible_families": 20,
+      "skipped_apparel_families": 1,
+      "used_prefixes": 42,
+      "open_parts_in_selected": 2973
+    }
+  },
+  "gsc_direct_plan": {
+    "total_eligible": 636,
+    "selected_total": 636
+  },
+  "amazon_candidates": {
+    "total_registered": 3579,
+    "active": 3446,
+    "activatable": 75,
+    "blocked": {
+      "SHIPPING_UNCONFIRMED": 4,
+      "NOT_ONE_TO_ONE": 1,
+      "RESEARCH_REQUIRED": 19,
+      "SUSPENDED": 34,
+      "NO_ASIN": 0
+    },
+    "policy": "TWO_GATE_UNCHANGED_NO_ACTIVATION_WITHOUT_CONFIRMED_NL_SHIPPING"
+  },
+  "evidence_recovery": {
+    "seeds_from_prior_checkpoints": 324,
+    "ordering": "CHEAPEST_FIRST_COVERED_STORED_DETAIL_SHIPPING_THEN_CALL",
+    "shared_part_evidence": "STORED_DETAIL_OF_THE_SAME_PART_AND_MARKETPLACE",
+    "activation_rule": "EXISTING_TWO_GATE_AND_MARKETPLACE_GATES_UNCHANGED",
+    "missing_evidence_stays": "NEEDS_EVIDENCE"
+  },
+  "render_shell_commands": [
+    "cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode build_109g_plan",
+    "cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode autonomous --phase 109g --max-batches 6 --max-calls 500 --max-sweeps 25 --max-gsc-parts 100 --max-shipping-recoveries 25 --safety-margin 500 --wait-for-quota",
+    "cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode status --phase 109g",
+    "cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode reconcile"
+  ]
+}
