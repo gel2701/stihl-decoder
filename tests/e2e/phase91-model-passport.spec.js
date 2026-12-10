@@ -74,6 +74,9 @@ test.describe('Phase 91 Model Recovery & Machine Passport Journeys', () => {
     await page.locator('#form-add-machine button[type="submit"]').click();
 
     await expect(page.locator('#dossier-grid')).toContainText('025');
+    // Saving ends with the passport directly on screen; close it to reach the list.
+    await page.locator('#btn-close-passport-bottom').click();
+    await expect(page.locator('#modal-passport')).toBeHidden();
 
     // Edit machine & test cancel-edit state isolation
     await page.locator('#dossier-grid button', { hasText: /Dossier/i }).first().click();

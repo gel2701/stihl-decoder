@@ -117,10 +117,6 @@ test.describe('Critical Homepage User Journeys', () => {
     const btn = page.locator('#search-btn');
     const modelCard = page.locator('#model-card');
     const passportBtn = page.locator('#model-card-passport-btn');
-    const saveModal = page.locator('#save-dossier-modal');
-    const confirmCheck = page.locator('#modal-dossier-confirm-check');
-    const modalSaveBtn = page.locator('#modal-dossier-save-btn');
-    const toast = page.locator('#toast-notification');
 
     await input.fill('MS 210');
     await btn.click();
@@ -130,18 +126,24 @@ test.describe('Critical Homepage User Journeys', () => {
     await expect(passportBtn).toContainText('Maak machinepaspoort');
     await expect(modelCard).toContainText('Machinepaspoort');
 
+    // The passport is generated straight away. No dossier, serial or confirm step.
     await passportBtn.click();
-    await expect(saveModal).toBeVisible();
-    await expect(page.locator('#save-dossier-modal')).toContainText('Serienummer (optioneel)');
-    await expect(page.locator('#save-dossier-modal')).toContainText('Je kunt het serienummer later toevoegen.');
+    await page.waitForURL('**/stihl-paspoort/**');
+    const passportModal = page.locator('#modal-model-passport');
+    await expect(passportModal).toBeVisible();
+    await expect(page.locator('#model-passport-preview')).toContainText('STIHL MS 210');
+    await expect(page.locator('#model-passport-preview')).toContainText('Nog niet toegevoegd');
+    const storedBeforeSave = await page.evaluate(() => {
+      try { return JSON.parse(localStorage.getItem('stihl_machine_dossiers_v2') || '[]').length; } catch { return -1; }
+    });
+    expect(storedBeforeSave).toBe(0);
 
-    await confirmCheck.check();
-    await modalSaveBtn.click();
-
-    await expect(saveModal).toBeHidden();
-    await expect(toast).toBeVisible();
-    await expect(toast).toContainText('Machinepaspoort aangemaakt');
-    await expect(toast).toContainText('Bekijk machinepaspoort');
+    // Saving is a separate action and ends with a visible passport link in the list.
+    await page.locator('#btn-mp-save').click();
+    await expect(page.locator('#model-passport-status')).toContainText('Opgeslagen in Mijn Machines');
+    await page.locator('#btn-mp-close-bottom').click();
+    await expect(page.locator('#dossier-grid')).toContainText('MS 210');
+    await expect(page.locator('#dossier-grid button', { hasText: 'Paspoort bekijken' }).first()).toBeVisible();
 
     gates.assertClean('Model-Only Passport Creation Journey');
   });
@@ -157,29 +159,21 @@ test.describe('Critical Homepage User Journeys', () => {
     await page.locator('#search-btn').click();
     await expect(page.locator('#model-card-passport-btn')).toBeVisible();
     await page.locator('#model-card-passport-btn').click();
+    await page.waitForURL('**/stihl-paspoort/**');
 
-    const modal = page.locator('#save-dossier-modal');
-    const scrollContent = page.locator('#modal-dossier-scroll-content');
-    const saveButton = page.locator('#modal-dossier-save-btn');
+    const modal = page.locator('#modal-model-passport');
+    const preview = page.locator('#model-passport-preview');
+    const saveButton = page.locator('#btn-mp-save');
     await expect(modal).toBeVisible();
-    await expect(scrollContent).toBeVisible();
+    await expect(preview).toBeVisible();
+    await expect(preview).toContainText('STIHL MS 260');
+
+    await saveButton.scrollIntoViewIfNeeded();
     await expect(saveButton).toBeInViewport();
-
-    const before = await scrollContent.evaluate(el => ({
-      scrollHeight: el.scrollHeight,
-      clientHeight: el.clientHeight
-    }));
-    expect(before.scrollHeight).toBeGreaterThan(before.clientHeight);
-
-    await scrollContent.evaluate(el => { el.scrollTop = el.scrollHeight; });
-    const after = await scrollContent.evaluate(el => el.scrollTop);
-    expect(after).toBeGreaterThan(0);
-    await expect(saveButton).toBeInViewport();
-
-    await page.locator('#modal-dossier-confirm-check').check();
     await saveButton.click();
-    await expect(modal).toBeHidden();
-    await expect(page.locator('#toast-notification')).toContainText('Machinepaspoort aangemaakt');
+    await expect(page.locator('#model-passport-status')).toContainText('Opgeslagen in Mijn Machines');
+    await page.locator('#btn-mp-close-bottom').click();
+    await expect(page.locator('#dossier-grid')).toContainText('MS 260');
   });
 
   test('F3. Een officieel herkend serienummer downloadt direct een PNG zonder StopHeling of formulier', async ({ page }) => {
@@ -286,6 +280,9 @@ test.describe('Critical Homepage User Journeys', () => {
     await page.selectOption('#select-model', 'ms-440');
     await page.check('#check-confirm-model');
     await page.click('#form-add-machine button[type="submit"]');
+    // Saving ends with the passport directly on screen; close it to reach the list.
+    await page.click('#btn-close-passport-bottom');
+    await expect(page.locator('#modal-passport')).toBeHidden();
 
     const passportBtn = page.locator('#dossier-grid button', { hasText: 'Paspoort bekijken' }).first();
     await expect(passportBtn).toBeVisible();

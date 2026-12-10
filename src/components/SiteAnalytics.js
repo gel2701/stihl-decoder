@@ -228,7 +228,9 @@
       'left:0',
       'right:0',
       'bottom:0',
-      'z-index:9999',
+      // Below the page modals (z-index 50 and up). A first-time visitor must be
+      // able to use the machine passport without dismissing the notice first.
+      'z-index:40',
       'background:#0a0a0a',
       'color:#e5e7eb',
       'border-top:1px solid #262626',

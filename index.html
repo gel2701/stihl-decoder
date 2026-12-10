@@ -3353,14 +3353,29 @@
         });
       }
 
+      // Model-first passport: one click goes straight to a visible, exportable
+      // passport for this model. Saving it in Mijn Machines stays a separate action.
+      function openModelPassportPage() {
+        const modelTitle = currentModelName || document.getElementById('model-card-name')?.innerText || document.getElementById('model-title-display')?.innerText || '';
+        const slug = (currentSelectedModelSlug || currentDecodeResult?.modelSlug || currentDecodeResult?.model_slug || currentDecodeResult?.slug || modelTitle || '')
+          .toLowerCase()
+          .trim()
+          .replace(/\s+/g, '-');
+        if (!slug) {
+          showToast('Zoek eerst een STIHL-model.');
+          return;
+        }
+        window.location.href = '/stihl-paspoort/#maak=' + encodeURIComponent(slug);
+      }
+
       const modelCardPassportBtn = document.getElementById('model-card-passport-btn');
       if (modelCardPassportBtn) {
-        modelCardPassportBtn.addEventListener('click', triggerModelSaveModal);
+        modelCardPassportBtn.addEventListener('click', openModelPassportPage);
       }
 
       const modelCardBannerPassportBtn = document.getElementById('model-card-banner-passport-btn');
       if (modelCardBannerPassportBtn) {
-        modelCardBannerPassportBtn.addEventListener('click', triggerModelSaveModal);
+        modelCardBannerPassportBtn.addEventListener('click', openModelPassportPage);
       }
 
       const modelCardSaveBtn = document.getElementById('model-card-save-btn');

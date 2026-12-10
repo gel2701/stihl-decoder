@@ -134,3 +134,30 @@ footer.text-gray-500, footer .text-gray-500 {
 #gussuhr-svg circle {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
+
+/* P0 hotfix: the model-first passport modal must fit a 390px screen and keep
+   its actions reachable. Scoped to the modal so the regular passport card and
+   its exports stay unchanged. */
+#model-passport-preview #stihl-passport-card {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+#model-passport-preview #stihl-passport-card .grid > div {
+  min-width: 0;
+}
+
+/* The modal already offers an optional serial field, so the inline
+   "Serienummer toevoegen" link would only be a duplicate on a narrow column. */
+#model-passport-preview #stihl-passport-card [data-serial] a {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  #model-passport-preview #stihl-passport-card {
+    padding: 1rem;
+  }
+  #model-passport-preview #stihl-passport-card .grid {
+    gap: 0.5rem;
+  }
+}
