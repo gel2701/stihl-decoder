@@ -408,7 +408,7 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
   </main>
 
   <!-- Add Machine Modal -->
-  <div id="modal-add" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-[70] flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto" style="overscroll-behavior: contain; -webkit-overflow-scrolling: touch;">
+  <div id="modal-add" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-[95] flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto" style="overscroll-behavior: contain; -webkit-overflow-scrolling: touch; z-index: 95;">
     <div class="bg-neutral-900 border border-neutral-800 rounded-2xl max-w-lg w-full min-h-0 p-5 sm:p-6 space-y-4 shadow-2xl relative my-0 sm:my-auto overflow-y-auto" style="max-height: calc(100dvh - 1.5rem); overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: max(1.25rem, env(safe-area-inset-bottom));">
       <div class="flex items-center justify-between border-b border-neutral-800 pb-3">
         <h3 class="text-lg font-bold text-white flex items-center gap-2">
@@ -456,7 +456,7 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
 
         <div class="bg-neutral-950/80 border border-neutral-800 p-3 rounded-xl space-y-1.5">
           <label for="check-confirm-model" class="flex items-start gap-2 cursor-pointer">
-            <input type="checkbox" id="check-confirm-model" class="mt-0.5 rounded border-neutral-700 text-orange-600 focus:ring-orange-500 cursor-pointer" required>
+            <input type="checkbox" id="check-confirm-model" class="mt-0.5 rounded border-neutral-700 text-orange-600 focus:ring-orange-500 cursor-pointer">
             <span class="text-neutral-200 font-semibold leading-tight">
               Ik bevestig dat dit mijn machinemodel is *
             </span>
@@ -499,9 +499,10 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
 
         <div id="add-error" class="hidden p-3 rounded-xl bg-red-950/50 border border-red-800/80 text-red-300 text-xs font-semibold"></div>
 
-        <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-neutral-800">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-end gap-2.5 pt-2 border-t border-neutral-800">
           <button type="button" id="btn-cancel-add" class="px-4 py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-300 font-bold cursor-pointer">Annuleren</button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold cursor-pointer shadow-md">Opslaan in dossier</button>
+          <button type="button" id="btn-add-generate-passport" class="px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold cursor-pointer shadow-md">📄 Maak machinepaspoort</button>
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-200 border border-neutral-700 font-bold cursor-pointer">➕ Voeg toe aan Mijn Machines</button>
         </div>
       </form>
     </div>
@@ -816,6 +817,60 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
         <button id="btn-close-passport-bottom" type="button" class="px-4 py-2 bg-neutral-800 hover:bg-neutral-700 text-white font-bold rounded-xl cursor-pointer">
           Sluiten
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Model-First Machine Passport (no serial, no dossier required) -->
+  <div id="modal-model-passport" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-[90] flex items-center justify-center p-3 sm:p-4 overflow-y-auto" style="z-index: 90;">
+    <div class="bg-neutral-900 border border-neutral-800 rounded-2xl max-w-2xl w-full p-4 sm:p-6 space-y-4 shadow-2xl my-auto text-xs relative max-h-[95vh] overflow-y-auto" data-model-passport-modal="true">
+      <div class="sticky top-0 z-10 bg-neutral-900 flex items-start justify-between border-b border-neutral-800 pb-3 gap-3">
+        <div class="space-y-0.5">
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <span>📄 STIHL Machinepaspoort</span>
+          </h3>
+          <p class="text-2xs text-neutral-400">Gemaakt op basis van het model. Serienummer, bouwjaar en aankoopjaar zijn niet verplicht.</p>
+        </div>
+        <button id="btn-close-model-passport" type="button" class="text-neutral-400 hover:text-white text-lg font-bold p-1 cursor-pointer">✕</button>
+      </div>
+
+      <div id="model-passport-status" class="hidden p-3 rounded-xl text-2xs font-semibold"></div>
+      <div id="model-passport-preview" class="py-1" data-model-passport-preview="true"></div>
+
+      <details id="model-passport-extra" class="bg-neutral-950/70 border border-neutral-800 rounded-xl p-3 space-y-2">
+        <summary class="cursor-pointer font-bold text-neutral-200 text-xs">Aanvullende gegevens (optioneel)</summary>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <div>
+            <label for="mp-variant" class="block font-bold text-neutral-300 mb-1">Uitvoering / suffix</label>
+            <input type="text" id="mp-variant" maxlength="80" placeholder="bv. C-BE" class="w-full bg-neutral-950 border border-neutral-700 rounded-xl px-3 py-2 text-white placeholder-neutral-500 focus:outline-none focus:border-orange-500">
+          </div>
+          <div>
+            <label for="mp-serial" class="block font-bold text-neutral-300 mb-1">Serienummer</label>
+            <input type="text" id="mp-serial" maxlength="30" placeholder="bv. 184592301" class="w-full bg-neutral-950 border border-neutral-700 rounded-xl px-3 py-2 text-white font-mono placeholder-neutral-500 focus:outline-none focus:border-orange-500">
+          </div>
+          <div>
+            <label for="mp-build-year" class="block font-bold text-neutral-300 mb-1">Bouwjaar (eigen opgave)</label>
+            <input type="number" id="mp-build-year" min="1900" max="2026" inputmode="numeric" placeholder="bv. 2016" class="w-full bg-neutral-950 border border-neutral-700 rounded-xl px-3 py-2 text-white font-mono placeholder-neutral-500 focus:outline-none focus:border-orange-500">
+          </div>
+          <div>
+            <label for="mp-purchase-year" class="block font-bold text-neutral-300 mb-1">Aankoopjaar</label>
+            <input type="number" id="mp-purchase-year" min="1900" max="2026" inputmode="numeric" placeholder="bv. 2019" class="w-full bg-neutral-950 border border-neutral-700 rounded-xl px-3 py-2 text-white font-mono placeholder-neutral-500 focus:outline-none focus:border-orange-500">
+          </div>
+        </div>
+        <div class="flex items-center justify-end pt-1">
+          <button type="button" id="btn-mp-update" class="px-3.5 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-200 border border-neutral-700 font-bold cursor-pointer">Paspoort bijwerken</button>
+        </div>
+      </details>
+
+      <div id="model-passport-error" class="hidden p-3 rounded-xl bg-red-950/50 border border-red-800/80 text-red-300 text-xs font-semibold"></div>
+
+      <div class="sticky bottom-0 z-10 bg-neutral-900 flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-neutral-800">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-mp-download" type="button" class="bg-neutral-800 hover:bg-neutral-700 text-neutral-200 font-bold px-3 py-2 rounded-xl text-xs cursor-pointer">💾 PNG downloaden</button>
+          <button id="btn-mp-download-pdf" type="button" class="bg-neutral-800 hover:bg-neutral-700 text-neutral-200 font-bold px-3 py-2 rounded-xl text-xs cursor-pointer">📄 PDF downloaden</button>
+          <button id="btn-mp-save" type="button" class="bg-orange-600 hover:bg-orange-500 text-white font-bold px-3 py-2 rounded-xl text-xs cursor-pointer">➕ Voeg toe aan Mijn Machines</button>
+        </div>
+        <button id="btn-mp-close-bottom" type="button" class="px-4 py-2 bg-neutral-800 hover:bg-neutral-700 text-white font-bold rounded-xl cursor-pointer">Sluiten</button>
       </div>
     </div>
   </div>
@@ -1194,7 +1249,9 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
         statusSpan.className = 'font-bold text-orange-400';
         statusSpan.textContent = d.identity.identity_status === IDENTITY_STATUSES.EXACT_MODEL_IDENTIFIED
           ? '✓ Exact model'
-          : '✓ Door gebruiker bevestigd';
+          : (d.identity.identity_status === IDENTITY_STATUSES.MODEL_CONFIRMED
+            ? 'Model geselecteerd'
+            : '✓ Door gebruiker bevestigd');
 
         tagRow.appendChild(catSpan);
         tagRow.appendChild(statusSpan);
@@ -1254,7 +1311,7 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
 
         const passportBtn = document.createElement('button');
         passportBtn.type = 'button';
-        passportBtn.className = 'flex-1 bg-orange-600/20 hover:bg-orange-600 text-orange-400 hover:text-white border border-orange-500/30 text-2xs font-bold py-2 px-2.5 rounded-xl transition cursor-pointer text-center whitespace-nowrap';
+        passportBtn.className = 'flex-none bg-orange-600/20 hover:bg-orange-600 text-orange-400 hover:text-white border border-orange-500/30 text-2xs font-bold py-2 px-2.5 rounded-xl transition cursor-pointer text-center whitespace-nowrap';
         passportBtn.textContent = '📄 Paspoort bekijken';
         passportBtn.onclick = () => openPassportModal(d.dossier_id);
         actionsDiv.appendChild(passportBtn);
@@ -1760,6 +1817,216 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
       }
     }
 
+    // ---- Model-first machine passport -----------------------------------
+    // A model alone is enough: no serial number, build year, purchase year,
+    // account or saved dossier is required to see and export a passport.
+    let activeModelPassport = null;
+    let activeModelPassportEvidence = null;
+    let activeModelPassportSavedId = null;
+
+    function readModelOption(slug) {
+      const select = document.getElementById('select-model');
+      if (!select) return null;
+      const target = String(slug || '').toLowerCase();
+      const opt = Array.from(select.options).find((o) => o.value && o.value.toLowerCase() === target);
+      if (!opt) return null;
+      return {
+        slug: opt.value,
+        name: opt.getAttribute('data-name') || opt.value,
+        category: opt.getAttribute('data-category') || 'Kettingzaag',
+        series: opt.getAttribute('data-series') || null
+      };
+    }
+
+    function buildModelPassportDossier(values) {
+      const meta = readModelOption(values.modelSlug);
+      if (!meta) throw new Error('Kies eerst een STIHL-model.');
+      return createDossierObject({
+        modelSlug: meta.slug,
+        modelName: meta.name,
+        category: meta.category,
+        seriesCode: meta.series,
+        identityStatus: IDENTITY_STATUSES.MODEL_CONFIRMED,
+        identitySource: IDENTITY_SOURCES.MODEL_PAGE_SELECTION,
+        variant: values.variant || null,
+        serialNumber: values.serial || null,
+        nickname: values.nickname || null,
+        condition: values.condition || null,
+        ownerDeclaredYear: values.buildYear || null,
+        purchaseYear: values.purchaseYear || null,
+        lastServiceDate: values.lastServiceDate || null,
+        photos: Array.isArray(values.photos) ? values.photos : []
+      });
+    }
+
+    function showModelPassportMessage(text, tone) {
+      const box = document.getElementById('model-passport-status');
+      if (!box) return;
+      if (!text) {
+        box.className = 'hidden p-3 rounded-xl text-2xs font-semibold';
+        box.textContent = '';
+        return;
+      }
+      box.className = tone === 'error'
+        ? 'p-3 rounded-xl text-2xs font-semibold bg-red-950/50 border border-red-800/80 text-red-300'
+        : 'p-3 rounded-xl text-2xs font-semibold bg-emerald-950/40 border border-emerald-700/60 text-emerald-300';
+      box.textContent = text;
+    }
+
+    function syncModelPassportForm(dossier) {
+      const set = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val === null || val === undefined ? '' : String(val);
+      };
+      set('mp-variant', dossier?.identity?.variant || '');
+      set('mp-serial', dossier?.machine?.serial_number || '');
+      set('mp-build-year', dossier?.machine?.owner_declared_year || '');
+      set('mp-purchase-year', dossier?.machine?.purchase_year || '');
+    }
+
+    function currentModelPassportInput() {
+      return buildTransientPassportInput(activeModelPassport, activeModelPassportEvidence);
+    }
+
+    function renderModelPassportCard() {
+      const container = document.getElementById('model-passport-preview');
+      if (!container || !activeModelPassport) return;
+      const transient = currentModelPassportInput();
+      container.innerHTML = renderStihlPassportHtml(transient);
+      bindPassportModalStopHeling(container, activeModelPassport.dossier_id);
+    }
+
+    function openModelPassport(dossier) {
+      activeModelPassport = dossier;
+      activeModelPassportEvidence = null;
+      activeModelPassportSavedId = null;
+      showModelPassportMessage('');
+      document.getElementById('model-passport-error')?.classList.add('hidden');
+      syncModelPassportForm(dossier);
+      const saveBtn = document.getElementById('btn-mp-save');
+      if (saveBtn) {
+        saveBtn.disabled = false;
+        saveBtn.textContent = '➕ Voeg toe aan Mijn Machines';
+      }
+      renderModelPassportCard();
+      document.getElementById('modal-model-passport')?.classList.remove('hidden');
+      if (window.trackStihlEvent) {
+        const modelPassportHasSerial = Boolean(dossier && dossier.machine && dossier.machine.serial_number);
+        window.trackStihlEvent('passport_generated', {
+          placement: 'model_only',
+          serial_present: modelPassportHasSerial
+        });
+      }
+      hydrateDossierEvidence(dossier).then((res) => {
+        if (!activeModelPassport || activeModelPassport.dossier_id !== dossier.dossier_id) return;
+        if (!res.success || !res.evidence) return;
+        activeModelPassportEvidence = res.evidence;
+        renderModelPassportCard();
+      }).catch(() => {});
+    }
+
+    function openModelPassportForSlug(slug, variant) {
+      try {
+        const dossier = buildModelPassportDossier({ modelSlug: slug, variant: variant || '' });
+        openModelPassport(dossier);
+        return true;
+      } catch (err) {
+        const select = document.getElementById('select-model');
+        if (select) {
+          const match = Array.from(select.options).find((o) => o.value && o.value.toLowerCase() === String(slug || '').toLowerCase());
+          if (match) select.value = match.value;
+        }
+        document.getElementById('add-error')?.classList.add('hidden');
+        document.getElementById('modal-add')?.classList.remove('hidden');
+        return false;
+      }
+    }
+
+    function refreshModelPassportFromForm() {
+      const errBox = document.getElementById('model-passport-error');
+      if (errBox) errBox.classList.add('hidden');
+      try {
+        const savedId = activeModelPassportSavedId;
+        activeModelPassport = buildModelPassportDossier({
+          modelSlug: activeModelPassport?.identity?.model_slug,
+          variant: document.getElementById('mp-variant')?.value || '',
+          serial: document.getElementById('mp-serial')?.value || '',
+          buildYear: document.getElementById('mp-build-year')?.value || '',
+          purchaseYear: document.getElementById('mp-purchase-year')?.value || '',
+          nickname: activeModelPassport?.machine?.nickname || null,
+          condition: activeModelPassport?.machine?.condition || null,
+          photos: activeModelPassport?.machine?.photos || []
+        });
+        activeModelPassportSavedId = savedId;
+        showModelPassportMessage('');
+        renderModelPassportCard();
+      } catch (err) {
+        if (errBox) {
+          errBox.textContent = err.message || 'Controleer de ingevulde gegevens.';
+          errBox.classList.remove('hidden');
+        }
+      }
+    }
+
+    function saveActiveModelPassport() {
+      if (!activeModelPassport) return;
+      const errBox = document.getElementById('model-passport-error');
+      if (errBox) errBox.classList.add('hidden');
+      const fail = (msg) => {
+        if (errBox) {
+          errBox.textContent = msg;
+          errBox.classList.remove('hidden');
+        }
+      };
+      let candidate;
+      try {
+        candidate = buildModelPassportDossier({
+          modelSlug: activeModelPassport?.identity?.model_slug,
+          variant: document.getElementById('mp-variant')?.value || '',
+          serial: document.getElementById('mp-serial')?.value || '',
+          buildYear: document.getElementById('mp-build-year')?.value || '',
+          purchaseYear: document.getElementById('mp-purchase-year')?.value || '',
+          nickname: activeModelPassport?.machine?.nickname || null,
+          condition: activeModelPassport?.machine?.condition || null,
+          photos: activeModelPassport?.machine?.photos || []
+        });
+      } catch (err) {
+        fail(err.message || 'Controleer de ingevulde gegevens.');
+        return;
+      }
+      try {
+        if (activeModelPassportSavedId) {
+          const upd = updateDossierFields(activeModelPassportSavedId, {
+            variant: candidate.identity.variant || null,
+            serial_number: candidate.machine.serial_number || null,
+            owner_declared_year: candidate.machine.owner_declared_year || null,
+            purchase_year: candidate.machine.purchase_year || null
+          });
+          if (!upd.success) {
+            fail(upd.error || 'Bijwerken van Mijn Machines is niet gelukt.');
+            return;
+          }
+          activeModelPassport = upd.dossier;
+        } else {
+          const res = saveDossier(candidate);
+          if (!res.success) {
+            fail(res.error || 'Opslaan op dit apparaat is niet beschikbaar.');
+            return;
+          }
+          activeModelPassport = candidate;
+          activeModelPassportSavedId = candidate.dossier_id;
+        }
+        renderDossierList();
+        renderModelPassportCard();
+        const saveBtn = document.getElementById('btn-mp-save');
+        if (saveBtn) saveBtn.textContent = '✓ Opgeslagen in Mijn Machines';
+        showModelPassportMessage('Opgeslagen in Mijn Machines. U vindt de machine terug in de lijst met de knop "Paspoort bekijken".', 'ok');
+        if (window.trackStihlEvent) window.trackStihlEvent('passport_saved', { placement: 'model_only' });
+      } catch (err) {
+        fail(err.message || 'Opslaan is niet gelukt.');
+      }
+    }
+
     function openEnrichSerialModal(dossierId) {
       const dossiers = loadDossiers();
       const d = dossiers.find((item) => item.dossier_id === dossierId);
@@ -2035,7 +2302,13 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
     }
 
     function handleHashRouting() {
-      if (location.hash.startsWith('#add=')) {
+      if (location.hash.startsWith('#maak=')) {
+        const rawParam = location.hash.substring(6);
+        const [slugPart, queryPart] = rawParam.split('&');
+        const slug = decodeURIComponent(slugPart || '').toLowerCase();
+        const params = new URLSearchParams(queryPart || '');
+        openModelPassportForSlug(slug, params.get('variant') || '');
+      } else if (location.hash.startsWith('#add=')) {
         const rawParam = location.hash.substring(5);
         const [slugPart, queryPart] = rawParam.split('&');
         const slug = decodeURIComponent(slugPart || '').toLowerCase();
@@ -2106,6 +2379,46 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
       document.getElementById('btn-close-add')?.addEventListener('click', closeAdd);
       document.getElementById('btn-cancel-add')?.addEventListener('click', closeAdd);
 
+      // Model-first passport: a model alone is enough to generate and export.
+      const closeModelPassport = () => document.getElementById('modal-model-passport')?.classList.add('hidden');
+      document.getElementById('btn-close-model-passport')?.addEventListener('click', closeModelPassport);
+      document.getElementById('btn-mp-close-bottom')?.addEventListener('click', closeModelPassport);
+      document.getElementById('btn-mp-update')?.addEventListener('click', refreshModelPassportFromForm);
+      document.getElementById('btn-mp-save')?.addEventListener('click', saveActiveModelPassport);
+      document.getElementById('btn-mp-download')?.addEventListener('click', () => {
+        if (!activeModelPassport) return;
+        downloadStihlPassportImage(currentModelPassportInput(), { showSerial: false });
+        if (window.trackStihlEvent) window.trackStihlEvent('passport_download', { placement: 'model_only_png', serial_masked: true });
+      });
+      document.getElementById('btn-mp-download-pdf')?.addEventListener('click', () => {
+        if (!activeModelPassport) return;
+        downloadStihlPassportPdf(currentModelPassportInput(), { showSerial: false });
+        if (window.trackStihlEvent) window.trackStihlEvent('passport_download', { placement: 'model_only_pdf', serial_masked: true });
+      });
+      document.getElementById('btn-add-generate-passport')?.addEventListener('click', () => {
+        try {
+          const dossier = buildModelPassportDossier({
+            modelSlug: document.getElementById('select-model')?.value || '',
+            variant: document.getElementById('input-variant')?.value || '',
+            serial: document.getElementById('input-serial')?.value || '',
+            buildYear: document.getElementById('input-build-year')?.value || '',
+            purchaseYear: document.getElementById('input-purchase-year')?.value || '',
+            nickname: document.getElementById('input-nickname')?.value || '',
+            condition: document.getElementById('select-condition')?.value || null,
+            lastServiceDate: document.getElementById('input-last-service')?.value || null,
+            photos: pendingUploadedPhotos
+          });
+          closeAdd();
+          openModelPassport(dossier);
+        } catch (err) {
+          const errDiv = document.getElementById('add-error');
+          if (errDiv) {
+            errDiv.textContent = err.message || 'Kies eerst een STIHL-model.';
+            errDiv.classList.remove('hidden');
+          }
+        }
+      });
+
       // Close detail modal
       const closeDetail = () => {
         document.getElementById('modal-detail').classList.add('hidden');
@@ -2149,6 +2462,7 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
       document.getElementById('form-add-machine')?.addEventListener('submit', (e) => {
         e.preventDefault();
         const editId = document.getElementById('input-edit-dossier-id')?.value || '';
+        let createdDossierId = null;
         const select = document.getElementById('select-model');
         const opt = select.options[select.selectedIndex];
         const confirmed = document.getElementById('check-confirm-model').checked;
@@ -2212,6 +2526,7 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
             });
 
             const saveRes = saveDossier(newDossier);
+            if (saveRes.success) createdDossierId = newDossier.dossier_id;
             if (!saveRes.success) {
               const errDiv = document.getElementById('add-error');
               errDiv.textContent = saveRes.error || 'Opslaan op dit apparaat is niet beschikbaar.';
@@ -2227,6 +2542,7 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
           document.getElementById('form-add-machine').reset();
           renderDossierList();
           window.trackStihlEvent?.('passport_created', { placement: 'passport_hub', serial_present: Boolean(serial) });
+          if (createdDossierId) openPassportModal(createdDossierId);
         } catch (err) {
           const errDiv = document.getElementById('add-error');
           errDiv.textContent = err.message || 'Opslaan op dit apparaat is niet beschikbaar.';

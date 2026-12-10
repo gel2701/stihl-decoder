@@ -461,12 +461,20 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
           <span class="text-xs font-bold text-white block">Heb je deze machine?</span>
           <span class="text-2xs text-gray-400 block">Bewaar je machinegegevens, onderhoud en serienummer in je eigen STIHL Machinepaspoort.</span>
         </div>
-        <a
-          href="/stihl-paspoort/#add=${encodeURIComponent(slug)}"
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white transition text-xs font-bold shadow-md cursor-pointer whitespace-nowrap"
-        >
-          <span>Voeg hem toe aan Mijn STIHL →</span>
-        </a>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <a
+            href="/stihl-paspoort/#maak=${encodeURIComponent(slug)}"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white transition text-xs font-bold shadow-md cursor-pointer whitespace-nowrap"
+          >
+            <span>📄 Maak machinepaspoort →</span>
+          </a>
+          <a
+            href="/stihl-paspoort/#add=${encodeURIComponent(slug)}"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700 transition text-xs font-bold cursor-pointer whitespace-nowrap"
+          >
+            <span>➕ Voeg toe aan Mijn Machines</span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -874,15 +882,23 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
           </span>
           <h3 class="text-xl font-bold text-white">Heb je deze machine? Voeg hem toe aan Mijn STIHL</h3>
           <p class="text-xs text-gray-300">
-            Bewaar je machinegegevens, onderhoud en serienummer in je eigen STIHL Machinepaspoort.
+            Maak direct een machinepaspoort op basis van dit model. Een serienummer, bouwjaar of account is niet verplicht.
           </p>
         </div>
-        <a
-          href="/stihl-paspoort/#add=${slug}"
-          class="bg-orange-600 hover:bg-orange-500 text-white font-bold px-5 py-3 rounded-xl transition text-xs text-center flex items-center justify-center gap-2 whitespace-nowrap shadow-lg shadow-orange-600/30"
-        >
-          <span>➕ Voeg toe aan paspoort</span>
-        </a>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <a
+            href="/stihl-paspoort/#maak=${slug}"
+            class="bg-orange-600 hover:bg-orange-500 text-white font-bold px-5 py-3 rounded-xl transition text-xs text-center flex items-center justify-center gap-2 whitespace-nowrap shadow-lg shadow-orange-600/30"
+          >
+            <span>📄 Maak machinepaspoort</span>
+          </a>
+          <a
+            href="/stihl-paspoort/#add=${slug}"
+            class="bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700 font-bold px-5 py-3 rounded-xl transition text-xs text-center flex items-center justify-center gap-2 whitespace-nowrap"
+          >
+            <span>➕ Voeg toe aan Mijn Machines</span>
+          </a>
+        </div>
       </div>
     </section>
 
