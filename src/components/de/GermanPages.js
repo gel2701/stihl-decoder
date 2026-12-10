@@ -377,6 +377,7 @@ function getGermanRelatedModels(model, database) {
 export function renderGermanModelPage(model, database = {}) {
   const path = getDeModelPath(model);
   const partsPath = getDeModelPartsPath(model);
+  const slug = getSafeModelSlug(model);
   const categorySlug = getSafeCategorySlug(model);
   // A page speaks about its own machine: HT 70 is a Hochentaster even though its
   // canonical route sits under /kettingzagen/.
@@ -415,6 +416,16 @@ export function renderGermanModelPage(model, database = {}) {
       <h2 class="text-lg font-bold text-white">${escapeHtml(t('model.serialLocation'))}</h2>
       <p class="text-gray-300 leading-relaxed">${escapeHtml(hasMachineSerial(model) ? getDeSerialLocationAnswer(categorySlug) : getDeSerialLocationAnswer(''))}</p>
       <p class="text-2xs text-gray-500">${escapeHtml(t('decoder.sourceNote'))}</p>
+    </section>
+
+    <section class="bg-gray-900 border border-orange-500/30 rounded-2xl p-5 space-y-3" data-de-machine-passport="true">
+      <span class="text-2xs font-mono font-bold px-2.5 py-1 rounded-full bg-orange-500/20 text-orange-400 border border-orange-500/30 inline-block">Maschinenpass</span>
+      <h2 class="text-lg font-bold text-white">Maschinenpass für STIHL ${escapeHtml(model.model_name)} erstellen</h2>
+      <p class="text-xs text-gray-300 leading-relaxed">Nur das Modell ist nötig. Seriennummer, Baujahr und Kaufjahr sind optional. Sie können den Pass direkt als PNG oder PDF herunterladen.</p>
+      <div class="flex flex-col sm:flex-row gap-2">
+        <a href="/stihl-paspoort/#maak=${escapeHtml(slug)}" class="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold text-center transition">📄 Maschinenpass erstellen</a>
+        <a href="/stihl-paspoort/#add=${escapeHtml(slug)}" class="px-4 py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700 text-xs font-bold text-center transition">➕ Zu meinen Maschinen</a>
+      </div>
     </section>
 
     <section class="bg-gray-900 border border-gray-800 rounded-2xl p-5 space-y-3">
