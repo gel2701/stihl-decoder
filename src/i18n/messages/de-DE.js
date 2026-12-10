@@ -41,7 +41,6 @@ export default Object.freeze({
   'common.sourceLabel': 'Quelle',
   'common.optional': 'Optional',
   'common.showMore': '{count} weitere Ersatzteile anzeigen',
-  'common.previewBadge': 'Deutsche Vorschau',
 
   // Categories
   'category.kettingzagen': 'Motorsägen',
@@ -56,14 +55,14 @@ export default Object.freeze({
   'home.title': 'STIHLDecoder — unabhängiger STIHL Seriennummern- und Ersatzteil-Decoder',
   'home.description': 'STIHL Seriennummern und Ersatzteilnummern prüfen, Herkunftssignale einordnen und die dokumentierte Quellenlage zu Modellen und Ersatzteilen einsehen.',
   'home.h1': 'STIHL Seriennummer entschlüsseln und Ersatzteile finden',
-  'home.lead': 'Diese deutsche Pilotversion nutzt dieselbe technische Ersatzteildatenbank und dieselbe Quellenprüfung wie die niederländische Website. Unterschiedlich sind nur die Oberfläche, der Markt der Kauflinks und die Prüfung der Lieferung nach Deutschland.',
+  'home.lead': 'STIHLDecoder nutzt dieselbe technische Ersatzteildatenbank und dieselbe Quellenprüfung wie die niederländische Fassung. Unterschiedlich sind die Oberfläche, der Markt der Kauflinks und die Prüfung der Lieferung nach Deutschland.',
   'home.decoderCta': 'Seriennummer prüfen',
   'home.searchCta': 'Modell suchen',
-  'home.pilotTitle': 'Umfang der deutschen Pilotversion',
+  'home.pilotTitle': 'Modelle und Ersatzteile im Überblick',
   'home.pilotModelsLabel': 'Modelle mit deutscher Seite',
   'home.pilotPartsLabel': 'Dokumentierte Ersatzteile',
   'home.pilotOffersLabel': 'Kauflinks mit Liefernachweis nach Deutschland',
-  'home.pilotNote': 'Die deutschen Seiten stehen bis zur inhaltlichen Freigabe auf noindex. Modelle außerhalb dieser Auswahl verweisen auf die niederländische Seite.',
+  'home.pilotNote': 'Alle aufgeführten Modelle sind mit technischen Daten, dokumentierten Ersatzteilen und der jeweiligen Quellenlage verfügbar. Weitere STIHL Modelle finden Sie in der niederländischen Fassung.',
   'home.dataTitle': 'Datenbasis und Grenzen',
   'home.dataBody': 'Ersatzteilnummern, technische Werte und Quellenangaben werden unverändert aus dem bestehenden Katalog übernommen. Herstellerangaben werden nicht automatisch übersetzt oder ergänzt. Eine Seriennummer liefert Format- und Herkunftssignale; sie belegt für sich genommen weder Modell noch Baujahr.',
   'home.independenceTitle': 'Unabhängig',
@@ -100,20 +99,20 @@ export default Object.freeze({
 
   // Model search
   'search.title': 'STIHL Modell suchen',
-  'search.description': 'STIHL Modell in der deutschen Pilotauswahl suchen und technische Daten, Ersatzteile sowie Quellenlage einsehen.',
+  'search.description': 'STIHL Modell in der deutschen Modellübersicht suchen und technische Daten, Ersatzteile sowie Quellenlage einsehen.',
   'search.lead': 'Suchen Sie nach Modellnamen wie MS 170, MS 261 oder FS 55 oder filtern Sie nach Kategorie.',
   'search.label': 'Modell oder Suchbegriff',
   'search.placeholder': 'z. B. MS 170, FS 55, Motorsäge',
   'search.submit': 'Modelle suchen',
   'search.results': '{count} Treffer',
-  'search.noResults': 'Keine Modelle in der deutschen Auswahl gefunden. Prüfen Sie die Schreibweise oder öffnen Sie die niederländische Seite.',
+  'search.noResults': 'Keine Modelle gefunden. Prüfen Sie die Schreibweise oder suchen Sie in der niederländischen Fassung.',
   'search.notAvailableTitle': 'Noch nicht auf Deutsch verfügbar',
-  'search.notAvailableBody': 'Dieses Modell ist in der deutschen Vorschau noch nicht freigegeben. Die niederländische Seite bleibt verfügbar.',
+  'search.notAvailableBody': 'Für dieses Modell liegt noch keine deutsche Seite vor. Die niederländische Fassung bleibt verfügbar.',
   'search.viewDutch': 'Niederländische Seite öffnen',
   'search.filterCategory': 'Kategorie',
   'search.allCategories': 'Alle Kategorien',
   'search.queryFor': 'Suchanfrage: {query}',
-  'search.pilotOnly': 'Die deutsche Vorschau enthält derzeit {count} Modelle mit belegter Modell- und Ersatzteildokumentation.',
+  'search.availableCount': 'Derzeit sind {count} STIHL Modelle mit belegter Modell- und Ersatzteildokumentation auf Deutsch verfügbar.',
 
   // Model page
   'model.title': 'STIHL {model}',
@@ -139,12 +138,17 @@ export default Object.freeze({
   'model.productionPeriod': 'Bauzeit',
   'model.seriesCode': 'Baureihe',
   'model.category': 'Kategorie',
-  'model.previewNote': 'Deutsche Vorschau. Ersatzteilnummern und technische Werte sind identisch mit der niederländischen Seite.',
   'model.switchToDutch': 'Niederländische Fassung',
 
   // Parts overview
   'parts.title': 'STIHL {model} Ersatzteile',
-  'parts.description': 'Ersatzteile für STIHL {model}: Ersatzteilnummern, Baugruppen, Positionsnummern und bestätigte Kompatibilität. Die Lieferung nach Deutschland wird getrennt ausgewiesen.',
+  // DE-7: the parts page title carries the search terms that explain the page
+  // itself (part numbers, assemblies) and stays below the ~60 character display
+  // limit together with the brand suffix.
+  'parts.metaTitle': 'STIHL {model} Ersatzteile & Teilenummern',
+  // DE-7: trimmed to the meta description length Google still shows; the
+  // delivery note stays part of it.
+  'parts.description': 'Ersatzteile für STIHL {model}: Teilenummern, Baugruppen und Positionen aus dem geprüften Katalog. Lieferung nach Deutschland wird separat ausgewiesen.',
   'parts.lead': 'Ersatzteile aus dem geprüften Katalog, mit Baugruppe und Positionsnummer aus der Explosionszeichnung.',
   'parts.section': 'Baugruppe',
   'parts.position': 'Position',
@@ -193,18 +197,17 @@ export default Object.freeze({
   'affiliate.marketDE': 'Deutschland (eBay.de, Amazon.de)',
 
   'legal.title': 'Rechtliche Hinweise',
-  'legal.description': 'Affiliate-Offenlegung, Anbieterkennzeichnung, Datenschutz und Haftung für die deutsche Vorschau von STIHLDecoder.',
+  'legal.description': 'Affiliate-Offenlegung, Anbieterkennzeichnung, Datenschutz und Haftung für die deutsche Fassung von STIHLDecoder.',
   'legal.lead': 'Diese Seite bündelt die rechtlichen Hinweise zur deutschen Fassung.',
   'legal.affiliateHeading': 'Affiliate-Offenlegung',
   'legal.imprintHeading': 'Anbieterkennzeichnung',
-  'legal.imprintBody': 'Diese Vorschau wird vom Betreiber von STIHLDecoder (Gellius Snippe) veröffentlicht. Eine vollständige Anbieterkennzeichnung nach § 5 DDG mit ladungsfähiger Anschrift und direkter Kontaktmöglichkeit muss vor einer öffentlichen Freischaltung der deutschen Fassung ergänzt werden.',
+  'legal.imprintBody': 'Diese Fassung wird vom Betreiber von STIHLDecoder (Gellius Snippe) veröffentlicht. Die vollständigen Pflichtangaben nach § 5 DDG mit ladungsfähiger Anschrift und direkter Kontaktmöglichkeit stehen im Impressum.',
   'legal.privacyHeading': 'Datenschutz und Cookies',
-  'legal.privacyBody': 'Die niederländische Datenschutzseite beschreibt die Datenverarbeitung. Affiliate-Klicks werden erst nach erteilter Einwilligung gespeichert.',
+  'legal.privacyBody': 'Die Datenschutzerklärung beschreibt, welche Daten beim Besuch dieser Website verarbeitet werden. Affiliate-Klicks werden erst nach erteilter Einwilligung gespeichert.',
   'legal.liabilityHeading': 'Haftung für Inhalte',
   'legal.liabilityBody': 'Die Angaben wurden sorgfältig zusammengestellt. Technische Daten können jedoch je nach Ausführung, Revision und Markt abweichen. Prüfen Sie stets die Unterlagen Ihrer eigenen Maschine.',
   'legal.trademarkHeading': 'Marken',
   'legal.trademarkBody': 'STIHL ist eine Marke der ANDREAS STIHL AG & Co. KG. Der Name wird ausschließlich beschreibend für Kompatibilitätsinformationen verwendet.',
-  'legal.previewNote': 'Diese deutsche Fassung ist eine nicht indexierte Vorschau. Die öffentliche Freischaltung erfolgt nach inhaltlicher Freigabe.',
   'legal.imprintTitle': 'Impressum & Anbieterkennzeichnung',
   'legal.imprintDescription': 'Anbieterkennzeichnung nach § 5 DDG für STIHLDecoder: Betreiber, Anschrift, Kontakt, Verantwortlichkeit und Affiliate-Hinweise.',
   'legal.imprintLead': 'Pflichtangaben zum Anbieter dieser deutschen Fassung sowie Hinweise zu Haftung, Marken und Partnerprogrammen.',
@@ -249,7 +252,7 @@ export default Object.freeze({
   'privacy.affiliateNoCookies': 'Auf unseren eigenen Seiten setzen wir für Affiliate-Links keine Cookies und erhalten keine Informationen über Ihre Bestellungen oder Ihr Amazon- bzw. eBay-Konto.',
   'privacy.affiliateNoCost': 'Für Sie entstehen durch einen Klick keine zusätzlichen Kosten; der Preis ist identisch mit dem Direktaufruf des jeweiligen Marktplatzes.',
   'privacy.localStorageIntro': 'Neben der Einwilligung speichert die Website ausschließlich lokal in Ihrem Browser:',
-  'privacy.localConsent': 'Ihre Einwilligungsentscheidung (toegestaan/geweigert).',
+  'privacy.localConsent': 'Ihre Einwilligungsentscheidung (zugestimmt/abgelehnt).',
   'privacy.localMachines': 'optional von Ihnen gespeicherte Maschineninformationen; diese Daten verlassen Ihren Browser nicht.',
   'privacy.localDelete': 'Sie können diese Einträge jederzeit über die Einstellungen Ihres Browsers löschen.',
   'privacy.feedback': 'Über das Korrektur- und Feedback-Formular können Sie freiwillig eine Nachricht senden. Gespeichert werden nur der Nachrichtentext, eine von Ihnen freiwillig angegebene Kontaktmöglichkeit und die Seiten-URL; IP-Adresse und User-Agent werden nicht gespeichert.',
@@ -263,7 +266,7 @@ export default Object.freeze({
 
   // Errors
   'error.notFoundTitle': 'Seite nicht gefunden',
-  'error.notFoundBody': 'Diese Seite existiert nicht oder ist in der deutschen Vorschau noch nicht freigegeben.',
+  'error.notFoundBody': 'Diese Seite existiert nicht oder ist noch nicht auf Deutsch verfügbar.',
   'error.backHome': 'Zur Startseite',
   'error.backToSearch': 'Zur Modellsuche',
 
@@ -272,5 +275,5 @@ export default Object.freeze({
   'footer.disclaimer': 'STIHLDecoder ist ein unabhängiger Informations- und Decoderdienst. Nicht jeder Modelldatensatz ist bereits feldgenau an eine primäre STIHL-Quelle gebunden; die Quellenlage wird deshalb je Modell sichtbar ausgewiesen.',
   'footer.legal': 'Rechtliche Hinweise',
   'footer.privacy': 'Datenschutz & Cookies',
-  'footer.previewNote': 'Deutsche Vorschau — nicht öffentlich indexiert.'
+  'footer.previewNote': 'Deutsche Fassung — Preis und Verfügbarkeit stehen auf den verlinkten Marktplätzen.'
 });

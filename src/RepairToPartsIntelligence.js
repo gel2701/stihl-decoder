@@ -12,6 +12,7 @@
 import { PartNormalizer } from './parts/PartNormalizer.js';
 import { buildPublicEvidenceFieldMap, getSingleValuePublicFact, getPreferredPublicFact } from './publicEvidence.js';
 import { VERIFIED_TECH_SPECS_REGISTRY } from './data/verifiedTechSpecsRegistry.js';
+import { SERVICE_KITS_REGISTRY } from './data/serviceKitsRegistry.js';
 
 const SPARK_PLUG_KNOWN_SKUS = Object.freeze([
   { token: /WSR\s*6\s*F/i, partNumber: '11104007005', label: 'Bosch WSR 6 F bougie' },
@@ -31,7 +32,7 @@ function flattenModelParts(modelSections = []) {
       seen.set(pn, {
         part_number: pn,
         part_number_display: PartNormalizer.formatPartNumber(pn),
-        part_name: String(part.part_name || part.partName || '').trim(),
+        part_name: String(part.part_name_normalized || part.part_name || part.partName || '').trim(),
         section_name: sec.section_name || null,
         reference_number: part.reference_number || null,
         href: `/onderdeelnummer/${pn}/`
@@ -41,22 +42,68 @@ function flattenModelParts(modelSections = []) {
   return seen;
 }
 
+function classifyOfferOrigin(offer) {
+  if (!offer || typeof offer !== 'object') {
+    return { is_genuine_oem: false, oem_label: 'Aftermarket', brand: null };
+  }
+  const brand = offer.brand || offer.seller_brand || null;
+  const title = String(offer.title || '');
+  const oemClass = String(offer.oem_brand_classification || '').toUpperCase();
+  const isGenuine =
+    oemClass === 'GENUINE_STIHL' ||
+    /^stihl$/i.test(String(brand || '').trim()) ||
+    /\b(?:original\s+stihl|origineel\s+stihl|genuine\s+stihl)\b/i.test(title);
+  return {
+    is_genuine_oem: isGenuine,
+    oem_label: isGenuine ? 'Origineel STIHL' : (brand ? `Aftermarket (${brand})` : 'Aftermarket'),
+    brand: brand || (isGenuine ? 'STIHL' : null)
+  };
+}
+
 function resolveOfferMeta(partNumber, partName, offerLookup) {
-  if (typeof offerLookup !== 'function') return { has_direct_offer: false, marketplace: null, url: `/onderdeelnummer/${partNumber}/` };
+  if (typeof offerLookup !== 'function') {
+    return { has_direct_offer: false, marketplace: null, offer_count: 0, url: `/onderdeelnummer/${partNumber}/`, available_offers: [] };
+  }
   try {
     const res = offerLookup(partNumber, partName) || [];
-    const direct = (Array.isArray(res) ? res : [res]).filter(o => o && o.match_type === 'MANUAL_ASIN' || o?.match_type === 'EBAY_ACTIVE');
-    const ebay = direct.find(o => o.provider === 'ebay' || o.match_type === 'EBAY_ACTIVE');
-    const amz = direct.find(o => o.match_type === 'MANUAL_ASIN');
+    const direct = (Array.isArray(res) ? res : [res]).filter(o => o && (o.match_type === 'MANUAL_ASIN' || o.match_type === 'EBAY_ACTIVE'));
+    const seenMp = new Set();
+    const availableOffers = [];
+    for (const o of direct) {
+      const provider = o.provider || (o.match_type === 'EBAY_ACTIVE' ? 'ebay' : 'amazon');
+      const marketplace = o.marketplace || (provider === 'ebay' ? 'ebay.nl' : 'amazon.nl');
+      const dedupeKey = `${provider}::${marketplace}`;
+      if (seenMp.has(dedupeKey) || !o.url) continue;
+      seenMp.add(dedupeKey);
+      const origin = classifyOfferOrigin(o);
+      availableOffers.push({
+        provider,
+        marketplace,
+        offer_type: o.match_type,
+        match_type: o.match_type,
+        asin: o.asin || null,
+        item_id: o.item_id || null,
+        title: o.title || null,
+        url: o.url,
+        price_eur: o.price_eur ?? null,
+        is_genuine_oem: origin.is_genuine_oem,
+        oem_label: origin.oem_label,
+        brand: origin.brand,
+        offer_position: availableOffers.length + 1
+      });
+    }
+    const ebay = availableOffers.find(o => o.provider === 'ebay');
+    const amz = availableOffers.find(o => o.provider === 'amazon');
     const best = amz || ebay || null;
     return {
       has_direct_offer: Boolean(best),
-      marketplace: best ? (best.marketplace || (best.provider === 'ebay' ? 'eBay' : 'Amazon')) : null,
-      offer_count: direct.length,
-      url: best?.url || `/onderdeelnummer/${partNumber}/`
+      marketplace: best ? best.marketplace : null,
+      offer_count: availableOffers.length,
+      url: best?.url || `/onderdeelnummer/${partNumber}/`,
+      available_offers: availableOffers
     };
   } catch {
-    return { has_direct_offer: false, marketplace: null, url: `/onderdeelnummer/${partNumber}/` };
+    return { has_direct_offer: false, marketplace: null, offer_count: 0, url: `/onderdeelnummer/${partNumber}/`, available_offers: [] };
   }
 }
 
@@ -116,7 +163,9 @@ export function buildRepairToPartsLinks({
       corroborated_by_fitment: provenPartsMap.has(partObj.part_number),
       has_direct_offer: offerMeta.has_direct_offer,
       marketplace: offerMeta.marketplace,
-      direct_offer_url: offerMeta.has_direct_offer ? offerMeta.url : null
+      offer_count: offerMeta.offer_count,
+      direct_offer_url: offerMeta.has_direct_offer ? offerMeta.url : null,
+      available_offers: offerMeta.available_offers || []
     });
   };
 
@@ -136,7 +185,7 @@ export function buildRepairToPartsLinks({
     }
     // Also pick up any bare spark plug item directly in proven fitments matching sparkPlugSpec tokens (exclude multi-part service kits)
     for (const p of provenList) {
-      if (!/\bservice\s*kit\b/i.test(p.part_name) && /\b(?:spark\s*plug|bougie|z[uü]ndkerze|bpmr7a|wsr6f|cmr6h|usr7ac|bmr6a)\b/i.test(p.part_name)) {
+      if (!/\b(?:service\s*kit|onderhouds?set)\b/i.test(p.part_name) && /\b(?:spark\s*plug|bougie|z[uü]ndkerze|bpmr7a|wsr6f|cmr6h|usr7ac|bmr6a)\b/i.test(p.part_name)) {
         pushLink('ONDERHOUD_BOUGIE', 'Bougie & elektrodenafstand', plugDisplay, p, 'Geregistreerde bougie-fitment voor dit model.', true);
       }
     }
@@ -146,9 +195,9 @@ export function buildRepairToPartsLinks({
   const carbSpec = readSpec('carburetor_type');
   if (carbSpec) {
     for (const p of provenList) {
-      if (/\b(?:carburett?or|carburateur|vergaser|diaphragm|membraan|repair\s*kit|gasket|pakking|parts\s*kit)\b/i.test(p.part_name)) {
+      if (/\b(?:carburett?or|carburateur|vergaser|diaphragm|membraan|regelmembraan|pompmembraan|repair\s*kit|reparatieset|revisieset|gasket|pakking|parts\s*kit|onderdelenset)\b/i.test(p.part_name)) {
         const sec = String(p.section_name || '');
-        if (!sec || /carburett?or|carburateur|vergaser|brandstof|fuel|inlaat/i.test(sec) || /carburett?or|membr|parts\s*kit/i.test(p.part_name)) {
+        if (!sec || /carburett?or|carburateur|vergaser|brandstof|fuel|inlaat/i.test(sec) || /carburett?or|carburateur|membr|revisieset|parts\s*kit/i.test(p.part_name)) {
           pushLink('CARBURATEUR_REVISIE', 'Carburateur & revisiedelen', carbSpec, p, 'Gekoppeld aan bewezen modelfitment binnen brandstof-/carburatiesectie.', true);
           if (links.filter(l => l.group === 'CARBURATEUR_REVISIE').length >= 4) break;
         }
@@ -161,7 +210,7 @@ export function buildRepairToPartsLinks({
   if (boreMm != null) {
     const boreRx = new RegExp(`(?:\\b${String(boreMm).replace('.', '[.,]')}\\s*mm\\b|Ø\\s*${String(boreMm).replace('.', '[.,]')})`, 'i');
     for (const p of provenList) {
-      if (/\b(?:cylinder|cilinder|zylinder|piston|zuiger|kolben|ring|veer)\b/i.test(p.part_name)) {
+      if (/\b(?:cylinder|cilinder|zylinder|piston|zuiger|kolben|zuigerveer|piston\s*ring|ring|veer)\b/i.test(p.part_name)) {
         const hasDimMatch = boreRx.test(p.part_name);
         if (hasDimMatch || links.filter(l => l.group === 'CILINDER_ZUIGER').length < 2) {
           pushLink(
@@ -180,14 +229,77 @@ export function buildRepairToPartsLinks({
     }
   }
 
-  // 4. Starter rope -> proven starter rope / grip fitments
+  // 3b. Crankshaft Bearings & Oil Seals (krukaslagers & keerringen)
+  const bearingsSpec = repairIntel.bearings_and_seals;
+  const bearingLabel = [
+    ...(bearingsSpec?.crankshaft_bearings || []),
+    ...(bearingsSpec?.oil_seals || [])
+  ].slice(0, 2).join(' · ') || 'Krukas & afdichting';
+  for (const p of provenList) {
+    if (/\b(?:crankshaft\s*bearing|grooved\s*ball\s*bearing|needle\s*(?:cage|bearing)|kogellager|naaldlager|rillenkuge|oil\s*seal|keerring|wellendichtring|simmerring)\b/i.test(p.part_name)) {
+      pushLink(
+        'KRUKASLAGERS_KEERRINGEN',
+        'Krukaslagers & keerringen',
+        bearingLabel,
+        p,
+        'Bewezen lager-/afdichtingsfitment binnen motor-/carterconstructie.',
+        true
+      );
+      if (links.filter(l => l.group === 'KRUKASLAGERS_KEERRINGEN').length >= 4) break;
+    }
+  }
+
+  // 3c. Air Filter & Fuel Filter (lucht- en brandstoffilters)
+  for (const p of provenList) {
+    if (!/\b(?:service\s*kit|onderhouds?set)\b/i.test(p.part_name) && /\b(?:air\s*filter|luchtfilter|luftfilter|vlies-luchtfilter|hd2|fuel\s*filter|brandstoffilter|kraftstofffilter|pickup\s*body|aanzuigkop)\b/i.test(p.part_name)) {
+      pushLink(
+        'FILTERS_ONDERHOUD',
+        'Lucht- & brandstoffilter',
+        'Periodiek onderhoud',
+        p,
+        'Bewezen filterfitment uit de canonieke STIHL onderdelencatalogus.',
+        true
+      );
+      if (links.filter(l => l.group === 'FILTERS_ONDERHOUD').length >= 4) break;
+    }
+  }
+
+  // 3d. Ignition Coil / Module (ontsteking)
+  for (const p of provenList) {
+    if (/\b(?:ignition\s*(?:coil|module)|ontstekingsspoel|ontstekingsmodule|z[uü]ndspule|z[uü]ndmodul)\b/i.test(p.part_name)) {
+      pushLink(
+        'ONTSTEKING',
+        'Ontstekingsspoel & -module',
+        readSpec('ignition_air_gap_mm') || 'Ontstekingssysteem',
+        p,
+        'Bewezen ontstekingscomponent; controleer serienummer/bouwjaar.',
+        true
+      );
+      if (links.filter(l => l.group === 'ONTSTEKING').length >= 2) break;
+    }
+  }
+
+  // 4. Starter rope & rewind starter -> proven starter fitments
   const ropeSpec = readSpec('starter_rope_spec');
-  if (ropeSpec) {
-    for (const p of provenList) {
-      if (/\b(?:starter\s*rope|starter\s*cord|startkoord|elastostart|rewind\s*spring)\b/i.test(p.part_name)) {
-        pushLink('STARTER_KOORD', 'Startkoord & startinrichting', ropeSpec, p, 'Bewezen startinrichting-fitment bij het gedocumenteerde startkoordformaat.', true);
-        if (links.filter(l => l.group === 'STARTER_KOORD').length >= 3) break;
-      }
+  for (const p of provenList) {
+    if (/\b(?:starter\s*rope|starter\s*cord|startkoord|elastostart|rewind\s*spring|startveer|recoil\s*starter|rewind\s*starter|repeteerstarter|anwerfer|startpal|starter\s*pawl)\b/i.test(p.part_name)) {
+      pushLink('STARTER_KOORD', 'Startkoord & startinrichting', ropeSpec || 'Startinrichting', p, 'Bewezen startinrichting-fitment voor dit model.', true);
+      if (links.filter(l => l.group === 'STARTER_KOORD').length >= 3) break;
+    }
+  }
+
+  // 4b. Clutch, Clutch Drum, Chain Brake & Oil Pump Drive (koppeling, kettingrem & oliepomp)
+  for (const p of provenList) {
+    if (/\b(?:clutch(?!\s*drum\s*kit)|koppeling(?!strommel)|clutch\s*drum|koppelingstrommel|kupplungstrommel|chain\s*brake|kettingrem|kettenbremse|brake\s*band|remband|bremsband|oil\s*pump|oliepomp|ölpumpe|worm\s*gear|wormwiel)\b/i.test(p.part_name)) {
+      pushLink(
+        'KETTINGREM_AANDRIJVING',
+        'Koppeling, kettingrem & oliepomp',
+        'Aandrijf- & veiligheidssysteem',
+        p,
+        'Bewezen aandrijf- of veiligheidscomponent uit de canonieke STIHL onderdelencatalogus.',
+        true
+      );
+      if (links.filter(l => l.group === 'KETTINGREM_AANDRIJVING').length >= 4) break;
     }
   }
 
@@ -197,7 +309,7 @@ export function buildRepairToPartsLinks({
   if (chainPitch && chainGauge) {
     const cutLabel = `${chainPitch} / ${chainGauge} mm`;
     for (const p of provenList) {
-      if (/\b(?:saw\s*chain|zaagketting|guide\s*bar|zaagblad|sprocket|kettingwiel)\b/i.test(p.part_name)) {
+      if (/\b(?:saw\s*chain|zaagketting|guide\s*bar|zaagblad|sprocket|kettingwiel|clutch\s*drum|koppelingstrommel)\b/i.test(p.part_name)) {
         pushLink(
           'ZAAGGARNITUUR',
           'Zaagketting, blad & kettingwiel',
@@ -211,17 +323,67 @@ export function buildRepairToPartsLinks({
     }
   }
 
-  // 6. Documented Service Kits (official STIHL Service Kits linked to model)
-  for (const kit of (repairIntel.service_kits || [])) {
-    if (!kit.part_number) continue;
-    pushLink(
-      'SERVICE_KIT',
-      kit.kit_number ? `STIHL Service Kit ${kit.kit_number}` : 'STIHL Service Kit',
-      kit.title || `Onderdeel ${kit.part_number}`,
-      { part_number: kit.part_number, part_name: kit.title || `Service Kit ${kit.kit_number || ''}`, section_name: 'Onderhoudsset' },
-      'Officiële STIHL-onderhoudsset voor dit model; controleer carburateur-/filteruitvoering voor aankoop.',
-      false
-    );
+  // 6. Documented Service Kits (official STIHL Service Kits registry + registry repair_intelligence)
+  const fullKitsByPn = new Map((SERVICE_KITS_REGISTRY?.kits || []).map(k => [k.part_number, k]));
+  const slugKits = SERVICE_KITS_REGISTRY?.by_model_slug?.[slug] || [];
+  const mergedKitsRaw = [...(repairIntel.service_kits || [])];
+  for (const sk of slugKits) {
+    if (!mergedKitsRaw.some(existing => existing.part_number === sk.part_number && existing.kit_number === sk.kit_number)) {
+      mergedKitsRaw.push(sk);
+    }
+  }
+
+  const serviceKitIntelligence = [];
+  const seenKitKey = new Set();
+  for (const kit of mergedKitsRaw) {
+    const full = kit.part_number ? (fullKitsByPn.get(kit.part_number) || null) : null;
+    const merged = { ...(full || {}), ...kit };
+    const kKey = `${merged.part_number || ''}::${merged.kit_number || merged.title || ''}`;
+    if (seenKitKey.has(kKey)) continue;
+    seenKitKey.add(kKey);
+
+    const kitOffers = merged.part_number ? resolveOfferMeta(merged.part_number, merged.title || `Service Kit ${merged.kit_number || ''}`, offerLookup) : { available_offers: [] };
+    const looseParts = (merged.loose_parts || []).map(lp => {
+      const lpOffers = lp.part_number ? resolveOfferMeta(lp.part_number, lp.part_name, offerLookup) : { available_offers: [] };
+      return {
+        ...lp,
+        available_offers: lpOffers.available_offers || [],
+        has_direct_offer: Boolean(lpOffers.has_direct_offer),
+        is_complete_service_kit: false
+      };
+    });
+
+    serviceKitIntelligence.push({
+      kit_number: merged.kit_number || null,
+      part_number: merged.part_number || null,
+      part_number_display: merged.part_number ? PartNormalizer.formatPartNumber(merged.part_number) : null,
+      in_parts_catalog: Boolean(merged.in_parts_catalog),
+      title: merged.title || (merged.kit_number ? `STIHL Service Kit ${merged.kit_number}` : 'STIHL Service Kit'),
+      contents: Array.isArray(merged.contents) ? merged.contents : [],
+      variants: Array.isArray(merged.variants) ? merged.variants : [],
+      revision_restrictions: Array.isArray(merged.revision_restrictions) ? merged.revision_restrictions : [],
+      official_source_url: merged.official_source_url || null,
+      official_source_title: merged.official_source_title || null,
+      evidence_checked_at: merged.evidence_checked_at || null,
+      part_href: merged.part_number ? `/onderdeelnummer/${merged.part_number}/` : null,
+      loose_parts: looseParts,
+      available_offers: kitOffers.available_offers || [],
+      has_direct_offer: Boolean(kitOffers.has_direct_offer),
+      is_complete_service_kit: true
+    });
+
+    if (merged.part_number) {
+      pushLink(
+        'SERVICE_KIT',
+        merged.kit_number ? `STIHL Service Kit ${merged.kit_number}` : 'STIHL Service Kit',
+        Array.isArray(merged.contents) && merged.contents.length ? merged.contents.join(', ') : (merged.title || `Onderdeel ${merged.part_number}`),
+        { part_number: merged.part_number, part_name: merged.title || `Service Kit ${merged.kit_number || ''}`, section_name: 'Onderhoudsset' },
+        merged.revision_restrictions?.length
+          ? `Officiële complete STIHL-onderhoudsset (${merged.revision_restrictions[0]}).`
+          : 'Officiële complete STIHL-onderhoudsset; controleer exacte uitvoering voor aankoop.',
+        false
+      );
+    }
   }
 
   // 7. Special Servicing Tools from STIHL Workshop Manuals
@@ -242,6 +404,7 @@ export function buildRepairToPartsLinks({
     total_links: links.length,
     direct_buy_links: links.filter(l => l.has_direct_offer).length,
     proven_fitment_links: links.filter(l => l.corroborated_by_fitment).length,
+    service_kit_intelligence: serviceKitIntelligence,
     links
   };
 }

@@ -20,6 +20,7 @@ import {
   getWave3CohortList,
   getWave3CohortSet,
   getWave4CohortList,
+  getWave7CohortList,
   getPreWave3IndexablePartsSet,
   getPreWave4IndexablePartsSet,
   MAX_WAVE3_COHORT_SIZE,
@@ -72,7 +73,7 @@ test('Phase 56G - Test 1: Canonical Database & Catalog Invariants Frozen', () =>
 
 test('Phase 56G - Test 2: Controlled SEO Wave 3 Cohort & Strict H1-H7 Quality Enforcement', () => {
   assert.strictEqual(MAX_WAVE3_COHORT_SIZE, 400);
-  assert.strictEqual(MAX_TOTAL_INDEXABLE_PARTS, 1200);
+  assert.ok(MAX_TOTAL_INDEXABLE_PARTS >= 1200, 'Ceiling accommodates Pilot + Waves 1-7');
 
   assert.strictEqual(getPilotPartsList().length, 50);
   assert.strictEqual(getExpansionCohortList().length, 350);
@@ -108,16 +109,17 @@ test('Phase 56G - Test 2: Controlled SEO Wave 3 Cohort & Strict H1-H7 Quality En
 test('Phase 56G - Test 3: Sitemap.xml, Canonicals, Unique Titles & Internal Search Noindex', () => {
   const wave4Count = getWave4CohortList().length;
   const allIndexable = getAllIndexablePartsList();
+  const wave7Count = getWave7CohortList().length;
   assert.strictEqual(getPreWave4IndexablePartsSet().size, 804);
-  assert.strictEqual(allIndexable.length, 804 + wave4Count);
-  assert.strictEqual(getAllIndexablePartsSet().size, 804 + wave4Count);
+  assert.strictEqual(allIndexable.length, 804 + wave4Count + wave7Count);
+  assert.strictEqual(getAllIndexablePartsSet().size, 804 + wave4Count + wave7Count);
 
   const sitemapXml = generateSitemapXml(PRIMARY_ORIGIN, database);
   const allUrls = sitemapXml.match(/<loc>[^<]+<\/loc>/g) || [];
   const partUrls = sitemapXml.match(/<loc>https:\/\/www\.stihldecoder\.nl\/onderdeelnummer\/\d{11}\/<\/loc>/g) || [];
 
-  assert.ok(allUrls.length >= 985 + wave4Count, 'Sitemap must contain at least 985 + Wave 4 URLs');
-  assert.strictEqual(partUrls.length, 804 + wave4Count, 'Sitemap must contain 804 + Wave 4 part detail URLs');
+  assert.ok(allUrls.length >= 985 + wave4Count + wave7Count, 'Sitemap must contain all pre-Wave7 + Wave 7 URLs');
+  assert.strictEqual(partUrls.length, 804 + wave4Count + wave7Count, 'Sitemap must contain 804 + Wave 4 + Wave 7 part detail URLs');
   assert.strictEqual(new Set(allUrls).size, allUrls.length, 'Zero duplicate URLs in sitemap');
 
   // Verify every Wave 3 part page renders index, follow, self-canonical, BreadcrumbList & Product JSON-LD

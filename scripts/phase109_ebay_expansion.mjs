@@ -1371,7 +1371,7 @@ async function runBuild109gPlan(outDir109g) {
     },
     render_shell_commands: [
       'cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode build_109g_plan',
-      'cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode autonomous --phase 109g --max-batches 3 --max-calls 500 --max-sweeps 25 --max-gsc-parts 100 --max-shipping-recoveries 25 --safety-margin 500',
+      'cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode autonomous --phase 109g --max-batches 6 --max-calls 500 --max-sweeps 25 --max-gsc-parts 100 --max-shipping-recoveries 25 --safety-margin 500 --wait-for-quota',
       'cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode status --phase 109g',
       'cd /opt/render/project/src && node scripts/phase109_ebay_expansion.mjs --mode reconcile'
     ]

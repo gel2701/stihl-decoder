@@ -1,6 +1,7 @@
 /**
  * Dynamic Sitemap.xml & Robots.txt Generator for STIHLDecoder.nl
  * Phase 34 SEO Integrity & Sitemap Hardening
+ * Phase DE-6 — split Dutch/German sitemaps behind one sitemap index.
  */
 
 import { PRIMARY_ORIGIN } from '../config.js';
@@ -8,6 +9,7 @@ import {
   getSafeCategorySlug,
   getSafeModelPartsPath,
   getSafeModelPath,
+  getSafeModelSlug,
   INDEXABLE_COMPARISONS,
   isGuidePublished,
   isIntentPublished,
@@ -39,6 +41,27 @@ const AI_CRAWLER_USER_AGENTS = [
 
 const DISALLOWED_PATHS = ['/admin/', '/api/', '/intern/'];
 
+export const SITEMAP_PATHS = Object.freeze({
+  index: '/sitemap.xml',
+  dutch: '/sitemap-nl.xml',
+  german: '/de/sitemap.xml'
+});
+
+/**
+ * Phase DE-7 — Dutch model pages that are live, indexable and self-canonical but
+ * whose canonical record is `EVIDENCE_STORE_LINKED`, so the catalog-wide skip in
+ * `buildSitemapEntries` hid them from the Dutch sitemap.
+ *
+ * The list stays explicit on purpose. A linked record is not automatically a
+ * page worth advertising: only pages verified to answer HTTP 200, to carry
+ * `index, follow`, to canonicalise to themselves and to list a documented parts
+ * catalog belong here. That keeps the sitemap a curated set instead of a dump of
+ * every linked record.
+ */
+export const NL_SITEMAP_EXTRA_MODEL_SLUGS = Object.freeze(['044', '046', 'ms-440', 'ms-461']);
+
+const NL_SITEMAP_EXTRA_MODEL_SLUG_SET = new Set(NL_SITEMAP_EXTRA_MODEL_SLUGS);
+
 export function collectSitemapDiagnostics(database = {}) {
   const models = database.models || [];
   const categoryMissingModels = [];
@@ -58,24 +81,43 @@ export function collectSitemapDiagnostics(database = {}) {
   };
 }
 
-export function generateSitemapXml(baseUrl = PRIMARY_ORIGIN, database = {}) {
+/**
+ * Builds every sitemap-ready URL once, tagged with the language whose sitemap
+ * it belongs to. One collection keeps the Dutch and German sitemaps from ever
+ * drifting apart: both are views on the same source of truth.
+ *
+ * @param {string} baseUrl
+ * @param {Object} database
+ * @returns {Array<{loc: string, priority: string, changefreq: string, lastmod?: string, scope: 'nl'|'de'}>}
+ */
+function buildSitemapEntries(baseUrl = PRIMARY_ORIGIN, database = {}) {
   const models = database.models || [];
   const intentPages = database.intent_pages || [];
   const guides = database.guides || [];
 
   const categories = getPublishedCategories();
-  const urls = [];
+  const entries = [];
+
+  /**
+   * @param {Object} entry
+   * @param {'nl'|'de'} [scope]
+   */
+  const add = (entry, scope = 'nl') => {
+    entries.push({ ...entry, scope });
+  };
 
   // 1. Homepage
-  urls.push({ loc: `${baseUrl}/`, priority: '1.0', changefreq: 'daily' });
+  add({ loc: `${baseUrl}/`, priority: '1.0', changefreq: 'daily' });
 
   // 2. Category Hub Landing Pages
   categories.forEach(cat => {
-    urls.push({ loc: `${baseUrl}/${cat}/`, priority: '0.9', changefreq: 'weekly' });
+    add({ loc: `${baseUrl}/${cat}/`, priority: '0.9', changefreq: 'weekly' });
   });
 
   models.forEach(m => {
-    if (m.data_status === 'EVIDENCE_STORE_LINKED') {
+    // A linked record normally stays out of the sitemap; the four DE-7 pages are
+    // the verified exception (see NL_SITEMAP_EXTRA_MODEL_SLUGS).
+    if (m.data_status === 'EVIDENCE_STORE_LINKED' && !NL_SITEMAP_EXTRA_MODEL_SLUG_SET.has(getSafeModelSlug(m))) {
       return;
     }
     const modelPath = getSafeModelPath(m);
@@ -84,47 +126,47 @@ export function generateSitemapXml(baseUrl = PRIMARY_ORIGIN, database = {}) {
     if (!modelPath) {
       return;
     }
-    urls.push({ loc: `${baseUrl}${modelPath}`, priority: '0.8', changefreq: 'weekly', lastmod });
+    add({ loc: `${baseUrl}${modelPath}`, priority: '0.8', changefreq: 'weekly', lastmod });
     if (partsPath && PartCatalogResolver.hasPartsForModel(m, database)) {
-      urls.push({ loc: `${baseUrl}${partsPath}`, priority: '0.7', changefreq: 'weekly', lastmod });
+      add({ loc: `${baseUrl}${partsPath}`, priority: '0.7', changefreq: 'weekly', lastmod });
     }
   });
 
-  // 3b. German pilot pages (Phase DE-1). Only listed once the German content is
-  // approved for indexation: the preview stays out of the sitemap so the Dutch
-  // URL count is unchanged and no unapproved page is advertised to crawlers.
+  // 3b. German pages (Phase DE-1, DE-6). Only listed once the German content is
+  // approved for indexation: while the gate is closed these URLs answer
+  // `noindex` and must not be advertised to crawlers.
   if (isDeIndexApproved()) {
-    urls.push({ loc: `${baseUrl}/de/`, priority: '0.9', changefreq: 'weekly' });
-    urls.push({ loc: `${baseUrl}/de/impressum/`, priority: '0.3', changefreq: 'yearly' });
-    urls.push({ loc: `${baseUrl}/de/datenschutz/`, priority: '0.3', changefreq: 'yearly' });
+    add({ loc: `${baseUrl}/de/`, priority: '0.9', changefreq: 'weekly' }, 'de');
+    add({ loc: `${baseUrl}/de/impressum/`, priority: '0.3', changefreq: 'yearly' }, 'de');
+    add({ loc: `${baseUrl}/de/datenschutz/`, priority: '0.3', changefreq: 'yearly' }, 'de');
     getDePublishedModels(database).forEach((model) => {
       const deModelPath = getDeModelPath(model);
       const dePartsPath = getDeModelPartsPath(model);
       if (!deModelPath) return;
-      urls.push({ loc: `${baseUrl}${deModelPath}`, priority: '0.7', changefreq: 'weekly' });
+      add({ loc: `${baseUrl}${deModelPath}`, priority: '0.7', changefreq: 'weekly' }, 'de');
       if (dePartsPath && PartCatalogResolver.hasPartsForModel(model, database)) {
-        urls.push({ loc: `${baseUrl}${dePartsPath}`, priority: '0.6', changefreq: 'weekly' });
+        add({ loc: `${baseUrl}${dePartsPath}`, priority: '0.6', changefreq: 'weekly' }, 'de');
       }
     });
   }
 
   // 4. Comparison Pages
   INDEXABLE_COMPARISONS.forEach(comp => {
-    urls.push({ loc: `${baseUrl}/vergelijk/${comp}/`, priority: '0.8', changefreq: 'weekly' });
+    add({ loc: `${baseUrl}/vergelijk/${comp}/`, priority: '0.8', changefreq: 'weekly' });
   });
 
   // 5. Intent Landing Pages (PUBLISHED only)
   intentPages.forEach(ip => {
     if (!isIntentPublished(ip.slug)) return;
     const lastmod = ip.updated_at || null;
-    urls.push({ loc: `${baseUrl}/${ip.slug}/`, priority: '0.8', changefreq: 'monthly', lastmod });
+    add({ loc: `${baseUrl}/${ip.slug}/`, priority: '0.8', changefreq: 'monthly', lastmod });
   });
 
   // 6. Guides (PUBLISHED only)
   guides.forEach(g => {
     if (!isGuidePublished(g.slug)) return;
     const lastmod = g.updated_at || null;
-    urls.push({ loc: `${baseUrl}/gidsen/${g.slug}/`, priority: '0.7', changefreq: 'monthly', lastmod });
+    add({ loc: `${baseUrl}/gidsen/${g.slug}/`, priority: '0.7', changefreq: 'monthly', lastmod });
   });
 
   // 7. Authority & Trust Pages (Over, Contact, Methodologie, Bronnen, Auteur,
@@ -138,25 +180,34 @@ export function generateSitemapXml(baseUrl = PRIMARY_ORIGIN, database = {}) {
     const slug = rawSlug.replace(/^\/+|\/+$/g, '');
     if (!slug || seenAuthoritySlugs.has(slug)) return;
     seenAuthoritySlugs.add(slug);
-    urls.push({ loc: `${baseUrl}/${slug}/`, priority: '0.6', changefreq: 'monthly' });
+    add({ loc: `${baseUrl}/${slug}/`, priority: '0.6', changefreq: 'monthly' });
   });
 
   // 8. Parts Hub
-  urls.push({ loc: `${baseUrl}${DATABASE_MONITOR_PATH}`, priority: '0.6', changefreq: 'weekly' });
-  urls.push({ loc: `${baseUrl}/onderdeelnummer/`, priority: '0.7', changefreq: 'monthly' });
+  add({ loc: `${baseUrl}${DATABASE_MONITOR_PATH}`, priority: '0.6', changefreq: 'weekly' });
+  add({ loc: `${baseUrl}/onderdeelnummer/`, priority: '0.7', changefreq: 'monthly' });
 
   // 9. Canonical Part Series Hubs
   const seriesCodes = getCanonicalPartSeriesCodes(database);
   seriesCodes.forEach(code => {
-    urls.push({ loc: `${baseUrl}/onderdeelnummer/stihl-${code}/`, priority: '0.6', changefreq: 'monthly' });
+    add({ loc: `${baseUrl}/onderdeelnummer/stihl-${code}/`, priority: '0.6', changefreq: 'monthly' });
   });
 
   // 10. Individual Part Indexation (Explicit Allowlist: 50 Pilot + Phase 56A Expansion)
   const indexableParts = getAllIndexablePartsList();
   indexableParts.forEach(p => {
-    urls.push({ loc: `${baseUrl}/onderdeelnummer/${p.part_number}/`, priority: '0.6', changefreq: 'monthly' });
+    add({ loc: `${baseUrl}/onderdeelnummer/${p.part_number}/`, priority: '0.6', changefreq: 'monthly' });
   });
 
+  return entries;
+}
+
+/**
+ * Renders one `<urlset>` document.
+ * @param {Array<Object>} urls
+ * @returns {string}
+ */
+function renderUrlset(urls = []) {
   // Build XML string with lastmod support only when authentic timestamp exists
   const urlXml = urls.map(u => `  <url>
     <loc>${u.loc}</loc>
@@ -170,6 +221,72 @@ ${urlXml}
 </urlset>`;
 }
 
+/**
+ * The complete sitemap as a single urlset. Kept for callers and audits that
+ * inspect the whole indexable surface at once; the public `/sitemap.xml` is the
+ * sitemap index below.
+ *
+ * @param {string} [baseUrl]
+ * @param {Object} [database]
+ * @returns {string}
+ */
+export function generateSitemapXml(baseUrl = PRIMARY_ORIGIN, database = {}) {
+  return renderUrlset(buildSitemapEntries(baseUrl, database));
+}
+
+/**
+ * Dutch-only sitemap: every Dutch URL without the German translation set.
+ * @param {string} [baseUrl]
+ * @param {Object} [database]
+ * @returns {string}
+ */
+export function generateNlSitemapXml(baseUrl = PRIMARY_ORIGIN, database = {}) {
+  return renderUrlset(buildSitemapEntries(baseUrl, database).filter(entry => entry.scope !== 'de'));
+}
+
+/**
+ * German-only sitemap. Empty (but valid) while the German indexation gate is
+ * closed, so the sitemap can never advertise a noindex page.
+ *
+ * @param {string} [baseUrl]
+ * @param {Object} [database]
+ * @returns {string}
+ */
+export function generateDeSitemapXml(baseUrl = PRIMARY_ORIGIN, database = {}) {
+  if (!isDeIndexApproved()) return renderUrlset([]);
+  const base = String(baseUrl || PRIMARY_ORIGIN).replace(/\/+$/, '');
+  return renderUrlset(
+    buildSitemapEntries(base, database)
+      .filter(entry => entry.scope === 'de')
+      // The German sitemap only ever lists URLs below /de/.
+      .filter(entry => entry.loc === `${base}/de/` || entry.loc.startsWith(`${base}/de/`))
+  );
+}
+
+/**
+ * Sitemap index at `/sitemap.xml`: one entry per language sitemap.
+ *
+ * @param {string} [baseUrl]
+ * @param {Object} [database]
+ * @returns {string}
+ */
+export function generateSitemapIndexXml(baseUrl = PRIMARY_ORIGIN, database = {}) {
+  const base = String(baseUrl || PRIMARY_ORIGIN).replace(/\/+$/, '');
+  const sitemaps = [`${base}${SITEMAP_PATHS.dutch}`];
+  // An empty German sitemap is valid, but referencing it while the German pages
+  // are noindex would only invite a "no URLs" warning. It is listed as soon as
+  // the pages may be indexed.
+  if (isDeIndexApproved() && generateDeSitemapXml(base, database).includes('<loc>')) {
+    sitemaps.push(`${base}${SITEMAP_PATHS.german}`);
+  }
+  const sitemapXml = sitemaps.map(loc => `  <sitemap>\n    <loc>${loc}</loc>\n  </sitemap>`).join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapXml}
+</sitemapindex>`;
+}
+
 function renderRobotsGroup(userAgent) {
   const disallowLines = DISALLOWED_PATHS.map(p => `Disallow: ${p}`).join('\n');
   return `User-agent: ${userAgent}\nAllow: /\n${disallowLines}`;
@@ -177,9 +294,13 @@ function renderRobotsGroup(userAgent) {
 
 export function generateRobotsTxt(baseUrl = PRIMARY_ORIGIN) {
   const groups = [renderRobotsGroup('*'), ...AI_CRAWLER_USER_AGENTS.map(renderRobotsGroup)];
+  const sitemapLines = [`Sitemap: ${baseUrl}${SITEMAP_PATHS.index}`];
+  if (isDeIndexApproved()) {
+    sitemapLines.push(`Sitemap: ${baseUrl}${SITEMAP_PATHS.german}`);
+  }
 
   return `${groups.join('\n\n')}
 
 # Experimentele aanvulling voor AI-assistenten: ${baseUrl}/llms.txt
-Sitemap: ${baseUrl}/sitemap.xml`;
+${sitemapLines.join('\n')}`;
 }

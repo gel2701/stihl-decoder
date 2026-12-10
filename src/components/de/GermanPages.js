@@ -18,14 +18,17 @@ import {
   getDeModelPartsPath,
   getDePartPath,
   getDeCategoryLabel,
+  getDeModelCategoryLabel,
   getDeSerialLocationAnswer,
   getDeFactoryCountryLabel,
   getDeFuelTypeLabel,
   hasMachineSerial,
-  isDePilotModel
+  isDePilotModel,
+  getDeEvidenceStatusLabel
 } from '../../i18n/dePublication.js';
 import { getSafeModelSlug, getSafeCategorySlug } from '../../publicationRules.js';
 import { PartCatalogResolver } from '../../parts/PartCatalogResolver.js';
+import { PartNameNormalizer } from '../../parts/PartNameNormalizer.js';
 import { getPublicTechnicalDisplayState } from '../../publicEvidence.js';
 import { decodeStihlCode } from '../../decoder.js';
 import { renderAffiliateDisclosureHtml } from '../../affiliate/AffiliateDisclosure.js';
@@ -173,9 +176,17 @@ export function renderGermanHomePage(database = {}) {
             ${categoryModels.map((model) => {
               const slug = getSafeModelSlug(model);
               const entry = partsBySlug.get(slug);
+              // DE-8: the parts page is one click away from the homepage. Before
+              // this link the only inbound link to a German parts page was its
+              // own model page, which left 36 pages two hops from the homepage.
+              const dePartsPath = getDeModelPartsPath(model);
+              const partsLabel = entry ? `${entry.parts} ${escapeHtml(t('common.parts'))}` : '';
+              const partsHtml = dePartsPath && entry && entry.parts > 0
+                ? `<a href="${escapeHtml(dePartsPath)}" class="text-2xs text-orange-400 hover:text-orange-300 hover:underline whitespace-nowrap">${partsLabel} →</a>`
+                : `<span class="text-2xs text-gray-400">${partsLabel}</span>`;
               return `<li class="bg-gray-900 border border-gray-800 rounded-xl p-3 flex items-center justify-between gap-2">
                 <a href="${escapeHtml(getDeModelPath(model) || SEARCH_PATH)}" class="text-white font-bold hover:text-orange-400 hover:underline">STIHL ${escapeHtml(model.model_name)}</a>
-                <span class="text-2xs text-gray-400">${entry ? `${entry.parts} ${escapeHtml(t('common.parts'))}` : ''}</span>
+                ${partsHtml}
               </li>`;
             }).join('')}
           </ul>
@@ -279,7 +290,7 @@ export function renderGermanModelSearchPage(database = {}, { query = '', categor
             const modelPath = getDeModelPath(model);
             return `<li class="bg-gray-900 border border-gray-800 rounded-xl p-3 space-y-1">
               <a href="${escapeHtml(modelPath)}" class="text-white font-bold hover:text-orange-400 hover:underline">STIHL ${escapeHtml(model.model_name)}</a>
-              <p class="text-2xs text-gray-400">${escapeHtml(getDeCategoryLabel(getSafeCategorySlug(model)) || '')}${model.series_code ? ` · ${escapeHtml(t('model.seriesCode'))} ${escapeHtml(model.series_code)}` : ''}</p>
+              <p class="text-2xs text-gray-400">${escapeHtml(getDeModelCategoryLabel(model) || '')}${model.series_code ? ` · ${escapeHtml(t('model.seriesCode'))} ${escapeHtml(model.series_code)}` : ''}</p>
               ${entry ? `<p class="text-2xs text-gray-500">${escapeHtml(t('model.partsCount', { count: entry.parts, sections: entry.sections }))}</p>` : ''}
               <a href="${escapeHtml(getDeModelPartsPath(model))}" class="text-2xs text-orange-400 hover:underline inline-block">${escapeHtml(t('model.partsCta'))} →</a>
             </li>`;
@@ -303,7 +314,7 @@ export function renderGermanModelSearchPage(database = {}, { query = '', categor
       ])}
       <h1 class="text-3xl font-extrabold text-white tracking-tight">${escapeHtml(t('search.title'))}</h1>
       <p class="text-sm text-gray-300 max-w-3xl leading-relaxed">${escapeHtml(t('search.lead'))}</p>
-      <p class="text-2xs text-gray-400">${escapeHtml(t('search.pilotOnly', { count: published.length }))}</p>
+      <p class="text-2xs text-gray-400">${escapeHtml(t('search.availableCount', { count: published.length }))}</p>
       ${normalizedQuery ? `<p class="text-2xs text-gray-500">${escapeHtml(t('search.queryFor', { query }))}</p>` : ''}
     </section>
 
@@ -367,7 +378,9 @@ export function renderGermanModelPage(model, database = {}) {
   const path = getDeModelPath(model);
   const partsPath = getDeModelPartsPath(model);
   const categorySlug = getSafeCategorySlug(model);
-  const categoryLabel = getDeCategoryLabel(categorySlug);
+  // A page speaks about its own machine: HT 70 is a Hochentaster even though its
+  // canonical route sits under /kettingzagen/.
+  const categoryLabel = getDeModelCategoryLabel(model);
   const specs = buildGermanSpecRows(model, database);
   const counts = modelPartsCount(model, database);
   const related = getGermanRelatedModels(model, database);
@@ -387,11 +400,9 @@ export function renderGermanModelPage(model, database = {}) {
       <div class="flex flex-wrap items-center gap-2">
         <span class="text-2xs font-mono font-bold px-2.5 py-1 rounded-full bg-orange-500/20 text-orange-400 border border-orange-500/30">${escapeHtml(categoryLabel || '')}</span>
         ${model.series_code ? `<span class="text-2xs font-mono px-2.5 py-1 rounded-full bg-gray-800 text-gray-300 border border-gray-700">${escapeHtml(t('model.seriesCode'))} ${escapeHtml(model.series_code)}</span>` : ''}
-        <span class="text-2xs font-mono px-2.5 py-1 rounded-full bg-gray-800 text-gray-300 border border-gray-700">${escapeHtml(t('common.previewBadge'))}</span>
       </div>
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">STIHL ${escapeHtml(model.model_name)}</h1>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">STIHL ${escapeHtml(model.model_name)}: ${escapeHtml(t('model.specs'))} &amp; ${escapeHtml(t('common.parts'))}</h1>
       <p class="text-sm text-gray-300 max-w-3xl leading-relaxed">${escapeHtml(t('model.lead'))}</p>
-      <p class="text-2xs text-gray-500">${escapeHtml(t('model.previewNote'))}</p>
     </section>
 
     <section class="space-y-3">
@@ -416,7 +427,7 @@ export function renderGermanModelPage(model, database = {}) {
 
     <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-2 text-xs">
       <h2 class="text-lg font-bold text-white">${escapeHtml(t('model.evidenceNote'))}</h2>
-      <p class="text-gray-300">${escapeHtml(t('common.sourceLabel'))}: <span class="font-mono text-gray-200">${escapeHtml(model.data_status || 'UNKNOWN')}</span></p>
+      <p class="text-gray-300">${escapeHtml(t('common.sourceLabel'))}: <span class="text-gray-200 font-semibold" data-source-status="${escapeHtml(model.data_status || 'UNKNOWN')}">${escapeHtml(getDeEvidenceStatusLabel(model.data_status))}</span></p>
       ${model.provenance?.source_title ? `<p class="text-gray-400 text-2xs">${escapeHtml(model.provenance.source_title)}</p>` : ''}
       <p class="text-2xs text-gray-500 leading-relaxed">${escapeHtml(t('footer.disclaimer'))}</p>
     </section>
@@ -491,7 +502,7 @@ export function renderGermanModelPartsPage(model, database = {}) {
 
   const breadcrumbItems = [
     { name: t('common.home'), path: HOME_PATH },
-    { name: getDeCategoryLabel(categorySlug) || t('common.models'), path: SEARCH_PATH },
+    { name: getDeModelCategoryLabel(model) || t('common.models'), path: SEARCH_PATH },
     { name: `STIHL ${model.model_name}`, path: modelPath },
     { name: t('common.parts'), path }
   ];
@@ -509,12 +520,14 @@ export function renderGermanModelPartsPage(model, database = {}) {
             : escapeHtml(genericLabel);
         })()}</h2>
         <div class="space-y-2">
-          ${(section.parts || []).map((part, index) => `
+          ${(section.parts || []).map((part, index) => {
+            const dePartLabel = part.part_name_de || PartNameNormalizer.normalizeGermanDisplayName(part.part_name_raw || part.part_name, part.part_number);
+            return `
             <article class="bg-gray-900 border border-gray-800 rounded-xl p-3 space-y-2" data-de-part="${escapeHtml(part.part_number || '')}">
               <div class="flex flex-wrap items-baseline justify-between gap-2">
                 <div class="space-y-0.5">
                   <a href="${escapeHtml(getDePartPath(part.part_number))}" class="font-mono text-sm font-bold text-white hover:text-orange-400 hover:underline">${escapeHtml(part.part_number_display || part.part_number)}</a>
-                  <p class="text-2xs text-gray-300">${escapeHtml(part.part_name || '')}</p>
+                  <p class="text-2xs text-gray-300">${escapeHtml(dePartLabel || '')}</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2 text-2xs text-gray-400">
                   <span>${escapeHtml(t('parts.position'))}: <span class="font-mono text-gray-200">${escapeHtml(getPartDiagramPosition(part))}</span></span>
@@ -523,11 +536,12 @@ export function renderGermanModelPartsPage(model, database = {}) {
               </div>
               ${renderGermanOfferBlock({
                 partNumber: part.part_number,
-                partName: part.part_name,
+                partName: dePartLabel,
                 compact: true,
                 withDisclosure: sectionIndex === 0 && index === 0
               })}
-            </article>`).join('')}
+            </article>`;
+          }).join('')}
         </div>
       </section>`).join('')
     : `<div class="bg-gray-900 border border-gray-800 rounded-2xl p-5 space-y-2 text-xs">
@@ -568,7 +582,7 @@ export function renderGermanModelPartsPage(model, database = {}) {
   });
 
   return renderGermanDocument({
-    title: t('parts.title', { model: model.model_name }),
+    title: `${t('parts.metaTitle', { model: model.model_name })} | STIHLDecoder`,
     description: t('parts.description', { model: model.model_name }),
     path,
     neutralPath: `/${categorySlug}/${getSafeModelSlug(model)}/onderdelen/`,
@@ -609,7 +623,7 @@ export function renderGermanPartPage(partNumber, database = {}) {
     });
   }
 
-  const partName = resolved.part_name || resolved.part_name_normalized || '';
+  const partName = resolved.part_name_de || PartNameNormalizer.normalizeGermanDisplayName(resolved.part_name_raw || resolved.part_name || resolved.part_name_normalized || '', resolved.part_number || normalized);
   const compatibleModels = Array.isArray(resolved.compatible_models) ? resolved.compatible_models : [];
   const pilotModels = compatibleModels
     .map(entry => findModelBySlug(entry.slug || entry.model_slug || '', database))
@@ -693,7 +707,7 @@ function renderDecoderResult(result, database) {
   } else if (result.type === 'PART_NUMBER') {
     push(t('common.partNumber'), result.formattedPartNo || result.cleaned);
     push(t('decoder.partFamily'), result.familyDetails?.modelGroup || result.modelGroup);
-    push('Katalog', result.catalogPart?.part_name);
+    push('Katalog', result.catalogPart?.part_name_de || PartNameNormalizer.normalizeGermanDisplayName(result.catalogPart?.part_name_raw || result.catalogPart?.part_name || '', result.catalogPart?.part_number || result.cleaned || ''));
   } else if (result.type === 'MODEL_DECODE') {
     push(t('common.model'), result.model);
     push(t('model.seriesCode'), result.seriesCode);
@@ -834,7 +848,6 @@ export function renderGermanLegalPage() {
       ])}
       <h1 class="text-3xl font-extrabold text-white tracking-tight">${escapeHtml(t('legal.title'))}</h1>
       <p class="text-sm text-gray-300 max-w-3xl leading-relaxed">${escapeHtml(t('legal.lead'))}</p>
-      <p class="text-2xs text-amber-300/90">${escapeHtml(t('legal.previewNote'))}</p>
     </section>
 
     ${renderAffiliateDisclosureHtml({ locale: 'de-DE' })}
@@ -872,9 +885,13 @@ export function renderGermanLegalPage() {
     title: `${t('legal.title')} | STIHLDecoder`,
     description: t('legal.description'),
     path: LEGAL_PATH,
-    neutralPath: '/privacy',
+    neutralPath: '/privacy/',
     bodyHtml: body,
-    jsonLdData
+    jsonLdData,
+    // The legal hub has no Dutch twin: /privacy/ answers `noindex, follow`, so it
+    // may not be offered as an hreflang alternate. A German-only page emits no
+    // alternate set at all.
+    existsInBothLanguages: false
   });
 }
 

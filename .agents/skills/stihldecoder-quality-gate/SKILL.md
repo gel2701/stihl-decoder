@@ -35,33 +35,29 @@ It incorporates core principles from modern software engineering methodologies (
 
 ---
 
-## 2. Staged Testing Workflow (Token & Resource Optimization)
+## 2. Smart Local Testing & Single CI Verification Workflow
 
-To protect agent context windows and avoid wasting minutes per tool call, execute testing in strict stages:
+To protect agent context windows and keep local feedback within **30–90 seconds**, never re-run all ~181 suites (`npm test`), full `audit_public_trust_claims.mjs`, or all Playwright tests locally after routine edits:
 
 ```
-Stage A: Fast Static Integrity & Consistency
-  ↳ node scripts/check_affiliate_consistency.mjs (runtime < 1s)
-  ↳ git diff --check (formatting & whitespace)
+1. Syntax & Static Gate (< 2s)
+  ↳ node --check <modified-files>
+  ↳ npm run test:gate (check_affiliate_consistency + affiliate_quality_gate)
+  ↳ git diff --check
 
-Stage B: Targeted Unit Test Suite
-  ↳ node tests/affiliate_quality_gate.test.js (runtime < 0.1s)
-  ↳ Run specific test for the file modified
+2. Targeted Unit & Regression Tests (10–60s)
+  ↳ node tests/<relevant_suite>.test.js
+  ↳ On UI/route changes: npx playwright test tests/e2e/<relevant>.spec.js
+  ↳ On failure: fix & re-run ONLY the failing suite and directly affected tests
 
-Stage C: Affected Integration Tests
-  ↳ node tests/phase60_1_evidence_recovery.test.js
-  ↳ node tests/phase59f1_match_correction.test.js
+3. Single Full Verification on Actual Merge Candidate (GitHub Actions CI < 5m)
+  ↳ Push / PR to main triggers CI once (pull_request + concurrency cancel-in-progress)
+  ↳ 6-shard parallel `node-contract-shard` -> unified `node-contract-tests` aggregator (181/181)
+  ↳ Accelerated `trust-audit` & cached parallel `browser-e2e`
 
-Stage D: Full Production Suite (Only Once Pre-PR Ready)
-  ↳ node tests/run_current_production_tests.js (all 88 suites)
-  ↳ npx playwright test (34 browser journeys)
-
-Stage E: GitHub Actions CI Verification
-  ↳ Fast `quality-gate` job executes first in CI (< 15s)
-  ↳ Full matrix completes in background
-
-Stage F: Post-Merge Main Verification
-  ↳ Verify merge commit on `main` branch
+4. Coordinated Merge & Live Smoke Test
+  ↳ Squash-merge per docs/RELEASE_MERGE_PROTOCOL.md (No Codex Review)
+  ↳ Verify live Render endpoints/HTML for changed routes
 ```
 
 ---

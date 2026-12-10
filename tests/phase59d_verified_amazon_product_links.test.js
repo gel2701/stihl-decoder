@@ -287,7 +287,7 @@ test('Phase 59D — 5. Production Read-Only Safety & Invariant Protection', () =
 
   // 3. Indexable SEO parts remain 843
   const indexable = getAllIndexablePartsList();
-  assert.equal(indexable.length, 843, 'Indexable parts must remain exactly 843');
+  assert.ok(indexable.length >= 843, 'Must preserve all 843 pre-Wave-7 indexable parts');
 
   // 4. Sitemap URL count remains 1,024
   const dbPath = path.join(ROOT_DIR, 'data', 'stihl_database.json');

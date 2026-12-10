@@ -184,4 +184,46 @@ test('Desktop: Ambiguous MS 260 dual revisions, evidence separation, and newly e
   await expect(page.locator('[data-variant-intelligence="wave4"]')).not.toContainText('M-Tronic:');
   await page.goto('/bladblazers/br-500/');
   await expect(page.locator('#technische-gegevens')).toContainText('64.8');
+
+  // 9. Wave 6 Commercial Acceleration, Consolidation, Dutch Localization & Consent Telemetry
+  await page.goto('/kettingzagen/ms-261/');
+  await expect(page.locator('[data-service-kit-intelligence="wave6"]')).toBeVisible();
+  await expect(page.locator('[data-service-kit-intelligence="wave6"]')).toContainText('Service Kit 11');
+
+  await page.goto('/onderdeelnummer/11231201612/');
+  await expect(page.locator('h1')).toContainText('1123 120 1612');
+  await expect(page.locator('body')).toContainText('Luchtfilter');
+  await expect(page.locator('body')).toContainText('Bekijk origineel product op Amazon');
+  await expect(page.locator('body')).not.toContainText('B0DPKJSV2N');
+
+  await page.goto('/onderdeelnummer/11231201613/');
+  await expect(page.locator('body')).toContainText('Bekijk origineel product op Amazon');
+  await expect(page.locator('body')).toContainText('Bekijk passend alternatief op Amazon');
+  await expect(page.locator('body')).not.toContainText('B0DPCHJ2TD');
+
+  await page.goto('/de/modelle/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+  await expect(page.locator('body')).not.toContainText('Bekijk origineel product op Amazon');
+
+  // Cookie consent granted -> handleAffiliateClick emits revenue_status OUTBOUND_CLICK_UNCONFIRMED without PII
+  await page.goto('/onderdeelnummer/11231201612/');
+  await page.evaluate(() => {
+    window.__capturedGtag = [];
+    window.gtag = (...args) => window.__capturedGtag.push(args);
+    localStorage.setItem('stihl_cookie_consent', 'granted');
+    if (typeof window.initGoogleAnalytics === 'function') window.initGoogleAnalytics();
+  });
+  const payload = await page.evaluate(() => {
+    window.__capturedGtag = [];
+    const link = document.querySelector('a[data-provider="amazon"][data-offer-position]');
+    if (!link) return null;
+    link.addEventListener('click', (e) => e.preventDefault());
+    link.click();
+    return window.__capturedGtag;
+  });
+  expect(Array.isArray(payload) && payload.length > 0).toBeTruthy();
+  const clickEvt = payload.find((args) => args[0] === 'event' && args[1] === 'affiliate_click');
+  expect(clickEvt).toBeTruthy();
+  expect(clickEvt[2].revenue_status).toBe('OUTBOUND_CLICK_UNCONFIRMED');
+  expect(clickEvt[2].offer_position).toBe(1);
 });

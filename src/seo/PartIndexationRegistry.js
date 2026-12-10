@@ -28,7 +28,9 @@ export const MAX_WAVE2_COHORT_SIZE = 400;
 export const MAX_WAVE3_COHORT_SIZE = 400;
 // Phase 56I — Controlled SEO Wave 4 (strict H1-H7 post-section-resolution, max +41 => <= 845 active)
 export const MAX_WAVE4_COHORT_SIZE = 41;
-export const MAX_TOTAL_INDEXABLE_PARTS = PHASE54D_PILOT_SIZE + MAX_EXPANSION_COHORT_SIZE + MAX_WAVE2_COHORT_SIZE + MAX_WAVE3_COHORT_SIZE;
+// Wave 7 — Controlled SEO Expansion on High-Quality Buyable Dutch Part Pages (target >= 2,500 total)
+export const MAX_WAVE7_COHORT_SIZE = 3000;
+export const MAX_TOTAL_INDEXABLE_PARTS = PHASE54D_PILOT_SIZE + MAX_EXPANSION_COHORT_SIZE + MAX_WAVE2_COHORT_SIZE + MAX_WAVE3_COHORT_SIZE + MAX_WAVE7_COHORT_SIZE;
 
 let cachedPilotList = null;
 let cachedPilotMap = null;
@@ -44,6 +46,9 @@ let cachedWave3Map = null;
 
 let cachedWave4List = null;
 let cachedWave4Map = null;
+
+let cachedWave7List = null;
+let cachedWave7Map = null;
 
 let cachedCombinedList = null;
 let cachedCombinedMap = null;
@@ -321,6 +326,43 @@ function loadWave4Config() {
   return { list: cachedWave4List, map: cachedWave4Map };
 }
 
+function loadWave7Config() {
+  if (cachedWave7Map) {
+    return { list: cachedWave7List, map: cachedWave7Map };
+  }
+  const wave7Path = path.join(rootDir, 'data', 'seo', 'part_indexation_wave7.json');
+  const map = new Map();
+  const list = [];
+  if (fs.existsSync(wave7Path)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(wave7Path, 'utf8'));
+      const rawList = Array.isArray(parsed.parts) ? parsed.parts : [];
+      for (const p of rawList) {
+        const norm = PartNormalizer.normalizePartNumber(p.part_number);
+        if (!norm || map.has(norm) || p.enabled !== true) continue;
+        if (list.length >= MAX_WAVE7_COHORT_SIZE) {
+          console.error(`[PartIndexationRegistry] Hard stop: Wave 7 size exceeds ${MAX_WAVE7_COHORT_SIZE}`);
+          break;
+        }
+        const entry = {
+          ...p,
+          part_number: norm,
+          part_number_display: p.part_number_display || PartNormalizer.formatPartNumber(norm),
+          source_cohort: 'WAVE7_SEO_EXPANSION',
+          wave_identifier: 'wave7'
+        };
+        list.push(entry);
+        map.set(norm, entry);
+      }
+    } catch (err) {
+      console.error(`[PartIndexationRegistry] Error loading Wave 7 cohort: ${err.message}`);
+    }
+  }
+  cachedWave7List = list;
+  cachedWave7Map = map;
+  return { list: cachedWave7List, map: cachedWave7Map };
+}
+
 function ensureCombinedRegistry() {
   if (cachedCombinedMap) {
     return { list: cachedCombinedList, map: cachedCombinedMap };
@@ -331,6 +373,7 @@ function ensureCombinedRegistry() {
   const wave2 = loadWave2Config();
   const wave3 = loadWave3Config();
   const wave4 = loadWave4Config();
+  const wave7 = loadWave7Config();
 
   const combinedMap = new Map();
   const combinedList = [];
@@ -389,6 +432,19 @@ function ensureCombinedRegistry() {
         break;
       }
       entry.wave_identifier = 'wave4';
+      combinedMap.set(entry.part_number, entry);
+      combinedList.push(entry);
+    }
+  }
+
+  // Add Wave 7 SEO Expansion parts (always respecting legacy Pilot + Wave 1-4 priority)
+  for (const entry of wave7.list) {
+    if (!combinedMap.has(entry.part_number)) {
+      if (combinedList.length >= MAX_TOTAL_INDEXABLE_PARTS) {
+        console.error(`[PartIndexationRegistry] Hard stop: Total indexable parts exceeds ${MAX_TOTAL_INDEXABLE_PARTS}`);
+        break;
+      }
+      entry.wave_identifier = 'wave7';
       combinedMap.set(entry.part_number, entry);
       combinedList.push(entry);
     }
@@ -555,6 +611,34 @@ export function getPreWave4IndexablePartsSet() {
 }
 
 /**
+ * Returns Wave 7 SEO expansion cohort list only.
+ * @returns {Array<Object>}
+ */
+export function getWave7CohortList() {
+  const { list } = loadWave7Config();
+  return list;
+}
+
+/**
+ * Returns Wave 7 SEO expansion cohort Map only.
+ * @returns {Map<string, Object>}
+ */
+export function getWave7CohortSet() {
+  const { map } = loadWave7Config();
+  return map;
+}
+
+/**
+ * Returns the indexable set as it existed before Wave 7 (pilot + 56A + 56D + 56G + 56I = 843).
+ * @returns {Set<string>}
+ */
+export function getPreWave7IndexablePartsSet() {
+  const set = getPreWave4IndexablePartsSet();
+  for (const e of loadWave4Config().list) set.add(e.part_number);
+  return set;
+}
+
+/**
  * Resets all caches (for testing and hot-reloading).
  */
 export function resetRegistryCache() {
@@ -568,6 +652,8 @@ export function resetRegistryCache() {
   cachedWave3Map = null;
   cachedWave4List = null;
   cachedWave4Map = null;
+  cachedWave7List = null;
+  cachedWave7Map = null;
   cachedCombinedList = null;
   cachedCombinedMap = null;
 }

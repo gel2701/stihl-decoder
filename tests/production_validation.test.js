@@ -22,8 +22,21 @@ console.log('🧪 Starting Phase 28 Topical Authority & SEO Expansion Validation
 const sitemapRes = await fetchUrl('http://localhost:3099/sitemap.xml');
 const sitemapXml = sitemapRes.body;
 
-// Extract all <loc> URLs from sitemap
-const sitemapUrls = (sitemapXml.match(/<loc>(.*?)<\/loc>/g) || []).map(l => l.replace(/<\/?loc>/g, ''));
+// Phase DE-6: /sitemap.xml is a sitemap index. Audit the indexable pages it
+// references, so this scan keeps covering the same URL set as before.
+async function collectSitemapUrls(xml) {
+  const locs = (String(xml).match(/<loc>(.*?)<\/loc>/g) || []).map(l => l.replace(/<\/?loc>/g, ''));
+  if (!/<sitemapindex\b/.test(String(xml))) return locs;
+  const pageUrls = [];
+  for (const loc of locs) {
+    const childRes = await fetchUrl(`http://localhost:3099${loc.replace(PRIMARY_ORIGIN, '')}`);
+    pageUrls.push(...(String(childRes.body).match(/<loc>(.*?)<\/loc>/g) || []).map(l => l.replace(/<\/?loc>/g, '')));
+  }
+  return pageUrls;
+}
+
+// Extract all indexable page URLs from the sitemap index
+const sitemapUrls = await collectSitemapUrls(sitemapXml);
 
 console.log(`📡 Total Sitemap URLs count: ${sitemapUrls.length}`);
 

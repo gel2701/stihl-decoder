@@ -110,7 +110,13 @@ function loadArchiveBaselineSets({
   usingCustomArchiveOrAmazon
 }) {
   const compact = !usingCustomArchiveOrAmazon ? readJsonSafe(compactIndexPath, null) : null;
-  if (compact && Array.isArray(compact.amazon_active_parts) && Array.isArray(compact.archive_ebay_keys)) {
+  const archiveSummary = loadEbayStoreSummary(archiveStorePath, { includeRows: false });
+  if (
+    compact &&
+    Array.isArray(compact.amazon_active_parts) &&
+    Array.isArray(compact.archive_ebay_keys) &&
+    Number(compact.archive_ebay_active_count) === archiveSummary.active
+  ) {
     const amazonParts = new Set(compact.amazon_active_parts);
     const archiveKeys = new Set(compact.archive_ebay_keys);
     const archiveParts = new Set(compact.archive_ebay_parts || []);
@@ -135,7 +141,6 @@ function loadArchiveBaselineSets({
   const catList = Array.isArray(catDoc) ? catDoc : (catDoc.parts || []);
   const catalogTotal = catList.length;
 
-  const archiveSummary = loadEbayStoreSummary(archiveStorePath, { includeRows: false });
   return {
     catalogTotal,
     amazonActiveCount,

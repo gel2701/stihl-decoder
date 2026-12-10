@@ -37,7 +37,6 @@ export default Object.freeze({
   'common.sourceLabel': 'Bron',
   'common.optional': 'Optioneel',
   'common.showMore': '{count} meer onderdelen tonen',
-  'common.previewBadge': 'Duitse preview',
 
   // Categories
   'category.kettingzagen': 'Kettingzagen',
@@ -109,7 +108,7 @@ export default Object.freeze({
   'search.filterCategory': 'Categorie',
   'search.allCategories': 'Alle categorieën',
   'search.queryFor': 'Zoekopdracht: {query}',
-  'search.pilotOnly': 'De Duitse preview bevat momenteel {count} modellen met bevestigde model- en onderdeeldocumentatie.',
+  'search.availableCount': 'Momenteel zijn {count} STIHL modellen met gedocumenteerde model- en onderdeelinformatie in het Duits beschikbaar.',
 
   // Model page
   'model.title': 'STIHL {model}',
@@ -135,7 +134,6 @@ export default Object.freeze({
   'model.productionPeriod': 'Productieperiode',
   'model.seriesCode': 'Seriereeks',
   'model.category': 'Categorie',
-  'model.previewNote': 'Duitse preview. Onderdeelnummers en technische waarden zijn identiek aan de Nederlandse pagina.',
   'model.switchToDutch': 'Nederlandse versie',
 
   // Parts overview
@@ -200,7 +198,6 @@ export default Object.freeze({
   'legal.liabilityBody': 'De informatie is met zorg samengesteld, maar technische gegevens kunnen per uitvoering, revisie en markt verschillen. Controleer altijd de documentatie van uw eigen machine.',
   'legal.trademarkHeading': 'Merken',
   'legal.trademarkBody': 'STIHL is een merk van ANDREAS STIHL AG & Co. KG. Deze site gebruikt de naam uitsluitend beschrijvend voor compatibiliteitsinformatie.',
-  'legal.previewNote': 'Deze Duitse versie is een niet-geïndexeerde preview. Openbare publicatie volgt na inhoudelijke goedkeuring.',
 
   // Errors
   'error.notFoundTitle': 'Pagina niet gevonden',
@@ -213,5 +210,5 @@ export default Object.freeze({
   'footer.disclaimer': 'STIHLDecoder is een onafhankelijke informatie- en decoderservice. Niet ieder modelrecord heeft al een primaire STIHL-bron op veldniveau; de bronstatus staat daarom per model zichtbaar vermeld.',
   'footer.legal': 'Juridische informatie',
   'footer.privacy': 'Privacy & cookies',
-  'footer.previewNote': 'Duitse preview — niet openbaar geïndexeerd.'
+  'footer.previewNote': 'Duitse versie — prijs en beschikbaarheid staan op de gelinkte marktplaatsen.'
 });

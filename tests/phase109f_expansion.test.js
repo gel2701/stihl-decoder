@@ -426,8 +426,20 @@ test('109F — 7. The Amazon audit activates nothing without confirmed NL delive
   const audit = analyzeAmazonCandidates(registry);
   assert.equal(audit.total_registered, registry.offers.length);
   assert.ok(audit.active > 0);
-  assert.equal(audit.activatable, 0, 'No stored Amazon record has confirmed NL delivery');
-  assert.equal(audit.blocked_total + audit.active, audit.total_registered);
+  // The invariant is the gate, not a fixed count: a record is only activatable
+  // when its own stored evidence confirms NL delivery.
+  assert.equal(audit.activatable, audit.activatable_candidates.length);
+  for (const candidate of audit.activatable_candidates) {
+    const record = registry.offers.find(offer => offer.asin === candidate.asin);
+    assert.ok(record, 'Every activatable candidate exists in the registry');
+    assert.equal(
+      String(record.shipping_to_nl_status || '').toUpperCase() === 'SHIPS_TO_NL_CONFIRMED'
+        || record.ships_to_nl === true,
+      true,
+      `${candidate.asin} is only activatable with confirmed NL delivery`
+    );
+  }
+  assert.equal(audit.blocked_total + audit.active + audit.activatable, audit.total_registered);
   assert.ok(audit.blocked.RESEARCH_REQUIRED > 0);
   assert.ok(audit.blocked.SUSPENDED > 0);
 
@@ -465,6 +477,8 @@ test('109F — 8. build_109f_plan writes a valid plan and expansion document', (
   const expansion = JSON.parse(fs.readFileSync(expansionPath, 'utf8'));
   assert.equal(expansion.phase, '109F');
   assert.ok(expansion.amazon_candidates);
-  assert.equal(expansion.amazon_candidates.activatable, 0);
+  const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'affiliate', 'verified_amazon_registry.json'), 'utf8'));
+  assert.equal(expansion.amazon_candidates.activatable, analyzeAmazonCandidates(registry).activatable);
+  assert.equal(expansion.amazon_candidates.policy, 'TWO_GATE_UNCHANGED_NO_ACTIVATION_WITHOUT_CONFIRMED_NL_SHIPPING');
   assert.ok(expansion.render_shell_commands.some(cmd => cmd.includes('--phase 109f') && cmd.includes('--max-shipping-recoveries 25')));
 });

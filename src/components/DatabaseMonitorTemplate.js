@@ -256,6 +256,32 @@ export function renderDatabaseMonitorHtml(stats, baseUrl = PRIMARY_ORIGIN) {
       </p>
     </section>` : ''}
 
+    ${stats?.telemetrySummary ? `
+    <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-3" data-database-coverage="outbound-telemetry">
+      <h2 class="text-lg font-bold text-white border-b border-gray-800 pb-2">Uitgaande affiliate-kliks &amp; telemetrie (geaggregeerd)</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+        <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3">
+          <span class="text-2xs text-gray-400 block">Echte uitgaande kliks (is_test=0)</span>
+          <span class="text-lg font-black text-white font-mono">${formatCount(stats.telemetrySummary.totals?.real_affiliate_clicks)}</span>
+        </div>
+        <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3">
+          <span class="text-2xs text-gray-400 block">Test-/bot-events (is_test=1)</span>
+          <span class="text-lg font-black text-gray-300 font-mono">${formatCount(stats.telemetrySummary.totals?.test_or_bot_events)}</span>
+        </div>
+        <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3">
+          <span class="text-2xs text-gray-400 block">Echte decoder-acties</span>
+          <span class="text-lg font-black text-white font-mono">${formatCount(stats.telemetrySummary.totals?.real_decoder_uses)}</span>
+        </div>
+        <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3">
+          <span class="text-2xs text-gray-400 block">Status opbrengstmeting</span>
+          <span class="text-xs font-mono font-bold text-amber-300">OUTBOUND_CLICK_UNCONFIRMED</span>
+        </div>
+      </div>
+      <p class="text-2xs text-gray-400 leading-relaxed">
+        Uitgaande affiliate-kliks meten uitsluitend toestemmingsgebaseerd klikgedrag (<code class="font-mono text-gray-300">is_test = 0</code>) en geen bevestigde commissie of omzet.
+      </p>
+    </section>` : ''}
+
     ${stats?.gscPriorityCoverage ? `
     <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-3" data-database-coverage="gsc-priority-models">
       <h2 class="text-lg font-bold text-white border-b border-gray-800 pb-2">Dekking van de GSC-prioriteitsmodellen</h2>

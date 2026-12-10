@@ -262,14 +262,16 @@ test('Phase 56B - Test 7: 100% Search Fallback Availability for All 17,165 Parts
   assert.strictEqual(summary.search_fallback_coverage, 17165);
   assert.strictEqual(summary.search_fallback_percentage, 100.0);
 
-  // Test provider search link generation
+  // Test provider search link generation. A part that later gained a verified ASIN
+  // also exposes that direct offer, so assert the search fallback itself rather
+  // than assuming it is the only offer for the part.
   const provider = new AmazonAffiliateProvider();
   const sampleOffers = provider.getOffers({ partNumber: '11181953500' });
-  assert.strictEqual(sampleOffers.length, 1);
-  assert.strictEqual(sampleOffers[0].match_type, 'SEARCH_LINK');
-  assert.strictEqual(sampleOffers[0].is_verified, false);
-  assert.ok(sampleOffers[0].url.includes('https://amazon.nl/s?k=STIHL+11181953500'));
-  assert.ok(sampleOffers[0].url.includes('tag=stihldecoder-21'));
+  const searchFallback = sampleOffers.find(o => o.match_type === 'SEARCH_LINK');
+  assert.ok(searchFallback, 'Every part keeps its search fallback, also when a direct offer is verified');
+  assert.strictEqual(searchFallback.is_verified, false);
+  assert.ok(searchFallback.url.includes('https://amazon.nl/s?k=STIHL+11181953500'));
+  assert.ok(searchFallback.url.includes('tag=stihldecoder-21'));
 });
 
 test('Phase 56B - Test 8: UI Hierarchy & Content Safety', () => {
@@ -283,9 +285,9 @@ test('Phase 56B - Test 8: UI Hierarchy & Content Safety', () => {
   assert.ok(offersIdx < modelsIdx, 'Commercial CTA must appear before the full model list (Phase 79B)');
 
   // Search fallback copy check
-  assert.match(html, /Zoek op Amazon\.nl/);
+  assert.match(html, /Zoek op Amazon/);
   assert.match(html, /Amazon-zoekopdracht/);
-  assert.match(html, /De beschikbaarheid en exacte overeenkomst zijn niet vooraf bevestigd/);
+  assert.match(html, /beschikbaarheid en exacte overeenkomst zijn niet vooraf bevestigd/i);
 
   // Price & stock claims check
   assert.strictEqual(html.includes('Op voorraad'), false);

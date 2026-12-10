@@ -18,14 +18,20 @@ import { DE_PREFIX } from './locales.js';
 import { translate } from './index.js';
 
 /**
- * 24 models validated on 2026-12-05 against:
+ * The published German catalog. Every entry validated against:
  *  - canonical model record in data/stihl_database.json,
  *  - documented parts catalog (PartCatalogResolver),
- *  - adjudicated offers in the Amazon and eBay stores,
+ *  - adjudicated offers in the Amazon.de and eBay.de stores,
  *  - expected German search demand for the model family.
  *
- * `parts_documented` and `offers_documented` are audit values from
- * scripts/de1_market_report.mjs; update them when the catalog grows.
+ * The first 24 models were validated on 2026-12-05 for the German launch. The
+ * DE-6 batch below was selected from the Dutch catalog with
+ * `scripts/de6_catalog_inventory.mjs`: every addition has a documented parts
+ * catalog and confirmed German direct offers for a large share of those parts.
+ * Models whose canonical record is `EVIDENCE_STORE_LINKED` stay in the list (they
+ * already have a published German page) but are excluded from new batches: their
+ * Dutch page is a live but sitemap-exempt record, so they are not part of a
+ * controlled catalog expansion.
  */
 export const DE_PILOT_MODELS = Object.freeze([
   { slug: 'ms-170', model: 'MS 170' },
@@ -51,8 +57,71 @@ export const DE_PILOT_MODELS = Object.freeze([
   { slug: 'hs-45', model: 'HS 45' },
   { slug: 'bg-56', model: 'BG 56' },
   { slug: 'bg-86', model: 'BG 86' },
-  { slug: 'br-600', model: 'BR 600' }
+  { slug: 'br-600', model: 'BR 600' },
+  // DE-6 batch: chainsaws and brushcutters with the highest number of parts that
+  // already carry an ACTIVE Amazon.de or eBay.de offer with German delivery.
+  { slug: '066', model: '066' },
+  { slug: 'ms-341', model: 'MS 341' },
+  { slug: 'ms-650', model: 'MS 650' },
+  { slug: 'ms-210', model: 'MS 210' },
+  { slug: 'ms-441', model: 'MS 441' },
+  { slug: '024', model: '024' },
+  { slug: 'fs-85', model: 'FS 85' },
+  { slug: 'fs-87', model: 'FS 87' },
+  { slug: 'fs-450', model: 'FS 450' },
+  { slug: 'fs-480', model: 'FS 480' },
+  // Hedge trimmers: without them HS 45 was the only published model in its
+  // category and therefore had no related model to link to.
+  { slug: 'hs-85', model: 'HS 85' },
+  { slug: 'hl-100', model: 'HL 100' },
+  // DE-9 batch: the commercial shortlist of 7 December 2026. Each entry was
+  // re-checked against the same three gates as DE-6: a canonical model record,
+  // a documented parts catalog and existing ACTIVE German direct offers
+  // (Amazon.de or eBay.de with proven German delivery). The inventory in
+  // `scripts/de6_catalog_inventory.mjs` shows 119 to 130 buyable parts per model,
+  // which is why these seven lead the candidate list.
+  { slug: 'fs-300', model: 'FS 300' },
+  { slug: 'ht-70', model: 'HT 70' },
+  { slug: 'ht-101', model: 'HT 101' },
+  { slug: 'fs-250', model: 'FS 250' },
+  { slug: 'ht-75', model: 'HT 75' },
+  { slug: 'km-100', model: 'KM 100' },
+  { slug: '064', model: '064' }
 ].map(entry => Object.freeze(entry)));
+
+/**
+ * German label for one model's own category.
+ *
+ * The category slug is shared with the Dutch route (`/kettingzagen/ht-70/`), so
+ * a German page cannot take its label from the slug: HT 70 and KM 100 sit under
+ * `/kettingzagen/` and `/bosmaaiers/` in the canonical route while they are a
+ * pole pruner and a KombiMotor. The model's own category name is the source of
+ * truth here; the slug label stays the fallback for categories not listed.
+ */
+export const DE_MODEL_CATEGORY_LABELS = Object.freeze({
+  'Kettingzaag': 'Motorsägen',
+  'Accu-kettingzaag': 'Akku-Motorsägen',
+  'Hoogsnoeier': 'Hochentaster',
+  'Accu-hoogsnoeier': 'Akku-Hochentaster',
+  'CombiMotor': 'KombiMotor',
+  'Bosmaaier': 'Motorsensen',
+  'Bosmaaier / Trimmer': 'Motorsensen',
+  'Heggenschaar': 'Heckenschere',
+  'Bladblazer': 'Laubbläser',
+  'Doorslijper': 'Trennschleifer',
+  'Nevelspuit': 'Sprühgeräte'
+});
+
+/**
+ * @param {Object} model
+ * @returns {string|null}
+ */
+export function getDeModelCategoryLabel(model) {
+  if (!model) return null;
+  const own = DE_MODEL_CATEGORY_LABELS[String(model.category || '')];
+  if (own) return own;
+  return getDeCategoryLabel(getSafeCategorySlug(model));
+}
 
 const DE_PILOT_SLUGS = new Set(DE_PILOT_MODELS.map(entry => entry.slug));
 
@@ -259,6 +328,39 @@ export function getDeFuelTypeLabel(fuelType) {
  * @param {Object} database
  * @returns {Array<Object>}
  */
+/**
+ * German labels for the published evidence status of a model. The raw status
+ * code stays the source of truth in the data layer and is kept on the element
+ * (`data-source-status`); a visitor reads a German description instead of an
+ * internal identifier such as `PRIMARY_SOURCE_LINKED`.
+ */
+export const DE_EVIDENCE_STATUS_LABELS = Object.freeze({
+  PRIMARY_SOURCE_LINKED: 'Primärquelle verlinkt',
+  OFFICIAL_TS_DATA_AND_CATALOG: 'Offizielle technische Daten und Katalog',
+  SERIES_SOURCE_LINKED: 'Baureihenquelle verlinkt',
+  CATALOG_IDENTITY_ONLY: 'Nur Katalogidentität belegt',
+  IMPORTED_EVIDENCED_MODEL: 'Modell mit belegter Quelle',
+  MULTI_SOURCE_CATALOG_VERIFIED: 'Mehrfachquellen-Katalogabgleich',
+  IDENTITY_ACTIVE: 'Identität aktiv belegt',
+  IDENTITY_VERIFIED: 'Identität verifiziert',
+  EVIDENCE_STORE_LINKED: 'Belegspeicher verlinkt',
+  VERIFIED: 'Verifiziert',
+  VERIFIED_WITH_INDEPENDENT_ASIN_EVIDENCE: 'Verifiziert mit unabhängigem ASIN-Beleg',
+  PART_COMPATIBILITY_ONLY: 'Nur Teilekompatibilität belegt',
+  ASIN_IDENTITY_UNVERIFIED: 'ASIN-Identität nicht bestätigt',
+  CONFLICTING_EVIDENCE: 'Widersprüchliche Belege',
+  INCORRECT_MATCH_CONFIRMED: 'Falsche Zuordnung bestätigt'
+});
+
+/**
+ * @param {string} status
+ * @returns {string} German label, or the raw code when no translation is known
+ */
+export function getDeEvidenceStatusLabel(status) {
+  const raw = String(status || 'UNKNOWN');
+  return DE_EVIDENCE_STATUS_LABELS[raw] || raw;
+}
+
 export function getDePublishedModels(database = {}) {
   const models = Array.isArray(database.models) ? database.models : [];
   const bySlug = new Map();

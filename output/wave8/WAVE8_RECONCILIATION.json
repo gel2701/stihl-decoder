@@ -1,0 +1,208 @@
+{
+  "schema_version": "wave8-commercial-reconciliation-v1",
+  "generated_at": "2026-12-10T20:17:05.334Z",
+  "definitions": {
+    "active_offer": "status ACTIVE in de persistente eBay-store",
+    "unique_part_with_buy_option": "uniek onderdeelnummer met minimaal één directe Amazon- of eBay-link; een zoekfallback telt niet",
+    "first_buy_part": "onderdeel dat vóór de batch geen enkele directe kooplink had",
+    "measurement_base": "de actuele gecombineerde persistente productiestore, niet de repository-copy"
+  },
+  "catalog_parts": 18480,
+  "repository": {
+    "ebay": {
+      "active_offers": 8568,
+      "marketplace_offers": {
+        "EBAY_NL": 6160,
+        "EBAY_DE": 2408
+      },
+      "unique_active_parts": 2468,
+      "duplicate_composite_keys": 0,
+      "listings_shared_across_parts": 0,
+      "parts_with_multiple_listings": 1688
+    },
+    "amazon": {
+      "active_offers": 3446,
+      "marketplace_offers": {
+        "amazon.nl": 1617,
+        "amazon.de": 1829
+      },
+      "unique_active_parts": 2171
+    },
+    "combined_unique_parts_with_buy_option": 4223
+  },
+  "production": {
+    "source": "url",
+    "error": null,
+    "values": {
+      "generated_at": "2026-12-10T20:17:04.211Z",
+      "amazon_active_offers": 3446,
+      "amazon_unique_parts": 2171,
+      "ebay_store_active_offers": 11275,
+      "ebay_published_direct_offers": 11275,
+      "ebay_unique_parts": 4811,
+      "combined_parts_with_buy_option": 6559,
+      "published_combined_parts_with_buy_option": 6559,
+      "per_marketplace": {
+        "EBAY_NL": 8065,
+        "EBAY_DE": 3210
+      },
+      "gsc_priority_coverage": {
+        "total": 20,
+        "with_page": 20,
+        "with_parts": 20,
+        "with_buy_option": 20,
+        "models": [
+          {
+            "model": "BG 86",
+            "tier": "P1",
+            "page": true,
+            "parts": 169,
+            "buyable_parts": 132
+          },
+          {
+            "model": "MS 201",
+            "tier": "P1",
+            "page": true,
+            "parts": 303,
+            "buyable_parts": 215
+          },
+          {
+            "model": "MS 200",
+            "tier": "P1",
+            "page": true,
+            "parts": 260,
+            "buyable_parts": 216
+          },
+          {
+            "model": "BR 600",
+            "tier": "P1",
+            "page": true,
+            "parts": 239,
+            "buyable_parts": 172
+          },
+          {
+            "model": "MS 210",
+            "tier": "P1",
+            "page": true,
+            "parts": 276,
+            "buyable_parts": 234
+          },
+          {
+            "model": "MS 440",
+            "tier": "P1",
+            "page": true,
+            "parts": 277,
+            "buyable_parts": 238
+          },
+          {
+            "model": "MS 261",
+            "tier": "P1",
+            "page": true,
+            "parts": 358,
+            "buyable_parts": 264
+          },
+          {
+            "model": "BR 500",
+            "tier": "P2",
+            "page": true,
+            "parts": 242,
+            "buyable_parts": 169
+          },
+          {
+            "model": "MS 880",
+            "tier": "P2",
+            "page": true,
+            "parts": 276,
+            "buyable_parts": 203
+          },
+          {
+            "model": "MS 362",
+            "tier": "P2",
+            "page": true,
+            "parts": 389,
+            "buyable_parts": 278
+          },
+          {
+            "model": "MS 170",
+            "tier": "P2",
+            "page": true,
+            "parts": 248,
+            "buyable_parts": 203
+          },
+          {
+            "model": "MS 461",
+            "tier": "P2",
+            "page": true,
+            "parts": 263,
+            "buyable_parts": 217
+          },
+          {
+            "model": "FS 80",
+            "tier": "P2",
+            "page": true,
+            "parts": 424,
+            "buyable_parts": 357
+          },
+          {
+            "model": "BR 800",
+            "tier": "P2",
+            "page": true,
+            "parts": 182,
+            "buyable_parts": 124
+          },
+          {
+            "model": "FS 100",
+            "tier": "P3",
+            "page": true,
+            "parts": 252,
+            "buyable_parts": 207
+          },
+          {
+            "model": "MS 390",
+            "tier": "P3",
+            "page": true,
+            "parts": 213,
+            "buyable_parts": 193
+          },
+          {
+            "model": "MS 250",
+            "tier": "P3",
+            "page": true,
+            "parts": 276,
+            "buyable_parts": 238
+          },
+          {
+            "model": "FS 90",
+            "tier": "P3",
+            "page": true,
+            "parts": 412,
+            "buyable_parts": 327
+          },
+          {
+            "model": "MS 181",
+            "tier": "P3",
+            "page": true,
+            "parts": 242,
+            "buyable_parts": 192
+          },
+          {
+            "model": "MS 361",
+            "tier": "P3",
+            "page": true,
+            "parts": 278,
+            "buyable_parts": 239
+          }
+        ]
+      }
+    }
+  },
+  "divergence": {
+    "ebay_active_offers_production_minus_repo": 2707,
+    "ebay_unique_parts_production_minus_repo": 2343,
+    "explanation": "De productiestore is de meetbasis. Een positief verschil betekent dat de repository-copy aanbiedingen mist die productie al publiceert; een negatief verschil betekent dat de repository nieuwere aanbiedingen heeft die nog niet gepubliceerd zijn."
+  },
+  "wave_delta": null,
+  "conclusions": [
+    "De productiestore en de repository-copy verschillen met 2707 ACTIVE eBay-aanbiedingen; elke delta-claim moet daarom op productie worden gemeten."
+  ]
+}

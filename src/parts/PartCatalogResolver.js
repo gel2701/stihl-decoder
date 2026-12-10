@@ -58,6 +58,8 @@ let cachedFitmentsByModelMap = null;
 let cachedConfigurations = null;
 let cachedSupersessionsMap = null;
 let cachedVariantToBaseMap = null;
+let cachedPartSummarySourceMap = null;
+let cachedPartCompatSummaryMap = new Map();
 let cachedVariantNames = null;
 
 function loadDefaultSupersessionsData() {
@@ -573,8 +575,98 @@ export const MULTILINGUAL_TECHNICAL_SYNONYMS = {
   'simmerring': 'oil seal',
   'wellendichtringe': 'oil seal',
   'kugellager': 'ball bearing',
-  'nadellager': 'needle bearing'
+  'nadellager': 'needle bearing',
+  'rillenkugellager': 'grooved ball bearing',
+  'ontstekingsspoel': 'ignition coil',
+  'zündspule': 'ignition coil',
+  'zundspule': 'ignition coil',
+  'trekstarter': 'recoil starter',
+  'repeteerstarter': 'recoil starter',
+  'anwerfer': 'recoil starter',
+  'seilzugstarter': 'recoil starter',
+  'handstarter': 'rewind starter',
+  'koppelingstrommel': 'clutch drum',
+  'kupplungstrommel': 'clutch drum',
+  'wormwiel': 'worm gear',
+  'schnecke': 'worm gear',
+  'inlaatspruitstuk': 'intake manifold',
+  'ansaugstutzen': 'intake manifold',
+  'starterklink': 'starter pawl',
+  'sperrklinke': 'starter pawl',
+  'kettingspanner': 'chain tensioner',
+  'kettenspanner': 'chain tensioner',
+  'zuigerset': 'piston kit',
+  'kolbensatz': 'piston kit',
+  'onderhoudsset': 'service kit',
+  'kabelboom': 'wiring harness',
+  'trillingsdemper': 'annular buffer',
+  'oliekeerring': 'oil seal',
+  'groefkogellager': 'grooved ball bearing',
+  'regelmembraan': 'metering diaphragm',
+  'pompmembraan': 'pump diaphragm',
+  'cilinderpakking': 'cylinder gasket',
+  'uitlaatpakking': 'muffler gasket',
+  'drijfstang': 'connecting rod',
+  'pleuel': 'connecting rod',
+  'pleuelstange': 'connecting rod'
 };
+
+const SEARCH_EQUIVALENCE_CLUSTERS = [];
+const TERM_TO_CLUSTER_MAP = new Map();
+
+function buildSearchEquivalenceIndex() {
+  if (SEARCH_EQUIVALENCE_CLUSTERS.length > 0) return;
+  const glossaryTerms = typeof PartNameNormalizer.getGlossaryTerms === 'function' ? PartNameNormalizer.getGlossaryTerms() : [];
+  const addDiacriticVariants = (s) => {
+    const lc = String(s || '').trim().toLowerCase();
+    if (!lc) return [];
+    const plain = lc.replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ß/g, 'ss');
+    return plain !== lc ? [lc, plain] : [lc];
+  };
+
+  for (const entry of glossaryTerms) {
+    const cluster = new Set();
+    for (const term of [entry.nl, ...(entry.en || []), ...(entry.de || [])]) {
+      for (const variant of addDiacriticVariants(term)) {
+        cluster.add(variant);
+      }
+    }
+    const clusterArr = Array.from(cluster);
+    if (clusterArr.length > 0) {
+      SEARCH_EQUIVALENCE_CLUSTERS.push(clusterArr);
+      for (const alias of clusterArr) {
+        if (!TERM_TO_CLUSTER_MAP.has(alias)) {
+          TERM_TO_CLUSTER_MAP.set(alias, clusterArr);
+        }
+        if (entry.en && entry.en[0] && !MULTILINGUAL_TECHNICAL_SYNONYMS[alias] && alias !== entry.en[0].toLowerCase()) {
+          MULTILINGUAL_TECHNICAL_SYNONYMS[alias] = entry.en[0].toLowerCase();
+        }
+      }
+    }
+  }
+}
+buildSearchEquivalenceIndex();
+
+function resolveEquivalentSearchTerms(componentTerm) {
+  const clean = String(componentTerm || '').trim().toLowerCase();
+  const plain = clean.replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ß/g, 'ss');
+  const translated = MULTILINGUAL_TECHNICAL_SYNONYMS[clean] ||
+    MULTILINGUAL_TECHNICAL_SYNONYMS[plain] ||
+    (clean.split(/\s+/).map(t => MULTILINGUAL_TECHNICAL_SYNONYMS[t]).filter(Boolean)[0]) ||
+    null;
+  const directCluster = TERM_TO_CLUSTER_MAP.get(clean) ||
+    TERM_TO_CLUSTER_MAP.get(plain) ||
+    (translated ? TERM_TO_CLUSTER_MAP.get(translated.toLowerCase()) : null);
+  const terms = new Set([clean]);
+  if (translated) terms.add(translated.toLowerCase());
+  if (directCluster) {
+    for (const a of directCluster) terms.add(a);
+  }
+  return {
+    translated,
+    terms: Array.from(terms).filter(t => t.length >= 2)
+  };
+}
 
 export class PartCatalogResolver {
   constructor(partsCatalog = null, fitments = null) {
@@ -844,7 +936,7 @@ export class PartCatalogResolver {
     const fitments = cachedFitmentsByPartMap?.get(canonicalPartNo) || [];
 
     const modelMap = new Map();
-    for (const f of fitments) {
+    const fitmentSecStates = fitments.map((f) => {
       const mId = f.canonical_model_id;
       if (!modelMap.has(mId)) {
         modelMap.set(mId, {
@@ -864,7 +956,8 @@ export class PartCatalogResolver {
       for (const rs of secState.resolved_sections) {
         if (rs.section_name) mEntry.sections.add(rs.section_name);
       }
-    }
+      return secState;
+    });
 
     const compatibleModels = Array.from(modelMap.values()).map(m => ({
       model_id: m.model_id,
@@ -886,8 +979,8 @@ export class PartCatalogResolver {
       fitment_count: fitments.length,
       compatible_models: compatibleModels,
       technical_profile: techProfile,
-      fitments: fitments.map(f => {
-        const secState = SectionResolutionRegistry.resolveFitmentSections(f);
+      fitments: fitments.map((f, idx) => {
+        const secState = fitmentSecStates[idx];
         const isRealPos = PartNormalizer.isMeaningfulDiagramPosition(f.diagram_position);
         return {
           fitment_id: secState.fitment_id,
@@ -912,6 +1005,64 @@ export class PartCatalogResolver {
         };
       })
     };
+  }
+
+  /**
+   * Lightweight cached summary of compatible_models and primary section for default catalog parts.
+   * Used by search result enrichment so listing cards avoid rebuilding full fitment + technical profiles.
+   */
+  static getPartCompatibilitySummary(rawPartNumber) {
+    const canonicalPartNo = PartNormalizer.normalizePartNumber(rawPartNumber);
+    if (!canonicalPartNo) return null;
+    loadDefaultPartsData();
+    if (cachedPartSummarySourceMap !== cachedFitmentsByPartMap) {
+      cachedPartCompatSummaryMap = new Map();
+      cachedPartSummarySourceMap = cachedFitmentsByPartMap;
+    }
+    if (cachedPartCompatSummaryMap.has(canonicalPartNo)) {
+      return cachedPartCompatSummaryMap.get(canonicalPartNo);
+    }
+    const fitments = cachedFitmentsByPartMap?.get(canonicalPartNo) || [];
+    const modelMap = new Map();
+    let primarySection = null;
+    for (const f of fitments) {
+      const mId = f.canonical_model_id;
+      if (!modelMap.has(mId)) {
+        modelMap.set(mId, {
+          model_id: mId,
+          model_name: mId.replace(/_/g, ' ').toUpperCase(),
+          variants: [],
+          configurations: [],
+          sections: [],
+          fitment_count: 0,
+          _v: new Set(),
+          _c: new Set(),
+          _s: new Set()
+        });
+      }
+      const mEntry = modelMap.get(mId);
+      mEntry.fitment_count++;
+      if (f.variant_key && f.variant_key !== 'base') mEntry._v.add(f.variant_key);
+      if (f.configuration_name) mEntry._c.add(f.configuration_name);
+      const secState = SectionResolutionRegistry.resolveFitmentSections(f);
+      for (const rs of secState.resolved_sections) {
+        if (rs.section_name) {
+          mEntry._s.add(rs.section_name);
+          if (!primarySection) primarySection = rs.section_name;
+        }
+      }
+    }
+    const compatibleModels = Array.from(modelMap.values()).map(m => ({
+      model_id: m.model_id,
+      model_name: m.model_name,
+      variants: Array.from(m._v),
+      configurations: Array.from(m._c),
+      sections: Array.from(m._s),
+      fitment_count: m.fitment_count
+    }));
+    const summary = { compatible_models: compatibleModels, primary_section: primarySection };
+    cachedPartCompatSummaryMap.set(canonicalPartNo, summary);
+    return summary;
   }
 
   /**
@@ -1569,25 +1720,43 @@ export class PartCatalogResolver {
       ? qClean
       : (modelExtraction && modelExtraction.component_query ? modelExtraction.component_query.toLowerCase() : qClean);
 
-    // Resolve synonym
-    const translated = MULTILINGUAL_TECHNICAL_SYNONYMS[componentTerm] ||
-      (componentTerm.split(/\s+/).map(t => MULTILINGUAL_TECHNICAL_SYNONYMS[t]).filter(Boolean)[0]) ||
-      null;
+    // Resolve multilingual EN/DE/NL equivalence terms
+    const { translated, terms: equivalentTerms } = resolveEquivalentSearchTerms(componentTerm);
+    const termRegexes = equivalentTerms.map(t => {
+      const esc = t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return {
+        term: t,
+        leadWordRe: new RegExp(`^${esc}(?:\\s|$)`, 'i'),
+        boundaryRe: new RegExp(`\\b${esc}\\b`, 'i')
+      };
+    });
 
     function scorePart(part, term, trans, isModel) {
-      const name = (part.part_name || '').toLowerCase();
+      const nameRaw = (part._nameRawLower !== undefined)
+        ? part._nameRawLower
+        : (part._nameRawLower = (part.part_name || '').toLowerCase());
+      const nameNl = (part._nameNlLower !== undefined)
+        ? part._nameNlLower
+        : (part._nameNlLower = (part.part_name_normalized || PartNameNormalizer.normalizeDisplayName(part.part_name, part.part_number) || '').toLowerCase());
       let score = 0;
-      const primary = trans || term;
-      const secondary = trans ? term : null;
 
-      if (name === primary || (secondary && name === secondary)) {
-        score += 500;
-      } else if (name.startsWith(primary) || (secondary && name.startsWith(secondary))) {
-        score += 300;
-      } else if (new RegExp(`\\b${primary}\\b`, 'i').test(name) || (secondary && new RegExp(`\\b${secondary}\\b`, 'i').test(name))) {
-        score += 200;
-      } else if (name.includes(primary) || (secondary && name.includes(secondary))) {
-        score += 80;
+      for (const { term: cand, leadWordRe, boundaryRe } of termRegexes) {
+        const inRaw = nameRaw.includes(cand);
+        const inNl = nameNl.includes(cand);
+        if (!inRaw && !inNl) continue;
+        let candScore = 0;
+        if (nameRaw === cand || nameNl === cand) {
+          candScore = 500;
+        } else if ((inRaw && leadWordRe.test(nameRaw)) || (inNl && leadWordRe.test(nameNl))) {
+          candScore = 320;
+        } else if ((inRaw && nameRaw.startsWith(cand)) || (inNl && nameNl.startsWith(cand))) {
+          candScore = 280;
+        } else if ((inRaw && boundaryRe.test(nameRaw)) || (inNl && boundaryRe.test(nameNl))) {
+          candScore = 200;
+        } else {
+          candScore = 80;
+        }
+        if (candScore > score) score = candScore;
       }
 
       if (score === 0) return 0;
@@ -1596,11 +1765,13 @@ export class PartCatalogResolver {
         score += 150;
       }
 
-      const isHardwareSearch = /screw|schroef|schraube|nut|moer|mutter|washer|ring|scheibe/i.test(term) || (trans && /screw|nut|washer/i.test(trans));
+      const isHardwareSearch = /screw|schroef|schraube|nut|moer|mutter|washer|ring|scheibe|bolt|bout|rivet|klinknagel|bearing|lager|pin\b|pen\b|circlip|borgveer/i.test(term) ||
+        (trans && /screw|nut|washer|bolt|rivet|bearing|pin|circlip/i.test(trans));
       if (!isHardwareSearch) {
-        if (/^(pan head|hex|collar|self-tapping|spline|cheese head|countersunk|fillister|flat head|slotted)?\s*screw\b/i.test(name) ||
-            /^(hex|lock|square|collar|flange)?\s*nut\b/i.test(name) ||
-            /^(flat|spring|washer|circlip|snap ring)\b/i.test(name)) {
+        if (/^(pan head|hex|collar|self-tapping|spline|cheese head|countersunk|fillister|flat head|slotted)?\s*screw\b/i.test(nameRaw) ||
+            /^(hex|lock|square|collar|flange)?\s*nut\b/i.test(nameRaw) ||
+            /^(flat|spring|washer|circlip|snap ring)\b/i.test(nameRaw) ||
+            /^(torxschroef|zelftappende|bolkopschroef|zeskantschroef|kraagschroef|zeskantmoer|kraagmoer|sluitring|borgveer|veerring)\b/i.test(nameNl)) {
           score -= 40;
         }
       }

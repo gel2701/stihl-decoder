@@ -28,7 +28,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { getGermanLegalProfile, getGermanLegalBlockers } from '../src/legal/germanLegalProfile.js';
-import { DE_PILOT_MODELS } from '../src/i18n/dePublication.js';
+import { DE_PILOT_MODELS, getDePublishedModels, getDeModelPath, getDeModelPartsPath } from '../src/i18n/dePublication.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -268,17 +268,26 @@ async function mapLimited(items, limit, worker) {
   return results;
 }
 
-function modelPath(slug) {
-  const category = {
-    'ms-170': 'kettingzagen', 'ms-180': 'kettingzagen', 'ms-211': 'kettingzagen', 'ms-230': 'kettingzagen',
-    'ms-240': 'kettingzagen', 'ms-250': 'kettingzagen', 'ms-260': 'kettingzagen', 'ms-261': 'kettingzagen',
-    'ms-361': 'kettingzagen', 'ms-362': 'kettingzagen', '044': 'kettingzagen', 'ms-440': 'kettingzagen',
-    '046': 'kettingzagen', 'ms-461': 'kettingzagen', 'ms-660': 'kettingzagen',
-    'fs-55': 'bosmaaiers', 'fs-100': 'bosmaaiers', 'fs-130': 'bosmaaiers', 'fs-240': 'bosmaaiers', 'fs-350': 'bosmaaiers',
-    'hs-45': 'heggenscharen',
-    'bg-56': 'bladblazers', 'bg-86': 'bladblazers', 'br-600': 'bladblazers'
-  }[slug] || 'kettingzagen';
-  return `/de/${category}/${slug}/`;
+// Category per pilot model. Kept in this audit because the pilot list carries no
+// category; tests/de6_international_seo.test.js asserts that the sitemap lists every
+// pilot model, so a model added without a category here fails there first.
+/**
+ * German paths per published model, taken from the German publication module and
+ * the canonical database. A hardcoded slug→category map used to live here and
+ * silently produced `/de/<category>/<slug>/` for known slugs and `null` for the
+ * rest, so a new batch turned into a request for "www.stihldecoder.nlnull".
+ *
+ * @param {Object} database
+ * @returns {Map<string, {model: string, parts: string}>}
+ */
+function buildGermanPaths(database) {
+  const paths = new Map();
+  for (const model of getDePublishedModels(database)) {
+    const modelPath = getDeModelPath(model);
+    const partsPath = getDeModelPartsPath(model);
+    if (modelPath && partsPath) paths.set(model.slug, { model: modelPath, parts: partsPath });
+  }
+  return paths;
 }
 
 async function main() {
@@ -312,32 +321,67 @@ async function main() {
     record(`production.${name}.status`, responses[name].ok, `HTTP ${responses[name].status} voor ${pathname}`);
   }
 
+  // After the owner opens the German indexation every public surface keeps its
+  // own index contract: search results stay noindex, and only pages with a real
+  // Dutch twin carry hreflang alternates. Before approval everything is noindex
+  // without alternates.
+  const deIndexApproved = process.env.DE_INDEX_APPROVED === 'true';
+  const surfaceIndexRules = {
+    home: { indexable: true, alternatesAtLeast: 2 },
+    search: { indexable: false, alternatesAtLeast: 0 },
+    decoder: { indexable: true, alternatesAtLeast: 0 },
+    // DE-7: no hreflang on the legal hub, because the only Dutch equivalent
+    // (/privacy/) answers noindex and a derived /de/privacy does not exist.
+    legalHub: { indexable: true, alternatesAtLeast: 0 },
+    imprint: { indexable: true, alternatesAtLeast: 0 },
+    privacy: { indexable: true, alternatesAtLeast: 0 }
+  };
   for (const name of ['home', 'search', 'decoder', 'legalHub', 'imprint', 'privacy']) {
     const response = responses[name];
     if (!response.ok) continue;
     record(`production.${name}.canonical`, getCanonical(response.html) === `${BASE_URL}${surfaces[name]}`,
       `canonical ${getCanonical(response.html)}`);
-    record(`production.${name}.noindex`, isNoindex(response.html, response.headers),
-      'Duitse pagina moet noindex zijn zolang DE_INDEX_APPROVED=false');
-    record(`production.${name}.no_alternates`, countAlternateLinks(response.html) === 0,
-      'geen hreflang-alternates naar noindex-tweeling');
+    const rule = surfaceIndexRules[name] || { indexable: true, alternatesAtLeast: 0 };
+    const expectIndexable = deIndexApproved && rule.indexable;
+    const pageNoindex = isNoindex(response.html, response.headers);
+    record(`production.${name}.index_state`, expectIndexable ? !pageNoindex : pageNoindex,
+      expectIndexable
+        ? 'Duitse pagina is indexeerbaar na vrijgave'
+        : `Duitse pagina is noindex (${deIndexApproved ? 'bewuste SEO-keuze' : 'gate gesloten'})`);
+    const alternates = countAlternateLinks(response.html);
+    const expectedAlternates = deIndexApproved ? rule.alternatesAtLeast : 0;
+    record(`production.${name}.alternates`,
+      expectedAlternates === 0 ? alternates === 0 : alternates >= expectedAlternates,
+      expectedAlternates === 0
+        ? `geen hreflang-alternates verwacht (gevonden: ${alternates})`
+        : `${alternates} hreflang-alternates, minimaal ${expectedAlternates} verwacht`);
   }
 
   const sitemap = await fetchPage(`${BASE_URL}/sitemap.xml`, { timeoutMs: 45000 });
+  const germanSitemap = await fetchPage(`${BASE_URL}/de/sitemap.xml`, { timeoutMs: 45000 });
   const sitemapLocCount = countMatches(sitemap.html, /<loc>/g);
-  const sitemapDeCount = countMatches(sitemap.html, /https:\/\/[^<]*\/de\//g);
+  // /sitemap.xml is a sitemap index since DE-6; the German URLs live in /de/sitemap.xml.
+  const sitemapDeCount = countMatches(germanSitemap.html, /https:\/\/[^<]*\/de\//g);
   record('production.sitemap.status', sitemap.ok, `HTTP ${sitemap.status}, ${sitemapLocCount} URLs`);
-  record('production.sitemap.no_de_urls', sitemapDeCount === 0,
-    `${sitemapDeCount} Duitse URL('s) in de sitemap terwijl de gate gesloten is`);
+  record('production.sitemap.de_urls',
+    deIndexApproved ? sitemapDeCount >= 24 : sitemapDeCount === 0,
+    deIndexApproved
+      ? `${sitemapDeCount} Duitse URL('s) in de sitemap na vrijgave`
+      : `${sitemapDeCount} Duitse URL('s) in de sitemap terwijl de gate gesloten is`);
 
   const robots = await fetchPage(`${BASE_URL}/robots.txt`);
   record('production.robots.status', robots.ok, `HTTP ${robots.status}`);
   record('production.robots.sitemap', robots.html.includes(`${BASE_URL}/sitemap.xml`), 'robots verwijst naar de sitemap');
 
   // German pilot pages: render a model page and its parts page for every pilot.
+  const germanPaths = buildGermanPaths(readJson('data/stihl_database.json') || {});
   const pilotPages = await mapLimited(DE_PILOT_MODELS, 4, async (entry) => {
-    const modelPathname = modelPath(entry.slug);
-    const partsPathname = `${modelPathname}ersatzteile/`;
+    const paths = germanPaths.get(entry.slug) || null;
+    if (!paths) {
+      return { slug: entry.slug, model: { status: 0, reason: 'GERMAN_PATH_UNKNOWN' }, parts: { status: 0, reason: 'GERMAN_PATH_UNKNOWN' } };
+    }
+    const modelPathname = paths.model;
+    const partsPathname = paths.parts;
     const model = await fetchPage(`${BASE_URL}${modelPathname}`);
     const parts = await fetchPage(`${BASE_URL}${partsPathname}`);
     return {

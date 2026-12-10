@@ -15,7 +15,8 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 import { PartNormalizer } from '../parts/PartNormalizer.js';
-import { TwoGateVerifier, VALID_OFFER_STATUSES } from './TwoGateVerifier.js';
+import { evaluateMarketShipping, readMarketShippingFact } from './MarketContext.js';
+import { TwoGateVerifier, VALID_OFFER_STATUSES, classifyPackagingFromText } from './TwoGateVerifier.js';
 import {
   AMAZON_MATCH_TYPES,
   COMMERCIAL_TIERS,
@@ -58,16 +59,67 @@ function parseOptionalLimit(value) {
   return Number.isFinite(parsed) && parsed >= 0 ? parsed : null;
 }
 
-function isOfferDeliverable(offer) {
-  if (!offer || offer.status !== 'ACTIVE') return false;
+/**
+ * Phase DE-10 — market-bound delivery gate.
+ *
+ * One offer can be buyable in one market and not in the other. The Dutch market
+ * keeps its existing rule so no valid Dutch proof is invalidated. The German
+ * market accepts an Amazon.de offer only when the German delivery fact is
+ * confirmed by the shared market context (`ships_to_de` plus evidence or a
+ * verification timestamp). A Dutch proof is never a German proof, and a German
+ * proof is never required for a Dutch page.
+ *
+ * @param {Object} offer
+ * @param {'NL'|'DE'} [marketCode='NL']
+ * @returns {boolean}
+ */
+/**
+ * German delivery evidence for the Amazon marketplace is a 30-day fact, in line
+ * with every other German delivery proof in the project. Expired proof fails
+ * closed: the German buy button disappears instead of showing a claim that is
+ * no longer supported. A refresh re-records the fact.
+ */
+export const MAX_GERMAN_EVIDENCE_AGE_MS = 30 * 24 * 60 * 60 * 1000;
+
+/**
+ * @param {Object} offer
+ * @param {number} [now]
+ * @returns {boolean}
+ */
+export function isGermanDeliveryFactFresh(offer, now = Date.now()) {
+  const fact = readMarketShippingFact(offer, 'DE');
+  const raw = fact.verified_at
+    || (offer && offer.shipping_evidence_de && offer.shipping_evidence_de.checked_at)
+    || (offer && offer.shipping_evidence_de && offer.shipping_evidence_de.confirmed_at)
+    || null;
+  const at = Date.parse(raw || '');
+  if (!Number.isFinite(at)) return false;
+  return (now - at) <= MAX_GERMAN_EVIDENCE_AGE_MS;
+}
+
+export function isOfferConfirmedInMarket(offer, marketCode = 'NL', now = Date.now()) {
+  if (!offer || typeof offer !== 'object') return false;
+  const market = String(marketCode || 'NL').toUpperCase();
+  if (market === 'DE') {
+    if (!isGermanDeliveryFactFresh(offer, now)) return false;
+    return evaluateMarketShipping(offer, 'DE').confirmed === true;
+  }
   const mkt = (offer.marketplace || 'amazon.nl').toLowerCase();
   if (mkt === 'amazon.de') return offer.shipping_to_nl_status === 'SHIPS_TO_NL_CONFIRMED';
   return offer.shipping_to_nl_status !== 'DOES_NOT_SHIP_TO_NL';
 }
 
-function compareOffersBestFirst(a, b, preferredMarketplace = null) {
-  const delivA = isOfferDeliverable(a) ? 0 : 1;
-  const delivB = isOfferDeliverable(b) ? 0 : 1;
+function isOfferDeliverable(offer, marketCode = 'NL') {
+  if (!offer || offer.status !== 'ACTIVE') return false;
+  const market = String(marketCode || 'NL').toUpperCase();
+  const mkt = (offer.marketplace || 'amazon.nl').toLowerCase();
+  if (market === 'DE') return mkt === 'amazon.de' && isOfferConfirmedInMarket(offer, 'DE');
+  return isOfferConfirmedInMarket(offer, 'NL');
+}
+
+function compareOffersBestFirst(a, b, preferredMarketplace = null, marketCode = 'NL') {
+  const delivA = isOfferDeliverable(a, marketCode) ? 0 : 1;
+  const delivB = isOfferDeliverable(b, marketCode) ? 0 : 1;
   if (delivA !== delivB) return delivA - delivB;
   if (preferredMarketplace) {
     const mktA = (a.marketplace || 'amazon.nl').toLowerCase();
@@ -232,12 +284,19 @@ export class VerifiedOfferRegistry {
       }
     }
 
-    // Invariant: German offer cannot be registered as ACTIVE if shipping_to_nl_status !== 'SHIPS_TO_NL_CONFIRMED'
-    if (mkt === 'amazon.de' && requestedStatus === 'ACTIVE' && shippingStatus !== 'SHIPS_TO_NL_CONFIRMED') {
-      return {
-        success: false,
-        errors: [`Cannot register German offer as ACTIVE: shipping_to_nl_status is "${shippingStatus}", but must be "SHIPS_TO_NL_CONFIRMED".`]
-      };
+    // Invariant: a German offer becomes ACTIVE only with a confirmed delivery for
+    // at least one market it serves. A German delivery proof is sufficient; the
+    // Dutch proof stays an alternative so no existing German offer loses status.
+    if (mkt === 'amazon.de' && requestedStatus === 'ACTIVE') {
+      const candidate = { ...offer, marketplace: mkt, shipping_to_nl_status: shippingStatus };
+      const nlConfirmed = isOfferConfirmedInMarket(candidate, 'NL');
+      const deConfirmed = isOfferConfirmedInMarket(candidate, 'DE');
+      if (!nlConfirmed && !deConfirmed) {
+        return {
+          success: false,
+          errors: [`Cannot register German offer as ACTIVE: shipping_to_nl_status is "${shippingStatus}" without a confirmed German delivery fact.`]
+        };
+      }
     }
 
     // Two-Gate Guard: An offer cannot be VERIFIED or ACTIVE if it fails Two-Gate Verification
@@ -294,6 +353,20 @@ export class VerifiedOfferRegistry {
       shipping_evidence_description: offer.shipping_evidence_description || null,
       fulfillment_context: offer.fulfillment_context || null,
       shipping_cost_nl: (typeof offer.shipping_cost_nl === 'number') ? offer.shipping_cost_nl : null,
+      // Phase AMAZON-DE-1: the German delivery fact is a separate fact with its
+      // own evidence, carried through the registry record so the German market
+      // layer can evaluate it. It is never derived from the Dutch facts above and
+      // a bare boolean without evidence stays fail-closed in MarketContext.
+      ships_to_de: offer.ships_to_de === true ? true : (offer.ships_to_de === false ? false : null),
+      shipping_status_de: typeof offer.shipping_status_de === 'string' ? offer.shipping_status_de : null,
+      shipping_evidence_de: (offer.shipping_evidence_de && typeof offer.shipping_evidence_de === 'object' && !Array.isArray(offer.shipping_evidence_de))
+        ? offer.shipping_evidence_de
+        : null,
+      last_shipping_verified_de: typeof offer.last_shipping_verified_de === 'string' ? offer.last_shipping_verified_de : null,
+      shipping_destinations_de: Array.isArray(offer.shipping_destinations_de) ? offer.shipping_destinations_de : null,
+      german_delivery_activation: (offer.german_delivery_activation && typeof offer.german_delivery_activation === 'object')
+        ? offer.german_delivery_activation
+        : null,
       item_price: (typeof offer.item_price === 'number') ? offer.item_price : (typeof offer.price === 'number' ? offer.price : null),
       currency: offer.currency || 'EUR',
       verifiable_evidence_sources: offer.verifiable_evidence_sources || [
@@ -396,11 +469,14 @@ export class VerifiedOfferRegistry {
         }
       }
 
-      // Hard requirement: Shipping to NL confirmed for German marketplace
-      if (targetMarketplace === 'amazon.de' && offer.shipping_to_nl_status !== 'SHIPS_TO_NL_CONFIRMED') {
+      // Market-bound requirement: a German offer needs a confirmed delivery for
+      // at least one market it serves. German proof alone is enough (DE-10).
+      if (targetMarketplace === 'amazon.de'
+        && !isOfferConfirmedInMarket(offer, 'NL')
+        && !isOfferConfirmedInMarket(offer, 'DE')) {
         return {
           success: false,
-          errors: [`Cannot activate German offer: shipping_to_nl_status is "${offer.shipping_to_nl_status || 'UNKNOWN'}", but must be "SHIPS_TO_NL_CONFIRMED".`]
+          errors: [`Cannot activate German offer: shipping_to_nl_status is "${offer.shipping_to_nl_status || 'UNKNOWN'}" and no confirmed German delivery fact exists.`]
         };
       }
     }
@@ -575,8 +651,13 @@ export class VerifiedOfferRegistry {
     if (evidence.shipping_cost_nl !== undefined) offer.shipping_cost_nl = evidence.shipping_cost_nl;
     if (evidence.fulfillment_context !== undefined) offer.fulfillment_context = evidence.fulfillment_context;
 
-    // Failsafe: if German offer is currently ACTIVE and shipping status is not confirmed, automatically demote to VERIFIED
-    if (mkt === 'amazon.de' && shippingStatus !== 'SHIPS_TO_NL_CONFIRMED' && offer.status === 'ACTIVE') {
+    // Failsafe: a German offer is demoted only when it has no confirmed delivery
+    // left for any market. A confirmed German delivery fact keeps it active,
+    // because the Dutch status is not a German requirement (DE-10).
+    if (mkt === 'amazon.de'
+      && shippingStatus !== 'SHIPS_TO_NL_CONFIRMED'
+      && offer.status === 'ACTIVE'
+      && !isOfferConfirmedInMarket(offer, 'DE')) {
       offer.status = 'VERIFIED';
       offer.status_reason = `Demoted to VERIFIED: shipping_to_nl_status changed to "${shippingStatus}".`;
     }
@@ -662,6 +743,57 @@ export class VerifiedOfferRegistry {
   }
 
   /**
+   * Phase DE-10 — ACTIVE offers that are directly buyable in one market.
+   *
+   * The German market evaluates the German marketplace against the German
+   * delivery fact only. The Dutch market keeps the existing rule untouched.
+   * Two-Gate, per-marketplace caps, kill-switches and the production flag stay
+   * in force.
+   *
+   * @param {string} partNumber
+   * @param {'NL'|'DE'} [marketCode='NL']
+   * @returns {Array<Object>}
+   */
+  getActiveOffersForMarket(partNumber, marketCode = 'NL') {
+    const market = String(marketCode || 'NL').toUpperCase();
+    if (market !== 'DE') return this.getActiveOffers(partNumber);
+    if (!this.productionActivationAllowed) return [];
+    const normPart = PartNormalizer.normalizePartNumber(partNumber);
+    if (!normPart) return [];
+    if (this.activeWhitelist && !this.activeWhitelist.has(normPart)) return [];
+
+    const candidates = [...this.getOffers(normPart)]
+      .filter(o => o.status === 'ACTIVE' && o.public_display_blocked !== true)
+      .filter(o => (o.marketplace || this.defaultMarketplace).toLowerCase() === 'amazon.de')
+      .sort((a, b) => compareOffersBestFirst(a, b, 'amazon.de', 'DE'));
+
+    const activeOffers = [];
+    const seenKeys = new Set();
+
+    for (const offer of candidates) {
+      const cleanAsin = String(offer.asin || '').trim().toUpperCase();
+      const dedupeKey = `amazon.de:${cleanAsin}`;
+      if (seenKeys.has(dedupeKey)) continue;
+
+      const maxAllowed = this.getMaxActiveOffersAllowed('amazon.de');
+      if (maxAllowed !== null && Number.isFinite(maxAllowed)) {
+        const countActive = this.listOffers({ status: 'ACTIVE', marketplace: 'amazon.de' }).length;
+        if (countActive > maxAllowed) continue;
+      }
+
+      if (!isOfferConfirmedInMarket(offer, 'DE')) continue;
+
+      const verification = TwoGateVerifier.verifyOffer(offer);
+      if (!verification.passed) continue;
+
+      seenKeys.add(dedupeKey);
+      activeOffers.push(offer);
+    }
+
+    return activeOffers;
+  }
+
+  /**
    * Retrieves an ACTIVE offer eligible for direct product linking on a specific marketplace.
    * Defaults to defaultMarketplace ('amazon.nl').
    * If asin is provided, selects that specific active offer (supporting 1:N multi-offer).
@@ -686,7 +818,7 @@ export class VerifiedOfferRegistry {
     const reqMkt = marketplace ? marketplace.toLowerCase() : null;
     const cleanAsin = asin ? asin.trim().toUpperCase() : null;
     const activeCandidates = this.getOffers(normPart)
-      .filter(o => o.status === 'ACTIVE')
+      .filter(o => o.status === 'ACTIVE' && o.public_display_blocked !== true)
       .filter(o => !reqMkt || (o.marketplace || this.defaultMarketplace).toLowerCase() === reqMkt)
       .filter(o => !cleanAsin || String(o.asin || '').trim().toUpperCase() === cleanAsin)
       .sort((a, b) => compareOffersBestFirst(a, b, reqMkt || this.defaultMarketplace));
@@ -736,7 +868,7 @@ export class VerifiedOfferRegistry {
     }
 
     const candidateOffers = [...this.getOffers(normPart)]
-      .filter(o => o.status === 'ACTIVE')
+      .filter(o => o.status === 'ACTIVE' && o.public_display_blocked !== true)
       .sort((a, b) => compareOffersBestFirst(a, b, null));
     const activeOffers = [];
     const seenKeys = new Set();
@@ -885,6 +1017,22 @@ export class VerifiedOfferRegistry {
       const directUrl = `https://${activeOffer.marketplace}/dp/${activeOffer.asin}?tag=${encodeURIComponent(tag)}`;
       const taxonomy = VerifiedOfferRegistry.getTaxonomyDisplayMeta(activeOffer);
       const isAmazonListingCompatible = activeOffer.evidence_classification === 'AMAZON_LISTING_COMPATIBLE';
+      const isGenuineOem = activeOffer.oem_brand_classification === 'GENUINE_STIHL' || /^stihl$/i.test(String(activeOffer.brand || '').trim());
+      const pkgInfo = classifyPackagingFromText(activeOffer.product_title || '', activeOffer);
+      const pkgClass = pkgInfo.package_class || 'SINGLE_UNIT';
+      const pkgQty = Number(activeOffer.package_quantity) > 1 ? Number(activeOffer.package_quantity) : (pkgInfo.detected_quantity || 1);
+      const cleanNlBase = String(params.partName || activeOffer.part_name_normalized || '').replace(/^(?:genuine\s+|origineel\s+)?stihl\s+/i, '').replace(new RegExp(`^${canonicalPart}\\s*`, 'i'), '').trim();
+      const baseNlLower = (cleanNlBase || 'onderdeel').charAt(0).toLowerCase() + (cleanNlBase || 'onderdeel').slice(1);
+      const pkgTag = pkgClass === 'SERVICE_KIT'
+        ? 'onderhoudsset'
+        : (pkgClass === 'REPAIR_KIT' ? 'reparatieset' : (pkgQty > 1 ? `${baseNlLower} (${pkgQty}-pack)` : baseNlLower));
+      const brandClean = activeOffer.brand && !/^stihl$/i.test(String(activeOffer.brand).trim()) ? String(activeOffer.brand).trim() : '';
+      const displayTitleNl = isGenuineOem
+        ? `Origineel STIHL ${pkgTag} – ${formattedPart}`
+        : `${brandClean ? `${brandClean} ` : ''}passend ${pkgTag} – ${formattedPart}`;
+      const consolidatedLabel = pkgClass === 'SERVICE_KIT'
+        ? 'Bekijk onderhoudsset op Amazon'
+        : (isGenuineOem ? 'Bekijk origineel product op Amazon' : 'Bekijk passend alternatief op Amazon');
 
       const itemPrice = (typeof activeOffer.item_price === 'number')
         ? activeOffer.item_price
@@ -910,13 +1058,21 @@ export class VerifiedOfferRegistry {
         offer_type: 'MANUAL_ASIN',
         match_type: AMAZON_MATCH_TYPES.MANUAL_ASIN,
         is_verified: true,
+        is_genuine_oem: isGenuineOem,
+        package_class: pkgClass,
+        package_type: activeOffer.package_type || pkgClass,
+        package_quantity: pkgQty,
+        is_multipack: Boolean(activeOffer.is_multipack || pkgQty > 1),
         verification_status: isAmazonListingCompatible ? 'AMAZON_LISTING_COMPATIBLE' : 'VERIFIED_EXACT_MATCH',
         evidence_classification: activeOffer.evidence_classification || null,
         oem_brand_classification: activeOffer.oem_brand_classification,
         manufacturer: activeOffer.manufacturer,
         brand: activeOffer.brand,
         mpn: activeOffer.manufacturer_part_number,
-        title: activeOffer.product_title || `STIHL ${formattedPart}`,
+        title: displayTitleNl,
+        display_title_nl: displayTitleNl,
+        raw_product_title: activeOffer.product_title || null,
+        consolidated_label: consolidatedLabel,
         price: itemPrice,
         item_price: itemPrice,
         shipping_cost_nl: shippingCost,

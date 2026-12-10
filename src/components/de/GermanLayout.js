@@ -24,7 +24,7 @@ import {
 } from '../../affiliate/MarketContext.js';
 import { getPartAffiliateOffers } from '../../search/IntelligentPartsSearchEngine.js';
 import { escapeHtml, translate } from '../../i18n/index.js';
-import { buildAlternatePaths } from '../../i18n/locales.js';
+
 import { getDeRobotsContent, isDeIndexApproved } from '../../i18n/dePublication.js';
 
 /**
@@ -81,6 +81,19 @@ export function renderGermanBreadcrumbs(items = []) {
 }
 
 /**
+ * Ensures one leading and one trailing slash so an alternate URL matches the
+ * canonical form of the page it points at.
+ * @param {string} value
+ * @returns {string}
+ */
+function normalizeAlternatePath(value) {
+  const raw = String(value || '/');
+  const withLeading = raw.startsWith('/') ? raw : `/${raw}`;
+  if (withLeading === '/') return '/';
+  return withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
+}
+
+/**
  * German header with navigation and a language switch back to the Dutch page.
  * @param {Object} params
  * @param {string} params.neutralPath Dutch path of the equivalent page
@@ -94,10 +107,7 @@ function renderHeader({ neutralPath = '/' }) {
       <a href="/de/" class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-lg bg-orange-600 flex items-center justify-center font-black text-xl text-white shadow-lg shadow-orange-600/30">S</div>
         <div>
-          <span class="text-lg font-bold tracking-tight text-white flex flex-wrap items-center gap-2">
-            STIHL Decoder
-            <span class="text-2xs font-mono font-medium px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-400 border border-orange-500/30">${escapeHtml(translate('de-DE', 'common.previewBadge'))}</span>
-          </span>
+          <span class="text-lg font-bold tracking-tight text-white">STIHL Decoder</span>
           <p class="text-2xs text-gray-400">Seriennummern, Ersatzteile &amp; Quellenlage</p>
         </div>
       </a>
@@ -162,7 +172,13 @@ export function renderGermanDocument({
   // hreflang may only point at indexable twins. While the German pages are
   // noindex the alternate set stays closed on both sides, so the Dutch head
   // never advertises an unapproved German URL.
-  const alternates = existsInBothLanguages && isDeIndexApproved() ? buildAlternatePaths(neutralPath) : null;
+  //
+  // The German alternate is the page's own path, never a path derived from the
+  // Dutch one: German parts pages live under "/ersatzteile/", so a derived
+  // "/de/.../onderdelen/" would advertise a URL that does not exist.
+  const alternates = existsInBothLanguages && isDeIndexApproved()
+    ? { 'nl-NL': normalizeAlternatePath(neutralPath), 'de-DE': path }
+    : null;
   const robots = robotsContent || getDeRobotsContent();
   const seoMetaHtml = renderSeoMeta({
     title,
@@ -290,7 +306,9 @@ export function renderGermanShippingSearchNotice(searchOffers = []) {
  */
 export function renderGermanOfferBlock({ partNumber, partName = '', compact = false, withDisclosure = true } = {}) {
   if (!isAffiliateOutputEnabled()) return '';
-  const multiOffer = getPartAffiliateOffers(partNumber, partName);
+  // Phase DE-10: ask for offers that are buyable in the German market, so a
+  // confirmed German delivery is enough and a Dutch proof is never required.
+  const multiOffer = getPartAffiliateOffers(partNumber, partName, { market: 'DE' });
   const candidates = Array.isArray(multiOffer?.direct_offers) ? multiOffer.direct_offers : [];
 
   // A direct offer is only usable when its URL is market-conform (right domain,

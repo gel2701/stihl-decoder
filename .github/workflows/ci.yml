@@ -2,12 +2,17 @@ name: CI
 
 on:
   push:
-    branches: [ main, 'feat/**', 'fix/**', 'audit/**', 'automation/**' ]
+    branches: [ main ]
   pull_request:
     branches: [ main ]
-  # Nodig voor de bewijsverversing: een PR die met GITHUB_TOKEN is aangemaakt
-  # start zelf geen pull_request-workflow, dus die job dispatcht CI expliciet.
+  merge_group:
+    types: [ checks_requested ]
+  # Nodig voor geautomatiseerde workflow-PR's (zoals de-evidence-refresh) waar GITHUB_TOKEN geen PR-trigger start.
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   quality-gate:
@@ -23,16 +28,22 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install dependencies (clean checkout)
+      - name: Install dependencies (skip unneeded SQLite seed)
+        env:
+          SKIP_POSTINSTALL_SEED: '1'
         run: npm ci
 
       - name: Run fast affiliate quality gate & cross-manifest check
         run: npm run test:gate
 
-  node-contract-tests:
-    name: node-contract-tests
+  node-contract-shard:
+    name: node-contract-shard (${{ matrix.shard }}/6)
     needs: [quality-gate]
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -43,17 +54,63 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install dependencies (clean checkout)
+      - name: Restore seeded SQLite database cache
+        id: seed-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            data/stihl_database.db
+            data/.seed_stamp.json
+          key: sqlite-seed-v1-${{ hashFiles('data/seed.cjs', 'data/stihl_database.json', 'data/canonical_manifest.json', 'data/parts/**', 'data/parts_catalog.json', 'data/parts_supersessions.json', 'data/parts_section_enrichment.json', 'data/parts_model_configurations.json', 'data/model_part_fitments.json', 'data/part_fitment_evidence.json', 'data/model_part_fitment_section_contexts.json', 'data/part_fitment_scope_resolutions.json', 'data/official_serial_*.json', 'data/harvest/phase54f/accepted_evidence.jsonl') }}
+
+      - name: Install dependencies (seeds SQLite only on cache miss)
         run: npm ci
 
-      - name: Fast quality gate pre-check (<1s)
-        run: npm run test:gate
+      - name: Run contract test shard ${{ matrix.shard }}/6
+        run: node tests/run_current_production_tests.js --shard=${{ matrix.shard }}/6 --summary-out=output/ci-shards/shard-${{ matrix.shard }}.json
 
-      - name: Seed SQLite database from canonical JSON
-        run: node data/seed.cjs
+      - name: Upload shard summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: contract-shard-${{ matrix.shard }}
+          path: output/ci-shards/shard-${{ matrix.shard }}.json
+          retention-days: 5
 
-      - name: Run production contract test suites
-        run: npm test
+  node-contract-tests:
+    name: node-contract-tests
+    needs: [quality-gate, node-contract-shard]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify upstream jobs did not fail or cancel
+        run: |
+          if [ "${{ needs.quality-gate.result }}" != "success" ]; then
+            echo "::error::quality-gate did not succeed (${{ needs.quality-gate.result }})"
+            exit 1
+          fi
+          if [ "${{ needs.node-contract-shard.result }}" != "success" ]; then
+            echo "::error::One or more contract test shards failed (${{ needs.node-contract-shard.result }})"
+            exit 1
+          fi
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Download all 6 contract test shard summaries
+        uses: actions/download-artifact@v4
+        with:
+          pattern: contract-shard-*
+          path: output/ci-shards-downloaded
+          merge-multiple: true
+
+      - name: Aggregate & verify 100% suite inventory execution
+        run: node tests/run_current_production_tests.js --aggregate-dir=output/ci-shards-downloaded --expected-shards=6
 
   trust-audit:
     name: trust-audit
@@ -69,11 +126,16 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install dependencies (clean checkout)
-        run: npm ci
+      - name: Restore seeded SQLite database cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            data/stihl_database.db
+            data/.seed_stamp.json
+          key: sqlite-seed-v1-${{ hashFiles('data/seed.cjs', 'data/stihl_database.json', 'data/canonical_manifest.json', 'data/parts/**', 'data/parts_catalog.json', 'data/parts_supersessions.json', 'data/parts_section_enrichment.json', 'data/parts_model_configurations.json', 'data/model_part_fitments.json', 'data/part_fitment_evidence.json', 'data/model_part_fitment_section_contexts.json', 'data/part_fitment_scope_resolutions.json', 'data/official_serial_*.json', 'data/harvest/phase54f/accepted_evidence.jsonl') }}
 
-      - name: Seed SQLite database from canonical JSON
-        run: node data/seed.cjs
+      - name: Install dependencies (seeds SQLite only on cache miss)
+        run: npm ci
 
       - name: Run public trust claims audit
         run: node scripts/audit_public_trust_claims.mjs
@@ -95,14 +157,39 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install dependencies (clean checkout)
+      - name: Restore seeded SQLite database cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            data/stihl_database.db
+            data/.seed_stamp.json
+          key: sqlite-seed-v1-${{ hashFiles('data/seed.cjs', 'data/stihl_database.json', 'data/canonical_manifest.json', 'data/parts/**', 'data/parts_catalog.json', 'data/parts_supersessions.json', 'data/parts_section_enrichment.json', 'data/parts_model_configurations.json', 'data/model_part_fitments.json', 'data/part_fitment_evidence.json', 'data/model_part_fitment_section_contexts.json', 'data/part_fitment_scope_resolutions.json', 'data/official_serial_*.json', 'data/harvest/phase54f/accepted_evidence.jsonl') }}
+
+      - name: Cache Playwright Chromium binary
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-chromium-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Install dependencies (seeds SQLite only on cache miss)
         run: npm ci
 
-      - name: Seed SQLite database from canonical JSON
-        run: node data/seed.cjs
-
-      - name: Install Playwright Chromium
+      - name: Install Playwright Chromium (cache miss only)
+        if: steps.pw-cache.outputs.cache-hit != 'true'
         run: npx playwright install --with-deps chromium || npx playwright install chromium
+
+      - name: Install Playwright Chromium system deps on cache hit
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium || true
 
       - name: Run Playwright Critical Browser E2E Journeys
         run: npm run test:e2e
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-${{ github.run_id }}
+          path: playwright-report/
+          retention-days: 5

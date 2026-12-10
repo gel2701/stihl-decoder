@@ -195,10 +195,11 @@ test('Phase 54E: Safe Part Name Normalization & Quality Targets', () => {
   assert.strictEqual(PartNameNormalizer.normalizePartName('Stihl 1123 160 2050 Clutch', '11231602050'), 'Koppeling');
   assert.strictEqual(PartNameNormalizer.normalizePartName('Genuine STIHL Air Filter for MS 170', '11301240800'), 'Luchtfilter');
 
-  // Character encoding fixes & fail-closed neutral fallback
-  assert.strictEqual(PartNameNormalizer.normalizePartName('Gasket &#8209; Special', '11230290500'), 'Gasket - Special');
+  // Character encoding fixes & fail-closed neutral fallback (Phase 96 / Wave 6: localized to Pakking)
+  assert.strictEqual(PartNameNormalizer.normalizePartName('Gasket &#8209; Special', '11230290500'), 'Pakking - Speciaal');
   assert.strictEqual(PartNameNormalizer.normalizePartName('Capacitor 0.22 \uFFFD F', '11234000100'), 'Onderdeel 1123 400 0100');
-  assert.strictEqual(PartNameNormalizer.normalizePartName('Stihl Support \uFFFD 25.4Mm', '00001822100'), 'Onderdeel 0000 182 2100');
+  assert.strictEqual(PartNameNormalizer.normalizePartName('Stihl Support \uFFFD 25.4Mm', '99991822100'), 'Onderdeel 9999 182 2100');
+  assert.strictEqual(PartNameNormalizer.normalizePartName('Stihl Support \uFFFD 25.4Mm', '00001822100'), 'Steun Ø 25.4 mm');
 
   // Full catalog quality scan (0 broken encodings, 0 retailer spam)
   const allParts = db.prepare('SELECT part_number, part_name FROM parts').all();
@@ -331,9 +332,10 @@ test('Phase 54E-R1: Supersession Scope Safety & Scoped Applicability', () => {
 test('Phase 54E-R1: Encoding Fail-Closed Hardening & Normalization Idempotence', () => {
   // 1. U+FFFD is never globally mapped to Ø
   const testRaw = 'Stihl Support \uFFFD 25.4Mm';
-  const norm = PartNameNormalizer.normalizePartName(testRaw, '00001822100');
+  const norm = PartNameNormalizer.normalizePartName(testRaw, '99991822100');
   assert.ok(!norm.includes('Ø'), 'U+FFFD must NEVER be mapped to Ø');
-  assert.strictEqual(norm, 'Onderdeel 0000 182 2100', 'Unknown encoding must fail-closed to neutral fallback');
+  assert.strictEqual(norm, 'Onderdeel 9999 182 2100', 'Unknown encoding must fail-closed to neutral fallback');
+  assert.strictEqual(PartNameNormalizer.normalizePartName(testRaw, '00001822100'), 'Steun Ø 25.4 mm', 'Explicit deterministic encoding override resolves 00001822100 cleanly');
 
   // 2. Unknown encoding without part number returns 'STIHL onderdeel'
   assert.strictEqual(PartNameNormalizer.normalizePartName(testRaw), 'STIHL onderdeel');

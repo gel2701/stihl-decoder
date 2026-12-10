@@ -19,10 +19,10 @@ import { PRIMARY_ORIGIN } from '../config.js';
 import { formatPublicTechnicalValue, getPublicTechnicalDisplayState } from '../publicEvidence.js';
 import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
 import { PartNormalizer } from '../parts/PartNormalizer.js';
+import { PartNameNormalizer } from '../parts/PartNameNormalizer.js';
 import { getPartAffiliateOffers } from '../search/IntelligentPartsSearchEngine.js';
 import { renderMultiMarketplaceButtonsHtml } from './MarketplaceButtons.js';
 import { getDeModelPartsPath, isDeIndexApproved } from '../i18n/dePublication.js';
-import { buildAlternatePaths } from '../i18n/locales.js';
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
 
 function renderSafeTechnicalValue(model, field, database, formatter) {
@@ -78,7 +78,9 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
       ? PartCatalogResolver.getSectionsForModel(model, null, autoConfig, database)
       : baseSections);
   const totalPartsCount = sections.reduce((acc, s) => acc + s.parts.length, 0);
-  const allModelSections = PartCatalogResolver.getSectionsForModel(model, null, null, database);
+  const allModelSections = (!requestedConfig && !autoConfig)
+    ? baseSections
+    : PartCatalogResolver.getSectionsForModel(model, null, null, database);
   const catalogTotalPartsCount = configurations.length > 0
     ? configurations.reduce((acc, c) => acc + c.part_count, 0)
     : allModelSections.reduce((acc, s) => acc + s.parts.length, 0);
@@ -91,7 +93,9 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
     { name: 'Onderdelen & Tekeningposities', url: categorySlug ? `/${categorySlug}/${slug}/onderdelen/` : canonicalUrl.replace(baseUrl, '') }
   ];
 
-  const metaDescription = `Bekijk STIHL ${model.model_name} onderdelen, onderdeelnummers, tekeningposities en compatibiliteit. Bekijk carburateur, luchtfilter, bougie, starter en toebehoren. Controleer uitvoering voor u bestelt.`;
+  const metaDescription = isBatteryModel(model)
+    ? `Bekijk STIHL ${model.model_name} onderdelen, onderdeelnummers, tekeningposities en compatibiliteit. Bekijk aandrijving, schakelaar, behuizing en toebehoren voor accugereedschap. Controleer uitvoering voor u bestelt.`
+    : `Bekijk STIHL ${model.model_name} onderdelen, onderdeelnummers, tekeningposities en compatibiliteit. Bekijk carburateur, luchtfilter, bougie, starter en toebehoren. Controleer uitvoering voor u bestelt.`;
 
   const jsonLdData = buildStructuredData({
     pageType: 'model-parts',
@@ -105,11 +109,13 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
   });
 
   // The German parts page only exists for pilot models; hreflang stays closed
-  // until German indexation is approved.
+  // until German indexation is approved. The German alternate is the real
+  // "/ersatzteile/" path: deriving it from the Dutch "/onderdelen/" segment would
+  // advertise a German URL that does not exist (DE-7).
   const dePartsPath = getDeModelPartsPath(model);
   const nlPartsPath = getSafeModelPath(model) ? `${getSafeModelPath(model)}onderdelen/` : null;
   const alternatePaths = isDeIndexApproved() && dePartsPath && nlPartsPath
-    ? buildAlternatePaths(nlPartsPath)
+    ? { 'nl-NL': nlPartsPath, 'de-DE': dePartsPath }
     : null;
 
   const seoMetaHtml = renderSeoMeta({
@@ -181,18 +187,21 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
     </div>
   ` : '';
 
-  // Extract authentic maintenance & wear parts for this model
+  // Extract authentic maintenance & wear parts for this model (drive-context safe)
+  const isBatteryMachine = isBatteryModel(model);
   const wearRules = [
-    { label: 'Bougie', regex: /\b(spark plug|bougie|zündkerze)\b/i },
-    { label: 'Luchtfilter', regex: /\b(air filter|luchtfilter|filterelement|filter element)\b/i },
-    { label: 'Brandstoffilter', regex: /\b(fuel filter|brandstoffilter|pickup body|saugkopf)\b/i },
-    { label: 'Carburateur & Membraan', regex: /\b(carburetor|carburateur|vergaser|diaphragm|stelmengsel)\b/i },
-    { label: 'Maaigarnituur & Maaikop', regex: /\b(mowing head|maaikop|autocut|trimmer head|cutter blade|slagmes|driehoeksmes|maaimes|polycut|durocut|brush knife|grass cutting blade)\b/i },
-    { label: 'Starter & Koord', regex: /\b(starter|starter rope|startkoord|anwerfseil|recoil starter|terugloopveer)\b/i },
-    { label: 'Koppeling & Aandrijving', regex: /\b(clutch|koppeling|chain sprocket|kettingwiel|rim sprocket|drive shaft|pinion)\b/i },
+    ...(!isBatteryMachine ? [
+      { label: 'Bougie', regex: /\b(spark plug|bougie|zündkerze)\b/i },
+      { label: 'Luchtfilter', regex: /\b(air filter|luchtfilter|filterelement|filter element)\b/i },
+      { label: 'Brandstoffilter', regex: /\b(fuel filter|brandstoffilter|zuigkop|brandstofzuigkop|pickup body|saugkopf)\b/i },
+      { label: 'Carburateur & Membraan', regex: /\b(carburetor|carburettor|carburateur|vergaser|diaphragm|membraan|membraanset|stelmengsel)\b/i },
+      { label: 'Starter & Koord', regex: /\b(starter|starter rope|startkoord|anwerfseil|recoil starter|repeteerstarter|trekstarter|handstarter|terugloopveer)\b/i },
+    ] : []),
+    { label: 'Maaigarnituur & Maaikop', regex: /\b(mowing head|maaikop|autocut|trimmer head|cutter blade|slagmes|driehoeksmes|maaimes|snijmes|polycut|durocut|brush knife|grass cutting blade)\b/i },
+    { label: isBatteryMachine ? 'Aandrijving & Kettingwiel' : 'Koppeling & Aandrijving', regex: isBatteryMachine ? /\b(chain sprocket|kettingwiel|rim sprocket|drive shaft|pinion)\b/i : /\b(clutch|koppeling|chain sprocket|kettingwiel|rim sprocket|drive shaft|pinion)\b/i },
     { label: 'Tandwielvet & Smering', regex: /\b(gear grease|vet|lubricant|smeermiddel|gear lubricant)\b/i },
     { label: 'Ketting & Zaagblad', regex: /\b(guide bar|zaagblad|zaagketting|saw chain)\b/i },
-    { label: 'Oliepomp & Smering', regex: /\b(oil pump|oliepomp|worm gear|schnecke)\b/i }
+    { label: 'Oliepomp & Smering', regex: isBatteryMachine ? /\b(oil pump|oliepomp|oliezuigkop|zuigkop|pickup body|saugkopf|worm gear|schnecke)\b/i : /\b(oil pump|oliepomp|worm gear|schnecke)\b/i }
   ];
 
   const maintenanceParts = [];
@@ -239,7 +248,7 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
                 <a href="/onderdeelnummer/${p.part_number}/" class="text-xs font-mono font-semibold text-orange-400 hover:underline whitespace-nowrap">STIHL ${p.part_number_display || p.part_number}</a>
                 <span class="text-3xs font-medium text-gray-400 bg-gray-900 px-2 py-0.5 rounded-md border border-gray-800 truncate max-w-[160px]">${p.wear_label}</span>
               </div>
-              <a href="/onderdeelnummer/${p.part_number}/" class="text-sm font-semibold text-gray-100 hover:text-orange-300 transition block line-clamp-2 mt-2 leading-snug">${p.part_name}</a>
+              <a href="/onderdeelnummer/${p.part_number}/" class="text-sm font-semibold text-gray-100 hover:text-orange-300 transition block line-clamp-2 mt-2 leading-snug">${p.part_name_normalized || PartNameNormalizer.normalizeDisplayName(p.part_name, p.part_number)}</a>
               <div class="text-2xs text-gray-400 mt-1">${cardSection ? `Sectie: ${cardSection}` : 'Onderhoudsselectie'}</div>
             </div>
             <div class="pt-2.5 border-t border-gray-800/70 space-y-2">
@@ -334,7 +343,7 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
                         <a href="/onderdeelnummer/${p.part_number}/" class="hover:underline" onclick="${clickHandler}">${p.part_number_display || p.part_number}</a>
                       </td>
                       <td class="py-2 px-3 text-gray-200">
-                        <a href="/onderdeelnummer/${p.part_number}/" class="hover:text-orange-300 hover:underline transition" onclick="${clickHandler}">${p.part_name}</a>
+                        <a href="/onderdeelnummer/${p.part_number}/" class="hover:text-orange-300 hover:underline transition" onclick="${clickHandler}">${p.part_name_normalized || PartNameNormalizer.normalizeDisplayName(p.part_name, p.part_number)}</a>
                         ${(p.is_indexable && p.commercial_tier === 'COMMERCIAL_HIGH') ? `<a href="/onderdeelnummer/${p.part_number}/" class="ml-2 text-3xs font-mono text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20 hover:border-emerald-400 transition whitespace-nowrap" onclick="${clickHandler}">Onderdeelgids →</a>` : ''}
                         ${p.configuration_name ? `<span class="ml-2 text-2xs font-mono text-gray-400 bg-gray-950 px-1.5 py-0.5 rounded border border-gray-800">${p.configuration_name}</span>` : ''}
                       </td>
@@ -377,6 +386,7 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
         </div>
       </a>
       <div class="flex items-center gap-3 text-xs">
+        ${alternatePaths ? `<a href="${dePartsPath}" hreflang="de-DE" lang="de" class="text-gray-300 font-bold hover:text-white transition">Deutsch</a>` : ''}
         <a href="/onderdelen/" class="text-gray-300 hover:text-white transition hidden sm:inline">
           Centrale Onderdelenzoeker
         </a>
@@ -634,6 +644,10 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
             offerReference = null;
           }
           var isTest = automated || window.location.search.indexOf('test=1') !== -1 || Boolean(data && data.is_test);
+          var offerPosition = (data && data.offer_position != null) ? Number(data.offer_position) : null;
+          var linkType = (data && data.link_type) || ((data && data.offer_type === 'SEARCH_LINK') ? ('SEARCH_' + 'FALLBACK') : 'DIRECT_OFFER');
+          var isGenuineOem = (data && typeof data.is_genuine_oem === 'boolean') ? data.is_genuine_oem : (data && data.condition === 'ORIGINAL' ? true : null);
+          var packageClass = (data && data.package_class) || null;
           var eventId = 'aff_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
           var payload = JSON.stringify({
             event_id: eventId,
@@ -642,9 +656,13 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
             part_number: data.part_number,
             offer_type: data.offer_type || 'SEARCH_LINK',
             match_type: data.offer_type || 'SEARCH_LINK',
-            offer_position: (data && data.offer_position != null) ? Number(data.offer_position) : null,
+            link_type: linkType,
+            offer_position: offerPosition,
             asin_if_known: data.asin_if_known || null,
             product_verified: Boolean(data.product_verified),
+            is_genuine_oem: isGenuineOem,
+            package_class: packageClass,
+            revenue_status: 'OUTBOUND_CLICK_UNCONFIRMED',
             destination_url: el ? el.href : null,
             query_variant: data.query_variant || null,
             section_context: data.section_context || null,
@@ -655,6 +673,21 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
             automation_reason: automationReason,
             is_test: isTest ? 1 : 0
           });
+          if (window.__stihlTestMode !== true && typeof window.gtag === 'function') {
+            window.gtag('event', 'affiliate_click', {
+              event_category: 'commercial_outbound',
+              model: (data && data.model) || '',
+              part_number: (data && data.part_number) || '',
+              marketplace: (data && data.marketplace) || 'amazon.nl',
+              offer_position: offerPosition,
+              section_context: (data && data.section_context) || null,
+              link_type: linkType,
+              is_genuine_oem: isGenuineOem,
+              package_class: packageClass || '',
+              revenue_status: 'OUTBOUND_CLICK_UNCONFIRMED',
+              transport_type: 'beacon'
+            });
+          }
           if (navigator.sendBeacon) {
             navigator.sendBeacon('/api/affiliate/track', new Blob([payload], { type: 'application/json' }));
           } else if (window.fetch) {

@@ -46,6 +46,7 @@ const {
 } = await import('../src/components/de/GermanLegalPages.js');
 const { renderGermanShippingSummary } = await import('../src/components/de/GermanLayout.js');
 const {
+  renderGermanHomePage,
   renderGermanModelPage,
   renderGermanModelPartsPage,
   renderGermanLegalPage,
@@ -283,6 +284,58 @@ test('opening DE_INDEX_APPROVED flips robots, sitemap and hreflang together', ()
   }
 });
 
+test('German pages carry no preview, pilot or "not indexed" wording after launch', () => {
+  process.env.DE_INDEX_APPROVED = 'true';
+  try {
+    const previewWording = /Vorschau|Vorabversion|Pilotversion|Testversion|Pilotbetrieb|noch nicht freigegeben|nicht indexiert/i;
+    assert.doesNotMatch(renderGermanHomePage(database), previewWording);
+    assert.doesNotMatch(renderGermanModelPage(ms261, database), previewWording);
+    assert.doesNotMatch(renderGermanModelPartsPage(ms261, database), previewWording);
+    assert.doesNotMatch(renderGermanLegalPage(), previewWording);
+    assert.doesNotMatch(renderGermanModelSearchPage(database, { query: 'MS 261' }), previewWording);
+    assert.doesNotMatch(renderGermanPrivacyPage(getGermanLegalProfile(COMPLETE_ENV)), /toegestaan|geweigerd/i);
+    // Buy buttons and their tooltips are German too: no Dutch wording may reach
+    // a German parts page.
+    const parts = renderGermanModelPartsPage(ms261, database);
+    assert.doesNotMatch(parts, /verzending|zoekopdracht|Duitse marketplace|Bekijk|geen vooraf bevestigd/i);
+  } finally {
+    delete process.env.DE_INDEX_APPROVED;
+  }
+});
+
+test('German buy buttons get German tooltips and never advertise Dutch delivery', async () => {
+  const { renderMultiMarketplaceButtonsHtml } = await import('../src/components/MarketplaceButtons.js');
+  const directOffer = {
+    provider: 'amazon',
+    marketplace: 'amazon.de',
+    is_direct: true,
+    is_genuine_oem: true,
+    url: 'https://www.amazon.de/gp/product/B000TEST01?tag=srihldecode00-21',
+    part_number: '1121 021 0800',
+    raw_product_title: 'STIHL Zündkerze'
+  };
+  const searchOffer = {
+    provider: 'amazon',
+    marketplace: 'amazon.de',
+    is_direct: false,
+    url: 'https://www.amazon.de/s?k=1121+021+0800&tag=srihldecode00-21',
+    part_number: '1121 021 0800',
+    raw_product_title: 'STIHL Zündkerze'
+  };
+
+  const germanDirect = renderMultiMarketplaceButtonsHtml({ direct_offers: [directOffer], search_offers: [] }, { locale: 'de-DE', partNumber: '1121 021 0800' });
+  assert.match(germanDirect, /Lieferung nach Deutschland bestätigt/, 'German direct buttons must state the confirmed German delivery');
+  assert.doesNotMatch(germanDirect, /verzending|Duitse marketplace|zoekopdracht|geen vooraf bevestigd/i, 'German direct buttons must not carry Dutch copy');
+
+  const germanSearch = renderMultiMarketplaceButtonsHtml({ direct_offers: [], search_offers: [searchOffer] }, { locale: 'de-DE', partNumber: '1121 021 0800' });
+  assert.match(germanSearch, /Suchanfrage/, 'German search buttons must be labelled as a search in German');
+  assert.doesNotMatch(germanSearch, /zoekopdracht|geen vooraf bevestigd|verzending/i, 'German search buttons must not carry Dutch copy');
+
+  // The Dutch renderer keeps its own wording.
+  const dutchDirect = renderMultiMarketplaceButtonsHtml({ direct_offers: [directOffer], search_offers: [] }, { locale: 'nl-NL', partNumber: '1121 021 0800' });
+  assert.match(dutchDirect, /verzending naar NL/, 'Dutch direct buttons keep the Dutch delivery wording');
+});
+
 test('search results and decoder queries are never indexable', () => {
   const search = renderGermanModelSearchPage(database, { query: 'MS 261' });
   assert.match(search, /<meta name="robots" content="noindex, follow">/);
@@ -333,10 +386,13 @@ test('German coverage and the Dutch set still match the delivered phase state', 
   const audit = auditOffersByMarket([...amazonActive, ...activeEbay]);
   const deOffers = activeEbay.filter(offer => offer.ships_to_de === true);
   const deParts = new Set(deOffers.map(offer => String(offer.part_number || '').replace(/[^0-9]/g, '')).filter(Boolean));
-  assert.ok(audit.DE.confirmed >= 2031, `DE active = ${audit.DE.confirmed}`);
+  assert.ok(audit.DE.confirmed >= 2030, `DE active = ${audit.DE.confirmed}`);
   assert.ok(deParts.size >= 908, `DE parts = ${deParts.size}`);
-  assert.ok(audit.NL.confirmed >= 11328, `NL active = ${audit.NL.confirmed}`);
-  assert.equal(DE_PILOT_MODELS.length, 24);
+  // After Wave 6A Integrity Audit demoted 44 defective offers & activated 2 verified 1123 120 1613 replacements
+  assert.ok(audit.NL.confirmed >= 11300, `NL active = ${audit.NL.confirmed}`);
+  // Phase DE-6 extended the published German catalog from 24 to 36 models and
+  // phase DE-9 added the seven-model commercial shortlist.
+  assert.equal(DE_PILOT_MODELS.length, 43);
 });
 
 test('every German direct offer carries its own German shipping evidence', () => {

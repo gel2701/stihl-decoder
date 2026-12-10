@@ -9,7 +9,7 @@
 import { PartCatalogResolver } from './PartCatalogResolver.js';
 import { PartNormalizer } from './PartNormalizer.js';
 import { AffiliateOfferResolver } from '../affiliate/AffiliateOfferResolver.js';
-import { getPartAffiliateOffers } from '../search/IntelligentPartsSearchEngine.js';
+import { getPartAffiliateOffers, consolidateOffersForDisplay } from '../search/IntelligentPartsSearchEngine.js';
 import {
   getSafeModelPartsPath,
   getSafeCategorySlug,
@@ -377,23 +377,26 @@ export function getDirectPartsForModel(modelInput, options = {}, database = null
         model: canonicalModelId
       });
 
-      const primaryOffer = (offers && offers.length > 0) ? offers[0] : null;
+      const purchaseOffers = getPartAffiliateOffers(candidate.part_number, candidate.part_name, {
+        ebayProvider: resolverToUse?.ebayProvider,
+        verifiedRegistry: resolverToUse?.verifiedRegistry
+      });
+      const primaryOffer = (offers && offers.length > 0) ? offers[0] : (purchaseOffers.direct_offers[0] || purchaseOffers.search_offers[0] || null);
       const isDirectOffer = Boolean(primaryOffer && (
         primaryOffer.link_type === 'DIRECT_ASIN' ||
         primaryOffer.link_type === 'DIRECT_EBAY_ITEM' ||
         primaryOffer.is_verified === true
       ));
-      const isEbayOffer = Boolean(primaryOffer && primaryOffer.provider === 'ebay');
+      const consolidatedOffer = primaryOffer?.cta_label
+        ? primaryOffer
+        : (consolidateOffersForDisplay(offers && offers.length > 0 ? offers : purchaseOffers, { locale: 'nl-NL' }).all_offers?.[0] || null);
       const purchaseLabel = primaryOffer
         ? (isDirectOffer
-            ? (isEbayOffer ? (primaryOffer.label || `Bekijk op ${primaryOffer.marketplace || 'ebay.nl'}`) : 'Bekijk product op Amazon')
+            ? (primaryOffer.provider === 'ebay'
+                ? (primaryOffer.label || consolidatedOffer?.cta_label || 'Bekijk passend alternatief op eBay')
+                : (consolidatedOffer?.cta_label || 'Bekijk passend alternatief op Amazon'))
             : 'Zoek op Amazon')
         : null;
-
-      const purchaseOffers = getPartAffiliateOffers(candidate.part_number, candidate.part_name, {
-        ebayProvider: resolverToUse?.ebayProvider,
-        verifiedRegistry: resolverToUse?.verifiedRegistry
-      });
 
       selectedParts.push({
         slot: rule.slot,

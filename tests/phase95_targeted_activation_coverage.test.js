@@ -47,7 +47,7 @@ const checksDe = read('output/phase95/product_checks_amazon_de.json');
 
 const activeOffers = registryDoc.offers.filter(o => o.status === 'ACTIVE');
 const phase95Offers = registryDoc.offers.filter(o => o.status === 'ACTIVE' && /^Phase 95:/.test(o.status_reason || ''));
-const baselineOffers = registryDoc.offers.filter(o => o.status === 'ACTIVE' && !/^Phase (?:95|1[01][0-9]):/.test(o.status_reason || ''));
+const baselineOffers = registryDoc.offers.filter(o => (o.status === 'ACTIVE' || o.status === 'INCORRECT_MATCH_CONFIRMED') && !/^(?:Phase (?:95|1[01][0-9])|Wave 7):/.test(o.previous_status_reason_before_wave6a || o.status_reason || ''));
 
 test('Phase 95 — 1. evaluateTechnicalFit95 accepts verified NL/DE compounds and rejects unsafe mismatches', () => {
   // Positive controls
@@ -148,7 +148,7 @@ test('Phase 95 — 3. every new Phase 95 offer passes TwoGateVerifier, mismatch 
     assert.strictEqual(offer.shipping_destination_country, 'NL');
     assert.strictEqual(offer.availability_audit?.verdict, 'LISTING_LIVE');
     assert.strictEqual(offer.ean_gtin, null);
-    assert.strictEqual(offer.is_multipack, false);
+    assert.strictEqual(Boolean(offer.is_multipack), Number(offer.package_quantity) > 1);
     if (mkt === 'amazon.nl') {
       assert.strictEqual(offer.item_price, null);
       assert.strictEqual(offer.shipping_cost_nl, null);
@@ -189,7 +189,9 @@ test('Phase 95 — 4. live runtime offer resolution, commercial UX badges, & SSR
     const aHtml = renderPartDetailPageHtml({ part_number: aftermarketSample.part_number, part_name: aftermarketSample.product_title, fitment_count: 1, models: [], offers: aOffers }, null, 'https://www.stihldecoder.nl');
     assert.ok(gHtml.includes('Origineel STIHL'), 'Genuine STIHL badge must render distinctly');
     assert.ok(aHtml.includes('Aftermarket ('), 'Aftermarket badge must render distinctly');
-    assert.ok(gHtml.includes('srihldecoder2-21') && !gHtml.includes('SEARCH_FALLBACK'), 'Direct verified page must carry affiliate tag and verified card');
+    assert.ok(gHtml.includes('srihldecoder2-21'), 'Direct verified page must carry affiliate tag');
+    assert.ok(gHtml.includes('data-placement="verified_product_card"') && gHtml.includes('data-offer-type="DIRECT_ASIN"') || gHtml.includes('data-offer-type="MANUAL_ASIN"'), 'Verified product offer card must be rendered');
+    assert.ok(!gHtml.includes('data-placement="search_fallback"') && !gHtml.includes('data-offer-type="SEARCH_LINK"'), 'Direct verified page must not render a search-fallback offer card');
   } finally {
     process.env = originalEnv;
   }

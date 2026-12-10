@@ -16,7 +16,7 @@ const rootDir = path.resolve(__dirname, '..');
 
 // Ensure SQLite database is initialized
 const dbPath = path.join(rootDir, 'data', 'stihl_database.db');
-if (!fs.existsSync(dbPath)) {
+if (process.argv.includes('--seed-db') || !fs.existsSync(dbPath)) {
   console.log('📦 Seeding SQLite database from canonical JSON before running tests...');
   spawnSync(process.execPath, ['data/seed.cjs'], { cwd: rootDir, stdio: 'inherit' });
 }
@@ -34,6 +34,9 @@ export const currentProductionSuites = [
   'tests/passport_serial_enrichment.test.js',
   'tests/affiliate_foundation.test.js',
   'tests/passport_hardening.test.js',
+  'tests/wave7_build_purchase_year_separation.test.js',
+  'tests/wave8_service_kit_activation.test.js',
+  'tests/wave8_commercial_reconciliation.test.js',
   'tests/evidence_integrity_hardening.test.js',
   'tests/phase49a_user_trust.test.js',
   'tests/phase49a_drive_context.test.js',
@@ -192,59 +195,262 @@ export const currentProductionSuites = [
   'tests/phase79b_amazon_buy_buttons.test.js',
   'tests/phase79_passport_visibility.test.js',
   'tests/multi_marketplace_buttons.test.js',
+  'tests/wave6_commercial_and_integrity.test.js',
+  'tests/wave7_revenue_seo_localization.test.js',
   'tests/phase91_model_recovery_passport.test.js',
   'tests/de1_german_market.test.js',
   'tests/de2_de_activation.test.js',
   'tests/de3_german_launch_readiness.test.js',
   'tests/de4_german_production_launch.test.js',
   'tests/de4c_german_durability.test.js',
-  'tests/passport_model_data_integrity.test.js'
+  'tests/de6_international_seo.test.js',
+  'tests/amazon_de1_german_activation.test.js',
+  'tests/passport_model_data_integrity.test.js',
+  'tests/ci_sharding_and_seed_cache.test.js'
 ];
 
-console.log('===============================================================');
-console.log('🚀 RUNNING STIHL DECODER CANONICAL CURRENT PRODUCTION SUITE');
-console.log('===============================================================\n');
+export const SUITE_DURATION_HINTS_MS = {
+  'tests/phase56i_wave4_activation.test.js': 123023,
+  'tests/phase53a_reproducibility.test.js': 94899,
+  'tests/phase56p_mb_drive_expansion.test.js': 78841,
+  'tests/production_validation.test.js': 74901,
+  'tests/phase109a_memory_and_resilience.test.js': 39452,
+  'tests/phase56o_re_rm_rma_drive_expansion.test.js': 35537,
+  'tests/phase56b_amazon_exact_match_pilot.test.js': 28996,
+  'tests/phase52a_parts_harvester.test.js': 26986,
+  'tests/phase6_catalog_coverage_quality.test.js': 25140,
+  'tests/phase109b1_pagination_recovery.test.js': 16874,
+  'tests/phase52b_full_parts_catalog.test.js': 15317,
+  'tests/phase109b_high_yield_seller_expansion.test.js': 14202,
+  'tests/phase91_model_recovery_passport.test.js': 13581,
+  'tests/phase54e_parts_technical_enrichment.test.js': 11899,
+  'tests/phase109_ebay_expansion.test.js': 11895,
+  'tests/de6_international_seo.test.js': 11802,
+  'tests/wave7_revenue_seo_localization.test.js': 9306,
+  'tests/wave8_service_kit_activation.test.js': 4200,
+  'tests/wave8_commercial_reconciliation.test.js': 2600,
+  'tests/phase79b_amazon_buy_buttons.test.js': 8688,
+  'tests/phase56e_parts_discovery_quality_growth.test.js': 8369,
+  'tests/phase56g_seo_affiliate_diagrams.test.js': 8320,
+  'tests/phase56j_high_value_section_recovery.test.js': 8179,
+  'tests/phase54c_parts_seo.test.js': 7845,
+  'tests/de3_german_launch_readiness.test.js': 6784,
+  'tests/phase55a_manual_serial_import.test.js': 6500,
+  'tests/phase52c_parts_production_integration.test.js': 6374,
+  'tests/wave6_commercial_and_integrity.test.js': 6038,
+  'tests/phase54d_part_indexation_pilot.test.js': 5868,
+  'tests/phase68_affiliate_conversion.test.js': 5809,
+  'tests/phase72_amazon_growth.test.js': 5620,
+  'tests/phase61d_diagram_honesty.test.js': 5509,
+  'tests/phase80_2_evidence_recovery.test.js': 5433,
+  'tests/phase74_amazon_growth.test.js': 5232,
+  'tests/de1_german_market.test.js': 5181,
+  'tests/phase104b_gsc_activation.test.js': 5093,
+  'tests/passport_model_data_integrity.test.js': 5000,
+  'tests/ci_sharding_and_seed_cache.test.js': 2500
+};
 
-let totalFailures = 0;
-const results = [];
+// Co-locate related artifact-mutating suites cleanly when sharding locally or on shared dirs
+const SUITE_CO_LOCATED_GROUPS = [
+  ['tests/phase53a_serial_evidence_import.test.js', 'tests/phase53a_reproducibility.test.js'],
+  ['tests/phase66a_batch250.test.js', 'tests/phase80_3_shipping_recovery.test.js']
+];
 
-for (const suite of currentProductionSuites) {
-  console.log(`▶ Executing ${suite}...`);
-  const start = Date.now();
-  const res = spawnSync(process.execPath, [suite], {
-    cwd: rootDir,
-    env: { ...process.env, NODE_ENV: 'test' },
-    stdio: 'inherit'
-  });
-  const duration = Date.now() - start;
-
-  if (res.status === 0) {
-    console.log(`✅ ${suite} PASSED (${duration}ms)\n`);
-    results.push({ suite, status: 'PASS', duration });
-  } else {
-    console.error(`❌ ${suite} FAILED with exit code ${res.status} (${duration}ms)\n`);
-    // Surface the failing suite in the GitHub Actions annotation, so a red
-    // run names the suite without downloading a 20-minute log.
-    console.error(`::error title=Suite failed::${suite} exited with ${res.status}`);
-    results.push({ suite, status: 'FAIL', duration, exitCode: res.status });
-    totalFailures++;
+export function buildSuiteShards(totalShards, suites = currentProductionSuites) {
+  if (!Number.isInteger(totalShards) || totalShards < 1) {
+    throw new Error(`Invalid totalShards: ${totalShards}`);
   }
+  const shards = Array.from({ length: totalShards }, () => ({ suites: [], estimatedMs: 0 }));
+  const assigned = new Set();
+  const suiteSet = new Set(suites);
+
+  // Assign grouped suites together first
+  const units = [];
+  for (const grp of SUITE_CO_LOCATED_GROUPS) {
+    const members = grp.filter(s => suiteSet.has(s) && !assigned.has(s));
+    if (members.length > 0) {
+      for (const m of members) assigned.add(m);
+      units.push({
+        suites: members,
+        weight: members.reduce((sum, s) => sum + (SUITE_DURATION_HINTS_MS[s] || 1000), 0)
+      });
+    }
+  }
+  for (const s of suites) {
+    if (assigned.has(s)) continue;
+    units.push({ suites: [s], weight: SUITE_DURATION_HINTS_MS[s] || 1000 });
+  }
+
+  // Deterministic LPT bin-packing (longest estimated runtime first)
+  units.sort((a, b) => b.weight - a.weight || a.suites[0].localeCompare(b.suites[0]));
+  for (const unit of units) {
+    let bestIdx = 0;
+    for (let i = 1; i < shards.length; i++) {
+      if (shards[i].estimatedMs < shards[bestIdx].estimatedMs) bestIdx = i;
+    }
+    shards[bestIdx].suites.push(...unit.suites);
+    shards[bestIdx].estimatedMs += unit.weight;
+  }
+  return shards;
 }
 
-console.log('===============================================================');
-console.log('📊 PRODUCTION SUITE SUMMARY');
-console.log('===============================================================');
-for (const r of results) {
-  console.log(`  ${r.status === 'PASS' ? '✅' : '❌'} ${r.suite} [${r.status}] (${r.duration}ms)`);
+function getArg(prefix) {
+  const hit = process.argv.find(a => a.startsWith(prefix));
+  return hit ? hit.slice(prefix.length) : null;
 }
-console.log('---------------------------------------------------------------');
-console.log(`Total Suites: ${results.length} | Passed: ${results.length - totalFailures} | Failed: ${totalFailures}`);
-console.log('===============================================================\n');
 
-if (totalFailures > 0) {
-  console.error(`🚨 PRODUCTION SUITE FAILURE: ${totalFailures} suite(s) failed.`);
-  process.exit(1);
-} else {
-  console.log('🎉 ALL CURRENT PRODUCTION SUITES PASSED 100% CLEANLY!');
+function runAggregateMode(aggDir, expectedShardsRaw) {
+  const expectedShards = Number(expectedShardsRaw || 0);
+  if (!fs.existsSync(aggDir)) {
+    console.error(`🚨 AGGREGATE ERROR: directory not found: ${aggDir}`);
+    process.exit(1);
+  }
+  const jsonFiles = [];
+  const walk = (d) => {
+    for (const entry of fs.readdirSync(d, { withFileTypes: true })) {
+      const full = path.join(d, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.isFile() && entry.name.endsWith('.json')) jsonFiles.push(full);
+    }
+  };
+  walk(aggDir);
+
+  const seenShards = new Set();
+  const executedSuites = new Map();
+  const failedSuites = [];
+
+  for (const file of jsonFiles) {
+    const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (expectedShards > 0 && doc.shard) seenShards.add(Number(doc.shard));
+    for (const r of (doc.results || [])) {
+      if (executedSuites.has(r.suite)) {
+        console.error(`🚨 DUPLICATE SUITE EXECUTION across shards: ${r.suite}`);
+        process.exit(1);
+      }
+      executedSuites.set(r.suite, r);
+      if (r.status !== 'PASS') failedSuites.push(r);
+    }
+  }
+
+  if (expectedShards > 0) {
+    for (let i = 1; i <= expectedShards; i++) {
+      if (!seenShards.has(i)) {
+        console.error(`🚨 MISSING SHARD REPORT: shard ${i}/${expectedShards} did not report.`);
+        process.exit(1);
+      }
+    }
+  }
+
+  const missingSuites = currentProductionSuites.filter(s => !executedSuites.has(s));
+  const extraSuites = [...executedSuites.keys()].filter(s => !currentProductionSuites.includes(s));
+
+  console.log('===============================================================');
+  console.log('📊 AGGREGATED CONTRACT TEST SUMMARY (PARALLEL RUNNERS)');
+  console.log('===============================================================');
+  console.log(`Inventory Suites : ${currentProductionSuites.length}`);
+  console.log(`Executed Suites  : ${executedSuites.size}`);
+  console.log(`Missing Suites   : ${missingSuites.length}`);
+  console.log(`Extra Suites     : ${extraSuites.length}`);
+  console.log(`Failed Suites    : ${failedSuites.length}`);
+  if (missingSuites.length > 0) {
+    console.error(`🚨 Missing suites:\n  - ${missingSuites.join('\n  - ')}`);
+  }
+  if (failedSuites.length > 0) {
+    for (const f of failedSuites) {
+      console.error(`  ❌ ${f.suite} [FAIL] (${f.duration}ms, exit=${f.exitCode})`);
+      console.error(`::error title=Suite failed::${f.suite} exited with ${f.exitCode}`);
+    }
+  }
+  if (missingSuites.length > 0 || extraSuites.length > 0 || failedSuites.length > 0 || executedSuites.size !== currentProductionSuites.length) {
+    process.exit(1);
+  }
+  console.log(`🎉 ALL ${currentProductionSuites.length} PRODUCTION CONTRACT SUITES VERIFIED COMPLETE & GREEN!`);
   process.exit(0);
+}
+
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === __filename;
+
+if (isMain) {
+  const aggregateDir = getArg('--aggregate-dir=');
+  if (aggregateDir) {
+    runAggregateMode(path.resolve(rootDir, aggregateDir), getArg('--expected-shards='));
+  }
+
+  const shardArg = getArg('--shard=') || process.env.TEST_SHARD || null;
+  const summaryOut = getArg('--summary-out=');
+  let suitesToRun = currentProductionSuites;
+  let shardMeta = { shard: 1, totalShards: 1 };
+
+  if (shardArg) {
+    const m = /^(\d+)\/(\d+)$/.exec(shardArg.trim());
+    if (!m) throw new Error(`Invalid --shard format "${shardArg}", expected K/N`);
+    const k = Number(m[1]);
+    const n = Number(m[2]);
+    if (k < 1 || k > n) throw new Error(`Shard index ${k} out of range 1..${n}`);
+    const shards = buildSuiteShards(n, currentProductionSuites);
+    suitesToRun = shards[k - 1].suites;
+    shardMeta = { shard: k, totalShards: n };
+  }
+
+  console.log('===============================================================');
+  console.log(`🚀 RUNNING STIHL DECODER CANONICAL PRODUCTION SUITE (Shard ${shardMeta.shard}/${shardMeta.totalShards}: ${suitesToRun.length}/${currentProductionSuites.length} suites)`);
+  console.log('===============================================================\n');
+
+  const runStart = Date.now();
+  let totalFailures = 0;
+  const results = [];
+
+  for (const suite of suitesToRun) {
+    console.log(`▶ Executing ${suite}...`);
+    const start = Date.now();
+    const res = spawnSync(process.execPath, [suite], {
+      cwd: rootDir,
+      env: { ...process.env, NODE_ENV: 'test' },
+      stdio: 'inherit'
+    });
+    const duration = Date.now() - start;
+
+    if (res.status === 0) {
+      console.log(`✅ ${suite} PASSED (${duration}ms)\n`);
+      results.push({ suite, status: 'PASS', duration });
+    } else {
+      console.error(`❌ ${suite} FAILED with exit code ${res.status} (${duration}ms)\n`);
+      console.error(`::error title=Suite failed::${suite} exited with ${res.status}`);
+      results.push({ suite, status: 'FAIL', duration, exitCode: res.status });
+      totalFailures++;
+    }
+  }
+
+  const totalWallMs = Date.now() - runStart;
+  console.log('===============================================================');
+  console.log(`📊 PRODUCTION SUITE SUMMARY (Shard ${shardMeta.shard}/${shardMeta.totalShards}, ${Math.round(totalWallMs / 1000)}s)`);
+  console.log('===============================================================');
+  for (const r of results) {
+    console.log(`  ${r.status === 'PASS' ? '✅' : '❌'} ${r.suite} [${r.status}] (${r.duration}ms)`);
+  }
+  console.log('---------------------------------------------------------------');
+  console.log(`Total Suites: ${results.length} | Passed: ${results.length - totalFailures} | Failed: ${totalFailures}`);
+  console.log('===============================================================\n');
+
+  if (summaryOut) {
+    const fullSummaryPath = path.resolve(rootDir, summaryOut);
+    fs.mkdirSync(path.dirname(fullSummaryPath), { recursive: true });
+    fs.writeFileSync(fullSummaryPath, JSON.stringify({
+      shard: shardMeta.shard,
+      totalShards: shardMeta.totalShards,
+      totalSuitesExpectedInShard: suitesToRun.length,
+      passed: results.length - totalFailures,
+      failed: totalFailures,
+      durationMs: totalWallMs,
+      results
+    }, null, 2) + '\n', 'utf8');
+  }
+
+  if (totalFailures > 0) {
+    console.error(`🚨 PRODUCTION SUITE FAILURE: ${totalFailures} suite(s) failed.`);
+    process.exit(1);
+  } else {
+    console.log('🎉 ALL EXECUTED PRODUCTION SUITES PASSED 100% CLEANLY!');
+    process.exit(0);
+  }
 }

@@ -226,7 +226,7 @@ test('Phase 70: 4. Hard shipping requirement to the Netherlands', () => {
     evidence_classification: 'AMAZON_LISTING_COMPATIBLE',
     compatibility_proof: 'passend für Stihl MS 170',
     asin_product_identity_proof: 'Amazon.de Listing',
-    independent_evidence_url: 'https://www.amazon.de/dp/B00LAHKLBU',
+    independent_evidence_url: 'https://www.saegenspezi.de/catalogsearch/result/?q=1130+124+0800',
     verification_date: '2026-11-09',
     status: 'ACTIVE'
   };
@@ -273,7 +273,7 @@ test('Phase 70: 5. Total price calculation architecture', () => {
     evidence_classification: 'AMAZON_LISTING_COMPATIBLE',
     compatibility_proof: 'passend für Stihl MS 260',
     asin_product_identity_proof: 'Amazon.de Listing',
-    independent_evidence_url: 'https://www.amazon.de/dp/B00PGX7STM',
+    independent_evidence_url: 'https://www.saegenspezi.de/catalogsearch/result/?q=1121+020+1200',
     verification_date: '2026-11-09',
     status: 'ACTIVE',
     item_price: 59.49,
@@ -332,8 +332,8 @@ test('Phase 70: 6. Per-marketplace capacity management (no cross-market collisio
 });
 
 test('Phase 70: 7. TwoGateVerifier passes all 14 German Sägenspezi offers cleanly', () => {
-  const deOffers = registryDoc.offers.filter(o => o.marketplace === 'amazon.de');
-  assert.ok(deOffers.length >= 14, 'Must evaluate all German offers (at least the 14 original Sägenspezi offers)');
+  const deOffers = registryDoc.offers.filter(o => o.marketplace === 'amazon.de' && o.status !== 'INCORRECT_MATCH_CONFIRMED');
+  assert.ok(deOffers.length >= 13, 'Must evaluate all valid German offers (with confirmed Wave 6A mismatch excluded)');
 
   for (const offer of deOffers) {
     const v = TwoGateVerifier.verifyOffer(offer, {
@@ -438,37 +438,39 @@ test('Phase 70A: 10. SHIPPING_UNKNOWN never renders direct German CTA button', (
   registry.importRegistry(registryDoc);
 
   // Pick an offer with SHIPPING_UNKNOWN, e.g. 1123 120 1613 (B00LAHKSDQ)
-  const unknownOffer = registry.getOffer('11231201613', 'amazon.de');
+  const unknownOffer = registry.getOffer('11231201613', 'amazon.de', 'B00LAHKSDQ');
   assert.equal(unknownOffer.shipping_to_nl_status, 'SHIPPING_UNKNOWN');
   assert.equal(unknownOffer.status, 'VERIFIED');
 
-  // getActiveOffer for DE must return null
-  assert.equal(registry.getActiveOffer('11231201613', 'amazon.de'), null);
+  // getActiveOffer for that specific SHIPPING_UNKNOWN ASIN must return null
+  assert.equal(registry.getActiveOffer('11231201613', 'amazon.de', 'B00LAHKSDQ'), null);
 
-  // Provider must not return any German direct purchase CTA
+  // Provider must never return any SHIPPING_UNKNOWN German ASIN as a commercial offer
   const provider = new AmazonAffiliateProvider({ verifiedRegistry: registry });
   const offers = provider.getOffers({ partNumber: '11231201613' });
-  const deOffers = offers.filter(o => o.marketplace === 'amazon.de');
-  assert.equal(deOffers.length, 0, 'SHIPPING_UNKNOWN German offer must not be returned as commercial offer');
+  const leakedUnknown = offers.filter(o => o.marketplace === 'amazon.de' && o.asin === 'B00LAHKSDQ');
+  assert.equal(leakedUnknown.length, 0, 'SHIPPING_UNKNOWN German offer must not be returned as commercial offer');
 });
 
 test('Phase 70A: 11. DOES_NOT_SHIP_TO_NL blocks direct German CTA button', () => {
   const registry = new VerifiedOfferRegistry({ productionActivationAllowed: true });
   registry.importRegistry(registryDoc);
 
-  // Set an offer to DOES_NOT_SHIP_TO_NL, e.g. 1130 124 0800 (B00LAHKLBU)
-  registry.setShippingStatus('11301240800', 'amazon.de', 'B00LAHKLBU', 'DOES_NOT_SHIP_TO_NL');
-  const blockedOffer = registry.getOffer('11301240800', 'amazon.de');
+  // Phase DE-10: the blocked offer is one without its own German delivery proof
+  // (1123 120 1613, B00LAHKSDQ). An offer with confirmed German delivery keeps
+  // its German status when the Dutch answer is negative.
+  registry.setShippingStatus('11231201613', 'amazon.de', 'B00LAHKSDQ', 'DOES_NOT_SHIP_TO_NL');
+  const blockedOffer = registry.getOffer('11231201613', 'amazon.de', 'B00LAHKSDQ');
   assert.equal(blockedOffer.shipping_to_nl_status, 'DOES_NOT_SHIP_TO_NL');
   assert.equal(blockedOffer.status, 'VERIFIED');
 
-  // getActiveOffer for DE must return null
-  assert.equal(registry.getActiveOffer('11301240800', 'amazon.de'), null);
+  // getActiveOffer for DE must return null for this ASIN
+  assert.equal(registry.getActiveOffer('11231201613', 'amazon.de', 'B00LAHKSDQ'), null);
 
   // Attempting to activate it must fail with error
-  const actRes = registry.activateOffer('11301240800', 'Force activate', {
+  const actRes = registry.activateOffer('11231201613', 'Force activate', {
     marketplace: 'amazon.de',
-    asin: 'B00LAHKLBU'
+    asin: 'B00LAHKSDQ'
   });
   assert.equal(actRes.success, false);
   assert.ok(actRes.errors.some(e => e.includes('shipping_to_nl_status is "DOES_NOT_SHIP_TO_NL"')));
@@ -591,11 +593,17 @@ test('Phase 70A: 16. Independent shipping status toggle & automatic demotion on 
   const registry = new VerifiedOfferRegistry({ productionActivationAllowed: true });
   registry.importRegistry(registryDoc);
 
-  const partNumber = '11210201200';
-  const asin = 'B00PGX7STM';
+  // Phase DE-10: an offer with its own confirmed German delivery stays active when
+  // the Dutch answer rolls back, so this test uses an ACTIVE German offer that has
+  // no German delivery proof at all.
+  const rollbackTarget = registry.listOffers({ status: 'ACTIVE', marketplace: 'amazon.de' })
+    .find(offer => offer.ships_to_de !== true);
+  assert.ok(rollbackTarget, 'an ACTIVE German offer without German proof must exist');
+  const partNumber = rollbackTarget.part_number;
+  const asin = rollbackTarget.asin;
 
   // Initially ACTIVE with SHIPS_TO_NL_CONFIRMED
-  const initial = registry.getActiveOffer(partNumber, 'amazon.de');
+  const initial = registry.getActiveOffer(partNumber, 'amazon.de', asin);
   assert.ok(initial !== null);
   assert.equal(initial.status, 'ACTIVE');
 
@@ -606,12 +614,12 @@ test('Phase 70A: 16. Independent shipping status toggle & automatic demotion on 
   assert.equal(toggleRes.offer.status, 'VERIFIED', 'Active offer must automatically be demoted to VERIFIED when shipping is rolled back');
 
   // getActiveOffer now returns null
-  assert.equal(registry.getActiveOffer(partNumber, 'amazon.de'), null);
+  assert.equal(registry.getActiveOffer(partNumber, 'amazon.de', asin), null);
 
   // Restore confirmed shipping with evidence
   const restoreRes = registry.setShippingStatus(partNumber, 'amazon.de', asin, 'SHIPS_TO_NL_CONFIRMED', {
     shipping_checked_at: '2026-11-09',
-    shipping_evidence_url: 'https://www.amazon.de/dp/B00PGX7STM',
+    shipping_evidence_url: `https://www.amazon.de/dp/${asin}`,
     shipping_evidence_description: 'Re-confirmed delivery to NL',
     shipping_cost_nl: 10.00
   });
@@ -625,7 +633,7 @@ test('Phase 70A: 16. Independent shipping status toggle & automatic demotion on 
   });
   assert.equal(reactivateRes.success, true);
   assert.equal(reactivateRes.offer.status, 'ACTIVE');
-  assert.ok(registry.getActiveOffer(partNumber, 'amazon.de') !== null);
+  assert.ok(registry.getActiveOffer(partNumber, 'amazon.de', asin) !== null);
 });
 
 test('Phase 70A: 17. New German records without verifiable shipping evidence cannot be registered as SHIPS_TO_NL_CONFIRMED or ACTIVE', () => {

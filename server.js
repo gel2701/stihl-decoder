@@ -30,11 +30,11 @@ import { renderPrivacyPolicyHtml } from './src/components/PrivacyPolicyTemplate.
 import { PartCatalogResolver } from './src/parts/PartCatalogResolver.js';
 import { PartNormalizer } from './src/parts/PartNormalizer.js';
 import { renderGuidePageHtml } from './src/components/GuidePageTemplate.js';
-import { generateSitemapXml, generateRobotsTxt } from './src/components/SitemapGenerator.js';
+import { generateSitemapXml, generateSitemapIndexXml, generateNlSitemapXml, generateDeSitemapXml, generateRobotsTxt } from './src/components/SitemapGenerator.js';
 import { generateSeoAuditReport } from './src/components/SeoAuditEngine.js';
 import { renderInternalQualityDashboardHtml } from './src/components/InternalQualityDashboardTemplate.js';
 import { measureCatalogCoverage } from './scripts/measure_catalog_coverage.mjs';
-import { logStihlEvent, EVENT_TYPES } from './src/components/AnalyticsTracker.js';
+import { logStihlEvent, EVENT_TYPES, getOutboundTelemetrySummary, isBotUserAgent } from './src/components/AnalyticsTracker.js';
 import { detectAutomatedClient } from './src/analytics/AffiliateClickIntegrity.js';
 import { renderBreadcrumbsHtml } from './src/components/Breadcrumbs.js';
 import { AffiliateOfferResolver } from './src/affiliate/AffiliateOfferResolver.js';
@@ -106,7 +106,7 @@ import { installSiteAnalyticsResponseInjection } from './src/components/SiteAnal
 import { installSecurityHeaders } from './src/components/SecurityHeaders.js';
 import { AUTHORITY_PAGES, renderAuthorityPageHtml } from './src/components/AuthorityPagesTemplate.js';
 import { generateLlmsTxt } from './src/components/LlmsTxtGenerator.js';
-import { collectDatabaseMonitorStats, DATABASE_MONITOR_PATH } from './src/databaseMonitor.js';
+import { collectDatabaseMonitorStats, collectBuyablePartsSnapshot, DATABASE_MONITOR_PATH } from './src/databaseMonitor.js';
 import { renderDatabaseMonitorHtml } from './src/components/DatabaseMonitorTemplate.js';
 import { buildStructuredData } from './src/components/StructuredData.js';
 // Phase DE-1: German preview pages under /de/ (same data layer, German market).
@@ -207,6 +207,7 @@ const PUBLIC_EXACT_FILES = new Set([
   '/src/VariantIntelligence.js',
   '/src/RepairToPartsIntelligence.js',
   '/src/data/verifiedTechSpecsRegistry.js',
+  '/src/data/serviceKitsRegistry.js',
   '/src/modelRelationships.js',
   '/src/ModelFamilyDriveRegistry.js',
   '/src/ModelMachineEligibilityRegistry.js',
@@ -393,9 +394,16 @@ const server = http.createServer(async (req, res) => {
   // 0. Render Alignment: Node.js serves 200 OK directly for all incoming requests.
   // Host redirects (apex -> www) are handled cleanly by Render Edge CDN without application-level conflict.
 
-  // 1. Dynamic Route: GET /sitemap.xml
-  if (pathname === '/sitemap.xml') {
-    const sitemapXml = generateSitemapXml(PRIMARY_ORIGIN, database);
+  // 1. Dynamic Routes: sitemaps (Phase DE-6).
+  //    /sitemap.xml      sitemap index -> /sitemap-nl.xml + /de/sitemap.xml
+  //    /sitemap-nl.xml   exclusively Dutch indexable URLs
+  //    /de/sitemap.xml   exclusively German indexable URLs
+  if (pathname === '/sitemap.xml' || pathname === '/sitemap-nl.xml' || pathname === '/de/sitemap.xml') {
+    const sitemapXml = pathname === '/sitemap.xml'
+      ? generateSitemapIndexXml(PRIMARY_ORIGIN, database)
+      : (pathname === '/sitemap-nl.xml'
+        ? generateNlSitemapXml(PRIMARY_ORIGIN, database)
+        : generateDeSitemapXml(PRIMARY_ORIGIN, database));
     res.writeHead(200, { 'Content-Type': 'application/xml; charset=UTF-8', 'X-Robots-Tag': 'noindex' });
     res.end(sitemapXml);
     return;
@@ -1020,7 +1028,73 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  // 5a-ter. Public Database Monitor (Phase 104, real coverage numbers only)
+  // 5a-ter. Public Database Monitor (Phase 104, real coverage numbers only) & Wave 7 zero-PII monitor APIs
+  if (pathname === '/api/database-monitor/buyable-parts.json' && req.method === 'GET') {
+    const buyableSnapshot = collectBuyablePartsSnapshot();
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=UTF-8',
+      'Cache-Control': 'public, max-age=60',
+      'X-Robots-Tag': 'noindex, nofollow'
+    });
+    res.end(JSON.stringify(buyableSnapshot));
+    return;
+  }
+
+  if (pathname === '/api/database-monitor/analytics-summary.json' && req.method === 'GET') {
+    const analyticsSummary = await getOutboundTelemetrySummary();
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=UTF-8',
+      'Cache-Control': 'public, max-age=60',
+      'X-Robots-Tag': 'noindex, nofollow'
+    });
+    res.end(JSON.stringify(analyticsSummary));
+    return;
+  }
+
+  // Wave 8: aggregate commercial coverage, no offer rows and no personal data.
+  // This is the measurement base for activation batches: it reports what the
+  // runtime really publishes, not only what a store file contains.
+  if (pathname === '/api/database-monitor/coverage.json' && req.method === 'GET') {
+    const coverage = collectDatabaseMonitorStats(database);
+    const payload = {
+      generated_at: coverage.generatedAt,
+      catalog_parts: coverage.canonicalPartCount,
+      model_part_fitments: coverage.modelPartFitmentCount,
+      indexable_seo_parts: coverage.indexableSeoPartCount,
+      amazon: {
+        active_offers: coverage.activeAmazonOfferCount,
+        unique_parts: coverage.amazonActiveUniquePartCount,
+        marketplaces: coverage.amazonMarketplaceCounts
+      },
+      ebay: {
+        store_active_offers: coverage.ebayActiveOffers,
+        store_unique_parts: coverage.ebayActiveUniquePartCount,
+        published_direct_offers: coverage.ebayPublishedOffers,
+        published_unique_parts: coverage.ebayPublishedUniquePartCount,
+        marketplaces: coverage.ebayPublishedMarketplaceCounts
+      },
+      combined: {
+        store_unique_parts_with_buy_option: coverage.uniquePartsWithBuyOption,
+        published_unique_parts_with_buy_option: coverage.publishedUniquePartsWithBuyOption
+      },
+      gsc_priority_coverage: coverage.gscPriorityCoverage,
+      definitions: {
+        active_offer: 'status ACTIVE in de persistente store',
+        published_direct_offer: "status ACTIVE en door dezelfde publicatiepoort als de productpagina's",
+        unique_parts_with_buy_option: 'unieke onderdeelnummers met minimaal één Amazon- of eBayspecifieke kooplink',
+        search_fallback_is_not_a_direct_link: true
+      },
+      unavailable: coverage.unavailable
+    };
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=UTF-8',
+      'Cache-Control': 'public, max-age=60',
+      'X-Robots-Tag': 'noindex, nofollow'
+    });
+    res.end(JSON.stringify(payload));
+    return;
+  }
+
   if (pathname === DATABASE_MONITOR_PATH || pathname === DATABASE_MONITOR_PATH.replace(/\/$/, '')) {
     if (!pathname.endsWith('/')) {
       res.writeHead(301, { Location: `${PRIMARY_ORIGIN}${DATABASE_MONITOR_PATH}` });
@@ -1028,7 +1102,8 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     const monitorStats = collectDatabaseMonitorStats(database);
-    const monitorHtml = renderDatabaseMonitorHtml(monitorStats, PRIMARY_ORIGIN);
+    const telemetrySummary = await getOutboundTelemetrySummary();
+    const monitorHtml = renderDatabaseMonitorHtml({ ...monitorStats, telemetrySummary }, PRIMARY_ORIGIN);
     res.writeHead(200, {
       'Content-Type': 'text/html; charset=UTF-8',
       'Cache-Control': 'public, max-age=300'
@@ -1292,22 +1367,24 @@ const server = http.createServer(async (req, res) => {
         page: parseInt(urlObj.searchParams.get('page') || '1', 10) || 1
       };
       const partsHtml = renderPartsDiscoveryPageHtml(q, database, PRIMARY_ORIGIN, partsOptions);
-      if (q && q.trim().length >= 2) {
-        const normNo = PartNormalizer.normalizePartNumber(q);
-        const resolvedPart = normNo ? PartCatalogResolver.resolvePartNumber(normNo, database) : null;
-        const searchRes = resolvedPart ? [resolvedPart] : (normNo ? [] : PartCatalogResolver.searchParts(q, 1));
-        if (searchRes.length > 0) {
-          logStihlEvent(EVENT_TYPES.PARTS_SEARCH_RESULTS, {
-            query_type: normNo ? 'part_number' : 'text_search',
-            result_count: searchRes.length
-          }, req.headers['user-agent']);
+      if (!isBotUserAgent(req.headers['user-agent'])) {
+        if (q && q.trim().length >= 2) {
+          const normNo = PartNormalizer.normalizePartNumber(q);
+          const resolvedPart = normNo ? PartCatalogResolver.resolvePartNumber(normNo, database) : null;
+          const searchRes = resolvedPart ? [resolvedPart] : (normNo ? [] : PartCatalogResolver.searchParts(q, 1));
+          if (searchRes.length > 0) {
+            logStihlEvent(EVENT_TYPES.PARTS_SEARCH_RESULTS, {
+              query_type: normNo ? 'part_number' : 'text_search',
+              result_count: searchRes.length
+            }, req.headers['user-agent']);
+          } else {
+            logStihlEvent(EVENT_TYPES.PARTS_SEARCH_NO_RESULTS, {
+              query_type: normNo ? 'part_number' : 'text_search'
+            }, req.headers['user-agent']);
+          }
         } else {
-          logStihlEvent(EVENT_TYPES.PARTS_SEARCH_NO_RESULTS, {
-            query_type: normNo ? 'part_number' : 'text_search'
-          }, req.headers['user-agent']);
+          logStihlEvent(EVENT_TYPES.PART_SEARCH, { query: q }, req.headers['user-agent']);
         }
-      } else {
-        logStihlEvent(EVENT_TYPES.PART_SEARCH, { query: q }, req.headers['user-agent']);
       }
       res.writeHead(200, { 'Content-Type': 'text/html; charset=UTF-8' });
       res.end(partsHtml);

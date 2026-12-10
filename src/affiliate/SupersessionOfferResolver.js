@@ -28,6 +28,33 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const DEFAULT_SUPERSESSIONS_PATH = path.join(ROOT, 'data', 'parts_supersessions.json');
 
 let cachedRelations = null;
+let cachedRelationsMap = null;
+let cachedEbayStoreCache = { storePath: null, mtimeMs: null, deMtimeMs: null, map: null };
+
+function safeMtimeMs(filePath) {
+  try {
+    return fs.statSync(filePath).mtimeMs;
+  } catch {
+    return null;
+  }
+}
+
+function getCachedEbayOffers(storePath) {
+  const dePath = path.join(path.dirname(storePath), 'de_ebay_evidence.json');
+  const mtimeMs = safeMtimeMs(storePath);
+  const deMtimeMs = safeMtimeMs(dePath);
+  if (
+    cachedEbayStoreCache.map instanceof Map &&
+    cachedEbayStoreCache.storePath === storePath &&
+    cachedEbayStoreCache.mtimeMs === mtimeMs &&
+    cachedEbayStoreCache.deMtimeMs === deMtimeMs
+  ) {
+    return cachedEbayStoreCache.map;
+  }
+  const map = loadEbayCachedOffers(storePath);
+  cachedEbayStoreCache = { storePath, mtimeMs, deMtimeMs, map };
+  return map;
+}
 
 /**
  * Loads canonical STIHL supersession relations from data/parts_supersessions.json.
@@ -41,7 +68,10 @@ export function loadSupersessionRelations(filePath = DEFAULT_SUPERSESSIONS_PATH)
   try {
     const doc = JSON.parse(fs.readFileSync(filePath, 'utf8'));
     const rels = Array.isArray(doc?.relations) ? doc.relations : [];
-    if (filePath === DEFAULT_SUPERSESSIONS_PATH) cachedRelations = rels;
+    if (filePath === DEFAULT_SUPERSESSIONS_PATH) {
+      cachedRelations = rels;
+      cachedRelationsMap = null;
+    }
     return rels;
   } catch {
     return [];
@@ -105,13 +135,28 @@ export function resolveVerifiedReplacementForPart(rawPartNumber, options = {}) {
   const pn = PartNormalizer.normalizePartNumber(rawPartNumber);
   if (!pn) return { has_supersession: false, replacement_offers: [] };
 
-  const relations = options.relations || loadSupersessionRelations();
-  const rel = relations.find(r =>
-    PartNormalizer.normalizePartNumber(r.from_part) === pn &&
-    r.provenance_status === 'PROVENANCE_RECONFIRMED' &&
-    r.public_active === true &&
-    r.applicability !== 'EVIDENCE_ONLY_SCOPE_UNRESOLVED'
-  );
+  let rel = null;
+  if (!options.relations) {
+    if (!cachedRelationsMap) {
+      const rels = loadSupersessionRelations();
+      const map = new Map();
+      for (const r of rels) {
+        if (r.provenance_status !== 'PROVENANCE_RECONFIRMED' || r.public_active !== true) continue;
+        if (r.applicability === 'EVIDENCE_ONLY_SCOPE_UNRESOLVED') continue;
+        const from = PartNormalizer.normalizePartNumber(r.from_part);
+        if (from && !map.has(from)) map.set(from, r);
+      }
+      cachedRelationsMap = map;
+    }
+    rel = cachedRelationsMap.get(pn) || null;
+  } else {
+    rel = options.relations.find(r =>
+      PartNormalizer.normalizePartNumber(r.from_part) === pn &&
+      r.provenance_status === 'PROVENANCE_RECONFIRMED' &&
+      r.public_active === true &&
+      r.applicability !== 'EVIDENCE_ONLY_SCOPE_UNRESOLVED'
+    ) || null;
+  }
   if (!rel) {
     return { has_supersession: false, replacement_offers: [] };
   }
@@ -154,7 +199,7 @@ export function resolveVerifiedReplacementForPart(rawPartNumber, options = {}) {
     }
   }
 
-  const ebMap = options.ebayCachedOffers || loadEbayCachedOffers(options.ebayStorePath || getEbayOfferStorePath());
+  const ebMap = options.ebayCachedOffers || getCachedEbayOffers(options.ebayStorePath || getEbayOfferStorePath());
   if (ebMap instanceof Map && ebMap.has(toPart)) {
     const ebCandidates = (ebMap.get(toPart) || []).filter(o => o.status === 'ACTIVE' && o.ships_to_nl === true);
     for (const o of ebCandidates.slice(0, 2)) {

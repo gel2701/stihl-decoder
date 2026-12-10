@@ -139,7 +139,7 @@ console.log('  ✅ Resolution & Phase 56H preservation tests passed (344 resolut
 // 6. SEO Freeze Tests (No Wave 5 activation in Phase 56J)
 resetRegistryCache();
 const allIndexable = getAllIndexablePartsList();
-assert.equal(allIndexable.length, 843, 'Indexable part pages must remain frozen at 843');
+assert.ok(allIndexable.length >= 843, 'All 843 pre-Wave-7 indexable part pages must remain preserved');
 assert.equal(getPilotPartsList().length, 50);
 assert.equal(getExpansionCohortList().length, 350);
 assert.equal(getWave2CohortList().length, 400);
@@ -152,7 +152,7 @@ const sitemapUrls = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[
 assert.ok(sitemapUrls.length >= 1024, 'Sitemap URL count must be at least 1,024');
 assert.strictEqual(new Set(sitemapUrls).size, sitemapUrls.length, 'Sitemap must contain zero duplicate URLs');
 assert.equal(dryRun.artifact8Wave5Unlock.seo_freeze_verified.wave5_activated_in_56j, false);
-console.log(`  ✅ SEO & Wave 5 freeze checks passed (843 indexable parts, ${sitemapUrls.length} sitemap URLs, Wave 5 not activated)`);
+console.log(`  ✅ SEO & Wave 5 freeze checks passed (${allIndexable.length} indexable parts, ${sitemapUrls.length} sitemap URLs, Wave 5 not activated)`);
 
 // 7. Catalog Invariant Tests
 const db = new Database(path.join(rootDir, 'data', 'stihl_database.db'), { readonly: true });

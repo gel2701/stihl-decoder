@@ -28,6 +28,7 @@ const rootDir = path.resolve(__dirname, '..');
 
 const PORT = 3105;
 process.env.PORT = String(PORT);
+process.env.STIHL_AUDIT_SILENT_EVENTS = '1';
 const { server, renderPartNumberHubHtml, renderPartNumberSeriesHtml } = await import('../server.js');
 
 // Allow server 400ms to initialize
@@ -54,13 +55,26 @@ const FORBIDDEN_CLAIMS = [
   'dit lost uw probleem op'
 ];
 
+const FORBIDDEN_CLAIM_REGEXES = FORBIDDEN_CLAIMS.map((claim) => ({
+  claim,
+  regex: new RegExp(`\\b${claim.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&')}\\b`, 'i')
+}));
+
 const UNPUBLISHED_GUIDE_SLUGS = Object.entries(GUIDE_ROUTE_CONFIG)
   .filter(([_, conf]) => conf.status !== 'PUBLISHED')
   .map(([slug]) => slug);
+const UNPUBLISHED_GUIDE_REGEXES = UNPUBLISHED_GUIDE_SLUGS.map((slug) => ({
+  slug,
+  regex: new RegExp(`href=["']\\/gidsen\\/${slug}\\/?["']`, 'i')
+}));
 
 const HOLD_INTENT_SLUGS = Object.entries(INTENT_ROUTE_CONFIG)
   .filter(([_, conf]) => conf.status === 'HOLD')
   .map(([slug]) => slug);
+const HOLD_INTENT_REGEXES = HOLD_INTENT_SLUGS.map((slug) => ({
+  slug,
+  regex: new RegExp(`href=["']\\/${slug}\\/?["']`, 'i')
+}));
 
 const databasePath = path.join(rootDir, 'data', 'stihl_database.json');
 const database = JSON.parse(fs.readFileSync(databasePath, 'utf8'));
@@ -93,9 +107,8 @@ function auditPageContent(pageName, pagePath, html, context = {}) {
   totalPublicPagesRendered++;
   renderedPagesHtml.set(pagePath, html);
 
-  // 1. Unsupported / Forbidden claims
-  for (const claim of FORBIDDEN_CLAIMS) {
-    const regex = new RegExp(`\\b${claim.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&')}\\b`, 'i');
+  // 1. Unsupported / Forbidden claims (pre-compiled regexes)
+  for (const { claim, regex } of FORBIDDEN_CLAIM_REGEXES) {
     if (regex.test(html)) {
       unsupportedClaimsCount++;
       violations.push({ page: pageName, type: 'UNSUPPORTED_CLAIM', detail: claim });
@@ -121,16 +134,14 @@ function auditPageContent(pageName, pagePath, html, context = {}) {
     violations.push({ page: pageName, type: 'BROKEN_FORM', detail: 'Contains decommissioned MVP form markup' });
   }
 
-  // 4. HOLD / UNPUBLISHED Link Leaks
-  for (const holdSlug of UNPUBLISHED_GUIDE_SLUGS) {
-    const pattern = new RegExp(`href=["']\\/gidsen\\/${holdSlug}\\/?["']`, 'i');
+  // 4. HOLD / UNPUBLISHED Link Leaks (pre-compiled regexes)
+  for (const { slug: holdSlug, regex: pattern } of UNPUBLISHED_GUIDE_REGEXES) {
     if (pattern.test(html)) {
       holdLinkLeaksCount++;
       violations.push({ page: pageName, type: 'HOLD_LINK_LEAK', detail: `/gidsen/${holdSlug}/` });
     }
   }
-  for (const holdSlug of HOLD_INTENT_SLUGS) {
-    const pattern = new RegExp(`href=["']\\/${holdSlug}\\/?["']`, 'i');
+  for (const { slug: holdSlug, regex: pattern } of HOLD_INTENT_REGEXES) {
     if (pattern.test(html)) {
       holdLinkLeaksCount++;
       violations.push({ page: pageName, type: 'HOLD_LINK_LEAK', detail: `/${holdSlug}/` });
@@ -245,6 +256,8 @@ function auditPageContent(pageName, pagePath, html, context = {}) {
 // ==============================================================
 // STEP 1: RENDER ALL PUBLIC PAGES
 // ==============================================================
+const tStep1Start = Date.now();
+console.log('[AUDIT] Step 1 start...');
 
 // 1. Homepage
 const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
@@ -336,49 +349,88 @@ for (const s of canonicalSeriesCodes) {
 // ==============================================================
 // STEP 2: TEST ALL INTERNAL DESTINATIONS VIA REAL HTTP REQUESTS
 // ==============================================================
+console.log(`[AUDIT] Step 1 done in ${Date.now() - tStep1Start}ms (${totalPublicPagesRendered} pages, ${internalDestinationsSet.size} destinations)`);
+const tStep2Start = Date.now();
 
-function fetchHttp(urlPath) {
+const httpAgent = new http.Agent({ keepAlive: true, maxSockets: 24 });
+
+function fetchHttp(urlPath, retainBody = false) {
   return new Promise((resolve) => {
     const req = http.get({
       hostname: 'localhost',
       port: activePort,
-      path: urlPath
+      path: urlPath,
+      agent: httpAgent,
+      headers: {
+        'User-Agent': 'internal-test-trust-audit'
+      }
     }, (res) => {
       let body = '';
-      res.on('data', (chunk) => { body += chunk; });
+      if (retainBody) {
+        res.on('data', (chunk) => { body += chunk; });
+      } else {
+        res.resume();
+      }
       res.on('end', () => resolve({ statusCode: res.statusCode, headers: res.headers, body }));
     });
     req.on('error', (err) => resolve({ statusCode: 500, error: err.message, headers: {}, body: '' }));
   });
 }
 
-const httpCache = new Map();
-
-for (const destPath of internalDestinationsSet) {
-  const res = await fetchHttp(destPath);
-  httpCache.set(destPath, res);
-
-  if (res.statusCode === 200) {
-    http200Destinations++;
-  } else if (res.statusCode === 301 || res.statusCode === 302) {
-    const loc = res.headers.location || '';
-    if (loc) {
-      validRedirectsCount++;
-    } else {
-      brokenInternalLinksCount++;
-      violations.push({ page: 'HTTP_AUDIT', type: 'BROKEN_REDIRECT', detail: `${destPath} redirected with no Location header` });
-    }
-  } else if (res.statusCode === 404) {
-    brokenInternalLinksCount++;
-    violations.push({ page: 'HTTP_AUDIT', type: 'BROKEN_INTERNAL_LINK', detail: `${destPath} returned 404 Not Found` });
-  } else if (res.statusCode === 410) {
-    brokenInternalLinksCount++;
-    violations.push({ page: 'HTTP_AUDIT', type: 'BROKEN_INTERNAL_LINK', detail: `${destPath} returned 410 Gone (decommissioned endpoint)` });
-  } else {
-    brokenInternalLinksCount++;
-    violations.push({ page: 'HTTP_AUDIT', type: 'BROKEN_INTERNAL_LINK', detail: `${destPath} returned status ${res.statusCode}` });
+// Retain HTML bodies only for unrendered destinations referenced by fragment or decoder CTA checks
+const neededHttpBodyPaths = new Set();
+for (const fragCheck of fragmentLinksToCheck) {
+  if (!renderedPagesHtml.has(fragCheck.targetPath)) {
+    neededHttpBodyPaths.add(fragCheck.targetPath);
   }
 }
+for (const cta of ctasToCheck) {
+  const textLower = cta.anchorText.toLowerCase();
+  if ((textLower.includes('serienummer controleren') || (textLower.includes('decoder') && !textLower.includes('alle') && !textLower.includes('gids') && !textLower.includes('kennisbank'))) && !renderedPagesHtml.has(cta.targetPath)) {
+    neededHttpBodyPaths.add(cta.targetPath);
+  }
+}
+
+const httpCache = new Map();
+const allDestinations = [...internalDestinationsSet];
+const HTTP_AUDIT_CONCURRENCY = Math.max(1, Math.min(24, Number(process.env.TRUST_AUDIT_CONCURRENCY || 24)));
+let nextDestIdx = 0;
+
+async function auditHttpWorker() {
+  while (true) {
+    const idx = nextDestIdx++;
+    if (idx >= allDestinations.length) return;
+    const destPath = allDestinations[idx];
+    const res = await fetchHttp(destPath, neededHttpBodyPaths.has(destPath));
+    httpCache.set(destPath, res);
+
+    if (res.statusCode === 200) {
+      http200Destinations++;
+    } else if (res.statusCode === 301 || res.statusCode === 302) {
+      const loc = res.headers.location || '';
+      if (loc) {
+        validRedirectsCount++;
+      } else {
+        brokenInternalLinksCount++;
+        violations.push({ page: 'HTTP_AUDIT', type: 'BROKEN_REDIRECT', detail: `${destPath} redirected with no Location header` });
+      }
+    } else if (res.statusCode === 404) {
+      brokenInternalLinksCount++;
+      violations.push({ page: 'HTTP_AUDIT', type: 'BROKEN_INTERNAL_LINK', detail: `${destPath} returned 404 Not Found` });
+    } else if (res.statusCode === 410) {
+      brokenInternalLinksCount++;
+      violations.push({ page: 'HTTP_AUDIT', type: 'BROKEN_INTERNAL_LINK', detail: `${destPath} returned 410 Gone (decommissioned endpoint)` });
+    } else {
+      brokenInternalLinksCount++;
+      violations.push({ page: 'HTTP_AUDIT', type: 'BROKEN_INTERNAL_LINK', detail: `${destPath} returned status ${res.statusCode}` });
+    }
+  }
+}
+
+await Promise.all(Array.from({ length: HTTP_AUDIT_CONCURRENCY }, () => auditHttpWorker()));
+httpAgent.destroy();
+console.log(`[AUDIT] Step 2 done in ${Date.now() - tStep2Start}ms (${allDestinations.length} HTTP routes checked)`);
+const tStep3Start = Date.now();
 
 // ==============================================================
 // STEP 3: FRAGMENT TARGET INTEGRITY
@@ -480,7 +532,12 @@ for (const cta of ctasToCheck) {
 }
 
 // Close server
+console.log(`[AUDIT] Step 3+4 done in ${Date.now() - tStep3Start}ms; closing server...`);
+if (typeof server.closeAllConnections === 'function') {
+  server.closeAllConnections();
+}
 await new Promise((resolve) => server.close(resolve));
+console.log('[AUDIT] Server closed cleanly.');
 
 // ==============================================================
 // STEP 5: OUTPUT METRICS TABLE

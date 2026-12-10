@@ -1,0 +1,328 @@
+{
+  "phase": "DE-9",
+  "base_url": "https://www.stihldecoder.nl",
+  "generated_at": "2026-12-10T20:13:16.185Z",
+  "method": {
+    "technical": "LIVE_HTTP_CRAWL",
+    "google_indexation": "GSC_OWNER_REPORT",
+    "google_performance": "NOT_MEASURED",
+    "affiliate": "AFFILIATE_REGISTRY + LIVE_HTTP_CRAWL"
+  },
+  "sources": [
+    {
+      "id": "live_crawl",
+      "provenance": "LIVE_HTTP_CRAWL",
+      "what": "HTTP status, robots, canonical, hreflang, sitemap membership and internal inbound links of the German URLs."
+    },
+    {
+      "id": "owner_gsc_2026-12-10",
+      "provenance": "GSC_OWNER_REPORT",
+      "collected_on": "2026-12-10",
+      "what": "Indexation states, mobile crawl result, canonical choice and sitemap reading, as read by the owner in Search Console."
+    },
+    {
+      "id": "gsc_api",
+      "provenance": "NOT_CONFIGURED",
+      "what": "Not available: GSC_ACCESS_TOKEN and GSC_SITE_URL are not configured in this environment."
+    },
+    {
+      "id": "affiliate_registry",
+      "provenance": "AFFILIATE_REGISTRY",
+      "what": "data/affiliate/verified_amazon_registry.json and data/affiliate/ebay_offers.json at their committed state."
+    }
+  ],
+  "funnel": {
+    "layers": [
+      {
+        "layer": "in_german_sitemap",
+        "value": 89,
+        "provenance": "LIVE_HTTP_CRAWL"
+      },
+      {
+        "layer": "technically_indexable",
+        "value": 89,
+        "provenance": "LIVE_HTTP_CRAWL"
+      },
+      {
+        "layer": "confirmed_indexed_by_google",
+        "value": 2,
+        "provenance": "GSC_OWNER_REPORT",
+        "collected_on": "2026-12-10"
+      },
+      {
+        "layer": "crawled_by_google",
+        "value": "NOT_MEASURED",
+        "provenance": null
+      },
+      {
+        "layer": "impressions_clicks",
+        "value": "NOT_MEASURED",
+        "provenance": null
+      },
+      {
+        "layer": "german_search_keywords",
+        "value": "NOT_MEASURED",
+        "provenance": null
+      }
+    ],
+    "note": "Impressions, clicks, average position and per-query German demand need an authorized Search Console property. They are NOT_MEASURED here instead of estimated."
+  },
+  "search_console": {
+    "api_status": "NOT_CONFIGURED",
+    "api_missing": [
+      "GSC_ACCESS_TOKEN",
+      "GSC_SITE_URL"
+    ],
+    "owner_report": {
+      "source_id": "owner_gsc_2026-12-10",
+      "provenance": "GSC_OWNER_REPORT",
+      "collected_on": "2026-12-10",
+      "properties": [
+        {
+          "property": "sc-domain:stihldecoder.nl",
+          "type": "domain",
+          "exists": true
+        },
+        {
+          "property": "https://www.stihldecoder.nl/de/",
+          "type": "url_prefix",
+          "exists": true
+        }
+      ],
+      "sitemap": {
+        "submitted": true,
+        "submitted_on": "2026-12-08",
+        "submitted_url": "https://www.stihldecoder.nl/de/sitemap.xml",
+        "urls_received": 75,
+        "errors": 0,
+        "warnings": 0,
+        "read_by_google": true,
+        "read_on": "2026-12-10"
+      },
+      "sitemap_index": {
+        "url": "https://www.stihldecoder.nl/sitemap.xml",
+        "read_by_google": true,
+        "read_on": "2026-12-10"
+      },
+      "url_states": [
+        {
+          "path": "/de/",
+          "google_status": "INDEXED",
+          "google_note": "Indexed. Mobile crawl successful. Google selected the page's own URL as canonical.",
+          "mobile_crawl": "SUCCESSFUL",
+          "canonical": "CORRECT_SELF_REFERENCING"
+        },
+        {
+          "path": "/de/kettingzagen/ms-261/ersatzteile/",
+          "google_status": "INDEXED",
+          "google_note": "Indexed. Mobile crawl successful. Google selected the page's own URL as canonical.",
+          "mobile_crawl": "SUCCESSFUL",
+          "canonical": "CORRECT_SELF_REFERENCING"
+        }
+      ]
+    }
+  },
+  "new_models": [
+    {
+      "slug": "fs-300",
+      "model": "FS 300",
+      "category_slug": "bosmaaiers",
+      "german_category": "Motorsensen",
+      "data_status": "IMPORTED_EVIDENCED_MODEL",
+      "model_url": "https://www.stihldecoder.nl/de/bosmaaiers/fs-300/",
+      "parts_url": "https://www.stihldecoder.nl/de/bosmaaiers/fs-300/ersatzteile/",
+      "model_indexable": true,
+      "parts_indexable": true,
+      "model_internal_inbound": 6,
+      "parts_internal_inbound": 4,
+      "documented_parts": 256
+    },
+    {
+      "slug": "ht-70",
+      "model": "HT 70",
+      "category_slug": "kettingzagen",
+      "german_category": "Hochentaster",
+      "data_status": "IMPORTED_EVIDENCED_MODEL",
+      "model_url": "https://www.stihldecoder.nl/de/kettingzagen/ht-70/",
+      "parts_url": "https://www.stihldecoder.nl/de/kettingzagen/ht-70/ersatzteile/",
+      "model_indexable": true,
+      "parts_indexable": true,
+      "model_internal_inbound": 5,
+      "parts_internal_inbound": 4,
+      "documented_parts": 342
+    },
+    {
+      "slug": "ht-101",
+      "model": "HT 101",
+      "category_slug": "kettingzagen",
+      "german_category": "Hochentaster",
+      "data_status": "IMPORTED_EVIDENCED_MODEL",
+      "model_url": "https://www.stihldecoder.nl/de/kettingzagen/ht-101/",
+      "parts_url": "https://www.stihldecoder.nl/de/kettingzagen/ht-101/ersatzteile/",
+      "model_indexable": true,
+      "parts_indexable": true,
+      "model_internal_inbound": 8,
+      "parts_internal_inbound": 4,
+      "documented_parts": 319
+    },
+    {
+      "slug": "fs-250",
+      "model": "FS 250",
+      "category_slug": "bosmaaiers",
+      "german_category": "Motorsensen",
+      "data_status": "IMPORTED_EVIDENCED_MODEL",
+      "model_url": "https://www.stihldecoder.nl/de/bosmaaiers/fs-250/",
+      "parts_url": "https://www.stihldecoder.nl/de/bosmaaiers/fs-250/ersatzteile/",
+      "model_indexable": true,
+      "parts_indexable": true,
+      "model_internal_inbound": 6,
+      "parts_internal_inbound": 4,
+      "documented_parts": 231
+    },
+    {
+      "slug": "ht-75",
+      "model": "HT 75",
+      "category_slug": "kettingzagen",
+      "german_category": "Hochentaster",
+      "data_status": "IMPORTED_EVIDENCED_MODEL",
+      "model_url": "https://www.stihldecoder.nl/de/kettingzagen/ht-75/",
+      "parts_url": "https://www.stihldecoder.nl/de/kettingzagen/ht-75/ersatzteile/",
+      "model_indexable": true,
+      "parts_indexable": true,
+      "model_internal_inbound": 5,
+      "parts_internal_inbound": 4,
+      "documented_parts": 382
+    },
+    {
+      "slug": "km-100",
+      "model": "KM 100",
+      "category_slug": "bosmaaiers",
+      "german_category": "KombiMotor",
+      "data_status": "IMPORTED_EVIDENCED_MODEL",
+      "model_url": "https://www.stihldecoder.nl/de/bosmaaiers/km-100/",
+      "parts_url": "https://www.stihldecoder.nl/de/bosmaaiers/km-100/ersatzteile/",
+      "model_indexable": true,
+      "parts_indexable": true,
+      "model_internal_inbound": 8,
+      "parts_internal_inbound": 4,
+      "documented_parts": 240
+    },
+    {
+      "slug": "064",
+      "model": "064",
+      "category_slug": "kettingzagen",
+      "german_category": "Motorsägen",
+      "data_status": "IMPORTED_EVIDENCED_MODEL",
+      "model_url": "https://www.stihldecoder.nl/de/kettingzagen/064/",
+      "parts_url": "https://www.stihldecoder.nl/de/kettingzagen/064/ersatzteile/",
+      "model_indexable": true,
+      "parts_indexable": true,
+      "model_internal_inbound": 7,
+      "parts_internal_inbound": 4,
+      "documented_parts": 276
+    }
+  ],
+  "affiliate": {
+    "amazon_offers_total": 3579,
+    "amazon_de_active": 1829,
+    "amazon_de_active_with_german_delivery": 653,
+    "ebay_offers_total": 8538,
+    "ebay_de_active": 2396,
+    "ebay_de_active_with_german_delivery": 2151,
+    "parts_with_de_link": 1601,
+    "nl_active_offers": 11968,
+    "de_active_offers": 2804,
+    "floors": {
+      "nl_sitemap_urls": 4333,
+      "amazon_de_active": 1829,
+      "ebay_de_confirmed": 2031,
+      "nl_active_offers": 11328,
+      "parts_with_de_link": 908
+    }
+  },
+  "internal_links": {
+    "seeds_crawled": 105,
+    "german_urls": 89,
+    "orphan_german_urls": 0,
+    "homepage_parts_links": 7,
+    "new_model_pages": [
+      {
+        "path": "/de/bosmaaiers/fs-300/",
+        "internal_inbound_links": 6
+      },
+      {
+        "path": "/de/kettingzagen/ht-70/",
+        "internal_inbound_links": 5
+      },
+      {
+        "path": "/de/kettingzagen/ht-101/",
+        "internal_inbound_links": 8
+      },
+      {
+        "path": "/de/bosmaaiers/fs-250/",
+        "internal_inbound_links": 6
+      },
+      {
+        "path": "/de/kettingzagen/ht-75/",
+        "internal_inbound_links": 5
+      },
+      {
+        "path": "/de/bosmaaiers/km-100/",
+        "internal_inbound_links": 8
+      },
+      {
+        "path": "/de/kettingzagen/064/",
+        "internal_inbound_links": 7
+      }
+    ],
+    "new_parts_pages": [
+      {
+        "path": "/de/bosmaaiers/fs-300/ersatzteile/",
+        "internal_inbound_links": 4
+      },
+      {
+        "path": "/de/kettingzagen/ht-70/ersatzteile/",
+        "internal_inbound_links": 4
+      },
+      {
+        "path": "/de/kettingzagen/ht-101/ersatzteile/",
+        "internal_inbound_links": 4
+      },
+      {
+        "path": "/de/bosmaaiers/fs-250/ersatzteile/",
+        "internal_inbound_links": 4
+      },
+      {
+        "path": "/de/kettingzagen/ht-75/ersatzteile/",
+        "internal_inbound_links": 4
+      },
+      {
+        "path": "/de/bosmaaiers/km-100/ersatzteile/",
+        "internal_inbound_links": 4
+      },
+      {
+        "path": "/de/kettingzagen/064/ersatzteile/",
+        "internal_inbound_links": 4
+      }
+    ]
+  },
+  "render": {
+    "health_endpoint": "https://www.stihldecoder.nl/api/version",
+    "status": 200,
+    "latency_ms": 89,
+    "json_body": true,
+    "note": "Render only routes traffic to an instance after this path answers. The live service settings cannot be read from this environment (Render API returns Unauthorized), so the endpoint is verified from the outside instead."
+  },
+  "summary": {
+    "de_sitemap_urls": 89,
+    "nl_sitemap_urls": 4333,
+    "new_models": 7,
+    "new_indexable_urls": 14,
+    "de_confirmed_indexed_owner_reported": 2,
+    "parts_with_de_link": 1601,
+    "new_model_documented_parts": 1060,
+    "new_model_parts_with_de_link": 431,
+    "checks": 28,
+    "checks_failed": 0
+  }
+}

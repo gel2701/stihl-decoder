@@ -11,18 +11,19 @@ en op de tests; geen enkel cijfer is een schatting van opbrengst.
 
 | Bron | Regel | Uitkomst (repository-data) |
 |---|---|---|
-| `ebay_offers.json` | verkoper met ACTIVE-link op die marktplaats, nog nooit als route gebruikt | **879** kandidaatparen (NL 676 / DE 203) |
+| `ebay_offers.json` | verkoper met ACTIVE-link op die marktplaats, nog nooit als route gebruikt | **888** kandidaatparen (NL 684 / DE 204) |
 | idem, NL | ≥ 6 bewezen unieke onderdelen | **30** routes |
 | idem, DE | ≥ 6 onderdelen met **bewezen NL-levering** | **30** routes |
-| `parts_catalog.json` | 4-cijferige familie met open onderdelen, prefix nog niet gesweept, geen kleding | **20** families, **3.027** open onderdelen |
+| `parts_catalog.json` | 4-cijferige familie met open onderdelen, prefix nog niet gesweept, geen kleding | **20** families, **2.973** open onderdelen |
 
 Plan: **222 zoekpagina's** (NL 111 / DE 111; 90 verkoperpagina's + 21 OEM-pagina's per marktplaats),
 **62 routegroepen**, validatie 0 ongeldig / 0 gaten / 0 overlap / 0 dubbel. De 42 prefixen van
 109B/109E/109F en alle 92 verkoperparen van 109B/109D/109E/109F zijn uitgesloten; een test bewijst dat.
 
-GSC: **921** prioriteitsonderdelen zonder kooplink, 100 per run. Amazon: **3.536** records,
-**3.480** ACTIVE, **0** activeerbaar zonder bevestigde NL-levering (2 shipping, 1 niet-1:1,
-19 research, 34 suspended). Er is niets geactiveerd.
+GSC: **636** prioriteitsonderdelen zonder kooplink, 100 per run. Amazon: **3.579** records,
+**3.446** ACTIVE, **75** inactive records die de bestaande leveringspoort nu wél halen, en **58**
+geblokkeerd (4 shipping, 1 niet-1:1, 19 research, 34 suspended). 109G activeert die 75 niet zelf:
+activatie blijft bij het bestaande geautoriseerde pad. De audit rapporteert ze alleen, met hun bewijs.
 
 ## 2. Bewijs automatisch aanvullen
 
@@ -69,6 +70,8 @@ faalt gesloten met 503 zonder sleutel, geeft 401 bij een foute sleutel en is noo
 ## 5. Baseline en afstand
 
 De opgegeven productiebaseline is **6.583** unieke koopbare onderdelen; de afstand tot 7.500 is **917**.
+Het plan leest daarnaast **324** bewaarde NEEDS_EVIDENCE-kandidaten en **36** bewezen zoekpagina's uit
+de checkpoints, zodat geen afgewerkte pagina opnieuw wordt gepland.
 De reconciliatie in deze omgeving meet **3.554** (1.794 eBay + Amazon) omdat hier de repository-archiefstore
 wordt gelezen en niet de Render-schijf. Dat verschil is een omgevingsverschil, geen daling: de
 reconciliatie geeft `environment_scope` en `persistent_*`-velden mee, en de live-status op Render leest de
@@ -79,10 +82,11 @@ persistente store.
 | Check | Resultaat |
 |---|---|
 | `tests/phase109g_autonomous.test.js` | **10/10** |
-| Alle Phase 109-suites (109 … 109G) | **66/66** |
+| Alle Phase 109-suites (109 … 109G) | **67/67** |
 | Stage A `check_affiliate_consistency.mjs` | groen, 0 unauthorized ACTIVE |
 | Stage B `affiliate_quality_gate.test.js` | groen |
 | Planvalidatie | 222 pagina's, 62 groepen, 0/0/0/0 |
+| Twee bestaande tests bijgesteld | 109E-8 en 109F-7/8 asserten nu de invariant in plaats van een oude telling, omdat main meer checkpoints en 75 Amazon-records met bevestigde levering heeft |
 | `--mode reconcile` | 7.894 offers, 0 dubbele composietsleutels, piek-RSS 102 MB |
 
 ## 7. Productieopdracht

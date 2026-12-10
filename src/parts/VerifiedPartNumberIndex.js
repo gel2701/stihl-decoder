@@ -28,6 +28,7 @@ import { getEbayOfferStorePath } from '../affiliate/AffiliateStoragePaths.js';
 import { loadEbayStoreSummary } from '../affiliate/EbayOfferStore.js';
 import { normalizePartNumber } from '../seo/KeywordIntelligence.js';
 import { PartNormalizer } from './PartNormalizer.js';
+import { PartNameNormalizer } from './PartNameNormalizer.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../..');
@@ -75,7 +76,8 @@ function buildIndex() {
     const entry = {
       part_number: partNumber,
       part_number_display: part.part_number_display || PartNormalizer.formatPartNumber(part.part_number) || partNumber,
-      part_name: part.part_name || '',
+      part_name: part.part_name_normalized || PartNameNormalizer.normalizeDisplayName(part.part_name, partNumber) || part.part_name || '',
+      part_name_raw: part.part_name || '',
       series_code: partNumber.slice(0, 4),
       amazon_active: amazonActive,
       ebay_active: ebayIsActive
