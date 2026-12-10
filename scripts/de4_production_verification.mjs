@@ -28,7 +28,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { getGermanLegalProfile, getGermanLegalBlockers } from '../src/legal/germanLegalProfile.js';
-import { DE_PILOT_MODELS } from '../src/i18n/dePublication.js';
+import { DE_PILOT_MODELS, getDePublishedModels, getDeModelPath, getDeModelPartsPath } from '../src/i18n/dePublication.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -271,22 +271,23 @@ async function mapLimited(items, limit, worker) {
 // Category per pilot model. Kept in this audit because the pilot list carries no
 // category; tests/de6_international_seo.test.js asserts that the sitemap lists every
 // pilot model, so a model added without a category here fails there first.
-const DE_MODEL_CATEGORIES = {
-  'ms-170': 'kettingzagen', 'ms-180': 'kettingzagen', 'ms-211': 'kettingzagen', 'ms-230': 'kettingzagen',
-  'ms-240': 'kettingzagen', 'ms-250': 'kettingzagen', 'ms-260': 'kettingzagen', 'ms-261': 'kettingzagen',
-  'ms-361': 'kettingzagen', 'ms-362': 'kettingzagen', '044': 'kettingzagen', 'ms-440': 'kettingzagen',
-  '046': 'kettingzagen', 'ms-461': 'kettingzagen', 'ms-660': 'kettingzagen',
-  '066': 'kettingzagen', 'ms-341': 'kettingzagen', 'ms-650': 'kettingzagen', 'ms-210': 'kettingzagen',
-  'ms-441': 'kettingzagen', '024': 'kettingzagen',
-  'fs-55': 'bosmaaiers', 'fs-100': 'bosmaaiers', 'fs-130': 'bosmaaiers', 'fs-240': 'bosmaaiers', 'fs-350': 'bosmaaiers',
-  'fs-85': 'bosmaaiers', 'fs-87': 'bosmaaiers', 'fs-450': 'bosmaaiers', 'fs-480': 'bosmaaiers',
-  'hs-45': 'heggenscharen', 'hs-85': 'heggenscharen', 'hl-100': 'heggenscharen',
-  'bg-56': 'bladblazers', 'bg-86': 'bladblazers', 'br-600': 'bladblazers'
-};
-
-function modelPath(slug) {
-  const category = DE_MODEL_CATEGORIES[slug];
-  return category ? `/de/${category}/${slug}/` : null;
+/**
+ * German paths per published model, taken from the German publication module and
+ * the canonical database. A hardcoded slug→category map used to live here and
+ * silently produced `/de/<category>/<slug>/` for known slugs and `null` for the
+ * rest, so a new batch turned into a request for "www.stihldecoder.nlnull".
+ *
+ * @param {Object} database
+ * @returns {Map<string, {model: string, parts: string}>}
+ */
+function buildGermanPaths(database) {
+  const paths = new Map();
+  for (const model of getDePublishedModels(database)) {
+    const modelPath = getDeModelPath(model);
+    const partsPath = getDeModelPartsPath(model);
+    if (modelPath && partsPath) paths.set(model.slug, { model: modelPath, parts: partsPath });
+  }
+  return paths;
 }
 
 async function main() {
@@ -373,9 +374,14 @@ async function main() {
   record('production.robots.sitemap', robots.html.includes(`${BASE_URL}/sitemap.xml`), 'robots verwijst naar de sitemap');
 
   // German pilot pages: render a model page and its parts page for every pilot.
+  const germanPaths = buildGermanPaths(readJson('data/stihl_database.json') || {});
   const pilotPages = await mapLimited(DE_PILOT_MODELS, 4, async (entry) => {
-    const modelPathname = modelPath(entry.slug);
-    const partsPathname = `${modelPathname}ersatzteile/`;
+    const paths = germanPaths.get(entry.slug) || null;
+    if (!paths) {
+      return { slug: entry.slug, model: { status: 0, reason: 'GERMAN_PATH_UNKNOWN' }, parts: { status: 0, reason: 'GERMAN_PATH_UNKNOWN' } };
+    }
+    const modelPathname = paths.model;
+    const partsPathname = paths.parts;
     const model = await fetchPage(`${BASE_URL}${modelPathname}`);
     const parts = await fetchPage(`${BASE_URL}${partsPathname}`);
     return {
