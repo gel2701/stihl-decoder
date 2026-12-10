@@ -6,6 +6,8 @@ import { buildStructuredData } from './StructuredData.js';
 import { renderSeoMeta } from './SeoMeta.js';
 import { renderBreadcrumbsHtml } from './Breadcrumbs.js';
 import { getModelVerificationSummary } from '../canonicalData.js';
+import { SERVICE_KITS_REGISTRY } from '../data/serviceKitsRegistry.js';
+import { AffiliateOfferResolver } from '../affiliate/AffiliateOfferResolver.js';
 import { getSafeModelPath } from '../publicationRules.js';
 import { PRIMARY_ORIGIN } from '../config.js';
 
@@ -154,13 +156,82 @@ export function renderIntentPageHtml(intent, database, baseUrl = PRIMARY_ORIGIN)
 </html>`;
 }
 
+/**
+ * Wave 8 — Service Kit Intelligence voor Mijn Machines.
+ *
+ * Bouwt per machinemodel de officiële STIHL-onderhoudssets uit de bestaande
+ * registry, inclusief inhoud en de al toegestane directe aanbiedingen. Er wordt
+ * niets gematcht en niets geactiveerd: alleen bestaande, opgeloste aanbiedingen
+ * worden doorgegeven aan de client.
+ */
+const SERVICE_KIT_OFFER_FIELDS = ['provider', 'marketplace', 'url', 'item_price', 'currency', 'is_genuine_oem', 'label'];
+
+function pickServiceKitOffers(partNumber, partName) {
+  if (!partNumber) return [];
+  let offers = [];
+  try {
+    offers = AffiliateOfferResolver.resolveOffers({ partNumber, partName });
+  } catch {
+    offers = [];
+  }
+  const seen = new Set();
+  const direct = [];
+  for (const offer of (Array.isArray(offers) ? offers : [])) {
+    const url = offer && (offer.url || offer.affiliate_url || offer.item_url);
+    if (!url || seen.has(url)) continue;
+    if (offer.is_direct === false) continue;
+    seen.add(url);
+    const compact = {};
+    for (const field of SERVICE_KIT_OFFER_FIELDS) {
+      if (offer[field] !== undefined && offer[field] !== null) compact[field] = offer[field];
+    }
+    compact.url = url;
+    direct.push(compact);
+    if (direct.length >= 3) break;
+  }
+  return direct;
+}
+
+function buildServiceKitMapForModels(modelOptions = []) {
+  const bySlug = SERVICE_KITS_REGISTRY?.by_model_slug || {};
+  const map = {};
+  for (const model of modelOptions) {
+    const slug = model.slug;
+    const kits = slug ? bySlug[slug] : null;
+    if (!Array.isArray(kits) || kits.length === 0) continue;
+    map[slug] = kits.slice(0, 6).map((kit) => {
+      const partNumber = kit.part_number || null;
+      return {
+        kit_number: kit.kit_number || null,
+        part_number: partNumber,
+        part_number_display: kit.part_number_formatted || null,
+        title: String(kit.title || '').slice(0, 160),
+        in_parts_catalog: Boolean(kit.in_parts_catalog),
+        contents: (Array.isArray(kit.contents) ? kit.contents : []).slice(0, 8).map(item => String(item).slice(0, 80)),
+        revision_restrictions: (Array.isArray(kit.revision_restrictions) ? kit.revision_restrictions : []).slice(0, 3),
+        official_source_url: kit.official_source_url || null,
+        offers: pickServiceKitOffers(partNumber, kit.title),
+        loose_parts: (Array.isArray(kit.loose_parts) ? kit.loose_parts : []).slice(0, 5).map((part) => ({
+          part_number: part.part_number || null,
+          part_name: String(part.part_name || '').slice(0, 80),
+          role: part.role || null,
+          offers: pickServiceKitOffers(part.part_number, part.part_name)
+        }))
+      };
+    });
+  }
+  return map;
+}
+
 export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, breadcrumbsHtml, models } = {}) {
-  const modelOptions = (models || []).map((m) => ({
-    slug: m.slug || m.id,
+  const modelOptions = (models || []).map((m) => ({    slug: m.slug || m.id,
     name: m.model_name || m.name,
     category: m.category || 'Kettingzaag',
     series: m.series || m.seriesCode || null
   })).sort((a, b) => a.name.localeCompare(b.name));
+
+  const serviceKitMap = buildServiceKitMapForModels(modelOptions);
+  const serviceKitMapJson = JSON.stringify(serviceKitMap).replace(/</g, '\\u003c');
 
   return `<!DOCTYPE html>
 <html lang="nl" class="dark">
@@ -351,6 +422,7 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
         <div>
           <label for="search-model-input" class="block font-bold text-neutral-300 mb-1">Zoek &amp; kies STIHL Model *</label>
           <input type="text" id="search-model-input" placeholder="Zoek op modelnummer, bv. 023, 025 of MS 261..." class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2 text-white placeholder-neutral-500 focus:outline-none focus:border-orange-500 mb-2">
+          <label for="select-model" class="sr-only">Beschikbaar STIHL-model</label>
           <select id="select-model" class="w-full bg-neutral-950 border border-neutral-700 rounded-xl px-3 py-2.5 text-white font-medium focus:outline-none focus:border-orange-500" required>
             <option value="">-- Selecteer model --</option>
             ${modelOptions.map((m) => `<option value="${m.slug}" data-name="${m.name}" data-category="${m.category}" data-series="${m.series || ''}">STIHL ${m.name} (${m.category})</option>`).join('')}
@@ -645,6 +717,15 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
         <div id="detail-notes-list" class="space-y-1.5"></div>
       </section>
 
+      <!-- Section 6b: Onderhoudssets voor deze machine (Wave 8) -->
+      <section class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-neutral-400">Onderhoudssets &amp; koopbare inhoud</h4>
+          <span class="text-2xs text-neutral-500">Officiële STIHL Service Kits</span>
+        </div>
+        <div id="detail-service-kits" class="space-y-1.5" data-service-kits="wave8"></div>
+      </section>
+
       <!-- Section 7: Officiële Bronnen & Disclaimer -->
       <section class="bg-neutral-950/60 p-3 rounded-xl border border-neutral-800/80 space-y-1 text-2xs text-neutral-400">
         <div id="detail-source-meta" class="font-mono text-neutral-300"></div>
@@ -812,6 +893,9 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
       factory_codes: ${JSON.stringify(database?.factory_codes || {})}
     };
   </script>
+
+  <!-- Wave 8: Service Kit Intelligence injection (alleen bestaande registry- en aanbiedingsdata) -->
+  <script type="application/json" id="service-kit-data">${serviceKitMapJson}</script>
 
   <!-- Machine Dossier Hub Client Logic (Browser-Safe, Zero Third-Party JS) -->
   <script type="module">
@@ -1418,6 +1502,157 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
       }
     }
 
+    function renderServiceKitOffers(parent, offers, kit, sectionContext) {
+      if (!Array.isArray(offers) || offers.length === 0) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'flex flex-wrap items-center gap-1.5';
+      offers.forEach((offer, idx) => {
+        if (!offer || !offer.url) return;
+        const provider = String(offer.provider || 'amazon').toLowerCase();
+        const providerLabel = provider === 'ebay' ? 'eBay' : 'Amazon';
+        const marketplace = offer.marketplace || (provider === 'ebay' ? 'ebay.nl' : 'amazon.nl');
+        const ctaText = offer.label || (sectionContext === 'service_kit_intelligence'
+          ? 'Bekijk onderhoudsset op ' + providerLabel
+          : 'Bekijk passend onderdeel op ' + providerLabel);
+        const link = document.createElement('a');
+        link.href = offer.url;
+        link.target = '_blank';
+        link.rel = 'sponsored nofollow noopener';
+        link.className = 'px-2.5 py-1 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-600/30 text-3xs font-bold inline-flex items-center gap-1 transition';
+        link.textContent = ctaText + ' ↗';
+        link.dataset.partNumber = kit.part_number || kit.part_number_display || '';
+        link.dataset.provider = provider;
+        link.dataset.marketplace = marketplace;
+        link.dataset.offerPosition = String(idx + 1);
+        link.dataset.sectionContext = sectionContext;
+        link.dataset.linkType = 'DIRECT_OFFER';
+        link.addEventListener('click', (event) => {
+          if (typeof window.handleAffiliateClick === 'function') {
+            window.handleAffiliateClick(link, event, {
+              provider: provider,
+              marketplace: marketplace,
+              part_number: kit.part_number || '',
+              model: kit.title || '',
+              model_slug: kit.model_slug || '',
+              offer_type: 'SERVICE_KIT',
+              match_type: offer.match_type || 'SERVICE_KIT',
+              link_type: 'DIRECT_OFFER',
+              is_genuine_oem: Boolean(offer.is_genuine_oem),
+              package_class: 'SERVICE_KIT',
+              offer_position: idx + 1,
+              section_context: sectionContext,
+              wave_identifier: 'wave8',
+              asin_if_known: offer.asin || '',
+              product_verified: true
+            });
+          }
+        });
+        wrap.appendChild(link);
+      });
+      if (wrap.childNodes.length > 0) parent.appendChild(wrap);
+    }
+
+    function renderServiceKits(dossier) {
+      const container = document.getElementById('detail-service-kits');
+      if (!container) return;
+      container.replaceChildren();
+      let kitMap = {};
+      try {
+        kitMap = JSON.parse(document.getElementById('service-kit-data')?.textContent || '{}');
+      } catch (err) {
+        kitMap = {};
+      }
+      const slug = (dossier && dossier.identity && dossier.identity.model_slug) || null;
+      const kits = (slug && Array.isArray(kitMap[slug])) ? kitMap[slug] : [];
+      if (kits.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'text-neutral-500 py-1';
+        empty.textContent = 'Voor dit model is geen officiële STIHL-onderhoudsset vastgelegd.';
+        container.appendChild(empty);
+        return;
+      }
+      kits.forEach((kit) => {
+        const card = document.createElement('div');
+        card.className = 'bg-neutral-950 p-3 rounded-xl border border-neutral-800 space-y-1.5';
+        if (kit.part_number) card.dataset.completeServiceKit = kit.part_number;
+
+        const head = document.createElement('div');
+        head.className = 'flex flex-wrap items-center justify-between gap-2';
+        const title = document.createElement('span');
+        title.className = 'text-white font-bold';
+        const kitLabel = kit.kit_number ? 'Service Kit ' + kit.kit_number : 'Onderhoudsset';
+        title.textContent = kit.part_number_display ? kitLabel + ' · ' + kit.part_number_display : kitLabel;
+        head.appendChild(title);
+        const badge = document.createElement('span');
+        badge.className = 'text-3xs font-mono text-neutral-400';
+        badge.textContent = kit.offers && kit.offers.length > 0 ? 'Direct koopbaar' : 'Geen directe kooplink bekend';
+        head.appendChild(badge);
+        card.appendChild(head);
+
+        if (kit.title) {
+          const sub = document.createElement('p');
+          sub.className = 'text-neutral-300 text-2xs leading-relaxed';
+          sub.textContent = kit.title;
+          card.appendChild(sub);
+        }
+
+        if (Array.isArray(kit.contents) && kit.contents.length) {
+          const contents = document.createElement('p');
+          contents.className = 'text-2xs text-neutral-400';
+          contents.textContent = 'Inhoud: ' + kit.contents.join(', ');
+          card.appendChild(contents);
+        }
+
+        if (Array.isArray(kit.revision_restrictions) && kit.revision_restrictions.length) {
+          const restriction = document.createElement('p');
+          restriction.className = 'text-2xs text-amber-300/90';
+          restriction.textContent = 'Revisiebeperking: ' + kit.revision_restrictions.join(' ');
+          card.appendChild(restriction);
+        }
+
+        const actions = document.createElement('div');
+        actions.className = 'flex flex-wrap items-center gap-2 pt-0.5';
+        renderServiceKitOffers(actions, kit.offers, { part_number: kit.part_number, part_number_display: kit.part_number_display, title: kit.title, model_slug: slug }, 'service_kit_intelligence');
+        if (kit.official_source_url) {
+          const official = document.createElement('a');
+          official.href = kit.official_source_url;
+          official.target = '_blank';
+          official.rel = 'noopener noreferrer';
+          official.className = 'text-orange-300 hover:text-orange-200 underline text-2xs font-bold';
+          official.textContent = 'Officiële STIHL-bron ↗';
+          actions.appendChild(official);
+        }
+        if (kit.part_number && kit.in_parts_catalog) {
+          const partLink = document.createElement('a');
+          partLink.href = '/onderdeelnummer/' + encodeURIComponent(kit.part_number) + '/';
+          partLink.className = 'text-neutral-300 hover:text-orange-300 underline text-2xs font-bold';
+          partLink.textContent = 'Onderdeelnummer ' + (kit.part_number_display || kit.part_number) + ' ↗';
+          actions.appendChild(partLink);
+        }
+        if (actions.childNodes.length > 0) card.appendChild(actions);
+
+        const looseOffers = (Array.isArray(kit.loose_parts) ? kit.loose_parts : []).filter((part) => Array.isArray(part.offers) && part.offers.length > 0);
+        if (looseOffers.length > 0) {
+          const looseTitle = document.createElement('p');
+          looseTitle.className = 'text-3xs font-bold uppercase tracking-wider text-neutral-500 pt-1';
+          looseTitle.textContent = 'Losse onderdelen uit deze set met directe kooplink';
+          card.appendChild(looseTitle);
+          looseOffers.forEach((part) => {
+            const row = document.createElement('div');
+            row.className = 'space-y-1';
+            const label = document.createElement('span');
+            label.className = 'text-2xs text-neutral-300';
+            label.textContent = part.part_number + (part.part_name ? ' · ' + part.part_name : '');
+            row.appendChild(label);
+            renderServiceKitOffers(row, part.offers, { part_number: part.part_number, part_number_display: part.part_number, title: part.part_name, model_slug: slug }, 'service_kit_loose_part');
+            card.appendChild(row);
+          });
+        }
+
+        container.appendChild(card);
+      });
+    }
+
     function renderNotesList(dossier) {
       const list = document.getElementById('detail-notes-list');
       list.replaceChildren();
@@ -1658,6 +1893,7 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
       renderEventsList(d);
       renderRemindersList(d);
       renderNotesList(d);
+      renderServiceKits(d);
 
       // Hydrate official specs dynamically
       const specsContainer = document.getElementById('detail-specs-container');

@@ -554,7 +554,11 @@ export class PartNameNormalizer {
     for (const p of (Array.isArray(parts) ? parts : [])) {
       totalChecked++;
       const nl = PartNameNormalizer.normalizeDisplayName(p.part_name, p.part_number);
-      if (NON_NL_RE.test(nl)) {
+      // `bar` is both an English noun (guide bar) and the Dutch pressure unit
+      // (2,0 bar). A unit directly after a number is not untranslated English,
+      // so it is removed before the English/German noun check runs.
+      const nlForCheck = nl.replace(/\b\d+(?:[.,]\d+)?\s*bar\b/gi, ' ');
+      if (NON_NL_RE.test(nlForCheck)) {
         remainingCount++;
         const head = nl.toLowerCase().replace(/\s+\d.*$/, '').replace(/\s+(?:is-|din\s|ø).*$/i, '').trim();
         freq.set(head, (freq.get(head) || 0) + 1);

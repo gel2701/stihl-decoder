@@ -1,0 +1,92 @@
+{
+  "schema_version": "wave8-commercial-reconciliation-v1",
+  "generated_at": "2026-12-10T17:40:59.896Z",
+  "definitions": {
+    "active_offer": "status ACTIVE in de persistente eBay-store",
+    "unique_part_with_buy_option": "uniek onderdeelnummer met minimaal één directe Amazon- of eBay-link; een zoekfallback telt niet",
+    "first_buy_part": "onderdeel dat vóór de batch geen enkele directe kooplink had",
+    "measurement_base": "de actuele gecombineerde persistente productiestore, niet de repository-copy"
+  },
+  "catalog_parts": 18480,
+  "repository": {
+    "ebay": {
+      "active_offers": 8538,
+      "marketplace_offers": {
+        "EBAY_NL": 6142,
+        "EBAY_DE": 2396
+      },
+      "unique_active_parts": 2438,
+      "duplicate_composite_keys": 0,
+      "listings_shared_across_parts": 0,
+      "parts_with_multiple_listings": 1688
+    },
+    "amazon": {
+      "active_offers": 3446,
+      "marketplace_offers": {
+        "amazon.nl": 1617,
+        "amazon.de": 1829
+      },
+      "unique_active_parts": 2171
+    },
+    "combined_unique_parts_with_buy_option": 4193
+  },
+  "production": {
+    "source": "url",
+    "error": "HTTP_404",
+    "values": null
+  },
+  "divergence": null,
+  "wave_delta": {
+    "before": {
+      "active_offers": 8513,
+      "unique_parts": 2413
+    },
+    "after": {
+      "active_offers": 8538,
+      "unique_parts": 2438
+    },
+    "added_offers": 25,
+    "added_offers_by_marketplace": {
+      "EBAY_NL": 23,
+      "EBAY_DE": 2
+    },
+    "unique_parts_reached_by_added_offers": 25,
+    "added_parts_already_buyable_on_amazon": 0,
+    "added_parts_already_buyable_on_ebay": 0,
+    "added_parts_first_buy_option": 25,
+    "first_buy_part_numbers": [
+      "00004051005",
+      "00007026600",
+      "00009302213",
+      "11171214700",
+      "11176470601",
+      "11239671510",
+      "11291207201",
+      "11291223300",
+      "11291489200",
+      "11291800900",
+      "11291801500",
+      "11293514000",
+      "11296403000",
+      "11296642400",
+      "11296642401",
+      "11411605500",
+      "11417915902",
+      "41307134100",
+      "41471950600",
+      "95030030310",
+      "95030035297",
+      "95030035330",
+      "95030036841",
+      "95030039011",
+      "96439501160"
+    ],
+    "measured_against": "repository store (not the production store)"
+  },
+  "conclusions": [
+    "De batch voegde 25 aanbiedingen toe aan de repository-store, maar slechts 25 daarvan gaven een onderdeel zijn eerste directe kooplink.",
+    "Van de 25 bereikte onderdelen hadden er 0 al een Amazon-link en 0 al een eBay-link.",
+    "Het aantal aanbiedingen is dus geen eerste-kooplink-maatstaf; alleen unieke onderdelen zonder enige eerdere kooplink tellen.",
+    "Productiecijfers zijn niet gemeten (HTTP_404); er zijn geen productiecijfers ingevuld."
+  ]
+}
