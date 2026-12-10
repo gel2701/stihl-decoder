@@ -390,8 +390,9 @@ test('German coverage and the Dutch set still match the delivered phase state', 
   assert.ok(deParts.size >= 908, `DE parts = ${deParts.size}`);
   // After Wave 6A Integrity Audit demoted 44 defective offers & activated 2 verified 1123 120 1613 replacements
   assert.ok(audit.NL.confirmed >= 11300, `NL active = ${audit.NL.confirmed}`);
-  // Phase DE-6 extended the published German catalog from 24 to 36 models.
-  assert.equal(DE_PILOT_MODELS.length, 36);
+  // Phase DE-6 extended the published German catalog from 24 to 36 models and
+  // phase DE-9 added the seven-model commercial shortlist.
+  assert.equal(DE_PILOT_MODELS.length, 43);
 });
 
 test('every German direct offer carries its own German shipping evidence', () => {

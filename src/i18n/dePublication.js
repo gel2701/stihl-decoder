@@ -73,8 +73,55 @@ export const DE_PILOT_MODELS = Object.freeze([
   // Hedge trimmers: without them HS 45 was the only published model in its
   // category and therefore had no related model to link to.
   { slug: 'hs-85', model: 'HS 85' },
-  { slug: 'hl-100', model: 'HL 100' }
+  { slug: 'hl-100', model: 'HL 100' },
+  // DE-9 batch: the commercial shortlist of 7 December 2026. Each entry was
+  // re-checked against the same three gates as DE-6: a canonical model record,
+  // a documented parts catalog and existing ACTIVE German direct offers
+  // (Amazon.de or eBay.de with proven German delivery). The inventory in
+  // `scripts/de6_catalog_inventory.mjs` shows 119 to 130 buyable parts per model,
+  // which is why these seven lead the candidate list.
+  { slug: 'fs-300', model: 'FS 300' },
+  { slug: 'ht-70', model: 'HT 70' },
+  { slug: 'ht-101', model: 'HT 101' },
+  { slug: 'fs-250', model: 'FS 250' },
+  { slug: 'ht-75', model: 'HT 75' },
+  { slug: 'km-100', model: 'KM 100' },
+  { slug: '064', model: '064' }
 ].map(entry => Object.freeze(entry)));
+
+/**
+ * German label for one model's own category.
+ *
+ * The category slug is shared with the Dutch route (`/kettingzagen/ht-70/`), so
+ * a German page cannot take its label from the slug: HT 70 and KM 100 sit under
+ * `/kettingzagen/` and `/bosmaaiers/` in the canonical route while they are a
+ * pole pruner and a KombiMotor. The model's own category name is the source of
+ * truth here; the slug label stays the fallback for categories not listed.
+ */
+export const DE_MODEL_CATEGORY_LABELS = Object.freeze({
+  'Kettingzaag': 'Motorsägen',
+  'Accu-kettingzaag': 'Akku-Motorsägen',
+  'Hoogsnoeier': 'Hochentaster',
+  'Accu-hoogsnoeier': 'Akku-Hochentaster',
+  'CombiMotor': 'KombiMotor',
+  'Bosmaaier': 'Motorsensen',
+  'Bosmaaier / Trimmer': 'Motorsensen',
+  'Heggenschaar': 'Heckenschere',
+  'Bladblazer': 'Laubbläser',
+  'Doorslijper': 'Trennschleifer',
+  'Nevelspuit': 'Sprühgeräte'
+});
+
+/**
+ * @param {Object} model
+ * @returns {string|null}
+ */
+export function getDeModelCategoryLabel(model) {
+  if (!model) return null;
+  const own = DE_MODEL_CATEGORY_LABELS[String(model.category || '')];
+  if (own) return own;
+  return getDeCategoryLabel(getSafeCategorySlug(model));
+}
 
 const DE_PILOT_SLUGS = new Set(DE_PILOT_MODELS.map(entry => entry.slug));
 

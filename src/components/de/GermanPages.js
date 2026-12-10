@@ -18,6 +18,7 @@ import {
   getDeModelPartsPath,
   getDePartPath,
   getDeCategoryLabel,
+  getDeModelCategoryLabel,
   getDeSerialLocationAnswer,
   getDeFactoryCountryLabel,
   getDeFuelTypeLabel,
@@ -289,7 +290,7 @@ export function renderGermanModelSearchPage(database = {}, { query = '', categor
             const modelPath = getDeModelPath(model);
             return `<li class="bg-gray-900 border border-gray-800 rounded-xl p-3 space-y-1">
               <a href="${escapeHtml(modelPath)}" class="text-white font-bold hover:text-orange-400 hover:underline">STIHL ${escapeHtml(model.model_name)}</a>
-              <p class="text-2xs text-gray-400">${escapeHtml(getDeCategoryLabel(getSafeCategorySlug(model)) || '')}${model.series_code ? ` · ${escapeHtml(t('model.seriesCode'))} ${escapeHtml(model.series_code)}` : ''}</p>
+              <p class="text-2xs text-gray-400">${escapeHtml(getDeModelCategoryLabel(model) || '')}${model.series_code ? ` · ${escapeHtml(t('model.seriesCode'))} ${escapeHtml(model.series_code)}` : ''}</p>
               ${entry ? `<p class="text-2xs text-gray-500">${escapeHtml(t('model.partsCount', { count: entry.parts, sections: entry.sections }))}</p>` : ''}
               <a href="${escapeHtml(getDeModelPartsPath(model))}" class="text-2xs text-orange-400 hover:underline inline-block">${escapeHtml(t('model.partsCta'))} →</a>
             </li>`;
@@ -377,7 +378,9 @@ export function renderGermanModelPage(model, database = {}) {
   const path = getDeModelPath(model);
   const partsPath = getDeModelPartsPath(model);
   const categorySlug = getSafeCategorySlug(model);
-  const categoryLabel = getDeCategoryLabel(categorySlug);
+  // A page speaks about its own machine: HT 70 is a Hochentaster even though its
+  // canonical route sits under /kettingzagen/.
+  const categoryLabel = getDeModelCategoryLabel(model);
   const specs = buildGermanSpecRows(model, database);
   const counts = modelPartsCount(model, database);
   const related = getGermanRelatedModels(model, database);
@@ -499,7 +502,7 @@ export function renderGermanModelPartsPage(model, database = {}) {
 
   const breadcrumbItems = [
     { name: t('common.home'), path: HOME_PATH },
-    { name: getDeCategoryLabel(categorySlug) || t('common.models'), path: SEARCH_PATH },
+    { name: getDeModelCategoryLabel(model) || t('common.models'), path: SEARCH_PATH },
     { name: `STIHL ${model.model_name}`, path: modelPath },
     { name: t('common.parts'), path }
   ];
