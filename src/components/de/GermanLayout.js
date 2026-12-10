@@ -306,7 +306,9 @@ export function renderGermanShippingSearchNotice(searchOffers = []) {
  */
 export function renderGermanOfferBlock({ partNumber, partName = '', compact = false, withDisclosure = true } = {}) {
   if (!isAffiliateOutputEnabled()) return '';
-  const multiOffer = getPartAffiliateOffers(partNumber, partName);
+  // Phase DE-10: ask for offers that are buyable in the German market, so a
+  // confirmed German delivery is enough and a Dutch proof is never required.
+  const multiOffer = getPartAffiliateOffers(partNumber, partName, { market: 'DE' });
   const candidates = Array.isArray(multiOffer?.direct_offers) ? multiOffer.direct_offers : [];
 
   // A direct offer is only usable when its URL is market-conform (right domain,
