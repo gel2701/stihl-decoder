@@ -29,9 +29,23 @@ const PUBLISHABLE_MATCH_TYPES = new Set([
   MATCH_TYPES.VERIFIED_REPLACEMENT
 ]);
 
-// One shared client for the pure publication gate. It performs no network call;
-// it only rebuilds the campaign-bound URL from the stored evidence.
-const publicationApiClient = new EbayBrowseApiClient();
+// The publication gate performs no network call; it only rebuilds the
+// campaign-bound URL from the stored evidence. The client is cached per affiliate
+// configuration so a test that sets its own environment still gets the right one.
+let publicationClientCache = null;
+
+function getPublicationApiClient(explicit) {
+  if (explicit) return explicit;
+  const key = [
+    process.env.EBAY_EPN_CAMPAIGN_ID || '',
+    process.env.EBAY_CLIENT_ID || '',
+    process.env.EBAY_CLIENT_SECRET || ''
+  ].join('|');
+  if (!publicationClientCache || publicationClientCache.key !== key) {
+    publicationClientCache = { key, client: new EbayBrowseApiClient() };
+  }
+  return publicationClientCache.client;
+}
 
 /**
  * The single publication gate for a stored eBay offer. Used by the provider that
@@ -45,6 +59,7 @@ const publicationApiClient = new EbayBrowseApiClient();
  * @returns {Object|null} publishable public offer, or null when it may not be shown
  */
 export function selectPublishableEbayOffer(item, part, options = {}) {
+  const apiClient = getPublicationApiClient(options.apiClient);
   if (!item || typeof item.item_id !== 'string' || !item.item_id) return null;
   if (typeof item.title !== 'string' || !item.title) return null;
   const marketplaceId = String(item.marketplaceId || item.marketplace_id || item.marketplace || '').toUpperCase();
@@ -62,7 +77,7 @@ export function selectPublishableEbayOffer(item, part, options = {}) {
   if (item.status && item.status !== 'ACTIVE') return null;
   if (item.match_type && !PUBLISHABLE_MATCH_TYPES.has(item.match_type)) return null;
 
-  const url = publicationApiClient.buildAffiliateUrl(item.itemAffiliateWebUrl);
+  const url = apiClient.buildAffiliateUrl(item.itemAffiliateWebUrl);
   if (!url || (item.affiliate_url && item.affiliate_url !== url)) return null;
 
   const itemPart = PartNormalizer.normalizePartNumber(item.part_number);
@@ -216,7 +231,7 @@ export class EbayAffiliateProvider extends AffiliateProvider {
     const seen = new Set();
     const offers = [];
     for (const item of (Array.isArray(entries) ? entries : [entries])) {
-      const offer = selectPublishableEbayOffer(item, part, { partName: params.partName });
+      const offer = selectPublishableEbayOffer(item, part, { partName: params.partName, apiClient: this.apiClient });
       if (!offer) continue;
       const key = `${offer.marketplace_id}:${offer.item_id}`;
       if (seen.has(key)) continue;
