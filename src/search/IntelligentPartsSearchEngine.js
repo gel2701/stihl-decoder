@@ -388,6 +388,7 @@ export const getPartAffiliateOffer = resolvePurchaseOffer;
  * @param {string} partNumber
  * @param {string} [partName]
  * @param {Object} [options]
+ * @param {'NL'|'DE'} [options.market='NL'] rendering market; decides which delivery fact an offer needs
  * @returns {Object|null}
  */
 export function getPartAffiliateOffers(partNumber, partName = '', options = {}) {
@@ -426,9 +427,17 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
   const directByMarketplace = new Map();
   const seenAsin = new Set();
 
-  // 1a. Amazon ACTIVE offers (Amazon.nl, Amazon.de) — Two-Gate, caps, NL shipping, kill-switches enforced by registry
+  // Phase DE-10: the caller states which market it renders for. The German page
+  // asks for German-buyable offers (German delivery proof), every other page
+  // keeps the existing Dutch rule. No offer passes both gates by accident.
+  const offerMarket = String(options.market || 'NL').toUpperCase() === 'DE' ? 'DE' : 'NL';
+
+  // 1a. Amazon ACTIVE offers (Amazon.nl, Amazon.de) — Two-Gate, caps, shipping, kill-switches enforced by registry
   if (amazonEnabled && registry && typeof registry.getActiveOffers === 'function') {
-    const activeAmazonOffers = orderOffersByMarketplace(registry.getActiveOffers(norm));
+    const marketOffers = offerMarket === 'DE' && typeof registry.getActiveOffersForMarket === 'function'
+      ? registry.getActiveOffersForMarket(norm, 'DE')
+      : registry.getActiveOffers(norm);
+    const activeAmazonOffers = orderOffersByMarketplace(marketOffers);
     for (const offer of activeAmazonOffers) {
       const marketplace = String(offer.marketplace || 'amazon.nl').toLowerCase();
       if (marketplace !== 'amazon.nl' && marketplace !== 'amazon.de') continue;

@@ -29,10 +29,23 @@ const __dirname = path.dirname(__filename);
 const root = path.resolve(__dirname, '..');
 
 const DRY_RUN = process.argv.includes('--dry-run');
+
+function argValue(flag) {
+  const index = process.argv.indexOf(flag);
+  return index >= 0 && process.argv[index + 1] ? process.argv[index + 1] : null;
+}
+
+// Later batches (DE-10) reuse this activator with their own evidence ledger and
+// report, so both files stay separate and the AMAZON-DE-1 numbers stay auditable.
+const PHASE = argValue('--phase') || 'AMAZON-DE-1';
 const REGISTRY_PATH = path.join(root, 'data', 'affiliate', 'verified_amazon_registry.json');
-const EVIDENCE_PATH = path.join(root, 'data', 'affiliate', 'amazon_de1_evidence_raw.json');
+const EVIDENCE_PATH = argValue('--evidence')
+  ? path.resolve(root, argValue('--evidence'))
+  : path.join(root, 'data', 'affiliate', 'amazon_de1_evidence_raw.json');
 const EBAY_STORE_PATH = path.join(root, 'data', 'affiliate', 'ebay_offers.json');
-const REPORT_PATH = path.join(root, 'data', 'affiliate', 'amazon_de1_activation.json');
+const REPORT_PATH = argValue('--report')
+  ? path.resolve(root, argValue('--report'))
+  : path.join(root, 'data', 'affiliate', 'amazon_de1_activation.json');
 
 const DE_TAG = (process.env.AMAZON_ASSOCIATE_TAG_DE || 'srihldecode00-21').trim();
 const MAX_EVIDENCE_AGE_MS = 30 * 24 * 60 * 60 * 1000;
@@ -151,7 +164,7 @@ for (const offer of offers) {
     checked_by: 'scripts/amazon_de1_evidence_runner.cjs'
   };
   offer.german_delivery_activation = {
-    phase: 'AMAZON-DE-1',
+    phase: PHASE,
     activated_at: new Date(now).toISOString(),
     evidence_source: 'LIVE_PRODUCT_PAGE_DELIVERY_CHECK',
     dutch_shipping_fact_untouched: true
@@ -174,7 +187,7 @@ const deConfirmed = deOffers.filter(o => evaluateMarketShipping(o, 'DE').confirm
 const deActiveUnproven = deActive.filter(o => !evaluateMarketShipping(o, 'DE').confirmed);
 
 const report = {
-  phase: 'AMAZON-DE-1',
+  phase: PHASE,
   generated_at: new Date(now).toISOString(),
   dry_run: DRY_RUN,
   evidence: {
@@ -229,7 +242,7 @@ if (!DRY_RUN) {
     research_required: all.filter(o => o.status === 'RESEARCH_REQUIRED').length
   };
   registry.generated_at = new Date(now).toISOString();
-  registry.amazon_de1 = {
+  registry[PHASE === 'DE-10' ? 'de10_activation' : 'amazon_de1'] = {
     activated_at: report.generated_at,
     offers_activated_for_germany: activated,
     evidence_source: 'LIVE_PRODUCT_PAGE_DELIVERY_CHECK'
