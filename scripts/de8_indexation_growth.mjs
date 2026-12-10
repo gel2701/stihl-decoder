@@ -31,6 +31,7 @@ import { fileURLToPath } from 'node:url';
 
 import { getDePublishedModels, getDeModelPath, getDeModelPartsPath } from '../src/i18n/dePublication.js';
 import { getSearchConsoleConfigState, GSC_STATUSES } from '../src/seo/SearchConsoleClient.js';
+import { getLatestOwnerGscReport, countOwnerReportedIndexed, PROVENANCE_OWNER_REPORT } from '../src/seo/OwnerGscReports.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -52,35 +53,14 @@ const NL_MUST_KEEP_PATHS = ['/kettingzagen/044/', '/kettingzagen/046/', '/kettin
 const DE_SUPPORTING_PATHS = ['/de/modelle/'];
 
 /**
- * Google states reported by the site owner after the 8 December 2026 Search
- * Console check. These are reported measurements, not API results: the owner
- * read them in the Search Console interface through a ChatGPT connector that
- * this environment does not have. They are kept as a separate, labelled source
- * and are never merged into a live API block.
+ * Google states reported by the site owner. These are reported measurements,
+ * not API results: the owner reads them in the Search Console interface, which
+ * this environment cannot access. The reports live in one module
+ * (`src/seo/OwnerGscReports.js`) so every audit quotes the same session, and the
+ * newest session is used here (10 December 2026 since DE-9).
  */
-const OWNER_GSC_REPORT = {
-  source_id: 'owner_gsc_2026-12-08',
-  provenance: 'GSC_OWNER_REPORT',
-  collected_on: '2026-12-08',
-  reported_by: 'site owner, read in the Search Console interface',
-  properties: [
-    { property: 'sc-domain:stihldecoder.nl', type: 'domain', exists: true },
-    { property: 'https://www.stihldecoder.nl/de/', type: 'url_prefix', exists: true }
-  ],
-  sitemap: {
-    submitted: true,
-    submitted_on: '2026-12-08',
-    submitted_url: 'https://www.stihldecoder.nl/de/sitemap.xml',
-    urls_received: 75,
-    errors: 0,
-    warnings: 0
-  },
-  url_states: [
-    { path: '/de/', google_status: 'UNKNOWN', google_note: 'URL is unknown to Google at the first inspection.' },
-    { path: '/de/kettingzagen/ms-261/', google_status: 'UNKNOWN', google_note: 'URL is unknown to Google at the first inspection.' },
-    { path: '/de/kettingzagen/ms-261/ersatzteile/', google_status: 'DISCOVERED_NOT_INDEXED', google_note: 'Discovered, not yet indexed.' }
-  ]
-};
+const OWNER_GSC_REPORT = getLatestOwnerGscReport();
+const OWNER_INDEXED_URLS = countOwnerReportedIndexed(OWNER_GSC_REPORT);
 
 const PRIORITY_PATHS = [
   '/de/',
@@ -338,7 +318,7 @@ async function main() {
         reported: [...ownerStates.values()]
       },
       { layer: 'crawled_by_google', value: 'NOT_MEASURED', provenance: null },
-      { layer: 'indexed_by_google', value: `0 of ${deLocs.length} confirmed indexed`, provenance: 'GSC_OWNER_REPORT' },
+      { layer: 'indexed_by_google', value: `${OWNER_INDEXED_URLS} of ${deLocs.length} confirmed indexed (owner-reported URLs only)`, provenance: PROVENANCE_OWNER_REPORT },
       { layer: 'impressions_clicks', value: 'NOT_MEASURED', provenance: null }
     ],
     search_console: {
@@ -378,7 +358,7 @@ async function main() {
     },
     sources: [
       { id: 'live_crawl', provenance: 'LIVE_HTTP_CRAWL', what: 'HTTP status, robots, canonical, sitemap membership and internal inbound links of all German sitemap URLs.' },
-      { id: OWNER_GSC_REPORT.source_id, provenance: OWNER_GSC_REPORT.provenance, what: 'Property existence, sitemap submission and three indexation states, read by the owner in Search Console.' },
+      { id: OWNER_GSC_REPORT.source_id, provenance: OWNER_GSC_REPORT.provenance, what: 'Property existence, sitemap reading and the reported indexation states, read by the owner in Search Console.' },
       { id: 'gsc_api', provenance: gscConfig.status, what: 'Not available: GSC_ACCESS_TOKEN and GSC_SITE_URL are not configured.' }
     ],
     funnel,
@@ -387,7 +367,7 @@ async function main() {
       de_sitemap_urls: deLocs.length,
       de_technically_indexable: rows.filter(row => row.indexable && row.canonical_self && row.http_status === 200).length,
       de_linked_internally: rows.filter(row => row.internal_inbound_links > 0).length,
-      de_confirmed_indexed: 0,
+      de_confirmed_indexed: OWNER_INDEXED_URLS,
       de_without_inbound_links: orphans.length,
       checks: checks.length,
       checks_failed: checks.filter(check => !check.ok).length

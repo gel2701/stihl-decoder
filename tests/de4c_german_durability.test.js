@@ -620,10 +620,12 @@ await test('the committed German evidence passes the audit', () => {
   const doc = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'affiliate', 'ebay_offers.json'), 'utf8'));
   const report = auditGermanEvidenceStore(doc, { runtimeDoc: null, runtimePath: null });
   assert.equal(report.violations.length, 0, `unexpected violations: ${JSON.stringify(report.violations.slice(0, 5))}`);
-  assert.equal(report.evidence.total, 2031);
-  assert.equal(report.evidence.unique_items, 2031);
-  assert.equal(report.evidence.unique_parts, 908);
-  assert.equal(germanEvidenceOffers(doc.offers).length, 2031);
+  // DE-9 proved German delivery for 120 more eBay.de offers (2031 -> 2151) and
+  // added 120 parts with a first German buy link (908 -> 1028).
+  assert.equal(report.evidence.total, 2151);
+  assert.equal(report.evidence.unique_items, 2151);
+  assert.equal(report.evidence.unique_parts, 1028);
+  assert.equal(germanEvidenceOffers(doc.offers).length, 2151);
 });
 
 // ------------------------------------- DE-4E query selection and evidence carry-over

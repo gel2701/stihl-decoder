@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "phase": "DE-9",
+  "generated_at": "2026-12-10T19:49:38.926Z",
+  "batch": "de9-2026-12-10-g8shel",
+  "duration_seconds": 58,
+  "dry_run": false,
+  "policy": {
+    "delivery_destination_is_decisive": true,
+    "de_evidence_source": "eBay Browse API filter=deliveryCountry:DE (HTTP 200)",
+    "product_matches_unchanged": true,
+    "new_candidates_discovered": 0,
+    "existing_active_offers_removed": 0,
+    "dutch_facts_touched": false,
+    "de_index_approved": false
+  },
+  "work_list": {
+    "parts_selected": 240,
+    "parts_in_new_model_batch": 38,
+    "parts_without_de_link": 137,
+    "only_new_models": false
+  },
+  "ebay_de": {
+    "parts_selected": 240,
+    "parts_in_new_model_batch": 38,
+    "parts_without_de_link": 137,
+    "parts_processed": 240,
+    "candidates_processed": 120,
+    "new_active": 120,
+    "parts_with_de_link_gained": 120,
+    "new_evidence": 120,
+    "needs_evidence": 244,
+    "rejected": 0,
+    "api_calls": 137,
+    "rate_limited": false,
+    "stopped_by_budget": false,
+    "strategy_hits": {
+      "part": 106,
+      "gtin": 13,
+      "stihl-part": 1
+    },
+    "errors": []
+  },
+  "saved": {
+    "written": 34,
+    "updated": 34,
+    "rejected": 0,
+    "conflicts": 0
+  },
+  "totals": {
+    "active_nl": 11968,
+    "active_de": 2804,
+    "parts_with_de_link": 1028,
+    "new_model_batch_parts": 1060,
+    "new_model_batch_parts_with_de_link": 275
+  },
+  "german_pilot": {
+    "models": 43,
+    "new_batch_models": [
+      "fs-300",
+      "ht-70",
+      "ht-101",
+      "fs-250",
+      "ht-75",
+      "km-100",
+      "064"
+    ]
+  },
+  "quota": {
+    "before": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 820,
+      "limit": 5000,
+      "remaining": 4180,
+      "reset": "2026-12-11T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "after": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 940,
+      "limit": 5000,
+      "remaining": 4060,
+      "reset": "2026-12-11T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "browse_calls_this_batch": 137,
+    "budget": 400
+  },
+  "affiliate": {
+    "ebay_campaign_id": "5339245312",
+    "amazon_de_tag": "srihldecode00-21"
+  }
+}
