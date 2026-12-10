@@ -27,6 +27,7 @@ import { loadKeywordBaseline, normalizePartNumber, parseModelName } from './seo/
 import { VerifiedOfferRegistry } from './affiliate/VerifiedOfferRegistry.js';
 import { getEbayOfferStorePath } from './affiliate/AffiliateStoragePaths.js';
 import { loadEbayOfferStore } from './affiliate/EbayOfferStore.js';
+import { selectPublishableEbayOffer } from './affiliate/EbayAffiliateProvider.js';
 
 export { DATABASE_MONITOR_PATH };
 
@@ -321,6 +322,34 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
     : null;
   if (ebayTotalOffers === null) unavailable.push('eBay-aanbiedingen');
 
+  // Wave 8: an ACTIVE row in the store is not yet a link on a page. The
+  // publication gate below is the exact function the eBay provider uses, so this
+  // number equals what a visitor can really click.
+  const ebayPublishedRows = [];
+  if (ebayActiveRows) {
+    const seenPublished = new Set();
+    for (const row of ebayActiveRows) {
+      const part = normalizePartKey(row.part_number);
+      if (!part) continue;
+      const offer = selectPublishableEbayOffer(row, part);
+      if (!offer) continue;
+      const key = `${offer.marketplace_id}:${offer.item_id}`;
+      if (seenPublished.has(key)) continue;
+      seenPublished.add(key);
+      ebayPublishedRows.push(offer);
+    }
+  }
+  const ebayPublishedOffers = ebayActiveRows ? ebayPublishedRows.length : null;
+  const ebayPublishedMarketplaceCounts = ebayActiveRows
+    ? countByMarketplace(ebayPublishedRows, (offer) => offer.marketplace_id || null)
+    : null;
+  const ebayPublishedUniqueParts = ebayActiveRows
+    ? new Set(ebayPublishedRows.map((offer) => normalizePartKey(offer.part_number)))
+    : null;
+  const publishedBuyableParts = amazonActiveUniqueParts && ebayPublishedUniqueParts
+    ? new Set([...amazonActiveUniqueParts, ...ebayPublishedUniqueParts])
+    : (amazonActiveUniqueParts || ebayPublishedUniqueParts || null);
+
   let uniquePartsWithBuyOption = null;
   if (amazonActiveUniqueParts && ebayActiveUniqueParts) {
     uniquePartsWithBuyOption = new Set([...amazonActiveUniqueParts, ...ebayActiveUniqueParts]).size;
@@ -426,6 +455,10 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
     ebayActiveOffers: ebayActiveOffers ?? null,
     ebayMarketplaceCounts,
     ebayActiveUniquePartCount: ebayActiveUniqueParts ? ebayActiveUniqueParts.size : null,
+    ebayPublishedOffers,
+    ebayPublishedMarketplaceCounts,
+    ebayPublishedUniquePartCount: ebayPublishedUniqueParts ? ebayPublishedUniqueParts.size : null,
+    publishedUniquePartsWithBuyOption: publishedBuyableParts ? publishedBuyableParts.size : null,
     uniquePartsWithBuyOption,
     marketplaceCoverage,
     gscPriorityCoverage,

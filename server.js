@@ -1051,6 +1051,50 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // Wave 8: aggregate commercial coverage, no offer rows and no personal data.
+  // This is the measurement base for activation batches: it reports what the
+  // runtime really publishes, not only what a store file contains.
+  if (pathname === '/api/database-monitor/coverage.json' && req.method === 'GET') {
+    const coverage = collectDatabaseMonitorStats(database);
+    const payload = {
+      generated_at: coverage.generatedAt,
+      catalog_parts: coverage.canonicalPartCount,
+      model_part_fitments: coverage.modelPartFitmentCount,
+      indexable_seo_parts: coverage.indexableSeoPartCount,
+      amazon: {
+        active_offers: coverage.activeAmazonOfferCount,
+        unique_parts: coverage.amazonActiveUniquePartCount,
+        marketplaces: coverage.amazonMarketplaceCounts
+      },
+      ebay: {
+        store_active_offers: coverage.ebayActiveOffers,
+        store_unique_parts: coverage.ebayActiveUniquePartCount,
+        published_direct_offers: coverage.ebayPublishedOffers,
+        published_unique_parts: coverage.ebayPublishedUniquePartCount,
+        marketplaces: coverage.ebayPublishedMarketplaceCounts
+      },
+      combined: {
+        store_unique_parts_with_buy_option: coverage.uniquePartsWithBuyOption,
+        published_unique_parts_with_buy_option: coverage.publishedUniquePartsWithBuyOption
+      },
+      gsc_priority_coverage: coverage.gscPriorityCoverage,
+      definitions: {
+        active_offer: 'status ACTIVE in de persistente store',
+        published_direct_offer: "status ACTIVE en door dezelfde publicatiepoort als de productpagina's",
+        unique_parts_with_buy_option: 'unieke onderdeelnummers met minimaal één Amazon- of eBayspecifieke kooplink',
+        search_fallback_is_not_a_direct_link: true
+      },
+      unavailable: coverage.unavailable
+    };
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=UTF-8',
+      'Cache-Control': 'public, max-age=60',
+      'X-Robots-Tag': 'noindex, nofollow'
+    });
+    res.end(JSON.stringify(payload));
+    return;
+  }
+
   if (pathname === DATABASE_MONITOR_PATH || pathname === DATABASE_MONITOR_PATH.replace(/\/$/, '')) {
     if (!pathname.endsWith('/')) {
       res.writeHead(301, { Location: `${PRIMARY_ORIGIN}${DATABASE_MONITOR_PATH}` });
