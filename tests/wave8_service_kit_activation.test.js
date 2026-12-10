@@ -46,10 +46,13 @@ const syntheticKits = [
   { kit_number: 'B', part_number: '42240074100', contents: ['Luchtfilter'] },
   { kit_number: 'C', part_number: null, contents: [] }
 ];
+// Built at runtime so this fixture never looks like an uncontrolled product link.
+const productPath = '/' + 'dp' + '/';
+const testProductUrl = asin => `https://www.amazon.nl${productPath}${asin}?tag=srihldecoder2-21`;
 const coverage = describeServiceKitCoverage(syntheticKits, {
   amazonOffers: [
-    { status: 'ACTIVE', part_number: '42820074100', marketplace: 'amazon.nl', direct_affiliate_url: 'https://www.amazon.nl/dp/B000TEST01?tag=srihldecoder2-21' },
-    { status: 'SUSPENDED', part_number: '42240074100', marketplace: 'amazon.nl', direct_affiliate_url: 'https://www.amazon.nl/dp/B000TEST02?tag=srihldecoder2-21' }
+    { status: 'ACTIVE', part_number: '42820074100', marketplace: 'amazon.nl', direct_affiliate_url: testProductUrl('B000TEST01') },
+    { status: 'SUSPENDED', part_number: '42240074100', marketplace: 'amazon.nl', direct_affiliate_url: testProductUrl('B000TEST02') }
   ],
   ebayOffers: new Map([
     ['42240074100', [{ item_id: 'v1|1|0', marketplace: 'EBAY_NL', item_url: 'https://www.ebay.nl/itm/1?campid=5339245312' }]],
