@@ -1,0 +1,2780 @@
+{
+  "schema_version": "wave8b-production-workqueue-v1",
+  "generated_at": "2026-12-10T19:49:44.921Z",
+  "production_snapshot": {
+    "source": "https://www.stihldecoder.nl/api/database-monitor/buyable-parts.json",
+    "generated_at": "2026-12-10T19:49:43.209Z",
+    "unique_buyable_parts": 6559,
+    "amazon_active_parts": 2171,
+    "ebay_active_parts": 4811,
+    "amazon_active_offers": 3446,
+    "ebay_active_offers": 11275
+  },
+  "production_coverage": {
+    "source": "https://www.stihldecoder.nl/api/database-monitor/coverage.json",
+    "catalog_parts": 18480,
+    "combined_parts_with_buy_option": 6559,
+    "ebay_published_active_offers": 11275
+  },
+  "repository_queue_total": 11921,
+  "candidates_after_production_filter": 11921,
+  "duplicates_avoided_by_production_first": 0,
+  "single_provider_upgrades": 6136,
+  "unlinked_service_kits_total": 40,
+  "tier_counts": {
+    "BROKEN_OR_DEMOTED_HIGH_VALUE": 17,
+    "SERVICE_KIT_ZERO_LINK": 14,
+    "HIGH_YIELD_MAINTENANCE_REPAIR": 892,
+    "GSC_AND_SEO_DEMAND_ZERO_LINK": 107,
+    "UNVETTED_BRAND_CORROBORATION": 0,
+    "UNCHECKED_OR_DEAD_RECHECK": 10887,
+    "SINGLE_PROVIDER_UPGRADE": 6136,
+    "REMAINING_UNLINKED_CATALOG": 4
+  },
+  "batches": [
+    {
+      "file": "output/wave8b/ebay_batch_01_parts.json",
+      "parts": 300,
+      "first_part": "41470074102"
+    },
+    {
+      "file": "output/wave8b/ebay_batch_02_parts.json",
+      "parts": 300,
+      "first_part": "41331904001"
+    },
+    {
+      "file": "output/wave8b/ebay_batch_03_parts.json",
+      "parts": 300,
+      "first_part": "41371602901"
+    },
+    {
+      "file": "output/wave8b/ebay_batch_04_parts.json",
+      "parts": 300,
+      "first_part": "62267103105"
+    },
+    {
+      "file": "output/wave8b/ebay_batch_05_parts.json",
+      "parts": 300,
+      "first_part": "61701625010"
+    },
+    {
+      "file": "output/wave8b/ebay_batch_06_parts.json",
+      "parts": 300,
+      "first_part": "49005006800"
+    }
+  ],
+  "top_250": [
+    {
+      "part_number": "41470074102",
+      "priority_tier": 1,
+      "priority_reason": "Wave6_Demoted_Or_Broken",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "42410074100",
+      "priority_tier": 1,
+      "priority_reason": "Wave6_Demoted_Or_Broken",
+      "fitment_count": 5,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "97710212580",
+      "priority_tier": 1,
+      "priority_reason": "Wave6_Demoted_Or_Broken",
+      "fitment_count": 42,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41401950601",
+      "priority_tier": 1,
+      "priority_reason": "Wave6_Demoted_Or_Broken",
+      "fitment_count": 18,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11211201618",
+      "priority_tier": 1,
+      "priority_reason": "Wave6_Demoted_Or_Broken",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "42411200632",
+      "priority_tier": 1,
+      "priority_reason": "Wave6_Demoted_Or_Broken",
+      "fitment_count": 7,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "91040030960",
+      "priority_tier": 1,
+      "priority_reason": "Wave6_Demoted_Or_Broken",
+      "fitment_count": 51,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41400360300",
+      "priority_tier": 1,
+      "priority_reason": "Wave6_Demoted_Or_Broken",
+      "fitment_count": 38,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11191628925",
+      "priority_tier": 1,
+      "priority_reason": "Wave6_Demoted_Or_Broken",
+      "fitment_count": 25,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11430201201",
+      "priority_tier": 1,
+      "priority_reason": "Wave6_Demoted_Or_Broken",
+      "fitment_count": 3,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11330201200",
+      "priority_tier": 1,
+      "priority_reason": "Wave6_Demoted_Or_Broken",
+      "fitment_count": 1,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11400201201",
+      "priority_tier": 1,
+      "priority_reason": "Wave6_Demoted_Or_Broken",
+      "fitment_count": 1,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11400201206",
+      "priority_tier": 1,
+      "priority_reason": "Wave6_Demoted_Or_Broken",
+      "fitment_count": 1,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11410201203",
+      "priority_tier": 1,
+      "priority_reason": "Wave6_Demoted_Or_Broken",
+      "fitment_count": 1,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "42271200600",
+      "priority_tier": 1,
+      "priority_reason": "Wave6_Demoted_Or_Broken",
+      "fitment_count": 0,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11270801802",
+      "priority_tier": 1,
+      "priority_reason": "Wave6_Demoted_Or_Broken",
+      "fitment_count": 5,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "42820071020",
+      "priority_tier": 1,
+      "priority_reason": "Wave6_Demoted_Or_Broken",
+      "fitment_count": 1,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "61400071800",
+      "priority_tier": 2,
+      "priority_reason": "Zero_Link_Official_Service_Kit",
+      "fitment_count": 35,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41470071801",
+      "priority_tier": 2,
+      "priority_reason": "Zero_Link_Official_Service_Kit",
+      "fitment_count": 16,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "63010071800",
+      "priority_tier": 2,
+      "priority_reason": "Zero_Link_Official_Service_Kit",
+      "fitment_count": 16,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "63500074101",
+      "priority_tier": 2,
+      "priority_reason": "Zero_Link_Official_Service_Kit",
+      "fitment_count": 11,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11400071802",
+      "priority_tier": 2,
+      "priority_reason": "Zero_Link_Official_Service_Kit",
+      "fitment_count": 7,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11480074101",
+      "priority_tier": 2,
+      "priority_reason": "Zero_Link_Official_Service_Kit",
+      "fitment_count": 3,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "61650071800",
+      "priority_tier": 2,
+      "priority_reason": "Zero_Link_Official_Service_Kit",
+      "fitment_count": 3,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11450071800",
+      "priority_tier": 2,
+      "priority_reason": "Zero_Link_Official_Service_Kit",
+      "fitment_count": 2,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11450071802",
+      "priority_tier": 2,
+      "priority_reason": "Zero_Link_Official_Service_Kit",
+      "fitment_count": 2,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41400074103",
+      "priority_tier": 2,
+      "priority_reason": "Zero_Link_Official_Service_Kit",
+      "fitment_count": 2,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "61700071800",
+      "priority_tier": 2,
+      "priority_reason": "Zero_Link_Official_Service_Kit",
+      "fitment_count": 2,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41400074100",
+      "priority_tier": 2,
+      "priority_reason": "Zero_Link_Official_Service_Kit",
+      "fitment_count": 1,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "42380074100",
+      "priority_tier": 2,
+      "priority_reason": "Zero_Link_Official_Service_Kit",
+      "fitment_count": 1,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "42380074501",
+      "priority_tier": 2,
+      "priority_reason": "Zero_Link_Official_Service_Kit",
+      "fitment_count": 1,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "00004007025",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 73,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "00004007026",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 73,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41371958200",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 72,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "97710211500",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 64,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "00009302281",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 59,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "47066781150",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 56,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "42411214702",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 54,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "95030035151",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 52,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11214420402",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 48,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "47197007300",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 48,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "49005000100",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 46,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "42291215800",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 45,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "61006073010",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 44,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11251628002",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 43,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11256419400",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 41,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "61707031920",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 40,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "61707633010",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 40,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41801209704",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 37,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "42411214800",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 35,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "61703502700",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 35,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "61703580800",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 35,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "61704302411",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 35,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "61708938000",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 34,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "63097092101",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 33,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41471958200",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 32,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11411214730",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 31,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41287106700",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 30,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "61701602011",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 30,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11216419400",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 29,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "42277007105",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 29,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "61657633011",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 29,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "63757633000",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 27,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41481900402",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 26,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "49005000704",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 26,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "49005005201",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 26,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "49005006700",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 26,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "49005010601",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 26,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "49155006702",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 26,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "61657633000",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 26,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41807134110",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 25,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "61701623700",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 24,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "95030036527",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 24,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "00001214700",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 23,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "00004007016",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 23,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41801214802",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 23,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "49005000703",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 23,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "63647634000",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 23,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "00004007029",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 22,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "00004007030",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 22,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "42307912000",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 22,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "42414051000",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 22,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "47065121451",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 22,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "47127007300",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 22,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "63757633020",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 22,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "43140071053",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 21,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "61051620300",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 21,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "61051620510",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 21,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "61056420400",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 21,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "61056432530",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 21,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "95030035295",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 21,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11101214800",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 20,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41170071061",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 20,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "49105000802",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 20,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "00009302298",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 19,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41341214701",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 19,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41800300411",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 19,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41800341501",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 19,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "42371958200",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 19,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "47037016005",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 19,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "63107025000",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 19,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "95030030103",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 19,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11244420400",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 18,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11251201607",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 18,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "97710214660",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 18,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41471904012",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 17,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "49505000800",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 17,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "61703502720",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 17,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "63090071022",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 17,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "63757609991",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 17,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11200071064",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 16,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11286470606",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 16,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41307912000",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 16,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "62411605701",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 16,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "63010071022",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 16,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "63607609992",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 16,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "63647633010",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 16,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "95030035446",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 16,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "96300032929",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 16,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11431209701",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 15,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "61407082800",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 15,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11131620802",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 14,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11157909901",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 14,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11226402001",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 14,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11226402006",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 14,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11231209700",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 14,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11441620802",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 14,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41160071061",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 14,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "42051222500",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 14,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "47386024300",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 14,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "61703502730",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 14,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "63751623700",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 14,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "63837067000",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 14,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "95030036860",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 14,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11234420401",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 13,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "49015031500",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 13,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "49155000809",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 13,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "95030037073",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 13,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "95030039848",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 13,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "00007912005",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 12,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11180071060",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 12,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11226470601",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 12,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11227909922",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 12,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41327911000",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 12,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "42027089502",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 12,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "42291215802",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 12,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "42410302001",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 12,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "47057090500",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 12,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "49015007300",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 12,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "49015042801",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 12,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "49257031600",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 12,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "63017090500",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 12,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "63097092103",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 12,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "95030030062",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 12,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "95030030215",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 12,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "95030030510",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 12,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "95034219892",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 12,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "95040030706",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 12,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "00009889100",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 11,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11131214800",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 11,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11301214700",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 11,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11461620800",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 11,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41444051000",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 11,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41487134700",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 11,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41800201210",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 11,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41800343002",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 11,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "42031900406",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 11,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "42306419410",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 11,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "47125231500",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 11,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "47245231003",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 11,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "49005000702",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 11,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "49005006705",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 11,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "49005008700",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 11,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "49155000818",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 11,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "95030030040",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 11,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "95030035906",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 11,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "95040030710",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 11,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "95330030000",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 11,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11190071021",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 10,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11191214701",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 10,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11191214702",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 10,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11226401707",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 10,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41801215800",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 10,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "47247013100",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 10,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "49255000810",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 10,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "49255030800",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 10,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "61707003531",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 10,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "61707003540",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 10,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "61707020721",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 10,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "61707020730",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 10,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "62417103100",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 10,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "62417103105",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 10,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "62417109902",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 10,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "62417164605",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 10,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "95030035159",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 10,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "96300032151",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 10,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "96400032815",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 10,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11061227201",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11200071060",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11210071004",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11220071031",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11221200102",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11221401900",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11231209701",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11241214800",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41281200103",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41341214702",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41440300400",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41440302002",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41470343004",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41476400106",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41477936600",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41491214800",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "41800201206",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "42290300400",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "42377132204",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "49015031503",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "49105008600",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "49507007300",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "60087020300",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "60127005100",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "60127005110",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "60127020100",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "60127020300",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "60127020310",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "60127020500",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "60127021100",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "60127021110",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "61071602900",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "63750071030",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "64606424700",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "95030035090",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "95030035129",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "95030035292",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "95030037454",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "95034215132",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "96390031206",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "97710210920",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 9,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "00001903501",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 8,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "00001958204",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 8,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "00009374080",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 8,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11191201600",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 8,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11191201602",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 8,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11191201603",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 8,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11191201605",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 8,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11191401904",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 8,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11211401907",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 8,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11221200104",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 8,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11226470602",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 8,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    },
+    {
+      "part_number": "11331209700",
+      "priority_tier": 3,
+      "priority_reason": "Popular_Model_Repair_Wear",
+      "fitment_count": 8,
+      "has_amazon": false,
+      "has_ebay_repo": false,
+      "in_production": false
+    }
+  ],
+  "unlinked_service_kits": [
+    {
+      "kit_number": "39",
+      "part_number": "42820074100",
+      "in_parts_catalog": false,
+      "title": "Service Kit 39 voor BR 500, BR 550, BR 600 en BR 700",
+      "models": [
+        "BR 600",
+        "BR 700",
+        "BR 500",
+        "BR 550"
+      ]
+    },
+    {
+      "kit_number": "32",
+      "part_number": "42240074100",
+      "in_parts_catalog": false,
+      "title": "Service Kit 32 voor TS 700 en TS 800",
+      "models": [
+        "TS 700",
+        "TS 800"
+      ]
+    },
+    {
+      "kit_number": "50",
+      "part_number": "63640074101",
+      "in_parts_catalog": false,
+      "title": "Service Kit 50",
+      "models": []
+    },
+    {
+      "kit_number": "49",
+      "part_number": "63500074101",
+      "in_parts_catalog": true,
+      "title": "Service Kit 49 voor RM 2.1 R, RM 2.2 R, RM 248.1, RM 248.2, RM 253.1, RM 253.2, RM 443.1, RM 443.3, RM 448.1 TC, RM 488.1 TX, MH 445",
+      "models": []
+    },
+    {
+      "kit_number": "38",
+      "part_number": "42440074100",
+      "in_parts_catalog": false,
+      "title": "Service Kit 38 voor BR 350, BR 430, BR 450, SR 430 en SR 450",
+      "models": [
+        "SR 430",
+        "SR 450",
+        "BR 350",
+        "BR 430",
+        "BR 450"
+      ]
+    },
+    {
+      "kit_number": "24",
+      "part_number": "41400074100",
+      "in_parts_catalog": true,
+      "title": "Service Kit 24 voor FC 55, FS 38, FS 45, FS 46, FS 55, HL 45 en KM 55",
+      "models": [
+        "FS 38",
+        "FS 55",
+        "FC 55",
+        "FS 45",
+        "FS 46",
+        "HL 45",
+        "KM 55"
+      ]
+    },
+    {
+      "kit_number": "33",
+      "part_number": "42290074100",
+      "in_parts_catalog": false,
+      "title": "Service Kit 33 voor BG 45, BG 46, BG 50, BG 55, BG 65, BG 85, BR 45, SH 55 en SH 85",
+      "models": [
+        "BG 50",
+        "BG 45",
+        "BG 46",
+        "BG 55",
+        "BG 65",
+        "BG 85",
+        "BR 45",
+        "SH 55",
+        "SH 85"
+      ]
+    },
+    {
+      "kit_number": "37",
+      "part_number": "42410074101",
+      "in_parts_catalog": false,
+      "title": "Service Kit 37 voor BG 86 en SH 86",
+      "models": [
+        "BG 86",
+        "SH 86"
+      ]
+    },
+    {
+      "kit_number": "23",
+      "part_number": "41370074101",
+      "in_parts_catalog": false,
+      "title": "Service Kit 23 voor FS 80, FS 85, HT 75, KA 85, KM 85, PC 70 en PC 75",
+      "models": [
+        "FS 85",
+        "FS 80",
+        "HT 75",
+        "KM 85"
+      ]
+    },
+    {
+      "kit_number": "26",
+      "part_number": "41440074100",
+      "in_parts_catalog": false,
+      "title": "Service Kit 26 voor FC 56, FC 70, FS 40, FS 50, FS 56, FS 70, HT 56 en KM 56",
+      "models": [
+        "FC 56",
+        "FC 70",
+        "FS 40",
+        "FS 50",
+        "FS 56",
+        "FS 70",
+        "HT 56",
+        "KM 56"
+      ]
+    },
+    {
+      "kit_number": "8",
+      "part_number": "11370074100",
+      "in_parts_catalog": false,
+      "title": "Service Kit 8 voor MS 193 C en MS 194 C",
+      "models": [
+        "MS 193",
+        "MS 194"
+      ]
+    },
+    {
+      "kit_number": "5",
+      "part_number": "11270074100",
+      "in_parts_catalog": false,
+      "title": "Service Kit 5 voor MS 290, MS 310 en MS 390",
+      "models": [
+        "MS 310",
+        "MS 390"
+      ]
+    },
+    {
+      "kit_number": "14",
+      "part_number": "11420074101",
+      "in_parts_catalog": false,
+      "title": "Service Kit 14 voor MS 462",
+      "models": []
+    },
+    {
+      "kit_number": "19",
+      "part_number": "11480074101",
+      "in_parts_catalog": true,
+      "title": "Service Kit 19 voor MS 182 en MS 212",
+      "models": [
+        "MS 182",
+        "MS 212"
+      ]
+    },
+    {
+      "kit_number": "12",
+      "part_number": "11400074102",
+      "in_parts_catalog": false,
+      "title": "Service Kit 12 voor MS 300, MS 362 en MS 400",
+      "models": [
+        "MS 362",
+        "MS 241"
+      ]
+    },
+    {
+      "kit_number": "41",
+      "part_number": "41470074102",
+      "in_parts_catalog": true,
+      "title": "Service Kit 41 voor FR 410, FR 460, FR 480 C-E, FS 240, FR 260 en FR 360",
+      "models": [
+        "FR 410",
+        "FR 460",
+        "FR 480",
+        "FS 240"
+      ]
+    },
+    {
+      "kit_number": "36",
+      "part_number": "42410074100",
+      "in_parts_catalog": true,
+      "title": "Service Kit 36 voor BG 56, BG 66, BG 86, SH 56 en SH 86",
+      "models": [
+        "BG 56",
+        "BG 66",
+        "BG 86",
+        "SH 56",
+        "SH 86"
+      ]
+    },
+    {
+      "kit_number": "3",
+      "part_number": "11240074101",
+      "in_parts_catalog": false,
+      "title": "Service Kit 3 voor MS 440, MS 460, MS 640, MS 650, MS 660, MS 780 en MS 880",
+      "models": [
+        "MS 440",
+        "MS 640",
+        "MS 650",
+        "MS 660",
+        "MS 780",
+        "MS 880"
+      ]
+    },
+    {
+      "kit_number": "22",
+      "part_number": "41370074100",
+      "in_parts_catalog": false,
+      "title": "Service Kit 22 voor BG 75, FC 75, FC 85, FH 75, FR 85, FS 75, FS 80, FS 85, HL 75, HT 75, KA 85, KM 85 en PC 75",
+      "models": [
+        "FS 85",
+        "FS 80",
+        "BG 75",
+        "FC 75",
+        "FC 85",
+        "FR 85",
+        "FS 75",
+        "HL 75",
+        "HT 75",
+        "KM 85"
+      ]
+    },
+    {
+      "kit_number": "30",
+      "part_number": "41800074102",
+      "in_parts_catalog": false,
+      "title": "Service Kit 30 voor FC 91, FC 96, FC 111, FS 89, FS 91, FS 111, HT 102, HT 103, KM 91 en KM 111",
+      "models": [
+        "FC 96",
+        "FC 111",
+        "FS 89",
+        "FS 91",
+        "FS 111",
+        "HT 102",
+        "HT 103",
+        "KM 91",
+        "KM 111"
+      ]
+    },
+    {
+      "kit_number": "13",
+      "part_number": "11400074103",
+      "in_parts_catalog": false,
+      "title": "Service Kit 13 voor MS 271, MS 291, MS 311 en MS 391",
+      "models": [
+        "MS 311",
+        "MS 271",
+        "MS 291",
+        "MS 391"
+      ]
+    },
+    {
+      "kit_number": "2",
+      "part_number": "11230074100",
+      "in_parts_catalog": false,
+      "title": "Service Kit 2 voor MS 210, MS 230 en MS 250",
+      "models": [
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ]
+    },
+    {
+      "kit_number": "34",
+      "part_number": "42370074100",
+      "in_parts_catalog": false,
+      "title": "Service Kit 34 voor HS 82 en HS 87",
+      "models": [
+        "HS 87"
+      ]
+    },
+    {
+      "kit_number": "4",
+      "part_number": "11240074102",
+      "in_parts_catalog": false,
+      "title": "Service Kit 4 voor MS 441, MS 461 en MS 881",
+      "models": [
+        "MS 441",
+        "MS 461",
+        "MS 881"
+      ]
+    },
+    {
+      "kit_number": "31",
+      "part_number": "41800074103",
+      "in_parts_catalog": false,
+      "title": "Service Kit 31 voor BT 131, FB 131, FR 131, FS 131, FS 311, HT 130, HT 131, HT 132, HT 133, KM 131",
+      "models": [
+        "FS 131",
+        "BT 131",
+        "FR 131",
+        "FS 311",
+        "HT 130",
+        "HT 131",
+        "HT 132",
+        "HT 133",
+        "KM 131"
+      ]
+    },
+    {
+      "kit_number": "40",
+      "part_number": "42830074101",
+      "in_parts_catalog": false,
+      "title": "Service Kit 40 voor BR 800",
+      "models": [
+        "BR 800"
+      ]
+    },
+    {
+      "kit_number": "16",
+      "part_number": "11440074101",
+      "in_parts_catalog": false,
+      "title": "Service Kit 16 voor MS 661",
+      "models": [
+        "MS 661"
+      ]
+    },
+    {
+      "kit_number": "17",
+      "part_number": "11470074101",
+      "in_parts_catalog": false,
+      "title": "Service Kit 17 voor MS 500i",
+      "models": [
+        "MS 500i"
+      ]
+    },
+    {
+      "kit_number": "10",
+      "part_number": "11400074100",
+      "in_parts_catalog": false,
+      "title": "Service Kit 10 voor MS 311, MS 362 en MS 391",
+      "models": [
+        "MS 311",
+        "MS 362",
+        "MS 391"
+      ]
+    },
+    {
+      "kit_number": "20",
+      "part_number": "41190074100",
+      "in_parts_catalog": false,
+      "title": "Service Kit 20 voor FS 160, FS 180 en FS 220",
+      "models": [
+        "FS 160",
+        "FS 180",
+        "FS 220"
+      ]
+    },
+    {
+      "kit_number": "25",
+      "part_number": "41400074101",
+      "in_parts_catalog": false,
+      "title": "Service Kit 25 voor HS 45",
+      "models": [
+        "HS 45"
+      ]
+    },
+    {
+      "kit_number": "15",
+      "part_number": "11430074100",
+      "in_parts_catalog": false,
+      "title": "Service Kit 15 voor MS 231 en MS 251",
+      "models": [
+        "MS 251",
+        "MS 231"
+      ]
+    },
+    {
+      "kit_number": "9",
+      "part_number": "11390074100",
+      "in_parts_catalog": false,
+      "title": "Service Kit 9 voor MS 171, MS 181 en MS 211",
+      "models": [
+        "MS 171",
+        "MS 181",
+        "MS 211"
+      ]
+    },
+    {
+      "kit_number": "29",
+      "part_number": "41800074101",
+      "in_parts_catalog": false,
+      "title": "Service Kit 29 voor FC 90, FC 95, FC 100, FC 110, FS 87, FS 90, FS 100, FS 110, FT 100, HL 90, HL 95, HL 100, HT 100, HT 101, KM 90, KM 100 en KM 110",
+      "models": [
+        "FS 100",
+        "FC 90",
+        "FC 95",
+        "FC 100",
+        "FC 110",
+        "FS 87",
+        "FS 90",
+        "FS 110",
+        "HL 90",
+        "HL 95",
+        "HL 100",
+        "HT 100",
+        "HT 101",
+        "KM 90",
+        "KM 100",
+        "KM 110"
+      ]
+    },
+    {
+      "kit_number": "44",
+      "part_number": "41480074100",
+      "in_parts_catalog": false,
+      "title": "Service Kit 44 voor FS 490, FS 491, FS 510, FS 511, FS 560 en FS 561",
+      "models": [
+        "FS 491",
+        "FS 510",
+        "FS 560",
+        "FS 561"
+      ]
+    },
+    {
+      "kit_number": "47",
+      "part_number": "41400074103",
+      "in_parts_catalog": true,
+      "title": "Service Kit 47 voor FS 38 en FS 55",
+      "models": [
+        "FS 38",
+        "FS 55"
+      ]
+    },
+    {
+      "kit_number": "46",
+      "part_number": "41400074102",
+      "in_parts_catalog": false,
+      "title": "Service Kit 46 voor HS 45 (met STIHL 2-MIX motor)",
+      "models": [
+        "HS 45"
+      ]
+    },
+    {
+      "kit_number": "48",
+      "part_number": "41490074102",
+      "in_parts_catalog": false,
+      "title": "Service Kit 48 voor FS 23, FS 24, FS 25, FS 26, FS 94, HL 91 en HL 94",
+      "models": [
+        "FS 25",
+        "FS 94",
+        "HL 91",
+        "HL 94"
+      ]
+    },
+    {
+      "kit_number": "52",
+      "part_number": "63400074101",
+      "in_parts_catalog": false,
+      "title": "Service Kit 52 voor RM 3.1 R, RM 448.1 PC, RM 448.1 VC, RM 448.3, RM 453.3, RM 545.1 en RM 650.1",
+      "models": []
+    },
+    {
+      "kit_number": "51",
+      "part_number": "63500074102",
+      "in_parts_catalog": false,
+      "title": "Service Kit 51 voor RM 248.0 en MB 248.4",
+      "models": []
+    }
+  ]
+}
