@@ -1,0 +1,318 @@
+{
+  "phase": "DE-9",
+  "generated_at": "2026-12-10T20:13:16.185Z",
+  "summary": {
+    "de_sitemap_urls": 89,
+    "nl_sitemap_urls": 4333,
+    "new_models": 7,
+    "new_indexable_urls": 14,
+    "de_confirmed_indexed_owner_reported": 2,
+    "parts_with_de_link": 1601,
+    "new_model_documented_parts": 1060,
+    "new_model_parts_with_de_link": 431,
+    "checks": 28,
+    "checks_failed": 0
+  },
+  "funnel": {
+    "layers": [
+      {
+        "layer": "in_german_sitemap",
+        "value": 89,
+        "provenance": "LIVE_HTTP_CRAWL"
+      },
+      {
+        "layer": "technically_indexable",
+        "value": 89,
+        "provenance": "LIVE_HTTP_CRAWL"
+      },
+      {
+        "layer": "confirmed_indexed_by_google",
+        "value": 2,
+        "provenance": "GSC_OWNER_REPORT",
+        "collected_on": "2026-12-10"
+      },
+      {
+        "layer": "crawled_by_google",
+        "value": "NOT_MEASURED",
+        "provenance": null
+      },
+      {
+        "layer": "impressions_clicks",
+        "value": "NOT_MEASURED",
+        "provenance": null
+      },
+      {
+        "layer": "german_search_keywords",
+        "value": "NOT_MEASURED",
+        "provenance": null
+      }
+    ],
+    "note": "Impressions, clicks, average position and per-query German demand need an authorized Search Console property. They are NOT_MEASURED here instead of estimated."
+  },
+  "new_models": [
+    {
+      "slug": "fs-300",
+      "model": "FS 300",
+      "category_slug": "bosmaaiers",
+      "german_category": "Motorsensen",
+      "data_status": "IMPORTED_EVIDENCED_MODEL",
+      "model_url": "https://www.stihldecoder.nl/de/bosmaaiers/fs-300/",
+      "parts_url": "https://www.stihldecoder.nl/de/bosmaaiers/fs-300/ersatzteile/",
+      "model_indexable": true,
+      "parts_indexable": true,
+      "model_internal_inbound": 6,
+      "parts_internal_inbound": 4,
+      "documented_parts": 256
+    },
+    {
+      "slug": "ht-70",
+      "model": "HT 70",
+      "category_slug": "kettingzagen",
+      "german_category": "Hochentaster",
+      "data_status": "IMPORTED_EVIDENCED_MODEL",
+      "model_url": "https://www.stihldecoder.nl/de/kettingzagen/ht-70/",
+      "parts_url": "https://www.stihldecoder.nl/de/kettingzagen/ht-70/ersatzteile/",
+      "model_indexable": true,
+      "parts_indexable": true,
+      "model_internal_inbound": 5,
+      "parts_internal_inbound": 4,
+      "documented_parts": 342
+    },
+    {
+      "slug": "ht-101",
+      "model": "HT 101",
+      "category_slug": "kettingzagen",
+      "german_category": "Hochentaster",
+      "data_status": "IMPORTED_EVIDENCED_MODEL",
+      "model_url": "https://www.stihldecoder.nl/de/kettingzagen/ht-101/",
+      "parts_url": "https://www.stihldecoder.nl/de/kettingzagen/ht-101/ersatzteile/",
+      "model_indexable": true,
+      "parts_indexable": true,
+      "model_internal_inbound": 8,
+      "parts_internal_inbound": 4,
+      "documented_parts": 319
+    },
+    {
+      "slug": "fs-250",
+      "model": "FS 250",
+      "category_slug": "bosmaaiers",
+      "german_category": "Motorsensen",
+      "data_status": "IMPORTED_EVIDENCED_MODEL",
+      "model_url": "https://www.stihldecoder.nl/de/bosmaaiers/fs-250/",
+      "parts_url": "https://www.stihldecoder.nl/de/bosmaaiers/fs-250/ersatzteile/",
+      "model_indexable": true,
+      "parts_indexable": true,
+      "model_internal_inbound": 6,
+      "parts_internal_inbound": 4,
+      "documented_parts": 231
+    },
+    {
+      "slug": "ht-75",
+      "model": "HT 75",
+      "category_slug": "kettingzagen",
+      "german_category": "Hochentaster",
+      "data_status": "IMPORTED_EVIDENCED_MODEL",
+      "model_url": "https://www.stihldecoder.nl/de/kettingzagen/ht-75/",
+      "parts_url": "https://www.stihldecoder.nl/de/kettingzagen/ht-75/ersatzteile/",
+      "model_indexable": true,
+      "parts_indexable": true,
+      "model_internal_inbound": 5,
+      "parts_internal_inbound": 4,
+      "documented_parts": 382
+    },
+    {
+      "slug": "km-100",
+      "model": "KM 100",
+      "category_slug": "bosmaaiers",
+      "german_category": "KombiMotor",
+      "data_status": "IMPORTED_EVIDENCED_MODEL",
+      "model_url": "https://www.stihldecoder.nl/de/bosmaaiers/km-100/",
+      "parts_url": "https://www.stihldecoder.nl/de/bosmaaiers/km-100/ersatzteile/",
+      "model_indexable": true,
+      "parts_indexable": true,
+      "model_internal_inbound": 8,
+      "parts_internal_inbound": 4,
+      "documented_parts": 240
+    },
+    {
+      "slug": "064",
+      "model": "064",
+      "category_slug": "kettingzagen",
+      "german_category": "Motorsägen",
+      "data_status": "IMPORTED_EVIDENCED_MODEL",
+      "model_url": "https://www.stihldecoder.nl/de/kettingzagen/064/",
+      "parts_url": "https://www.stihldecoder.nl/de/kettingzagen/064/ersatzteile/",
+      "model_indexable": true,
+      "parts_indexable": true,
+      "model_internal_inbound": 7,
+      "parts_internal_inbound": 4,
+      "documented_parts": 276
+    }
+  ],
+  "checks": [
+    {
+      "id": "sitemap.index.lists_both",
+      "ok": true,
+      "detail": [
+        "https://www.stihldecoder.nl/sitemap-nl.xml",
+        "https://www.stihldecoder.nl/de/sitemap.xml"
+      ]
+    },
+    {
+      "id": "sitemap.de.count",
+      "ok": true,
+      "detail": 89
+    },
+    {
+      "id": "sitemap.nl.keeps_german_out",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "id": "sitemap.nl.no_loss_since_de8",
+      "ok": true,
+      "detail": 4333
+    },
+    {
+      "id": "robots.lists_sitemaps",
+      "ok": true,
+      "detail": [
+        "Sitemap: https://www.stihldecoder.nl/sitemap.xml",
+        "Sitemap: https://www.stihldecoder.nl/de/sitemap.xml"
+      ]
+    },
+    {
+      "id": "sitemap.de.includes_de9_models",
+      "ok": true,
+      "detail": {
+        "models": 7,
+        "missing": []
+      }
+    },
+    {
+      "id": "sitemap.de.covers_published_models",
+      "ok": true,
+      "detail": 43
+    },
+    {
+      "id": "de9.pages.no_redirect",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "de9.pages.indexable",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "de9.pages.self_canonical",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "de9.pages.hreflang_reciprocal",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "de9.pages.german_category_label",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "de9.parts_pages.have_buy_option",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "de9.parts_pages.no_dutch_tag",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "de9.pages.min_two_inbound",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "de.internal_links.no_orphans",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "de9.homepage.links_new_parts_pages",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "affiliate.amazon_de_active_floor",
+      "ok": true,
+      "detail": 1829
+    },
+    {
+      "id": "affiliate.ebay_de_confirmed_floor",
+      "ok": true,
+      "detail": 2151
+    },
+    {
+      "id": "affiliate.parts_with_de_link_floor",
+      "ok": true,
+      "detail": 1601
+    },
+    {
+      "id": "affiliate.nl_active_floor",
+      "ok": true,
+      "detail": 11968
+    },
+    {
+      "id": "affiliate.new_model_parts_have_de_link",
+      "ok": true,
+      "detail": {
+        "documented_parts": 1060,
+        "with_de_link": 431
+      }
+    },
+    {
+      "id": "de.affiliate.amazon_tag",
+      "ok": true,
+      "detail": "/de/bosmaaiers/fs-300/ersatzteile/"
+    },
+    {
+      "id": "render.health.answers_200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "id": "render.health.json_body",
+      "ok": true,
+      "detail": 89
+    },
+    {
+      "id": "render.health.fast_enough",
+      "ok": true,
+      "detail": 89
+    },
+    {
+      "id": "gsc.owner_report.latest_recorded",
+      "ok": true,
+      "detail": {
+        "source_id": "owner_gsc_2026-12-10",
+        "collected_on": "2026-12-10"
+      }
+    },
+    {
+      "id": "gsc.owner_report.indexed_urls",
+      "ok": true,
+      "detail": [
+        {
+          "path": "/de/",
+          "status": "INDEXED"
+        },
+        {
+          "path": "/de/kettingzagen/ms-261/ersatzteile/",
+          "status": "INDEXED"
+        }
+      ]
+    }
+  ]
+}
