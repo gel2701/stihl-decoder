@@ -765,6 +765,7 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
                             ${sk.contents?.length ? `<div class="text-2xs text-gray-300">Inhoud: ${sk.contents.join(', ')}</div>` : ''}
                             ${sk.variants?.length ? `<div class="text-3xs text-amber-300/90">Uitvoeringen: ${sk.variants.join(', ')}</div>` : ''}
                             ${sk.revision_restrictions?.length ? `<div class="text-3xs text-amber-200/80">Let op: ${sk.revision_restrictions[0]}</div>` : ''}
+                            ${sk.official_source_url ? `<a href="${escapeAttr(sk.official_source_url)}" target="_blank" rel="noopener noreferrer" class="text-3xs font-bold text-orange-300/90 hover:text-orange-200 underline" data-service-kit-evidence="${escapeAttr(sk.kit_number || sk.part_number || '')}">Officiële STIHL-bron: ${escapeAttr(sk.official_source_title || 'onderhoudsset')} ↗</a>` : ''}
                             <div class="flex flex-wrap items-center gap-2 pt-1">
                               ${(catalogMatch && sk.part_number)
                                 ? `<a href="/onderdeelnummer/${sk.part_number}/" class="text-2xs font-mono font-bold text-orange-300 hover:underline">OEM ${sk.part_number_display || sk.part_number} →</a>`

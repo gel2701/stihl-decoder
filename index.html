@@ -1458,8 +1458,15 @@
         </div>
 
         <div>
+          <label class="block text-gray-400 mb-1 font-medium">Bouwjaar (Door eigenaar opgegeven, optioneel)</label>
+          <input type="number" id="modal-dossier-build-year" min="1900" max="2026" inputmode="numeric" placeholder="Bijv. 2016" class="w-full bg-gray-950 border border-gray-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-orange-500" />
+          <span class="block text-2xs text-gray-500 mt-1">Werkt ook zonder serienummer. Wordt nooit automatisch officieel geverifieerd.</span>
+        </div>
+
+        <div>
           <label class="block text-gray-400 mb-1 font-medium">Aankoopjaar (Door gebruiker opgegeven, optioneel)</label>
-          <input type="number" id="modal-dossier-purchase-year" min="1950" max="2099" placeholder="Bijv. 2019" class="w-full bg-gray-950 border border-gray-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-orange-500" />
+          <input type="number" id="modal-dossier-purchase-year" min="1900" max="2026" inputmode="numeric" placeholder="Bijv. 2019" class="w-full bg-gray-950 border border-gray-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-orange-500" />
+          <span class="block text-2xs text-gray-500 mt-1">Wordt apart opgeslagen en nooit als bouwjaar gebruikt.</span>
         </div>
 
         <div>
@@ -3292,6 +3299,10 @@
       const modalSerial = document.getElementById('modal-dossier-serial');
       const modalNickname = document.getElementById('modal-dossier-nickname');
       const modalPurchaseYear = document.getElementById('modal-dossier-purchase-year');
+      const modalBuildYear = document.getElementById('modal-dossier-build-year');
+      const maxCalendarYear = new Date().getFullYear();
+      if (modalBuildYear) modalBuildYear.max = String(maxCalendarYear);
+      if (modalPurchaseYear) modalPurchaseYear.max = String(maxCalendarYear);
       const modalNote = document.getElementById('modal-dossier-note');
       const modalCloseBtn = document.getElementById('modal-dossier-close-btn');
       const modalCancelBtn = document.getElementById('modal-dossier-cancel-btn');
@@ -3306,6 +3317,7 @@
         if (modalSerial) modalSerial.value = config.serialNumber || '';
         if (modalNickname) modalNickname.value = '';
         if (modalPurchaseYear) modalPurchaseYear.value = '';
+        if (modalBuildYear) modalBuildYear.value = '';
         if (modalNote) modalNote.value = '';
 
         if (modalConfirmWrap && modalConfirmCheck) {
@@ -3478,7 +3490,16 @@
           const modelSlug = modalModelSlug ? modalModelSlug.value.trim() : '';
           const serialNumber = modalSerial ? modalSerial.value.trim() : '';
           const nickname = modalNickname ? modalNickname.value.trim() : '';
+          const buildYearVal = modalBuildYear && modalBuildYear.value ? parseInt(modalBuildYear.value, 10) : null;
           const purchaseYearVal = modalPurchaseYear && modalPurchaseYear.value ? parseInt(modalPurchaseYear.value, 10) : null;
+          if (buildYearVal !== null && (isNaN(buildYearVal) || buildYearVal < 1900 || buildYearVal > maxCalendarYear)) {
+            alert(`Bouwjaar moet een geldig jaar tussen 1900 en ${maxCalendarYear} zijn.`);
+            return;
+          }
+          if (purchaseYearVal !== null && (isNaN(purchaseYearVal) || purchaseYearVal < 1900 || purchaseYearVal > maxCalendarYear)) {
+            alert(`Aankoopjaar moet een geldig jaar tussen 1900 en ${maxCalendarYear} zijn.`);
+            return;
+          }
           const identityStatus = modalIdentityStatus ? modalIdentityStatus.value : 'USER_CONFIRMED_MODEL';
           const identitySource = modalIdentitySource ? modalIdentitySource.value : 'MODEL_PAGE_SELECTION';
           const initialNote = modalNote ? modalNote.value.trim() : '';
@@ -3502,8 +3523,8 @@
               serial_number: serialNumber || null,
               serial_status: (currentDecodeResult?.modelIdentitySource === 'OFFICIAL_STIHL_LOOKUP' || currentDecodeResult?.officialAnchor) ? 'SERIAL_OFFICIALLY_VERIFIED' : 'SERIAL_UNVERIFIED',
               nickname: nickname || null,
-              purchase_year: isNaN(purchaseYearVal) ? null : purchaseYearVal,
-              owner_declared_year: isNaN(purchaseYearVal) ? null : purchaseYearVal,
+              purchase_year: Number.isNaN(purchaseYearVal) ? null : purchaseYearVal,
+              owner_declared_year: Number.isNaN(buildYearVal) ? null : buildYearVal,
               identity_status: identityStatus,
               identity_source: identitySource,
               notes: notes

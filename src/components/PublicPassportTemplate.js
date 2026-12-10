@@ -62,9 +62,19 @@ export function sanitizePassportForShare(input = {}, database = {}) {
   const serialMasked = rawSerial ? maskSerialForPublicDisplay(rawSerial) : (input.serial_masked ? String(input.serial_masked).slice(0, 24) : null);
 
   const condition = input.condition ? String(input.condition).trim().slice(0, 40) : null;
-  const rawYear = input.owner_declared_year ?? input.purchase_year ?? input.purchaseYear ?? null;
-  const parsedYear = rawYear ? parseInt(rawYear, 10) : null;
-  const ownerDeclaredYear = parsedYear && parsedYear >= 1950 && parsedYear <= new Date().getFullYear() + 1 ? parsedYear : null;
+  // Build year and purchase year are separate facts. A purchase year is never
+  // promoted to build year in a shared passport.
+  const parseCalendarYear = (value) => {
+    if (value === null || value === undefined || String(value).trim() === '') return null;
+    const parsed = parseInt(String(value).trim(), 10);
+    if (!/^\d{4}$/.test(String(value).trim())) return null;
+    return parsed >= 1900 && parsed <= new Date().getFullYear() ? parsed : null;
+  };
+  const ownerDeclaredYear = parseCalendarYear(
+    input.owner_declared_year ?? input.build_year ?? input.buildYear ?? null
+  );
+  const purchaseYear = parseCalendarYear(input.purchase_year ?? input.purchaseYear ?? null);
+  const verifiedBuildYear = parseCalendarYear(input.verified_build_year ?? input.verifiedBuildYear ?? null);
 
   const nickname = input.nickname ? String(input.nickname).trim().slice(0, 50) : null;
 
@@ -105,6 +115,9 @@ export function sanitizePassportForShare(input = {}, database = {}) {
     category_slug: matchedModel?.category_slug || getSafeCategorySlug(matchedModel) || 'kettingzagen',
     condition,
     owner_declared_year: ownerDeclaredYear,
+    purchase_year: purchaseYear,
+    verified_build_year: verifiedBuildYear,
+    owner_declared_year_source: ownerDeclaredYear ? 'OWNER_DECLARED' : null,
     nickname,
     photos,
     maintenance_log: maintenanceLog
@@ -249,8 +262,15 @@ export function renderPublicPassportHtml(record, database = {}, baseUrl = 'https
           <strong class="text-white text-sm">${data.condition ? escapeHtml(data.condition) : 'Niet opgegeven'}</strong>
         </div>
         <div class="bg-gray-950 border border-gray-800 rounded-xl p-3">
-          <span class="text-gray-400 block">Bouwjaar (eigen opgave)</span>
+          <span class="text-gray-400 block">Bouwjaar</span>
           <strong class="text-orange-400 text-sm">${data.owner_declared_year ? escapeHtml(String(data.owner_declared_year)) : 'Niet opgegeven'}</strong>
+          <span class="text-gray-500 block">Bron: Door eigenaar opgegeven</span>
+          ${data.verified_build_year && data.owner_declared_year && data.verified_build_year !== data.owner_declared_year ? `<span class="text-amber-300 block">Officieel geverifieerd: ${escapeHtml(String(data.verified_build_year))}</span>` : ''}
+        </div>
+        <div class="bg-gray-950 border border-gray-800 rounded-xl p-3">
+          <span class="text-gray-400 block">Aankoopjaar (eigen opgave)</span>
+          <strong class="text-white text-sm">${data.purchase_year ? escapeHtml(String(data.purchase_year)) : 'Niet opgegeven'}</strong>
+          <span class="text-gray-500 block">Bron: Door gebruiker opgegeven</span>
         </div>
       </div>
 

@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "phase": "DE-9",
-  "generated_at": "2026-12-10T19:43:10.901Z",
-  "batch": "de9-2026-12-10-juyewq",
-  "duration_seconds": 50,
+  "generated_at": "2026-12-10T19:49:38.926Z",
+  "batch": "de9-2026-12-10-g8shel",
+  "duration_seconds": 58,
   "dry_run": false,
   "policy": {
     "delivery_destination_is_decisive": true,
@@ -15,42 +15,42 @@
     "de_index_approved": false
   },
   "work_list": {
-    "parts_selected": 238,
+    "parts_selected": 240,
     "parts_in_new_model_batch": 38,
-    "parts_without_de_link": 135,
+    "parts_without_de_link": 137,
     "only_new_models": false
   },
   "ebay_de": {
-    "parts_selected": 238,
+    "parts_selected": 240,
     "parts_in_new_model_batch": 38,
-    "parts_without_de_link": 135,
-    "parts_processed": 238,
-    "candidates_processed": 118,
-    "new_active": 118,
-    "parts_with_de_link_gained": 118,
-    "new_evidence": 118,
+    "parts_without_de_link": 137,
+    "parts_processed": 240,
+    "candidates_processed": 120,
+    "new_active": 120,
+    "parts_with_de_link_gained": 120,
+    "new_evidence": 120,
     "needs_evidence": 244,
     "rejected": 0,
-    "api_calls": 135,
+    "api_calls": 137,
     "rate_limited": false,
     "stopped_by_budget": false,
     "strategy_hits": {
-      "part": 104,
+      "part": 106,
       "gtin": 13,
       "stihl-part": 1
     },
     "errors": []
   },
   "saved": {
-    "written": 32,
-    "updated": 32,
+    "written": 34,
+    "updated": 34,
     "rejected": 0,
     "conflicts": 0
   },
   "totals": {
-    "active_nl": 11943,
-    "active_de": 2802,
-    "parts_with_de_link": 1026,
+    "active_nl": 11968,
+    "active_de": 2804,
+    "parts_with_de_link": 1028,
     "new_model_batch_parts": 1060,
     "new_model_batch_parts_with_de_link": 275
   },
@@ -70,22 +70,22 @@
     "before": {
       "api": "Browse",
       "resource": "buy.browse",
-      "count": 690,
+      "count": 820,
       "limit": 5000,
-      "remaining": 4310,
+      "remaining": 4180,
       "reset": "2026-12-11T08:00:00.000Z",
       "time_window_seconds": 86400
     },
     "after": {
       "api": "Browse",
       "resource": "buy.browse",
-      "count": 810,
+      "count": 940,
       "limit": 5000,
-      "remaining": 4190,
+      "remaining": 4060,
       "reset": "2026-12-11T08:00:00.000Z",
       "time_window_seconds": 86400
     },
-    "browse_calls_this_batch": 135,
+    "browse_calls_this_batch": 137,
     "budget": 400
   },
   "affiliate": {

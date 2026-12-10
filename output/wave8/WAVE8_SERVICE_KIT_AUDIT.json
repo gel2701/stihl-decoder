@@ -1,0 +1,4054 @@
+{
+  "schema_version": "wave8-service-kit-audit-v1",
+  "generated_at": "2026-12-10T17:22:22.256Z",
+  "sources": {
+    "service_kits_registry": "src/data/serviceKitsRegistry.js",
+    "ebay_store": "data/affiliate/ebay_offers.json",
+    "amazon_registry": "data/affiliate/verified_amazon_registry.json",
+    "parts_catalog": "data/parts_catalog.json"
+  },
+  "registry_summary": {
+    "total_service_kits": 49,
+    "with_part_number": 48,
+    "in_parts_catalog": 11,
+    "with_contents_parsed": 48,
+    "models_covered": 141,
+    "with_amazon_offer": 3,
+    "with_ebay_offer": 3
+  },
+  "measured_summary": {
+    "kits_total": 49,
+    "kits_with_part_number": 45,
+    "kits_in_parts_catalog": 11,
+    "kits_with_amazon_offer": 3,
+    "kits_with_ebay_offer": 3,
+    "kits_with_direct_buy": 5,
+    "kits_without_direct_buy": 44,
+    "kits_without_part_number": 4,
+    "amazon_offers_total": 4,
+    "ebay_offers_total": 9,
+    "marketplaces_used": [
+      "amazon.de",
+      "amazon.nl",
+      "ebay_de",
+      "ebay_nl"
+    ]
+  },
+  "kits": [
+    {
+      "kit_number": "39",
+      "part_number": "42820074100",
+      "part_number_formatted": "4282 007 4100",
+      "dutch_title": "Service Kit 39 voor BR 500, BR 550, BR 600 en BR 700",
+      "in_parts_catalog": false,
+      "contents": [
+        "Luchtfilter van papier",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "BR 600",
+        "BR 700",
+        "BR 500",
+        "BR 550"
+      ],
+      "variants": [
+        "BR 500",
+        "BR 550",
+        "BR 600",
+        "BR 700"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "41804051000",
+          "part_name": "Stihl Spark Plug Boot",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "42821410300",
+          "part_name": "Stihl Air Filter",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-39-130040",
+      "official_source_title": "Officiële STIHL NL Service Kit 39",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "32",
+      "part_number": "42240074100",
+      "part_number_formatted": "4224 007 4100",
+      "dutch_title": "Service Kit 32 voor TS 700 en TS 800",
+      "in_parts_catalog": false,
+      "contents": [
+        "Luchtfilter van papier",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "TS 700",
+        "TS 800"
+      ],
+      "variants": [
+        "TS 700",
+        "TS 800"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "11104007005",
+          "part_name": "Spark plug Bosch WSR6F",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11284051000",
+          "part_name": "Stihl Spark Plug Boot Cap for TS400, TS410, TS420 Disc Cutter - OEM No. 1128 405 1000",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "42241401204",
+          "part_name": "Stihl Air Filter Base",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "42241410300",
+          "part_name": "Stihl Air Filter",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-32-130020",
+      "official_source_title": "Officiële STIHL NL Service Kit 32",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "35",
+      "part_number": "42380074102",
+      "part_number_formatted": "4238 007 4102",
+      "dutch_title": "Service Kit 35 voor TS 410, TS 420 en TS 440",
+      "in_parts_catalog": true,
+      "contents": [
+        "Luchtfilter van papier",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "TS 420",
+        "TS 410",
+        "TS 440"
+      ],
+      "variants": [
+        "TS 410",
+        "TS 420",
+        "TS 440"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "00003503502",
+          "part_name": "Stihl 00003503502 Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00009630809",
+          "part_name": "TS410, TS420 Air Filter Housing / Fan Cover Brushing",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11104007005",
+          "part_name": "Spark plug Bosch WSR6F",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11284051000",
+          "part_name": "Stihl Spark Plug Boot Cap for TS400, TS410, TS420 Disc Cutter - OEM No. 1128 405 1000",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "42381401800",
+          "part_name": "Main air filter",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "42381404401",
+          "part_name": "Auxiliary air filter",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "42381404403",
+          "part_name": "Stihl Air Filter Set For TS410 TS420 TS440 TS480I TS500I Disc Cutters",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-35-129919",
+      "official_source_title": "Officiële STIHL NL Service Kit 35",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "DIRECT_BUY",
+        "has_direct_buy": true,
+        "marketplaces": [
+          "ebay_de",
+          "ebay_nl"
+        ],
+        "amazon": [],
+        "ebay": [
+          {
+            "item_id": "v1|206588188908|0",
+            "marketplace": "EBAY_DE",
+            "title": "Stihl Servicekit 35 - 4238 007 4102",
+            "url": "https://www.ebay.de/itm/206588188908?_skw=4238+007+4102&hash=item30199d98ec%3Ag%3AgSAAAeSwrrpquoZ2&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+          },
+          {
+            "item_id": "v1|206588188908|0",
+            "marketplace": "EBAY_NL",
+            "title": "Stihl Servicekit 35 - 4238 007 4102",
+            "url": "https://www.ebay.nl/itm/206588188908?_skw=4238+007+4102&hash=item30199d98ec%3Ag%3AgSAAAeSwrrpquoZ2&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+          }
+        ]
+      }
+    },
+    {
+      "kit_number": "53",
+      "part_number": null,
+      "part_number_formatted": null,
+      "dutch_title": "Service Kit 53",
+      "in_parts_catalog": false,
+      "contents": [
+        "Luchtfilter",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [],
+      "variants": [
+        "TS 710i",
+        "TS 910i"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-53-1003092",
+      "official_source_title": "Officiële STIHL NL Service Kit 53",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_PART_NUMBER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "50",
+      "part_number": "63640074101",
+      "part_number_formatted": "6364 007 4101",
+      "dutch_title": "Service Kit 50",
+      "in_parts_catalog": false,
+      "contents": [
+        "Luchtfilter",
+        "Bougie"
+      ],
+      "models": [],
+      "variants": [],
+      "revision_restrictions": [],
+      "loose_parts": [],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-50-1022026",
+      "official_source_title": "Officiële STIHL NL Service Kit 50",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "49",
+      "part_number": "63500074101",
+      "part_number_formatted": "6350 007 4101",
+      "dutch_title": "Service Kit 49 voor RM 2.1 R, RM 2.2 R, RM 248.1, RM 248.2, RM 253.1, RM 253.2, RM 443.1, RM 443.3, RM 448.1 TC, RM 488.1 TX, MH 445",
+      "in_parts_catalog": true,
+      "contents": [
+        "Luchtfilter",
+        "Bougie"
+      ],
+      "models": [],
+      "variants": [
+        "RM 248.1",
+        "RM 248.2",
+        "RM 253.1",
+        "RM 253.2",
+        "RM 443.1",
+        "RM 443.3",
+        "RM 448.1",
+        "RM 488.1"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-49-1022027",
+      "official_source_title": "Officiële STIHL NL Service Kit 49",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "54",
+      "part_number": null,
+      "part_number_formatted": null,
+      "dutch_title": "Service Kit 54 voor WP 300, WP 600 en WP 900",
+      "in_parts_catalog": false,
+      "contents": [
+        "luchtfilter",
+        "bougie"
+      ],
+      "models": [],
+      "variants": [
+        "WP 300",
+        "WP 600",
+        "WP 900"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-54-1029023",
+      "official_source_title": "Officiële STIHL NL Service Kit 54",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_PART_NUMBER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "11",
+      "part_number": "11400074101",
+      "part_number_formatted": "1140 007 4101",
+      "dutch_title": "Service Kit 11 voor MS 261 en MS 362",
+      "in_parts_catalog": true,
+      "contents": [
+        "HD2-luchtfilter",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "MS 261",
+        "MS 362"
+      ],
+      "variants": [
+        "MS 261",
+        "MS 362"
+      ],
+      "revision_restrictions": [
+        "Met HD2-luchtfilter"
+      ],
+      "loose_parts": [
+        {
+          "part_number": "00003503504",
+          "part_name": "Fuel pickup body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00003503518",
+          "part_name": "Stihl 00003503518 Pickup Body for MS200 MS231 MS380 MS400 MS440 MS441",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007000",
+          "part_name": "Spark plug NGK BPMR7A",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007029",
+          "part_name": "Stihl 00004007029 Spark plug STIHL ZK C 14 (1=set of 10)",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007030",
+          "part_name": "Stihl 00004007030 Spark plug STIHL ZK C 14 (1=set of 40)",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "11104007005",
+          "part_name": "Spark plug Bosch WSR6F",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11176403800",
+          "part_name": "Stihl Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11411201600",
+          "part_name": "HD2 Air filter",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11411201602",
+          "part_name": "Stihl Air Filter",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11411404400",
+          "part_name": "Stihl 11411404400 Air Filter For MS241 MS261 MS271 MS291 MS311 MS362 MS391 MS400",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11411410902",
+          "part_name": "Stihl Air Filter Base",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "11411410904",
+          "part_name": "Stihl Air Filter Base",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": false
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-11-129950",
+      "official_source_title": "Officiële STIHL NL Service Kit 11",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "DIRECT_BUY",
+        "has_direct_buy": true,
+        "marketplaces": [
+          "amazon.de"
+        ],
+        "amazon": [
+          {
+            "asin": "B0949HCRJ2",
+            "marketplace": "amazon.de",
+            "url": "https://www.amazon.de/dp/B0949HCRJ2?tag=srihldecode00-21"
+          }
+        ],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "38",
+      "part_number": "42440074100",
+      "part_number_formatted": "4244 007 4100",
+      "dutch_title": "Service Kit 38 voor BR 350, BR 430, BR 450, SR 430 en SR 450",
+      "in_parts_catalog": false,
+      "contents": [
+        "Luchtfilter van papier",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "SR 430",
+        "SR 450",
+        "BR 350",
+        "BR 430",
+        "BR 450"
+      ],
+      "variants": [
+        "BR 350",
+        "BR 430",
+        "BR 450",
+        "SR 430",
+        "SR 450"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "42231410300",
+          "part_name": "Stihl 42231410300 Air Filter TS400 Disc Cutter Parts Filters BR350 Blower Parts  SR 430, SR 450 Mistblower Parts SR 430-",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "42444051000",
+          "part_name": "Stihl Spark Plug Boot",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00003503502",
+          "part_name": "Stihl 00003503502 Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-38-130191",
+      "official_source_title": "Officiële STIHL NL Service Kit 38",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "24",
+      "part_number": "41400074100",
+      "part_number_formatted": "4140 007 4100",
+      "dutch_title": "Service Kit 24 voor FC 55, FS 38, FS 45, FS 46, FS 55, HL 45 en KM 55",
+      "in_parts_catalog": true,
+      "contents": [
+        "Luchtfilter van vliesstof",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "FS 38",
+        "FS 55",
+        "FC 55",
+        "FS 45",
+        "FS 46",
+        "HL 45",
+        "KM 55"
+      ],
+      "variants": [
+        "FC 55",
+        "FS 38",
+        "FS 45",
+        "FS 46",
+        "FS 55",
+        "HL 45",
+        "KM 55"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "00003503502",
+          "part_name": "Stihl 00003503502 Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007000",
+          "part_name": "Spark plug NGK BPMR7A",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007011",
+          "part_name": "Stihl 00004007011 Spark Plug Ngk Cmr6H",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007016",
+          "part_name": "Stihl 00004007016 Spark Plug Stihl",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007025",
+          "part_name": "Stihl 00004007025 Spark plug STIHL ZK C Pack of 10",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007026",
+          "part_name": "Stihl 00004007026 Spark plug STIHL ZK C 10 (1= set of 40)",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "11104007005",
+          "part_name": "Spark plug Bosch WSR6F",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "41401242800",
+          "part_name": "Air filter felt",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-24-130057",
+      "official_source_title": "Officiële STIHL NL Service Kit 24",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "33",
+      "part_number": "42290074100",
+      "part_number_formatted": "4229 007 4100",
+      "dutch_title": "Service Kit 33 voor BG 45, BG 46, BG 50, BG 55, BG 65, BG 85, BR 45, SH 55 en SH 85",
+      "in_parts_catalog": false,
+      "contents": [
+        "Luchtfilter van vliesstof",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "BG 50",
+        "BG 45",
+        "BG 46",
+        "BG 55",
+        "BG 65",
+        "BG 85",
+        "BR 45",
+        "SH 55",
+        "SH 85"
+      ],
+      "variants": [
+        "BG 45",
+        "BG 46",
+        "BG 50",
+        "BG 55",
+        "BG 65",
+        "BG 85",
+        "BR 45",
+        "SH 55",
+        "SH 85"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "00003503502",
+          "part_name": "Stihl 00003503502 Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11104007005",
+          "part_name": "Spark plug Bosch WSR6F",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "42291201800",
+          "part_name": "Stihl 42291201800 Air filter for SH55 SH85 BG45 BG55 BG85 BG85-DZ BR4C",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-33-130027",
+      "official_source_title": "Officiële STIHL NL Service Kit 33",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "37",
+      "part_number": "42410074101",
+      "part_number_formatted": "4241 007 4101",
+      "dutch_title": "Service Kit 37 voor BG 86 en SH 86",
+      "in_parts_catalog": false,
+      "contents": [
+        "HD2-luchtfilter",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "BG 86",
+        "SH 86"
+      ],
+      "variants": [
+        "BG 86",
+        "SH 86"
+      ],
+      "revision_restrictions": [
+        "Met HD2-luchtfilter"
+      ],
+      "loose_parts": [
+        {
+          "part_number": "00003503502",
+          "part_name": "Stihl 00003503502 Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007011",
+          "part_name": "Stihl 00004007011 Spark Plug Ngk Cmr6H",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "42411404401",
+          "part_name": "Stihl Air Filter",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "42411404404",
+          "part_name": "Stihl 42411404404 HD2 Air Filter For BG86 BG86C SH86 SH86C",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "42414051000",
+          "part_name": "Stihl Spark Plug Boot",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-37-130147",
+      "official_source_title": "Officiële STIHL NL Service Kit 37",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "23",
+      "part_number": "41370074101",
+      "part_number_formatted": "4137 007 4101",
+      "dutch_title": "Service Kit 23 voor FS 80, FS 85, HT 75, KA 85, KM 85, PC 70 en PC 75",
+      "in_parts_catalog": false,
+      "contents": [
+        "Luchtfilter van vliesstof",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "FS 85",
+        "FS 80",
+        "HT 75",
+        "KM 85"
+      ],
+      "variants": [
+        "FS 80",
+        "FS 85",
+        "HT 75",
+        "KA 85",
+        "KM 85",
+        "PC 70",
+        "PC 75"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "00003503502",
+          "part_name": "Stihl 00003503502 Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007000",
+          "part_name": "Spark plug NGK BPMR7A",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11104007005",
+          "part_name": "Spark plug Bosch WSR6F",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "41124007001",
+          "part_name": "Stihl Spark Plug",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11236403800",
+          "part_name": "Stihl Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-23-130097",
+      "official_source_title": "Officiële STIHL NL Service Kit 23",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "18",
+      "part_number": "11480074100",
+      "part_number_formatted": "1148 007 4100",
+      "dutch_title": "Service Kit 18 voor MS 162 en MS 172",
+      "in_parts_catalog": true,
+      "contents": [
+        "Luchtfilter van vliesstof",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "MS 162",
+        "MS 172"
+      ],
+      "variants": [
+        "MS 162",
+        "MS 172"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "00003503500",
+          "part_name": "Stihl 00003503500 Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007011",
+          "part_name": "Stihl 00004007011 Spark Plug Ngk Cmr6H",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007025",
+          "part_name": "Stihl 00004007025 Spark plug STIHL ZK C Pack of 10",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007026",
+          "part_name": "Stihl 00004007026 Spark plug STIHL ZK C 10 (1= set of 40)",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "11236403800",
+          "part_name": "Stihl Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11484007100",
+          "part_name": "Stihl 11484007100 Spark plug boot",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-18-130161",
+      "official_source_title": "Officiële STIHL NL Service Kit 18",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "DIRECT_BUY",
+        "has_direct_buy": true,
+        "marketplaces": [
+          "amazon.de",
+          "amazon.nl"
+        ],
+        "amazon": [
+          {
+            "asin": "B0HJVK61PM",
+            "marketplace": "amazon.de",
+            "url": "https://www.amazon.de/dp/B0HJVK61PM?tag=srihldecode00-21"
+          },
+          {
+            "asin": "B0HQ6CLK35",
+            "marketplace": "amazon.nl",
+            "url": "https://www.amazon.nl/dp/B0HQ6CLK35?tag=srihldecoder2-21"
+          }
+        ],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "26",
+      "part_number": "41440074100",
+      "part_number_formatted": "4144 007 4100",
+      "dutch_title": "Service Kit 26 voor FC 56, FC 70, FS 40, FS 50, FS 56, FS 70, HT 56 en KM 56",
+      "in_parts_catalog": false,
+      "contents": [
+        "Luchtfilter van vliesstof",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "FC 56",
+        "FC 70",
+        "FS 40",
+        "FS 50",
+        "FS 56",
+        "FS 70",
+        "HT 56",
+        "KM 56"
+      ],
+      "variants": [
+        "FC 56",
+        "FC 70",
+        "FS 40",
+        "FS 50",
+        "FS 56",
+        "FS 70",
+        "HT 56",
+        "KM 56"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "00003503502",
+          "part_name": "Stihl 00003503502 Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11304051000",
+          "part_name": "Stihl Spark Plug Boot",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "41124007001",
+          "part_name": "Stihl Spark Plug",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00003503513",
+          "part_name": "Stihl Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007011",
+          "part_name": "Stihl 00004007011 Spark Plug Ngk Cmr6H",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007025",
+          "part_name": "Stihl 00004007025 Spark plug STIHL ZK C Pack of 10",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007026",
+          "part_name": "Stihl 00004007026 Spark plug STIHL ZK C 10 (1= set of 40)",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "41444051000",
+          "part_name": "Stihl Spark Plug Boot",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007000",
+          "part_name": "Spark plug NGK BPMR7A",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11104007005",
+          "part_name": "Spark plug Bosch WSR6F",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "41444051001",
+          "part_name": "Stihl Spark Plug Boot",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-26-130046",
+      "official_source_title": "Officiële STIHL NL Service Kit 26",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "8",
+      "part_number": "11370074100",
+      "part_number_formatted": "1137 007 4100",
+      "dutch_title": "Service Kit 8 voor MS 193 C en MS 194 C",
+      "in_parts_catalog": false,
+      "contents": [
+        "Luchtfilter van vliesstof",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "MS 193",
+        "MS 194"
+      ],
+      "variants": [
+        "MS 193",
+        "MS 194"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "00003503502",
+          "part_name": "Stihl 00003503502 Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007011",
+          "part_name": "Stihl 00004007011 Spark Plug Ngk Cmr6H",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004051007",
+          "part_name": "Stihl 00004051007 Spark Plug Boot",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11236403800",
+          "part_name": "Stihl Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11371201604",
+          "part_name": "Stihl Air Filter, Fleece",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11371201605",
+          "part_name": "Stihl Air Filter",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "11371201606",
+          "part_name": "Stihl Air Filter",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "11371410902",
+          "part_name": "Stihl Air Filter Base",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "11371410903",
+          "part_name": "Stihl Air Filter Base",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "11371410904",
+          "part_name": "Stihl Air Filter Base",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007025",
+          "part_name": "Stihl 00004007025 Spark plug STIHL ZK C Pack of 10",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007026",
+          "part_name": "Stihl 00004007026 Spark plug STIHL ZK C 10 (1= set of 40)",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-8-129990",
+      "official_source_title": "Officiële STIHL NL Service Kit 8",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "5",
+      "part_number": "11270074100",
+      "part_number_formatted": "1127 007 4100",
+      "dutch_title": "Service Kit 5 voor MS 290, MS 310 en MS 390",
+      "in_parts_catalog": false,
+      "contents": [
+        "Luchtfilter van vliesstof",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "MS 310",
+        "MS 390"
+      ],
+      "variants": [
+        "MS 290",
+        "MS 310",
+        "MS 390"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "00003503500",
+          "part_name": "Stihl 00003503500 Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007000",
+          "part_name": "Spark plug NGK BPMR7A",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11104007005",
+          "part_name": "Spark plug Bosch WSR6F",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11271201620",
+          "part_name": "Stihl Air Filter",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11271201621",
+          "part_name": "Stihl Air Filter, Fleece",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11276403800",
+          "part_name": "Stihl Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11284051000",
+          "part_name": "Stihl Spark Plug Boot Cap for TS400, TS410, TS420 Disc Cutter - OEM No. 1128 405 1000",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-5-130012",
+      "official_source_title": "Officiële STIHL NL Service Kit 5",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "6",
+      "part_number": "11300074100",
+      "part_number_formatted": "1130 007 4100",
+      "dutch_title": "Service Kit 6 voor MS 170 en MS 180",
+      "in_parts_catalog": true,
+      "contents": [
+        "Luchtfilter van vliesstof",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "MS 170",
+        "MS 180"
+      ],
+      "variants": [
+        "MS 170",
+        "MS 180"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "00003503500",
+          "part_name": "Stihl 00003503500 Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007000",
+          "part_name": "Spark plug NGK BPMR7A",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007011",
+          "part_name": "Stihl 00004007011 Spark Plug Ngk Cmr6H",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007016",
+          "part_name": "Stihl 00004007016 Spark Plug Stihl",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007025",
+          "part_name": "Stihl 00004007025 Spark plug STIHL ZK C Pack of 10",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007026",
+          "part_name": "Stihl 00004007026 Spark plug STIHL ZK C 10 (1= set of 40)",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "11104007005",
+          "part_name": "Spark plug Bosch WSR6F",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11236403800",
+          "part_name": "Stihl Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11284051000",
+          "part_name": "Stihl Spark Plug Boot Cap for TS400, TS410, TS420 Disc Cutter - OEM No. 1128 405 1000",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11301240800",
+          "part_name": "Air filter fleece",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11304051001",
+          "part_name": "Stihl Spark Plug Boot",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-6-129947",
+      "official_source_title": "Officiële STIHL NL Service Kit 6",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "DIRECT_BUY",
+        "has_direct_buy": true,
+        "marketplaces": [
+          "amazon.de",
+          "ebay_de",
+          "ebay_nl"
+        ],
+        "amazon": [
+          {
+            "asin": "B094WCY9ZY",
+            "marketplace": "amazon.de",
+            "url": "https://www.amazon.de/dp/B094WCY9ZY?tag=srihldecode00-21"
+          }
+        ],
+        "ebay": [
+          {
+            "item_id": "v1|267693068834|0",
+            "marketplace": "EBAY_NL",
+            "title": "Ersatzteilset Nummer 6 STIHL Für Motorsäge MS 170 - MS 180, 11300074100",
+            "url": "https://www.ebay.nl/itm/267693068834?_skw=11300074100&hash=item3e53c01222%3Ag%3AIisAAeSwD8hq4oqx&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+          },
+          {
+            "item_id": "v1|256212405498|0",
+            "marketplace": "EBAY_NL",
+            "title": "Ersatzteilset Nummer 6 STIHL Für Motorsäge MS 170 - MS 180, 11300074100",
+            "url": "https://www.ebay.nl/itm/256212405498?_skw=11300074100&hash=item3ba7730cfa%3Ag%3AIisAAeSwD8hq4oqx&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+          },
+          {
+            "item_id": "v1|267693068834|0",
+            "marketplace": "EBAY_DE",
+            "title": "Ersatzteilset Nummer 6 STIHL Für Motorsäge MS 170 - MS 180, 11300074100",
+            "url": "https://www.ebay.de/itm/267693068834?_skw=11300074100&hash=item3e53c01222%3Ag%3AIisAAeSwD8hq4oqx&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+          }
+        ]
+      }
+    },
+    {
+      "kit_number": "14",
+      "part_number": "11420074101",
+      "part_number_formatted": "1142 007 4101",
+      "dutch_title": "Service Kit 14 voor MS 462",
+      "in_parts_catalog": false,
+      "contents": [
+        "HD2-luchtfilter",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [],
+      "variants": [
+        "MS 462"
+      ],
+      "revision_restrictions": [
+        "Met HD2-luchtfilter"
+      ],
+      "loose_parts": [],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-14-130093",
+      "official_source_title": "Officiële STIHL NL Service Kit 14",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "19",
+      "part_number": "11480074101",
+      "part_number_formatted": "1148 007 4101",
+      "dutch_title": "Service Kit 19 voor MS 182 en MS 212",
+      "in_parts_catalog": true,
+      "contents": [
+        "Luchtfilter van vliesstof",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "MS 182",
+        "MS 212"
+      ],
+      "variants": [
+        "MS 182",
+        "MS 212"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "00003503500",
+          "part_name": "Stihl 00003503500 Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007011",
+          "part_name": "Stihl 00004007011 Spark Plug Ngk Cmr6H",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007025",
+          "part_name": "Stihl 00004007025 Spark plug STIHL ZK C Pack of 10",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007026",
+          "part_name": "Stihl 00004007026 Spark plug STIHL ZK C 10 (1= set of 40)",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "11236403800",
+          "part_name": "Stihl Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11481404404",
+          "part_name": "Stihl 11481404404 Air filter",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11484007100",
+          "part_name": "Stihl 11484007100 Spark plug boot",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-19-130028",
+      "official_source_title": "Officiële STIHL NL Service Kit 19",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "12",
+      "part_number": "11400074102",
+      "part_number_formatted": "1140 007 4102",
+      "dutch_title": "Service Kit 12 voor MS 300, MS 362 en MS 400",
+      "in_parts_catalog": false,
+      "contents": [
+        "HD2-luchtfilter",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "MS 362",
+        "MS 241"
+      ],
+      "variants": [
+        "MS 300",
+        "MS 362",
+        "MS 400",
+        "MS 241"
+      ],
+      "revision_restrictions": [
+        "Met HD2-luchtfilter"
+      ],
+      "loose_parts": [
+        {
+          "part_number": "00003503518",
+          "part_name": "Stihl 00003503518 Pickup Body for MS200 MS231 MS380 MS400 MS440 MS441",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007000",
+          "part_name": "Spark plug NGK BPMR7A",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007011",
+          "part_name": "Stihl 00004007011 Spark Plug Ngk Cmr6H",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007025",
+          "part_name": "Stihl 00004007025 Spark plug STIHL ZK C Pack of 10",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007026",
+          "part_name": "Stihl 00004007026 Spark plug STIHL ZK C 10 (1= set of 40)",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004051007",
+          "part_name": "Stihl 00004051007 Spark Plug Boot",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11104007005",
+          "part_name": "Spark plug Bosch WSR6F",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11176403800",
+          "part_name": "Stihl Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11284051000",
+          "part_name": "Stihl Spark Plug Boot Cap for TS400, TS410, TS420 Disc Cutter - OEM No. 1128 405 1000",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11401404401",
+          "part_name": "Stihl Air Filter, Fleece",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11401404402",
+          "part_name": "Stihl Air Filter Pa",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11411201602",
+          "part_name": "Stihl Air Filter",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-12-130096",
+      "official_source_title": "Officiële STIHL NL Service Kit 12",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "41",
+      "part_number": "41470074102",
+      "part_number_formatted": "4147 007 4102",
+      "dutch_title": "Service Kit 41 voor FR 410, FR 460, FR 480 C-E, FS 240, FR 260 en FR 360",
+      "in_parts_catalog": true,
+      "contents": [
+        "Luchtfilter van papier",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "FR 410",
+        "FR 460",
+        "FR 480",
+        "FS 240"
+      ],
+      "variants": [
+        "FS 240"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "00003503521",
+          "part_name": "Stihl 00003503521 Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007011",
+          "part_name": "Stihl 00004007011 Spark Plug Ngk Cmr6H",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007025",
+          "part_name": "Stihl 00004007025 Spark plug STIHL ZK C Pack of 10",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007026",
+          "part_name": "Stihl 00004007026 Spark plug STIHL ZK C 10 (1= set of 40)",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004051005",
+          "part_name": "Stihl 00004051005 Spark Plug Boot",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "41471404400",
+          "part_name": "Stihl Air Filter",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "41471410300",
+          "part_name": "Stihl Air Filter",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00003503502",
+          "part_name": "Stihl 00003503502 Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-41-129952",
+      "official_source_title": "Officiële STIHL NL Service Kit 41",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "36",
+      "part_number": "42410074100",
+      "part_number_formatted": "4241 007 4100",
+      "dutch_title": "Service Kit 36 voor BG 56, BG 66, BG 86, SH 56 en SH 86",
+      "in_parts_catalog": true,
+      "contents": [
+        "Luchtfilter van vliesstof",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "BG 56",
+        "BG 66",
+        "BG 86",
+        "SH 56",
+        "SH 86"
+      ],
+      "variants": [
+        "BG 56",
+        "BG 66",
+        "BG 86",
+        "SH 56",
+        "SH 86"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "00003503502",
+          "part_name": "Stihl 00003503502 Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "42411404401",
+          "part_name": "Stihl Air Filter",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "42414051000",
+          "part_name": "Stihl Spark Plug Boot",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007011",
+          "part_name": "Stihl 00004007011 Spark Plug Ngk Cmr6H",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "42411404404",
+          "part_name": "Stihl 42411404404 HD2 Air Filter For BG86 BG86C SH86 SH86C",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-36-130026",
+      "official_source_title": "Officiële STIHL NL Service Kit 36",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "3",
+      "part_number": "11240074101",
+      "part_number_formatted": "1124 007 4101",
+      "dutch_title": "Service Kit 3 voor MS 440, MS 460, MS 640, MS 650, MS 660, MS 780 en MS 880",
+      "in_parts_catalog": false,
+      "contents": [
+        "HD2-luchtfilter",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "MS 440",
+        "MS 640",
+        "MS 650",
+        "MS 660",
+        "MS 780",
+        "MS 880"
+      ],
+      "variants": [
+        "MS 440",
+        "MS 460",
+        "MS 640",
+        "MS 650",
+        "MS 660",
+        "MS 780",
+        "MS 880"
+      ],
+      "revision_restrictions": [
+        "Met HD2-luchtfilter"
+      ],
+      "loose_parts": [
+        {
+          "part_number": "00003503518",
+          "part_name": "Stihl 00003503518 Pickup Body for MS200 MS231 MS380 MS400 MS440 MS441",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007000",
+          "part_name": "Spark plug NGK BPMR7A",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11104007005",
+          "part_name": "Spark plug Bosch WSR6F",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11176403800",
+          "part_name": "Stihl Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11281201602",
+          "part_name": "Stihl Air Filter",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11281201603",
+          "part_name": "Stihl Air Filter",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11281201604",
+          "part_name": "Stihl Air Filter",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11284051000",
+          "part_name": "Stihl Spark Plug Boot Cap for TS400, TS410, TS420 Disc Cutter - OEM No. 1128 405 1000",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00001404407",
+          "part_name": "Stihl Air Filter Hd2",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11220071031",
+          "part_name": "Stihl Air Filter Kit Hd",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "11221201615",
+          "part_name": "Stihl Air Filter",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "11221201621",
+          "part_name": "Stihl Air Filter",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-3-130173",
+      "official_source_title": "Officiële STIHL NL Service Kit 3",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "22",
+      "part_number": "41370074100",
+      "part_number_formatted": "4137 007 4100",
+      "dutch_title": "Service Kit 22 voor BG 75, FC 75, FC 85, FH 75, FR 85, FS 75, FS 80, FS 85, HL 75, HT 75, KA 85, KM 85 en PC 75",
+      "in_parts_catalog": false,
+      "contents": [
+        "Luchtfilter van vliesstof",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "FS 85",
+        "FS 80",
+        "BG 75",
+        "FC 75",
+        "FC 85",
+        "FR 85",
+        "FS 75",
+        "HL 75",
+        "HT 75",
+        "KM 85"
+      ],
+      "variants": [
+        "BG 75",
+        "FC 75",
+        "FC 85",
+        "FS 75",
+        "FS 80",
+        "FS 85",
+        "HL 75",
+        "HT 75",
+        "KA 85",
+        "KM 85",
+        "PC 75"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "00003503502",
+          "part_name": "Stihl 00003503502 Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007000",
+          "part_name": "Spark plug NGK BPMR7A",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11104007005",
+          "part_name": "Spark plug Bosch WSR6F",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "41124007001",
+          "part_name": "Stihl Spark Plug",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11236403800",
+          "part_name": "Stihl Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-22-130070",
+      "official_source_title": "Officiële STIHL NL Service Kit 22",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "30",
+      "part_number": "41800074102",
+      "part_number_formatted": "4180 007 4102",
+      "dutch_title": "Service Kit 30 voor FC 91, FC 96, FC 111, FS 89, FS 91, FS 111, HT 102, HT 103, KM 91 en KM 111",
+      "in_parts_catalog": false,
+      "contents": [
+        "Luchtfilter van papier",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "FC 96",
+        "FC 111",
+        "FS 89",
+        "FS 91",
+        "FS 111",
+        "HT 102",
+        "HT 103",
+        "KM 91",
+        "KM 111"
+      ],
+      "variants": [
+        "FC 91",
+        "FC 96",
+        "FC 111",
+        "FS 89",
+        "FS 91",
+        "FS 111",
+        "HT 102",
+        "HT 103",
+        "KM 91",
+        "KM 111"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "41801410300",
+          "part_name": "Stihl 41801410300 Air Filter For FS91 FS111 FS131 HT103 HT105 HT131 KM131",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00003503521",
+          "part_name": "Stihl 00003503521 Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007009",
+          "part_name": "[NO LONGER AVAILABLE] Stihl Spark Plug Bosch Usr7Ac",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007027",
+          "part_name": "Stihl 00004007027 Spark plug STIHL ZK H 10 (1=set of 10)",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007028",
+          "part_name": "Stihl 00004007028 Spark plug STIHL ZK H 10, pack of 40",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004051005",
+          "part_name": "Stihl 00004051005 Spark Plug Boot",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "11236403800",
+          "part_name": "Stihl Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-30-129982",
+      "official_source_title": "Officiële STIHL NL Service Kit 30",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "13",
+      "part_number": "11400074103",
+      "part_number_formatted": "1140 007 4103",
+      "dutch_title": "Service Kit 13 voor MS 271, MS 291, MS 311 en MS 391",
+      "in_parts_catalog": false,
+      "contents": [
+        "Luchtfilter van vliesstof",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "MS 311",
+        "MS 271",
+        "MS 291",
+        "MS 391"
+      ],
+      "variants": [
+        "MS 271",
+        "MS 291",
+        "MS 311",
+        "MS 391"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "00003503518",
+          "part_name": "Stihl 00003503518 Pickup Body for MS200 MS231 MS380 MS400 MS440 MS441",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007000",
+          "part_name": "Spark plug NGK BPMR7A",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007029",
+          "part_name": "Stihl 00004007029 Spark plug STIHL ZK C 14 (1=set of 10)",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007030",
+          "part_name": "Stihl 00004007030 Spark plug STIHL ZK C 14 (1=set of 40)",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "11104007005",
+          "part_name": "Spark plug Bosch WSR6F",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11176403800",
+          "part_name": "Stihl Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11401404401",
+          "part_name": "Stihl Air Filter, Fleece",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11401404402",
+          "part_name": "Stihl Air Filter Pa",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11411201600",
+          "part_name": "HD2 Air filter",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11411404400",
+          "part_name": "Stihl 11411404400 Air Filter For MS241 MS261 MS271 MS291 MS311 MS362 MS391 MS400",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11411410904",
+          "part_name": "Stihl Air Filter Base",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": false
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-13-130088",
+      "official_source_title": "Officiële STIHL NL Service Kit 13",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "2",
+      "part_number": "11230074100",
+      "part_number_formatted": "1123 007 4100",
+      "dutch_title": "Service Kit 2 voor MS 210, MS 230 en MS 250",
+      "in_parts_catalog": false,
+      "contents": [
+        "Luchtfilter van vliesstof",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "variants": [
+        "MS 210",
+        "MS 230",
+        "MS 250"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "00003503500",
+          "part_name": "Stihl 00003503500 Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007000",
+          "part_name": "Spark plug NGK BPMR7A",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007029",
+          "part_name": "Stihl 00004007029 Spark plug STIHL ZK C 14 (1=set of 10)",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007030",
+          "part_name": "Stihl 00004007030 Spark plug STIHL ZK C 14 (1=set of 40)",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "11104007005",
+          "part_name": "Spark plug Bosch WSR6F",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11231201612",
+          "part_name": "Stihl Air Filter",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11231201650",
+          "part_name": "Stihl Air Filter",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11231401902",
+          "part_name": "Stihl Air Filter Cover",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11236403800",
+          "part_name": "Stihl Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11284051000",
+          "part_name": "Stihl Spark Plug Boot Cap for TS400, TS410, TS420 Disc Cutter - OEM No. 1128 405 1000",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-2-129916",
+      "official_source_title": "Officiële STIHL NL Service Kit 2",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "34",
+      "part_number": "42370074100",
+      "part_number_formatted": "4237 007 4100",
+      "dutch_title": "Service Kit 34 voor HS 82 en HS 87",
+      "in_parts_catalog": false,
+      "contents": [
+        "Luchtfilter van vliesstof",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "HS 87"
+      ],
+      "variants": [
+        "HS 82",
+        "HS 87"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "00003503503",
+          "part_name": "Stihl 00003503503 Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007011",
+          "part_name": "Stihl 00004007011 Spark Plug Ngk Cmr6H",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007025",
+          "part_name": "Stihl 00004007025 Spark plug STIHL ZK C Pack of 10",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007026",
+          "part_name": "Stihl 00004007026 Spark plug STIHL ZK C 10 (1= set of 40)",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "42374051001",
+          "part_name": "Stihl Spark Plug Boot",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-34-129995",
+      "official_source_title": "Officiële STIHL NL Service Kit 34",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "4",
+      "part_number": "11240074102",
+      "part_number_formatted": "1124 007 4102",
+      "dutch_title": "Service Kit 4 voor MS 441, MS 461 en MS 881",
+      "in_parts_catalog": false,
+      "contents": [
+        "HD2-luchtfilter",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "MS 441",
+        "MS 461",
+        "MS 881"
+      ],
+      "variants": [
+        "MS 441",
+        "MS 461",
+        "MS 881"
+      ],
+      "revision_restrictions": [
+        "Met HD2-luchtfilter"
+      ],
+      "loose_parts": [
+        {
+          "part_number": "00001201653",
+          "part_name": "Stihl Air Filter, Wire Mesh",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00001404407",
+          "part_name": "Stihl Air Filter Hd2",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00003503518",
+          "part_name": "Stihl 00003503518 Pickup Body for MS200 MS231 MS380 MS400 MS440 MS441",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007000",
+          "part_name": "Spark plug NGK BPMR7A",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11104007005",
+          "part_name": "Spark plug Bosch WSR6F",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11176403800",
+          "part_name": "Stihl Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11284051000",
+          "part_name": "Stihl Spark Plug Boot Cap for TS400, TS410, TS420 Disc Cutter - OEM No. 1128 405 1000",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11381410900",
+          "part_name": "Stihl Air Filter Base",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11381410902",
+          "part_name": "Stihl Air Filter Base",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "11281410900",
+          "part_name": "Stihl Air Filter Base",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "11241410900",
+          "part_name": "Stihl Air Filter Base",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": false
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-4-130137",
+      "official_source_title": "Officiële STIHL NL Service Kit 4",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "31",
+      "part_number": "41800074103",
+      "part_number_formatted": "4180 007 4103",
+      "dutch_title": "Service Kit 31 voor BT 131, FB 131, FR 131, FS 131, FS 311, HT 130, HT 131, HT 132, HT 133, KM 131",
+      "in_parts_catalog": false,
+      "contents": [
+        "Luchtfilter van papier",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "FS 131",
+        "BT 131",
+        "FR 131",
+        "FS 311",
+        "HT 130",
+        "HT 131",
+        "HT 132",
+        "HT 133",
+        "KM 131"
+      ],
+      "variants": [
+        "BT 131",
+        "FS 131",
+        "FS 311",
+        "HT 130",
+        "HT 131",
+        "HT 132",
+        "HT 133",
+        "KM 131"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "41801410300",
+          "part_name": "Stihl 41801410300 Air Filter For FS91 FS111 FS131 HT103 HT105 HT131 KM131",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004051005",
+          "part_name": "Stihl 00004051005 Spark Plug Boot",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00003503521",
+          "part_name": "Stihl 00003503521 Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007011",
+          "part_name": "Stihl 00004007011 Spark Plug Ngk Cmr6H",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007025",
+          "part_name": "Stihl 00004007025 Spark plug STIHL ZK C Pack of 10",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007026",
+          "part_name": "Stihl 00004007026 Spark plug STIHL ZK C 10 (1= set of 40)",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00003503502",
+          "part_name": "Stihl 00003503502 Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11236403800",
+          "part_name": "Stihl Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "41804051000",
+          "part_name": "Stihl Spark Plug Boot",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007009",
+          "part_name": "[NO LONGER AVAILABLE] Stihl Spark Plug Bosch Usr7Ac",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-31-130077",
+      "official_source_title": "Officiële STIHL NL Service Kit 31",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "40",
+      "part_number": "42830074101",
+      "part_number_formatted": "4283 007 4101",
+      "dutch_title": "Service Kit 40 voor BR 800",
+      "in_parts_catalog": false,
+      "contents": [
+        "Luchtfilter van papier",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "BR 800"
+      ],
+      "variants": [
+        "BR 800"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "42831410300",
+          "part_name": "Stihl Air Filter",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-40-130162",
+      "official_source_title": "Officiële STIHL NL Service Kit 40",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "16",
+      "part_number": "11440074101",
+      "part_number_formatted": "1144 007 4101",
+      "dutch_title": "Service Kit 16 voor MS 661",
+      "in_parts_catalog": false,
+      "contents": [
+        "HD2-luchtfilter",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "MS 661"
+      ],
+      "variants": [
+        "MS 661"
+      ],
+      "revision_restrictions": [
+        "Met HD2-luchtfilter"
+      ],
+      "loose_parts": [
+        {
+          "part_number": "00003503518",
+          "part_name": "Stihl 00003503518 Pickup Body for MS200 MS231 MS380 MS400 MS440 MS441",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007000",
+          "part_name": "Spark plug NGK BPMR7A",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007029",
+          "part_name": "Stihl 00004007029 Spark plug STIHL ZK C 14 (1=set of 10)",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007030",
+          "part_name": "Stihl 00004007030 Spark plug STIHL ZK C 14 (1=set of 40)",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "11104007005",
+          "part_name": "Spark plug Bosch WSR6F",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11176403800",
+          "part_name": "Stihl Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11284051000",
+          "part_name": "Stihl Spark Plug Boot Cap for TS400, TS410, TS420 Disc Cutter - OEM No. 1128 405 1000",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11441401200",
+          "part_name": "Stihl Air Filter Base",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11441404402",
+          "part_name": "Stihl 11441404402 Air Filter Chainsaw Parts Filters Filter Finder Hd2 MS651 MS661 MS661C MS500i .",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-16-129936",
+      "official_source_title": "Officiële STIHL NL Service Kit 16",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "17",
+      "part_number": "11470074101",
+      "part_number_formatted": "1147 007 4101",
+      "dutch_title": "Service Kit 17 voor MS 500i",
+      "in_parts_catalog": false,
+      "contents": [
+        "HD2-luchtfilter",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "MS 500i"
+      ],
+      "variants": [
+        "MS 500i"
+      ],
+      "revision_restrictions": [
+        "Met HD2-luchtfilter"
+      ],
+      "loose_parts": [
+        {
+          "part_number": "00003503518",
+          "part_name": "Stihl 00003503518 Pickup Body for MS200 MS231 MS380 MS400 MS440 MS441",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007011",
+          "part_name": "Stihl 00004007011 Spark Plug Ngk Cmr6H",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007025",
+          "part_name": "Stihl 00004007025 Spark plug STIHL ZK C Pack of 10",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007026",
+          "part_name": "Stihl 00004007026 Spark plug STIHL ZK C 10 (1= set of 40)",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "11176403800",
+          "part_name": "Stihl Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11441404402",
+          "part_name": "Stihl 11441404402 Air Filter Chainsaw Parts Filters Filter Finder Hd2 MS651 MS661 MS661C MS500i .",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11471401202",
+          "part_name": "Stihl 11471401202 Air Filter Base MS500i, MS500i-W Chainsaws",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "11474051000",
+          "part_name": "Stihl Spark Plug Boot",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-17-129929",
+      "official_source_title": "Officiële STIHL NL Service Kit 17",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "28",
+      "part_number": null,
+      "part_number_formatted": null,
+      "dutch_title": null,
+      "in_parts_catalog": false,
+      "contents": [],
+      "models": [],
+      "variants": [],
+      "revision_restrictions": [],
+      "loose_parts": [],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-28-129917",
+      "official_source_title": "Officiële STIHL NL Service Kit 28",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_PART_NUMBER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "10",
+      "part_number": "11400074100",
+      "part_number_formatted": "1140 007 4100",
+      "dutch_title": "Service Kit 10 voor MS 311, MS 362 en MS 391",
+      "in_parts_catalog": false,
+      "contents": [
+        "Luchtfilter van vliesstof",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "MS 311",
+        "MS 362",
+        "MS 391"
+      ],
+      "variants": [
+        "MS 311",
+        "MS 362",
+        "MS 391"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "00003503518",
+          "part_name": "Stihl 00003503518 Pickup Body for MS200 MS231 MS380 MS400 MS440 MS441",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007000",
+          "part_name": "Spark plug NGK BPMR7A",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007029",
+          "part_name": "Stihl 00004007029 Spark plug STIHL ZK C 14 (1=set of 10)",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007030",
+          "part_name": "Stihl 00004007030 Spark plug STIHL ZK C 14 (1=set of 40)",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "11104007005",
+          "part_name": "Spark plug Bosch WSR6F",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11176403800",
+          "part_name": "Stihl Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11401404401",
+          "part_name": "Stihl Air Filter, Fleece",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11401404402",
+          "part_name": "Stihl Air Filter Pa",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11411201600",
+          "part_name": "HD2 Air filter",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11411404400",
+          "part_name": "Stihl 11411404400 Air Filter For MS241 MS261 MS271 MS291 MS311 MS362 MS391 MS400",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007011",
+          "part_name": "Stihl 00004007011 Spark Plug Ngk Cmr6H",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007025",
+          "part_name": "Stihl 00004007025 Spark plug STIHL ZK C Pack of 10",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-10-129999",
+      "official_source_title": "Officiële STIHL NL Service Kit 10",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "20",
+      "part_number": "41190074100",
+      "part_number_formatted": "4119 007 4100",
+      "dutch_title": "Service Kit 20 voor FS 160, FS 180 en FS 220",
+      "in_parts_catalog": false,
+      "contents": [
+        "Luchtfilter",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "FS 160",
+        "FS 180",
+        "FS 220"
+      ],
+      "variants": [
+        "FS 160",
+        "FS 180",
+        "FS 220"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "00003503502",
+          "part_name": "Stihl 00003503502 Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11104007005",
+          "part_name": "Spark plug Bosch WSR6F",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11284051000",
+          "part_name": "Stihl Spark Plug Boot Cap for TS400, TS410, TS420 Disc Cutter - OEM No. 1128 405 1000",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "41191201600",
+          "part_name": "Stihl Air Filter",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-20-129963",
+      "official_source_title": "Officiële STIHL NL Service Kit 20",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "25",
+      "part_number": "41400074101",
+      "part_number_formatted": "4140 007 4101",
+      "dutch_title": "Service Kit 25 voor HS 45",
+      "in_parts_catalog": false,
+      "contents": [
+        "Luchtfilter van vliesstof",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "HS 45"
+      ],
+      "variants": [
+        "HS 45"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "00003503503",
+          "part_name": "Stihl 00003503503 Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007000",
+          "part_name": "Spark plug NGK BPMR7A",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007011",
+          "part_name": "Stihl 00004007011 Spark Plug Ngk Cmr6H",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007016",
+          "part_name": "Stihl 00004007016 Spark Plug Stihl",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007025",
+          "part_name": "Stihl 00004007025 Spark plug STIHL ZK C Pack of 10",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007026",
+          "part_name": "Stihl 00004007026 Spark plug STIHL ZK C 10 (1= set of 40)",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "11104007005",
+          "part_name": "Spark plug Bosch WSR6F",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "41401242800",
+          "part_name": "Air filter felt",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-25-130155",
+      "official_source_title": "Officiële STIHL NL Service Kit 25",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "15",
+      "part_number": "11430074100",
+      "part_number_formatted": "1143 007 4100",
+      "dutch_title": "Service Kit 15 voor MS 231 en MS 251",
+      "in_parts_catalog": false,
+      "contents": [
+        "Luchtfilter van vliesstof",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "MS 251",
+        "MS 231"
+      ],
+      "variants": [
+        "MS 231",
+        "MS 251"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "00003503518",
+          "part_name": "Stihl 00003503518 Pickup Body for MS200 MS231 MS380 MS400 MS440 MS441",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007011",
+          "part_name": "Stihl 00004007011 Spark Plug Ngk Cmr6H",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007025",
+          "part_name": "Stihl 00004007025 Spark plug STIHL ZK C Pack of 10",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007026",
+          "part_name": "Stihl 00004007026 Spark plug STIHL ZK C 10 (1= set of 40)",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004051007",
+          "part_name": "Stihl 00004051007 Spark Plug Boot",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11236403800",
+          "part_name": "Stihl Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11411201600",
+          "part_name": "HD2 Air filter",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11431410901",
+          "part_name": "Stihl Air Filter Base",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "11431410903",
+          "part_name": "Stihl Air Filter Base",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": false
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-15-130171",
+      "official_source_title": "Officiële STIHL NL Service Kit 15",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "9",
+      "part_number": "11390074100",
+      "part_number_formatted": "1139 007 4100",
+      "dutch_title": "Service Kit 9 voor MS 171, MS 181 en MS 211",
+      "in_parts_catalog": false,
+      "contents": [
+        "Luchtfilter van vliesstof",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "MS 171",
+        "MS 181",
+        "MS 211"
+      ],
+      "variants": [
+        "MS 171",
+        "MS 181",
+        "MS 211"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "00003503500",
+          "part_name": "Stihl 00003503500 Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007011",
+          "part_name": "Stihl 00004007011 Spark Plug Ngk Cmr6H",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007025",
+          "part_name": "Stihl 00004007025 Spark plug STIHL ZK C Pack of 10",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007026",
+          "part_name": "Stihl 00004007026 Spark plug STIHL ZK C 10 (1= set of 40)",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004051003",
+          "part_name": "Stihl 00004051003 Spark Plug Boot",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "11236403800",
+          "part_name": "Stihl Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11391201602",
+          "part_name": "Stihl 11391201602 Air Filter For MS171 MS181 MS181 C-BE MS211 MS211 C-BE",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11391201601",
+          "part_name": "Stihl Air Filter",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-9-130098",
+      "official_source_title": "Officiële STIHL NL Service Kit 9",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "29",
+      "part_number": "41800074101",
+      "part_number_formatted": "4180 007 4101",
+      "dutch_title": "Service Kit 29 voor FC 90, FC 95, FC 100, FC 110, FS 87, FS 90, FS 100, FS 110, FT 100, HL 90, HL 95, HL 100, HT 100, HT 101, KM 90, KM 100 en KM 110",
+      "in_parts_catalog": false,
+      "contents": [
+        "Luchtfilter van vliesstof",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "FS 100",
+        "FC 90",
+        "FC 95",
+        "FC 100",
+        "FC 110",
+        "FS 87",
+        "FS 90",
+        "FS 110",
+        "HL 90",
+        "HL 95",
+        "HL 100",
+        "HT 100",
+        "HT 101",
+        "KM 90",
+        "KM 100",
+        "KM 110"
+      ],
+      "variants": [
+        "FC 90",
+        "FC 95",
+        "FC 100",
+        "FC 110",
+        "FS 87",
+        "FS 90",
+        "FS 100",
+        "FS 110",
+        "HL 90",
+        "HL 95",
+        "HL 100",
+        "HT 100",
+        "HT 101",
+        "KM 90",
+        "KM 100",
+        "KM 110"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "00003503502",
+          "part_name": "Stihl 00003503502 Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "41804051000",
+          "part_name": "Stihl Spark Plug Boot",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007009",
+          "part_name": "[NO LONGER AVAILABLE] Stihl Spark Plug Bosch Usr7Ac",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "41124007001",
+          "part_name": "Stihl Spark Plug",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11236403800",
+          "part_name": "Stihl Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-29-130007",
+      "official_source_title": "Officiële STIHL NL Service Kit 29",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "44",
+      "part_number": "41480074100",
+      "part_number_formatted": "4148 007 4100",
+      "dutch_title": "Service Kit 44 voor FS 490, FS 491, FS 510, FS 511, FS 560 en FS 561",
+      "in_parts_catalog": false,
+      "contents": [
+        "Luchtfilter van papier",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "FS 491",
+        "FS 510",
+        "FS 560",
+        "FS 561"
+      ],
+      "variants": [
+        "FS 490",
+        "FS 491",
+        "FS 510",
+        "FS 511",
+        "FS 560",
+        "FS 561"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "00003503521",
+          "part_name": "Stihl 00003503521 Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007000",
+          "part_name": "Spark plug NGK BPMR7A",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007029",
+          "part_name": "Stihl 00004007029 Spark plug STIHL ZK C 14 (1=set of 10)",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007030",
+          "part_name": "Stihl 00004007030 Spark plug STIHL ZK C 14 (1=set of 40)",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "11284051000",
+          "part_name": "Stihl Spark Plug Boot Cap for TS400, TS410, TS420 Disc Cutter - OEM No. 1128 405 1000",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "41481404400",
+          "part_name": "Stihl Air Filter",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "41481410300",
+          "part_name": "Stihl Air Filter",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-44-137308",
+      "official_source_title": "Officiële STIHL NL Service Kit 44",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "45",
+      "part_number": "11300074103",
+      "part_number_formatted": "1130 007 4103",
+      "dutch_title": "Service Kit 45 voor MS 170 en MS 180",
+      "in_parts_catalog": true,
+      "contents": [
+        "Luchtfilter van vliesstof",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "MS 170",
+        "MS 180"
+      ],
+      "variants": [
+        "MS 170",
+        "MS 180"
+      ],
+      "revision_restrictions": [
+        "Alleen geschikt voor toestellen met de passende luchtfiltervorm Voor zowel particuliere als professionele gebr"
+      ],
+      "loose_parts": [
+        {
+          "part_number": "00003503500",
+          "part_name": "Stihl 00003503500 Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007000",
+          "part_name": "Spark plug NGK BPMR7A",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007011",
+          "part_name": "Stihl 00004007011 Spark Plug Ngk Cmr6H",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007016",
+          "part_name": "Stihl 00004007016 Spark Plug Stihl",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007025",
+          "part_name": "Stihl 00004007025 Spark plug STIHL ZK C Pack of 10",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007026",
+          "part_name": "Stihl 00004007026 Spark plug STIHL ZK C 10 (1= set of 40)",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "11104007005",
+          "part_name": "Spark plug Bosch WSR6F",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11236403800",
+          "part_name": "Stihl Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11284051000",
+          "part_name": "Stihl Spark Plug Boot Cap for TS400, TS410, TS420 Disc Cutter - OEM No. 1128 405 1000",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11301240800",
+          "part_name": "Air filter fleece",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "11304051001",
+          "part_name": "Stihl Spark Plug Boot",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-45-140895",
+      "official_source_title": "Officiële STIHL NL Service Kit 45",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "DIRECT_BUY",
+        "has_direct_buy": true,
+        "marketplaces": [
+          "ebay_de",
+          "ebay_nl"
+        ],
+        "amazon": [],
+        "ebay": [
+          {
+            "item_id": "v1|278066430316|0",
+            "marketplace": "EBAY_DE",
+            "title": "Original Stihl Wartungsset für Motosege MS170 MPN 1130-007-4103",
+            "url": "https://www.ebay.de/itm/278066430316?_skw=1130+007+4103&hash=item40be0d016c%3Ag%3AyhIAAeSwN7lq4WOh&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+          },
+          {
+            "item_id": "v1|278066430316|0",
+            "marketplace": "EBAY_NL",
+            "title": "Original Stihl Wartungsset für Motosege MS170 MPN 1130-007-4103",
+            "url": "https://www.ebay.nl/itm/278066430316?_skw=1130+007+4103&hash=item40be0d016c%3Ag%3AyhIAAeSwN7lq4WOh&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+          },
+          {
+            "item_id": "v1|276651047106|0",
+            "marketplace": "EBAY_NL",
+            "title": "Original Stihl Wartungsset für Motosege MS170 MPN 1130-007-4103",
+            "url": "https://www.ebay.nl/itm/276651047106?_skw=1130+007+4103&hash=item4069aff8c2%3Ag%3AjxoAAeSwoVlq4WOk&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+          },
+          {
+            "item_id": "v1|256649197970|0",
+            "marketplace": "EBAY_NL",
+            "title": "Corredo di manutenzione motosega modelli MS170 ORIGINALE STIHL 11300074103",
+            "url": "https://www.ebay.nl/itm/256649197970?_skw=11300074103&hash=item3bc17bf992%3Ag%3AX7cAAeSwA6hq4UoU&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+          }
+        ]
+      }
+    },
+    {
+      "kit_number": "47",
+      "part_number": "41400074103",
+      "part_number_formatted": "4140 007 4103",
+      "dutch_title": "Service Kit 47 voor FS 38 en FS 55",
+      "in_parts_catalog": true,
+      "contents": [
+        "Luchtfilter van vliesstof",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "FS 38",
+        "FS 55"
+      ],
+      "variants": [
+        "FS 38",
+        "FS 55"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "00003503502",
+          "part_name": "Stihl 00003503502 Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007000",
+          "part_name": "Spark plug NGK BPMR7A",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007011",
+          "part_name": "Stihl 00004007011 Spark Plug Ngk Cmr6H",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007016",
+          "part_name": "Stihl 00004007016 Spark Plug Stihl",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007025",
+          "part_name": "Stihl 00004007025 Spark plug STIHL ZK C Pack of 10",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007026",
+          "part_name": "Stihl 00004007026 Spark plug STIHL ZK C 10 (1= set of 40)",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "11104007005",
+          "part_name": "Spark plug Bosch WSR6F",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "41401242800",
+          "part_name": "Air filter felt",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-47-140909",
+      "official_source_title": "Officiële STIHL NL Service Kit 47",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "46",
+      "part_number": "41400074102",
+      "part_number_formatted": "4140 007 4102",
+      "dutch_title": "Service Kit 46 voor HS 45 (met STIHL 2-MIX motor)",
+      "in_parts_catalog": false,
+      "contents": [
+        "Luchtfilter van vliesstof",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "HS 45"
+      ],
+      "variants": [
+        "HS 45"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "00003503503",
+          "part_name": "Stihl 00003503503 Pickup Body",
+          "role": "FUEL_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007000",
+          "part_name": "Spark plug NGK BPMR7A",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007011",
+          "part_name": "Stihl 00004007011 Spark Plug Ngk Cmr6H",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007016",
+          "part_name": "Stihl 00004007016 Spark Plug Stihl",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007025",
+          "part_name": "Stihl 00004007025 Spark plug STIHL ZK C Pack of 10",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007026",
+          "part_name": "Stihl 00004007026 Spark plug STIHL ZK C 10 (1= set of 40)",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "11104007005",
+          "part_name": "Spark plug Bosch WSR6F",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "41401242800",
+          "part_name": "Air filter felt",
+          "role": "AIR_FILTER",
+          "in_catalog": true,
+          "has_direct_offer": true
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-46-140908",
+      "official_source_title": "Officiële STIHL NL Service Kit 46",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "48",
+      "part_number": "41490074102",
+      "part_number_formatted": "4149 007 4102",
+      "dutch_title": "Service Kit 48 voor FS 23, FS 24, FS 25, FS 26, FS 94, HL 91 en HL 94",
+      "in_parts_catalog": false,
+      "contents": [
+        "Luchtfilter van vliesstof",
+        "Bougie",
+        "Brandstoffilter"
+      ],
+      "models": [
+        "FS 25",
+        "FS 94",
+        "HL 91",
+        "HL 94"
+      ],
+      "variants": [
+        "FS 23",
+        "FS 24",
+        "FS 25",
+        "FS 26",
+        "FS 94",
+        "HL 91",
+        "HL 94"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [
+        {
+          "part_number": "41704007000",
+          "part_name": "Stihl Spark Plug",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007011",
+          "part_name": "Stihl 00004007011 Spark Plug Ngk Cmr6H",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        },
+        {
+          "part_number": "00004007025",
+          "part_name": "Stihl 00004007025 Spark plug STIHL ZK C Pack of 10",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004007026",
+          "part_name": "Stihl 00004007026 Spark plug STIHL ZK C 10 (1= set of 40)",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": false
+        },
+        {
+          "part_number": "00004051007",
+          "part_name": "Stihl 00004051007 Spark Plug Boot",
+          "role": "SPARK_PLUG",
+          "in_catalog": true,
+          "has_direct_offer": true
+        }
+      ],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-48-voor-fs-23-fs-24-fs-25-fs-26-fs-94-hl-91-en-hl-94-147235",
+      "official_source_title": "Officiële STIHL NL Service Kit 48",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "55",
+      "part_number": null,
+      "part_number_formatted": null,
+      "dutch_title": "Service Kit 55 voor RM 248.3 en RM 253.3",
+      "in_parts_catalog": false,
+      "contents": [
+        "Luchtfilter",
+        "Bougie"
+      ],
+      "models": [],
+      "variants": [
+        "RM 248.3",
+        "RM 253.3",
+        "RM 248"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-55-1022023",
+      "official_source_title": "Officiële STIHL NL Service Kit 55",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_PART_NUMBER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "52",
+      "part_number": "63400074101",
+      "part_number_formatted": "6340 007 4101",
+      "dutch_title": "Service Kit 52 voor RM 3.1 R, RM 448.1 PC, RM 448.1 VC, RM 448.3, RM 453.3, RM 545.1 en RM 650.1",
+      "in_parts_catalog": false,
+      "contents": [
+        "Luchtfilter",
+        "Bougie"
+      ],
+      "models": [],
+      "variants": [
+        "RM 448.1",
+        "RM 448.3",
+        "RM 453.3",
+        "RM 545.1",
+        "RM 650.1"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-52-1022024",
+      "official_source_title": "Officiële STIHL NL Service Kit 52",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    },
+    {
+      "kit_number": "51",
+      "part_number": "63500074102",
+      "part_number_formatted": "6350 007 4102",
+      "dutch_title": "Service Kit 51 voor RM 248.0 en MB 248.4",
+      "in_parts_catalog": false,
+      "contents": [
+        "Luchtfilter",
+        "Bougie"
+      ],
+      "models": [],
+      "variants": [
+        "RM 248.0",
+        "MB 248.4",
+        "RM 248"
+      ],
+      "revision_restrictions": [],
+      "loose_parts": [],
+      "official_source_url": "https://www.stihl.nl/nl/ap/service-kit-51-1022025",
+      "official_source_title": "Officiële STIHL NL Service Kit 51",
+      "evidence_checked_at": "2026-12-07T19:17:43.102Z",
+      "is_complete_service_kit": true,
+      "buy": {
+        "state": "NO_DIRECT_OFFER",
+        "has_direct_buy": false,
+        "marketplaces": [],
+        "amazon": [],
+        "ebay": []
+      }
+    }
+  ]
+}
