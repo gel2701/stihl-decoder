@@ -121,6 +121,11 @@ try {
 
 // 3. Seed SHA-256 stamp cache hit skips full rebuild cleanly when DB is up to date
 if (fs.existsSync(path.join(rootDir, 'data', 'stihl_database.db')) && fs.existsSync(path.join(rootDir, 'data', '.seed_stamp.json'))) {
+  // A suite that ran earlier in the same shard may have rebuilt the SQLite file,
+  // which leaves the stamp behind the database. One warm-up run restores the
+  // stamp; the contract under test is that the *next* run is a cache hit, and
+  // that is what the assertions below measure.
+  spawnSync(process.execPath, ['data/seed.cjs'], { cwd: rootDir, encoding: 'utf8' });
   const t0 = Date.now();
   const seedHit = spawnSync(process.execPath, ['data/seed.cjs'], {
     cwd: rootDir,
