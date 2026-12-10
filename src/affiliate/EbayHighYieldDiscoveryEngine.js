@@ -26,6 +26,7 @@ import {
   GET_ITEM_DIAGNOSIS_OUTCOMES,
   summarizeGetItemDiagnosis
 } from './GetItemWasteDiagnosis.js';
+import { planCandidateOrder } from './NeedsEvidencePlanner.js';
 import { ebayOfferKey, loadEbayStoreSummary, saveEbayOfferStoreStreaming } from './EbayOfferStore.js';
 import {
   getEbayEvidenceRegistryPath,
@@ -1683,6 +1684,97 @@ export class EbayHighYieldDiscoveryEngine {
   }
 
   /**
+   * Phase 109G — coverage-aware plan over routes that are derived from the
+   * production store instead of a hand-written list.
+   *
+   * `sellerRoutes` and `oemTerms` come from `Phase109GDiscovery`, which reads
+   * the ACTIVE offers and the canonical catalogue. The planner itself is the
+   * same as 109D/109E/109F: a DONE page is never planned again, an ERROR page
+   * stays recoverable, and a page proven exhausted by a shallower one is
+   * skipped. Each task carries `expected_yield_prior` so the scheduler prefers
+   * the routes with the highest expected new parts per Browse call.
+   *
+   * @param {Object} [options]
+   * @param {Object} [options.priorDoneSweeps]
+   * @param {Object} [options.sellerRoutes] `{ EBAY_NL: [...], EBAY_DE: [...] }`
+   * @param {Array<Object>} [options.oemTerms]
+   * @returns {Array<Object>} sweep tasks
+   */
+  buildPhase109GSweepTasks(options = {}) {
+    const pageSize = BROWSE_MAX_LIMIT;
+    const coverageIndex = buildCoverageIndex(options.priorDoneSweeps || {});
+    const sellerRoutes = options.sellerRoutes && typeof options.sellerRoutes === 'object' ? options.sellerRoutes : {};
+    const oemTerms = Array.isArray(options.oemTerms) ? options.oemTerms : [];
+    const tasks = [];
+    const seen = new Set();
+
+    const pushPages = (marketplace, seller, query, coverage, spec, maxOffset, route) => {
+      const pages = planCoveragePages({ coverage, maxOffset, pageSize });
+      pages.forEach((page, pageIdx) => {
+        const dedupKey = `${marketplace}|${seller || 'ALL'}|${query}|${page.offset}`;
+        if (seen.has(dedupKey)) return;
+        seen.add(dedupKey);
+        tasks.push({
+          id: `109G:${marketplace}:${spec.kind}:${spec.key}:off${page.offset}_l${page.limit}`,
+          phase: '109G',
+          pagination_group: `${marketplace}|${seller || 'ALL'}|${query}`,
+          route,
+          marketplace,
+          seller,
+          query,
+          offset: page.offset,
+          limit: page.limit,
+          page_index: pageIdx,
+          page_reason: page.reason,
+          overlaps_prior_coverage: page.overlaps_prior_coverage,
+          assumed_covered_ranges: coverage.intervals.slice(0, 20),
+          expected_yield_prior: spec.expected_yield_prior,
+          base_priority: Math.max(30, spec.priority - pageIdx * 6 - (marketplace === 'EBAY_DE' ? 2 : 0))
+        });
+      });
+    };
+
+    for (const mkt of ['EBAY_NL', 'EBAY_DE']) {
+      for (const sellerSpec of (sellerRoutes[mkt] || [])) {
+        const group = `${mkt}|${sellerSpec.seller}|STIHL`;
+        const prior = coverageIndex.get(group) || { intervals: [], exhausted_at: null };
+        const coverage = {
+          intervals: mergeCoverageIntervals([...(prior.intervals || [])]),
+          exhausted_at: prior.exhausted_at ?? null
+        };
+        const maxOffset = Math.max(pageSize, Math.min(BROWSE_MAX_OFFSET, Number(sellerSpec.maxOffset) || 600));
+        pushPages(mkt, sellerSpec.seller, 'STIHL', coverage, {
+          kind: 'SELLER',
+          key: sellerSpec.seller,
+          priority: Number(sellerSpec.priority) || 200,
+          expected_yield_prior: Number.isFinite(Number(sellerSpec.expected_yield_prior))
+            ? Number(sellerSpec.expected_yield_prior)
+            : 5
+        }, maxOffset, `SELLER_${sellerSpec.seller}`);
+      }
+
+      for (const term of oemTerms) {
+        const group = `${mkt}|ALL|${term.query}`;
+        const prior = coverageIndex.get(group) || { intervals: [], exhausted_at: null };
+        const coverage = {
+          intervals: mergeCoverageIntervals([...(prior.intervals || [])]),
+          exhausted_at: prior.exhausted_at ?? null
+        };
+        const maxOffset = Math.max(pageSize, Math.min(BROWSE_MAX_OFFSET, Math.max(1, Number(term.blocks) || 1) * pageSize));
+        pushPages(mkt, 'ALL', term.query, coverage, {
+          kind: 'TERM',
+          key: term.family,
+          priority: Number(term.priority) || 150,
+          expected_yield_prior: Number.isFinite(Number(term.expected_yield_prior))
+            ? Number(term.expected_yield_prior)
+            : 5
+        }, maxOffset, term.family);
+      }
+    }
+    return tasks;
+  }
+
+  /**
    * Phase 109E — the unresearched GSC-priority catalogue range.
    *
    * Uses the existing resumable direct-search stage (`done_direct_parts`), so a
@@ -2013,6 +2105,28 @@ export class EbayHighYieldDiscoveryEngine {
     const resolutions = progress.needs_evidence_resolutions;
     const amazonParts = index?.amazonParts instanceof Set ? index.amazonParts : new Set(index?.amazonParts || []);
     let alternativeSearches = 0;
+
+    // Phase 109G — resolve the cheapest candidates first. A candidate that is
+    // already covered, or whose stored detail is usable, is handled before one
+    // that needs a fresh call, so a bounded budget cannot stop before the free
+    // resolutions. The tier changes only the order; every gate below is the same.
+    const evidenceOrder = planCandidateOrder(progress.needs_evidence_candidates || [], {
+      activeParts: index?.ebayParts,
+      normalizePart: norm,
+      candidateKey: candidate => this.needsEvidenceKey(candidate),
+      getStoredDetail: itemId => this.evidenceRegistry.get(itemId),
+      getUnavailable: itemId => (typeof this.evidenceRegistry.isUnavailable === 'function'
+        ? this.evidenceRegistry.isUnavailable(itemId)
+        : null),
+      getShipping: (itemId, marketplace) => this.shippingRegistry.get(itemId, marketplace),
+      isDetailUsable: (candidate, detail) => normalizeMarketplaceId(detail?.marketplace)
+        === normalizeMarketplaceId(candidate.marketplace || candidate.marketplaceId),
+      resolutions
+    });
+    if (evidenceOrder.ordered.length > 0) progress.needs_evidence_candidates = evidenceOrder.ordered;
+    summary.evidence_order = evidenceOrder.tiers;
+    summary.zero_call_ready = evidenceOrder.zero_call_ready;
+    summary.shared_part_evidence = evidenceOrder.shared_part_evidence;
     // Phase 109F — per-attempt diagnosis + bounded NL-delivery recoveries.
     const diagnosisAttempts = [];
     let shippingRecoveries = 0;
@@ -2073,6 +2187,18 @@ export class EbayHighYieldDiscoveryEngine {
       });
       diagnosisAttempts.push(diagnosis);
       let detail = diagnosis.detail_usable ? storedDetail : null;
+      // Phase 109G — a candidate without its own listing reference can still be
+      // proven by a stored detail of the same part on the same marketplace. The
+      // activation then uses that sibling listing, never an invented one.
+      let effectiveItemId = candidate.item_id || null;
+      if (!detail && !candidate.item_id && candidate.reuse_item_id) {
+        const shared = this.evidenceRegistry.get(candidate.reuse_item_id);
+        if (shared && normalizeMarketplaceId(shared.marketplace) === marketplace) {
+          detail = shared;
+          effectiveItemId = candidate.reuse_item_id;
+          summary.shared_part_evidence_used = (summary.shared_part_evidence_used || 0) + 1;
+        }
+      }
       if (diagnosis.marketplace_mismatch) {
         // Evidence fetched for another marketplace proves nothing about this
         // listing. Phase 109F: it is remembered, so a deterministic mismatch is
@@ -2135,7 +2261,7 @@ export class EbayHighYieldDiscoveryEngine {
 
       let verdict = null;
       let classification = null;
-      let priorShipping = candidate.item_id ? this.shippingRegistry.get(candidate.item_id, marketplace) : null;
+      let priorShipping = effectiveItemId ? this.shippingRegistry.get(effectiveItemId, marketplace) : null;
       let shippingSearchRecord = previous?.shipping_search || null;
       if (detail) {
         classification = this.engine.classifyPart(pn, [{
@@ -2145,7 +2271,7 @@ export class EbayHighYieldDiscoveryEngine {
           models: entry.models
         }]);
         classification.validatedGtins = entry.validated_gtins || [];
-        const item = this.buildNeedsEvidenceItem({ ...candidate, marketplace }, detail, entry, priorShipping);
+        const item = this.buildNeedsEvidenceItem({ ...candidate, marketplace, item_id: effectiveItemId }, detail, entry, priorShipping);
         verdict = this.engine.evaluateOffer(item, pn, classification);
       }
 
@@ -2197,7 +2323,7 @@ export class EbayHighYieldDiscoveryEngine {
           marketplaceId: marketplace,
           ...verdict.offer
         };
-        activeOfferKeys.add(ebayOfferKey(candidate.item_id, marketplace, pn));
+        activeOfferKeys.add(ebayOfferKey(effectiveItemId, marketplace, pn));
         index.ebayParts.add(pn);
         index.combinedParts.add(pn);
         alreadyCombinedParts.add(pn);
@@ -2213,7 +2339,7 @@ export class EbayHighYieldDiscoveryEngine {
           status: 'ACTIVE',
           at: nowIso(),
           resolved_by: detail?.reused === true ? 'EVIDENCE_REGISTRY' : 'GET_ITEM',
-          item_id: candidate.item_id || null
+          item_id: effectiveItemId
         };
         candidate.last_resolution = 'ACTIVE';
         summary.activated += 1;
