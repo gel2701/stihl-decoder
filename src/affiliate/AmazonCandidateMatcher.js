@@ -1,8 +1,9 @@
 import { PartNormalizer } from '../parts/PartNormalizer.js';
 import { isValidAsin, ALLOWED_AMAZON_MARKETPLACES, isProductionVerifiedAmazonOffer } from './AmazonProductionOfferContract.js';
-import { TwoGateVerifier } from './TwoGateVerifier.js';
+import { TwoGateVerifier, extractStihlPartNumbers } from './TwoGateVerifier.js';
 import { checkHistoricalMismatch } from './HistoricalMismatches.js';
 import { validateGtin } from './GtinValidator.js';
+import { evaluateTechnicalFit95, cleanBrand95 } from '../../scripts/phase95_screener.mjs';
 
 export const CANDIDATE_STATUSES = Object.freeze({
   VERIFIED: 'VERIFIED',
@@ -25,6 +26,45 @@ const kind = input => {
 };
 
 export class AmazonCandidateMatcher {
+  static evaluateExactPartNumberListing(candidate, listing, context = {}) {
+    const reasons = [];
+    const partNumber = part(candidate?.part_number);
+    const listingTitle = typeof listing?.title === 'string' ? listing.title : '';
+    const description = typeof listing?.description === 'string' ? listing.description : '';
+    const numbers = [...new Set(extractStihlPartNumbers(`${listingTitle} ${description}`))];
+    const observedAsin = String(listing?.asin || '').toUpperCase();
+    const market = String(listing?.marketplace || '').toLowerCase();
+    if (!partNumber || partNumber.length !== 11 || !context.catalogPartMap?.has(partNumber)) reasons.push('CANONICAL_PART_REQUIRED');
+    if (!isValidAsin(observedAsin) || observedAsin !== String(candidate?.asin || '').toUpperCase()) reasons.push('ASIN_MISMATCH_OR_INVALID');
+    if (!ALLOWED_AMAZON_MARKETPLACES.has(market) || market !== candidate?.marketplace) reasons.push('MARKETPLACE_MISMATCH');
+    if (!numbers.includes(partNumber)) reasons.push('EXACT_PART_NUMBER_ABSENT');
+    if (numbers.some(number => number !== partNumber)) reasons.push('CONFLICTING_PART_NUMBER');
+    if (!listingTitle && !description) reasons.push('LISTING_CONTENT_MISSING');
+    if (listing?.listed !== true || listing?.http_status !== 200 || !listing?.checked_at || !listing?.source_file) reasons.push('PRODUCT_PAGE_PROVENANCE_REQUIRED');
+    const brand = listing?.byline || listing?.brand ? cleanBrand95(listing) : '';
+    if (!brand) reasons.push('BRAND_UNCONFIRMED');
+    const gtinValue = listing?.ean_gtin || listing?.gtin || listing?.ean;
+    if (gtinValue && !validateGtin(gtinValue).valid) reasons.push('INVALID_GTIN');
+    const historical = checkHistoricalMismatch(partNumber, observedAsin, `${listingTitle} ${description}`, gtinValue || '');
+    if (historical.isMismatch) reasons.push(`HISTORICAL_MISMATCH:${historical.record.id}`);
+    if (partNumber && brand && listingTitle) {
+      const fit = evaluateTechnicalFit95(partNumber, context.catalogPartName || '', listing, brand);
+      if (!fit.ok) reasons.push(fit.reason);
+    }
+    if (!/\b(?:kit|set|satz)\b/i.test(context.catalogPartName || '') && /\b(?:kit|set|satz)\b/i.test(listingTitle)) reasons.push('KIT_COMPONENT_MISMATCH');
+    const taxonomy = /^stihl$/i.test(brand) ? 'OEM' : brand ? 'AFTERMARKET' : 'UNKNOWN';
+    if (taxonomy === 'AFTERMARKET' && !/\bstihl\b/i.test(`${listingTitle} ${description}`)) reasons.push('AFTERMARKET_REFERENCE_UNCONFIRMED');
+    return {
+      verification_method: 'AMAZON_EXACT_PART_NUMBER_LISTING_EVIDENCE',
+      technical_match: reasons.length === 0,
+      match_type: reasons.length ? 'INSUFFICIENT_OR_CONFLICTING' : taxonomy === 'OEM' ? 'OEM_EXACT' : 'AFTERMARKET_REPLACEMENT',
+      brand: brand || null,
+      taxonomy,
+      matched_part_number: numbers.includes(partNumber) ? partNumber : null,
+      reasons
+    };
+  }
+
   static matchCandidate(registered, observation, context = {}) {
     const conflicts = [];
     const missing = [];
