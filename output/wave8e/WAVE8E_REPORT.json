@@ -19,7 +19,20 @@
     "ebay_active_offers": 11424,
     "amazon_active_offers": 3446
   },
-  "production_after_deploy": null,
+  "production_after_deploy": {
+    "measured_at": "2026-12-11T09:23:00.624Z",
+    "source": "https://www.stihldecoder.nl/api/database-monitor/buyable-parts.json",
+    "buyable_parts": 7107,
+    "ebay_active_parts": 5359,
+    "ebay_active_offers": 11825,
+    "amazon_active_offers": 3446,
+    "delta_vs_before": { "buyable_parts": 401, "ebay_active_parts": 401, "ebay_active_offers": 401, "amazon_active_offers": 0 },
+    "spot_check_pages_http_200": [
+      "https://www.stihldecoder.nl/onderdeelnummer/42037109102/",
+      "https://www.stihldecoder.nl/onderdeelnummer/42447163700/",
+      "https://www.stihldecoder.nl/onderdeelnummer/42441402808/"
+    ]
+  },
   "wave8d": {
     "new_first_links": 94,
     "calls": 490,
@@ -121,9 +134,9 @@
     }
   },
   "milestones": {
-    "buyable_parts_7000": { "before": 6706, "new_first_links": 401, "met_in_store": true, "production_pending_deploy": true },
-    "buyable_parts_7500": { "before": 6706, "new_first_links": 401, "met": false },
-    "ebay_active_offers_12000": { "before": 11424, "new_first_links": 401, "met": false },
+    "buyable_parts_7000": { "before": 6706, "after": 7107, "met": true },
+    "buyable_parts_7500": { "before": 6706, "after": 7107, "short": 393, "met": false },
+    "ebay_active_offers_12000": { "before": 11424, "after": 11825, "short": 175, "met": false },
     "calls_per_first_link_below_10": { "wave8d": 5.21, "wave8e": 10.63, "wave8e_batch_1": 5.98, "met": false }
   },
   "coverage": {
