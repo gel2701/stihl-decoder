@@ -1,100 +1,150 @@
 {
   "phase": "DE-4C",
-  "generated_at": "2026-12-07T17:36:12.226Z",
+  "generated_at": "2026-12-11T21:03:34.692Z",
   "mode": "APPLY",
   "status": "REFRESHED",
   "store_path": "/home/runner/work/stihl-decoder/stihl-decoder/data/affiliate/ebay_offers.json",
   "store_written": true,
-  "backup_path": "/home/runner/work/stihl-decoder/stihl-decoder/data/affiliate/ebay_offers.json.bak-2026-12-07T17-36-45-678Z",
-  "window_days": 30,
+  "backup_path": "/home/runner/work/stihl-decoder/stihl-decoder/data/affiliate/ebay_offers.json.bak-2026-12-11T21-04-24-402Z",
+  "window_days": 28,
   "credentials": {
     "present": true,
     "missing": []
   },
   "budget": {
-    "requested": 400,
-    "limit": 400,
-    "used": 33,
+    "requested": 1200,
+    "limit": 1200,
+    "used": 49,
     "source": "QUOTA_AWARE",
-    "quota_remaining": 4020
+    "quota_remaining": 1500
   },
   "capacity": {
-    "parts_total": 908,
-    "parts_due": 908,
-    "offers_due": 2031,
-    "days_left": 28,
-    "horizon_days": 28,
-    "parts_per_day_required": 33,
-    "parts_per_day_sustainable": 31,
-    "parts_planned": 33,
+    "parts_total": 1028,
+    "parts_due": 874,
+    "offers_due": 1997,
+    "days_left": 24,
+    "horizon_days": 24,
+    "parts_per_day_required": 37,
+    "parts_per_day_sustainable": 35,
+    "parts_planned": 37,
     "calls_per_part": 6,
-    "calls_planned": 198,
-    "quota_remaining": 4020,
+    "calls_planned": 222,
+    "quota_remaining": 1500,
     "reserve": 50,
-    "calls_available": 3970,
+    "calls_available": 1450,
     "sufficient": true,
     "max_age_days": 30,
     "earliest_expiry": "2027-01-04T22:20:16.220Z",
-    "last_expiry": "2027-01-06T17:27:53.406Z",
+    "last_expiry": "2027-01-08T18:02:46.615Z",
     "daily_runs_required": true
   },
   "evidence_before": {
-    "total": 2031,
-    "usable": 2031,
-    "expiring": 2031,
+    "total": 2151,
+    "usable": 2151,
+    "expiring": 1997,
     "expired": 0,
     "invalid": 0,
-    "due": 2031,
-    "unique_items": 2031,
-    "unique_parts": 908,
-    "window_days": 30,
+    "due": 1997,
+    "unique_items": 2151,
+    "unique_parts": 1028,
+    "window_days": 28,
     "max_age_days": 30,
     "next_expiry": "2027-01-04T22:20:16.220Z",
-    "last_expiry": "2027-01-06T17:27:53.406Z",
-    "runway_days": 28,
+    "last_expiry": "2027-01-09T19:53:28.512Z",
+    "runway_days": 24,
     "refresh_due": true
   },
   "evidence_after": {
-    "total": 2031,
-    "usable": 2031,
-    "expiring": 2031,
+    "total": 2151,
+    "usable": 2151,
+    "expiring": 1963,
     "expired": 0,
     "invalid": 0,
-    "due": 2031,
-    "unique_items": 2031,
-    "unique_parts": 908,
-    "window_days": 30,
+    "due": 1963,
+    "unique_items": 2151,
+    "unique_parts": 1028,
+    "window_days": 28,
     "max_age_days": 30,
     "next_expiry": "2027-01-04T22:20:16.220Z",
-    "last_expiry": "2027-01-06T17:36:12.226Z",
-    "runway_days": 28,
+    "last_expiry": "2027-01-10T21:03:34.692Z",
+    "runway_days": 24,
     "refresh_due": true
   },
   "plan": {
-    "parts_total": 908,
-    "parts_due": 908,
-    "parts_reused": 0,
-    "offers_due": 2031,
-    "parts_planned": 33,
-    "parts_checked": 33,
-    "parts_remaining": 875
+    "parts_total": 1028,
+    "parts_due": 874,
+    "parts_reused": 154,
+    "offers_due": 1997,
+    "parts_planned": 37,
+    "parts_checked": 37,
+    "parts_remaining": 840
   },
   "results": {
-    "api_calls": 33,
-    "parts_refreshed": 33,
-    "items_refreshed": 33,
-    "items_not_returned": 0,
+    "api_calls": 49,
+    "parts_refreshed": 34,
+    "items_refreshed": 34,
+    "items_not_returned": 3,
     "api_errors": 0,
     "rate_limited": false
   },
   "parts": [
     {
-      "part_number": "11216473100",
+      "part_number": "11356470600",
       "reason": "EXPIRING",
       "single_listing": true,
       "german_buy_links": 1,
       "queries": [
-        "1121 647 3100"
+        "1135 647 0600",
+        "STIHL 11356470600",
+        "1135-647-0600",
+        "originale ölpumpe zylinder 1135 647 0600",
+        "11356470600"
+      ],
+      "query_strategies": [
+        "previous",
+        "stihl-part",
+        "dashed",
+        "title",
+        "part-raw"
+      ],
+      "outcome": "NOT_RETURNED",
+      "items_refreshed": 0,
+      "items_not_returned": 1,
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "part_number": "11356640500",
+      "reason": "EXPIRING",
+      "single_listing": true,
+      "german_buy_links": 1,
+      "queries": [
+        "1135 664 0500",
+        "STIHL 11356640500",
+        "1135-664-0500",
+        "chainsaw spiked bumper 1135 664 0500",
+        "11356640500"
+      ],
+      "query_strategies": [
+        "previous",
+        "stihl-part",
+        "dashed",
+        "title",
+        "part-raw"
+      ],
+      "outcome": "NOT_RETURNED",
+      "items_refreshed": 0,
+      "items_not_returned": 1,
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "part_number": "11446470600",
+      "reason": "EXPIRING",
+      "single_listing": true,
+      "german_buy_links": 1,
+      "queries": [
+        "1144 647 0600"
       ],
       "query_strategies": [
         "previous",
@@ -110,12 +160,12 @@
       "error": null
     },
     {
-      "part_number": "11216482200",
+      "part_number": "36210000152",
       "reason": "EXPIRING",
       "single_listing": true,
       "german_buy_links": 1,
       "queries": [
-        "1121 648 2200"
+        "3621 000 0152"
       ],
       "query_strategies": [
         "previous",
@@ -131,432 +181,12 @@
       "error": null
     },
     {
-      "part_number": "11219671509",
+      "part_number": "41121290901",
       "reason": "EXPIRING",
       "single_listing": true,
       "german_buy_links": 1,
       "queries": [
-        "1121 967 1509"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
-    },
-    {
-      "part_number": "11217917202",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1121 791 7202"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
-    },
-    {
-      "part_number": "11219671507",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1121 967 1507"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
-    },
-    {
-      "part_number": "11220846502",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1122 084 6502"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
-    },
-    {
-      "part_number": "11221621000",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1122 162 1000"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
-    },
-    {
-      "part_number": "11221950400",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1122 195 0400"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
-    },
-    {
-      "part_number": "11223581800",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1122 358 1800"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
-    },
-    {
-      "part_number": "11230846501",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 084 6501"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
-    },
-    {
-      "part_number": "11230203033",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 020 3033"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
-    },
-    {
-      "part_number": "11230203034",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 020 3034"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
-    },
-    {
-      "part_number": "11231290905",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 129 0905"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
-    },
-    {
-      "part_number": "11231290901",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 129 0901"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
-    },
-    {
-      "part_number": "11231400610",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 140 0610"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
-    },
-    {
-      "part_number": "11231400611",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 140 0611"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
-    },
-    {
-      "part_number": "11231413200",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 141 3200"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
-    },
-    {
-      "part_number": "11231625200",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 162 5200"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
-    },
-    {
-      "part_number": "11231625800",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 162 5800"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
-    },
-    {
-      "part_number": "11231625205",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 162 5205"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
-    },
-    {
-      "part_number": "11231900600",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 190 0600"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
-    },
-    {
-      "part_number": "11236401700",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 640 1700"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
-    },
-    {
-      "part_number": "11237901017",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 790 1017"
+        "4112 129 0901"
       ],
       "query_strategies": [
         "previous",
@@ -573,33 +203,12 @@
       "error": null
     },
     {
-      "part_number": "11236402077",
+      "part_number": "41124007001",
       "reason": "EXPIRING",
       "single_listing": true,
       "german_buy_links": 1,
       "queries": [
-        "1123 640 2077"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
-    },
-    {
-      "part_number": "11237911702",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 791 1702"
+        "4112 400 7001"
       ],
       "query_strategies": [
         "previous",
@@ -616,12 +225,12 @@
       "error": null
     },
     {
-      "part_number": "11237917305",
+      "part_number": "41121950400",
       "reason": "EXPIRING",
       "single_listing": true,
       "german_buy_links": 1,
       "queries": [
-        "1123 791 7305"
+        "4112 195 0400"
       ],
       "query_strategies": [
         "previous",
@@ -638,142 +247,633 @@
       "error": null
     },
     {
-      "part_number": "11237917500",
+      "part_number": "41126413501",
       "reason": "EXPIRING",
       "single_listing": true,
       "german_buy_links": 1,
       "queries": [
-        "1123 791 7500"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
-    },
-    {
-      "part_number": "11239671513",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1123 967 1513"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
-    },
-    {
-      "part_number": "11250071002",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1125 007 1002"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
-    },
-    {
-      "part_number": "11250071021",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1125 007 1021"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
-    },
-    {
-      "part_number": "11251801405",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1125 180 1405"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
-    },
-    {
-      "part_number": "11251824502",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1125 182 4502"
-      ],
-      "query_strategies": [
-        "previous",
-        "stihl-part",
-        "dashed",
-        "title",
-        "part-raw"
-      ],
-      "outcome": "REFRESHED",
-      "items_refreshed": 1,
-      "items_not_returned": 0,
-      "http_status": 200,
-      "error": null
-    },
-    {
-      "part_number": "11254421601",
-      "reason": "EXPIRING",
-      "single_listing": true,
-      "german_buy_links": 1,
-      "queries": [
-        "1125 442 1601"
+        "4112 641 3501"
       ],
       "query_strategies": [
         "previous",
         "gtin",
+        "stihl-part",
+        "dashed",
+        "title",
+        "part-raw"
+      ],
+      "outcome": "REFRESHED",
+      "items_refreshed": 1,
+      "items_not_returned": 0,
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "part_number": "41161212900",
+      "reason": "EXPIRING",
+      "single_listing": true,
+      "german_buy_links": 1,
+      "queries": [
+        "4116 121 2900"
+      ],
+      "query_strategies": [
+        "previous",
+        "stihl-part",
+        "dashed",
+        "title",
+        "part-raw"
+      ],
+      "outcome": "REFRESHED",
+      "items_refreshed": 1,
+      "items_not_returned": 0,
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "part_number": "41143531600",
+      "reason": "EXPIRING",
+      "single_listing": true,
+      "german_buy_links": 1,
+      "queries": [
+        "4114 353 1600"
+      ],
+      "query_strategies": [
+        "previous",
+        "gtin",
+        "stihl-part",
+        "dashed",
+        "title",
+        "part-raw"
+      ],
+      "outcome": "REFRESHED",
+      "items_refreshed": 1,
+      "items_not_returned": 0,
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "part_number": "41161214800",
+      "reason": "EXPIRING",
+      "single_listing": true,
+      "german_buy_links": 1,
+      "queries": [
+        "4116 121 4800"
+      ],
+      "query_strategies": [
+        "previous",
+        "stihl-part",
+        "dashed",
+        "title",
+        "part-raw"
+      ],
+      "outcome": "REFRESHED",
+      "items_refreshed": 1,
+      "items_not_returned": 0,
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "part_number": "41167172800",
+      "reason": "EXPIRING",
+      "single_listing": true,
+      "german_buy_links": 1,
+      "queries": [
+        "4116 717 2800"
+      ],
+      "query_strategies": [
+        "previous",
+        "stihl-part",
+        "dashed",
+        "title",
+        "part-raw"
+      ],
+      "outcome": "REFRESHED",
+      "items_refreshed": 1,
+      "items_not_returned": 0,
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "part_number": "41167903901",
+      "reason": "EXPIRING",
+      "single_listing": true,
+      "german_buy_links": 1,
+      "queries": [
+        "4116 790 3901"
+      ],
+      "query_strategies": [
+        "previous",
+        "stihl-part",
+        "dashed",
+        "title",
+        "part-raw"
+      ],
+      "outcome": "REFRESHED",
+      "items_refreshed": 1,
+      "items_not_returned": 0,
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "part_number": "41197187400",
+      "reason": "EXPIRING",
+      "single_listing": true,
+      "german_buy_links": 1,
+      "queries": [
+        "4119 718 7400"
+      ],
+      "query_strategies": [
+        "previous",
+        "stihl-part",
+        "dashed",
+        "title",
+        "part-raw"
+      ],
+      "outcome": "REFRESHED",
+      "items_refreshed": 1,
+      "items_not_returned": 0,
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "part_number": "41171210803",
+      "reason": "EXPIRING",
+      "single_listing": true,
+      "german_buy_links": 1,
+      "queries": [
+        "4117 121 0803"
+      ],
+      "query_strategies": [
+        "previous",
+        "stihl-part",
+        "dashed",
+        "title",
+        "part-raw"
+      ],
+      "outcome": "REFRESHED",
+      "items_refreshed": 1,
+      "items_not_returned": 0,
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "part_number": "41261820806",
+      "reason": "EXPIRING",
+      "single_listing": true,
+      "german_buy_links": 1,
+      "queries": [
+        "4126 182 0806"
+      ],
+      "query_strategies": [
+        "previous",
+        "stihl-part",
+        "dashed",
+        "title",
+        "part-raw"
+      ],
+      "outcome": "REFRESHED",
+      "items_refreshed": 1,
+      "items_not_returned": 0,
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "part_number": "41261824500",
+      "reason": "EXPIRING",
+      "single_listing": true,
+      "german_buy_links": 1,
+      "queries": [
+        "4126 182 4500"
+      ],
+      "query_strategies": [
+        "previous",
+        "stihl-part",
+        "dashed",
+        "title",
+        "part-raw"
+      ],
+      "outcome": "REFRESHED",
+      "items_refreshed": 1,
+      "items_not_returned": 0,
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "part_number": "41280071060",
+      "reason": "EXPIRING",
+      "single_listing": true,
+      "german_buy_links": 1,
+      "queries": [
+        "4128 007 1060"
+      ],
+      "query_strategies": [
+        "previous",
+        "stihl-part",
+        "dashed",
+        "title",
+        "part-raw"
+      ],
+      "outcome": "REFRESHED",
+      "items_refreshed": 1,
+      "items_not_returned": 0,
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "part_number": "41281218900",
+      "reason": "EXPIRING",
+      "single_listing": true,
+      "german_buy_links": 1,
+      "queries": [
+        "4128 121 8900"
+      ],
+      "query_strategies": [
+        "previous",
+        "stihl-part",
+        "dashed",
+        "title",
+        "part-raw"
+      ],
+      "outcome": "REFRESHED",
+      "items_refreshed": 1,
+      "items_not_returned": 0,
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "part_number": "41281821000",
+      "reason": "EXPIRING",
+      "single_listing": true,
+      "german_buy_links": 1,
+      "queries": [
+        "4128 182 1000"
+      ],
+      "query_strategies": [
+        "previous",
+        "stihl-part",
+        "dashed",
+        "title",
+        "part-raw"
+      ],
+      "outcome": "REFRESHED",
+      "items_refreshed": 1,
+      "items_not_returned": 0,
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "part_number": "41281824501",
+      "reason": "EXPIRING",
+      "single_listing": true,
+      "german_buy_links": 1,
+      "queries": [
+        "4128 182 4501"
+      ],
+      "query_strategies": [
+        "previous",
+        "stihl-part",
+        "dashed",
+        "title",
+        "part-raw"
+      ],
+      "outcome": "REFRESHED",
+      "items_refreshed": 1,
+      "items_not_returned": 0,
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "part_number": "41284421605",
+      "reason": "EXPIRING",
+      "single_listing": true,
+      "german_buy_links": 1,
+      "queries": [
+        "4128 442 1605"
+      ],
+      "query_strategies": [
+        "previous",
+        "stihl-part",
+        "dashed",
+        "title",
+        "part-raw"
+      ],
+      "outcome": "REFRESHED",
+      "items_refreshed": 1,
+      "items_not_returned": 0,
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "part_number": "41287117301",
+      "reason": "EXPIRING",
+      "single_listing": true,
+      "german_buy_links": 1,
+      "queries": [
+        "4128 711 7301"
+      ],
+      "query_strategies": [
+        "previous",
+        "stihl-part",
+        "dashed",
+        "title",
+        "part-raw"
+      ],
+      "outcome": "REFRESHED",
+      "items_refreshed": 1,
+      "items_not_returned": 0,
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "part_number": "41287900950",
+      "reason": "EXPIRING",
+      "single_listing": true,
+      "german_buy_links": 1,
+      "queries": [
+        "4128 790 0950"
+      ],
+      "query_strategies": [
+        "previous",
+        "gtin",
+        "stihl-part",
+        "dashed",
+        "title",
+        "part-raw"
+      ],
+      "outcome": "REFRESHED",
+      "items_refreshed": 1,
+      "items_not_returned": 0,
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "part_number": "41287172707",
+      "reason": "EXPIRING",
+      "single_listing": true,
+      "german_buy_links": 1,
+      "queries": [
+        "4128 717 2707"
+      ],
+      "query_strategies": [
+        "previous",
+        "stihl-part",
+        "dashed",
+        "title",
+        "part-raw"
+      ],
+      "outcome": "REFRESHED",
+      "items_refreshed": 1,
+      "items_not_returned": 0,
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "part_number": "41287901300",
+      "reason": "EXPIRING",
+      "single_listing": true,
+      "german_buy_links": 1,
+      "queries": [
+        "4128 790 1300"
+      ],
+      "query_strategies": [
+        "previous",
+        "stihl-part",
+        "dashed",
+        "title",
+        "part-raw"
+      ],
+      "outcome": "REFRESHED",
+      "items_refreshed": 1,
+      "items_not_returned": 0,
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "part_number": "41287901309",
+      "reason": "EXPIRING",
+      "single_listing": true,
+      "german_buy_links": 1,
+      "queries": [
+        "4128 790 1309"
+      ],
+      "query_strategies": [
+        "previous",
+        "stihl-part",
+        "dashed",
+        "title",
+        "part-raw"
+      ],
+      "outcome": "REFRESHED",
+      "items_refreshed": 1,
+      "items_not_returned": 0,
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "part_number": "41287917500",
+      "reason": "EXPIRING",
+      "single_listing": true,
+      "german_buy_links": 1,
+      "queries": [
+        "4128 791 7500"
+      ],
+      "query_strategies": [
+        "previous",
+        "gtin",
+        "stihl-part",
+        "dashed",
+        "title",
+        "part-raw"
+      ],
+      "outcome": "REFRESHED",
+      "items_refreshed": 1,
+      "items_not_returned": 0,
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "part_number": "41287904800",
+      "reason": "EXPIRING",
+      "single_listing": true,
+      "german_buy_links": 1,
+      "queries": [
+        "4128 790 4800"
+      ],
+      "query_strategies": [
+        "previous",
+        "stihl-part",
+        "dashed",
+        "title",
+        "part-raw"
+      ],
+      "outcome": "REFRESHED",
+      "items_refreshed": 1,
+      "items_not_returned": 0,
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "part_number": "41306407301",
+      "reason": "EXPIRING",
+      "single_listing": true,
+      "german_buy_links": 1,
+      "queries": [
+        "4130 640 7301"
+      ],
+      "query_strategies": [
+        "previous",
+        "gtin",
+        "stihl-part",
+        "dashed",
+        "title",
+        "part-raw"
+      ],
+      "outcome": "REFRESHED",
+      "items_refreshed": 1,
+      "items_not_returned": 0,
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "part_number": "41306410305",
+      "reason": "EXPIRING",
+      "single_listing": true,
+      "german_buy_links": 1,
+      "queries": [
+        "4130 641 0305"
+      ],
+      "query_strategies": [
+        "previous",
+        "stihl-part",
+        "dashed",
+        "title",
+        "part-raw"
+      ],
+      "outcome": "REFRESHED",
+      "items_refreshed": 1,
+      "items_not_returned": 0,
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "part_number": "41307910606",
+      "reason": "EXPIRING",
+      "single_listing": true,
+      "german_buy_links": 1,
+      "queries": [
+        "4130 791 0606",
+        "STIHL 41307910606",
+        "4130-791-0606",
+        "original kupplung spannkupplung 4130 791 0606",
+        "41307910606"
+      ],
+      "query_strategies": [
+        "previous",
+        "stihl-part",
+        "dashed",
+        "title",
+        "part-raw"
+      ],
+      "outcome": "NOT_RETURNED",
+      "items_refreshed": 0,
+      "items_not_returned": 1,
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "part_number": "41306420601",
+      "reason": "EXPIRING",
+      "single_listing": true,
+      "german_buy_links": 1,
+      "queries": [
+        "4130 642 0601"
+      ],
+      "query_strategies": [
+        "previous",
+        "stihl-part",
+        "dashed",
+        "title",
+        "part-raw"
+      ],
+      "outcome": "REFRESHED",
+      "items_refreshed": 1,
+      "items_not_returned": 0,
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "part_number": "41331290901",
+      "reason": "EXPIRING",
+      "single_listing": true,
+      "german_buy_links": 1,
+      "queries": [
+        "4133 129 0901"
+      ],
+      "query_strategies": [
+        "previous",
+        "stihl-part",
+        "dashed",
+        "title",
+        "part-raw"
+      ],
+      "outcome": "REFRESHED",
+      "items_refreshed": 1,
+      "items_not_returned": 0,
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "part_number": "41341210801",
+      "reason": "EXPIRING",
+      "single_listing": true,
+      "german_buy_links": 1,
+      "queries": [
+        "4134 121 0801"
+      ],
+      "query_strategies": [
+        "previous",
+        "stihl-part",
+        "dashed",
+        "title",
+        "part-raw"
+      ],
+      "outcome": "REFRESHED",
+      "items_refreshed": 1,
+      "items_not_returned": 0,
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "part_number": "41341402850",
+      "reason": "EXPIRING",
+      "single_listing": true,
+      "german_buy_links": 1,
+      "queries": [
+        "4134 140 2850"
+      ],
+      "query_strategies": [
+        "previous",
+        "stihl-part",
+        "dashed",
+        "title",
+        "part-raw"
+      ],
+      "outcome": "REFRESHED",
+      "items_refreshed": 1,
+      "items_not_returned": 0,
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "part_number": "41341900600",
+      "reason": "EXPIRING",
+      "single_listing": true,
+      "german_buy_links": 1,
+      "queries": [
+        "4134 190 0600"
+      ],
+      "query_strategies": [
+        "previous",
         "stihl-part",
         "dashed",
         "title",
@@ -787,6 +887,6 @@
     }
   ],
   "notes": [
-    "Herstartbaar: nog 875 van 908 onderdelen te verversen; opnieuw bevestigd bewijs wordt bij de volgende run overgeslagen."
+    "Herstartbaar: nog 840 van 874 onderdelen te verversen; opnieuw bevestigd bewijs wordt bij de volgende run overgeslagen."
   ]
 }
