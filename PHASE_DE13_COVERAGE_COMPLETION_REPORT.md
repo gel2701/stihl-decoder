@@ -257,7 +257,10 @@ Mobiel (390 px, cloud-browser) op productie:
 - `/de/ersatzteil/11234001207/`: 1 directe Amazon.de-knop, compatibele modellen
   MS 210, MS 230 en MS 250 gelinkt, geen overflow.
 
-Schermafbeeldingen: `artifacts/de13-production-ms-880-mobile.png` en
+Schermafbeeldingen: `artifacts/de13-production-ms-880-mobile.png`,
+`artifacts/de13-production-ms-880-buttons-mobile.png` (kooprijen met
+"Bestätigte Kompatibilität", "Lieferung nach Deutschland bestätigt" en twee
+koopknoppen), `artifacts/de13-production-part-compat-mobile.png` en
 `artifacts/de13-production-part-11234001207-mobile.png`.
 
 ## Wat bewust niet is gedaan
