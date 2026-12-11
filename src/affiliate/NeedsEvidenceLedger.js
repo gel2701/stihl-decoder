@@ -362,6 +362,9 @@ export function markRecovered(doc, target, info = {}) {
   for (const record of Object.values(doc?.items || {})) {
     if (record.part_number !== target.part_number || record.marketplace !== target.marketplace) continue;
     if (record.recovery?.status === RECOVERY_STATUS.RECOVERED) continue;
+    // A rejection is a fact about one listing, never about the part. Activating
+    // a different listing of the same part must not reopen it.
+    if (record.recovery?.status === RECOVERY_STATUS.REJECTED) continue;
     record.recovery = {
       ...record.recovery,
       status: RECOVERY_STATUS.RECOVERED,

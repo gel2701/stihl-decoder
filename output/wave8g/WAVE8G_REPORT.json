@@ -1,0 +1,139 @@
+{
+  "schema_version": "wave8g-report-v1",
+  "wave": "8G",
+  "generated_at": "2026-12-11T20:35:00Z",
+  "purpose": "Product identity intelligence and evidence recovery on top of the 620 open NEEDS_EVIDENCE candidates",
+  "policy": {
+    "two_gate": "UNCHANGED",
+    "self_certification": "FORBIDDEN",
+    "invented_evidence": "NONE",
+    "rejected_scope": "PROVEN_WRONG_MATCH_ONLY",
+    "bulk_get_items": "NOT_ATTEMPTED"
+  },
+  "reused_sources": [
+    "data/stihl_database.db",
+    "data/parts_catalog.json",
+    "data/affiliate/ebay_offers.json",
+    "data/affiliate/verified_amazon_registry.json",
+    "data/parts_supersessions.json",
+    "data/affiliate/needs_evidence_candidates.json"
+  ],
+  "missing_sources": [
+    "stihl_parts_knowledge_graph.json",
+    "stihlusa_knowledge_graph.json",
+    "stihl_local_library.db",
+    "stihl_archive_documentation.db"
+  ],
+  "product_identity_index": {
+    "parts": 18480,
+    "with_gtin": 853,
+    "gtin_count": 952,
+    "with_models": 10379,
+    "with_replacement": 22,
+    "sources": {
+      "PARTS_CATALOG": 18480,
+      "STIHL_MODEL_FITMENTS": 10379,
+      "EBAY_ACTIVE_EXACT_MPN": 2873,
+      "STIHL_SUPERSESSION": 22,
+      "AMAZON_VERIFIED_REGISTRY": 66
+    },
+    "candidate_parts_in_index": 398,
+    "candidate_parts_with_gtin": 9,
+    "candidate_parts_with_models": 367,
+    "candidate_parts_with_replacement": 0,
+    "artifact": "output/wave8g/product_identity_index.json"
+  },
+  "offline_pass": {
+    "candidates_examined": 620,
+    "api_calls": 0,
+    "product_identities_enriched": 67,
+    "corroboration_sources": {
+      "EBAY_ITEM_ASPECT_MODEL_FAMILY": 69,
+      "EBAY_ITEM_ASPECT_MODEL": 4,
+      "EBAY_ITEM_ASPECT_OEM_REFERENCE": 2
+    },
+    "international_mpn_fields_recognized": 68,
+    "international_model_fields_recognized": 392,
+    "gtin_fields_read": 19,
+    "gtin_placeholders_ignored": 0,
+    "gtin_invalid_check_digits_ignored": 0,
+    "gtin_independent_links_found": 0,
+    "shipping_evidence_enriched": 0
+  },
+  "live_pass": {
+    "get_item_calls": 63,
+    "nl_confirmed": 62,
+    "no_destination": 1,
+    "errors": 0,
+    "shipping_evidence_enriched": 62
+  },
+  "activations": {
+    "total": 66,
+    "by_marketplace": { "EBAY_NL": 52, "EBAY_DE": 14 },
+    "by_strategy": {
+      "STORED_EVIDENCE": 3,
+      "GET_ITEM_WITH_ZIP": 1,
+      "GET_ITEM_ZIP_CONTEXT": 62
+    },
+    "new_active_parts": 40
+  },
+  "discovery_pilot": {
+    "strategy": "GTIN_QUERY",
+    "targets": 34,
+    "calls": 20,
+    "items_returned": 0,
+    "accepted": 0,
+    "decision": "STOPPED_UNPRODUCTIVE"
+  },
+  "calls": {
+    "http_total": 84,
+    "get_item": 63,
+    "search": 20,
+    "oauth": 1,
+    "cache_hits": 0,
+    "calls_per_new_active_offer": 1.27,
+    "calls_per_new_buyable_part": 2.1,
+    "avoided_get_item_by_offline_reuse": 620
+  },
+  "quota": {
+    "before": { "used": 3470, "remaining": 1530 },
+    "after": { "used": 3630, "remaining": 1370, "reset": "2026-12-12T08:00:00.000Z" },
+    "registered_delta": 160,
+    "explained_by_runner": 84,
+    "note": "Developer Analytics registers calls with a measured delay; no calls were hidden."
+  },
+  "store": {
+    "active_before": 9116,
+    "active_after": 9182,
+    "nl_before": 6539,
+    "nl_after": 6591,
+    "de_before": 2577,
+    "de_after": 2591,
+    "parts_before": 3011,
+    "parts_after": 3051
+  },
+  "ledger": {
+    "open_before": 620,
+    "open_after": 542,
+    "recovered": 118,
+    "rejected": 2,
+    "unique_parts_open": 328,
+    "blocked_shipping": 475,
+    "blocked_identity": 67,
+    "nl_confirmed_but_identity_missing": 48
+  },
+  "fixes": [
+    "markRecovered() no longer reopens a REJECTED listing of the same part number"
+  ],
+  "milestones": {
+    "ebay_active_offers": { "before": 11840, "store_after": 11840, "expected_production": 11906, "target": 12000, "short": 94 },
+    "buyable_parts": { "before": 7117, "expected_production": 7157, "target": 7500, "short": 343 }
+  },
+  "verification": {
+    "tests": "tests/wave8g_product_identity.test.js (16) + phase80_affiliate_activation (12) green",
+    "affiliate_consistency": "clean",
+    "ci": null,
+    "merge_sha": null,
+    "production_after_deploy": null
+  }
+}
