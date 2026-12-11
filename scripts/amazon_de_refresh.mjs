@@ -46,6 +46,10 @@ const REPORT_PATH = path.join(root, 'data', 'affiliate', 'de11_refresh_report.js
 
 const DRY_RUN = !process.argv.includes('--apply');
 const AS_JSON = process.argv.includes('--json');
+// `--status` answers "when does the Amazon.de proof run out" without touching
+// the evidence ledger. It is the command the operations schedule calls between
+// refresh runs.
+const STATUS_ONLY = process.argv.includes('--status');
 
 function argValue(flag) {
   // Accept `--flag value` and `--flag=value`: both forms appear in the docs and
@@ -84,10 +88,29 @@ function writeAtomic(filePath, doc) {
 
 const now = Number.isFinite(NOW) ? NOW : Date.now();
 const registry = readJson(REGISTRY_PATH);
-const evidenceDoc = readJson(EVIDENCE_FILE);
 const offers = Array.isArray(registry.offers) ? registry.offers : [];
 
 const before = summarizeAmazonGermanEvidence(offers, { now, windowDays: WINDOW_DAYS });
+
+if (STATUS_ONLY) {
+  const status = {
+    phase: PHASE,
+    generated_at: new Date(now).toISOString(),
+    mode: 'STATUS',
+    evidence: before,
+    // Fail closed: every record lands in exactly one bucket, and expired proof
+    // is never counted as usable.
+    evidence_buckets_sum_to_total: before.usable + before.expiring + before.expired + before.missing === before.total,
+    refresh_command: 'node scripts/amazon_de_refresh.mjs --apply --window-days=14',
+    runbook: 'docs/DE_EVIDENCE_REFRESH_OPERATIONS.md'
+  };
+  console.log(AS_JSON
+    ? JSON.stringify(status, null, 2)
+    : `Amazon.de German proof: ${before.usable} usable, ${before.expiring} expiring, ${before.expired} expired, ${before.missing} missing (${before.total} records)\nnext expiry: ${before.next_expiry || 'none'} (${before.runway_days ?? '-'} days)`);
+  process.exit(0);
+}
+
+const evidenceDoc = readJson(EVIDENCE_FILE);
 const plan = planAmazonGermanEvidenceRefresh(offers, {
   now,
   windowDays: WINDOW_DAYS,
