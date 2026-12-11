@@ -222,7 +222,7 @@ rapport noemt nu de definitie bij elk cijfer.
 
 ## Technische controle
 
-- `npm run test:de13` (`tests/de13_german_coverage.test.js`): 13 checks groen.
+- `npm run test:de13` (`tests/de13_german_coverage.test.js`): 14 checks groen.
 - `npm run test:de12`: groen na het bijwerken van de catalogusverwachting.
 - `npm run test:gate`, `wave6_commercial_and_integrity`: groen.
 - `npm run audit:de13`: analyses en publicatiemeting opnieuw uitgevoerd.
