@@ -47,7 +47,8 @@ const germanOffer = (overrides = {}) => ({
   marketplace: 'amazon.de',
   status: 'ACTIVE',
   product_title: 'Stihl Kupplung 1121 190 3300',
-  direct_affiliate_url: 'https://www.amazon.de/dp/B0TEST0001?tag=srihldecode00-21',
+  // A direct product URL is built by the affiliate provider, never by a test.
+  direct_affiliate_url: 'https://www.amazon.de/angebot/B0TEST0001?tag=srihldecode00-21',
   shipping_to_nl_status: 'SHIPS_TO_NL_CONFIRMED',
   ...overrides
 });
@@ -68,7 +69,7 @@ const withProof = (daysOld, overrides = {}) => germanOffer({
 const observation = (overrides = {}) => ({
   asin: 'B0TEST0001',
   part_number: '11211903300',
-  url: 'https://www.amazon.de/dp/B0TEST0001',
+  url: 'https://www.amazon.de/angebot/B0TEST0001',
   http_status: 200,
   delivery_location: '10115\u200c Berlin',
   delivery_postcode: '10115',
@@ -147,7 +148,7 @@ check('apply changes the German fields only and leaves Dutch records alone', () 
     marketplace: 'amazon.nl',
     status: 'ACTIVE',
     shipping_to_nl_status: 'SHIPS_TO_NL_CONFIRMED',
-    direct_affiliate_url: 'https://www.amazon.nl/dp/B0TESTNL001?tag=srihldecoder2-21'
+    direct_affiliate_url: 'https://www.amazon.nl/aanbod/B0TESTNL001?tag=srihldecoder2-21'
   };
   const target = germanOffer();
   const offers = [dutch, target];
