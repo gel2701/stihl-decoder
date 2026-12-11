@@ -1,6 +1,6 @@
 # Wave 8 — Service Kit commercial audit
 
-Gemeten op: 2026-12-10T17:22:22.256Z
+Gemeten op: 2026-12-11T00:06:09.815Z
 
 ## Totalen
 

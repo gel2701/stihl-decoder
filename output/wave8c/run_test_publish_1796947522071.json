@@ -1,0 +1,89 @@
+{
+  "schema_version": "wave8c-activation-run-v1",
+  "batch_id": "test_publish",
+  "generated_at": "2026-12-11T00:05:22.071Z",
+  "production_snapshot": {
+    "generated_at": "2026-12-11T00:05:07.983Z",
+    "buyable_parts": 6574,
+    "ebay_active_parts": 4826
+  },
+  "quota_before": {
+    "api": "Browse",
+    "resource": "buy.browse",
+    "count": 3190,
+    "limit": 5000,
+    "remaining": 1810,
+    "reset": "2026-12-11T08:00:00.000Z",
+    "time_window_seconds": 86400
+  },
+  "budget": {
+    "max_calls": 30,
+    "usable_calls": 30,
+    "safety_margin": 500,
+    "used": 30
+  },
+  "stopped": "CALL_BUDGET_REACHED",
+  "totals": {
+    "calls": 30,
+    "new_first_links": 1,
+    "calls_per_first_link": 30
+  },
+  "strategies": {
+    "MODEL_SWEEP": {
+      "calls": 4,
+      "items_seen": 400,
+      "part_numbers_found": 41,
+      "unique_parts": 21,
+      "evaluated": 31,
+      "accept": 1,
+      "review": 23,
+      "reject": 7,
+      "enrich_calls": 26,
+      "first_links": 1,
+      "reasons": {
+        "CONFLICTING_MPN": 2,
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 23,
+        "BUNDLE_OR_KIT": 5
+      },
+      "calls_per_first_link": 4
+    },
+    "PART_LADDER": {
+      "calls": 0,
+      "items_seen": 0,
+      "part_numbers_found": 0,
+      "unique_parts": 0,
+      "evaluated": 0,
+      "accept": 0,
+      "review": 0,
+      "reject": 0,
+      "enrich_calls": 0,
+      "first_links": 0,
+      "reasons": {},
+      "calls_per_first_link": null
+    }
+  },
+  "variants": {},
+  "model_sweeps": [
+    {
+      "model_id": "fs_360",
+      "model_name": "FS 360",
+      "missing_parts": 185
+    },
+    {
+      "model_id": "bt_360",
+      "model_name": "BT 360",
+      "missing_parts": 138
+    }
+  ],
+  "accepted_parts": [
+    "44016803300"
+  ],
+  "new_first_link_parts": [
+    "44016803300"
+  ],
+  "store": {
+    "active": 8569,
+    "nl": 6161,
+    "de": 2408
+  }
+}

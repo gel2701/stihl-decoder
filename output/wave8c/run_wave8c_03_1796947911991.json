@@ -1,0 +1,172 @@
+{
+  "schema_version": "wave8c-activation-run-v1",
+  "batch_id": "wave8c_03",
+  "generated_at": "2026-12-11T00:11:51.991Z",
+  "production_snapshot": {
+    "generated_at": "2026-12-11T00:10:41.894Z",
+    "buyable_parts": 6574,
+    "ebay_active_parts": 4826
+  },
+  "quota_before": {
+    "api": "Browse",
+    "resource": "buy.browse",
+    "count": 3710,
+    "limit": 5000,
+    "remaining": 1290,
+    "reset": "2026-12-11T08:00:00.000Z",
+    "time_window_seconds": 86400
+  },
+  "budget": {
+    "max_calls": 260,
+    "usable_calls": 260,
+    "safety_margin": 500,
+    "used": 149
+  },
+  "stopped": "PART_LADDER_BUDGET_REACHED",
+  "totals": {
+    "calls": 149,
+    "new_first_links": 15,
+    "calls_per_first_link": 9.93
+  },
+  "strategies": {
+    "MODEL_SWEEP": {
+      "calls": 38,
+      "items_seen": 3712,
+      "part_numbers_found": 142,
+      "unique_parts": 61,
+      "evaluated": 126,
+      "accept": 15,
+      "review": 80,
+      "reject": 31,
+      "enrich_calls": 111,
+      "first_links": 15,
+      "reasons": {
+        "CONFLICTING_MPN": 16,
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 80,
+        "BUNDLE_OR_KIT": 15
+      },
+      "calls_per_first_link": 2.53
+    },
+    "PART_LADDER": {
+      "calls": 0,
+      "items_seen": 0,
+      "part_numbers_found": 0,
+      "unique_parts": 0,
+      "evaluated": 0,
+      "accept": 0,
+      "review": 0,
+      "reject": 0,
+      "enrich_calls": 0,
+      "first_links": 0,
+      "reasons": {},
+      "calls_per_first_link": null
+    },
+    "SERVICE_KITS": {
+      "calls": 0,
+      "items_seen": 0,
+      "part_numbers_found": 0,
+      "unique_parts": 0,
+      "evaluated": 0,
+      "accept": 0,
+      "review": 0,
+      "reject": 0,
+      "enrich_calls": 0,
+      "first_links": 0,
+      "reasons": {},
+      "calls_per_first_link": null
+    }
+  },
+  "variants": {},
+  "model_sweeps": [
+    {
+      "model_id": "fs_360",
+      "model_name": "FS 360",
+      "missing_parts": 185
+    },
+    {
+      "model_id": "bt_360",
+      "model_name": "BT 360",
+      "missing_parts": 138
+    },
+    {
+      "model_id": "fs_510",
+      "model_name": "FS 510",
+      "missing_parts": 125
+    },
+    {
+      "model_id": "fs_560",
+      "model_name": "FS 560",
+      "missing_parts": 124
+    },
+    {
+      "model_id": "090",
+      "model_name": "090",
+      "missing_parts": 123
+    },
+    {
+      "model_id": "070",
+      "model_name": "070",
+      "missing_parts": 120
+    },
+    {
+      "model_id": "fr_460",
+      "model_name": "FR 460",
+      "missing_parts": 120
+    },
+    {
+      "model_id": "fs_561",
+      "model_name": "FS 561",
+      "missing_parts": 120
+    },
+    {
+      "model_id": "ts_350",
+      "model_name": "TS 350",
+      "missing_parts": 119
+    },
+    {
+      "model_id": "fs_550",
+      "model_name": "FS 550",
+      "missing_parts": 112
+    }
+  ],
+  "accepted_parts": [
+    "44016803300",
+    "11080071050",
+    "43086407900",
+    "11081601501",
+    "11081207000",
+    "65031293010",
+    "95129334030",
+    "43081623201",
+    "30010009223",
+    "41397917201",
+    "41161602001",
+    "41160302005",
+    "41167108206",
+    "41161900400",
+    "41160801604"
+  ],
+  "needs_evidence_saved": 63,
+  "new_first_link_parts": [
+    "44016803300",
+    "11080071050",
+    "43086407900",
+    "11081601501",
+    "11081207000",
+    "65031293010",
+    "95129334030",
+    "43081623201",
+    "30010009223",
+    "00001303307",
+    "41161602001",
+    "41160302005",
+    "41167108206",
+    "41161900400",
+    "41160801604"
+  ],
+  "store": {
+    "active": 8587,
+    "nl": 6172,
+    "de": 2415
+  }
+}

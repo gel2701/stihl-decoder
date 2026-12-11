@@ -1,0 +1,99 @@
+{
+  "schema_version": "wave8c-activation-run-v1",
+  "batch_id": "wave8c_06_recovery",
+  "generated_at": "2026-12-11T00:18:58.630Z",
+  "production_snapshot": {
+    "generated_at": "2026-12-11T00:18:57.413Z",
+    "buyable_parts": 6574,
+    "ebay_active_parts": 4826
+  },
+  "quota_before": {
+    "api": "Browse",
+    "resource": "buy.browse",
+    "count": 4310,
+    "limit": 5000,
+    "remaining": 690,
+    "reset": "2026-12-11T08:00:00.000Z",
+    "time_window_seconds": 86400
+  },
+  "budget": {
+    "max_calls": 320,
+    "usable_calls": 190,
+    "safety_margin": 500,
+    "used": 0
+  },
+  "stopped": "PART_LADDER_BUDGET_REACHED",
+  "totals": {
+    "calls": 0,
+    "new_first_links": 0,
+    "calls_per_first_link": null
+  },
+  "strategies": {
+    "MODEL_SWEEP": {
+      "calls": 0,
+      "items_seen": 0,
+      "part_numbers_found": 0,
+      "unique_parts": 0,
+      "evaluated": 0,
+      "accept": 0,
+      "review": 0,
+      "reject": 0,
+      "enrich_calls": 0,
+      "first_links": 0,
+      "reasons": {},
+      "calls_per_first_link": null
+    },
+    "PART_LADDER": {
+      "calls": 0,
+      "items_seen": 0,
+      "part_numbers_found": 0,
+      "unique_parts": 0,
+      "evaluated": 0,
+      "accept": 0,
+      "review": 0,
+      "reject": 0,
+      "enrich_calls": 0,
+      "first_links": 0,
+      "reasons": {},
+      "calls_per_first_link": null
+    },
+    "SERVICE_KITS": {
+      "calls": 0,
+      "items_seen": 0,
+      "part_numbers_found": 0,
+      "unique_parts": 0,
+      "evaluated": 0,
+      "accept": 0,
+      "review": 0,
+      "reject": 0,
+      "enrich_calls": 0,
+      "first_links": 0,
+      "reasons": {},
+      "calls_per_first_link": null
+    },
+    "EVIDENCE_RECOVERY": {
+      "calls": 0,
+      "items_seen": 0,
+      "part_numbers_found": 0,
+      "unique_parts": 0,
+      "evaluated": 0,
+      "accept": 0,
+      "review": 0,
+      "reject": 0,
+      "enrich_calls": 0,
+      "first_links": 0,
+      "reasons": {},
+      "calls_per_first_link": null
+    }
+  },
+  "variants": {},
+  "model_sweeps": [],
+  "accepted_parts": [],
+  "needs_evidence_saved": 0,
+  "new_first_link_parts": [],
+  "store": {
+    "active": 8605,
+    "nl": 6186,
+    "de": 2419
+  }
+}
