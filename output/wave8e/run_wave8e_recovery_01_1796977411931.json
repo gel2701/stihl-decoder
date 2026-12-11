@@ -1,0 +1,45 @@
+{
+  "schema_version": "wave8e-evidence-recovery-v1",
+  "batch_id": "wave8e_recovery_01",
+  "generated_at": "2026-12-11T08:22:46.608Z",
+  "mode": "LIVE_GET_ITEM",
+  "ledger_before": {
+    "open": 212,
+    "recovered": 5,
+    "rejected": 0,
+    "stale": 0,
+    "total": 217,
+    "last_batch": null
+  },
+  "examined": 212,
+  "activated": 0,
+  "accepted_not_published": 0,
+  "still_blocked": 212,
+  "rejected": 0,
+  "get_item_calls": 115,
+  "get_item_budget": 780,
+  "enriched": 115,
+  "blocked_reasons": {
+    "SHIPPING_NOT_CONFIRMED": 212
+  },
+  "activated_parts": [],
+  "activation_details": [],
+  "ledger_after": {
+    "open": 212,
+    "recovered": 5,
+    "rejected": 0,
+    "stale": 0,
+    "total": 217,
+    "last_batch": null
+  },
+  "store": {
+    "active": 8876,
+    "nl": 6379,
+    "de": 2497
+  },
+  "budget": {
+    "max_get_items": 780,
+    "applied_get_item_budget": 780,
+    "used_get_items": 115
+  }
+}
