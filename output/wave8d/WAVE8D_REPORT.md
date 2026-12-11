@@ -81,6 +81,7 @@ Gemeten: 2026-12-11T01:26:40.822Z
 - Productie voor deze wave: 6.612 koopbare onderdelen, 4.864 eBay-onderdelen, 11.330 eBay ACTIVE-aanbiedingen, 3.446 Amazon ACTIVE-aanbiedingen.
 - Store voor deze wave: 8.606 ACTIVE (NL 6.187 / DE 2.419).
 - Store na deze wave: 8.700 ACTIVE (NL 6.281 / DE 2.419). Dat is +94 ACTIVE-aanbiedingen, alle op EBAY_NL.
+- Productie na de deploy (snapshot 2026-12-11T01:47:30Z): **6.706 koopbare onderdelen**, 4.958 eBay-onderdelen, **11.424 eBay ACTIVE-aanbiedingen**, 3.446 Amazon ACTIVE-aanbiedingen. Dat is +94 koopbare onderdelen, +94 eBay-onderdelen en +94 eBay-aanbiedingen.
 - Ontbrekende catalogusonderdelen voor de start: 11.868. Elk daarvan is als productie-first filter gebruikt; een onderdeel dat productie al verkoopt is nooit gezocht of gepubliceerd.
 
 ## Wat er anders liep dan Wave 8C
@@ -119,9 +120,9 @@ Gemeten: 2026-12-11T01:26:40.822Z
 
 | Doel | Stand | Verschil |
 |---|---:|---:|
-| 7.000 koopbare onderdelen | 6.612 + 94 = 6.706 na deploy | 294 te gaan |
+| 7.000 koopbare onderdelen | 6.706 gemeten op productie | 294 te gaan |
 | 7.500 koopbare onderdelen | - | 794 te gaan |
-| 12.000 eBay ACTIVE-aanbiedingen | 11.330 + 94 = 11.424 na deploy | 576 te gaan |
+| 12.000 eBay ACTIVE-aanbiedingen | 11.424 gemeten op productie | 576 te gaan |
 | Minder dan 20 calls per eerste kooplink | 5,21 | doel gehaald |
 
 De 7.000 is met het resterende dagquotum niet haalbaar: 294 links × 5,21 calls = ongeveer 1.530 Browse-calls, en in dit venster waren 550 calls beschikbaar. De methode is klaar om in volgende vensters door te lopen op dezelfde dekking en dezelfde bewijsregels.
@@ -131,3 +132,9 @@ De 7.000 is met het resterende dagquotum niet haalbaar: 294 links × 5,21 calls 
 - Voor de wave: 550 van 5.000 resterend (reset 2026-12-11T08:00Z).
 - Campagne: 490 calls (360 + 130), plus 5 calls voor de DE-meting en 6 calls voor twee smoke-tests van het script.
 - Na de wave: ongeveer 45 calls resterend; de veiligheidsmarge is gerespecteerd.
+
+## Release en live controle
+
+- PR #288, drie verplichte checks groen (node-contract-tests, trust-audit, browser-e2e), squash-merge `799ff23`.
+- Live gecontroleerd na de deploy: `/onderdeelnummer/65031290910/`, `/onderdeelnummer/94856480810/` en `/onderdeelnummer/94616202900/` geven HTTP 200 met een eBay-kooplink `data-offer-type="EXACT_MPN"` en een campagnepad (`campid`).
+- Machinepaspoort: `/stihl-paspoort/` geeft HTTP 200 en de route `#maak=` staat in de pagina.
