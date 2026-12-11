@@ -126,14 +126,28 @@
     "markRecovered() no longer reopens a REJECTED listing of the same part number"
   ],
   "milestones": {
-    "ebay_active_offers": { "before": 11840, "store_after": 11840, "expected_production": 11906, "target": 12000, "short": 94 },
-    "buyable_parts": { "before": 7117, "expected_production": 7157, "target": 7500, "short": 343 }
+    "ebay_active_offers": { "before": 11840, "after": 11906, "target": 12000, "short": 94 },
+    "buyable_parts": { "before": 7117, "after": 7157, "target": 7500, "short": 343 }
   },
   "verification": {
     "tests": "tests/wave8g_product_identity.test.js (16) + phase80_affiliate_activation (12) green",
     "affiliate_consistency": "clean",
-    "ci": null,
-    "merge_sha": null,
-    "production_after_deploy": null
+    "ci": { "node-contract-tests": "success", "browser-e2e": "success", "trust-audit": "success", "head_sha": "1400739f8056364aa9858282c02cf0d29abf56d3" },
+    "merge_sha": "c7a302e1f5224bee15d36a4e0962d48d3ae6e673",
+    "pull_request": 302,
+    "production_after_deploy": {
+      "measured_at": "2026-12-11T23:28:26.087Z",
+      "buyable_parts": 7157,
+      "ebay_active_parts": 5409,
+      "ebay_active_offers": 11906,
+      "amazon_active_offers": 3446,
+      "ebay_nl_parts": 4254,
+      "ebay_de_parts": 2011,
+      "part_page_checks": [
+        { "part": "11439890600", "http_status": 200, "ebay_item": "387373649339" },
+        { "part": "42441952000", "http_status": 200, "ebay_item": "235688361360" },
+        { "part": "48696408200", "http_status": 200, "ebay_item": "147714646574" }
+      ]
+    }
   }
 }

@@ -202,4 +202,24 @@ nadat hun identiteit bewezen is.
 
 - Tests: `tests/wave8g_product_identity.test.js` (16 assertions) groen,
   `phase80_affiliate_activation` (12) groen, `check_affiliate_consistency` schoon.
-- CI, merge en productiemeting volgen na de pull request.
+- CI groen op head `1400739` (`node-contract-tests`, `browser-e2e`,
+  `trust-audit`). De fixture van `phase108c` kreeg een geldig GS1-controlecijfer;
+  de assertie bleef ongewijzigd.
+- PR #302 squash-merged als `c7a302e`.
+
+## 13. Productie na deploy (gemeten 2026-12-11T23:28:26Z)
+
+| Post | Voor | Na |
+| --- | --- | --- |
+| Unieke koopbare onderdelen | 7.117 | **7.157** |
+| eBay-onderdelen met kooplink | 5.369 | **5.409** |
+| eBay ACTIVE-aanbiedingen | 11.840 | **11.906** |
+| Amazon ACTIVE-aanbiedingen | 3.446 | 3.446 |
+| NL-koopdekking (eBay) | 4.217 | **4.254** |
+| DE-koopdekking (eBay) | 2.000 | **2.011** |
+
+Mijlpaal 12.000 eBay-aanbiedingen: nog 94. Mijlpaal 7.500 koopbare
+onderdelen: nog 343.
+
+Steekproef `/onderdeelnummer/11439890600/`, `/42441952000/` en
+`/48696408200/`: HTTP 200 met eBay-kooplink en campid `5339245312`.
