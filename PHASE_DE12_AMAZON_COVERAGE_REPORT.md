@@ -141,11 +141,40 @@ De werkwijze en planning staan in `docs/DE_EVIDENCE_REFRESH_OPERATIONS.md`.
 - De Duitse homepage en `/de/modelle/` linken alle nieuwe pagina's; de zoekpagina
   toont 70 modellen.
 
-## 7. Herhalen
+## 7. Productiemeting na deploy
+
+Live gemeten op 11 december 2026 tegen commit `a6490d8` (deployed 19:34 UTC) met
+`scripts/de12_production_verification.mjs` (uitvoer:
+`data/affiliate/de12_production_verification.json`). 20 van 20 controles groen.
+
+| Controle | Uitkomst |
+| --- | --- |
+| 12 model- en 12 onderdelenpagina's | 200, geen redirect |
+| robots | `index, follow` op alle 24 |
+| canonical | self-canonical op alle 24 |
+| hreflang | `de-DE` zelf, `nl-NL` en `x-default` naar de Nederlandse tweeling |
+| H1 | noemt op elke pagina het eigen model |
+| directe Amazon.de-knoppen | 664 op de 12 steekproefpagina's |
+| directe eBay.de-knoppen | 2.894 op de 12 steekproefpagina's |
+| Duitse affiliatetag | `srihldecode00-21`, nergens de Nederlandse tag |
+| Amazon.nl-link op een Duitse pagina | 0 |
+| `/de/sitemap.xml` | **143** URL's, alleen `/de/`-paden |
+| `/sitemap-nl.xml` | **4.333** URL's, 0 `/de/`-paden |
+| Nederlandse pagina's | 200, Nederlandse tag en Amazon.nl-link aanwezig |
+
+Mobiel gecontroleerd in de browser op 432 px breed: MS 290-onderdelenpagina
+(219 onderdelen, 91 directe Amazon.de-knoppen, knophoogte 44 px), TS 420
+modelpagina (240 onderdelen) en HT 131-onderdelenpagina (71 knoppen). Geen
+horizontale overflow. De eerste HT 131-kaart toont "Lieferung nach Deutschland
+bestätigt" met een Liefernachweis van 07.12.2026, plus de Amazon- en
+eBay-knop en de affiliate-disclosure.
+
+## 8. Herhalen
 
 ```bash
 npm run audit:de12        # analyse + publicatiemeting
 npm run triage:de12       # alternatieven beoordelen (activeert niets)
 npm run refresh:amazon-de:status
 npm run test:de12
+node scripts/de12_production_verification.mjs
 ```
