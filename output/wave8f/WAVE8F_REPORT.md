@@ -151,13 +151,20 @@ In deze wave zijn 6 kandidaten door herstel geactiveerd en als
 afgewezen. Er is geen dubbele registratie: een aanbieding wordt alleen
 geschreven als de winkelsleutel nog niet ACTIVE is.
 
-## 8. Commerciële stand (na deploy bijwerken)
+## 8. Commerciële stand na deploy (gemeten 2026-12-11T19:51:12Z)
 
 | Doel | Nu | Doel | Tekort |
 | --- | --- | --- | --- |
-| eBay ACTIVE aanbiedingen | 11.825 → 11.840 | 12.000 | 160 |
-| Unieke koopbare onderdelen | 7.107 → 7.112 | 7.500 | 388 |
+| eBay ACTIVE aanbiedingen | 11.825 → **11.840** | 12.000 | 160 |
+| Unieke koopbare onderdelen | 7.107 → **7.117** | 7.500 | 383 |
+| eBay-onderdelen met kooplink | 5.359 → **5.369** | — | — |
+| NL-koopdekking (eBay) | 4.207 → **4.217** | — | — |
+| DE-koopdekking (eBay) | 1.996 → **2.000** | — | — |
 | Calls per eerste kooplink | 41,7 (8F) | < 10 | niet gehaald |
+
+Alle 15 nieuwe aanbiedingen zijn op productie zichtbaar; de productie-store vult
+zich bij boot aan met het archief (alleen toevoegen), dus de winkel groeide 1:1
+mee van 9.101 naar 9.116 ACTIVE.
 
 De winkel in de repo groeide van 9.101 naar 9.116 ACTIVE aanbiedingen
 (NL 6.539, DE 2.577). Vijftien nieuwe eerste kooplinks: 9 uit de sweep en 6 uit
@@ -182,3 +189,13 @@ bewijsherstel.
 - Geen Codex Review, geen nieuwe audits of parallelle engines.
 - Productievalidatie: `/api/database-monitor/buyable-parts.json` en drie
   onderdeelpagina's met een eBay-kooplink.
+
+### Uitkomst
+
+- CI: `node-contract-tests` (6 shards + aggregator), `browser-e2e` en
+  `trust-audit` groen op head `3d72fc6`.
+- Merge: PR #298 squash-merged als `3c7d7a2`.
+- Productie na deploy: 7.117 koopbaar, 5.369 eBay-onderdeelnummers, 11.840 eBay
+  ACTIVE, Amazon 3.446.
+- Steekproef `/onderdeelnummer/42440071022/`, `/11470201200/` en
+  `/41281200608/`: HTTP 200 met eBay-kooplink (campid 5339245312).

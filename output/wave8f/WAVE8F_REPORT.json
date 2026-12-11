@@ -87,7 +87,7 @@
   "store_after": { "active": 9116, "nl": 6539, "de": 2577, "parts": 3011, "active_before": 9101 },
   "milestones": {
     "ebay_active_offers": { "before": 11825, "after_expected": 11840, "target": 12000, "short": 160 },
-    "buyable_parts": { "before": 7107, "after_expected": 7112, "target": 7500, "short": 388 },
+    "buyable_parts": { "before": 7107, "after": 7117, "target": 7500, "short": 383 },
     "calls_per_first_link": { "wave8e": 10.63, "wave8f": 41.7, "target_max": 10 }
   },
   "verification": {
@@ -110,8 +110,22 @@
       "npm run test:gate",
       "git diff --check"
     ],
-    "ci": null,
-    "merge_sha": null,
-    "production_after_deploy": null
+    "ci": { "node-contract-tests": "success", "browser-e2e": "success", "trust-audit": "success", "head_sha": "3d72fc654ffc0b2b6736e78bad056bf183564d31" },
+    "merge_sha": "3c7d7a251fe4cfea4775f7b71688bee7b7502ed7",
+    "pull_request": 298,
+    "production_after_deploy": {
+      "measured_at": "2026-12-11T19:51:12.794Z",
+      "buyable_parts": 7117,
+      "ebay_active_parts": 5369,
+      "ebay_active_offers": 11840,
+      "amazon_active_offers": 3446,
+      "ebay_nl_parts": 4217,
+      "ebay_de_parts": 2000,
+      "part_page_checks": [
+        { "part": "42440071022", "http_status": 200, "ebay_item": "267660016958" },
+        { "part": "11470201200", "http_status": 200, "ebay_item": "275929805331" },
+        { "part": "41281200608", "http_status": 200, "ebay_item": "276365724589" }
+      ]
+    }
   }
 }
