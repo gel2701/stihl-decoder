@@ -1,0 +1,125 @@
+{
+  "schema_version": "wave8c-activation-run-v1",
+  "batch_id": "wave8c_02",
+  "generated_at": "2026-12-11T00:10:30.130Z",
+  "production_snapshot": {
+    "generated_at": "2026-12-11T00:10:08.486Z",
+    "buyable_parts": 6574,
+    "ebay_active_parts": 4826
+  },
+  "quota_before": {
+    "api": "Browse",
+    "resource": "buy.browse",
+    "count": 3650,
+    "limit": 5000,
+    "remaining": 1350,
+    "reset": "2026-12-11T08:00:00.000Z",
+    "time_window_seconds": 86400
+  },
+  "budget": {
+    "max_calls": 220,
+    "usable_calls": 220,
+    "safety_margin": 500,
+    "used": 26
+  },
+  "stopped": "PART_LADDER_BUDGET_REACHED",
+  "totals": {
+    "calls": 26,
+    "new_first_links": 0,
+    "calls_per_first_link": null
+  },
+  "strategies": {
+    "MODEL_SWEEP": {
+      "calls": 18,
+      "items_seen": 1800,
+      "part_numbers_found": 9,
+      "unique_parts": 6,
+      "evaluated": 9,
+      "accept": 0,
+      "review": 4,
+      "reject": 5,
+      "enrich_calls": 8,
+      "first_links": 0,
+      "reasons": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 4,
+        "CONFLICTING_MPN": 4,
+        "BUNDLE_OR_KIT": 1
+      },
+      "calls_per_first_link": null
+    },
+    "PART_LADDER": {
+      "calls": 0,
+      "items_seen": 0,
+      "part_numbers_found": 0,
+      "unique_parts": 0,
+      "evaluated": 0,
+      "accept": 0,
+      "review": 0,
+      "reject": 0,
+      "enrich_calls": 0,
+      "first_links": 0,
+      "reasons": {},
+      "calls_per_first_link": null
+    },
+    "SERVICE_KITS": {
+      "calls": 0,
+      "items_seen": 0,
+      "part_numbers_found": 0,
+      "unique_parts": 0,
+      "evaluated": 0,
+      "accept": 0,
+      "review": 0,
+      "reject": 0,
+      "enrich_calls": 0,
+      "first_links": 0,
+      "reasons": {},
+      "calls_per_first_link": null
+    }
+  },
+  "variants": {},
+  "model_sweeps": [
+    {
+      "model_id": "ms_660",
+      "model_name": "MS 660",
+      "missing_parts": 47
+    },
+    {
+      "model_id": "ms_170",
+      "model_name": "MS 170",
+      "missing_parts": 45
+    },
+    {
+      "model_id": "ms_180",
+      "model_name": "MS 180",
+      "missing_parts": 50
+    },
+    {
+      "model_id": "ms_250",
+      "model_name": "MS 250",
+      "missing_parts": 38
+    },
+    {
+      "model_id": "fs_55",
+      "model_name": "FS 55",
+      "missing_parts": 79
+    },
+    {
+      "model_id": "fs_45",
+      "model_name": "FS 45",
+      "missing_parts": 49
+    },
+    {
+      "model_id": "br_600",
+      "model_name": "BR 600",
+      "missing_parts": 67
+    }
+  ],
+  "accepted_parts": [],
+  "needs_evidence_saved": 4,
+  "new_first_link_parts": [],
+  "store": {
+    "active": 8572,
+    "nl": 6162,
+    "de": 2410
+  }
+}

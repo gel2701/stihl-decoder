@@ -137,6 +137,11 @@ function buildDescription(modelName, { hasParts, partCount, sectionCount, specs 
   }
   if (specs.length > 0) {
     sentences.push(`Bevestigd: ${specs.slice(0, 2).map((spec) => `${spec.label} ${spec.value}`).join(' en ')}.`);
+  } else if (hasParts && partCount > 0) {
+    // A page that really shows parts should say so in the snippet. The old
+    // fallback only mentioned what is missing, which costs clicks on queries
+    // where the parts list is exactly what the visitor wants.
+    sentences.push('Bekijk de onderdelen en de koopopties per onderdeel.');
   } else {
     sentences.push('Ontbrekende fabrieksgegevens staan als niet gedocumenteerd vermeld.');
   }
