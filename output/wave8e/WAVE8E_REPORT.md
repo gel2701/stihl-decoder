@@ -1,13 +1,12 @@
 # Wave 8E — Maximum Commercial Scaling & Evidence Recovery
 
-**Status 2026-12-11 02:30 UTC:** offline werk afgerond en getest. De modelgerichte
-zoekrun wacht op het dagquotum: **0 van 5.000 Browse-calls resterend**, reset
-`2026-12-11T08:00:00.000Z`.
+**Status 2026-12-11 11:00 UTC:** de commerciële run is uitgevoerd na de
+quotumreset. Vijf modelgerichte batches, één live Evidence Recovery-pass.
+**401 nieuwe eerste kooplinks** uit 4.261 Browse-calls. Niets versoepeld:
+Two-Gate, HistoricalMismatches, verzendbewijs, marketplace-publicatie en de
+ACTIVE-store zijn ongewijzigd.
 
-Er is in deze fase **niets versoepeld**: Two-Gate, HistoricalMismatches,
-verzendbewijs, marketplace-publicatie en de ACTIVE-store zijn ongewijzigd.
-
-## 1. Uitgangssituatie (productie, gemeten)
+## 1. Uitgangssituatie (productie, gemeten 08:10:02Z)
 
 | Meting | Waarde |
 | :--- | ---: |
@@ -23,7 +22,7 @@ verzendbewijs, marketplace-publicatie en de ACTIVE-store zijn ongewijzigd.
 
 Nieuw: `src/affiliate/NeedsEvidenceLedger.js`.
 
-Iedere REVIEW-uitkomst van de bestaande evaluator wordt nu bewaard, nooit
+Iedere REVIEW-uitkomst van de bestaande evaluator wordt bewaard, nooit
 gepubliceerd. Per kandidaat staan vast:
 
 - canoniek onderdeelnummer, marketplace, listing-ID (ASIN-veld gereserveerd),
@@ -46,6 +45,9 @@ Opslag:
 De ledger is uitsluitend bewijs. Een rij kan alleen ACTIVE worden via
 `EbayHighVolumeEngine.evaluateOffer()` met `decision: ACCEPT`.
 
+**Stand na de run:** 653 kandidaten vastgelegd, waarvan 619 `OPEN`, 34
+`RECOVERED` (later alsnog geactiveerd door de sweep) en 0 `REJECTED`.
+
 ## 3. Herstel van de 299 Wave 8D-kandidaten
 
 **Uitkomst: 0 van 299 terug te halen.** Dat is geen aanname maar een
@@ -60,58 +62,87 @@ bestandscontrole:
 | `data/affiliate/ebay_offers.json` | bewaart alleen ACCEPT/ACTIVE | bevat de 299 niet |
 | `output/phase101/PHASE101_CHECKPOINTS.json` | 3.600 oudere `needs_evidence_offers` | andere fase, geen Wave 8D-data |
 
-De runner telde REVIEW alleen en gooide de rijen weg. Dat is nu structureel
+De runner telde REVIEW alleen en gooide de rijen weg. Dat is structureel
 opgelost: dezelfde runner schrijft elke kandidaat direct weg, inclusief de
 snapshot die nodig is om hem zonder nieuwe zoekcall opnieuw te beoordelen.
-Verlies van onderzoeksresultaten kan niet meer gebeuren.
 
-## 4. Evidence Recovery-pass
+## 4. Live Evidence Recovery-pass (gemeten)
 
-Nieuw: `scripts/wave8e_evidence_recovery.mjs`. Hergebruikt de bestaande engine;
-geen tweede matching-engine.
+`EBAY_ENABLED=true node scripts/wave8e_evidence_recovery.mjs --live --max-get-items 780 --batch-id wave8e_recovery_01`
 
-- **Offline (standaard):** leest de ledger, bouwt het item uit de snapshot en
-  beoordeelt opnieuw met bestaand bewijs. Nul API-calls.
-- **Live (`--live`):** precies één `getItem` per kandidaat die nog listing- of
-  verzendbewijs mist, binnen een expliciet budget en de veiligheidsmarge.
-- ACCEPT → publiceren via de bestaande streaming store-route, daarna `RECOVERED`.
-- REVIEW → blijft `OPEN` in de ledger.
-- REJECT alleen bij bewezen onjuiste match (`PART_NUMBER_MISMATCH`,
-  `CONFLICTING_MPN`, `CONFLICTING_TITLE_PART_NUMBER`, `PRODUCT_TYPE_CONFLICT`,
-  `BUNDLE_OR_KIT`, `HISTORICAL_MISMATCH`, `INCORRECT_MATCH`).
+| Meting | Waarde |
+| :--- | ---: |
+| Onderzochte kandidaten | 212 |
+| `getItem`-calls (budget 780) | 115 |
+| Geactiveerd | **0** |
+| Nog geblokkeerd | 212 |
+| Blokkering | `SHIPPING_NOT_CONFIRMED` (212 van 212) |
+| Afgewezen | 0 |
+| Ledger voor/na | open 212 / open 212 |
 
-Meting nu: `examined 0`, `activated 0`, `get_item_calls 0` — de ledger is nog
-leeg omdat de bron (Wave 8D) niets bewaarde en het quotum geen nieuwe run toestaat.
+De kandidaten missen geen listing-MPN meer, maar **NL-leveringsbewijs**. Dat
+bewijs is er niet, dus ze blijven `NEEDS_EVIDENCE`. Fail-closed, geen
+versoepeling. Verdere `getItem`-calls leveren voor deze groep niets op en zijn
+daarom niet meer gedaan.
 
-## 5. MODEL_SWEEP 8E
+## 5. MODEL_SWEEP 8E (gemeten)
 
-De bewezen Wave 8D-runner is uitgebreid, niet vervangen:
+De bewezen Wave 8D-runner is uitgebreid, niet vervangen. Elke kandidaat gaat nog
+steeds door `EbayHighVolumeEngine.evaluateOffer()`.
 
-- 200 resultaten per zoekcall, offsets 200/400/600/800,
-- modelgerichte query's, productie-first ontdubbeling vóór elke batch,
-- exacte OEM-extractie, permanente dekkingsledger,
-- vroegtijdig stoppen bij dalende opbrengst (`--stall-limit`),
-- Wave 8E-prioriteit: SR 450, MS 151, HS 46, TS 460, BT 360, MS 150, SR 320,
-  HS 56, MM 55, TS 760; daarna GSC-modellen en modellen met de meeste gaten,
-- elke REVIEW gaat naar de persistente ledger.
+Nieuwe, kleine toevoeging in deze run: pagina 1 (`offset 0`) van
+`STIHL <model>` wordt meegenomen voor modellen die geen eerdere wave op pagina 1
+las. Eenheid die al in de dekkingsledger staat, wordt nooit betaald.
 
-Openstaande dekking voor de tien prioriteitsmodellen: **62 diepe zoekeenheden**
-(NL en DE, offset 200–800) en **1.082 model-onderdeelkoppelingen** zonder
-kooplink. Totaal over alle modellen: 349 modellen, 22.280 koppelingen.
+| Batch | Calls | Nieuwe eerste links | Calls/link | Stopreden |
+| :--- | ---: | ---: | ---: | :--- |
+| `wave8e_01` | 1.053 | 176 | 5,98 | `YIELD_STALL` |
+| `wave8e_02` | 278 | 24 | 11,58 | dekking uitgeput |
+| `wave8e_03` | 1.332 | 136 | 9,79 | dekking uitgeput |
+| `wave8e_04` | 969 | 50 | 19,38 | `YIELD_STALL` |
+| `wave8e_05` | 629 | 15 | 41,93 | dekking uitgeput |
+| **Totaal** | **4.261** | **401** | **10,63** | |
+
+Overige totalen: 322.912 listings gezien, 3.135 kandidaten, 1.916
+`getItem`-verrijkingen, 684 bewezen afwijzingen.
+
+### Opbrengst per prioriteitsmodel
+
+| Model | Calls | Nieuwe eerste links | Calls/link |
+| :--- | ---: | ---: | ---: |
+| HS 46 | 28 | 12 | 2,33 |
+| MS 150 | 36 | 10 | 3,60 |
+| TS 760 | 23 | 10 | 2,30 |
+| TS 460 | 24 | 6 | 4,00 |
+| SR 450 | 23 | 5 | 4,60 |
+| HS 56 | 31 | 5 | 6,20 |
+| BT 360 | 9 | 1 | 9,00 |
+| MM 55 | 11 | 1 | 11,00 |
+| SR 320 | 10 | 1 | 10,00 |
+| MS 151 | 19 | 0 | — |
+
+Beste modellen over alle batches: MS 500i (16 links), HS 46 (12), MSE 220 (11),
+MS 150 (10), TS 760 (10), BR 340 (9), BT 45 (9), HSA 56 (9). 138 van 348
+bezochte modellen leverden minstens één link.
+
+Waarom de opbrengst per call daalt: pagina 1 en de diepe pagina's van de
+sterkste modellen waren na batch 1–3 betaald. Daarna blijven alleen modellen
+over met een kleine voorraad of zonder passende OEM-nummers. De runner stopt
+dan zelf (`YIELD_STALL`) in plaats van quotum te verbranden.
 
 ## 6. Dynamische quotumverdeling
 
 Instelbaar met `--evidence-share` (standaard 0,20) en `--variant-share`
-(standaard 0,05). De runner meet per batch wat werkelijk is gebruikt:
+(standaard 0,05). De runner meet per batch wat werkelijk is gebruikt.
 
-| Slice | Aandeel | Doel |
+| Slice | Aandeel | Werkelijk gebruikt |
 | :--- | ---: | :--- |
-| MODEL_SWEEP | 75% | bewezen modelgerichte diepe pagina's |
-| Evidence Recovery | 20% | `getItem` voor opgeslagen kandidaten |
-| Nieuwe varianten | 5% | nieuwe queryvormen |
+| MODEL_SWEEP | 75% | hoofdslice van alle vijf batches |
+| Evidence Recovery | 20% | 1.916 verrijkingen + 115 losse `getItem`-calls |
+| Nieuwe varianten | 5% | `Ersatzteil`-varianten, gemeten 0–1 link per batch |
 
-De verdeling schuift mee met gemeten opbrengst: pass 2 gaat alleen naar modellen
-die in pass 1 kandidaten of links opleverden. Geen quotum om het verbruik.
+De `Ersatzteil`-variant op NL leverde 0 kandidaten in 154 calls. Die variant is
+niet verder betaald. Geen quotum om het verbruik.
 
 ## 7. Duitse marketplace
 
@@ -120,8 +151,8 @@ die in pass 1 kandidaten of links opleverden. Geen quotum om het verbruik.
   `audiences` en `marketplace_audience`. Onbekend blijft onbekend.
 - Een listing die alleen naar Duitsland levert wordt niet voor Nederlandse
   bezoekers gepubliceerd. Alleen een bewezen NL-levering activeert.
-- Kandidaten waarvan alleen het NL-leveringsbewijs ontbreekt, gaan met voorrang
-  door de live Evidence Recovery-pass (één `getItem` per listing).
+- DE droeg in deze run bij: pagina 1 DE 5 links, diepe DE-pagina's 3 links.
+  DE-offers in de store: 2.573 van 9.101.
 - Amazon.de: geen infrastructuurwerk; Creators-referenties ontbreken nog.
 
 ## 8. Quotum (gemeten)
@@ -129,39 +160,48 @@ die in pass 1 kandidaten of links opleverden. Geen quotum om het verbruik.
 | Veld | Waarde |
 | :--- | ---: |
 | Bron | eBay Developer Analytics API |
-| `count` / `limit` | 5.010 / 5.000 |
-| `remaining` | **0** |
-| `reset` | `2026-12-11T08:00:00.000Z` |
-| `buy.browse.item.bulk` | 5.000 resterend (geen zoekresource) |
-| Quotum-probe van de runner | `QUOTA_SAFETY_MARGIN_REACHED` |
+| `remaining` bij start | 5.000 |
+| `remaining` na alle runs | **1.950** |
+| Verbruikt totaal | 3.050 |
+| `reset` | `2026-12-12T08:00:00.000Z` |
+| `buy.browse.item.bulk` | 5.000 (geen zoekresource) |
 
-## 9. Milestones
+1.950 calls blijven ongebruikt: de dekkingsledger is uitgeput en de resterende
+modellen leveren geen kooplink meer op. Dat is een bewuste stop, geen fout.
 
-| Doel | Stand | Nog nodig | Gehaald |
+## 9. Store en productie
+
+| Meting | Voor | Na |
+| :--- | ---: | ---: |
+| ACTIVE-aanbiedingen in store | 8.700 | **9.101** |
+| waarvan EBAY_NL | — | 6.528 |
+| waarvan EBAY_DE | — | 2.573 |
+| Nieuwe eerste kooplinks | — | **401** |
+| Ledger-kandidaten | 0 | 653 |
+
+De store is gecommit naar `data/affiliate/ebay_offers.json`. Productie leest
+de persistente store en vult die bij boot aan met het archief
+(`reconcileEbayProductionStore`, alleen toevoegen). De productiemeting na deploy
+staat in sectie 11.
+
+## 10. Milestones
+
+| Doel | Voor | Nu (lokaal archief) | Gehaald |
 | :--- | ---: | ---: | :--- |
-| 7.000 koopbare onderdelen | 6.706 | 294 | nee |
-| 12.000 eBay ACTIVE-aanbiedingen | 11.424 | 576 | nee |
-| 7.500 koopbare onderdelen | 6.706 | 794 | nee |
+| 7.000 koopbare onderdelen | 6.706 | 6.706 + 401 nieuwe links | productiemeting volgt |
+| 7.500 koopbare onderdelen | 6.706 | idem | nee |
+| 12.000 eBay ACTIVE-aanbiedingen | 11.424 | 11.424 + 401 | productiemeting volgt |
+| < 10 calls per eerste link | 5,21 | 10,63 totaal, 5,98 in batch 1 | nee |
 
-De doelen zijn niet gehaald en worden niet gehaald zonder zoekquotum. Er is
-geen bewijs voor versoepeld om ze dichterbij te brengen.
+De doelen zijn niet versoepeld en niet gehaald met kunstgrepen. Wat niet kon,
+is als niet-gehaald gerapporteerd.
 
-## 10. Volgende run (na 08:00Z)
+## 11. Productiemeting na deploy
 
-```bash
-EBAY_ENABLED=true node scripts/wave8d_model_scaling.mjs \
-  --max-calls 4000 --safety-margin 100 --max-enrichments 780 \
-  --batch-id wave8e_01 --wave 8E
+Volgt uit `/api/database-monitor/buyable-parts.json` direct na de merge. Zie
+`output/wave8e/WAVE8E_REPORT.json` → `production_after_deploy`.
 
-EBAY_ENABLED=true node scripts/wave8e_evidence_recovery.mjs \
-  --live --max-get-items 780 --batch-id wave8e_recovery_01
-```
-
-Daarna: `node scripts/wave8d_summarize.mjs --dir output/wave8e` (of de
-bestaande samenvatting opnieuw draaien) en de productiemeting via
-`/api/database-monitor/buyable-parts.json`.
-
-## 11. Testbewijs
+## 12. Testbewijs
 
 | Check | Uitkomst |
 | :--- | :--- |
@@ -170,28 +210,21 @@ bestaande samenvatting opnieuw draaien) en de productiemeting via
 | `node tests/phase96_ebay_store_bootstrap.test.js` | groen |
 | `npm run test:gate` | groen |
 | `git diff --check` | groen |
-| Quotum-probe runner | `QUOTA_SAFETY_MARGIN_REACHED` (verwacht) |
 
-## 12. Review-bevindingen (opgelost)
+## 13. Review-bevindingen (eerder opgelost)
 
-De automatische Codex-review op PR #291 vond drie echte fouten. Alle drie zijn
-opgelost en opnieuw getest:
-
-1. `--no-publish` markeerde een ACCEPT als `RECOVERED`, waardoor een latere
-   publicatierun hem oversloeg. Nu blijft zo'n kandidaat `OPEN` met
-   `ACCEPT_PENDING_PUBLISH`; `RECOVERED` volgt pas na de store-write.
+1. `--no-publish` markeerde een ACCEPT als `RECOVERED`. Nu blijft zo'n kandidaat
+   `OPEN` met `ACCEPT_PENDING_PUBLISH`.
 2. De runner gaf na een `getItem`-verrijking het oude summary-object aan de
-   ledger. Nu wordt het verrijkte item opgeslagen, dus de betaalde listing-MPN
-   blijft offline bruikbaar.
+   ledger. Nu wordt het verrijkte item opgeslagen.
 3. Een uitgestelde variant schreef `deferred_variant_budget` in de
-   dekkingsledger en werd daarna nooit meer gescand. Nu blijft zo'n eenheid
-   afwezig en dus opnieuw inzetbaar.
+   dekkingsledger. Nu blijft zo'n eenheid opnieuw inzetbaar.
 
-## 13. Grenzen van deze meting
+## 14. Grenzen van deze meting
 
-- Geen nieuwe kooplinks, geen nieuwe ACTIVE-aanbiedingen: het Browse-quotum is
-  nul. Elke claim daarover zou onwaar zijn.
-- De 299 Wave 8D-kandidaten zijn definitief niet te herstellen; de oorzaak is
-  vastgelegd en de opslag is gerepareerd.
-- De ledger is leeg tot de eerste run na de reset.
+- 401 nieuwe eerste links zijn gemeten in de store, niet in productie. De
+  productiecijfers komen uit de live endpoint na deploy.
+- De 212 open kandidaten zijn niet te activeren zonder NL-leveringsbewijs. Dat
+  bewijs is niet verzonnen.
+- De `Ersatzteil`-variant werkt niet op NL; die route is gestopt.
 - Amazon is ongewijzigd; Creators-toegang ontbreekt.

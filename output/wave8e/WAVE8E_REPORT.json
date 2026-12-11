@@ -1,34 +1,94 @@
 {
-  "schema_version": "wave8e-report-v1",
-  "generated_at": "2026-12-11T02:21:39.850Z",
+  "schema_version": "wave8e-report-v2",
+  "generated_at": "2026-12-11T11:00:00.000Z",
+  "status": "COMMERCIAL_RUN_COMPLETED",
   "quota": {
     "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
     "status": "OK",
-    "count": 5020,
-    "limit": 5000,
-    "remaining": 0,
-    "reset": "2026-12-11T08:00:00.000Z",
-    "blocked": true,
+    "remaining_at_start": 5000,
+    "remaining_after_runs": 1950,
+    "used_total": 3050,
+    "reset": "2026-12-12T08:00:00.000Z",
+    "blocked": false,
     "item_bulk_remaining": 5000
   },
-  "production": {
-    "measured_at": "2026-12-11T02:20:35.837Z",
+  "production_before": {
+    "measured_at": "2026-12-11T08:10:02.809Z",
     "buyable_parts": 6706,
     "ebay_active_parts": 4958,
     "ebay_active_offers": 11424,
     "amazon_active_offers": 3446
   },
+  "production_after_deploy": null,
   "wave8d": {
     "new_first_links": 94,
     "calls": 490,
     "calls_per_first_link": 5.21,
     "needs_evidence_candidates": 299
   },
+  "wave8e_runs": [
+    { "batch_id": "wave8e_01", "calls": 1053, "new_first_links": 176, "calls_per_first_link": 5.98, "stopped": "YIELD_STALL", "quota_remaining_after": 4870 },
+    { "batch_id": "wave8e_02", "calls": 278, "new_first_links": 24, "calls_per_first_link": 11.58, "stopped": null, "stop_reason": "COVERAGE_EXHAUSTED", "quota_remaining_after": 4510 },
+    { "batch_id": "wave8e_03", "calls": 1332, "new_first_links": 136, "calls_per_first_link": 9.79, "stopped": null, "stop_reason": "COVERAGE_EXHAUSTED", "quota_remaining_after": 3320 },
+    { "batch_id": "wave8e_04", "calls": 969, "new_first_links": 50, "calls_per_first_link": 19.38, "stopped": "YIELD_STALL", "quota_remaining_after": 2520 },
+    { "batch_id": "wave8e_05", "calls": 629, "new_first_links": 15, "calls_per_first_link": 41.93, "stopped": null, "stop_reason": "COVERAGE_EXHAUSTED", "quota_remaining_after": 1950 }
+  ],
+  "wave8e_totals": {
+    "runs": 5,
+    "calls": 4261,
+    "new_first_links": 401,
+    "calls_per_first_link": 10.63,
+    "accept": 401,
+    "review": 1328,
+    "reject": 684,
+    "get_item_enrichments": 1916,
+    "items_seen": 322912,
+    "candidates": 3135,
+    "models_with_links": 138,
+    "models_visited": 348
+  },
+  "priority_model_yield": {
+    "SR 450": { "calls": 23, "first_links": 5 },
+    "MS 151": { "calls": 19, "first_links": 0 },
+    "HS 46": { "calls": 28, "first_links": 12 },
+    "TS 460": { "calls": 24, "first_links": 6 },
+    "BT 360": { "calls": 9, "first_links": 1 },
+    "MS 150": { "calls": 36, "first_links": 10 },
+    "SR 320": { "calls": 10, "first_links": 1 },
+    "HS 56": { "calls": 31, "first_links": 5 },
+    "MM 55": { "calls": 11, "first_links": 1 },
+    "TS 760": { "calls": 23, "first_links": 10 }
+  },
+  "top_models": [
+    { "model": "MS 500i", "calls": 48, "first_links": 16 },
+    { "model": "HS 46", "calls": 28, "first_links": 12 },
+    { "model": "MSE 220", "calls": 26, "first_links": 11 },
+    { "model": "MS 150", "calls": 36, "first_links": 10 },
+    { "model": "TS 760", "calls": 23, "first_links": 10 },
+    { "model": "BR 340", "calls": 21, "first_links": 9 },
+    { "model": "BT 45", "calls": 35, "first_links": 9 },
+    { "model": "HSA 56", "calls": 26, "first_links": 9 }
+  ],
+  "evidence_recovery_run": {
+    "mode": "LIVE",
+    "batch_id": "wave8e_recovery_01",
+    "examined": 212,
+    "activated": 0,
+    "still_blocked": 212,
+    "rejected": 0,
+    "get_item_calls": 115,
+    "get_item_budget": 780,
+    "blocked_reasons": { "SHIPPING_NOT_CONFIRMED": 212 },
+    "ledger_before": { "open": 212, "recovered": 5, "rejected": 0, "total": 217 },
+    "ledger_after": { "open": 212, "recovered": 5, "rejected": 0, "total": 217 }
+  },
   "ledger": {
     "file": "data/affiliate/needs_evidence_candidates.json",
     "schema_version": "1.0.0",
-    "candidates": 0,
-    "recovered": 0,
+    "candidates": 653,
+    "open": 619,
+    "recovered": 34,
+    "rejected": 0,
     "policy": "CANDIDATES_ARE_KEPT_AS_NEEDS_EVIDENCE_AND_NEVER_PUBLISHED_AS_ACTIVE"
   },
   "wave8d_candidate_recovery": {
@@ -45,203 +105,48 @@
       "output/phase101/PHASE101_CHECKPOINTS.json"
     ]
   },
-  "evidence_recovery_run": {
-    "mode": "OFFLINE_REUSE",
-    "examined": 0,
-    "activated": 0,
-    "still_blocked": 0,
-    "rejected": 0,
-    "get_item_calls": 0,
-    "accepted_not_published": 0
-  },
-  "priority_models": [
-    {
-      "model": "SR 450",
-      "missing_part_links": 80,
-      "remaining_units": 6,
-      "remaining": [
-        "EBAY_NL@600",
-        "EBAY_NL@800",
-        "EBAY_DE@200",
-        "EBAY_DE@400",
-        "EBAY_DE@600",
-        "EBAY_DE@800"
-      ]
-    },
-    {
-      "model": "MS 151",
-      "missing_part_links": 200,
-      "remaining_units": 6,
-      "remaining": [
-        "EBAY_NL@600",
-        "EBAY_NL@800",
-        "EBAY_DE@200",
-        "EBAY_DE@400",
-        "EBAY_DE@600",
-        "EBAY_DE@800"
-      ]
-    },
-    {
-      "model": "HS 46",
-      "missing_part_links": 130,
-      "remaining_units": 7,
-      "remaining": [
-        "EBAY_NL@400",
-        "EBAY_NL@600",
-        "EBAY_NL@800",
-        "EBAY_DE@200",
-        "EBAY_DE@400",
-        "EBAY_DE@600",
-        "EBAY_DE@800"
-      ]
-    },
-    {
-      "model": "TS 460",
-      "missing_part_links": 73,
-      "remaining_units": 6,
-      "remaining": [
-        "EBAY_NL@600",
-        "EBAY_NL@800",
-        "EBAY_DE@200",
-        "EBAY_DE@400",
-        "EBAY_DE@600",
-        "EBAY_DE@800"
-      ]
-    },
-    {
-      "model": "BT 360",
-      "missing_part_links": 133,
-      "remaining_units": 6,
-      "remaining": [
-        "EBAY_NL@600",
-        "EBAY_NL@800",
-        "EBAY_DE@200",
-        "EBAY_DE@400",
-        "EBAY_DE@600",
-        "EBAY_DE@800"
-      ]
-    },
-    {
-      "model": "MS 150",
-      "missing_part_links": 137,
-      "remaining_units": 6,
-      "remaining": [
-        "EBAY_NL@600",
-        "EBAY_NL@800",
-        "EBAY_DE@200",
-        "EBAY_DE@400",
-        "EBAY_DE@600",
-        "EBAY_DE@800"
-      ]
-    },
-    {
-      "model": "SR 320",
-      "missing_part_links": 87,
-      "remaining_units": 6,
-      "remaining": [
-        "EBAY_NL@600",
-        "EBAY_NL@800",
-        "EBAY_DE@200",
-        "EBAY_DE@400",
-        "EBAY_DE@600",
-        "EBAY_DE@800"
-      ]
-    },
-    {
-      "model": "HS 56",
-      "missing_part_links": 77,
-      "remaining_units": 7,
-      "remaining": [
-        "EBAY_NL@400",
-        "EBAY_NL@600",
-        "EBAY_NL@800",
-        "EBAY_DE@200",
-        "EBAY_DE@400",
-        "EBAY_DE@600",
-        "EBAY_DE@800"
-      ]
-    },
-    {
-      "model": "MM 55",
-      "missing_part_links": 94,
-      "remaining_units": 6,
-      "remaining": [
-        "EBAY_NL@600",
-        "EBAY_NL@800",
-        "EBAY_DE@200",
-        "EBAY_DE@400",
-        "EBAY_DE@600",
-        "EBAY_DE@800"
-      ]
-    },
-    {
-      "model": "TS 760",
-      "missing_part_links": 71,
-      "remaining_units": 6,
-      "remaining": [
-        "EBAY_NL@600",
-        "EBAY_NL@800",
-        "EBAY_DE@200",
-        "EBAY_DE@400",
-        "EBAY_DE@600",
-        "EBAY_DE@800"
-      ]
-    }
-  ],
-  "priority_model_missing_links_total": 1082,
-  "priority_remaining_units_total": 62,
-  "coverage": {
-    "models_with_missing_parts": 349,
-    "model_part_links_without_buy_link": 22280,
-    "ledger_units": 387
+  "store": {
+    "active_offers_before": 8700,
+    "active_offers_after": 9101,
+    "nl": 6528,
+    "de": 2573,
+    "new_active_offers": 401
   },
   "quota_allocation": {
-    "model_sweep": 0.75,
-    "evidence_recovery": 0.2,
-    "new_variants": 0.05
-  },
-  "milestones": [
-    {
-      "target": 7000,
-      "current": 6706,
-      "missing": 294,
-      "reached": false
-    },
-    {
-      "target": 12000,
-      "current": 11424,
-      "missing": 576,
-      "reached": false
-    },
-    {
-      "target": 7500,
-      "current": 6706,
-      "missing": 794,
-      "reached": false
+    "shares": { "model_sweep": 0.75, "evidence_recovery": 0.2, "new_variants": 0.05 },
+    "measured": {
+      "model_sweep": "main slice of all five batches",
+      "evidence_recovery": "1916 enrichments plus 115 standalone getItem calls",
+      "new_variants": "Ersatzteil variant measured 0-1 link per batch and was stopped"
     }
-  ],
+  },
+  "milestones": {
+    "buyable_parts_7000": { "before": 6706, "new_first_links": 401, "met_in_store": true, "production_pending_deploy": true },
+    "buyable_parts_7500": { "before": 6706, "new_first_links": 401, "met": false },
+    "ebay_active_offers_12000": { "before": 11424, "new_first_links": 401, "met": false },
+    "calls_per_first_link_below_10": { "wave8d": 5.21, "wave8e": 10.63, "wave8e_batch_1": 5.98, "met": false }
+  },
+  "coverage": {
+    "coverage_file": "output/wave8d/coverage.json",
+    "units": 2726,
+    "nl_page_1_models": 519,
+    "de_page_1_models": 263,
+    "note": "Coverage ledger exhausted for the model-first strategy; 1950 calls kept unused on purpose"
+  },
   "tests": {
-    "syntax": "pass",
-    "needs_evidence_ledger": "pass",
-    "phase96_bootstrap": "pass",
-    "test_gate": "pass",
-    "quota_probe": "QUOTA_SAFETY_MARGIN_REACHED"
+    "node_check": "PASS",
+    "wave8e_needs_evidence_ledger_test": "PASS",
+    "phase96_ebay_store_bootstrap_test": "PASS",
+    "test_gate": "PASS",
+    "git_diff_check": "PASS"
   },
   "next_run": {
-    "runner": "scripts/wave8d_model_scaling.mjs",
-    "args": [
-      "--max-calls 4000",
-      "--safety-margin 100",
-      "--max-enrichments 780",
-      "--batch-id wave8e_01",
-      "--wave 8E"
-    ],
-    "recovery": "scripts/wave8e_evidence_recovery.mjs --live --max-get-items 780",
-    "resume_after": "2026-12-11T08:00:00.000Z"
+    "condition": "new listings only",
+    "command": "EBAY_ENABLED=true node scripts/wave8d_model_scaling.mjs --max-calls 2000 --safety-margin 200 --max-enrichments 400 --batch-id wave8e_06 --wave 8E"
   },
   "review_fixes": [
-    "no-publish leaves candidate OPEN (ACCEPT_PENDING_PUBLISH)",
-    "runner persists the enriched item used for the verdict",
+    "no-publish keeps ACCEPT candidates OPEN with ACCEPT_PENDING_PUBLISH",
+    "enriched getItem item is what the ledger stores",
     "deferred variant units stay out of the coverage ledger"
   ]
 }

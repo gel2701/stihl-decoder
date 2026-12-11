@@ -154,6 +154,12 @@ function buildUnits(modelName, units) {
   // NL first: Wave 8D run 1 measured 69 of 69 first links on EBAY_NL. DE is
   // checked after the NL pages, with one unit per model in its own pass.
   for (const marketplace of ['EBAY_NL', 'EBAY_DE']) {
+    // Wave 8E: page 1 (offset 0) is the proven Wave 8C start page. Models that
+    // no earlier wave read start there, so a model whose result set is small is
+    // not skipped by the deep page alone. A unit that is already in the
+    // coverage ledger is never paid twice.
+    const first = `${modelName}|${marketplace}|STIHL ${q}|0`;
+    if (!units[first]) out.push({ marketplace, query: `STIHL ${q}`, offset: 0, kind: 'MODEL_FIRST' });
     for (const offset of [200, 400, 600, 800]) {
       const key = `${modelName}|${marketplace}|STIHL ${q}|${offset}`;
       if (!units[key]) out.push({ marketplace, query: `STIHL ${q}`, offset, kind: 'MODEL_DEEP' });

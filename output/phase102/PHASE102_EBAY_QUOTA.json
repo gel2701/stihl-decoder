@@ -1,15 +1,15 @@
 {
   "phase": "102",
-  "measured_at": "2026-12-02T00:02:54.121Z",
+  "measured_at": "2026-12-11T08:09:31.353Z",
   "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
   "browse": [
     {
       "api": "Browse",
       "resource": "buy.browse",
-      "count": 5070,
+      "count": 0,
       "limit": 5000,
-      "remaining": 0,
-      "reset": "2026-12-02T08:00:00.000Z",
+      "remaining": 5000,
+      "reset": "2026-12-12T08:00:00.000Z",
       "time_window_seconds": 86400
     },
     {
@@ -18,20 +18,20 @@
       "count": 0,
       "limit": 5000,
       "remaining": 5000,
-      "reset": "2026-12-02T08:00:00.000Z",
+      "reset": "2026-12-12T08:00:00.000Z",
       "time_window_seconds": 86400
     }
   ],
   "search_quota": {
     "api": "Browse",
     "resource": "buy.browse",
-    "count": 5070,
+    "count": 0,
     "limit": 5000,
-    "remaining": 0,
-    "reset": "2026-12-02T08:00:00.000Z",
+    "remaining": 5000,
+    "reset": "2026-12-12T08:00:00.000Z",
     "time_window_seconds": 86400
   },
-  "blocked": true,
-  "resume_after": "2026-12-02T08:00:00.000Z",
+  "blocked": false,
+  "resume_after": "2026-12-12T08:00:00.000Z",
   "note": "count/limit/remaining zijn eBay's eigen teller; het venster is 24 uur en reset volgens eBay op de genoemde tijd (middernacht Pacific)."
 }
