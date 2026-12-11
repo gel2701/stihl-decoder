@@ -86,8 +86,63 @@ export const DE_PILOT_MODELS = Object.freeze([
   { slug: 'fs-250', model: 'FS 250' },
   { slug: 'ht-75', model: 'HT 75' },
   { slug: 'km-100', model: 'KM 100' },
-  { slug: '064', model: '064' }
+  { slug: '064', model: '064' },
+  // DE-12 batch: the coverage-to-revenue expansion of 11 December 2026. The
+  // ranking comes from `scripts/de12_coverage_analysis.mjs`, which joins the 874
+  // German delivery proofs of DE-11 to the documented parts catalog. These 25
+  // models hold the most parts that gained a German proof, the most parts that
+  // become directly buyable for the first time and the strongest eBay.de
+  // coverage. Every entry passes the same three gates as DE-6 and DE-9: a
+  // canonical model record, a documented parts catalog and existing ACTIVE
+  // German direct offers. Records marked EVIDENCE_STORE_LINKED stay out of a new
+  // batch: their Dutch twin is live but sitemap-exempt, so a German alternate
+  // would have no indexable partner.
+  { slug: 'ms-290', model: 'MS 290 Farm Boss' },
+  { slug: 'ms-390', model: 'MS 390' },
+  { slug: 'ms-310', model: 'MS 310' },
+  { slug: '039', model: '039' },
+  { slug: '029', model: '029' },
+  { slug: 'ts-420', model: 'TS 420' },
+  { slug: 'ms-380', model: 'MS 380' },
+  { slug: '038', model: '038' },
+  { slug: 'ts-700', model: 'TS 700' },
+  { slug: 'ts-800', model: 'TS 800' },
+  { slug: 'ms-231', model: 'MS 231' },
+  { slug: 'ms-381', model: 'MS 381' },
+  { slug: '070', model: '070' },
+  { slug: 'ts-350', model: 'TS 350' },
+  { slug: 'ts-400', model: 'TS 400' },
+  { slug: 'sr-420', model: 'SR 420' },
+  { slug: 'br-420', model: 'BR 420' },
+  { slug: '034', model: '034' },
+  { slug: 'ms-200', model: 'MS 200 / 020 T' },
+  { slug: 'br-380', model: 'BR 380' },
+  { slug: 'ms-340', model: 'MS 340' },
+  { slug: 'ms-360', model: 'MS 360 / 036 Pro' },
+  { slug: 'ts-360', model: 'TS 360' },
+  { slug: 'br-340', model: 'BR 340' },
+  // SR 420 is the only sprayer in the batch. Its German page links to related
+  // models, so it needs at least two sprayers next to it; SR 340 and SR 400
+  // carry the same German proof profile (19 new proofs each).
+  { slug: 'sr-340', model: 'SR 340' },
+  { slug: 'sr-400', model: 'SR 400' },
+  // HT 131 comes from the earlier commercial shortlist. Its own new German
+  // Amazon proof is modest (12 parts), but 75 parts already carry an eBay.de
+  // offer and its parts catalog is the largest of the shortlist (382 parts).
+  { slug: 'ht-131', model: 'HT 131' }
 ].map(entry => Object.freeze(entry)));
+
+/**
+ * The DE-12 batch on its own. The audit (`scripts/de12_publication_audit.mjs`)
+ * and the tests use it to tell the batch apart from the models that were already
+ * published, so a page count never hides which phase added what.
+ */
+export const DE12_MODEL_SLUGS = Object.freeze([
+  'ms-290', 'ms-390', 'ms-310', '039', '029', 'ts-420', 'ms-380', '038',
+  'ts-700', 'ts-800', 'ms-231', 'ms-381', '070', 'ts-350', 'ts-400', 'sr-420',
+  'br-420', '034', 'ms-200', 'br-380', 'ms-340', 'ms-360', 'ts-360', 'br-340',
+  'sr-340', 'sr-400', 'ht-131'
+]);
 
 /**
  * German label for one model's own category.

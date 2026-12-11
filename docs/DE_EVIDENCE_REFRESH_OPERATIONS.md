@@ -109,13 +109,28 @@ procedure omdat Amazon geen quotum-API heeft:
 - **Controle:** `node scripts/amazon_de_refresh.mjs --now=2027-01-20T00:00:00Z`
   laat zien hoeveel bewijs op die datum zou verlopen en dat er niets wordt
   herschreven zonder nieuwe meting.
+- **Status (sinds DE-12):** `npm run refresh:amazon-de:status` (of `--status
+  --json`) leest alleen het register en meldt hoeveel bewijs bruikbaar is,
+  hoeveel bijna verloopt, hoeveel verlopen is, hoeveel er nooit was en wanneer
+  het eerstvolgende bewijs verloopt. Het schrijft niets.
 - **Capaciteit:** het bewijs is 30 dagen geldig. De 874 bewijzen van 11 december
-  2026 en de 795 van 10 december 2026 verlopen rond 9 en 10 januari 2027; plan
-  de verversing vóór die datum in.
+  2026 en de 795 van 10 december 2026 verlopen rond 9 en 10 januari 2027. De
+  gemeten stand op 11 december 2026: 1.669 bruikbaar, 0 bijna verlopen, 0
+  verlopen, 160 zonder bewijs; eerstvolgende vervaldatum **6 januari 2027**
+  (26 dagen marge).
+- **Planning:** meet de bijna verlopen records eerst, in blokken van ongeveer
+  150 ASIN's per run (`scripts/de10_evidence_runner.cjs`), en pas daarna toe met
+  `--apply --window-days=14`. Een run is herstartbaar: de runner hervat waar hij
+  stopte en de CLI schrijft alleen wat een geaccepteerde meting heeft. Herhaal
+  dit wekelijks tot de vervaldatum, zodat geen Duitse knop zonder bewijs komt te
+  staan.
 
 ## Indexatie
 
-`DE_INDEX_APPROVED` blijft **false**. Duitse pagina's blijven `noindex, follow`,
-de sitemap bevat geen `/de/`-URL's en er is geen hreflang. Indexatie gaat pas
-open na een groene launch-readiness, een volledig juridisch profiel en expliciet
-akkoord van de eigenaar.
+`DE_INDEX_APPROVED` staat sinds DE-3/DE-4 **open** (`render.yaml` zet de vlag op
+`true`). Duitse pagina's zijn `index, follow`, hebben een self-canonical en
+wederzijdse hreflang met hun Nederlandse tweeling, en `/de/sitemap.xml` bevat
+alleen Duitse URL's. De Nederlandse sitemap bevat geen `/de/`-URL. Een nieuwe
+Duitse batch wordt pas toegevoegd als elke pagina HTTP 200 geeft, indexeerbaar
+is, een eigen canonieke URL heeft en minimaal één directe Duitse koopknop toont
+(`tests/de12_german_coverage.test.js`).
