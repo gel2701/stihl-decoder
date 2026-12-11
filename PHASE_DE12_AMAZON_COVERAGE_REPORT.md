@@ -98,6 +98,13 @@ Gemeten met dezelfde rendering en dezelfde poort als de pagina's zelf
 Alle 27 nieuwe modelpagina's en alle 27 nieuwe onderdelenpagina's tonen minstens
 één directe Duitse koopknop. Geen enkele pagina valt terug op alleen zoeklinks.
 
+**Correctie (DE-13).** De 27 pagina's bevatten 457 onderdelen met een directe
+Amazon.de-knop. 186 daarvan hadden die knop al op een van de 43 eerdere
+pagina's, dus 271 onderdelen zijn nieuw op het Duitse Amazon.de-vlak
+(790 + 271 = 1.061). Een eerder genoemde 267 is met het register niet
+reproduceerbaar; `scripts/de13_coverage_completion.mjs` legt alle definities
+naast elkaar vast. De aanbodgegevens zijn niet aangepast.
+
 ## 4. Alternatieve ASIN's
 
 `data/affiliate/de11_alternative_asins.json` is verwerkt met

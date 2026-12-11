@@ -100,7 +100,9 @@ function partsOf(model) {
 
 test('the DE-12 batch is published and every entry resolves to a real model record', () => {
   assert.equal(DE12_MODEL_SLUGS.length, 27, 'DE-12 publishes 27 models');
-  assert.equal(DE_PILOT_MODELS.length, 70, 'the German catalog grew from 43 to 70 models');
+  // The catalog keeps growing after DE-12 (DE-13 adds 77 models). The DE-12
+  // assertions below only require that its own 27 slugs are still published.
+  assert.ok(DE_PILOT_MODELS.length >= 70, 'the German catalog grew from 43 to at least 70 models');
   assert.equal(models.length, DE_PILOT_MODELS.length, 'every declared German model must resolve in the database');
   for (const slug of DE12_MODEL_SLUGS) {
     const model = bySlug.get(slug);
@@ -200,7 +202,7 @@ test('the publication audit records the same batch and no page without a buy but
   const audit = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'affiliate', 'de12_publication.json'), 'utf8'));
   assert.equal(audit.phase, 'DE-12');
   assert.equal(audit.batch.models, DE12_MODEL_SLUGS.length);
-  assert.equal(audit.after_published.models, models.length);
+  assert.equal(audit.after_published.models, 70, 'the DE-12 audit records the catalog of that moment');
   assert.ok(audit.after_published.direct_german_parts > audit.before_published.direct_german_parts,
     'the batch must add parts with a direct German buy option');
   const withoutButton = audit.pages.filter(page => !page.has_direct_german_button);

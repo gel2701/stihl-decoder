@@ -122,8 +122,39 @@ procedure omdat Amazon geen quotum-API heeft:
   150 ASIN's per run (`scripts/de10_evidence_runner.cjs`), en pas daarna toe met
   `--apply --window-days=14`. Een run is herstartbaar: de runner hervat waar hij
   stopte en de CLI schrijft alleen wat een geaccepteerde meting heeft. Herhaal
-  dit wekelijks tot de vervaldatum, zodat geen Duitse knop zonder bewijs komt te
-  staan.
+dit wekelijks tot de vervaldatum, zodat geen Duitse knop zonder bewijs komt te
+  staan. Zie de sectie hieronder voor de dagcapaciteit sinds DE-13.
+
+## Amazon.de-bewijs — planning en dagcapaciteit (sinds DE-13)
+
+`npm run plan:de13-evidence` (`scripts/de13_evidence_renewal.mjs --plan`) rekent
+per dag uit hoeveel bewijzen verlopen, hoeveel dagen er nog zijn en hoeveel
+herbevestigingen dat per dag vraagt. Uitvoer staat in
+`data/affiliate/de13_evidence_renewal_plan.json`.
+
+Gemeten stand op 11 december 2026, na de eerste verversingsbatch:
+
+| Vervaldatum | Bewijzen | Dagen te gaan | Nodig per dag |
+| --- | --- | --- | --- |
+| 6 januari 2027 | 614 | 27 | 23 |
+| 9 januari 2027 | 142 | 30 | 5 |
+| 10 januari 2027 | 913 | 31 | 30 |
+
+In totaal moeten 1.669 bewijzen vóór 6 januari opnieuw gemeten zijn: ongeveer
+**65 per dag**. De batch is begrensd en herstartbaar:
+
+1. `node scripts/de13_evidence_batch.cjs` in de cloud-browser meet de oudste
+   40 bewijzen (Duitse afleverlocatie 10115 Berlin) en schrijft alleen naar
+   `data/affiliate/de13_evidence_raw.json`.
+2. `node scripts/amazon_de_refresh.mjs --apply --window-days=30 --evidence data/affiliate/de13_evidence_raw.json --phase DE-13 --parts=40 --report data/affiliate/de13_refresh_report.json`
+   past alleen geaccepteerde metingen toe.
+3. De runner slaat ASIN's over die al een Duits bewijs in het DE-13-ledger
+   hebben. Een tweede run gaat dus verder waar de eerste stopte.
+
+De eerste batch van 11 december 2026: 40 ASIN's gemeten, 39 met Duits
+leveringsbewijs, 39 bewijzen vernieuwd (vervaldatum 6 januari → 10 januari). Eén
+ASIN zonder leveringsbewijs hield zijn oude bewijs; dat is fail closed. Geen
+Nederlands record en geen aanbodstatus is gewijzigd.
 
 ## Indexatie
 

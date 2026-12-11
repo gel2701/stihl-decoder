@@ -76,7 +76,9 @@ function locs(xml) {
 }
 
 test('the DE-9 batch is published in German with a documented parts catalog', () => {
-  assert.equal(DE_PILOT_MODELS.length, 70, 'the German catalog grew from 36 to 43 in DE-9 and to 70 in DE-12');
+  // The catalog keeps growing after DE-9 (43 after DE-9, 70 after DE-12, 147
+  // after DE-13); this suite only needs its own seven slugs to stay published.
+  assert.ok(DE_PILOT_MODELS.length >= 43, 'the German catalog grew from 36 to at least 43 models in DE-9');
   assert.equal(models.length, DE_PILOT_MODELS.length, 'every declared German model must resolve in the database');
 
   for (const slug of DE9_MODELS) {
