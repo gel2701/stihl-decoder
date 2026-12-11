@@ -1,0 +1,113 @@
+{
+  "phase": "108d",
+  "generated_at": "2026-12-05T07:40:29.123Z",
+  "workspace": "/workspace/chats/3fdb4101e7141c5c869f7dcf",
+  "container_memory": {
+    "reading": {
+      "ok": true,
+      "status": "OK",
+      "source": "PROCESS_RSS",
+      "container_limit_mb": null,
+      "container_usage_mb": null,
+      "reserve_mb": 64,
+      "min_available_mb": 96,
+      "available_mb": 347,
+      "process_rss_mb": 53,
+      "process_budget_mb": 400,
+      "oom_kill_count": null,
+      "oom_count": null,
+      "checked_at": "2026-12-05T07:40:29.122Z",
+      "stage": "MEASUREMENT"
+    },
+    "container_peak_usage_mb": null,
+    "test_process_peak_rss_mb": 54,
+    "measured_during": "tests/phase108d_container_memory.test.js",
+    "suite": {
+      "exit_code": 0,
+      "summary": "ℹ tests 7 | ℹ pass 7 | ℹ fail 0"
+    }
+  },
+  "evidence_records": {
+    "candidates_total": 146,
+    "with_ghs_source": 48,
+    "with_dealer_source": 3,
+    "with_validated_gtin": 3,
+    "ready_for_reverify": 0,
+    "still_needs_evidence": 146,
+    "source": "output/phase108/enriched_ebay_146_candidates.json"
+  },
+  "queue_50_checkpoint": {
+    "status": "NOT_READABLE_FROM_WORKSPACE",
+    "path": "/var/data/phase107/batches/queue_50_progress.json",
+    "note": "Render persistent disk; the checkpoint must be kept and resumed in Render Shell."
+  },
+  "api_quota": {
+    "ebay_browse_calls": 0,
+    "ebay_quota": "NOT_MEASURED_FROM_WORKSPACE",
+    "reason": "EBAY_CLIENT_ID / EBAY_CLIENT_SECRET / EBAY_EPN_CAMPAIGN_ID are not present in this workspace.",
+    "amazon_creators_calls": 0
+  },
+  "activation_this_workspace": {
+    "new_active_offers": 0,
+    "new_buyable_parts": 0,
+    "reason": "No live marketplace credentials and no Render Shell access; no activation is claimed without an executed live run."
+  },
+  "amazon_activation_first": {
+    "without_creators": {
+      "discovery": {
+        "ready": false,
+        "status": "AMAZON_CREATORS_CREDENTIALS_MISSING",
+        "blocked_routes": [
+          "LIVE_DISCOVERY",
+          "LIVE_ASIN_VERIFICATION"
+        ]
+      },
+      "activation": {
+        "allowed": true,
+        "status": "EVIDENCE_TO_ACTIVATION_ALLOWED",
+        "allowed_routes": [
+          "VERIFIED_REGISTRY_EVIDENCE",
+          "BULK_ENGINE_2_CACHED_EVIDENCE"
+        ],
+        "marketplaces": [
+          "amazon.nl",
+          "amazon.de"
+        ],
+        "two_gate_unchanged": true,
+        "caps_unchanged": true,
+        "kill_switches_unchanged": true,
+        "shipping_rules_unchanged": true,
+        "evidence_norms_unchanged": true
+      }
+    },
+    "with_creators_fields_present": {
+      "discovery": {
+        "ready": true,
+        "status": "AMAZON_CREATORS_READY",
+        "blocked_routes": []
+      },
+      "activation": {
+        "allowed": true,
+        "status": "EVIDENCE_TO_ACTIVATION_ALLOWED",
+        "allowed_routes": [
+          "VERIFIED_REGISTRY_EVIDENCE",
+          "BULK_ENGINE_2_CACHED_EVIDENCE"
+        ],
+        "marketplaces": [
+          "amazon.nl",
+          "amazon.de"
+        ],
+        "two_gate_unchanged": true,
+        "caps_unchanged": true,
+        "kill_switches_unchanged": true,
+        "shipping_rules_unchanged": true,
+        "evidence_norms_unchanged": true
+      }
+    }
+  },
+  "phase108_reference": {
+    "combined_unique_parts": 3554,
+    "amazon_active_total": 3452,
+    "ebay_active_total": 7894
+  }
+}
