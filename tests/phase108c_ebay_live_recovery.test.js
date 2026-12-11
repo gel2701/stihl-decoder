@@ -158,7 +158,7 @@ test('Phase 108C — 1. Full MPN, GTIN/GHS corroboration, missing evidence, conf
         'v1|100000000002|0': {
           itemId: 'v1|100000000002|0',
           title: 'Stihl Plug 0000 430 4801 OEM',
-          product: { gtins: ['0795711048011'] },
+          product: { gtins: ['0795711048013'] },
           shippingOptions: [{ shipToLocations: [{ country: 'NL' }] }],
           price: { value: '5.50', currency: 'EUR' },
           seller: { username: 'dealer_nl' },
@@ -233,7 +233,7 @@ test('Phase 108C — 1. Full MPN, GTIN/GHS corroboration, missing evidence, conf
       parts: [
         { part_number: '11231602001', part_name: 'Clutch', candidate_item_ids: [{ item_id: 'v1|999999999001|0', marketplace: 'EBAY_NL' }] },
         { part_number: '00001212301', part_name: 'Stihl Holder Bracket', models: ['MS 261'], candidate_item_ids: [{ item_id: 'v1|100000000001|0', marketplace: 'EBAY_DE' }], independent_evidence: { ghs_source_url: 'https://www.gardenhirespares.co.uk/0000-121-2301.html' } },
-        { part_number: '00004304801', part_name: 'Stihl Plug', candidate_item_ids: [{ item_id: 'v1|100000000002|0', marketplace: 'EBAY_NL' }], independent_evidence: { validated_gtins: ['0795711048011'] } },
+        { part_number: '00004304801', part_name: 'Stihl Plug', candidate_item_ids: [{ item_id: 'v1|100000000002|0', marketplace: 'EBAY_NL' }], independent_evidence: { validated_gtins: ['0795711048013'] } },
         { part_number: '00004481250', part_name: 'Lead Retainer', candidate_item_ids: [{ item_id: 'v1|100000000003|0', marketplace: 'EBAY_NL' }] },
         { part_number: '00003500525', part_name: 'Fuel Cap', candidate_item_ids: [{ item_id: 'v1|100000000004|0', marketplace: 'EBAY_DE' }] },
         { part_number: '11211201612', part_name: 'Air Filter', candidate_item_ids: [{ item_id: 'v1|100000000005|0', marketplace: 'EBAY_DE' }] },
