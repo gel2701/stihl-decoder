@@ -56,6 +56,31 @@ function findModelBySlug(modelSlug, database = {}) {
   }) || null;
 }
 
+/**
+ * Maps a knowledge-bank fitment model to a published German model record.
+ *
+ * The part catalog reports compatible models as `model_id` / `model_name`
+ * (`ms_210`, `MS 210`), never as a publication slug. Only an exact normalised
+ * match counts, so a part page never links to a model the fitment does not name.
+ *
+ * @param {Object} entry
+ * @param {Object} database
+ * @returns {Object|null}
+ */
+function findModelForCompatEntry(entry, database = {}) {
+  const keys = [entry?.slug, entry?.model_slug, entry?.model_id, entry?.model_name]
+    .map(value => String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, ''))
+    .filter(Boolean);
+  if (keys.length === 0) return null;
+  const models = Array.isArray(database.models) ? database.models : [];
+  return models.find((model) => {
+    const own = [getSafeModelSlug(model), model.slug, model.model_id, model.model_name]
+      .map(value => String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, ''))
+      .filter(Boolean);
+    return own.some(key => keys.includes(key));
+  }) || null;
+}
+
 function modelPartsCount(model, database) {
   const sections = PartCatalogResolver.getSectionsForModel(model, null, null, database);
   return {
@@ -637,8 +662,8 @@ export function renderGermanPartPage(partNumber, database = {}) {
   const partName = resolved.part_name_de || PartNameNormalizer.normalizeGermanDisplayName(resolved.part_name_raw || resolved.part_name || resolved.part_name_normalized || '', resolved.part_number || normalized);
   const compatibleModels = Array.isArray(resolved.compatible_models) ? resolved.compatible_models : [];
   const pilotModels = compatibleModels
-    .map(entry => findModelBySlug(entry.slug || entry.model_slug || '', database))
-    .filter(Boolean);
+    .map(entry => findModelForCompatEntry(entry, database))
+    .filter(model => Boolean(model) && isDePilotModel(model));
   const uniquePilotModels = [...new Map(pilotModels.map(model => [getSafeModelSlug(model), model])).values()];
 
   const breadcrumbItems = [

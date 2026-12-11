@@ -184,7 +184,8 @@ test('robots.txt advertises the sitemap index and the German sitemap', () => {
 // -------------------------------------------------------------- hreflang/SEO
 
 test('the published German catalog resolves every entry to a real model record', () => {
-  assert.equal(DE_PILOT_MODELS.length, 70);
+  // Later batches (DE-12, DE-13) only add models; this suite guards its own set.
+  assert.ok(DE_PILOT_MODELS.length >= 70);
   assert.equal(models.length, DE_PILOT_MODELS.length, 'every declared German model must resolve in the database');
   for (const model of models) {
     assert.ok(getDeModelPath(model), `${model.slug}: German model path expected`);

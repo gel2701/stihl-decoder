@@ -1,0 +1,303 @@
+{
+  "phase": "DE-13",
+  "generated_at": "2026-12-11T22:46:45.554Z",
+  "mode": "PLAN",
+  "registry": "data/affiliate/verified_amazon_registry.json",
+  "max_age_days": 30,
+  "proofs": 1669,
+  "first_expiry": "2027-01-06T20:41:21.991Z",
+  "last_expiry": "2027-01-10T22:45:48.531Z",
+  "days_to_first_expiry": 26,
+  "proofs_per_day_needed": 65,
+  "evidence_state": {
+    "total": 1829,
+    "usable": 1669,
+    "expiring": 0,
+    "expired": 0,
+    "missing": 160,
+    "due": 0,
+    "needs_proof": 160,
+    "window_days": 7,
+    "max_age_days": 30,
+    "next_expiry": "2027-01-06T20:41:21.991Z",
+    "runway_days": 25
+  },
+  "days": [
+    {
+      "date": "2027-01-06",
+      "proofs": 614,
+      "phases": {
+        "AMAZON-DE-1": 614
+      },
+      "days_until_expiry": 27,
+      "proofs_per_day_needed": 23
+    },
+    {
+      "date": "2027-01-09",
+      "proofs": 142,
+      "phases": {
+        "DE-10": 142
+      },
+      "days_until_expiry": 30,
+      "proofs_per_day_needed": 5
+    },
+    {
+      "date": "2027-01-10",
+      "proofs": 913,
+      "phases": {
+        "DE-11": 874,
+        "DE-13": 39
+      },
+      "days_until_expiry": 31,
+      "proofs_per_day_needed": 30
+    }
+  ],
+  "batch": {
+    "size": 40,
+    "asins": [
+      {
+        "asin": "B0B84ZFB98",
+        "part_number": "11236640501",
+        "expires_at": "2027-01-06T20:41:21.991Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B0DZHLHND2",
+        "part_number": "11236642205",
+        "expires_at": "2027-01-06T20:41:27.328Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B08JCCB82V",
+        "part_number": "11236642400",
+        "expires_at": "2027-01-06T20:41:30.028Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B0HP7L85Q2",
+        "part_number": "11236642405",
+        "expires_at": "2027-01-06T20:41:32.788Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B0H9LPV7T7",
+        "part_number": "11237912800",
+        "expires_at": "2027-01-06T20:41:35.198Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B07KT89N5S",
+        "part_number": "11237917300",
+        "expires_at": "2027-01-06T20:41:58.726Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B0DVM35D1C",
+        "part_number": "11300201207",
+        "expires_at": "2027-01-06T20:42:03.352Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B09N7CYB5B",
+        "part_number": "11300203033",
+        "expires_at": "2027-01-06T20:42:05.716Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B0BWSWB7W8",
+        "part_number": "11300211100",
+        "expires_at": "2027-01-06T20:42:08.220Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B0CRP7P6NL",
+        "part_number": "11300222000",
+        "expires_at": "2027-01-06T20:42:10.410Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B00LAHQK2Y",
+        "part_number": "11301200603",
+        "expires_at": "2027-01-06T20:42:13.424Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B074CJTFJY",
+        "part_number": "11301200603",
+        "expires_at": "2027-01-06T20:42:15.628Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B074CH7JFY",
+        "part_number": "11301200603",
+        "expires_at": "2027-01-06T20:42:17.990Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B00LAHKMBO",
+        "part_number": "11301402803",
+        "expires_at": "2027-01-06T20:42:20.352Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B07NJ39D11",
+        "part_number": "11301404709",
+        "expires_at": "2027-01-06T20:42:22.916Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B07G4X746W",
+        "part_number": "11301412200",
+        "expires_at": "2027-01-06T20:42:25.522Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B0BWT45KLV",
+        "part_number": "11301820800",
+        "expires_at": "2027-01-06T20:42:28.074Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B07B8P96Z4",
+        "part_number": "11301820900",
+        "expires_at": "2027-01-06T20:42:30.662Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B0GX7VKY4D",
+        "part_number": "11301821502",
+        "expires_at": "2027-01-06T20:42:32.961Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B0GR4PNPWZ",
+        "part_number": "11303500412",
+        "expires_at": "2027-01-06T20:42:35.743Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B0FJ66RZ3Z",
+        "part_number": "11303500500",
+        "expires_at": "2027-01-06T20:42:38.256Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B0CR8S34MP",
+        "part_number": "11303504400",
+        "expires_at": "2027-01-06T20:42:40.528Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B085B1N794",
+        "part_number": "11304001201",
+        "expires_at": "2027-01-06T20:42:45.866Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B00LAHQD8A",
+        "part_number": "11304001302",
+        "expires_at": "2027-01-06T20:42:48.285Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B0HC8QBWX2",
+        "part_number": "11304058000",
+        "expires_at": "2027-01-06T20:42:50.648Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B003RJNX0K",
+        "part_number": "11306479400",
+        "expires_at": "2027-01-06T20:42:53.480Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B0CCLGX9LX",
+        "part_number": "11307914901",
+        "expires_at": "2027-01-06T20:42:56.239Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B0CYFYHSXV",
+        "part_number": "11307929100",
+        "expires_at": "2027-01-06T20:42:58.912Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B0D25SKHV8",
+        "part_number": "11320300401",
+        "expires_at": "2027-01-06T20:43:01.464Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B08Y7YNHZ7",
+        "part_number": "90754784115",
+        "expires_at": "2027-01-06T20:43:04.099Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B08TRK2SPW",
+        "part_number": "90754784155",
+        "expires_at": "2027-01-06T20:43:06.820Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B0DC6QXLL9",
+        "part_number": "94606240801",
+        "expires_at": "2027-01-06T20:43:09.883Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B0GX744YR9",
+        "part_number": "95030030312",
+        "expires_at": "2027-01-06T20:43:12.384Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B0DC6M1Y56",
+        "part_number": "96380031581",
+        "expires_at": "2027-01-06T20:43:15.247Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B0GZ36TFNV",
+        "part_number": "11301200612",
+        "expires_at": "2027-01-06T20:43:17.810Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B0G2JNKGYX",
+        "part_number": "11304001310",
+        "expires_at": "2027-01-06T20:43:20.476Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B071J6WTSR",
+        "part_number": "36360000050",
+        "expires_at": "2027-01-06T20:43:23.119Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B00LAHEP26",
+        "part_number": "36360000050",
+        "expires_at": "2027-01-06T20:43:25.771Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B079KQKN9F",
+        "part_number": "11300302004",
+        "expires_at": "2027-01-06T20:43:28.170Z",
+        "phase": "AMAZON-DE-1"
+      },
+      {
+        "asin": "B0FKMSWZVJ",
+        "part_number": "11300343002",
+        "expires_at": "2027-01-06T20:43:30.550Z",
+        "phase": "AMAZON-DE-1"
+      }
+    ],
+    "rule": "Oldest proof first. A batch never renews a record without a new live observation."
+  },
+  "renewal_command": "node scripts/de13_evidence_batch.cjs (cloud browser) then node scripts/amazon_de_refresh.mjs --apply --window-days=30 --evidence data/affiliate/de13_evidence_raw.json --phase DE-13 --parts=<n>",
+  "fail_closed": true
+}
