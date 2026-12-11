@@ -1,0 +1,90 @@
+{
+  "schema_version": "wave8f-shipping-recovery-v1",
+  "batch_id": "wave8f_identity_01",
+  "generated_at": "2026-12-11T19:13:54.416Z",
+  "mode": "scale",
+  "context": {
+    "nl_reference_zip": "1017AB",
+    "configured_zip": null,
+    "get_item_header": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB",
+    "control_header": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL",
+    "bulk_authorized": null
+  },
+  "quota_before": {
+    "api": "Browse",
+    "resource": "buy.browse",
+    "count": 3110,
+    "limit": 5000,
+    "remaining": 1890,
+    "reset": "2026-12-12T08:00:00.000Z",
+    "time_window_seconds": 86400
+  },
+  "bulk_quota_before": {
+    "api": "Browse",
+    "resource": "buy.browse.item.bulk",
+    "count": 0,
+    "limit": 5000,
+    "remaining": 5000,
+    "reset": "2026-12-12T08:00:00.000Z",
+    "time_window_seconds": 86400
+  },
+  "candidates": 0,
+  "examined": 0,
+  "activated": 0,
+  "blocked": 0,
+  "rejected": 0,
+  "calls": {
+    "get_item": 0,
+    "search": 0,
+    "bulk": 0,
+    "bulk_items": 0,
+    "offline": 0
+  },
+  "budgets": {
+    "get_item": 60,
+    "search": 150
+  },
+  "strategies": {},
+  "evidence_gained": {},
+  "delivery": {
+    "NL_CONFIRMED": 0,
+    "DE_CONFIRMED": 0,
+    "UNKNOWN": 0,
+    "EXPLICITLY_EXCLUDED": 0
+  },
+  "blocked_reasons": {},
+  "activated_details": [],
+  "pilots": [],
+  "ledger_after": {
+    "open": 619,
+    "recovered": 34,
+    "rejected": 0,
+    "stale": 0,
+    "total": 653,
+    "last_batch": null
+  },
+  "store": {
+    "active": 9101,
+    "nl": 6528,
+    "de": 2573
+  },
+  "quota_after": {
+    "api": "Browse",
+    "resource": "buy.browse",
+    "count": 3110,
+    "limit": 5000,
+    "remaining": 1890,
+    "reset": "2026-12-12T08:00:00.000Z",
+    "time_window_seconds": 86400
+  },
+  "bulk_quota_after": {
+    "api": "Browse",
+    "resource": "buy.browse.item.bulk",
+    "count": 0,
+    "limit": 5000,
+    "remaining": 5000,
+    "reset": "2026-12-12T08:00:00.000Z",
+    "time_window_seconds": 86400
+  },
+  "activated_parts": []
+}

@@ -1,0 +1,117 @@
+{
+  "schema_version": "wave8f-report-v1",
+  "generated_at": "2026-12-11T19:35:00.000Z",
+  "wave": "8F",
+  "production_before": {
+    "buyable_parts": 7107,
+    "ebay_active_parts": 5359,
+    "ebay_active_offers": 11825,
+    "amazon_active_offers": 3446,
+    "ebay_nl_parts": 4207,
+    "ebay_de_parts": 1996,
+    "ebay_de_only_parts": 1152,
+    "source": "https://www.stihldecoder.nl/api/database-monitor/buyable-parts.json"
+  },
+  "quota_before": { "browse_used": 3050, "browse_remaining": 1950, "bulk_used": 0, "bulk_remaining": 5000 },
+  "quota_after": { "browse_used": 3470, "browse_remaining": 1530, "bulk_used": 0, "bulk_remaining": 5000, "reset": "2026-12-12T08:00:00.000Z" },
+  "shipping_evidence": {
+    "root_causes": [
+      "contextualLocation carried only country=NL, no postal code",
+      "getItem reports the calculated-shipping destination in shippingOptions[].shipToLocationUsedForEstimate, which was not read",
+      "the NEEDS_EVIDENCE snapshot dropped the deliveryCountry:NL evidence of the search that found the listing",
+      "searchPartSummariesForDelivery built its own country-only header"
+    ],
+    "postcode_pilot": {
+      "file": "output/wave8f/postcode_pilot.json",
+      "candidates": 5,
+      "country_only": { "with_shipping_options": 5, "estimate_for_nl": 0, "nl_confirmed": 0 },
+      "with_zip_1017ab": { "with_shipping_options": 5, "estimate_for_nl": 5, "nl_confirmed": 5 }
+    },
+    "shipping_pilot_25": {
+      "batch": "wave8f_pilot_01",
+      "candidates": 25,
+      "get_item_country_only": 25,
+      "get_item_with_zip": 25,
+      "destinations_returned_before_parser_fix": 0,
+      "delivery_country_nl_searches": 20,
+      "delivery_country_nl_confirmed": 17
+    },
+    "stored_evidence_reuse": {
+      "batch": "wave8f_pilot_02",
+      "candidates": 12,
+      "nl_confirmed_without_new_call": 12
+    },
+    "recovered_candidates": {
+      "batch": "wave8f_identity_02",
+      "candidates": 8,
+      "get_item_calls": 8,
+      "activated": 6,
+      "rejected": 2,
+      "rejected_reason": "CONFLICTING_MPN",
+      "activated_marketplace": { "EBAY_NL": 6 }
+    }
+  },
+  "ledger_after": { "total": 662, "open": 620, "recovered": 40, "rejected": 2 },
+  "bulk_items": {
+    "authorized": false,
+    "error_code": "BULK_SCOPE_UNAVAILABLE",
+    "attempts": 5,
+    "items_returned": 0,
+    "note": "Limited Release API; buy.item.bulk scope is not granted to this application"
+  },
+  "model_sweep": {
+    "batches": [
+      { "batch": "wave8f_01", "calls": 140, "new_first_links": 4, "calls_per_first_link": 35.0, "stopped": "coverage_exhausted", "skipped_short_page_units": 0 },
+      { "batch": "wave8f_02", "calls": 235, "new_first_links": 5, "calls_per_first_link": 47.0, "stopped": "coverage_exhausted", "skipped_short_page_units": 4, "http_requests": 228, "cache_hits": 7 }
+    ],
+    "total_calls": 375,
+    "new_first_links": 9,
+    "calls_per_first_link": 41.7,
+    "forced_priority_models": ["MS 500i", "HS 46", "MSE 220", "MS 150", "TS 760", "BR 340", "BT 45", "HSA 56"],
+    "forced_priority_links": 0,
+    "best_models": [
+      { "model": "MS 311", "calls": 8, "first_links": 3 },
+      { "model": "MS 650", "calls": 13, "first_links": 3 },
+      { "model": "FC 85", "calls": 10, "first_links": 1 },
+      { "model": "FS 62", "calls": 10, "first_links": 1 }
+    ]
+  },
+  "reporting_integrity": {
+    "wave8e_runner_units": 4261,
+    "wave8e_ebay_browse_count": 3050,
+    "wave8e_recovery_get_item_calls": 115,
+    "explanation": "the runner counts a cached getItem as a call (no HTTP request leaves the process) and the Developer Analytics counter lags behind; wave8f_02 measured 235 counted units, 228 HTTP requests and 7 cache hits",
+    "recovered_34_reason": "recovery.note = ACTIVATED_BY_MODEL_SWEEP; those candidates were activated by a later model sweep, not by the Wave 8E recovery pass",
+    "double_registration": false
+  },
+  "store_after": { "active": 9116, "nl": 6539, "de": 2577, "parts": 3011, "active_before": 9101 },
+  "milestones": {
+    "ebay_active_offers": { "before": 11825, "after_expected": 11840, "target": 12000, "short": 160 },
+    "buyable_parts": { "before": 7107, "after_expected": 7112, "target": 7500, "short": 388 },
+    "calls_per_first_link": { "wave8e": 10.63, "wave8f": 41.7, "target_max": 10 }
+  },
+  "verification": {
+    "local_checks": [
+      "node --check src/affiliate/EbayBrowseApiClient.js",
+      "node --check src/affiliate/EbayShippingEvidence.js",
+      "node --check src/affiliate/NeedsEvidenceLedger.js",
+      "node --check src/affiliate/OfferEvidenceMatcher.js",
+      "node --check scripts/wave8f_shipping_recovery.mjs",
+      "node --check scripts/wave8d_model_scaling.mjs",
+      "node tests/wave8f_shipping_context.test.js",
+      "node tests/phase76a_ebay_browse.test.js",
+      "node tests/phase80_affiliate_activation.test.js",
+      "node tests/de2_de_activation.test.js",
+      "node tests/phase80_3_shipping_recovery.test.js",
+      "node tests/phase76c_high_volume_engine.test.js",
+      "node tests/phase85_ebay_store_merge.test.js",
+      "node tests/wave8e_needs_evidence_ledger.test.js",
+      "node tests/phase96_ebay_store_bootstrap.test.js",
+      "npm run test:gate",
+      "git diff --check"
+    ],
+    "ci": null,
+    "merge_sha": null,
+    "production_after_deploy": null
+  }
+}

@@ -1,0 +1,385 @@
+{
+  "schema_version": "wave8f-shipping-recovery-v1",
+  "batch_id": "wave8f_pilot_02",
+  "generated_at": "2026-12-11T19:13:30.814Z",
+  "mode": "pilot",
+  "context": {
+    "nl_reference_zip": "1017AB",
+    "configured_zip": null,
+    "get_item_header": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB",
+    "control_header": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL",
+    "bulk_authorized": false,
+    "bulk_error": "BULK_SCOPE_UNAVAILABLE"
+  },
+  "quota_before": {
+    "api": "Browse",
+    "resource": "buy.browse",
+    "count": 3110,
+    "limit": 5000,
+    "remaining": 1890,
+    "reset": "2026-12-12T08:00:00.000Z",
+    "time_window_seconds": 86400
+  },
+  "bulk_quota_before": {
+    "api": "Browse",
+    "resource": "buy.browse.item.bulk",
+    "count": 0,
+    "limit": 5000,
+    "remaining": 5000,
+    "reset": "2026-12-12T08:00:00.000Z",
+    "time_window_seconds": 86400
+  },
+  "candidates": 12,
+  "examined": 12,
+  "activated": 0,
+  "blocked": 12,
+  "rejected": 0,
+  "calls": {
+    "get_item": 0,
+    "search": 0,
+    "bulk": 2,
+    "bulk_items": 0,
+    "offline": 0
+  },
+  "budgets": {
+    "get_item": 40,
+    "search": 0
+  },
+  "strategies": {
+    "BULK_GET_ITEMS": {
+      "strategy": "BULK_GET_ITEMS",
+      "candidates": 0,
+      "nl_confirmed": 0,
+      "de_confirmed": 0,
+      "destinations_returned": 0,
+      "empty_destinations": 0,
+      "errors": 2,
+      "calls": 2
+    },
+    "STORED_EVIDENCE": {
+      "strategy": "STORED_EVIDENCE",
+      "candidates": 12,
+      "nl_confirmed": 12,
+      "de_confirmed": 0,
+      "destinations_returned": 3,
+      "empty_destinations": 9,
+      "errors": 0,
+      "calls": 0
+    }
+  },
+  "evidence_gained": {},
+  "delivery": {
+    "NL_CONFIRMED": 3,
+    "DE_CONFIRMED": 0,
+    "UNKNOWN": 9,
+    "EXPLICITLY_EXCLUDED": 0
+  },
+  "blocked_reasons": {
+    "PRODUCT_IDENTITY_EVIDENCE_MISSING": 12
+  },
+  "activated_details": [],
+  "pilots": [
+    {
+      "key": "EBAY_DE|v1|880003680039|0|99910031130",
+      "part_number": "99910031130",
+      "listing_id": "v1|880003680039|0",
+      "marketplace": "EBAY_DE",
+      "strategies": {
+        "STORED_EVIDENCE": {
+          "status": "SHIPS_TO_NL_CONFIRMED",
+          "destinations": []
+        }
+      },
+      "decision": "REVIEW",
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "delivery": {
+        "destinations": [],
+        "nl": "UNKNOWN",
+        "de": "UNKNOWN",
+        "audiences": [],
+        "marketplace_audience": "DE"
+      }
+    },
+    {
+      "key": "EBAY_DE|v1|820282956631|0|11211200616",
+      "part_number": "11211200616",
+      "listing_id": "v1|820282956631|0",
+      "marketplace": "EBAY_DE",
+      "strategies": {
+        "STORED_EVIDENCE": {
+          "status": "SHIPS_TO_NL_CONFIRMED",
+          "destinations": [
+            "NL"
+          ]
+        }
+      },
+      "decision": "REVIEW",
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "delivery": {
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
+        "marketplace_audience": "DE"
+      }
+    },
+    {
+      "key": "EBAY_DE|v1|287743802611|0|11211401916",
+      "part_number": "11211401916",
+      "listing_id": "v1|287743802611|0",
+      "marketplace": "EBAY_DE",
+      "strategies": {
+        "STORED_EVIDENCE": {
+          "status": "SHIPS_TO_NL_CONFIRMED",
+          "destinations": []
+        }
+      },
+      "decision": "REVIEW",
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "delivery": {
+        "destinations": [],
+        "nl": "UNKNOWN",
+        "de": "UNKNOWN",
+        "audiences": [],
+        "marketplace_audience": "DE"
+      }
+    },
+    {
+      "key": "EBAY_DE|v1|147700519029|0|41804481201",
+      "part_number": "41804481201",
+      "listing_id": "v1|147700519029|0",
+      "marketplace": "EBAY_DE",
+      "strategies": {
+        "STORED_EVIDENCE": {
+          "status": "SHIPS_TO_NL_CONFIRMED",
+          "destinations": []
+        }
+      },
+      "decision": "REVIEW",
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "delivery": {
+        "destinations": [],
+        "nl": "UNKNOWN",
+        "de": "UNKNOWN",
+        "audiences": [],
+        "marketplace_audience": "DE"
+      }
+    },
+    {
+      "key": "EBAY_DE|v1|146486717943|0|41804481201",
+      "part_number": "41804481201",
+      "listing_id": "v1|146486717943|0",
+      "marketplace": "EBAY_DE",
+      "strategies": {
+        "STORED_EVIDENCE": {
+          "status": "SHIPS_TO_NL_CONFIRMED",
+          "destinations": []
+        }
+      },
+      "decision": "REVIEW",
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "delivery": {
+        "destinations": [],
+        "nl": "UNKNOWN",
+        "de": "UNKNOWN",
+        "audiences": [],
+        "marketplace_audience": "DE"
+      }
+    },
+    {
+      "key": "EBAY_DE|v1|227429193297|0|42500803100",
+      "part_number": "42500803100",
+      "listing_id": "v1|227429193297|0",
+      "marketplace": "EBAY_DE",
+      "strategies": {
+        "STORED_EVIDENCE": {
+          "status": "SHIPS_TO_NL_CONFIRMED",
+          "destinations": []
+        }
+      },
+      "decision": "REVIEW",
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "delivery": {
+        "destinations": [],
+        "nl": "UNKNOWN",
+        "de": "UNKNOWN",
+        "audiences": [],
+        "marketplace_audience": "DE"
+      }
+    },
+    {
+      "key": "EBAY_DE|v1|395677104099|0|11354043500",
+      "part_number": "11354043500",
+      "listing_id": "v1|395677104099|0",
+      "marketplace": "EBAY_DE",
+      "strategies": {
+        "STORED_EVIDENCE": {
+          "status": "SHIPS_TO_NL_CONFIRMED",
+          "destinations": []
+        }
+      },
+      "decision": "REVIEW",
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "delivery": {
+        "destinations": [],
+        "nl": "UNKNOWN",
+        "de": "UNKNOWN",
+        "audiences": [],
+        "marketplace_audience": "DE"
+      }
+    },
+    {
+      "key": "EBAY_DE|v1|178509729569|0|11351209700",
+      "part_number": "11351209700",
+      "listing_id": "v1|178509729569|0",
+      "marketplace": "EBAY_DE",
+      "strategies": {
+        "STORED_EVIDENCE": {
+          "status": "SHIPS_TO_NL_CONFIRMED",
+          "destinations": []
+        }
+      },
+      "decision": "REVIEW",
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "delivery": {
+        "destinations": [],
+        "nl": "UNKNOWN",
+        "de": "UNKNOWN",
+        "audiences": [],
+        "marketplace_audience": "DE"
+      }
+    },
+    {
+      "key": "EBAY_DE|v1|287605987648|0|42136400500",
+      "part_number": "42136400500",
+      "listing_id": "v1|287605987648|0",
+      "marketplace": "EBAY_DE",
+      "strategies": {
+        "STORED_EVIDENCE": {
+          "status": "SHIPS_TO_NL_CONFIRMED",
+          "destinations": []
+        }
+      },
+      "decision": "REVIEW",
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "delivery": {
+        "destinations": [],
+        "nl": "UNKNOWN",
+        "de": "UNKNOWN",
+        "audiences": [],
+        "marketplace_audience": "DE"
+      }
+    },
+    {
+      "key": "EBAY_DE|v1|820371951832|0|11377911701",
+      "part_number": "11377911701",
+      "listing_id": "v1|820371951832|0",
+      "marketplace": "EBAY_DE",
+      "strategies": {
+        "STORED_EVIDENCE": {
+          "status": "SHIPS_TO_NL_CONFIRMED",
+          "destinations": [
+            "NL"
+          ]
+        }
+      },
+      "decision": "REVIEW",
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "delivery": {
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
+        "marketplace_audience": "DE"
+      }
+    },
+    {
+      "key": "EBAY_NL|v1|206356884717|0|48524301401",
+      "part_number": "48524301401",
+      "listing_id": "v1|206356884717|0",
+      "marketplace": "EBAY_NL",
+      "strategies": {
+        "STORED_EVIDENCE": {
+          "status": "SHIPS_TO_NL_CONFIRMED",
+          "destinations": [
+            "NL"
+          ]
+        }
+      },
+      "decision": "REVIEW",
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "delivery": {
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
+        "marketplace_audience": "NL"
+      }
+    },
+    {
+      "key": "EBAY_DE|v1|227609328835|0|42306424600",
+      "part_number": "42306424600",
+      "listing_id": "v1|227609328835|0",
+      "marketplace": "EBAY_DE",
+      "strategies": {
+        "STORED_EVIDENCE": {
+          "status": "SHIPS_TO_NL_CONFIRMED",
+          "destinations": []
+        }
+      },
+      "decision": "REVIEW",
+      "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "delivery": {
+        "destinations": [],
+        "nl": "UNKNOWN",
+        "de": "UNKNOWN",
+        "audiences": [],
+        "marketplace_audience": "DE"
+      }
+    }
+  ],
+  "ledger_after": {
+    "open": 619,
+    "recovered": 34,
+    "rejected": 0,
+    "stale": 0,
+    "total": 653,
+    "last_batch": null
+  },
+  "store": {
+    "active": 9101,
+    "nl": 6528,
+    "de": 2573
+  },
+  "quota_after": {
+    "api": "Browse",
+    "resource": "buy.browse",
+    "count": 3110,
+    "limit": 5000,
+    "remaining": 1890,
+    "reset": "2026-12-12T08:00:00.000Z",
+    "time_window_seconds": 86400
+  },
+  "bulk_quota_after": {
+    "api": "Browse",
+    "resource": "buy.browse.item.bulk",
+    "count": 0,
+    "limit": 5000,
+    "remaining": 5000,
+    "reset": "2026-12-12T08:00:00.000Z",
+    "time_window_seconds": 86400
+  },
+  "activated_parts": []
+}

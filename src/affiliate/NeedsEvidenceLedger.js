@@ -147,6 +147,14 @@ export function snapshotItem(item = {}) {
       .filter(Boolean),
     shippingCost: option?.shippingCost?.value != null
       ? { value: String(option.shippingCost.value), currency: option.shippingCost.currency || 'EUR' }
+      : null,
+    // Calculated shipping states the destination it was estimated for instead
+    // of `shipToLocations`; keeping it preserves the NL proof offline.
+    shipToLocationUsedForEstimate: option?.shipToLocationUsedForEstimate?.country
+      ? {
+          country: option.shipToLocationUsedForEstimate.country,
+          postalCode: option.shipToLocationUsedForEstimate.postalCode ?? null
+        }
       : null
   }));
   const aspects = [
@@ -155,6 +163,26 @@ export function snapshotItem(item = {}) {
     ...(Array.isArray(detail?.localizedAspects) ? detail.localizedAspects : [])
   ].slice(0, 40).map(aspect => ({ name: aspect?.name || null, value: aspect?.value || null }));
   const priceValue = item.price?.value ?? item.item_price ?? detail?.price?.value ?? null;
+  // The Browse `deliveryCountry:NL` answer that produced this candidate is NL
+  // delivery evidence. Dropping it used to turn a proven listing into
+  // SHIPPING_UNKNOWN on the next offline recovery pass.
+  const browse = item.shipping_evidence?.browse_delivery
+    || item.shipping_evidence
+    || item.browse_delivery_evidence
+    || item.evidence?.shipping?.browse_delivery
+    || detail?.shipping_evidence?.browse_delivery
+    || null;
+  const shippingEvidence = browse && browse.confirmed === true
+    ? {
+        source: browse.source || 'BROWSE_DELIVERY_COUNTRY_FILTER',
+        delivery_country: browse.delivery_country || 'NL',
+        filter: browse.filter || null,
+        marketplace: browse.marketplace || null,
+        api_status: browse.api_status ?? null,
+        confirmed: true,
+        confirmed_at: browse.confirmed_at || null
+      }
+    : null;
   return {
     item_id: item.item_id || item.itemId || detail?.item_id || null,
     marketplace: item.marketplace || item.marketplaceId || null,
@@ -174,6 +202,7 @@ export function snapshotItem(item = {}) {
     condition: item.condition || detail?.condition || null,
     affiliate_url: item.itemAffiliateWebUrl || item.affiliate_url || detail?.affiliate_url || '',
     shipping_options: shippingOptions,
+    shipping_evidence: shippingEvidence,
     aspects,
     has_item_detail: Boolean(detail)
   };

@@ -64,7 +64,9 @@ const COVERAGE_FILE = process.env.WAVE8D_COVERAGE_FILE || path.join(OUT, 'covera
 const GSC_PRIORITY = ['BR 600', 'MS 660', 'FS 45', 'HSA 45', 'MS 261', 'FS 55', 'MS 250', 'MS 180'];
 // Wave 8E: explicit order for models that measured first buy links before.
 const WAVE8E_PRIORITY = ['SR 450', 'MS 151', 'HS 46', 'TS 460', 'BT 360', 'MS 150', 'SR 320', 'HS 56', 'MM 55', 'TS 760'];
-const PRIORITY_MODELS = [...new Set([...WAVE8E_PRIORITY, ...GSC_PRIORITY])];
+// Wave 8F: models with measured high yield get the first units.
+const WAVE8F_PRIORITY = ['MS 500i', 'HS 46', 'MSE 220', 'MS 150', 'TS 760', 'BR 340', 'BT 45', 'HSA 56'];
+const PRIORITY_MODELS = [...new Set([...WAVE8F_PRIORITY, ...WAVE8E_PRIORITY, ...GSC_PRIORITY])];
 
 const arg = (flag, def = null) => {
   const i = process.argv.indexOf(flag);
@@ -232,6 +234,17 @@ async function main() {
     .sort((a, b) => (a.priority - b.priority) || (b.missing_parts - a.missing_parts))
     .slice(0, maxModels);
 
+  // A model whose own parts are all covered still returns listings for other
+  // models, so an operator can force it to the front of the queue.
+  const forcedModels = String(arg('--force-models', '') || '').split(',').map(name => name.trim()).filter(Boolean);
+  if (forcedModels.length > 0) {
+    const present = new Set(modelTargets.map(target => target.model_name.toUpperCase()));
+    for (const name of [...forcedModels].reverse()) {
+      if (present.has(name.toUpperCase())) continue;
+      modelTargets.unshift({ model_name: name, missing_parts: 0, priority: -1 });
+    }
+  }
+
   const client = new EbayBrowseApiClient();
   const quotaBefore = await client.getRateLimitQuota();
   const remaining = quotaBefore.search_quota ? Number(quotaBefore.search_quota.remaining) : null;
@@ -260,6 +273,10 @@ async function main() {
   const perModel = new Map();
   const perVariant = new Map();
   const modelTotals = new Map();
+  // A model page that returns fewer items than the page size has no next page:
+  // searching deeper offsets only buys empty answers.
+  const shortPage = new Set();
+  let skippedUnits = 0;
   let calls = 0;
   let enrichments = 0;
   let stopReason = null;
@@ -393,6 +410,11 @@ async function main() {
 
   async function runUnit(name, unit) {
     const unitKey = `${name}|${unit.marketplace}|${unit.query}|${unit.offset}`;
+    if (unit.kind === 'MODEL_DEEP' && shortPage.has(`${name}|${unit.marketplace}`)) {
+      coverageUnits[unitKey] = 'short_page';
+      skippedUnits += 1;
+      return { callsStopped: false, candidates: 0, newLinks: 0, total: 0, skipped: true };
+    }
     const target = row(name);
     const variant = variantRow(`${unit.kind}|${unit.marketplace}|offset_${unit.offset}`);
     calls += 1;
@@ -408,6 +430,7 @@ async function main() {
     }
     coverageUnits[unitKey] = new Date().toISOString();
     const summaries = res.summaries || [];
+    if (unit.offset === 0 && summaries.length < pageSize) shortPage.add(`${name}|${unit.marketplace}`);
     modelTotals.set(name, res.total || summaries.length);
     strategy.items_seen += summaries.length;
     variant.items_seen += summaries.length;
@@ -523,7 +546,9 @@ async function main() {
       after: quotaAfter?.search_quota || null,
       safety_margin: safetyMargin
     },
-    budget: { max_calls: maxCalls, usable_calls: usable, used: calls },
+    budget: { max_calls: maxCalls, usable_calls: usable, used: calls, skipped_short_page_units: skippedUnits },
+    // Real HTTP requests vs counted units: only HTTP requests spend quota.
+    http: { requests: { ...client.httpRequests }, cache_hits: { ...client.cacheHits } },
     stopped: stopReason,
     totals: {
       calls,

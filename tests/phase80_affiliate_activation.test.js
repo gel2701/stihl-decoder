@@ -19,7 +19,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-import { EbayBrowseApiClient } from '../src/affiliate/EbayBrowseApiClient.js';
+import { EbayBrowseApiClient, NL_REFERENCE_ZIP } from '../src/affiliate/EbayBrowseApiClient.js';
 import { EbayHighVolumeEngine } from '../src/affiliate/EbayHighVolumeEngine.js';
 import { EbayEvidenceRegistry } from '../src/affiliate/EbayEvidenceRegistry.js';
 import {
@@ -177,17 +177,20 @@ test('80.4 Browse client sends deliveryCountry:NL and records the filter evidenc
   assert.equal(res.items.length, 1);
   const request = new URL(calls[0].url);
   assert.ok(request.searchParams.get('filter').startsWith('deliveryCountry:NL'));
-  assert.equal(calls[0].init.headers['X-EBAY-C-ENDUSERCTX'], `affiliateCampaignId=${CAMPAIGN},contextualLocation=country%3DNL`);
+  assert.match(calls[0].init.headers['X-EBAY-C-ENDUSERCTX'], /^affiliateCampaignId=\d+,contextualLocation=country%3DNL%2Czip%3D[0-9A-Z]+$/);
   assert.ok(res.delivery_evidence.filter.startsWith('deliveryCountry:NL'));
   assert.equal(res.delivery_evidence.marketplace, 'EBAY_DE');
   assert.equal(res.items[0].shipping_status, SHIPPING_STATUS.CONFIRMED);
   assert.ok(res.items[0].shipping_evidence.browse_delivery.filter.startsWith('deliveryCountry:NL'));
 });
 
-test('80.5 optional EBAY_CONTEXTUAL_ZIP adds the NL postal code required for shipping options', () => {
+test('80.5 the NL postal code required for shipping options is always sent', () => {
   const withZip = new EbayBrowseApiClient({ epnCampaignId: CAMPAIGN, mockToken: 't', contextualZip: '1012 AB' });
   assert.equal(withZip.buildEndUserContext(), `affiliateCampaignId=${CAMPAIGN},contextualLocation=country%3DNL%2Czip%3D1012AB`);
-  const without = new EbayBrowseApiClient({ epnCampaignId: CAMPAIGN, mockToken: 't', contextualZip: null });
+  // Wave 8F: no configured zip falls back to the public reference zip.
+  const fallback = new EbayBrowseApiClient({ epnCampaignId: CAMPAIGN, mockToken: 't', contextualZip: null });
+  assert.equal(fallback.buildEndUserContext(), `affiliateCampaignId=${CAMPAIGN},contextualLocation=country%3DNL%2Czip%3D${NL_REFERENCE_ZIP}`);
+  const without = new EbayBrowseApiClient({ epnCampaignId: CAMPAIGN, mockToken: 't', contextualZip: null, referenceZipFallback: false });
   assert.equal(without.buildEndUserContext(), `affiliateCampaignId=${CAMPAIGN},contextualLocation=country%3DNL`);
 });
 

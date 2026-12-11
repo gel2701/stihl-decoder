@@ -1,0 +1,233 @@
+{
+  "schema_version": "wave8f-shipping-recovery-v1",
+  "batch_id": "wave8f_identity_02",
+  "generated_at": "2026-12-11T19:14:16.524Z",
+  "mode": "scale",
+  "context": {
+    "nl_reference_zip": "1017AB",
+    "configured_zip": null,
+    "get_item_header": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB",
+    "control_header": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL",
+    "bulk_authorized": false,
+    "bulk_error": "BULK_SCOPE_UNAVAILABLE"
+  },
+  "quota_before": {
+    "api": "Browse",
+    "resource": "buy.browse",
+    "count": 3110,
+    "limit": 5000,
+    "remaining": 1890,
+    "reset": "2026-12-12T08:00:00.000Z",
+    "time_window_seconds": 86400
+  },
+  "bulk_quota_before": {
+    "api": "Browse",
+    "resource": "buy.browse.item.bulk",
+    "count": 0,
+    "limit": 5000,
+    "remaining": 5000,
+    "reset": "2026-12-12T08:00:00.000Z",
+    "time_window_seconds": 86400
+  },
+  "candidates": 8,
+  "examined": 8,
+  "activated": 6,
+  "blocked": 0,
+  "rejected": 2,
+  "calls": {
+    "get_item": 8,
+    "search": 0,
+    "bulk": 1,
+    "bulk_items": 0,
+    "offline": 0
+  },
+  "budgets": {
+    "get_item": 60,
+    "search": 150
+  },
+  "strategies": {
+    "BULK_GET_ITEMS": {
+      "strategy": "BULK_GET_ITEMS",
+      "candidates": 0,
+      "nl_confirmed": 0,
+      "de_confirmed": 0,
+      "destinations_returned": 0,
+      "empty_destinations": 0,
+      "errors": 1,
+      "calls": 1
+    },
+    "STORED_EVIDENCE": {
+      "strategy": "STORED_EVIDENCE",
+      "candidates": 8,
+      "nl_confirmed": 0,
+      "de_confirmed": 0,
+      "destinations_returned": 0,
+      "empty_destinations": 8,
+      "errors": 0,
+      "calls": 0
+    },
+    "GET_ITEM_WITH_ZIP": {
+      "strategy": "GET_ITEM_WITH_ZIP",
+      "candidates": 8,
+      "nl_confirmed": 8,
+      "de_confirmed": 0,
+      "destinations_returned": 8,
+      "empty_destinations": 0,
+      "errors": 0,
+      "calls": 8
+    }
+  },
+  "evidence_gained": {},
+  "delivery": {
+    "NL_CONFIRMED": 8,
+    "DE_CONFIRMED": 0,
+    "UNKNOWN": 0,
+    "EXPLICITLY_EXCLUDED": 0
+  },
+  "blocked_reasons": {
+    "CONFLICTING_MPN": 2
+  },
+  "activated_details": [
+    {
+      "part_number": "41281200608",
+      "marketplace": "EBAY_NL",
+      "listing_id": "v1|276365724589|0",
+      "strategy": "GET_ITEM_WITH_ZIP",
+      "delivery": {
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
+        "marketplace_audience": "NL"
+      }
+    },
+    {
+      "part_number": "11470201200",
+      "marketplace": "EBAY_NL",
+      "listing_id": "v1|275929805331|0",
+      "strategy": "GET_ITEM_WITH_ZIP",
+      "delivery": {
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
+        "marketplace_audience": "NL"
+      }
+    },
+    {
+      "part_number": "42440071022",
+      "marketplace": "EBAY_NL",
+      "listing_id": "v1|267660016958|0",
+      "strategy": "GET_ITEM_WITH_ZIP",
+      "delivery": {
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
+        "marketplace_audience": "NL"
+      }
+    },
+    {
+      "part_number": "41280302005",
+      "marketplace": "EBAY_NL",
+      "listing_id": "v1|274992962522|0",
+      "strategy": "GET_ITEM_WITH_ZIP",
+      "delivery": {
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
+        "marketplace_audience": "NL"
+      }
+    },
+    {
+      "part_number": "11477909100",
+      "marketplace": "EBAY_NL",
+      "listing_id": "v1|276011442002|0",
+      "strategy": "GET_ITEM_WITH_ZIP",
+      "delivery": {
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
+        "marketplace_audience": "NL"
+      }
+    },
+    {
+      "part_number": "42440071022",
+      "marketplace": "EBAY_NL",
+      "listing_id": "v1|257491811115|0",
+      "strategy": "GET_ITEM_WITH_ZIP",
+      "delivery": {
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
+        "marketplace_audience": "NL"
+      }
+    }
+  ],
+  "pilots": [],
+  "ledger_after": {
+    "open": 611,
+    "recovered": 40,
+    "rejected": 2,
+    "stale": 0,
+    "total": 653,
+    "last_batch": null
+  },
+  "store": {
+    "active": 9107,
+    "nl": 6534,
+    "de": 2573
+  },
+  "quota_after": {
+    "api": "Browse",
+    "resource": "buy.browse",
+    "count": 3120,
+    "limit": 5000,
+    "remaining": 1880,
+    "reset": "2026-12-12T08:00:00.000Z",
+    "time_window_seconds": 86400
+  },
+  "bulk_quota_after": {
+    "api": "Browse",
+    "resource": "buy.browse.item.bulk",
+    "count": 0,
+    "limit": 5000,
+    "remaining": 5000,
+    "reset": "2026-12-12T08:00:00.000Z",
+    "time_window_seconds": 86400
+  },
+  "activated_parts": [
+    "41281200608",
+    "11470201200",
+    "42440071022",
+    "41280302005",
+    "11477909100"
+  ]
+}

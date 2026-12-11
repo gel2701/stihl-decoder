@@ -27,7 +27,20 @@ import {
 } from './EbayShippingEvidence.js';
 import { validateBrowsePagination } from './EbayBrowsePagination.js';
 
-const MPN_ASPECT_NAME = /^(?:mpn|manufacturer\s*part\s*number|hersteller-?nummer|herstellernummer|artikelnummer|referenznummer|part\s*number|teilenummer|onderdeelnummer)$/i;
+/**
+ * Public reference zip for the Netherlands. The official Browse API guide says
+ * `contextualLocation` must always contain the country code *and* the zip code
+ * when zip codes are used in that country. Without a zip eBay omits the
+ * calculated-shipping `shippingOptions` container, which is indistinguishable
+ * from "does not ship". This is a city-centre reference point, not a person's
+ * address; `EBAY_CONTEXTUAL_ZIP` overrides it.
+ */
+export const NL_REFERENCE_ZIP = '1017AB';
+
+export const BULK_ITEM_SCOPE = 'https://api.ebay.com/oauth/api_scope/buy.item.bulk';
+
+// Includes the localized names eBay.nl returns for French and Dutch sellers.
+const MPN_ASPECT_NAME = /^(?:mpn|manufacturer\s*part\s*number|hersteller-?nummer|herstellernummer|artikelnummer(?:\s*van\s*fabrikant)?|referenznummer|part\s*number|teilenummer|onderdeelnummer|num[eé]ro\s*de\s*pi[eè]ce(?:\s*fabricant)?|pi[eè]ce\s*n[°o]|r[eé]f[eé]rence\s*fabricant)$/i;
 const GTIN_ASPECT_NAME = /^(?:gtin(?:-?13|-?14)?|ean(?:-?code)?|upc|isbn)$/i;
 const BRAND_ASPECT_NAME = /^(?:brand|marke|merk|manufacturer|hersteller)$/i;
 
@@ -168,6 +181,17 @@ export class EbayBrowseApiClient {
     this.sleepFn = options.sleepFn ?? (ms => new Promise(resolve => setTimeout(resolve, ms)));
     this.deliveryCountry = options.deliveryCountry ?? 'NL';
     this.contextualZip = options.contextualZip ?? process.env.EBAY_CONTEXTUAL_ZIP ?? null;
+    // The NL zip is required for calculated shipping; a reference zip is used
+    // unless one is configured. `referenceZipFallback: false` reproduces the
+    // historical country-only context (used by the controlled comparison).
+    this.referenceZipFallback = options.referenceZipFallback !== false;
+    this.contextualZipByCountry = {
+      NL: this.contextualZip || (this.referenceZipFallback ? NL_REFERENCE_ZIP : null),
+      DE: options.contextualZipDe ?? process.env.EBAY_CONTEXTUAL_ZIP_DE ?? null
+    };
+    this.bulkToken = this.mockToken;
+    this.bulkTokenExpiry = this.mockToken ? Infinity : 0;
+    this.bulkTokenError = null;
     this.tokenEndpoint = 'https://api.ebay.com/identity/v1/oauth2/token';
     this.browseApiEndpoint = 'https://api.ebay.com/buy/browse/v1/item_summary/search';
     this.itemDetailEndpoint = 'https://api.ebay.com/buy/browse/v1/item';
@@ -177,6 +201,10 @@ export class EbayBrowseApiClient {
     this.partCache = new Map();
     this.itemDetailCache = new Map();
     this.lastAuthError = null;
+    // Wave 8F: real HTTP accounting. A caller-side "call" can be a cache hit or
+    // a locally rejected request; only these counters match eBay's quota.
+    this.httpRequests = { total: 0, search: 0, get_item: 0, get_items: 0, oauth: 0 };
+    this.cacheHits = { search: 0, get_item: 0 };
   }
 
   isConfigured() {
@@ -221,10 +249,23 @@ export class EbayBrowseApiClient {
    *
    * @returns {string}
    */
-  buildEndUserContext() {
-    const location = this.contextualZip
-      ? `country%3D${this.deliveryCountry}%2Czip%3D${encodeURIComponent(String(this.contextualZip).replace(/\s+/g, '').toUpperCase())}`
-      : `country%3D${this.deliveryCountry}`;
+  contextualZipFor(country = this.deliveryCountry) {
+    const code = String(country || '').toUpperCase();
+    const zip = this.contextualZipByCountry?.[code];
+    return zip ? String(zip).replace(/\s+/g, '').toUpperCase() : null;
+  }
+
+  countHttp(kind) {
+    this.httpRequests[kind] = (this.httpRequests[kind] || 0) + 1;
+    this.httpRequests.total += 1;
+  }
+
+  buildEndUserContext(country = this.deliveryCountry) {
+    const code = String(country || this.deliveryCountry || 'NL').toUpperCase();
+    const zip = this.contextualZipFor(code);
+    const location = zip
+      ? `country%3D${code}%2Czip%3D${encodeURIComponent(zip)}`
+      : `country%3D${code}`;
     return `affiliateCampaignId=${this.epnCampaignId},contextualLocation=${location}`;
   }
 
@@ -233,6 +274,7 @@ export class EbayBrowseApiClient {
     this.lastAuthError = null;
     if (this.cachedAccessToken && Date.now() < this.tokenExpiry - 60000) return this.cachedAccessToken;
     try {
+      this.countHttp('oauth');
       const response = await this.fetchFn(this.tokenEndpoint, {
         method: 'POST',
         headers: {
@@ -287,7 +329,10 @@ export class EbayBrowseApiClient {
     // Phase 76C: seller filter optional — null/''/'ALL' searches all suitable sellers
     const seller = Object.prototype.hasOwnProperty.call(searchParams, 'seller') ? searchParams.seller : this.defaultSeller;
     const key = `${marketplaceId}:${seller ?? 'ALL'}:${compact}:${substitutes.join(',')}:${extraQueries.join('|')}:${explicitQueries.join('|')}`;
-    if (this.partCache.has(key)) return this.partCache.get(key);
+    if (this.partCache.has(key)) {
+      this.cacheHits.search += 1;
+      return this.partCache.get(key);
+    }
     const token = await this.getAccessToken();
     if (!token) return fail(this.lastAuthError || 'Unable to acquire OAuth token for eBay Browse API.');
     const formatted = `${compact.slice(0, 4)} ${compact.slice(4, 7)} ${compact.slice(7)}`;
@@ -323,6 +368,7 @@ export class EbayBrowseApiClient {
         url.searchParams.set('filter', filter);
         url.searchParams.set('limit', String(Math.max(1, Math.min(200, Number(searchParams.limit) || 10))));
         this.lastQueryAt = Date.now();
+        this.countHttp('search');
         const response = await this.fetchFn(url.toString(), {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -442,7 +488,9 @@ export class EbayBrowseApiClient {
       ? params.query.trim()
       : `${part.slice(0, 4)} ${part.slice(4, 7)} ${part.slice(7)}`;
     const limit = Math.max(1, Math.min(200, Number(params.limit) || 100));
-    const endUserContext = `affiliateCampaignId=${this.epnCampaignId},contextualLocation=country%3D${country}`;
+    // Same encoded header the search path uses, including the zip this country
+    // needs; a country-only header drops calculated-shipping costs.
+    const endUserContext = this.buildEndUserContext(country);
 
     try {
       const wait = 1000 - (Date.now() - this.lastQueryAt);
@@ -452,6 +500,7 @@ export class EbayBrowseApiClient {
       url.searchParams.set('filter', filter);
       url.searchParams.set('limit', String(limit));
       this.lastQueryAt = Date.now();
+      this.countHttp('search');
       const response = await this.fetchFn(url.toString(), {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -557,6 +606,7 @@ export class EbayBrowseApiClient {
       url.searchParams.set('limit', String(limit));
       if (offset > 0) url.searchParams.set('offset', String(offset));
       this.lastQueryAt = Date.now();
+      this.countHttp('search');
       const response = await this.fetchFn(url.toString(), {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -659,6 +709,7 @@ export class EbayBrowseApiClient {
     const marketplaceId = ['EBAY_DE', 'EBAY_NL'].includes(options.marketplace) ? options.marketplace : this.marketplaceId;
     const cacheKey = `${marketplaceId}:${itemId}`;
     if (!options.force && this.itemDetailCache.has(cacheKey)) {
+      this.cacheHits.get_item += 1;
       return { success: true, item: this.itemDetailCache.get(cacheKey), cached: true, errors: [] };
     }
     const token = await this.getAccessToken();
@@ -666,6 +717,7 @@ export class EbayBrowseApiClient {
     try {
       const url = new URL(`${this.itemDetailEndpoint}/${encodeURIComponent(itemId)}`);
       if (options.fieldgroupsProduct !== false) url.searchParams.set('fieldgroups', 'PRODUCT');
+      this.countHttp('get_item');
       const response = await this.fetchFn(url.toString(), {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -682,6 +734,145 @@ export class EbayBrowseApiClient {
       return { success: true, item: detail, cached: false, errors: [] };
     } catch {
       return fail('eBay getItem request failed.');
+    }
+  }
+
+  /**
+   * OAuth token for the bulk `getItems` resource. eBay grants `buy.item.bulk`
+   * separately from the plain Browse scope, and a token without it fails the
+   * whole call with HTTP 403. It is requested once per process and the failure
+   * reason is kept so a caller can tell "not authorized" from "no shipping".
+   *
+   * @returns {Promise<string|null>}
+   */
+  async getBulkAccessToken() {
+    if (this.bulkToken && Date.now() < this.bulkTokenExpiry - 60000) return this.bulkToken;
+    if (this.bulkTokenError) return null;
+    if (process.env.EBAY_ENABLED !== 'true' || !this.isConfigured() || !this.hasAffiliateConfig()) {
+      this.bulkTokenError = 'eBay Browse API not configured.';
+      return null;
+    }
+    try {
+      this.countHttp('oauth');
+      const response = await this.fetchFn(this.tokenEndpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          Authorization: `Basic ${Buffer.from(`${this.clientId}:${this.clientSecret}`).toString('base64')}`
+        },
+        body: new URLSearchParams({ grant_type: 'client_credentials', scope: BULK_ITEM_SCOPE }).toString()
+      });
+      if (!response.ok) {
+        this.bulkTokenError = `OAuth bulk scope HTTP ${response.status}`;
+        return null;
+      }
+      const data = await response.json();
+      if (!data.access_token) {
+        this.bulkTokenError = 'OAuth bulk response missing access_token';
+        return null;
+      }
+      this.bulkToken = data.access_token;
+      this.bulkTokenExpiry = Date.now() + (Number(data.expires_in) || 7200) * 1000;
+      return this.bulkToken;
+    } catch {
+      this.bulkTokenError = 'OAuth bulk request failed';
+      return null;
+    }
+  }
+
+  /**
+   * Bulk item lookup (`GET /buy/browse/v1/item`, max 20 ids, resource
+   * `buy.browse.item.bulk`). It has its own quota, so it is the cheapest way to
+   * ask eBay for the `shippingOptions` of listings we already stored.
+   *
+   * The method is a Limited Release API and returns only a subset of fields: it
+   * carries shipping, price, GTIN and the affiliate URL, but no title or
+   * aspects. Callers must therefore use it for shipping evidence only and keep
+   * the stored identity data as it is.
+   *
+   * @param {string[]} itemIds 1..20 RESTful item ids
+   * @param {{ marketplace?: string, quantityForShippingEstimate?: number }} [options]
+   * @returns {Promise<{ success: boolean, items: Array<Object>, requested: number, returned: number, http_status: number|null, bulk_authorized: boolean, error_code: string|null, errors: string[] }>}
+   */
+  async getItems(itemIds, options = {}) {
+    const ids = (Array.isArray(itemIds) ? itemIds : [])
+      .map(id => String(id || '').trim())
+      .filter(Boolean)
+      .slice(0, 20);
+    const fail = (error, extra = {}) => ({
+      success: false, items: [], requested: ids.length, returned: 0,
+      http_status: null, bulk_authorized: false, error_code: null, errors: [error], ...extra
+    });
+    if (ids.length === 0) return fail('At least one item id is required.');
+    if (process.env.EBAY_ENABLED !== 'true') return fail('eBay disabled.');
+    if (!this.isConfigured() || !this.hasAffiliateConfig()) return fail('eBay Browse API not configured.');
+    const marketplaceId = ['EBAY_DE', 'EBAY_NL'].includes(options.marketplace) ? options.marketplace : this.marketplaceId;
+    const token = await this.getBulkAccessToken();
+    if (!token) return fail(this.bulkTokenError || 'Bulk item scope unavailable.', { error_code: 'BULK_SCOPE_UNAVAILABLE' });
+    try {
+      const url = new URL(this.itemDetailEndpoint);
+      url.searchParams.set('item_ids', ids.join(','));
+      if (Number(options.quantityForShippingEstimate) > 0) {
+        url.searchParams.set('quantity_for_shipping_estimate', String(Math.floor(Number(options.quantityForShippingEstimate))));
+      }
+      this.countHttp('get_items');
+      const response = await this.fetchFn(url.toString(), {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'X-EBAY-C-MARKETPLACE-ID': marketplaceId,
+          // The buyer is in the Netherlands: the estimate is always for NL
+          // delivery, whichever marketplace the seller lists on.
+          'X-EBAY-C-ENDUSERCTX': this.buildEndUserContext('NL')
+        }
+      });
+      const httpStatus = Number(response.status) || null;
+      if (!response.ok) {
+        const ebayError = await readEbayErrorPayload(response);
+        return fail(`eBay getItems returned HTTP ${response.status}`, {
+          http_status: httpStatus,
+          error_code: ebayError.error_code || (httpStatus === 403 ? 'BULK_SCOPE_FORBIDDEN' : null),
+          rate_limit: readRateLimitHeaders(response)
+        });
+      }
+      const body = await response.json();
+      const rawItems = Array.isArray(body?.items) ? body.items : [];
+      const shippingOptions = new Map();
+      const items = [];
+      for (const raw of rawItems) {
+        if (!raw?.itemId) continue;
+        const options_ = Array.isArray(raw.shippingOptions) ? raw.shippingOptions : [];
+        shippingOptions.set(raw.itemId, options_);
+        const destinations = collectShippingDestinations(options_);
+        items.push({
+          item_id: raw.itemId,
+          marketplace: marketplaceId,
+          shipping_options: options_,
+          shipping_destinations: destinations.destinations,
+          shipping_cost_nl: destinations.costs.NL ?? null,
+          gtin: raw.gtin ?? null,
+          price: raw.price?.value != null ? Number(raw.price.value) : null,
+          currency: raw.price?.currency ?? null,
+          affiliate_url: this.buildAffiliateUrl(raw.itemAffiliateWebUrl),
+          availability: Array.isArray(raw.estimatedAvailabilities)
+            ? raw.estimatedAvailabilities.map(a => a?.estimatedAvailabilityStatus).filter(Boolean)
+            : [],
+          fetched_at: new Date().toISOString()
+        });
+      }
+      return {
+        success: true,
+        items,
+        requested: ids.length,
+        returned: items.length,
+        missing_ids: ids.filter(id => !shippingOptions.has(id)),
+        http_status: httpStatus,
+        bulk_authorized: true,
+        error_code: null,
+        rate_limit: readRateLimitHeaders(response),
+        errors: []
+      };
+    } catch {
+      return fail('eBay getItems request failed.');
     }
   }
 

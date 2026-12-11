@@ -51,7 +51,10 @@ const ACTIVE_MATCH_TYPES = new Set([
 ]);
 
 const BUNDLE_TITLE_PATTERN = /\bkit\b|\bset\b|\bbundle\b|\bpack\b|\bcombi\b|\btune-up\b/i;
-const MPN_ASPECT_PATTERN = /^(?:mpn|manufacturer\s*part\s*number|hersteller-?nummer|herstellernummer|artikelnummer|referenznummer|part\s*number|teilenummer|onderdeelnummer)$/i;
+// Seller-declared manufacturer part numbers appear under localized aspect names.
+// eBay.nl carries many French listings; "Numéro de pièce fabricant" is the same
+// field as "Herstellernummer", and only an exact part-number match counts.
+const MPN_ASPECT_PATTERN = /^(?:mpn|manufacturer\s*part\s*number|hersteller-?nummer|herstellernummer|artikelnummer(?:\s*van\s*fabrikant)?|referenznummer|part\s*number|teilenummer|onderdeelnummer|num[eé]ro\s*de\s*pi[eè]ce(?:\s*fabricant)?|pi[eè]ce\s*n[°o]|r[eé]f[eé]rence\s*fabricant)$/i;
 const MODEL_ASPECT_PATTERN = /(modell|model|kompatib|compatib|passt\s*f(?:ü|ue)r|geschikt\s*voor|fahrzeugmodell|applicable)/i;
 
 /**
