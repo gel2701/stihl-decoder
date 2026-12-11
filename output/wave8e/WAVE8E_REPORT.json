@@ -51,7 +51,8 @@
     "activated": 0,
     "still_blocked": 0,
     "rejected": 0,
-    "get_item_calls": 0
+    "get_item_calls": 0,
+    "accepted_not_published": 0
   },
   "priority_models": [
     {
@@ -237,5 +238,10 @@
     ],
     "recovery": "scripts/wave8e_evidence_recovery.mjs --live --max-get-items 780",
     "resume_after": "2026-12-11T08:00:00.000Z"
-  }
+  },
+  "review_fixes": [
+    "no-publish leaves candidate OPEN (ACCEPT_PENDING_PUBLISH)",
+    "runner persists the enriched item used for the verdict",
+    "deferred variant units stay out of the coverage ledger"
+  ]
 }

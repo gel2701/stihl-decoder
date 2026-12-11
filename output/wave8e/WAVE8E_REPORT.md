@@ -172,7 +172,22 @@ bestaande samenvatting opnieuw draaien) en de productiemeting via
 | `git diff --check` | groen |
 | Quotum-probe runner | `QUOTA_SAFETY_MARGIN_REACHED` (verwacht) |
 
-## 12. Grenzen van deze meting
+## 12. Review-bevindingen (opgelost)
+
+De automatische Codex-review op PR #291 vond drie echte fouten. Alle drie zijn
+opgelost en opnieuw getest:
+
+1. `--no-publish` markeerde een ACCEPT als `RECOVERED`, waardoor een latere
+   publicatierun hem oversloeg. Nu blijft zo'n kandidaat `OPEN` met
+   `ACCEPT_PENDING_PUBLISH`; `RECOVERED` volgt pas na de store-write.
+2. De runner gaf na een `getItem`-verrijking het oude summary-object aan de
+   ledger. Nu wordt het verrijkte item opgeslagen, dus de betaalde listing-MPN
+   blijft offline bruikbaar.
+3. Een uitgestelde variant schreef `deferred_variant_budget` in de
+   dekkingsledger en werd daarna nooit meer gescand. Nu blijft zo'n eenheid
+   afwezig en dus opnieuw inzetbaar.
+
+## 13. Grenzen van deze meting
 
 - Geen nieuwe kooplinks, geen nieuwe ACTIVE-aanbiedingen: het Browse-quotum is
   nul. Elke claim daarover zou onwaar zijn.

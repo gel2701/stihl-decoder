@@ -173,6 +173,7 @@ async function main() {
     ledger_before: summarizeLedger(ledger),
     examined: 0,
     activated: 0,
+    accepted_not_published: 0,
     still_blocked: 0,
     rejected: 0,
     get_item_calls: 0,
@@ -238,8 +239,19 @@ async function main() {
         });
         continue;
       }
-      if (publish) {
-        accepted.push({
+      if (!publish) {
+        // A dry run must leave the candidate eligible: RECOVERED is only written
+        // after the offer is actually in the store (or already active).
+        markReviewed(ledger, record.key, {
+          decision: 'ACCEPT',
+          blocking_reason: null,
+          reason_codes: [],
+          note: 'ACCEPT_PENDING_PUBLISH'
+        });
+        result.accepted_not_published += 1;
+        continue;
+      }
+      accepted.push({
           ...verdict.offer,
           part_number: record.part_number,
           marketplace: record.marketplace,
@@ -253,10 +265,9 @@ async function main() {
           recovered_from: 'NEEDS_EVIDENCE_LEDGER',
           source: 'WAVE8E_EVIDENCE_RECOVERY'
         });
-        acceptedKeys.add(key);
-        activeKeys.add(key);
-        if (accepted.length >= 10) await flush();
-      }
+      acceptedKeys.add(key);
+      activeKeys.add(key);
+      if (accepted.length >= 10) await flush();
       activeParts.add(record.part_number);
       markRecovered(ledger, { part_number: record.part_number, marketplace: record.marketplace }, {
         store_key: key,

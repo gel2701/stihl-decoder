@@ -318,6 +318,10 @@ async function main() {
     strategy.evaluated += 1;
     target.evaluated += 1;
     let verdict = engine.evaluateOffer(item, pn, classification);
+    // The item the verdict was produced from: when getItem supplies the listing
+    // identity, that paid detail must be what the ledger stores, otherwise a
+    // later recovery pass would fetch the same listing again.
+    let evidenceItem = item;
     // A title-only match is not proof: fetch the listing detail once and let the
     // existing evaluator decide again with the seller-declared MPN/GTIN.
     if (verdict.decision === 'REVIEW' && enrichments < evidenceBudget && calls + 1 < usable
@@ -329,7 +333,8 @@ async function main() {
       target.calls += 1;
       const detail = await client.getItem(item.item_id, { marketplace, fieldgroupsProduct: true });
       if (detail.success && detail.item) {
-        verdict = engine.evaluateOffer({ ...item, item_detail: detail.item }, pn, classification);
+        evidenceItem = { ...item, item_detail: detail.item };
+        verdict = engine.evaluateOffer(evidenceItem, pn, classification);
       }
     }
     if (verdict.decision === 'ACCEPT') {
@@ -342,13 +347,13 @@ async function main() {
     }
     strategy[verdict.decision === 'REVIEW' ? 'review' : 'reject'] += 1;
     target[verdict.decision === 'REVIEW' ? 'review' : 'reject'] += 1;
-    const key = ebayOfferKey(item.item_id, marketplace, pn);
+    const key = ebayOfferKey(evidenceItem.item_id, marketplace, pn);
     if (verdict.decision === 'REVIEW' && !activeKeys.has(key)) {
       pendingKeys.add(key);
       const stored = upsertCandidate(ledger, buildCandidateRecord({
         part_number: pn,
         marketplace,
-        item,
+        item: evidenceItem,
         verdict,
         model_compatibility: modelsByPart.get(pn) || [],
         search_source: searchSource,
@@ -450,10 +455,9 @@ async function main() {
     const units = buildUnits(name, coverageUnits);
     for (const unit of units) {
       if (calls >= usable || stopReason) break;
-      if (unit.kind === 'PART_TERM' && variantCalls >= variantBudget) {
-        coverageUnits[`${name}|${unit.marketplace}|${unit.query}|${unit.offset}`] = 'deferred_variant_budget';
-        continue;
-      }
+      // A deferred unit is not searched: leave it out of the coverage ledger so
+      // a later batch with a fresh variant budget can still scan it.
+      if (unit.kind === 'PART_TERM' && variantCalls >= variantBudget) continue;
       if (unit.kind === 'MODEL_DEEP' && seenTotal > 0 && unit.offset >= seenTotal) {
         coverageUnits[`${name}|${unit.marketplace}|${unit.query}|${unit.offset}`] = 'beyond_total';
         continue;
