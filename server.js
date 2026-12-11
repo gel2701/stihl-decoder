@@ -39,8 +39,8 @@ import { detectAutomatedClient } from './src/analytics/AffiliateClickIntegrity.j
 import { renderBreadcrumbsHtml } from './src/components/Breadcrumbs.js';
 import { AffiliateOfferResolver } from './src/affiliate/AffiliateOfferResolver.js';
 import { defaultVerifiedOfferRegistry } from './src/affiliate/VerifiedOfferRegistry.js';
-import { reconcileEbayStoreFromArchive } from './src/affiliate/EbayStoreBootstrap.js';
-import { getEbayOfferStorePath, getPhase109OutputDir, resolveStorageRoot } from './src/affiliate/AffiliateStoragePaths.js';
+import { reconcileEbayStoreFromArchive, reconcileNeedsEvidenceLedgerFromArchive } from './src/affiliate/EbayStoreBootstrap.js';
+import { getEbayOfferStorePath, getNeedsEvidenceLedgerPath, getPhase109OutputDir, resolveStorageRoot } from './src/affiliate/AffiliateStoragePaths.js';
 
 // Phase 96: proven eBay offers are committed to data/affiliate/ebay_offers.json,
 // while the site reads the persistent store. Add the committed ACTIVE offers to
@@ -61,6 +61,15 @@ if (resolveStorageRoot().persistent) {
     // waiting for another restart.
     if (AffiliateOfferResolver.refreshDefaultEbayOffers({ ebayStorePath: getEbayOfferStorePath() })) {
       console.log('[affiliate] eBay resolver cache reloaded after boot reconciliation');
+    }
+    // Wave 8E: keep committed NEEDS_EVIDENCE candidates on the persistent disk.
+    // Evidence only; nothing here can become an ACTIVE offer.
+    const ledgerBootstrap = reconcileNeedsEvidenceLedgerFromArchive({
+      archivePath: path.join(process.cwd(), 'data', 'affiliate', 'needs_evidence_candidates.json'),
+      storePath: getNeedsEvidenceLedgerPath()
+    });
+    if (ledgerBootstrap.applied) {
+      console.log(`[affiliate] NEEDS_EVIDENCE ledger reconciled: +${ledgerBootstrap.added} candidates (${ledgerBootstrap.total_after} stored)`);
     }
   } catch (error) {
     console.error('[affiliate] eBay store reconciliation skipped:', error.message);

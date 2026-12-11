@@ -88,6 +88,22 @@ export function getEbayShippingEvidencePath(env = process.env, exists = fs.exist
 }
 
 /**
+ * Persistent NEEDS_EVIDENCE candidate ledger.
+ *
+ * Wave 8E: candidates that only lack evidence must survive a deploy, so the
+ * production path lives next to the offer store on the persistent disk.
+ *
+ * @param {Object} [env]
+ * @param {(p: string) => boolean} [exists]
+ * @returns {string}
+ */
+export function getNeedsEvidenceLedgerPath(env = process.env, exists = fs.existsSync) {
+  const override = typeof env.NEEDS_EVIDENCE_LEDGER_PATH === 'string' ? env.NEEDS_EVIDENCE_LEDGER_PATH.trim() : '';
+  if (override) return path.resolve(override);
+  return path.join(getAffiliateDataDir(env, exists), 'needs_evidence_candidates.json');
+}
+
+/**
  * Batch reports: <persistent root>/phase80 on Render, output/phase80 locally.
  *
  * @param {Object} [env]
