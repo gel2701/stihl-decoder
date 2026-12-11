@@ -242,7 +242,8 @@ if (!DRY_RUN) {
     research_required: all.filter(o => o.status === 'RESEARCH_REQUIRED').length
   };
   registry.generated_at = new Date(now).toISOString();
-  registry[PHASE === 'DE-10' ? 'de10_activation' : 'amazon_de1'] = {
+  const batchKey = PHASE === 'DE-10' ? 'de10_activation' : (PHASE === 'DE-11' ? 'de11_activation' : 'amazon_de1');
+  registry[batchKey] = {
     activated_at: report.generated_at,
     offers_activated_for_germany: activated,
     evidence_source: 'LIVE_PRODUCT_PAGE_DELIVERY_CHECK'
