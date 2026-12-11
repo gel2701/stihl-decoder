@@ -1,0 +1,182 @@
+{
+  "schema_version": "wave8g-identity-recovery-v1",
+  "batch_id": "wave8g_01",
+  "generated_at": "2026-12-11T22:47:43.445Z",
+  "index": {
+    "parts": 18480,
+    "with_gtin": 853,
+    "with_replacement": 22,
+    "with_models": 10379,
+    "gtin_count": 952,
+    "sources": {
+      "PARTS_CATALOG": 18480,
+      "STIHL_MODEL_FITMENTS": 10379,
+      "EBAY_ACTIVE_EXACT_MPN": 2873,
+      "STIHL_SUPERSESSION": 22,
+      "AMAZON_VERIFIED_REGISTRY": 66
+    }
+  },
+  "quota_before": {
+    "api": "Browse",
+    "resource": "buy.browse",
+    "count": 3550,
+    "limit": 5000,
+    "remaining": 1450,
+    "reset": "2026-12-12T08:00:00.000Z",
+    "time_window_seconds": 86400
+  },
+  "candidates": 620,
+  "examined": 620,
+  "identity": {
+    "title_only_before": 620,
+    "corroborated_after": 67,
+    "by_source": {
+      "EBAY_ITEM_ASPECT_OEM_REFERENCE": 2,
+      "EBAY_ITEM_ASPECT_MODEL_FAMILY": 69,
+      "EBAY_ITEM_ASPECT_MODEL": 4
+    },
+    "international_mpn_fields": 68,
+    "international_model_fields": 392,
+    "gtin_fields": 19,
+    "gtin_placeholders_ignored": 0,
+    "gtin_invalid_ignored": 0,
+    "gtin_catalog_links": 0
+  },
+  "activations": {
+    "total": 66,
+    "EBAY_NL": 52,
+    "EBAY_DE": 14,
+    "by_strategy": {
+      "STORED_EVIDENCE": 3,
+      "GET_ITEM_WITH_ZIP": 1,
+      "GET_ITEM_ZIP_CONTEXT": 62
+    }
+  },
+  "blocked_reasons": {
+    "PRODUCT_IDENTITY_EVIDENCE_MISSING": 67,
+    "SHIPPING_NOT_CONFIRMED": 487
+  },
+  "calls": {
+    "get_item": 63,
+    "search": 20
+  },
+  "budgets": {
+    "get_item": 80,
+    "search": 20
+  },
+  "delivery": {
+    "NL_CONFIRMED": 114,
+    "UNKNOWN": 506,
+    "EXPLICITLY_EXCLUDED": 0
+  },
+  "live_probe": {
+    "attempted": 63,
+    "nl_confirmed": 62,
+    "excluded": 0,
+    "no_destination": 1,
+    "errors": 0
+  },
+  "activated_parts": [
+    "11211200616",
+    "11371237504",
+    "48696400500",
+    "00001212301",
+    "12546401701",
+    "11220801609",
+    "11401413202",
+    "41377134503",
+    "11391200606",
+    "41826641000",
+    "42423580800",
+    "42427917200",
+    "41801402805",
+    "11390302003",
+    "48696405802",
+    "11331401902",
+    "42376414600",
+    "42277040500",
+    "11370801808",
+    "41190302004",
+    "42370300402",
+    "46041200602",
+    "90754784186",
+    "11247901500",
+    "41449671505",
+    "41447910807",
+    "95030035210",
+    "42441952000",
+    "00006642415",
+    "41827103237",
+    "11371821503",
+    "41281824504",
+    "48696408200",
+    "42377114800",
+    "48696402500",
+    "48691602100",
+    "11439890600",
+    "41481290900",
+    "41481822800",
+    "46017901901"
+  ],
+  "discovery": {
+    "strategies": {
+      "GTIN_QUERY": {
+        "targets": 34,
+        "calls": 20,
+        "items": 0,
+        "accepted": 0,
+        "new_parts": 0
+      }
+    }
+  },
+  "http": {
+    "requests": {
+      "total": 84,
+      "search": 20,
+      "get_item": 63,
+      "get_items": 0,
+      "oauth": 1
+    },
+    "cache_hits": {
+      "search": 0,
+      "get_item": 0
+    }
+  },
+  "store": {
+    "active_before": 9116,
+    "active_after": 9182,
+    "new_offers": 66,
+    "new_parts": 40,
+    "nl": 6591,
+    "de": 2591
+  },
+  "ledger_after": {
+    "open": 542,
+    "recovered": 119,
+    "rejected": 1,
+    "stale": 0,
+    "total": 662,
+    "last_batch": null
+  },
+  "quota_after": {
+    "api": "Browse",
+    "resource": "buy.browse",
+    "count": 3630,
+    "limit": 5000,
+    "remaining": 1370,
+    "reset": "2026-12-12T08:00:00.000Z",
+    "time_window_seconds": 86400
+  },
+  "calls_avoided": {
+    "offline_adjudications": 620,
+    "estimated_saved_get_item": 620
+  },
+  "store_before": {
+    "total": 9116,
+    "active": 9116,
+    "nl": 6539,
+    "de": 2577,
+    "activeParts": {},
+    "activeKeys": {}
+  }
+}

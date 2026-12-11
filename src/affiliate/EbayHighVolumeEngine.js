@@ -146,7 +146,12 @@ export class EbayHighVolumeEngine {
     const models = Array.isArray(match.models)
       ? match.models
       : (Array.isArray(match.model_ids) ? match.model_ids : (Array.isArray(match.compatible_models) ? match.compatible_models : []));
-    const base = { models };
+    // Catalog GTINs come from the identity index (independent registries), so a
+    // listing GTIN can corroborate the part only against outside evidence.
+    const gtins = Array.isArray(match.gtins)
+      ? match.gtins
+      : (Array.isArray(match.catalog_gtins) ? match.catalog_gtins : []);
+    const base = { models, gtins, validatedGtins: gtins };
     const desc = String(match.description || '').toLowerCase();
     const category = String(match.category || '').toLowerCase();
     const hay = `${category} ${desc}`;

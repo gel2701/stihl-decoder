@@ -23,6 +23,8 @@
  * a fuzzy signal.
  */
 
+import { validateGtin } from './GtinValidator.js';
+
 export const MATCH_TYPES = Object.freeze({
   EXACT_MPN: 'EXACT_MPN',
   EXACT_PART_NUMBER_WITH_CORROBORATION: 'EXACT_PART_NUMBER_WITH_CORROBORATION',
@@ -52,10 +54,74 @@ const ACTIVE_MATCH_TYPES = new Set([
 
 const BUNDLE_TITLE_PATTERN = /\bkit\b|\bset\b|\bbundle\b|\bpack\b|\bcombi\b|\btune-up\b/i;
 // Seller-declared manufacturer part numbers appear under localized aspect names.
-// eBay.nl carries many French listings; "Numéro de pièce fabricant" is the same
-// field as "Herstellernummer", and only an exact part-number match counts.
-const MPN_ASPECT_PATTERN = /^(?:mpn|manufacturer\s*part\s*number|hersteller-?nummer|herstellernummer|artikelnummer(?:\s*van\s*fabrikant)?|referenznummer|part\s*number|teilenummer|onderdeelnummer|num[eé]ro\s*de\s*pi[eè]ce(?:\s*fabricant)?|pi[eè]ce\s*n[°o]|r[eé]f[eé]rence\s*fabricant)$/i;
-const MODEL_ASPECT_PATTERN = /(modell|model|kompatib|compatib|passt\s*f(?:ü|ue)r|geschikt\s*voor|fahrzeugmodell|applicable)/i;
+// eBay.nl carries French, Italian, Spanish and Polish listings; every localized
+// "manufacturer part number" field is the same fact as "Herstellernummer", and
+// only an exact part-number match counts. A field name alone proves nothing.
+const MPN_ASPECT_PATTERN = /^(?:mpn|manufacturer'?s?\s*part\s*number|manufacturer\s*part\s*(?:no|nr)\.?|hersteller-?nummer|herstellernummer|artikelnummer(?:\s*(?:(?:van|van\s*de)\s*)?fabrikant)?|referenznummer|referenz-?nr\.?|part\s*number|teilenummer|onderdeelnummer(?:\s*(?:(?:van|van\s*de)\s*)?fabrikant)?|num[eé]ro\s*de\s*pi[eè]ce(?:\s*(?:du\s*)?fabricant)?|pi[eè]ce\s*n[°o]|r[eé]f[eé]rence\s*(?:fabricant|constructeur)|codice\s*produttore|numero\s*parte\s*produttore|c[oó]digo\s*(?:de\s*pieza|fabricante)|n[uú]mero\s*de\s*pieza(?:\s*del\s*fabricante)?|numer\s*cz[eę][sś]ci(?:\s*producenta)?|numer\s*katalogowy)$/i;
+// "OEM-Vergleichsnummer" states an OEM cross-reference. It is a seller claim of
+// equivalence, so it only corroborates when it names the exact target number.
+const OEM_REFERENCE_ASPECT_PATTERN = /^(?:oem[\s-]?(?:vergleichsnummern?|nummer|number|ref(?:erence)?|nr\.?)|oem)$/i;
+const MODEL_ASPECT_PATTERN = /(modell|model|kompatib|compatib|passt\s*f(?:ü|ue)r|geeignet\s*f(?:ü|ue)r|geschikt\s*voor|fahrzeugmodell|applicable|suitable\s*(?:for|models)|adapted\s*to|adapt[eé]\s*[aà]|adatto\s*a|vglb\.|prodotto\s*compatible|produit\s*compatible|produktkompatibilit)/i;
+// Boxed-number fields: eBay emits the label in the listing language.
+const GTIN_ASPECT_PATTERN = /^(?:gtin(?:[\s-]?(?:8|12|13|14))?|ean(?:[\s-]?(?:code|nummer|number|upc))?|upc|barcode|bar\s*code|strichcode|code[\s-]?barres|codice\s*a\s*barre|c[oó]digo\s*de\s*barras)$/i;
+// eBay fills empty mandatory aspects with a placeholder. Those strings are not
+// identifiers: "Non applicable" must never corroborate a GTIN match.
+const GTIN_PLACEHOLDER_PATTERN = /^(?:n\/?a|n\.a\.?|none|null|unknown|not\s*applicable|does\s*not\s*apply|non\s*applicable|non\s*sp[eé]cifi[eé](?:e)?|non\s*specificato|nicht\s*zutreffend|keine\s*angabe|no\s*aplicable|nie\s*dotyczy|niet\s*van\s*toepassing|0+|-+)$/i;
+// STIHL model families. The numeric core identifies the family even when the
+// listing writes a variant suffix ("MS 150 TC") that the catalog stores apart.
+const MODEL_FAMILY_PATTERN = /\b(MS|FS|BR|BG|SH|TS|HT|BT|HL|KM|FC|HS|RE|RM|RMA|MB|SP|SE|SR|IMOW|RMI|FSA|BGA|HLA|KMA|MM|FSE|HSA|MSA)\s*-?\s*(\d{2,4})(?!\d)/gi;
+
+/**
+ * True when an aspect value is a marketplace placeholder, not an identifier.
+ *
+ * @param {string} value
+ * @returns {boolean}
+ */
+export function isGtinPlaceholder(value) {
+  return GTIN_PLACEHOLDER_PATTERN.test(String(value || '').trim());
+}
+
+/**
+ * Canonical GTIN form for comparison: every supported length (8/12/13/14) is
+ * padded to 14 digits, so a UPC and its EAN-13 form match. Invalid check digits
+ * are rejected: a mistyped number is not evidence.
+ *
+ * @param {string|number} rawGtin
+ * @returns {string|null}
+ */
+export function normalizeGtin(rawGtin) {
+  const str = String(rawGtin ?? '').trim();
+  if (!str || isGtinPlaceholder(str)) return null;
+  const digits = str.replace(/[\s-]/g, '');
+  if (!/^\d+$/.test(digits)) return null;
+  const check = validateGtin(digits);
+  if (!check.valid) return null;
+  return digits.padStart(14, '0');
+}
+
+/**
+ * Family keys ("MS150") named in a model text. A bare 3-4 digit number after a
+ * family continues that family ("MS 150 TC / 151 TC" -> ms150, ms151).
+ *
+ * @param {string} text
+ * @returns {string[]}
+ */
+export function modelFamilyKeys(text) {
+  if (typeof text !== 'string') return [];
+  const keys = new Set();
+  const families = new Set();
+  const pattern = new RegExp(MODEL_FAMILY_PATTERN.source, 'gi');
+  let m;
+  while ((m = pattern.exec(text))) {
+    families.add(m[1].toUpperCase());
+    keys.add(`${m[1].toUpperCase()}${m[2]}`);
+  }
+  if (families.size === 1) {
+    const family = [...families][0];
+    for (const bare of (text.match(/(?<![A-Za-z\d])\d{3,4}(?![\d])/g) || [])) keys.add(`${family}${bare}`);
+  }
+  return [...keys];
+}
 
 /**
  * Extracts every STIHL-style 11-digit part number (spaced, hyphenated or compact).
@@ -170,10 +236,16 @@ export function corroborateProductIdentity(params = {}) {
   const corroboration = [];
 
   for (const aspect of aspects) {
-    if (!MPN_ASPECT_PATTERN.test(aspect.name)) continue;
-    if (extractPartNumbers(aspect.value).includes(targetPart)) {
+    if (MPN_ASPECT_PATTERN.test(aspect.name) && extractPartNumbers(aspect.value).includes(targetPart)) {
       corroboration.push({
         source: 'EBAY_ITEM_ASPECT_MPN',
+        detail: `${aspect.name}=${aspect.value}`,
+        matched: [targetPart]
+      });
+    }
+    if (OEM_REFERENCE_ASPECT_PATTERN.test(aspect.name) && extractPartNumbers(aspect.value).includes(targetPart)) {
+      corroboration.push({
+        source: 'EBAY_ITEM_ASPECT_OEM_REFERENCE',
         detail: `${aspect.name}=${aspect.value}`,
         matched: [targetPart]
       });
@@ -181,6 +253,14 @@ export function corroborateProductIdentity(params = {}) {
   }
 
   if (catalogModels.size > 0) {
+    const catalogFamilies = new Set();
+    for (const model of catalogModels) {
+      for (const key of modelFamilyKeys(model)) catalogFamilies.add(key);
+      // Catalog models arrive normalized ("ms150tc"); parse the family from the
+      // token itself so the suffix does not hide the family.
+      const token = String(model || '').match(/^(imow|rma|fsa|bga|hla|kma|fse|hsa|msa|ms|fs|br|bg|sh|ts|ht|bt|hl|km|fc|hs|re|rm|mb|sp|se|sr|mm)(\d{2,4})/i);
+      if (token) catalogFamilies.add(`${token[1].toUpperCase()}${token[2]}`);
+    }
     for (const aspect of aspects) {
       if (!MODEL_ASPECT_PATTERN.test(aspect.name)) continue;
       const candidates = extractModelTokens(aspect.value);
@@ -192,19 +272,30 @@ export function corroborateProductIdentity(params = {}) {
           matched: matched.slice(0, 10)
         });
       }
+      // Same family, other variant suffix ("MS 150 TC" for catalog "MS 150"):
+      // still a declared STIHL model that the catalog ties to this part number.
+      if (catalogFamilies.size > 0) {
+        const familyMatched = modelFamilyKeys(aspect.value).filter(key => catalogFamilies.has(key));
+        if (familyMatched.length > 0) {
+          corroboration.push({
+            source: 'EBAY_ITEM_ASPECT_MODEL_FAMILY',
+            detail: `${aspect.name}=${aspect.value}`,
+            matched: familyMatched.slice(0, 10)
+          });
+        }
+      }
     }
   }
 
   const normalizedCatalogGtins = new Set((Array.isArray(params.catalogGtins) ? params.catalogGtins : [])
-    .map(g => String(g || '').replace(/\D/g, ''))
-    .filter(g => g.length >= 8));
+    .map(normalizeGtin)
+    .filter(Boolean));
   if (normalizedCatalogGtins.size > 0) {
-    const gtinAspectPattern = /^(?:gtin(?:-?13|-?14)?|ean(?:-?code)?|upc)$/i;
     const itemGtins = new Set([
       params.gtin,
       ...(Array.isArray(params.gtins) ? params.gtins : []),
-      ...aspects.filter(a => gtinAspectPattern.test(a.name)).map(a => a.value)
-    ].map(g => String(g || '').replace(/\D/g, '')).filter(g => g.length >= 8));
+      ...aspects.filter(a => GTIN_ASPECT_PATTERN.test(a.name)).map(a => a.value)
+    ].map(normalizeGtin).filter(Boolean));
     const matchedGtins = [...itemGtins].filter(g => normalizedCatalogGtins.has(g));
     if (matchedGtins.length > 0) {
       corroboration.push({
