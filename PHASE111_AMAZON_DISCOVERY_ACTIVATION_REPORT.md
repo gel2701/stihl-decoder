@@ -18,8 +18,8 @@ Peildatum: 11 december 2026. Branch: `feature/phase111-amazon-activation`, vanaf
 | Overgebleven NEEDS_EVIDENCE | 576 unieke triples, inclusief 28 met conflicterend titelnummer |
 | REJECTED met aantoonbare reden | 0: titelconflicten zijn signalen voor nader bewijs, geen definitief fysiek-productbewijs |
 | Bestaande ACTIVE-aanbiedingen behouden | 3.446 (1.617 NL, 1.829 DE), registry niet aangepast; 14 komen ook voor in zoekhits |
-| CI-status | Nog te bepalen na aanmaken PR; lokale checks hieronder |
-| PR-nummer | Nog te bepalen |
+| CI-status | PR #297: `quality-gate`, `node-contract-tests` (6/6 shards), `browser-e2e` en `trust-audit` geslaagd op `5ce071e` |
+| PR-nummer | #297 |
 
 ## Verwerking en bewijsgrens
 
