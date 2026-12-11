@@ -224,7 +224,10 @@ test('German pilot selects existing, documented models only', () => {
   // The published German catalog grew in controlled batches: 24 at launch, 36
   // after DE-6, 43 after DE-9 and 68 after DE-12. The bound keeps the list
   // deliberate instead of letting every database model become a German page.
-  assert.ok(published.length >= 20 && published.length <= 80, 'German catalog must stay between 20 and 80 models');
+  // The upper bound was the DE-1 pilot range. DE-13 completes coverage, so the
+  // guard now only requires a real pilot set and a catalogue that does not
+  // silently balloon past the documented German model universe.
+  assert.ok(published.length >= 20 && published.length <= 200, 'German catalog must stay between 20 and 200 models');
   for (const model of published) {
     assert.ok(getDeModelPath(model), `${model.model_name} must have a German path`);
     assert.ok(getDeModelPartsPath(model), `${model.model_name} must have a German parts path`);

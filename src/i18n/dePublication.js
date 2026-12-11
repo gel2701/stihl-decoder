@@ -129,7 +129,91 @@ export const DE_PILOT_MODELS = Object.freeze([
   // HT 131 comes from the earlier commercial shortlist. Its own new German
   // Amazon proof is modest (12 parts), but 75 parts already carry an eBay.de
   // offer and its parts catalog is the largest of the shortlist (382 parts).
-  { slug: 'ht-131', model: 'HT 131' }
+  { slug: 'ht-131', model: 'HT 131' },
+  // DE-13 batch: the coverage completion of 11 December 2026. Every entry meets
+  // the same three gates as DE-6, DE-9 and DE-12 (canonical model record,
+  // documented parts catalog, existing ACTIVE German direct offers on at least
+  // 15 parts) and adds at least 3 parts that no published German page showed
+  // before. The thresholds and the ranking come from
+  // `scripts/de13_coverage_completion.mjs`. Records marked EVIDENCE_STORE_LINKED
+  // stay out again: their Dutch twin is live but sitemap-exempt.
+  { slug: 'ms-880', model: 'MS 880' },
+  { slug: 'ms-462', model: 'MS 462 C-M' },
+  { slug: 'fs-160', model: 'FS 160' },
+  { slug: 'fs-180', model: 'FS 180' },
+  { slug: 'fs-220', model: 'FS 220' },
+  { slug: 'fs-280', model: 'FS 280' },
+  { slug: 'fs-45', model: 'FS 45' },
+  { slug: 'ms-201-t', model: 'MS 201 TC-M' },
+  { slug: 'ms-271', model: 'MS 271' },
+  { slug: 'ms-291', model: 'MS 291' },
+  { slug: 'br-450', model: 'BR 450' },
+  { slug: 'hl-45', model: 'HL 45' },
+  { slug: 'ms-280', model: 'MS 280' },
+  { slug: '084', model: '084' },
+  { slug: 'sh-55', model: 'SH 55' },
+  { slug: 'bg-55', model: 'BG 55' },
+  { slug: 'fs-460', model: 'FS 460 C-EM' },
+  { slug: 'fs-55-r', model: 'FS 55 R' },
+  { slug: 'fs-65', model: 'FS 65' },
+  { slug: 'hs-82-r', model: 'HS 82 R' },
+  { slug: 'ms-270', model: 'MS 270' },
+  { slug: 'ms-391', model: 'MS 391' },
+  { slug: 'fs-550', model: 'FS 550' },
+  { slug: 'fs-96', model: 'FS 96' },
+  { slug: 'ms-172', model: 'MS 172' },
+  { slug: 'ms-172-c-be', model: 'MS 172 C-BE' },
+  { slug: 'ms-311', model: 'MS 311' },
+  { slug: 'sh-85', model: 'SH 85' },
+  { slug: 'bg-45', model: 'BG 45' },
+  { slug: 'bg-85', model: 'BG 85' },
+  { slug: 'fs-500', model: 'FS 500' },
+  { slug: 'fs-61', model: 'FS 61' },
+  { slug: 'ms-162', model: 'MS 162' },
+  { slug: '051', model: '051' },
+  { slug: 'br-700', model: 'BR 700' },
+  { slug: 'ms-181', model: 'MS 181' },
+  { slug: 'ms-881', model: 'MS 881' },
+  { slug: 'ts-510', model: 'TS 510' },
+  { slug: 'ts-760', model: 'TS 760' },
+  { slug: '048', model: '048' },
+  { slug: 'bg-60', model: 'BG 60' },
+  { slug: 'fs-420', model: 'FS 420' },
+  { slug: 'fs-86', model: 'FS 86' },
+  { slug: 'ms-171', model: 'MS 171' },
+  { slug: 'ms-400', model: 'MS 400 C-M' },
+  { slug: '042', model: '042' },
+  { slug: 'fs-106', model: 'FS 106' },
+  { slug: 'fs-66', model: 'FS 66' },
+  { slug: 'fs-72', model: 'FS 72' },
+  { slug: 'fs-81', model: 'FS 81' },
+  { slug: 'km-131', model: 'KM 131' },
+  { slug: 'ms-182', model: 'MS 182' },
+  { slug: 'ms-212', model: 'MS 212' },
+  { slug: '025', model: '025' },
+  { slug: '028', model: '028' },
+  { slug: 'br-350', model: 'BR 350' },
+  { slug: 'fs-202', model: 'FS 202' },
+  { slug: 'fs-51', model: 'FS 51' },
+  { slug: 'fs-52', model: 'FS 52' },
+  { slug: 'fs-62', model: 'FS 62' },
+  { slug: 'fs-88', model: 'FS 88' },
+  { slug: 'hs-46', model: 'HS 46' },
+  { slug: 'hs-60', model: 'HS 60' },
+  { slug: 'hs-61', model: 'HS 61' },
+  { slug: 'km-85', model: 'KM 85' },
+  { slug: 'ms-500i', model: 'MS 500i' },
+  { slug: '056', model: '056' },
+  { slug: 'br-430', model: 'BR 430' },
+  { slug: 'fs-108', model: 'FS 108' },
+  { slug: 'fs-111', model: 'FS 111' },
+  { slug: 'fs-74', model: 'FS 74' },
+  { slug: 'fs-75', model: 'FS 75' },
+  { slug: 'fs-76', model: 'FS 76' },
+  { slug: 'fs-91', model: 'FS 91' },
+  { slug: 'hs-75', model: 'HS 75' },
+  { slug: 'hs-80', model: 'HS 80' },
+  { slug: 'ts-460', model: 'TS 460' }
 ].map(entry => Object.freeze(entry)));
 
 /**
@@ -142,6 +226,24 @@ export const DE12_MODEL_SLUGS = Object.freeze([
   'ts-700', 'ts-800', 'ms-231', 'ms-381', '070', 'ts-350', 'ts-400', 'sr-420',
   'br-420', '034', 'ms-200', 'br-380', 'ms-340', 'ms-360', 'ts-360', 'br-340',
   'sr-340', 'sr-400', 'ht-131'
+]);
+
+/**
+ * The DE-13 batch on its own. It closes the German coverage gap: every model
+ * below already had a documented catalog and German direct offers, but no
+ * German page. The order follows the number of parts that gain their first
+ * German buy option (`scripts/de13_coverage_completion.mjs`).
+ */
+export const DE13_MODEL_SLUGS = Object.freeze([
+  'ms-880', 'ms-462', 'fs-160', 'fs-180', 'fs-220', 'fs-280', 'fs-45', 'ms-201-t',
+  'ms-271', 'ms-291', 'br-450', 'hl-45', 'ms-280', '084', 'sh-55', 'bg-55', 'fs-460',
+  'fs-55-r', 'fs-65', 'hs-82-r', 'ms-270', 'ms-391', 'fs-550', 'fs-96', 'ms-172',
+  'ms-172-c-be', 'ms-311', 'sh-85', 'bg-45', 'bg-85', 'fs-500', 'fs-61', 'ms-162',
+  '051', 'br-700', 'ms-181', 'ms-881', 'ts-510', 'ts-760', '048', 'bg-60', 'fs-420',
+  'fs-86', 'ms-171', 'ms-400', '042', 'fs-106', 'fs-66', 'fs-72', 'fs-81', 'km-131',
+  'ms-182', 'ms-212', '025', '028', 'br-350', 'fs-202', 'fs-51', 'fs-52', 'fs-62',
+  'fs-88', 'hs-46', 'hs-60', 'hs-61', 'km-85', 'ms-500i', '056', 'br-430', 'fs-108',
+  'fs-111', 'fs-74', 'fs-75', 'fs-76', 'fs-91', 'hs-75', 'hs-80', 'ts-460'
 ]);
 
 /**
