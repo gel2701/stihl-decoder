@@ -16,8 +16,8 @@ Peildatum: 11 december 2026. Afhankelijk van open PR #297; aparte featurebranch 
 | Overgebleven NEEDS_EVIDENCE | 576; 574 missen controleerbare productpagina én merk, 203 missen DE-leveringsbewijs; redenen kunnen overlappen |
 | Bestaande ACTIVE behouden | 3.446 (1.617 NL, 1.829 DE), registry ongewijzigd |
 | Verklaring verschil van 18 ACTIVE | Fase 110: 3.464; Wave 5: +16; Wave 6: −77 onjuiste matches en +25; Wave 7: +18; saldo 3.446 |
-| CI-status | Te bepalen na PR |
-| PR-nummer | Te bepalen na PR |
+| CI-status | Geen PR-CI op featurebranch-base; gerichte lokale gate/tests geslaagd, volledige CI nog niet uitgevoerd op PR #301 |
+| PR-nummer | #301 (gestapeld op #297) |
 
 ## Bewijsroutes en beleidsgrens
 
