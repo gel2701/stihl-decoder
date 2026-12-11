@@ -1,0 +1,116 @@
+{
+  "schema_version": "wave8d-model-scaling-run-v1",
+  "batch_id": "wave8d_de_check",
+  "generated_at": "2026-12-11T01:25:03.128Z",
+  "production_snapshot": {
+    "generated_at": "2026-12-11T01:24:57.863Z",
+    "buyable_parts": 6612,
+    "ebay_active_parts": 4864,
+    "ebay_active_offers": 11330
+  },
+  "quota": {
+    "before": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 4950,
+      "limit": 5000,
+      "remaining": 50,
+      "reset": "2026-12-11T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "after": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 4950,
+      "limit": 5000,
+      "remaining": 50,
+      "reset": "2026-12-11T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "safety_margin": 45
+  },
+  "budget": {
+    "max_calls": 5,
+    "usable_calls": 5,
+    "used": 4
+  },
+  "stopped": null,
+  "totals": {
+    "calls": 4,
+    "new_first_links": 0,
+    "calls_per_first_link": null,
+    "enrich_calls": 1
+  },
+  "strategy": {
+    "calls": 4,
+    "items_seen": 600,
+    "candidates": 2,
+    "unique_parts": 2,
+    "evaluated": 2,
+    "accept": 0,
+    "review": 2,
+    "reject": 0,
+    "enrich_calls": 1,
+    "first_links": 0,
+    "calls_per_first_link": null
+  },
+  "models": [
+    {
+      "model": "BR 600",
+      "calls": 1,
+      "items_seen": 200,
+      "candidates": 0,
+      "evaluated": 0,
+      "accept": 0,
+      "review": 0,
+      "reject": 0,
+      "first_links": 0,
+      "units": 1,
+      "calls_per_first_link": null
+    },
+    {
+      "model": "MS 660",
+      "calls": 1,
+      "items_seen": 200,
+      "candidates": 0,
+      "evaluated": 0,
+      "accept": 0,
+      "review": 0,
+      "reject": 0,
+      "first_links": 0,
+      "units": 1,
+      "calls_per_first_link": null
+    },
+    {
+      "model": "FS 45",
+      "calls": 2,
+      "items_seen": 200,
+      "candidates": 2,
+      "evaluated": 2,
+      "accept": 0,
+      "review": 2,
+      "reject": 0,
+      "first_links": 0,
+      "units": 1,
+      "calls_per_first_link": null
+    }
+  ],
+  "search_variants": [
+    {
+      "variant": "MODEL_DEEP|EBAY_DE|offset_200",
+      "calls": 3,
+      "items_seen": 600,
+      "candidates": 2,
+      "first_links": 0,
+      "calls_per_first_link": null
+    }
+  ],
+  "missing_parts_before": 11774,
+  "new_first_link_parts": [],
+  "needs_evidence_seen": 2,
+  "store": {
+    "active": 8700,
+    "nl": 6281,
+    "de": 2419
+  }
+}
