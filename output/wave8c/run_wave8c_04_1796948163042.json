@@ -1,0 +1,277 @@
+{
+  "schema_version": "wave8c-activation-run-v1",
+  "batch_id": "wave8c_04",
+  "generated_at": "2026-12-11T00:16:03.042Z",
+  "production_snapshot": {
+    "generated_at": "2026-12-11T00:12:08.890Z",
+    "buyable_parts": 6574,
+    "ebay_active_parts": 4826
+  },
+  "quota_before": {
+    "api": "Browse",
+    "resource": "buy.browse",
+    "count": 3870,
+    "limit": 5000,
+    "remaining": 1130,
+    "reset": "2026-12-11T08:00:00.000Z",
+    "time_window_seconds": 86400
+  },
+  "budget": {
+    "max_calls": 320,
+    "usable_calls": 320,
+    "safety_margin": 500,
+    "used": 320
+  },
+  "stopped": "PART_LADDER_BUDGET_REACHED",
+  "totals": {
+    "calls": 320,
+    "new_first_links": 11,
+    "calls_per_first_link": 29.09
+  },
+  "strategies": {
+    "MODEL_SWEEP": {
+      "calls": 52,
+      "items_seen": 4878,
+      "part_numbers_found": 143,
+      "unique_parts": 63,
+      "evaluated": 138,
+      "accept": 11,
+      "review": 95,
+      "reject": 32,
+      "enrich_calls": 120,
+      "first_links": 11,
+      "reasons": {
+        "CONFLICTING_MPN": 18,
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 95,
+        "BUNDLE_OR_KIT": 14
+      },
+      "calls_per_first_link": 4.73
+    },
+    "PART_LADDER": {
+      "calls": 80,
+      "items_seen": 0,
+      "part_numbers_found": 0,
+      "unique_parts": 0,
+      "evaluated": 0,
+      "accept": 0,
+      "review": 0,
+      "reject": 0,
+      "enrich_calls": 0,
+      "first_links": 0,
+      "reasons": {},
+      "calls_per_first_link": null
+    },
+    "SERVICE_KITS": {
+      "calls": 68,
+      "items_seen": 3,
+      "part_numbers_found": 3,
+      "unique_parts": 0,
+      "evaluated": 3,
+      "accept": 0,
+      "review": 3,
+      "reject": 0,
+      "enrich_calls": 0,
+      "first_links": 0,
+      "reasons": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 3
+      },
+      "calls_per_first_link": null
+    }
+  },
+  "variants": {
+    "OEM_FORMATTED": {
+      "calls": 14,
+      "items_seen": 0,
+      "part_numbers_found": 0,
+      "unique_parts": 0,
+      "evaluated": 0,
+      "accept": 0,
+      "review": 0,
+      "reject": 0,
+      "enrich_calls": 0,
+      "first_links": 0,
+      "reasons": {},
+      "disabled_reason": null,
+      "calls_per_first_link": null
+    },
+    "OEM_COMPACT": {
+      "calls": 14,
+      "items_seen": 0,
+      "part_numbers_found": 0,
+      "unique_parts": 0,
+      "evaluated": 0,
+      "accept": 0,
+      "review": 0,
+      "reject": 0,
+      "enrich_calls": 0,
+      "first_links": 0,
+      "reasons": {},
+      "disabled_reason": null,
+      "calls_per_first_link": null
+    },
+    "OEM_STIHL": {
+      "calls": 14,
+      "items_seen": 0,
+      "part_numbers_found": 0,
+      "unique_parts": 0,
+      "evaluated": 0,
+      "accept": 0,
+      "review": 0,
+      "reject": 0,
+      "enrich_calls": 0,
+      "first_links": 0,
+      "reasons": {},
+      "disabled_reason": null,
+      "calls_per_first_link": null
+    },
+    "NAME_NL": {
+      "calls": 14,
+      "items_seen": 0,
+      "part_numbers_found": 0,
+      "unique_parts": 0,
+      "evaluated": 0,
+      "accept": 0,
+      "review": 0,
+      "reject": 0,
+      "enrich_calls": 0,
+      "first_links": 0,
+      "reasons": {},
+      "disabled_reason": null,
+      "calls_per_first_link": null
+    },
+    "NAME_DE": {
+      "calls": 12,
+      "items_seen": 0,
+      "part_numbers_found": 0,
+      "unique_parts": 0,
+      "evaluated": 0,
+      "accept": 0,
+      "review": 0,
+      "reject": 0,
+      "enrich_calls": 0,
+      "first_links": 0,
+      "reasons": {},
+      "disabled_reason": null,
+      "calls_per_first_link": null
+    },
+    "NAME_EN": {
+      "calls": 12,
+      "items_seen": 0,
+      "part_numbers_found": 0,
+      "unique_parts": 0,
+      "evaluated": 0,
+      "accept": 0,
+      "review": 0,
+      "reject": 0,
+      "enrich_calls": 0,
+      "first_links": 0,
+      "reasons": {},
+      "disabled_reason": null,
+      "calls_per_first_link": null
+    }
+  },
+  "model_sweeps": [
+    {
+      "model_id": "fs_360",
+      "model_name": "FS 360",
+      "missing_parts": 181
+    },
+    {
+      "model_id": "bt_360",
+      "model_name": "BT 360",
+      "missing_parts": 131
+    },
+    {
+      "model_id": "fs_510",
+      "model_name": "FS 510",
+      "missing_parts": 125
+    },
+    {
+      "model_id": "fs_560",
+      "model_name": "FS 560",
+      "missing_parts": 124
+    },
+    {
+      "model_id": "fr_460",
+      "model_name": "FR 460",
+      "missing_parts": 120
+    },
+    {
+      "model_id": "fs_561",
+      "model_name": "FS 561",
+      "missing_parts": 120
+    },
+    {
+      "model_id": "ts_350",
+      "model_name": "TS 350",
+      "missing_parts": 116
+    },
+    {
+      "model_id": "ms_362",
+      "model_name": "MS 362",
+      "missing_parts": 111
+    },
+    {
+      "model_id": "ht_131",
+      "model_name": "HT 131",
+      "missing_parts": 109
+    },
+    {
+      "model_id": "fs_550",
+      "model_name": "FS 550",
+      "missing_parts": 107
+    },
+    {
+      "model_id": "fs_500",
+      "model_name": "FS 500",
+      "missing_parts": 106
+    },
+    {
+      "model_id": "bt_131",
+      "model_name": "BT 131",
+      "missing_parts": 104
+    },
+    {
+      "model_id": "fs_461",
+      "model_name": "FS 461",
+      "missing_parts": 104
+    },
+    {
+      "model_id": "fs_491",
+      "model_name": "FS 491",
+      "missing_parts": 103
+    }
+  ],
+  "accepted_parts": [
+    "41397917201",
+    "41800300411",
+    "41160071051",
+    "41801290906",
+    "43116802350",
+    "43137910300",
+    "43111622300",
+    "41801829600",
+    "41491822800",
+    "44046823107",
+    "41477901325"
+  ],
+  "needs_evidence_saved": 72,
+  "new_first_link_parts": [
+    "41397917201",
+    "41800300411",
+    "41160071051",
+    "41801290906",
+    "43116802350",
+    "43137910300",
+    "43111622300",
+    "41801829600",
+    "41491822800",
+    "44046823107",
+    "41477901325"
+  ],
+  "store": {
+    "active": 8598,
+    "nl": 6180,
+    "de": 2418
+  }
+}

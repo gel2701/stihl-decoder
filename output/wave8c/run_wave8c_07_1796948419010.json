@@ -1,0 +1,183 @@
+{
+  "schema_version": "wave8c-activation-run-v1",
+  "batch_id": "wave8c_07",
+  "generated_at": "2026-12-11T00:20:19.010Z",
+  "production_snapshot": {
+    "generated_at": "2026-12-11T00:19:19.328Z",
+    "buyable_parts": 6574,
+    "ebay_active_parts": 4826
+  },
+  "quota_before": {
+    "api": "Browse",
+    "resource": "buy.browse",
+    "count": 4310,
+    "limit": 5000,
+    "remaining": 690,
+    "reset": "2026-12-11T08:00:00.000Z",
+    "time_window_seconds": 86400
+  },
+  "budget": {
+    "max_calls": 170,
+    "usable_calls": 170,
+    "safety_margin": 500,
+    "used": 96
+  },
+  "stopped": "PART_LADDER_BUDGET_REACHED",
+  "totals": {
+    "calls": 96,
+    "new_first_links": 1,
+    "calls_per_first_link": 96
+  },
+  "strategies": {
+    "MODEL_SWEEP": {
+      "calls": 46,
+      "items_seen": 4600,
+      "part_numbers_found": 63,
+      "unique_parts": 38,
+      "evaluated": 63,
+      "accept": 1,
+      "review": 48,
+      "reject": 14,
+      "enrich_calls": 50,
+      "first_links": 1,
+      "reasons": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 48,
+        "BUNDLE_OR_KIT": 13,
+        "CONFLICTING_MPN": 1
+      },
+      "calls_per_first_link": 46
+    },
+    "PART_LADDER": {
+      "calls": 0,
+      "items_seen": 0,
+      "part_numbers_found": 0,
+      "unique_parts": 0,
+      "evaluated": 0,
+      "accept": 0,
+      "review": 0,
+      "reject": 0,
+      "enrich_calls": 0,
+      "first_links": 0,
+      "reasons": {},
+      "calls_per_first_link": null
+    },
+    "SERVICE_KITS": {
+      "calls": 0,
+      "items_seen": 0,
+      "part_numbers_found": 0,
+      "unique_parts": 0,
+      "evaluated": 0,
+      "accept": 0,
+      "review": 0,
+      "reject": 0,
+      "enrich_calls": 0,
+      "first_links": 0,
+      "reasons": {},
+      "calls_per_first_link": null
+    },
+    "EVIDENCE_RECOVERY": {
+      "calls": 0,
+      "items_seen": 0,
+      "part_numbers_found": 0,
+      "unique_parts": 0,
+      "evaluated": 0,
+      "accept": 0,
+      "review": 0,
+      "reject": 0,
+      "enrich_calls": 0,
+      "first_links": 0,
+      "reasons": {},
+      "calls_per_first_link": null
+    }
+  },
+  "variants": {},
+  "model_sweeps": [
+    {
+      "model_id": "ms_211",
+      "model_name": "MS 211",
+      "missing_parts": 51
+    },
+    {
+      "model_id": "ms_231",
+      "model_name": "MS 231",
+      "missing_parts": 65
+    },
+    {
+      "model_id": "ms_251",
+      "model_name": "MS 251",
+      "missing_parts": 69
+    },
+    {
+      "model_id": "ms_271",
+      "model_name": "MS 271",
+      "missing_parts": 35
+    },
+    {
+      "model_id": "ms_291",
+      "model_name": "MS 291",
+      "missing_parts": 52
+    },
+    {
+      "model_id": "ms_311",
+      "model_name": "MS 311",
+      "missing_parts": 47
+    },
+    {
+      "model_id": "ms_391",
+      "model_name": "MS 391",
+      "missing_parts": 44
+    },
+    {
+      "model_id": "ms_441",
+      "model_name": "MS 441",
+      "missing_parts": 94
+    },
+    {
+      "model_id": "ms_461",
+      "model_name": "MS 461",
+      "missing_parts": 46
+    },
+    {
+      "model_id": "ms_661",
+      "model_name": "MS 661",
+      "missing_parts": 64
+    },
+    {
+      "model_id": "ms_881",
+      "model_name": "MS 881",
+      "missing_parts": 87
+    },
+    {
+      "model_id": "ts_420",
+      "model_name": "TS 420",
+      "missing_parts": 58
+    },
+    {
+      "model_id": "hs_87",
+      "model_name": "HS 87",
+      "missing_parts": 85
+    },
+    {
+      "model_id": "bg_86",
+      "model_name": "BG 86",
+      "missing_parts": 37
+    },
+    {
+      "model_id": "sh_86",
+      "model_name": "SH 86",
+      "missing_parts": 33
+    }
+  ],
+  "accepted_parts": [
+    "42376405806"
+  ],
+  "needs_evidence_saved": 42,
+  "new_first_link_parts": [
+    "42376405806"
+  ],
+  "store": {
+    "active": 8606,
+    "nl": 6187,
+    "de": 2419
+  }
+}

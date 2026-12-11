@@ -1,0 +1,75 @@
+{
+  "schema_version": "wave8c-baseline-v1",
+  "generated_at": "2026-12-11T00:01:45.467Z",
+  "production": {
+    "source": "https://www.stihldecoder.nl/api/database-monitor/buyable-parts.json",
+    "generated_at": "2026-12-11T00:01:43.906Z",
+    "unique_buyable_parts": 6574,
+    "amazon_active_parts": 2171,
+    "ebay_active_parts": 4826,
+    "amazon_active_offers": 3446,
+    "ebay_active_offers": 11292,
+    "buyable_part_numbers": 6574
+  },
+  "coverage": {
+    "catalog_parts": 18480,
+    "combined_parts_with_buy_option": 6574,
+    "ebay_published_direct_offers": 11292
+  },
+  "store": {
+    "path": "data/affiliate/ebay_offers.json",
+    "active_offers": 8568,
+    "active_unique_parts": null,
+    "by_marketplace": {
+      "EBAY_NL": 6160,
+      "EBAY_DE": 2408
+    }
+  },
+  "ebay_quota": {
+    "measured_at": "2026-12-11T00:01:44.885Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 2940,
+        "limit": 5000,
+        "remaining": 2060,
+        "reset": "2026-12-11T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-11T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 2940,
+      "limit": 5000,
+      "remaining": 2060,
+      "reset": "2026-12-11T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-11T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-11T08:00:00.000Z",
+    "error": null
+  }
+}
