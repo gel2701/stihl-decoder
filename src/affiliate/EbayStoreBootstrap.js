@@ -34,6 +34,7 @@ import {
   saveEbayOfferStoreStreaming,
   streamEbayOfferRecords
 } from './EbayOfferStore.js';
+import { loadNeedsEvidenceLedger, saveNeedsEvidenceLedger } from './NeedsEvidenceLedger.js';
 
 const norm = (part) => PartNormalizer.normalizePartNumber(part);
 
@@ -144,5 +145,44 @@ export function reconcileEbayStoreFromArchive(options = {}) {
     verified_active_after: afterSummary.active,
     verified_delta: afterSummary.active - beforeSummary.active,
     verified
+  };
+}
+
+/**
+ * Wave 8E — publish committed NEEDS_EVIDENCE candidates into the persistent
+ * ledger. Candidates are evidence only: this bootstrap never touches the offer
+ * store and never activates anything.
+ *
+ * @param {Object} [options]
+ * @param {string} options.archivePath committed ledger (repository copy)
+ * @param {string} options.storePath ledger the runners read and write
+ * @returns {{ applied: boolean, reason?: string, archive_candidates?: number, added?: number, total_after?: number }}
+ */
+export function reconcileNeedsEvidenceLedgerFromArchive(options = {}) {
+  const archivePath = options.archivePath;
+  const storePath = options.storePath;
+  if (!archivePath || !storePath) return { applied: false, reason: 'PATHS_MISSING' };
+  if (path.resolve(archivePath) === path.resolve(storePath)) return { applied: false, reason: 'SAME_STORE' };
+  if (!fs.existsSync(archivePath)) return { applied: false, reason: 'NO_ARCHIVE' };
+  const archive = loadNeedsEvidenceLedger(archivePath);
+  if (!archive.item_count) return { applied: false, reason: 'ARCHIVE_EMPTY' };
+  const store = loadNeedsEvidenceLedger(storePath);
+  let added = 0;
+  for (const [key, record] of Object.entries(archive.items)) {
+    // The persistent ledger is newer than the committed copy; never overwrite
+    // a record that already lives on the disk (it may be RECOVERED by now).
+    if (store.items[key]) continue;
+    store.items[key] = record;
+    added += 1;
+  }
+  if (added === 0) {
+    return { applied: false, reason: 'ALREADY_IN_SYNC', archive_candidates: archive.item_count };
+  }
+  saveNeedsEvidenceLedger(store, storePath);
+  return {
+    applied: true,
+    archive_candidates: archive.item_count,
+    added,
+    total_after: Object.keys(store.items).length
   };
 }

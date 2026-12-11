@@ -22,9 +22,16 @@
  * merge. Nothing is loosened. Production-first: a part that live production
  * already sells is never searched or published again.
  *
+ * Wave 8E additions (same runner, same engine):
+ *  - every REVIEW candidate is written to the persistent NEEDS_EVIDENCE ledger
+ *    with a raw item snapshot, so it is never lost again,
+ *  - the Wave 8E priority models are searched first,
+ *  - the day quota is split 75% model sweep / 20% evidence completion (getItem
+ *    for stored candidates) / 5% new search variants, measured per batch.
+ *
  * Usage:
  *   EBAY_ENABLED=true node scripts/wave8d_model_scaling.mjs \
- *     --max-calls 420 --safety-margin 60 --batch-id wave8d_01
+ *     --max-calls 4000 --safety-margin 100 --batch-id wave8e_01
  */
 
 import fs from 'node:fs';
@@ -37,6 +44,14 @@ import { EbayHighVolumeEngine } from '../src/affiliate/EbayHighVolumeEngine.js';
 import { extractPartNumbers } from '../src/affiliate/OfferEvidenceMatcher.js';
 import { ebayOfferKey, loadEbayStoreSummary, saveEbayOfferStoreStreaming } from '../src/affiliate/EbayOfferStore.js';
 import { getEbayOfferStorePath } from '../src/affiliate/AffiliateStoragePaths.js';
+import {
+  buildCandidateRecord,
+  loadNeedsEvidenceLedger,
+  markRecovered,
+  saveNeedsEvidenceLedger,
+  summarizeLedger,
+  upsertCandidate
+} from '../src/affiliate/NeedsEvidenceLedger.js';
 
 const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -47,6 +62,9 @@ const COVERAGE_FILE = process.env.WAVE8D_COVERAGE_FILE || path.join(OUT, 'covera
 
 // Extra commercial attention requested in Wave 8C (GSC priority queue).
 const GSC_PRIORITY = ['BR 600', 'MS 660', 'FS 45', 'HSA 45', 'MS 261', 'FS 55', 'MS 250', 'MS 180'];
+// Wave 8E: explicit order for models that measured first buy links before.
+const WAVE8E_PRIORITY = ['SR 450', 'MS 151', 'HS 46', 'TS 460', 'BT 360', 'MS 150', 'SR 320', 'HS 56', 'MM 55', 'TS 760'];
+const PRIORITY_MODELS = [...new Set([...WAVE8E_PRIORITY, ...GSC_PRIORITY])];
 
 const arg = (flag, def = null) => {
   const i = process.argv.indexOf(flag);
@@ -163,6 +181,9 @@ async function main() {
   const stallLimit = Number(arg('--stall-limit', '25'));
   const deOnly = process.argv.includes('--de-only');
   const publish = !process.argv.includes('--no-publish');
+  const waveTag = arg('--wave', '8E');
+  const evidenceShare = Number(arg('--evidence-share', '0.2'));
+  const variantShare = Number(arg('--variant-share', '0.05'));
 
   const buyable = await fetchJson(BUYABLE_URL);
   const productionParts = new Set((buyable.buyable_part_numbers || []).map(compact).filter(Boolean));
@@ -197,7 +218,7 @@ async function main() {
     for (const name of names) gapsByModel.set(name, (gapsByModel.get(name) || 0) + 1);
   }
   const priorityRank = name => {
-    const idx = GSC_PRIORITY.indexOf(String(name).toUpperCase());
+    const idx = PRIORITY_MODELS.indexOf(String(name).toUpperCase());
     return idx === -1 ? 99 : idx;
   };
   const modelTargets = [...gapsByModel.entries()]
@@ -214,8 +235,18 @@ async function main() {
     return;
   }
 
+  // Wave 8E quota slices. The evidence slice pays getItem for stored candidates;
+  // the variant slice keeps a small sample of new query forms. The rest is the
+  // proven model sweep.
+  const evidenceBudget = Math.max(0, Math.min(maxEnrichments, Math.floor(usable * evidenceShare)));
+  const variantBudget = Math.max(0, Math.floor(usable * variantShare));
+  let variantCalls = 0;
+
   const engine = new EbayHighVolumeEngine({ apiClient: client, marketplaces: ['EBAY_NL', 'EBAY_DE'], batchDelayMs: 0 });
   const strategy = emptyStrategy();
+  const ledgerPath = process.env.NEEDS_EVIDENCE_LEDGER_PATH || undefined;
+  const ledger = loadNeedsEvidenceLedger(ledgerPath);
+  let persistedCandidates = 0;
   const coverageUnits = loadCoverage();
   const acceptedParts = new Set();
   const acceptedKeys = new Set();
@@ -259,12 +290,13 @@ async function main() {
       match_type: verdict.match_type,
       decision: 'ACCEPT',
       status: 'ACTIVE',
-      evidence: { ...(verdict.offer.evidence || {}), strategy: 'MODEL_SWEEP', wave: '8D' },
+      evidence: { ...(verdict.offer.evidence || {}), strategy: 'MODEL_SWEEP', wave: waveTag },
       first_seen_at: new Date().toISOString(),
-      source: 'WAVE8D_MODEL_SWEEP'
+      source: `WAVE${waveTag}_MODEL_SWEEP`
     });
     acceptedKeys.add(key);
     acceptedParts.add(pn);
+    markRecovered(ledger, { part_number: pn, marketplace }, { store_key: key, note: 'ACTIVATED_BY_MODEL_SWEEP' });
     strategy.accept += 1;
     strategy._parts.add(pn);
     strategy._links.add(pn);
@@ -274,7 +306,7 @@ async function main() {
     return true;
   }
 
-  async function evaluateModelCandidate(name, pn, item, marketplace) {
+  async function evaluateModelCandidate(name, pn, item, marketplace, searchSource) {
     const meta = catalogParts.get(pn);
     const classification = engine.classifyPart(pn, [{
       part_number: pn,
@@ -288,7 +320,7 @@ async function main() {
     let verdict = engine.evaluateOffer(item, pn, classification);
     // A title-only match is not proof: fetch the listing detail once and let the
     // existing evaluator decide again with the seller-declared MPN/GTIN.
-    if (verdict.decision === 'REVIEW' && enrichments < maxEnrichments && calls + 1 < usable
+    if (verdict.decision === 'REVIEW' && enrichments < evidenceBudget && calls + 1 < usable
       && Array.isArray(verdict.evidence_gaps) && verdict.evidence_gaps.includes('LISTING_MPN')) {
       enrichments += 1;
       calls += 1;
@@ -311,7 +343,20 @@ async function main() {
     strategy[verdict.decision === 'REVIEW' ? 'review' : 'reject'] += 1;
     target[verdict.decision === 'REVIEW' ? 'review' : 'reject'] += 1;
     const key = ebayOfferKey(item.item_id, marketplace, pn);
-    if (verdict.decision === 'REVIEW' && !activeKeys.has(key)) pendingKeys.add(key);
+    if (verdict.decision === 'REVIEW' && !activeKeys.has(key)) {
+      pendingKeys.add(key);
+      const stored = upsertCandidate(ledger, buildCandidateRecord({
+        part_number: pn,
+        marketplace,
+        item,
+        verdict,
+        model_compatibility: modelsByPart.get(pn) || [],
+        search_source: searchSource,
+        batch_id: batchId
+      }));
+      if (stored) persistedCandidates += 1;
+      if (persistedCandidates % 25 === 0) saveNeedsEvidenceLedger(ledger, ledgerPath);
+    }
   }
 
   function parseCandidates(summaries) {
@@ -344,6 +389,7 @@ async function main() {
     target.calls += 1;
     target.units += 1;
     variant.calls += 1;
+    if (unit.kind === 'PART_TERM') variantCalls += 1;
     const res = await client.searchSweep({ query: unit.query, marketplace: unit.marketplace, limit: pageSize, offset: unit.offset });
     if (!res.success) {
       stopReason = res.http_status === 429 ? 'RATE_LIMITED' : `SWEEP_FAILED: ${(res.errors || []).join(' | ')}`;
@@ -364,7 +410,7 @@ async function main() {
     for (const candidate of candidates) {
       if (calls >= usable) { stopReason = 'CALL_BUDGET_REACHED'; break; }
       if (partBoughtNow(candidate.part_number)) continue;
-      await evaluateModelCandidate(name, candidate.part_number, candidate.item, unit.marketplace);
+      await evaluateModelCandidate(name, candidate.part_number, candidate.item, unit.marketplace, `${unit.query}@${unit.offset}|${unit.kind}|${batchId}`);
     }
     const newLinks = strategy._links.size - linksBefore;
     variant.first_links += newLinks;
@@ -404,6 +450,10 @@ async function main() {
     const units = buildUnits(name, coverageUnits);
     for (const unit of units) {
       if (calls >= usable || stopReason) break;
+      if (unit.kind === 'PART_TERM' && variantCalls >= variantBudget) {
+        coverageUnits[`${name}|${unit.marketplace}|${unit.query}|${unit.offset}`] = 'deferred_variant_budget';
+        continue;
+      }
       if (unit.kind === 'MODEL_DEEP' && seenTotal > 0 && unit.offset >= seenTotal) {
         coverageUnits[`${name}|${unit.marketplace}|${unit.query}|${unit.offset}`] = 'beyond_total';
         continue;
@@ -446,6 +496,7 @@ async function main() {
     calls_per_first_link: entry.first_links ? Number((entry.calls / entry.first_links).toFixed(2)) : null
   }));
   fs.writeFileSync(COVERAGE_FILE, `${JSON.stringify({ updated_at: new Date().toISOString(), units: coverageUnits }, null, 2)}\n`);
+  const ledgerSaved = saveNeedsEvidenceLedger(ledger, ledgerPath);
 
   const payload = {
     schema_version: 'wave8d-model-scaling-run-v1',
@@ -473,6 +524,21 @@ async function main() {
     strategy,
     models: modelRows,
     search_variants: variantRows,
+    quota_allocation: {
+      wave: waveTag,
+      shares: {
+        model_sweep: Number((1 - evidenceShare - variantShare).toFixed(2)),
+        evidence_recovery: evidenceShare,
+        new_variants: variantShare
+      },
+      budgets: { usable_calls: usable, evidence_calls: evidenceBudget, variant_calls: variantBudget },
+      used: { enrich_calls: enrichments, variant_calls: variantCalls }
+    },
+    needs_evidence_ledger: {
+      persisted: Object.keys(ledgerSaved.items || {}).length,
+      batch_persisted: persistedCandidates,
+      stats: summarizeLedger(ledgerSaved)
+    },
     missing_parts_before: missingParts.size,
     new_first_link_parts: newFirstLinks,
     needs_evidence_seen: pendingKeys.size,
