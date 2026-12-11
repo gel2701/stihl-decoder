@@ -230,10 +230,38 @@ rapport noemt nu de definitie bij elk cijfer.
 
 ## 13. Productiemeting
 
-Zie de sectie onderaan dit rapport na de deploy. De meting controleert twaalf
-nieuwe modelpagina's, twaalf onderdelenpagina's en zes onderdeelnummerspagina's
-uit de 281, plus de Duitse sitemap, hreflang, canonical, koopknoppen,
-affiliateparameters en de Nederlandse regressie.
+Gemeten op productiecommit **d246854** met `npm run verify:de13`
+(`data/affiliate/de13_production_verification.json`): **24 van 24 checks
+groen**.
+
+- 12 nieuwe modelpagina's en 12 nieuwe onderdelenpagina's: HTTP 200, geen
+  redirect, `index, follow`, self-canonical, wederzijdse hreflang met de
+  Nederlandse tweeling, één H1 met de machinenaam, minstens twee verwante
+  modellen.
+- 462 directe Amazon.de-links met `tag=srihldecode00-21` en 2.575 eBay.de-links
+  op de 12 onderdelenpagina's. Geen Nederlandse tag en geen Amazon.nl-link.
+- 6 onderdeelnummerspagina's uit de 281: HTTP 200, een directe Duitse koopoptie,
+  en de compatibiliteitslijst noemt alleen bewezen modellen
+  (`1123 400 1207` → MS 210, MS 230, MS 250; `0000 930 2246` → geen
+  machineclaim).
+- `/de/sitemap.xml`: 297 URL's, alleen `/de/`-paden, alle steekproefpagina's
+  erin. `/sitemap-nl.xml`: 4.333 URL's, 0 `/de/`-URL's.
+- Nederlandse pagina's (`/`, `/kettingzagen/ms-880/`, `/kettingzagen/ms-170/`):
+  HTTP 200 met Nederlandse tag en Amazon.nl-link.
+
+Mobiel (390 px, cloud-browser) op productie:
+
+- `/de/kettingzagen/ms-880/ersatzteile/`: 49 Amazon.de- en 38 eBay.de-knoppen,
+  knophoogte 44 px, geen horizontale overflow, "Lieferung nach Deutschland
+  bestätigt" zichtbaar, 276 onderdeelrijen.
+- `/de/ersatzteil/11234001207/`: 1 directe Amazon.de-knop, compatibele modellen
+  MS 210, MS 230 en MS 250 gelinkt, geen overflow.
+
+Schermafbeeldingen: `artifacts/de13-production-ms-880-mobile.png`,
+`artifacts/de13-production-ms-880-buttons-mobile.png` (kooprijen met
+"Bestätigte Kompatibilität", "Lieferung nach Deutschland bestätigt" en twee
+koopknoppen), `artifacts/de13-production-part-compat-mobile.png` en
+`artifacts/de13-production-part-11234001207-mobile.png`.
 
 ## Wat bewust niet is gedaan
 
