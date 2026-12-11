@@ -80,6 +80,12 @@ export function collectShippingDestinations(shippingOptions = []) {
   const costs = {};
   for (const option of (Array.isArray(shippingOptions) ? shippingOptions : [])) {
     if (!option || typeof option !== 'object') continue;
+    // Wave 8F: for calculated shipping eBay omits `shipToLocations` and instead
+    // states where it calculated the estimate: `shipToLocationUsedForEstimate`.
+    // That is listing-level proof that eBay can deliver this item to that
+    // country, so it is read here as a destination (never invented).
+    const estimate = option.shipToLocationUsedForEstimate;
+    const estimateCountry = typeof estimate === 'string' ? estimate : estimate?.country;
     const locations = option.shipToLocations;
     const list = Array.isArray(locations)
       ? locations
@@ -95,6 +101,11 @@ export function collectShippingDestinations(shippingOptions = []) {
       if (!Object.prototype.hasOwnProperty.call(costs, code) || (cost !== null && (costs[code] === null || cost < costs[code]))) {
         costs[code] = cost;
       }
+    }
+    if (typeof estimateCountry === 'string' && estimateCountry.trim()) {
+      const code = estimateCountry.trim().toUpperCase();
+      if (!destinations.includes(code)) destinations.push(code);
+      if (!Object.prototype.hasOwnProperty.call(costs, code)) costs[code] = cost;
     }
   }
   return { destinations, costs };

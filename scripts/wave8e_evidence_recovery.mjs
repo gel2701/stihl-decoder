@@ -121,6 +121,10 @@ function itemFromSnapshot(record) {
     seller: { username: raw.seller_name || '' },
     condition: raw.condition || undefined,
     shipping_options: Array.isArray(raw.shipping_options) ? raw.shipping_options : [],
+    // Recorded NL delivery evidence from the search that produced the candidate.
+    shipping_evidence: raw.shipping_evidence && raw.shipping_evidence.confirmed === true
+      ? { browse_delivery: raw.shipping_evidence }
+      : undefined,
     aspects: Array.isArray(raw.aspects) ? raw.aspects : [],
     itemAffiliateWebUrl: raw.affiliate_url || ''
   };

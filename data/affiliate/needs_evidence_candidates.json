@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-11T09:07:04.431Z",
+  "updated_at": "2026-12-11T19:22:07.763Z",
   "policy": "CANDIDATES_ARE_KEPT_AS_NEEDS_EVIDENCE_AND_NEVER_PUBLISHED_AS_ACTIVE",
-  "item_count": 653,
+  "item_count": 662,
   "stats": {
-    "open": 619,
-    "recovered": 34,
-    "rejected": 0,
+    "open": 620,
+    "recovered": 40,
+    "rejected": 2,
     "stale": 0,
-    "total": 653,
+    "total": 662,
     "last_batch": null
   },
   "items": {
@@ -52,10 +52,14 @@
         "SHIPPING_NOT_CONFIRMED"
       ],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "NL"
       },
       "raw_item": {
@@ -80,12 +84,24 @@
         "shipping_options": [
           {
             "shippingServiceCode": "Autre livraison internationale standard",
+            "shippingCarrierCode": "Other",
             "type": "Standard Shipping",
-            "shipToLocations": [],
             "shippingCost": {
               "value": "15.75",
               "currency": "EUR"
-            }
+            },
+            "quantityUsedForEstimate": 1,
+            "minEstimatedDeliveryDate": "2026-12-21T10:00:00.000Z",
+            "maxEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
+            "shipToLocationUsedForEstimate": {
+              "postalCode": "1017AB",
+              "country": "NL"
+            },
+            "additionalShippingCostPerUnit": {
+              "value": "0.00",
+              "currency": "EUR"
+            },
+            "shippingCostType": "FIXED"
           }
         ],
         "aspects": [
@@ -122,14 +138,16 @@
       "last_reviewed_at": "2026-12-11T08:23:31.610Z",
       "review_count": 2,
       "recovery": {
-        "status": "OPEN",
+        "status": "RECOVERED",
         "attempts": 1,
         "last_attempt_at": "2026-12-11T08:23:31.610Z",
-        "last_decision": "REVIEW",
-        "recovered_at": null,
-        "store_key": null,
-        "note": null
-      }
+        "last_decision": "ACCEPT",
+        "recovered_at": "2026-12-11T19:14:18.695Z",
+        "store_key": "42440071022:EBAY_NL:v1|267660016958|0",
+        "note": "ACTIVATED_BY_SHIPPING_EVIDENCE:GET_ITEM_WITH_ZIP"
+      },
+      "evidence_strategy": "GET_ITEM_WITH_ZIP",
+      "evidence_at": "2026-12-11T19:14:19.964Z"
     },
     "EBAY_NL|v1|147540252728|0|42440873000": {
       "key": "EBAY_NL|v1|147540252728|0|42440873000",
@@ -433,10 +451,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "NL"
       },
       "raw_item": {
@@ -465,9 +487,22 @@
             "shippingCost": {
               "value": "28.24",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:20:52.462Z"
+        },
         "aspects": [
           {
             "name": "Brand",
@@ -492,11 +527,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL HS 151@400|MODEL_DEEP|wave8e_05",
-      "batch_id": "wave8e_05",
+      "search_source": "STIHL HS 151@600|MODEL_DEEP|wave8f_02",
+      "batch_id": "wave8f_02",
       "original_evidence_at": "2026-12-11T08:10:09.199Z",
-      "last_reviewed_at": "2026-12-11T09:04:21.362Z",
-      "review_count": 6,
+      "last_reviewed_at": "2026-12-11T19:20:52.926Z",
+      "review_count": 7,
       "recovery": {
         "status": "OPEN",
         "attempts": 1,
@@ -3835,10 +3870,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "NL"
       },
       "raw_item": {
@@ -3865,9 +3904,22 @@
             "shippingCost": {
               "value": "17.41",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:20:54.573Z"
+        },
         "aspects": [
           {
             "name": "Compatible Brand",
@@ -3896,11 +3948,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL HSA 130@400|MODEL_DEEP|wave8e_05",
-      "batch_id": "wave8e_05",
+      "search_source": "STIHL HSA 130@600|MODEL_DEEP|wave8f_02",
+      "batch_id": "wave8f_02",
       "original_evidence_at": "2026-12-11T08:11:08.997Z",
-      "last_reviewed_at": "2026-12-11T09:04:23.307Z",
-      "review_count": 5,
+      "last_reviewed_at": "2026-12-11T19:20:55.093Z",
+      "review_count": 6,
       "recovery": {
         "status": "OPEN",
         "attempts": 1,
@@ -7428,10 +7480,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "NL"
       },
       "raw_item": {
@@ -7449,7 +7505,7 @@
         },
         "seller_name": "hatch4045",
         "condition": "Open box",
-        "affiliate_url": "https://www.ebay.nl/itm/386997726081?_skw=STIHL+HT+134&hash=item5a1adcab81%3Ag%3A8YMAAOSwljhmP4yP&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7kcC2ne53wUgIrVx83B6WSZJdqsgMluRDN5Q9jjtbpP2qUGKxN%2FwtLAh4vWFl3aQt5pAHDDhi52Nbt8o7PfgmXwQW5f9gOpRYjj64CbkENIoz7DZXxExqE4QHKpOkP8iph2Fymu5zG0AyTHhaNjaR5zuLOoX%2Fz8uRAeuXkwSwOlvQO3vjL%2FLBBOO0cvwHxa7cD357AKyHxVP140d2mKO7RxGOP9QZYyEE1brw2IEGHdiaWzrTXa%2BqyBbyufXKm6blamZ%2BV6qA5R8jxEtKFxIz96dsHcR78MCtCjdeCdiyeMKg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.nl/itm/386997726081?_skw=STIHL+HT+134&hash=item5a1adcab81%3Ag%3A8YMAAOSwljhmP4yP&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "eBay International Shipping",
@@ -7458,9 +7514,22 @@
             "shippingCost": {
               "value": "52.73",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:15:41.138Z"
+        },
         "aspects": [
           {
             "name": "Brand",
@@ -7477,11 +7546,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL HT 134@600|MODEL_DEEP|wave8e_05",
-      "batch_id": "wave8e_05",
+      "search_source": "STIHL HT 134@800|MODEL_DEEP|wave8f_01",
+      "batch_id": "wave8f_01",
       "original_evidence_at": "2026-12-11T08:11:40.880Z",
-      "last_reviewed_at": "2026-12-11T09:01:33.121Z",
-      "review_count": 10,
+      "last_reviewed_at": "2026-12-11T19:15:41.499Z",
+      "review_count": 11,
       "recovery": {
         "status": "OPEN",
         "attempts": 1,
@@ -8319,10 +8388,14 @@
         "SHIPPING_NOT_CONFIRMED"
       ],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "NL"
       },
       "raw_item": {
@@ -8347,12 +8420,24 @@
         "shipping_options": [
           {
             "shippingServiceCode": "Autre livraison internationale standard",
+            "shippingCarrierCode": "Other",
             "type": "Standard Shipping",
-            "shipToLocations": [],
             "shippingCost": {
               "value": "15.75",
               "currency": "EUR"
-            }
+            },
+            "quantityUsedForEstimate": 1,
+            "minEstimatedDeliveryDate": "2026-12-21T10:00:00.000Z",
+            "maxEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
+            "shipToLocationUsedForEstimate": {
+              "postalCode": "1017AB",
+              "country": "NL"
+            },
+            "additionalShippingCostPerUnit": {
+              "value": "0.00",
+              "currency": "EUR"
+            },
+            "shippingCostType": "FIXED"
           }
         ],
         "aspects": [
@@ -8389,14 +8474,16 @@
       "last_reviewed_at": "2026-12-11T08:23:18.670Z",
       "review_count": 1,
       "recovery": {
-        "status": "OPEN",
+        "status": "RECOVERED",
         "attempts": 1,
         "last_attempt_at": "2026-12-11T08:23:18.670Z",
-        "last_decision": "REVIEW",
-        "recovered_at": null,
-        "store_key": null,
-        "note": null
-      }
+        "last_decision": "ACCEPT",
+        "recovered_at": "2026-12-11T19:14:19.639Z",
+        "store_key": "11477909100:EBAY_NL:v1|276011442002|0",
+        "note": "ACTIVATED_BY_SHIPPING_EVIDENCE:GET_ITEM_WITH_ZIP"
+      },
+      "evidence_strategy": "GET_ITEM_WITH_ZIP",
+      "evidence_at": "2026-12-11T19:14:19.638Z"
     },
     "EBAY_NL|v1|276841166889|0|11471413200": {
       "key": "EBAY_NL|v1|276841166889|0|11471413200",
@@ -8552,10 +8639,14 @@
         "SHIPPING_NOT_CONFIRMED"
       ],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "NL"
       },
       "raw_item": {
@@ -8579,12 +8670,24 @@
         "shipping_options": [
           {
             "shippingServiceCode": "Autre livraison internationale standard",
+            "shippingCarrierCode": "Other",
             "type": "Standard Shipping",
-            "shipToLocations": [],
             "shippingCost": {
               "value": "15.75",
               "currency": "EUR"
-            }
+            },
+            "quantityUsedForEstimate": 1,
+            "minEstimatedDeliveryDate": "2026-12-21T10:00:00.000Z",
+            "maxEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
+            "shipToLocationUsedForEstimate": {
+              "postalCode": "1017AB",
+              "country": "NL"
+            },
+            "additionalShippingCostPerUnit": {
+              "value": "0.00",
+              "currency": "EUR"
+            },
+            "shippingCostType": "FIXED"
           }
         ],
         "aspects": [
@@ -8617,14 +8720,16 @@
       "last_reviewed_at": "2026-12-11T08:23:18.367Z",
       "review_count": 1,
       "recovery": {
-        "status": "OPEN",
+        "status": "RECOVERED",
         "attempts": 1,
         "last_attempt_at": "2026-12-11T08:23:18.367Z",
-        "last_decision": "REVIEW",
-        "recovered_at": null,
-        "store_key": null,
-        "note": null
-      }
+        "last_decision": "ACCEPT",
+        "recovered_at": "2026-12-11T19:14:19.135Z",
+        "store_key": "41280302005:EBAY_NL:v1|274992962522|0",
+        "note": "ACTIVATED_BY_SHIPPING_EVIDENCE:GET_ITEM_WITH_ZIP"
+      },
+      "evidence_strategy": "GET_ITEM_WITH_ZIP",
+      "evidence_at": "2026-12-11T19:14:19.135Z"
     },
     "EBAY_NL|v1|178509875806|0|41344329300": {
       "key": "EBAY_NL|v1|178509875806|0|41344329300",
@@ -8669,10 +8774,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "NL"
       },
       "raw_item": {
@@ -8690,7 +8799,7 @@
         },
         "seller_name": "classic_parts_ireland",
         "condition": "Neu",
-        "affiliate_url": "https://www.ebay.nl/itm/178509875806?_skw=STIHL+FR+480&hash=item2990048a5e%3Ag%3Apw0AAeSw2MBqrmIj&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.nl/itm/178509875806?_skw=STIHL+FS+300&hash=item2990048a5e%3Ag%3Apw0AAeSw2MBqrmIj&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "Standard International",
@@ -8699,9 +8808,22 @@
             "shippingCost": {
               "value": "5.50",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:15:32.890Z"
+        },
         "aspects": [
           {
             "name": "Marke",
@@ -8714,11 +8836,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL FR 480@0|MODEL_FIRST|wave8e_04",
-      "batch_id": "wave8e_04",
+      "search_source": "STIHL FS 300@800|MODEL_DEEP|wave8f_01",
+      "batch_id": "wave8f_01",
       "original_evidence_at": "2026-12-11T08:12:09.225Z",
-      "last_reviewed_at": "2026-12-11T08:55:57.447Z",
-      "review_count": 9,
+      "last_reviewed_at": "2026-12-11T19:15:33.800Z",
+      "review_count": 10,
       "recovery": {
         "status": "OPEN",
         "attempts": 1,
@@ -9414,10 +9536,14 @@
         "SHIPPING_NOT_CONFIRMED"
       ],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "NL"
       },
       "raw_item": {
@@ -9443,11 +9569,22 @@
           {
             "shippingServiceCode": "Autres livraisons internationales (voir description)",
             "type": "Other",
-            "shipToLocations": [],
             "shippingCost": {
               "value": "15.75",
               "currency": "EUR"
-            }
+            },
+            "quantityUsedForEstimate": 1,
+            "minEstimatedDeliveryDate": "2026-12-21T10:00:00.000Z",
+            "maxEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
+            "shipToLocationUsedForEstimate": {
+              "postalCode": "1017AB",
+              "country": "NL"
+            },
+            "additionalShippingCostPerUnit": {
+              "value": "0.00",
+              "currency": "EUR"
+            },
+            "shippingCostType": "FIXED"
           }
         ],
         "aspects": [
@@ -9484,14 +9621,16 @@
       "last_reviewed_at": "2026-12-11T08:23:16.772Z",
       "review_count": 1,
       "recovery": {
-        "status": "OPEN",
+        "status": "RECOVERED",
         "attempts": 1,
         "last_attempt_at": "2026-12-11T08:23:16.772Z",
-        "last_decision": "REVIEW",
-        "recovered_at": null,
-        "store_key": null,
-        "note": null
-      }
+        "last_decision": "ACCEPT",
+        "recovered_at": "2026-12-11T19:14:18.696Z",
+        "store_key": "42440071022:EBAY_NL:v1|267660016958|0",
+        "note": "ACTIVATED_BY_SHIPPING_EVIDENCE:GET_ITEM_WITH_ZIP"
+      },
+      "evidence_strategy": "GET_ITEM_WITH_ZIP",
+      "evidence_at": "2026-12-11T19:14:18.695Z"
     },
     "EBAY_NL|v1|327291415948|0|94900057901": {
       "key": "EBAY_NL|v1|327291415948|0|94900057901",
@@ -14621,8 +14760,17 @@
         },
         "seller_name": "robert--873",
         "condition": "Neu: Sonstige (siehe Artikelbeschreibung)",
-        "affiliate_url": "https://www.ebay.de/itm/397244392789?_skw=STIHL+FS+160&hash=item5c7d9c6555%3Ag%3A83wAAeSwsVtpEIh8&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/397244392789?_skw=STIHL+FS+500&hash=item5c7d9c6555%3Ag%3A83wAAeSwsVtpEIh8&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:15:14.573Z"
+        },
         "aspects": [
           {
             "name": "Marke",
@@ -14631,11 +14779,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL FS 160@800|MODEL_DEEP|wave8e_05",
-      "batch_id": "wave8e_05",
+      "search_source": "STIHL FS 500@800|MODEL_DEEP|wave8f_01",
+      "batch_id": "wave8f_01",
       "original_evidence_at": "2026-12-11T08:14:21.029Z",
-      "last_reviewed_at": "2026-12-11T09:05:45.282Z",
-      "review_count": 8,
+      "last_reviewed_at": "2026-12-11T19:15:14.936Z",
+      "review_count": 9,
       "recovery": {
         "status": "OPEN",
         "attempts": 1,
@@ -15202,10 +15350,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "DE"
       },
       "raw_item": {
@@ -15223,7 +15375,7 @@
         },
         "seller_name": "classic_parts_ireland",
         "condition": "Neu",
-        "affiliate_url": "https://www.ebay.de/itm/178433525897?_skw=STIHL+MS+271&hash=item298b778889%3Ag%3AvUwAAeSw2npqisZ9&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/178433525897?_skw=STIHL+MS+291&hash=item298b778889%3Ag%3AvUwAAeSw2npqisZ9&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "Standard International",
@@ -15232,9 +15384,22 @@
             "shippingCost": {
               "value": "5.50",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:15:34.916Z"
+        },
         "aspects": [
           {
             "name": "Marke",
@@ -15247,11 +15412,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL MS 271@200|MODEL_DEEP|wave8e_04",
-      "batch_id": "wave8e_04",
+      "search_source": "STIHL MS 291@200|MODEL_DEEP|wave8f_01",
+      "batch_id": "wave8f_01",
       "original_evidence_at": "2026-12-11T08:14:53.009Z",
-      "last_reviewed_at": "2026-12-11T08:57:26.162Z",
-      "review_count": 2,
+      "last_reviewed_at": "2026-12-11T19:15:35.329Z",
+      "review_count": 3,
       "recovery": {
         "status": "OPEN",
         "attempts": 1,
@@ -15843,10 +16008,14 @@
         "SHIPPING_NOT_CONFIRMED"
       ],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "NL"
       },
       "raw_item": {
@@ -15871,12 +16040,24 @@
         "shipping_options": [
           {
             "shippingServiceCode": "Autre livraison internationale standard",
+            "shippingCarrierCode": "Other",
             "type": "Standard Shipping",
-            "shipToLocations": [],
             "shippingCost": {
               "value": "15.75",
               "currency": "EUR"
-            }
+            },
+            "quantityUsedForEstimate": 1,
+            "minEstimatedDeliveryDate": "2026-12-21T10:00:00.000Z",
+            "maxEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
+            "shipToLocationUsedForEstimate": {
+              "postalCode": "1017AB",
+              "country": "NL"
+            },
+            "additionalShippingCostPerUnit": {
+              "value": "0.00",
+              "currency": "EUR"
+            },
+            "shippingCostType": "FIXED"
           }
         ],
         "aspects": [
@@ -15913,14 +16094,16 @@
       "last_reviewed_at": "2026-12-11T08:23:05.404Z",
       "review_count": 1,
       "recovery": {
-        "status": "OPEN",
+        "status": "RECOVERED",
         "attempts": 1,
         "last_attempt_at": "2026-12-11T08:23:05.404Z",
-        "last_decision": "REVIEW",
-        "recovered_at": null,
-        "store_key": null,
-        "note": null
-      }
+        "last_decision": "ACCEPT",
+        "recovered_at": "2026-12-11T19:14:18.315Z",
+        "store_key": "11470201200:EBAY_NL:v1|275929805331|0",
+        "note": "ACTIVATED_BY_SHIPPING_EVIDENCE:GET_ITEM_WITH_ZIP"
+      },
+      "evidence_strategy": "GET_ITEM_WITH_ZIP",
+      "evidence_at": "2026-12-11T19:14:18.315Z"
     },
     "EBAY_DE|v1|147693715650|0|11474321700": {
       "key": "EBAY_DE|v1|147693715650|0|11474321700",
@@ -18093,20 +18276,21 @@
         "SHIPPING_TO_NL",
         "MODEL_COMPATIBILITY_CONTEXT"
       ],
-      "evidence_missing": [
-        "LISTING_MPN",
-        "MODEL_COMPATIBILITY_CORROBORATION",
-        "SHIPPING_TO_NL"
-      ],
-      "blocking_reason": "SHIPPING_NOT_CONFIRMED",
+      "evidence_missing": [],
+      "blocking_reason": "CONFLICTING_MPN",
       "reason_codes": [
-        "SHIPPING_NOT_CONFIRMED"
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
       ],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "NL"
       },
       "raw_item": {
@@ -18130,12 +18314,24 @@
         "shipping_options": [
           {
             "shippingServiceCode": "Autre livraison internationale standard",
+            "shippingCarrierCode": "Other",
             "type": "Standard Shipping",
-            "shipToLocations": [],
             "shippingCost": {
               "value": "15.75",
               "currency": "EUR"
-            }
+            },
+            "quantityUsedForEstimate": 1,
+            "minEstimatedDeliveryDate": "2026-12-21T10:00:00.000Z",
+            "maxEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
+            "shipToLocationUsedForEstimate": {
+              "postalCode": "1017AB",
+              "country": "NL"
+            },
+            "additionalShippingCostPerUnit": {
+              "value": "0.00",
+              "currency": "EUR"
+            },
+            "shippingCostType": "FIXED"
           }
         ],
         "aspects": [
@@ -18165,17 +18361,19 @@
       "search_source": "STIHL HS 81@800|MODEL_DEEP|wave8e_01",
       "batch_id": "wave8e_01",
       "original_evidence_at": "2026-12-11T08:16:12.962Z",
-      "last_reviewed_at": "2026-12-11T08:23:01.026Z",
+      "last_reviewed_at": "2026-12-11T19:14:17.912Z",
       "review_count": 1,
       "recovery": {
-        "status": "OPEN",
-        "attempts": 1,
-        "last_attempt_at": "2026-12-11T08:23:01.026Z",
-        "last_decision": "REVIEW",
+        "status": "REJECTED",
+        "attempts": 2,
+        "last_attempt_at": "2026-12-11T19:14:17.912Z",
+        "last_decision": "REJECT",
         "recovered_at": null,
         "store_key": null,
-        "note": null
-      }
+        "note": "PROVEN_WRONG_MATCH"
+      },
+      "evidence_strategy": "GET_ITEM_WITH_ZIP",
+      "evidence_at": "2026-12-11T19:14:17.912Z"
     },
     "EBAY_NL|v1|227641556454|0|41449671505": {
       "key": "EBAY_NL|v1|227641556454|0|41449671505",
@@ -19016,10 +19214,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "DE"
       },
       "raw_item": {
@@ -19037,7 +19239,7 @@
         },
         "seller_name": "classic_parts_ireland",
         "condition": "Neu",
-        "affiliate_url": "https://www.ebay.de/itm/178496064379?_skw=STIHL+BG+55&hash=item298f31cb7b%3Ag%3A1BwAAeSwQUpqp%7EtU&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/178496064379?_skw=STIHL+HL+95&hash=item298f31cb7b%3Ag%3A1BwAAeSwQUpqp%7EtU&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "Standard International",
@@ -19046,9 +19248,22 @@
             "shippingCost": {
               "value": "5.50",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:19:13.577Z"
+        },
         "aspects": [
           {
             "name": "Marke",
@@ -19061,11 +19276,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL BG 55@0|MODEL_FIRST|wave8e_05",
-      "batch_id": "wave8e_05",
+      "search_source": "STIHL HL 95@0|MODEL_FIRST|wave8f_02",
+      "batch_id": "wave8f_02",
       "original_evidence_at": "2026-12-11T08:16:52.461Z",
-      "last_reviewed_at": "2026-12-11T09:01:38.486Z",
-      "review_count": 2,
+      "last_reviewed_at": "2026-12-11T19:19:14.035Z",
+      "review_count": 4,
       "recovery": {
         "status": "OPEN",
         "attempts": 1,
@@ -19618,18 +19833,21 @@
         "SHIPPING_TO_NL",
         "MODEL_COMPATIBILITY_CONTEXT"
       ],
-      "evidence_missing": [
-        "LISTING_MPN",
-        "MODEL_COMPATIBILITY_CORROBORATION",
-        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+      "evidence_missing": [],
+      "blocking_reason": "CONFLICTING_MPN",
+      "reason_codes": [
+        "CONFLICTING_MPN",
+        "CONTRADICTORY_MATCH"
       ],
-      "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
-      "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "NL"
       },
       "raw_item": {
@@ -19655,11 +19873,22 @@
           {
             "shippingServiceCode": "Autres livraisons internationales (voir description)",
             "type": "Other",
-            "shipToLocations": [],
             "shippingCost": {
               "value": "15.75",
               "currency": "EUR"
-            }
+            },
+            "quantityUsedForEstimate": 1,
+            "minEstimatedDeliveryDate": "2026-12-21T10:00:00.000Z",
+            "maxEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
+            "shipToLocationUsedForEstimate": {
+              "postalCode": "1017AB",
+              "country": "NL"
+            },
+            "additionalShippingCostPerUnit": {
+              "value": "0.00",
+              "currency": "EUR"
+            },
+            "shippingCostType": "FIXED"
           }
         ],
         "aspects": [
@@ -19689,17 +19918,19 @@
       "search_source": "STIHL FR 450@600|MODEL_DEEP|wave8e_02",
       "batch_id": "wave8e_02",
       "original_evidence_at": "2026-12-11T08:18:02.327Z",
-      "last_reviewed_at": "2026-12-11T08:24:26.284Z",
+      "last_reviewed_at": "2026-12-11T19:14:17.425Z",
       "review_count": 2,
       "recovery": {
-        "status": "OPEN",
-        "attempts": 1,
-        "last_attempt_at": "2026-12-11T08:22:58.018Z",
-        "last_decision": "REVIEW",
+        "status": "REJECTED",
+        "attempts": 2,
+        "last_attempt_at": "2026-12-11T19:14:17.425Z",
+        "last_decision": "REJECT",
         "recovered_at": null,
         "store_key": null,
-        "note": null
-      }
+        "note": "PROVEN_WRONG_MATCH"
+      },
+      "evidence_strategy": "GET_ITEM_WITH_ZIP",
+      "evidence_at": "2026-12-11T19:14:17.424Z"
     },
     "EBAY_DE|v1|147698637788|0|41371801101": {
       "key": "EBAY_DE|v1|147698637788|0|41371801101",
@@ -21135,17 +21366,19 @@
       "evidence_missing": [
         "LISTING_MPN",
         "MODEL_COMPATIBILITY_CORROBORATION",
-        "SHIPPING_TO_NL"
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
       ],
-      "blocking_reason": "SHIPPING_NOT_CONFIRMED",
-      "reason_codes": [
-        "SHIPPING_NOT_CONFIRMED"
-      ],
+      "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "DE"
       },
       "raw_item": {
@@ -21163,7 +21396,7 @@
         },
         "seller_name": "cdntbone303",
         "condition": "Open box",
-        "affiliate_url": "https://www.ebay.de/itm/154971846680?_skw=STIHL+MS+660&hash=item24150ab818%3Ag%3AK30AAOSwUWRibLmY&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/154971846680?_skw=STIHL+MS+640&hash=item24150ab818%3Ag%3AK30AAOSwUWRibLmY&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "eBay International Shipping",
@@ -21172,22 +21405,23 @@
             "shippingCost": {
               "value": "34.47",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:16:26.969Z"
+        },
         "aspects": [
-          {
-            "name": "Type",
-            "value": "Clutch Drum"
-          },
-          {
-            "name": "Brand",
-            "value": "STIHL"
-          },
-          {
-            "name": "Year Manufactured",
-            "value": "2001"
-          },
           {
             "name": "Type",
             "value": "Clutch Drum"
@@ -21203,11 +21437,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL MS 660@800|MODEL_DEEP|wave8e_01",
-      "batch_id": "wave8e_01",
+      "search_source": "STIHL MS 640@800|MODEL_DEEP|wave8f_01",
+      "batch_id": "wave8f_01",
       "original_evidence_at": "2026-12-11T08:19:08.539Z",
-      "last_reviewed_at": "2026-12-11T08:22:55.778Z",
-      "review_count": 1,
+      "last_reviewed_at": "2026-12-11T19:16:27.369Z",
+      "review_count": 2,
       "recovery": {
         "status": "OPEN",
         "attempts": 1,
@@ -25450,10 +25684,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "NL"
       },
       "raw_item": {
@@ -25478,12 +25716,24 @@
         "shipping_options": [
           {
             "shippingServiceCode": "Autre livraison internationale standard",
+            "shippingCarrierCode": "Other",
             "type": "Standard Shipping",
-            "shipToLocations": [],
             "shippingCost": {
               "value": "15.75",
               "currency": "EUR"
-            }
+            },
+            "quantityUsedForEstimate": 1,
+            "minEstimatedDeliveryDate": "2026-12-21T10:00:00.000Z",
+            "maxEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
+            "shipToLocationUsedForEstimate": {
+              "postalCode": "1017AB",
+              "country": "NL"
+            },
+            "additionalShippingCostPerUnit": {
+              "value": "0.00",
+              "currency": "EUR"
+            },
+            "shippingCostType": "FIXED"
           }
         ],
         "aspects": [
@@ -25516,14 +25766,16 @@
       "last_reviewed_at": "2026-12-11T08:24:34.460Z",
       "review_count": 1,
       "recovery": {
-        "status": "OPEN",
+        "status": "RECOVERED",
         "attempts": 0,
         "last_attempt_at": null,
-        "last_decision": "REVIEW",
-        "recovered_at": null,
-        "store_key": null,
-        "note": null
-      }
+        "last_decision": "ACCEPT",
+        "recovered_at": "2026-12-11T19:14:17.051Z",
+        "store_key": "41281200608:EBAY_NL:v1|276365724589|0",
+        "note": "ACTIVATED_BY_SHIPPING_EVIDENCE:GET_ITEM_WITH_ZIP"
+      },
+      "evidence_strategy": "GET_ITEM_WITH_ZIP",
+      "evidence_at": "2026-12-11T19:14:17.049Z"
     },
     "EBAY_NL|v1|178321473361|0|41307134501": {
       "key": "EBAY_NL|v1|178321473361|0|41307134501",
@@ -27292,10 +27544,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "DE"
       },
       "raw_item": {
@@ -27313,7 +27569,7 @@
         },
         "seller_name": "zouini-motoline",
         "condition": "Usato",
-        "affiliate_url": "https://www.ebay.de/itm/256952232115?_skw=STIHL+FS+250&hash=item3bd38be8b3%3Ag%3AfGoAAOSwjrxoOFwM&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/256952232115?_skw=STIHL+FS+220&hash=item3bd38be8b3%3Ag%3AfGoAAOSwjrxoOFwM&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "Spedizione internazionale espressa",
@@ -27322,6 +27578,10 @@
             "shippingCost": {
               "value": "12.00",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           },
           {
@@ -27331,9 +27591,22 @@
             "shippingCost": {
               "value": "58.00",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:21:57.761Z"
+        },
         "aspects": [
           {
             "name": "Tipo",
@@ -27362,11 +27635,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL FS 250@800|MODEL_DEEP|wave8e_03",
-      "batch_id": "wave8e_03",
+      "search_source": "STIHL FS 220@400|MODEL_DEEP|wave8f_02",
+      "batch_id": "wave8f_02",
       "original_evidence_at": "2026-12-11T08:25:59.871Z",
-      "last_reviewed_at": "2026-12-11T08:40:12.301Z",
-      "review_count": 2,
+      "last_reviewed_at": "2026-12-11T19:21:58.098Z",
+      "review_count": 3,
       "recovery": {
         "status": "OPEN",
         "attempts": 0,
@@ -27795,10 +28068,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "DE"
       },
       "raw_item": {
@@ -27818,7 +28095,7 @@
         },
         "seller_name": "agrar24",
         "condition": "Neu",
-        "affiliate_url": "https://www.ebay.de/itm/114426383112?_skw=STIHL+HS+75&hash=item1aa4580b08%3Ag%3AmN0AAOSwAB5dUa-a&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/114426383112?_skw=STIHL+HS+76&hash=item1aa4580b08%3Ag%3AmN0AAOSwAB5dUa-a&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "DHL Paket International",
@@ -27827,9 +28104,22 @@
             "shippingCost": {
               "value": "26.95",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:21:53.896Z"
+        },
         "aspects": [
           {
             "name": "Marke",
@@ -27862,11 +28152,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL HS 75@800|MODEL_DEEP|wave8e_03",
-      "batch_id": "wave8e_03",
+      "search_source": "STIHL HS 76@600|MODEL_DEEP|wave8f_02",
+      "batch_id": "wave8f_02",
       "original_evidence_at": "2026-12-11T08:26:15.850Z",
-      "last_reviewed_at": "2026-12-11T08:41:07.318Z",
-      "review_count": 13,
+      "last_reviewed_at": "2026-12-11T19:21:53.897Z",
+      "review_count": 16,
       "recovery": {
         "status": "OPEN",
         "attempts": 0,
@@ -27918,10 +28208,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "DE"
       },
       "raw_item": {
@@ -27941,7 +28235,7 @@
         },
         "seller_name": "agrar24",
         "condition": "Neu",
-        "affiliate_url": "https://www.ebay.de/itm/124350953667?_skw=STIHL+HS+75&hash=item1cf3e4f8c3%3Ag%3AevkAAOSwGhBdUa6L&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/124350953667?_skw=STIHL+HS+76&hash=item1cf3e4f8c3%3Ag%3AevkAAOSwGhBdUa6L&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "DHL Paket International",
@@ -27950,9 +28244,22 @@
             "shippingCost": {
               "value": "26.95",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:21:53.896Z"
+        },
         "aspects": [
           {
             "name": "Marke",
@@ -27985,11 +28292,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL HS 75@800|MODEL_DEEP|wave8e_03",
-      "batch_id": "wave8e_03",
+      "search_source": "STIHL HS 76@600|MODEL_DEEP|wave8f_02",
+      "batch_id": "wave8f_02",
       "original_evidence_at": "2026-12-11T08:26:16.480Z",
-      "last_reviewed_at": "2026-12-11T08:41:07.318Z",
-      "review_count": 13,
+      "last_reviewed_at": "2026-12-11T19:21:53.897Z",
+      "review_count": 16,
       "recovery": {
         "status": "OPEN",
         "attempts": 0,
@@ -28844,6 +29151,15 @@
         "condition": "Neu",
         "affiliate_url": "https://www.ebay.de/itm/168902110510?_skw=STIHL+FS+560&hash=item275359ad2e%3Ag%3ALsYAAeSw%7E9lrETFE&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:15:08.855Z"
+        },
         "aspects": [
           {
             "name": "Bauteiltyp",
@@ -28860,11 +29176,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL FS 560@600|MODEL_DEEP|wave8e_05",
-      "batch_id": "wave8e_05",
+      "search_source": "STIHL FS 560@800|MODEL_DEEP|wave8f_01",
+      "batch_id": "wave8f_01",
       "original_evidence_at": "2026-12-11T08:29:17.105Z",
-      "last_reviewed_at": "2026-12-11T09:00:03.834Z",
-      "review_count": 3,
+      "last_reviewed_at": "2026-12-11T19:15:09.272Z",
+      "review_count": 4,
       "recovery": {
         "status": "OPEN",
         "attempts": 0,
@@ -32972,10 +33288,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "NL"
       },
       "raw_item": {
@@ -32993,7 +33313,7 @@
         },
         "seller_name": "classic_parts_ireland",
         "condition": "Neu",
-        "affiliate_url": "https://www.ebay.nl/itm/178509925902?_skw=STIHL+FR+350&hash=item2990054e0e%3Ag%3ArcAAAeSwaENqrmj6&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.nl/itm/178509925902?_skw=STIHL+FS+300&hash=item2990054e0e%3Ag%3ArcAAAeSwaENqrmj6&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "Standard International",
@@ -33002,9 +33322,22 @@
             "shippingCost": {
               "value": "5.50",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:15:32.890Z"
+        },
         "aspects": [
           {
             "name": "Marke",
@@ -33017,11 +33350,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL FR 350@0|MODEL_FIRST|wave8e_04",
-      "batch_id": "wave8e_04",
+      "search_source": "STIHL FS 300@800|MODEL_DEEP|wave8f_01",
+      "batch_id": "wave8f_01",
       "original_evidence_at": "2026-12-11T08:31:59.093Z",
-      "last_reviewed_at": "2026-12-11T08:51:52.986Z",
-      "review_count": 5,
+      "last_reviewed_at": "2026-12-11T19:15:34.195Z",
+      "review_count": 6,
       "recovery": {
         "status": "OPEN",
         "attempts": 0,
@@ -34701,10 +35034,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "NL"
       },
       "raw_item": {
@@ -34731,9 +35068,22 @@
             "shippingCost": {
               "value": "19.00",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:20:01.249Z"
+        },
         "aspects": [
           {
             "name": "Tipo",
@@ -34758,11 +35108,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL SHE 71@400|MODEL_DEEP|wave8e_05",
-      "batch_id": "wave8e_05",
+      "search_source": "STIHL SHE 71@600|MODEL_DEEP|wave8f_02",
+      "batch_id": "wave8f_02",
       "original_evidence_at": "2026-12-11T08:32:37.285Z",
-      "last_reviewed_at": "2026-12-11T09:03:08.273Z",
-      "review_count": 3,
+      "last_reviewed_at": "2026-12-11T19:20:01.637Z",
+      "review_count": 4,
       "recovery": {
         "status": "OPEN",
         "attempts": 0,
@@ -39448,10 +39798,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "DE"
       },
       "raw_item": {
@@ -39471,7 +39825,7 @@
         },
         "seller_name": "agrar24",
         "condition": "Neu",
-        "affiliate_url": "https://www.ebay.de/itm/124350953300?_skw=STIHL+HS+75&hash=item1cf3e4f754%3Ag%3A0yoAAOSwXHNdUbCE&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/124350953300?_skw=STIHL+HS+76&hash=item1cf3e4f754%3Ag%3A0yoAAOSwXHNdUbCE&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "DHL Paket International",
@@ -39480,9 +39834,22 @@
             "shippingCost": {
               "value": "26.95",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:21:53.896Z"
+        },
         "aspects": [
           {
             "name": "Marke",
@@ -39515,11 +39882,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL HS 75@800|MODEL_DEEP|wave8e_03",
-      "batch_id": "wave8e_03",
+      "search_source": "STIHL HS 76@600|MODEL_DEEP|wave8f_02",
+      "batch_id": "wave8f_02",
       "original_evidence_at": "2026-12-11T08:37:42.205Z",
-      "last_reviewed_at": "2026-12-11T08:41:07.318Z",
-      "review_count": 11,
+      "last_reviewed_at": "2026-12-11T19:21:53.897Z",
+      "review_count": 14,
       "recovery": {
         "status": "OPEN",
         "attempts": 0,
@@ -40298,10 +40665,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "NL"
       },
       "raw_item": {
@@ -40321,7 +40692,7 @@
         },
         "seller_name": "agrar24",
         "condition": "Neu",
-        "affiliate_url": "https://www.ebay.nl/itm/124350953667?_skw=STIHL+HS+72&hash=item1cf3e4f8c3%3Ag%3AevkAAOSwGhBdUa6L&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.nl/itm/124350953667?_skw=STIHL+HS+76&hash=item1cf3e4f8c3%3Ag%3AevkAAOSwGhBdUa6L&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "DHL Paket International",
@@ -40330,9 +40701,22 @@
             "shippingCost": {
               "value": "26.95",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:20:11.739Z"
+        },
         "aspects": [
           {
             "name": "Marke",
@@ -40365,11 +40749,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL HS 72@800|MODEL_DEEP|wave8e_03",
-      "batch_id": "wave8e_03",
+      "search_source": "STIHL HS 76@600|MODEL_DEEP|wave8f_02",
+      "batch_id": "wave8f_02",
       "original_evidence_at": "2026-12-11T08:38:00.862Z",
-      "last_reviewed_at": "2026-12-11T08:38:59.372Z",
-      "review_count": 2,
+      "last_reviewed_at": "2026-12-11T19:20:12.182Z",
+      "review_count": 3,
       "recovery": {
         "status": "OPEN",
         "attempts": 0,
@@ -40420,10 +40804,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "NL"
       },
       "raw_item": {
@@ -40443,7 +40831,7 @@
         },
         "seller_name": "agrar24",
         "condition": "Neu",
-        "affiliate_url": "https://www.ebay.nl/itm/114426383112?_skw=STIHL+HS+72&hash=item1aa4580b08%3Ag%3AmN0AAOSwAB5dUa-a&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.nl/itm/114426383112?_skw=STIHL+HS+76&hash=item1aa4580b08%3Ag%3AmN0AAOSwAB5dUa-a&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "DHL Paket International",
@@ -40452,9 +40840,22 @@
             "shippingCost": {
               "value": "26.95",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:20:11.739Z"
+        },
         "aspects": [
           {
             "name": "Marke",
@@ -40487,11 +40888,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL HS 72@800|MODEL_DEEP|wave8e_03",
-      "batch_id": "wave8e_03",
+      "search_source": "STIHL HS 76@600|MODEL_DEEP|wave8f_02",
+      "batch_id": "wave8f_02",
       "original_evidence_at": "2026-12-11T08:38:01.185Z",
-      "last_reviewed_at": "2026-12-11T08:38:59.372Z",
-      "review_count": 2,
+      "last_reviewed_at": "2026-12-11T19:20:12.729Z",
+      "review_count": 3,
       "recovery": {
         "status": "OPEN",
         "attempts": 0,
@@ -40542,10 +40943,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "NL"
       },
       "raw_item": {
@@ -40565,7 +40970,7 @@
         },
         "seller_name": "agrar24",
         "condition": "Neu",
-        "affiliate_url": "https://www.ebay.nl/itm/124350953300?_skw=STIHL+HS+74&hash=item1cf3e4f754%3Ag%3A0yoAAOSwXHNdUbCE&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.nl/itm/124350953300?_skw=STIHL+HS+76&hash=item1cf3e4f754%3Ag%3A0yoAAOSwXHNdUbCE&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "DHL Paket International",
@@ -40574,9 +40979,22 @@
             "shippingCost": {
               "value": "26.95",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:20:11.739Z"
+        },
         "aspects": [
           {
             "name": "Marke",
@@ -40609,11 +41027,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL HS 74@600|MODEL_DEEP|wave8e_03",
-      "batch_id": "wave8e_03",
+      "search_source": "STIHL HS 76@600|MODEL_DEEP|wave8f_02",
+      "batch_id": "wave8f_02",
       "original_evidence_at": "2026-12-11T08:38:01.712Z",
-      "last_reviewed_at": "2026-12-11T08:38:01.712Z",
-      "review_count": 1,
+      "last_reviewed_at": "2026-12-11T19:20:13.242Z",
+      "review_count": 2,
       "recovery": {
         "status": "OPEN",
         "attempts": 0,
@@ -40884,8 +41302,17 @@
         },
         "seller_name": "vw19383",
         "condition": "Occasion",
-        "affiliate_url": "https://www.ebay.de/itm/127775576079?_skw=STIHL+SH+86&hash=item1dc004900f%3Ag%3AU1MAAeSwERVpxv78&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/127775576079?_skw=STIHL+BG+85&hash=item1dc004900f%3Ag%3AU1MAAeSwERVpxv78&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:22:04.979Z"
+        },
         "aspects": [
           {
             "name": "Marque",
@@ -40902,11 +41329,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL SH 86@800|MODEL_DEEP|wave8e_03",
-      "batch_id": "wave8e_03",
+      "search_source": "STIHL BG 85@600|MODEL_DEEP|wave8f_02",
+      "batch_id": "wave8f_02",
       "original_evidence_at": "2026-12-11T08:38:43.292Z",
-      "last_reviewed_at": "2026-12-11T08:42:46.096Z",
-      "review_count": 6,
+      "last_reviewed_at": "2026-12-11T19:22:05.339Z",
+      "review_count": 7,
       "recovery": {
         "status": "OPEN",
         "attempts": 0,
@@ -42393,10 +42820,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "DE"
       },
       "raw_item": {
@@ -42414,7 +42845,7 @@
         },
         "seller_name": "classic_parts_ireland",
         "condition": "Neu",
-        "affiliate_url": "https://www.ebay.de/itm/178445498012?_skw=STIHL+FS+400&hash=item298c2e369c%3Ag%3AS6MAAeSwGEZqkHVq&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/178445498012?_skw=STIHL+FS+300&hash=item298c2e369c%3Ag%3AS6MAAeSwGEZqkHVq&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "Standard International",
@@ -42423,9 +42854,22 @@
             "shippingCost": {
               "value": "5.50",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:16:41.406Z"
+        },
         "aspects": [
           {
             "name": "Marke",
@@ -42438,11 +42882,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL FS 400@0|MODEL_FIRST|wave8e_05",
-      "batch_id": "wave8e_05",
+      "search_source": "STIHL FS 300@200|MODEL_DEEP|wave8f_01",
+      "batch_id": "wave8f_01",
       "original_evidence_at": "2026-12-11T08:40:32.594Z",
-      "last_reviewed_at": "2026-12-11T09:01:09.278Z",
-      "review_count": 5,
+      "last_reviewed_at": "2026-12-11T19:16:41.820Z",
+      "review_count": 6,
       "recovery": {
         "status": "OPEN",
         "attempts": 0,
@@ -42496,10 +42940,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "DE"
       },
       "raw_item": {
@@ -42517,7 +42965,7 @@
         },
         "seller_name": "classic_parts_ireland",
         "condition": "Neu",
-        "affiliate_url": "https://www.ebay.de/itm/178509875806?_skw=STIHL+FS+250&hash=item2990048a5e%3Ag%3Apw0AAeSw2MBqrmIj&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/178509875806?_skw=STIHL+FS+300&hash=item2990048a5e%3Ag%3Apw0AAeSw2MBqrmIj&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "Standard International",
@@ -42526,9 +42974,22 @@
             "shippingCost": {
               "value": "5.50",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:16:41.406Z"
+        },
         "aspects": [
           {
             "name": "Marke",
@@ -42541,11 +43002,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL FS 250@0|MODEL_FIRST|wave8e_05",
-      "batch_id": "wave8e_05",
+      "search_source": "STIHL FS 300@200|MODEL_DEEP|wave8f_01",
+      "batch_id": "wave8f_01",
       "original_evidence_at": "2026-12-11T08:40:32.988Z",
-      "last_reviewed_at": "2026-12-11T09:02:45.050Z",
-      "review_count": 8,
+      "last_reviewed_at": "2026-12-11T19:16:42.621Z",
+      "review_count": 9,
       "recovery": {
         "status": "OPEN",
         "attempts": 0,
@@ -42597,10 +43058,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "DE"
       },
       "raw_item": {
@@ -42618,7 +43083,7 @@
         },
         "seller_name": "classic_parts_ireland",
         "condition": "Neu",
-        "affiliate_url": "https://www.ebay.de/itm/880016683204?_skw=STIHL+FS+450&hash=itemcce514f0c4%3Ag%3A1dIAAeSwZXVqz1do&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/880016683204?_skw=STIHL+FS+300&hash=itemcce514f0c4%3Ag%3A1dIAAeSwZXVqz1do&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "Standard International",
@@ -42627,9 +43092,22 @@
             "shippingCost": {
               "value": "8.00",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:16:39.852Z"
+        },
         "aspects": [
           {
             "name": "Marke",
@@ -42642,11 +43120,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL FS 450@0|MODEL_FIRST|wave8e_05",
-      "batch_id": "wave8e_05",
+      "search_source": "STIHL FS 300@0|MODEL_FIRST|wave8f_01",
+      "batch_id": "wave8f_01",
       "original_evidence_at": "2026-12-11T08:40:33.374Z",
-      "last_reviewed_at": "2026-12-11T09:00:49.579Z",
-      "review_count": 3,
+      "last_reviewed_at": "2026-12-11T19:16:40.730Z",
+      "review_count": 4,
       "recovery": {
         "status": "OPEN",
         "attempts": 0,
@@ -42699,10 +43177,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "DE"
       },
       "raw_item": {
@@ -42720,7 +43202,7 @@
         },
         "seller_name": "classic_parts_ireland",
         "condition": "Neu",
-        "affiliate_url": "https://www.ebay.de/itm/178509925902?_skw=STIHL+FS+250&hash=item2990054e0e%3Ag%3ArcAAAeSwaENqrmj6&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/178509925902?_skw=STIHL+FS+300&hash=item2990054e0e%3Ag%3ArcAAAeSwaENqrmj6&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "Standard International",
@@ -42729,9 +43211,22 @@
             "shippingCost": {
               "value": "5.50",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:16:41.406Z"
+        },
         "aspects": [
           {
             "name": "Marke",
@@ -42744,11 +43239,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL FS 250@0|MODEL_FIRST|wave8e_05",
-      "batch_id": "wave8e_05",
+      "search_source": "STIHL FS 300@200|MODEL_DEEP|wave8f_01",
+      "batch_id": "wave8f_01",
       "original_evidence_at": "2026-12-11T08:40:33.752Z",
-      "last_reviewed_at": "2026-12-11T09:02:45.050Z",
-      "review_count": 5,
+      "last_reviewed_at": "2026-12-11T19:16:42.216Z",
+      "review_count": 6,
       "recovery": {
         "status": "OPEN",
         "attempts": 0,
@@ -42892,10 +43387,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "DE"
       },
       "raw_item": {
@@ -42913,7 +43412,7 @@
         },
         "seller_name": "classic_parts_ireland",
         "condition": "Neu",
-        "affiliate_url": "https://www.ebay.de/itm/178536320789?_skw=STIHL+FS+36&hash=item2991980f15%3Ag%3AWkwAAeSwUPVqunZs&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/178536320789?_skw=STIHL+FS+300&hash=item2991980f15%3Ag%3AWkwAAeSwUPVqunZs&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "Standard International",
@@ -42922,9 +43421,22 @@
             "shippingCost": {
               "value": "5.50",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:16:43.246Z"
+        },
         "aspects": [
           {
             "name": "Marke",
@@ -42937,11 +43449,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL FS 36@0|MODEL_FIRST|wave8e_04",
-      "batch_id": "wave8e_04",
+      "search_source": "STIHL FS 300@400|MODEL_DEEP|wave8f_01",
+      "batch_id": "wave8f_01",
       "original_evidence_at": "2026-12-11T08:40:34.507Z",
-      "last_reviewed_at": "2026-12-11T08:58:01.349Z",
-      "review_count": 6,
+      "last_reviewed_at": "2026-12-11T19:16:44.064Z",
+      "review_count": 7,
       "recovery": {
         "status": "OPEN",
         "attempts": 0,
@@ -42985,10 +43497,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "DE"
       },
       "raw_item": {
@@ -43006,7 +43522,7 @@
         },
         "seller_name": "harrim0158",
         "condition": "Used",
-        "affiliate_url": "https://www.ebay.de/itm/227334070373?_skw=STIHL+FS+120&hash=item34ee2aa065%3Ag%3AD68AAeSwhkpp%7ELMR&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/227334070373?_skw=STIHL+FS+300&hash=item34ee2aa065%3Ag%3AD68AAeSwhkpp%7ELMR&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "eBay International Shipping",
@@ -43015,9 +43531,22 @@
             "shippingCost": {
               "value": "17.49",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:16:43.246Z"
+        },
         "aspects": [
           {
             "name": "Engine Type",
@@ -43054,11 +43583,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL FS 120@800|MODEL_DEEP|wave8e_03",
-      "batch_id": "wave8e_03",
+      "search_source": "STIHL FS 300@400|MODEL_DEEP|wave8f_01",
+      "batch_id": "wave8f_01",
       "original_evidence_at": "2026-12-11T08:40:36.702Z",
-      "last_reviewed_at": "2026-12-11T08:42:03.536Z",
-      "review_count": 2,
+      "last_reviewed_at": "2026-12-11T19:16:43.655Z",
+      "review_count": 3,
       "recovery": {
         "status": "OPEN",
         "attempts": 0,
@@ -43415,10 +43944,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "DE"
       },
       "raw_item": {
@@ -43436,7 +43969,7 @@
         },
         "seller_name": "classic_parts_ireland",
         "condition": "Neu",
-        "affiliate_url": "https://www.ebay.de/itm/178433546671?_skw=STIHL+MS+171&hash=item298b77d9af%3Ag%3Ar3AAAeSwuTdqiseo&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/178433546671?_skw=STIHL+MS+211&hash=item298b77d9af%3Ag%3Ar3AAAeSwuTdqiseo&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "Standard International",
@@ -43445,9 +43978,22 @@
             "shippingCost": {
               "value": "5.50",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:19:24.592Z"
+        },
         "aspects": [
           {
             "name": "Marke",
@@ -43460,11 +44006,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL MS 171@200|MODEL_DEEP|wave8e_03",
-      "batch_id": "wave8e_03",
+      "search_source": "STIHL MS 211@200|MODEL_DEEP|wave8f_02",
+      "batch_id": "wave8f_02",
       "original_evidence_at": "2026-12-11T08:40:44.215Z",
-      "last_reviewed_at": "2026-12-11T08:40:44.215Z",
-      "review_count": 1,
+      "last_reviewed_at": "2026-12-11T19:19:24.995Z",
+      "review_count": 3,
       "recovery": {
         "status": "OPEN",
         "attempts": 0,
@@ -44359,10 +44905,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "DE"
       },
       "raw_item": {
@@ -44380,7 +44930,7 @@
         },
         "seller_name": "madlock85",
         "condition": "Neu",
-        "affiliate_url": "https://www.ebay.de/itm/177215804284?_skw=STIHL+TS+410&hash=item2942e2937c%3Ag%3Az0EAAeSww-hoWE1O&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/177215804284?_skw=STIHL+TS+410+Ersatzteil&hash=item2942e2937c%3Ag%3Az0EAAeSww-hoWE1O&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "eBay International Shipping",
@@ -44389,9 +44939,22 @@
             "shippingCost": {
               "value": "17.18",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:19:07.923Z"
+        },
         "aspects": [
           {
             "name": "Marke",
@@ -44400,11 +44963,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL TS 410@400|MODEL_DEEP|wave8e_03",
-      "batch_id": "wave8e_03",
+      "search_source": "STIHL TS 410 Ersatzteil@0|PART_TERM|wave8f_02",
+      "batch_id": "wave8f_02",
       "original_evidence_at": "2026-12-11T08:41:40.305Z",
-      "last_reviewed_at": "2026-12-11T08:41:40.305Z",
-      "review_count": 1,
+      "last_reviewed_at": "2026-12-11T19:19:08.534Z",
+      "review_count": 2,
       "recovery": {
         "status": "OPEN",
         "attempts": 0,
@@ -47199,10 +47762,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "NL"
       },
       "raw_item": {
@@ -47220,7 +47787,7 @@
         },
         "seller_name": "classic_parts_ireland",
         "condition": "Neu",
-        "affiliate_url": "https://www.ebay.nl/itm/178492325621?_skw=STIHL+KM+130&hash=item298ef8bef5%3Ag%3ABzUAAeSwoFlqpmYV&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.nl/itm/178492325621?_skw=STIHL+FS+100&hash=item298ef8bef5%3Ag%3ABzUAAeSwoFlqpmYV&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "Standard International",
@@ -47229,9 +47796,22 @@
             "shippingCost": {
               "value": "5.50",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:19:23.414Z"
+        },
         "aspects": [
           {
             "name": "Marke",
@@ -47244,11 +47824,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL KM 130@400|MODEL_DEEP|wave8e_05",
-      "batch_id": "wave8e_05",
+      "search_source": "STIHL FS 100@800|MODEL_DEEP|wave8f_02",
+      "batch_id": "wave8f_02",
       "original_evidence_at": "2026-12-11T08:50:03.649Z",
-      "last_reviewed_at": "2026-12-11T09:02:46.696Z",
-      "review_count": 5,
+      "last_reviewed_at": "2026-12-11T19:19:23.787Z",
+      "review_count": 6,
       "recovery": {
         "status": "OPEN",
         "attempts": 0,
@@ -51073,10 +51653,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "NL"
       },
       "raw_item": {
@@ -51094,7 +51678,7 @@
         },
         "seller_name": "classic_parts_ireland",
         "condition": "Neu",
-        "affiliate_url": "https://www.ebay.nl/itm/178492314813?_skw=STIHL+FS+130&hash=item298ef894bd%3Ag%3A-loAAeSwIIxqpmR3&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.nl/itm/178492314813?_skw=STIHL+FS+200&hash=item298ef894bd%3Ag%3A-loAAeSwIIxqpmR3&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "Standard International",
@@ -51103,9 +51687,22 @@
             "shippingCost": {
               "value": "5.50",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:16:04.620Z"
+        },
         "aspects": [
           {
             "name": "Marke",
@@ -51118,11 +51715,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL FS 130@400|MODEL_DEEP|wave8e_05",
-      "batch_id": "wave8e_05",
+      "search_source": "STIHL FS 200@600|MODEL_DEEP|wave8f_01",
+      "batch_id": "wave8f_01",
       "original_evidence_at": "2026-12-11T08:51:33.454Z",
-      "last_reviewed_at": "2026-12-11T09:02:21.401Z",
-      "review_count": 2,
+      "last_reviewed_at": "2026-12-11T19:16:05.021Z",
+      "review_count": 3,
       "recovery": {
         "status": "OPEN",
         "attempts": 0,
@@ -52940,10 +53537,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "NL"
       },
       "raw_item": {
@@ -52961,7 +53562,7 @@
         },
         "seller_name": "idaho-bling**bling**",
         "condition": "Used",
-        "affiliate_url": "https://www.ebay.nl/itm/900143089787?_skw=STIHL+FC+75&hash=itemd194b5887b%3Ag%3A6qAAAeSwz9RrEZo7&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.nl/itm/900143089787?_skw=STIHL+FC+85&hash=itemd194b5887b%3Ag%3A6qAAAeSwz9RrEZo7&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "eBay International Shipping",
@@ -52970,9 +53571,22 @@
             "shippingCost": {
               "value": "31.08",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:16:09.961Z"
+        },
         "aspects": [
           {
             "name": "Model",
@@ -52993,11 +53607,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL FC 75@0|MODEL_FIRST|wave8e_04",
-      "batch_id": "wave8e_04",
+      "search_source": "STIHL FC 85@600|MODEL_DEEP|wave8f_01",
+      "batch_id": "wave8f_01",
       "original_evidence_at": "2026-12-11T08:52:42.871Z",
-      "last_reviewed_at": "2026-12-11T08:55:58.489Z",
-      "review_count": 3,
+      "last_reviewed_at": "2026-12-11T19:16:10.530Z",
+      "review_count": 4,
       "recovery": {
         "status": "OPEN",
         "attempts": 0,
@@ -63646,10 +64260,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "DE"
       },
       "raw_item": {
@@ -63667,7 +64285,7 @@
         },
         "seller_name": "classic_parts_ireland",
         "condition": "Neu",
-        "affiliate_url": "https://www.ebay.de/itm/178285163574?_skw=STIHL+KM+100&hash=item29829fb436%3Ag%3AW4wAAeSwSgFqSo5Q&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/178285163574?_skw=STIHL+FC+85&hash=item29829fb436%3Ag%3AW4wAAeSwSgFqSo5Q&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "Standard International",
@@ -63676,9 +64294,22 @@
             "shippingCost": {
               "value": "5.50",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:21:30.326Z"
+        },
         "aspects": [
           {
             "name": "Marke",
@@ -63691,11 +64322,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL KM 100@0|MODEL_FIRST|wave8e_05",
-      "batch_id": "wave8e_05",
+      "search_source": "STIHL FC 85@0|MODEL_FIRST|wave8f_02",
+      "batch_id": "wave8f_02",
       "original_evidence_at": "2026-12-11T09:00:24.619Z",
-      "last_reviewed_at": "2026-12-11T09:06:53.185Z",
-      "review_count": 6,
+      "last_reviewed_at": "2026-12-11T19:21:30.661Z",
+      "review_count": 7,
       "recovery": {
         "status": "OPEN",
         "attempts": 0,
@@ -64467,10 +65098,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "DE"
       },
       "raw_item": {
@@ -64488,7 +65123,7 @@
         },
         "seller_name": "bikertim40",
         "condition": "New other (see details)",
-        "affiliate_url": "https://www.ebay.de/itm/227284319449?_skw=STIHL+BR+420&hash=item34eb337cd9%3Ag%3AQPkAAeSwsl9pzs46&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/227284319449?_skw=STIHL+BR+380&hash=item34eb337cd9%3Ag%3AQPkAAeSwsl9pzs46&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "eBay International Shipping",
@@ -64497,9 +65132,22 @@
             "shippingCost": {
               "value": "16.60",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:15:31.859Z"
+        },
         "aspects": [
           {
             "name": "Brand",
@@ -64532,11 +65180,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL BR 420@0|MODEL_FIRST|wave8e_05",
-      "batch_id": "wave8e_05",
+      "search_source": "STIHL BR 380@0|MODEL_FIRST|wave8f_01",
+      "batch_id": "wave8f_01",
       "original_evidence_at": "2026-12-11T09:00:43.915Z",
-      "last_reviewed_at": "2026-12-11T09:00:55.932Z",
-      "review_count": 2,
+      "last_reviewed_at": "2026-12-11T19:15:32.263Z",
+      "review_count": 3,
       "recovery": {
         "status": "OPEN",
         "attempts": 0,
@@ -64796,10 +65444,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "DE"
       },
       "raw_item": {
@@ -64817,7 +65469,7 @@
         },
         "seller_name": "classic_parts_ireland",
         "condition": "Neu",
-        "affiliate_url": "https://www.ebay.de/itm/178324519486?_skw=STIHL+FS+400&hash=item2984f83a3e%3Ag%3Ax0IAAeSwPAZqXJjh&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/178324519486?_skw=STIHL+FS+220&hash=item2984f83a3e%3Ag%3Ax0IAAeSwPAZqXJjh&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "Standard International",
@@ -64826,9 +65478,22 @@
             "shippingCost": {
               "value": "8.00",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:19:20.639Z"
+        },
         "aspects": [
           {
             "name": "Marke",
@@ -64841,11 +65506,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL FS 400@0|MODEL_FIRST|wave8e_05",
-      "batch_id": "wave8e_05",
+      "search_source": "STIHL FS 220@0|MODEL_FIRST|wave8f_02",
+      "batch_id": "wave8f_02",
       "original_evidence_at": "2026-12-11T09:00:49.114Z",
-      "last_reviewed_at": "2026-12-11T09:01:09.278Z",
-      "review_count": 2,
+      "last_reviewed_at": "2026-12-11T19:19:21.099Z",
+      "review_count": 3,
       "recovery": {
         "status": "OPEN",
         "attempts": 0,
@@ -65089,10 +65754,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "DE"
       },
       "raw_item": {
@@ -65110,7 +65779,7 @@
         },
         "seller_name": "classic_parts_ireland",
         "condition": "Neu",
-        "affiliate_url": "https://www.ebay.de/itm/178321746900?_skw=STIHL+FS+350&hash=item2984cdebd4%3Ag%3AgjQAAeSwtWFqW1%7Er&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/178321746900?_skw=STIHL+FS+300&hash=item2984cdebd4%3Ag%3AgjQAAeSwtWFqW1%7Er&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "Standard International",
@@ -65119,9 +65788,22 @@
             "shippingCost": {
               "value": "19.00",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:16:39.852Z"
+        },
         "aspects": [
           {
             "name": "Marke",
@@ -65134,11 +65816,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL FS 350@0|MODEL_FIRST|wave8e_05",
-      "batch_id": "wave8e_05",
+      "search_source": "STIHL FS 300@0|MODEL_FIRST|wave8f_01",
+      "batch_id": "wave8f_01",
       "original_evidence_at": "2026-12-11T09:01:12.716Z",
-      "last_reviewed_at": "2026-12-11T09:01:26.600Z",
-      "review_count": 2,
+      "last_reviewed_at": "2026-12-11T19:16:40.280Z",
+      "review_count": 3,
       "recovery": {
         "status": "OPEN",
         "attempts": 0,
@@ -65189,10 +65871,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "DE"
       },
       "raw_item": {
@@ -65210,7 +65896,7 @@
         },
         "seller_name": "classic_parts_ireland",
         "condition": "Neu",
-        "affiliate_url": "https://www.ebay.de/itm/178328490159?_skw=STIHL+FS+180&hash=item298534d0af%3Ag%3ADLAAAeSwTy5qXkRY&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/178328490159?_skw=STIHL+FS+220&hash=item298534d0af%3Ag%3ADLAAAeSwTy5qXkRY&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "Standard International",
@@ -65219,9 +65905,22 @@
             "shippingCost": {
               "value": "5.50",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:19:20.639Z"
+        },
         "aspects": [
           {
             "name": "Marke",
@@ -65234,11 +65933,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL FS 180@0|MODEL_FIRST|wave8e_05",
-      "batch_id": "wave8e_05",
+      "search_source": "STIHL FS 220@0|MODEL_FIRST|wave8f_02",
+      "batch_id": "wave8f_02",
       "original_evidence_at": "2026-12-11T09:01:13.069Z",
-      "last_reviewed_at": "2026-12-11T09:01:19.742Z",
-      "review_count": 2,
+      "last_reviewed_at": "2026-12-11T19:19:21.600Z",
+      "review_count": 3,
       "recovery": {
         "status": "OPEN",
         "attempts": 0,
@@ -65511,10 +66210,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "DE"
       },
       "raw_item": {
@@ -65532,7 +66235,7 @@
         },
         "seller_name": "classic_parts_ireland",
         "condition": "Neu",
-        "affiliate_url": "https://www.ebay.de/itm/178285160002?_skw=STIHL+SH+55&hash=item29829fa642%3Ag%3AHOwAAeSwxoRqSo2j&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/178285160002?_skw=STIHL+BG+85&hash=item29829fa642%3Ag%3AHOwAAeSwxoRqSo2j&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "Standard International",
@@ -65541,9 +66244,22 @@
             "shippingCost": {
               "value": "5.50",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:19:27.764Z"
+        },
         "aspects": [
           {
             "name": "Marke",
@@ -65556,11 +66272,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL SH 55@0|MODEL_FIRST|wave8e_05",
-      "batch_id": "wave8e_05",
+      "search_source": "STIHL BG 85@0|MODEL_FIRST|wave8f_02",
+      "batch_id": "wave8f_02",
       "original_evidence_at": "2026-12-11T09:01:38.109Z",
-      "last_reviewed_at": "2026-12-11T09:02:54.697Z",
-      "review_count": 2,
+      "last_reviewed_at": "2026-12-11T19:19:28.069Z",
+      "review_count": 3,
       "recovery": {
         "status": "OPEN",
         "attempts": 0,
@@ -65609,10 +66325,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "DE"
       },
       "raw_item": {
@@ -65630,7 +66350,7 @@
         },
         "seller_name": "stihl-hobby24",
         "condition": "Gebraucht",
-        "affiliate_url": "https://www.ebay.de/itm/287301214781?_skw=STIHL+BG+45&hash=item42e47ca23d%3Ag%3AyfoAAeSwt1FpcPeF&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/287301214781?_skw=STIHL+BG+85&hash=item42e47ca23d%3Ag%3AyfoAAeSwt1FpcPeF&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "DHL Paket International",
@@ -65639,9 +66359,22 @@
             "shippingCost": {
               "value": "16.49",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:19:27.764Z"
+        },
         "aspects": [
           {
             "name": "Marke",
@@ -65650,11 +66383,11 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL BG 45@0|MODEL_FIRST|wave8e_05",
-      "batch_id": "wave8e_05",
+      "search_source": "STIHL BG 85@0|MODEL_FIRST|wave8f_02",
+      "batch_id": "wave8f_02",
       "original_evidence_at": "2026-12-11T09:01:38.896Z",
-      "last_reviewed_at": "2026-12-11T09:02:34.605Z",
-      "review_count": 2,
+      "last_reviewed_at": "2026-12-11T19:19:28.502Z",
+      "review_count": 3,
       "recovery": {
         "status": "OPEN",
         "attempts": 0,
@@ -66557,10 +67290,12 @@
       "evidence_missing": [
         "LISTING_MPN",
         "MODEL_COMPATIBILITY_CORROBORATION",
-        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+        "SHIPPING_TO_NL"
       ],
-      "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
-      "reason_codes": [],
+      "blocking_reason": "SHIPPING_NOT_CONFIRMED",
+      "reason_codes": [
+        "SHIPPING_NOT_CONFIRMED"
+      ],
       "delivery": {
         "destinations": [],
         "nl": "UNKNOWN",
@@ -66587,12 +67322,24 @@
         "shipping_options": [
           {
             "shippingServiceCode": "DHL Paket International",
+            "shippingCarrierCode": "DHL",
             "type": "Standardversand",
-            "shipToLocations": [],
             "shippingCost": {
               "value": "14.99",
               "currency": "EUR"
-            }
+            },
+            "quantityUsedForEstimate": 1,
+            "minEstimatedDeliveryDate": "2026-12-16T10:00:00.000Z",
+            "maxEstimatedDeliveryDate": "2026-12-21T10:00:00.000Z",
+            "shipToLocationUsedForEstimate": {
+              "postalCode": "1017AB",
+              "country": "NL"
+            },
+            "additionalShippingCostPerUnit": {
+              "value": "0.00",
+              "currency": "EUR"
+            },
+            "shippingCostType": "FIXED"
           }
         ],
         "aspects": [
@@ -66606,17 +67353,19 @@
       "search_source": "STIHL MS 270@0|MODEL_FIRST|wave8e_05",
       "batch_id": "wave8e_05",
       "original_evidence_at": "2026-12-11T09:02:16.936Z",
-      "last_reviewed_at": "2026-12-11T09:02:16.936Z",
+      "last_reviewed_at": "2026-12-11T19:11:01.304Z",
       "review_count": 1,
       "recovery": {
         "status": "OPEN",
-        "attempts": 0,
-        "last_attempt_at": null,
+        "attempts": 1,
+        "last_attempt_at": "2026-12-11T19:11:01.304Z",
         "last_decision": "REVIEW",
         "recovered_at": null,
         "store_key": null,
         "note": null
-      }
+      },
+      "evidence_strategy": "GET_ITEM_WITH_ZIP",
+      "evidence_at": "2026-12-11T19:11:01.304Z"
     },
     "EBAY_NL|v1|234621418855|0|11371237504": {
       "key": "EBAY_NL|v1|234621418855|0|11371237504",
@@ -66650,10 +67399,12 @@
       "evidence_missing": [
         "LISTING_MPN",
         "MODEL_COMPATIBILITY_CORROBORATION",
-        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+        "SHIPPING_TO_NL"
       ],
-      "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
-      "reason_codes": [],
+      "blocking_reason": "SHIPPING_NOT_CONFIRMED",
+      "reason_codes": [
+        "SHIPPING_NOT_CONFIRMED"
+      ],
       "delivery": {
         "destinations": [],
         "nl": "UNKNOWN",
@@ -66682,12 +67433,28 @@
         "shipping_options": [
           {
             "shippingServiceCode": "eBay International Shipping",
+            "shippingCarrierCode": "eBaySend",
             "type": "Expedited shipping",
-            "shipToLocations": [],
             "shippingCost": {
               "value": "24.66",
-              "currency": "EUR"
-            }
+              "currency": "EUR",
+              "convertedFromValue": "26.55",
+              "convertedFromCurrency": "USD"
+            },
+            "importCharges": {
+              "value": "6.05",
+              "currency": "EUR",
+              "convertedFromValue": "6.51",
+              "convertedFromCurrency": "USD"
+            },
+            "quantityUsedForEstimate": 1,
+            "minEstimatedDeliveryDate": "2027-01-04T10:00:00.000Z",
+            "maxEstimatedDeliveryDate": "2027-01-13T10:00:00.000Z",
+            "shipToLocationUsedForEstimate": {
+              "postalCode": "1017AB",
+              "country": "NL"
+            },
+            "shippingCostType": "CALCULATED"
           }
         ],
         "aspects": [
@@ -66725,17 +67492,19 @@
       "search_source": "STIHL MS 192@400|MODEL_DEEP|wave8e_05",
       "batch_id": "wave8e_05",
       "original_evidence_at": "2026-12-11T09:02:22.912Z",
-      "last_reviewed_at": "2026-12-11T09:02:22.912Z",
+      "last_reviewed_at": "2026-12-11T19:11:00.401Z",
       "review_count": 1,
       "recovery": {
         "status": "OPEN",
-        "attempts": 0,
-        "last_attempt_at": null,
+        "attempts": 1,
+        "last_attempt_at": "2026-12-11T19:11:00.401Z",
         "last_decision": "REVIEW",
         "recovered_at": null,
         "store_key": null,
         "note": null
-      }
+      },
+      "evidence_strategy": "GET_ITEM_WITH_ZIP",
+      "evidence_at": "2026-12-11T19:11:00.401Z"
     },
     "EBAY_DE|v1|178469854885|0|11191291100": {
       "key": "EBAY_DE|v1|178469854885|0|11191291100",
@@ -66765,10 +67534,12 @@
       "evidence_missing": [
         "LISTING_MPN",
         "MODEL_COMPATIBILITY_CORROBORATION",
-        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+        "SHIPPING_TO_NL"
       ],
-      "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
-      "reason_codes": [],
+      "blocking_reason": "SHIPPING_NOT_CONFIRMED",
+      "reason_codes": [
+        "SHIPPING_NOT_CONFIRMED"
+      ],
       "delivery": {
         "destinations": [],
         "nl": "UNKNOWN",
@@ -66796,11 +67567,22 @@
           {
             "shippingServiceCode": "Standard International",
             "type": "Standardversand",
-            "shipToLocations": [],
             "shippingCost": {
               "value": "5.50",
               "currency": "EUR"
-            }
+            },
+            "quantityUsedForEstimate": 1,
+            "minEstimatedDeliveryDate": "2026-12-18T10:00:00.000Z",
+            "maxEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
+            "shipToLocationUsedForEstimate": {
+              "postalCode": "1017AB",
+              "country": "NL"
+            },
+            "additionalShippingCostPerUnit": {
+              "value": "5.50",
+              "currency": "EUR"
+            },
+            "shippingCostType": "FIXED"
           }
         ],
         "aspects": [
@@ -66818,17 +67600,19 @@
       "search_source": "STIHL MS 380@0|MODEL_FIRST|wave8e_05",
       "batch_id": "wave8e_05",
       "original_evidence_at": "2026-12-11T09:02:23.892Z",
-      "last_reviewed_at": "2026-12-11T09:02:23.893Z",
+      "last_reviewed_at": "2026-12-11T19:10:59.496Z",
       "review_count": 1,
       "recovery": {
         "status": "OPEN",
-        "attempts": 0,
-        "last_attempt_at": null,
+        "attempts": 1,
+        "last_attempt_at": "2026-12-11T19:10:59.496Z",
         "last_decision": "REVIEW",
         "recovered_at": null,
         "store_key": null,
         "note": null
-      }
+      },
+      "evidence_strategy": "GET_ITEM_WITH_ZIP",
+      "evidence_at": "2026-12-11T19:10:59.496Z"
     },
     "EBAY_DE|v1|287301214775|0|48517901203": {
       "key": "EBAY_DE|v1|287301214775|0|48517901203",
@@ -66862,10 +67646,12 @@
       "evidence_missing": [
         "LISTING_MPN",
         "MODEL_COMPATIBILITY_CORROBORATION",
-        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+        "SHIPPING_TO_NL"
       ],
-      "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
-      "reason_codes": [],
+      "blocking_reason": "SHIPPING_NOT_CONFIRMED",
+      "reason_codes": [
+        "SHIPPING_NOT_CONFIRMED"
+      ],
       "delivery": {
         "destinations": [],
         "nl": "UNKNOWN",
@@ -66892,12 +67678,24 @@
         "shipping_options": [
           {
             "shippingServiceCode": "DHL Päckchen International",
+            "shippingCarrierCode": "DHL",
             "type": "Standardversand",
-            "shipToLocations": [],
             "shippingCost": {
               "value": "14.99",
               "currency": "EUR"
-            }
+            },
+            "quantityUsedForEstimate": 1,
+            "minEstimatedDeliveryDate": "2026-12-16T10:00:00.000Z",
+            "maxEstimatedDeliveryDate": "2026-12-22T10:00:00.000Z",
+            "shipToLocationUsedForEstimate": {
+              "postalCode": "1017AB",
+              "country": "NL"
+            },
+            "additionalShippingCostPerUnit": {
+              "value": "0.00",
+              "currency": "EUR"
+            },
+            "shippingCostType": "FIXED"
           }
         ],
         "aspects": [
@@ -66911,17 +67709,19 @@
       "search_source": "STIHL HSA 86@0|MODEL_FIRST|wave8e_05",
       "batch_id": "wave8e_05",
       "original_evidence_at": "2026-12-11T09:02:38.314Z",
-      "last_reviewed_at": "2026-12-11T09:03:03.902Z",
+      "last_reviewed_at": "2026-12-11T19:10:58.878Z",
       "review_count": 2,
       "recovery": {
         "status": "OPEN",
-        "attempts": 0,
-        "last_attempt_at": null,
+        "attempts": 1,
+        "last_attempt_at": "2026-12-11T19:10:58.878Z",
         "last_decision": "REVIEW",
         "recovered_at": null,
         "store_key": null,
         "note": null
-      }
+      },
+      "evidence_strategy": "GET_ITEM_WITH_ZIP",
+      "evidence_at": "2026-12-11T19:10:58.878Z"
     },
     "EBAY_DE|v1|178324672799|0|48516003503": {
       "key": "EBAY_DE|v1|178324672799|0|48516003503",
@@ -66954,10 +67754,12 @@
       "evidence_missing": [
         "LISTING_MPN",
         "MODEL_COMPATIBILITY_CORROBORATION",
-        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+        "SHIPPING_TO_NL"
       ],
-      "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
-      "reason_codes": [],
+      "blocking_reason": "SHIPPING_NOT_CONFIRMED",
+      "reason_codes": [
+        "SHIPPING_NOT_CONFIRMED"
+      ],
       "delivery": {
         "destinations": [],
         "nl": "UNKNOWN",
@@ -66985,11 +67787,22 @@
           {
             "shippingServiceCode": "Standard International",
             "type": "Standardversand",
-            "shipToLocations": [],
             "shippingCost": {
               "value": "19.00",
               "currency": "EUR"
-            }
+            },
+            "quantityUsedForEstimate": 1,
+            "minEstimatedDeliveryDate": "2026-12-18T10:00:00.000Z",
+            "maxEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
+            "shipToLocationUsedForEstimate": {
+              "postalCode": "1017AB",
+              "country": "NL"
+            },
+            "additionalShippingCostPerUnit": {
+              "value": "19.00",
+              "currency": "EUR"
+            },
+            "shippingCostType": "FIXED"
           }
         ],
         "aspects": [
@@ -67007,17 +67820,19 @@
       "search_source": "STIHL HSA 86@0|MODEL_FIRST|wave8e_05",
       "batch_id": "wave8e_05",
       "original_evidence_at": "2026-12-11T09:02:38.668Z",
-      "last_reviewed_at": "2026-12-11T09:03:04.191Z",
+      "last_reviewed_at": "2026-12-11T19:10:58.009Z",
       "review_count": 2,
       "recovery": {
         "status": "OPEN",
-        "attempts": 0,
-        "last_attempt_at": null,
+        "attempts": 1,
+        "last_attempt_at": "2026-12-11T19:10:58.009Z",
         "last_decision": "REVIEW",
         "recovered_at": null,
         "store_key": null,
         "note": null
-      }
+      },
+      "evidence_strategy": "GET_ITEM_WITH_ZIP",
+      "evidence_at": "2026-12-11T19:10:58.009Z"
     },
     "EBAY_NL|v1|880003680039|0|99910031130": {
       "key": "EBAY_NL|v1|880003680039|0|99910031130",
@@ -67050,8 +67865,7 @@
       ],
       "evidence_missing": [
         "LISTING_MPN",
-        "MODEL_COMPATIBILITY_CORROBORATION",
-        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+        "MODEL_COMPATIBILITY_CORROBORATION"
       ],
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
@@ -67080,9 +67894,7 @@
         "affiliate_url": "https://www.ebay.nl/itm/880003680039?_skw=STIHL+KM+55&hash=itemcce44e8727%3Ag%3ALPIAAeSwh9xqyghO&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
-            "shippingServiceCode": "Standard International",
-            "type": "Standaardverzendservice",
-            "shipToLocations": [],
+            "shippingCostType": "FIXED",
             "shippingCost": {
               "value": "5.50",
               "currency": "EUR"
@@ -67099,22 +67911,36 @@
             "value": "Deutschland"
           }
         ],
-        "has_item_detail": true
+        "has_item_detail": true,
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:10:57.198Z",
+          "queries": [
+            "9991 003 1130"
+          ]
+        }
       },
       "search_source": "STIHL KM 55@400|MODEL_DEEP|wave8e_05",
       "batch_id": "wave8e_05",
       "original_evidence_at": "2026-12-11T09:02:39.856Z",
-      "last_reviewed_at": "2026-12-11T09:02:39.856Z",
+      "last_reviewed_at": "2026-12-11T19:10:57.199Z",
       "review_count": 1,
       "recovery": {
         "status": "OPEN",
-        "attempts": 0,
-        "last_attempt_at": null,
+        "attempts": 1,
+        "last_attempt_at": "2026-12-11T19:10:57.199Z",
         "last_decision": "REVIEW",
         "recovered_at": null,
         "store_key": null,
         "note": null
-      }
+      },
+      "evidence_strategy": "SEARCH_DELIVERY_NL",
+      "evidence_at": "2026-12-11T19:10:57.199Z"
     },
     "EBAY_DE|v1|178469739638|0|42411202202": {
       "key": "EBAY_DE|v1|178469739638|0|42411202202",
@@ -67147,8 +67973,7 @@
       ],
       "evidence_missing": [
         "LISTING_MPN",
-        "MODEL_COMPATIBILITY_CORROBORATION",
-        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+        "MODEL_COMPATIBILITY_CORROBORATION"
       ],
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
@@ -67177,9 +68002,7 @@
         "affiliate_url": "https://www.ebay.de/itm/178469739638?_skw=STIHL+SH+56&hash=item298da01c76%3Ag%3AIfoAAeSwR-1qm-Fc&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
-            "shippingServiceCode": "Standard International",
-            "type": "Standardversand",
-            "shipToLocations": [],
+            "shippingCostType": "FIXED",
             "shippingCost": {
               "value": "5.50",
               "currency": "EUR"
@@ -67196,22 +68019,36 @@
             "value": "Deutschland"
           }
         ],
-        "has_item_detail": true
+        "has_item_detail": true,
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:10:56.200Z",
+          "queries": [
+            "4241 120 2202"
+          ]
+        }
       },
       "search_source": "STIHL SH 56@0|MODEL_FIRST|wave8e_05",
       "batch_id": "wave8e_05",
       "original_evidence_at": "2026-12-11T09:02:50.031Z",
-      "last_reviewed_at": "2026-12-11T09:03:30.770Z",
+      "last_reviewed_at": "2026-12-11T19:10:56.201Z",
       "review_count": 2,
       "recovery": {
         "status": "OPEN",
-        "attempts": 0,
-        "last_attempt_at": null,
+        "attempts": 1,
+        "last_attempt_at": "2026-12-11T19:10:56.201Z",
         "last_decision": "REVIEW",
         "recovered_at": null,
         "store_key": null,
         "note": null
-      }
+      },
+      "evidence_strategy": "SEARCH_DELIVERY_NL",
+      "evidence_at": "2026-12-11T19:10:56.200Z"
     },
     "EBAY_DE|v1|880010688863|0|48667609801": {
       "key": "EBAY_DE|v1|880010688863|0|48667609801",
@@ -67243,8 +68080,7 @@
       ],
       "evidence_missing": [
         "LISTING_MPN",
-        "MODEL_COMPATIBILITY_CORROBORATION",
-        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+        "MODEL_COMPATIBILITY_CORROBORATION"
       ],
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
@@ -67273,9 +68109,7 @@
         "affiliate_url": "https://www.ebay.de/itm/880010688863?_skw=STIHL+BGA+57&hash=itemcce4b9795f%3Ag%3A2cQAAeSwCjlqzN13&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
-            "shippingServiceCode": "Standard International",
-            "type": "Standardversand",
-            "shipToLocations": [],
+            "shippingCostType": "FIXED",
             "shippingCost": {
               "value": "19.00",
               "currency": "EUR"
@@ -67292,22 +68126,36 @@
             "value": "Deutschland"
           }
         ],
-        "has_item_detail": true
+        "has_item_detail": true,
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:10:55.143Z",
+          "queries": [
+            "4866 760 9801"
+          ]
+        }
       },
       "search_source": "STIHL BGA 57@0|MODEL_FIRST|wave8e_05",
       "batch_id": "wave8e_05",
       "original_evidence_at": "2026-12-11T09:03:00.697Z",
-      "last_reviewed_at": "2026-12-11T09:03:32.850Z",
+      "last_reviewed_at": "2026-12-11T19:10:55.144Z",
       "review_count": 3,
       "recovery": {
         "status": "OPEN",
-        "attempts": 0,
-        "last_attempt_at": null,
+        "attempts": 1,
+        "last_attempt_at": "2026-12-11T19:10:55.144Z",
         "last_decision": "REVIEW",
         "recovered_at": null,
         "store_key": null,
         "note": null
-      }
+      },
+      "evidence_strategy": "SEARCH_DELIVERY_NL",
+      "evidence_at": "2026-12-11T19:10:55.143Z"
     },
     "EBAY_DE|v1|880001583133|0|48667068000": {
       "key": "EBAY_DE|v1|880001583133|0|48667068000",
@@ -67339,8 +68187,7 @@
       ],
       "evidence_missing": [
         "LISTING_MPN",
-        "MODEL_COMPATIBILITY_CORROBORATION",
-        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+        "MODEL_COMPATIBILITY_CORROBORATION"
       ],
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
@@ -67369,9 +68216,7 @@
         "affiliate_url": "https://www.ebay.de/itm/880001583133?_skw=STIHL+BGA+57&hash=itemcce42e881d%3Ag%3ATqQAAeSwsHhqySG%7E&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
-            "shippingServiceCode": "Standard International",
-            "type": "Standardversand",
-            "shipToLocations": [],
+            "shippingCostType": "FIXED",
             "shippingCost": {
               "value": "19.00",
               "currency": "EUR"
@@ -67388,22 +68233,36 @@
             "value": "Deutschland"
           }
         ],
-        "has_item_detail": true
+        "has_item_detail": true,
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:10:53.943Z",
+          "queries": [
+            "4866 706 8000"
+          ]
+        }
       },
       "search_source": "STIHL BGA 57@0|MODEL_FIRST|wave8e_05",
       "batch_id": "wave8e_05",
       "original_evidence_at": "2026-12-11T09:03:00.985Z",
-      "last_reviewed_at": "2026-12-11T09:03:32.850Z",
+      "last_reviewed_at": "2026-12-11T19:10:53.943Z",
       "review_count": 3,
       "recovery": {
         "status": "OPEN",
-        "attempts": 0,
-        "last_attempt_at": null,
+        "attempts": 1,
+        "last_attempt_at": "2026-12-11T19:10:53.943Z",
         "last_decision": "REVIEW",
         "recovered_at": null,
         "store_key": null,
         "note": null
-      }
+      },
+      "evidence_strategy": "SEARCH_DELIVERY_NL",
+      "evidence_at": "2026-12-11T19:10:53.943Z"
     },
     "EBAY_DE|v1|395677104096|0|12081602400": {
       "key": "EBAY_DE|v1|395677104096|0|12081602400",
@@ -67437,8 +68296,7 @@
       ],
       "evidence_missing": [
         "LISTING_MPN",
-        "MODEL_COMPATIBILITY_CORROBORATION",
-        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+        "MODEL_COMPATIBILITY_CORROBORATION"
       ],
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
@@ -67467,9 +68325,7 @@
         "affiliate_url": "https://www.ebay.de/itm/395677104096?_skw=STIHL+MSE+160&hash=item5c203177e0%3Ag%3AdoAAAOSwmGBmyLux&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
-            "shippingServiceCode": "DHL Päckchen International",
-            "type": "Standardversand",
-            "shipToLocations": [],
+            "shippingCostType": "FIXED",
             "shippingCost": {
               "value": "8.99",
               "currency": "EUR"
@@ -67482,22 +68338,36 @@
             "value": "STIHL"
           }
         ],
-        "has_item_detail": true
+        "has_item_detail": true,
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:10:52.736Z",
+          "queries": [
+            "1208 160 2400"
+          ]
+        }
       },
       "search_source": "STIHL MSE 160@0|MODEL_FIRST|wave8e_05",
       "batch_id": "wave8e_05",
       "original_evidence_at": "2026-12-11T09:03:05.278Z",
-      "last_reviewed_at": "2026-12-11T09:03:23.878Z",
+      "last_reviewed_at": "2026-12-11T19:10:52.736Z",
       "review_count": 3,
       "recovery": {
         "status": "OPEN",
-        "attempts": 0,
-        "last_attempt_at": null,
+        "attempts": 1,
+        "last_attempt_at": "2026-12-11T19:10:52.736Z",
         "last_decision": "REVIEW",
         "recovered_at": null,
         "store_key": null,
         "note": null
-      }
+      },
+      "evidence_strategy": "SEARCH_DELIVERY_NL",
+      "evidence_at": "2026-12-11T19:10:52.736Z"
     },
     "EBAY_DE|v1|178321441310|0|12086001000": {
       "key": "EBAY_DE|v1|178321441310|0|12086001000",
@@ -67529,8 +68399,7 @@
       ],
       "evidence_missing": [
         "LISTING_MPN",
-        "MODEL_COMPATIBILITY_CORROBORATION",
-        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+        "MODEL_COMPATIBILITY_CORROBORATION"
       ],
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
@@ -67559,9 +68428,7 @@
         "affiliate_url": "https://www.ebay.de/itm/178321441310?_skw=STIHL+MS+230&hash=item2984c9421e%3Ag%3AKq8AAeSwwnlqWz0d&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
-            "shippingServiceCode": "Standard International",
-            "type": "Standardversand",
-            "shipToLocations": [],
+            "shippingCostType": "FIXED",
             "shippingCost": {
               "value": "19.00",
               "currency": "EUR"
@@ -67578,22 +68445,36 @@
             "value": "Deutschland"
           }
         ],
-        "has_item_detail": true
+        "has_item_detail": true,
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:10:51.418Z",
+          "queries": [
+            "1208 600 1000"
+          ]
+        }
       },
       "search_source": "STIHL MS 230@800|MODEL_DEEP|wave8e_05",
       "batch_id": "wave8e_05",
       "original_evidence_at": "2026-12-11T09:03:11.356Z",
-      "last_reviewed_at": "2026-12-11T09:06:28.045Z",
+      "last_reviewed_at": "2026-12-11T19:10:51.418Z",
       "review_count": 2,
       "recovery": {
         "status": "OPEN",
-        "attempts": 0,
-        "last_attempt_at": null,
+        "attempts": 1,
+        "last_attempt_at": "2026-12-11T19:10:51.418Z",
         "last_decision": "REVIEW",
         "recovered_at": null,
         "store_key": null,
         "note": null
-      }
+      },
+      "evidence_strategy": "SEARCH_DELIVERY_NL",
+      "evidence_at": "2026-12-11T19:10:51.418Z"
     },
     "EBAY_DE|v1|407311773796|0|42300071005": {
       "key": "EBAY_DE|v1|407311773796|0|42300071005",
@@ -67630,8 +68511,7 @@
       ],
       "evidence_missing": [
         "LISTING_MPN",
-        "MODEL_COMPATIBILITY_CORROBORATION",
-        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+        "MODEL_COMPATIBILITY_CORROBORATION"
       ],
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
@@ -67660,12 +68540,12 @@
         "affiliate_url": "https://www.ebay.de/itm/407311773796?_skw=STIHL+HL+135&hash=item5ed5ac7064%3Ag%3A7tUAAeSwtJxq25L1&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
-            "shippingServiceCode": "eBay International Shipping",
-            "type": "Expressversand",
-            "shipToLocations": [],
+            "shippingCostType": "FIXED",
             "shippingCost": {
               "value": "16.04",
-              "currency": "EUR"
+              "currency": "EUR",
+              "convertedFromValue": "13.37",
+              "convertedFromCurrency": "GBP"
             }
           }
         ],
@@ -67691,22 +68571,36 @@
             "value": "Germany"
           }
         ],
-        "has_item_detail": true
+        "has_item_detail": true,
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:10:50.061Z",
+          "queries": [
+            "4230 007 1005"
+          ]
+        }
       },
       "search_source": "STIHL HL 135@0|MODEL_FIRST|wave8e_05",
       "batch_id": "wave8e_05",
       "original_evidence_at": "2026-12-11T09:03:20.246Z",
-      "last_reviewed_at": "2026-12-11T09:03:20.246Z",
+      "last_reviewed_at": "2026-12-11T19:10:50.061Z",
       "review_count": 1,
       "recovery": {
         "status": "OPEN",
-        "attempts": 0,
-        "last_attempt_at": null,
+        "attempts": 1,
+        "last_attempt_at": "2026-12-11T19:10:50.061Z",
         "last_decision": "REVIEW",
         "recovered_at": null,
         "store_key": null,
         "note": null
-      }
+      },
+      "evidence_strategy": "SEARCH_DELIVERY_NL",
+      "evidence_at": "2026-12-11T19:10:50.061Z"
     },
     "EBAY_DE|v1|900101326013|0|42306433502": {
       "key": "EBAY_DE|v1|900101326013|0|42306433502",
@@ -67742,8 +68636,7 @@
       ],
       "evidence_missing": [
         "LISTING_MPN",
-        "MODEL_COMPATIBILITY_CORROBORATION",
-        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+        "MODEL_COMPATIBILITY_CORROBORATION"
       ],
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
@@ -67772,12 +68665,12 @@
         "affiliate_url": "https://www.ebay.de/itm/900101326013?_skw=STIHL+HL+135&hash=itemd1923844bd%3Ag%3Ap%7E4AAeSwWNVq%7EZ1W&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
-            "shippingServiceCode": "eBay International Shipping",
-            "type": "Expressversand",
-            "shipToLocations": [],
+            "shippingCostType": "FIXED",
             "shippingCost": {
               "value": "13.15",
-              "currency": "EUR"
+              "currency": "EUR",
+              "convertedFromValue": "10.96",
+              "convertedFromCurrency": "GBP"
             }
           }
         ],
@@ -67799,22 +68692,36 @@
             "value": "Germany"
           }
         ],
-        "has_item_detail": true
+        "has_item_detail": true,
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:10:48.513Z",
+          "queries": [
+            "4230 643 3502"
+          ]
+        }
       },
       "search_source": "STIHL HL 135@0|MODEL_FIRST|wave8e_05",
       "batch_id": "wave8e_05",
       "original_evidence_at": "2026-12-11T09:03:20.617Z",
-      "last_reviewed_at": "2026-12-11T09:03:20.617Z",
+      "last_reviewed_at": "2026-12-11T19:10:48.514Z",
       "review_count": 1,
       "recovery": {
         "status": "OPEN",
-        "attempts": 0,
-        "last_attempt_at": null,
+        "attempts": 1,
+        "last_attempt_at": "2026-12-11T19:10:48.514Z",
         "last_decision": "REVIEW",
         "recovered_at": null,
         "store_key": null,
         "note": null
-      }
+      },
+      "evidence_strategy": "SEARCH_DELIVERY_NL",
+      "evidence_at": "2026-12-11T19:10:48.513Z"
     },
     "EBAY_DE|v1|227609328835|0|42306424600": {
       "key": "EBAY_DE|v1|227609328835|0|42306424600",
@@ -67848,8 +68755,7 @@
       ],
       "evidence_missing": [
         "LISTING_MPN",
-        "MODEL_COMPATIBILITY_CORROBORATION",
-        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+        "MODEL_COMPATIBILITY_CORROBORATION"
       ],
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
@@ -67878,32 +68784,46 @@
         "affiliate_url": "https://www.ebay.de/itm/227609328835?_skw=STIHL+HL+135&hash=item34fe92bcc3%3Ag%3A5JgAAeSw1%7Exq9EcV&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
-            "shippingServiceCode": "eBay International Shipping",
-            "type": "Expressversand",
-            "shipToLocations": [],
+            "shippingCostType": "FIXED",
             "shippingCost": {
               "value": "17.08",
-              "currency": "EUR"
+              "currency": "EUR",
+              "convertedFromValue": "14.24",
+              "convertedFromCurrency": "GBP"
             }
           }
         ],
         "aspects": [],
-        "has_item_detail": true
+        "has_item_detail": true,
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:10:47.132Z",
+          "queries": [
+            "4230 642 4600"
+          ]
+        }
       },
       "search_source": "STIHL HL 135@0|MODEL_FIRST|wave8e_05",
       "batch_id": "wave8e_05",
       "original_evidence_at": "2026-12-11T09:03:21.046Z",
-      "last_reviewed_at": "2026-12-11T09:03:21.046Z",
+      "last_reviewed_at": "2026-12-11T19:13:31.034Z",
       "review_count": 1,
       "recovery": {
         "status": "OPEN",
-        "attempts": 0,
-        "last_attempt_at": null,
+        "attempts": 2,
+        "last_attempt_at": "2026-12-11T19:13:31.034Z",
         "last_decision": "REVIEW",
         "recovered_at": null,
         "store_key": null,
         "note": null
-      }
+      },
+      "evidence_strategy": "STORED_EVIDENCE",
+      "evidence_at": "2026-12-11T19:13:31.034Z"
     },
     "EBAY_NL|v1|206356884717|0|48524301401": {
       "key": "EBAY_NL|v1|206356884717|0|48524301401",
@@ -67941,10 +68861,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "NL"
       },
       "raw_item": {
@@ -67971,9 +68895,22 @@
             "shippingCost": {
               "value": "66.30",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:20:10.705Z"
+        },
         "aspects": [
           {
             "name": "Brand",
@@ -67994,20 +68931,22 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL FSA 85@400|MODEL_DEEP|wave8e_05",
-      "batch_id": "wave8e_05",
+      "search_source": "STIHL FSA 85@600|MODEL_DEEP|wave8f_02",
+      "batch_id": "wave8f_02",
       "original_evidence_at": "2026-12-11T09:03:25.097Z",
-      "last_reviewed_at": "2026-12-11T09:03:25.097Z",
-      "review_count": 1,
+      "last_reviewed_at": "2026-12-11T19:20:11.139Z",
+      "review_count": 2,
       "recovery": {
         "status": "OPEN",
-        "attempts": 0,
-        "last_attempt_at": null,
+        "attempts": 2,
+        "last_attempt_at": "2026-12-11T19:13:31.034Z",
         "last_decision": "REVIEW",
         "recovered_at": null,
         "store_key": null,
         "note": null
-      }
+      },
+      "evidence_strategy": "STORED_EVIDENCE",
+      "evidence_at": "2026-12-11T19:13:31.034Z"
     },
     "EBAY_DE|v1|820371951832|0|11377911701": {
       "key": "EBAY_DE|v1|820371951832|0|11377911701",
@@ -68040,16 +68979,19 @@
       ],
       "evidence_missing": [
         "LISTING_MPN",
-        "MODEL_COMPATIBILITY_CORROBORATION",
-        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+        "MODEL_COMPATIBILITY_CORROBORATION"
       ],
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "DE"
       },
       "raw_item": {
@@ -68071,12 +69013,24 @@
         "shipping_options": [
           {
             "shippingServiceCode": "Spedizione internazionale standard",
+            "shippingCarrierCode": "Other",
             "type": "Standard Shipping",
-            "shipToLocations": [],
             "shippingCost": {
               "value": "19.00",
               "currency": "EUR"
-            }
+            },
+            "quantityUsedForEstimate": 1,
+            "minEstimatedDeliveryDate": "2026-12-17T10:00:00.000Z",
+            "maxEstimatedDeliveryDate": "2026-12-22T10:00:00.000Z",
+            "shipToLocationUsedForEstimate": {
+              "postalCode": "1017AB",
+              "country": "NL"
+            },
+            "additionalShippingCostPerUnit": {
+              "value": "3.00",
+              "currency": "EUR"
+            },
+            "shippingCostType": "FIXED"
           }
         ],
         "aspects": [
@@ -68118,17 +69072,19 @@
       "search_source": "STIHL MS 194@0|MODEL_FIRST|wave8e_05",
       "batch_id": "wave8e_05",
       "original_evidence_at": "2026-12-11T09:03:28.025Z",
-      "last_reviewed_at": "2026-12-11T09:03:28.025Z",
+      "last_reviewed_at": "2026-12-11T19:13:31.034Z",
       "review_count": 1,
       "recovery": {
         "status": "OPEN",
-        "attempts": 0,
-        "last_attempt_at": null,
+        "attempts": 2,
+        "last_attempt_at": "2026-12-11T19:13:31.034Z",
         "last_decision": "REVIEW",
         "recovered_at": null,
         "store_key": null,
         "note": null
-      }
+      },
+      "evidence_strategy": "STORED_EVIDENCE",
+      "evidence_at": "2026-12-11T19:13:31.033Z"
     },
     "EBAY_DE|v1|287605987648|0|42136400500": {
       "key": "EBAY_DE|v1|287605987648|0|42136400500",
@@ -68166,10 +69122,14 @@
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "DE"
       },
       "raw_item": {
@@ -68187,7 +69147,7 @@
         },
         "seller_name": "stihl-hobby24",
         "condition": "Gebraucht",
-        "affiliate_url": "https://www.ebay.de/itm/287605987648?_skw=STIHL+HS+246&hash=item42f6a71940%3Ag%3ArFsAAeSw8D1qtVNF&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/287605987648?_skw=STIHL+MS+640&hash=item42f6a71940%3Ag%3ArFsAAeSw8D1qtVNF&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
             "shippingServiceCode": "DHL Paket International",
@@ -68196,9 +69156,22 @@
             "shippingCost": {
               "value": "14.99",
               "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
             }
           }
         ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:16:26.969Z"
+        },
         "aspects": [
           {
             "name": "Marke",
@@ -68211,20 +69184,22 @@
         ],
         "has_item_detail": true
       },
-      "search_source": "STIHL HS 246@0|MODEL_FIRST|wave8e_05",
-      "batch_id": "wave8e_05",
+      "search_source": "STIHL MS 640@800|MODEL_DEEP|wave8f_01",
+      "batch_id": "wave8f_01",
       "original_evidence_at": "2026-12-11T09:04:08.267Z",
-      "last_reviewed_at": "2026-12-11T09:04:12.854Z",
-      "review_count": 2,
+      "last_reviewed_at": "2026-12-11T19:16:27.838Z",
+      "review_count": 3,
       "recovery": {
         "status": "OPEN",
-        "attempts": 0,
-        "last_attempt_at": null,
+        "attempts": 2,
+        "last_attempt_at": "2026-12-11T19:13:31.033Z",
         "last_decision": "REVIEW",
         "recovered_at": null,
         "store_key": null,
         "note": null
-      }
+      },
+      "evidence_strategy": "STORED_EVIDENCE",
+      "evidence_at": "2026-12-11T19:13:31.033Z"
     },
     "EBAY_DE|v1|178509729569|0|11351209700": {
       "key": "EBAY_DE|v1|178509729569|0|11351209700",
@@ -68257,8 +69232,7 @@
       ],
       "evidence_missing": [
         "LISTING_MPN",
-        "MODEL_COMPATIBILITY_CORROBORATION",
-        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+        "MODEL_COMPATIBILITY_CORROBORATION"
       ],
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
@@ -68287,9 +69261,7 @@
         "affiliate_url": "https://www.ebay.de/itm/178509729569?_skw=STIHL+MS+361&hash=item2990024f21%3Ag%3AcggAAeSwJYxqrlJh&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
-            "shippingServiceCode": "Standard International",
-            "type": "Standardversand",
-            "shipToLocations": [],
+            "shippingCostType": "FIXED",
             "shippingCost": {
               "value": "5.50",
               "currency": "EUR"
@@ -68306,22 +69278,36 @@
             "value": "Deutschland"
           }
         ],
-        "has_item_detail": true
+        "has_item_detail": true,
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:10:41.145Z",
+          "queries": [
+            "1135 120 9700"
+          ]
+        }
       },
       "search_source": "STIHL MS 361@0|MODEL_FIRST|wave8e_05",
       "batch_id": "wave8e_05",
       "original_evidence_at": "2026-12-11T09:05:02.969Z",
-      "last_reviewed_at": "2026-12-11T09:05:02.969Z",
+      "last_reviewed_at": "2026-12-11T19:13:31.033Z",
       "review_count": 1,
       "recovery": {
         "status": "OPEN",
-        "attempts": 0,
-        "last_attempt_at": null,
+        "attempts": 2,
+        "last_attempt_at": "2026-12-11T19:13:31.033Z",
         "last_decision": "REVIEW",
         "recovered_at": null,
         "store_key": null,
         "note": null
-      }
+      },
+      "evidence_strategy": "STORED_EVIDENCE",
+      "evidence_at": "2026-12-11T19:13:31.033Z"
     },
     "EBAY_DE|v1|395677104099|0|11354043500": {
       "key": "EBAY_DE|v1|395677104099|0|11354043500",
@@ -68353,8 +69339,7 @@
       ],
       "evidence_missing": [
         "LISTING_MPN",
-        "MODEL_COMPATIBILITY_CORROBORATION",
-        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+        "MODEL_COMPATIBILITY_CORROBORATION"
       ],
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
@@ -68388,22 +69373,36 @@
             "value": "STIHL"
           }
         ],
-        "has_item_detail": true
+        "has_item_detail": true,
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:10:39.851Z",
+          "queries": [
+            "1135 404 3500"
+          ]
+        }
       },
       "search_source": "STIHL MS 361@0|MODEL_FIRST|wave8e_05",
       "batch_id": "wave8e_05",
       "original_evidence_at": "2026-12-11T09:05:03.300Z",
-      "last_reviewed_at": "2026-12-11T09:05:03.301Z",
+      "last_reviewed_at": "2026-12-11T19:13:31.033Z",
       "review_count": 1,
       "recovery": {
         "status": "OPEN",
-        "attempts": 0,
-        "last_attempt_at": null,
+        "attempts": 2,
+        "last_attempt_at": "2026-12-11T19:13:31.033Z",
         "last_decision": "REVIEW",
         "recovered_at": null,
         "store_key": null,
         "note": null
-      }
+      },
+      "evidence_strategy": "STORED_EVIDENCE",
+      "evidence_at": "2026-12-11T19:13:31.033Z"
     },
     "EBAY_DE|v1|227429193297|0|42500803100": {
       "key": "EBAY_DE|v1|227429193297|0|42500803100",
@@ -68435,8 +69434,7 @@
       ],
       "evidence_missing": [
         "LISTING_MPN",
-        "MODEL_COMPATIBILITY_CORROBORATION",
-        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+        "MODEL_COMPATIBILITY_CORROBORATION"
       ],
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
@@ -68465,12 +69463,12 @@
         "affiliate_url": "https://www.ebay.de/itm/227429193297?_skw=STIHL+TS+420&hash=item34f3d61651%3Ag%3ANbMAAeSw%7EgZqVJsj&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
-            "shippingServiceCode": "eBay International Shipping",
-            "type": "Expressversand",
-            "shipToLocations": [],
+            "shippingCostType": "FIXED",
             "shippingCost": {
               "value": "21.99",
-              "currency": "EUR"
+              "currency": "EUR",
+              "convertedFromValue": "18.33",
+              "convertedFromCurrency": "GBP"
             }
           }
         ],
@@ -68492,22 +69490,36 @@
             "value": "Germany"
           }
         ],
-        "has_item_detail": true
+        "has_item_detail": true,
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:10:38.558Z",
+          "queries": [
+            "4250 080 3100"
+          ]
+        }
       },
       "search_source": "STIHL TS 420@800|MODEL_DEEP|wave8e_05",
       "batch_id": "wave8e_05",
       "original_evidence_at": "2026-12-11T09:05:32.437Z",
-      "last_reviewed_at": "2026-12-11T09:05:32.437Z",
+      "last_reviewed_at": "2026-12-11T19:13:31.033Z",
       "review_count": 1,
       "recovery": {
         "status": "OPEN",
-        "attempts": 0,
-        "last_attempt_at": null,
+        "attempts": 2,
+        "last_attempt_at": "2026-12-11T19:13:31.033Z",
         "last_decision": "REVIEW",
         "recovered_at": null,
         "store_key": null,
         "note": null
-      }
+      },
+      "evidence_strategy": "STORED_EVIDENCE",
+      "evidence_at": "2026-12-11T19:13:31.032Z"
     },
     "EBAY_DE|v1|146486717943|0|41804481201": {
       "key": "EBAY_DE|v1|146486717943|0|41804481201",
@@ -68550,8 +69562,7 @@
       ],
       "evidence_missing": [
         "LISTING_MPN",
-        "MODEL_COMPATIBILITY_CORROBORATION",
-        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+        "MODEL_COMPATIBILITY_CORROBORATION"
       ],
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
@@ -68580,9 +69591,7 @@
         "affiliate_url": "https://www.ebay.de/itm/146486717943?_skw=STIHL+FS+131&hash=item221b49edf7%3Ag%3AQooAAeSwNohn6sjn&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
-            "shippingServiceCode": "Colissimo International",
-            "type": "Standard Shipping",
-            "shipToLocations": [],
+            "shippingCostType": "FIXED",
             "shippingCost": {
               "value": "18.90",
               "currency": "EUR"
@@ -68603,22 +69612,36 @@
             "value": "Débroussailleuse"
           }
         ],
-        "has_item_detail": true
+        "has_item_detail": true,
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:10:37.112Z",
+          "queries": [
+            "4180 448 1201"
+          ]
+        }
       },
       "search_source": "STIHL FS 131@800|MODEL_DEEP|wave8e_05",
       "batch_id": "wave8e_05",
       "original_evidence_at": "2026-12-11T09:05:37.205Z",
-      "last_reviewed_at": "2026-12-11T09:05:39.528Z",
+      "last_reviewed_at": "2026-12-11T19:13:31.032Z",
       "review_count": 3,
       "recovery": {
         "status": "OPEN",
-        "attempts": 0,
-        "last_attempt_at": null,
+        "attempts": 2,
+        "last_attempt_at": "2026-12-11T19:13:31.032Z",
         "last_decision": "REVIEW",
         "recovered_at": null,
         "store_key": null,
         "note": null
-      }
+      },
+      "evidence_strategy": "STORED_EVIDENCE",
+      "evidence_at": "2026-12-11T19:13:31.032Z"
     },
     "EBAY_DE|v1|147700519029|0|41804481201": {
       "key": "EBAY_DE|v1|147700519029|0|41804481201",
@@ -68662,8 +69685,7 @@
       ],
       "evidence_missing": [
         "LISTING_MPN",
-        "MODEL_COMPATIBILITY_CORROBORATION",
-        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+        "MODEL_COMPATIBILITY_CORROBORATION"
       ],
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
@@ -68694,9 +69716,7 @@
         "affiliate_url": "https://www.ebay.de/itm/147700519029?_skw=STIHL+FS+131&hash=item2263a31075%3Ag%3AQooAAeSwNohn6sjn&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
-            "shippingServiceCode": "Standard International",
-            "type": "Standardversand",
-            "shipToLocations": [],
+            "shippingCostType": "FIXED",
             "shippingCost": {
               "value": "18.90",
               "currency": "EUR"
@@ -68717,22 +69737,36 @@
             "value": "Motorsense"
           }
         ],
-        "has_item_detail": true
+        "has_item_detail": true,
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:10:36.026Z",
+          "queries": [
+            "4180 448 1201"
+          ]
+        }
       },
       "search_source": "STIHL FS 131@800|MODEL_DEEP|wave8e_05",
       "batch_id": "wave8e_05",
       "original_evidence_at": "2026-12-11T09:05:37.592Z",
-      "last_reviewed_at": "2026-12-11T09:05:39.528Z",
+      "last_reviewed_at": "2026-12-11T19:13:31.032Z",
       "review_count": 3,
       "recovery": {
         "status": "OPEN",
-        "attempts": 0,
-        "last_attempt_at": null,
+        "attempts": 2,
+        "last_attempt_at": "2026-12-11T19:13:31.032Z",
         "last_decision": "REVIEW",
         "recovered_at": null,
         "store_key": null,
         "note": null
-      }
+      },
+      "evidence_strategy": "STORED_EVIDENCE",
+      "evidence_at": "2026-12-11T19:13:31.031Z"
     },
     "EBAY_DE|v1|287743802611|0|11211401916": {
       "key": "EBAY_DE|v1|287743802611|0|11211401916",
@@ -68765,8 +69799,7 @@
       ],
       "evidence_missing": [
         "LISTING_MPN",
-        "MODEL_COMPATIBILITY_CORROBORATION",
-        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+        "MODEL_COMPATIBILITY_CORROBORATION"
       ],
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
@@ -68795,9 +69828,7 @@
         "affiliate_url": "https://www.ebay.de/itm/287743802611?_skw=STIHL+MS+260&hash=item42feddfcf3%3Ag%3Ai78AAeSwPddrAFFD&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
-            "shippingServiceCode": "DHL Päckchen International",
-            "type": "Standardversand",
-            "shipToLocations": [],
+            "shippingCostType": "FIXED",
             "shippingCost": {
               "value": "16.99",
               "currency": "EUR"
@@ -68810,22 +69841,36 @@
             "value": "STIHL"
           }
         ],
-        "has_item_detail": true
+        "has_item_detail": true,
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:10:34.611Z",
+          "queries": [
+            "1121 140 1916"
+          ]
+        }
       },
       "search_source": "STIHL MS 260@200|MODEL_DEEP|wave8e_05",
       "batch_id": "wave8e_05",
       "original_evidence_at": "2026-12-11T09:06:04.115Z",
-      "last_reviewed_at": "2026-12-11T09:06:04.115Z",
+      "last_reviewed_at": "2026-12-11T19:13:31.031Z",
       "review_count": 1,
       "recovery": {
         "status": "OPEN",
-        "attempts": 0,
-        "last_attempt_at": null,
+        "attempts": 2,
+        "last_attempt_at": "2026-12-11T19:13:31.031Z",
         "last_decision": "REVIEW",
         "recovered_at": null,
         "store_key": null,
         "note": null
-      }
+      },
+      "evidence_strategy": "STORED_EVIDENCE",
+      "evidence_at": "2026-12-11T19:13:31.031Z"
     },
     "EBAY_DE|v1|820282956631|0|11211200616": {
       "key": "EBAY_DE|v1|820282956631|0|11211200616",
@@ -68856,16 +69901,19 @@
       ],
       "evidence_missing": [
         "LISTING_MPN",
-        "MODEL_COMPATIBILITY_CORROBORATION",
-        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+        "MODEL_COMPATIBILITY_CORROBORATION"
       ],
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
       "delivery": {
-        "destinations": [],
-        "nl": "UNKNOWN",
-        "de": "UNKNOWN",
-        "audiences": [],
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
         "marketplace_audience": "DE"
       },
       "raw_item": {
@@ -68890,11 +69938,22 @@
           {
             "shippingServiceCode": "Standard International",
             "type": "Standardversand",
-            "shipToLocations": [],
             "shippingCost": {
               "value": "3.90",
               "currency": "EUR"
-            }
+            },
+            "quantityUsedForEstimate": 1,
+            "minEstimatedDeliveryDate": "2026-12-18T10:00:00.000Z",
+            "maxEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
+            "shipToLocationUsedForEstimate": {
+              "postalCode": "1017AB",
+              "country": "NL"
+            },
+            "additionalShippingCostPerUnit": {
+              "value": "3.90",
+              "currency": "EUR"
+            },
+            "shippingCostType": "FIXED"
           }
         ],
         "aspects": [
@@ -68936,17 +69995,19 @@
       "search_source": "STIHL MS 260@600|MODEL_DEEP|wave8e_05",
       "batch_id": "wave8e_05",
       "original_evidence_at": "2026-12-11T09:06:06.284Z",
-      "last_reviewed_at": "2026-12-11T09:06:06.284Z",
+      "last_reviewed_at": "2026-12-11T19:13:31.031Z",
       "review_count": 1,
       "recovery": {
         "status": "OPEN",
-        "attempts": 0,
-        "last_attempt_at": null,
+        "attempts": 2,
+        "last_attempt_at": "2026-12-11T19:13:31.031Z",
         "last_decision": "REVIEW",
         "recovered_at": null,
         "store_key": null,
         "note": null
-      }
+      },
+      "evidence_strategy": "STORED_EVIDENCE",
+      "evidence_at": "2026-12-11T19:13:31.030Z"
     },
     "EBAY_DE|v1|880003680039|0|99910031130": {
       "key": "EBAY_DE|v1|880003680039|0|99910031130",
@@ -68979,8 +70040,7 @@
       ],
       "evidence_missing": [
         "LISTING_MPN",
-        "MODEL_COMPATIBILITY_CORROBORATION",
-        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+        "MODEL_COMPATIBILITY_CORROBORATION"
       ],
       "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
       "reason_codes": [],
@@ -69009,9 +70069,7 @@
         "affiliate_url": "https://www.ebay.de/itm/880003680039?_skw=STIHL+KM+55&hash=itemcce44e8727%3Ag%3ALPIAAeSwh9xqyghO&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
         "shipping_options": [
           {
-            "shippingServiceCode": "Standard International",
-            "type": "Standardversand",
-            "shipToLocations": [],
+            "shippingCostType": "FIXED",
             "shippingCost": {
               "value": "5.50",
               "currency": "EUR"
@@ -69028,12 +70086,1208 @@
             "value": "Deutschland"
           }
         ],
-        "has_item_detail": true
+        "has_item_detail": true,
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:10:31.909Z",
+          "queries": [
+            "9991 003 1130"
+          ]
+        }
       },
       "search_source": "STIHL KM 55@0|MODEL_FIRST|wave8e_05",
       "batch_id": "wave8e_05",
       "original_evidence_at": "2026-12-11T09:06:33.547Z",
-      "last_reviewed_at": "2026-12-11T09:06:33.547Z",
+      "last_reviewed_at": "2026-12-11T19:13:31.030Z",
+      "review_count": 1,
+      "recovery": {
+        "status": "OPEN",
+        "attempts": 2,
+        "last_attempt_at": "2026-12-11T19:13:31.030Z",
+        "last_decision": "REVIEW",
+        "recovered_at": null,
+        "store_key": null,
+        "note": null
+      },
+      "evidence_strategy": "STORED_EVIDENCE",
+      "evidence_at": "2026-12-11T19:13:31.028Z"
+    },
+    "EBAY_NL|v1|178469830210|0|11307910600": {
+      "key": "EBAY_NL|v1|178469830210|0|11307910600",
+      "part_number": "11307910600",
+      "marketplace": "EBAY_NL",
+      "listing_id": "v1|178469830210|0",
+      "asin": null,
+      "title": "Griffschale Original Stihl 017, MS170, MS170C 1130-791-0600 NEU OVP",
+      "model_compatibility": [],
+      "evidence": {
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "mpn": null,
+        "brand": "STIHL",
+        "gtin": null,
+        "price": 7.95,
+        "currency": "EUR",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "affiliate_url_present": true
+      },
+      "evidence_present": [
+        "CANONICAL_PART_NUMBER",
+        "TITLE_PART_NUMBER",
+        "BRAND",
+        "AFFILIATE_URL",
+        "SHIPPING_TO_NL"
+      ],
+      "evidence_missing": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION",
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+      ],
+      "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "reason_codes": [],
+      "delivery": {
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
+        "marketplace_audience": "NL"
+      },
+      "raw_item": {
+        "item_id": "v1|178469830210|0",
+        "marketplace": "EBAY_NL",
+        "title": "Griffschale Original Stihl 017, MS170, MS170C 1130-791-0600 NEU OVP",
+        "mpn": "",
+        "brand": "STIHL",
+        "manufacturer": "",
+        "gtin": null,
+        "gtins": [],
+        "price": {
+          "value": 7.95,
+          "currency": "EUR"
+        },
+        "seller_name": "classic_parts_ireland",
+        "condition": "Neu",
+        "affiliate_url": "https://www.ebay.nl/itm/178469830210?_skw=STIHL+MS+170&hash=item298da17e42%3Ag%3A6ZMAAeSwyIRqm-08&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "shipping_options": [
+          {
+            "shippingServiceCode": "Standard International",
+            "type": "Standaardverzendservice",
+            "shipToLocations": [],
+            "shippingCost": {
+              "value": "5.50",
+              "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
+            }
+          }
+        ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:15:51.591Z"
+        },
+        "aspects": [
+          {
+            "name": "Marke",
+            "value": "STIHL"
+          },
+          {
+            "name": "Ursprungsland",
+            "value": "Deutschland"
+          }
+        ],
+        "has_item_detail": true
+      },
+      "search_source": "STIHL MS 170@800|MODEL_DEEP|wave8f_01",
+      "batch_id": "wave8f_01",
+      "original_evidence_at": "2026-12-11T19:15:51.940Z",
+      "last_reviewed_at": "2026-12-11T19:15:51.940Z",
+      "review_count": 1,
+      "recovery": {
+        "status": "OPEN",
+        "attempts": 0,
+        "last_attempt_at": null,
+        "last_decision": "REVIEW",
+        "recovered_at": null,
+        "store_key": null,
+        "note": null
+      }
+    },
+    "EBAY_DE|v1|287681877818|0|11221450801": {
+      "key": "EBAY_DE|v1|287681877818|0|11221450801",
+      "part_number": "11221450801",
+      "marketplace": "EBAY_DE",
+      "listing_id": "v1|287681877818|0",
+      "asin": null,
+      "title": "Stihl MS 064 -066 - 650 und MS 660 Oberschale    1122 145 0801  # 3358",
+      "model_compatibility": [
+        "MS 640",
+        "MS 650",
+        "MS 660"
+      ],
+      "evidence": {
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "mpn": null,
+        "brand": "STIHL",
+        "gtin": null,
+        "price": 36.5,
+        "currency": "EUR",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "affiliate_url_present": true
+      },
+      "evidence_present": [
+        "CANONICAL_PART_NUMBER",
+        "TITLE_PART_NUMBER",
+        "BRAND",
+        "AFFILIATE_URL",
+        "SHIPPING_TO_NL",
+        "MODEL_COMPATIBILITY_CONTEXT"
+      ],
+      "evidence_missing": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION",
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+      ],
+      "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "reason_codes": [],
+      "delivery": {
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
+        "marketplace_audience": "DE"
+      },
+      "raw_item": {
+        "item_id": "v1|287681877818|0",
+        "marketplace": "EBAY_DE",
+        "title": "Stihl MS 064 -066 - 650 und MS 660 Oberschale    1122 145 0801  # 3358",
+        "mpn": "",
+        "brand": "STIHL",
+        "manufacturer": "",
+        "gtin": null,
+        "gtins": [],
+        "price": {
+          "value": 36.5,
+          "currency": "EUR"
+        },
+        "seller_name": "stihl-hobby24",
+        "condition": "Gebraucht",
+        "affiliate_url": "https://www.ebay.de/itm/287681877818?_skw=STIHL+MS+650&hash=item42fb2d173a%3Ag%3Agm8AAeSwomBq34w1&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "shipping_options": [
+          {
+            "shippingServiceCode": "DHL Päckchen International",
+            "type": "Standardversand",
+            "shipToLocations": [],
+            "shippingCost": {
+              "value": "14.99",
+              "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
+            }
+          }
+        ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:16:31.810Z"
+        },
+        "aspects": [
+          {
+            "name": "Marke",
+            "value": "STIHL"
+          }
+        ],
+        "has_item_detail": true
+      },
+      "search_source": "STIHL MS 650@0|MODEL_FIRST|wave8f_01",
+      "batch_id": "wave8f_01",
+      "original_evidence_at": "2026-12-11T19:16:32.274Z",
+      "last_reviewed_at": "2026-12-11T19:16:32.274Z",
+      "review_count": 1,
+      "recovery": {
+        "status": "OPEN",
+        "attempts": 0,
+        "last_attempt_at": null,
+        "last_decision": "REVIEW",
+        "recovered_at": null,
+        "store_key": null,
+        "note": null
+      }
+    },
+    "EBAY_NL|v1|286107971416|0|11251628002": {
+      "key": "EBAY_NL|v1|286107971416|0|11251628002",
+      "part_number": "11251628002",
+      "marketplace": "EBAY_NL",
+      "listing_id": "v1|286107971416|0",
+      "asin": null,
+      "title": "Brake Tension Spring Hose Fits Stihl MS390 MS310 MS290 039 029 1125 162 8002",
+      "model_compatibility": [
+        "MS 241",
+        "MS 290 Farm Boss",
+        "MS 310",
+        "MS 340",
+        "MS 360 / 036 Pro",
+        "MS 390",
+        "MS 441",
+        "MS 640",
+        "MS 650",
+        "MS 660",
+        "MS 880",
+        "MS 881"
+      ],
+      "evidence": {
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "mpn": null,
+        "brand": "Farmertec",
+        "gtin": null,
+        "price": 11.29,
+        "currency": "EUR",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "affiliate_url_present": true
+      },
+      "evidence_present": [
+        "CANONICAL_PART_NUMBER",
+        "TITLE_PART_NUMBER",
+        "BRAND",
+        "AFFILIATE_URL",
+        "SHIPPING_TO_NL",
+        "MODEL_COMPATIBILITY_CONTEXT"
+      ],
+      "evidence_missing": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION",
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+      ],
+      "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "reason_codes": [],
+      "delivery": {
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
+        "marketplace_audience": "NL"
+      },
+      "raw_item": {
+        "item_id": "v1|286107971416|0",
+        "marketplace": "EBAY_NL",
+        "title": "Brake Tension Spring Hose Fits Stihl MS390 MS310 MS290 039 029 1125 162 8002",
+        "mpn": "",
+        "brand": "Farmertec",
+        "manufacturer": "",
+        "gtin": null,
+        "gtins": [],
+        "price": {
+          "value": 11.29,
+          "currency": "EUR"
+        },
+        "seller_name": "wagners_chainsaw",
+        "condition": "New",
+        "affiliate_url": "https://www.ebay.nl/itm/286107971416?_skw=STIHL+MS+390&hash=item429d5d2f58%3Ag%3AX-oAAOSwDpBnDTYb&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "shipping_options": [
+          {
+            "shippingServiceCode": "UPS Worldwide Expedited",
+            "type": "None",
+            "shipToLocations": [],
+            "shippingCost": {
+              "value": "215.89",
+              "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
+            }
+          },
+          {
+            "shippingServiceCode": "USPS First Class Package International",
+            "type": "Standard Shipping",
+            "shipToLocations": [],
+            "shippingCost": {
+              "value": "34.51",
+              "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
+            }
+          },
+          {
+            "shippingServiceCode": "eBay International Shipping",
+            "type": "Expedited shipping",
+            "shipToLocations": [],
+            "shippingCost": {
+              "value": "14.46",
+              "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
+            }
+          }
+        ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:20:17.214Z"
+        },
+        "aspects": [
+          {
+            "name": "Type",
+            "value": "Parts"
+          },
+          {
+            "name": "Brand",
+            "value": "Farmertec"
+          },
+          {
+            "name": "Country of Origin",
+            "value": "China"
+          }
+        ],
+        "has_item_detail": true
+      },
+      "search_source": "STIHL MS 390@600|MODEL_DEEP|wave8f_02",
+      "batch_id": "wave8f_02",
+      "original_evidence_at": "2026-12-11T19:20:02.714Z",
+      "last_reviewed_at": "2026-12-11T19:20:17.218Z",
+      "review_count": 2,
+      "recovery": {
+        "status": "OPEN",
+        "attempts": 0,
+        "last_attempt_at": null,
+        "last_decision": "REVIEW",
+        "recovered_at": null,
+        "store_key": null,
+        "note": null
+      }
+    },
+    "EBAY_NL|v1|147695158942|0|64406073005": {
+      "key": "EBAY_NL|v1|147695158942|0|64406073005",
+      "part_number": "64406073005",
+      "marketplace": "EBAY_NL",
+      "listing_id": "v1|147695158942|0",
+      "asin": null,
+      "title": "Lüfter Für Freischneider Stihl FSE 60 Ref: 6440 607 3005",
+      "model_compatibility": [
+        "FSE 60",
+        "FSE 71",
+        "FSE 81",
+        "HLE 71"
+      ],
+      "evidence": {
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "mpn": null,
+        "brand": "STIHL",
+        "gtin": "Nicht zutreffend",
+        "price": 4,
+        "currency": "EUR",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "affiliate_url_present": true
+      },
+      "evidence_present": [
+        "CANONICAL_PART_NUMBER",
+        "TITLE_PART_NUMBER",
+        "BRAND",
+        "GTIN",
+        "AFFILIATE_URL",
+        "SHIPPING_TO_NL",
+        "MODEL_COMPATIBILITY_CONTEXT"
+      ],
+      "evidence_missing": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION",
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+      ],
+      "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "reason_codes": [],
+      "delivery": {
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
+        "marketplace_audience": "NL"
+      },
+      "raw_item": {
+        "item_id": "v1|147695158942|0",
+        "marketplace": "EBAY_NL",
+        "title": "Lüfter Für Freischneider Stihl FSE 60 Ref: 6440 607 3005",
+        "mpn": "",
+        "brand": "STIHL",
+        "manufacturer": "",
+        "gtin": "Nicht zutreffend",
+        "gtins": [
+          "Nicht zutreffend"
+        ],
+        "price": {
+          "value": 4,
+          "currency": "EUR"
+        },
+        "seller_name": "occazmotoculture76210",
+        "condition": "Gebraucht",
+        "affiliate_url": "https://www.ebay.nl/itm/147695158942?_skw=STIHL+FSE+60&hash=item226351469e%3Ag%3AGzsAAOSwhWVn5tbB&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7kRiKZseK9zKW7q3tcvzEMaXQ1XNky4YObRvqEKG7MG7NtT4ec0udeJiCNHs114VqoP5yA9ZN0P6tRsCm1MvT1ZMKZoZ%2BIzQqAib2gOyKB68vVHCsjWINU9%2Bw0Ke1V%2BjLI7SiWT%2B%2F6cyo3ajUPX8GbM2tFXIgP3ZXXRHKoyO0WmrmcyLApsTaX9JnaYF8M%2BqPLc6wa1C3Ono3VcM18L7srhwWwuOpJNKvtY6X%2BEdk30E7TYcCsX5aW7cCjLuk05vx2pZHcj0BCveJGdE7lr%2B27ke77Jp2CvOL5JKNVzAwvXfg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "shipping_options": [
+          {
+            "shippingServiceCode": "Standard International",
+            "type": "Standaardverzendservice",
+            "shipToLocations": [],
+            "shippingCost": {
+              "value": "18.90",
+              "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
+            }
+          }
+        ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:20:21.174Z"
+        },
+        "aspects": [
+          {
+            "name": "Marke",
+            "value": "STIHL"
+          },
+          {
+            "name": "materialtyp",
+            "value": "Motorsense"
+          },
+          {
+            "name": "Typ motor",
+            "value": "Elektrisch"
+          },
+          {
+            "name": "Spannung",
+            "value": "220 V"
+          },
+          {
+            "name": "Kompatible Produkt",
+            "value": "Motorsense"
+          },
+          {
+            "name": "Marke kompatibel",
+            "value": "Für stihl"
+          }
+        ],
+        "has_item_detail": true
+      },
+      "search_source": "STIHL FSE 60@600|MODEL_DEEP|wave8f_02",
+      "batch_id": "wave8f_02",
+      "original_evidence_at": "2026-12-11T19:20:21.623Z",
+      "last_reviewed_at": "2026-12-11T19:20:21.623Z",
+      "review_count": 1,
+      "recovery": {
+        "status": "OPEN",
+        "attempts": 0,
+        "last_attempt_at": null,
+        "last_decision": "REVIEW",
+        "recovered_at": null,
+        "store_key": null,
+        "note": null
+      }
+    },
+    "EBAY_NL|v1|146569947209|0|64406073005": {
+      "key": "EBAY_NL|v1|146569947209|0|64406073005",
+      "part_number": "64406073005",
+      "marketplace": "EBAY_NL",
+      "listing_id": "v1|146569947209|0",
+      "asin": null,
+      "title": "Ventilateur Pour Débroussailleuse Stihl FSE 60 Réf: 6440 607 3005",
+      "model_compatibility": [
+        "FSE 60",
+        "FSE 71",
+        "FSE 81",
+        "HLE 71"
+      ],
+      "evidence": {
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "mpn": null,
+        "brand": "Stihl",
+        "gtin": "Non applicable",
+        "price": 4.03,
+        "currency": "EUR",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "affiliate_url_present": true
+      },
+      "evidence_present": [
+        "CANONICAL_PART_NUMBER",
+        "TITLE_PART_NUMBER",
+        "BRAND",
+        "GTIN",
+        "AFFILIATE_URL",
+        "SHIPPING_TO_NL",
+        "MODEL_COMPATIBILITY_CONTEXT"
+      ],
+      "evidence_missing": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION",
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+      ],
+      "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "reason_codes": [],
+      "delivery": {
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
+        "marketplace_audience": "NL"
+      },
+      "raw_item": {
+        "item_id": "v1|146569947209|0",
+        "marketplace": "EBAY_NL",
+        "title": "Ventilateur Pour Débroussailleuse Stihl FSE 60 Réf: 6440 607 3005",
+        "mpn": "",
+        "brand": "Stihl",
+        "manufacturer": "",
+        "gtin": "Non applicable",
+        "gtins": [
+          "Non applicable"
+        ],
+        "price": {
+          "value": 4.03,
+          "currency": "EUR"
+        },
+        "seller_name": "occazmotoculture76210",
+        "condition": "Occasion",
+        "affiliate_url": "https://www.ebay.nl/itm/146569947209?_skw=STIHL+FSE+60&hash=item22203fe849%3Ag%3AGzsAAOSwhWVn5tbB&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "shipping_options": [
+          {
+            "shippingServiceCode": "Autres livraisons internationales (voir description)",
+            "type": "Other",
+            "shipToLocations": [],
+            "shippingCost": {
+              "value": "18.90",
+              "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
+            }
+          }
+        ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:20:21.174Z"
+        },
+        "aspects": [
+          {
+            "name": "Marque",
+            "value": "Stihl"
+          },
+          {
+            "name": "Type",
+            "value": "Débroussailleuse"
+          },
+          {
+            "name": "Type de moteur",
+            "value": "Électrique"
+          },
+          {
+            "name": "Tension",
+            "value": "220 V"
+          },
+          {
+            "name": "Produit compatible",
+            "value": "Débroussailleuse"
+          },
+          {
+            "name": "Marque compatible",
+            "value": "Pour STIHL"
+          }
+        ],
+        "has_item_detail": true
+      },
+      "search_source": "STIHL FSE 60@600|MODEL_DEEP|wave8f_02",
+      "batch_id": "wave8f_02",
+      "original_evidence_at": "2026-12-11T19:20:21.920Z",
+      "last_reviewed_at": "2026-12-11T19:20:21.920Z",
+      "review_count": 1,
+      "recovery": {
+        "status": "OPEN",
+        "attempts": 0,
+        "last_attempt_at": null,
+        "last_decision": "REVIEW",
+        "recovered_at": null,
+        "store_key": null,
+        "note": null
+      }
+    },
+    "EBAY_NL|v1|147700519124|0|64406073005": {
+      "key": "EBAY_NL|v1|147700519124|0|64406073005",
+      "part_number": "64406073005",
+      "marketplace": "EBAY_NL",
+      "listing_id": "v1|147700519124|0",
+      "asin": null,
+      "title": "Fan For Brush Cutter Stihl FSE 60 Ref: 6440 607 3005",
+      "model_compatibility": [
+        "FSE 60",
+        "FSE 71",
+        "FSE 81",
+        "HLE 71"
+      ],
+      "evidence": {
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "mpn": null,
+        "brand": "STIHL",
+        "gtin": "Does not apply",
+        "price": 4.1,
+        "currency": "EUR",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "affiliate_url_present": true
+      },
+      "evidence_present": [
+        "CANONICAL_PART_NUMBER",
+        "TITLE_PART_NUMBER",
+        "BRAND",
+        "GTIN",
+        "AFFILIATE_URL",
+        "SHIPPING_TO_NL",
+        "MODEL_COMPATIBILITY_CONTEXT"
+      ],
+      "evidence_missing": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION",
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+      ],
+      "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "reason_codes": [],
+      "delivery": {
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
+        "marketplace_audience": "NL"
+      },
+      "raw_item": {
+        "item_id": "v1|147700519124|0",
+        "marketplace": "EBAY_NL",
+        "title": "Fan For Brush Cutter Stihl FSE 60 Ref: 6440 607 3005",
+        "mpn": "",
+        "brand": "STIHL",
+        "manufacturer": "",
+        "gtin": "Does not apply",
+        "gtins": [
+          "Does not apply"
+        ],
+        "price": {
+          "value": 4.1,
+          "currency": "EUR"
+        },
+        "seller_name": "occazmotoculture76210",
+        "condition": "Used",
+        "affiliate_url": "https://www.ebay.nl/itm/147700519124?_skw=STIHL+FSE+60&hash=item2263a310d4%3Ag%3AGzsAAOSwhWVn5tbB&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "shipping_options": [
+          {
+            "shippingServiceCode": "Sellers Standard International Rate",
+            "type": "None",
+            "shipToLocations": [],
+            "shippingCost": {
+              "value": "18.90",
+              "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
+            }
+          }
+        ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:20:21.174Z"
+        },
+        "aspects": [
+          {
+            "name": "Brand",
+            "value": "STIHL"
+          },
+          {
+            "name": "Type",
+            "value": "Hedge Trimmer"
+          },
+          {
+            "name": "Engine Type",
+            "value": "Electric"
+          },
+          {
+            "name": "Voltage",
+            "value": "220V"
+          },
+          {
+            "name": "Compatible Product",
+            "value": "Brush Cutter"
+          },
+          {
+            "name": "Compatible Brand",
+            "value": "For STIHL"
+          }
+        ],
+        "has_item_detail": true
+      },
+      "search_source": "STIHL FSE 60@600|MODEL_DEEP|wave8f_02",
+      "batch_id": "wave8f_02",
+      "original_evidence_at": "2026-12-11T19:20:22.356Z",
+      "last_reviewed_at": "2026-12-11T19:20:22.356Z",
+      "review_count": 1,
+      "recovery": {
+        "status": "OPEN",
+        "attempts": 0,
+        "last_attempt_at": null,
+        "last_decision": "REVIEW",
+        "recovered_at": null,
+        "store_key": null,
+        "note": null
+      }
+    },
+    "EBAY_NL|v1|147700519830|0|64406073005": {
+      "key": "EBAY_NL|v1|147700519830|0|64406073005",
+      "part_number": "64406073005",
+      "marketplace": "EBAY_NL",
+      "listing_id": "v1|147700519830|0",
+      "asin": null,
+      "title": "Lüfter Für Freischneider Stihl FSE 60 Ref: 6440 607 3005",
+      "model_compatibility": [
+        "FSE 60",
+        "FSE 71",
+        "FSE 81",
+        "HLE 71"
+      ],
+      "evidence": {
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "mpn": null,
+        "brand": "STIHL",
+        "gtin": "Nicht zutreffend",
+        "price": 4,
+        "currency": "EUR",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "affiliate_url_present": true
+      },
+      "evidence_present": [
+        "CANONICAL_PART_NUMBER",
+        "TITLE_PART_NUMBER",
+        "BRAND",
+        "GTIN",
+        "AFFILIATE_URL",
+        "SHIPPING_TO_NL",
+        "MODEL_COMPATIBILITY_CONTEXT"
+      ],
+      "evidence_missing": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION",
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+      ],
+      "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "reason_codes": [],
+      "delivery": {
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
+        "marketplace_audience": "NL"
+      },
+      "raw_item": {
+        "item_id": "v1|147700519830|0",
+        "marketplace": "EBAY_NL",
+        "title": "Lüfter Für Freischneider Stihl FSE 60 Ref: 6440 607 3005",
+        "mpn": "",
+        "brand": "STIHL",
+        "manufacturer": "",
+        "gtin": "Nicht zutreffend",
+        "gtins": [
+          "Nicht zutreffend"
+        ],
+        "price": {
+          "value": 4,
+          "currency": "EUR"
+        },
+        "seller_name": "occazmotoculture76210",
+        "condition": "Gebraucht",
+        "affiliate_url": "https://www.ebay.nl/itm/147700519830?_skw=STIHL+FSE+60&hash=item2263a31396%3Ag%3AGzsAAOSwhWVn5tbB&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "shipping_options": [
+          {
+            "shippingServiceCode": "Unversicherter Versand",
+            "type": "None",
+            "shipToLocations": [],
+            "shippingCost": {
+              "value": "18.90",
+              "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
+            }
+          }
+        ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:20:21.174Z"
+        },
+        "aspects": [
+          {
+            "name": "Marke",
+            "value": "STIHL"
+          },
+          {
+            "name": "materialtyp",
+            "value": "Motorsense"
+          },
+          {
+            "name": "Typ motor",
+            "value": "Elektrisch"
+          },
+          {
+            "name": "Spannung",
+            "value": "220 V"
+          },
+          {
+            "name": "Kompatibles Produkt",
+            "value": "Motorsense"
+          },
+          {
+            "name": "Marke kompatibel",
+            "value": "Für STIHL"
+          }
+        ],
+        "has_item_detail": true
+      },
+      "search_source": "STIHL FSE 60@600|MODEL_DEEP|wave8f_02",
+      "batch_id": "wave8f_02",
+      "original_evidence_at": "2026-12-11T19:20:22.804Z",
+      "last_reviewed_at": "2026-12-11T19:20:22.804Z",
+      "review_count": 1,
+      "recovery": {
+        "status": "OPEN",
+        "attempts": 0,
+        "last_attempt_at": null,
+        "last_decision": "REVIEW",
+        "recovered_at": null,
+        "store_key": null,
+        "note": null
+      }
+    },
+    "EBAY_DE|v1|146480469893|0|64406073005": {
+      "key": "EBAY_DE|v1|146480469893|0|64406073005",
+      "part_number": "64406073005",
+      "marketplace": "EBAY_DE",
+      "listing_id": "v1|146480469893|0",
+      "asin": null,
+      "title": "Lüfter für Stihl FSE 60 Freischneider Ref: 6440 607 3005",
+      "model_compatibility": [
+        "FSE 60",
+        "FSE 71",
+        "FSE 81",
+        "HLE 71"
+      ],
+      "evidence": {
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "mpn": null,
+        "brand": "Stihl",
+        "gtin": null,
+        "price": 4,
+        "currency": "EUR",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "affiliate_url_present": true
+      },
+      "evidence_present": [
+        "CANONICAL_PART_NUMBER",
+        "TITLE_PART_NUMBER",
+        "BRAND",
+        "AFFILIATE_URL",
+        "SHIPPING_TO_NL",
+        "MODEL_COMPATIBILITY_CONTEXT"
+      ],
+      "evidence_missing": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION",
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+      ],
+      "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "reason_codes": [],
+      "delivery": {
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
+        "marketplace_audience": "DE"
+      },
+      "raw_item": {
+        "item_id": "v1|146480469893|0",
+        "marketplace": "EBAY_DE",
+        "title": "Lüfter für Stihl FSE 60 Freischneider Ref: 6440 607 3005",
+        "mpn": "",
+        "brand": "Stihl",
+        "manufacturer": "",
+        "gtin": null,
+        "gtins": [],
+        "price": {
+          "value": 4,
+          "currency": "EUR"
+        },
+        "seller_name": "occazmotoculture76210",
+        "condition": "Occasion",
+        "affiliate_url": "https://www.ebay.de/itm/146480469893?_skw=STIHL+FSE+60&hash=item221aea9785%3Ag%3AGzsAAOSwhWVn5tbB&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "shipping_options": [
+          {
+            "shippingServiceCode": "Colissimo International",
+            "type": "Standard Shipping",
+            "shipToLocations": [],
+            "shippingCost": {
+              "value": "18.90",
+              "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
+            }
+          }
+        ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:21:46.283Z"
+        },
+        "aspects": [
+          {
+            "name": "Marque",
+            "value": "Stihl"
+          },
+          {
+            "name": "Type",
+            "value": "Débroussailleuse"
+          },
+          {
+            "name": "Type de moteur",
+            "value": "Électrique"
+          },
+          {
+            "name": "Tension",
+            "value": "220 V"
+          },
+          {
+            "name": "Produit compatible",
+            "value": "Débroussailleuse"
+          },
+          {
+            "name": "Marque compatible",
+            "value": "Pour STIHL"
+          }
+        ],
+        "has_item_detail": true
+      },
+      "search_source": "STIHL FSE 60@0|MODEL_FIRST|wave8f_02",
+      "batch_id": "wave8f_02",
+      "original_evidence_at": "2026-12-11T19:21:46.611Z",
+      "last_reviewed_at": "2026-12-11T19:21:46.611Z",
+      "review_count": 1,
+      "recovery": {
+        "status": "OPEN",
+        "attempts": 0,
+        "last_attempt_at": null,
+        "last_decision": "REVIEW",
+        "recovered_at": null,
+        "store_key": null,
+        "note": null
+      }
+    },
+    "EBAY_DE|v1|147695158942|0|64406073005": {
+      "key": "EBAY_DE|v1|147695158942|0|64406073005",
+      "part_number": "64406073005",
+      "marketplace": "EBAY_DE",
+      "listing_id": "v1|147695158942|0",
+      "asin": null,
+      "title": "Lüfter Für Freischneider Stihl FSE 60 Ref: 6440 607 3005",
+      "model_compatibility": [
+        "FSE 60",
+        "FSE 71",
+        "FSE 81",
+        "HLE 71"
+      ],
+      "evidence": {
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "mpn": null,
+        "brand": "STIHL",
+        "gtin": "Nicht zutreffend",
+        "price": 4,
+        "currency": "EUR",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "affiliate_url_present": true
+      },
+      "evidence_present": [
+        "CANONICAL_PART_NUMBER",
+        "TITLE_PART_NUMBER",
+        "BRAND",
+        "GTIN",
+        "AFFILIATE_URL",
+        "SHIPPING_TO_NL",
+        "MODEL_COMPATIBILITY_CONTEXT"
+      ],
+      "evidence_missing": [
+        "LISTING_MPN",
+        "MODEL_COMPATIBILITY_CORROBORATION",
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING"
+      ],
+      "blocking_reason": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+      "reason_codes": [],
+      "delivery": {
+        "destinations": [
+          "NL"
+        ],
+        "nl": "CONFIRMED",
+        "de": "DOES_NOT_SHIP",
+        "audiences": [
+          "NL"
+        ],
+        "marketplace_audience": "DE"
+      },
+      "raw_item": {
+        "item_id": "v1|147695158942|0",
+        "marketplace": "EBAY_DE",
+        "title": "Lüfter Für Freischneider Stihl FSE 60 Ref: 6440 607 3005",
+        "mpn": "",
+        "brand": "STIHL",
+        "manufacturer": "",
+        "gtin": "Nicht zutreffend",
+        "gtins": [
+          "Nicht zutreffend"
+        ],
+        "price": {
+          "value": 4,
+          "currency": "EUR"
+        },
+        "seller_name": "occazmotoculture76210",
+        "condition": "Gebraucht",
+        "affiliate_url": "https://www.ebay.de/itm/147695158942?_skw=STIHL+FSE+60&hash=item226351469e%3Ag%3AGzsAAOSwhWVn5tbB&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "shipping_options": [
+          {
+            "shippingServiceCode": "Standard International",
+            "type": "Standardversand",
+            "shipToLocations": [],
+            "shippingCost": {
+              "value": "18.90",
+              "currency": "EUR"
+            },
+            "shipToLocationUsedForEstimate": {
+              "country": "NL",
+              "postalCode": "1017AB"
+            }
+          }
+        ],
+        "shipping_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-11T19:21:46.283Z"
+        },
+        "aspects": [
+          {
+            "name": "Marke",
+            "value": "STIHL"
+          },
+          {
+            "name": "materialtyp",
+            "value": "Motorsense"
+          },
+          {
+            "name": "Typ motor",
+            "value": "Elektrisch"
+          },
+          {
+            "name": "Spannung",
+            "value": "220 V"
+          },
+          {
+            "name": "Kompatible Produkt",
+            "value": "Motorsense"
+          },
+          {
+            "name": "Marke kompatibel",
+            "value": "Für stihl"
+          }
+        ],
+        "has_item_detail": true
+      },
+      "search_source": "STIHL FSE 60@0|MODEL_FIRST|wave8f_02",
+      "batch_id": "wave8f_02",
+      "original_evidence_at": "2026-12-11T19:21:47.004Z",
+      "last_reviewed_at": "2026-12-11T19:21:47.004Z",
       "review_count": 1,
       "recovery": {
         "status": "OPEN",
