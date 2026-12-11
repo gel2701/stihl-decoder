@@ -186,20 +186,37 @@ staat in sectie 11.
 
 ## 10. Milestones
 
-| Doel | Voor | Nu (lokaal archief) | Gehaald |
+| Doel | Voor | Na deploy | Gehaald |
 | :--- | ---: | ---: | :--- |
-| 7.000 koopbare onderdelen | 6.706 | 6.706 + 401 nieuwe links | productiemeting volgt |
-| 7.500 koopbare onderdelen | 6.706 | idem | nee |
-| 12.000 eBay ACTIVE-aanbiedingen | 11.424 | 11.424 + 401 | productiemeting volgt |
+| 7.000 koopbare onderdelen | 6.706 | 7.107 | **ja** |
+| 7.500 koopbare onderdelen | 6.706 | 7.107 | nee (393 te kort) |
+| 12.000 eBay ACTIVE-aanbiedingen | 11.424 | 11.825 | nee (175 te kort) |
 | < 10 calls per eerste link | 5,21 | 10,63 totaal, 5,98 in batch 1 | nee |
 
 De doelen zijn niet versoepeld en niet gehaald met kunstgrepen. Wat niet kon,
-is als niet-gehaald gerapporteerd.
+is als niet-gehaald gerapporteerd. De meting staat in sectie 11.
 
-## 11. Productiemeting na deploy
+## 11. Productiemeting na deploy (gemeten 2026-12-11T09:23:00Z)
 
-Volgt uit `/api/database-monitor/buyable-parts.json` direct na de merge. Zie
-`output/wave8e/WAVE8E_REPORT.json` → `production_after_deploy`.
+Bron: `https://www.stihldecoder.nl/api/database-monitor/buyable-parts.json`.
+
+| Meting | Voor | Na | Verschil |
+| :--- | ---: | ---: | ---: |
+| Unieke koopbare onderdelen | 6.706 | **7.107** | +401 |
+| eBay-onderdelen met een aanbieding | 4.958 | **5.359** | +401 |
+| eBay ACTIVE-aanbiedingen | 11.424 | **11.825** | +401 |
+| Amazon ACTIVE-aanbiedingen | 3.446 | 3.446 | 0 |
+
+Alle 401 nieuwe eerste links uit de store zijn in productie koopbaar geworden.
+Steekproef: `/onderdeelnummer/42037109102/`, `/onderdeelnummer/42447163700/`
+en `/onderdeelnummer/42441402808/` geven HTTP 200 met eBay-kooplink.
+
+| Doel | Stand | Gehaald |
+| :--- | ---: | :--- |
+| 7.000 koopbare onderdelen | 7.107 | **ja** |
+| 7.500 koopbare onderdelen | 7.107 | nee (393 te kort) |
+| 12.000 eBay ACTIVE-aanbiedingen | 11.825 | nee (175 te kort) |
+| < 10 calls per eerste link | 10,63 | nee (5,98 in batch 1) |
 
 ## 12. Testbewijs
 
