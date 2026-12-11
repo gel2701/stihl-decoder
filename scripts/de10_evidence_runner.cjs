@@ -97,6 +97,9 @@ async function run(page, context, options = {}) {
   const all = (JSON.parse(fs.readFileSync(CANDIDATES, 'utf8')).candidates || [])
     .filter(candidate => priorities.has(candidate.priority));
   const doc = loadDoc();
+  // Later batches (DE-11) continue the same ledger; the phase label only says
+  // which batch wrote the newest observation.
+  if (options.phase) doc.phase = String(options.phase);
   const checked = new Set(doc.results.map(result => result.asin));
   const pending = options.retryNoProof
     ? all.filter((candidate) => {

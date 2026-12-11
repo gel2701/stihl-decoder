@@ -91,6 +91,28 @@ Het vaste `budget`-input is alleen een bovengrens.
 Na de merge: Render-deploy afwachten en `node scripts/de4_production_verification.mjs`
 plus `node scripts/de3_launch_readiness.mjs` draaien.
 
+## Amazon.de-bewijs (sinds DE-11)
+
+Dezelfde regels gelden voor het Duitse Amazon-bewijs, met een eigen, begrensde
+procedure omdat Amazon geen quotum-API heeft:
+
+- **Meten:** `scripts/de10_evidence_runner.cjs` leest de productpagina met de
+  Duitse afleverlocatie `10115 Berlin`. CAPTCHA of een onbereikbare pagina is
+  geen bewijs en stopt de run; de volgende run hervat waar hij was.
+- **Toepassen:** `scripts/amazon_de_refresh.mjs` (droogloop) of met `--apply`.
+  Alleen de Duitse velden van een bestaand ACTIVE-record kunnen wijzigen.
+- **Prioriteit:** bewijs dat binnen `--window-days` verloopt gaat voor; vers
+  bewijs wordt nooit opnieuw opgevraagd.
+- **Fail closed:** verlopen bewijs zonder nieuwe meting blijft verlopen. De
+  Duitse knop verdwijnt dan, in plaats van een claim te tonen die niet meer
+  klopt.
+- **Controle:** `node scripts/amazon_de_refresh.mjs --now=2027-01-20T00:00:00Z`
+  laat zien hoeveel bewijs op die datum zou verlopen en dat er niets wordt
+  herschreven zonder nieuwe meting.
+- **Capaciteit:** het bewijs is 30 dagen geldig. De 874 bewijzen van 11 december
+  2026 en de 795 van 10 december 2026 verlopen rond 9 en 10 januari 2027; plan
+  de verversing vóór die datum in.
+
 ## Indexatie
 
 `DE_INDEX_APPROVED` blijft **false**. Duitse pagina's blijven `noindex, follow`,
