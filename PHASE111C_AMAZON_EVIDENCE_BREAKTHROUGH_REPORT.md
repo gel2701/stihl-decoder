@@ -20,8 +20,8 @@ Peildatum: 12 december 2026. Afhankelijk van open PR #297 en gestapelde PR #301.
 | Overgebleven NEEDS_EVIDENCE | 576, inclusief 27 TECHNICAL_MATCH_ACCEPTED met activatieblokkade |
 | Aantoonbaar onjuiste matches | 0 definitief vastgesteld; tegenstrijdige titels blijven onderzoekspunten |
 | Bestaande correcte ACTIVE behouden | 3.446 (branch-snapshot; geen productieclaim) |
-| CI-status | Te bepalen na PR |
-| PR-nummer | Te bepalen na PR |
+| CI-status | Handmatige officiële CI-run `49014614517` op PR #312-branch geslaagd (quality-gate, 6 shards + node-contract-tests, trust-audit, browser-e2e); verplichte PR-checks op `main` volgen na coördinatie van #297 en #301 |
+| PR-nummer | #312 (gestapeld op #301) |
 
 ## Werkelijke bewijsverrijking
 
