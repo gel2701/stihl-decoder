@@ -1,0 +1,52 @@
+name: DE evidence monitor
+
+# Dagelijkse bewaking van het Duitse Amazon.de-bewijs, zonder browser.
+#
+# Deze job rekent de bestaande DE-16-planning door (`scripts/de17_evidence_monitor.mjs`)
+# en werkt één bestaand GitHub-issue bij:
+#   - hoeveel ASIN's er vandaag gecontroleerd moeten worden,
+#   - welke vervaldatums er aankomen en wanneer ze ingepland staan,
+#   - welke onderdelen maar één Duitse koopoptie hebben,
+#   - hoeveel kandidaten er zonder bewijs zijn en wanneer hun cooldown afloopt.
+#
+# Wat de job NIET doet:
+#   - geen Amazon-productpagina bezoeken (geen scraping, geen login, geen CAPTCHA),
+#   - geen bewijs schrijven of verlengen zonder actuele meting,
+#   - geen tweede issue maken: het issue wordt gevonden via een verborgen marker in
+#     de body. Een commentaar verschijnt alleen als de alertstand écht verandert,
+#     zodat een rustige dag geen nieuwe melding oplevert.
+#
+# De browsenrun blijft geassisteerd: `npm run queue:de16` bepaalt de lijst van
+# vandaag, een mens start de batch. Zie docs/DE_EVIDENCE_REFRESH_OPERATIONS.md.
+
+on:
+  schedule:
+    - cron: '10 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: de-evidence-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    name: de-evidence-monitor
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run the DE-16 planner and update the issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/de17_evidence_monitor.mjs --github-issue
