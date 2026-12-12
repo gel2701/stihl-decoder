@@ -79,6 +79,17 @@ function main() {
 
   const report = {
     ...plan,
+    // The committed plan is the schedule, not the full record set: the ASIN list
+    // per day is enough to read or audit it, and `queue:de16` rebuilds the
+    // entries from the registry at run time.
+    schedule: plan.schedule.map(day => ({
+      date: day.date,
+      count: day.count,
+      only_german_option: day.only_german_option,
+      at_risk: day.at_risk,
+      renewed_until: day.renewed_until,
+      asins: day.asins
+    })),
     registry: REGISTRY,
     ledger: LEDGER,
     evidence: {
