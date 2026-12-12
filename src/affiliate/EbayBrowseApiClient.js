@@ -562,6 +562,7 @@ export class EbayBrowseApiClient {
    * @param {string|null} [params.seller] seller username or 'ALL'
    * @param {number} [params.limit=50]
    * @param {number} [params.offset=0]
+   * @param {string} [params.sort] Browse sort (e.g. `newlyListed`)
    */
   async searchSweep(params = {}) {
     const fail = (error, extra = {}) => ({ success: false, summaries: [], total: 0, errors: [error], ...extra });
@@ -605,6 +606,11 @@ export class EbayBrowseApiClient {
       url.searchParams.set('filter', filter);
       url.searchParams.set('limit', String(limit));
       if (offset > 0) url.searchParams.set('offset', String(offset));
+      // Wave 8H: `newlyListed` reaches listings published after earlier rounds;
+      // it changes only the order of the same filtered result set.
+      if (params.sort === 'newlyListed' || params.sort === 'endingSoonest' || params.sort === 'price') {
+        url.searchParams.set('sort', String(params.sort));
+      }
       this.lastQueryAt = Date.now();
       this.countHttp('search');
       const response = await this.fetchFn(url.toString(), {

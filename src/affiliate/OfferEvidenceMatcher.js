@@ -81,6 +81,21 @@ export function isGtinPlaceholder(value) {
   return GTIN_PLACEHOLDER_PATTERN.test(String(value || '').trim());
 }
 
+/** True when an aspect name states a manufacturer part number. */
+export function isMpnAspectName(name) {
+  return MPN_ASPECT_PATTERN.test(String(name || '').trim());
+}
+
+/** True when an aspect name states an OEM cross-reference number. */
+export function isOemReferenceAspectName(name) {
+  return OEM_REFERENCE_ASPECT_PATTERN.test(String(name || '').trim());
+}
+
+/** True when an aspect name states model compatibility. */
+export function isModelAspectName(name) {
+  return MODEL_ASPECT_PATTERN.test(String(name || '').trim());
+}
+
 /**
  * Canonical GTIN form for comparison: every supported length (8/12/13/14) is
  * padded to 14 digits, so a UPC and its EAN-13 form match. Invalid check digits

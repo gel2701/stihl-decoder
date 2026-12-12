@@ -37,6 +37,7 @@ function emptyRecord(partNumber) {
     gtins: [],
     replacements: [],
     models: [],
+    fitments: [],
     evidence_sources: []
   };
 }
@@ -67,6 +68,7 @@ function addSource(record, source) {
  * @param {Array} [input.amazonOffers] verified Amazon registry rows
  * @param {Array} [input.supersessions] parts_supersessions relations
  * @param {Map<string,string[]>} [input.modelsByPart]
+ * @param {Array} [input.fitmentEvidence] part_fitment_evidence rows (variant/config/section proof)
  * @returns {{ parts: Map<string, Object>, stats: Object }}
  */
 export function buildProductIdentityIndex(input = {}) {
@@ -101,6 +103,33 @@ export function buildProductIdentityIndex(input = {}) {
     addSource(record, 'STIHL_MODEL_FITMENTS');
   }
 
+  // Variant-level fitment proof. A catalog relation says "this part fits model
+  // X"; the evidence row also says which variant and configuration the source
+  // diagram showed. That is what a family claim must be checked against.
+  const fitmentEvidence = Array.isArray(input.fitmentEvidence) ? input.fitmentEvidence : [];
+  for (const row of fitmentEvidence) {
+    const pn = compact(row?.part_number);
+    if (!/^\d{11}$/.test(pn)) continue;
+    const record = ensure(pn);
+    const modelId = String(row.canonical_model_id || '').replace(/^stihl_/, '');
+    const fitment = {
+      model_id: modelId,
+      variant_key: row.variant_key ? String(row.variant_key) : null,
+      configuration_key: row.configuration_key ? String(row.configuration_key) : null,
+      configuration_name: row.configuration_name ? String(row.configuration_name) : null,
+      section_name: row.section_name ? String(row.section_name) : null,
+      scope: row.fitment_scope ? String(row.fitment_scope) : null,
+      source: row.source_id ? String(row.source_id) : null
+    };
+    if (!record.fitments.some(f => f.model_id === fitment.model_id
+      && f.variant_key === fitment.variant_key
+      && f.configuration_key === fitment.configuration_key
+      && f.section_name === fitment.section_name)) {
+      record.fitments.push(fitment);
+    }
+    addSource(record, 'STIHL_FITMENT_EVIDENCE');
+  }
+
   const storeOffers = Array.isArray(input.storeOffers) ? input.storeOffers : [];
   for (const offer of storeOffers) {
     const pn = compact(offer?.part_number);
@@ -131,6 +160,32 @@ export function buildProductIdentityIndex(input = {}) {
     }
   }
 
+  // Wave 8I — shared knowledge bank. Only facts the bank marked as
+  // DOCUMENTARY_CORROBORATION from an independent source reach this index; the
+  // bank module already dropped unverified and marketplace-derived facts.
+  const knowledgeBankParts = input.knowledgeBankEvidence?.parts instanceof Map
+    ? input.knowledgeBankEvidence.parts
+    : new Map();
+  for (const [rawPart, entry] of knowledgeBankParts) {
+    const pn = compact(rawPart);
+    if (!/^\d{11}$/.test(pn)) continue;
+    const record = ensure(pn);
+    for (const gtin of (entry.gtins || [])) {
+      if (addGtin(record, gtin.value, 'SHARED_KNOWLEDGE_BANK')) addSource(record, 'SHARED_KNOWLEDGE_BANK');
+    }
+    for (const model of (entry.models || [])) {
+      if (model && !record.models.includes(model)) record.models.push(model);
+    }
+    for (const alternative of (entry.alternatives || [])) {
+      const alt = compact(alternative);
+      if (!/^\d{11}$/.test(alt) || alt === pn) continue;
+      if (!record.replacements.some(r => r.number === alt)) {
+        record.replacements.push({ number: alt, direction: 'SUPERSEDED_BY', source: 'SHARED_KNOWLEDGE_BANK', scope: null });
+      }
+    }
+    addSource(record, 'SHARED_KNOWLEDGE_BANK');
+  }
+
   const supersessions = Array.isArray(input.supersessions) ? input.supersessions : [];
   for (const relation of supersessions) {
     if (!relation || relation.provenance_status !== 'PROVENANCE_RECONFIRMED' || relation.public_active !== true) continue;
@@ -156,7 +211,10 @@ export function buildProductIdentityIndex(input = {}) {
     with_gtin: 0,
     with_replacement: 0,
     with_models: 0,
+    with_fitment_evidence: 0,
+    with_knowledge_bank: 0,
     gtin_count: 0,
+    fitment_rows: 0,
     sources: {}
   };
   for (const record of parts.values()) {
@@ -164,6 +222,9 @@ export function buildProductIdentityIndex(input = {}) {
     stats.gtin_count += record.gtins.length;
     if (record.replacements.length > 0) stats.with_replacement += 1;
     if (record.models.length > 0) stats.with_models += 1;
+    if (record.fitments.length > 0) stats.with_fitment_evidence += 1;
+    if (record.evidence_sources.includes('SHARED_KNOWLEDGE_BANK')) stats.with_knowledge_bank += 1;
+    stats.fitment_rows += record.fitments.length;
     for (const source of record.evidence_sources) stats.sources[source] = (stats.sources[source] || 0) + 1;
   }
   return { parts, stats };
@@ -181,7 +242,7 @@ export function buildProductIdentityIndex(input = {}) {
 export function lookupIdentity(index, partNumber, options = {}) {
   const pn = compact(partNumber);
   const record = index?.parts?.get(pn) || null;
-  if (!record) return { gtins: [], replacements: [], models: [], names: [], record: null };
+  if (!record) return { gtins: [], replacements: [], models: [], fitments: [], names: [], record: null };
   const excluded = new Set((options.excludeItemIds || []).filter(Boolean));
   const gtins = record.gtins
     .filter(entry => !(excluded.size > 0 && entry.item_ids.length > 0 && entry.item_ids.every(id => excluded.has(id))))
@@ -191,6 +252,7 @@ export function lookupIdentity(index, partNumber, options = {}) {
     gtins,
     replacements: record.replacements.slice(),
     models: record.models.slice(),
+    fitments: record.fitments.slice(),
     names: [...new Set(names)],
     record
   };

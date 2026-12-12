@@ -339,6 +339,10 @@ export function upsertCandidate(doc, record) {
   };
   if (previous.recovery?.status === RECOVERY_STATUS.RECOVERED) {
     merged.recovery = { ...previous.recovery, last_decision: 'REVIEW' };
+  } else if (previous.recovery?.status === RECOVERY_STATUS.REJECTED) {
+    // A rejection is a fact about one listing. Seeing the same listing again
+    // with the same missing evidence must not reopen it.
+    merged.recovery = { ...previous.recovery, last_decision: 'REVIEW' };
   } else {
     merged.recovery = {
       ...previous.recovery,
@@ -383,7 +387,7 @@ export function markRecovered(doc, target, info = {}) {
  *
  * @param {Object} doc
  * @param {string} key
- * @param {{decision: string, blocking_reason?: string|null, reason_codes?: string[], evidence_missing?: string[], evidence_present?: string[], note?: string|null}} result
+ * @param {{decision: string, blocking_reason?: string|null, blocking_reasons?: string[], reason_codes?: string[], evidence_missing?: string[], evidence_present?: string[], note?: string|null}} result
  * @returns {Object|null}
  */
 export function markReviewed(doc, key, result = {}) {
@@ -400,6 +404,10 @@ export function markReviewed(doc, key, result = {}) {
   };
   record.last_reviewed_at = new Date().toISOString();
   if (result.blocking_reason !== undefined) record.blocking_reason = result.blocking_reason;
+  // Wave 8H: a candidate can lack more than one proof at once. The single
+  // `blocking_reason` stays for older readers; `blocking_reasons` records every
+  // missing condition so a later pass never treats a double gap as one gap.
+  if (Array.isArray(result.blocking_reasons)) record.blocking_reasons = [...new Set(result.blocking_reasons)].slice(0, 8);
   if (Array.isArray(result.reason_codes)) record.reason_codes = result.reason_codes.slice(0, 12);
   if (Array.isArray(result.evidence_missing)) record.evidence_missing = result.evidence_missing;
   if (Array.isArray(result.evidence_present)) record.evidence_present = result.evidence_present;
