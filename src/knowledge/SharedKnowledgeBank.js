@@ -29,6 +29,9 @@ import { EVIDENCE_FILE, MANIFEST_FILE } from './KnowledgeBankPath.js';
 
 export const MANIFEST_SCHEMA = 'stihl-knowledge-bank-manifest-v1';
 export const EVIDENCE_SCHEMA = 'stihl-knowledge-evidence-v1';
+export const IMPORT_VERSION = 'wave8j-knowledge-v2';
+export const MODEL_FACTS_FILE = path.join('extracted-evidence', 'model_technical_facts.jsonl');
+export const EXTRACTION_REPORT_FILE = path.join('extracted-evidence', 'extraction_report.json');
 
 export const PROOF_STATUS = Object.freeze({
   UNVERIFIED: 'UNVERIFIED_SOURCE_FACT',
@@ -81,20 +84,41 @@ export function loadKnowledgeBankManifest(root, { verifyHashes = true, hashFile 
     return { ok: false, status: 'MANIFEST_SCHEMA_UNSUPPORTED', path: manifestPath, schema_version: manifest?.schema_version || null };
   }
   const files = Array.isArray(manifest.files) ? manifest.files : [];
+  const derivedArtifacts = Array.isArray(manifest.derived_artifacts) ? manifest.derived_artifacts : [];
+  const isPortableCloudBundle = Boolean(manifest.portable_cloud_bundle);
   const verified = [];
   for (const entry of files) {
     const absolute = path.join(root, entry.relative_path || '');
     const row = { ...entry, absolute_path: absolute, integrity: 'UNKNOWN' };
     if (verifyHashes) {
+      if (isPortableCloudBundle) {
+        row.integrity = 'SOURCE_HASH_MANIFEST_ONLY';
+      } else {
+        try {
+          row.observed_sha256 = hashFile(absolute);
+          row.integrity = row.observed_sha256 === entry.sha256 ? 'MATCH' : 'DRIFT';
+        } catch (error) {
+          row.integrity = error?.code === 'ENOENT' ? 'ABSENT' : 'UNREADABLE';
+          row.integrity_error = String(error?.code || error?.message || error);
+        }
+      }
+    }
+    verified.push(row);
+  }
+  const verifiedDerived = [];
+  for (const artifact of derivedArtifacts) {
+    const absolute = path.join(root, artifact.relative_path || '');
+    const row = { ...artifact, absolute_path: absolute, integrity: 'UNKNOWN' };
+    if (verifyHashes) {
       try {
         row.observed_sha256 = hashFile(absolute);
-        row.integrity = row.observed_sha256 === entry.sha256 ? 'MATCH' : 'DRIFT';
+        row.integrity = row.observed_sha256 === artifact.sha256 ? 'MATCH' : 'DRIFT';
       } catch (error) {
         row.integrity = error?.code === 'ENOENT' ? 'ABSENT' : 'UNREADABLE';
         row.integrity_error = String(error?.code || error?.message || error);
       }
     }
-    verified.push(row);
+    verifiedDerived.push(row);
   }
   return {
     ok: true,
@@ -102,20 +126,102 @@ export function loadKnowledgeBankManifest(root, { verifyHashes = true, hashFile 
     path: manifestPath,
     manifest,
     files: verified,
-    verify: summarizeIntegrity(verified)
+    derived_artifacts: verifiedDerived,
+    verify: summarizeIntegrity(verified),
+    verify_derived: summarizeIntegrity(verifiedDerived)
   };
 }
 
 export function summarizeIntegrity(files) {
-  const summary = { checked: files.length, match: 0, drift: 0, absent: 0, unreadable: 0, archives_not_parsed: 0 };
+  const summary = { checked: files.length, match: 0, drift: 0, absent: 0, unreadable: 0, source_manifest_only: 0, archives_not_parsed: 0 };
   for (const file of files) {
     if (file.integrity === 'MATCH') summary.match += 1;
     else if (file.integrity === 'DRIFT') summary.drift += 1;
     else if (file.integrity === 'ABSENT') summary.absent += 1;
     else if (file.integrity === 'UNREADABLE') summary.unreadable += 1;
+    else if (file.integrity === 'SOURCE_HASH_MANIFEST_ONLY') summary.source_manifest_only += 1;
     if (file.extraction === 'ARCHIVE_INVENTORY_ONLY') summary.archives_not_parsed += 1;
   }
   return summary;
+}
+
+const PERSONAL_PATH_OR_SECRET_RE = /(?:file:\/\/\/[a-zA-Z]:\/|[a-zA-Z]:(?:\\+|\/)(?:Users|Downloads|Documents)|\/Users\/|GelliusSnippe|EBAY_CLIENT_SECRET|gho_[A-Za-z0-9_]{10,}|Bearer\s+[A-Za-z0-9._\-]{15,})/i;
+
+export function containsSensitivePathOrSecret(text) {
+  return PERSONAL_PATH_OR_SECRET_RE.test(String(text || ''));
+}
+
+export function sanitizeTextForCloud(value) {
+  if (typeof value !== 'string') return value;
+  return value
+    .replace(/[a-zA-Z]:\\+(?:Users|Downloads|Documents)[^"'\s)}\]]*/gi, '<LOCAL_SOURCE_ARCHIVE>')
+    .replace(/file:\/\/\/[a-zA-Z]:\/[^"'\s)}\]]*/gi, '<LOCAL_SOURCE_URI>');
+}
+
+export function sanitizeManifestForCloud(manifest, { derivedArtifacts = [] } = {}) {
+  const files = (Array.isArray(manifest?.files) ? manifest.files : []).map(entry => ({
+    name: entry.name,
+    category: entry.category,
+    relative_path: entry.relative_path,
+    requested: Boolean(entry.requested),
+    source_mtime: entry.source_mtime || null,
+    size_bytes: entry.size_bytes ?? null,
+    sha256: entry.sha256 || null,
+    extraction: entry.extraction || 'PENDING',
+    duplicate_copies: Array.isArray(entry.duplicates) ? entry.duplicates.length + 1 : 1
+  }));
+  const duplicatesSummary = (Array.isArray(manifest?.duplicates) ? manifest.duplicates : []).map(d => ({
+    file: d.file,
+    copies: d.copies,
+    identical: d.identical,
+    different_content: d.different_content
+  }));
+  return {
+    schema_version: MANIFEST_SCHEMA,
+    import_version: manifest?.import_version || IMPORT_VERSION,
+    portable_cloud_bundle: true,
+    generated_at: new Date().toISOString(),
+    source_environment: 'WORKSTATION_SANITIZED_REFERENCE',
+    originals_modified: false,
+    originals_excluded_from_bundle: true,
+    requested_files: manifest?.requested_files || [],
+    found: manifest?.found ?? files.filter(f => f.requested).length,
+    required_total: manifest?.required_total ?? 15,
+    recovery_report_present: Boolean(manifest?.recovery_report_present),
+    files,
+    duplicates_summary: duplicatesSummary,
+    derived_artifacts: derivedArtifacts
+  };
+}
+
+export function loadModelTechnicalFacts(root, { fsImpl = fs } = {}) {
+  const file = path.join(String(root || ''), MODEL_FACTS_FILE);
+  try {
+    const lines = readEvidenceLines(file, fsImpl);
+    const records = [];
+    const invalid = [];
+    lines.forEach((line, index) => {
+      try {
+        const parsed = JSON.parse(line);
+        if (!parsed?.model_id || !parsed?.fact_type || parsed?.value == null || !parsed?.source_file) {
+          invalid.push({ line: index + 1, reason: 'INCOMPLETE_MODEL_FACT' });
+          return;
+        }
+        records.push(parsed);
+      } catch {
+        invalid.push({ line: index + 1, reason: 'JSON_INVALID' });
+      }
+    });
+    return { ok: true, status: 'OK', path: file, records, invalid };
+  } catch (error) {
+    return {
+      ok: false,
+      status: error?.code === 'ENOENT' ? 'MODEL_FACTS_NOT_EXTRACTED' : 'MODEL_FACTS_UNREADABLE',
+      path: file,
+      records: [],
+      invalid: []
+    };
+  }
 }
 
 function readEvidenceLines(file, fsImpl) {

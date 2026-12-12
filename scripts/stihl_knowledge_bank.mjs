@@ -2,29 +2,24 @@
 /**
  * scripts/stihl_knowledge_bank.mjs
  *
- * Wave 8I — build, verify and extract the shared STIHL knowledge bank.
+ * Wave 8I / 8J — build, verify, extract and export-cloud for the shared STIHL
+ * knowledge bank.
  *
- * Run this on the workstation that holds the archives. The originals are only
- * read; every copy, hash and derived fact is written under
- * `<source>/stihl-knowledge-bank`.
+ * Run on the workstation holding the 15 archives. Original files are read-only;
+ * every copy, hash, derived fact file and report lives under
+ * `<source>/stihl-knowledge-bank` (never inside the public repository).
  *
  * Commands
- *   plan      show what will be copied, without writing (default)
- *   build     create the five folders, copy the 15 archives plus the recovery
- *             report, hash them and write manifest.json
- *   verify    re-hash every bank file and report drift or absence
- *   extract   derive part evidence (part number, GTIN, model, spec, service)
- *             from the knowledge graphs and SQLite databases, with provenance
- *   report    write a Markdown summary of manifest + extraction
- *
- * Examples
- *   node scripts/stihl_knowledge_bank.mjs plan --source "C:\Users\GelliusSnippe\.agents"
- *   node scripts/stihl_knowledge_bank.mjs build --source "C:\Users\GelliusSnippe\.agents"
- *   node scripts/stihl_knowledge_bank.mjs extract --root "C:\Users\GelliusSnippe\.agents\stihl-knowledge-bank"
- *   node scripts/stihl_knowledge_bank.mjs verify  --root "C:\Users\GelliusSnippe\.agents\stihl-knowledge-bank"
- *
- * Archives are never unpacked into the bank or the repository. ZIP files get an
- * inventory (entry count and names) only; serving manual scans is not allowed.
+ *   plan          show what will be copied, without writing (default)
+ *   build         create folders, copy the 15 archives + recovery report, hash
+ *                 them and write manifest.json
+ *   verify        re-hash every source & derived file and report drift/absence
+ *   extract       fully extract all knowledge graphs, SQLite DBs, and ZIP
+ *                 archives (MD/CSV/JSON/HTML + STIHL PDFs) with strict
+ *                 provenance checks and zero silent node/row/length truncation
+ *   report        write Markdown summary of manifest + extraction
+ *   export-cloud  write a sanitized, portable cloud evidence bundle (zero raw
+ *                 archives, zero personal filesystem paths, SHA-256 verified)
  */
 
 import fs from 'node:fs';
@@ -47,13 +42,22 @@ import {
 } from '../src/knowledge/KnowledgeBankPath.js';
 import {
   EVIDENCE_SCHEMA,
+  EXTRACTION_REPORT_FILE,
   FACT_TYPE,
-  INDEPENDENCE,
+  IMPORT_VERSION,
   MANIFEST_SCHEMA,
+  MODEL_FACTS_FILE,
   PROOF_STATUS,
+  containsSensitivePathOrSecret,
+  loadKnowledgeBankManifest,
+  sanitizeManifestForCloud,
   validateEvidenceRecord
 } from '../src/knowledge/SharedKnowledgeBank.js';
-import { validateGtin } from '../src/affiliate/GtinValidator.js';
+import {
+  scanDatabase,
+  scanKnowledgeGraph,
+  scanZipArchive
+} from '../src/knowledge/ArchiveExtractor.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -139,7 +143,6 @@ function buildManifest({ sourceRoot, bankRoot, dryRun = false }) {
     const relativePath = path.join(category, name);
     const destination = path.join(bankRoot, relativePath);
     const sourceHash = sha256(primary.absolute);
-    const isArchive = name.toLowerCase().endsWith('.zip');
     const entry = {
       name,
       category,
@@ -150,7 +153,7 @@ function buildManifest({ sourceRoot, bankRoot, dryRun = false }) {
       source_mtime: fs.statSync(primary.absolute).mtime.toISOString(),
       size_bytes: fs.statSync(primary.absolute).size,
       sha256: sourceHash,
-      extraction: isArchive ? 'ARCHIVE_INVENTORY_ONLY' : 'PENDING',
+      extraction: 'PENDING',
       duplicates: hits.slice(1).map(hit => ({
         path: hit.absolute,
         relative: hit.relative,
@@ -191,6 +194,7 @@ function buildManifest({ sourceRoot, bankRoot, dryRun = false }) {
   }
   const manifest = {
     schema_version: MANIFEST_SCHEMA,
+    import_version: IMPORT_VERSION,
     generated_at: new Date().toISOString(),
     source_root: sourceRoot,
     bank_root: bankRoot,
@@ -205,272 +209,38 @@ function buildManifest({ sourceRoot, bankRoot, dryRun = false }) {
   return { manifest, report };
 }
 
-function readZipInventory(file, maxEntries = 500) {
-  const fd = fs.openSync(file, 'r');
-  try {
-    const size = fs.fstatSync(fd).size;
-    const tailLength = Math.min(size, 66000);
-    const tail = Buffer.alloc(tailLength);
-    fs.readSync(fd, tail, 0, tailLength, size - tailLength);
-    let eocd = -1;
-    for (let i = tail.length - 22; i >= 0; i -= 1) {
-      if (tail.readUInt32LE(i) === 0x06054b50) {
-        eocd = i;
-        break;
-      }
-    }
-    if (eocd < 0) return { status: 'EOCD_NOT_FOUND', entries: null };
-    const declared = tail.readUInt16LE(eocd + 10);
-    const cdSize = tail.readUInt32LE(eocd + 12);
-    const cdOffset = tail.readUInt32LE(eocd + 16);
-    if (cdOffset + cdSize > size) return { status: 'TRUNCATED', entries: null };
-    const cd = Buffer.alloc(cdSize);
-    if (cdSize > 0) fs.readSync(fd, cd, 0, cdSize, cdOffset);
-    let cursor = 0;
-    let count = 0;
-    let uncompressed = 0;
-    const names = [];
-    while (cursor + 46 <= cd.length && count < maxEntries && cd.readUInt32LE(cursor) === 0x02014b50) {
-      const nameLength = cd.readUInt16LE(cursor + 28);
-      const extraLength = cd.readUInt16LE(cursor + 30);
-      const commentLength = cd.readUInt16LE(cursor + 32);
-      uncompressed += cd.readUInt32LE(cursor + 24);
-      names.push(cd.toString('utf8', cursor + 46, cursor + 46 + nameLength));
-      count += 1;
-      cursor += 46 + nameLength + extraLength + commentLength;
-    }
-    return {
-      status: count === declared ? 'OK' : 'ENTRY_COUNT_MISMATCH',
-      declared_entries: declared,
-      entries_read: count,
-      uncompressed_bytes: uncompressed,
-      sample: names.slice(0, 200)
-    };
-  } finally {
-    fs.closeSync(fd);
-  }
-}
-
-const OFFICIAL_DOCUMENT = /stihl|andreas stihl|ersatzteilliste|teileliste|service manual|werkstatthandbuch|betriebsanleitung|montageanleitung|parts list|iPL/i;
-
-/**
- * Provenance decides the proof status. A fact is only documentary when the
- * source names an official STIHL publication and gives a page or section.
- * Everything else stays an unverified source fact.
- */
-function classifyProvenance({ documentTitle, page, section, sourceType }) {
-  if (sourceType === 'MARKETPLACE_LISTING') {
-    return { proof_status: PROOF_STATUS.UNVERIFIED, independence: INDEPENDENCE.MARKETPLACE_DERIVED };
-  }
-  const label = `${documentTitle || ''} ${section || ''}`;
-  if (OFFICIAL_DOCUMENT.test(label) && (page != null && String(page).trim() !== '')) {
-    return { proof_status: PROOF_STATUS.DOCUMENTARY, independence: INDEPENDENCE.INDEPENDENT };
-  }
-  return { proof_status: PROOF_STATUS.UNVERIFIED, independence: INDEPENDENCE.INDEPENDENT };
-}
-
-function extractFactsFromText({ text, documentTitle, page, section, sourceType, sourceFile, evidenceDate }) {
-  const facts = [];
-  if (!text || typeof text !== 'string') return facts;
-  const provenance = classifyProvenance({ documentTitle, page, section, sourceType });
-  const push = (factType, value) => {
-    facts.push({
-      part_number: null,
-      fact_type: factType,
-      value,
-      source_file: sourceFile,
-      source_type: sourceType,
-      document_title: documentTitle || null,
-      document_page: page ?? null,
-      section: section || null,
-      original_evidence_date: evidenceDate || null,
-      captured_at: new Date().toISOString(),
-      proof_status: provenance.proof_status,
-      independence: provenance.independence
-    });
-  };
-  const partNumber = /(?<!\d)(\d{4})[\s.\-]?(\d{3})[\s.\-]?(\d{4})(?!\d)/g;
-  const gtin = /(?<!\d)(\d{13,14})(?!\d)/g;
-  for (const match of text.matchAll(partNumber)) {
-    push(FACT_TYPE.OEM_PART_NUMBER, `${match[1]}${match[2]}${match[3]}`);
-  }
-  for (const match of text.matchAll(gtin)) {
-    const value = match[1];
-    if (validateGtin(value).valid) push(FACT_TYPE.GTIN, value);
-  }
-  return facts;
-}
-
-function scanKnowledgeGraph(file, { maxRecords = 20000 } = {}) {
-  const raw = fs.readFileSync(file, 'utf8');
-  let parsed;
-  try {
-    parsed = JSON.parse(raw);
-  } catch (error) {
-    return { file: path.basename(file), status: 'JSON_INVALID', error: String(error.message), facts: [] };
-  }
-  const facts = [];
-  const sourceFile = path.basename(file);
-  const sourceType = 'KNOWLEDGE_GRAPH';
-  let visited = 0;
-  const stack = [parsed];
-  while (stack.length > 0 && visited < maxRecords) {
-    const node = stack.pop();
-    visited += 1;
-    if (!node || typeof node !== 'object') continue;
-    if (Array.isArray(node)) {
-      for (const item of node) if (item && typeof item === 'object') stack.push(item);
-      continue;
-    }
-    const documentTitle = [node.document_title, node.documentTitle, node.title, node.source_title, node.manual_title]
-      .find(value => typeof value === 'string' && value.trim()) || null;
-    const page = node.page ?? node.page_number ?? node.pageNumber ?? null;
-    const section = node.section ?? node.section_name ?? null;
-    const partCandidates = [
-      node.part_number,
-      node.oem_part_number_normalized,
-      node.oem_part_number,
-      node.stihl_part_number
-    ].filter(value => typeof value === 'string' || typeof value === 'number');
-    for (const candidate of partCandidates) {
-      const compactValue = String(candidate).replace(/\D/g, '');
-      if (!/^\d{11}$/.test(compactValue)) continue;
-      const provenance = classifyProvenance({ documentTitle, page, section, sourceType });
-      facts.push({
-        part_number: compactValue,
-        fact_type: FACT_TYPE.OEM_PART_NUMBER,
-        value: compactValue,
-        source_file: sourceFile,
-        source_type: sourceType,
-        document_title: documentTitle,
-        document_page: page,
-        section,
-        original_evidence_date: node.captured_at || node.retrieved_at || node.date || null,
-        captured_at: new Date().toISOString(),
-        proof_status: provenance.proof_status,
-        independence: provenance.independence,
-        source_url: node.url || node.source_url || null,
-        context: String(node.item_boundary_type || node.record_type || '')
-      });
-      const gtinValues = [node.gtin, node.ean, node.upc, node.gtin13, node.gtin14]
-        .filter(value => value != null);
-      for (const gtinValue of gtinValues) {
-        const normalized = String(gtinValue).replace(/\D/g, '');
-        if (!validateGtin(normalized).valid) continue;
-        facts.push({
-          part_number: compactValue,
-          fact_type: FACT_TYPE.GTIN,
-          value: normalized,
-          source_file: sourceFile,
-          source_type: sourceType,
-          document_title: documentTitle,
-          document_page: page,
-          section,
-          original_evidence_date: node.captured_at || node.retrieved_at || node.date || null,
-          captured_at: new Date().toISOString(),
-          proof_status: provenance.proof_status,
-          independence: provenance.independence,
-          source_url: node.url || node.source_url || null,
-          context: 'GTIN'
-        });
-      }
-      const models = [node.canonical_model, node.model, node.model_name].filter(value => typeof value === 'string' && value.trim());
-      for (const model of models) {
-        facts.push({
-          part_number: compactValue,
-          fact_type: FACT_TYPE.MODEL_COMPATIBILITY,
-          value: model.trim(),
-          source_file: sourceFile,
-          source_type: sourceType,
-          document_title: documentTitle,
-          document_page: page,
-          section,
-          original_evidence_date: node.captured_at || node.retrieved_at || node.date || null,
-          captured_at: new Date().toISOString(),
-          proof_status: provenance.proof_status,
-          independence: provenance.independence,
-          source_url: node.url || node.source_url || null,
-          context: 'MODEL'
-        });
-      }
-    }
-    for (const value of Object.values(node)) {
-      if (value && typeof value === 'object') stack.push(value);
-    }
-  }
-  return { file: sourceFile, status: 'OK', visited_nodes: visited, facts };
-}
-
-function detectColumn(columns, pattern) {
-  return columns.find(column => pattern.test(column));
-}
-
-function scanDatabase(file, { maxTables = 80, maxRowsPerTable = 4000, maxFacts = 40000 } = {}) {
-  const sourceFile = path.basename(file);
-  const db = new Database(file, { readonly: true, fileMustExist: true });
-  const facts = [];
-  const tables = [];
-  try {
-    const names = db.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'").all();
-    for (const { name } of names.slice(0, maxTables)) {
-      tables.push(name);
-      let rows;
-      try {
-        rows = db.prepare(`SELECT rowid AS __rowid, * FROM "${String(name).replace(/"/g, '""')}" LIMIT ?`).all(maxRowsPerTable);
-      } catch {
-        continue;
-      }
-      if (rows.length === 0) continue;
-      const columns = Object.keys(rows[0]).filter(column => column !== '__rowid');
-      const titleColumn = detectColumn(columns, /title|document|subject|name|file_path/i);
-      const pageColumn = detectColumn(columns, /page/i);
-      const dateColumn = detectColumn(columns, /captured_at|retrieved_at|created_at|date/i);
-      for (const row of rows) {
-        if (facts.length >= maxFacts) break;
-        const documentTitle = titleColumn ? String(row[titleColumn] ?? '').slice(0, 300) : null;
-        const page = pageColumn ? row[pageColumn] : null;
-        const evidenceDate = dateColumn ? row[dateColumn] : null;
-        for (const column of columns) {
-          if (facts.length >= maxFacts) break;
-          const value = row[column];
-          if (typeof value !== 'string' || value.length < 11 || value.length > 20000) continue;
-          for (const fact of extractFactsFromText({
-            text: value.slice(0, 20000),
-            documentTitle,
-            page,
-            section: name,
-            sourceType: 'ARCHIVE_DATABASE',
-            sourceFile,
-            evidenceDate
-          })) {
-            // The part number is the number nearest to the found token; the
-            // context scan in `scanDatabase` links the current 11-digit value.
-            const extracted = String(fact.value).replace(/\D/g, '');
-            const part = new RegExp(`${extracted.slice(0, 4)}\\D?${extracted.slice(4, 7)}\\D?${extracted.slice(7)}`).test(String(row[column]));
-            if (fact.fact_type === FACT_TYPE.OEM_PART_NUMBER) {
-              fact.part_number = extracted;
-              if (!part) continue;
-            } else {
-              const candidates = String(row[column]).match(/(?<!\d)\d{4}[\s.\-]?\d{3}[\s.\-]?\d{4}(?!\d)/g) || [];
-              const first = candidates.length === 1 ? candidates[0].replace(/\D/g, '') : null;
-              fact.part_number = first;
-            }
-            if (!/^\d{11}$/.test(String(fact.part_number || ''))) continue;
-            facts.push(fact);
-          }
-        }
-      }
-    }
-  } finally {
-    db.close();
-  }
-  return { file: sourceFile, status: 'OK', tables: tables.length, facts };
-}
-
 function dedupeFacts(facts) {
   const seen = new Map();
   for (const fact of facts) {
-    const key = [fact.part_number, fact.fact_type, fact.value, fact.source_file, fact.document_page ?? ''].join('|');
+    const key = [
+      fact.part_number,
+      fact.fact_type,
+      fact.value,
+      fact.source_file,
+      fact.proof_status || '',
+      fact.document_page ?? ''
+    ].join('|');
+    const existing = seen.get(key);
+    if (!existing) {
+      seen.set(key, fact);
+    } else if (existing.proof_status !== PROOF_STATUS.DOCUMENTARY && fact.proof_status === PROOF_STATUS.DOCUMENTARY) {
+      seen.set(key, fact);
+    }
+  }
+  return [...seen.values()];
+}
+
+function dedupeModelFacts(modelFacts) {
+  const seen = new Map();
+  for (const fact of modelFacts) {
+    const key = [
+      fact.model_id,
+      fact.fact_type,
+      fact.field_key,
+      String(fact.value),
+      fact.source_file,
+      fact.proof_status || ''
+    ].join('|');
     if (!seen.has(key)) seen.set(key, fact);
   }
   return [...seen.values()];
@@ -481,9 +251,8 @@ function writeReport({ bankRoot, manifest, extraction }) {
   lines.push('# STIHL Knowledge Bank');
   lines.push('');
   lines.push(`Generated: ${new Date().toISOString()}`);
+  lines.push(`Import version: \`${manifest?.import_version || IMPORT_VERSION}\``);
   lines.push('');
-  lines.push(`- Bank root: \`${bankRoot}\``);
-  lines.push(`- Source root: \`${manifest?.source_root || 'unknown'}\``);
   lines.push(`- Requested archives found: ${manifest?.found ?? 0}/${manifest?.required_total ?? REQUESTED_KNOWLEDGE_FILES.length}`);
   lines.push(`- Recovery report present: ${manifest?.recovery_report_present ? 'yes' : 'no'}`);
   lines.push(`- Originals modified: ${manifest?.originals_modified ? 'yes' : 'no'}`);
@@ -506,16 +275,42 @@ function writeReport({ bankRoot, manifest, extraction }) {
   if (extraction) {
     lines.push('## Extraction');
     lines.push('');
-    lines.push(`- Facts written: ${extraction.facts}`);
-    lines.push(`- Documentary facts: ${extraction.documentary}`);
-    lines.push(`- Unverified source facts: ${extraction.unverified}`);
+    lines.push(`- Part facts written: ${extraction.facts}`);
+    lines.push(`- Model technical & repair facts written: ${extraction.model_facts_total ?? 0}`);
+    lines.push(`- Documentary part facts: ${extraction.documentary}`);
+    lines.push(`- Unverified source part facts: ${extraction.unverified}`);
     lines.push(`- Invalid records: ${extraction.invalid}`);
     lines.push(`- Part numbers covered: ${extraction.parts}`);
+    lines.push(`- Independent documentary GTINs: ${extraction.documentary_gtins ?? 0} (total GTINs: ${extraction.gtins})`);
+    lines.push(`- Alternative/supersession facts: ${extraction.alternatives ?? 0}`);
+    lines.push(`- Service kit facts: ${extraction.service_kits ?? 0}`);
+    lines.push(`- ZIP archives unpacked in-memory (not inventory-only): ${extraction.archives_processed ?? 0} (inventory-only remaining: ${extraction.archives_not_unpacked})`);
     lines.push('');
   }
   const target = path.join(bankRoot, BANK_LAYOUT.reports, 'KNOWLEDGE_BANK_REPORT.md');
+  fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.writeFileSync(target, `${lines.join('\n')}\n`);
   return target;
+}
+
+function buildDerivedArtifactList(bankRoot, relPaths) {
+  const list = [];
+  for (const rel of relPaths) {
+    const normalizedRel = rel.split(path.sep).join('/');
+    const abs = path.join(bankRoot, normalizedRel);
+    if (!fs.existsSync(abs)) continue;
+    const raw = fs.readFileSync(abs, 'utf8');
+    const lineCount = normalizedRel.endsWith('.jsonl')
+      ? raw.split('\n').filter(l => l.trim().length > 0).length
+      : null;
+    list.push({
+      relative_path: normalizedRel,
+      size_bytes: fs.statSync(abs).size,
+      sha256: sha256(abs),
+      ...(lineCount !== null ? { record_count: lineCount } : {})
+    });
+  }
+  return list;
 }
 
 function resolveRoot() {
@@ -525,7 +320,232 @@ function resolveRoot() {
   return access.path;
 }
 
-function main() {
+async function runExtract(bankRoot, manifest, manifestPath) {
+  const facts = [];
+  const modelFacts = [];
+  const sources = [];
+  const seenJsonSha256 = new Set();
+  const seenPdfSha256 = new Set();
+  const pdfCacheDir = path.join(bankRoot, BANK_LAYOUT.extracted_evidence, '.pdf_cache');
+  const limitsAndSkips = [];
+
+  // Process Knowledge Graphs first (records SHA-256 so identical copies inside semantic ZIPs aren't double-counted),
+  // then v2 PDF ZIP before v1 PDF ZIP so identical PDFs aren't parsed twice, then all remaining archives & DBs.
+  const orderedFiles = [...manifest.files].sort((a, b) => {
+    const priority = f => {
+      if (f.name.endsWith('.json')) return 0;
+      if (f.name === 'stihl_archive_official_documentation_v2.zip') return 1;
+      if (f.name === 'stihl_archive_official_documentation.zip') return 2;
+      if (f.name.endsWith('.zip')) return 3;
+      if (f.name.endsWith('.db')) return 4;
+      return 5;
+    };
+    return priority(a) - priority(b);
+  });
+
+  const extractionStatusByName = new Map();
+
+  for (const entry of orderedFiles) {
+    const absolute = path.join(bankRoot, entry.relative_path);
+    if (!fs.existsSync(absolute)) {
+      sources.push({ file: entry.name, status: 'ABSENT' });
+      extractionStatusByName.set(entry.name, 'ABSENT');
+      continue;
+    }
+    const lower = entry.name.toLowerCase();
+    if (lower.endsWith('.json')) {
+      seenJsonSha256.add(sha256(absolute));
+      const result = scanKnowledgeGraph(absolute, { maxRecords: Infinity });
+      sources.push({
+        file: entry.name,
+        status: result.status,
+        facts: result.facts.length,
+        model_facts: result.model_facts.length,
+        visited_nodes: result.visited_nodes,
+        truncated: result.truncated
+      });
+      facts.push(...result.facts);
+      modelFacts.push(...result.model_facts);
+      extractionStatusByName.set(entry.name, result.status === 'OK' ? 'KG_FULL_EXTRACTED' : result.status);
+    } else if (lower.endsWith('.db')) {
+      try {
+        const result = scanDatabase(absolute, { Database, maxRowsPerTable: Infinity });
+        sources.push({
+          file: entry.name,
+          status: result.status,
+          facts: result.facts.length,
+          model_facts: result.model_facts.length,
+          tables: result.tables,
+          rows_processed: result.rows_processed,
+          truncated: result.truncated
+        });
+        facts.push(...result.facts);
+        modelFacts.push(...result.model_facts);
+        extractionStatusByName.set(entry.name, result.status === 'OK' ? 'DB_FULL_EXTRACTED' : result.status);
+      } catch (error) {
+        sources.push({ file: entry.name, status: 'DB_UNREADABLE', error: String(error.message) });
+        extractionStatusByName.set(entry.name, 'DB_UNREADABLE');
+      }
+    } else if (lower.endsWith('.zip')) {
+      const perPdfTimeoutMs = Number(flag('pdf-timeout-ms') || '12000');
+      const result = await scanZipArchive(absolute, {
+        seenJsonSha256,
+        seenPdfSha256,
+        pdfCacheDir,
+        perPdfTimeoutMs
+      });
+      sources.push({
+        file: entry.name,
+        status: result.status,
+        extraction: result.extraction,
+        entries_total: result.entries_total,
+        entries_processed: result.entries_processed,
+        pdfs_parsed: result.pdfs_parsed,
+        facts: result.facts.length,
+        model_facts: result.model_facts.length,
+        limits_or_skips_count: result.limits_or_skips.length
+      });
+      for (const ls of result.limits_or_skips) {
+        limitsAndSkips.push({ archive: entry.name, ...ls });
+      }
+      facts.push(...result.facts);
+      modelFacts.push(...result.model_facts);
+      extractionStatusByName.set(entry.name, result.extraction);
+    } else {
+      sources.push({ file: entry.name, status: 'REPORT_ONLY', extraction: 'REPORT_ONLY' });
+      extractionStatusByName.set(entry.name, 'REPORT_ONLY');
+    }
+  }
+
+  for (const entry of manifest.files) {
+    if (extractionStatusByName.has(entry.name)) {
+      entry.extraction = extractionStatusByName.get(entry.name);
+    }
+  }
+  manifest.import_version = IMPORT_VERSION;
+
+  const unique = dedupeFacts(facts);
+  const valid = [];
+  const invalid = [];
+  unique.forEach((fact, index) => {
+    const checked = validateEvidenceRecord(fact, { index });
+    if (checked.ok) valid.push(checked.record);
+    else invalid.push({ line: index + 1, errors: checked.errors, fact_type: fact.fact_type, part_number: fact.part_number });
+  });
+
+  const uniqueModelFacts = dedupeModelFacts(modelFacts);
+
+  const outDir = path.join(bankRoot, BANK_LAYOUT.extracted_evidence);
+  fs.mkdirSync(outDir, { recursive: true });
+  const evidencePath = path.join(bankRoot, EVIDENCE_FILE);
+  const modelFactsPath = path.join(bankRoot, MODEL_FACTS_FILE);
+  fs.writeFileSync(evidencePath, valid.map(record => JSON.stringify(record)).join('\n') + (valid.length ? '\n' : ''));
+  fs.writeFileSync(modelFactsPath, uniqueModelFacts.map(record => JSON.stringify(record)).join('\n') + (uniqueModelFacts.length ? '\n' : ''));
+
+  const extraction = {
+    schema_version: EVIDENCE_SCHEMA,
+    import_version: IMPORT_VERSION,
+    generated_at: new Date().toISOString(),
+    limits_applied: {
+      kg_max_nodes: 'UNLIMITED',
+      sqlite_max_rows_per_table: 'UNLIMITED',
+      text_max_length: 'CHUNKED_UNLIMITED',
+      pdf_per_file_timeout_ms: Number(flag('pdf-timeout-ms') || '12000')
+    },
+    sources,
+    facts: valid.length,
+    invalid: invalid.length,
+    documentary: valid.filter(record => record.proof_status === PROOF_STATUS.DOCUMENTARY).length,
+    unverified: valid.filter(record => record.proof_status === PROOF_STATUS.UNVERIFIED).length,
+    parts: new Set(valid.map(record => record.part_number)).size,
+    documentary_parts: new Set(valid.filter(r => r.proof_status === PROOF_STATUS.DOCUMENTARY && r.independence === 'INDEPENDENT').map(r => r.part_number)).size,
+    gtins: valid.filter(record => record.fact_type === FACT_TYPE.GTIN).length,
+    documentary_gtins: valid.filter(record => record.fact_type === FACT_TYPE.GTIN && record.proof_status === PROOF_STATUS.DOCUMENTARY).length,
+    alternatives: valid.filter(record => record.fact_type === FACT_TYPE.ALTERNATIVE_PART_NUMBER).length,
+    models: valid.filter(record => record.fact_type === FACT_TYPE.MODEL_COMPATIBILITY).length,
+    documentary_models: valid.filter(record => record.fact_type === FACT_TYPE.MODEL_COMPATIBILITY && record.proof_status === PROOF_STATUS.DOCUMENTARY).length,
+    service_kits: valid.filter(record => record.fact_type === FACT_TYPE.MAINTENANCE_KIT).length,
+    model_facts_total: uniqueModelFacts.length,
+    model_facts_models: new Set(uniqueModelFacts.map(m => m.model_id)).size,
+    model_facts_documentary: uniqueModelFacts.filter(m => m.proof_status === PROOF_STATUS.DOCUMENTARY).length,
+    archives_processed: sources.filter(s => String(s.extraction || '').startsWith('ZIP_FULL')).length,
+    archives_not_unpacked: sources.filter(s => s.extraction === 'ARCHIVE_INVENTORY_ONLY').length,
+    limits_or_skips: limitsAndSkips.slice(0, 100),
+    limits_or_skips_total: limitsAndSkips.length,
+    invalid_samples: invalid.slice(0, 20)
+  };
+
+  fs.writeFileSync(path.join(bankRoot, EXTRACTION_REPORT_FILE), `${JSON.stringify(extraction, null, 2)}\n`);
+  writeReport({ bankRoot, manifest, extraction });
+
+  manifest.derived_artifacts = buildDerivedArtifactList(bankRoot, [
+    EVIDENCE_FILE,
+    MODEL_FACTS_FILE,
+    EXTRACTION_REPORT_FILE,
+    path.join(BANK_LAYOUT.reports, 'KNOWLEDGE_BANK_REPORT.md')
+  ]);
+  fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+
+  if (json) console.log(JSON.stringify(extraction, null, 2));
+  else {
+    console.log(`Extracted ${extraction.facts} part facts (${extraction.parts} parts: ${extraction.documentary} documentary, ${extraction.unverified} unverified) and ${extraction.model_facts_total} model technical/repair facts (${extraction.model_facts_models} models).`);
+    console.log(`Archives unpacked: ${extraction.archives_processed} | Inventory-only: ${extraction.archives_not_unpacked} | Skips/limits logged: ${extraction.limits_or_skips_total}`);
+    console.log(`Evidence: ${evidencePath}`);
+  }
+}
+
+function runExportCloud(bankRoot, manifest, outDir) {
+  if (!outDir) fail('Missing --out <target directory> for export-cloud');
+  const resolvedOut = path.resolve(outDir);
+  fs.mkdirSync(path.join(resolvedOut, BANK_LAYOUT.extracted_evidence), { recursive: true });
+  fs.mkdirSync(path.join(resolvedOut, BANK_LAYOUT.reports), { recursive: true });
+
+  const filesToCopy = [
+    EVIDENCE_FILE,
+    MODEL_FACTS_FILE,
+    EXTRACTION_REPORT_FILE,
+    path.join(BANK_LAYOUT.reports, 'KNOWLEDGE_BANK_REPORT.md')
+  ];
+
+  for (const rel of filesToCopy) {
+    const src = path.join(bankRoot, rel);
+    const dst = path.join(resolvedOut, rel);
+    if (!fs.existsSync(src)) fail(`Missing required derived file before export-cloud: ${src}`);
+    const content = fs.readFileSync(src, 'utf8');
+    if (containsSensitivePathOrSecret(content)) {
+      fail(`CLOUD_SAFETY_BLOCKED: sensitive local path or secret detected in ${rel}`);
+    }
+    fs.writeFileSync(dst, content, 'utf8');
+  }
+
+  const derivedArtifacts = buildDerivedArtifactList(resolvedOut, filesToCopy);
+  const sanitizedManifest = sanitizeManifestForCloud(manifest, { derivedArtifacts });
+  const manifestText = `${JSON.stringify(sanitizedManifest, null, 2)}\n`;
+  if (containsSensitivePathOrSecret(manifestText)) {
+    fail('CLOUD_SAFETY_BLOCKED: sensitive local path or secret detected in sanitized manifest');
+  }
+  fs.writeFileSync(path.join(resolvedOut, MANIFEST_FILE), manifestText, 'utf8');
+
+  const verifyCheck = loadKnowledgeBankManifest(resolvedOut);
+  if (!verifyCheck.ok || verifyCheck.verify_derived.drift > 0 || verifyCheck.verify_derived.absent > 0) {
+    fail(`Cloud bundle verification failed after export: ${JSON.stringify(verifyCheck.verify_derived)}`);
+  }
+
+  const summary = {
+    ok: true,
+    command: 'export-cloud',
+    out_dir: resolvedOut,
+    import_version: sanitizedManifest.import_version,
+    derived_artifacts: derivedArtifacts,
+    source_hashes_recorded: sanitizedManifest.files.length,
+    contains_raw_archives: false,
+    contains_personal_paths: false
+  };
+  if (json) console.log(JSON.stringify(summary, null, 2));
+  else console.log(`Exported clean cloud bundle (${derivedArtifacts.length} derived files, ${sanitizedManifest.files.length} source hashes) to ${resolvedOut}`);
+}
+
+async function main() {
   if (command === 'plan' || command === 'build') {
     const sourceRoot = flag('source') || process.env.STIHL_ARCHIVE_SOURCE || WINDOWS_AGENT_ROOT;
     if (!fs.existsSync(sourceRoot)) {
@@ -561,32 +581,39 @@ function main() {
     return;
   }
 
-  if (command === 'verify' || command === 'extract' || command === 'report') {
+  if (command === 'verify' || command === 'extract' || command === 'report' || command === 'export-cloud') {
     const bankRoot = resolveRoot();
     const manifestPath = path.join(bankRoot, MANIFEST_FILE);
     if (!fs.existsSync(manifestPath)) {
       fail(`NOT_BUILT: no manifest at ${manifestPath}. Run: node scripts/stihl_knowledge_bank.mjs build --source "<archives folder>"`);
     }
     const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+
     if (command === 'verify') {
-      const rows = manifest.files.map(entry => {
-        const absolute = path.join(bankRoot, entry.relative_path);
-        if (!fs.existsSync(absolute)) return { ...entry, integrity: 'ABSENT' };
-        const observed = sha256(absolute);
-        return { ...entry, observed_sha256: observed, integrity: observed === entry.sha256 ? 'MATCH' : 'DRIFT' };
-      });
+      const checked = loadKnowledgeBankManifest(bankRoot);
+      if (!checked.ok) fail(`MANIFEST_INVALID: ${checked.status}`);
+      const isCloud = Boolean(manifest.portable_cloud_bundle);
       const summary = {
         command,
         bank_root: bankRoot,
-        checked: rows.length,
-        match: rows.filter(row => row.integrity === 'MATCH').length,
-        drift: rows.filter(row => row.integrity === 'DRIFT').map(row => row.name),
-        absent: rows.filter(row => row.integrity === 'ABSENT').map(row => row.name),
-        files: rows.map(row => ({ name: row.name, integrity: row.integrity }))
+        import_version: manifest.import_version || null,
+        portable_cloud_bundle: isCloud,
+        checked: checked.files.length,
+        match: checked.verify.match,
+        drift: checked.files.filter(r => r.integrity === 'DRIFT').map(r => r.name),
+        absent: checked.files.filter(r => r.integrity === 'ABSENT').map(r => r.name),
+        derived_checked: checked.derived_artifacts.length,
+        derived_match: checked.verify_derived.match,
+        derived_drift: checked.derived_artifacts.filter(r => r.integrity === 'DRIFT').map(r => r.relative_path),
+        derived_absent: checked.derived_artifacts.filter(r => r.integrity === 'ABSENT').map(r => r.relative_path)
       };
       if (json) console.log(JSON.stringify(summary, null, 2));
-      else console.log(`Verified ${summary.match}/${summary.checked} files; drift: ${summary.drift.length}; absent: ${summary.absent.length}`);
-      if (summary.drift.length || summary.absent.length) process.exit(1);
+      else {
+        console.log(`Verified ${summary.match}/${summary.checked} source files; derived: ${summary.derived_match}/${summary.derived_checked}; drift: ${summary.drift.length + summary.derived_drift.length}; absent: ${summary.absent.length + summary.derived_absent.length}`);
+      }
+      if (summary.drift.length || summary.absent.length || summary.derived_drift.length || summary.derived_absent.length) {
+        process.exit(1);
+      }
       return;
     }
 
@@ -596,76 +623,22 @@ function main() {
       return;
     }
 
-    // extract
-    const facts = [];
-    const sources = [];
-    for (const entry of manifest.files) {
-      const absolute = path.join(bankRoot, entry.relative_path);
-      if (!fs.existsSync(absolute)) {
-        sources.push({ file: entry.name, status: 'ABSENT' });
-        continue;
-      }
-      if (entry.name.toLowerCase().endsWith('.json')) {
-        const result = scanKnowledgeGraph(absolute);
-        sources.push({ file: entry.name, status: result.status, facts: result.facts.length, visited_nodes: result.visited_nodes });
-        facts.push(...result.facts);
-      } else if (entry.name.toLowerCase().endsWith('.db')) {
-        try {
-          const result = scanDatabase(absolute);
-          sources.push({ file: entry.name, status: result.status, facts: result.facts.length, tables: result.tables });
-          facts.push(...result.facts);
-        } catch (error) {
-          sources.push({ file: entry.name, status: 'DB_UNREADABLE', error: String(error.message) });
-        }
-      } else if (entry.name.toLowerCase().endsWith('.zip')) {
-        const inventory = readZipInventory(absolute);
-        sources.push({ file: entry.name, status: inventory.status, entries: inventory.entries_read ?? null, extraction: 'ARCHIVE_INVENTORY_ONLY', inventory });
-      } else {
-        sources.push({ file: entry.name, status: 'NOT_EXTRACTED', reason: 'REPORT_ONLY' });
-      }
+    if (command === 'extract') {
+      await runExtract(bankRoot, manifest, manifestPath);
+      return;
     }
-    const unique = dedupeFacts(facts);
-    const valid = [];
-    const invalid = [];
-    unique.forEach((fact, index) => {
-      const checked = validateEvidenceRecord(fact, { index });
-      if (checked.ok) valid.push(checked.record);
-      else invalid.push({ line: index + 1, errors: checked.errors, fact_type: fact.fact_type, part_number: fact.part_number });
-    });
-    const outDir = path.join(bankRoot, BANK_LAYOUT.extracted_evidence);
-    fs.mkdirSync(outDir, { recursive: true });
-    const evidencePath = path.join(bankRoot, EVIDENCE_FILE);
-    fs.writeFileSync(evidencePath, valid.map(record => JSON.stringify(record)).join('\n') + (valid.length ? '\n' : ''));
-    const extraction = {
-      schema_version: EVIDENCE_SCHEMA,
-      generated_at: new Date().toISOString(),
-      bank_root: bankRoot,
-      sources,
-      facts: valid.length,
-      invalid: invalid.length,
-      documentary: valid.filter(record => record.proof_status === PROOF_STATUS.DOCUMENTARY).length,
-      unverified: valid.filter(record => record.proof_status === PROOF_STATUS.UNVERIFIED).length,
-      parts: new Set(valid.map(record => record.part_number)).size,
-      gtins: valid.filter(record => record.fact_type === FACT_TYPE.GTIN).length,
-      models: valid.filter(record => record.fact_type === FACT_TYPE.MODEL_COMPATIBILITY).length,
-      archives_not_unpacked: sources.filter(source => source.extraction === 'ARCHIVE_INVENTORY_ONLY').length,
-      invalid_samples: invalid.slice(0, 20)
-    };
-    fs.writeFileSync(path.join(outDir, 'extraction_report.json'), `${JSON.stringify(extraction, null, 2)}\n`);
-    writeReport({ bankRoot, manifest, extraction });
-    if (json) console.log(JSON.stringify(extraction, null, 2));
-    else {
-      console.log(`Extracted ${extraction.facts} facts for ${extraction.parts} part numbers (${extraction.documentary} documentary, ${extraction.unverified} unverified).`);
-      console.log(`Evidence: ${evidencePath}`);
+
+    if (command === 'export-cloud') {
+      runExportCloud(bankRoot, manifest, flag('out'));
+      return;
     }
-    return;
   }
 
-  fail(`Unknown command "${command}". Use plan, build, verify, extract or report.`);
+  fail(`Unknown command "${command}". Use plan, build, verify, extract, report or export-cloud.`);
 }
 
 if (isWindowsStylePath(process.cwd()) && !fs.existsSync(process.cwd())) {
   fail('ACCESS_UNAVAILABLE: the working directory is not readable in this runtime.');
 }
 
-main();
+await main();

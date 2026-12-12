@@ -11637,6 +11637,30 @@
           "evidence_tier": "OFFICIAL_WORKSHOP_MANUAL",
           "source_classification": "OFFICIAL_MANUFACTURER_DIRECT",
           "confidence": "HIGH"
+        },
+        "ignition_air_gap_mm": {
+          "value": "0.2 - 0.3",
+          "source_type": "official_scs_prufdaten",
+          "source_title": "STIHL SCS / Knowledge Bank (CHAIN_STIHL_036_BA_FULL.md)",
+          "document_number": "1125",
+          "locator": "CHAIN_STIHL_036_BA_FULL.md",
+          "evidence_tier": "OFFICIAL_SCS_PRUFDATEN",
+          "source_classification": "OFFICIAL_MANUFACTURER_DIRECT",
+          "original_evidence_date": "2026-08-30T16:02:30.000Z",
+          "confidence": "HIGH",
+          "imported_in_wave": "WAVE8J"
+        },
+        "starter_rope_spec": {
+          "value": "Ø 3.5 mm",
+          "source_type": "official_scs_prufdaten",
+          "source_title": "STIHL SCS / Knowledge Bank (CHAIN_STIHL_036_BA_FULL.md)",
+          "document_number": "1125",
+          "locator": "CHAIN_STIHL_036_BA_FULL.md",
+          "evidence_tier": "OFFICIAL_SCS_PRUFDATEN",
+          "source_classification": "OFFICIAL_MANUFACTURER_DIRECT",
+          "original_evidence_date": "2026-08-30T16:02:30.000Z",
+          "confidence": "HIGH",
+          "imported_in_wave": "WAVE8J"
         }
       },
       "revisions": null,
@@ -28284,6 +28308,54 @@
           "evidence_tier": "OFFICIAL_CATALOG_RECORD",
           "source_classification": "SERIES_OR_CATALOG_RECORD",
           "confidence": "HIGH"
+        },
+        "bore_mm": {
+          "value": 54,
+          "source_type": "official_scs_prufdaten",
+          "source_title": "STIHL SCS / Knowledge Bank (CHAIN_STIHL_066_TI_FULL.md)",
+          "document_number": "1122",
+          "locator": "CHAIN_STIHL_066_TI_FULL.md",
+          "evidence_tier": "OFFICIAL_SCS_PRUFDATEN",
+          "source_classification": "OFFICIAL_MANUFACTURER_DIRECT",
+          "original_evidence_date": "2026-08-30T16:02:32.000Z",
+          "confidence": "HIGH",
+          "imported_in_wave": "WAVE8J"
+        },
+        "stroke_mm": {
+          "value": 40,
+          "source_type": "official_scs_prufdaten",
+          "source_title": "STIHL SCS / Knowledge Bank (CHAIN_STIHL_066_TI_FULL.md)",
+          "document_number": "1122",
+          "locator": "CHAIN_STIHL_066_TI_FULL.md",
+          "evidence_tier": "OFFICIAL_SCS_PRUFDATEN",
+          "source_classification": "OFFICIAL_MANUFACTURER_DIRECT",
+          "original_evidence_date": "2026-08-30T16:02:32.000Z",
+          "confidence": "HIGH",
+          "imported_in_wave": "WAVE8J"
+        },
+        "ignition_air_gap_mm": {
+          "value": "0.2 - 0.3",
+          "source_type": "official_scs_prufdaten",
+          "source_title": "STIHL SCS / Knowledge Bank (CHAIN_STIHL_066_TI_FULL.md)",
+          "document_number": "1122",
+          "locator": "CHAIN_STIHL_066_TI_FULL.md",
+          "evidence_tier": "OFFICIAL_SCS_PRUFDATEN",
+          "source_classification": "OFFICIAL_MANUFACTURER_DIRECT",
+          "original_evidence_date": "2026-08-30T16:02:32.000Z",
+          "confidence": "HIGH",
+          "imported_in_wave": "WAVE8J"
+        },
+        "starter_rope_spec": {
+          "value": "Ø 4.5 mm",
+          "source_type": "official_scs_prufdaten",
+          "source_title": "STIHL SCS / Knowledge Bank (CHAIN_STIHL_066_TI_FULL.md)",
+          "document_number": "1122",
+          "locator": "CHAIN_STIHL_066_TI_FULL.md",
+          "evidence_tier": "OFFICIAL_SCS_PRUFDATEN",
+          "source_classification": "OFFICIAL_MANUFACTURER_DIRECT",
+          "original_evidence_date": "2026-08-30T16:02:32.000Z",
+          "confidence": "HIGH",
+          "imported_in_wave": "WAVE8J"
         }
       },
       "revisions": null,
@@ -76652,5 +76724,14 @@
         "sources": []
       }
     }
+  },
+  "wave8j_import": {
+    "import_version": "wave8j-knowledge-v2",
+    "applied_at": "2026-12-12T23:16:40.286Z",
+    "fields_added": 6,
+    "models_enriched": [
+      "036",
+      "066"
+    ]
   }
 }

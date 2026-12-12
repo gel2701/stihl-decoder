@@ -651,13 +651,27 @@ async function main() {
       entry.offers += 1;
       entry.parts.add(compact(row.part_number));
     }
-    const forcedSellers = String(arg('--sellers', '') || '').split(',').map(value => value.trim()).filter(Boolean);
-    const sellers = forcedSellers.length > 0 ? forcedSellers : [...sellerScores.values()]
-      .filter(entry => discoveryMarketplaces.includes(entry.marketplace) && entry.parts.size >= 20)
-      .sort((a, b) => b.parts.size - a.parts.size)
-      .slice(0, 8)
-      .map(entry => entry.seller);
+    const forcedSellers = [...new Set(String(arg('--sellers', '') || '').split(',').map(value => value.trim()).filter(Boolean))];
+    const topSellerPairs = [];
+    if (forcedSellers.length > 0) {
+      for (const marketplace of discoveryMarketplaces) {
+        for (const seller of forcedSellers) topSellerPairs.push({ marketplace, seller });
+      }
+    } else {
+      for (const marketplace of discoveryMarketplaces) {
+        const perMarket = [...sellerScores.values()]
+          .filter(entry => entry.marketplace === marketplace && entry.parts.size >= 20)
+          .sort((a, b) => b.parts.size - a.parts.size)
+          .slice(0, 12);
+        for (const entry of perMarket) topSellerPairs.push({ marketplace, seller: entry.seller });
+      }
+    }
+    const sellers = [...new Set(topSellerPairs.map(pair => pair.seller))];
 
+    const requestedStrategies = new Set(
+      String(arg('--strategies', 'NEWLY_LISTED,PROVEN_SELLER,MODEL_GAP') || '')
+        .split(',').map(v => v.trim().toUpperCase()).filter(Boolean)
+    );
     const strategies = [
       {
         id: 'NEWLY_LISTED',
@@ -666,9 +680,9 @@ async function main() {
       },
       {
         id: 'PROVEN_SELLER',
-        units: discoveryMarketplaces.flatMap(marketplace => sellers.flatMap(seller => [0, 200, 400, 600, 800, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2400, 2600, 2800, 3000, 3200, 3400, 3600, 3800, 4000].map(offset => ({
+        units: topSellerPairs.flatMap(({ marketplace, seller }) => [0, 200, 400, 600, 800, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2400, 2600, 2800, 3000, 3200, 3400, 3600, 3800, 4000].map(offset => ({
           marketplace, query: 'STIHL', seller, offset, kind: 'PROVEN_SELLER'
-        }))))
+        })))
       },
       {
         id: 'MODEL_GAP',
@@ -676,7 +690,7 @@ async function main() {
           marketplace, query: `STIHL ${target.model_name}`, offset, kind: 'MODEL_GAP'
         }))))
       }
-    ];
+    ].filter(strategy => requestedStrategies.has(strategy.id));
 
     result.discovery = {
       budget: discoveryBudget,
@@ -718,10 +732,18 @@ async function main() {
 
     for (const strategy of strategies) {
       const metrics = { calls: 0, enrich_calls: 0, items: 0, candidates: 0, accept: 0, first_links: 0, reject: 0, review: 0, stall: 0, stopped: null };
+      const groupStalls = new Map();
+      const exhaustedGroups = new Set();
       result.discovery.strategies[strategy.id] = metrics;
       for (const unit of strategy.units) {
         if (calls >= discoveryBudget) { stopReason = 'CALL_BUDGET_REACHED'; break; }
-        if (metrics.stall >= stallLimit) { metrics.stopped = 'YIELD_STALL'; break; }
+        const groupKey = `${unit.kind}|${unit.marketplace}|${unit.seller || unit.query}`;
+        if (exhaustedGroups.has(groupKey)) continue;
+        if ((groupStalls.get(groupKey) || 0) >= stallLimit) {
+          exhaustedGroups.add(groupKey);
+          metrics.stall += 1;
+          continue;
+        }
         const unitKey = `${unit.kind}|${unit.marketplace}|${unit.seller || 'ALL'}|${unit.query}|${unit.sort || ''}|${unit.offset}`;
         if (coverage.units[unitKey]) continue;
         calls += 1;
@@ -826,8 +848,9 @@ async function main() {
           });
           if (accepted.length >= 10) await flush();
         }
-        if (metrics.first_links > linksBefore) metrics.stall = 0;
-        else metrics.stall += 1;
+        if (metrics.first_links > linksBefore) groupStalls.set(groupKey, 0);
+        else groupStalls.set(groupKey, (groupStalls.get(groupKey) || 0) + 1);
+        if (summaries.length < pageSize) exhaustedGroups.add(groupKey);
         console.log(`[wave8h] ${strategy.id} ${unit.marketplace} ${unit.seller || 'ALL'} ${unit.query}@${unit.offset} items=${summaries.length} cand=${found.length} accept=${metrics.accept} links=${metrics.first_links} calls=${calls}`);
       }
       if (stopReason) break;
