@@ -31,25 +31,25 @@ const DELIVERY_LOCATION = 'Berlin 10115';
 
 const clean = value => String(value || '').replace(/\s+/g, ' ').trim();
 
-function loadDoc() {
+function loadDoc(outputPath = OUTPUT, phase = 'DE-13') {
   try {
-    const doc = JSON.parse(fs.readFileSync(OUTPUT, 'utf8'));
+    const doc = JSON.parse(fs.readFileSync(outputPath, 'utf8'));
     if (doc && Array.isArray(doc.results)) return doc;
   } catch { /* new ledger */ }
   return {
-    phase: 'DE-13',
+    phase,
     method: 'LIVE_PRODUCT_PAGE_DELIVERY_CHECK',
     delivery_postcode: DELIVERY_POSTCODE,
     results: []
   };
 }
 
-function saveDoc(doc) {
+function saveDoc(doc, outputPath = OUTPUT) {
   doc.updated_at = new Date().toISOString();
   doc.checked = doc.results.length;
   doc.deliverable = doc.results.filter(result => result.deliverable === true).length;
-  fs.mkdirSync(path.dirname(OUTPUT), { recursive: true });
-  fs.writeFileSync(OUTPUT, `${JSON.stringify(doc, null, 2)}\n`, 'utf8');
+  fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+  fs.writeFileSync(outputPath, `${JSON.stringify(doc, null, 2)}\n`, 'utf8');
 }
 
 async function readPage(page) {
@@ -83,11 +83,16 @@ async function prepareRoutes(context) {
 /**
  * @param {import('playwright').Page} page
  * @param {import('playwright').BrowserContext} context
- * @param {{limit?: number, budgetMs?: number, asins?: string[]}} [options]
+ * @param {{limit?: number, budgetMs?: number, asins?: string[], entries?: Array<{asin: string, part_number?: string, priority?: string}>, output?: string, phase?: string}} [options]
  */
 async function run(page, context, options = {}) {
   page.setDefaultTimeout(8000);
   await prepareRoutes(context);
+
+  // DE-14 reuses this runner with its own queue and its own ledger: the engine
+  // stays the same, the plan and the output file change.
+  const outputPath = options.output ? path.resolve(ROOT, options.output) : OUTPUT;
+  const phase = options.phase || 'DE-13';
 
   const location = await page.evaluate(() => {
     const el = document.querySelector('#glow-ingress-line2');
@@ -97,12 +102,15 @@ async function run(page, context, options = {}) {
     return { ok: false, reason: 'DELIVERY_LOCATION_NOT_GERMAN', location };
   }
 
-  const plan = JSON.parse(fs.readFileSync(PLAN, 'utf8'));
-  const planned = options.asins && options.asins.length > 0
-    ? options.asins.map(asin => ({ asin }))
-    : (plan.batch?.asins || []);
+  const plan = fs.existsSync(PLAN) ? JSON.parse(fs.readFileSync(PLAN, 'utf8')) : { batch: { asins: [] } };
+  const planned = Array.isArray(options.entries) && options.entries.length > 0
+    ? options.entries
+    : (options.asins && options.asins.length > 0
+      ? options.asins.map(asin => ({ asin }))
+      : (plan.batch && plan.batch.asins ? plan.batch.asins : []));
 
-  const doc = loadDoc();
+  const doc = loadDoc(outputPath, phase);
+  doc.phase = phase;
   // Restartable: measured proofs are never overwritten by an older plan entry.
   const done = new Set(doc.results.filter(result => result.deliverable === true).map(result => result.asin));
   const pending = planned.filter(entry => !done.has(entry.asin));
@@ -129,7 +137,7 @@ async function run(page, context, options = {}) {
     }
 
     if (observed && observed.captcha) {
-      saveDoc(doc);
+      saveDoc(doc, outputPath);
       return { ok: false, reason: 'ROBOT_CHECK', checked, log };
     }
 
@@ -144,7 +152,7 @@ async function run(page, context, options = {}) {
     const record = {
       asin: entry.asin,
       part_number: entry.part_number || null,
-      priority: 'DE13_RENEWAL',
+      priority: entry.priority || 'DE13_RENEWAL',
       url,
       http_status: httpStatus,
       checked_at: new Date().toISOString(),
@@ -165,10 +173,10 @@ async function run(page, context, options = {}) {
     else doc.results.push(record);
     checked += 1;
     log.push(`${entry.asin}:${record.deliverable ? 'DE' : 'NO'}`);
-    if (checked % 5 === 0) saveDoc(doc);
+    if (checked % 5 === 0) saveDoc(doc, outputPath);
   }
 
-  saveDoc(doc);
+  saveDoc(doc, outputPath);
   return {
     ok: true,
     planned: planned.length,
