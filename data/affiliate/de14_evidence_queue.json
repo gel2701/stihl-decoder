@@ -1,8 +1,9 @@
 {
-  "phase": "DE-14",
-  "generated_at": "2026-12-12T20:55:37.126Z",
+  "phase": "DE-16",
+  "generated_at": "2026-12-12T23:08:52.584Z",
   "registry": "data/affiliate/verified_amazon_registry.json",
   "ledger": "data/affiliate/de14_evidence_raw.json",
+  "schedule": "data/affiliate/de16_renewal_plan.json",
   "audit": {
     "active_german_amazon_records": 1829,
     "states": {
@@ -13,45 +14,40 @@
       "expired": 0,
       "missing": 155
     },
-    "buckets": {
-      "within_7_days": 0,
-      "within_14_days": 0,
-      "within_21_days": 0
-    },
     "first_expiry": "2027-01-06T20:41:21.991Z",
     "runway_days": 24
   },
   "capacity": {
-    "proofs_to_renew": 1674,
-    "days_until_first_expiry": 24,
-    "required_per_day": 70,
-    "recommended_per_day": 88,
-    "safety_margin": 0.25,
-    "steady_state_per_day": 88,
-    "max_per_run": 88,
-    "measured_per_run": 40,
-    "runs_per_day_available": 0.4,
-    "catch_up_days": 42,
-    "spread_rule": "Renew at most `max_per_run` proofs in one run and start with the earliest expiry, so renewed proofs land on different expiry dates instead of one new cliff 30 days later."
+    "per_day": 88,
+    "runs_per_day_estimate": 3,
+    "days_of_work": 20,
+    "margin_days": 2,
+    "first_renewal_date": "2026-12-21",
+    "last_renewal_date": "2027-01-09",
+    "planned_until": "2027-01-11",
+    "start_date": "2026-12-21",
+    "capacity_sufficient": true,
+    "steady_state_per_day": 56
   },
   "progress": {
-    "measured_with_fresh_proof": 1657,
-    "skipped_recent_attempts": 172,
-    "attempts_recorded": 1829,
-    "pending": 0,
-    "by_priority": {}
+    "due_today": 0,
+    "ready": 0,
+    "blocked_by_cooldown": 0,
+    "planned_days": 20
   },
   "batch": {
     "size": 0,
-    "limit": 252,
+    "limit": 0,
     "entries": []
   },
+  "blocked_by_cooldown": [],
   "entries": [],
-  "verify_command": "node scripts/amazon_de_refresh.mjs --apply --window-days=30 --evidence data/affiliate/de14_evidence_raw.json --phase DE-14 --parts=0",
+  "verify_command": "node scripts/amazon_de_refresh.mjs --apply --window-days=30 --evidence data/affiliate/de14_evidence_raw.json --phase DE-16 --parts=0",
   "rules": [
     "A proof is renewed only by a live German delivery observation.",
-    "A record that the queue already measured with a fresh proof is skipped.",
-    "A record without an accepted observation keeps its state, also when it is expired or missing."
+    "No proof is renewed after its expiry day; a missed deadline is reported.",
+    "No day receives more proofs than the measured browser capacity.",
+    "A record without any German proof stays NEEDS_EVIDENCE until a new identification exists."
   ],
   "fail_closed": true
 }

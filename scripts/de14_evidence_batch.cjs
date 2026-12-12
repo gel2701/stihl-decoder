@@ -38,11 +38,13 @@ async function run(page, context, options = {}) {
   const entries = Array.isArray(queue.batch && queue.batch.entries) ? queue.batch.entries : [];
   if (entries.length === 0) return { ok: false, reason: 'QUEUE_EMPTY' };
 
+  // DE-16 writes the same queue file with the work of one scheduled day and its
+  // own phase label; the measurement engine stays exactly the same.
   const result = await runEngine(page, context, {
     ...options,
     entries,
     output: LEDGER,
-    phase: 'DE-14'
+    phase: queue.phase || 'DE-14'
   });
   return { ...result, queue: { id: queue.generated_at, size: entries.length, ledger: LEDGER } };
 }

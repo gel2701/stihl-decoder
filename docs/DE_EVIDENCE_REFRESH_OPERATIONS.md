@@ -240,6 +240,63 @@ Twee regels die uit DE-15 komen:
   `https://www.amazon.de/` voordat je een batch start; anders stopt de meting
   terecht met `DELIVERY_LOCATION_NOT_GERMAN`.
 
+### DE-16 — gespreide verversing (rolling renewal)
+
+DE-15 zette 1.657 vervaldatums op één dag (11 januari 2027). Een tweede volledige
+pass zou die piek alleen dertig dagen opschuiven. DE-16 verdeelt de verversing
+over de dagen die er nog zijn. De motor blijft dezelfde; er komt alleen een
+planning bij.
+
+```bash
+npm run plan:de16            # schema + spreiing → data/affiliate/de16_renewal_plan.json
+npm run queue:de16           # schrijft de wachtrij van vandaag → data/affiliate/de14_evidence_queue.json
+# in de cloud-browser, per run van ±95 seconden (3 runs per dag):
+#   const { run } = require('<root>/scripts/de14_evidence_batch.cjs');
+#   await run(page, context, { limit: 34, budgetMs: 95000 });
+node scripts/amazon_de_refresh.mjs --apply --window-days=30 \
+  --evidence data/affiliate/de14_evidence_raw.json --phase DE-16 --parts=<n>
+npm run test:de16            # 9 contractchecks op de planning
+```
+
+Hoe het schema rekent (`src/affiliate/AmazonRollingRenewal.js`):
+
+1. Alleen bewijs dat nog werkt of al verlopen is, komt in het schema. Een record
+   zonder Duits bewijs hoort in de aparte werkvoorraad en krijgt geen datum.
+2. De capaciteit is 88 ASIN's per dag (gemeten: 30–34 per browsenrun, drie runs).
+   `dagen = ceil(bewijzen / 88)` en het schema eindigt twee dagen vóór de laatste
+   vervaldatum. Daaruit volgt de eerste verversingsdag; niets wordt eerder
+   herdaterd dan nodig.
+3. Binnen één vervaldatum gaan de onderdelen waarvan dit de **enige** Duitse
+   koopoptie is voor. Zo kost een gemiste dag de minste koopknoppen.
+4. Een gemiste dag wordt ingehaald: `queue:de16` bevat alles van vandaag én wat
+   de planning al voorbij is. Loopt de planning twee dagen achter, verhoog dan
+   tijdelijk de capaciteit (`--capacity=120`) in plaats van de piek te laten
+   terugkomen.
+5. Een mislukte meting houdt de bestaande cooldown van drie dagen. Een bewijs
+   zonder nieuwe observatie houdt zijn oude datum (fail closed).
+
+Gemeten op 12 december 2026: 1.674 bewijzen te verversen, 88 per dag, 20 dagen,
+van **21 december 2026 tot 9 januari 2027**. De piek van 1.657 bewijzen op
+11 januari wordt daarmee 88 per dag tussen 20 januari en 8 februari. In stabiele
+toestand is daarna 56 per dag genoeg (1.674 / 30). Op 12 december is er niets
+due: een verversing op de meetdag zelf houdt dezelfde vervaldatum (12 december +
+30 dagen = 11 januari) en spreidt dus niets.
+
+### Uitvoeringswijze: wat wel en niet gepland is
+
+- **Geen geplande run voor Amazon.de.** De enige cron in deze repository voor
+  Duits bewijs is `.github/workflows/de-evidence-refresh.yml` (dagelijks 04:20
+  UTC) en die gebruikt de eBay-API, geen browser. Een geplande
+  GitHub-Actions-job met de bestaande Playwright-batch is technisch mogelijk,
+  maar niet gebouwd en niet getest: Amazon kan een datacenter-IP met een
+  robotcontrole beantwoorden, en dan ververst de fail-closed regel niets terwijl
+  de planning stil achterloopt. Claim dus geen automatische uitvoering.
+- **Geassisteerd (huidige praktijk).** `queue:de16` bepaalt de lijst van vandaag;
+  een mens start de browsenrun. Dat is één handeling per dag, drie runs.
+- **Bewaking.** `npm run plan:de16` meldt `capacity_sufficient: false` en de
+  oninbare records zodra de capaciteit niet meer toereikend is. Draai het commando
+  bij elke run en minstens één keer per week.
+
 ## Indexatie
 
 `DE_INDEX_APPROVED` staat sinds DE-3/DE-4 **open** (`render.yaml` zet de vlag op
