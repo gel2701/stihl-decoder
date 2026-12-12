@@ -211,6 +211,35 @@ Er is **geen geplande run** aangetoond: de browsercontrole start alleen op
 verzoek. Claim dus geen automatische uitvoering. De wachtrij is de uitvoerbare
 vorm: elke run begint bij de eerste openstaande prioriteit.
 
+### DE-15 — de hele achterstand in één pass
+
+DE-15 heeft de volledige achterstand weggewerkt: 1.829 actieve Duitse
+Amazon-records gemeten, 1.657 bewijzen vernieuwd, 155 records zonder Duits bewijs
+blijven `NEEDS_EVIDENCE`.
+
+```bash
+npm run audit:de14          # stand, buckets en risico per onderdeel
+npm run queue:de14          # wachtrij; 0 openstaand betekent: alles is gemeten
+# in de cloud-browser, per run van ±95 seconden:
+#   const { run } = require('<root>/scripts/de14_evidence_batch.cjs');
+#   await run(page, context, { limit: 34, budgetMs: 95000 });
+node scripts/amazon_de_refresh.mjs --apply --window-days=30 \
+  --evidence data/affiliate/de14_evidence_raw.json --phase DE-15
+```
+
+Twee regels die uit DE-15 komen:
+
+- **Meet niet méér dan nodig op één dag.** Eén volledige pass zet 1.657
+  vervaldatums op dezelfde dag. Spreid de volgende runs over meerdere dagen met
+  de regel "oudste eerst", zodat de vervaldatums niet samenvallen.
+- **Een verversing activeert niets opnieuw.** `german_delivery_activation.phase`
+  blijft de fase die de aanbieding activeerde; de vernieuwing staat in
+  `refreshed_at` en `refresh_phase`. Zo blijft de DE-11-herkomst leesbaar voor de
+  DE-12/DE-13-verantwoording.
+- **Een 404-pagina heeft geen afleverlocatie.** Navigeer eerst naar
+  `https://www.amazon.de/` voordat je een batch start; anders stopt de meting
+  terecht met `DELIVERY_LOCATION_NOT_GERMAN`.
+
 ## Indexatie
 
 `DE_INDEX_APPROVED` staat sinds DE-3/DE-4 **open** (`render.yaml` zet de vlag op
