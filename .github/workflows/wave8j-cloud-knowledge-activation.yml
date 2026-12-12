@@ -110,13 +110,14 @@ jobs:
           node tests/wave8j_knowledge_bank.test.js
           node -e "
             const fs = require('fs');
-            const summary = JSON.parse(fs.readFileSync('output/wave8i/knowledge_recovery_status.json', 'utf8'));
+            const summary = JSON.parse(fs.readFileSync('output/wave8i/wave8i_knowledge_recovery.json', 'utf8'));
             const kb = summary.knowledge_bank || {};
             const lines = [
               '### Cloud Knowledge Bank Verification (Linux)',
               '- Status: ' + (kb.status || 'UNKNOWN'),
-              '- Parts extracted in derived index: ' + (summary.index_parts_with_knowledge_bank ?? 'n/a'),
-              '- Production baseline buyable parts: ' + (summary.production_snapshot?.unique_parts_count ?? 'n/a')
+              '- Import version: ' + (kb.manifest?.import_version || 'n/a'),
+              '- Derived artifacts checked: ' + (kb.verify_derived?.match ?? 'n/a') + '/' + (kb.verify_derived?.checked ?? 'n/a'),
+              '- Production baseline buyable parts: ' + (summary.production?.unique_parts ?? 'n/a')
             ];
             console.log(lines.join('\n'));
             fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n\n');
@@ -162,7 +163,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -Eeuo pipefail
-          if git status --porcelain data/affiliate/ output/wave8h/ output/wave8i/ | grep -q .; then
+          if git status --porcelain data/affiliate/ | grep -q .; then
             BRANCH="automation/wave8j-cloud-${GITHUB_RUN_NUMBER}"
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
