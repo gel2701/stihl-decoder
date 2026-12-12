@@ -11,13 +11,21 @@ const catalog = new Map(read('data/parts_catalog.json').parts.map(part => [part.
 const registry = read('data/affiliate/verified_amazon_registry.json').offers;
 const active = new Set(registry.filter(o => o.status === 'ACTIVE').map(o => `${o.part_number}|${o.marketplace}|${o.asin}`));
 const checks = new Map();
-for (const [market, tag] of [['amazon.nl', 'nl'], ['amazon.de', 'de']]) {
-  const file = `output/phase110_amazon/product_checks_amazon_${tag}.json`;
-  for (const [asin, check] of Object.entries(read(file))) checks.set(`${market}|${asin}`, { ...check, source_file: file });
+for (const dir of fs.readdirSync(path.join(root, 'output')).filter(name => /^phase/i.test(name)).sort()) {
+  for (const [market, tag] of [['amazon.nl', 'nl'], ['amazon.de', 'de']]) {
+    const file = `output/${dir}/product_checks_amazon_${tag}.json`;
+    if (!fs.existsSync(path.join(root, file))) continue;
+    for (const [asin, check] of Object.entries(read(file))) {
+      if (!check || typeof check !== 'object') continue;
+      const key = `${market}|${asin}`;
+      const previous = checks.get(key);
+      if (!previous || Date.parse(check.checked_at || '') > Date.parse(previous.checked_at || '')) checks.set(key, { ...check, source_file: file });
+    }
+  }
 }
 const candidates = archived.candidates.map(candidate => {
   const key = `${candidate.part_number}|${candidate.marketplace}|${candidate.asin}`;
-  if (active.has(key)) return { ...candidate, decision: 'ALREADY_ACTIVE', technical_match: null, activation_blockers: [] };
+  if (active.has(key)) return { ...candidate, decision: 'ALREADY_ACTIVE', activation_decision: 'ALREADY_ACTIVE', technical_match: null, activation_blockers: [] };
   const check = checks.get(`${candidate.marketplace}|${candidate.asin}`);
   const listing = check || { asin: candidate.asin, marketplace: candidate.marketplace, title: candidate.product_titles[0] || '' };
   const technical = AmazonCandidateMatcher.evaluateExactPartNumberListing(candidate, listing, {
@@ -40,9 +48,13 @@ const candidates = archived.candidates.map(candidate => {
     offered_brand: technical.brand,
     oem_aftermarket: technical.taxonomy,
     product_check_source: check?.source_file || null,
+    product_check_date: check?.checked_at || null,
+    product_check_title: check?.title || null,
+    product_check_description: check?.description || null,
     technical_reasons: technical.reasons,
     activation_blockers: [...new Set(blockers)],
-    decision: 'NEEDS_EVIDENCE'
+    decision: technical.technical_match ? 'TECHNICAL_MATCH_ACCEPTED' : 'NEEDS_EVIDENCE',
+    activation_decision: 'NEEDS_EVIDENCE'
   };
 });
 const summary = {
@@ -50,12 +62,12 @@ const summary = {
   title_matches: archived.counts.exact_title_matches,
   technical_matches: candidates.filter(c => c.technical_match === true).length,
   type_conflicts: candidates.filter(c => c.technical_reasons?.some(r => r.startsWith('COMPONENT_TYPE_MISMATCH'))).length,
-  blocked: candidates.filter(c => c.technical_match === true && c.decision === 'NEEDS_EVIDENCE').length,
-  needs_evidence: candidates.filter(c => c.decision === 'NEEDS_EVIDENCE').length,
+  blocked: candidates.filter(c => c.decision === 'TECHNICAL_MATCH_ACCEPTED').length,
+  needs_evidence: candidates.filter(c => c.decision === 'NEEDS_EVIDENCE' || c.activation_decision === 'NEEDS_EVIDENCE').length,
   already_active: candidates.filter(c => c.decision === 'ALREADY_ACTIVE').length,
   new_active: 0
 };
-const destination = path.join(root, 'output/phase111b_amazon/candidates.json');
+const destination = path.join(root, 'output/phase111c_amazon/candidates.json');
 fs.mkdirSync(path.dirname(destination), { recursive: true });
 fs.writeFileSync(destination, JSON.stringify({ summary, candidates }, null, 2) + '\n');
 console.log(JSON.stringify(summary));
