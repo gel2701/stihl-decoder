@@ -136,10 +136,27 @@ hebben op productie nog geen enkele kooplink. Blokkades: 1.022 ×
 
 ## 8. Release
 
-- Branch: `freebuff/f66d1327ee9bdec16062e2d7`.
-- CI, squash-merge en productiemeting: zie §9.
+- Branch: `wave8i-knowledge`, PR [#313](https://github.com/gel2701/stihl-decoder/pull/313).
+- CI-run 49017485488: `node-contract-tests`, `browser-e2e` en `trust-audit` groen.
+- Squash-merge: `919568e04da4cc24ebe43a5a04365b50b44c9d5f`.
+- Render live op `919568e` (`/api/version`, `deployed_at` 19:46:53 UTC).
 
 ## 9. Productievalidatie
 
-Volgt na merge en Render-deploy: aantallen, eerste kooplinks en een
-HTTP-controle van de gewijzigde onderdeelpagina's.
+Meting 19:46:54 UTC op `919568e`:
+
+| Post | Voor | Na | Verschil |
+| --- | --- | --- | --- |
+| Unieke koopbare onderdelen | 7.190 | **7.213** | +23 |
+| eBay ACTIVE-aanbiedingen | 12.100 | **12.123** | +23 |
+| Amazon ACTIVE-aanbiedingen | 3.446 | **3.446** | 0 |
+| Totaal ACTIVE | 15.546 | **15.569** | +23 |
+| eBay unieke onderdelen | 5.519 | **5.542** | +23 |
+| eBay NL / DE (onderdelen) | 4.258 / 2.198 | **4.281 / 2.198** | +23 / 0 |
+| Amazon NL / DE (onderdelen) | 1.617 / 1.823 | **1.617 / 1.823** | 0 |
+
+- Alle 23 nieuwe onderdelen staan in `buyable_part_numbers` op productie.
+- Steekproef `95120032333`, `11350281002`, `42377901304`: HTTP 200, eBay-link en `campid=5339245312` in de HTML (niet visueel bekeken).
+- Eerste kooplinks op productie: **23 van 23** nieuwe aanbiedingen. Geen enkele was een aanvullende aanbieding.
+- Mijlpaal 7.500: nog **287** unieke koopbare onderdelen.
+- Efficiëntie: 65 API-calls / 23 eerste links = **2,83** (doel < 10).
