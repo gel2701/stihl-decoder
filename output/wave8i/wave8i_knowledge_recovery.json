@@ -1,6 +1,6 @@
 {
   "schema_version": "wave8i-knowledge-recovery-v1",
-  "generated_at": "2026-12-12T23:33:28.277Z",
+  "generated_at": "2026-12-12T23:52:58.999Z",
   "knowledge_bank": {
     "status": "READY",
     "path": "/home/runner/work/_temp/stihl-knowledge-bank",
@@ -36,25 +36,25 @@
   "production": {
     "available": true,
     "error": null,
-    "generated_at": "2026-12-12T23:33:27.726Z",
+    "generated_at": "2026-12-12T23:52:58.424Z",
     "source": "PRODUCTION_SNAPSHOT",
-    "unique_parts": 7213,
-    "ebay_active_offers": 12123,
+    "unique_parts": 7410,
+    "ebay_active_offers": 12320,
     "amazon_active_offers": 3446,
-    "ebay_unique_parts": 5542,
+    "ebay_unique_parts": 5739,
     "amazon_unique_parts": 2171,
     "store_path_type": "PERSISTENT_STORE",
     "marketplaces": {
-      "EBAY_NL": 4281,
-      "EBAY_DE": 2198,
+      "EBAY_NL": 4381,
+      "EBAY_DE": 2295,
       "AMAZON_NL": 1617,
       "AMAZON_DE": 1823
     }
   },
   "repository": {
-    "repository_active_offers": 9438,
-    "repository_active_parts": 3306,
-    "matched_on_production": 9438,
+    "repository_active_offers": 9635,
+    "repository_active_parts": 3503,
+    "matched_on_production": 9635,
     "not_yet_on_production": 0,
     "not_yet_on_production_parts": 0,
     "claims": {
@@ -72,36 +72,36 @@
     "samples": []
   },
   "candidates": {
-    "candidates": 1029,
-    "unique_parts": 784,
-    "first_link_potential_parts": 374,
+    "candidates": 1197,
+    "unique_parts": 872,
+    "first_link_potential_parts": 427,
     "first_link_potential_by_marketplace": {
-      "EBAY_NL": 321,
-      "EBAY_DE": 612
+      "EBAY_DE": 647,
+      "EBAY_NL": 421
     },
     "blocking_reasons": {
-      "PRODUCT_IDENTITY_EVIDENCE_MISSING": 7,
-      "PRODUCT_IDENTITY_EVIDENCE": 1022,
+      "PRODUCT_IDENTITY_EVIDENCE_MISSING": 168,
+      "PRODUCT_IDENTITY_EVIDENCE": 1029,
       "SHIPPING_TO_NL": 460
     },
     "production_claims": {
       "production_available": true,
-      "first_direct_link": 374,
-      "first_ebay_link": 534,
+      "first_direct_link": 427,
+      "first_ebay_link": 587,
       "first_amazon_link": 0,
-      "first_nl_opportunity": 280,
-      "first_de_opportunity": 420,
-      "additional_offer": 96,
+      "first_nl_opportunity": 347,
+      "first_de_opportunity": 447,
+      "additional_offer": 129,
       "inadmissible": 0,
       "blocked": {}
     }
   },
   "ledger": {
-    "open": 1029,
+    "open": 1197,
     "recovered": 120,
     "rejected": 2,
     "stale": 0,
-    "total": 1151,
+    "total": 1319,
     "last_batch": null
   },
   "knowledge_import": {
