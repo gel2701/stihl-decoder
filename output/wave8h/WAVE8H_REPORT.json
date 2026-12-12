@@ -200,6 +200,74 @@
   },
   "efficiency": {
     "calls_per_new_offer": 2.3,
-    "calls_per_first_link": 2.31
+    "calls_per_first_link": 2.31,
+    "calls_per_first_link_repo_store": 2.31,
+    "calls_per_first_link_production": 16.24,
+    "first_links_production_note": "33 echt nieuwe eerste kooplinks op productie; 119 van de 229 hadden al een andere eBay-aanbieding, 77 al Amazon-dekking."
+  },
+  "production": {
+    "measured_at": "2026-12-12T01:52:40Z",
+    "endpoint": "https://www.stihldecoder.nl/api/database-monitor/buyable-parts.json",
+    "deploy_commit": "9a16607231f83ece0b58ba115eb6f7578227a923",
+    "before": {
+      "unique_parts": 7157,
+      "ebay_active_offers": 11906,
+      "ebay_active_parts": 5409,
+      "amazon_active_offers": 3446,
+      "active_offers_total": 15352
+    },
+    "after": {
+      "unique_parts": 7190,
+      "ebay_active_offers": 12100,
+      "ebay_active_parts": 5519,
+      "amazon_active_offers": 3446,
+      "active_offers_total": 15546
+    },
+    "delta": {
+      "unique_parts": 33,
+      "ebay_active_offers": 194,
+      "ebay_active_parts": 110,
+      "amazon_active_offers": 0,
+      "active_offers_total": 194,
+      "first_purchase_links": 33
+    },
+    "milestones": {
+      "ebay_active_12000": true,
+      "unique_parts_7500": false,
+      "unique_parts_short": 310
+    },
+    "page_samples": [
+      {
+        "part_number": "00001903502",
+        "http": 200,
+        "ebay_link": true,
+        "campaign_id": "5339245312"
+      },
+      {
+        "part_number": "00009558506",
+        "http": 200,
+        "ebay_link": true,
+        "campaign_id": "5339245312"
+      },
+      {
+        "part_number": "11060369000",
+        "http": 200,
+        "ebay_link": true,
+        "campaign_id": "5339245312"
+      }
+    ],
+    "ci": {
+      "run_id": 48914615637,
+      "head_sha": "483f241b11836d2f211a400495e48b26cf553b35",
+      "conclusion": "success",
+      "checks": [
+        "quality-gate",
+        "node-contract-tests",
+        "trust-audit",
+        "browser-e2e"
+      ]
+    },
+    "pull_request": 309,
+    "merge_commit": "9a16607231f83ece0b58ba115eb6f7578227a923"
   }
 }
