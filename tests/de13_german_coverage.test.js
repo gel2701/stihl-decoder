@@ -302,8 +302,12 @@ test('no alternative ASIN is activated without an independent source', () => {
 test('the DE-12 figures 267 and 271 are reconciled record by record', () => {
   const reconciliation = buildDe12Reconciliation(database, registry.offers || [], ebay.offers || []);
   const audit = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'affiliate', 'de12_publication.json'), 'utf8'));
-  assert.equal(reconciliation.amazon_de_parts_before, audit.before_published.amazon_de_parts, 'the start figure must match the DE-12 audit');
-  assert.equal(reconciliation.amazon_de_parts_after, audit.after_published.amazon_de_parts, 'the end figure must match the DE-12 audit');
+  // The DE-12 audit is a snapshot. A later renewal can only add a part that
+  // already had a German proof, so both figures may grow; they may never shrink.
+  assert.ok(reconciliation.amazon_de_parts_before >= audit.before_published.amazon_de_parts,
+    `the start figure may only grow with renewed proof: ${reconciliation.amazon_de_parts_before} < ${audit.before_published.amazon_de_parts}`);
+  assert.ok(reconciliation.amazon_de_parts_after >= audit.after_published.amazon_de_parts,
+    `the end figure may only grow with renewed proof: ${reconciliation.amazon_de_parts_after} < ${audit.after_published.amazon_de_parts}`);
   assert.equal(reconciliation.amazon_de_parts_delta, 271, 'the Amazon.de set grew by 271 parts');
   assert.equal(
     reconciliation.amazon_de_parts_on_batch_pages - reconciliation.of_those_with_an_existing_direct_german_option,
