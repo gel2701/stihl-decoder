@@ -1,0 +1,205 @@
+{
+  "schema_version": "wave8h-report-v1",
+  "generated_at": "2026-12-12T01:14:45.090Z",
+  "runs": [
+    "run_wave8h_offline_01_1797036837588.json",
+    "run_wave8h_pilot_01_1797036866738.json",
+    "run_wave8h_pilot_02_1797036957039.json",
+    "run_wave8h_pilot_03_1797037076221.json",
+    "run_wave8h_offline_02_1797037185095.json",
+    "run_wave8h_pilot_04_1797037243964.json",
+    "run_wave8h_live_01_1797037308173.json",
+    "run_wave8h_live_02_1797037337109.json",
+    "run_wave8h_pilot_de_1797037387687.json",
+    "run_wave8h_de_scale_01_1797037620242.json",
+    "run_wave8h_de_scale_02_1797037737450.json",
+    "run_wave8h_de_scale_03_1797037884745.json",
+    "run_wave8h_de_scale_04_1797038064068.json"
+  ],
+  "sources": {
+    "available": {
+      "parts_catalog": 18480,
+      "stihl_database": "data/stihl_database.db",
+      "fitments": "model_part_fitments",
+      "fitment_evidence": "part_fitment_evidence",
+      "supersessions": 24,
+      "amazon_registry": 3579
+    },
+    "missing": [
+      "stihl_parts_knowledge_graph.json",
+      "stihlusa_knowledge_graph.json",
+      "stihl_local_library.db",
+      "stihl_archive_documentation.db",
+      "stihl_manuel_service_documentation.db",
+      "stihl_opeforum_documentation.db",
+      "stihl_scribd_documentation.db",
+      "stihl_archive_official_documentation.zip",
+      "stihl_archive_official_documentation_v2.zip",
+      "stihl_gardenhirespares_chainsaws_archive.zip",
+      "stihl_gardenhirespares_semantic_archive.zip",
+      "stihl_models_documentation_archive.zip",
+      "stihl_models_full_documentation_archive.zip",
+      "stihl_scribd_official_documents_archive.zip",
+      "stihlusa_semantic_archive.zip"
+    ]
+  },
+  "index": {
+    "parts": 18480,
+    "with_gtin": 1026,
+    "with_replacement": 22,
+    "with_models": 16834,
+    "with_fitment_evidence": 732,
+    "gtin_count": 1126,
+    "fitment_rows": 8348,
+    "sources": {
+      "PARTS_CATALOG": 18480,
+      "STIHL_MODEL_FITMENTS": 16834,
+      "EBAY_ACTIVE_EXACT_MPN": 3099,
+      "STIHL_FITMENT_EVIDENCE": 732,
+      "STIHL_SUPERSESSION": 22,
+      "AMAZON_VERIFIED_REGISTRY": 66
+    }
+  },
+  "candidates": {
+    "open_before_wave": 542,
+    "classified": 8553,
+    "identity_missing": 993,
+    "shipping_missing": 460,
+    "both_missing": 460,
+    "identity_only": 533,
+    "open_now": 1022,
+    "parts_open_now": 777,
+    "recovered_total": 120,
+    "rejected_total": 2
+  },
+  "safety_review": {
+    "reviewed": 65,
+    "verified": 65,
+    "unproven_fitment": 0,
+    "conflicting_aspects": 0,
+    "variant_unproven": 2,
+    "seller_overreach": 17,
+    "demoted": 0
+  },
+  "activations": {
+    "total": 233,
+    "EBAY_NL": 4,
+    "EBAY_DE": 229,
+    "by_strategy": {
+      "PROVEN_SELLER": 226,
+      "ENRICHED_IDENTITY_INDEX": 2,
+      "NEWLY_LISTED": 2,
+      "MODEL_GAP": 3
+    }
+  },
+  "discovery": {
+    "runs": 9,
+    "calls": 524,
+    "enrichments": 307,
+    "stored_candidates": 505,
+    "strategies": {
+      "NEWLY_LISTED": {
+        "calls": 12,
+        "enrich_calls": 16,
+        "items": 2400,
+        "candidates": 687,
+        "accept": 2,
+        "first_links": 2,
+        "reject": 82,
+        "review": 601
+      },
+      "PROVEN_SELLER": {
+        "calls": 106,
+        "enrich_calls": 255,
+        "items": 15155,
+        "candidates": 6521,
+        "accept": 226,
+        "first_links": 225,
+        "reject": 295,
+        "review": 5202
+      },
+      "MODEL_GAP": {
+        "calls": 99,
+        "enrich_calls": 36,
+        "items": 4768,
+        "candidates": 1823,
+        "accept": 3,
+        "first_links": 3,
+        "reject": 244,
+        "review": 1228
+      }
+    }
+  },
+  "live_probe": {
+    "attempted": 1,
+    "nl_confirmed": 0,
+    "no_destination": 1,
+    "excluded": 0,
+    "errors": 0
+  },
+  "http": {
+    "requests": 536,
+    "search": 217,
+    "get_item": 308,
+    "oauth": 11,
+    "cache_hits": 0
+  },
+  "quota": {
+    "before": null,
+    "after": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 4160,
+      "limit": 5000,
+      "remaining": 840,
+      "reset": "2026-12-12T08:00:00.000Z",
+      "time_window_seconds": 86400
+    }
+  },
+  "amazon": {
+    "rows": 3579,
+    "active": 3446,
+    "non_active": 133,
+    "by_status": {
+      "INCORRECT_MATCH_CONFIRMED": 77,
+      "SUSPENDED": 34,
+      "RESEARCH_REQUIRED": 19,
+      "VERIFIED": 3
+    },
+    "both_gates_passed": 93,
+    "activatable_without_new_evidence": 0,
+    "blocked": {
+      "PROVEN_WRONG_MATCH": 77,
+      "AVAILABILITY_UNVERIFIABLE_WITHOUT_API": 34,
+      "ASIN_IDENTITY_UNPROVEN": 19,
+      "PILOT_INACTIVE_DE_MARKET": 3
+    }
+  },
+  "store": {
+    "before": {
+      "active": 9182,
+      "nl": 6591,
+      "de": 2591,
+      "parts": 3051
+    },
+    "after": {
+      "active": 9415,
+      "nl": 6595,
+      "de": 2820,
+      "parts": 3283
+    }
+  },
+  "calls_avoided": {
+    "offline_candidate_adjudications": 8553
+  },
+  "delta": {
+    "active_offers": 233,
+    "parts": 232,
+    "nl": 4,
+    "de": 229
+  },
+  "efficiency": {
+    "calls_per_new_offer": 2.3,
+    "calls_per_first_link": 2.31
+  }
+}

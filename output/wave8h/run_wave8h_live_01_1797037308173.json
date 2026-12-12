@@ -1,0 +1,1280 @@
+{
+  "schema_version": "wave8h-evidence-recovery-v1",
+  "batch_id": "wave8h_live_01",
+  "generated_at": "2026-12-12T01:01:47.323Z",
+  "index": {
+    "parts": 18480,
+    "with_gtin": 853,
+    "with_replacement": 22,
+    "with_models": 16834,
+    "with_fitment_evidence": 334,
+    "gtin_count": 952,
+    "fitment_rows": 2443,
+    "sources": {
+      "PARTS_CATALOG": 18480,
+      "STIHL_MODEL_FITMENTS": 16834,
+      "EBAY_ACTIVE_EXACT_MPN": 2874,
+      "STIHL_FITMENT_EVIDENCE": 334,
+      "STIHL_SUPERSESSION": 22,
+      "AMAZON_VERIFIED_REGISTRY": 66
+    }
+  },
+  "quota_before": {
+    "api": "Browse",
+    "resource": "buy.browse",
+    "count": 3760,
+    "limit": 5000,
+    "remaining": 1240,
+    "reset": "2026-12-12T08:00:00.000Z",
+    "time_window_seconds": 86400
+  },
+  "production_before": {
+    "buyable_parts": 7157,
+    "ebay_active": 9186,
+    "ebay_nl": 6595,
+    "ebay_de": 2591
+  },
+  "candidates": {
+    "open_before": 566,
+    "parts": 348,
+    "classified": 566,
+    "identity_missing": 566,
+    "shipping_missing": 460,
+    "both_missing": 460,
+    "identity_only": 106,
+    "shipping_only": 0,
+    "activated": 0
+  },
+  "sources": {
+    "available": {
+      "parts_catalog": 18480,
+      "stihl_database": "data/stihl_database.db",
+      "fitments": "model_part_fitments",
+      "fitment_evidence": "part_fitment_evidence",
+      "supersessions": 24,
+      "amazon_registry": 3579
+    },
+    "missing": [
+      "stihl_parts_knowledge_graph.json",
+      "stihlusa_knowledge_graph.json",
+      "stihl_local_library.db",
+      "stihl_archive_documentation.db",
+      "stihl_manuel_service_documentation.db",
+      "stihl_opeforum_documentation.db",
+      "stihl_scribd_documentation.db",
+      "stihl_archive_official_documentation.zip",
+      "stihl_archive_official_documentation_v2.zip",
+      "stihl_gardenhirespares_chainsaws_archive.zip",
+      "stihl_gardenhirespares_semantic_archive.zip",
+      "stihl_models_documentation_archive.zip",
+      "stihl_models_full_documentation_archive.zip",
+      "stihl_scribd_official_documents_archive.zip",
+      "stihlusa_semantic_archive.zip"
+    ]
+  },
+  "safety_review": {
+    "reviewed": 65,
+    "verified": 65,
+    "unproven_fitment": 0,
+    "conflicting_aspects": 0,
+    "variant_unproven": 2,
+    "seller_overreach": 17,
+    "demoted": 0,
+    "details": [
+      {
+        "part_number": "46017901901",
+        "listing_id": "v1|257421951529|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MM55"
+        ],
+        "proven_models": [
+          "mm55"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "41481822800",
+        "listing_id": "v1|388245063683|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "FS560",
+          "FS561"
+        ],
+        "proven_models": [
+          "fs560",
+          "fs561"
+        ],
+        "unproven_variants": [
+          {
+            "family": "FS560",
+            "variant": "CM",
+            "proven": [
+              "CEM"
+            ]
+          },
+          {
+            "family": "FS561",
+            "variant": "CM",
+            "proven": [
+              "CEM"
+            ]
+          }
+        ],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "41481290900",
+        "listing_id": "v1|388244928229|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "FS560",
+          "FS561"
+        ],
+        "proven_models": [
+          "fs560",
+          "fs561"
+        ],
+        "unproven_variants": [
+          {
+            "family": "FS560",
+            "variant": "CM",
+            "proven": [
+              "CEM"
+            ]
+          },
+          {
+            "family": "FS561",
+            "variant": "CM",
+            "proven": [
+              "CEM"
+            ]
+          }
+        ],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "11439890600",
+        "listing_id": "v1|387373649339|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS241"
+        ],
+        "proven_models": [
+          "ms241"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "MS251"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "42376414600",
+        "listing_id": "v1|147702241545|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "48691602100",
+        "listing_id": "v1|147695159438|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "48696405802",
+        "listing_id": "v1|147703299337|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "48696402500",
+        "listing_id": "v1|147703299288|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "48696408200",
+        "listing_id": "v1|147700518993|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "48696400500",
+        "listing_id": "v1|178018845538|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "HSA130"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "48691602100",
+        "listing_id": "v1|147693715970|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "48696402500",
+        "listing_id": "v1|147695158061|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "42377114800",
+        "listing_id": "v1|147696578226|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "48696405802",
+        "listing_id": "v1|147698637287|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "42377114800",
+        "listing_id": "v1|147698637338|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "48696405802",
+        "listing_id": "v1|147700519018|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "42376414600",
+        "listing_id": "v1|147700519337|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "48691602100",
+        "listing_id": "v1|147701844367|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "48696402500",
+        "listing_id": "v1|147703299364|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "42377114800",
+        "listing_id": "v1|147707335503|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "48696408200",
+        "listing_id": "v1|147714646188|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "48696408200",
+        "listing_id": "v1|147714646574|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "41281824504",
+        "listing_id": "v1|235715914298|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "FS120",
+          "FS200",
+          "FS250",
+          "FS310"
+        ],
+        "proven_models": [
+          "fs120",
+          "fs200",
+          "fs250",
+          "fs310"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "FS290",
+          "FSE65"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "11371821503",
+        "listing_id": "v1|383896297009|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS192",
+          "MS193"
+        ],
+        "proven_models": [
+          "ms192",
+          "ms193"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "41827103237",
+        "listing_id": "v1|236703490458|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HT105",
+          "HT135"
+        ],
+        "proven_models": [
+          "ht105",
+          "ht135"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "00006642415",
+        "listing_id": "v1|235793558056|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HT70",
+          "HT75",
+          "HT101",
+          "HT103",
+          "HT131",
+          "HT133",
+          "MS193",
+          "MS194"
+        ],
+        "proven_models": [
+          "ht70",
+          "ht75",
+          "ht101",
+          "ht103",
+          "ht131",
+          "ht133"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "HT56",
+          "HT73",
+          "HT102",
+          "HT130",
+          "HT132"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "42441952000",
+        "listing_id": "v1|235688361360|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "BR450",
+          "BR800"
+        ],
+        "proven_models": [
+          "br450",
+          "br800"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "41447910807",
+        "listing_id": "v1|146968241936|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "KM56"
+        ],
+        "proven_models": [
+          "km56"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "95030035210",
+        "listing_id": "v1|127327435996|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "BT360",
+          "BT308"
+        ],
+        "proven_models": [
+          "bt360",
+          "bt308"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "41449671505",
+        "listing_id": "v1|227641556454|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "KM56"
+        ],
+        "proven_models": [
+          "km56"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "41447910807",
+        "listing_id": "v1|146968241936|0",
+        "marketplace": "EBAY_DE",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "KM56"
+        ],
+        "proven_models": [
+          "km56"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "41449671505",
+        "listing_id": "v1|227641556454|0",
+        "marketplace": "EBAY_DE",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "KM56"
+        ],
+        "proven_models": [
+          "km56"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "11247901500",
+        "listing_id": "v1|384631111812|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS881",
+          "MS880"
+        ],
+        "proven_models": [
+          "ms881",
+          "ms880"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "90754784186",
+        "listing_id": "v1|166367125421|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HS56"
+        ],
+        "proven_models": [
+          "hs56"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "46041200602",
+        "listing_id": "v1|800806922393|0",
+        "marketplace": "EBAY_DE",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MM56"
+        ],
+        "proven_models": [
+          "mm56"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "FS40",
+          "FS56",
+          "FS70"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "46041200602",
+        "listing_id": "v1|389389698646|0",
+        "marketplace": "EBAY_DE",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MM56"
+        ],
+        "proven_models": [
+          "mm56"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "FS40",
+          "FS56",
+          "FS70"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "46041200602",
+        "listing_id": "v1|389441504494|0",
+        "marketplace": "EBAY_DE",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MM56"
+        ],
+        "proven_models": [
+          "mm56"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "FS40",
+          "FS56",
+          "FS70"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "46041200602",
+        "listing_id": "v1|389381396234|0",
+        "marketplace": "EBAY_DE",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MM56"
+        ],
+        "proven_models": [
+          "mm56"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "FS40",
+          "FS56",
+          "FS70"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "42370300402",
+        "listing_id": "v1|166511589403|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HS86"
+        ],
+        "proven_models": [
+          "hs86"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "41190302004",
+        "listing_id": "v1|273777504261|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "FS280"
+        ],
+        "proven_models": [
+          "fs280"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "41190302004",
+        "listing_id": "v1|273777504261|0",
+        "marketplace": "EBAY_DE",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "FS280"
+        ],
+        "proven_models": [
+          "fs280"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "11460302004",
+        "listing_id": "v1|287567057126|0",
+        "marketplace": "EBAY_DE",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS151"
+        ],
+        "proven_models": [
+          "ms151"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "11391200606",
+        "listing_id": "v1|397049743755|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS181"
+        ],
+        "proven_models": [
+          "ms181"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "MS171"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "11391200606",
+        "listing_id": "v1|397049741934|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS181"
+        ],
+        "proven_models": [
+          "ms181"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "MS171"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "11370801808",
+        "listing_id": "v1|236823192871|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS192"
+        ],
+        "proven_models": [
+          "ms192"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "42277040500",
+        "listing_id": "v1|155339522945|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "BG72",
+          "BG75"
+        ],
+        "proven_models": [
+          "bg72",
+          "bg75"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "42376414600",
+        "listing_id": "v1|147702241545|0",
+        "marketplace": "EBAY_DE",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "11331401902",
+        "listing_id": "v1|235407224859|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS280"
+        ],
+        "proven_models": [
+          "ms280"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "MS270"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "48696405802",
+        "listing_id": "v1|147703299337|0",
+        "marketplace": "EBAY_DE",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "11390302003",
+        "listing_id": "v1|276448085996|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS171"
+        ],
+        "proven_models": [
+          "ms171"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "11390302003",
+        "listing_id": "v1|276448085996|0",
+        "marketplace": "EBAY_DE",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS171"
+        ],
+        "proven_models": [
+          "ms171"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "41801402805",
+        "listing_id": "v1|227155579542|0",
+        "marketplace": "EBAY_DE",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "KM100"
+        ],
+        "proven_models": [
+          "km100"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "KM87"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "42423580800",
+        "listing_id": "v1|187625004101|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HS46",
+          "HS56"
+        ],
+        "proven_models": [
+          "hs46",
+          "hs56"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "42427917200",
+        "listing_id": "v1|398287033022|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HS56"
+        ],
+        "proven_models": [
+          "hs56"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "42423580800",
+        "listing_id": "v1|187423266310|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HS46",
+          "HS56"
+        ],
+        "proven_models": [
+          "hs46",
+          "hs56"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "41826641000",
+        "listing_id": "v1|235088495733|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HT103",
+          "HT133"
+        ],
+        "proven_models": [
+          "ht103",
+          "ht133"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "HT102"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "11391200606",
+        "listing_id": "v1|397049740286|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS181"
+        ],
+        "proven_models": [
+          "ms181"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "MS171"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "11391200606",
+        "listing_id": "v1|395503593574|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS181"
+        ],
+        "proven_models": [
+          "ms181"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "MS171"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "41377134503",
+        "listing_id": "v1|900143089787|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "FC55",
+          "FC100"
+        ],
+        "proven_models": [
+          "fc55",
+          "fc100"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "FC75"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "11401413202",
+        "listing_id": "v1|387427407438|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS311",
+          "MS391"
+        ],
+        "proven_models": [
+          "ms311",
+          "ms391"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "11220801609",
+        "listing_id": "v1|389371040954|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS650"
+        ],
+        "proven_models": [
+          "ms650"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "12546401701",
+        "listing_id": "v1|389311295342|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MSA120",
+          "MSA140"
+        ],
+        "proven_models": [
+          "msa120",
+          "msa140"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "00001212301",
+        "listing_id": "v1|227506707280|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS362"
+        ],
+        "proven_models": [
+          "ms362"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "48696400500",
+        "listing_id": "v1|178018845538|0",
+        "marketplace": "EBAY_DE",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "HSA130"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "11371237504",
+        "listing_id": "v1|234621418855|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS192"
+        ],
+        "proven_models": [
+          "ms192"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      }
+    ]
+  },
+  "activations": {
+    "total": 0,
+    "EBAY_NL": 0,
+    "EBAY_DE": 0,
+    "by_strategy": {}
+  },
+  "blocked_reasons": {
+    "PRODUCT_IDENTITY_EVIDENCE": 566
+  },
+  "delivery": {
+    "NL_CONFIRMED": 86,
+    "UNKNOWN": 480,
+    "EXPLICITLY_EXCLUDED": 0
+  },
+  "live_probe": {
+    "attempted": 0,
+    "nl_confirmed": 0,
+    "excluded": 0,
+    "no_destination": 0,
+    "errors": 0
+  },
+  "discovery": null,
+  "amazon": {
+    "rows": 3579,
+    "active": 3446,
+    "non_active": 133,
+    "by_status": {
+      "INCORRECT_MATCH_CONFIRMED": 77,
+      "SUSPENDED": 34,
+      "RESEARCH_REQUIRED": 19,
+      "VERIFIED": 3
+    },
+    "both_gates_passed": 93,
+    "activatable_without_new_evidence": 0,
+    "blocked": {
+      "PROVEN_WRONG_MATCH": 77,
+      "AVAILABILITY_UNVERIFIABLE_WITHOUT_API": 34,
+      "ASIN_IDENTITY_UNPROVEN": 19,
+      "PILOT_INACTIVE_DE_MARKET": 3
+    }
+  },
+  "calls": {
+    "get_item": 0,
+    "search": 0,
+    "enrichment": 0,
+    "oauth": 1
+  },
+  "activated_parts": [],
+  "store_before": {
+    "active": 9186,
+    "nl": 6595,
+    "de": 2591,
+    "parts": 3055
+  },
+  "http": {
+    "requests": {
+      "total": 1,
+      "search": 0,
+      "get_item": 0,
+      "get_items": 0,
+      "oauth": 1
+    },
+    "cache_hits": {
+      "search": 0,
+      "get_item": 0
+    }
+  },
+  "store_after": {
+    "active": 9186,
+    "nl": 6595,
+    "de": 2591,
+    "parts": 3055
+  },
+  "new_offers": 0,
+  "new_parts": 0,
+  "ledger_after": {
+    "open": 566,
+    "recovered": 120,
+    "rejected": 2,
+    "stale": 0,
+    "total": 688,
+    "last_batch": null
+  },
+  "quota_after": {
+    "api": "Browse",
+    "resource": "buy.browse",
+    "count": 3760,
+    "limit": 5000,
+    "remaining": 1240,
+    "reset": "2026-12-12T08:00:00.000Z",
+    "time_window_seconds": 86400
+  },
+  "calls_avoided": {
+    "offline_candidate_adjudications": 566,
+    "estimated_saved_get_item": 566
+  }
+}
