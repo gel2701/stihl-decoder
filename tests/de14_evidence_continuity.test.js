@@ -17,6 +17,7 @@
  *  7. an eBay.de direct offer counts as a German buy option; an expired one does
  *     not
  *  8. the DE-13 groups 281 / 106 add up to 387 exactly once
+ *  9. a renewal keeps the phase that activated the offer
  *
  * Run: node tests/de14_evidence_continuity.test.js
  */
@@ -30,6 +31,7 @@ const {
   planDailyCapacity
 } = await import('../src/affiliate/AmazonEvidenceContinuity.js');
 const { buildOutsideCatalogReconciliation } = await import('../scripts/de14_evidence_audit.mjs');
+const { applyAmazonGermanEvidenceRefresh } = await import('../src/affiliate/AmazonDeEvidenceRefresh.js');
 
 const DAY = 24 * 60 * 60 * 1000;
 const NOW = Date.parse('2026-12-12T00:00:00.000Z');
@@ -180,6 +182,31 @@ check('8. the DE-13 groups add up to 387 exactly once', async () => {
   const reconciliation = buildOutsideCatalogReconciliation(database, offers);
   assert.equal(reconciliation.still_outside_catalog, reconciliation.groups.no_documented_model + reconciliation.groups.on_a_model_outside_the_catalog);
   assert.equal(reconciliation.counts_once_only, true);
+});
+
+check('9. a renewal keeps the phase that activated the offer', () => {
+  const offer = germanOffer({
+    asin: 'B0RENEW001',
+    last_shipping_verified_de: iso(25),
+    shipping_evidence_de: { checked_at: iso(25) },
+    german_delivery_activation: { phase: 'DE-11', activated_at: iso(31), evidence_source: 'LIVE_PRODUCT_PAGE_DELIVERY_CHECK' }
+  });
+  const observation = {
+    asin: 'B0RENEW001',
+    url: 'https://www.amazon.de/dp/B0RENEW001',
+    http_status: 200,
+    deliverable: true,
+    delivery_location: '10115 Berlin',
+    checked_at: iso(0.1),
+    delivery_text: 'Lieferung nach Berlin 10115'
+  };
+  const result = applyAmazonGermanEvidenceRefresh([offer], [observation], { now: NOW, phase: 'DE-15', apply: true });
+  const refreshed = result.offers[0];
+  assert.equal(refreshed.german_delivery_activation.phase, 'DE-11', 'the activation phase must survive a renewal');
+  assert.equal(refreshed.german_delivery_activation.activated_at, iso(31), 'the activation moment must survive a renewal');
+  assert.equal(refreshed.german_delivery_activation.refresh_phase, 'DE-15');
+  assert.ok(refreshed.german_delivery_activation.refreshed_at, 'the renewal is recorded separately');
+  assert.equal(refreshed.status, 'ACTIVE');
 });
 
 console.log(`\n${passed} checks passed`);

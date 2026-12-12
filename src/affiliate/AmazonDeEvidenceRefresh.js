@@ -273,6 +273,9 @@ export function applyAmazonGermanEvidenceRefresh(offers, observations, options =
     const evidence = offer.shipping_evidence_de && typeof offer.shipping_evidence_de === 'object'
       ? offer.shipping_evidence_de
       : {};
+    const activation = offer.german_delivery_activation && typeof offer.german_delivery_activation === 'object'
+      ? offer.german_delivery_activation
+      : {};
     const next = {
       ...offer,
       ships_to_de: true,
@@ -296,15 +299,19 @@ export function applyAmazonGermanEvidenceRefresh(offers, observations, options =
         checked_by: 'scripts/de10_evidence_runner.cjs'
       },
       last_shipping_verified_de: observation.checked_at,
+      // A renewal refreshes the proof; it does not activate the record again.
+      // The phase and the moment that activated the offer stay as they were, so
+      // the DE-10/DE-11 provenance that the coverage reports and the DE-12/DE-13
+      // publication audits read is never overwritten by a later refresh.
       german_delivery_activation: {
-        ...(offer.german_delivery_activation && typeof offer.german_delivery_activation === 'object'
-          ? offer.german_delivery_activation
-          : {}),
-        phase,
-        activated_at: new Date(now).toISOString(),
+        ...activation,
+        phase: activation.phase || phase,
+        activated_at: activation.activated_at || new Date(now).toISOString(),
         evidence_source: AMAZON_DE_REFRESH_SOURCE,
         dutch_shipping_fact_untouched: true,
-        refresh_reason: state === 'USABLE' ? 'REFRESHED' : state
+        refresh_reason: state === 'USABLE' ? 'REFRESHED' : state,
+        refreshed_at: new Date(now).toISOString(),
+        refresh_phase: phase
       }
     };
     refreshed += 1;
