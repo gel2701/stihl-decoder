@@ -1,0 +1,187 @@
+name: Wave 8J Cloud Knowledge Verification & eBay Activation
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_live_activation:
+        description: 'Execute authorized live eBay recovery & PROVEN_SELLER scaling'
+        required: true
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+      max_get_items:
+        description: 'Max getItem calls for Phase 3 postcode shipping recovery'
+        required: true
+        default: '150'
+        type: string
+      max_calls:
+        description: 'Max Browse discovery + enrichment API calls in Phase 4'
+        required: true
+        default: '900'
+        type: string
+      max_enrichments:
+        description: 'Max getItem enrichments during Phase 4 discovery'
+        required: true
+        default: '280'
+        type: string
+      marketplaces:
+        description: 'Comma-separated marketplaces (EBAY_NL,EBAY_DE)'
+        required: true
+        default: 'EBAY_NL,EBAY_DE'
+        type: string
+      strategies:
+        description: 'Comma-separated strategies (PROVEN_SELLER,MODEL_GAP,NEWLY_LISTED)'
+        required: true
+        default: 'PROVEN_SELLER,MODEL_GAP'
+        type: string
+      create_pr:
+        description: 'Open PR back to main when eBay store/evidence updates (No Codex Review)'
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: wave8j-cloud-activation
+  cancel-in-progress: false
+
+jobs:
+  cloud-knowledge-and-ebay:
+    name: cloud-knowledge-and-ebay
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      EBAY_ENABLED: 'true'
+      EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+      EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+      EBAY_EPN_CAMPAIGN_ID: ${{ secrets.EBAY_EPN_CAMPAIGN_ID }}
+      NODE_OPTIONS: '--max-old-space-size=3072'
+
+    steps:
+      - name: Checkout stihl-decoder
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Checkout sanitized derived knowledge bundle (private repo)
+        uses: actions/checkout@v4
+        with:
+          repository: gel2701/stihl-knowledge-bank-derived
+          ref: main
+          ssh-key: ${{ secrets.KNOWLEDGE_BANK_DEPLOY_KEY }}
+          path: _cloud_knowledge_bank
+          persist-credentials: false
+
+      - name: Relocate knowledge bundle to $RUNNER_TEMP and configure STIHL_KNOWLEDGE_BANK_PATH
+        run: |
+          rm -rf "$RUNNER_TEMP/stihl-knowledge-bank"
+          mv _cloud_knowledge_bank "$RUNNER_TEMP/stihl-knowledge-bank"
+          rm -rf "$RUNNER_TEMP/stihl-knowledge-bank/.git"
+          echo "STIHL_KNOWLEDGE_BANK_PATH=$RUNNER_TEMP/stihl-knowledge-bank" >> "$GITHUB_ENV"
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Restore seeded SQLite database cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            data/stihl_database.db
+            data/.seed_stamp.json
+          key: sqlite-seed-v1-${{ hashFiles('data/seed.cjs', 'data/stihl_database.json', 'data/canonical_manifest.json', 'data/parts/**', 'data/parts_catalog.json', 'data/parts_supersessions.json', 'data/parts_section_enrichment.json', 'data/parts_model_configurations.json', 'data/model_part_fitments.json', 'data/part_fitment_evidence.json', 'data/model_part_fitment_section_contexts.json', 'data/part_fitment_scope_resolutions.json', 'data/official_serial_*.json', 'data/harvest/phase54f/accepted_evidence.jsonl') }}
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify derived knowledge bundle SHA-256 & usability on Linux cloud
+        run: |
+          node scripts/stihl_knowledge_bank.mjs verify --root "$STIHL_KNOWLEDGE_BANK_PATH"
+          node scripts/wave8i_knowledge_recovery.mjs --write
+          node tests/wave8i_shared_knowledge.test.js
+          node tests/wave8j_knowledge_bank.test.js
+          node -e "
+            const fs = require('fs');
+            const summary = JSON.parse(fs.readFileSync('output/wave8i/wave8i_knowledge_recovery.json', 'utf8'));
+            const kb = summary.knowledge_bank || {};
+            const lines = [
+              '### Cloud Knowledge Bank Verification (Linux)',
+              '- Status: ' + (kb.status || 'UNKNOWN'),
+              '- Import version: ' + (kb.manifest?.import_version || 'n/a'),
+              '- Derived artifacts checked: ' + (kb.verify_derived?.match ?? 'n/a') + '/' + (kb.verify_derived?.checked ?? 'n/a'),
+              '- Production baseline buyable parts: ' + (summary.production?.unique_parts ?? 'n/a')
+            ];
+            console.log(lines.join('\n'));
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n\n');
+          "
+
+      - name: Run Wave 8J live eBay evidence recovery & PROVEN_SELLER scaling
+        if: inputs.run_live_activation == 'true'
+        run: |
+          node scripts/wave8h_evidence_recovery.mjs \
+            --live \
+            --max-get-items "${{ inputs.max_get_items }}" \
+            --discover \
+            --strategies "${{ inputs.strategies }}" \
+            --marketplaces "${{ inputs.marketplaces }}" \
+            --max-calls "${{ inputs.max_calls }}" \
+            --max-enrichments "${{ inputs.max_enrichments }}" \
+            --page-size 200 \
+            --stall-limit 8 \
+            --safety-margin 60 \
+            --wave WAVE8J \
+            --batch-id "wave8j_cloud_${{ github.run_number }}"
+
+      - name: Run affiliate consistency & contract safety gates
+        run: |
+          npm run test:gate
+          node tests/passport_model_data_integrity.test.js
+
+      - name: Upload Wave 8J cloud run artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wave8j-cloud-results-${{ github.run_id }}
+          path: |
+            output/wave8i/
+            output/wave8h/
+            data/affiliate/ebay_offers.json
+            data/affiliate/ebay_needs_evidence_ledger.json
+          retention-days: 14
+
+      - name: Open PR with cloud-activated eBay offers & evidence recovery (No Codex Review)
+        if: inputs.run_live_activation == 'true' && inputs.create_pr && success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          if git status --porcelain data/affiliate/ | grep -q .; then
+            BRANCH="automation/wave8j-cloud-${GITHUB_RUN_NUMBER}"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git checkout -b "$BRANCH"
+            git add data/affiliate/ output/wave8h/ output/wave8i/
+            git commit -m "feat(wave8j): cloud knowledge recovery & PROVEN_SELLER activation (#${GITHUB_RUN_NUMBER})"
+            git push -u origin "$BRANCH"
+            PR_BODY=$(printf '%s\n' \
+              'Geautomatiseerde Wave 8J cloud-uitvoering vanaf Linux (`ubuntu-latest`) met het geschoonde afgeleide kennisbankpakket (`wave8j-knowledge-v2`) en geautoriseerde eBay Browse API (`--live` en `'${{ inputs.strategies }}'`).' \
+              '' \
+              'Geen Codex Review.')
+            PR_URL=$(gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "feat(wave8j): cloud knowledge recovery & PROVEN_SELLER eBay activation (#${GITHUB_RUN_NUMBER})" \
+              --body "$PR_BODY")
+            echo "Created PR: $PR_URL"
+            gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH" || true
+          else
+            echo "No changes to eBay store, ledger, or Wave 8J outputs."
+          fi
