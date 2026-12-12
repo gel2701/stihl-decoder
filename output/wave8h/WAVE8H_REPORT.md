@@ -183,7 +183,8 @@ aanbiedingen.**
 | Browse-quotum vóór | 3.760 gebruikt, 1.240 over |
 | Browse-quotum na | 4.160 gebruikt, **840 over** |
 | Calls per nieuwe ACTIVE-aanbieding | **2,30** |
-| Calls per nieuwe eerste kooplink | **2,31** |
+| Calls per nieuwe eBay-koppeling | **2,31** |
+| Calls per echt nieuwe eerste kooplink op productie | 16,2 (536/33, zie §13) |
 
 Vermeden calls: 8.553 offline beoordelingen (542 kandidaten plus herbeoordeling
 van opgeslagen en nieuwe kandidaten) hadden zonder de index elk een `getItem`
@@ -200,6 +201,12 @@ gekost.
 
 Alle 9.182 bestaande ACTIVE-aanbiedingen zijn behouden. Geen enkele ACTIVE-rij
 heeft een ongeldige link of ontbrekende NL-levering (0 gecontroleerd).
+
+Deze tabel is de repo-store. Productie gebruikt daarnaast een persistente
+store en stond hoger; de gemeten productiedelta staat in §13. De 229 nieuwe
+onderdeelkoppelingen in de repo-store zijn niet allemaal nieuwe eerste
+kooplinks: 119 hadden al een andere eBay-aanbieding en 77 hadden al
+Amazon-dekking.
 
 ## 10. Restvoorraad
 
@@ -239,4 +246,32 @@ NL-levering en missen alleen identiteit; 460 missen beide.
 
 ## 13. Productie na deploy
 
-Volgt na de merge en de Render-deploy.
+- CI: run 48914615637 op `483f241`; quality-gate, node-contract-tests,
+  trust-audit en browser-e2e alle vier groen.
+- Merge: PR #309 squash-merged als `9a16607` op `main`.
+- Deploy: Render meldt commit `9a16607`; meting om 01:52:40Z op
+  `https://www.stihldecoder.nl/api/database-monitor/buyable-parts.json`.
+
+| Post | Voor | Na | Verschil |
+| --- | --- | --- | --- |
+| Unieke koopbare onderdelen | 7.157 | **7.190** | +33 |
+| eBay ACTIVE-aanbiedingen | 11.906 | **12.100** | +194 |
+| Amazon ACTIVE-aanbiedingen | 3.446 | 3.446 | 0 |
+| ACTIVE-aanbiedingen totaal | 15.352 | **15.546** | +194 |
+| Onderdelen met een eBay-kooplink | 5.409 | **5.519** | +110 |
+
+Mijlpaal 12.000 ACTIVE eBay-aanbiedingen is gehaald. De mijlpaal 7.500 unieke
+koopbare onderdelen is niet gehaald: 310 onderdelen te kort.
+
+Echte eerste kooplinks op productie: **33**. Van de 229 onderdelen met een
+nieuwe eBay-koppeling hadden 119 al een andere eBay-aanbieding en 77 al
+Amazon-dekking. Daarmee zijn 536 HTTP-requests gebruikt voor 33 nieuwe eerste
+kooplinks (16,2 per link), boven de doelstelling van vijf. Per nieuwe
+eBay-koppeling blijft het 2,31.
+
+Steekproef van drie nieuwe eerste kooplinks: `00001903502`, `00009558506` en
+`11060369000` geven HTTP 200 op `/onderdeelnummer/<pn>/`, met eBay-link en
+`campid=5339245312` in de HTML.
+
+Het aantal ACTIVE-aanbiedingen is op productie niet gedaald. De store-check
+vóór de merge bevestigde dat alle 9.182 bestaande ACTIVE-rijen behouden bleven.
