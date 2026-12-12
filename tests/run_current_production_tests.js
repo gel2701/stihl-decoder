@@ -206,7 +206,9 @@ export const currentProductionSuites = [
   'tests/de6_international_seo.test.js',
   'tests/amazon_de1_german_activation.test.js',
   'tests/passport_model_data_integrity.test.js',
-  'tests/ci_sharding_and_seed_cache.test.js'
+  'tests/ci_sharding_and_seed_cache.test.js',
+  'tests/wave8i_shared_knowledge.test.js',
+  'tests/wave8j_knowledge_bank.test.js'
 ];
 
 export const SUITE_DURATION_HINTS_MS = {
