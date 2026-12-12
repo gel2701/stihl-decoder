@@ -135,8 +135,17 @@ test('Phase 103 — 3. dossiers, persistent ledger, queue, activation JSON & rep
   assert.ok(Object.keys(ledgerDoc.parts || {}).length >= 500, 'Persistent evidence ledger must track Priority A & Priority B candidates');
 
   const preAmParts = new Set(prePhase103Offers.map(o => PartNormalizer.normalizePartNumber(o.part_number)));
+  // "First ever" is a Phase 103 claim: only eBay coverage that existed at Phase 103 counts.
+  // eBay offers first seen after the Phase 103 run (later waves) must not invalidate it.
+  const phase103Cutoff = Date.parse(activation.generated_at);
   const ebParts = new Set(
-    ebayStore.offers.filter(o => o.status === 'ACTIVE').map(o => PartNormalizer.normalizePartNumber(o.part_number))
+    ebayStore.offers
+      .filter(o => o.status === 'ACTIVE')
+      .filter(o => {
+        const seen = Date.parse(o.first_seen_at || o.checked_at || '');
+        return !Number.isFinite(phase103Cutoff) || !Number.isFinite(seen) || seen <= phase103Cutoff;
+      })
+      .map(o => PartNormalizer.normalizePartNumber(o.part_number))
   );
   const preCombined = new Set([...preAmParts, ...ebParts]);
 
