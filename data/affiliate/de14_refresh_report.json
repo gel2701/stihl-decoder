@@ -1,0 +1,187 @@
+{
+  "phase": "DE-14",
+  "generated_at": "2026-12-12T00:46:03.000Z",
+  "mode": "APPLY",
+  "status": "REFRESHED",
+  "evidence": {
+    "ledger": "data/affiliate/de14_evidence_raw.json",
+    "observations": 215,
+    "rejected": 5,
+    "rejected_by_reason": {
+      "NO_GERMAN_DELIVERY_PROOF": 5
+    }
+  },
+  "plan": {
+    "window_days": 30,
+    "due_total": 1829,
+    "planned": 400,
+    "remaining": 1429,
+    "expiring": 400,
+    "expired": 0,
+    "without_proof": 0
+  },
+  "results": {
+    "offers_refreshed": 210,
+    "offers_unchanged": 190,
+    "refreshed": [
+      {
+        "asin": "B071J6WTSR",
+        "part_number": "36360000050",
+        "previous_state": "USABLE"
+      },
+      {
+        "asin": "B00LAHQK2Y",
+        "part_number": "11301200603",
+        "previous_state": "USABLE"
+      },
+      {
+        "asin": "B00LAHQD8A",
+        "part_number": "11304001302",
+        "previous_state": "USABLE"
+      },
+      {
+        "asin": "B00LAHQRM2",
+        "part_number": "11231200605",
+        "previous_state": "USABLE"
+      },
+      {
+        "asin": "B07MM5R1KG",
+        "part_number": "11211200611",
+        "previous_state": "USABLE"
+      },
+      {
+        "asin": "B07F6CH3BV",
+        "part_number": "11230071000",
+        "previous_state": "USABLE"
+      },
+      {
+        "asin": "B00LAHFB1U",
+        "part_number": "11231412200",
+        "previous_state": "USABLE"
+      },
+      {
+        "asin": "B074CJTFJY",
+        "part_number": "11301200603",
+        "previous_state": "USABLE"
+      },
+      {
+        "asin": "B00LAHKMBO",
+        "part_number": "11301402803",
+        "previous_state": "USABLE"
+      },
+      {
+        "asin": "B00LAHPOXA",
+        "part_number": "11236402073",
+        "previous_state": "USABLE"
+      },
+      {
+        "asin": "B074CH7JFY",
+        "part_number": "11301200603",
+        "previous_state": "USABLE"
+      },
+      {
+        "asin": "B00LAHQFX8",
+        "part_number": "11301200608",
+        "previous_state": "USABLE"
+      },
+      {
+        "asin": "B00LAHEP26",
+        "part_number": "36360000050",
+        "previous_state": "USABLE"
+      },
+      {
+        "asin": "B00LAHPSUO",
+        "part_number": "11236402073",
+        "previous_state": "USABLE"
+      },
+      {
+        "asin": "B00LPH14UW",
+        "part_number": "00006421216",
+        "previous_state": "USABLE"
+      },
+      {
+        "asin": "B00QM7TH36",
+        "part_number": "00003503518",
+        "previous_state": "USABLE"
+      },
+      {
+        "asin": "B00LAHFW96",
+        "part_number": "11286407112",
+        "previous_state": "USABLE"
+      },
+      {
+        "asin": "B007TK18ZU",
+        "part_number": "11231201612",
+        "previous_state": "USABLE"
+      },
+      {
+        "asin": "B098BFMP68",
+        "part_number": "11216403203",
+        "previous_state": "USABLE"
+      },
+      {
+        "asin": "B00IMD4CYM",
+        "part_number": "11181900600",
+        "previous_state": "USABLE"
+      },
+      {
+        "asin": "B07PVYMWCZ",
+        "part_number": "11196567705",
+        "previous_state": "USABLE"
+      },
+      {
+        "asin": "B0D2J6JVHH",
+        "part_number": "11210071037",
+        "previous_state": "USABLE"
+      },
+      {
+        "asin": "B0FS6W9FB3",
+        "part_number": "11210071041",
+        "previous_state": "USABLE"
+      },
+      {
+        "asin": "B0GHS5TDVM",
+        "part_number": "11231401902",
+        "previous_state": "USABLE"
+      },
+      {
+        "asin": "B085B1N794",
+        "part_number": "11304001201",
+        "previous_state": "USABLE"
+      }
+    ]
+  },
+  "evidence_before": {
+    "total": 1829,
+    "usable": 0,
+    "expiring": 1669,
+    "expired": 0,
+    "missing": 160,
+    "due": 1669,
+    "needs_proof": 160,
+    "window_days": 30,
+    "max_age_days": 30,
+    "next_expiry": "2027-01-06T20:41:21.991Z",
+    "runway_days": 25
+  },
+  "evidence_after": {
+    "total": 1829,
+    "usable": 0,
+    "expiring": 1669,
+    "expired": 0,
+    "missing": 160,
+    "due": 1669,
+    "needs_proof": 160,
+    "window_days": 30,
+    "max_age_days": 30,
+    "next_expiry": "2027-01-06T20:41:21.991Z",
+    "runway_days": 25
+  },
+  "preservation": {
+    "offers_total_before": 3579,
+    "offers_total_after": 3579,
+    "dutch_records_changed": 0,
+    "statuses_changed": 0
+  },
+  "backup": "data/affiliate/verified_amazon_registry.json.bak-2026-12-12T00-46-03-179Z"
+}

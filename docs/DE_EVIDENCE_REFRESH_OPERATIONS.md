@@ -156,6 +156,61 @@ leveringsbewijs, 39 bewijzen vernieuwd (vervaldatum 6 januari → 10 januari). E
 ASIN zonder leveringsbewijs hield zijn oude bewijs; dat is fail closed. Geen
 Nederlands record en geen aanbodstatus is gewijzigd.
 
+## Amazon.de-bewijs — wachtrij, dagcapaciteit en uitvoeringswijze (sinds DE-14)
+
+DE-14 vervangt het handmatige plannen door een meetbare wachtrij. De motor is
+dezelfde als in DE-13; alleen de invoer (een persistente wachtrij) en het ledger
+zijn nieuw.
+
+### Commando's
+
+1. `npm run audit:de14` — bewijsaudit, dagcapaciteit en de DE-13-dekking op
+   recordniveau. Schrijft `data/affiliate/de14_evidence_audit.json`.
+2. `npm run queue:de14` — vult de wachtrij in prioriteitsvolgorde en schrijft
+   `data/affiliate/de14_evidence_queue.json`.
+3. In de cloud-browser: `require('./scripts/de14_evidence_batch.cjs').run(page,
+   context, { limit: 40, budgetMs: 95000 })`. Meet de wachtrij, schrijft
+   `data/affiliate/de14_evidence_raw.json`, slaat gemeten ASIN's over.
+4. `node scripts/amazon_de_refresh.mjs --apply --window-days=30 --evidence data/affiliate/de14_evidence_raw.json --phase DE-14 --parts=<n>` —
+   past alleen geaccepteerde metingen toe.
+5. `npm run verify:de14` — meet de zeven verplichte modelpagina's op productie en
+   vergelijkt met `data/affiliate/de14_production_baseline.json`.
+
+### Prioriteiten
+
+1. `SINGLE_GERMAN_OPTION_AT_RISK` — het onderdeel verliest zijn enige Duitse
+   koopoptie binnen 21 dagen.
+2. `EXPIRING_7_DAYS`, `EXPIRING_14_DAYS`, `EXPIRING_21_DAYS` — bewijs dat binnen
+   die horizon verloopt, oudste eerst.
+3. `EXPIRING_LATER` — bewijs met meer dan 21 dagen looptijd; hierdoor spread de
+   verversing zich in plaats van één nieuwe piek te maken.
+4. `MISSING_GERMAN_PROOF` — records zonder Duits bewijs. Zij staan achteraan en
+   worden alleen gemeten, niet geactiveerd.
+
+### Dagcapaciteit (gemeten 12 december 2026)
+
+- 1.669 bruikbare bewijzen, eerste vervaldatum 6 januari 2027 (25 dagen).
+- Strikt minimum 67 per dag; aanbevolen 84 per dag (25% marge); maximaal 252 per
+  run bij drie runs per dag.
+- Eén browsenrun haalt ongeveer 30-34 ASIN's in 95 seconden.
+- De wachtrij slaat een ASIN die binnen drie dagen zonder bewijs is gemeten over,
+  zodat een herstart niet in een lus blijft hangen.
+
+### Toegestane uitvoering
+
+- **Officiële Amazon-API** — geen product-API-toegang in dit account; niet
+  gebruikt.
+- **Geautoriseerde browsercontrole** — dit is de methode die DE-10, DE-11,
+  DE-13 en DE-14 gebruiken: een gewone productpagina met Duitse afleverlocatie
+  (10115 Berlin). Geen CAPTCHA omzeild, geen login, geen anti-botmaatregel
+  omzeild. Bij een robotcontrole stopt de batch en blijft het bewijs staan.
+- **Handmatig geassisteerde verificatie** — blijft de terugvaloptie: dezelfde
+  wachtrij, dezelfde opdracht, alleen met een mens die de run start.
+
+Er is **geen geplande run** aangetoond: de browsercontrole start alleen op
+verzoek. Claim dus geen automatische uitvoering. De wachtrij is de uitvoerbare
+vorm: elke run begint bij de eerste openstaande prioriteit.
+
 ## Indexatie
 
 `DE_INDEX_APPROVED` staat sinds DE-3/DE-4 **open** (`render.yaml` zet de vlag op
