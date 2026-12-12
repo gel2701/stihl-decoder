@@ -48,6 +48,12 @@ import { reviewModelFamilyEvidence } from '../src/affiliate/ModelFamilySafetyRev
 import { buildModelNameResolver } from '../src/affiliate/StihlModelNameResolver.js';
 import { ebayOfferKey, loadEbayStoreSummary, saveEbayOfferStoreStreaming } from '../src/affiliate/EbayOfferStore.js';
 import { getEbayOfferStorePath } from '../src/affiliate/AffiliateStoragePaths.js';
+import { resolveKnowledgeBank } from '../src/knowledge/KnowledgeBankPath.js';
+import {
+  buildKnowledgeEvidenceIndex,
+  loadDerivedEvidence,
+  loadKnowledgeBankManifest
+} from '../src/knowledge/SharedKnowledgeBank.js';
 import {
   buildCandidateRecord,
   classifyDelivery,
@@ -148,6 +154,7 @@ async function main() {
   const stallLimit = Number(arg('--stall-limit', '8')) || 8;
   const safetyMargin = Number(arg('--safety-margin', '60')) || 60;
   const pageSize = Math.min(200, Math.max(50, Number(arg('--page-size', '200')) || 200));
+  const waveTag = String(arg('--wave', '8H')).toUpperCase();
   const maxEnrichments = Number(arg('--max-enrichments', '0')) || 0;
   const maxStoredCandidates = Number(arg('--max-stored-candidates', '200')) || 0;
 
@@ -224,13 +231,44 @@ async function main() {
   let candidates = openCandidates(ledger, { includeStale: has('--include-stale') });
   const candidateParts = [...new Set(candidates.map(record => compact(record.part_number)))];
   const candidateFitments = candidateParts.flatMap(pn => fitmentRowsFor(pn));
+  // Wave 8I — the shared knowledge bank supplies documented facts when the
+  // runtime can reach it. A missing manifest or an unreachable workstation
+  // never turns into an invented fact; the runner then uses repository evidence
+  // only and records the access status.
+  const knowledgeBankAccess = resolveKnowledgeBank();
+  let knowledgeBankIndex = null;
+  let knowledgeBankReport = { status: knowledgeBankAccess.status, reason: knowledgeBankAccess.reason || null, path: knowledgeBankAccess.path };
+  if (knowledgeBankAccess.status === 'READY') {
+    const manifest = loadKnowledgeBankManifest(knowledgeBankAccess.path);
+    const evidence = loadDerivedEvidence(knowledgeBankAccess.path);
+    if (manifest.ok && evidence.ok) {
+      const built = buildKnowledgeEvidenceIndex(evidence.records);
+      knowledgeBankIndex = built;
+      knowledgeBankReport = {
+        status: 'READY',
+        path: knowledgeBankAccess.path,
+        files_verified: manifest.verify,
+        records: evidence.records.length,
+        invalid_records: evidence.invalid.length,
+        stats: built.stats
+      };
+    } else {
+      knowledgeBankReport = {
+        status: manifest.ok ? evidence.status : manifest.status,
+        path: knowledgeBankAccess.path,
+        note: 'Knowledge bank reachable but not usable; repository evidence only.'
+      };
+    }
+  }
+
   const index = buildProductIdentityIndex({
     catalogParts: catalogList,
     storeOffers: Array.isArray(storeDoc.offers) ? storeDoc.offers : [],
     amazonOffers: amazonRows,
     supersessions,
     modelsByPart,
-    fitmentEvidence: candidateFitments
+    fitmentEvidence: candidateFitments,
+    knowledgeBankEvidence: knowledgeBankIndex
   });
 
   const client = new EbayBrowseApiClient();
@@ -279,7 +317,8 @@ async function main() {
         fitments: 'model_part_fitments',
         fitment_evidence: 'part_fitment_evidence',
         supersessions: supersessions.length,
-        amazon_registry: amazonRows.length
+        amazon_registry: amazonRows.length,
+        shared_knowledge_bank: knowledgeBankReport
       },
       missing: [
         'stihl_parts_knowledge_graph.json',
@@ -429,7 +468,7 @@ async function main() {
         marketplace: record.marketplace,
         key,
         strategy: 'ENRICHED_IDENTITY_INDEX',
-        wave: '8H',
+        wave: waveTag,
         source: 'WAVE8H_EVIDENCE_RECOVERY'
       })) {
         result.candidates.activated += 1;
@@ -564,7 +603,7 @@ async function main() {
             marketplace: record.marketplace,
             key,
             strategy: 'POSTCODE_GET_ITEM',
-            wave: '8H',
+            wave: waveTag,
             source: 'WAVE8H_SHIPPING_RECOVERY'
           })) {
             markRecovered(ledger, { part_number: record.part_number, marketplace: record.marketplace }, {
@@ -771,7 +810,7 @@ async function main() {
             marketplace: unit.marketplace,
             key,
             strategy: strategy.id,
-            wave: '8H',
+            wave: waveTag,
             source: `WAVE8H_${strategy.id}`
           })) continue;
           acceptPartKeys.add(key);
