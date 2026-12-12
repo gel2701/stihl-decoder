@@ -21,8 +21,8 @@ Peildatum: 13 december 2026. PR #283, #297, #301 en #312 staan open; deze wijzig
 | Nog te verifiëren kandidaten | 0 nieuwe; bestaande 27 technisch passende uit Fase 111C apart |
 | Geblokkeerde gegevensbronnen | Creators API NL/DE: credentials/tags lokaal afwezig; Omkar: verwervings-/hergebruikrechten niet aangetoond; toegestane feed: niet beschikbaar |
 | Aantal daadwerkelijk gebruikte gegevensbronnen | 0 live; repositorycatalogus, fitments, GSC-queue, Amazon/eBay-registers en oude caches alleen voor selectie/deduplicatie |
-| CI-status | Te bepalen na PR |
-| PR-nummer | Te bepalen na PR |
+| CI-status | Handmatige officiële CI-run `49038358460` op branch geslaagd (quality-gate, node-contract-tests 6/6, trust-audit, browser-e2e); verplichte main-PR-checks volgen na releasecoördinatie |
+| PR-nummer | #318, gestapeld op #312 |
 
 ## Uitvoering en grenzen
 
