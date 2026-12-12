@@ -658,11 +658,13 @@ async function main() {
         for (const seller of forcedSellers) topSellerPairs.push({ marketplace, seller });
       }
     } else {
+      const maxSellers = Math.max(1, Number(arg('--max-sellers', '50')) || 50);
+      const minSellerParts = Math.max(1, Number(arg('--min-seller-parts', '8')) || 8);
       for (const marketplace of discoveryMarketplaces) {
         const perMarket = [...sellerScores.values()]
-          .filter(entry => entry.marketplace === marketplace && entry.parts.size >= 20)
+          .filter(entry => entry.marketplace === marketplace && entry.parts.size >= minSellerParts)
           .sort((a, b) => b.parts.size - a.parts.size)
-          .slice(0, 12);
+          .slice(0, maxSellers);
         for (const entry of perMarket) topSellerPairs.push({ marketplace, seller: entry.seller });
       }
     }
