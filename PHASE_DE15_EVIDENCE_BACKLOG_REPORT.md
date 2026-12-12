@@ -132,10 +132,24 @@ in de tabel hieronder.
 
 | Controle | Voor | Na |
 |---|---|---|
-| Duitse Amazon.de-koopknoppen (7 pagina's) | 466 | _volgt na deploy_ |
-| eBay.de-koopknoppen (7 pagina's) | 1.893 | _volgt na deploy_ |
-| Bewijsdatum op de pagina | 11-12-2026 | _volgt na deploy_ |
-| Regressies Amazon.nl / eBay.nl | 0 | _volgt na deploy_ |
+| Duitse Amazon.de-koopknoppen (7 pagina's) | 466 | **466** |
+| eBay.de-koopknoppen (7 pagina's) | 1.893 | **1.893** |
+| Checks van `npm run verify:de14` | — | **9/9 groen** |
+| Regressies Amazon.nl / eBay.nl | 0 | **0** |
+
+Na de deploy van `2936aae` staat de nieuwe bewijsdatum op productie:
+
+| Pagina | 05.12.2026 | 07.12.2026 | 10.12.2026 | 12.12.2026 |
+|---|---|---|---|---|
+| MS 170 | 30 | 5 | 0 | **77** |
+| MS 260 | 45 | 13 | 1 | **92** |
+| MS 261 | 24 | 3 | 5 | **68** |
+| MS 880 | 26 | 4 | 3 | **48** |
+| HT 131 | 40 | 3 | 0 | **70** |
+
+De resterende oude datums horen bij de 172 metingen die vandaag geen Duits
+bewijs opleverden; die records houden hun vorige bewijs en krijgen geen nieuwe
+datum.
 
 ## 10. Oorzaak dat verdere verwerking niet mogelijk was
 
