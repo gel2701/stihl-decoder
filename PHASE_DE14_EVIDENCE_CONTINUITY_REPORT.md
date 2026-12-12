@@ -99,6 +99,11 @@ eBay.de-knoppen op de onderdelenpagina's:
 Bewijsdatums op productie vóór de batch: 5 tot 11 december 2026, alle binnen de
 30-dagenregel. Geen Nederlandse tag, geen Amazon.nl-link op de Duitse pagina's.
 
+Na de deploy (productiecommit `79655e4`): **9/9 checks groen**. Elke modelpagina
+houdt al zijn Amazon.de-ASIN's (0 verloren) en al zijn eBay.de-knoppen, en toont
+een nieuwe bewijsdatum van 12 december 2026 naast de oude. Bewijs:
+`data/affiliate/de14_production_verification.json`.
+
 ## 10. Verklaring van de resterende DE-13-dekkingscijfers
 
 Op recordniveau, elk onderdeel één keer geteld:
