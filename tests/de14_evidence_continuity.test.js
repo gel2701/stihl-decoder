@@ -193,7 +193,6 @@ check('9. a renewal keeps the phase that activated the offer', () => {
   });
   const observation = {
     asin: 'B0RENEW001',
-    url: 'https://www.amazon.de/dp/B0RENEW001',
     http_status: 200,
     deliverable: true,
     delivery_location: '10115 Berlin',
