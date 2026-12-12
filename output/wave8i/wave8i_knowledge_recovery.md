@@ -1,6 +1,6 @@
 # Wave 8I — Shared Knowledge Bank & Production-First Admission
 
-Generated: 2026-12-12T23:33:28.277Z
+Generated: 2026-12-12T23:46:07.941Z
 
 ## 1. Knowledge bank
 
@@ -16,29 +16,29 @@ Generated: 2026-12-12T23:33:28.277Z
 ## 2. Production
 
 - Snapshot: available
-- Generated at: 2026-12-12T23:33:27.726Z
+- Generated at: 2026-12-12T23:46:07.349Z
 - Unique buyable parts: 7213
 - eBay ACTIVE offers: 12123
 - Amazon ACTIVE offers: 3446
 
 ## 3. Repository versus production
 
-- Repository ACTIVE offers: 9438
-- Repository ACTIVE parts: 3306
+- Repository ACTIVE offers: 9635
+- Repository ACTIVE parts: 3503
 - Matched on production: 9438
-- Not yet on production: 0 (0 parts)
-- Admissible first links among those: 0 direct, 0 eBay, 0 Amazon
+- Not yet on production: 197 (197 parts)
+- Admissible first links among those: 197 direct, 197 eBay, 0 Amazon
 - Inadmissible (no production data): 0
 
 ## 4. Open NEEDS_EVIDENCE queue
 
-- Candidates: 1029
-- Unique parts: 784
-- Parts without any production buy link: 374
+- Candidates: 1197
+- Unique parts: 872
+- Parts without any production buy link: 462
 
 | Blocking reason | Candidates |
 | --- | --- |
-| PRODUCT_IDENTITY_EVIDENCE | 1022 |
+| PRODUCT_IDENTITY_EVIDENCE | 1029 |
 | SHIPPING_TO_NL | 460 |
-| PRODUCT_IDENTITY_EVIDENCE_MISSING | 7 |
+| PRODUCT_IDENTITY_EVIDENCE_MISSING | 168 |
 
