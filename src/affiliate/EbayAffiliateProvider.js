@@ -20,6 +20,7 @@ import { MATCH_TYPES } from './OfferEvidenceMatcher.js';
 import { SHIPPING_STATUS } from './EbayShippingEvidence.js';
 import { loadEbayCachedOffers, validateEbayAffiliateUrl } from './EbayOfferStore.js';
 import { getEbayOfferStorePath } from './AffiliateStoragePaths.js';
+import { validateMarketAffiliateUrl } from './MarketContext.js';
 
 const partInTitle = (title, part) => new RegExp(`(^|\\D)${part.slice(0, 4)}[\\s-]*${part.slice(4, 7)}[\\s-]*${part.slice(7)}(?!\\d)`).test(title);
 
@@ -56,6 +57,7 @@ function getPublicationApiClient(explicit) {
  * @param {string} part        canonical 11-digit part number
  * @param {Object} [options]
  * @param {string} [options.partName]
+ * @param {'NL'|'DE'|null} [options.market=null] optional market filter; selects the market-bound URL and delivery proof
  * @returns {Object|null} publishable public offer, or null when it may not be shown
  */
 export function selectPublishableEbayOffer(item, part, options = {}) {
@@ -65,11 +67,15 @@ export function selectPublishableEbayOffer(item, part, options = {}) {
   const marketplaceId = String(item.marketplaceId || item.marketplace_id || item.marketplace || '').toUpperCase();
   if (!['EBAY_NL', 'EBAY_DE'].includes(marketplaceId)) return null;
 
-  // Shipping: stored confirmation, never inferred here.
+  // Shipping: stored confirmation per country, never inferred across borders.
   const shippingStatus = item.shipping_status || (item.ships_to_nl === true ? SHIPPING_STATUS.CONFIRMED : null);
-  const confirmedToNl = shippingStatus === SHIPPING_STATUS.CONFIRMED;
+  const confirmedToNl = item.ships_to_nl !== false && shippingStatus === SHIPPING_STATUS.CONFIRMED;
   const confirmedToDe = item.ships_to_de === true
     && String(item.shipping_status_de || '') === 'SHIPS_TO_DE_CONFIRMED';
+
+  const market = options.market ? String(options.market).toUpperCase() : null;
+  if (market === 'NL' && !confirmedToNl) return null;
+  if (market === 'DE' && !confirmedToDe) return null;
   if (!confirmedToNl && !confirmedToDe) return null;
 
   // A stored REVIEW / NEEDS_EVIDENCE record must never be published.
@@ -77,8 +83,26 @@ export function selectPublishableEbayOffer(item, part, options = {}) {
   if (item.status && item.status !== 'ACTIVE') return null;
   if (item.match_type && !PUBLISHABLE_MATCH_TYPES.has(item.match_type)) return null;
 
-  const url = apiClient.buildAffiliateUrl(item.itemAffiliateWebUrl);
-  if (!url || (item.affiliate_url && item.affiliate_url !== url)) return null;
+  const baseUrl = apiClient.buildAffiliateUrl(item.itemAffiliateWebUrl || item.affiliate_url);
+  if (!baseUrl || (item.affiliate_url && item.affiliate_url !== baseUrl)) return null;
+
+  let resolvedMarketplaceId = marketplaceId;
+  let url = baseUrl;
+  if (market === 'DE') {
+    const deCandidate = item.affiliate_url_de || (marketplaceId === 'EBAY_DE' ? baseUrl : '');
+    const checkedDe = apiClient.buildAffiliateUrl(deCandidate);
+    if (!checkedDe || !validateMarketAffiliateUrl(checkedDe, 'DE').valid) return null;
+    url = checkedDe;
+    resolvedMarketplaceId = 'EBAY_DE';
+  } else if (market === 'NL') {
+    const nlCandidate = item.affiliate_url_nl || baseUrl;
+    const checkedNl = apiClient.buildAffiliateUrl(nlCandidate);
+    if (!checkedNl) return null;
+    url = checkedNl;
+    if (item.affiliate_url_nl && validateMarketAffiliateUrl(checkedNl, 'NL').valid) {
+      resolvedMarketplaceId = 'EBAY_NL';
+    }
+  }
 
   const itemPart = PartNormalizer.normalizePartNumber(item.part_number);
   const replacements = Array.isArray(item.verified_replacements) ? item.verified_replacements : [];
@@ -95,11 +119,11 @@ export function selectPublishableEbayOffer(item, part, options = {}) {
     if (nameTokens.length && !nameTokens.some(token => item.title.toLowerCase().includes(token))) return null;
   }
 
-  const displayMarketplace = marketplaceId === 'EBAY_NL' ? 'ebay.nl' : 'ebay.de';
+  const displayMarketplace = resolvedMarketplaceId === 'EBAY_NL' ? 'ebay.nl' : 'ebay.de';
   return {
     provider: 'ebay',
     marketplace: displayMarketplace,
-    marketplace_id: marketplaceId,
+    marketplace_id: resolvedMarketplaceId,
     seller_name: item.seller_name || '',
     brand: /^(?:stihl|oem)$/i.test(item.brand || '') ? '' : (item.brand || ''),
     item_id: item.item_id,
@@ -116,12 +140,12 @@ export function selectPublishableEbayOffer(item, part, options = {}) {
     shipping_status: confirmedToNl ? SHIPPING_STATUS.CONFIRMED : 'SHIPPING_UNKNOWN',
     shipping_evidence: item.shipping_evidence || null,
     last_shipping_verified_nl: item.last_shipping_verified_nl || null,
-    affiliate_url_nl: item.affiliate_url_nl || (marketplaceId === 'EBAY_NL' ? url : null),
+    affiliate_url_nl: item.affiliate_url_nl || (marketplaceId === 'EBAY_NL' ? baseUrl : null),
     ships_to_de: confirmedToDe,
     shipping_status_de: item.shipping_status_de || null,
     shipping_evidence_de: item.shipping_evidence_de || null,
     last_shipping_verified_de: item.last_shipping_verified_de || null,
-    affiliate_url_de: item.affiliate_url_de || (marketplaceId === 'EBAY_DE' ? url : null),
+    affiliate_url_de: item.affiliate_url_de || (marketplaceId === 'EBAY_DE' && validateMarketAffiliateUrl(baseUrl, 'DE').valid ? baseUrl : null),
     url,
     item_url: url,
     affiliate_url: url,
@@ -138,7 +162,9 @@ export function selectPublishableEbayOffer(item, part, options = {}) {
     label: `Bekijk op ${displayMarketplace}`,
     badge_label: 'Geverifieerd eBay-aanbod',
     cta_aria_label: `Bekijk geverifieerd eBay-aanbod voor STIHL onderdeel ${PartNormalizer.formatPartNumber(part)}`,
-    description: 'Directe link naar de eBay-aanbieding. Verzending naar Nederland is bevestigd; controleer onderdeelnummer en machine-uitvoering vóór aankoop.',
+    description: market === 'DE'
+      ? 'Direkter Link zum eBay-Angebot. Der Versand nach Deutschland ist bestätigt; prüfen Sie Teilenummer und Modellausführung vor dem Kauf.'
+      : 'Directe link naar de eBay-aanbieding. Verzending naar Nederland is bevestigd; controleer onderdeelnummer en machine-uitvoering vóór aankoop.',
     rel: 'sponsored nofollow noopener',
     target: '_blank',
     placement: 'verified_product_card_ebay'
@@ -234,8 +260,13 @@ export class EbayAffiliateProvider extends AffiliateProvider {
     const entries = this.cachedOffers.get(part);
     const seen = new Set();
     const offers = [];
+    const market = params.market ? String(params.market).toUpperCase() : null;
     for (const item of (Array.isArray(entries) ? entries : [entries])) {
-      const offer = selectPublishableEbayOffer(item, part, { partName: params.partName, apiClient: this.apiClient });
+      const offer = selectPublishableEbayOffer(item, part, {
+        partName: params.partName,
+        market,
+        apiClient: this.apiClient
+      });
       if (!offer) continue;
       const key = `${offer.marketplace_id}:${offer.item_id}`;
       if (seen.has(key)) continue;

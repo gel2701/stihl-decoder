@@ -132,21 +132,34 @@ export function resolveRuntimeActiveAmazonOffers(offers, marketCode = 'NL') {
   return active;
 }
 
+export function selectPublishableMarketEbayRows(ebayActiveRows, marketCode) {
+  if (!ebayActiveRows) return null;
+  const rows = [];
+  const seen = new Set();
+  for (const row of ebayActiveRows) {
+    const part = normalizePartKey(row.part_number);
+    if (!part) continue;
+    const offer = selectPublishableEbayOffer(row, part, { market: marketCode });
+    if (!offer) continue;
+    const key = `${part}:${offer.marketplace_id}:${offer.item_id}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    rows.push(offer);
+  }
+  return rows;
+}
+
 function buildDualMarketMetrics({
   nlAmazonOffers = null,
   deAmazonOffers = null,
-  ebayActiveRows = null,
-  ebayPublishedRows = null
+  ebayActiveRows = null
 } = {}) {
   const nlAmzParts = nlAmazonOffers ? new Set(nlAmazonOffers.map(o => normalizePartKey(o.part_number)).filter(Boolean)) : null;
   const deAmzParts = deAmazonOffers ? new Set(deAmazonOffers.map(o => normalizePartKey(o.part_number)).filter(Boolean)) : null;
 
-  const nlEbayRows = ebayPublishedRows
-    ? ebayPublishedRows.filter(o => o.ships_to_nl === true)
-    : (ebayActiveRows ? ebayActiveRows.filter(o => evaluateMarketShipping(o, 'NL').confirmed) : null);
-  const deEbayRows = ebayPublishedRows
-    ? ebayPublishedRows.filter(o => o.ships_to_de === true && validateMarketAffiliateUrl(o.affiliate_url_de || o.url, 'DE').valid)
-    : (ebayActiveRows ? ebayActiveRows.filter(o => evaluateMarketShipping(o, 'DE').confirmed && validateMarketAffiliateUrl(o.affiliate_url_de || o.affiliate_url || o.itemAffiliateWebUrl, 'DE').valid) : null);
+  // Uses the exact same publication gate as IntelligentPartsSearchEngine / GermanLayout / NL pages
+  const nlEbayRows = selectPublishableMarketEbayRows(ebayActiveRows, 'NL');
+  const deEbayRows = selectPublishableMarketEbayRows(ebayActiveRows, 'DE');
 
   const nlEbayParts = nlEbayRows ? new Set(nlEbayRows.map(o => normalizePartKey(o.part_number)).filter(Boolean)) : null;
   const deEbayParts = deEbayRows ? new Set(deEbayRows.map(o => normalizePartKey(o.part_number)).filter(Boolean)) : null;
@@ -536,8 +549,7 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
   const dualMarket = buildDualMarketMetrics({
     nlAmazonOffers: activeAmazonOffers,
     deAmazonOffers: activeAmazonOffersDe,
-    ebayActiveRows,
-    ebayPublishedRows: ebayActiveRows ? ebayPublishedRows : null
+    ebayActiveRows
   });
 
   const stats = {

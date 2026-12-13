@@ -64,6 +64,11 @@ import {
 } from '../src/affiliate/MarketContext.js';
 import { PartNormalizer } from '../src/parts/PartNormalizer.js';
 import { isOfferConfirmedInMarket } from '../src/affiliate/VerifiedOfferRegistry.js';
+import { EbayHighVolumeEngine } from '../src/affiliate/EbayHighVolumeEngine.js';
+import { extractPartNumbers } from '../src/affiliate/OfferEvidenceMatcher.js';
+import { buildProductIdentityIndex, lookupIdentity, verifiedReplacementRows } from '../src/affiliate/ProductIdentityIndex.js';
+import { resolveKnowledgeBank } from '../src/knowledge/KnowledgeBankPath.js';
+import { buildKnowledgeEvidenceIndex, loadDerivedEvidence } from '../src/knowledge/SharedKnowledgeBank.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -71,9 +76,12 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 
 const STORE_PATH = process.env.EBAY_OFFER_STORE_PATH || getEbayOfferStorePath();
 const AMAZON_PATH = path.join(ROOT_DIR, 'data/affiliate/verified_amazon_registry.json');
+const CATALOG_PATH = path.join(ROOT_DIR, 'data/parts_catalog.json');
+const SUPERSESSIONS_PATH = path.join(ROOT_DIR, 'data/parts_supersessions.json');
 const FITMENTS_PATH = path.join(ROOT_DIR, 'data/model_part_fitments.json');
 const REPORT_DIR = path.join(ROOT_DIR, 'output/dual-market');
 const REPORT_PATH = path.join(REPORT_DIR, 'DUAL_MARKET_REPORT.json');
+const COVERAGE_PATH = path.join(REPORT_DIR, 'coverage.json');
 
 function hasFlag(flag) {
   return process.argv.slice(2).includes(flag);
@@ -152,15 +160,57 @@ async function main() {
   const maxSellers = readNumArg('--max-sellers', 80);
   const maxSellerPages = readNumArg('--max-seller-pages', 8);
   const maxParts = readNumArg('--max-parts', 350);
+  const maxDeGapParts = readNumArg('--max-de-gap-parts', 350);
+  const maxEnrichments = readNumArg('--max-enrichments', 120);
   const quotaReserve = readNumArg('--quota-reserve', 200);
   const now = Date.now();
   const campaignId = getEbayCampaignId();
 
   const fitmentsDoc = readJsonSafe(FITMENTS_PATH, { fitments: [] });
-  const priorityParts = collectGscPriorityPartNumbers(Array.isArray(fitmentsDoc?.fitments) ? fitmentsDoc.fitments : []);
+  const fitmentRows = Array.isArray(fitmentsDoc?.fitments) ? fitmentsDoc.fitments : [];
+  const priorityParts = collectGscPriorityPartNumbers(fitmentRows);
+  const catalogDoc = readJsonSafe(CATALOG_PATH, { parts: [] });
+  const catalogParts = new Map();
+  for (const part of (catalogDoc?.parts || [])) {
+    const pn = PartNormalizer.normalizePartNumber(part?.part_number);
+    if (pn) catalogParts.set(pn, part);
+  }
+  const modelsByPart = new Map();
+  for (const row of fitmentRows) {
+    const pn = PartNormalizer.normalizePartNumber(row?.part_number);
+    if (!pn) continue;
+    if (!modelsByPart.has(pn)) modelsByPart.set(pn, new Set());
+    if (row.model_name || row.canonical_model_id) modelsByPart.get(pn).add(row.model_name || row.canonical_model_id);
+  }
+
+  const coverage = readJsonSafe(COVERAGE_PATH, {
+    schema_version: 'dual-market-coverage-v1',
+    covered_de_parts: {},
+    covered_nl_parts: {},
+    covered_seller_pages: {}
+  });
+  if (!coverage.covered_de_parts) coverage.covered_de_parts = {};
+  if (!coverage.covered_nl_parts) coverage.covered_nl_parts = {};
+  if (!coverage.covered_seller_pages) coverage.covered_seller_pages = {};
 
   const store = loadEbayOfferStore(STORE_PATH);
   const offers = store.offers;
+  const amazonOffers = readJsonSafe(AMAZON_PATH, { offers: [] })?.offers || [];
+  const supersessions = readJsonSafe(SUPERSESSIONS_PATH, { relations: [] })?.relations || [];
+  const bankAccess = resolveKnowledgeBank();
+  let knowledgeBankEvidence = null;
+  if (bankAccess.status === 'READY') {
+    const derived = loadDerivedEvidence(bankAccess.path);
+    if (derived.ok) knowledgeBankEvidence = buildKnowledgeEvidenceIndex(derived.records);
+  }
+  const identityIndex = buildProductIdentityIndex({
+    catalogParts: catalogDoc?.parts || [],
+    storeOffers: offers,
+    amazonOffers,
+    supersessions,
+    modelsByPart: new Map([...modelsByPart.entries()].map(([k, v]) => [k, [...v]])),
+    knowledgeBankEvidence
+  });
   const offerByKey = new Map();
   const nlByItemId = new Map();
   const deByItemId = new Map();
@@ -204,8 +254,12 @@ async function main() {
       ebay_de_direct_confirmed_to_de_new: 0,
       ebay_de_projected_offers_added: 0,
       ebay_de_confirmed_to_nl_new: 0,
+      de_gap_seller_first_links_added: 0,
+      de_gap_direct_first_links_added: 0,
+      de_gap_enrichments: 0,
       first_de_buyable_parts_added: 0,
       first_nl_buyable_parts_added: 0,
+      calls_per_first_de_link: null,
       saved_offers_total: 0
     }
   };
@@ -236,6 +290,20 @@ async function main() {
     console.error(JSON.stringify(report, null, 2));
     process.exit(2);
   }
+
+  const engineDe = new EbayHighVolumeEngine({ apiClient: clientDe });
+  const amazonNlConfirmedParts = new Set(
+    amazonOffers
+      .filter(o => o && o.status === 'ACTIVE' && (evaluateMarketShipping(o, 'NL').confirmed || o.ships_to_nl === true))
+      .map(o => PartNormalizer.normalizePartNumber(o.part_number))
+      .filter(Boolean)
+  );
+  const amazonDeConfirmedParts = new Set(
+    amazonOffers
+      .filter(o => o && o.status === 'ACTIVE' && String(o.marketplace || '').toLowerCase() === 'amazon.de' && isOfferConfirmedInMarket(o, 'DE'))
+      .map(o => PartNormalizer.normalizePartNumber(o.part_number))
+      .filter(Boolean)
+  );
 
   const quotaBefore = await clientDe.getRateLimitQuota();
   report.execution.quota_before = quotaBefore.search_quota || null;
@@ -268,6 +336,60 @@ async function main() {
     }
     modified.clear();
     return res.written;
+  };
+
+  const evaluateAndActivateDeCandidate = (item, pn, baseEvidence, verifiedAt, sourceTag) => {
+    if (!item?.item_id || !item?.affiliate_url || !pn || !catalogParts.has(pn)) return { activated: false, decision: 'SKIP' };
+    if (!validateMarketAffiliateUrl(item.affiliate_url, 'DE').valid) return { activated: false, decision: 'INVALID_URL' };
+    const logistics = extractShippingCostForCountry(item.shipping_options, 'DE');
+    if (logistics.explicitlyExcluded) return { activated: false, decision: 'EXCLUDED' };
+    const deKey = ebayOfferKey(item.item_id, 'EBAY_DE', pn);
+    const existing = offerByKey.get(deKey);
+    if (existing && existing.status === 'ACTIVE' && evaluateMarketShipping(existing, 'DE').confirmed) {
+      return { activated: false, decision: 'ALREADY_ACTIVE' };
+    }
+
+    const meta = catalogParts.get(pn);
+    const facts = lookupIdentity(identityIndex, pn);
+    const classification = engineDe.classifyPart(pn, [{
+      part_number: pn,
+      description: meta.part_name_normalized || meta.part_name || '',
+      category: meta.category || '',
+      models: facts.models.length > 0 ? facts.models : [...(modelsByPart.get(pn) || [])],
+      gtins: facts.gtins
+    }]);
+    const itemEvidence = { ...baseEvidence, item_id: item.item_id, delivery_postcode: DE_REFERENCE_ZIP };
+    const prepared = {
+      ...item,
+      itemId: item.item_id,
+      marketplace: 'EBAY_DE',
+      marketplaceId: 'EBAY_DE',
+      itemAffiliateWebUrl: item.itemAffiliateWebUrl || item.affiliate_url,
+      shipping_cost_de: item.shipping_cost ?? logistics.cost ?? null,
+      verified_replacements: verifiedReplacementRows(facts.replacements, pn)
+    };
+    const verdict = engineDe.evaluateOffer(prepared, pn, classification, {
+      market: 'DE',
+      browseDeliveryEvidenceDe: itemEvidence
+    });
+    if (verdict.decision !== 'ACCEPT' || !verdict.offer) {
+      return { activated: false, decision: verdict.decision, verdict, prepared, classification };
+    }
+
+    const record = {
+      ...verdict.offer,
+      part_number: pn,
+      marketplace: 'EBAY_DE',
+      marketplaceId: 'EBAY_DE',
+      source: sourceTag,
+      checked_at: verifiedAt
+    };
+    modified.set(deKey, record);
+    offerByKey.set(deKey, record);
+    const wasFirstDe = !dePartsBefore.has(pn) && !amazonDeConfirmedParts.has(pn);
+    dePartsBefore.add(pn);
+    if (wasFirstDe) report.execution.first_de_buyable_parts_added += 1;
+    return { activated: true, wasFirstDe, decision: 'ACCEPT' };
   };
 
   // Phase 2A: Bulk seller sweeps on EBAY_DE (deliveryCountry:DE, zip 10115) for sellers
@@ -307,9 +429,21 @@ async function main() {
       });
 
       for (const item of res.items) {
+        if (!item?.affiliate_url || !validateMarketAffiliateUrl(item.affiliate_url, 'DE').valid) continue;
         const nlMatches = nlByItemId.get(item.item_id);
-        if (!nlMatches || !item.affiliate_url) continue;
-        if (!validateMarketAffiliateUrl(item.affiliate_url, 'DE').valid) continue;
+        if (!nlMatches) {
+          // Prioritize NL-only / DE-missing first links discovered inside the same 200-item seller sweep
+          const numbers = new Set([
+            ...extractPartNumbers(item.mpn || ''),
+            ...extractPartNumbers(item.title || '')
+          ].filter(n => /^\d{11}$/.test(n)));
+          if (numbers.size !== 1) continue;
+          const pn = [...numbers][0];
+          if (dePartsBefore.has(pn) || amazonDeConfirmedParts.has(pn)) continue;
+          const act = evaluateAndActivateDeCandidate(item, pn, baseEvidence, verifiedAt, 'DUAL_MARKET_SELLER_DE_GAP');
+          if (act.activated && act.wasFirstDe) report.execution.de_gap_seller_first_links_added += 1;
+          continue;
+        }
 
         const logistics = extractShippingCostForCountry(item.shipping_options, 'DE');
         if (logistics.explicitlyExcluded) continue;
@@ -505,7 +639,103 @@ async function main() {
   }
   flushChanges();
 
+  // Phase 2D: Target remaining NL-only gap parts (missing DE link) on EBAY_DE (deliveryCountry:DE, zip 10115)
+  const deGapSet = new Set();
+  for (const pn of nlPartsBefore) {
+    if (!dePartsBefore.has(pn) && !amazonDeConfirmedParts.has(pn) && !coverage.covered_de_parts[pn]) {
+      deGapSet.add(pn);
+    }
+  }
+  for (const pn of amazonNlConfirmedParts) {
+    if (!dePartsBefore.has(pn) && !amazonDeConfirmedParts.has(pn) && !coverage.covered_de_parts[pn]) {
+      deGapSet.add(pn);
+    }
+  }
+  const deGapQueue = [...deGapSet].sort((a, b) => {
+    const pA = priorityParts.has(a) ? 0 : 1;
+    const pB = priorityParts.has(b) ? 0 : 1;
+    if (pA !== pB) return pA - pB;
+    const mA = modelsByPart.get(a)?.size || 0;
+    const mB = modelsByPart.get(b)?.size || 0;
+    if (mB !== mA) return mB - mA;
+    return a.localeCompare(b);
+  });
+
+  let enrichmentsUsed = 0;
+  for (const pn of deGapQueue.slice(0, maxDeGapParts)) {
+    if (calls >= effectiveBudget || rateLimited) break;
+    if (dePartsBefore.has(pn) || amazonDeConfirmedParts.has(pn)) continue;
+    const res = await clientDe.searchPartSummariesForDelivery({
+      partNumber: pn,
+      country: 'DE',
+      marketplace: 'EBAY_DE',
+      seller: 'ALL',
+      limit: 25
+    });
+    calls += 1;
+    report.execution.api_calls += 1;
+    report.execution.part_queries += 1;
+    if (!res.success) {
+      if (res.rate_limited) rateLimited = true;
+      continue;
+    }
+    const verifiedAt = new Date().toISOString();
+    coverage.covered_de_parts[pn] = verifiedAt;
+    const baseEvidence = buildDeBrowseDeliveryEvidence({
+      marketplace: 'EBAY_DE',
+      filter: res.filter,
+      httpStatus: res.http_status,
+      applied: true,
+      itemCount: res.total,
+      query: res.query,
+      endUserContext: res.end_user_context
+    });
+    let foundDirectForPart = false;
+    for (const item of res.items) {
+      const act = evaluateAndActivateDeCandidate(item, pn, baseEvidence, verifiedAt, 'DUAL_MARKET_DE_GAP_QUERY');
+      if (act.activated) {
+        if (act.wasFirstDe) report.execution.de_gap_direct_first_links_added += 1;
+        foundDirectForPart = true;
+        break;
+      }
+      if (!foundDirectForPart
+        && act.decision === 'REVIEW'
+        && (act.verdict?.evidence_gaps || []).includes('LISTING_MPN')
+        && enrichmentsUsed < maxEnrichments
+        && calls < effectiveBudget) {
+        enrichmentsUsed += 1;
+        calls += 1;
+        report.execution.api_calls += 1;
+        report.execution.de_gap_enrichments += 1;
+        const detail = await clientDe.getItem(item.item_id, {
+          marketplace: 'EBAY_DE',
+          deliveryCountry: 'DE',
+          fieldgroupsProduct: true
+        });
+        if (detail.success && detail.item) {
+          const actEnriched = evaluateAndActivateDeCandidate(
+            { ...item, item_detail: detail.item },
+            pn,
+            baseEvidence,
+            verifiedAt,
+            'DUAL_MARKET_DE_GAP_ENRICHED'
+          );
+          if (actEnriched.activated) {
+            if (actEnriched.wasFirstDe) report.execution.de_gap_direct_first_links_added += 1;
+            foundDirectForPart = true;
+            break;
+          }
+        }
+      }
+    }
+    if (modified.size >= 150) flushChanges();
+  }
+  flushChanges();
+
   report.execution.rate_limited = rateLimited;
+  report.execution.calls_per_first_de_link = report.execution.first_de_buyable_parts_added > 0
+    ? Number((report.execution.api_calls / report.execution.first_de_buyable_parts_added).toFixed(2))
+    : null;
   const quotaAfter = await clientDe.getRateLimitQuota();
   report.execution.quota_after = quotaAfter.search_quota || null;
 
@@ -513,6 +743,10 @@ async function main() {
   report.ebay_after = auditOffersByMarket(afterStore.offers.filter(o => o.status === 'ACTIVE'));
 
   fs.mkdirSync(REPORT_DIR, { recursive: true });
+  if (!dryRun) {
+    coverage.updated_at = new Date().toISOString();
+    fs.writeFileSync(COVERAGE_PATH, `${JSON.stringify(coverage, null, 2)}\n`);
+  }
   fs.writeFileSync(REPORT_PATH, `${JSON.stringify(report, null, 2)}\n`);
   console.log(JSON.stringify(report, null, 2));
 }
