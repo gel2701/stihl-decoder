@@ -1,0 +1,3886 @@
+{
+  "phase": "109I",
+  "generated_at": "2026-12-13T12:02:54.769Z",
+  "inputs": {
+    "measured": "output/phase109i/PHASE109I_MEASURED_RUN.json",
+    "production_snapshot": "output/phase109i/production_buyable_snapshot.json",
+    "production_snapshot_generated_at": "2026-12-13T12:02:26.598Z",
+    "production_buyable_parts": 7531,
+    "production_de_buyable_parts": 3403,
+    "archive_baseline": "data/affiliate/ebay_offers.json @ a5ef16d (10413 ACTIVE)",
+    "archive_unique_parts": 3702
+  },
+  "counts": {
+    "total": 203,
+    "PART_ALREADY_BUYABLE": 190,
+    "READY_TO_ACTIVATE": 13
+  },
+  "by_reason": {
+    "PART_ALREADY_BUYABLE|PRODUCTION_MARKETPLACE_ALREADY_COVERED|EBAY_DE": 20,
+    "PART_ALREADY_BUYABLE|-|EBAY_DE": 48,
+    "PART_ALREADY_BUYABLE|PRODUCTION_MARKETPLACE_ALREADY_COVERED|EBAY_NL": 92,
+    "READY_TO_ACTIVATE|-|EBAY_DE": 3,
+    "PART_ALREADY_BUYABLE|-|EBAY_NL": 30,
+    "READY_TO_ACTIVATE|-|EBAY_NL": 10
+  },
+  "run_store_new_records_not_in_measured_list": 13,
+  "classifications": [
+    {
+      "part_number": "00001903405",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|317422825538|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "baulandocom",
+      "title": "STIHL Griff / Elastostart mit Anwerfseil 00001903405 Ø 3,0 mm",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/317422825538?_skw=STIHL&hash=item49e7dff042%3Ag%3AucgAAeSwr4do8MpL&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "00004400710",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|178174000775|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "alb-motorgeraete-schmiede.4.m.f",
+      "title": "Original Stihl / Viking Adapter Kabel 0000-440-0710 Neu",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/178174000775?_skw=STIHL&hash=item297bff7e87%3Ag%3AxEQAAOSw9zdcgjyM&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "00007913104",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|154971079177|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_04",
+      "seller_name": "mgz-mietpark",
+      "title": "AV-Element Stihl Feder hi.re. 0000 791 3104 (Griffrohr/Zylinder) Stihl MS 211 C",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/154971079177?_skw=STIHL&hash=item2414ff0209%3Ag%3AlSYAAOSwT-NnYdjG&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "00009581804",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|137879503152|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_02",
+      "seller_name": "clickonlinesales-cab",
+      "title": "New Stihl 0000 958 1804 Starter Rewind Rotor Washer Genuine OEM Service Part",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/137879503152?_skw=STIHL&hash=item201a424130%3Ag%3AmN4AAeSwgfhq4KUZ&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "00009970606",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|860046607974|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "baulandocom",
+      "title": "STIHL original Druckfeder für AutoCut 26-2 und C25-2 00009970606",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/860046607974?_skw=STIHL&hash=itemc83ec5c666%3Ag%3AGxwAAeSwNYVq0Kxl&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "00009972100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|136770644126|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "fox.bw.ltd",
+      "title": "Stihl 0000-997-2100 Druckfeder Original Stihl Teil",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/136770644126?_skw=STIHL&hash=item1fd82a689e%3Ag%3AxKUAAeSwXbRoifUS&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11060292300",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|376863600956|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "myparts.gr_1",
+      "title": "Myparts Cylinder Base Gasket for STIHL Chainsaw 070 090 090G MS720 # 11060292300",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/376863600956?_skw=STIHL&hash=item57bed2313c%3Ag%3AG58AAeSwinJpZ2I2&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11061820805",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|820069694134|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "sawparts78",
+      "title": "NOS OEM Stihl - - Lock Lever - Part #1106 182 0805 st15",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/820069694134?_skw=STIHL&hash=itembeeff67ab6%3Ag%3Ak-8AAeSw-MtqlZxr&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11061904600",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|137879541202|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_02",
+      "seller_name": "clickonlinesales-cab",
+      "title": "New Stihl 1106 190 4600 Friction Shoe Assembly Genuine OEM Service Part",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/137879541202?_skw=STIHL&hash=item201a42d5d2%3Ag%3AHwkAAeSw2l1q4Kfz&amdata=enc%3AAQALAAAA4Of5zIIojhOf%2BkQK%2Bxzjn7kt7VQJrIdJ%2B9V%2BFQHbufT9M1k3wzNxYULbsx02zb1Drai2%2BgQoYhOvTe0nS%2FHX4%2FgGDsDYUIXiM7hxo%2BdQ2W%2FhA2lV3f%2FYOWATasH7nuuzV9ol2%2Fxxtt7IkFxyFTcgF%2BtEi0BlMlWZij%2Bd9oQ0PWs%2B7D2ORYoU8ivtLkdftU%2F1kNfS6yQgps2iShSmPdB2I4OSxA0WGqss%2BZ01QrOHh4xvq%2BdsDYvlubPGn2ydV6Xsk%2BDy9ajchAnjh9FxXQen32BkPd6TrObUJvTDvysJu1gq&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11061959015",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|178174836199|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "alb-motorgeraete-schmiede.4.m.f",
+      "title": "Original Stihl Scheibe 1106 195 9015 Pas 070 Contra 3stck",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/178174836199?_skw=STIHL&hash=item297c0c3de7%3Ag%3AuFcAAeSwaSJn0rAK&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11080290500",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|377003090877|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "myparts.gr_1",
+      "title": "STIHL Genuine Crankcase Gasket for 08S TS350 TS360 BT360 pn 1108-029-0500",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/377003090877?_skw=STIHL&hash=item57c722a3bd%3Ag%3ATB8AAeSwJ4ZppVje&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11081401000",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|820070582747|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "sawparts78",
+      "title": "Stihl 08S Chainsaw Air Filter Nut Cover 1108 140 1000 OEM  st15",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/820070582747?_skw=STIHL&hash=itembef00409db%3Ag%3AfcgAAeSw9fJqleei&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11081628901",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|178174837793|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "alb-motorgeraete-schmiede.4.m.f",
+      "title": "Original Stihl Scheibe 1108 162 8901 Pas 08 ,08 S",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/178174837793?_skw=STIHL&hash=item297c0c4421%3Ag%3AP8IAAeSwkAZn0qOW&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11081820800",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|178180546707|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "alb-motorgeraete-schmiede.4.m.f",
+      "title": "Original Stihl Sperrhebel 1108 182 0800  Pas. 08/08 S",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/178180546707?_skw=STIHL&hash=item297c636093%3Ag%3AYUkAAOSw279nlMic&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11101219200",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|364122015178|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "westfallfarm",
+      "title": "Stihl Spindle OEM PN# 1110-121-9200 Fits 041AV 041FB 041G 045 050 051 056 075",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/364122015178?_skw=STIHL&hash=item54c75d05ca%3Ag%3A2fgAAOSwtUtj0GRl&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11101223200",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|175384289901|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "westfallfarm",
+      "title": "Stihl Torsion Spring OEM PN# 1110-122-3200 Fits 041AV 041FB 045 050 051 056 075",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/175384289901?_skw=STIHL&hash=item28d5b7e26d%3Ag%3AdjwAAOSwQcVi-jMV&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11106407100",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|326924115066|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_02",
+      "seller_name": "mountainofadeal",
+      "title": "Stihl 1110-640-7100 Genuine OEM Oil Pump Worm Gear For 041 Chainsaw",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/326924115066?_skw=STIHL&hash=item4c1e321c7a%3Ag%3AoYwAAeSwCUJpSar4&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11110292301",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|376863577450|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "myparts.gr_1",
+      "title": "Myparts Cylinder Base Gasket for STIHL 075 076 TS510 Chainsaw  pn 1111 029 2301",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/376863577450?_skw=STIHL&hash=item57bed1d56a%3Ag%3Ag1oAAeSwbUFpZ2FG&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11111291100",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|376863468902|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "myparts.gr_1",
+      "title": "Myparts Intake Carburetor Gasket for STIHL Chainsaw 041 AV 051 pn 1111-129-1100",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/376863468902?_skw=STIHL&hash=item57bed02d66%3Ag%3AZAYAAeSw93dpZ1hx&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11111484000",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|175380364013|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "westfallfarm",
+      "title": "Stihl Filter Housing Connector Strap OEM PN# 1111-148-4000 Fits 050, 051 0750 76",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/175380364013?_skw=STIHL&hash=item28d57bfaed%3Ag%3ASbYAAOSwl7pi9Pzz&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11111490602",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|316904380074|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "baulandocom",
+      "title": "STIHL Auspuffdichtung 11111490602 TS760, 075, 076",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/316904380074?_skw=STIHL&hash=item49c8f916aa%3Ag%3Apv0AAOSwGXRoPrSn&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11116402025",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|364621327599|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "westfallfarm",
+      "title": "Stihl Rim Sprocket .404-7T PN# 1111-640-2025 Fits 050 051 075 076 NOS",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/364621327599?_skw=STIHL&hash=item54e51fecef%3Ag%3AL7kAAOSw1ehlc5pK&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11117909900",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|376999108975|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "myparts.gr_1",
+      "title": "Shock Absorber suitable for STIHL 051 075 076 TS510 Chainsaws  pn 1111 790 9900",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/376999108975?_skw=STIHL&hash=item57c6e5e16f%3Ag%3AuFkAAeSwK1Bpo0Up&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11117909915",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|376999121098|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "myparts.gr_1",
+      "title": "Shock Absorber for STIHL Chainsaw models 051 075 076 TS510 FS20 pn 1111-790-9915",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/376999121098?_skw=STIHL&hash=item57c6e610ca%3Ag%3AzRIAAeSwODZpo0dJ&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11151490600",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|820122609176|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "sawparts78",
+      "title": "STIHL Muffler Exhaust Gasket BR350 BR430 BR450 1115-149-0600 Genuine OEM st17",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/820122609176?_skw=STIHL&hash=itembef31de618%3Ag%3AsNYAAeSwyXtqpuWa&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11166471806",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|154426131861|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_04",
+      "seller_name": "mgz-mietpark",
+      "title": "Stirnrad Stihl Vgl. Nr. 1116 647 1806 für Elektrosägen MSE 180 / MSE 180 C",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/154426131861?_skw=STIHL&hash=item23f483c595%3Ag%3AphYAAOSwenRnkN8c&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11171628906",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|175537539267|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "westfallfarm",
+      "title": "STIHL OEM Sealing Washer 1117-162-8906 Fits 038 048 MS380 MS381 Chainsaw NOS",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/175537539267?_skw=STIHL&hash=item28deda48c3%3Ag%3AOrEAAOSwUwNjnbm%7E&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11187916105",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|363956080306|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "westfallfarm",
+      "title": "Stihl Collar Pan Head Screw OEM PN 1118-791-6105 Fits 038, TS350, TS360",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/363956080306?_skw=STIHL&hash=item54bd790eb2%3Ag%3AYF8AAOSwD79jBWa4&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11200302009",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|224921014932|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_04",
+      "seller_name": "equipmentpartsforsale",
+      "title": "New OEM Piston Assembly 36mm for STIHL 010, 011 #1120 030 2009",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/224921014932?_skw=STIHL&hash=item345e565294%3Ag%3AKWQAAOSwZgtiRaE0&amdata=enc%3AAQALAAAA4Of5zIIojhOf%2BkQK%2Bxzjn7n67DQ7hoDIycZvoVxHXFKKHAFkv%2Fum2wG77CmCer3wWmhzsejeTY26aSi5G%2BB9iJ%2BkJ9HLhJl7jktOxoTp4RfanLfnSFNQ5iNLgLEBaVcImsHgSlWRj0YY%2FlDfsmy681GVmwXSZUj4sKOs4XT2N5A4uG1%2BLbIRxMMr%2FDV7VidrqqEUuq3SUydOLD%2FWnl94T8cW3fvzh3Fl0HOLFJIYuVmlM5NEtRc%2FsL4untDFEv28QslZsfNHUZ2%2FkWPC1bj3wUoThQCmEZo0j5n%2F5KEZmc8m&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11217916105",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|146413386580|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_02",
+      "seller_name": "balticforestandgarden",
+      "title": "OEM Genuine Buffer Screw STIHL 024 028 038 MS380 MS381 chainsaw 1121 791 6105",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/146413386580?_skw=STIHL&hash=item2216eafb54%3Ag%3AduEAAOSwLiRnD%7EuF&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11221200616",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|317106751170|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "baulandocom",
+      "title": "Original STIHL Vergaser WJ-65B 064, 066, MS640, 11221200616",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/317106751170?_skw=STIHL&hash=item49d50906c2%3Ag%3AZGwAAeSwPahof3tG&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11221820700",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|364093655886|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "westfallfarm",
+      "title": "Stihl Throttle Rod Grommet OEM PN# 1122-182-0700 Fits 064 066 MS640 MS650 MS660",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/364093655886?_skw=STIHL&hash=item54c5ac4b4e%3Ag%3ARz0AAOSwv69jrXoF&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11241821000",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|365312677160|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "westfallfarm",
+      "title": "Stihl Throttle Tigger OEM PN 1124-182-1000 for 084 088 MS880",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/365312677160?_skw=STIHL&hash=item550e551528%3Ag%3A8gsAAOSwem5ncT8Q&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11247909901",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|365286944132|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "westfallfarm",
+      "title": "Stihl Chainsaw Annular Buffer OEM PN 1124-790-9901 Fits 084 088 MS8800",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/365286944132?_skw=STIHL&hash=item550ccc6d84%3Ag%3AqxUAAOSw8XRnXW9V&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11251290500",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|376863629239|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "myparts.gr_1",
+      "title": "Intake Carburetor Gasket for STIHL 034 SR430 SR450 BR450 Chainsaw 11251290500",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/376863629239?_skw=STIHL&hash=item57bed29fb7%3Ag%3AG-IAAeSw8nNpZ2Pi&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11297901016",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|254062748071|553410696295",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "com-merce",
+      "title": "Stihl Griffgehäuse Motorsäge MS 200, Gasgriffgehäuse Kettensäge ( 1129 790 1016",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/254062748071?_skw=STIHL&hash=item3b2751e1a7%3Ag%3AYgAAAOSwdGZcN1ta&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11321290900",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|376807419787|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "myparts.gr_1",
+      "title": "Myparts Intake Cylinder Gasket for STIHL Chainsaw 019 MS190T MS191T 11321290900",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/376807419787?_skw=STIHL&hash=item57bb78ef8b%3Ag%3AkuwAAeSwqBtpTo1h&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11321290910",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|376864407695|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "myparts.gr_1",
+      "title": "Intake Carburetor Gasket for STIHL 019 MS190T MS191T Chainsaw pn 11321290910",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/376864407695?_skw=STIHL&hash=item57bede808f%3Ag%3AS5wAAeSwyQlpZ6CS&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11336472400",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|820122587136|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "sawparts78",
+      "title": "Stihl MS270, MS271, MS280, MS291, Oil Pump Spring 1133-647-2400 Genuine OEMst17",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/820122587136?_skw=STIHL&hash=itembef31d9000%3Ag%3AmGsAAeSwkOJqpuME&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11371201606",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|314909482558|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "baulandocom",
+      "title": "STIHL original Luftfilter 11371201606 MS 193c,194c 11371201606",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/314909482558?_skw=STIHL&hash=item4952115e3e%3Ag%3ABCoAAOSwwa5ndBqj&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11377911701",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|227153171159|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null,
+      "batch_id": "p109i_live_02",
+      "seller_name": "mountainofadeal",
+      "title": "STIHL MS192 OEM Chainsaw Handlebar Assembly 1137 791 1701",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/227153171159?_skw=STIHL&hash=item34e36252d7%3Ag%3AGnwAAeSwEDFpVB0r&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11391820900",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|820127375299|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "sawparts78",
+      "title": "Genuine OEM Stihl 1139-182-0900 SWITCH SHAFT MS171, MS181, MS211 st19",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/820127375299?_skw=STIHL&hash=itembef3669fc3%3Ag%3AE7sAAeSwFXdqqGFE&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11400300401",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|315198786163|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "baulandocom",
+      "title": "STIHL original Kurbelwelle MS311, MS391 11400300401",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/315198786163?_skw=STIHL&hash=item49634fca73%3Ag%3AJfYAAOSwtN5nc%7EOX&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11430801618",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|252848728983|558369332497",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "com-merce",
+      "title": "Stihl Haube Motorhaube Motorabdeckung Motorsäge MS 241 C-M 1143 080 1618",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/252848728983?_skw=STIHL&hash=item3adef56b97%3Ag%3AJ18AAeSwRHhq5w1c&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11451290901",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|389370231674|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "hatch4045",
+      "title": "Stihl Gasket MS201 TC-M OEM MS 201TC-M 1145-129-0901 #GM-R4A3",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/389370231674?_skw=STIHL+1145+129+0901&hash=item5aa8463b7a%3Ag%3ArQQAAeSwyIJpPq2t&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7nRDanmmaj%2BuWyv%2F9zQWzPFUvGxJENn33ljXjWXp8OL7jFdpVw9dmRW9R6YBxnqexuoejELTtQW%2BJyr%2FHKwJLGDfQMbF2%2FtTlJCkzz%2FmlynUTOZ0LEaWZZxZHz7uZSDfv%2BQYDisk4BVmGaBjE63YgScBee5cl00OIiEIcVI3hQB%2BZSkmj5wDf8JpxgxVRcApBMJ0lg3fQiy4RgSEh%2FsEJB7L3PK4usrWmJ9MnxWXphmdUMfD6llS1jh5Zx%2B9LN%2F%2BR8nJpnL5JtqPcQu1sbQo0KwsGYa40wTusoq2sJbpA%2F2WQ%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "11466402004",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|175919609221|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "mari19892010",
+      "title": "Stihl OEM Spur Sprocket 1/4\" Picco 8T MS150TC MS 150 151  1146-640-2004/Bin 029",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/175919609221?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050"
+      }
+    },
+    {
+      "part_number": "12066479401",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|364191609588|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "westfallfarm",
+      "title": "Stihl Delivery Hose OEM PN# 1206-647-9401 Fits E14 E20 E220 MSE220 MSE220C",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/364191609588?_skw=STIHL&hash=item54cb82f2f4%3Ag%3A8LoAAOSwfgZkG5tS&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "12074350300",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|364055405662|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "westfallfarm",
+      "title": "Stihl OEM PN# 1207-435-0300 Switch Fits E20 E220 MSE 220 Refurbished and Tested",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/364055405662?_skw=STIHL&hash=item54c364a45e%3Ag%3AY74AAOSwIJljer1G&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "12096407500",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|372190175803|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "com-merce",
+      "title": "Stihl org. Zahnrad, Kettenrad Ritzel MSE 250 Elektrosäge ( 1209 640 7500",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/372190175803?_skw=STIHL&hash=item56a843623b%3Ag%3AwKAAAOSwCU1Y0rrB&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "30030006313",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|354081667482|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_04",
+      "seller_name": "equipmentpartsforsale",
+      "title": "Genuine OEM Stihl 3003-000-6313 16\" Rollomatic E Chainsaw Bar",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/354081667482?_skw=STIHL&hash=item5270e9799a%3Ag%3Ao7sAAOSwzd1ikVy6&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "40027104321",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|318520020179|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "baulandocom",
+      "title": "STIHL Mähkopf AutoCut 27-2 - Spule 40027104321 mit Faden",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/318520020179?_skw=STIHL&hash=item4a2945ccd3%3Ag%3ArY4AAeSwSgNqQocg&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "40027133012",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|318757433340|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "baulandocom",
+      "title": "STIHL Mähkopf AutoCut 27-2 - Spule 40027133012",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/318757433340?_skw=STIHL&hash=item4a376c6ffc%3Ag%3A0vgAAeSwXeFqho6X&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "40027136801",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|137242414013|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_02",
+      "seller_name": "clickonlinesales-cab",
+      "title": "NOB Stihl 4002-713-6801 Collar Nut 40027136801 Genuine OEM Service Part",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/137242414013?_skw=STIHL&hash=item1ff4490bbd%3Ag%3AVCsAAeSw7LZp5ib0&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "40027138307",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|318472523208|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "baulandocom",
+      "title": "STIHL original Fadenführung AutoCut 36-2 46-2 56-2 - Hülse 40027138307",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/318472523208?_skw=STIHL&hash=item4a26710dc8%3Ag%3AmyEAAeSwwNtqM9bF&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "40027139712",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|318814460434|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "baulandocom",
+      "title": "STIHL Unterteil AutoCut 27-2 - Deckel 40027139712",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/318814460434?_skw=STIHL&hash=item4a3ad29a12%3Ag%3AVJYAAeSww-FqmAsY&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "40027406900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|254222420281|553612844225",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "com-merce",
+      "title": "Stihl Mähkopf Autocut C 26-2 Spuleneinsatz Ersatzspule Spule 4002 740 6900",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/254222420281?_skw=STIHL&hash=item3b30d64939%3Ag%3AFPIAAOSwC-tZ93F%7E&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "40037104310",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|317109698739|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "baulandocom",
+      "title": "STIHL Spuleneinsatz mit Faden für Autocut 36-2, 46-2, 56-2 40037104310",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/317109698739?_skw=STIHL&hash=item49d53600b3%3Ag%3A1ZgAAeSw7apogKuO&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "40037109601",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|317778969201|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "baulandocom",
+      "title": "STIHL original Fadenkopf AutoCut 46-2 - Oberteil / Gehäuse 40037109601",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/317778969201?_skw=STIHL&hash=item49fd1a4271%3Ag%3ACRMAAeSwzahpbi0m&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "40047104304",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|154378716102|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_04",
+      "seller_name": "mgz-mietpark",
+      "title": "Fadenspule Fadenkassette Stihl Vgl.-Nr. 4004 710 4304 f.Elektrotrimmer FE 55",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/154378716102?_skw=STIHL&hash=item23f1b043c6%3Ag%3AQNIAAOSwmZlnl0up&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "40067104003",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|860196459657|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "baulandocom",
+      "title": "STIHL Fadenkopf AutoCut C6-2 - Verschlusskappe 40067104003 Mähkopf C 6-2",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/860196459657?_skw=STIHL&hash=itemc847b45489%3Ag%3AHtwAAeSwbN1rD-7f&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "40067136800",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|145147150766|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "fox.bw.ltd",
+      "title": "Stihl 4006-713-6800 Bundmutter Original Stihl Teil",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/145147150766?_skw=STIHL&hash=item21cb71c1ae%3Ag%3AYsgAAOSwzKpkkXC7&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "40069973100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|318260220833|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "baulandocom",
+      "title": "STIHL Fadenkopf AutoCut C6-2 - Druckfeder 40069973100",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/318260220833?_skw=STIHL&hash=item4a19c993a1%3Ag%3AGasAAeSwntxp-3Q-&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "41160201203",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|257620635194|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "com-merce",
+      "title": "Stihl org. Zylinder + Kolben Rep-Satz FS 360 / 44mm 4116 020 1203 %%%",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/257620635194?_skw=STIHL&hash=item3bfb62ee3a%3Ag%3AXrwAAeSwAzZqVeOt&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "41160292305",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|376807124700|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "myparts.gr_1",
+      "title": "Cylinder Base Gasket for STIHL Brushcutter FS360 FS420 FS500 pn 4116-029-2305",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/376807124700?_skw=STIHL&hash=item57bb746edc%3Ag%3APboAAeSwm71pTmVQ&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "41190290500",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|133608242262|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "fox.bw.ltd",
+      "title": "4119-029-0500 Dichtung Original Stihl Teil",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/133608242262?_skw=STIHL&hash=item1f1babfc56%3Ag%3AU0gAAOSw2slf2jbt&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "41190292300",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|376807318105|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "myparts.gr_1",
+      "title": "Cylinder Base Gasket for STIHL Brushcutter FS160 FS180 FS220 pn 41190292300",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/376807318105?_skw=STIHL&hash=item57bb776259%3Ag%3AjC8AAeSw7ydpTn7h&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "41230292300",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|376863756395|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "myparts.gr_1",
+      "title": "Cylinder Base Gasket for STIHL FS48 FS52 FS56 FS62 FS66 Brushcutter 41230292300",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/376863756395?_skw=STIHL&hash=item57bed4906b%3Ag%3AB0YAAeSwh45pZ22Z&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "41237172800",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|176014598921|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "westfallfarm",
+      "title": "Stihl OEM Gear Head Box Guard Cover PN# 4123-717-2800 Fits FS62 FS66",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/176014598921?_skw=STIHL&hash=item28fb49a309%3Ag%3ATxkAAOSwz2FlSPkF&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "41280292300",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|376807258246|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "myparts.gr_1",
+      "title": "Cylinder Base Gasket for STIHL Brushcutter FS400 FS450 FS480 pn 4128 029 2300",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/376807258246?_skw=STIHL&hash=item57bb767886%3Ag%3Ahm4AAeSwo0tpTnlT&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "41290292300",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|376807169656|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "myparts.gr_1",
+      "title": "Cylinder Base Gasket for STIHL Brushcutter FS106 FR106 BT106 pn 4129 029 2300",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/376807169656?_skw=STIHL&hash=item57bb751e78%3Ag%3ACPEAAeSwlklpTmu0&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "41301951600",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|364108719714|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "westfallfarm",
+      "title": "Stihl Rewind Spring OEM PN# 4130-195-1600 Fits FC44 FS36 FS40 FS44",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/364108719714?_skw=STIHL&hash=item54c6922662%3Ag%3A1wcAAOSwP8xjwFd2&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "41304300200",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|146978913098|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "fox.bw.ltd",
+      "title": "Stihl 4130-430-0200 Stoppschalter Original Stihl Teil",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/146978913098?_skw=STIHL&hash=item2238a03b4a%3Ag%3Aj1QAAOSwPSBkhtnD&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "41307106701",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|364095981671|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "westfallfarm",
+      "title": "Stihl Hose Clamp OEM PN# 4130-710-6701 Fits FC44 FE55 FS36 FS40 FS44 FS72 FS74",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/364095981671?_skw=STIHL&hash=item54c5cfc867%3Ag%3A8JoAAOSwKyljsLe5&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "41387119002",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|227623858037|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_02",
+      "seller_name": "lute1207",
+      "title": "STIHL OEM Ring for Pole Saw HT 73 75 101 131-  4138 711 9002",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/227623858037?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050"
+      }
+    },
+    {
+      "part_number": "41401629101",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|146837369524|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_02",
+      "seller_name": "balticforestandgarden",
+      "title": "Genuine Spacer Sleeve STIHL FS45 FS46 FS55 brushcutter 4140 162 9101",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/146837369524?_skw=STIHL&hash=item22303072b4%3Ag%3AQ8sAAOSwVYZnI6N2&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "41401904013",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|224975658594|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_04",
+      "seller_name": "equipmentpartsforsale",
+      "title": "Genuine OEM STIHL Rewind Starter Brushcutters #4140 190 4013",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/224975658594?_skw=STIHL&hash=item3461981e62%3Ag%3A3XAAAOSwirlidLJT&amdata=enc%3AAQALAAAA4Of5zIIojhOf%2BkQK%2Bxzjn7kxjI3MitYxvygZYjOFZychfhmbOz2DKwS%2FZuAdGutGF3aDzoke05z67FHa1b%2FYN84x4d85WAw3UdCbdYOOZMyps7zsae8hEwk80JAuKbIds1QOphBHNIzG9f4q0QbXRSBLQO1Jd5SiP%2FjSkhZL6OtaCXhrU1FCBHCPj0%2FzyVrO9mGBmRmRwU8Cq7vuQ1IdRu4HFnznoWquhFg%2FoEGsAI%2B7ubbg5l1knk2Dyuh3ZwWhIBlS%2FI7uY44SOB1nXXUdrlngG%2BZ5bo6O6ZCbS72lf4R3&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "41407919100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|178180564982|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "alb-motorgeraete-schmiede.4.m.f",
+      "title": "Original Stihl Distanzstück 4140 791 9100",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/178180564982?_skw=STIHL&hash=item297c63a7f6%3Ag%3AhOIAAOSw1KZnlLMw&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "41441218900",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|224901425081|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null,
+      "batch_id": "p109i_live_04",
+      "seller_name": "equipmentpartsforsale",
+      "title": "New OEM Pin for STIHL FS70C, FS70R, FS70RC, FS56, FS56C #4144 121 8900",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/224901425081?_skw=STIHL&hash=item345d2b67b9%3Ag%3AbsEAAOSwFNBiOyH0&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "41470292300",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|860112738920|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "baulandocom",
+      "title": "STIHL original Zylinderdichtung 41470292300  FS 240 260 360 410 460 C",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/860112738920?_skw=STIHL&hash=itemc842b6da68%3Ag%3AbPcAAeSw6INq6zwI&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "41480292300",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|315702789232|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "baulandocom",
+      "title": "STIHL original Zylinderdichtung 41480292300  FS 490 510 560 FS490 FS510 FS560 C ",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/315702789232?_skw=STIHL&hash=item49815a4470%3Ag%3AfNMAAOSwk3dnc%7EtT&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "41481290901",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|376863662206|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "myparts.gr_1",
+      "title": "Myparts Intake Gasket for STIHL Brushcutter FS490C FS510C FS560C   4148 129 0901",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/376863662206?_skw=STIHL&hash=item57bed3207e%3Ag%3Al2sAAeSwzahpZ2Ss&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "41490292301",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|376863705678|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "myparts.gr_1",
+      "title": "STIHL Genuine Cylinder Base Gasket HL91 HL92 HL94 FS94 SP92C pn 4149 029 2301",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/376863705678?_skw=STIHL&hash=item57bed3ca4e%3Ag%3AM28AAeSwDGNpZ2dk&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "41491290901",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|376863729283|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "myparts.gr_1",
+      "title": "Myparts Carburetor Intake Gasket for STIHL HL91 HL92 HL94 FS94 SP92C 41491290901",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/376863729283?_skw=STIHL&hash=item57bed42683%3Ag%3AWtEAAeSwUtFpZ2qw&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "41491822801",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|226563627151|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_02",
+      "seller_name": "mountainofadeal",
+      "title": "Genuine STIHL Stop Switch Lever FS91R FS94R FS111R FS131R 4149-182-2801 OEM",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/226563627151?_skw=STIHL&hash=item34c03e988f%3Ag%3A6HwAAOSworVnk%7EdO&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "41801290905",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|376863495805|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "myparts.gr_1",
+      "title": "Myparts Intake Carburetor Gasket for STIHL Brushcutter FS310 pn 4180 129 0905",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/376863495805?_skw=STIHL&hash=item57bed0967d%3Ag%3AjaEAAeSwEdBpZ1sH&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "41801290907",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|376863744394|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "myparts.gr_1",
+      "title": "Myparts Carburetor Intake Gasket for STIHL KM91 KM111 HT102 HT103 # 41801290907",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/376863744394?_skw=STIHL&hash=item57bed4618a%3Ag%3ABzUAAeSwZAVpZ2uc&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "41801402807",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|325972499250|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_02",
+      "seller_name": "mountainofadeal",
+      "title": "Stihl Genuine OEM Air Filter Housing 4180 140 2807",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/325972499250?_skw=STIHL&hash=item4be5799b32%3Ag%3AIzUAAOSw2nplqAxZ&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "41807901304",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|227320623666|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_02",
+      "seller_name": "lute1207",
+      "title": "OEM stihl throttle lever control handle FS90R FS110R 4180 790 1304",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/227320623666?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050"
+      }
+    },
+    {
+      "part_number": "42011400607",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|820325784567|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "sawparts78",
+      "title": "NEW OEM 42011400607 STIHL MUFFLER st24",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/820325784567?_skw=STIHL&hash=itembeff3a1bf7%3Ag%3AZh0AAeSw12lq7mFj&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42011410500",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|820328171741|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "sawparts78",
+      "title": "OEM Stihl Air Filter Element Cover TS08 TS08S TS350 Saws (4201 141 0500) st27",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/820328171741?_skw=STIHL&hash=itembeff5e88dd%3Ag%3AxUsAAeSwhItq7029&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42011411500",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|820122522387|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "sawparts78",
+      "title": "OEM STIHL MUFFLER EXHAUST FLANGE 4201-141-1500 TS 08S TS350 AVE TS360 BT360 st17",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/820122522387?_skw=STIHL&hash=itembef31c9313%3Ag%3Ax0YAAeSw6Blqpt0F&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42011411900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|136770644098|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "fox.bw.ltd",
+      "title": "Stihl 4201-141-1900 Adapter Original Stihl Teil",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/136770644098?_skw=STIHL&hash=item1fd82a6882%3Ag%3A6ewAAeSw%7EFRo34n0&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42011801101",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|178174830220|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "alb-motorgeraete-schmiede.4.m.f",
+      "title": "Original Stihl Gaszug 4201-180-1101",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/178174830220?_skw=STIHL&hash=item297c0c268c%3Ag%3A%7EbIAAeSw8bpn0r3U&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42011821000",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|820069696763|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "sawparts78",
+      "title": "NEW OEM STIHL TS350 AVE TS360 THROTTLE TRIGGER LEVER 4201 182 1000 st15",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/820069696763?_skw=STIHL&hash=itembeeff684fb%3Ag%3AN-IAAeSw6wNqlZ0o&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42011824500",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|820056070009|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "sawparts78",
+      "title": "Stihl OEM TS350 TS360 Concrete Saw Torsion Spring 4201 182 4500 st12",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/820056070009?_skw=STIHL&hash=itembeef269779%3Ag%3ANDMAAeSwl01qkNrO&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42016701700",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|820325827341|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "sawparts78",
+      "title": "Water Quick Connector 4201-670-1700 For Stihl TS350 TS400 TS410 TS420 st24",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/820325827341?_skw=STIHL&hash=itembeff3ac30d%3Ag%3AdnkAAeSwsNlq7maR&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42016701705",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|820066245230|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "sawparts78",
+      "title": "STIHL TS350 AVE TS360 TS400 TS460 TS510 TS760 COUPLING SLEEVE 4201 670 1705 st12",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/820066245230?_skw=STIHL&hash=itembeefc1da6e%3Ag%3AZBAAAeSwaclqkK3H&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42017088401",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|147401163469|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_02",
+      "seller_name": "clickonlinesales-cab",
+      "title": "New Stihl 4201-708-8401 Hex Head Screw Genuine OEM Replacement Part",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/147401163469?_skw=STIHL&hash=item2251cb42cd%3Ag%3Atm8AAeSwNk5qP-gV&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42017909302",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|820325628825|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "sawparts78",
+      "title": "(2) Stihl Rubber Buffer 4201 790 9302 Genuine OEM New st23",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/820325628825?_skw=STIHL&hash=itembeff37bb99%3Ag%3ADLoAAeSw12lq7lRV&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42027010900",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|820458030816|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "sawparts78",
+      "title": "GENUINE NOS STIHL CONTAINER TANK CAP MIST BLOWER DISC CUTTER 4202 701 0900 Belt",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/820458030816?_skw=STIHL&hash=itembf071c06e0%3Ag%3ADYMAAeSw2IJrGWvd&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42030292300",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|376863761702|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "myparts.gr_1",
+      "title": "Myparts Cylinder Base Gasket for STIHL Chainsaw SR320 SR400 BR320 4203 029 2300",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/376863761702?_skw=STIHL&hash=item57bed4a526%3Ag%3AVh0AAeSwCMlpZ25x&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42031290900",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|820122214411|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "sawparts78",
+      "title": "oem Stihl  BR320 ,380 ,400 ,420 SR340,400 ,420 Carburetor Gasket 4203-129-0900",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/820122214411?_skw=STIHL&hash=itembef317e00b%3Ag%3AM34AAeSwmXNqpr7G&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42031821003",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|147627752241|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_02",
+      "seller_name": "clickonlinesales-cab",
+      "title": "New Stihl 4203 182 1003 Throttle Trigger Genuine OEM Service  Part",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/147627752241?_skw=STIHL&hash=item225f4cbb31%3Ag%3AqOMAAeSwPQVqyPan&amdata=enc%3AAQALAAAA4Of5zIIojhOf%2BkQK%2Bxzjn7ndUPIIUMhykcfrDwPioZNv20%2FtoZzM%2B6ltwz7XwAzdUImEHDwa51Y1iRiQx8Wd881uCdHl3cwJHl088HhpnAFUwR764fCbeCs9ey8PFVVr3XoBKcV%2BB8cwVy5LvmuZed7bopEBri%2Bg5ouM1B5ZM40gHQqvKpkq4H7yCclbz5cPn23AODqJvZhye1sP6bNgYsBCOLycvTYduXJeJ%2FupMcT%2FOZ196ZxW5KxTlxPzWUNgXWVAKILvOZSQjnH7g3BSlR82ZYQd7eWLUreWmpdKOVr1&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42037004104",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|224885986560|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_04",
+      "seller_name": "equipmentpartsforsale",
+      "title": "STIHL OEM Leaf Blower Inner Fan Housing #4203 700 4104",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/224885986560?_skw=STIHL&hash=item345c3fd500%3Ag%3AjYgAAOSw10JiKokY&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42037061100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|227153033865|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_02",
+      "seller_name": "harrim0158",
+      "title": "Original Stihl Halteplatte PT NO 4203 706 1100 NEU",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/227153033865?_skw=STIHL&hash=item34e3603a89%3Ag%3AXqsAAeSwPq9pUrSC&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42057083000",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|820325495524|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "sawparts78",
+      "title": "Stihl Thrust Washer 4205 708 3000 st22",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/820325495524?_skw=STIHL&hash=itembeff35b2e4%3Ag%3AYjUAAeSwJaBq7kid&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42057913902",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|147162035071|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_02",
+      "seller_name": "balticforestandgarden",
+      "title": "Genuine Support STIHL TS350 TS360 TS400 TS460 TS510 TS760 Cutter 4205 791 3902",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/147162035071?_skw=STIHL&hash=item22438a737f%3Ag%3AwooAAeSwiKBpl0ea&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42210292300",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|376807238651|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "myparts.gr_1",
+      "title": "Myparts Cylinder Base Gasket for STIHL TS460 Chainsaw  pn 4221 029 2300",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/376807238651?_skw=STIHL&hash=item57bb762bfb%3Ag%3ARx4AAeSwjMJpTngW&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42211290903",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|820122429791|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "sawparts78",
+      "title": "OEM Stihl Carburetor Gasket fits TS400 cut-off concrete saws 4221-129-0903 st17",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/820122429791?_skw=STIHL&hash=itembef31b295f%3Ag%3ATZoAAeSwRrRqptQl&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42211409500",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|224980973592|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_04",
+      "seller_name": "equipmentpartsforsale",
+      "title": "Genuine OEM STIHL Slotted Nut #4221 140 9500",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/224980973592?_skw=STIHL&hash=item3461e93818%3Ag%3AJFAAAOSwmNNieSM%7E&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42216600400",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|147162043989|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_02",
+      "seller_name": "balticforestandgarden",
+      "title": "Genuine Belt Tensioner STIHL TS400 TS460 Cutter 4221 660 0400",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/147162043989?_skw=STIHL&hash=item22438a9655%3Ag%3Ap7wAAeSwh79pl0n0&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42216642100",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|820422042983|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "sawparts78",
+      "title": "NEW OEM STIHL BELT TENSIONER CLAMPING LEVER 4221-664-2100 FITS TS400 TS460 —st28",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/820422042983?_skw=STIHL&hash=itembf04f6e567%3Ag%3AfWcAAeSwjwxrDujL&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42230292301",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|376863880465|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "myparts.gr_1",
+      "title": "STIHL Genuine Cylinder Base Gasket TS400 Concrete Saw OEM pn 4223 029 2301",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/376863880465?_skw=STIHL&hash=item57bed67511%3Ag%3AylIAAeSwXy9pZ3gk&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42230803100",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|820463680945|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "sawparts78",
+      "title": "Genuine STIHL TS400 CUTQUIK FAN Cover 422 3080 3100 New 42230803100",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/820463680945?_skw=STIHL&hash=itembf07723db1%3Ag%3APYkAAeSwtHRrGx99&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42231419000",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|137289743273|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_02",
+      "seller_name": "clickonlinesales-cab",
+      "title": "New Stihl 4223 141 9000 Fire Screen Spark Arrester Genuine OEM Replacement Part",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/137289743273?_skw=STIHL&hash=item1ff71b3ba9%3Ag%3AWssAAeSwQ5pp%7EICo&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42234351100",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|147542169956|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_02",
+      "seller_name": "clickonlinesales-cab",
+      "title": "New Stihl 4223 435 1100 Shut Down Rod Genuine OEM Replacement Part",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/147542169956?_skw=STIHL&hash=item225a32d964%3Ag%3ALeoAAeSwk1Jqlt3V&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42237002500",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|224355753282|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_02",
+      "seller_name": "mountainofadeal",
+      "title": "STIHL Genuine OEM TS400 Clutch Pulley With Bearing 4223 700 2500 Sealed ",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/224355753282?_skw=STIHL&hash=item343ca51d42%3Ag%3AvZMAAOSwJTNgLXKo&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42237901750",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|820458056283|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "sawparts78",
+      "title": "GENUINE OEM STIHL HANDLEBAR HANDLE BAR GRIP 4223-790-1750 FITS TS400 —Belt",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/820458056283?_skw=STIHL&hash=itembf071c6a5b%3Ag%3AyZ4AAeSwFHdrGW0Q&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42240071012",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|318054091760|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_02",
+      "seller_name": "tool_master",
+      "title": "STIHL Original TS700 TS800 Dichtungs- und Dichtungssatz # 4224 007 1012; 4224-007-1012",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/318054091760?_skw=STIHL&hash=item4a0d804bf0%3Ag%3Ah7cAAeSw33xpwt%7EB&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42240292300",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|147401082397|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_02",
+      "seller_name": "clickonlinesales-cab",
+      "title": "New Stihl 4224 029 2300 Cylinder Base Gasket Genuine OEM Replacement Part",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/147401082397?_skw=STIHL&hash=item2251ca061d%3Ag%3Aw8sAAeSwIwJqP9o0&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42244001200",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|372733093175|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "com-merce",
+      "title": "Stihl Schwungrad Trennschleifer TS 700, bis Bj. 2006 ( 4224 400 1200 %%% 26",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/372733093175?_skw=STIHL&hash=item56c89fa537%3Ag%3AI1MAAOSwi8xaAx6w&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42247008110",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|820458018967|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "sawparts78",
+      "title": "STIHL 4224 700 8110 BLADE GUARD DEFLECTOR  oem new",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/820458018967?_skw=STIHL&hash=itembf071bd897%3Ag%3ABtgAAeSw-xtrGWsd&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42261223900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|178182876287|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "alb-motorgeraete-schmiede.4.m.f",
+      "title": "Stihl Winkelstutzen 42261223900",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/178182876287?_skw=STIHL&hash=item297c86ec7f%3Ag%3AOcsAAOSwuU1k5L4Q&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42266490300",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|376863776498|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "myparts.gr_1",
+      "title": "Myparts Gear Case Gasket for STIHL HS72 HS74 HS76 Hedge trimmer 4226 649 0300",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/376863776498?_skw=STIHL&hash=item57bed4def2%3Ag%3A9vQAAeSwNEhpZ2-k&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42277015000",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|306159605775|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_03",
+      "seller_name": "chanc-swans",
+      "title": "1 Stihl 4227 701 5000 Screw",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/306159605775?_skw=STIHL&hash=item474888d80f%3Ag%3AyfoAAeSwX7NnyJ8I&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42279671501",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|226525176691|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null,
+      "batch_id": "p109i_live_02",
+      "seller_name": "mountainofadeal",
+      "title": "OEM STIHL MODEL NAME PLATE DECAL STICKER FOR BG75 4227-967-1501 Lot Of 3",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/226525176691?_skw=STIHL&hash=item34bdf3e373%3Ag%3AJ50AAOSw9gxndvyL&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42291211601",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|227155483806|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_02",
+      "seller_name": "harrim0158",
+      "title": "ORIGINAL STIHL DISTANZFLANSCH PT NO 4229 121 1601 GEBRAUCHT passend für verschiedene Modelle",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/227155483806?_skw=STIHL&hash=item34e3859c9e%3Ag%3AblwAAeSwdB9pVTW7&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42291223000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|146744660737|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "fox.bw.ltd",
+      "title": "Stihl 4229-122-3000 Feder Original Stihl Teil",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/146744660737?_skw=STIHL&hash=item222aa9d301%3Ag%3AOhkAAOSwfvZmQ0Hi&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42297010613",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|373513065221|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "com-merce",
+      "title": "Stihl Gebläsegehäuse Blasgerät BG 45 46, 65 / SH 55, 85 ( 4229 701 0613",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/373513065221?_skw=STIHL&hash=item56f71d1305%3Ag%3ABdcAAOSwHG9aqqCL&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42297166800",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|146744660742|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "fox.bw.ltd",
+      "title": "Stihl 4229-716-6800 Bundschraube Original Stihl Teil",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/146744660742?_skw=STIHL&hash=item222aa9d306%3Ag%3AoxEAAOSwpx1mQzuy&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42297407100",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|326408299659|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null,
+      "batch_id": "p109i_live_02",
+      "seller_name": "mountainofadeal",
+      "title": "OEM STIHL ANTI-STATIC GROUND WIRE 4229-740-7100 BG45 BG46 BG65 SH55",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/326408299659?_skw=STIHL&hash=item4bff73648b%3Ag%3ATqAAAOSwAmBniYAO&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42306413110",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|146978902061|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "fox.bw.ltd",
+      "title": "Stihl 4230-641-3110 Feder Original Stihl Teil",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/146978902061?_skw=STIHL&hash=item2238a0102d%3Ag%3AuWUAAeSwCzdoifa%7E&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42306429010",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|146978902113|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "fox.bw.ltd",
+      "title": "Stihl 4230-642-9010 Schraubhülse Original Stihl Teil",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/146978902113?_skw=STIHL&hash=item2238a01061%3Ag%3A6v8AAeSwpKloigaG&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42306490303",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|376863486557|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "myparts.gr_1",
+      "title": "Myparts Gear Case Gasket for STIHL FH-KM HL-KM Hedge trimmer pn 4230 649 0303",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/376863486557?_skw=STIHL&hash=item57bed0725d%3Ag%3A5AkAAeSwqWBpZ1o-&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42376414601",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|354927379216|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_04",
+      "seller_name": "equipmentpartsforsale",
+      "title": "STIHL OEM 4237 641 4601 Guide 600mm / 24 inch T for HS81R HS81RC NOS",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/354927379216?_skw=STIHL&hash=item52a3520310%3Ag%3AcvQAAOSwDDBkth2F&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42376490300",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|146978902093|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "fox.bw.ltd",
+      "title": "Stihl 4237-649-0300 Dichtung Original Stihl Teil",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/146978902093?_skw=STIHL&hash=item2238a0104d%3Ag%3AJBUAAeSwPCxoi0DC&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42377105911",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|156055703570|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_04",
+      "seller_name": "mgz-mietpark",
+      "title": "Messer Stihl 600 mm (Satz Schneideinrichtung) Vgl.Nr.4237 710 5911 f.HS 81 R-Z",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/156055703570?_skw=STIHL&hash=item2455a51012%3Ag%3A3aUAAeSwavlow-3z&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42377105912",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|156056540277|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_04",
+      "seller_name": "mgz-mietpark",
+      "title": "Messer Stihl 750 mm (Satz Schneideinrichtung) Vgl.Nr.4237 710 5912 f.HS 81 R-Z",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/156056540277?_skw=STIHL&hash=item2455b1d475%3Ag%3ARz0AAOSwVihnO0jV&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42377105914",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|315743611973|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "baulandocom",
+      "title": "STIHL Schneideinrichtung HS81 HS82 T TC 600 mm 42377105914 Messersatz",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/315743611973?_skw=STIHL&hash=item4983c92c45%3Ag%3AcGEAAOSwgPxndAOo&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42377105915",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|166593697889|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_04",
+      "seller_name": "mgz-mietpark",
+      "title": "Messer Stihl 750 mm (Satz Schneideinrichtung) Vgl.Nr.4237 710 5915 f.HS 81 T-Z",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/166593697889?_skw=STIHL&hash=item26c9c21861%3Ag%3AUu4AAOSwEJxnl1Vo&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42377112500",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|297068767603|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_03",
+      "seller_name": "chanc-swans",
+      "title": "STIHL 4237 711 2500 Cutter Blade Sleeve OEM",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/297068767603?_skw=STIHL&hash=item452aada973%3Ag%3AoccAAeSwuMVnwgJ8&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42377112501",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|317385793040|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "baulandocom",
+      "title": "STIHL Hülse 42377112501",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/317385793040?_skw=STIHL&hash=item49e5aade10%3Ag%3A%7EtIAAeSwEGZo5hdp&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42383532701",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|820325844710|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "sawparts78",
+      "title": "Fuel Hose Connector for Stihl TS410 TS420 TS440 Replaces 4238-353-2701 st25",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/820325844710?_skw=STIHL&hash=itembeff3b06e6%3Ag%3AiZ0AAeSwsNlq7miK&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42417004102",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|372478987100|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "com-merce",
+      "title": "Stihl Gebläsegehäuse außen Saughäcksler Blasgerät SH 56, 86 ( 4241 700 4102",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/372478987100?_skw=STIHL&hash=item56b97a4b5c%3Ag%3ADsQAAOSwyEdb0uNr&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42417004104",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|256200127105|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "com-merce",
+      "title": "Stihl Gebläsegehäuse außen leise Blasgerät BG 66, SH 66 ( 4241 700 4104",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/256200127105?_skw=STIHL&hash=item3ba6b7b281%3Ag%3AcZMAAOSwlEtfbFPg&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42420802104",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|254802249810|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "com-merce",
+      "title": "Stihl Starter Anwerfvorrichtung Heckenschere HS 46, 56 standard 4242 080 2104",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/254802249810?_skw=STIHL&hash=item3b5365c852%3Ag%3AF%7EYAAOSwfw5fz7hm&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42426414901",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|306150273852|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_03",
+      "seller_name": "chanc-swans",
+      "title": "Stihl Hs56 C Blade Sleeve Spacer Oem Original 4242 641 4901",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/306150273852?_skw=STIHL&hash=item4747fa733c%3Ag%3A9J0AAeSwKq9nw2Sv&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42426417300",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|306150261585|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null,
+      "batch_id": "p109i_live_03",
+      "seller_name": "chanc-swans",
+      "title": "Stihl Plug 4242 641 7300",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/306150261585?_skw=STIHL&hash=item4747fa4351%3Ag%3ACAAAAeSwQGtnw2Po&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42427911700",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|326939014393|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_02",
+      "seller_name": "mountainofadeal",
+      "title": "Stihl HS46 HS56 Hedge Trimmer OEM Handle Bar 4242 791 1700 / 4242-791-1700",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/326939014393?_skw=STIHL&hash=item4c1f1574f9%3Ag%3Am-UAAeSw3NlpWD6t&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42437107123",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|374300076547|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "com-merce",
+      "title": "Stihl HL-KM, FH-KM  Rohr Antriebs-Welle, Kombi-Gerät 4243 710 7123",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/374300076547?_skw=STIHL&hash=item572605ea03%3Ag%3A-SIAAOSw6CVjRTPn&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42441204100",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|226525220626|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_02",
+      "seller_name": "mountainofadeal",
+      "title": "Stihl SR450 OEM Baffle 4244-120-4100",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/226525220626?_skw=STIHL&hash=item34bdf48f12%3Ag%3ADkcAAOSwzuJndwgt&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42441410600",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|377003032884|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "myparts.gr_1",
+      "title": "Myparts Foam Air Filter for STIHL SR430 SR450 Backpack Sprayer pn 4244-141-0600",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/377003032884?_skw=STIHL&hash=item57c721c134%3Ag%3AF90AAeSwjdJppVEU&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42447000803",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|227641954788|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_02",
+      "seller_name": "mountainofadeal",
+      "title": "STIHL SR 450 Genuine OEM Sprayer Chemical Tank 4244 700 0803",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/227641954788?_skw=STIHL&hash=item35008491e4%3Ag%3AYE4AAeSwf0drD0Fg&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42447003406",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|326389722430|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_02",
+      "seller_name": "mountainofadeal",
+      "title": "STIHL OEM SR450 Fan Wheel 4244-700-3406",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/326389722430?_skw=STIHL&hash=item4bfe57ed3e%3Ag%3AYMwAAOSwcHxndEyW&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42447006304",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|326911122130|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_02",
+      "seller_name": "mountainofadeal",
+      "title": "STIHL Genuine OEM Spray Nozzle 4244-700-6304 Backpack Sprayer SR430  SR450",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/326911122130?_skw=STIHL&hash=item4c1d6bdad2%3Ag%3ALeQAAeSwpYZpPJRf&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42447086600",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|222737338879|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null,
+      "batch_id": "p109i_live_02",
+      "seller_name": "mountainofadeal",
+      "title": "New STIHL Backpack Sprayer Double Screen - 4244 708 6600",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/222737338879?_skw=STIHL&hash=item33dc2e11ff%3Ag%3AE20AAOSwux5YNHaO&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42827003405",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|373655343686|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "com-merce",
+      "title": "Stihl Gebläserad BR 700 / Magnum Lüfterrad, Turbine / 4282 700 3405",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/373655343686?_skw=STIHL&hash=item56ff981246%3Ag%3AfeIAAOSwG-1Wu0LL&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "42827004107",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|326918516952|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_02",
+      "seller_name": "mountainofadeal",
+      "title": "STIHL BR550 - BR800 Backpack Leaf Blower Fan Housing 4282 700 4107",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/326918516952?_skw=STIHL&hash=item4c1ddcb0d8%3Ag%3AUiwAAeSwMilpRGfI&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "43136420100",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|224981059577|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null,
+      "batch_id": "p109i_live_04",
+      "seller_name": "equipmentpartsforsale",
+      "title": "Genuine OEM Stihl 4313-642-0100 A Spug Gear",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/224981059577?_skw=STIHL&hash=item3461ea87f9%3Ag%3AvZ8AAOSwo2dieTwb&amdata=enc%3AAQALAAAA4Of5zIIojhOf%2BkQK%2Bxzjn7lOwIzuDN%2FlA2oMt6%2BinkHd9wtdhnmmTT5kZB8PuiNl9Ik8Jq7ern7p59SFbA1yVwn%2FiIiiiPQB5Ler6ZsrVD5OX7wY3w6F8Igz2s0O7I9CXb67k2YeAxuaPe5m%2FO3NcujGJMJWfUGXcwV1K84MBvwBsxGt%2By5%2FgU4Mjg%2F3xBrGubxyrfKdS5DwSX6ePNCSnthAjxonSVjMmSfcpzbCQTLiiRjNAJM7vvMpip4N%2F4d6gna6iD4ij6o4XGIzlFq9Hh6SrHDYFoOfHbFBoTFnDpnA&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "44046823105",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|136770644170|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "fox.bw.ltd",
+      "title": "Stihl 4404-682-3105 Fräse 200mm Original Stihl Teil",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/136770644170?_skw=STIHL&hash=item1fd82a68ca%3Ag%3AluAAAeSw3dVoifgW&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "46017441100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|136770644140|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "fox.bw.ltd",
+      "title": "Stihl 4601-744-1100 Federzinken rechts Original Stihl Teil",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/136770644140?_skw=STIHL&hash=item1fd82a68ac%3Ag%3A4RQAAeSwp%7Ehoh2Rt&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "47657913600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|136770644127|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "fox.bw.ltd",
+      "title": "Stihl 4765-791-3600 Rad Original Stihl Teil",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/136770644127?_skw=STIHL&hash=item1fd82a689f%3Ag%3AZy4AAeSwHdho36a7&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "48047083500",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|371801420461|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "com-merce",
+      "title": "Stihl Saugrohr Laubsauger SH 45, 46, 55, 65, 85, Saughäcksler; 4804 708 3500",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/371801420461?_skw=STIHL&hash=item56911772ad%3Ag%3AO3cAAOSwImRYPEbs&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "48127909105",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|156436736481|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_04",
+      "seller_name": "mgz-mietpark",
+      "title": "Handschutz Stihl Vgl.-Nr. 48127909105 für Elektroheckenschere HSE 81",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/156436736481?_skw=STIHL&hash=item246c5b29e1%3Ag%3A1YoAAOSwvxpnYeCn&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "48516408400",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|146978902101|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "fox.bw.ltd",
+      "title": "Stihl 4851-640-8400 Lagerplatte Original Stihl Teil",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/146978902101?_skw=STIHL&hash=item2238a01055%3Ag%3AYpgAAeSwiaJoi0fG&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "56057504300",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|318023201926|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "baulandocom",
+      "title": "STIHL Feilenhalter mit Rundfeile für 1/4\"P\"-Ketten D 3.2 mm 56057504300",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/318023201926?_skw=STIHL&hash=item4a0ba8f486%3Ag%3AeJsAAeSwEIhpuoV9&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "56057504330",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|317645594802|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "baulandocom",
+      "title": "STIHL Feilenhalter mit Rundfeile für .404-Ketten, D 5,5 mm 56057504330",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/317645594802?_skw=STIHL&hash=item49f52720b2%3Ag%3AE10AAeSwskhpOWcj&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "56057725506",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|178180663194|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "alb-motorgeraete-schmiede.4.m.f",
+      "title": "Stihl  5 stck   Rundfeilen Mit Griff 56057725506",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/178180663194?_skw=STIHL&hash=item297c65279a%3Ag%3AGS8AAOSwG6NnPu0W&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "60017020110",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|257458171515|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "com-merce",
+      "title": "Viking / Stihl Häckselmesser Wendemesser Häcksler GB 350, 370/ S ( 6001 702 0110",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/257458171515?_skw=STIHL&hash=item3bf1b3ee7b%3Ag%3AZ%7EoAAeSwcnFp30f%7E&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "61407042100",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|136504363302|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_04",
+      "seller_name": "die-moped-metzger",
+      "title": "Stihl 61407042100 6140-704-2100 Keilriemen NOS NEU genuine xl16528",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/136504363302?_skw=STIHL+6140&hash=item1fc84b4926%3Ag%3AzjIAAeSwuVlo1AIR&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "61704300520",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|117493623724|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "daltonsatvs",
+      "title": "Stihl Switch 6170 430 0520 61704300520",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/117493623724?_skw=STIHL+6170&hash=item1b5b2a6bac%3Ag%3AuXMAAeSw%7EmFq4-fZ&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "61704300540",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|298126636061|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "msg-parts",
+      "title": "NEU Original Stihl Viking RT 5097 5112 Sitzkontaktschalter 61704300540",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/298126636061?_skw=STIHL+6170&hash=item4569bb741d%3Ag%3A418AAeSwahlqaL-d&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "61704305200",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|278246767883|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "newgardenstore",
+      "title": "Original Stihl Elektronikscheibe STIHL MT6127.0KL RT6127.0ZL 61704305200",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/278246767883?_skw=STIHL+6170&hash=item40c8ccbd0b%3Ag%3A-GUAAeSwbN5rF92Q&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "61707020105",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|297196524336|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "msg-parts",
+      "title": "NEU Original Stihl VIKING T6 110cm MT 6112 Rasenmähermesser rechts 6170 702 0105",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/297196524336?_skw=STIHL+6170&hash=item45324b1330%3Ag%3AhPYAAeSwMRJpFGCk&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "61707020130",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|267715441671|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "newgardenstore",
+      "title": "Ersatzklinge STIHL Rasenmäher 13271767 6170 702 0130",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/267715441671?_skw=STIHL+6170&hash=item3e55157407%3Ag%3AFO8AAeSwrr1q4XTt&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "61707020135",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|275308503889|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "newgardenstore",
+      "title": "Lame STIHL Tondeuse 13271768 6170 702 0135",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/275308503889?_skw=STIHL+6170&hash=item4019aa6351%3Ag%3ALPwAAeSwEDNq4XSx&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "61707020145",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|255531912051|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "newgardenstore",
+      "title": "Lame STIHL Tondeuse 13271770 6170 702 0145",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/255531912051?_skw=STIHL+6170&hash=item3b7ee38b73%3Ag%3Ai4AAAeSwWWtq4XTw&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "61707023800",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|253470959950|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "newgardenstore",
+      "title": "STIHL 13289587 Messeraufnahme Mozzo Für 6170 702 3800",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/253470959950?_skw=STIHL+6170&hash=item3b040be94e%3Ag%3Af24AAeSwS1tqn0Uy&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "61707036400",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|117493541018|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "daltonsatvs",
+      "title": "Stihl Compression Spring 6170 703 6400 61707036400",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/117493541018?_skw=STIHL+6170&hash=item1b5b29289a%3Ag%3AHeEAAeSwEydq49lk&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "61707042111",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|127391866141|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "die-moped-metzger",
+      "title": "Stihl 61707042111 6170-704-2111 Keilriemen NOS NEU genuine xl16539",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/127391866141?_skw=STIHL+6170&hash=item1da9259d1d%3Ag%3AFAcAAeSwE7do1AIm&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "61707042116",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|127391858789|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "die-moped-metzger",
+      "title": "Stihl 61707042116 6170-704-2116 Keilriemen NOS NEU genuine xl16540",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/127391858789?_skw=STIHL+6170&hash=item1da9258065%3Ag%3AvnAAAeSwvDZo1AGZ&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "61707640910",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|334918955322|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "mowerpartsales",
+      "title": "Timing Tooth Belt Fits Stihl Viking RT 6127.0 ZL & MT 6127.1 ZL PN 6170 764 0910",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/334918955322?_skw=STIHL+6170&hash=item4dfab9b13a%3Ag%3A6%7EwAAOSwRN9iD61C&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "61707642801",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|117493530739|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "daltonsatvs",
+      "title": "Stihl Spacer Sleeve 6170 764 2801 61707642801",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/117493530739?_skw=STIHL+6170&hash=item1b5b290073%3Ag%3AqjIAAeSwgmNq49gD&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "62359972200",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|146978902132|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "fox.bw.ltd",
+      "title": "Stihl 6235-997-2200 Feder Original Stihl Teil",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/146978902132?_skw=STIHL&hash=item2238a01074%3Ag%3AQqQAAeSwAJtoi0iQ&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "63507080320",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|146978902065|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "fox.bw.ltd",
+      "title": "Stihl 6350-708-0320 Federklammer Original Stihl Teil",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/146978902065?_skw=STIHL&hash=item2238a01031%3Ag%3AM-IAAeSwCYZo08J6&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "63751626700",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|198755798274|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_02",
+      "seller_name": "daltonsatvs",
+      "title": "Stihl Trigger Interlock 6375 162 6700 63751626700",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/198755798274?_skw=STIHL+6375&hash=item2e46c4cd02%3Ag%3ABZ0AAeSwuVdq49gE&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7mKYVNiZr0ehBH%2B24idznD2LtaxBSx597K9BqDoOimtsJwGjksY%2FblzVRsO9UT1KbmPHbNIjRWWvagigDHSt4GNBUFM1ZJDlZOj2XPfQpoXdHygTVRSOSK%2B8%2BEBhuSsmLoIasi4WMHjscLUfmOm7%2BtIhwVX4HpZSiZ2LI8i%2BN8X3OsDZR5tSZdltyEytoIjwAgLXhAy2vlFB9VaaFVxWQTNoaU0Ow1eMQR%2BKe1chxFumk8%2B2wZgzh%2BeHJvaeWvpVVXsSUakrwff8GENmr1hH1QakLuCVYBRfvK30pZgrpj9MQ%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "63757006800",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|126763411052|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_02",
+      "seller_name": "die-moped-metzger",
+      "title": "Stihl 63757006800 6375 700 6800 Halter NOS NEU genuine xx26150",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/126763411052?_skw=STIHL+6375&hash=item1d83b0266c%3Ag%3ADWcAAOSwpHFnK74r&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "63757035106",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|373784408391|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null,
+      "batch_id": "p109i_live_02",
+      "seller_name": "maxdeal73",
+      "title": "VIKING-STIHL 6375-703-5106 RESSORT DE TENSION-TRACTION POUR DIVERS MODELES",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/373784408391?_skw=STIHL+6375&hash=item5707497147%3Ag%3AL1IAAOSw6kdhiOc7&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7l6iTSmivPHzpc85PLX99e6iR%2BdKc%2Bb2OLXs%2FkY8P%2Fcq899MxD2f9fNh7Xo2GZxXBqdTYZ%2B5xaeeF4gjUCfbd%2BeHI8T5CyBWRppvf7FSvV%2FCZdmDbdEL33jdGmt1tQOQ78uN%2FNBxmqyl2bYYeDfUkDt1nQtW8dvJJADDqSZnfjKOPlX6rgXiiBImbSmHcjO5fc8YfSBkBTTbW1TWPUjjVQfHeeCxrmXbaGJwzhP6R1H7BZUs0Lo7zZ%2B9GV6Fsbkwwjo0K%2BHpetk6Cf2%2FAh7f6Nw5IDGzuinqtRscWWcl%2FtF4g%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "63757601590",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|117493530862|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_02",
+      "seller_name": "daltonsatvs",
+      "title": "Stihl Switch Lever 6375 760 1590 63757601590",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/117493530862?_skw=STIHL+6375&hash=item1b5b2900ee%3Ag%3AwPwAAeSwRONq49gE&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7lm5YfB3EgVmYXYpjVQql8jedftoIWIdPGaP8qVZkk5jEjEKMF1KSj%2Bnz1VQstD7KaDu2Ti8cCHloQWctWcaBmu%2BJy9o%2BT2v1jsHrKP4bzJu3TdqGZdpIt5m6ywWsFex3QHBPWOsVKJzcDNTMGq5JiuBe5FXoVDrWrpWoD%2BYEkS4hVsCPHFsxXa8ayxyeaTWsWNeBA3rbzvoIVqwMF6xjC7JMh6g2MgXjyOFP4NVlPJnhzEw10ojRyxOxSlWZ3eEgzjzS%2FDJuiV4%2FHN4qH63eOf%2Bfl2lVIH6Mfl6gzXCW1%2FAg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "90223411050",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|297082667443|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_03",
+      "seller_name": "chanc-swans",
+      "title": "1 GENUINE OEM STIHL Screw 9022 341 1050",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/297082667443?_skw=STIHL&hash=item452b81c1b3%3Ag%3AVx8AAeSwpRlnx2yw&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "90223411163",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|136770644064|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_01",
+      "seller_name": "fox.bw.ltd",
+      "title": "Stihl 9022-341-1163 Keilschraube IS M5x86x20 Original Stihl Teil",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.de/itm/136770644064?_skw=STIHL&hash=item1fd82a6860%3Ag%3AcqIAAeSw9V9o1P2N&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "90223411190",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|224901783427|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_04",
+      "seller_name": "equipmentpartsforsale",
+      "title": "Socket Head Screw M5x72 OEM Genuine STHIL 036, 044, 046 Chainsaws #9022 341 1190",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/224901783427?_skw=STIHL&hash=item345d30df83%3Ag%3APIEAAOSwNs5iOys6&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "90223461050",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|175900710393|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_02",
+      "seller_name": "mari19892010",
+      "title": "X2/Stihl Screw Oem Original 9022 346 1050/ Location Bin 029",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/175900710393?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050"
+      }
+    },
+    {
+      "part_number": "90225001093",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|297082322203|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": null,
+      "batch_id": "p109i_live_03",
+      "seller_name": "chanc-swans",
+      "title": "1 NEW Genuine STIHL Intake Baffle Screw MS201TC-M (M-TRONIC) 9022-500-1093 OEM",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/297082322203?_skw=STIHL&hash=item452b7c7d1b%3Ag%3A190AAeSwQGtnx0Zz&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "90412160300",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|820182728817|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "sawparts78",
+      "title": "PAN HEAD SCREW FOR STIHL 009 010 011 012 CHAINSAW # 90412160300 -- st21",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/820182728817?_skw=STIHL&hash=itembef6b34071%3Ag%3AAHAAAeSwdNVqupE5&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "90432161101",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|175687174444|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "westfallfarm",
+      "title": "2 Stihl Pan Head Screw M5x45mm OEM PN 9043-216-1101 Fits 009 010 011 012 028 066",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/175687174444?_skw=STIHL&hash=item28e7c5892c%3Ag%3A6XUAAOSweu9kNvV1&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "90793191050",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|354270810767|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_04",
+      "seller_name": "customchainsawparts",
+      "title": "OEM SCREW FOR STIHLL 009 010 011 012 # 9079 319 1050 CHAINSAW -- BOX 6140 AA",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/354270810767?_skw=STIHL+6140&hash=item527c2f928f%3Ag%3AnmIAAOSwEDdjG39c&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "90990212810",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|175687973366|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "westfallfarm",
+      "title": "Lot of 4 Stihl  Self Tapping Screw OEM PN# 9099-021-2810 Fits 028 036Q 042AV 048",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/175687973366?_skw=STIHL&hash=item28e7d1b9f6%3Ag%3A2J0AAOSwY3tkOApQ&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "93714702570",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|224876264941|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null,
+      "batch_id": "p109i_live_04",
+      "seller_name": "equipmentpartsforsale",
+      "title": "STIHL Cylindrical Pin MS290 039 029 MS360 036 MS340 034 MS361 93714702570",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/224876264941?_skw=STIHL&hash=item345bab7ded%3Ag%3AnxcAAOSwjEBiJfN%7E&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "93714702680",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|363975555379|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_04",
+      "seller_name": "customchainsawparts",
+      "title": "PIN FOR STIHL MS231 251C BG56 66 86 TS08S TS350 # 9371 470 2680 -- BOX 6140  AH",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/363975555379?_skw=STIHL+6140&hash=item54bea23933%3Ag%3A11IAAOSwFoNjG4Z4&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "95030035382",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|354053241741|0",
+      "classification": "READY_TO_ACTIVATE",
+      "reason": null,
+      "batch_id": "p109i_live_04",
+      "seller_name": "equipmentpartsforsale",
+      "title": "Genuine OEM Stihl 9503-003-5382 Ball Bearing ",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/354053241741?_skw=STIHL&hash=item526f37bb8d%3Ag%3ARoUAAOSwf8hiePGI&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "95129332370",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|364095624741|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "westfallfarm",
+      "title": "Stihl Needle Cage 10x13x23 OEM PN# 9512-933-2370 Fits 028",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/364095624741?_skw=STIHL&hash=item54c5ca5625%3Ag%3AK4wAAOSwFT9jsCi8&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    },
+    {
+      "part_number": "96469450150",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|175994395018|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "PRODUCTION_MARKETPLACE_ALREADY_COVERED",
+      "batch_id": "p109i_live_01",
+      "seller_name": "westfallfarm",
+      "title": "Stihl O-Ring 4x1 mm OEM PN# 9646-945-0150 Fits 070 090 SP81",
+      "evidence": {
+        "record_stored": true,
+        "status": "ACTIVE",
+        "decision": "ACCEPT",
+        "match_type": "EXACT_MPN",
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "affiliate_url": "https://www.ebay.nl/itm/175994395018?_skw=STIHL&hash=item28fa15598a%3Ag%3A8DkAAOSwRsVlPTNP&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049"
+      }
+    }
+  ]
+}
