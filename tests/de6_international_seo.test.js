@@ -32,6 +32,7 @@ process.env.DE_INDEX_APPROVED = 'true';
 const {
   DE_PILOT_MODELS,
   getDePublishedModels,
+  getDeIndexableModels,
   getDeModelPath,
   getDeModelPartsPath,
   getDeEvidenceStatusLabel
@@ -122,7 +123,7 @@ test('the Dutch sitemap holds only Dutch indexable URLs and keeps the Dutch surf
   }
 });
 
-test('the German sitemap holds only German indexable URLs and covers every published German page', () => {
+test('the German sitemap holds only German indexable URLs and covers every indexable German page', () => {
   const de = generateDeSitemapXml(BASE, database);
   const urls = locs(de);
   assert.equal(countMatches(de, /<url>/g), urls.length);
@@ -130,27 +131,31 @@ test('the German sitemap holds only German indexable URLs and covers every publi
   assert.ok(urls.every(url => url.startsWith(`${BASE}/de/`)), 'the German sitemap may not contain Dutch URLs');
   assert.deepEqual(urls.slice(0, 3), [`${BASE}/de/`, `${BASE}/de/impressum/`, `${BASE}/de/datenschutz/`]);
 
+  const indexableModels = getDeIndexableModels(database);
   const expected = [`${BASE}/de/`, `${BASE}/de/impressum/`, `${BASE}/de/datenschutz/`];
-  for (const model of models) {
+  for (const model of indexableModels) {
     expected.push(`${BASE}${getDeModelPath(model)}`);
-    expected.push(`${BASE}${getDeModelPartsPath(model)}`);
+    if (PartCatalogResolver.hasPartsForModel(model, database)) {
+      expected.push(`${BASE}${getDeModelPartsPath(model)}`);
+    }
   }
   assert.deepEqual(urls.slice().sort(), expected.slice().sort());
-  assert.equal(urls.length, 3 + models.length * 2);
+  assert.equal(urls.length, expected.length);
 });
 
 test('every German sitemap URL answers with an indexable, self-canonical page', () => {
-  for (const model of models) {
+  for (const model of getDeIndexableModels(database)) {
     const modelUrl = `${BASE}${getDeModelPath(model)}`;
-    const partsUrl = `${BASE}${getDeModelPartsPath(model)}`;
-
     const modelHtml = renderGermanModelPage(model, database);
     assert.equal(canonicalOf(modelHtml), modelUrl, `${model.slug}: canonical must be self-referencing`);
     assert.match(headBlock(modelHtml), /<meta name="robots" content="index, follow">/);
 
-    const partsHtml = renderGermanModelPartsPage(model, database);
-    assert.equal(canonicalOf(partsHtml), partsUrl, `${model.slug}: parts canonical must be self-referencing`);
-    assert.match(headBlock(partsHtml), /<meta name="robots" content="index, follow">/);
+    if (PartCatalogResolver.hasPartsForModel(model, database)) {
+      const partsUrl = `${BASE}${getDeModelPartsPath(model)}`;
+      const partsHtml = renderGermanModelPartsPage(model, database);
+      assert.equal(canonicalOf(partsHtml), partsUrl, `${model.slug}: parts canonical must be self-referencing`);
+      assert.match(headBlock(partsHtml), /<meta name="robots" content="index, follow">/);
+    }
   }
 });
 
@@ -184,17 +189,16 @@ test('robots.txt advertises the sitemap index and the German sitemap', () => {
 // -------------------------------------------------------------- hreflang/SEO
 
 test('the published German catalog resolves every entry to a real model record', () => {
-  // Later batches (DE-12, DE-13) only add models; this suite guards its own set.
   assert.ok(DE_PILOT_MODELS.length >= 70);
-  assert.equal(models.length, DE_PILOT_MODELS.length, 'every declared German model must resolve in the database');
+  assert.equal(models.length, database.models.length, 'every canonical database model must publish on German');
   for (const model of models) {
     assert.ok(getDeModelPath(model), `${model.slug}: German model path expected`);
     assert.ok(getDeModelPartsPath(model), `${model.slug}: German parts path expected`);
   }
 });
 
-test('German hreflang is reciprocal with the Dutch twin on every published model', () => {
-  for (const model of models) {
+test('German hreflang is reciprocal with the Dutch twin on every indexable model', () => {
+  for (const model of getDeIndexableModels(database)) {
     const deUrl = `${BASE}${getDeModelPath(model)}`;
     const html = renderGermanModelPage(model, database);
     const byLang = Object.fromEntries(alternateLinks(headBlock(html)).map(link => [link.hreflang, link.href]));
@@ -212,7 +216,8 @@ test('German hreflang is reciprocal with the Dutch twin on every published model
 });
 
 test('German parts pages declare their own German URL as the de-DE alternate', () => {
-  for (const model of models) {
+  for (const model of getDeIndexableModels(database)) {
+    if (!PartCatalogResolver.hasPartsForModel(model, database)) continue;
     const partsUrl = `${BASE}/de/${model.category_slug}/${model.slug}/ersatzteile/`;
     const html = renderGermanModelPartsPage(model, database);
     const byLang = Object.fromEntries(alternateLinks(headBlock(html)).map(link => [link.hreflang, link.href]));

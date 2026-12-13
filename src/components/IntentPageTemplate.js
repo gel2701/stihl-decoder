@@ -10,6 +10,10 @@ import { SERVICE_KITS_REGISTRY } from '../data/serviceKitsRegistry.js';
 import { AffiliateOfferResolver } from '../affiliate/AffiliateOfferResolver.js';
 import { getSafeModelPath } from '../publicationRules.js';
 import { PRIMARY_ORIGIN } from '../config.js';
+import { isDeIndexApproved } from '../i18n/dePublication.js';
+import { consolidateOffersForDisplay, getPartAffiliateOffers } from '../search/IntelligentPartsSearchEngine.js';
+import { partitionOffersForMarket, sortOffersForMarket, validateMarketAffiliateUrl } from '../affiliate/MarketContext.js';
+import { localizePassportHubHtmlDe } from './de/GermanPassportLocalizer.js';
 
 export function renderIntentPageHtml(intent, database, baseUrl = PRIMARY_ORIGIN) {
   const canonicalUrl = `${baseUrl}/${intent.slug}/`;
@@ -31,7 +35,10 @@ export function renderIntentPageHtml(intent, database, baseUrl = PRIMARY_ORIGIN)
     description: intent.description,
     canonicalUrl,
     ogType: 'article',
-    jsonLdData
+    jsonLdData,
+    alternates: intent.slug === 'stihl-paspoort' && isDeIndexApproved()
+      ? { 'nl-NL': '/stihl-paspoort/', 'de-DE': '/de/maschinenpass/' }
+      : null
   });
 
   const breadcrumbsHtml = renderBreadcrumbsHtml(breadcrumbs);
@@ -166,13 +173,27 @@ export function renderIntentPageHtml(intent, database, baseUrl = PRIMARY_ORIGIN)
  */
 const SERVICE_KIT_OFFER_FIELDS = ['provider', 'marketplace', 'url', 'item_price', 'currency', 'is_genuine_oem', 'label'];
 
-function pickServiceKitOffers(partNumber, partName) {
+function pickServiceKitOffers(partNumber, partName, market = 'NL') {
   if (!partNumber) return [];
+  const normalizedMarket = String(market || 'NL').toUpperCase() === 'DE' ? 'DE' : 'NL';
   let offers = [];
-  try {
-    offers = AffiliateOfferResolver.resolveOffers({ partNumber, partName });
-  } catch {
-    offers = [];
+  if (normalizedMarket === 'DE') {
+    try {
+      const multi = getPartAffiliateOffers(partNumber, partName, { market: 'DE' });
+      const raw = Array.isArray(multi?.direct_offers) ? multi.direct_offers : [];
+      const valid = raw.filter((offer) => validateMarketAffiliateUrl(offer.url, 'DE').valid);
+      const partitioned = partitionOffersForMarket(valid, 'DE');
+      const sorted = sortOffersForMarket(partitioned.direct_offers, 'DE');
+      offers = consolidateOffersForDisplay(sorted, { locale: 'de-DE' }).direct_offers || sorted;
+    } catch {
+      offers = [];
+    }
+  } else {
+    try {
+      offers = AffiliateOfferResolver.resolveOffers({ partNumber, partName });
+    } catch {
+      offers = [];
+    }
   }
   const seen = new Set();
   const direct = [];
@@ -185,6 +206,7 @@ function pickServiceKitOffers(partNumber, partName) {
     for (const field of SERVICE_KIT_OFFER_FIELDS) {
       if (offer[field] !== undefined && offer[field] !== null) compact[field] = offer[field];
     }
+    if (!compact.label && offer.cta_label) compact.label = offer.cta_label;
     compact.url = url;
     direct.push(compact);
     if (direct.length >= 3) break;
@@ -192,7 +214,7 @@ function pickServiceKitOffers(partNumber, partName) {
   return direct;
 }
 
-function buildServiceKitMapForModels(modelOptions = []) {
+function buildServiceKitMapForModels(modelOptions = [], market = 'NL') {
   const bySlug = SERVICE_KITS_REGISTRY?.by_model_slug || {};
   const map = {};
   for (const model of modelOptions) {
@@ -210,12 +232,12 @@ function buildServiceKitMapForModels(modelOptions = []) {
         contents: (Array.isArray(kit.contents) ? kit.contents : []).slice(0, 8).map(item => String(item).slice(0, 80)),
         revision_restrictions: (Array.isArray(kit.revision_restrictions) ? kit.revision_restrictions : []).slice(0, 3),
         official_source_url: kit.official_source_url || null,
-        offers: pickServiceKitOffers(partNumber, kit.title),
+        offers: pickServiceKitOffers(partNumber, kit.title, market),
         loose_parts: (Array.isArray(kit.loose_parts) ? kit.loose_parts : []).slice(0, 5).map((part) => ({
           part_number: part.part_number || null,
           part_name: String(part.part_name || '').slice(0, 80),
           role: part.role || null,
-          offers: pickServiceKitOffers(part.part_number, part.part_name)
+          offers: pickServiceKitOffers(part.part_number, part.part_name, market)
         }))
       };
     });
@@ -223,25 +245,21 @@ function buildServiceKitMapForModels(modelOptions = []) {
   return map;
 }
 
-export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, breadcrumbsHtml, models } = {}) {
-  const modelOptions = (models || []).map((m) => ({    slug: m.slug || m.id,
+export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, breadcrumbsHtml, models, locale = 'nl-NL', headerHtml = null, footerHtml = null } = {}) {
+  const isGermanLocale = String(locale || '').toLowerCase().startsWith('de');
+  const passportLocale = isGermanLocale ? 'de' : 'nl';
+  const market = isGermanLocale ? 'DE' : 'NL';
+  const modelOptions = (models || []).map((m) => ({
+    slug: m.slug || m.id,
     name: m.model_name || m.name,
     category: m.category || 'Kettingzaag',
     series: m.series || m.seriesCode || null
   })).sort((a, b) => a.name.localeCompare(b.name));
 
-  const serviceKitMap = buildServiceKitMapForModels(modelOptions);
+  const serviceKitMap = buildServiceKitMapForModels(modelOptions, market);
   const serviceKitMapJson = JSON.stringify(serviceKitMap).replace(/</g, '\\u003c');
 
-  return `<!DOCTYPE html>
-<html lang="nl" class="dark">
-<head>
-  ${seoMetaHtml}
-  <link rel="stylesheet" href="/css/tailwind.css">
-  <link rel="stylesheet" href="/css/styles.css">
-</head>
-<body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans">
-
+  const topHeaderMarkup = headerHtml || `
   <!-- Header -->
   <header class="border-b border-gray-800 bg-gray-900/80 backdrop-blur sticky top-0 z-40">
     <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
@@ -259,7 +277,18 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
       </a>
       <a href="/#decoder" class="text-xs text-orange-400 font-bold hover:underline">← Naar Decoder</a>
     </div>
-  </header>
+  </header>`;
+
+  const rawHtml = `<!DOCTYPE html>
+<html lang="${isGermanLocale ? 'de' : 'nl'}" class="dark">
+<head>
+  ${seoMetaHtml}
+  <link rel="stylesheet" href="/css/tailwind.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans">
+
+${topHeaderMarkup}
 
   <!-- Main Content -->
   <main class="max-w-5xl mx-auto px-4 py-6 flex-1 w-full space-y-6">
@@ -548,10 +577,12 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
               <button type="button" id="btn-detail-copy-serial" class="hidden text-3xs bg-neutral-800 hover:bg-neutral-700 text-neutral-200 border border-neutral-700 px-2 py-0.5 rounded cursor-pointer">Kopieer SN</button>
               <button type="button" id="btn-detail-add-serial" class="hidden text-3xs text-orange-400 hover:text-orange-300 underline cursor-pointer">+ Toevoegen</button>
             </div>
-            <div class="mt-2 pt-2 border-t border-neutral-800/80 flex flex-wrap items-center gap-2">
+            ${isGermanLocale
+              ? `<div class="mt-2 pt-2 border-t border-neutral-800/80 text-3xs text-neutral-400">Diebstahlhinweis (DE): Kein öffentliches Online-Register wie in NL vorhanden; im Zweifel Kaufbeleg und Polizei prüfen.</div>`
+              : `<div class="mt-2 pt-2 border-t border-neutral-800/80 flex flex-wrap items-center gap-2">
               <a id="btn-detail-stopheling" href="https://www.stopheling.nl/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/40 text-3xs font-bold transition no-underline">Controleer nu via StopHeling ↗</a>
               <span class="text-3xs text-neutral-500">Geen zoekresultaat ≠ geen diefstal</span>
-            </div>
+            </div>`}
           </div>
           <div>
             <span class="text-2xs text-neutral-500 block">Bouwjaar (door eigenaar opgegeven)</span>
@@ -931,7 +962,7 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
     </div>
   </div>
 
-  <!-- Footer with Legal Disclaimer -->
+  ${footerHtml || `<!-- Footer with Legal Disclaimer -->
   <footer class="border-t border-gray-800 bg-gray-950 py-8 text-center text-xs text-gray-500 mt-12">
     <div class="max-w-6xl mx-auto px-4 space-y-3">
       <p class="font-medium text-gray-400">STIHL Machine & Serienummer Decoder Tool</p>
@@ -939,10 +970,11 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
         <strong>Disclaimer:</strong> STIHLDecoder.nl is een onafhankelijk informatief hulpmiddel voor reparateurs en verzamelaars. Deze site is niet gelieerd aan, gesponsord door of goedgekeurd door ANDREAS STIHL AG & Co. KG.
       </p>
     </div>
-  </footer>
+  </footer>`}
 
   <!-- STIHL Data Injection for Client Validation -->
   <script>
+    window.__STIHL_PASSPORT_LOCALE__ = '${passportLocale}';
     window.__STIHL_DB__ = {
       official_serial_anchors: ${JSON.stringify(database?.official_serial_anchors || {})},
       factory_codes: ${JSON.stringify(database?.factory_codes || {})}
@@ -991,6 +1023,8 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
     import { resolveMachineClassification } from '/src/driveClassification.js';
     import { findPrimaryVariantSupplement } from '/src/TechnicalFieldResolver.js';
 
+    const PASSPORT_LOCALE = '${passportLocale}';
+    const IS_GERMAN_LOCALE = ${isGermanLocale ? 'true' : 'false'};
     const maxCalendarYear = new Date().getFullYear();
     const formBuildYearInput = document.getElementById('input-build-year');
     const formPurchaseYearInput = document.getElementById('input-purchase-year');
@@ -1044,7 +1078,7 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
     let pendingCompleteReminderId = null;
     let pendingUploadedPhotos = [];
     const hydratedEvidenceByDossier = new Map();
-    const stopHelingCheckedInSession = new Set();
+${!isGermanLocale ? '    const stopHelingCheckedInSession = new Set();' : ''}
 
     function buildTransientPassportInput(dossier, ev = null) {
       const variantName = dossier?.identity?.variant || dossier?.identity?.model_name;
@@ -1070,11 +1104,11 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
         publicEvidenceFields: ev?.publicEvidenceFields || {},
         publicEvidenceFacts: ev?.publicEvidenceFacts || [],
         publicEvidenceSummary: ev?.publicEvidenceSummary || null,
-        stopHelingCheckedByUser: stopHelingCheckedInSession.has(dossier?.dossier_id)
+        stopHelingCheckedByUser: ${!isGermanLocale ? 'stopHelingCheckedInSession.has(dossier?.dossier_id)' : 'false'}
       };
     }
 
-    function bindPassportModalStopHeling(container, dossierId) {
+${!isGermanLocale ? `    function bindPassportModalStopHeling(container, dossierId) {
       if (!container) return;
       const copyBtn = container.querySelector('[data-passport-copy-serial]');
       if (copyBtn) {
@@ -1101,7 +1135,7 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
           stopLink.textContent = 'Opnieuw controleren ↗';
         };
       }
-    }
+    }` : ''}
 
     function renderPhotoStrip() {
       const strip = document.getElementById('photo-preview-strip');
@@ -1337,19 +1371,21 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
         };
         actionsDiv.appendChild(maintBtn);
 
-        const stopHelingLink = document.createElement('a');
-        stopHelingLink.href = 'https://www.stopheling.nl/';
-        stopHelingLink.target = '_blank';
-        stopHelingLink.rel = 'noopener noreferrer';
-        stopHelingLink.className = 'bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/40 text-2xs font-bold py-2 px-2.5 rounded-xl transition cursor-pointer text-center whitespace-nowrap no-underline';
-        stopHelingLink.textContent = stopHelingCheckedInSession.has(d.dossier_id)
-          ? 'Opnieuw controleren ↗'
-          : 'Controleer nu via StopHeling ↗';
-        stopHelingLink.onclick = () => {
-          stopHelingCheckedInSession.add(d.dossier_id);
-          stopHelingLink.textContent = 'Opnieuw controleren ↗';
-        };
-        actionsDiv.appendChild(stopHelingLink);
+${!isGermanLocale ? `        if (!IS_GERMAN_LOCALE) {
+          const stopHelingLink = document.createElement('a');
+          stopHelingLink.href = 'https://www.stopheling.nl/';
+          stopHelingLink.target = '_blank';
+          stopHelingLink.rel = 'noopener noreferrer';
+          stopHelingLink.className = 'bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/40 text-2xs font-bold py-2 px-2.5 rounded-xl transition cursor-pointer text-center whitespace-nowrap no-underline';
+          stopHelingLink.textContent = stopHelingCheckedInSession.has(d.dossier_id)
+            ? 'Opnieuw controleren ↗'
+            : 'Controleer nu via StopHeling ↗';
+          stopHelingLink.onclick = () => {
+            stopHelingCheckedInSession.add(d.dossier_id);
+            stopHelingLink.textContent = 'Opnieuw controleren ↗';
+          };
+          actionsDiv.appendChild(stopHelingLink);
+        }` : ''}
 
         if (d.machine && d.machine.serial_number) {
           const copySnBtn = document.createElement('button');
@@ -1681,7 +1717,7 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
         }
         if (kit.part_number && kit.in_parts_catalog) {
           const partLink = document.createElement('a');
-          partLink.href = '/onderdeelnummer/' + encodeURIComponent(kit.part_number) + '/';
+          partLink.href = (IS_GERMAN_LOCALE ? '/de/ersatzteil/' : '/onderdeelnummer/') + encodeURIComponent(kit.part_number) + '/';
           partLink.className = 'text-neutral-300 hover:text-orange-300 underline text-2xs font-bold';
           partLink.textContent = 'Onderdeelnummer ' + (kit.part_number_display || kit.part_number) + ' ↗';
           actions.appendChild(partLink);
@@ -1794,8 +1830,8 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
       activePassportDossier = transient;
       const container = document.getElementById('passport-preview-container');
       if (container) {
-        container.innerHTML = renderStihlPassportHtml(transient);
-        bindPassportModalStopHeling(container, dossierId);
+        container.innerHTML = renderStihlPassportHtml(transient, null, { locale: PASSPORT_LOCALE });
+        if (!IS_GERMAN_LOCALE) bindPassportModalStopHeling(container, dossierId);
       }
       showShareBanner(d.share?.share_url || null);
       document.getElementById('modal-passport')?.classList.remove('hidden');
@@ -1809,8 +1845,8 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
             const enriched = buildTransientPassportInput(d, res.evidence);
             activePassportDossier = enriched;
             if (container && modalEl && !modalEl.classList.contains('hidden')) {
-              container.innerHTML = renderStihlPassportHtml(enriched);
-              bindPassportModalStopHeling(container, dossierId);
+              container.innerHTML = renderStihlPassportHtml(enriched, null, { locale: PASSPORT_LOCALE });
+              if (!IS_GERMAN_LOCALE) bindPassportModalStopHeling(container, dossierId);
             }
           }
         }).catch(() => {});
@@ -1892,8 +1928,8 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
       const container = document.getElementById('model-passport-preview');
       if (!container || !activeModelPassport) return;
       const transient = currentModelPassportInput();
-      container.innerHTML = renderStihlPassportHtml(transient);
-      bindPassportModalStopHeling(container, activeModelPassport.dossier_id);
+      container.innerHTML = renderStihlPassportHtml(transient, null, { locale: PASSPORT_LOCALE });
+      if (!IS_GERMAN_LOCALE) bindPassportModalStopHeling(container, activeModelPassport.dossier_id);
     }
 
     function openModelPassport(dossier) {
@@ -1925,9 +1961,9 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
       }).catch(() => {});
     }
 
-    function openModelPassportForSlug(slug, variant) {
+    function openModelPassportForSlug(slug, variant, serial) {
       try {
-        const dossier = buildModelPassportDossier({ modelSlug: slug, variant: variant || '' });
+        const dossier = buildModelPassportDossier({ modelSlug: slug, variant: variant || '', serial: serial || '' });
         openModelPassport(dossier);
         return true;
       } catch (err) {
@@ -2094,7 +2130,7 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
         }
       }
 
-      const detailStopHelingLink = document.getElementById('btn-detail-stopheling');
+${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById('btn-detail-stopheling');
       if (detailStopHelingLink) {
         detailStopHelingLink.textContent = stopHelingCheckedInSession.has(d.dossier_id)
           ? 'Opnieuw controleren ↗'
@@ -2103,7 +2139,7 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
           stopHelingCheckedInSession.add(d.dossier_id);
           detailStopHelingLink.textContent = 'Opnieuw controleren ↗';
         };
-      }
+      }` : ''}
 
       const detailViewPassBtn = document.getElementById('btn-detail-view-passport');
       if (detailViewPassBtn) {
@@ -2307,16 +2343,19 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
         const [slugPart, queryPart] = rawParam.split('&');
         const slug = decodeURIComponent(slugPart || '').toLowerCase();
         const params = new URLSearchParams(queryPart || '');
-        openModelPassportForSlug(slug, params.get('variant') || '');
+        openModelPassportForSlug(slug, params.get('variant') || '', params.get('seriennummer') || params.get('serial') || '');
       } else if (location.hash.startsWith('#add=')) {
         const rawParam = location.hash.substring(5);
         const [slugPart, queryPart] = rawParam.split('&');
         const slug = decodeURIComponent(slugPart || '').toLowerCase();
         const params = new URLSearchParams(queryPart || '');
         const variantVal = params.get('variant') || '';
+        const serialVal = params.get('seriennummer') || params.get('serial') || '';
         const select = document.getElementById('select-model');
         const varInput = document.getElementById('input-variant');
+        const serInput = document.getElementById('input-serial');
         if (varInput && variantVal) varInput.value = variantVal;
+        if (serInput && serialVal) serInput.value = serialVal;
         if (select) {
           select.value = slug;
           document.getElementById('modal-add')?.classList.remove('hidden');
@@ -2387,12 +2426,12 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
       document.getElementById('btn-mp-save')?.addEventListener('click', saveActiveModelPassport);
       document.getElementById('btn-mp-download')?.addEventListener('click', () => {
         if (!activeModelPassport) return;
-        downloadStihlPassportImage(currentModelPassportInput(), { showSerial: false });
+        downloadStihlPassportImage(currentModelPassportInput(), { showSerial: false, locale: PASSPORT_LOCALE });
         if (window.trackStihlEvent) window.trackStihlEvent('passport_download', { placement: 'model_only_png', serial_masked: true });
       });
       document.getElementById('btn-mp-download-pdf')?.addEventListener('click', () => {
         if (!activeModelPassport) return;
-        downloadStihlPassportPdf(currentModelPassportInput(), { showSerial: false });
+        downloadStihlPassportPdf(currentModelPassportInput(), { showSerial: false, locale: PASSPORT_LOCALE });
         if (window.trackStihlEvent) window.trackStihlEvent('passport_download', { placement: 'model_only_pdf', serial_masked: true });
       });
       document.getElementById('btn-add-generate-passport')?.addEventListener('click', () => {
@@ -2770,8 +2809,8 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
             if (upd.success && upd.dossier) activePassportDossier = upd.dossier;
             const container = document.getElementById('passport-preview-container');
             if (container) {
-              container.innerHTML = renderStihlPassportHtml(activePassportDossier);
-              bindPassportModalStopHeling(container, activePassportDossier.dossier_id);
+              container.innerHTML = renderStihlPassportHtml(activePassportDossier, null, { locale: PASSPORT_LOCALE });
+              if (!IS_GERMAN_LOCALE) bindPassportModalStopHeling(container, activePassportDossier.dossier_id);
             }
             showShareBanner(data.shareUrl);
             renderDossierList();
@@ -2797,7 +2836,9 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
       document.getElementById('btn-download-passport')?.addEventListener('click', () => {
         if (activePassportDossier) {
           const showSerial = document.getElementById('check-show-serial-export')?.checked === true;
-          downloadStihlPassportImage(activePassportDossier, { showSerial });
+          ${!isGermanLocale
+            ? 'downloadStihlPassportImage(activePassportDossier, { showSerial });'
+            : 'downloadStihlPassportImage(activePassportDossier, { showSerial, locale: PASSPORT_LOCALE });'}
           if (window.trackStihlEvent) {
             window.trackStihlEvent('passport_download', { placement: 'passport_hub', serial_masked: !showSerial });
           }
@@ -2807,7 +2848,7 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
       document.getElementById('btn-download-passport-pdf')?.addEventListener('click', () => {
         if (activePassportDossier) {
           const showSerial = document.getElementById('check-show-serial-export')?.checked === true;
-          downloadStihlPassportPdf(activePassportDossier, { showSerial });
+          downloadStihlPassportPdf(activePassportDossier, { showSerial, locale: PASSPORT_LOCALE });
           if (window.trackStihlEvent) {
             window.trackStihlEvent('passport_download', { placement: 'passport_hub_pdf', serial_masked: !showSerial });
           }
@@ -2897,4 +2938,5 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
 
 </body>
 </html>`;
+  return isGermanLocale ? localizePassportHubHtmlDe(rawHtml) : rawHtml;
 }

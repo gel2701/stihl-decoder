@@ -34,33 +34,42 @@ export function getEligibleFact(field, data = {}) {
   return null;
 }
 
-export function getFactSourceTag(field, data = {}) {
+function isGermanLocale(localeValue) {
+  return String(localeValue || '').toLowerCase().startsWith('de');
+}
+
+function getFactSourceTag(field, data = {}) {
+  const isDe = isGermanLocale(data.locale);
   const fact = getEligibleFact(field, data);
   if (!fact) return ''; // Geen concrete eligible fact -> GEEN official badge/tag!
 
   const meta = fact.meta || fact;
   const rawDocId = meta.sourceDocumentId || meta.source_document_id || fact.source_document_id;
-  const docId = rawDocId && /_body$/i.test(String(rawDocId)) ? 'SCS Technische Dataset' : rawDocId;
+  const docId = rawDocId && /_body$/i.test(String(rawDocId)) ? (isDe ? 'SCS Technischer Datensatz' : 'SCS Technische Dataset') : rawDocId;
   const edition = meta.sourceEdition || meta.source_edition || fact.source_edition;
   const printedPage = meta.printedPage || meta.printed_page || fact.printed_page;
+  const pagePrefix = isDe ? 'S.' : 'p.';
 
   if (docId && edition) {
-    const pageStr = printedPage ? `, p. ${printedPage}` : '';
+    const pageStr = printedPage ? `, ${pagePrefix} ${printedPage}` : '';
     return `(✓ STIHL ${docId} Ed. ${edition}${pageStr})`;
   }
   if (docId) {
-    const pageStr = printedPage ? `, p. ${printedPage}` : '';
+    const pageStr = printedPage ? `, ${pagePrefix} ${printedPage}` : '';
     return `(✓ STIHL ${docId}${pageStr})`;
   }
 
   const status = fact.public_evidence_status || fact.evidence_status || meta.status;
   if (status === 'CANONICAL_VERIFIED' || status === 'OFFICIAL_DOCUMENTED') {
-    return '(✓ Officieel bevestigd)';
+    return isDe ? '(✓ Offiziell bestätigt)' : '(✓ Officieel bevestigd)';
   }
   return '';
 }
 
+export { getFactSourceTag };
+
 export function buildSafePassportSpecRows(data = {}) {
+  const isDe = isGermanLocale(data.locale);
   const specs = data.technicalSpecs && typeof data.technicalSpecs === 'object' ? data.technicalSpecs : {};
   const rows = [];
 
@@ -72,33 +81,34 @@ export function buildSafePassportSpecRows(data = {}) {
     rows.push(`${label}: ${value}${unitSuffix}${tagSuffix}`.trim());
   };
 
-  addRow('Motorinhoud', specs.displacement_cc, 'cc', 'displacement_cc');
-  addRow('Vermogen', specs.power_kw, 'kW', 'power_kw');
-  addRow('Stationair toerental', specs.idle_speed_rpm, '1/min', 'idle_speed_rpm');
-  addRow('Bougie', specs.spark_plug, null, 'spark_plug');
-  addRow('Elektrodenafstand', specs.electrode_gap_mm, 'mm', 'electrode_gap_mm');
+  addRow(isDe ? 'Hubraum' : 'Motorinhoud', specs.displacement_cc, isDe ? 'cm³' : 'cc', 'displacement_cc');
+  addRow(isDe ? 'Leistung' : 'Vermogen', specs.power_kw, 'kW', 'power_kw');
+  addRow(isDe ? 'Leerlaufdrehzahl' : 'Stationair toerental', specs.idle_speed_rpm, isDe ? 'U/min' : '1/min', 'idle_speed_rpm');
+  addRow(isDe ? 'Zündkerze' : 'Bougie', specs.spark_plug, null, 'spark_plug');
+  addRow(isDe ? 'Elektrodenabstand' : 'Elektrodenafstand', specs.electrode_gap_mm, 'mm', 'electrode_gap_mm');
   const fuelVal = specs.fuel_tank_l ?? (specs.fuel_tank_ml ? `${specs.fuel_tank_ml} ml` : null);
-  addRow('Brandstoftank', fuelVal, specs.fuel_tank_l ? 'l' : null, specs.fuel_tank_l ? 'fuel_tank_l' : 'fuel_tank_ml');
+  addRow(isDe ? 'Kraftstofftank' : 'Brandstoftank', fuelVal, specs.fuel_tank_l ? 'l' : null, specs.fuel_tank_l ? 'fuel_tank_l' : 'fuel_tank_ml');
   const oilVal = specs.oil_tank_l ?? (specs.oil_tank_ml ? `${specs.oil_tank_ml} ml` : null);
-  addRow('Olietank', oilVal, specs.oil_tank_l ? 'l' : null, specs.oil_tank_l ? 'oil_tank_l' : 'oil_tank_ml');
-  addRow('Gewicht', specs.weight_kg, 'kg', 'weight_kg');
+  addRow(isDe ? 'Kettenöltank' : 'Olietank', oilVal, specs.oil_tank_l ? 'l' : null, specs.oil_tank_l ? 'oil_tank_l' : 'oil_tank_ml');
+  addRow(isDe ? 'Gewicht' : 'Gewicht', specs.weight_kg, 'kg', 'weight_kg');
   if (specs.chain_pitch && specs.chain_gauge_mm) {
     const chainTag = getFactSourceTag('chain_pitch', data);
     const chainSuffix = chainTag ? ` ${chainTag}` : '';
-    rows.push(`Kettingsteek: ${specs.chain_pitch} @ ${specs.chain_gauge_mm} mm${chainSuffix}`.trim());
+    rows.push(`${isDe ? 'Kettenteilung' : 'Kettingsteek'}: ${specs.chain_pitch} @ ${specs.chain_gauge_mm} mm${chainSuffix}`.trim());
   }
-  addRow('Accusysteem', specs.battery_system ? `${specs.battery_system}${specs.voltage_v ? ` (${specs.voltage_v}V)` : ''}` : (specs.voltage_v ? `${specs.voltage_v}V` : null), null, 'battery_system');
-  addRow('Carburateur', specs.carburetor_type, null, 'carburetor_type');
-  addRow('Luchtspleet ontsteking', specs.ignition_air_gap_mm, null, 'ignition_air_gap_mm');
-  addRow('Startkoord', specs.starter_rope_spec, null, 'starter_rope_spec');
-  addRow('Aandraaimoment vliegwiel', specs.torque_flywheel_nm, 'Nm', 'torque_flywheel_nm');
-  addRow('Aandraaimoment koppeling', specs.torque_clutch_nm, 'Nm', 'torque_clutch_nm');
-  addRow('Oliepompopbrengst', specs.oil_pump_feed_rate, null, 'oil_pump_feed_rate');
+  addRow(isDe ? 'Akkusystem' : 'Accusysteem', specs.battery_system ? `${specs.battery_system}${specs.voltage_v ? ` (${specs.voltage_v}V)` : ''}` : (specs.voltage_v ? `${specs.voltage_v}V` : null), null, 'battery_system');
+  addRow(isDe ? 'Vergaser' : 'Carburateur', specs.carburetor_type, null, 'carburetor_type');
+  addRow(isDe ? 'Luftspalt Zündung' : 'Luchtspleet ontsteking', specs.ignition_air_gap_mm, null, 'ignition_air_gap_mm');
+  addRow(isDe ? 'Anwerfseil' : 'Startkoord', specs.starter_rope_spec, null, 'starter_rope_spec');
+  addRow(isDe ? 'Drehmoment Polrad' : 'Aandraaimoment vliegwiel', specs.torque_flywheel_nm, 'Nm', 'torque_flywheel_nm');
+  addRow(isDe ? 'Drehmoment Kupplung' : 'Aandraaimoment koppeling', specs.torque_clutch_nm, 'Nm', 'torque_clutch_nm');
+  addRow(isDe ? 'Ölpumpen-Fördermenge' : 'Oliepompopbrengst', specs.oil_pump_feed_rate, null, 'oil_pump_feed_rate');
 
   return rows;
 }
 
 export function buildPassportViewModel(data = {}, databaseOrResult = null) {
+  const isDe = isGermanLocale(data.locale);
   const db = databaseOrResult || data.database || null;
   const serialRaw = data.cleanedSerial || data.cleaned || data.inputSerial || data.officialSerialNumber || data.serialNumber || data.serial || (data.machine && data.machine.serial_number) || '';
   const serial = typeof serialRaw === 'string' ? serialRaw.trim() : (serialRaw ? String(serialRaw).trim() : '');
@@ -106,7 +116,7 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
 
   const formattedSerial = hasSerial
     ? (data.formatted || (serial.length === 9 ? `${serial.substring(0,1)} ${serial.substring(1,4)} ${serial.substring(4,7)} ${serial.substring(7)}` : serial))
-    : 'Nog niet toegevoegd';
+    : (isDe ? 'Noch nicht hinzugefügt' : 'Nog niet toegevoegd');
 
   const isOfficialAnchor = Boolean(
     data.officialAnchor ||
@@ -200,14 +210,16 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
         const basePlantLabel = loc ? `${c} (${loc})` : c;
         country = data.factory?.individuallyVerified === true
           ? basePlantLabel
-          : `${basePlantLabel} · afgeleid van fabriekscode ${factoryCode} (niet individueel bevestigd)`;
+          : (isDe
+            ? `${basePlantLabel} · abgeleitet aus Werkcode ${factoryCode} (nicht individuell bestätigt)`
+            : `${basePlantLabel} · afgeleid van fabriekscode ${factoryCode} (niet individueel bevestigd)`);
       } else {
-        country = 'Niet vastgesteld';
+        country = isDe ? 'Nicht festgestellt' : 'Niet vastgesteld';
       }
     } else if (rawCountry) {
       country = rawLocation ? `${rawCountry} (${rawLocation})` : rawCountry;
     } else {
-      country = 'Niet vastgesteld';
+      country = isDe ? 'Nicht festgestellt' : 'Niet vastgesteld';
     }
   }
 
@@ -261,7 +273,7 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
     ? 'OFFICIAL_VERIFIED'
     : (ownerBuildYear ? 'OWNER_DECLARED' : (estimatedBuildYear ? 'DERIVED_ESTIMATE' : null));
 
-  const yearLabels = PASSPORT_YEAR_LABELS[data.locale === 'de' ? 'de' : 'nl'];
+  const yearLabels = PASSPORT_YEAR_LABELS[isDe ? 'de' : 'nl'];
   const buildYearSourceLabel = buildYearSource === 'OFFICIAL_VERIFIED'
     ? yearLabels.official
     : (buildYearSource === 'OWNER_DECLARED'
@@ -278,16 +290,24 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
 
   const yearWarnings = [];
   if (ownerBuildYearDiffers) {
-    yearWarnings.push(`Het door de eigenaar opgegeven bouwjaar (${ownerBuildYear}) wijkt af van het officieel geverifieerde bouwjaar (${verifiedBuildYear}). Beide blijven bewaard.`);
+    yearWarnings.push(isDe
+      ? `Das vom Eigentümer angegebene Baujahr (${ownerBuildYear}) weicht vom offiziell verifizierten Baujahr (${verifiedBuildYear}) ab. Beide bleiben gespeichert.`
+      : `Het door de eigenaar opgegeven bouwjaar (${ownerBuildYear}) wijkt af van het officieel geverifieerde bouwjaar (${verifiedBuildYear}). Beide blijven bewaard.`);
   }
   if (ownerBuildYear && purchaseYear && ownerBuildYear > purchaseYear) {
-    yearWarnings.push(`Het opgegeven bouwjaar (${ownerBuildYear}) ligt na het aankoopjaar (${purchaseYear}). Controleer de gegevens.`);
+    yearWarnings.push(isDe
+      ? `Das angegebene Baujahr (${ownerBuildYear}) liegt nach dem Kaufjahr (${purchaseYear}). Bitte Angaben prüfen.`
+      : `Het opgegeven bouwjaar (${ownerBuildYear}) ligt na het aankoopjaar (${purchaseYear}). Controleer de gegevens.`);
   }
   if (buildYear && productionStart && buildYear < productionStart) {
-    yearWarnings.push(`Het bouwjaar (${buildYear}) ligt vóór de gedocumenteerde productieperiode (vanaf ${productionStart}).`);
+    yearWarnings.push(isDe
+      ? `Das Baujahr (${buildYear}) liegt vor dem dokumentierten Produktionszeitraum (ab ${productionStart}).`
+      : `Het bouwjaar (${buildYear}) ligt vóór de gedocumenteerde productieperiode (vanaf ${productionStart}).`);
   }
   if (buildYear && productionEnd && buildYear > productionEnd) {
-    yearWarnings.push(`Het bouwjaar (${buildYear}) ligt na de gedocumenteerde productieperiode (tot ${productionEnd}).`);
+    yearWarnings.push(isDe
+      ? `Das Baujahr (${buildYear}) liegt nach dem dokumentierten Produktionszeitraum (bis ${productionEnd}).`
+      : `Het bouwjaar (${buildYear}) ligt na de gedocumenteerde productieperiode (tot ${productionEnd}).`);
   }
 
   const yearLines = [];
@@ -295,7 +315,9 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
     yearLines.push(`${yearLabels.buildYear}: ${buildYear} — ${yearLabels.source}: ${buildYearSourceLabel}`);
   }
   if (ownerBuildYearDiffers) {
-    yearLines.push(`Door eigenaar opgegeven bouwjaar: ${ownerBuildYear} (apart bewaard)`);
+    yearLines.push(isDe
+      ? `Vom Eigentümer angegebenes Baujahr: ${ownerBuildYear} (getrennt gespeichert)`
+      : `Door eigenaar opgegeven bouwjaar: ${ownerBuildYear} (apart bewaard)`);
   }
   if (productionPeriodText) {
     yearLines.push(`${yearLabels.productionPeriod}: ${productionPeriodText}`);
@@ -309,30 +331,42 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
   }
 
   // Identity Titles & Labels
-  let identityTitle = 'Modelidentiteit';
-  let identityLabel = 'Model geselecteerd door gebruiker';
-  let identityExplanation = 'Technische specificaties zijn gekoppeld op basis van het geverifieerde of door gebruiker gekozen model.';
+  let identityTitle = isDe ? 'Modellidentität' : 'Modelidentiteit';
+  let identityLabel = isDe ? 'Modell vom Benutzer gewählt' : 'Model geselecteerd door gebruiker';
+  let identityExplanation = isDe
+    ? 'Technische Spezifikationen stammen aus dem bestätigten oder ausgewählten Modell.'
+    : 'Technische specificaties zijn gekoppeld op basis van het geverifieerde of door gebruiker gekozen model.';
 
   if (passportMode === 'OFFICIAL_SERIAL_VERIFIED') {
-    identityTitle = 'Exact model geïdentificeerd';
-    identityLabel = 'Officieel bevestigd door STIHL (MY STIHL)';
-    identityExplanation = 'Serienummer en modeluitvoering zijn officieel geverifieerd via MY STIHL productlookup.';
+    identityTitle = isDe ? 'Exaktes Modell identifiziert' : 'Exact model geïdentificeerd';
+    identityLabel = isDe ? 'Offiziell von STIHL bestätigt (MY STIHL)' : 'Officieel bevestigd door STIHL (MY STIHL)';
+    identityExplanation = isDe
+      ? 'Seriennummer und Modellausführung wurden über einen MY-STIHL-Nachweis verifiziert.'
+      : 'Serienummer en modeluitvoering zijn officieel geverifieerd via MY STIHL productlookup.';
   } else if (identityStatus === 'EXACT_MODEL_IDENTIFIED') {
-    identityTitle = 'Exact model geïdentificeerd';
-    identityLabel = data.confidenceLabel || 'Exact model geïdentificeerd';
-    identityExplanation = 'Technische specificaties zijn afkomstig uit officiële documentatie en veilig gekoppeld.';
+    identityTitle = isDe ? 'Exaktes Modell identifiziert' : 'Exact model geïdentificeerd';
+    identityLabel = isDe ? 'Exaktes Modell identifiziert' : (data.confidenceLabel || 'Exact model geïdentificeerd');
+    identityExplanation = isDe
+      ? 'Technische Spezifikationen stammen aus dokumentierten Unterlagen.'
+      : 'Technische specificaties zijn afkomstig uit officiële documentatie en veilig gekoppeld.';
   } else if (identityStatus === 'USER_CONFIRMED_MODEL' || passportMode === 'MODEL_ONLY') {
-    identityTitle = 'Modelbevestiging';
-    identityLabel = 'Model geselecteerd door gebruiker';
-    identityExplanation = 'Technische specificaties zijn gekoppeld op basis van het door de gebruiker geselecteerde model.';
+    identityTitle = isDe ? 'Modellbestätigung' : 'Modelbevestiging';
+    identityLabel = isDe ? 'Modell vom Benutzer gewählt' : 'Model geselecteerd door gebruiker';
+    identityExplanation = isDe
+      ? 'Technische Daten sind über das vom Benutzer gewählte Modell verknüpft.'
+      : 'Technische specificaties zijn gekoppeld op basis van het door de gebruiker geselecteerde model.';
   } else if (data.probableModelSeries) {
-    identityTitle = 'Waarschijnlijke modelreeks';
-    identityLabel = data.confidenceLabel || 'Breakpoint-gebaseerde indicatie';
-    identityExplanation = 'Technische specificaties zijn niet aan dit serienummer gekoppeld zolang het exacte model niet voldoende is bevestigd.';
+    identityTitle = isDe ? 'Wahrscheinliche Modellreihe' : 'Waarschijnlijke modelreeks';
+    identityLabel = isDe ? 'Hinweis aus historischer Reihe' : (data.confidenceLabel || 'Breakpoint-gebaseerde indicatie');
+    identityExplanation = isDe
+      ? 'Technische Spezifikationen werden erst verknüpft, sobald das exakte Modell bestätigt ist.'
+      : 'Technische specificaties zijn niet aan dit serienummer gekoppeld zolang het exacte model niet voldoende is bevestigd.';
   } else {
-    identityTitle = 'Serienummer validatie';
-    identityLabel = data.confidenceLabel || 'Breakpoint-gebaseerde indicatie';
-    identityExplanation = 'Technische specificaties zijn niet aan dit serienummer gekoppeld zolang het exacte model niet voldoende is bevestigd.';
+    identityTitle = isDe ? 'Seriennummern-Prüfung' : 'Serienummer validatie';
+    identityLabel = isDe ? 'Hinweis aus Format- und Werkcode' : (data.confidenceLabel || 'Breakpoint-gebaseerde indicatie');
+    identityExplanation = isDe
+      ? 'Technische Spezifikationen werden erst verknüpft, sobald das exakte Modell bestätigt ist.'
+      : 'Technische specificaties zijn niet aan dit serienummer gekoppeld zolang het exacte model niet voldoende is bevestigd.';
   }
 
   // Variant & Serial Status (strict evidence distinction)
@@ -433,36 +467,60 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
 
   // Keep identityExplanation honest and consistent with actual resolved specs & serial separation
   if (hasRevisionAmbiguity && !hasTechnicalSpecs) {
-    identityExplanation = centralResolved?.revisionAmbiguity?.explanation || 'Meerdere officiële motorrevisies gedocumenteerd; kies uitvoering of serienummer.';
+    identityExplanation = isDe
+      ? 'Mehrere Motorrevisionen dokumentiert; bitte Ausführung oder Seriennummer prüfen.'
+      : (centralResolved?.revisionAmbiguity?.explanation || 'Meerdere officiële motorrevisies gedocumenteerd; kies uitvoering of serienummer.');
   } else if (!hasTechnicalSpecs) {
     if (identityStatus === 'PROBABLE_MODEL_SERIES' || identityStatus === 'MODEL_NOT_IDENTIFIED') {
-      identityExplanation = 'Technische specificaties worden pas gekoppeld zodra het exacte machinemodel is bevestigd.';
+      identityExplanation = isDe
+        ? 'Technische Spezifikationen werden erst verknüpft, sobald das exakte Maschinenmodell bestätigt ist.'
+        : 'Technische specificaties worden pas gekoppeld zodra het exacte machinemodel is bevestigd.';
     } else {
-      identityExplanation = 'Nog geen volledige technische fabrieksspecificaties vastgesteld; wel vastgestelde model- en aandrijvingsgegevens worden weergegeven.';
+      identityExplanation = isDe
+        ? 'Noch keine vollständigen Werksdaten hinterlegt; bestätigte Modell- und Antriebsdaten werden angezeigt.'
+        : 'Nog geen volledige technische fabrieksspecificaties vastgesteld; wel vastgestelde model- en aandrijvingsgegevens worden weergegeven.';
     }
   } else if (isImportedMyStihl) {
-    identityExplanation = specSourceKind === 'SECONDARY_ARCHIVE'
-      ? `Serienummer en modeluitvoering zijn gekoppeld via geïmporteerd MY STIHL-bewijs${verificationDate ? ` (gecontroleerd op ${verificationDate})` : ''}; aanvullende modelgegevens komen uit een onafhankelijk historisch archief (geen officiële STIHL-bron).`
-      : specSourceKind === 'THIRD_PARTY_OFFICIAL'
-        ? `Serienummer en modeluitvoering zijn gekoppeld via geïmporteerd MY STIHL-bewijs${verificationDate ? ` (gecontroleerd op ${verificationDate})` : ''}; modelgegevens komen uit een officiële STIHL-handleiding (extern documentarchief).`
-        : `Serienummer en modeluitvoering zijn gekoppeld via geïmporteerd MY STIHL-bewijs${verificationDate ? ` (gecontroleerd op ${verificationDate})` : ''}; technische gegevens komen uit officiële modeldocumentatie.`;
+    identityExplanation = isDe
+      ? `Seriennummer und Ausführung stammen aus einem archivierten MY-STIHL-Nachweis${verificationDate ? ` (geprüft am ${verificationDate})` : ''}.`
+      : (specSourceKind === 'SECONDARY_ARCHIVE'
+        ? `Serienummer en modeluitvoering zijn gekoppeld via geïmporteerd MY STIHL-bewijs${verificationDate ? ` (gecontroleerd op ${verificationDate})` : ''}; aanvullende modelgegevens komen uit een onafhankelijk historisch archief (geen officiële STIHL-bron).`
+        : specSourceKind === 'THIRD_PARTY_OFFICIAL'
+          ? `Serienummer en modeluitvoering zijn gekoppeld via geïmporteerd MY STIHL-bewijs${verificationDate ? ` (gecontroleerd op ${verificationDate})` : ''}; modelgegevens komen uit een officiële STIHL-handleiding (extern documentarchief).`
+          : `Serienummer en modeluitvoering zijn gekoppeld via geïmporteerd MY STIHL-bewijs${verificationDate ? ` (gecontroleerd op ${verificationDate})` : ''}; technische gegevens komen uit officiële modeldocumentatie.`);
   } else if (passportMode === 'OFFICIAL_SERIAL_VERIFIED') {
-    identityExplanation = specSourceKind === 'SECONDARY_ARCHIVE'
-      ? 'Serienummer en modeluitvoering zijn direct officieel bevestigd; getoonde basisspecificaties komen uit een onafhankelijk historisch archief (geen officiële STIHL-bron).'
-      : 'Serienummer en modeluitvoering zijn direct officieel bevestigd; model- en technische specificaties komen uit officiële documentatie.';
+    identityExplanation = isDe
+      ? 'Serienummer und Modellausführung sind offiziell bestätigt.'
+      : (specSourceKind === 'SECONDARY_ARCHIVE'
+        ? 'Serienummer en modeluitvoering zijn direct officieel bevestigd; getoonde basisspecificaties komen uit een onafhankelijk historisch archief (geen officiële STIHL-bron).'
+        : 'Serienummer en modeluitvoering zijn direct officieel bevestigd; model- en technische specificaties komen uit officiële documentatie.');
   } else if (identityStatus === 'EXACT_MODEL_IDENTIFIED' || identityStatus === 'MODEL_CONFIRMED') {
-    identityExplanation = specSourceKind === 'SECONDARY_ARCHIVE'
-      ? 'Technische specificaties komen uit een onafhankelijk historisch archief of secundaire bron (geen officiële STIHL-documentatie).'
-      : specSourceKind === 'THIRD_PARTY_OFFICIAL'
-        ? 'Technische specificaties komen uit een officiële STIHL-handleiding (gehost via extern documentarchief, onafhankelijk van serienummerverificatie).'
-        : 'Technische specificaties komen uit modeldocumentatie (onafhankelijk van eventuele individuele serienummerverificatie).';
+    identityExplanation = isDe
+      ? 'Technische Daten sind unabhängig von einer eventuellen Seriennummernprüfung über die Modelldokumentation verknüpft.'
+      : (specSourceKind === 'SECONDARY_ARCHIVE'
+        ? 'Technische specificaties komen uit een onafhankelijk historisch archief of secundaire bron (geen officiële STIHL-documentatie).'
+        : specSourceKind === 'THIRD_PARTY_OFFICIAL'
+          ? 'Technische specificaties komen uit een officiële STIHL-handleiding (gehost via extern documentarchief, onafhankelijk van serienummerverificatie).'
+          : 'Technische specificaties komen uit modeldocumentatie (onafhankelijk van eventuele individuele serienummerverificatie).');
   } else {
-    identityExplanation = 'Technische specificaties zijn gekoppeld op basis van het geselecteerde model.';
+    identityExplanation = isDe
+      ? 'Technische Daten sind anhand des ausgewählten Modells verknüpft.'
+      : 'Technische specificaties zijn gekoppeld op basis van het geselecteerde model.';
   }
 
   let theftCheck = null;
   const stopHelingCleanSerial = hasSerial ? serial.replace(/[^A-Z0-9]/gi, '') : '';
-  if (hasSerial) {
+  if (isDe) {
+    theftCheck = {
+      available: false,
+      url: null,
+      cleanSerial: '',
+      status: 'DE_NO_PUBLIC_REGISTER',
+      userSelfReported: false,
+      checkedAt: null,
+      statusLabel: 'In Deutschland existiert kein allgemeines öffentliches Online-Register wie das niederländische StopHeling.'
+    };
+  } else if (hasSerial) {
     theftCheck = data.theftCheck || {
       available: true,
       url: 'https://www.stopheling.nl/',
@@ -514,8 +572,8 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
   const safeCatSlug = catSlug || 'kettingzagen';
   const safeModelSlug = modelSlug || '';
   const canonicalPublicModelUrl = (safeCatSlug && safeModelSlug)
-    ? `https://www.stihldecoder.nl/${safeCatSlug}/${safeModelSlug}/`
-    : 'https://www.stihldecoder.nl/';
+    ? `https://www.stihldecoder.nl${isDe ? '/de' : ''}/${safeCatSlug}/${safeModelSlug}/`
+    : `https://www.stihldecoder.nl${isDe ? '/de/' : '/'}`;
   const rawShareUrl = data.shareUrl || data.share?.share_url || null;
   const publicUrl = rawShareUrl
     ? (String(rawShareUrl).startsWith('http') ? String(rawShareUrl) : `https://www.stihldecoder.nl${rawShareUrl}`)
@@ -532,10 +590,11 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
   );
 
   return {
+    locale: isDe ? 'de' : 'nl',
     serial: hasSerial ? serial : null,
     hasSerial,
     serialStatus,
-    formattedSerial: hasSerial ? formattedSerial : 'Nog niet toegevoegd',
+    formattedSerial,
     passportMode,
     model,
     variant: enteredVariant,
@@ -578,9 +637,9 @@ export function buildPassportViewModel(data = {}, databaseOrResult = null) {
     revisionAmbiguity: centralResolved?.revisionAmbiguity || data.revisionAmbiguity || null,
     revisionSummary: centralResolved?.revisionSummary || data.revisionSummary || null,
     repairIntelligence: centralResolved?.repairIntelligence || null,
-    variantIntelligence: decodeStihlVariant(enteredVariant || model, { category: categoryStr, model_name: model, slug: modelSlug, drive_type: baseDriveClassification?.drive_type }),
+    variantIntelligence: decodeStihlVariant(enteredVariant || model, { category: categoryStr, model_name: model, slug: modelSlug, drive_type: baseDriveClassification?.drive_type }, { locale: isDe ? 'de-DE' : 'nl-NL' }),
     theftCheck,
-    stopHelingAction: {
+    stopHelingAction: isDe ? null : {
       url: 'https://www.stopheling.nl/',
       cleanSerial: stopHelingCleanSerial,
       checkedBefore: Boolean(theftCheck?.userSelfReported),
@@ -661,6 +720,28 @@ export const MASKED_SERIAL_TEXT = '•••••••••  (afgeschermd)';
 export const PASSPORT_EXPORT_BRAND = 'Gemaakt met STIHLDecoder.nl';
 export const PASSPORT_EXPORT_DISCLAIMER = 'Geen eigendomsbewijs. Gebaseerd op door jou opgegeven gegevens en openbare modelinformatie.';
 
+export const PASSPORT_EVIDENCE_LABELS_DE = {
+  MODEL_ONLY: 'Nur Modell bekannt',
+  MODEL_CONFIRMED: 'Modell bestätigt (ohne geprüfte Seriennummer)',
+  VARIANT_UNCONFIRMED: 'Basismodell bestätigt · Ausführung nicht gesondert bestätigt',
+  USER_CONFIRMED_MODEL: 'Modell vom Benutzer angegeben',
+  SERIAL_UNVERIFIED: 'Seriennummer vorhanden, nicht offiziell bestätigt',
+  SERIAL_OFFICIAL: 'Seriennummer offiziell verifiziert'
+};
+
+export const PASSPORT_EVIDENCE_BADGES_DE = {
+  MODEL_ONLY: 'NUR MODELL BEKANNT',
+  MODEL_CONFIRMED: 'MODELL BESTÄTIGT',
+  VARIANT_UNCONFIRMED: 'AUSFÜHRUNG UNBESTÄTIGT',
+  USER_CONFIRMED_MODEL: 'MODELL DURCH BENUTZER',
+  SERIAL_UNVERIFIED: 'SERIENNUMMER NICHT BESTÄTIGT',
+  SERIAL_OFFICIAL: 'OFFIZIELL VERIFIZIERT'
+};
+
+export const MASKED_SERIAL_TEXT_DE = '•••••••••  (ausgeblendet)';
+export const PASSPORT_EXPORT_BRAND_DE = 'Erstellt mit STIHLDecoder.nl/de/';
+export const PASSPORT_EXPORT_DISCLAIMER_DE = 'Kein Eigentumsnachweis. Basierend auf Ihren Angaben und öffentlichen Modellinformationen.';
+
 export function resolvePassportEvidenceState(passport = {}) {
   if (passport.passportMode === 'OFFICIAL_SERIAL_VERIFIED' || passport.serialStatus === 'SERIAL_OFFICIALLY_VERIFIED') {
     return PASSPORT_EVIDENCE_STATES.SERIAL_OFFICIAL;
@@ -683,8 +764,9 @@ export function resolvePassportEvidenceState(passport = {}) {
  * Default: the serial number is masked on the shared image.
  */
 export function buildPassportExportModel(data = {}, options = {}) {
-  const passport = buildPassportViewModel(data, options.database || null);
-  const yearLabels = PASSPORT_YEAR_LABELS[data.locale === 'de' ? 'de' : 'nl'];
+  const isDe = isGermanLocale(options?.locale || data?.locale);
+  const passport = buildPassportViewModel(isDe && !data?.locale ? { ...data, locale: 'de' } : data, options.database || null);
+  const yearLabels = PASSPORT_YEAR_LABELS[isDe ? 'de' : 'nl'];
   const showSerial = options.showSerial === true && passport.hasSerial;
   const serialMasked = passport.hasSerial && !showSerial;
   const evidenceState = resolvePassportEvidenceState(passport);
@@ -695,20 +777,27 @@ export function buildPassportExportModel(data = {}, options = {}) {
   const dateStamp = new Date().toISOString().slice(0, 10);
 
   return {
+    locale: isDe ? 'de' : 'nl',
     passport,
     simplePassport: options.simplePassport === true,
     model: passport.model,
     modelTitle: passport.model.startsWith('STIHL') ? passport.model : `STIHL ${passport.model}`,
     identityLine: `${passport.identityTitle}: ${passport.identityLabel}`,
     evidenceState,
-    evidenceLabel: PASSPORT_EVIDENCE_LABELS[evidenceState],
-    evidenceBadge: PASSPORT_EVIDENCE_BADGES[evidenceState],
+    evidenceLabel: (isDe ? PASSPORT_EVIDENCE_LABELS_DE : PASSPORT_EVIDENCE_LABELS)[evidenceState],
+    evidenceBadge: (isDe ? PASSPORT_EVIDENCE_BADGES_DE : PASSPORT_EVIDENCE_BADGES)[evidenceState],
     hasSerial: passport.hasSerial,
     showSerial,
     serialMasked,
-    serialText: !passport.hasSerial ? 'Nog niet toegevoegd' : (showSerial ? passport.formattedSerial : MASKED_SERIAL_TEXT),
-    serialCaption: serialMasked ? 'Serienummer bewust verborgen op deze afbeelding' : '',
-    originText: serialMasked ? 'Afgeschermd op deze afbeelding' : passport.country,
+    serialText: !passport.hasSerial
+      ? (isDe ? 'Noch nicht hinzugefügt' : 'Nog niet toegevoegd')
+      : (showSerial ? passport.formattedSerial : (isDe ? MASKED_SERIAL_TEXT_DE : MASKED_SERIAL_TEXT)),
+    serialCaption: serialMasked
+      ? (isDe ? 'Seriennummer auf diesem Bild bewusst ausgeblendet' : 'Serienummer bewust verborgen op deze afbeelding')
+      : '',
+    originText: serialMasked
+      ? (isDe ? 'Auf diesem Bild ausgeblendet' : 'Afgeschermd op deze afbeelding')
+      : passport.country,
     yearsText: passport.years,
     buildYearText: passport.buildYearText,
     buildYearSourceText: passport.buildYear
@@ -720,24 +809,26 @@ export function buildPassportExportModel(data = {}, options = {}) {
     ownerBuildYearDiffers: passport.ownerBuildYearDiffers,
     productionPeriodText: passport.productionPeriodText,
     yearWarnings: passport.yearWarnings || [],
-    driveLabel: passport.driveClassification?.display_label || 'Niet vastgesteld',
+    driveLabel: passport.driveClassification?.display_label || (isDe ? 'Nicht festgestellt' : 'Niet vastgesteld'),
     seriesCode: passport.seriesCode || null,
     specLines: (passport.technicalSpecRows || []).slice(0, 4),
     hasTechnicalSpecs: passport.hasTechnicalSpecs,
     technicalFallback: passport.identityExplanation,
-    stopHelingUrl: 'https://www.stopheling.nl/',
+    stopHelingUrl: isDe ? null : 'https://www.stopheling.nl/',
     evidenceStatuses: passport.evidenceStatuses,
     publicUrl: passport.publicUrl,
     qrUrl: passport.qrUrl,
-    brandLine: PASSPORT_EXPORT_BRAND,
-    disclaimer: PASSPORT_EXPORT_DISCLAIMER,
-    filename: `STIHL_Machinepaspoort_${safeModelSlug}_${dateStamp}.png`,
-    pdfFilename: `STIHL_Machinepaspoort_${safeModelSlug}_${dateStamp}.pdf`
+    brandLine: isDe ? PASSPORT_EXPORT_BRAND_DE : PASSPORT_EXPORT_BRAND,
+    disclaimer: isDe ? PASSPORT_EXPORT_DISCLAIMER_DE : PASSPORT_EXPORT_DISCLAIMER,
+    filename: `STIHL_${isDe ? 'Maschinenpass' : 'Machinepaspoort'}_${safeModelSlug}_${dateStamp}.png`,
+    pdfFilename: `STIHL_${isDe ? 'Maschinenpass' : 'Machinepaspoort'}_${safeModelSlug}_${dateStamp}.pdf`
   };
 }
 
-export function renderStihlPassportHtml(data, databaseOrResult = null) {
-  const passport = buildPassportViewModel(data, databaseOrResult);
+export function renderStihlPassportHtml(data, databaseOrResult = null, options = {}) {
+  const isDe = isGermanLocale(options?.locale || data?.locale);
+  const effectiveData = isDe && !data?.locale ? { ...data, locale: 'de' } : data;
+  const passport = buildPassportViewModel(effectiveData, databaseOrResult);
   const {
     serial,
     hasSerial,
@@ -750,7 +841,6 @@ export function renderStihlPassportHtml(data, databaseOrResult = null) {
     identityLabel,
     identityExplanation,
     country,
-    years,
     buildYearText,
     buildYearSourceLabel,
     ownerBuildYearDiffers,
@@ -764,8 +854,6 @@ export function renderStihlPassportHtml(data, databaseOrResult = null) {
     technicalSpecRows,
     hasTechnicalSpecs,
     theftCheck,
-    publicUrl,
-    qrUrl,
     recommendations
   } = passport;
 
@@ -774,42 +862,25 @@ export function renderStihlPassportHtml(data, databaseOrResult = null) {
     ? 'bg-neutral-900 border-neutral-700 text-neutral-300'
     : 'bg-neutral-900 border-neutral-800 text-neutral-400';
 
-  let badgeText = 'Indicatief overzicht';
+  let badgeText = isDe ? 'Übersicht' : 'Indicatief overzicht';
   if (passportMode === 'OFFICIAL_SERIAL_VERIFIED') {
-    badgeText = '✓ Officieel STIHL';
+    badgeText = isDe ? '✓ Offiziell STIHL' : '✓ Officieel STIHL';
   } else if (passportMode === 'MODEL_ONLY') {
-    badgeText = 'Modelpaspoort';
+    badgeText = isDe ? 'Modellpass' : 'Modelpaspoort';
   } else if (isSelfReported) {
-    badgeText = 'Zelf gerapporteerd';
+    badgeText = isDe ? 'Selbst gemeldet' : 'Zelf gerapporteerd';
   }
 
   const recommendationsHtml = renderPassportRecommendationSlotsHtml(recommendations);
-
-  return `
-    <div id="stihl-passport-card" class="bg-neutral-950 border border-neutral-800 rounded-2xl p-7 text-white font-sans max-w-xl mx-auto my-6 shadow-2xl relative overflow-hidden space-y-4">
-      <div class="absolute top-0 right-0 w-48 h-48 bg-orange-600/10 rounded-full blur-3xl pointer-events-none"></div>
-
-      <!-- Header -->
-      <div class="flex justify-between items-start border-b border-neutral-800/80 pb-4">
-        <div>
-          <span class="text-2xs font-mono uppercase tracking-widest text-orange-500 font-bold block">${passportMode === 'MODEL_ONLY' ? 'STIHL Modelpaspoort' : 'STIHL Machinepaspoort'}</span>
-          <h2 class="text-2xl font-black tracking-tight text-white mt-0.5">${model.startsWith('STIHL') ? model : `STIHL ${model}`}</h2>
-          ${passport.variant && !String(model).toUpperCase().includes(String(passport.variant).toUpperCase()) ? `
-            <span class="text-2xs ${passport.variantUnconfirmed ? 'text-amber-300' : 'text-emerald-400'} font-mono block">
-              Uitvoering: ${passport.variant}${passport.variantUnconfirmed ? ' (niet afzonderlijk bevestigd)' : ''}
-            </span>
-          ` : ''}
-          ${canonicalModelName && canonicalModelName !== model.toUpperCase() ? `
-            <span class="text-2xs text-orange-400 font-mono block">Canonieke basis: STIHL ${canonicalModelName}</span>
-          ` : ''}
+  const theftSectionHtml = isDe
+    ? `<div class="p-3 rounded-xl border border-neutral-800 bg-neutral-900/60 space-y-1.5" data-de-theft-note="true">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-2xs font-bold uppercase tracking-wider text-neutral-300">Diebstahl- &amp; Herkunftshinweis (Deutschland)</span>
+          ${hasSerial ? `<button type="button" data-passport-copy-serial="${serial}" class="px-2.5 py-1 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 border border-neutral-700 text-2xs font-bold cursor-pointer">Seriennummer kopieren</button>` : ''}
         </div>
-        <span class="bg-orange-500/20 text-orange-400 border border-orange-500/30 px-3 py-1 rounded-full text-2xs font-black tracking-wider">
-          ${badgeText}
-        </span>
-      </div>
-
-      <!-- StopHeling Direct Action & Status Banner (status block shown when serial is present) -->
-      ${hasSerial ? `
+        <p class="text-3xs text-neutral-400 leading-relaxed">In Deutschland existiert kein allgemeines öffentliches Online-Register für gestohlene Motorgeräte wie das niederländische StopHeling. Prüfen Sie beim Gebrauchtkauf Kaufbeleg, Typenschild und wenden Sie sich im Verdachtsfall an Ihre örtliche Polizeidienststelle.</p>
+      </div>`
+    : (hasSerial ? `
         <div class="p-3 rounded-xl border ${statusTone} space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2.5">
@@ -843,43 +914,68 @@ export function renderStihlPassportHtml(data, databaseOrResult = null) {
             ${passport.stopHelingAction?.buttonLabel || 'Controleer nu via StopHeling'} ↗
           </a>
         </div>
-      `}
+      `);
+
+  return `
+    <div id="stihl-passport-card" class="bg-neutral-950 border border-neutral-800 rounded-2xl p-7 text-white font-sans max-w-xl mx-auto my-6 shadow-2xl relative overflow-hidden space-y-4">
+      <div class="absolute top-0 right-0 w-48 h-48 bg-orange-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <!-- Header -->
+      <div class="flex justify-between items-start border-b border-neutral-800/80 pb-4">
+        <div>
+          <span class="text-2xs font-mono uppercase tracking-widest text-orange-500 font-bold block">${isDe ? (passportMode === 'MODEL_ONLY' ? 'STIHL Modellpass' : 'STIHL Maschinenpass') : (passportMode === 'MODEL_ONLY' ? 'STIHL Modelpaspoort' : 'STIHL Machinepaspoort')}</span>
+          <h2 class="text-2xl font-black tracking-tight text-white mt-0.5">${model.startsWith('STIHL') ? model : `STIHL ${model}`}</h2>
+          ${passport.variant && !String(model).toUpperCase().includes(String(passport.variant).toUpperCase()) ? `
+            <span class="text-2xs ${passport.variantUnconfirmed ? 'text-amber-300' : 'text-emerald-400'} font-mono block">
+              ${isDe ? 'Ausführung' : 'Uitvoering'}: ${passport.variant}${passport.variantUnconfirmed ? (isDe ? ' (nicht gesondert bestätigt)' : ' (niet afzonderlijk bevestigd)') : ''}
+            </span>
+          ` : ''}
+          ${canonicalModelName && canonicalModelName !== model.toUpperCase() ? `
+            <span class="text-2xs text-orange-400 font-mono block">${isDe ? 'Kanonische Basis' : 'Canonieke basis'}: STIHL ${canonicalModelName}</span>
+          ` : ''}
+        </div>
+        <span class="bg-orange-500/20 text-orange-400 border border-orange-500/30 px-3 py-1 rounded-full text-2xs font-black tracking-wider">
+          ${badgeText}
+        </span>
+      </div>
+
+      ${theftSectionHtml}
 
       <!-- Grid with Category Specifications -->
       <div class="grid grid-cols-2 gap-3 text-xs">
         <div class="bg-neutral-900/90 p-3 rounded-xl border border-neutral-800">
-          <span class="text-2xs text-neutral-400 block font-medium">Model</span>
+          <span class="text-2xs text-neutral-400 block font-medium">${isDe ? 'Modell' : 'Model'}</span>
           <span class="text-sm font-bold text-white">${model}</span>
         </div>
         <div class="bg-neutral-900/90 p-3 rounded-xl border border-neutral-800" data-serial="${serial || ''}">
           <div class="flex justify-between items-center mb-0.5">
-            <span class="text-2xs text-neutral-400 block font-medium">Serienummer</span>
+            <span class="text-2xs text-neutral-400 block font-medium">${isDe ? 'Seriennummer' : 'Serienummer'}</span>
             ${!hasSerial ? `
-              <a href="/stihl-paspoort/" class="text-3xs text-orange-400 hover:text-orange-300 font-bold underline">Serienummer toevoegen</a>
+              <a href="${isDe ? '/de/maschinenpass/' : '/stihl-paspoort/'}" class="text-3xs text-orange-400 hover:text-orange-300 font-bold underline">${isDe ? 'Seriennummer hinzufügen' : 'Serienummer toevoegen'}</a>
             ` : ''}
           </div>
           <span class="font-mono text-base font-bold ${hasSerial ? 'text-white' : 'text-neutral-300'} tracking-wider">${formattedSerial}</span>
         </div>
         <div class="bg-neutral-900/90 p-3 rounded-xl border border-neutral-800">
-          <span class="text-2xs text-neutral-400 block font-medium">Herkomst / Fabriek</span>
+          <span class="text-2xs text-neutral-400 block font-medium">${isDe ? 'Herkunft / Werk' : 'Herkomst / Fabriek'}</span>
           <span class="text-sm font-bold text-white">${country}</span>
-          ${hasSerial && passport.evidenceStatuses?.factoryLocation ? `<span class="text-3xs text-neutral-400 block mt-0.5">${passport.evidenceStatuses.factoryLocation.verified ? 'Officieel bevestigd' : 'Afgeleide regelindicatie (niet individueel officieel bevestigd)'}</span>` : ''}
+          ${hasSerial && passport.evidenceStatuses?.factoryLocation ? `<span class="text-3xs text-neutral-400 block mt-0.5">${passport.evidenceStatuses.factoryLocation.verified ? (isDe ? 'Offiziell bestätigt' : 'Officieel bevestigd') : (isDe ? 'Abgeleitete Werkcode-Angabe (nicht individuell bestätigt)' : 'Afgeleide regelindicatie (niet individueel officieel bevestigd)')}</span>` : ''}
         </div>
         <div class="bg-neutral-900/90 p-3 rounded-xl border border-neutral-800">
-          <span class="text-2xs text-neutral-400 block font-medium">Bouwjaar</span>
+          <span class="text-2xs text-neutral-400 block font-medium">${isDe ? 'Baujahr' : 'Bouwjaar'}</span>
           <span class="text-sm font-bold text-orange-400 block">${buildYearText}</span>
-          <span class="text-2xs text-neutral-300 block mt-0.5">Bron: ${buildYearSourceLabel}</span>
+          <span class="text-2xs text-neutral-300 block mt-0.5">${isDe ? 'Quelle' : 'Bron'}: ${buildYearSourceLabel}</span>
           ${ownerBuildYearDiffers ? `
-            <span class="text-2xs text-amber-300 block mt-1">Officieel geverifieerd: ${verifiedBuildYear}. Door eigenaar opgegeven: ${ownerBuildYear} (blijft apart bewaard).</span>
+            <span class="text-2xs text-amber-300 block mt-1">${isDe ? `Offiziell verifiziert: ${verifiedBuildYear}. Vom Eigentümer: ${ownerBuildYear} (getrennt gespeichert).` : `Officieel geverifieerd: ${verifiedBuildYear}. Door eigenaar opgegeven: ${ownerBuildYear} (blijft apart bewaard).`}</span>
           ` : ''}
           ${productionPeriodText ? `
-            <span class="text-2xs text-neutral-400 block mt-1">Gedocumenteerde productieperiode: ${productionPeriodText}</span>
+            <span class="text-2xs text-neutral-400 block mt-1">${isDe ? 'Produktionszeitraum' : 'Gedocumenteerde productieperiode'}: ${productionPeriodText}</span>
           ` : ''}
         </div>
         <div class="bg-neutral-900/90 p-3 rounded-xl border border-neutral-800">
-          <span class="text-2xs text-neutral-400 block font-medium">Aankoopjaar</span>
+          <span class="text-2xs text-neutral-400 block font-medium">${isDe ? 'Kaufjahr' : 'Aankoopjaar'}</span>
           <span class="text-sm font-bold text-white block">${purchaseYearText}</span>
-          <span class="text-2xs text-neutral-500 block mt-0.5">Door gebruiker opgegeven</span>
+          <span class="text-2xs text-neutral-500 block mt-0.5">${isDe ? 'Vom Benutzer angegeben' : 'Door gebruiker opgegeven'}</span>
         </div>
         ${yearWarnings.length ? `
           <div class="bg-amber-950/40 border border-amber-700/50 p-3 rounded-xl col-span-2 space-y-1">
@@ -893,38 +989,38 @@ export function renderStihlPassportHtml(data, databaseOrResult = null) {
               <span class="text-sm font-bold text-white">${identityLabel}</span>
             </div>
             <div>
-              <span class="text-2xs text-neutral-400 block font-medium">Serienummerbewijs</span>
-              <span class="text-xs font-semibold text-neutral-200">${passport.evidenceStatuses?.serialVerification?.label || 'Geen officiële serienummerverificatie'}</span>
+              <span class="text-2xs text-neutral-400 block font-medium">${isDe ? 'Seriennummernnachweis' : 'Serienummerbewijs'}</span>
+              <span class="text-xs font-semibold text-neutral-200">${isDe ? (passport.evidenceStatuses?.serialVerification?.verified ? 'Seriennummer offiziell verifiziert' : 'Kein offizieller Seriennummernnachweis') : (passport.evidenceStatuses?.serialVerification?.label || 'Geen officiële serienummerverificatie')}</span>
             </div>
           </div>
         </div>
         ${seriesCode ? `
           <div class="bg-neutral-900/90 p-3 rounded-xl border border-neutral-800">
-            <span class="text-2xs text-neutral-400 block font-medium">Modelreeks (Seriecode)</span>
+            <span class="text-2xs text-neutral-400 block font-medium">${isDe ? 'Baureihe (Seriecode)' : 'Modelreeks (Seriecode)'}</span>
             <span class="font-mono text-sm font-bold text-white">Serie ${seriesCode}</span>
           </div>
         ` : ''}
         <div class="bg-neutral-900/90 p-3 rounded-xl border border-neutral-800 ${seriesCode ? '' : 'col-span-2'}">
-          <span class="text-2xs text-neutral-400 block font-medium">Aandrijvingstype</span>
-          <span class="text-sm font-bold text-white">${driveClassification?.display_label || 'Niet vastgesteld'}</span>
+          <span class="text-2xs text-neutral-400 block font-medium">${isDe ? 'Antriebsart' : 'Aandrijvingstype'}</span>
+          <span class="text-sm font-bold text-white">${driveClassification?.display_label || (isDe ? 'Nicht festgestellt' : 'Niet vastgesteld')}</span>
           ${driveContextLabel ? `<span class="text-2xs text-neutral-400 block mt-1">${driveContextLabel}</span>` : ''}
         </div>
         <div class="bg-neutral-900/90 p-3 rounded-xl border border-neutral-800 col-span-2">
           <div>
-            <span class="text-2xs text-neutral-400 block font-medium">${hasTechnicalSpecs ? 'Technische specificaties' : 'Technische specificatiesstatus'}</span>
+            <span class="text-2xs text-neutral-400 block font-medium">${hasTechnicalSpecs ? (isDe ? 'Technische Daten' : 'Technische specificaties') : (isDe ? 'Status technische Daten' : 'Technische specificatiesstatus')}</span>
             ${hasTechnicalSpecs
               ? `<div class="space-y-1 mt-1">${technicalSpecRows.map((row) => `<span class="text-sm font-bold text-orange-300 font-mono block">${row}</span>`).join('')}</div>`
               : `<span class="text-sm font-semibold text-neutral-300">${identityExplanation}</span>`}
             ${passport.revisionAmbiguity ? `
               <div class="mt-2 p-2.5 rounded-lg bg-amber-950/30 border border-amber-500/30 text-2xs text-amber-200 space-y-1">
-                <span class="font-bold block">Meerdere officiële motorrevisies gedocumenteerd:</span>
+                <span class="font-bold block">${isDe ? 'Mehrere offizielle Motorrevisionen dokumentiert:' : 'Meerdere officiële motorrevisies gedocumenteerd:'}</span>
                 <span>${passport.revisionAmbiguity.explanation}</span>
                 ${passport.revisionAmbiguity.options.map((o) => `<span class="block font-mono text-amber-300">• ${o.label} (${o.sourceDocumentId})</span>`).join('')}
               </div>
             ` : (passport.revisionSummary ? `<span class="text-3xs text-neutral-400 block mt-1.5">${passport.revisionSummary}</span>` : '')}
             ${passport.variantIntelligence?.features?.length ? `
               <div class="mt-2 p-2.5 rounded-lg bg-neutral-900 border border-neutral-800 text-2xs text-neutral-300 space-y-1" data-passport-variant-intel="wave4">
-                <span class="font-bold text-white block">Uitvoering-aanduiding (${passport.variantIntelligence.variant_name}):</span>
+                <span class="font-bold text-white block">${isDe ? 'Ausführungs-Kennung' : 'Uitvoering-aanduiding'} (${passport.variantIntelligence.variant_name}):</span>
                 ${passport.variantIntelligence.features.map((f) => `<span class="block">• <strong class="text-orange-300">${f.code}:</strong> ${f.label}</span>`).join('')}
                 ${passport.variantIntelligence.inheritance_note ? `<span class="block text-3xs text-amber-300/90 mt-1">${passport.variantIntelligence.inheritance_note}</span>` : ''}
               </div>
@@ -947,16 +1043,16 @@ export function renderStihlPassportHtml(data, databaseOrResult = null) {
               );
               if (!hasRi) return '';
               const parts = [];
-              if (passport.technicalSpecs?.carburetor_type) parts.push(`Carburateur: ${passport.technicalSpecs.carburetor_type}`);
-              if (passport.technicalSpecs?.ignition_air_gap_mm) parts.push(`Luchtspleet: ${passport.technicalSpecs.ignition_air_gap_mm}`);
-              if (ri.valve_clearance_mm) parts.push(`Klepspeling: ${ri.valve_clearance_mm}`);
-              if (ri.tightening_torques?.length) parts.push(`Aanhaalmomenten (${ri.tightening_torques.length} waarden, bijv. ${ri.tightening_torques[0].fastener}: ${ri.tightening_torques[0].torque_nm} Nm)`);
-              if (mergedKits.length) parts.push(`Complete Onderhoudsset (OEM): ${mergedKits.map(k => k.kit_number ? `Service Kit ${k.kit_number}${k.part_number ? ` (${k.part_number})` : ''}` : k.part_number).filter(Boolean).slice(0, 2).join(', ')}`);
+              if (passport.technicalSpecs?.carburetor_type) parts.push(`${isDe ? 'Vergaser' : 'Carburateur'}: ${passport.technicalSpecs.carburetor_type}`);
+              if (passport.technicalSpecs?.ignition_air_gap_mm) parts.push(`${isDe ? 'Luftspalt Zündung' : 'Luchtspleet'}: ${passport.technicalSpecs.ignition_air_gap_mm}`);
+              if (ri.valve_clearance_mm) parts.push(`${isDe ? 'Ventilspiel' : 'Klepspeling'}: ${ri.valve_clearance_mm}`);
+              if (ri.tightening_torques?.length) parts.push(`${isDe ? 'Anziehdrehmomente' : 'Aanhaalmomenten'} (${ri.tightening_torques.length}, ${isDe ? 'z. B.' : 'bijv.'} ${ri.tightening_torques[0].fastener}: ${ri.tightening_torques[0].torque_nm} Nm)`);
+              if (mergedKits.length) parts.push(`${isDe ? 'Wartungsset (OEM)' : 'Complete Onderhoudsset (OEM)'}: ${mergedKits.map(k => k.kit_number ? `Service Kit ${k.kit_number}${k.part_number ? ` (${k.part_number})` : ''}` : k.part_number).filter(Boolean).slice(0, 2).join(', ')}`);
               return `
                 <div class="mt-2 p-2.5 rounded-lg bg-neutral-900 border border-neutral-800 text-2xs text-neutral-300 space-y-1" data-passport-repair-intel="wave5">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="font-bold text-white">🔧 Afstel- &amp; Werkplaatsoverzicht</span>
-                    ${passport.canonicalPublicModelUrl ? `<a href="${passport.canonicalPublicModelUrl}#reparatie-gegevens" class="text-orange-400 hover:underline font-semibold">Volledige werkplaatsdata →</a>` : ''}
+                    <span class="font-bold text-white">🔧 ${isDe ? 'Einstell- &amp; Werkstattübersicht' : 'Afstel- &amp; Werkplaatsoverzicht'}</span>
+                    ${passport.canonicalPublicModelUrl ? `<a href="${passport.canonicalPublicModelUrl}${isDe ? '#reparatur-daten' : '#reparatie-gegevens'}" class="text-orange-400 hover:underline font-semibold">${isDe ? 'Alle Werkstattdaten' : 'Volledige werkplaatsdata'} →</a>` : ''}
                   </div>
                   ${parts.map((line) => `<span class="block text-neutral-300">• ${line}</span>`).join('')}
                 </div>
@@ -972,9 +1068,9 @@ export function renderStihlPassportHtml(data, databaseOrResult = null) {
       <!-- Footer with Unobscured Domain and QR Code -->
       <div class="flex justify-between items-center border-t border-neutral-800/80 pt-3 text-3xs text-neutral-400 gap-4">
         <div class="space-y-0.5">
-          <p class="font-semibold text-neutral-300">Onafhankelijk STIHL machinepaspoort op basis van geverifieerde gegevens</p>
-          <span class="font-mono font-black text-orange-500 text-sm block">www.stihldecoder.nl</span>
-          <p class="text-neutral-500 text-3xs">Scan QR-code voor de modelpagina of het live controlerapport</p>
+          <p class="font-semibold text-neutral-300">${isDe ? 'Unabhängiger STIHL Maschinenpass auf Basis geprüfter Daten' : 'Onafhankelijk STIHL machinepaspoort op basis van geverifieerde gegevens'}</p>
+          <span class="font-mono font-black text-orange-500 text-sm block">${isDe ? 'www.stihldecoder.nl/de/' : 'www.stihldecoder.nl'}</span>
+          <p class="text-neutral-500 text-3xs">${isDe ? 'QR-Code für Modellseite oder Prüfbericht scannen' : 'Scan QR-code voor de modelpagina of het live controlerapport'}</p>
         </div>
         <div class="flex-shrink-0 flex items-center gap-2">
           <div class="rounded-lg border border-neutral-700 bg-white p-1 shadow-md">${passport.qrSvg}</div>
@@ -1035,7 +1131,7 @@ export function downloadStihlPassportImage(data, options = {}) {
     // Header
     ctx.fillStyle = '#f97316';
     ctx.font = 'bold 22px monospace';
-    ctx.fillText('STIHL MACHINEPASPOORT', 60, 70);
+    ctx.fillText(exportModel.locale === 'de' ? 'STIHL MASCHINENPASS' : 'STIHL MACHINEPASPOORT', 60, 70);
 
     ctx.fillStyle = '#ffffff';
     ctx.font = '900 44px sans-serif';
@@ -1057,17 +1153,17 @@ export function downloadStihlPassportImage(data, options = {}) {
 
     // Compact Marktplaats-ready passport: identity verification is independent
     // of the separate, optional StopHeling check.
-    if (exportModel.simplePassport) {
+    if (exportModel.simplePassport || exportModel.locale === 'de') {
       ctx.fillStyle = '#171717';
       ctx.fillRect(60, 176, 1080, 76);
       ctx.fillStyle = '#a3a3a3';
       ctx.font = 'bold 15px sans-serif';
-      ctx.fillText('MODELIDENTIFICATIE', 90, 206);
+      ctx.fillText(exportModel.locale === 'de' ? 'MODELLIDENTIFIKATION' : 'MODELIDENTIFICATIE', 90, 206);
       ctx.fillStyle = '#ffffff';
       ctx.font = '600 19px sans-serif';
       ctx.fillText(fitCanvasText(ctx, exportModel.evidenceLabel, 980, '600 19px sans-serif', 15), 90, 236);
       // A voluntary check must be distinguished from an independently verified result.
-      if (theftCheck.userSelfReported === true) {
+      if (exportModel.locale !== 'de' && theftCheck.userSelfReported === true) {
         ctx.fillStyle = '#fbbf24';
         ctx.font = '15px sans-serif';
         ctx.fillText('StopHeling: door gebruiker zelf gecontroleerd (niet geverifieerd)', 90, 248);
@@ -1117,7 +1213,7 @@ export function downloadStihlPassportImage(data, options = {}) {
     ctx.fillRect(615, 268, 525, 132);
     ctx.fillStyle = '#a3a3a3';
     ctx.font = '16px sans-serif';
-    ctx.fillText('Herkomst / Fabriek', 645, 300);
+    ctx.fillText(exportModel.locale === 'de' ? 'Herkunft / Werk' : 'Herkomst / Fabriek', 645, 300);
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 26px sans-serif';
     ctx.fillText(fitCanvasText(ctx, exportModel.originText, 455, 'bold 26px sans-serif', 16), 645, 352);
@@ -1127,7 +1223,7 @@ export function downloadStihlPassportImage(data, options = {}) {
     ctx.fillRect(60, 416, 525, 132);
     ctx.fillStyle = '#a3a3a3';
     ctx.font = '16px sans-serif';
-    ctx.fillText('Bouwjaar', 90, 448);
+    ctx.fillText(exportModel.locale === 'de' ? 'Baujahr' : 'Bouwjaar', 90, 448);
     ctx.fillStyle = '#fb923c';
     ctx.font = 'bold 26px sans-serif';
     ctx.fillText(fitCanvasText(ctx, exportModel.buildYearText, 455, 'bold 26px sans-serif', 15), 90, 500);
@@ -1137,20 +1233,20 @@ export function downloadStihlPassportImage(data, options = {}) {
     if (exportModel.ownerBuildYearDiffers) {
       ctx.fillStyle = '#fbbf24';
       ctx.font = '12px sans-serif';
-      ctx.fillText(`Officieel: ${exportModel.verifiedBuildYear}`, 90, 542);
+      ctx.fillText(`${exportModel.locale === 'de' ? 'Offiziell' : 'Officieel'}: ${exportModel.verifiedBuildYear}`, 90, 542);
     }
 
     ctx.fillStyle = '#171717';
     ctx.fillRect(615, 416, 525, 132);
     ctx.fillStyle = '#a3a3a3';
     ctx.font = '16px sans-serif';
-    ctx.fillText('Aankoopjaar', 645, 448);
+    ctx.fillText(exportModel.locale === 'de' ? 'Kaufjahr' : 'Aankoopjaar', 645, 448);
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 26px sans-serif';
     ctx.fillText(fitCanvasText(ctx, exportModel.purchaseYearText, 455, 'bold 26px sans-serif', 15), 645, 500);
     ctx.fillStyle = '#a3a3a3';
     ctx.font = '13px sans-serif';
-    ctx.fillText('Door gebruiker opgegeven', 645, 524);
+    ctx.fillText(exportModel.locale === 'de' ? 'Vom Benutzer angegeben' : 'Door gebruiker opgegeven', 645, 524);
 
     // Technical specifications (fitted so every line stays inside the card)
     const technicalTop = (exportModel.yearWarnings && exportModel.yearWarnings.length) ? 574 : 564;
@@ -1159,7 +1255,13 @@ export function downloadStihlPassportImage(data, options = {}) {
     ctx.fillRect(60, technicalTop, 1080, technicalHeight);
     ctx.fillStyle = '#a3a3a3';
     ctx.font = '16px sans-serif';
-    ctx.fillText(exportModel.hasTechnicalSpecs ? 'Technische specificaties' : 'Technische specificatiesstatus', 90, technicalTop + 32);
+    ctx.fillText(
+      exportModel.hasTechnicalSpecs
+        ? (exportModel.locale === 'de' ? 'Technische Daten' : 'Technische specificaties')
+        : (exportModel.locale === 'de' ? 'Status technische Daten' : 'Technische specificatiesstatus'),
+      90,
+      technicalTop + 32
+    );
     ctx.fillStyle = '#fb923c';
     ctx.font = 'bold 14px sans-serif';
     ctx.fillText(fitCanvasText(ctx, `${exportModel.driveLabel}${exportModel.seriesCode ? ` • Serie ${exportModel.seriesCode}` : ''} • ${exportModel.evidenceLabel}`, 500, 'bold 14px sans-serif', 10), 600, technicalTop + 32);
@@ -1198,11 +1300,13 @@ export function downloadStihlPassportImage(data, options = {}) {
 
     ctx.fillStyle = '#a3a3a3';
     ctx.font = '16px sans-serif';
-    ctx.fillText('www.stihldecoder.nl — onafhankelijk STIHL machinepaspoort', 60, 830);
+    ctx.fillText(exportModel.locale === 'de' ? 'www.stihldecoder.nl/de/ — unabhängiger STIHL Maschinenpass' : 'www.stihldecoder.nl — onafhankelijk STIHL machinepaspoort', 60, 830);
 
-    ctx.fillStyle = '#93c5fd';
-    ctx.font = 'bold 15px monospace';
-    ctx.fillText(`StopHeling diefstalcontrole: ${exportModel.stopHelingUrl}`, 60, 860);
+    if (exportModel.stopHelingUrl) {
+      ctx.fillStyle = '#93c5fd';
+      ctx.font = 'bold 15px monospace';
+      ctx.fillText(`StopHeling diefstalcontrole: ${exportModel.stopHelingUrl}`, 60, 860);
+    }
 
     // Draw inline ISO QR Code directly onto canvas (zero external network/CORS dependency, never embeds PII/serial)
     ctx.fillStyle = '#ffffff';
@@ -1235,49 +1339,50 @@ function toPdfLiteral(value) {
 
 export function buildPassportPdfContent(data = {}, options = {}) {
   const exportModel = buildPassportExportModel(data, options);
+  const isDe = exportModel.locale === 'de';
   const passport = exportModel.passport;
   const lines = [];
   const add = (text, { size = 11, font = 'F1', gapBefore = 0, gapAfter = 16 } = {}) => {
     lines.push({ text: String(text ?? ''), size, font, gapBefore, gapAfter });
   };
 
-  add('STIHL MACHINEPASPOORT', { size: 18, font: 'F2', gapAfter: 8 });
+  add(isDe ? 'STIHL MASCHINENPASS' : 'STIHL MACHINEPASPOORT', { size: 18, font: 'F2', gapAfter: 8 });
   add(exportModel.modelTitle, { size: 24, font: 'F2', gapAfter: 8 });
   add(exportModel.identityLine, { size: 10, gapAfter: 20 });
-  add(`Serienummer: ${exportModel.serialText}`, { gapAfter: 6 });
+  add(`${isDe ? 'Seriennummer' : 'Serienummer'}: ${exportModel.serialText}`, { gapAfter: 6 });
   if (exportModel.serialCaption) add(exportModel.serialCaption, { size: 9, gapAfter: 6 });
-  add(`Bouwjaar: ${exportModel.buildYearText}`, { font: 'F2', gapAfter: 4 });
-  add(`Bron: ${passport.buildYearSourceLabel}`, { size: 10, gapAfter: 6 });
+  add(`${isDe ? 'Baujahr' : 'Bouwjaar'}: ${exportModel.buildYearText}`, { font: 'F2', gapAfter: 4 });
+  add(`${isDe ? 'Quelle' : 'Bron'}: ${passport.buildYearSourceLabel}`, { size: 10, gapAfter: 6 });
   if (exportModel.ownerBuildYearDiffers) {
-    add(`Officieel geverifieerd bouwjaar: ${exportModel.verifiedBuildYear}`, { size: 10, gapAfter: 4 });
-    add(`Door eigenaar opgegeven bouwjaar: ${exportModel.ownerBuildYear}`, { size: 10, gapAfter: 6 });
+    add(`${isDe ? 'Offiziell verifiziertes Baujahr' : 'Officieel geverifieerd bouwjaar'}: ${exportModel.verifiedBuildYear}`, { size: 10, gapAfter: 4 });
+    add(`${isDe ? 'Vom Eigentumer angegebenes Baujahr' : 'Door eigenaar opgegeven bouwjaar'}: ${exportModel.ownerBuildYear}`, { size: 10, gapAfter: 6 });
   }
   if (exportModel.productionPeriodText) {
-    add(`Gedocumenteerde productieperiode: ${exportModel.productionPeriodText}`, { size: 10, gapAfter: 6 });
+    add(`${isDe ? 'Dokumentierter Produktionszeitraum' : 'Gedocumenteerde productieperiode'}: ${exportModel.productionPeriodText}`, { size: 10, gapAfter: 6 });
   }
-  add(`Aankoopjaar: ${exportModel.purchaseYearText}`, { gapAfter: 4 });
-  add('Bron: Door gebruiker opgegeven', { size: 10, gapAfter: 16 });
-  add(`Bewijsstatus: ${exportModel.evidenceLabel}`, { size: 10, gapAfter: 6 });
-  add(`Aandrijving: ${exportModel.driveLabel}`, { size: 10, gapAfter: 16 });
+  add(`${isDe ? 'Kaufjahr' : 'Aankoopjaar'}: ${exportModel.purchaseYearText}`, { gapAfter: 4 });
+  add(`${isDe ? 'Quelle: Vom Benutzer angegeben' : 'Bron: Door gebruiker opgegeven'}`, { size: 10, gapAfter: 16 });
+  add(`${isDe ? 'Nachweisstatus' : 'Bewijsstatus'}: ${exportModel.evidenceLabel}`, { size: 10, gapAfter: 6 });
+  add(`${isDe ? 'Antrieb' : 'Aandrijving'}: ${exportModel.driveLabel}`, { size: 10, gapAfter: 16 });
 
   for (const warning of exportModel.yearWarnings) {
-    add(`Let op: ${warning}`, { size: 9, gapAfter: 10 });
+    add(`${isDe ? 'Hinweis' : 'Let op'}: ${warning}`, { size: 9, gapAfter: 10 });
   }
 
   if (exportModel.hasTechnicalSpecs) {
-    add('Technische specificaties', { size: 12, font: 'F2', gapBefore: 6, gapAfter: 8 });
+    add(isDe ? 'Technische Daten' : 'Technische specificaties', { size: 12, font: 'F2', gapBefore: 6, gapAfter: 8 });
     for (const row of (passport.technicalSpecRows || []).slice(0, 8)) {
       add(row, { size: 10, gapAfter: 5 });
     }
   } else {
-    add('Technische specificatiesstatus', { size: 12, font: 'F2', gapBefore: 6, gapAfter: 8 });
+    add(isDe ? 'Status technische Daten' : 'Technische specificatiesstatus', { size: 12, font: 'F2', gapBefore: 6, gapAfter: 8 });
     add(exportModel.technicalFallback, { size: 10, gapAfter: 5 });
   }
 
   add('', { gapAfter: 10 });
   add(exportModel.brandLine, { size: 11, font: 'F2', gapAfter: 4 });
   add(exportModel.disclaimer, { size: 8, gapAfter: 4 });
-  add('www.stihldecoder.nl - onafhankelijk STIHL machinepaspoort', { size: 9, gapAfter: 0 });
+  add(isDe ? 'www.stihldecoder.nl/de/ - unabhangiger STIHL Maschinenpass' : 'www.stihldecoder.nl - onafhankelijk STIHL machinepaspoort', { size: 9, gapAfter: 0 });
 
   let y = 800;
   const contentParts = [];

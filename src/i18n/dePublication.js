@@ -281,6 +281,7 @@ export function getDeModelCategoryLabel(model) {
 }
 
 const DE_PILOT_SLUGS = new Set(DE_PILOT_MODELS.map(entry => entry.slug));
+const DE_INDEX_EXTRA_LINKED_SLUGS = new Set(['044', '046', 'ms-440', 'ms-461']);
 
 /**
  * German category labels. The interface catalog is the single source of truth
@@ -318,6 +319,38 @@ export function getDeCategoryLabel(categorySlug) {
   const translated = translate('de-DE', key);
   if (translated && translated !== key) return translated;
   return DE_CATEGORY_FALLBACK_LABELS[categorySlug] || categorySlug;
+}
+
+/**
+ * Whether a model record is published in German. Full international parity:
+ * every canonical model with a valid public category and model slug is
+ * published on `/de/`, matching the Dutch catalog (507 models). Indexation in
+ * Google search remains separately governed by `isDeIndexableModel` +
+ * `isDeIndexApproved`.
+ *
+ * @param {Object} model
+ * @returns {boolean}
+ */
+export function isDePublishedModel(model) {
+  if (!model) return false;
+  return Boolean(getSafeCategorySlug(model) && getSafeModelSlug(model));
+}
+
+/**
+ * Separates route availability from Google indexation: models marked
+ * `EVIDENCE_STORE_LINKED` without explicit approval stay `noindex, follow` and
+ * out of `/de/sitemap.xml`, matching the Dutch sitemap quality rules.
+ *
+ * @param {Object} model
+ * @returns {boolean}
+ */
+export function isDeIndexableModel(model) {
+  if (!isDePublishedModel(model)) return false;
+  const slug = getSafeModelSlug(model);
+  if (model.data_status === 'EVIDENCE_STORE_LINKED') {
+    return DE_PILOT_SLUGS.has(slug) || DE_INDEX_EXTRA_LINKED_SLUGS.has(slug);
+  }
+  return true;
 }
 
 /**
@@ -369,9 +402,16 @@ export function getDeRobotsContent() {
  * @returns {string|null}
  */
 export function getDeModelPath(model) {
-  if (!isDePilotModel(model)) return null;
+  if (!isDePublishedModel(model)) return null;
   const basePath = getSafeModelPath(model);
   return basePath ? `${DE_PREFIX}${basePath}` : null;
+}
+
+/**
+ * @returns {string}
+ */
+export function getDePassportPath() {
+  return `${DE_PREFIX}/maschinenpass/`;
 }
 
 /**
@@ -522,12 +562,23 @@ export function getDePublishedModels(database = {}) {
   const models = Array.isArray(database.models) ? database.models : [];
   const bySlug = new Map();
   for (const model of models) {
+    if (!isDePublishedModel(model)) continue;
     const slug = getSafeModelSlug(model);
-    if (slug && DE_PILOT_SLUGS.has(slug)) {
+    if (slug && !bySlug.has(slug)) {
       bySlug.set(slug, model);
     }
   }
-  return DE_PILOT_MODELS
+  const pilotOrder = DE_PILOT_MODELS
     .map(entry => bySlug.get(entry.slug))
-    .filter(model => Boolean(model) && Boolean(getSafeCategorySlug(model)));
+    .filter(Boolean);
+  const pilotSet = new Set(pilotOrder.map(m => getSafeModelSlug(m)));
+  const remaining = [...bySlug.entries()]
+    .filter(([slug]) => !pilotSet.has(slug))
+    .map(([, model]) => model)
+    .sort((a, b) => String(a.model_name || '').localeCompare(String(b.model_name || '')));
+  return [...pilotOrder, ...remaining];
+}
+
+export function getDeIndexableModels(database = {}) {
+  return getDePublishedModels(database).filter(isDeIndexableModel);
 }

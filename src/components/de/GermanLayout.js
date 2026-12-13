@@ -99,7 +99,7 @@ function normalizeAlternatePath(value) {
  * @param {string} params.neutralPath Dutch path of the equivalent page
  * @returns {string}
  */
-function renderHeader({ neutralPath = '/' }) {
+export function renderHeader({ neutralPath = '/' }) {
   const dutchHref = neutralPath || '/';
   return `
   <header class="border-b border-gray-800 bg-gray-900/80 backdrop-blur sticky top-0 z-50">
@@ -115,6 +115,7 @@ function renderHeader({ neutralPath = '/' }) {
         <a href="/de/" class="px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Startseite</a>
         <a href="/de/modelle/" class="px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Modellsuche</a>
         <a href="/de/seriennummer/" class="px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Seriennummern-Decoder</a>
+        <a href="/de/maschinenpass/" class="px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Maschinenpass</a>
         <a href="/de/rechtliches/" class="px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Rechtliches</a>
         <a href="${escapeHtml(dutchHref)}" hreflang="nl-NL" lang="nl" class="px-2.5 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700 transition">Nederlands</a>
       </nav>
@@ -127,7 +128,7 @@ function renderHeader({ neutralPath = '/' }) {
  * @param {string} params.neutralPath
  * @returns {string}
  */
-function renderFooter({ neutralPath = '/' }) {
+export function renderFooter({ neutralPath = '/' }) {
   return `
   <footer class="border-t border-gray-800 bg-gray-950 py-8 mt-12 text-xs text-gray-500">
     <div class="max-w-6xl mx-auto px-4 space-y-3 text-center">
