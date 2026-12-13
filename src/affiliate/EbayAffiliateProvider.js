@@ -83,7 +83,8 @@ export function selectPublishableEbayOffer(item, part, options = {}) {
   if (item.status && item.status !== 'ACTIVE') return null;
   if (item.match_type && !PUBLISHABLE_MATCH_TYPES.has(item.match_type)) return null;
 
-  const baseUrl = apiClient.buildAffiliateUrl(item.itemAffiliateWebUrl || item.affiliate_url);
+  const rawBaseUrl = 'itemAffiliateWebUrl' in item ? item.itemAffiliateWebUrl : item.affiliate_url;
+  const baseUrl = apiClient.buildAffiliateUrl(rawBaseUrl);
   if (!baseUrl || (item.affiliate_url && item.affiliate_url !== baseUrl)) return null;
 
   let resolvedMarketplaceId = marketplaceId;
