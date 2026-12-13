@@ -1,7 +1,7 @@
 /**
  * src/affiliate/MeasuredOfferImporter.js
  *
- * Phase 109H — Explicit import of externally measured eBay offers into the
+ * Phase 109H/109I — Explicit import of externally measured eBay offers into the
  * committed archive.
  *
  * Why this exists: a live batch that runs where the persistent disk is absent
@@ -14,9 +14,13 @@
  *
  * This module is the missing, deliberate link between the two:
  *
- *  1. Every measured offer is matched against the current production snapshot
- *     of directly buyable parts. A part that is already buyable is reported as
- *     ALREADY_ACTIVE and is never rewritten.
+ *  1. Every measured offer is classified against the live production snapshot
+ *     of directly buyable parts and against the committed archive:
+ *       - ALREADY_ACTIVE          the same listing is already ACTIVE;
+ *       - PART_ALREADY_BUYABLE    the part sells already, the listing is new;
+ *       - READY_TO_ACTIVATE       part not buyable, evidence complete;
+ *       - NEEDS_EVIDENCE          evidence missing or expired;
+ *       - REJECTED                proven contradiction.
  *  2. A record is only imported when its full evidence record exists and still
  *     passes the existing gate (`toCanonicalEbayOffer`: ACCEPT + ACTIVE match
  *     type + confirmed delivery + exact campaign id).
@@ -24,6 +28,15 @@
  *     marketplace for the same listing) is REJECTED, never merged.
  *  4. Import is add-only and idempotent: existing archive records are preserved
  *     and a second run of the same input adds nothing.
+ *  5. Phase 109I: an extra offer for a part that already sells is only imported
+ *     when the existing display rules can actually show it. The part page
+ *     keeps ONE direct offer per marketplace (`directByMarketplace` in
+ *     `IntelligentPartsSearchEngine.getPartAffiliateOffers`) and orders offers
+ *     by class (genuine STIHL before aftermarket) before it picks that one. So:
+ *       - a genuine STIHL offer is visible unless that marketplace already has
+ *         one in the archive;
+ *       - an aftermarket offer is visible only when neither the archive nor
+ *         production has any direct link on that marketplace for the part.
  *
  * It never touches the persistent store itself, so a blind import cannot happen
  * on a host that happens to mount `/var/data`.
@@ -43,13 +56,32 @@ import {
 
 export const IMPORT_CLASSIFICATIONS = Object.freeze({
   ALREADY_ACTIVE: 'ALREADY_ACTIVE',
+  PART_ALREADY_BUYABLE: 'PART_ALREADY_BUYABLE',
   READY_TO_ACTIVATE: 'READY_TO_ACTIVATE',
   NEEDS_EVIDENCE: 'NEEDS_EVIDENCE',
   REJECTED: 'REJECTED'
 });
 
+const OEM_TIER = 0;
+const AFTERMARKET_TIER = 1;
+
 const norm = (part) => PartNormalizer.normalizePartNumber(part) || '';
 const normMarketplace = (value) => String(value || '').toUpperCase();
+const displayMarketplace = (marketplace) => (normMarketplace(marketplace) === 'EBAY_DE' ? 'ebay.de' : 'ebay.nl');
+
+/**
+ * The same "is this a genuine STIHL offer" rule the part page uses, so the
+ * visibility decision here matches what the renderer will do.
+ */
+function isGenuineStihlOffer(offer) {
+  return /^stihl$/i.test(String(offer?.brand || '').trim())
+    || String(offer?.oem_brand_classification || '').toUpperCase() === 'GENUINE_STIHL'
+    || /\b(?:genuine|original|origineel)\s+stihl\b/i.test(String(offer?.title || ''));
+}
+
+function offerTier(offer) {
+  return isGenuineStihlOffer(offer) ? OEM_TIER : AFTERMARKET_TIER;
+}
 
 /**
  * Reads the public buyable-parts snapshot and returns the set of part numbers
@@ -65,8 +97,81 @@ export function loadProductionBuyableParts(snapshot) {
 }
 
 /**
+ * Per part, which marketplaces production shows a direct link on. Used to know
+ * whether a marketplace slot is already taken by an offer this import cannot
+ * see (production holds records the committed archive does not).
+ *
+ * @param {string|Object} snapshot
+ * @returns {Map<string, Set<string>>} part -> {'ebay.nl'|'ebay.de'|'amazon.nl'|...}
+ */
+export function loadProductionMarketplaces(snapshot) {
+  const doc = typeof snapshot === 'string' ? JSON.parse(fs.readFileSync(snapshot, 'utf8')) : snapshot;
+  const byPart = doc?.marketplace_by_part || {};
+  const map = new Map();
+  for (const [part, marketplaces] of Object.entries(byPart)) {
+    const key = norm(part);
+    if (!key) continue;
+    map.set(key, new Set((Array.isArray(marketplaces) ? marketplaces : []).map((m) => String(m).toLowerCase())));
+  }
+  return map;
+}
+
+/**
+ * Streams the committed archive once and keeps, per part, the best offer tier
+ * per marketplace plus every ACTIVE offer key.
+ *
+ * @param {string} archivePath
+ * @returns {{activeKeys: Set<string>, tierByPartMarketplace: Map<string, Map<string, number>>}}
+ */
+export function buildArchiveDisplayIndex(archivePath) {
+  const activeKeys = new Set();
+  const tierByPartMarketplace = new Map();
+  if (!archivePath || !fs.existsSync(archivePath)) return { activeKeys, tierByPartMarketplace };
+  streamEbayOfferRecords(archivePath, (record) => {
+    if (!record || typeof record !== 'object') return;
+    if (String(record.status || '').toUpperCase() !== 'ACTIVE') return;
+    const part = norm(record.part_number);
+    if (!part) return;
+    const key = ebayOfferKey(record.item_id, record.marketplace, part);
+    if (key) activeKeys.add(key);
+    const marketplace = displayMarketplace(record.marketplace);
+    const tier = offerTier(record);
+    if (!tierByPartMarketplace.has(part)) tierByPartMarketplace.set(part, new Map());
+    const slots = tierByPartMarketplace.get(part);
+    const previous = slots.get(marketplace);
+    if (previous === undefined || tier < previous) slots.set(marketplace, tier);
+  });
+  return { activeKeys, tierByPartMarketplace };
+}
+
+/**
+ * Decides whether a new offer for a part that already sells can become the
+ * visible offer on its marketplace. Mirrors the renderer: one direct offer per
+ * marketplace, genuine STIHL first.
+ *
+ * @returns {{visible: boolean, reason: string|null}}
+ */
+export function measureDisplaySlot({ part, offer, archiveIndex, productionMarketplaces }) {
+  const marketplace = displayMarketplace(offer?.marketplace);
+  const tier = offerTier(offer);
+  const archiveTier = archiveIndex?.tierByPartMarketplace?.get(norm(part))?.get(marketplace);
+  const productionMarkets = productionMarketplaces?.get(norm(part)) || new Set();
+
+  if (tier === OEM_TIER) {
+    if (archiveTier === OEM_TIER) return { visible: false, reason: 'OEM_OFFER_ALREADY_ACTIVE' };
+    return { visible: true, reason: archiveTier === AFTERMARKET_TIER ? 'OEM_UPGRADE_VISIBLE' : null };
+  }
+
+  // Aftermarket: any existing direct link on that marketplace wins the slot,
+  // because the renderer keeps only one offer per marketplace.
+  if (archiveTier !== undefined) return { visible: false, reason: 'MARKETPLACE_SLOT_ALREADY_FILLED' };
+  if (productionMarkets.has(marketplace)) return { visible: false, reason: 'PRODUCTION_MARKETPLACE_ALREADY_COVERED' };
+  return { visible: true, reason: null };
+}
+
+/**
  * Streams the run store and keeps only the full records for the requested
- * composite listings, so a 28 MB store never has to be parsed into memory.
+ * composite listings, so a 35 MB store never has to be parsed into memory.
  *
  * @param {string} storePath
  * @param {Array<{item_id: string, marketplace: string, part_number: string}>} wanted
@@ -132,11 +237,19 @@ export function collectProductionNewRecords(storePath, productionParts, options 
  * @param {{part_number: string, marketplace: string, item_id: string}} input.measured
  * @param {Object|null} input.sourceRecord full record from the run store
  * @param {Set<string>} input.productionParts
- * @param {Set<string>} [input.archiveKeys]
+ * @param {{activeKeys?: Set<string>, tierByPartMarketplace?: Map}} [input.archiveIndex]
+ * @param {Map<string, Set<string>>} [input.productionMarketplaces]
  * @param {string} [input.campaignId]
  * @returns {{classification: string, reason: string|null, part_number: string, marketplace: string, item_id: string}}
  */
-export function classifyMeasuredOffer({ measured, sourceRecord, productionParts, archiveKeys = new Set(), campaignId }) {
+export function classifyMeasuredOffer({
+  measured,
+  sourceRecord,
+  productionParts,
+  archiveIndex = { activeKeys: new Set(), tierByPartMarketplace: new Map() },
+  productionMarketplaces = new Map(),
+  campaignId
+}) {
   const part = norm(measured?.part_number);
   const marketplace = normMarketplace(measured?.marketplace);
   const itemId = String(measured?.item_id || '');
@@ -144,7 +257,9 @@ export function classifyMeasuredOffer({ measured, sourceRecord, productionParts,
 
   if (!part || part.length !== 11) return { ...base, classification: IMPORT_CLASSIFICATIONS.NEEDS_EVIDENCE, reason: 'PART_NUMBER_INVALID' };
   if (!itemId) return { ...base, classification: IMPORT_CLASSIFICATIONS.NEEDS_EVIDENCE, reason: 'ITEM_ID_MISSING' };
-  if (productionParts.has(part)) return { ...base, classification: IMPORT_CLASSIFICATIONS.ALREADY_ACTIVE, reason: 'PART_DIRECTLY_BUYABLE_IN_PRODUCTION' };
+  if (archiveIndex.activeKeys?.has(ebayOfferKey(itemId, marketplace, part))) {
+    return { ...base, classification: IMPORT_CLASSIFICATIONS.ALREADY_ACTIVE, reason: 'SAME_LISTING_ALREADY_ACTIVE' };
+  }
   if (!sourceRecord) return { ...base, classification: IMPORT_CLASSIFICATIONS.NEEDS_EVIDENCE, reason: 'EVIDENCE_RECORD_NOT_STORED' };
 
   const recordPart = norm(sourceRecord.part_number);
@@ -166,8 +281,9 @@ export function classifyMeasuredOffer({ measured, sourceRecord, productionParts,
   if (!canonical) {
     return { ...base, classification: IMPORT_CLASSIFICATIONS.NEEDS_EVIDENCE, reason: 'EXISTING_GATE_NOT_PASSED' };
   }
-  if (archiveKeys.has(ebayOfferKey(canonical.item_id, canonical.marketplace, canonical.part_number))) {
-    return { ...base, classification: IMPORT_CLASSIFICATIONS.READY_TO_ACTIVATE, reason: 'ALREADY_IN_COMMITTED_ARCHIVE' };
+  if (productionParts.has(part)) {
+    const slot = measureDisplaySlot({ part, offer: canonical, archiveIndex, productionMarketplaces });
+    return { ...base, classification: IMPORT_CLASSIFICATIONS.PART_ALREADY_BUYABLE, reason: slot.reason };
   }
   return { ...base, classification: IMPORT_CLASSIFICATIONS.READY_TO_ACTIVATE, reason: null };
 }
@@ -188,9 +304,10 @@ export function classifyMeasuredOffer({ measured, sourceRecord, productionParts,
 export function importMeasuredOffers(options = {}) {
   const measured = Array.isArray(options.measured) ? options.measured : [];
   const productionParts = loadProductionBuyableParts(options.productionSnapshot);
-  const sourceRecords = collectSourceRecords(options.sourceStorePath, measured);
+  const productionMarketplaces = loadProductionMarketplaces(options.productionSnapshot);
+  const archiveIndex = buildArchiveDisplayIndex(options.archivePath);
   const archiveSummaryBefore = loadEbayStoreSummary(options.archivePath, { includeRows: false });
-  const archiveKeys = new Set(archiveSummaryBefore.activeKeys);
+  const sourceRecords = collectSourceRecords(options.sourceStorePath, measured);
   const campaignId = options.campaignId || process.env.EBAY_EPN_CAMPAIGN_ID || '';
 
   const classifications = measured.map((offer) => {
@@ -199,30 +316,51 @@ export function importMeasuredOffers(options = {}) {
       measured: offer,
       sourceRecord: key ? sourceRecords.get(key) || null : null,
       productionParts,
-      archiveKeys,
+      archiveIndex,
+      productionMarketplaces,
       campaignId
     });
   });
 
+  const count = (name) => classifications.filter((c) => c.classification === name).length;
+  const visibleExtraOffers = classifications.filter((c) => c.classification === IMPORT_CLASSIFICATIONS.PART_ALREADY_BUYABLE && c.reason !== 'MARKETPLACE_SLOT_ALREADY_FILLED'
+    && c.reason !== 'PRODUCTION_MARKETPLACE_ALREADY_COVERED'
+    && c.reason !== 'OEM_OFFER_ALREADY_ACTIVE');
   const counts = {
     measured_offers: classifications.length,
-    already_active: classifications.filter((c) => c.classification === IMPORT_CLASSIFICATIONS.ALREADY_ACTIVE).length,
-    ready_to_activate: classifications.filter((c) => c.classification === IMPORT_CLASSIFICATIONS.READY_TO_ACTIVATE).length,
-    needs_evidence: classifications.filter((c) => c.classification === IMPORT_CLASSIFICATIONS.NEEDS_EVIDENCE).length,
-    rejected: classifications.filter((c) => c.classification === IMPORT_CLASSIFICATIONS.REJECTED).length
+    already_active: count(IMPORT_CLASSIFICATIONS.ALREADY_ACTIVE),
+    part_already_buyable: count(IMPORT_CLASSIFICATIONS.PART_ALREADY_BUYABLE),
+    extra_offer_visible: visibleExtraOffers.length,
+    extra_offer_slot_filled: count(IMPORT_CLASSIFICATIONS.PART_ALREADY_BUYABLE) - visibleExtraOffers.length,
+    ready_to_activate: count(IMPORT_CLASSIFICATIONS.READY_TO_ACTIVATE),
+    needs_evidence: count(IMPORT_CLASSIFICATIONS.NEEDS_EVIDENCE),
+    rejected: count(IMPORT_CLASSIFICATIONS.REJECTED)
   };
 
-  // One record per part number: unique directly buyable parts is the goal, so a
-  // second listing for a part the same import already covers adds no value.
+  // Add-only, one record per listing: a listing already stored is never
+  // written twice, and a new part keeps exactly one first buy link.
   const importRecords = [];
+  const importedKeys = new Set();
   const importedParts = new Set();
+  const pushRecord = (record, part) => {
+    const key = ebayOfferKey(record.item_id, record.marketplace, part);
+    if (!key || importedKeys.has(key)) return;
+    importedKeys.add(key);
+    importedParts.add(part);
+    importRecords.push(record);
+  };
+
   for (const item of classifications) {
     if (item.classification !== IMPORT_CLASSIFICATIONS.READY_TO_ACTIVATE) continue;
     if (importedParts.has(item.part_number)) continue;
     const record = sourceRecords.get(ebayOfferKey(item.item_id, item.marketplace, item.part_number));
     if (!record) continue;
-    importedParts.add(item.part_number);
-    importRecords.push(record);
+    pushRecord(record, item.part_number);
+  }
+  for (const item of visibleExtraOffers) {
+    const record = sourceRecords.get(ebayOfferKey(item.item_id, item.marketplace, item.part_number));
+    if (!record) continue;
+    pushRecord(record, item.part_number);
   }
 
   if (options.includeRunStoreDeltas !== false) {
@@ -230,14 +368,14 @@ export function importMeasuredOffers(options = {}) {
       const part = norm(record.part_number);
       if (!part || importedParts.has(part)) continue;
       if (!toCanonicalEbayOffer(record, { campaignId })) continue;
-      importedParts.add(part);
-      importRecords.push(record);
+      pushRecord(record, part);
     }
   }
 
   const maxImports = Number.isFinite(Number(options.maxImports)) ? Number(options.maxImports) : importRecords.length;
   const selected = importRecords.slice(0, Math.max(0, maxImports));
-  const expectedNewParts = [...new Set(selected.map((r) => norm(r.part_number)))].filter((p) => !productionParts.has(p)).length;
+  const newParts = [...new Set(selected.map((r) => norm(r.part_number)))].filter((p) => !productionParts.has(p));
+  const extraOffers = selected.filter((r) => productionParts.has(norm(r.part_number)));
 
   let write = { applied: false, reason: 'NOTHING_READY' };
   let archiveSummaryAfter = archiveSummaryBefore;
@@ -269,7 +407,10 @@ export function importMeasuredOffers(options = {}) {
     import: {
       records_selected: selected.length,
       unique_parts_selected: [...new Set(selected.map((r) => norm(r.part_number)))].length,
-      expected_new_production_parts: expectedNewParts,
+      expected_new_production_parts: newParts.length,
+      extra_offers_on_buyable_parts: extraOffers.length,
+      extra_offers_nl: extraOffers.filter((r) => normMarketplace(r.marketplace) === 'EBAY_NL').length,
+      extra_offers_de: extraOffers.filter((r) => normMarketplace(r.marketplace) === 'EBAY_DE').length,
       ...write
     },
     archive: {
@@ -286,7 +427,9 @@ export function importMeasuredOffers(options = {}) {
       marketplace: r.marketplace,
       item_id: r.item_id,
       affiliate_url: r.affiliate_url,
-      seller_name: r.seller_name || null
+      seller_name: r.seller_name || null,
+      brand: r.brand || null,
+      new_part: !productionParts.has(norm(r.part_number))
     }))
   };
 }

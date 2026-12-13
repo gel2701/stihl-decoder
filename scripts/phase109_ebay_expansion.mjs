@@ -1451,6 +1451,7 @@ async function runReconcileMeasured(outDir) {
     return null;
   }
 
+  const phaseName = String(argVal('--phase', '109h')).toUpperCase();
   const receipt = importMeasuredOffers({
     measured: measuredDoc.accepted_offers,
     sourceStorePath: path.resolve(ROOT, sourceStoreArg),
@@ -1462,7 +1463,7 @@ async function runReconcileMeasured(outDir) {
     includeRunStoreDeltas: !process.argv.includes('--no-run-store-deltas')
   });
 
-  writeJsonAtomic(path.join(outDir, 'PHASE109H_IMPORT_RECEIPT.json'), receipt);
+  writeJsonAtomic(path.join(outDir, `PHASE${phaseName}_IMPORT_RECEIPT.json`), receipt);
   console.log(JSON.stringify({
     production_baseline: receipt.production_baseline,
     counts: receipt.counts,
@@ -1787,7 +1788,9 @@ async function main() {
           ? '109g'
           : (['build_109e_plan', 'audit_evidence'].includes(mode) ? '109e' : '109')))))).toLowerCase();
   const explicitOutDir = argVal('--out-dir', null);
-  const phaseDirName = mode === 'reconcile_measured' ? 'phase109h' : phaseMode === '109b'
+  const phaseDirName = mode === 'reconcile_measured'
+    ? `phase${String(argVal('--phase', '109h')).toLowerCase()}`
+    : phaseMode === '109b'
     ? 'phase109b'
     : (phaseMode === '109d'
       ? 'phase109d'
