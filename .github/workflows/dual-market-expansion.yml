@@ -23,6 +23,16 @@ on:
         required: true
         default: '350'
         type: string
+      max_de_gap_parts:
+        description: 'Max NL-only parts to search on EBAY_DE for first German buy links'
+        required: true
+        default: '450'
+        type: string
+      max_enrichments:
+        description: 'Max getItem calls for DE gap candidates'
+        required: true
+        default: '120'
+        type: string
       create_pr:
         description: 'Open PR back to main with dual-market shipping/offer updates (No Codex Review)'
         required: true
@@ -80,7 +90,9 @@ jobs:
             --budget=${{ inputs.budget }} \
             --max-sellers=${{ inputs.max_sellers }} \
             --max-seller-pages=${{ inputs.max_seller_pages }} \
-            --max-parts=${{ inputs.max_parts }}
+            --max-parts=${{ inputs.max_parts }} \
+            --max-de-gap-parts=${{ inputs.max_de_gap_parts }} \
+            --max-enrichments=${{ inputs.max_enrichments }}
 
       - name: Validate affiliate consistency, DE contracts & dual-market gates
         run: |

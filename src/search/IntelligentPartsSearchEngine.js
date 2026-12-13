@@ -24,6 +24,7 @@ import { classifyPackagingFromText } from '../affiliate/TwoGateVerifier.js';
 import { AmazonAffiliateProvider, COMMERCIAL_TIERS, extractTargetedSearchKeywords } from '../affiliate/AmazonAffiliateProvider.js';
 import { EbayAffiliateProvider } from '../affiliate/EbayAffiliateProvider.js';
 import { defaultResolverInstance } from '../affiliate/AffiliateOfferResolver.js';
+import { evaluateMarketShipping, validateMarketAffiliateUrl } from '../affiliate/MarketContext.js';
 import { isPartIndexable, getIndexablePartEntry } from '../seo/PartIndexationRegistry.js';
 import { SectionResolutionRegistry } from '../parts/SectionResolutionRegistry.js';
 
@@ -219,9 +220,17 @@ const OFFER_CLASS_PRIORITY = {
   MANUFACTURER_AFTERMARKET: 2
 };
 
-function orderOffersByMarketplace(offers) {
+function orderOffersByMarketplace(offers, marketCode = 'NL') {
+  const isDe = String(marketCode || 'NL').toUpperCase() === 'DE';
   const mktRank = (offer) => {
-    const mkt = String(offer.marketplace || 'amazon.nl').toLowerCase();
+    const mkt = String(offer.marketplace || (isDe ? 'amazon.de' : 'amazon.nl')).toLowerCase();
+    if (isDe) {
+      if (mkt === 'amazon.de') return 0;
+      if (mkt === 'ebay.de') return 1;
+      if (mkt === 'amazon.nl') return 2;
+      if (mkt === 'ebay.nl') return 3;
+      return 4;
+    }
     if (mkt === 'amazon.nl') return 0;
     if (mkt === 'amazon.de') return 1;
     if (mkt === 'ebay.nl') return 2;
@@ -229,7 +238,10 @@ function orderOffersByMarketplace(offers) {
     return 4;
   };
   const delivRank = (offer) => {
-    if (offer.shipping_to_nl_status === 'DOES_NOT_SHIP_TO_NL') return 1;
+    if (isDe) {
+      return evaluateMarketShipping(offer, 'DE').confirmed ? 0 : 1;
+    }
+    if (offer.shipping_to_nl_status === 'DOES_NOT_SHIP_TO_NL' || offer.ships_to_nl === false) return 1;
     if (String(offer.marketplace || '').toLowerCase() === 'amazon.de' && offer.shipping_to_nl_status && offer.shipping_to_nl_status !== 'SHIPS_TO_NL_CONFIRMED') return 1;
     return 0;
   };
@@ -432,12 +444,12 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
   // keeps the existing Dutch rule. No offer passes both gates by accident.
   const offerMarket = String(options.market || 'NL').toUpperCase() === 'DE' ? 'DE' : 'NL';
 
-  // 1a. Amazon ACTIVE offers (Amazon.nl, Amazon.de) — Two-Gate, caps, shipping, kill-switches enforced by registry
+  // 1a. Amazon ACTIVE offers — filter to market eligibility before ordering and slot deduplication
   if (amazonEnabled && registry && typeof registry.getActiveOffers === 'function') {
     const marketOffers = offerMarket === 'DE' && typeof registry.getActiveOffersForMarket === 'function'
       ? registry.getActiveOffersForMarket(norm, 'DE')
       : registry.getActiveOffers(norm);
-    const activeAmazonOffers = orderOffersByMarketplace(marketOffers);
+    const activeAmazonOffers = orderOffersByMarketplace(marketOffers, offerMarket);
     for (const offer of activeAmazonOffers) {
       const marketplace = String(offer.marketplace || 'amazon.nl').toLowerCase();
       if (marketplace !== 'amazon.nl' && marketplace !== 'amazon.de') continue;
@@ -500,20 +512,44 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
     }
   }
 
-  // 1b. eBay ACTIVE offers (eBay.nl preferred, or eBay.de with confirmed NL shipping)
+  // 1b. eBay ACTIVE offers — Step 1: market & delivery selection + market-conform affiliate URL,
+  // THEN rank and deduplicate per marketplace:itemId so NL offers never shadow DE offers (and vice versa).
   const ebayProvider = options.ebayProvider || defaultResolverInstance.ebayProvider || new EbayAffiliateProvider();
   const rawEbayOffers = (ebayProvider && typeof ebayProvider.isEnabled === 'function' && ebayProvider.isEnabled())
-    ? ebayProvider.getOffers({ canonicalPartNumber: norm, partNumber: norm, partName })
+    ? ebayProvider.getOffers({ canonicalPartNumber: norm, partNumber: norm, partName, market: offerMarket })
     : [];
-  const orderedEbay = orderOffersByMarketplace(Array.isArray(rawEbayOffers) ? rawEbayOffers : []);
-  const seenEbayIds = new Set();
+  const marketEligibleEbay = [];
+  for (const offer of (Array.isArray(rawEbayOffers) ? rawEbayOffers : [])) {
+    if (!offer || typeof offer !== 'object') continue;
+    if (!evaluateMarketShipping(offer, offerMarket).confirmed) continue;
+    const rawMkt = String(offer.marketplace || (offer.marketplace_id === 'EBAY_DE' ? 'ebay.de' : 'ebay.nl')).toLowerCase();
+    const nlUrl = offer.affiliate_url_nl || '';
+    const resolvedMarketplace = offerMarket === 'DE'
+      ? 'ebay.de'
+      : (nlUrl ? 'ebay.nl' : (rawMkt === 'ebay.de' ? 'ebay.de' : 'ebay.nl'));
+    const resolvedUrl = offerMarket === 'DE'
+      ? (offer.affiliate_url_de || (rawMkt === 'ebay.de' ? (offer.url || offer.affiliate_url) : ''))
+      : (nlUrl || offer.url || offer.affiliate_url);
+    if (!resolvedUrl) continue;
+    if (offerMarket === 'DE' && !validateMarketAffiliateUrl(resolvedUrl, 'DE').valid) continue;
+    marketEligibleEbay.push({
+      ...offer,
+      marketplace: resolvedMarketplace,
+      marketplace_id: resolvedMarketplace === 'ebay.de' ? 'EBAY_DE' : 'EBAY_NL',
+      url: resolvedUrl,
+      affiliate_url: resolvedUrl
+    });
+  }
+  const orderedEbay = orderOffersByMarketplace(marketEligibleEbay, offerMarket);
+  const seenEbayKeys = new Set();
   for (const offer of orderedEbay) {
     const itemId = String(offer.item_id || '').trim();
-    if (!itemId || seenEbayIds.has(itemId)) continue;
-    seenEbayIds.add(itemId);
+    const marketplace = offer.marketplace;
+    if (!itemId || !marketplace) continue;
+    const dedupeKey = `${marketplace}:${itemId}`;
+    if (seenEbayKeys.has(dedupeKey)) continue;
+    seenEbayKeys.add(dedupeKey);
 
-    const rawMkt = String(offer.marketplace || (offer.marketplace_id === 'EBAY_DE' ? 'ebay.de' : 'ebay.nl')).toLowerCase();
-    const marketplace = rawMkt === 'ebay.de' ? 'ebay.de' : 'ebay.nl';
     const displayMkt = marketplace === 'ebay.de' ? 'eBay.de' : 'eBay.nl';
 
     if (!directByMarketplace.has(marketplace)) {
@@ -537,7 +573,10 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
         asin: null,
         item_id: itemId,
         tag: null,
-        url: offer.url || offer.affiliate_url,
+        url: offer.url,
+        affiliate_url: offer.url,
+        affiliate_url_nl: offer.affiliate_url_nl || null,
+        affiliate_url_de: offer.affiliate_url_de || null,
         brand: offer.brand || offer.seller_name || null,
         oem_brand_classification: isEbayOem ? 'GENUINE_STIHL' : 'MANUFACTURER_AFTERMARKET',
         is_genuine_oem: isEbayOem,
@@ -549,6 +588,8 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
         raw_product_title: offer.title || null,
         seller_name: offer.seller_name || '',
         item_price: offer.item_price ?? offer.price ?? null,
+        shipping_cost_nl: offer.shipping_cost_nl ?? null,
+        shipping_cost_de: offer.shipping_cost_de ?? null,
         currency: offer.currency || 'EUR',
         marketplace_id: offer.marketplace_id || null,
         // Phase DE-1: never let a Dutch shipping proof stand in for a German one.
@@ -557,6 +598,7 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
         shipping_status: offer.shipping_status || null,
         shipping_status_de: offer.shipping_status_de || null,
         shipping_evidence_de: offer.shipping_evidence_de || null,
+        last_shipping_verified_nl: offer.last_shipping_verified_nl || null,
         last_shipping_verified_de: offer.last_shipping_verified_de || null,
         label: `Koop bij ${displayMkt}`,
         consolidated_label: consolidatedLabel,
@@ -567,10 +609,14 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
     }
   }
 
+  const orderedMkts = offerMarket === 'DE'
+    ? ['amazon.de', 'ebay.de', 'amazon.nl', 'ebay.nl']
+    : ['amazon.nl', 'amazon.de', 'ebay.nl', 'ebay.de'];
   const direct_offers = orderOffersByMarketplace(
-    ['amazon.nl', 'amazon.de', 'ebay.nl', 'ebay.de']
+    orderedMkts
       .filter(mkt => directByMarketplace.has(mkt))
-      .map(mkt => directByMarketplace.get(mkt))
+      .map(mkt => directByMarketplace.get(mkt)),
+    offerMarket
   );
 
   // 2. Search fallbacks ONLY for marketplaces without direct offers & with valid affiliate config

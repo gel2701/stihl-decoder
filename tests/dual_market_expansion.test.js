@@ -20,10 +20,17 @@ import {
 } from '../src/affiliate/EbayBrowseApiClient.js';
 import { toCanonicalEbayOffer, ebayOfferKey, saveEbayOfferStore, loadEbayOfferStore } from '../src/affiliate/EbayOfferStore.js';
 import { reconcileEbayStoreFromArchive } from '../src/affiliate/EbayStoreBootstrap.js';
-import { collectDatabaseMonitorStats, collectBuyablePartsSnapshot } from '../src/databaseMonitor.js';
+import {
+  collectDatabaseMonitorStats,
+  collectBuyablePartsSnapshot,
+  selectPublishableMarketEbayRows
+} from '../src/databaseMonitor.js';
 import { renderDatabaseMonitorHtml } from '../src/components/DatabaseMonitorTemplate.js';
 import { evaluateMarketShipping } from '../src/affiliate/MarketContext.js';
 import { DE_SHIPPING_STATUS } from '../src/affiliate/DeMarketActivation.js';
+import { EbayAffiliateProvider } from '../src/affiliate/EbayAffiliateProvider.js';
+import { VerifiedOfferRegistry } from '../src/affiliate/VerifiedOfferRegistry.js';
+import { getPartAffiliateOffers } from '../src/search/IntelligentPartsSearchEngine.js';
 
 const CAMPAIGN = '5339245312';
 const NL_URL = `https://www.ebay.nl/itm/186495796058?mkcid=1&mkrid=1346-53482-19255-0&campid=${CAMPAIGN}&toolid=10049`;
@@ -244,5 +251,150 @@ test('EbayStoreBootstrap propagates newly confirmed DE facts onto existing persi
     assert.equal(second.reason, 'ALREADY_IN_SYNC');
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('Wave 8K §2: NL/DE eBay parity, same item_id non-shadowing, NL-only, DE-only, and databaseMonitor alignment', () => {
+  const prevEnv = {
+    AFFILIATE_ENABLED: process.env.AFFILIATE_ENABLED,
+    EBAY_ENABLED: process.env.EBAY_ENABLED,
+    EBAY_AFFILIATE_ENABLED: process.env.EBAY_AFFILIATE_ENABLED,
+    EBAY_EPN_CAMPAIGN_ID: process.env.EBAY_EPN_CAMPAIGN_ID,
+    EBAY_CLIENT_ID: process.env.EBAY_CLIENT_ID,
+    EBAY_CLIENT_SECRET: process.env.EBAY_CLIENT_SECRET
+  };
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wave8k-parity-'));
+  try {
+    process.env.AFFILIATE_ENABLED = 'true';
+    process.env.EBAY_ENABLED = 'true';
+    process.env.EBAY_AFFILIATE_ENABLED = 'true';
+    process.env.EBAY_EPN_CAMPAIGN_ID = CAMPAIGN;
+    process.env.EBAY_CLIENT_ID = 'test-client-id';
+    process.env.EBAY_CLIENT_SECRET = 'test-client-secret';
+
+    const storePath = path.join(dir, 'ebay_offers.json');
+    const twinPart = '11231201612';
+    const deOnlyPart = '00006421239';
+    const nlOnlyPart = '11210071001';
+
+    const deOnlyUrl = `https://www.ebay.de/itm/222222222222?mkcid=1&mkrid=707-53477-19255-0&campid=${CAMPAIGN}&toolid=10049`;
+    const nlOnlyUrl = `https://www.ebay.nl/itm/333333333333?mkcid=1&mkrid=1346-53482-19255-0&campid=${CAMPAIGN}&toolid=10049`;
+
+    const records = [
+      // Twin listing: same item_id exists on EBAY_NL and EBAY_DE
+      {
+        part_number: twinPart,
+        item_id: 'v1|186495796058|0',
+        marketplace: 'EBAY_NL',
+        status: 'ACTIVE',
+        decision: 'ACCEPT',
+        match_type: 'EXACT_MPN',
+        title: 'STIHL Luchtfilter 1123 120 1612',
+        ships_to_nl: true,
+        shipping_status: 'SHIPS_TO_NL_CONFIRMED',
+        shipping_evidence: { source: 'BROWSE_DELIVERY_COUNTRY_FILTER', delivery_country: 'NL', confirmed: true, confirmed_at: '2026-12-10T10:00:00.000Z' },
+        affiliate_url: NL_URL,
+        affiliate_url_nl: NL_URL,
+        checked_at: '2026-12-10T10:00:00.000Z'
+      },
+      {
+        part_number: twinPart,
+        item_id: 'v1|186495796058|0',
+        marketplace: 'EBAY_DE',
+        status: 'ACTIVE',
+        decision: 'ACCEPT',
+        match_type: 'EXACT_MPN',
+        title: 'STIHL Luftfilter 1123 120 1612',
+        ships_to_de: true,
+        shipping_status_de: DE_SHIPPING_STATUS.CONFIRMED,
+        shipping_evidence_de: { source: 'BROWSE_DELIVERY_COUNTRY_FILTER', delivery_country: 'DE', confirmed: true, confirmed_at: '2026-12-12T10:00:00.000Z' },
+        last_shipping_verified_de: '2026-12-12T10:00:00.000Z',
+        affiliate_url: DE_URL,
+        affiliate_url_de: DE_URL,
+        checked_at: '2026-12-12T10:00:00.000Z'
+      },
+      // DE-only offer (no NL shipping)
+      {
+        part_number: deOnlyPart,
+        item_id: 'v1|222222222222|0',
+        marketplace: 'EBAY_DE',
+        status: 'ACTIVE',
+        decision: 'ACCEPT',
+        match_type: 'EXACT_MPN',
+        title: 'STIHL Kettenrad 0000 642 1239',
+        ships_to_nl: false,
+        ships_to_de: true,
+        shipping_status_de: DE_SHIPPING_STATUS.CONFIRMED,
+        shipping_evidence_de: { source: 'BROWSE_DELIVERY_COUNTRY_FILTER', delivery_country: 'DE', confirmed: true, confirmed_at: '2026-12-12T10:00:00.000Z' },
+        last_shipping_verified_de: '2026-12-12T10:00:00.000Z',
+        affiliate_url: deOnlyUrl,
+        affiliate_url_de: deOnlyUrl,
+        checked_at: '2026-12-12T10:00:00.000Z'
+      },
+      // NL-only offer (no DE shipping)
+      {
+        part_number: nlOnlyPart,
+        item_id: 'v1|333333333333|0',
+        marketplace: 'EBAY_NL',
+        status: 'ACTIVE',
+        decision: 'ACCEPT',
+        match_type: 'EXACT_MPN',
+        title: 'STIHL Bougie 1121 007 1001',
+        ships_to_nl: true,
+        ships_to_de: false,
+        shipping_status: 'SHIPS_TO_NL_CONFIRMED',
+        shipping_evidence: { source: 'BROWSE_DELIVERY_COUNTRY_FILTER', delivery_country: 'NL', confirmed: true, confirmed_at: '2026-12-10T10:00:00.000Z' },
+        affiliate_url: nlOnlyUrl,
+        affiliate_url_nl: nlOnlyUrl,
+        checked_at: '2026-12-10T10:00:00.000Z'
+      }
+    ];
+
+    saveEbayOfferStore(storePath, records, { campaignId: CAMPAIGN });
+    const provider = new EbayAffiliateProvider();
+    provider.loadFromStore(storePath);
+
+    const emptyReg = new VerifiedOfferRegistry();
+    emptyReg.productionActivationAllowed = true;
+    emptyReg.loadFromFile = () => {};
+    emptyReg.offers.clear();
+    emptyReg.partIndex.clear();
+
+    // Twin: NL returns ebay.nl, DE returns ebay.de (never shadowed by NL)
+    const twinNl = getPartAffiliateOffers(twinPart, 'Luchtfilter', { verifiedRegistry: emptyReg, ebayProvider: provider, market: 'NL' });
+    const twinDe = getPartAffiliateOffers(twinPart, 'Luftfilter', { verifiedRegistry: emptyReg, ebayProvider: provider, market: 'DE' });
+    assert.equal(twinNl.direct_offers.length, 1);
+    assert.equal(twinNl.direct_offers[0].marketplace, 'ebay.nl');
+    assert.equal(twinNl.direct_offers[0].url, NL_URL);
+    assert.equal(twinDe.direct_offers.length, 1);
+    assert.equal(twinDe.direct_offers[0].marketplace, 'ebay.de');
+    assert.equal(twinDe.direct_offers[0].url, DE_URL);
+
+    // DE-only: visible on DE, absent on NL
+    const deOnlyOnDe = getPartAffiliateOffers(deOnlyPart, 'Kettenrad', { verifiedRegistry: emptyReg, ebayProvider: provider, market: 'DE' });
+    const deOnlyOnNl = getPartAffiliateOffers(deOnlyPart, 'Kettingwiel', { verifiedRegistry: emptyReg, ebayProvider: provider, market: 'NL' });
+    assert.equal(deOnlyOnDe.direct_offers.length, 1);
+    assert.equal(deOnlyOnDe.direct_offers[0].marketplace, 'ebay.de');
+    assert.equal(deOnlyOnNl.direct_offers.length, 0);
+
+    // NL-only: visible on NL, absent on DE
+    const nlOnlyOnNl = getPartAffiliateOffers(nlOnlyPart, 'Onderhoudsset', { verifiedRegistry: emptyReg, ebayProvider: provider, market: 'NL' });
+    const nlOnlyOnDe = getPartAffiliateOffers(nlOnlyPart, 'Wartungsset', { verifiedRegistry: emptyReg, ebayProvider: provider, market: 'DE' });
+    assert.equal(nlOnlyOnNl.direct_offers.length, 1);
+    assert.equal(nlOnlyOnNl.direct_offers[0].marketplace, 'ebay.nl');
+    assert.equal(nlOnlyOnDe.direct_offers.length, 0);
+
+    // Database Monitor publication gate aligns 1-to-1 with DE & NL pages
+    const storedRows = loadEbayOfferStore(storePath).offers;
+    const monitorNlParts = new Set(selectPublishableMarketEbayRows(storedRows, 'NL').map(r => r.part_number));
+    const monitorDeParts = new Set(selectPublishableMarketEbayRows(storedRows, 'DE').map(r => r.part_number));
+    assert.deepEqual([...monitorNlParts].sort(), [nlOnlyPart, twinPart].sort());
+    assert.deepEqual([...monitorDeParts].sort(), [deOnlyPart, twinPart].sort());
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+    for (const [k, v] of Object.entries(prevEnv)) {
+      if (v === undefined) delete process.env[k];
+      else process.env[k] = v;
+    }
   }
 });
