@@ -1,0 +1,3197 @@
+{
+  "schema_version": "wave8h-evidence-recovery-v1",
+  "batch_id": "wave8j_cloud_6",
+  "generated_at": "2026-12-13T12:00:45.670Z",
+  "index": {
+    "parts": 18674,
+    "with_gtin": 1282,
+    "with_replacement": 22,
+    "with_models": 16876,
+    "with_fitment_evidence": 981,
+    "with_knowledge_bank": 1109,
+    "gtin_count": 1385,
+    "fitment_rows": 11022,
+    "sources": {
+      "PARTS_CATALOG": 18480,
+      "STIHL_MODEL_FITMENTS": 16834,
+      "EBAY_ACTIVE_EXACT_MPN": 3529,
+      "SHARED_KNOWLEDGE_BANK": 1109,
+      "STIHL_FITMENT_EVIDENCE": 981,
+      "STIHL_SUPERSESSION": 22,
+      "AMAZON_VERIFIED_REGISTRY": 66
+    }
+  },
+  "quota_before": {
+    "api": "Browse",
+    "resource": "buy.browse",
+    "count": 2190,
+    "limit": 5000,
+    "remaining": 2810,
+    "reset": "2026-12-14T08:00:00.000Z",
+    "time_window_seconds": 86400
+  },
+  "production_before": {
+    "buyable_parts": 3702,
+    "ebay_active": 10413,
+    "ebay_nl": 6801,
+    "ebay_de": 3612
+  },
+  "candidates": {
+    "open_before": 1403,
+    "parts": 1021,
+    "classified": 1403,
+    "identity_missing": 1403,
+    "shipping_missing": 364,
+    "both_missing": 364,
+    "identity_only": 1039,
+    "shipping_only": 0,
+    "activated": 0
+  },
+  "sources": {
+    "available": {
+      "parts_catalog": 18480,
+      "stihl_database": "data/stihl_database.db",
+      "fitments": "model_part_fitments",
+      "fitment_evidence": "part_fitment_evidence",
+      "supersessions": 24,
+      "amazon_registry": 3579,
+      "shared_knowledge_bank": {
+        "status": "READY",
+        "path": "/home/runner/work/_temp/stihl-knowledge-bank",
+        "files_verified": {
+          "checked": 16,
+          "match": 0,
+          "drift": 0,
+          "absent": 0,
+          "unreadable": 0,
+          "source_manifest_only": 16,
+          "archives_not_parsed": 0
+        },
+        "records": 4749,
+        "invalid_records": 0,
+        "stats": {
+          "records": 4749,
+          "usable": 1720,
+          "unverified": 3029,
+          "marketplace_derived": 0,
+          "gtins": 0,
+          "oem_numbers": 151,
+          "models": 302,
+          "alternatives": 0,
+          "technical": 0,
+          "service": 0,
+          "conflicts": 0
+        }
+      }
+    },
+    "missing": [
+      "stihl_parts_knowledge_graph.json",
+      "stihlusa_knowledge_graph.json",
+      "stihl_local_library.db",
+      "stihl_archive_documentation.db",
+      "stihl_manuel_service_documentation.db",
+      "stihl_opeforum_documentation.db",
+      "stihl_scribd_documentation.db",
+      "stihl_archive_official_documentation.zip",
+      "stihl_archive_official_documentation_v2.zip",
+      "stihl_gardenhirespares_chainsaws_archive.zip",
+      "stihl_gardenhirespares_semantic_archive.zip",
+      "stihl_models_documentation_archive.zip",
+      "stihl_models_full_documentation_archive.zip",
+      "stihl_scribd_official_documents_archive.zip",
+      "stihlusa_semantic_archive.zip"
+    ]
+  },
+  "safety_review": {
+    "reviewed": 65,
+    "verified": 65,
+    "unproven_fitment": 0,
+    "conflicting_aspects": 0,
+    "variant_unproven": 2,
+    "seller_overreach": 17,
+    "demoted": 0,
+    "details": [
+      {
+        "part_number": "46017901901",
+        "listing_id": "v1|257421951529|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MM55"
+        ],
+        "proven_models": [
+          "mm55"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "41481822800",
+        "listing_id": "v1|388245063683|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "FS560",
+          "FS561"
+        ],
+        "proven_models": [
+          "fs560",
+          "fs561"
+        ],
+        "unproven_variants": [
+          {
+            "family": "FS560",
+            "variant": "CM",
+            "proven": [
+              "CEM"
+            ]
+          },
+          {
+            "family": "FS561",
+            "variant": "CM",
+            "proven": [
+              "CEM"
+            ]
+          }
+        ],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "41481290900",
+        "listing_id": "v1|388244928229|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "FS560",
+          "FS561"
+        ],
+        "proven_models": [
+          "fs560",
+          "fs561"
+        ],
+        "unproven_variants": [
+          {
+            "family": "FS560",
+            "variant": "CM",
+            "proven": [
+              "CEM"
+            ]
+          },
+          {
+            "family": "FS561",
+            "variant": "CM",
+            "proven": [
+              "CEM"
+            ]
+          }
+        ],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "11439890600",
+        "listing_id": "v1|387373649339|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS241"
+        ],
+        "proven_models": [
+          "ms241"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "MS251"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "42376414600",
+        "listing_id": "v1|147702241545|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "48691602100",
+        "listing_id": "v1|147695159438|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "48696405802",
+        "listing_id": "v1|147703299337|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "48696402500",
+        "listing_id": "v1|147703299288|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "48696408200",
+        "listing_id": "v1|147700518993|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "48696400500",
+        "listing_id": "v1|178018845538|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "HSA130"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "48691602100",
+        "listing_id": "v1|147693715970|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "48696402500",
+        "listing_id": "v1|147695158061|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "42377114800",
+        "listing_id": "v1|147696578226|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "48696405802",
+        "listing_id": "v1|147698637287|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "42377114800",
+        "listing_id": "v1|147698637338|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "48696405802",
+        "listing_id": "v1|147700519018|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "42376414600",
+        "listing_id": "v1|147700519337|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "48691602100",
+        "listing_id": "v1|147701844367|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "48696402500",
+        "listing_id": "v1|147703299364|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "42377114800",
+        "listing_id": "v1|147707335503|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "48696408200",
+        "listing_id": "v1|147714646188|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "48696408200",
+        "listing_id": "v1|147714646574|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "41281824504",
+        "listing_id": "v1|235715914298|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "FS120",
+          "FS200",
+          "FS250",
+          "FS310"
+        ],
+        "proven_models": [
+          "fs120",
+          "fs200",
+          "fs250",
+          "fs310"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "FS290",
+          "FSE65"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "11371821503",
+        "listing_id": "v1|383896297009|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS192",
+          "MS193"
+        ],
+        "proven_models": [
+          "ms192",
+          "ms193"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "41827103237",
+        "listing_id": "v1|236703490458|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HT105",
+          "HT135"
+        ],
+        "proven_models": [
+          "ht105",
+          "ht135"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "00006642415",
+        "listing_id": "v1|235793558056|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HT70",
+          "HT75",
+          "HT101",
+          "HT103",
+          "HT131",
+          "HT133",
+          "MS193",
+          "MS194"
+        ],
+        "proven_models": [
+          "ht70",
+          "ht75",
+          "ht101",
+          "ht103",
+          "ht131",
+          "ht133"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "HT56",
+          "HT73",
+          "HT102",
+          "HT130",
+          "HT132"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "42441952000",
+        "listing_id": "v1|235688361360|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "BR450",
+          "BR800"
+        ],
+        "proven_models": [
+          "br450",
+          "br800"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "41447910807",
+        "listing_id": "v1|146968241936|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "KM56"
+        ],
+        "proven_models": [
+          "km56"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "95030035210",
+        "listing_id": "v1|127327435996|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "BT360",
+          "BT308"
+        ],
+        "proven_models": [
+          "bt360",
+          "bt308"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "41449671505",
+        "listing_id": "v1|227641556454|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "KM56"
+        ],
+        "proven_models": [
+          "km56"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "41447910807",
+        "listing_id": "v1|146968241936|0",
+        "marketplace": "EBAY_DE",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "KM56"
+        ],
+        "proven_models": [
+          "km56"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "41449671505",
+        "listing_id": "v1|227641556454|0",
+        "marketplace": "EBAY_DE",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "KM56"
+        ],
+        "proven_models": [
+          "km56"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "11247901500",
+        "listing_id": "v1|384631111812|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS881",
+          "MS880"
+        ],
+        "proven_models": [
+          "ms881",
+          "ms880"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "90754784186",
+        "listing_id": "v1|166367125421|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HS56"
+        ],
+        "proven_models": [
+          "hs56"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "46041200602",
+        "listing_id": "v1|800806922393|0",
+        "marketplace": "EBAY_DE",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MM56"
+        ],
+        "proven_models": [
+          "mm56"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "FS40",
+          "FS56",
+          "FS70"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "46041200602",
+        "listing_id": "v1|389389698646|0",
+        "marketplace": "EBAY_DE",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MM56"
+        ],
+        "proven_models": [
+          "mm56"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "FS40",
+          "FS56",
+          "FS70"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "46041200602",
+        "listing_id": "v1|389441504494|0",
+        "marketplace": "EBAY_DE",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MM56"
+        ],
+        "proven_models": [
+          "mm56"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "FS40",
+          "FS56",
+          "FS70"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "46041200602",
+        "listing_id": "v1|389381396234|0",
+        "marketplace": "EBAY_DE",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MM56"
+        ],
+        "proven_models": [
+          "mm56"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "FS40",
+          "FS56",
+          "FS70"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "42370300402",
+        "listing_id": "v1|166511589403|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HS86"
+        ],
+        "proven_models": [
+          "hs86"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "41190302004",
+        "listing_id": "v1|273777504261|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "FS280"
+        ],
+        "proven_models": [
+          "fs280"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "41190302004",
+        "listing_id": "v1|273777504261|0",
+        "marketplace": "EBAY_DE",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "FS280"
+        ],
+        "proven_models": [
+          "fs280"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "11460302004",
+        "listing_id": "v1|287567057126|0",
+        "marketplace": "EBAY_DE",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS151"
+        ],
+        "proven_models": [
+          "ms151"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "11391200606",
+        "listing_id": "v1|397049743755|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS181"
+        ],
+        "proven_models": [
+          "ms181"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "MS171"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "11391200606",
+        "listing_id": "v1|397049741934|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS181"
+        ],
+        "proven_models": [
+          "ms181"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "MS171"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "11370801808",
+        "listing_id": "v1|236823192871|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS192"
+        ],
+        "proven_models": [
+          "ms192"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "42277040500",
+        "listing_id": "v1|155339522945|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "BG72",
+          "BG75"
+        ],
+        "proven_models": [
+          "bg72",
+          "bg75"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "42376414600",
+        "listing_id": "v1|147702241545|0",
+        "marketplace": "EBAY_DE",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "11331401902",
+        "listing_id": "v1|235407224859|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS280"
+        ],
+        "proven_models": [
+          "ms280"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "MS270"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "48696405802",
+        "listing_id": "v1|147703299337|0",
+        "marketplace": "EBAY_DE",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "11390302003",
+        "listing_id": "v1|276448085996|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS171"
+        ],
+        "proven_models": [
+          "ms171"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "11390302003",
+        "listing_id": "v1|276448085996|0",
+        "marketplace": "EBAY_DE",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS171"
+        ],
+        "proven_models": [
+          "ms171"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "41801402805",
+        "listing_id": "v1|227155579542|0",
+        "marketplace": "EBAY_DE",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "KM100"
+        ],
+        "proven_models": [
+          "km100"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "KM87"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "42423580800",
+        "listing_id": "v1|187625004101|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HS46",
+          "HS56"
+        ],
+        "proven_models": [
+          "hs46",
+          "hs56"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "42427917200",
+        "listing_id": "v1|398287033022|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HS56"
+        ],
+        "proven_models": [
+          "hs56"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "42423580800",
+        "listing_id": "v1|187423266310|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HS46",
+          "HS56"
+        ],
+        "proven_models": [
+          "hs46",
+          "hs56"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "41826641000",
+        "listing_id": "v1|235088495733|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HT103",
+          "HT133"
+        ],
+        "proven_models": [
+          "ht103",
+          "ht133"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "HT102"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "11391200606",
+        "listing_id": "v1|397049740286|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS181"
+        ],
+        "proven_models": [
+          "ms181"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "MS171"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "11391200606",
+        "listing_id": "v1|395503593574|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS181"
+        ],
+        "proven_models": [
+          "ms181"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "MS171"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "41377134503",
+        "listing_id": "v1|900143089787|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "FC55",
+          "FC100"
+        ],
+        "proven_models": [
+          "fc55",
+          "fc100"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "FC75"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "11401413202",
+        "listing_id": "v1|387427407438|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS311",
+          "MS391"
+        ],
+        "proven_models": [
+          "ms311",
+          "ms391"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "11220801609",
+        "listing_id": "v1|389371040954|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS650"
+        ],
+        "proven_models": [
+          "ms650"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "12546401701",
+        "listing_id": "v1|389311295342|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MSA120",
+          "MSA140"
+        ],
+        "proven_models": [
+          "msa120",
+          "msa140"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "00001212301",
+        "listing_id": "v1|227506707280|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS362"
+        ],
+        "proven_models": [
+          "ms362"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "48696400500",
+        "listing_id": "v1|178018845538|0",
+        "marketplace": "EBAY_DE",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "HSA94"
+        ],
+        "proven_models": [
+          "hsa94"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [
+          "HSA130"
+        ],
+        "conflicting_part_numbers": []
+      },
+      {
+        "part_number": "11371237504",
+        "listing_id": "v1|234621418855|0",
+        "marketplace": "EBAY_NL",
+        "verdict": "VERIFIED",
+        "matched_families": [
+          "MS192"
+        ],
+        "proven_models": [
+          "ms192"
+        ],
+        "unproven_variants": [],
+        "seller_overreach": [],
+        "conflicting_part_numbers": []
+      }
+    ]
+  },
+  "activations": {
+    "total": 216,
+    "EBAY_NL": 216,
+    "EBAY_DE": 0,
+    "by_strategy": {
+      "PROVEN_SELLER": 216
+    }
+  },
+  "blocked_reasons": {
+    "PRODUCT_IDENTITY_EVIDENCE": 1403
+  },
+  "delivery": {
+    "NL_CONFIRMED": 401,
+    "UNKNOWN": 1002,
+    "EXPLICITLY_EXCLUDED": 0
+  },
+  "live_probe": {
+    "attempted": 1,
+    "nl_confirmed": 0,
+    "excluded": 0,
+    "no_destination": 1,
+    "errors": 0
+  },
+  "discovery": {
+    "budget": 1200,
+    "missing_parts": 14778,
+    "sellers": [
+      "qualitytools4sale",
+      "newgardenstore",
+      "robzgarage",
+      "hatch4045",
+      "customchainsawparts",
+      "die-moped-metzger",
+      "daltonsatvs",
+      "shoresmallenginepartsandaccessories",
+      "soluzi56",
+      "instockmotorsports",
+      "beau1217",
+      "sawpartsbybechtold",
+      "dms62",
+      "sawzillaparts",
+      "csservicecenter",
+      "quality_parts_10906",
+      "suncoastcyclesports",
+      "eqsalesmiami",
+      "grocer_3749",
+      "maxxedpc",
+      "adjusterc152-4",
+      "dandrikop",
+      "whe_hardware",
+      "outbushman",
+      "slick2228",
+      "2strokinsaws",
+      "mari19892010",
+      "equipmentdepot305",
+      "baltic_forest_and_garden",
+      "lute1207",
+      "atticstuff39",
+      "heke-2872",
+      "patriot_sales.jones_outdoor_services",
+      "devonoshion",
+      "nellys_minnesota",
+      "coch-17",
+      "wagners_chainsaw",
+      "tool_master",
+      "the-garden-machinery-centre",
+      "wurknman",
+      "land000",
+      "coolstore98123",
+      "westfallfarm",
+      "mingo120",
+      "burnsideparts1996",
+      "bcservices13",
+      "quality.parts.specialist",
+      "cycleshack_ms",
+      "dhs-equipment",
+      "southeastpartswarehouse",
+      "msg-parts",
+      "kubtec-performance*",
+      "kettenfaenger",
+      "hamohg",
+      "simsgardenmachinery",
+      "garden-hire-spares",
+      "hsparts1",
+      "holzundmehr2000",
+      "zenvorparts",
+      "com-merce",
+      "fox.bw.ltd",
+      "baulandocom",
+      "gerhardb1965",
+      "lawnmowersparesukltd",
+      "superstoremall",
+      "alb-motorgeraete-schmiede.4.m.f",
+      "mgz-mietpark",
+      "gasketgenius",
+      "harrim0158",
+      "southcoasttoolsales",
+      "wonderfulhome",
+      "fzshopde",
+      "bestoneline01",
+      "trustful7",
+      "occazmotoculture76210",
+      "balticforestandgarden",
+      "farmandgardenmachinespares",
+      "brautifullove",
+      "fullchoice",
+      "martynscratch68",
+      "lohmeier-shop",
+      "motorlinkers",
+      "2009shoppingmall",
+      "epochstore",
+      "pauljonescollection",
+      "betterondeals",
+      "perfektgarten",
+      "bestpacelife",
+      "best-in-me",
+      "2011-happyshopping",
+      "selepointsrl",
+      "lm-power-tools",
+      "robnissan",
+      "funnysun88"
+    ],
+    "models": [
+      "MT 6112.0",
+      "MT 6112.1",
+      "MT 5097.0",
+      "MT 5112.1",
+      "MT 5097.1",
+      "MR 4082.2",
+      "MR 4082.1",
+      "MR 4082.0",
+      "MT 4112.1",
+      "MT 6127.1",
+      "MT 4097.1",
+      "MT 6127.0",
+      "MT 4097.0",
+      "MT 4112.0",
+      "RE 110",
+      "FS 360",
+      "RE 120",
+      "RT 4082.0",
+      "RT 4082.1",
+      "FS 410"
+    ],
+    "strategies": {
+      "PROVEN_SELLER": {
+        "calls": 106,
+        "enrich_calls": 250,
+        "items": 10777,
+        "candidates": 2757,
+        "accept": 216,
+        "first_links": 216,
+        "reject": 159,
+        "review": 2343,
+        "stall": 1,
+        "stopped": null,
+        "calls_per_first_link": 0.49
+      },
+      "MODEL_GAP": {
+        "calls": 242,
+        "enrich_calls": 0,
+        "items": 32355,
+        "candidates": 9101,
+        "accept": 0,
+        "first_links": 0,
+        "reject": 776,
+        "review": 6205,
+        "stall": 0,
+        "stopped": null,
+        "calls_per_first_link": null
+      }
+    },
+    "activations": [
+      {
+        "part_number": "11201217700",
+        "item_id": "v1|234705224457|0",
+        "marketplace": "EBAY_NL",
+        "seller": "robzgarage",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "95120032349",
+        "item_id": "v1|235692647147|0",
+        "marketplace": "EBAY_NL",
+        "seller": "robzgarage",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11131418600",
+        "item_id": "v1|335004653075|0",
+        "marketplace": "EBAY_NL",
+        "seller": "robzgarage",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42379580500",
+        "item_id": "v1|237001976306|0",
+        "marketplace": "EBAY_NL",
+        "seller": "robzgarage",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "90223411520",
+        "item_id": "v1|334412418693|0",
+        "marketplace": "EBAY_NL",
+        "seller": "robzgarage",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11217911200",
+        "item_id": "v1|335640734749|0",
+        "marketplace": "EBAY_NL",
+        "seller": "robzgarage",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42297068500",
+        "item_id": "v1|237002634971|0",
+        "marketplace": "EBAY_NL",
+        "seller": "robzgarage",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11411417520",
+        "item_id": "v1|333334121785|0",
+        "marketplace": "EBAY_NL",
+        "seller": "robzgarage",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "90744784125",
+        "item_id": "v1|334014660660|0",
+        "marketplace": "EBAY_NL",
+        "seller": "robzgarage",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42297166800",
+        "item_id": "v1|334714049816|0",
+        "marketplace": "EBAY_NL",
+        "seller": "robzgarage",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11197917306",
+        "item_id": "v1|336513926636|0",
+        "marketplace": "EBAY_NL",
+        "seller": "robzgarage",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11191821501",
+        "item_id": "v1|237208086560|0",
+        "marketplace": "EBAY_NL",
+        "seller": "robzgarage",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11196421501",
+        "item_id": "v1|236935893763|0",
+        "marketplace": "EBAY_NL",
+        "seller": "robzgarage",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42037061100",
+        "item_id": "v1|336534124388|0",
+        "marketplace": "EBAY_NL",
+        "seller": "robzgarage",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "95030036560",
+        "item_id": "v1|236152747988|0",
+        "marketplace": "EBAY_NL",
+        "seller": "robzgarage",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "41301820800",
+        "item_id": "v1|336165165647|0",
+        "marketplace": "EBAY_NL",
+        "seller": "robzgarage",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11156642405",
+        "item_id": "v1|334863283230|0",
+        "marketplace": "EBAY_NL",
+        "seller": "robzgarage",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "90223410976",
+        "item_id": "v1|334405850474|0",
+        "marketplace": "EBAY_NL",
+        "seller": "robzgarage",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42291290900",
+        "item_id": "v1|235259507136|0",
+        "marketplace": "EBAY_NL",
+        "seller": "robzgarage",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "40027104301",
+        "item_id": "v1|236761442741|0",
+        "marketplace": "EBAY_NL",
+        "seller": "robzgarage",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42017909900",
+        "item_id": "v1|233071249411|0",
+        "marketplace": "EBAY_NL",
+        "seller": "hatch4045",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42241412202",
+        "item_id": "v1|233442541759|0",
+        "marketplace": "EBAY_NL",
+        "seller": "hatch4045",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11371800951",
+        "item_id": "v1|235713447852|0",
+        "marketplace": "EBAY_NL",
+        "seller": "hatch4045",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42031410300",
+        "item_id": "v1|235803505901|0",
+        "marketplace": "EBAY_NL",
+        "seller": "hatch4045",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11439375000",
+        "item_id": "v1|387311855761|0",
+        "marketplace": "EBAY_NL",
+        "seller": "hatch4045",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11194001206",
+        "item_id": "v1|380400536248|0",
+        "marketplace": "EBAY_NL",
+        "seller": "hatch4045",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42827088703",
+        "item_id": "v1|389988523514|0",
+        "marketplace": "EBAY_NL",
+        "seller": "hatch4045",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42231401800",
+        "item_id": "v1|382637494857|0",
+        "marketplace": "EBAY_NL",
+        "seller": "hatch4045",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11457908302",
+        "item_id": "v1|127377518085|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42057083000",
+        "item_id": "v1|127377603431|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "95160031730",
+        "item_id": "v1|135349827767|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42213539201",
+        "item_id": "v1|135350042069|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11251201605",
+        "item_id": "v1|135364585693|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "48696490301",
+        "item_id": "v1|136253546839|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "12070071002",
+        "item_id": "v1|136474037409|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42237109500",
+        "item_id": "v1|136475638836|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "48607381400",
+        "item_id": "v1|136475642737|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "41301958200",
+        "item_id": "v1|126762643753|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42031213001",
+        "item_id": "v1|126762765702|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11227909900",
+        "item_id": "v1|126763229787|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "61067045110",
+        "item_id": "v1|126763411192|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42504400301",
+        "item_id": "v1|136254006600|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "64606423400",
+        "item_id": "v1|136253647878|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11471418600",
+        "item_id": "v1|136474040838|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "41191218900",
+        "item_id": "v1|136474041349|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11400071014",
+        "item_id": "v1|136475476451|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "48597934600",
+        "item_id": "v1|136648396117|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "94824350430",
+        "item_id": "v1|126762655228|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "92162610900",
+        "item_id": "v1|126788901245|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "64606433400",
+        "item_id": "v1|127281259408|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "95030038212",
+        "item_id": "v1|127281486462|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11207909600",
+        "item_id": "v1|127347451819|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "64607921000",
+        "item_id": "v1|136253674065|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "48517913100",
+        "item_id": "v1|136254003413|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11237917310",
+        "item_id": "v1|136307189123|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11436642401",
+        "item_id": "v1|136474155975|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42444051000",
+        "item_id": "v1|136475640327|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "00007603820",
+        "item_id": "v1|136643493145|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "12066427810",
+        "item_id": "v1|126763282737|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11457913101",
+        "item_id": "v1|127377518393|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42241900600",
+        "item_id": "v1|127377603004|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "48691621100",
+        "item_id": "v1|127377605861|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "00009970909",
+        "item_id": "v1|135349668575|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "99910030543",
+        "item_id": "v1|136253651033|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11247909908",
+        "item_id": "v1|136307188369|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "47365030100",
+        "item_id": "v1|136474367074|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "92162630710",
+        "item_id": "v1|126762655436|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "49155021505",
+        "item_id": "v1|126763410619|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "48607323404",
+        "item_id": "v1|127377605584|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "43086413500",
+        "item_id": "v1|135349836833|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11336407100",
+        "item_id": "v1|135350041472|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42067136502",
+        "item_id": "v1|135350043145|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "96459457457",
+        "item_id": "v1|136474036787|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11187909930",
+        "item_id": "v1|136475726584|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11211605500",
+        "item_id": "v1|135349669624|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11271401900",
+        "item_id": "v1|136535665386|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11216401905",
+        "item_id": "v1|126763409627|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11110292301",
+        "item_id": "v1|135349658902|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11247909920",
+        "item_id": "v1|136307188550|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11217916105",
+        "item_id": "v1|126763284903|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "91040074260",
+        "item_id": "v1|135348822170|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "90623191260",
+        "item_id": "v1|126763228319|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "96459487500",
+        "item_id": "v1|126763407216|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "96459457561",
+        "item_id": "v1|126763407320|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "93810032070",
+        "item_id": "v1|126763416072|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11421821500",
+        "item_id": "v1|127377512810|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "41491290900",
+        "item_id": "v1|136253672783|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "00009976205",
+        "item_id": "v1|126762771304|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42247915901",
+        "item_id": "v1|126763411953|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "96459457484",
+        "item_id": "v1|136475442524|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "90223410950",
+        "item_id": "v1|126762654137|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "95170035055",
+        "item_id": "v1|126763286307|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "96459487996",
+        "item_id": "v1|126763407115|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "90223130650",
+        "item_id": "v1|126762653029|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11237912805",
+        "item_id": "v1|135349665257|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11201226805",
+        "item_id": "v1|126762762570|0",
+        "marketplace": "EBAY_NL",
+        "seller": "die-moped-metzger",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "90223461050",
+        "item_id": "v1|198755808797|0",
+        "marketplace": "EBAY_NL",
+        "seller": "daltonsatvs",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "90754784085",
+        "item_id": "v1|117493540578|0",
+        "marketplace": "EBAY_NL",
+        "seller": "daltonsatvs",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "90394880672",
+        "item_id": "v1|117493541021|0",
+        "marketplace": "EBAY_NL",
+        "seller": "daltonsatvs",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "95030030440",
+        "item_id": "v1|117493624062|0",
+        "marketplace": "EBAY_NL",
+        "seller": "daltonsatvs",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42377913101",
+        "item_id": "v1|198755808726|0",
+        "marketplace": "EBAY_NL",
+        "seller": "daltonsatvs",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "94556211130",
+        "item_id": "v1|117493540646|0",
+        "marketplace": "EBAY_NL",
+        "seller": "daltonsatvs",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "41196427600",
+        "item_id": "v1|117493540566|0",
+        "marketplace": "EBAY_NL",
+        "seller": "daltonsatvs",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42231410300",
+        "item_id": "v1|117493626770|0",
+        "marketplace": "EBAY_NL",
+        "seller": "daltonsatvs",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "92202600700",
+        "item_id": "v1|117493541024|0",
+        "marketplace": "EBAY_NL",
+        "seller": "daltonsatvs",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "63577020102",
+        "item_id": "v1|117556570838|0",
+        "marketplace": "EBAY_NL",
+        "seller": "daltonsatvs",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42281241500",
+        "item_id": "v1|198755895604|0",
+        "marketplace": "EBAY_NL",
+        "seller": "daltonsatvs",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "41401242800",
+        "item_id": "v1|198755895585|0",
+        "marketplace": "EBAY_NL",
+        "seller": "daltonsatvs",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "41491410300",
+        "item_id": "v1|198755895614|0",
+        "marketplace": "EBAY_NL",
+        "seller": "daltonsatvs",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "90223191028",
+        "item_id": "v1|117493540534|0",
+        "marketplace": "EBAY_NL",
+        "seller": "daltonsatvs",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "91040074289",
+        "item_id": "v1|117493541023|0",
+        "marketplace": "EBAY_NL",
+        "seller": "daltonsatvs",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "41801410300",
+        "item_id": "v1|117493626758|0",
+        "marketplace": "EBAY_NL",
+        "seller": "daltonsatvs",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11291201602",
+        "item_id": "v1|198755895645|0",
+        "marketplace": "EBAY_NL",
+        "seller": "daltonsatvs",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "41266427600",
+        "item_id": "v1|117493540520|0",
+        "marketplace": "EBAY_NL",
+        "seller": "daltonsatvs",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11391201602",
+        "item_id": "v1|117493626767|0",
+        "marketplace": "EBAY_NL",
+        "seller": "daltonsatvs",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11391201601",
+        "item_id": "v1|198755895633|0",
+        "marketplace": "EBAY_NL",
+        "seller": "daltonsatvs",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "41491201800",
+        "item_id": "v1|198755895590|0",
+        "marketplace": "EBAY_NL",
+        "seller": "daltonsatvs",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "94507212150",
+        "item_id": "v1|198755808991|0",
+        "marketplace": "EBAY_NL",
+        "seller": "daltonsatvs",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "41341410300",
+        "item_id": "v1|117493626771|0",
+        "marketplace": "EBAY_NL",
+        "seller": "daltonsatvs",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "41441242800",
+        "item_id": "v1|198755895587|0",
+        "marketplace": "EBAY_NL",
+        "seller": "daltonsatvs",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "63507042101",
+        "item_id": "v1|198755807023|0",
+        "marketplace": "EBAY_NL",
+        "seller": "daltonsatvs",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11410873005",
+        "item_id": "v1|157777558281|0",
+        "marketplace": "EBAY_NL",
+        "seller": "shoresmallenginepartsandaccessories",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42267911700",
+        "item_id": "v1|157136133443|0",
+        "marketplace": "EBAY_NL",
+        "seller": "shoresmallenginepartsandaccessories",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11271418600",
+        "item_id": "v1|157775356127|0",
+        "marketplace": "EBAY_NL",
+        "seller": "shoresmallenginepartsandaccessories",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42821412200",
+        "item_id": "v1|157890856538|0",
+        "marketplace": "EBAY_NL",
+        "seller": "shoresmallenginepartsandaccessories",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11373505002",
+        "item_id": "v1|158080181742|0",
+        "marketplace": "EBAY_NL",
+        "seller": "shoresmallenginepartsandaccessories",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42410841100",
+        "item_id": "v1|157536555569|0",
+        "marketplace": "EBAY_NL",
+        "seller": "shoresmallenginepartsandaccessories",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "90432161101",
+        "item_id": "v1|157865944324|0",
+        "marketplace": "EBAY_NL",
+        "seller": "shoresmallenginepartsandaccessories",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42031400601",
+        "item_id": "v1|158097616470|0",
+        "marketplace": "EBAY_NL",
+        "seller": "shoresmallenginepartsandaccessories",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42827908001",
+        "item_id": "v1|960096515331|0",
+        "marketplace": "EBAY_NL",
+        "seller": "shoresmallenginepartsandaccessories",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42821418600",
+        "item_id": "v1|157768058421|0",
+        "marketplace": "EBAY_NL",
+        "seller": "shoresmallenginepartsandaccessories",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42291200604",
+        "item_id": "v1|267840829024|0",
+        "marketplace": "EBAY_NL",
+        "seller": "instockmotorsports",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11237909900",
+        "item_id": "v1|940102847912|0",
+        "marketplace": "EBAY_NL",
+        "seller": "instockmotorsports",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11221900605",
+        "item_id": "v1|267860661976|0",
+        "marketplace": "EBAY_NL",
+        "seller": "instockmotorsports",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42011401802",
+        "item_id": "v1|267853995212|0",
+        "marketplace": "EBAY_NL",
+        "seller": "instockmotorsports",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42211404400",
+        "item_id": "v1|267836530473|0",
+        "marketplace": "EBAY_NL",
+        "seller": "instockmotorsports",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42037080800",
+        "item_id": "v1|267800328361|0",
+        "marketplace": "EBAY_NL",
+        "seller": "instockmotorsports",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11171900601",
+        "item_id": "v1|257841457013|0",
+        "marketplace": "EBAY_NL",
+        "seller": "instockmotorsports",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "00001957200",
+        "item_id": "v1|940012914637|0",
+        "marketplace": "EBAY_NL",
+        "seller": "instockmotorsports",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "94900007901",
+        "item_id": "v1|405329846870|0",
+        "marketplace": "EBAY_NL",
+        "seller": "beau1217",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11170292301",
+        "item_id": "v1|405479544813|0",
+        "marketplace": "EBAY_NL",
+        "seller": "beau1217",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11210343005",
+        "item_id": "v1|405565772443|0",
+        "marketplace": "EBAY_NL",
+        "seller": "beau1217",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "00009970603",
+        "item_id": "v1|406077584214|0",
+        "marketplace": "EBAY_NL",
+        "seller": "beau1217",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42231901001",
+        "item_id": "v1|406127095027|0",
+        "marketplace": "EBAY_NL",
+        "seller": "beau1217",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42231410600",
+        "item_id": "v1|406360303026|0",
+        "marketplace": "EBAY_NL",
+        "seller": "beau1217",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "95030030341",
+        "item_id": "v1|227030794731|0",
+        "marketplace": "EBAY_NL",
+        "seller": "sawpartsbybechtold",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "41401410502",
+        "item_id": "v1|227278171860|0",
+        "marketplace": "EBAY_NL",
+        "seller": "sawpartsbybechtold",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11421417500",
+        "item_id": "v1|227169135934|0",
+        "marketplace": "EBAY_NL",
+        "seller": "sawpartsbybechtold",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "41401413700",
+        "item_id": "v1|227482802012|0",
+        "marketplace": "EBAY_NL",
+        "seller": "sawpartsbybechtold",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11230211100",
+        "item_id": "v1|226452618640|0",
+        "marketplace": "EBAY_NL",
+        "seller": "sawpartsbybechtold",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11181212900",
+        "item_id": "v1|226541386524|0",
+        "marketplace": "EBAY_NL",
+        "seller": "sawpartsbybechtold",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11430873003",
+        "item_id": "v1|226006427162|0",
+        "marketplace": "EBAY_NL",
+        "seller": "sawpartsbybechtold",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42820873002",
+        "item_id": "v1|227542143063|0",
+        "marketplace": "EBAY_NL",
+        "seller": "sawpartsbybechtold",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11351820900",
+        "item_id": "v1|226307003840|0",
+        "marketplace": "EBAY_NL",
+        "seller": "sawpartsbybechtold",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42031410310",
+        "item_id": "v1|227055906401|0",
+        "marketplace": "EBAY_NL",
+        "seller": "sawpartsbybechtold",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11211201617",
+        "item_id": "v1|392165688578|0",
+        "marketplace": "EBAY_NL",
+        "seller": "dms62",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11221412201",
+        "item_id": "v1|160930717561|0",
+        "marketplace": "EBAY_NL",
+        "seller": "dms62",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "00009581236",
+        "item_id": "v1|393997855178|0",
+        "marketplace": "EBAY_NL",
+        "seller": "dms62",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11217909902",
+        "item_id": "v1|394815782651|0",
+        "marketplace": "EBAY_NL",
+        "seller": "dms62",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42371410300",
+        "item_id": "v1|960209392554|0",
+        "marketplace": "EBAY_NL",
+        "seller": "dms62",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42820873001",
+        "item_id": "v1|176264632126|0",
+        "marketplace": "EBAY_NL",
+        "seller": "dms62",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42291413800",
+        "item_id": "v1|392974512433|0",
+        "marketplace": "EBAY_NL",
+        "seller": "dms62",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11191627900",
+        "item_id": "v1|154910596438|0",
+        "marketplace": "EBAY_NL",
+        "seller": "dms62",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "94656202771",
+        "item_id": "v1|391946215652|0",
+        "marketplace": "EBAY_NL",
+        "seller": "dms62",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "41803500434",
+        "item_id": "v1|226415755772|0",
+        "marketplace": "EBAY_NL",
+        "seller": "sawzillaparts",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11426567700",
+        "item_id": "v1|227072976375|0",
+        "marketplace": "EBAY_NL",
+        "seller": "sawzillaparts",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11451404400",
+        "item_id": "v1|224182446588|0",
+        "marketplace": "EBAY_NL",
+        "seller": "sawzillaparts",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11357908300",
+        "item_id": "v1|223224521944|0",
+        "marketplace": "EBAY_NL",
+        "seller": "sawzillaparts",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42230300400",
+        "item_id": "v1|225875041014|0",
+        "marketplace": "EBAY_NL",
+        "seller": "sawzillaparts",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11231820901",
+        "item_id": "v1|223129516299|0",
+        "marketplace": "EBAY_NL",
+        "seller": "sawzillaparts",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42031900405",
+        "item_id": "v1|224833913568|0",
+        "marketplace": "EBAY_NL",
+        "seller": "sawzillaparts",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42821829500",
+        "item_id": "v1|225232994083|0",
+        "marketplace": "EBAY_NL",
+        "seller": "sawzillaparts",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11221820700",
+        "item_id": "v1|225223261152|0",
+        "marketplace": "EBAY_NL",
+        "seller": "sawzillaparts",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11257916200",
+        "item_id": "v1|225951040472|0",
+        "marketplace": "EBAY_NL",
+        "seller": "sawzillaparts",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11431400651",
+        "item_id": "v1|226172846801|0",
+        "marketplace": "EBAY_NL",
+        "seller": "sawzillaparts",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "40027139708",
+        "item_id": "v1|227068928776|0",
+        "marketplace": "EBAY_NL",
+        "seller": "sawzillaparts",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11067919400",
+        "item_id": "v1|373245928513|0",
+        "marketplace": "EBAY_NL",
+        "seller": "quality_parts_10906",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "00009581232",
+        "item_id": "v1|373256394174|0",
+        "marketplace": "EBAY_NL",
+        "seller": "quality_parts_10906",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11220290507",
+        "item_id": "v1|373491788119|0",
+        "marketplace": "EBAY_NL",
+        "seller": "quality_parts_10906",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11067917601",
+        "item_id": "v1|373250235632|0",
+        "marketplace": "EBAY_NL",
+        "seller": "quality_parts_10906",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11231821505",
+        "item_id": "v1|373276235946|0",
+        "marketplace": "EBAY_NL",
+        "seller": "quality_parts_10906",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11291626600",
+        "item_id": "v1|372941463719|0",
+        "marketplace": "EBAY_NL",
+        "seller": "quality_parts_10906",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11227910600",
+        "item_id": "v1|374370237786|0",
+        "marketplace": "EBAY_NL",
+        "seller": "quality_parts_10906",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11083505800",
+        "item_id": "v1|373098531174|0",
+        "marketplace": "EBAY_NL",
+        "seller": "quality_parts_10906",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11241226610",
+        "item_id": "v1|373098553630|0",
+        "marketplace": "EBAY_NL",
+        "seller": "quality_parts_10906",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11171625020",
+        "item_id": "v1|373250235626|0",
+        "marketplace": "EBAY_NL",
+        "seller": "quality_parts_10906",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11064043210",
+        "item_id": "v1|374370237767|0",
+        "marketplace": "EBAY_NL",
+        "seller": "quality_parts_10906",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11191625205",
+        "item_id": "v1|373256394162|0",
+        "marketplace": "EBAY_NL",
+        "seller": "quality_parts_10906",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11371413300",
+        "item_id": "v1|372959216433|0",
+        "marketplace": "EBAY_NL",
+        "seller": "quality_parts_10906",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11244421600",
+        "item_id": "v1|373095115002|0",
+        "marketplace": "EBAY_NL",
+        "seller": "quality_parts_10906",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11190290500",
+        "item_id": "v1|373259931976|0",
+        "marketplace": "EBAY_NL",
+        "seller": "quality_parts_10906",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11063590700",
+        "item_id": "v1|373258809337|0",
+        "marketplace": "EBAY_NL",
+        "seller": "quality_parts_10906",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42230290500",
+        "item_id": "v1|373259931977|0",
+        "marketplace": "EBAY_NL",
+        "seller": "quality_parts_10906",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "41407103200",
+        "item_id": "v1|168910673859|0",
+        "marketplace": "EBAY_NL",
+        "seller": "suncoastcyclesports",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "41406410300",
+        "item_id": "v1|366780872789|0",
+        "marketplace": "EBAY_NL",
+        "seller": "suncoastcyclesports",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "41376400112",
+        "item_id": "v1|366777976993|0",
+        "marketplace": "EBAY_NL",
+        "seller": "suncoastcyclesports",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "40037139701",
+        "item_id": "v1|366742214352|0",
+        "marketplace": "EBAY_NL",
+        "seller": "suncoastcyclesports",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11430203023",
+        "item_id": "v1|800906993807|0",
+        "marketplace": "EBAY_NL",
+        "seller": "suncoastcyclesports",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "41801900600",
+        "item_id": "v1|366756983627|0",
+        "marketplace": "EBAY_NL",
+        "seller": "suncoastcyclesports",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42437107123",
+        "item_id": "v1|800928657578|0",
+        "marketplace": "EBAY_NL",
+        "seller": "suncoastcyclesports",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42234001303",
+        "item_id": "v1|168812448437|0",
+        "marketplace": "EBAY_NL",
+        "seller": "suncoastcyclesports",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42521903400",
+        "item_id": "v1|168812379871|0",
+        "marketplace": "EBAY_NL",
+        "seller": "suncoastcyclesports",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11251605400",
+        "item_id": "v1|800808258402|0",
+        "marketplace": "EBAY_NL",
+        "seller": "suncoastcyclesports",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11236402002",
+        "item_id": "v1|800959656543|0",
+        "marketplace": "EBAY_NL",
+        "seller": "suncoastcyclesports",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42827004107",
+        "item_id": "v1|800888071351|0",
+        "marketplace": "EBAY_NL",
+        "seller": "suncoastcyclesports",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "48506020900",
+        "item_id": "v1|366816157609|0",
+        "marketplace": "EBAY_NL",
+        "seller": "suncoastcyclesports",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "96390031205",
+        "item_id": "v1|800822452096|0",
+        "marketplace": "EBAY_NL",
+        "seller": "suncoastcyclesports",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11277917200",
+        "item_id": "v1|801005455599|0",
+        "marketplace": "EBAY_NL",
+        "seller": "suncoastcyclesports",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "41803506502",
+        "item_id": "v1|168800538543|0",
+        "marketplace": "EBAY_NL",
+        "seller": "suncoastcyclesports",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11116402002",
+        "item_id": "v1|366803802225|0",
+        "marketplace": "EBAY_NL",
+        "seller": "suncoastcyclesports",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "00003500529",
+        "item_id": "v1|800813040466|0",
+        "marketplace": "EBAY_NL",
+        "seller": "suncoastcyclesports",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "41471410300",
+        "item_id": "v1|800808258897|0",
+        "marketplace": "EBAY_NL",
+        "seller": "suncoastcyclesports",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "41387166500",
+        "item_id": "v1|168883686032|0",
+        "marketplace": "EBAY_NL",
+        "seller": "suncoastcyclesports",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "46016407100",
+        "item_id": "v1|366803801194|0",
+        "marketplace": "EBAY_NL",
+        "seller": "suncoastcyclesports",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "11111951600",
+        "item_id": "v1|800830621694|0",
+        "marketplace": "EBAY_NL",
+        "seller": "suncoastcyclesports",
+        "strategy": "PROVEN_SELLER"
+      },
+      {
+        "part_number": "42294300203",
+        "item_id": "v1|366742214583|0",
+        "marketplace": "EBAY_NL",
+        "seller": "suncoastcyclesports",
+        "strategy": "PROVEN_SELLER"
+      }
+    ],
+    "calls": 598,
+    "enrichments": 250,
+    "stored_candidates": 200,
+    "stop_reason": null,
+    "new_offers": 216
+  },
+  "amazon": {
+    "rows": 3579,
+    "active": 3446,
+    "non_active": 133,
+    "by_status": {
+      "INCORRECT_MATCH_CONFIRMED": 77,
+      "SUSPENDED": 34,
+      "RESEARCH_REQUIRED": 19,
+      "VERIFIED": 3
+    },
+    "both_gates_passed": 93,
+    "activatable_without_new_evidence": 0,
+    "blocked": {
+      "PROVEN_WRONG_MATCH": 77,
+      "AVAILABILITY_UNVERIFIABLE_WITHOUT_API": 34,
+      "ASIN_IDENTITY_UNPROVEN": 19,
+      "PILOT_INACTIVE_DE_MARKET": 3
+    }
+  },
+  "calls": {
+    "get_item": 251,
+    "search": 348,
+    "enrichment": 250,
+    "oauth": 1
+  },
+  "activated_parts": [
+    "11201217700",
+    "95120032349",
+    "11131418600",
+    "42379580500",
+    "90223411520",
+    "11217911200",
+    "42297068500",
+    "11411417520",
+    "90744784125",
+    "42297166800",
+    "11197917306",
+    "11191821501",
+    "11196421501",
+    "42037061100",
+    "95030036560",
+    "41301820800",
+    "11156642405",
+    "90223410976",
+    "42291290900",
+    "40027104301",
+    "42017909900",
+    "42241412202",
+    "11371800951",
+    "42031410300",
+    "11439375000",
+    "11194001206",
+    "42827088703",
+    "42231401800",
+    "11457908302",
+    "42057083000",
+    "95160031730",
+    "42213539201",
+    "11251201605",
+    "48696490301",
+    "12070071002",
+    "42237109500",
+    "48607381400",
+    "41301958200",
+    "42031213001",
+    "11227909900",
+    "61067045110",
+    "42504400301",
+    "64606423400",
+    "11471418600",
+    "41191218900",
+    "11400071014",
+    "48597934600",
+    "94824350430",
+    "92162610900",
+    "64606433400",
+    "95030038212",
+    "11207909600",
+    "64607921000",
+    "48517913100",
+    "11237917310",
+    "11436642401",
+    "42444051000",
+    "00007603820",
+    "12066427810",
+    "11457913101",
+    "42241900600",
+    "48691621100",
+    "00009970909",
+    "99910030543",
+    "11247909908",
+    "47365030100",
+    "92162630710",
+    "49155021505",
+    "48607323404",
+    "43086413500",
+    "11336407100",
+    "42067136502",
+    "96459457457",
+    "11187909930",
+    "11211605500",
+    "11271401900",
+    "11216401905",
+    "11110292301",
+    "11247909920",
+    "11217916105",
+    "91040074260",
+    "90623191260",
+    "96459487500",
+    "96459457561",
+    "93810032070",
+    "11421821500",
+    "41491290900",
+    "00009976205",
+    "42247915901",
+    "96459457484",
+    "90223410950",
+    "95170035055",
+    "96459487996",
+    "90223130650",
+    "11237912805",
+    "11201226805",
+    "90223461050",
+    "90754784085",
+    "90394880672",
+    "95030030440",
+    "42377913101",
+    "94556211130",
+    "41196427600",
+    "42231410300",
+    "92202600700",
+    "63577020102",
+    "42281241500",
+    "41401242800",
+    "41491410300",
+    "90223191028",
+    "91040074289",
+    "41801410300",
+    "11291201602",
+    "41266427600",
+    "11391201602",
+    "11391201601",
+    "41491201800",
+    "94507212150",
+    "41341410300",
+    "41441242800",
+    "63507042101",
+    "11410873005",
+    "42267911700",
+    "11271418600",
+    "42821412200",
+    "11373505002",
+    "42410841100",
+    "90432161101",
+    "42031400601",
+    "42827908001",
+    "42821418600",
+    "42291200604",
+    "11237909900",
+    "11221900605",
+    "42011401802",
+    "42211404400",
+    "42037080800",
+    "11171900601",
+    "00001957200",
+    "94900007901",
+    "11170292301",
+    "11210343005",
+    "00009970603",
+    "42231901001",
+    "42231410600",
+    "95030030341",
+    "41401410502",
+    "11421417500",
+    "41401413700",
+    "11230211100",
+    "11181212900",
+    "11430873003",
+    "42820873002",
+    "11351820900",
+    "42031410310",
+    "11211201617",
+    "11221412201",
+    "00009581236",
+    "11217909902",
+    "42371410300",
+    "42820873001",
+    "42291413800",
+    "11191627900",
+    "94656202771",
+    "41803500434",
+    "11426567700",
+    "11451404400",
+    "11357908300",
+    "42230300400",
+    "11231820901",
+    "42031900405",
+    "42821829500",
+    "11221820700",
+    "11257916200",
+    "11431400651",
+    "40027139708",
+    "11067919400",
+    "00009581232",
+    "11220290507",
+    "11067917601",
+    "11231821505",
+    "11291626600",
+    "11227910600",
+    "11083505800",
+    "11241226610",
+    "11171625020",
+    "11064043210",
+    "11191625205",
+    "11371413300",
+    "11244421600",
+    "11190290500",
+    "11063590700",
+    "42230290500",
+    "41407103200",
+    "41406410300",
+    "41376400112",
+    "40037139701",
+    "11430203023",
+    "41801900600",
+    "42437107123",
+    "42234001303",
+    "42521903400",
+    "11251605400",
+    "11236402002",
+    "42827004107",
+    "48506020900",
+    "96390031205",
+    "11277917200",
+    "41803506502",
+    "11116402002",
+    "00003500529",
+    "41471410300",
+    "41387166500",
+    "46016407100",
+    "11111951600",
+    "42294300203"
+  ],
+  "store_before": {
+    "active": 10413,
+    "nl": 6801,
+    "de": 3612,
+    "parts": 3702
+  },
+  "http": {
+    "requests": {
+      "total": 600,
+      "search": 348,
+      "get_item": 251,
+      "get_items": 0,
+      "oauth": 1
+    },
+    "cache_hits": {
+      "search": 0,
+      "get_item": 0
+    }
+  },
+  "store_after": {
+    "active": 10629,
+    "nl": 7017,
+    "de": 3612,
+    "parts": 3918
+  },
+  "new_offers": 216,
+  "new_parts": 216,
+  "ledger_after": {
+    "open": 1600,
+    "recovered": 120,
+    "rejected": 2,
+    "stale": 0,
+    "total": 1722,
+    "last_batch": null
+  },
+  "quota_after": {
+    "api": "Browse",
+    "resource": "buy.browse",
+    "count": 2790,
+    "limit": 5000,
+    "remaining": 2210,
+    "reset": "2026-12-14T08:00:00.000Z",
+    "time_window_seconds": 86400
+  },
+  "calls_avoided": {
+    "offline_candidate_adjudications": 1403,
+    "estimated_saved_get_item": 1403
+  }
+}

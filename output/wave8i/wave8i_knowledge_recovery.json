@@ -1,6 +1,6 @@
 {
   "schema_version": "wave8i-knowledge-recovery-v1",
-  "generated_at": "2026-12-13T02:20:48.039Z",
+  "generated_at": "2026-12-13T12:00:43.346Z",
   "knowledge_bank": {
     "status": "READY",
     "path": "/home/runner/work/_temp/stihl-knowledge-bank",
@@ -34,31 +34,31 @@
     }
   },
   "production": {
-    "available": true,
-    "error": null,
-    "generated_at": "2026-12-13T02:20:47.637Z",
+    "available": false,
+    "error": "HTTP 502",
+    "generated_at": null,
     "source": "PRODUCTION_SNAPSHOT",
-    "unique_parts": 7485,
-    "ebay_active_offers": 12734,
-    "amazon_active_offers": 3446,
-    "ebay_unique_parts": 5838,
-    "amazon_unique_parts": 2171,
-    "store_path_type": "PERSISTENT_STORE",
+    "unique_parts": 0,
+    "ebay_active_offers": 0,
+    "amazon_active_offers": 0,
+    "ebay_unique_parts": 0,
+    "amazon_unique_parts": 0,
+    "store_path_type": null,
     "marketplaces": {
-      "EBAY_NL": 4425,
-      "EBAY_DE": 2596,
-      "AMAZON_NL": 1617,
-      "AMAZON_DE": 1823
+      "EBAY_NL": 0,
+      "EBAY_DE": 0,
+      "AMAZON_NL": 0,
+      "AMAZON_DE": 0
     }
   },
   "repository": {
-    "repository_active_offers": 10055,
-    "repository_active_parts": 3602,
-    "matched_on_production": 10055,
-    "not_yet_on_production": 0,
-    "not_yet_on_production_parts": 0,
+    "repository_active_offers": 10413,
+    "repository_active_parts": 3702,
+    "matched_on_production": 0,
+    "not_yet_on_production": 10413,
+    "not_yet_on_production_parts": 3702,
     "claims": {
-      "production_available": true,
+      "production_available": false,
       "admissible": 0,
       "first_direct_link": 0,
       "first_ebay_link": 0,
@@ -66,42 +66,43 @@
       "first_nl_opportunity": 0,
       "first_de_opportunity": 0,
       "additional_offer": 0,
-      "inadmissible": 0,
-      "blocked": {}
+      "inadmissible": 10413,
+      "blocked": {
+        "PRODUCTION_DATA_UNAVAILABLE": 10413
+      }
     },
     "samples": []
   },
   "candidates": {
-    "candidates": 1346,
-    "unique_parts": 981,
-    "first_link_potential_parts": 527,
-    "first_link_potential_by_marketplace": {
-      "EBAY_DE": 639,
-      "EBAY_NL": 557
-    },
+    "candidates": 1403,
+    "unique_parts": 1021,
+    "first_link_potential_parts": 1021,
+    "first_link_potential_by_marketplace": {},
     "blocking_reasons": {
-      "PRODUCT_IDENTITY_EVIDENCE_MISSING": 149,
-      "PRODUCT_IDENTITY_EVIDENCE": 1197,
-      "SHIPPING_TO_NL": 440
+      "PRODUCT_IDENTITY_EVIDENCE_MISSING": 57,
+      "PRODUCT_IDENTITY_EVIDENCE": 1346,
+      "SHIPPING_TO_NL": 399
     },
     "production_claims": {
-      "production_available": true,
-      "first_direct_link": 527,
-      "first_ebay_link": 686,
+      "production_available": false,
+      "first_direct_link": 0,
+      "first_ebay_link": 0,
       "first_amazon_link": 0,
-      "first_nl_opportunity": 452,
-      "first_de_opportunity": 438,
-      "additional_offer": 150,
-      "inadmissible": 0,
-      "blocked": {}
+      "first_nl_opportunity": 0,
+      "first_de_opportunity": 0,
+      "additional_offer": 0,
+      "inadmissible": 1403,
+      "blocked": {
+        "PRODUCTION_DATA_UNAVAILABLE": 1403
+      }
     }
   },
   "ledger": {
-    "open": 1346,
+    "open": 1403,
     "recovered": 120,
     "rejected": 2,
     "stale": 0,
-    "total": 1468,
+    "total": 1525,
     "last_batch": null
   },
   "knowledge_import": {
