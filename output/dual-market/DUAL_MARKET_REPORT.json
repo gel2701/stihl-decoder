@@ -1,7 +1,7 @@
 {
   "schema_version": "dual-market-expansion-v1",
-  "generated_at": "2026-12-13T00:51:57.353Z",
-  "mode": "PLAN_AND_AUDIT_ONLY",
+  "generated_at": "2026-12-13T01:05:43.852Z",
+  "mode": "LIVE",
   "postcodes": {
     "NL": "1017AB",
     "DE": "10115"
@@ -43,23 +43,54 @@
     "nl_gap_parts": 0
   },
   "execution": {
-    "api_calls": 0,
-    "seller_sweeps": 0,
-    "part_queries": 0,
+    "api_calls": 939,
+    "seller_sweeps": 119,
+    "part_queries": 700,
     "nl_part_queries": 0,
-    "quota_before": null,
-    "quota_after": null,
+    "quota_before": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 1800,
+      "limit": 5000,
+      "remaining": 3200,
+      "reset": "2026-12-13T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "quota_after": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 2740,
+      "limit": 5000,
+      "remaining": 2260,
+      "reset": "2026-12-13T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
     "rate_limited": false,
-    "ebay_nl_confirmed_to_de_new": 0,
-    "ebay_de_direct_confirmed_to_de_new": 0,
-    "ebay_de_projected_offers_added": 0,
+    "ebay_nl_confirmed_to_de_new": 1,
+    "ebay_de_direct_confirmed_to_de_new": 192,
+    "ebay_de_projected_offers_added": 1,
     "ebay_de_confirmed_to_nl_new": 0,
     "de_gap_seller_first_links_added": 0,
-    "de_gap_direct_first_links_added": 0,
-    "de_gap_enrichments": 0,
-    "first_de_buyable_parts_added": 0,
+    "de_gap_direct_first_links_added": 90,
+    "de_gap_enrichments": 120,
+    "first_de_buyable_parts_added": 282,
     "first_nl_buyable_parts_added": 0,
-    "calls_per_first_de_link": null,
-    "saved_offers_total": 0
+    "calls_per_first_de_link": 3.33,
+    "saved_offers_total": 659
+  },
+  "ebay_after": {
+    "total": 10055,
+    "NL": {
+      "confirmed": 9965,
+      "needs_evidence": 0,
+      "does_not_ship": 90
+    },
+    "DE": {
+      "confirmed": 3508,
+      "needs_evidence": 5080,
+      "does_not_ship": 1467
+    },
+    "both": 3418,
+    "none": 0
   }
 }
