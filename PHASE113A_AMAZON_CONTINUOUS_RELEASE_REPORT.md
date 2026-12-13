@@ -175,10 +175,10 @@ automatische activatie staat uit, en de engine is zonder die variabele inert.
 | Meetpunt | Resultaat |
 |---|---|
 | Fase 113-code gecommit | **Ja** — `f95a68e`, daarna de Fase 113A-commit op deze branch |
-| PR-nummer | **Zie §11** |
-| PR gemerged | **Nee** — wacht op groene CI en de releasecoördinator |
+| PR-nummer | **#360** |
+| PR gemerged | **Nee** — groene CI op `5cff8c4`, merge volgt via de releasecoördinator |
 | Definitieve main-commit | **Nog geen** |
-| GitHub CI | **Wordt na de push gemeten** |
+| GitHub CI | **Groen** op `5cff8c4`: 6/6 contract-shards, `node-contract-tests`, `trust-audit` en `browser-e2e`. Shard 3 faalde eerst op `phase56p_mb_drive_expansion` (netwerkafhankelijke manual-cache met lege bytes); de herexecutie van die shard was groen. |
 | Render-deployment | **Geblokkeerd** — Render-API geeft `Unauthorized` |
 | Worker productie actief | **Nee** — geblokkeerd door dezelfde Render-toegang |
 | Automatische activatie | **Uit** — `AMAZON_CONTINUOUS_ACTIVATION_ENABLED` niet gezet |
@@ -211,6 +211,14 @@ automatische activatie staat uit, en de engine is zonder die variabele inert.
 ## 11. Release
 
 De release volgt `docs/RELEASE_MERGE_PROTOCOL.md`: featurebranch, gerichte
-tests, één CI-ronde, squash-merge door de releasecoördinator. De PR-link en de
-CI-uitslag staan in de laatste chatboodschap van deze fase; ze worden hier
-bijgewerkt zodra ze gemeten zijn.
+tests, één CI-ronde, squash-merge door de releasecoördinator.
+
+- PR: <https://github.com/gel2701/stihl-decoder/pull/360>
+- Head bij de groene CI: `5cff8c4f71ee49a15ed3d0df717143f3fb4e6509`
+- Eerste CI-ronde: shard 3 faalde op `tests/phase56p_mb_drive_expansion.test.js`
+  (`0478-111-9828-B must have non-trivial byte length`). Die suite haalt manuals
+  van het netwerk; de cache kwam leeg terug. De suite is lokaal groen (41/41) en
+  de herexecutie van shard 3 in CI was groen. Aan de tests is niets verzwakt.
+- De squash-merge-SHA op `main` staat in de laatste chatboodschap van deze fase.
+- Na de merge deployt Render automatisch vanaf `main`. De Render-omgevingsvariabele
+  `AMAZON_CONTINUOUS_ENABLED` kon niet worden gezet (zie §8).
