@@ -1,0 +1,61 @@
+{
+  "schema_version": "dual-market-expansion-v1",
+  "generated_at": "2026-12-13T00:10:33.398Z",
+  "mode": "PLAN_AND_AUDIT_ONLY",
+  "postcodes": {
+    "NL": "1017AB",
+    "DE": "10115"
+  },
+  "ebay_before": {
+    "total": 9710,
+    "NL": {
+      "confirmed": 9710,
+      "needs_evidence": 0,
+      "does_not_ship": 0
+    },
+    "DE": {
+      "confirmed": 2151,
+      "needs_evidence": 5619,
+      "does_not_ship": 1940
+    },
+    "both": 2151,
+    "none": 0
+  },
+  "amazon_audit": {
+    "active_offers": 3446,
+    "nl_confirmed_offers": 3430,
+    "de_confirmed_offers": 1674,
+    "nl_unique_parts": 2166,
+    "de_unique_parts": 1668,
+    "both_unique_parts": 1668,
+    "shared_asin_confirmed_both": 1674,
+    "amazon_de_missing_de_delivery_check": 155,
+    "policy_note": "Amazon ASINs are never auto-copied across marketplaces without independent product identity + 10115/1017AB delivery proof."
+  },
+  "plan_totals": {
+    "active_offers": 9710,
+    "nl_unique_parts": 3578,
+    "de_unique_parts": 1028,
+    "dual_market_sellers": 136,
+    "direct_ebay_de_missing_de_check": 796,
+    "ebay_nl_offers_eligible_for_de_check": 6206,
+    "de_gap_parts": 2549,
+    "nl_gap_parts": 0
+  },
+  "execution": {
+    "api_calls": 0,
+    "seller_sweeps": 0,
+    "part_queries": 0,
+    "nl_part_queries": 0,
+    "quota_before": null,
+    "quota_after": null,
+    "rate_limited": false,
+    "ebay_nl_confirmed_to_de_new": 0,
+    "ebay_de_direct_confirmed_to_de_new": 0,
+    "ebay_de_projected_offers_added": 0,
+    "ebay_de_confirmed_to_nl_new": 0,
+    "first_de_buyable_parts_added": 0,
+    "first_nl_buyable_parts_added": 0,
+    "saved_offers_total": 0
+  }
+}

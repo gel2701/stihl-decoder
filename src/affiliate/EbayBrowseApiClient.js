@@ -36,6 +36,7 @@ import { validateBrowsePagination } from './EbayBrowsePagination.js';
  * address; `EBAY_CONTEXTUAL_ZIP` overrides it.
  */
 export const NL_REFERENCE_ZIP = '1017AB';
+export const DE_REFERENCE_ZIP = '10115';
 
 export const BULK_ITEM_SCOPE = 'https://api.ebay.com/oauth/api_scope/buy.item.bulk';
 
@@ -187,7 +188,7 @@ export class EbayBrowseApiClient {
     this.referenceZipFallback = options.referenceZipFallback !== false;
     this.contextualZipByCountry = {
       NL: this.contextualZip || (this.referenceZipFallback ? NL_REFERENCE_ZIP : null),
-      DE: options.contextualZipDe ?? process.env.EBAY_CONTEXTUAL_ZIP_DE ?? null
+      DE: options.contextualZipDe ?? process.env.EBAY_CONTEXTUAL_ZIP_DE ?? (this.referenceZipFallback ? DE_REFERENCE_ZIP : null)
     };
     this.bulkToken = this.mockToken;
     this.bulkTokenExpiry = this.mockToken ? Infinity : 0;
@@ -453,6 +454,8 @@ export class EbayBrowseApiClient {
    * @param {string} [params.marketplace='EBAY_DE'] EBAY_DE | EBAY_NL
    * @param {string} [params.seller='ALL'] eBay seller filter
    * @param {number} [params.limit=100]
+   * @param {number} [params.offset=0]
+   * @param {string} [params.sort]
    * @param {string} [params.query] explicit query (defaults to the part number)
    * @returns {Promise<{ success: boolean, items: Array<Object>, total: number, filter: string|null, query: string|null, marketplace: string|null, http_status: number|null, end_user_context: string|null, rate_limit: Object|null, rate_limited: boolean, errors: string[] }>}
    */
@@ -476,18 +479,22 @@ export class EbayBrowseApiClient {
     const country = String(params.country || 'DE').toUpperCase();
     if (!/^[A-Z]{2}$/.test(country)) return fail('country must be an ISO-2 code.');
     const marketplaceId = ['EBAY_DE', 'EBAY_NL'].includes(params.marketplace) ? params.marketplace : this.marketplaceId;
+    const rawQuery = typeof params.query === 'string' && params.query.trim() ? params.query.trim() : '';
     const part = String(params.partNumber ?? '').replace(/[\s-]/g, '');
-    if (!/^\d{11}$/.test(part)) return fail('Valid partNumber required.');
+    if (!rawQuery && !/^\d{11}$/.test(part)) return fail('Valid partNumber or query required.');
+    const limit = Math.max(1, Math.min(200, Number(params.limit) || 100));
+    const offset = Math.max(0, Number(params.offset) || 0);
+    if (offset > 0) {
+      const pagination = validateBrowsePagination({ offset, limit });
+      if (!pagination.valid) return fail(`Invalid Browse pagination: ${pagination.reason}`, { pagination_rejected: true });
+    }
     const token = await this.getAccessToken();
     if (!token) return fail(this.lastAuthError || 'Unable to acquire OAuth token for eBay Browse API.');
 
     const seller = Object.prototype.hasOwnProperty.call(params, 'seller') ? params.seller : 'ALL';
     const sellerFilter = seller && seller !== 'ALL' ? `,sellers:{${seller}}` : '';
     const filter = `deliveryCountry:${country}${sellerFilter}`;
-    const query = typeof params.query === 'string' && params.query.trim()
-      ? params.query.trim()
-      : `${part.slice(0, 4)} ${part.slice(4, 7)} ${part.slice(7)}`;
-    const limit = Math.max(1, Math.min(200, Number(params.limit) || 100));
+    const query = rawQuery || `${part.slice(0, 4)} ${part.slice(4, 7)} ${part.slice(7)}`;
     // Same encoded header the search path uses, including the zip this country
     // needs; a country-only header drops calculated-shipping costs.
     const endUserContext = this.buildEndUserContext(country);
@@ -499,6 +506,10 @@ export class EbayBrowseApiClient {
       url.searchParams.set('q', query);
       url.searchParams.set('filter', filter);
       url.searchParams.set('limit', String(limit));
+      if (offset > 0) url.searchParams.set('offset', String(offset));
+      if (params.sort === 'newlyListed' || params.sort === 'endingSoonest' || params.sort === 'price') {
+        url.searchParams.set('sort', String(params.sort));
+      }
       this.lastQueryAt = Date.now();
       this.countHttp('search');
       const response = await this.fetchFn(url.toString(), {
@@ -524,19 +535,40 @@ export class EbayBrowseApiClient {
       const summaries = Array.isArray(body?.itemSummaries) ? body.itemSummaries : [];
       const items = summaries
         .filter(raw => raw && typeof raw.itemId === 'string' && raw.itemId)
-        .map(raw => ({
-          item_id: raw.itemId,
-          title: typeof raw.title === 'string' ? raw.title : '',
-          price: Number.isFinite(Number(raw.price?.value)) ? Number(raw.price.value) : null,
-          currency: raw.price?.currency || null,
-          seller_name: typeof raw.seller?.username === 'string' ? raw.seller.username : null,
-          shipping_options: Array.isArray(raw.shippingOptions) ? raw.shippingOptions : [],
-          buying_options: Array.isArray(raw.buyingOptions) ? raw.buyingOptions : []
-        }));
+        .map(raw => {
+          const affiliateUrl = this.buildAffiliateUrl(raw.itemAffiliateWebUrl) || null;
+          const opts = Array.isArray(raw.shippingOptions) ? raw.shippingOptions : [];
+          let shippingCost = null;
+          for (const opt of opts) {
+            const val = this.parseAmount(opt?.shippingCost?.value);
+            if (val !== null && (shippingCost === null || val < shippingCost)) shippingCost = val;
+          }
+          return {
+            item_id: raw.itemId,
+            title: typeof raw.title === 'string' ? raw.title : '',
+            mpn: raw.mpn ?? '',
+            brand: raw.brand ?? '',
+            manufacturer: raw.manufacturer ?? '',
+            gtin: raw.gtin ?? null,
+            aspects: Array.isArray(raw.localizedAspects) ? raw.localizedAspects : [],
+            price: this.parseAmount(raw.price?.value),
+            currency: raw.price?.currency || null,
+            shipping_cost: shippingCost,
+            seller_name: typeof raw.seller?.username === 'string' ? raw.seller.username : null,
+            shipping_options: opts,
+            buying_options: Array.isArray(raw.buyingOptions) ? raw.buyingOptions : [],
+            affiliate_url: affiliateUrl,
+            itemAffiliateWebUrl: affiliateUrl,
+            image_url: raw.image?.imageUrl ?? null,
+            condition: raw.condition ?? null,
+            quantity: Number.isFinite(Number(raw.quantity)) ? Number(raw.quantity) : null
+          };
+        });
       return {
         success: true,
         items,
-        total: items.length,
+        raw_count: summaries.length,
+        total: Number.isFinite(Number(body?.total)) ? Number(body.total) : items.length,
         filter,
         query,
         marketplace: marketplaceId,
@@ -593,8 +625,14 @@ export class EbayBrowseApiClient {
 
     const seller = Object.prototype.hasOwnProperty.call(params, 'seller') ? params.seller : 'ALL';
     const sellerFilter = seller && seller !== 'ALL' ? `,sellers:{${seller}}` : '';
-    const filter = `${BROWSE_DELIVERY_FILTER}${sellerFilter}`;
-    const endUserContext = this.buildEndUserContext();
+    const deliveryCountry = /^[A-Z]{2}$/i.test(String(params.deliveryCountry || ''))
+      ? String(params.deliveryCountry).toUpperCase()
+      : 'NL';
+    const baseDeliveryFilter = deliveryCountry === 'NL'
+      ? BROWSE_DELIVERY_FILTER
+      : `deliveryCountry:${deliveryCountry}`;
+    const filter = `${baseDeliveryFilter}${sellerFilter}`;
+    const endUserContext = this.buildEndUserContext(deliveryCountry);
     const limit = Math.max(1, Math.min(200, Number(params.limit) || 50));
     const offset = Math.max(0, Number(params.offset) || 0);
 
@@ -713,7 +751,10 @@ export class EbayBrowseApiClient {
     if (process.env.EBAY_ENABLED !== 'true') return fail('eBay disabled.');
     if (!this.isConfigured() || !this.hasAffiliateConfig()) return fail('eBay Browse API not configured.');
     const marketplaceId = ['EBAY_DE', 'EBAY_NL'].includes(options.marketplace) ? options.marketplace : this.marketplaceId;
-    const cacheKey = `${marketplaceId}:${itemId}`;
+    const deliveryCountry = /^[A-Z]{2}$/i.test(String(options.deliveryCountry || ''))
+      ? String(options.deliveryCountry).toUpperCase()
+      : this.deliveryCountry;
+    const cacheKey = `${marketplaceId}:${deliveryCountry}:${itemId}`;
     if (!options.force && this.itemDetailCache.has(cacheKey)) {
       this.cacheHits.get_item += 1;
       return { success: true, item: this.itemDetailCache.get(cacheKey), cached: true, errors: [] };
@@ -728,7 +769,7 @@ export class EbayBrowseApiClient {
         headers: {
           Authorization: `Bearer ${token}`,
           'X-EBAY-C-MARKETPLACE-ID': marketplaceId,
-          'X-EBAY-C-ENDUSERCTX': this.buildEndUserContext()
+          'X-EBAY-C-ENDUSERCTX': this.buildEndUserContext(deliveryCountry)
         }
       });
       if (!response.ok) return fail(`eBay getItem returned HTTP ${response.status}`, { http_status: response.status, rate_limit: readRateLimitHeaders(response) });

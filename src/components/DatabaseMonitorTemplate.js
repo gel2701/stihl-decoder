@@ -228,6 +228,65 @@ export function renderDatabaseMonitorHtml(stats, baseUrl = PRIMARY_ORIGIN) {
       ${unavailableHtml}
     </section>
 
+    ${stats?.dualMarket ? `
+    <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-4" data-database-coverage="dual-market">
+      <h2 class="text-lg font-bold text-white border-b border-gray-800 pb-2">Dual Market Dekking (NL + DE)</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+        <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3" data-dual-metric="nl-unique">
+          <span class="text-2xs text-gray-400 block">Koopbaar NL</span>
+          <span class="text-lg font-black text-white font-mono">${formatCount(stats.dualMarket.nl?.unique_parts)}</span>
+        </div>
+        <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3" data-dual-metric="de-unique">
+          <span class="text-2xs text-gray-400 block">Koopbaar DE</span>
+          <span class="text-lg font-black text-white font-mono">${formatCount(stats.dualMarket.de?.unique_parts)}</span>
+        </div>
+        <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3" data-dual-metric="both-countries">
+          <span class="text-2xs text-gray-400 block">In beide landen</span>
+          <span class="text-lg font-black text-emerald-300 font-mono">${formatCount(stats.dualMarket.overlap?.both_countries_unique_parts)}</span>
+        </div>
+        <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3" data-dual-metric="nl-only">
+          <span class="text-2xs text-gray-400 block">Uitsluitend NL</span>
+          <span class="text-lg font-black text-gray-200 font-mono">${formatCount(stats.dualMarket.overlap?.nl_only_unique_parts)}</span>
+        </div>
+        <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3" data-dual-metric="de-only">
+          <span class="text-2xs text-gray-400 block">Uitsluitend DE</span>
+          <span class="text-lg font-black text-gray-200 font-mono">${formatCount(stats.dualMarket.overlap?.de_only_unique_parts)}</span>
+        </div>
+      </div>
+      <table class="w-full text-xs text-left">
+        <thead>
+          <tr class="text-2xs uppercase tracking-wide text-gray-400">
+            <th class="pb-2 pr-3">Markt</th>
+            <th class="pb-2 pr-3">Amazon-onderdelen (aanbiedingen)</th>
+            <th class="pb-2 pr-3">eBay-onderdelen (aanbiedingen)</th>
+            <th class="pb-2">Totaal unieke onderdelen</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-t border-gray-800">
+            <td class="py-2 pr-3 text-gray-200 font-semibold">Nederland (NL · 1017AB)</td>
+            <td class="py-2 pr-3 font-mono text-gray-300">${formatCount(stats.dualMarket.nl?.amazon_unique_parts)} (${formatCount(stats.dualMarket.nl?.amazon_offers)})</td>
+            <td class="py-2 pr-3 font-mono text-gray-300">${formatCount(stats.dualMarket.nl?.ebay_unique_parts)} (${formatCount(stats.dualMarket.nl?.ebay_offers)})</td>
+            <td class="py-2 font-mono text-white font-bold">${formatCount(stats.dualMarket.nl?.unique_parts)}</td>
+          </tr>
+          <tr class="border-t border-gray-800">
+            <td class="py-2 pr-3 text-gray-200 font-semibold">Duitsland (DE · 10115)</td>
+            <td class="py-2 pr-3 font-mono text-gray-300">${formatCount(stats.dualMarket.de?.amazon_unique_parts)} (${formatCount(stats.dualMarket.de?.amazon_offers)})</td>
+            <td class="py-2 pr-3 font-mono text-gray-300">${formatCount(stats.dualMarket.de?.ebay_unique_parts)} (${formatCount(stats.dualMarket.de?.ebay_offers)})</td>
+            <td class="py-2 font-mono text-white font-bold">${formatCount(stats.dualMarket.de?.unique_parts)}</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="text-2xs text-gray-400 leading-relaxed" data-dual-cross-border>
+        Bevestigde internationale leveringen: eBay beide landen ${formatCount(stats.dualMarket.cross_border?.ebay_dual_market_offers)},
+        eBay DE→NL ${formatCount(stats.dualMarket.cross_border?.ebay_de_confirmed_to_nl)},
+        eBay NL→DE ${formatCount(stats.dualMarket.cross_border?.ebay_nl_confirmed_to_de)},
+        geprojecteerde kruis-marktplaatsen ${formatCount(stats.dualMarket.cross_border?.ebay_cross_market_projected_offers)},
+        Amazon DE→NL ${formatCount(stats.dualMarket.cross_border?.amazon_de_confirmed_to_nl)},
+        Amazon gedeelde ASIN's beide landen ${formatCount(stats.dualMarket.cross_border?.amazon_dual_market_offers)}.
+      </p>
+    </section>` : ''}
+
     ${Array.isArray(stats?.marketplaceCoverage) && stats.marketplaceCoverage.length > 0 ? `
     <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-3" data-database-coverage="marketplaces">
       <h2 class="text-lg font-bold text-white border-b border-gray-800 pb-2">Dekking per marketplace</h2>

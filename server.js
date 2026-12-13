@@ -1086,6 +1086,7 @@ const server = http.createServer(async (req, res) => {
         store_unique_parts_with_buy_option: coverage.uniquePartsWithBuyOption,
         published_unique_parts_with_buy_option: coverage.publishedUniquePartsWithBuyOption
       },
+      markets: coverage.dualMarket || null,
       gsc_priority_coverage: coverage.gscPriorityCoverage,
       definitions: {
         active_offer: 'status ACTIVE in de persistente store',

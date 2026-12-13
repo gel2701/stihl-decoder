@@ -139,6 +139,7 @@ jobs:
             --safety-margin 60 \
             --wave WAVE8J \
             --batch-id "wave8j_cloud_${{ github.run_number }}"
+          node scripts/dual_market_affiliate_expansion.mjs --live --budget=400 --max-sellers=25 --max-seller-pages=4 --max-parts=150
 
       - name: Run affiliate consistency & contract safety gates
         run: |
