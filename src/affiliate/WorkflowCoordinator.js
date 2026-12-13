@@ -186,11 +186,20 @@ export function reconcileEbayOfferArrays(baseOffers = [], incomingOffers = [], o
     if (prev.status === 'ACTIVE' && record.status !== 'ACTIVE' && rawIncoming.status !== 'RETRACTED' && rawIncoming.status !== 'SUSPENDED') {
       record.status = 'ACTIVE';
     }
-    merged.set(key, record);
-    enriched += 1;
+    const stripUpdatedAt = (obj) => {
+      const copy = { ...obj };
+      delete copy.updated_at;
+      return JSON.stringify(copy);
+    };
+    if (stripUpdatedAt(prev) === stripUpdatedAt(record)) {
+      merged.set(key, prev);
+    } else {
+      merged.set(key, record);
+      enriched += 1;
+    }
   }
 
-  const offers = [...merged.values()].sort((a, b) => normalizeKey(a).localeCompare(normalizeKey(b)));
+  const offers = [...merged.values()];
   const active = offers.filter((o) => o && o.status === 'ACTIVE').length;
 
   return {

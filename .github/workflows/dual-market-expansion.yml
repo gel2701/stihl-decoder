@@ -258,12 +258,23 @@ jobs:
               '- Gedeelde quotumcoordinatie met veiligheidsreserve en yieldsgewijze budgettoewijzing.' \
               '- Verliesvrije parallelle samenvoeging van ebay_offers.json zonder verlies van ACTIVE-aanbiedingen of NL/DE-verzendbewijs.' \
               '- Geen Codex Review.')
-            PR_URL=$(gh pr create \
-              --base main \
-              --head "$BRANCH" \
-              --title "feat(dual-market): NL + DE international delivery expansion (#${GITHUB_RUN_NUMBER})" \
-              --body "$PR_BODY")
-            PR_NUMBER=$(echo "$PR_URL" | grep -oE '[0-9]+$' || true)
+            PR_NUMBER=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --state open --json number --jq '.[0].number // empty' || true)
+            if [ -z "$PR_NUMBER" ]; then
+              for attempt in 1 2 3; do
+                if PR_URL=$(gh pr create \
+                  --base main \
+                  --head "$BRANCH" \
+                  --title "feat(dual-market): NL + DE international delivery expansion (#${GITHUB_RUN_NUMBER})" \
+                  --body "$PR_BODY"); then
+                  PR_NUMBER=$(echo "$PR_URL" | grep -oE '[0-9]+$' || true)
+                  break
+                fi
+                sleep 5
+                PR_NUMBER=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --state open --json number --jq '.[0].number // empty' || true)
+                [ -n "$PR_NUMBER" ] && break
+              done
+            fi
+            [ -n "$PR_NUMBER" ] || { echo "::error::Failed to create or resolve open PR for $BRANCH"; exit 1; }
             HEAD_SHA=$(git rev-parse HEAD)
             if [ "$HAS_CUSTOM_TOKEN" != "true" ]; then
               gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH" || true
