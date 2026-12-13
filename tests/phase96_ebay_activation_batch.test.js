@@ -29,11 +29,18 @@ test('Phase 96 — 1. the eBay store keeps every reconciled offer and only grows
   assert.equal(store.offers.filter(o => o.status === 'ACTIVE').length, store.offers.length);
 });
 
-test('Phase 96 — 2. every ACTIVE offer carries NL delivery proof and the EPN campaign', () => {
+test('Phase 96 — 2. every ACTIVE offer carries NL or DE delivery proof and the EPN campaign', () => {
   for (const offer of store.offers) {
-    assert.equal(offer.ships_to_nl, true, `${offer.item_id} must ship to NL`);
-    assert.equal(offer.shipping_status, 'SHIPS_TO_NL_CONFIRMED');
+    const nlConfirmed = offer.ships_to_nl === true && offer.shipping_status === 'SHIPS_TO_NL_CONFIRMED';
+    const deConfirmed = offer.ships_to_de === true && offer.shipping_status_de === 'SHIPS_TO_DE_CONFIRMED';
+    if (offer.ships_to_nl === true) {
+      assert.equal(offer.shipping_status, 'SHIPS_TO_NL_CONFIRMED', `${offer.item_id} must carry SHIPS_TO_NL_CONFIRMED`);
+    }
+    assert.ok(nlConfirmed || deConfirmed, `${offer.item_id} must have confirmed NL or DE delivery proof`);
     assert.ok(String(offer.affiliate_url || '').includes(`campid=${CAMPAIGN}`), `${offer.item_id} must carry the campaign id`);
+  }
+  for (const offer of activation.accepted_offers) {
+    assert.equal(offer.ships_to_nl, true, `${offer.item_id} Phase 96 batch offer must ship to NL`);
   }
 });
 
