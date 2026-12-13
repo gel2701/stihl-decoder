@@ -29,6 +29,7 @@ import { fileURLToPath } from 'node:url';
 
 import { getGermanLegalProfile, getGermanLegalBlockers } from '../src/legal/germanLegalProfile.js';
 import { DE_PILOT_MODELS, getDePublishedModels, getDeModelPath, getDeModelPartsPath } from '../src/i18n/dePublication.js';
+import { auditLiveSitemaps } from './check_live_sitemaps.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -372,6 +373,12 @@ async function main() {
   const robots = await fetchPage(`${BASE_URL}/robots.txt`);
   record('production.robots.status', robots.ok, `HTTP ${robots.status}`);
   record('production.robots.sitemap', robots.html.includes(`${BASE_URL}/sitemap.xml`), 'robots verwijst naar de sitemap');
+
+  // Wave 8M permanent sitemap reliability healthcheck (GET + HEAD, XML validity, Cache-Control, Googlebot UA)
+  const sitemapHealth = await auditLiveSitemaps(BASE_URL, { deIndexApproved });
+  for (const sCheck of sitemapHealth.checks) {
+    record(`production.${sCheck.id}`, sCheck.ok, sCheck.detail);
+  }
 
   // German pilot pages: render a model page and its parts page for every pilot.
   const germanPaths = buildGermanPaths(readJson('data/stihl_database.json') || {});

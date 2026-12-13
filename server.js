@@ -404,34 +404,64 @@ const server = http.createServer(async (req, res) => {
   // 0. Render Alignment: Node.js serves 200 OK directly for all incoming requests.
   // Host redirects (apex -> www) are handled cleanly by Render Edge CDN without application-level conflict.
 
-  // 1. Dynamic Routes: sitemaps (Phase DE-6).
+  // 1. Dynamic Routes: sitemaps (Phase DE-6 + Wave 8M reliability hardening).
   //    /sitemap.xml      sitemap index -> /sitemap-nl.xml + /de/sitemap.xml
   //    /sitemap-nl.xml   exclusively Dutch indexable URLs
-  //    /de/sitemap.xml   exclusively German indexable URLs
+  //    /de/sitemap.xml   exclusively German indexable URLs (incl. qualified parts)
   if (pathname === '/sitemap.xml' || pathname === '/sitemap-nl.xml' || pathname === '/de/sitemap.xml') {
-    const sitemapXml = pathname === '/sitemap.xml'
-      ? generateSitemapIndexXml(PRIMARY_ORIGIN, database)
-      : (pathname === '/sitemap-nl.xml'
-        ? generateNlSitemapXml(PRIMARY_ORIGIN, database)
-        : generateDeSitemapXml(PRIMARY_ORIGIN, database));
-    res.writeHead(200, { 'Content-Type': 'application/xml; charset=UTF-8', 'X-Robots-Tag': 'noindex' });
-    res.end(sitemapXml);
+    const payload = getSitemapHttpPayload(pathname);
+    const headers = {
+      'Content-Type': 'application/xml; charset=UTF-8',
+      'Content-Length': String(payload.byteLength),
+      'Cache-Control': 'public, max-age=300, stale-while-revalidate=3600',
+      'ETag': payload.etag,
+      'Last-Modified': payload.lastModified,
+      'Vary': 'Accept-Encoding',
+      'X-Robots-Tag': 'noindex'
+    };
+    if (req.headers['if-none-match'] === payload.etag) {
+      res.writeHead(304, {
+        'Cache-Control': headers['Cache-Control'],
+        'ETag': payload.etag,
+        'Last-Modified': payload.lastModified,
+        'Vary': 'Accept-Encoding'
+      });
+      res.end();
+      return;
+    }
+    res.writeHead(200, headers);
+    if (req.method === 'HEAD') {
+      res.end();
+      return;
+    }
+    res.end(payload.body);
     return;
   }
 
   // 1b. Dynamic Route: GET /llms.txt (experimental AI-crawler index, Phase 103)
   if (pathname === '/llms.txt') {
     const llmsTxt = generateLlmsTxt(database, PRIMARY_ORIGIN);
-    res.writeHead(200, { 'Content-Type': 'text/plain; charset=UTF-8', 'X-Robots-Tag': 'noindex' });
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=UTF-8', 'Cache-Control': 'public, max-age=300', 'X-Robots-Tag': 'noindex' });
     res.end(llmsTxt);
     return;
   }
 
   // 2. Dynamic Route: GET /robots.txt
   if (pathname === '/robots.txt') {
-    const robotsTxt = generateRobotsTxt(PRIMARY_ORIGIN);
-    res.writeHead(200, { 'Content-Type': 'text/plain; charset=UTF-8' });
-    res.end(robotsTxt);
+    const payload = getSitemapHttpPayload('/robots.txt');
+    const headers = {
+      'Content-Type': 'text/plain; charset=UTF-8',
+      'Content-Length': String(payload.byteLength),
+      'Cache-Control': 'public, max-age=300, stale-while-revalidate=3600',
+      'ETag': payload.etag,
+      'Vary': 'Accept-Encoding'
+    };
+    res.writeHead(200, headers);
+    if (req.method === 'HEAD') {
+      res.end();
+      return;
+    }
+    res.end(payload.body);
     return;
   }
 
@@ -2190,6 +2220,30 @@ ${JSON.stringify(jsonLd, null, 2)}
 </html>`;
 }
 
+const SERVER_BOOT_HTTP_DATE = new Date().toUTCString();
+const sitemapResponseCache = new Map();
+
+function getSitemapHttpPayload(routePath) {
+  const key = `${routePath}:${PRIMARY_ORIGIN}:${isDeIndexApproved() ? '1' : '0'}:${database?.models?.length || 0}`;
+  if (process.env.NODE_ENV !== 'test' && sitemapResponseCache.has(key)) {
+    return sitemapResponseCache.get(key);
+  }
+  const body = routePath === '/sitemap.xml'
+    ? generateSitemapIndexXml(PRIMARY_ORIGIN, database)
+    : routePath === '/sitemap-nl.xml'
+      ? generateNlSitemapXml(PRIMARY_ORIGIN, database)
+      : routePath === '/de/sitemap.xml'
+        ? generateDeSitemapXml(PRIMARY_ORIGIN, database)
+        : generateRobotsTxt(PRIMARY_ORIGIN);
+  const byteLength = Buffer.byteLength(body, 'utf8');
+  const etag = `"${crypto.createHash('sha256').update(body).digest('hex').slice(0, 16)}"`;
+  const entry = { body, byteLength, etag, lastModified: SERVER_BOOT_HTTP_DATE };
+  if (process.env.NODE_ENV !== 'test') {
+    sitemapResponseCache.set(key, entry);
+  }
+  return entry;
+}
+
 server.listen(PORT, () => {
   console.log(`🚀 STIHL Decoder Server actief op http://localhost:${PORT}`);
   console.log(`   PRIMARY_HOST=${PRIMARY_HOST}`);
@@ -2199,8 +2253,24 @@ server.listen(PORT, () => {
   console.log(`   NODE_ENV=${process.env.NODE_ENV || 'development'}`);
   setTimeout(() => {
     try { PartCatalogResolver.getSectionsForModel('ms_260', null, null, database); } catch (_) {}
+    try {
+      ['/sitemap.xml', '/sitemap-nl.xml', '/de/sitemap.xml', '/robots.txt'].forEach(getSitemapHttpPayload);
+    } catch (_) {}
   }, 50).unref();
 });
+
+if (process.env.NODE_ENV !== 'test') {
+  for (const signal of ['SIGTERM', 'SIGINT']) {
+    process.on(signal, () => {
+      const forceTimer = setTimeout(() => process.exit(0), 10000);
+      forceTimer.unref();
+      server.close(() => {
+        clearTimeout(forceTimer);
+        process.exit(0);
+      });
+    });
+  }
+}
 
 export { server, renderPartNumberHubHtml, renderPartNumberSeriesHtml };
 

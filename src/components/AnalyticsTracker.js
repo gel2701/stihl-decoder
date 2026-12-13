@@ -302,6 +302,63 @@ function summarizeAnalyticsRows(rows = []) {
 
   const countRealType = (type) => realRows.filter(r => r.event_type === type).length;
 
+  const isGermanRow = (r, meta) => {
+    const page = String(meta?.page_path || r.page_path || '');
+    const mkt = String(meta?.market || '').toUpperCase();
+    const lang = String(meta?.language || '').toLowerCase();
+    return page === '/de' || page.startsWith('/de/') || mkt === 'DE' || lang.startsWith('de');
+  };
+
+  const marketStats = {
+    nl: { model_views: 0, part_views: 0, affiliate_clicks: 0, direct_offer_clicks: 0, search_fallback_clicks: 0 },
+    de: { model_views: 0, part_views: 0, affiliate_clicks: 0, direct_offer_clicks: 0, search_fallback_clicks: 0 }
+  };
+  const pageViewsByPath = new Map();
+  const pageClicksByPath = new Map();
+
+  for (const r of realRows) {
+    let meta = {};
+    if (r.metadata_json) {
+      try { meta = JSON.parse(r.metadata_json || '{}'); } catch {}
+    }
+    const bucket = isGermanRow(r, meta) ? marketStats.de : marketStats.nl;
+    const pPath = String(meta?.page_path || r.page_path || '').trim();
+    if (r.event_type === EVENT_TYPES.MODEL_PAGE_VIEW) {
+      bucket.model_views += 1;
+      if (pPath) pageViewsByPath.set(pPath, (pageViewsByPath.get(pPath) || 0) + 1);
+    } else if (r.event_type === EVENT_TYPES.PART_PAGE_VIEW) {
+      bucket.part_views += 1;
+      if (pPath) pageViewsByPath.set(pPath, (pageViewsByPath.get(pPath) || 0) + 1);
+    } else if (r.event_type === EVENT_TYPES.AFFILIATE_CLICK) {
+      bucket.affiliate_clicks += 1;
+      if (meta?.link_type === 'DIRECT_OFFER') bucket.direct_offer_clicks += 1;
+      else if (meta?.link_type === 'SEARCH_FALLBACK') bucket.search_fallback_clicks += 1;
+      if (pPath) pageClicksByPath.set(pPath, (pageClicksByPath.get(pPath) || 0) + 1);
+    }
+  }
+
+  for (const bucket of [marketStats.nl, marketStats.de]) {
+    const views = bucket.model_views + bucket.part_views;
+    bucket.total_content_views = views;
+    bucket.ctr_pct = views > 0 ? Number(((bucket.affiliate_clicks / views) * 100).toFixed(2)) : null;
+  }
+
+  const pageCtrBreakdown = [...new Set([...pageClicksByPath.keys(), ...pageViewsByPath.keys()])]
+    .map((pagePath) => {
+      const views = pageViewsByPath.get(pagePath) || 0;
+      const clicks = pageClicksByPath.get(pagePath) || 0;
+      return {
+        page_path: pagePath,
+        market: pagePath.startsWith('/de/') ? 'DE' : 'NL',
+        views,
+        clicks,
+        ctr_pct: views > 0 ? Number(((clicks / views) * 100).toFixed(2)) : null
+      };
+    })
+    .filter(x => x.clicks > 0)
+    .sort((a, b) => b.clicks - a.clicks || b.views - a.views)
+    .slice(0, 15);
+
   return {
     schema_version: 'wave7-analytics-summary-v1',
     generatedAt: new Date().toISOString(),
@@ -317,6 +374,7 @@ function summarizeAnalyticsRows(rows = []) {
       real_part_page_views: countRealType(EVENT_TYPES.PART_PAGE_VIEW),
       real_model_page_views: countRealType(EVENT_TYPES.MODEL_PAGE_VIEW)
     },
+    by_market: marketStats,
     real_clicks_breakdown: {
       by_provider: countMap(parsedRealClicks, x => x.meta.provider || 'unknown'),
       by_marketplace: countMap(parsedRealClicks, x => x.meta.marketplace || 'unknown'),
@@ -325,7 +383,8 @@ function summarizeAnalyticsRows(rows = []) {
       by_oem_status: countMap(parsedRealClicks, x => x.meta.is_genuine_oem === true ? 'ORIGINAL_OEM' : (x.meta.is_genuine_oem === false ? 'AFTERMARKET' : 'UNKNOWN')),
       top_models: topEntries(parsedRealClicks, x => x.meta.model || x.row.model_slug || null, 15),
       top_parts: topEntries(parsedRealClicks, x => x.meta.part_number || null, 15),
-      top_pages: topEntries(parsedRealClicks, x => x.meta.page_path || x.row.page_path || null, 15)
+      top_pages: topEntries(parsedRealClicks, x => x.meta.page_path || x.row.page_path || null, 15),
+      top_pages_with_ctr: pageCtrBreakdown
     }
   };
 }

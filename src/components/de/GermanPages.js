@@ -43,7 +43,7 @@ import { resolveTechnicalFields } from '../../TechnicalFieldResolver.js';
 import { PartCatalogResolver } from '../../parts/PartCatalogResolver.js';
 import { PartNameNormalizer } from '../../parts/PartNameNormalizer.js';
 import { SERVICE_KITS_REGISTRY } from '../../data/serviceKitsRegistry.js';
-import { isPartIndexable } from '../../seo/PartIndexationRegistry.js';
+import { isDePartQualifiedForIndexation } from './dePartIndexation.js';
 import {
   buildPublicEvidenceFields,
   buildPublicEvidenceFieldMap,
@@ -1508,7 +1508,7 @@ export function renderGermanPartPage(partNumber, database = {}) {
       ? `STIHL ${displayNumber} (${partName})${uniquePilotModels.length > 0 ? ` für ${uniquePilotModels.length} kompatible STIHL-Modelle` : ''}: Baugruppen, kompatible Maschinen und geprüfte Kaufoptionen mit Lieferstatus für Deutschland.`
       : t('part.description', { part: displayNumber })
   );
-  const hasPartSubstance = uniquePilotModels.length > 0 && (isPartIndexable(normalized) || resolvedOffers.direct_offers.length > 0);
+  const hasPartSubstance = isDePartQualifiedForIndexation(normalized, database);
 
   const jsonLdData = buildGermanJsonLd({
     path,

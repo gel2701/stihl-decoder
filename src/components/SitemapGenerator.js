@@ -21,7 +21,8 @@ import { getAllIndexablePartsList } from '../seo/PartIndexationRegistry.js';
 import { getPartIndexationPilotList } from '../seo/PartIndexationPilot.js';
 import { AUTHORITY_PAGES } from './AuthorityPagesTemplate.js';
 import { DATABASE_MONITOR_PATH } from '../config.js';
-import { isDeIndexApproved, getDeIndexableModels, getDeModelPath, getDeModelPartsPath } from '../i18n/dePublication.js';
+import { isDeIndexApproved, getDeIndexableModels, getDeModelPath, getDeModelPartsPath, getDePartPath } from '../i18n/dePublication.js';
+import { getDeIndexablePartNumbers } from './de/dePartIndexation.js';
 
 // AI-crawlers die expliciet bevestigd mogen crawlen. De privéroutes blijven
 // ook voor deze groepen geblokkeerd, zodat een expliciete allow geen
@@ -146,6 +147,13 @@ function buildSitemapEntries(baseUrl = PRIMARY_ORIGIN, database = {}) {
       add({ loc: `${baseUrl}${deModelPath}`, priority: '0.7', changefreq: 'weekly' }, 'de');
       if (dePartsPath && PartCatalogResolver.hasPartsForModel(model, database)) {
         add({ loc: `${baseUrl}${dePartsPath}`, priority: '0.6', changefreq: 'weekly' }, 'de');
+      }
+    });
+    // Wave 8M (§3): Individual German part pages passing quality & DE buy gates.
+    getDeIndexablePartNumbers(database).forEach((partNumber) => {
+      const dePartPath = getDePartPath(partNumber);
+      if (dePartPath) {
+        add({ loc: `${baseUrl}${dePartPath}`, priority: '0.5', changefreq: 'monthly' }, 'de');
       }
     });
   }

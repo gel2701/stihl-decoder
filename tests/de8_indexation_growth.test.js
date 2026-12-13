@@ -97,11 +97,13 @@ test('a Dutch parts page shows no German link while the German gate is closed', 
   }
 });
 
-test('the German sitemap publishes no invented lastmod', () => {
+test('the German sitemap publishes no invented lastmod', async () => {
+  const { getDeIndexablePartNumbers } = await import('../src/components/de/dePartIndexation.js');
   const xml = generateDeSitemapXml(BASE, database);
   assert.equal((xml.match(/<lastmod>/g) || []).length, 0, 'no German page has an authentic change date, so none may be published');
   const indexableModels = getDeIndexableModels(database);
-  const expectedCount = 3 + indexableModels.length + indexableModels.filter(m => PartCatalogResolver.hasPartsForModel(m, database)).length;
+  const indexableParts = getDeIndexablePartNumbers(database);
+  const expectedCount = 3 + indexableModels.length + indexableModels.filter(m => PartCatalogResolver.hasPartsForModel(m, database)).length + indexableParts.length;
   assert.equal((xml.match(/<loc>/g) || []).length, expectedCount);
 });
 

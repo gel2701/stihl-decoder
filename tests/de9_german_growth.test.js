@@ -107,10 +107,12 @@ test('every DE-9 model already has German direct offers for a large share of its
   }
 });
 
-test('the German sitemap advertises the DE-9 URLs and the Dutch sitemap keeps them out', () => {
+test('the German sitemap advertises the DE-9 URLs and the Dutch sitemap keeps them out', async () => {
+  const { getDeIndexablePartNumbers } = await import('../src/components/de/dePartIndexation.js');
   const deLocs = locs(generateDeSitemapXml(BASE, database));
   const indexableModels = getDeIndexableModels(database);
-  const expectedCount = 3 + indexableModels.length + indexableModels.filter(m => PartCatalogResolver.hasPartsForModel(m, database)).length;
+  const indexableParts = getDeIndexablePartNumbers(database);
+  const expectedCount = 3 + indexableModels.length + indexableModels.filter(m => PartCatalogResolver.hasPartsForModel(m, database)).length + indexableParts.length;
   assert.equal(deLocs.length, expectedCount);
 
   for (const slug of DE9_MODELS) {

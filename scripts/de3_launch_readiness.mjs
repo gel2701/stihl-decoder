@@ -398,9 +398,20 @@ try {
       `NL-onderdelenpagina bevat NL-marktplaatslinks (HTTP ${nlParts.status}).`);
     const deSitemapUrls = countMatches(deSitemap.text, /<loc>[^<]*\/de\//g);
     const sitemapListsDe = sitemap.text.includes('/de/sitemap.xml') || countMatches(sitemap.text, /<loc>[^<]*\/de\//g) > 0;
+    const deCacheControl = String(deSitemap.headers.get('cache-control') || '');
+    const deHead = await fetch(`${reportBase}/de/sitemap.xml`, {
+      method: 'HEAD',
+      redirect: 'manual',
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' }
+    });
     record('seo.sitemap_de_gate',
       deIndexApproved ? (sitemapListsDe && deSitemapUrls >= 480) : (!sitemapListsDe && deSitemapUrls === 0),
       `Aantal /de/-URL's in /de/sitemap.xml = ${deSitemapUrls} (DE_INDEX_APPROVED=${deIndexApproved})`);
+    record('seo.sitemap_de_reliability',
+      deSitemap.status === 200 && deHead.status === 200 &&
+      String(deSitemap.headers.get('content-type') || '').includes('application/xml') &&
+      /public/i.test(deCacheControl) && /max-age=\d+/i.test(deCacheControl),
+      `GET=${deSitemap.status}, HEAD=${deHead.status}, CT=${deSitemap.headers.get('content-type')}, CC=${deCacheControl || 'ontbreekt'}`);
   } else {
     record('http.skipped', true, 'HTTP-controle overgeslagen met --no-http.');
   }
