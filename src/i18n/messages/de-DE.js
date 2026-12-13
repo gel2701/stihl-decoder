@@ -71,6 +71,10 @@ export default Object.freeze({
   // Serial decoder
   'decoder.title': 'STIHL Seriennummer entschlüsseln',
   'decoder.description': 'Format und Herkunft einer STIHL Seriennummer oder Ersatzteilnummer prüfen. Ohne Typenschild oder Primärquelle wird kein Modell und kein Baujahr bestätigt.',
+  // DE-18: the German visitors search for "stihl seriennummer prüfen". The title
+  // names that task; the description keeps the evidence limit of the page.
+  'decoder.metaTitle': 'STIHL Seriennummer prüfen: Format, Werk & Baujahr',
+  'decoder.metaDescription': 'STIHL Seriennummer prüfen: Format, Werkcode und Herkunft einer Seriennummer oder 11-stelligen Ersatzteilnummer. Baujahr nur mit Primärquelle.',
   'decoder.lead': 'Geben Sie eine Seriennummer oder eine 11-stellige Ersatzteilnummer ein. Ausgegeben werden nur Signale, die sich belegbar aus der Eingabe ergeben.',
   'decoder.label': 'Seriennummer oder Ersatzteilnummer',
   'decoder.placeholder': 'z. B. 1130 123 456 oder 1121 021 0800',
@@ -134,6 +138,13 @@ export default Object.freeze({
   'model.partsCount': '{count} Ersatzteile in {sections} Baugruppen',
   'model.related': 'Verwandte Modelle',
   'model.noSpecs': 'Für dieses Modell liegen keine einzeln belegten technischen Werte vor.',
+  // DE-18: the model page is the landing page for German organic search, so it
+  // carries a direct buy route instead of only a link to the parts page.
+  'model.buyTitle': 'Ersatzteile direkt kaufen',
+  'model.buyLead': '{count} Ersatzteile mit bestätigtem Liefernachweis nach Deutschland, direkt aus dem geprüften Katalog.',
+  'model.buyAll': 'Alle {count} Ersatzteile ansehen',
+  'model.serialCheckCta': 'Seriennummer prüfen',
+  'model.specsSourceNote': 'Technische Werte erscheinen nur, wenn eine Primärquelle sie belegt. Der Ersatzteilkatalog gilt unabhängig davon.',
   'model.evidenceNote': 'Quellenlage',
   'model.productionPeriod': 'Bauzeit',
   'model.seriesCode': 'Baureihe',

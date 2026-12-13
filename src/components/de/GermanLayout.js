@@ -304,15 +304,24 @@ export function renderGermanShippingSearchNotice(searchOffers = []) {
  * @param {boolean} [params.withDisclosure]
  * @returns {string}
  */
-export function renderGermanOfferBlock({
-  partNumber,
-  partName = '',
-  compact = false,
-  withDisclosure = true,
-  ebayProvider,
-  verifiedRegistry
-} = {}) {
-  if (!isAffiliateOutputEnabled()) return '';
+/**
+ * Resolves the German offer set for one part number.
+ *
+ * Exported so a page can ask whether a part has a confirmed German direct offer
+ * before it renders a block; the decision uses the same gate as the block
+ * itself, so no page can advertise a part the block would withhold.
+ *
+ * @param {Object} params
+ * @param {string} params.partNumber
+ * @param {string} [params.partName]
+ * @param {Object} [params.ebayProvider] optional eBay provider seam
+ * @param {Object} [params.verifiedRegistry] optional verified-offer registry
+ * @returns {{direct_offers: Array<Object>, search_offers: Array<Object>, needs_evidence: Array<Object>}}
+ */
+export function resolveGermanOffers({ partNumber, partName = '', ebayProvider, verifiedRegistry } = {}) {
+  if (!isAffiliateOutputEnabled()) {
+    return { direct_offers: [], search_offers: [], needs_evidence: [] };
+  }
   // Phase DE-10: ask for offers that are buyable in the German market, so a
   // confirmed German delivery is enough and a Dutch proof is never required.
   const multiOffer = getPartAffiliateOffers(partNumber, partName, {
@@ -333,6 +342,45 @@ export function renderGermanOfferBlock({
   const searchOffers = buildMarketSearchOffers({ partNumber, partName, market: 'DE' })
     .filter(offer => !directMarketplaces.has(String(offer.marketplace || '').toLowerCase()));
 
+  return {
+    direct_offers: directOffers,
+    search_offers: searchOffers,
+    needs_evidence: Array.isArray(partitioned.needs_evidence) ? partitioned.needs_evidence : []
+  };
+}
+
+/**
+ * German commercial block for one part.
+ *
+ * Only offers whose German delivery evidence is confirmed are rendered as direct
+ * offers. Everything else stays a clearly marked search link, so an unproven
+ * delivery is never presented as a guaranteed one.
+ *
+ * @param {Object} params
+ * @param {string} params.partNumber
+ * @param {string} [params.partName]
+ * @param {boolean} [params.compact]
+ * @param {boolean} [params.withDisclosure]
+ * @param {Object} [params.ebayProvider] optional eBay provider seam
+ * @param {Object} [params.verifiedRegistry] optional verified-offer registry
+ * @param {Object|null} [params.resolved] pre-resolved offer set (avoids a second lookup)
+ * @returns {string}
+ */
+export function renderGermanOfferBlock({
+  partNumber,
+  partName = '',
+  compact = false,
+  withDisclosure = true,
+  ebayProvider,
+  verifiedRegistry,
+  resolved = null
+} = {}) {
+  if (!isAffiliateOutputEnabled()) return '';
+  const offerSet = resolved || resolveGermanOffers({ partNumber, partName, ebayProvider, verifiedRegistry });
+  const directOffers = offerSet.direct_offers;
+  const searchOffers = offerSet.search_offers;
+  const needsEvidence = offerSet.needs_evidence;
+
   const buttonsHtml = (directOffers.length > 0 || searchOffers.length > 0)
     ? renderMultiMarketplaceButtonsHtml(
       { direct_offers: directOffers, search_offers: searchOffers },
@@ -340,7 +388,7 @@ export function renderGermanOfferBlock({
     )
     : '';
 
-  const needsEvidenceCount = partitioned.needs_evidence.length;
+  const needsEvidenceCount = needsEvidence.length;
   const evidenceNote = needsEvidenceCount > 0
     ? `<p class="text-2xs text-amber-300/90 leading-relaxed" data-de-needs-evidence="${needsEvidenceCount}">${escapeHtml(translate('de-DE', 'parts.needsEvidenceCount', { count: needsEvidenceCount }))}</p>`
     : '';

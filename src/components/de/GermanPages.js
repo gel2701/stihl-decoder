@@ -9,7 +9,7 @@
  * display-eligible; otherwise the page says so instead of printing a number.
  */
 
-import { renderGermanDocument, renderGermanBreadcrumbs, buildGermanJsonLd, renderGermanOfferBlock } from './GermanLayout.js';
+import { renderGermanDocument, renderGermanBreadcrumbs, buildGermanJsonLd, renderGermanOfferBlock, resolveGermanOffers } from './GermanLayout.js';
 import { escapeHtml, translate } from '../../i18n/index.js';
 import { collectGermanPilotStats } from '../../i18n/dePilotStats.js';
 import {
@@ -37,6 +37,92 @@ import { DE_PREFIX } from '../../i18n/locales.js';
 import { getGermanLegalProfile, getGermanLegalBlockers } from '../../legal/germanLegalProfile.js';
 
 const t = (key, vars) => translate('de-DE', key, vars);
+
+// DE-18: the model page shows a short, real buy route. It never scans the whole
+// catalog: six confirmed parts from the first assemblies are enough to give a
+// visitor a purchase path, and the scan stays bounded on a 330-part model.
+const MODEL_BUY_LIMIT = 6;
+const MODEL_BUY_SCAN_LIMIT = 60;
+
+/**
+ * Trims a meta description at a word boundary.
+ * @param {string} text
+ * @param {number} [max]
+ * @returns {string}
+ */
+function trimMeta(text, max = 158) {
+  const value = String(text || '').replace(/\s+/g, ' ').trim();
+  if (value.length <= max) return value;
+  const cut = value.slice(0, max);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${cut.slice(0, lastSpace > 40 ? lastSpace : max).replace(/[.,;:]$/, '')}.`;
+}
+
+/**
+ * Builds the German title and description of one model page.
+ *
+ * The title names the two things the page really contains (technical data and
+ * spare parts) plus the documented series code, so two models never share the
+ * same snippet. The description carries the documented counts only; it never
+ * promises a value the page cannot show.
+ *
+ * @param {Object} model
+ * @param {{parts?: number, sections?: number}} [counts]
+ * @returns {{title: string, description: string}}
+ */
+export function buildGermanModelMeta(model, { parts = 0, sections = 0 } = {}) {
+  const name = `STIHL ${model.model_name}`;
+  const seriesSuffix = model.series_code ? ` (${model.series_code})` : '';
+  const title = `${name}: ${t('model.specs')} & ${t('common.parts')}${seriesSuffix} | STIHLDecoder`;
+
+  const facts = [];
+  if (parts > 0) {
+    facts.push(sections > 0
+      ? `${parts} Ersatzteilnummern in ${sections} Baugruppen`
+      : `${parts} Ersatzteilnummern`);
+  }
+  const lead = `${name}${model.series_code ? ` (Baureihe ${model.series_code})` : ''}: ${facts.length > 0 ? `${facts.join(' · ')}. ` : ''}`;
+  const description = `${lead}Kauflinks mit Lieferstatus für Deutschland. Technische Werte nur mit Quelle.`;
+  return { title, description: trimMeta(description) };
+}
+
+/**
+ * Collects the first parts of a model that have a confirmed German direct offer.
+ *
+ * @param {Object} model
+ * @param {Object} database
+ * @param {number} [limit]
+ * @returns {Array<{partNumber: string, partLabel: string, html: string}>}
+ */
+export function collectGermanBuyableParts(model, database = {}, limit = MODEL_BUY_LIMIT, resolveOffers = resolveGermanOffers) {
+  const sections = PartCatalogResolver.getSectionsForModel(model, null, null, database);
+  const rows = [];
+  let scanned = 0;
+
+  for (const section of sections) {
+    for (const part of section.parts || []) {
+      if (rows.length >= limit || scanned >= MODEL_BUY_SCAN_LIMIT) return rows;
+      const partNumber = part?.part_number;
+      if (!partNumber) continue;
+      scanned += 1;
+      const partLabel = part.part_name_de
+        || PartNameNormalizer.normalizeGermanDisplayName(part.part_name_raw || part.part_name, partNumber);
+      const resolved = resolveOffers({ partNumber, partName: partLabel });
+      if (!resolved.direct_offers.length) continue;
+      const html = renderGermanOfferBlock({
+        partNumber,
+        partName: partLabel,
+        compact: true,
+        withDisclosure: false,
+        resolved
+      });
+      if (!html) continue;
+      rows.push({ partNumber, partLabel, html });
+    }
+  }
+
+  return rows;
+}
 
 const HOME_PATH = `${DE_PREFIX}/`;
 const SEARCH_PATH = `${DE_PREFIX}/modelle/`;
@@ -397,9 +483,11 @@ function getGermanRelatedModels(model, database) {
  * German model page.
  * @param {Object} model
  * @param {Object} database
+ * @param {Object} [options]
+ * @param {Function} [options.resolveOffers] offer resolver seam for tests; the page default is the German gate
  * @returns {string}
  */
-export function renderGermanModelPage(model, database = {}) {
+export function renderGermanModelPage(model, database = {}, options = {}) {
   const path = getDeModelPath(model);
   const partsPath = getDeModelPartsPath(model);
   const slug = getSafeModelSlug(model);
@@ -409,6 +497,8 @@ export function renderGermanModelPage(model, database = {}) {
   const categoryLabel = getDeModelCategoryLabel(model);
   const specs = buildGermanSpecRows(model, database);
   const counts = modelPartsCount(model, database);
+  // DE-18: the landing page of German organic traffic gets its own buy route.
+  const buyable = collectGermanBuyableParts(model, database, MODEL_BUY_LIMIT, options.resolveOffers || resolveGermanOffers);
   const related = getGermanRelatedModels(model, database);
   const productionPeriod = model.production_years
     || (model.production_start_year ? `${model.production_start_year} – ${model.production_end_year || 'heute'}` : null)
@@ -431,15 +521,33 @@ export function renderGermanModelPage(model, database = {}) {
       <p class="text-sm text-gray-300 max-w-3xl leading-relaxed">${escapeHtml(t('model.lead'))}</p>
     </section>
 
-    <section class="space-y-3">
+    <section class="space-y-3" data-de-model-specs="${specs.length}">
       <h2 class="text-xl font-bold text-white border-b border-gray-800 pb-2">${escapeHtml(t('model.specs'))}</h2>
       ${renderSpecCards(specs)}
+      <p class="text-2xs text-gray-500 leading-relaxed">${escapeHtml(t('model.specsSourceNote'))}</p>
       ${productionPeriod ? `<p class="text-xs text-gray-400">${escapeHtml(t('model.productionPeriod'))}: <span class="text-gray-200 font-semibold">${escapeHtml(productionPeriod)}</span></p>` : ''}
     </section>
+
+    ${buyable.length > 0 ? `
+    <section class="bg-gray-900 border border-orange-500/30 rounded-2xl p-5 space-y-3" data-de-model-buyable="${buyable.length}">
+      <h2 class="text-lg font-bold text-white">${escapeHtml(t('model.buyTitle'))}</h2>
+      <p class="text-xs text-gray-300 leading-relaxed">${escapeHtml(t('model.buyLead', { count: buyable.length }))}</p>
+      <ul class="space-y-2">
+        ${buyable.map(({ partNumber, partLabel, html }) => `<li class="bg-gray-950/70 border border-gray-800 rounded-xl p-3 space-y-2" data-de-buyable-part="${escapeHtml(partNumber)}">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <a href="${escapeHtml(getDePartPath(partNumber))}" class="font-mono text-sm font-bold text-white hover:text-orange-400 hover:underline">${escapeHtml(partNumber)}</a>
+            <span class="text-2xs text-gray-400">${escapeHtml(partLabel || '')}</span>
+          </div>
+          ${html}
+        </li>`).join('')}
+      </ul>
+      ${partsPath ? `<a href="${escapeHtml(partsPath)}" class="inline-flex px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold transition" data-de-buyable-all="${counts.parts}">${escapeHtml(t('model.buyAll', { count: counts.parts }))} →</a>` : ''}
+    </section>` : ''}
 
     <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-2 text-xs">
       <h2 class="text-lg font-bold text-white">${escapeHtml(t('model.serialLocation'))}</h2>
       <p class="text-gray-300 leading-relaxed">${escapeHtml(hasMachineSerial(model) ? getDeSerialLocationAnswer(categorySlug) : getDeSerialLocationAnswer(''))}</p>
+      <a href="${DECODER_PATH}" class="inline-flex px-3 py-2 rounded-lg bg-gray-900 hover:bg-gray-800 border border-gray-700 text-gray-200 text-2xs font-semibold transition" data-de-serial-cta="1">${escapeHtml(t('model.serialCheckCta'))} →</a>
       <p class="text-2xs text-gray-500">${escapeHtml(t('decoder.sourceNote'))}</p>
     </section>
 
@@ -482,7 +590,7 @@ export function renderGermanModelPage(model, database = {}) {
     const jsonLdData = buildGermanJsonLd({
     path,
     name: `STIHL ${model.model_name}`,
-    description: t('model.description', { model: model.model_name }),
+    description: buildGermanModelMeta(model, { parts: counts.parts, sections: counts.sections }).description,
     breadcrumbs: renderGermanBreadcrumbItems(breadcrumbItems)
   });
 
@@ -502,9 +610,11 @@ export function renderGermanModelPage(model, database = {}) {
     });
   }
 
+  const meta = buildGermanModelMeta(model, { parts: counts.parts, sections: counts.sections });
+
   return renderGermanDocument({
-    title: `${t('model.title', { model: model.model_name })}: ${t('model.specs')} & ${t('common.parts')} | STIHLDecoder`,
-    description: t('model.description', { model: model.model_name }),
+    title: meta.title,
+    description: meta.description,
     path,
     neutralPath: `/${categorySlug}/${getSafeModelSlug(model)}/`,
     bodyHtml: body,
@@ -832,8 +942,8 @@ export function renderGermanDecoderPage(database = {}, { input = '' } = {}) {
 
   const jsonLdData = buildGermanJsonLd({
     path: DECODER_PATH,
-    name: t('decoder.title'),
-    description: t('decoder.description'),
+    name: t('decoder.metaTitle'),
+    description: t('decoder.metaDescription'),
     breadcrumbs: renderGermanBreadcrumbItems([
       { name: t('common.home'), path: HOME_PATH },
       { name: t('decoder.title'), path: DECODER_PATH }
@@ -841,8 +951,8 @@ export function renderGermanDecoderPage(database = {}, { input = '' } = {}) {
   });
 
   return renderGermanDocument({
-    title: `${t('decoder.title')} | STIHLDecoder`,
-    description: t('decoder.description'),
+    title: `${t('decoder.metaTitle')} | STIHLDecoder`,
+    description: t('decoder.metaDescription'),
     path: DECODER_PATH,
     neutralPath: '/',
     bodyHtml: body,
