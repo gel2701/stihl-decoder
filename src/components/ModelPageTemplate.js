@@ -21,7 +21,7 @@ import { renderModelKnowledgeBlockHtml } from './ModelKnowledgeBlock.js';
 import { renderModelSearchIntentBlockHtml } from './ModelSearchIntentBlock.js';
 import { buildModelSeoProfile } from '../seo/ModelSeoProfile.js';
 import { buildAlternatePaths } from '../i18n/locales.js';
-import { getDeModelPath, isDeIndexApproved } from '../i18n/dePublication.js';
+import { getDeModelPath, isDeIndexApproved, isDeIndexableModel } from '../i18n/dePublication.js';
 import { getSearchIntentSignalsForModel } from '../seo/KeywordIntelligence.js';
 import { resolveTechnicalFields } from '../TechnicalFieldResolver.js';
 import {
@@ -264,7 +264,7 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
   const germanModelPath = getDeModelPath(model);
   // hreflang is reciprocal: it is only emitted once the German twin may be
   // indexed, so the Dutch head never advertises a noindex page.
-  const alternatePaths = isDeIndexApproved() && germanModelPath && categorySlug
+  const alternatePaths = isDeIndexApproved() && isDeIndexableModel(model) && germanModelPath && categorySlug
     ? buildAlternatePaths(`/${categorySlug}/${slug}/`)
     : null;
   const safeModelPath = getSafeModelPath(model);

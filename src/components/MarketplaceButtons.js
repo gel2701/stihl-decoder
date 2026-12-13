@@ -65,18 +65,26 @@ function renderSingleButton(offer, ctx, tier = 'primary', offerPosition = 1) {
   const compact = Boolean(ctx.compact);
   const posNum = Number.isInteger(Number(offerPosition)) && Number(offerPosition) > 0 ? Number(offerPosition) : 1;
 
+  const isGerman = ctx.locale === 'de-DE';
   const localeText = getLocaleText(ctx.locale);
   const label = offer.cta_label || offer.consolidated_label || (isDirect
-    ? (provider === 'ebay'
-      ? ((offer.is_genuine_oem || offer.oem_brand_classification === 'GENUINE_STIHL') ? 'Bekijk origineel product op eBay' : 'Bekijk passend alternatief op eBay')
-      : (offer.package_class === 'SERVICE_KIT'
-        ? 'Bekijk onderhoudsset op Amazon'
-        : ((offer.is_genuine_oem || offer.oem_brand_classification === 'GENUINE_STIHL') ? 'Bekijk origineel product op Amazon' : 'Bekijk passend alternatief op Amazon')))
-    : (provider === 'ebay' ? 'Bekijk aanbiedingen op eBay' : 'Zoek op Amazon'));
+    ? (isGerman
+      ? (provider === 'ebay'
+        ? ((offer.is_genuine_oem || offer.oem_brand_classification === 'GENUINE_STIHL') ? 'Originalprodukt bei eBay ansehen' : 'Passende Alternative bei eBay ansehen')
+        : (offer.package_class === 'SERVICE_KIT'
+          ? 'Wartungsset bei Amazon ansehen'
+          : ((offer.is_genuine_oem || offer.oem_brand_classification === 'GENUINE_STIHL') ? 'Originalprodukt bei Amazon ansehen' : 'Passende Alternative bei Amazon ansehen')))
+      : (provider === 'ebay'
+        ? ((offer.is_genuine_oem || offer.oem_brand_classification === 'GENUINE_STIHL') ? 'Bekijk origineel product op eBay' : 'Bekijk passend alternatief op eBay')
+        : (offer.package_class === 'SERVICE_KIT'
+          ? 'Bekijk onderhoudsset op Amazon'
+          : ((offer.is_genuine_oem || offer.oem_brand_classification === 'GENUINE_STIHL') ? 'Bekijk origineel product op Amazon' : 'Bekijk passend alternatief op Amazon'))))
+    : (isGerman
+      ? (provider === 'ebay' ? 'Angebote bei eBay ansehen' : 'Auf Amazon suchen')
+      : (provider === 'ebay' ? 'Bekijk aanbiedingen op eBay' : 'Zoek op Amazon')));
 
   // The tooltip follows the page language. A German page must never carry Dutch
   // copy, and a German direct offer must never claim Dutch delivery.
-  const isGerman = ctx.locale === 'de-DE';
   const isGermanMarketplace = offer.marketplace === 'amazon.de' || offer.marketplace === 'ebay.de';
   const title = isGerman
     ? (isDirect

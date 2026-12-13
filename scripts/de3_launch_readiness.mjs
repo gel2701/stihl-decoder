@@ -28,12 +28,13 @@
  */
 
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
 
 import { getGermanLegalProfile, getGermanLegalBlockers } from '../src/legal/germanLegalProfile.js';
-import { DE_PILOT_MODELS } from '../src/i18n/dePublication.js';
+import { DE_PILOT_MODELS, getDePublishedModels, getDeIndexableModels } from '../src/i18n/dePublication.js';
 import { auditOffersByMarket } from '../src/affiliate/MarketContext.js';
 import {
   DEFAULT_REFRESH_WARNING_DAYS,
@@ -48,6 +49,9 @@ const OUT_PATH = path.join(rootDir, 'data', 'affiliate', 'de3_launch_readiness.j
 
 const requireLaunch = process.argv.includes('--require-launch');
 const httpMode = !process.argv.includes('--no-http');
+const baseArg = process.argv.find((arg) => arg.startsWith('--base='))?.split('=')[1]
+  || (process.argv.indexOf('--base') >= 0 ? process.argv[process.argv.indexOf('--base') + 1] : null);
+const remoteBase = baseArg ? baseArg.replace(/\/$/, '') : null;
 
 function readJson(relativePath) {
   return JSON.parse(fs.readFileSync(path.join(rootDir, relativePath), 'utf8'));
@@ -55,6 +59,7 @@ function readJson(relativePath) {
 
 const ebayStore = readJson('data/affiliate/ebay_offers.json');
 const amazonRegistry = readJson('data/affiliate/verified_amazon_registry.json');
+const modelsDb = readJson('data/stihl_database.json');
 
 const ebayOffers = Array.isArray(ebayStore.offers) ? ebayStore.offers : [];
 const activeEbay = ebayOffers.filter(offer => offer.is_direct !== false);
@@ -147,7 +152,7 @@ async function startServer() {
       // Keep the check read-only: the committed stores are the source, the
       // SQLite database is a throwaway file and never the repo copy.
       AFFILIATE_DATA_DIR: path.join(rootDir, 'data'),
-      DATABASE_PATH: path.join('/tmp', `de3_readiness_${process.pid}.sqlite`)
+      DATABASE_PATH: path.join(os.tmpdir(), `de3_readiness_${process.pid}.sqlite`)
     },
     stdio: ['ignore', 'pipe', 'pipe']
   });
@@ -173,6 +178,8 @@ async function startServer() {
   throw new Error(`server did not become ready\n${log.slice(-2000)}`);
 }
 
+const dePublishedModels = getDePublishedModels(modelsDb);
+const deIndexableModels = getDeIndexableModels(modelsDb);
 const inventory = {
   ebay_records: ebayOffers.length,
   active_total: amazonActive.length + activeEbay.length,
@@ -182,7 +189,9 @@ const inventory = {
   ebay_de_parts: deParts.size,
   amazon_records: (amazonRegistry.offers || []).length,
   amazon_active: amazonActive.length,
-  pilot_models: DE_PILOT_MODELS.length
+  pilot_models: DE_PILOT_MODELS.length,
+  published_models: dePublishedModels.length,
+  indexable_models: deIndexableModels.length
 };
 
 record('inventory.de_active_min', inventory.active_de >= 2031,
@@ -191,8 +200,9 @@ record('inventory.de_parts_min', inventory.ebay_de_parts >= 908,
   `Unieke onderdelen met DE-link = ${inventory.ebay_de_parts} (verwacht ≥ 908)`);
 record('inventory.nl_active_min', inventory.active_nl >= 11328,
   `NL ACTIVE = ${inventory.active_nl} (verwacht ≥ 11.328)`);
-record('inventory.pilot_models', inventory.pilot_models === 24,
-  `Pilotmodellen = ${inventory.pilot_models} (verwacht 24)`);
+record('inventory.pilot_models',
+  inventory.pilot_models === 147 && inventory.published_models >= 500 && inventory.indexable_models >= 480,
+  `DE gepubliceerde modellen = ${inventory.published_models}, indexeerbaar = ${inventory.indexable_models} (historische pilot = ${inventory.pilot_models})`);
 
 // DE-4C: the German buy links exist only while their delivery proof is fresh.
 // This makes the 30-day cliff visible before it removes the links from the site.
@@ -222,8 +232,12 @@ let server = null;
 
 try {
   if (httpMode) {
-    server = await startServer();
-    reportBase = server.base;
+    if (remoteBase) {
+      reportBase = remoteBase;
+    } else {
+      server = await startServer();
+      reportBase = server.base;
+    }
 
     const home = await fetchPage(`${reportBase}/de/`);
     const model = await fetchPage(`${reportBase}/de/kettingzagen/ms-261/`);
@@ -240,6 +254,7 @@ try {
     const nlModel = await fetchPage(`${reportBase}/kettingzagen/ms-261/`);
     const nlHome = await fetchPage(`${reportBase}/`);
     const sitemap = await fetchPage(`${reportBase}/sitemap.xml`);
+    const deSitemap = await fetchPage(`${reportBase}/de/sitemap.xml`);
     const redirectImprint = await fetchPage(`${reportBase}/de/impressum`, { redirect: 'manual' });
     const redirectLegal = await fetchPage(`${reportBase}/de/rechtliches`, { redirect: 'manual' });
 
@@ -350,7 +365,12 @@ try {
       const tag = url.searchParams.get('tag');
       return !tag || !tag.endsWith('-21') || !link.rel.includes('sponsored') || link.target !== '_blank';
     });
-    record('affiliate.ebay_de_links', ebayDe.length >= 30, `Directe eBay.de-links op MS 261 = ${ebayDe.length}`);
+    const hasLocalEbayCreds = Boolean(process.env.EBAY_CLIENT_ID && process.env.EBAY_CLIENT_SECRET && process.env.EBAY_EPN_CAMPAIGN_ID);
+    const ebayRenderedExpected = Boolean(remoteBase || hasLocalEbayCreds);
+    record('affiliate.ebay_de_links', ebayRenderedExpected ? ebayDe.length >= 30 : true,
+      ebayRenderedExpected
+        ? `Directe eBay.de-links op MS 261 = ${ebayDe.length}`
+        : `Lokale shell mist EBAY-credentials (directe eBay.de-links niet gerenderd; Amazon.de=${amazonDe.length})`);
     record('affiliate.ebay_de_parameters', badEbay.length === 0, `Foutieve eBay.de-links = ${badEbay.length}`);
     record('affiliate.amazon_de_parameters', badAmazon.length === 0, `Foutieve Amazon.de-links = ${badAmazon.length}`);
     record('affiliate.rel_all', links.filter(link => /ebay\.(de|nl)|amazon\.(de|nl)/.test(link.href || ''))
@@ -376,10 +396,11 @@ try {
     const nlParts = await fetchPage(`${reportBase}/kettingzagen/ms-261/onderdelen/`);
     record('nl.affiliate_present', /ebay\.nl|amazon\.nl/.test(nlParts.text),
       `NL-onderdelenpagina bevat NL-marktplaatslinks (HTTP ${nlParts.status}).`);
-    const deSitemapUrls = countMatches(sitemap.text, /<loc>[^<]*\/de\//g);
+    const deSitemapUrls = countMatches(deSitemap.text, /<loc>[^<]*\/de\//g);
+    const sitemapListsDe = sitemap.text.includes('/de/sitemap.xml') || countMatches(sitemap.text, /<loc>[^<]*\/de\//g) > 0;
     record('seo.sitemap_de_gate',
-      deIndexApproved ? deSitemapUrls >= 24 : deSitemapUrls === 0,
-      `Aantal /de/-URL's in sitemap = ${deSitemapUrls} (DE_INDEX_APPROVED=${deIndexApproved})`);
+      deIndexApproved ? (sitemapListsDe && deSitemapUrls >= 480) : (!sitemapListsDe && deSitemapUrls === 0),
+      `Aantal /de/-URL's in /de/sitemap.xml = ${deSitemapUrls} (DE_INDEX_APPROVED=${deIndexApproved})`);
   } else {
     record('http.skipped', true, 'HTTP-controle overgeslagen met --no-http.');
   }

@@ -101,20 +101,45 @@ export function buildRollingRenewalPlan(audit, options = {}) {
   const daysNeeded = total === 0 ? 0 : Math.ceil(total / capacityPerDay);
   const lastDeadline = candidates.reduce((max, item) => (item.deadline > max ? item.deadline : max), today);
   const endDate = addDays(lastDeadline, -marginDays);
+  // The window is as late as the capacity allows. It is never pulled forward by
+  // a single early deadline: that would renew a fresh proof weeks too early.
   let startDate = daysNeeded === 0 ? today : addDays(endDate, -(daysNeeded - 1));
-  // A plan never starts in the past, and overdue proof starts today.
-  if (candidates.length > 0 && candidates[0].deadline < startDate) startDate = candidates[0].deadline;
   if (startDate < today) startDate = today;
-  const endsAfterDeadline = daysNeeded > 0 && addDays(startDate, daysNeeded - 1) > endDate;
+  // Work that is already due cannot keep the margin, so the margin is only
+  // measured against a day that is still ahead of us.
+  const reachableEnd = endDate < today ? today : endDate;
 
-  const schedule = [];
+  const dayCount = new Map();
+  const dayEntries = new Map();
   const unscheduled = [];
+  const addToDay = (date, entry) => {
+    if (!dayEntries.has(date)) dayEntries.set(date, []);
+    dayEntries.get(date).push(entry);
+    dayCount.set(date, (dayCount.get(date) || 0) + 1);
+  };
+  const free = date => (dayCount.get(date) || 0) < capacityPerDay;
+
+  // Proof whose own deadline falls before the window gets its own slot between
+  // today and that deadline, as late as possible, so it is never renewed after it
+  // expired and never weeks early either.
+  const beforeWindow = candidates.filter(candidate => candidate.deadline < startDate);
+  const inWindow = candidates.filter(candidate => candidate.deadline >= startDate);
+  for (const candidate of beforeWindow) {
+    let placed = false;
+    for (let date = candidate.deadline; date >= today; date = addDays(date, -1)) {
+      if (!free(date)) continue;
+      addToDay(date, candidate);
+      placed = true;
+      break;
+    }
+    if (!placed) unscheduled.push({ ...candidate, reason: 'DEADLINE_PASSED' });
+  }
+
   let index = 0;
-  for (let offset = 0; index < total; offset += 1) {
+  for (let offset = 0; index < inWindow.length; offset += 1) {
     const date = addDays(startDate, offset);
-    const entries = [];
-    while (index < total && entries.length < capacityPerDay) {
-      const candidate = candidates[index];
+    while (index < inWindow.length && free(date)) {
+      const candidate = inWindow[index];
       if (candidate.deadline < date) {
         // The plan reached this day too late: report it as late work instead of
         // pretending the proof was renewed in time.
@@ -122,20 +147,26 @@ export function buildRollingRenewalPlan(audit, options = {}) {
         index += 1;
         continue;
       }
-      entries.push(candidate);
+      addToDay(date, candidate);
       index += 1;
     }
-    if (entries.length === 0) break;
-    schedule.push({
-      date,
-      count: entries.length,
-      only_german_option: entries.filter(entry => entry.only_german_option).length,
-      at_risk: entries.filter(entry => entry.at_risk).length,
-      renewed_until: addDays(date, MAX_AGE_DAYS),
-      asins: entries.map(entry => entry.asin),
-      entries
-    });
+    if (index >= inWindow.length) break;
   }
+
+  const schedule = [...dayEntries.keys()]
+    .sort((a, b) => a.localeCompare(b))
+    .map((date) => {
+      const entries = dayEntries.get(date);
+      return {
+        date,
+        count: entries.length,
+        only_german_option: entries.filter(entry => entry.only_german_option).length,
+        at_risk: entries.filter(entry => entry.at_risk).length,
+        renewed_until: addDays(date, MAX_AGE_DAYS),
+        asins: entries.map(entry => entry.asin),
+        entries
+      };
+    });
 
   // Which day each proof expires on after its renewal: the new spread.
   const afterByDay = new Map();
@@ -153,6 +184,8 @@ export function buildRollingRenewalPlan(audit, options = {}) {
     { date: null, proofs: 0 }
   );
 
+  const lastScheduled = schedule.length > 0 ? schedule[schedule.length - 1].date : null;
+  const endsAfterDeadline = Boolean(lastScheduled) && lastScheduled > reachableEnd;
   const capacitySufficient = unscheduled.length === 0 && !endsAfterDeadline;
 
   return {

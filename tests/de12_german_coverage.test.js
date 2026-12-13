@@ -36,6 +36,7 @@ const {
   DE_PILOT_MODELS,
   DE12_MODEL_SLUGS,
   getDePublishedModels,
+  getDeIndexableModels,
   getDeModelPath,
   getDeModelPartsPath
 } = await import('../src/i18n/dePublication.js');
@@ -103,7 +104,7 @@ test('the DE-12 batch is published and every entry resolves to a real model reco
   // The catalog keeps growing after DE-12 (DE-13 adds 77 models). The DE-12
   // assertions below only require that its own 27 slugs are still published.
   assert.ok(DE_PILOT_MODELS.length >= 70, 'the German catalog grew from 43 to at least 70 models');
-  assert.equal(models.length, DE_PILOT_MODELS.length, 'every declared German model must resolve in the database');
+  assert.equal(models.length, database.models.length, 'every canonical model must resolve in the German database');
   for (const slug of DE12_MODEL_SLUGS) {
     const model = bySlug.get(slug);
     assert.ok(model, `${slug}: expected in the published German catalog`);
@@ -167,7 +168,9 @@ test('the German sitemap advertises every DE-12 page and the Dutch sitemap stays
   const deLocs = locs(generateDeSitemapXml(BASE, database));
   const nlLocs = locs(generateNlSitemapXml(BASE, database));
   const dePaths = deLocs.map(pathOf);
-  assert.equal(dePaths.length, 3 + models.length * 2, 'home, legal pages and two URLs per published model');
+  const indexableModels = getDeIndexableModels(database);
+  const expectedCount = 3 + indexableModels.length + indexableModels.filter(m => PartCatalogResolver.hasPartsForModel(m, database)).length;
+  assert.equal(dePaths.length, expectedCount, 'home, legal pages and indexable German model/parts URLs');
   assert.equal(new Set(dePaths).size, dePaths.length, 'the German sitemap must not repeat a URL');
   assert.ok(dePaths.every(pathname => pathname && pathname.startsWith('/de/')), 'only German URLs in the German sitemap');
   for (const slug of DE12_MODEL_SLUGS) {

@@ -23,7 +23,7 @@ const rootDir = path.resolve(__dirname, '..');
 
 process.env.DE_INDEX_APPROVED = 'true';
 
-const { getDePublishedModels, getDeModelPath, getDeModelPartsPath } = await import('../src/i18n/dePublication.js');
+const { getDePublishedModels, getDeIndexableModels, getDeModelPath, getDeModelPartsPath } = await import('../src/i18n/dePublication.js');
 const { renderGermanHomePage } = await import('../src/components/de/GermanPages.js');
 const { renderModelPartsPageHtml } = await import('../src/components/ModelPartsPageTemplate.js');
 const { generateDeSitemapXml } = await import('../src/components/SitemapGenerator.js');
@@ -100,7 +100,9 @@ test('a Dutch parts page shows no German link while the German gate is closed', 
 test('the German sitemap publishes no invented lastmod', () => {
   const xml = generateDeSitemapXml(BASE, database);
   assert.equal((xml.match(/<lastmod>/g) || []).length, 0, 'no German page has an authentic change date, so none may be published');
-  assert.equal((xml.match(/<loc>/g) || []).length, 3 + models.length * 2);
+  const indexableModels = getDeIndexableModels(database);
+  const expectedCount = 3 + indexableModels.length + indexableModels.filter(m => PartCatalogResolver.hasPartsForModel(m, database)).length;
+  assert.equal((xml.match(/<loc>/g) || []).length, expectedCount);
 });
 
 test('render.yaml declares the live Starter plan and a safe health check', () => {

@@ -1,0 +1,392 @@
+{
+  "phase": "109H",
+  "measured_at": "2026-12-13T03:09:13.953Z",
+  "environment": {
+    "store": "MEASURED_ENGINE_ON_ARCHIVE_COPY",
+    "note": "De batches draaiden met de echte eBay-API op een kopie van de archiefstore. De productie-activatie loopt via het gecommitte archief en de bestaande boot-reconciliatie."
+  },
+  "production": {
+    "commit_before": "aa2b613",
+    "commit_at_import": "8b35115",
+    "commit_after": "84ffaad",
+    "unique_buyable_before": 7485,
+    "unique_buyable_at_import": 7503,
+    "unique_buyable_after": 7531,
+    "de_buyable_after": 3239,
+    "de_buyable_before": 3074,
+    "ebay_active_offers_after": 12926,
+    "verified_at": "2026-12-13T03:08:51.882Z",
+    "verified_via": "/api/database-monitor/buyable-parts.json"
+  },
+  "reconcile": {
+    "measured_offers": 193,
+    "already_active": 165,
+    "ready_to_activate": 28,
+    "imported": 28,
+    "needs_evidence": 0,
+    "rejected": 0,
+    "archive_active_before": 10221,
+    "archive_active_after": 10249
+  },
+  "batches": [
+    {
+      "batch_id": "p109h_live_01",
+      "complete": false,
+      "stopped": "CALL_BUDGET_REACHED",
+      "api_calls": {
+        "quota_check": 0,
+        "sweep_searches": 12,
+        "direct_searches": 100,
+        "get_item": 188,
+        "get_item_reused": 110
+      },
+      "new_active_offers": 107,
+      "new_active_ebay_nl": 91,
+      "new_active_ebay_de": 16,
+      "quota_remaining_after": null
+    },
+    {
+      "batch_id": "p109h_live_02",
+      "complete": false,
+      "stopped": null,
+      "api_calls": {
+        "quota_check": 0,
+        "sweep_searches": 50,
+        "direct_searches": 100,
+        "get_item": 117,
+        "get_item_reused": 410
+      },
+      "new_active_offers": 73,
+      "new_active_ebay_nl": 60,
+      "new_active_ebay_de": 13,
+      "quota_remaining_after": 810
+    },
+    {
+      "batch_id": "p109h_live_03",
+      "complete": false,
+      "stopped": "QUOTA_SAFETY_MARGIN_REACHED",
+      "api_calls": {
+        "quota_check": 0,
+        "sweep_searches": 0,
+        "direct_searches": 100,
+        "get_item": 0,
+        "get_item_reused": 64
+      },
+      "new_active_offers": 0,
+      "new_active_ebay_nl": 0,
+      "new_active_ebay_de": 0,
+      "quota_remaining_after": null
+    }
+  ],
+  "api_calls_total": 667,
+  "imported_parts": [
+    {
+      "part_number": "61707803700",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|336815828358|0",
+      "affiliate_url": "https://www.ebay.nl/itm/336815828358?_skw=STIHL+6170&hash=item4e6bc9ad86%3Ag%3ALgsAAeSwYOxquWkN&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "lm-power-tools",
+      "verified_buyable": true,
+      "marketplace_verified": [
+        "ebay.nl"
+      ]
+    },
+    {
+      "part_number": "61707803705",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|336815827165|0",
+      "affiliate_url": "https://www.ebay.nl/itm/336815827165?_skw=STIHL+6170&hash=item4e6bc9a8dd%3Ag%3AUM8AAeSw97NquWgy&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "lm-power-tools",
+      "verified_buyable": true,
+      "marketplace_verified": [
+        "ebay.nl"
+      ]
+    },
+    {
+      "part_number": "61707063411",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|287409830800|0",
+      "affiliate_url": "https://www.ebay.de/itm/287409830800?_skw=STIHL+6170&hash=item42eaf5fb90%3Ag%3A4vUAAeSwbtlqOCYS&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "rede955",
+      "verified_buyable": true,
+      "marketplace_verified": [
+        "ebay.de"
+      ]
+    },
+    {
+      "part_number": "63757007571",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|178350747609|0",
+      "affiliate_url": "https://www.ebay.nl/itm/178350747609?_skw=STIHL+6375&hash=item2986886fd9%3Ag%3AD98AAeSwydZqaHe-&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "martynscratch68",
+      "verified_buyable": true,
+      "marketplace_verified": [
+        "ebay.nl"
+      ]
+    },
+    {
+      "part_number": "63751801101",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|398378058990|0",
+      "affiliate_url": "https://www.ebay.nl/itm/398378058990?_skw=STIHL+6375&hash=item5cc12ec4ee%3Ag%3ABjAAAeSwyXhqoZtE&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "mjfixings",
+      "verified_buyable": true,
+      "marketplace_verified": [
+        "ebay.nl"
+      ]
+    },
+    {
+      "part_number": "63757042100",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|166836987697|0",
+      "affiliate_url": "https://www.ebay.nl/itm/166836987697?_skw=STIHL+6375&hash=item26d8426731%3Ag%3ACrYAAOSwXvFmd-3c&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7kKGYQbrl9pBNjuLhY8tHbF4HOdx3crvdDhR4RUFx5B%2Fva%2Bnfk5cmxy7E5Fy68EHt6n%2BxzwNZR1InOOmJLpgPZ1Yx21Rn9GMmVGLV%2BgMlENNyhCLZ7t1VckwSsvJTx1RrWX3W1l9%2ByejmxJ2Uznt8GI33ngsjGp5kWomOnF5qDwAT2%2FzWxpmHWscHE5q5NC2Vp6%2FjXE5rE0kwdkgfOe9o%2BvQl%2FZ9Mkhhjw630edOiMNhI%2FJzuNNtKwHQ%2FC%2FboxIf%2Bg1XK%2B%2F6xKC2XDNdB2tFZBrLt2zv7jvNXDcDjI98gjv%2Bg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "appliancesparesonline2012",
+      "verified_buyable": true,
+      "marketplace_verified": [
+        "ebay.nl"
+      ]
+    },
+    {
+      "part_number": "63757026800",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|178354848518|0",
+      "affiliate_url": "https://www.ebay.nl/itm/178354848518?_skw=STIHL+6375&hash=item2986c70306%3Ag%3ARW8AAeSwFdNqalFn&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "martynscratch68",
+      "verified_buyable": true,
+      "marketplace_verified": [
+        "ebay.nl"
+      ]
+    },
+    {
+      "part_number": "63751629202",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|178354931607|0",
+      "affiliate_url": "https://www.ebay.nl/itm/178354931607?_skw=STIHL+6375&hash=item2986c84797%3Ag%3Ao7sAAeSwcUpqalwV&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "martynscratch68",
+      "verified_buyable": true,
+      "marketplace_verified": [
+        "ebay.nl"
+      ]
+    },
+    {
+      "part_number": "63757640601",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|267081755001|0",
+      "affiliate_url": "https://www.ebay.nl/itm/267081755001?_skw=STIHL+6375&hash=item3e2f502979%3Ag%3AQEAAAeSw5T5rF-y3&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "newgardenstore",
+      "verified_buyable": true,
+      "marketplace_verified": [
+        "ebay.nl"
+      ]
+    },
+    {
+      "part_number": "63757007530",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|147549730708|0",
+      "affiliate_url": "https://www.ebay.de/itm/147549730708?_skw=STIHL+6375&hash=item225aa63794%3Ag%3AxlYAAeSw3EVqmt1M&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "mahlzahn05",
+      "verified_buyable": true,
+      "marketplace_verified": [
+        "ebay.de"
+      ]
+    },
+    {
+      "part_number": "11111852001",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|820325899364|0",
+      "affiliate_url": "https://www.ebay.nl/itm/820325899364?_skw=STIHL&hash=itembeff3bdc64%3Ag%3A0OUAAeSw%7EBxq7m16&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "sawparts78",
+      "verified_buyable": true,
+      "marketplace_verified": [
+        "ebay.nl"
+      ]
+    },
+    {
+      "part_number": "40027109615",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|147526242862|0",
+      "affiliate_url": "https://www.ebay.nl/itm/147526242862?_skw=STIHL&hash=item22593fd22e%3Ag%3AkfMAAeSw-MtqjY%7EW&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "clickonlinesales-cab",
+      "verified_buyable": true,
+      "marketplace_verified": [
+        "ebay.nl"
+      ]
+    },
+    {
+      "part_number": "00009580924",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|147542147524|0",
+      "affiliate_url": "https://www.ebay.nl/itm/147542147524?_skw=STIHL&hash=item225a3281c4%3Ag%3AlHEAAeSwuQVqltwa&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "clickonlinesales-cab",
+      "verified_buyable": true,
+      "marketplace_verified": [
+        "ebay.nl"
+      ]
+    },
+    {
+      "part_number": "96469451050",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|234689892259|0",
+      "affiliate_url": "https://www.ebay.nl/itm/234689892259?_skw=STIHL+6140&hash=item36a49b8fa3%3Ag%3A-mEAAOSwU-hjG5E3&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "customchainsawparts",
+      "verified_buyable": true,
+      "marketplace_verified": [
+        "ebay.nl"
+      ]
+    },
+    {
+      "part_number": "42033508000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|267693069949|0",
+      "affiliate_url": "https://www.ebay.de/itm/267693069949?_skw=STIHL+4203&hash=item3e53c0167d%3Ag%3ARoYAAeSwajFrGUdZ&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "newgardenstore",
+      "verified_buyable": true,
+      "marketplace_verified": [
+        "ebay.de"
+      ]
+    },
+    {
+      "part_number": "63094006531",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|178033137323|0",
+      "affiliate_url": "https://www.ebay.nl/itm/178033137323?_skw=STIHL+6309&hash=item29739a16ab%3Ag%3AnF0AAeSw5Jpp1nf4&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7mZKADR1UUQK495Fn%2F1R9Mh7zO6ebuHklO5eN7mIncpcCo%2FlYY%2B4zd7AiHxS81%2BVBszmY8Thzg%2FPS5bOH4bcnVrkmRlMtiwrlUBXQ6e5z5kJ1dsifuA8u0GZEUEY1WtgbSRi7ilf6tbGdtfK9KtcHG4rS5CVJDpiM3bu5r%2B3HDfkiSm%2F31KyxO%2B0br6lL9SL8pGDKFVvDyc%2Bqi6d%2FzSUMvoB58ZHD0Hh9c6W2kdhuMXkkvLrP6mwvgHfpBfRDtNcgxt5%2Bs78XITO2lZhH3svRTspKefWitXmDKmSUlcIV2C4w%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "ledueruotebis",
+      "verified_buyable": true,
+      "marketplace_verified": [
+        "ebay.nl"
+      ]
+    },
+    {
+      "part_number": "63090071001",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|147428620068|0",
+      "affiliate_url": "https://www.ebay.nl/itm/147428620068?_skw=STIHL+6309&hash=item22536e3724%3Ag%3AKZ0AAeSw8hNq-DcB&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "lohmeier-shop",
+      "verified_buyable": true,
+      "marketplace_verified": [
+        "ebay.nl"
+      ]
+    },
+    {
+      "part_number": "63097000401",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|146710397643|0",
+      "affiliate_url": "https://www.ebay.nl/itm/146710397643?_skw=STIHL+6309&hash=item22289f02cb%3Ag%3AslEAAeSwc8lq-Cz8&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "lohmeier-shop",
+      "verified_buyable": true,
+      "marketplace_verified": [
+        "ebay.nl"
+      ]
+    },
+    {
+      "part_number": "63097011013",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|146710397824|0",
+      "affiliate_url": "https://www.ebay.nl/itm/146710397824?_skw=STIHL+6309&hash=item22289f0380%3Ag%3AvY4AAeSwI2Jq-C0L&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "lohmeier-shop",
+      "verified_buyable": true,
+      "marketplace_verified": [
+        "ebay.nl"
+      ]
+    },
+    {
+      "part_number": "63094305211",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|146710397071|0",
+      "affiliate_url": "https://www.ebay.nl/itm/146710397071?_skw=STIHL+6309&hash=item22289f008f%3Ag%3ABZAAAeSwLjJrBXn7&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "lohmeier-shop",
+      "verified_buyable": true,
+      "marketplace_verified": [
+        "ebay.nl"
+      ]
+    },
+    {
+      "part_number": "63096400150",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|146710397639|0",
+      "affiliate_url": "https://www.ebay.nl/itm/146710397639?_skw=STIHL+6309&hash=item22289f02c7%3Ag%3AU-MAAeSwZihq-Cz4&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "lohmeier-shop",
+      "verified_buyable": true,
+      "marketplace_verified": [
+        "ebay.nl"
+      ]
+    },
+    {
+      "part_number": "63090071098",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|146710396908|0",
+      "affiliate_url": "https://www.ebay.nl/itm/146710396908?_skw=STIHL+6309&hash=item22289effec%3Ag%3A7nYAAeSwNphq-CzA&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "lohmeier-shop",
+      "verified_buyable": true,
+      "marketplace_verified": [
+        "ebay.nl"
+      ]
+    },
+    {
+      "part_number": "63097008591",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|146741001508|0",
+      "affiliate_url": "https://www.ebay.nl/itm/146741001508?_skw=STIHL+6309&hash=item222a71fd24%3Ag%3AtMIAAeSwr4Jq-C0A&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "lohmeier-shop",
+      "verified_buyable": true,
+      "marketplace_verified": [
+        "ebay.nl"
+      ]
+    },
+    {
+      "part_number": "63097011011",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|146710397649|0",
+      "affiliate_url": "https://www.ebay.nl/itm/146710397649?_skw=STIHL+6309&hash=item22289f02d1%3Ag%3A0j4AAeSwogdq-C0E&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "lohmeier-shop",
+      "verified_buyable": true,
+      "marketplace_verified": [
+        "ebay.nl"
+      ]
+    },
+    {
+      "part_number": "63094306816",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|146710397373|0",
+      "affiliate_url": "https://www.ebay.nl/itm/146710397373?_skw=STIHL+6309&hash=item22289f01bd%3Ag%3AkkcAAeSwFalq-Czg&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "lohmeier-shop",
+      "verified_buyable": true,
+      "marketplace_verified": [
+        "ebay.nl"
+      ]
+    },
+    {
+      "part_number": "63094306815",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|146710397372|0",
+      "affiliate_url": "https://www.ebay.nl/itm/146710397372?_skw=STIHL+6309&hash=item22289f01bc%3Ag%3AosIAAeSw9QJq-CzZ&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "lohmeier-shop",
+      "verified_buyable": true,
+      "marketplace_verified": [
+        "ebay.nl"
+      ]
+    },
+    {
+      "part_number": "63097034800",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|336525040279|0",
+      "affiliate_url": "https://www.ebay.nl/itm/336525040279?_skw=STIHL+6309&hash=item4e5a749a97%3Ag%3AVlUAAeSwK8Np1ruC&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "lm-power-tools",
+      "verified_buyable": true,
+      "marketplace_verified": [
+        "ebay.nl"
+      ]
+    },
+    {
+      "part_number": "49505300300",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|146659089992|0",
+      "affiliate_url": "https://www.ebay.nl/itm/146659089992?_skw=STIHL+4950&hash=item2225901e48%3Ag%3AcJIAAOSwts9oU41r&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+      "seller_name": "double_e_warehouse",
+      "verified_buyable": true,
+      "marketplace_verified": [
+        "ebay.nl"
+      ]
+    }
+  ]
+}

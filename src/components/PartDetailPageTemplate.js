@@ -11,6 +11,7 @@ import { PartNormalizer } from '../parts/PartNormalizer.js';
 import { PartNameNormalizer } from '../parts/PartNameNormalizer.js';
 import { getSafeModelPath } from '../publicationRules.js';
 import { AffiliateOfferResolver } from '../affiliate/AffiliateOfferResolver.js';
+import { buildCanonicalPartSearchUrl } from '../affiliate/AmazonAffiliateProvider.js';
 import { resolveVerifiedReplacementForPart } from '../affiliate/SupersessionOfferResolver.js';
 import { renderAffiliateDisclosureHtml } from '../affiliate/AffiliateDisclosure.js';
 import { isPartIndexable, getIndexablePartEntry } from '../seo/PartIndexationRegistry.js';
@@ -142,6 +143,10 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
       });
   const consolidatedOffersResult = consolidateOffersForDisplay(rawOffers, { locale: 'nl-NL' });
   const offers = consolidatedOffersResult.all_offers.length > 0 ? consolidatedOffersResult.all_offers : rawOffers;
+  const amazonSearchLinks = (process.env.AMAZON_AFFILIATE_ENABLED === 'true' || process.env.AMAZON_AFFILIATE_ENABLED === '1') && process.env.AFFILIATE_ENABLED !== 'false' && process.env.AFFILIATE_ENABLED !== '0' ? ['amazon.nl', 'amazon.de'].map(marketplace => ({
+    marketplace,
+    url: buildCanonicalPartSearchUrl(resolved.part_number, marketplace)
+  })).filter(link => link.url) : [];
 
   // Group fitments by section (meaningful, resolved diagram sections only, including verified multi-section contexts)
   const sectionMap = new Map();
@@ -360,6 +365,11 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
         }).join('')}
       </div>
       <p class="text-2xs text-gray-400 mt-2">Affiliatelinks. Controleer de uitvoering en compatibiliteit vóór bestellen.</p>
+    </nav>` : ''}
+    ${amazonSearchLinks.length ? `<nav aria-label="Zoek dit onderdeel op Amazon" class="rounded-xl border border-gray-800 bg-gray-900 p-3 sm:p-4">
+      <p class="text-xs text-gray-300 mb-2">Zoekresultaten zijn geen geverifieerde productaanbiedingen. Controleer het onderdeel vóór bestellen.</p>
+      <div class="flex flex-col sm:flex-row gap-2">${amazonSearchLinks.map(link => `<a href="${link.url}" target="_blank" rel="sponsored nofollow noopener" data-part-number="${resolved.part_number}" data-marketplace="${link.marketplace}" data-offer-type="SEARCH_LINK" class="flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-sm font-bold text-white" onclick="window.handleAffiliateClick?.(this,event,{provider:'amazon',marketplace:'${link.marketplace}',part_number:'${resolved.part_number}',offer_type:'SEARCH_LINK',link_type:'SEARCH_FALLBACK',offer_position:0,is_genuine_oem:false,package_class:'SINGLE_UNIT',asin_if_known:'',product_verified:false,placement:'part_detail_search',section_context:'search',page_path:window.location.pathname});">Zoek dit onderdeel op Amazon.${link.marketplace.slice(-2)} ↗</a>`).join('')}</div>
+      <p class="text-2xs text-gray-400 mt-2">Affiliatelinks: wij kunnen commissie ontvangen bij een aankoop.</p>
     </nav>` : ''}
 ${supersessionHtml}
 
@@ -901,6 +911,7 @@ ${supersessionHtml}
           });
           if (window.__stihlTestMode !== true && typeof window.gtag === 'function') {
             window.gtag('event', 'affiliate_click', {
+              ...(window.stihlAffiliateEventParams ? window.stihlAffiliateEventParams(data, el) : {}),
               event_category: 'commercial_outbound',
               model: (data && data.model) || '',
               part_number: (data && data.part_number) || '',

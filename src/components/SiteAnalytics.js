@@ -69,6 +69,36 @@
     loadClarityWithConsent();
   };
 
+  // DE-18: every affiliate click is measurable per country and marketplace.
+  // The marketplace decides the market (amazon.de / ebay.de = DE), the URL path
+  // decides the interface language, and the link type decides the button type.
+  function marketForClick(marketplace, el) {
+    var raw = String(marketplace || '').toLowerCase();
+    if (!raw && el && el.dataset) raw = String(el.dataset.marketplace || '').toLowerCase();
+    if (raw.slice(-3) === '.de' || raw === 'de' || raw === 'amazon.de' || raw === 'ebay.de') return 'DE';
+    if (raw.slice(-3) === '.nl' || raw === 'nl' || raw === 'amazon.nl' || raw === 'ebay.nl') return 'NL';
+    var path = window.location.pathname || '';
+    return (path === '/de' || path.indexOf('/de/') === 0) ? 'DE' : 'NL';
+  }
+
+  function localeForPage() {
+    var path = window.location.pathname || '';
+    return (path === '/de' || path.indexOf('/de/') === 0) ? 'de-DE' : 'nl-NL';
+  }
+
+  // The parts templates carry their own inline click handler, so they cannot use
+  // the closure above. They read the three market fields from this one helper
+  // instead of each holding a copy of the derivation.
+  window.stihlAffiliateEventParams = function stihlAffiliateEventParams(data, el) {
+    var marketplace = (data && data.marketplace) || (el && el.dataset && el.dataset.marketplace) || 'amazon.nl';
+    var linkType = (data && data.link_type) || ((data && data.offer_type === 'SEARCH_LINK') ? 'SEARCH_FALLBACK' : 'DIRECT_OFFER');
+    return {
+      market: marketForClick(marketplace, el),
+      locale: localeForPage(),
+      button_type: linkType === 'DIRECT_OFFER' ? 'BUY_DIRECT' : 'SEARCH_FALLBACK'
+    };
+  };
+
   window.trackStihlEvent = function trackStihlEvent(eventName, params = {}) {
     if (!testMode && getConsent() === 'granted' && typeof window.gtag === 'function') {
       window.gtag('event', eventName, {
@@ -97,6 +127,9 @@
         var sectionContext = (data && data.section_context) || null;
         var modelName = (data && data.model) || null;
         var marketplace = (data && data.marketplace) || 'amazon.nl';
+        var market = marketForClick(marketplace, el);
+        var locale = localeForPage();
+        var buttonType = linkType === 'DIRECT_OFFER' ? 'BUY_DIRECT' : 'SEARCH_FALLBACK';
         var partNumber = (data && data.part_number) || '';
         var isGenuineOem = (data && typeof data.is_genuine_oem === 'boolean') ? data.is_genuine_oem : (data && data.condition === 'ORIGINAL' ? true : null);
         var packageClass = (data && data.package_class) || null;
@@ -131,6 +164,9 @@
             model: modelName || '',
             part_number: partNumber,
             marketplace: marketplace,
+            market: market,
+            locale: locale,
+            button_type: buttonType,
             offer_position: offerPosition,
             section_context: sectionContext || placement,
             link_type: linkType,
@@ -171,10 +207,22 @@
       if (url.origin === window.location.origin) {
         return `${url.pathname}${url.search}${url.hash}`;
       }
-      return url.href;
+      // DE-18: Analytics never receives a full external URL. A marketplace link
+      // carries the affiliate tag and a product identifier, so only the host is
+      // sent (for example "amazon.de").
+      return url.host;
     } catch {
-      return href.slice(0, 500);
+      return '';
     }
+  }
+
+  // An affiliate click already sends its own event. Sending site_click for the
+  // same click would double-count the outbound conversion.
+  function isAffiliateElement(element) {
+    if (!element || !element.getAttribute) return false;
+    if (element.hasAttribute('data-provider') || element.hasAttribute('data-marketplace')) return true;
+    const handler = element.getAttribute('onclick') || '';
+    return handler.indexOf('handleAffiliateClick') !== -1;
   }
 
   function trackSiteClick(event) {
@@ -185,6 +233,7 @@
 
     const element = origin.closest('a,button,[role="button"],input[type="button"],input[type="submit"]');
     if (!element) return;
+    if (isAffiliateElement(element)) return;
 
     window.gtag('event', 'site_click', {
       event_category: 'engagement',

@@ -75,6 +75,8 @@
     "plan:de16": "node scripts/de16_renewal_schedule.mjs",
     "queue:de16": "node scripts/de16_renewal_schedule.mjs --due",
     "test:de16": "node tests/de16_rolling_renewal.test.js",
+    "monitor:de17": "node scripts/de17_evidence_monitor.mjs",
+    "test:de17": "node tests/de17_evidence_monitor.test.js",
     "audit:de4c": "node scripts/de4c_evidence_audit.mjs",
     "refresh:de4c": "node scripts/de4c_refresh_de_evidence.mjs",
     "test:de4c": "node tests/de4c_german_durability.test.js",
