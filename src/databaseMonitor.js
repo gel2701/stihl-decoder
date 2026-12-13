@@ -25,10 +25,11 @@ import { getAllIndexablePartsList } from './seo/PartIndexationRegistry.js';
 import { getPublishedCategories } from './publicationRules.js';
 import { loadKeywordBaseline, normalizePartNumber, parseModelName } from './seo/KeywordIntelligence.js';
 import { VerifiedOfferRegistry } from './affiliate/VerifiedOfferRegistry.js';
-import { getEbayOfferStorePath } from './affiliate/AffiliateStoragePaths.js';
+import { getAffiliateDataDir, getEbayOfferStorePath } from './affiliate/AffiliateStoragePaths.js';
 import { loadEbayOfferStore } from './affiliate/EbayOfferStore.js';
 import { selectPublishableEbayOffer } from './affiliate/EbayAffiliateProvider.js';
-import { evaluateMarketShipping, validateMarketAffiliateUrl } from './affiliate/MarketContext.js';
+import { EbayBrowseApiClient } from './affiliate/EbayBrowseApiClient.js';
+import { COMMITTED_EBAY_CAMPAIGN_ID, evaluateMarketShipping, validateMarketAffiliateUrl } from './affiliate/MarketContext.js';
 
 export { DATABASE_MONITOR_PATH };
 
@@ -132,15 +133,33 @@ export function resolveRuntimeActiveAmazonOffers(offers, marketCode = 'NL') {
   return active;
 }
 
-export function selectPublishableMarketEbayRows(ebayActiveRows, marketCode) {
+function readAuthoritativeAmazonRegistry() {
+  const persistentPath = path.join(getAffiliateDataDir(), 'verified_amazon_registry.json');
+  const repoPath = path.join(ROOT_DIR, 'data', 'affiliate', 'verified_amazon_registry.json');
+  if (fs.existsSync(persistentPath)) {
+    try {
+      return JSON.parse(fs.readFileSync(persistentPath, 'utf8'));
+    } catch {
+      return null;
+    }
+  }
+  return repoPath !== persistentPath ? readJsonFile('data/affiliate/verified_amazon_registry.json') : null;
+}
+
+export function selectPublishableMarketEbayRows(ebayActiveRows, marketCode, options = {}) {
   if (!ebayActiveRows) return null;
   const rows = [];
   const seen = new Set();
+  const apiClient = options.apiClient || new EbayBrowseApiClient({
+    epnCampaignId: options.campaignId || process.env.EBAY_EPN_CAMPAIGN_ID || COMMITTED_EBAY_CAMPAIGN_ID
+  });
   for (const row of ebayActiveRows) {
     const part = normalizePartKey(row.part_number);
     if (!part) continue;
-    const offer = selectPublishableEbayOffer(row, part, { market: marketCode });
+    const offer = selectPublishableEbayOffer(row, part, { market: marketCode, apiClient });
     if (!offer) continue;
+    if (marketCode && !evaluateMarketShipping(row, marketCode).confirmed) continue;
+    if (marketCode && !validateMarketAffiliateUrl(offer.url, marketCode).valid) continue;
     const key = `${part}:${offer.marketplace_id}:${offer.item_id}`;
     if (seen.has(key)) continue;
     seen.add(key);
@@ -391,7 +410,7 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
   // hetzelfde als op de site: status ACTIVE én de runtime-poort (kill-switch,
   // Two-Gate, marketplacecaps, NL-verzending voor DE, eventuele whitelist).
   // Een opgeslagen `pilot_active`-vlag is invoer, geen bewijs van weergave.
-  const verifiedRegistry = readJsonFile('data/affiliate/verified_amazon_registry.json');
+  const verifiedRegistry = readAuthoritativeAmazonRegistry();
   const amazonOffers = verifiedRegistry && Array.isArray(verifiedRegistry.offers) ? verifiedRegistry.offers : null;
   const verifiedAmazonOfferCount = amazonOffers ? amazonOffers.length : null;
   if (verifiedAmazonOfferCount === null) unavailable.push('Geverifieerde Amazon-records');
@@ -597,7 +616,7 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
  */
 export function collectBuyablePartsSnapshot() {
   const ebayStorePath = getEbayOfferStorePath();
-  const verifiedRegistry = readJsonFile('data/affiliate/verified_amazon_registry.json');
+  const verifiedRegistry = readAuthoritativeAmazonRegistry();
   const amazonOffers = verifiedRegistry && Array.isArray(verifiedRegistry.offers) ? verifiedRegistry.offers : [];
   const activeAmazonOffers = resolveRuntimeActiveAmazonOffers(amazonOffers, 'NL');
   const activeAmazonOffersDe = resolveRuntimeActiveAmazonOffers(amazonOffers, 'DE');

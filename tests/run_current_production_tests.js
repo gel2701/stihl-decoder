@@ -211,7 +211,8 @@ export const currentProductionSuites = [
   'tests/wave8j_knowledge_bank.test.js',
   'tests/dual_market_expansion.test.js',
   'tests/de_international_parity.test.js',
-  'tests/wave8m_sitemap_seo_analytics.test.js'
+  'tests/wave8m_sitemap_seo_analytics.test.js',
+  'tests/wave8n_autonomous_growth.test.js'
 ];
 
 export const SUITE_DURATION_HINTS_MS = {

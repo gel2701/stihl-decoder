@@ -41,6 +41,11 @@ on:
         required: true
         default: true
         type: boolean
+      auto_merge_after_ci:
+        description: 'Automatically squash-merge PR if all required CI checks pass cleanly within repo rules'
+        required: false
+        default: true
+        type: boolean
 
 permissions:
   contents: write
@@ -48,7 +53,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: dual-market-expansion
+  group: affiliate-ebay-quota-shared
   cancel-in-progress: false
 
 jobs:
@@ -90,11 +95,12 @@ jobs:
         run: |
           node scripts/dual_market_affiliate_expansion.mjs \
             --live \
-            --budget=${{ inputs.budget || '900' }} \
-            --max-sellers=${{ inputs.max_sellers || '60' }} \
+            --auto-budget \
+            --budget=${{ inputs.budget || '1400' }} \
+            --max-sellers=${{ inputs.max_sellers || '80' }} \
             --max-seller-pages=${{ inputs.max_seller_pages || '10' }} \
-            --max-parts=${{ inputs.max_parts || '250' }} \
-            --max-de-gap-parts=${{ inputs.max_de_gap_parts || '350' }} \
+            --max-parts=${{ inputs.max_parts || '350' }} \
+            --max-de-gap-parts=${{ inputs.max_de_gap_parts || '450' }} \
             --max-enrichments=${{ inputs.max_enrichments || '120' }}
 
       - name: Generate Daily Commercial Coverage & Telemetry Report
@@ -105,10 +111,13 @@ jobs:
             if (!fs.existsSync('output/dual-market/DUAL_MARKET_REPORT.json')) process.exit(0);
             const r = JSON.parse(fs.readFileSync('output/dual-market/DUAL_MARKET_REPORT.json', 'utf8'));
             const ex = r.execution || {};
+            const tel = ex.api_telemetry || {};
             const lines = [
               '# Daily Dual Market Commercial Summary (' + (r.generated_at || new Date().toISOString()).slice(0, 10) + ')',
               '',
-              '- **API calls used**: ' + (ex.api_calls ?? 0) + ' (remaining: ' + (ex.quota_after?.remaining ?? 'n/a') + '/' + (ex.quota_after?.limit ?? 5000) + ')',
+              '- **Budget status**: ' + (ex.budget_plan?.status || 'n/a') + ' (allocated: ' + (ex.budget_plan?.total_budget ?? 'n/a') + ', reserve: ' + (ex.budget_plan?.safety_reserve ?? 'n/a') + ')',
+              '- **API calls breakdown**: total HTTP=' + (tel.total_http_requests ?? ex.api_calls ?? 0) + ' (search=' + (tel.search_calls ?? 'n/a') + ', getItem=' + (tel.get_item_calls ?? 0) + ', oauth=' + (tel.oauth_calls ?? 0) + ', cacheHits=' + (tel.cache_hits ?? 0) + ', remaining=' + (ex.quota_after?.remaining ?? 'n/a') + '/' + (ex.quota_after?.limit ?? 5000) + ')',
+              '- **New buyable parts per call**: ' + (tel.new_buyable_parts_per_call ?? 'n/a'),
               '- **First DE buyable parts added**: ' + (ex.first_de_buyable_parts_added ?? 0),
               '- **First NL buyable parts added**: ' + (ex.first_nl_buyable_parts_added ?? 0),
               '- **eBay repo ACTIVE total**: ' + (r.ebay_after?.total ?? 'n/a') + ' (NL confirmed: ' + (r.ebay_after?.NL?.confirmed ?? 'n/a') + ', DE confirmed: ' + (r.ebay_after?.DE?.confirmed ?? 'n/a') + ')'
@@ -116,12 +125,16 @@ jobs:
             fs.writeFileSync('output/dual-market/DAILY_COMMERCIAL_REPORT.md', lines.join('\n') + '\n');
             console.log(lines.join('\n'));
           "
+          if [ -f output/dual-market/DAILY_COMMERCIAL_REPORT.md ] && [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+            cat output/dual-market/DAILY_COMMERCIAL_REPORT.md >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Validate affiliate consistency, DE contracts & dual-market gates
         run: |
           npm run test:gate
           node tests/dual_market_expansion.test.js
           node tests/de2_de_activation.test.js
+          node tests/wave8n_autonomous_growth.test.js
 
       - name: Upload Dual Market report artifact
         if: always()
@@ -134,7 +147,7 @@ jobs:
             data/affiliate/ebay_offers.json
           retention-days: 14
 
-      - name: Open PR with dual-market expansion results (No Codex Review)
+      - name: Open PR with lossless rebase & optional post-CI autonomous release (No Codex Review)
         if: (github.event_name == 'schedule' || inputs.create_pr) && success()
         env:
           GH_TOKEN: ${{ github.token }}
@@ -147,19 +160,62 @@ jobs:
             git checkout -b "$BRANCH"
             git add data/affiliate/ output/dual-market/
             git commit -m "feat(dual-market): expand ACTIVE offers across NL (1017AB) and DE (10115) (#${GITHUB_RUN_NUMBER})"
-            git push -u origin "$BRANCH"
+
+            # Losslessly reconcile if parallel affiliate PRs updated main during this run
+            git fetch origin main
+            if ! git rebase origin/main; then
+              if git status --porcelain | grep -q 'data/affiliate/ebay_offers.json'; then
+                git show HEAD:data/affiliate/ebay_offers.json > /tmp/base_offers.json
+                git show REBASE_HEAD:data/affiliate/ebay_offers.json > /tmp/incoming_offers.json
+                node scripts/merge_ebay_offers_lossless.mjs \
+                  --base=/tmp/base_offers.json \
+                  --incoming=/tmp/incoming_offers.json \
+                  --out=data/affiliate/ebay_offers.json
+                git add data/affiliate/ebay_offers.json
+              fi
+              if git status --porcelain | grep -q 'output/dual-market/'; then
+                git checkout --theirs output/dual-market/ || true
+                git add output/dual-market/ || true
+              fi
+              GIT_EDITOR=true git rebase --continue || { git rebase --abort; exit 1; }
+            fi
+
+            git push -u origin "$BRANCH" --force-with-lease
             PR_BODY=$(printf '%s\n' \
               'Automatische Dual Market Affiliate Expansion (NL 1017AB + DE 10115) via eBay Browse API.' \
               '' \
-              '- Hergebruikt bestaande bewezen productidentiteiten zonder herverificatie.' \
-              '- Registreert verzendstatus, verzendkosten, postcodecontext, bewijsdatum en marketplace-conforme affiliatelink per land afzonderlijk.' \
+              '- Gedeelde quotumcoordinatie met veiligheidsreserve en yieldsgewijze budgettoewijzing.' \
+              '- Verliesvrije parallelle samenvoeging van ebay_offers.json zonder verlies van ACTIVE-aanbiedingen of NL/DE-verzendbewijs.' \
               '- Geen Codex Review.')
-            gh pr create \
+            PR_URL=$(gh pr create \
               --base main \
               --head "$BRANCH" \
               --title "feat(dual-market): NL + DE international delivery expansion (#${GITHUB_RUN_NUMBER})" \
-              --body "$PR_BODY"
+              --body "$PR_BODY")
+            PR_NUMBER=$(echo "$PR_URL" | grep -oE '[0-9]+$' || true)
+            HEAD_SHA=$(git rev-parse HEAD)
             gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH" || true
+
+            AUTO_MERGE="false"
+            if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.auto_merge_after_ci }}" = "true" ]; then
+              AUTO_MERGE="true"
+            fi
+            if [ -n "$PR_NUMBER" ]; then
+              node scripts/wave8n_automerge_helper.mjs \
+                --repo="$GITHUB_REPOSITORY" \
+                --pr="$PR_NUMBER" \
+                --sha="$HEAD_SHA" \
+                --auto-merge="$AUTO_MERGE" \
+                --out="output/dual-market/AUTONOMOUS_RELEASE_REPORT.json" || true
+            fi
           else
             echo "No changes to affiliate stores."
           fi
+
+      - name: Upload autonomous release report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dual-market-release-report-${{ github.run_id }}
+          path: output/dual-market/
+          retention-days: 14

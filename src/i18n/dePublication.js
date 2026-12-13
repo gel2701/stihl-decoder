@@ -281,7 +281,23 @@ export function getDeModelCategoryLabel(model) {
 }
 
 const DE_PILOT_SLUGS = new Set(DE_PILOT_MODELS.map(entry => entry.slug));
-const DE_INDEX_EXTRA_LINKED_SLUGS = new Set(['044', '046', 'ms-440', 'ms-461']);
+// Wave 8N §5 + DE-7: Single canonical allowlist of EVIDENCE_STORE_LINKED models that
+// independently satisfy EVERY content & primary-source provenance gate:
+//  - COMPLETE_CORE_SPECS (7–20 fields) backed by OFFICIAL_MANUFACTURER_DIRECT sources
+//  - 14 Repair Intelligence entries + documented compatible parts catalog (>150 parts)
+//  - Published category, HTTP 200, self-canonical, and non-thin HTML.
+// Note: models backed solely by THIRD_PARTY_HOSTED sources (fs-410-c-m, fs-490-c-m,
+// ms-261-c-m) intentionally stay excluded here.
+export const APPROVED_LINKED_INDEXABLE_SLUGS = Object.freeze([
+  '044', '046', 'ms-440', 'ms-461',
+  '009', '017', '018', '026', '036', '088',
+  'br-500', 'br-550',
+  'fs-120', 'fs-200', 'fs-38',
+  'ms-200-t', 'ms-251', 'ms-251-c', 'ms-362-c-m',
+  'sr-430', 'sr-450',
+  'ts-410'
+]);
+export const DE_INDEX_EXTRA_LINKED_SLUGS = new Set(APPROVED_LINKED_INDEXABLE_SLUGS);
 
 /**
  * German category labels. The interface catalog is the single source of truth

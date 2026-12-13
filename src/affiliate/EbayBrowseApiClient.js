@@ -204,7 +204,7 @@ export class EbayBrowseApiClient {
     this.lastAuthError = null;
     // Wave 8F: real HTTP accounting. A caller-side "call" can be a cache hit or
     // a locally rejected request; only these counters match eBay's quota.
-    this.httpRequests = { total: 0, search: 0, get_item: 0, get_items: 0, oauth: 0 };
+    this.httpRequests = { total: 0, search: 0, get_item: 0, get_items: 0, oauth: 0, rate_limit: 0 };
     this.cacheHits = { search: 0, get_item: 0 };
   }
 
@@ -259,6 +259,27 @@ export class EbayBrowseApiClient {
   countHttp(kind) {
     this.httpRequests[kind] = (this.httpRequests[kind] || 0) + 1;
     this.httpRequests.total += 1;
+  }
+
+  getTelemetrySnapshot() {
+    const searchCalls = this.httpRequests.search || 0;
+    const getItemCalls = this.httpRequests.get_item || 0;
+    const getItemsCalls = this.httpRequests.get_items || 0;
+    const oauthCalls = this.httpRequests.oauth || 0;
+    const rateLimitCalls = this.httpRequests.rate_limit || 0;
+    const cacheHitsSearch = this.cacheHits.search || 0;
+    const cacheHitsGetItem = this.cacheHits.get_item || 0;
+    return {
+      search_calls: searchCalls,
+      get_item_calls: getItemCalls,
+      get_items_calls: getItemsCalls,
+      oauth_calls: oauthCalls,
+      rate_limit_calls: rateLimitCalls,
+      cache_hits_search: cacheHitsSearch,
+      cache_hits_get_item: cacheHitsGetItem,
+      total_cache_hits: cacheHitsSearch + cacheHitsGetItem,
+      total_http_requests: this.httpRequests.total || 0
+    };
   }
 
   buildEndUserContext(country = this.deliveryCountry) {
@@ -949,6 +970,7 @@ export class EbayBrowseApiClient {
     const token = await this.getAccessToken();
     if (!token) return { ...base, error: this.lastAuthError || 'OAuth token unavailable.' };
     try {
+      this.countHttp('rate_limit');
       const response = await this.fetchFn('https://api.ebay.com/developer/analytics/v1_beta/rate_limit/', {
         headers: { Authorization: `Bearer ${token}` }
       });

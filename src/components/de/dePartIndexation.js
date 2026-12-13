@@ -20,9 +20,19 @@ import { fileURLToPath } from 'url';
 import { isPartIndexable, getAllIndexablePartsList } from '../../seo/PartIndexationRegistry.js';
 import { PartCatalogResolver } from '../../parts/PartCatalogResolver.js';
 import { PartNameNormalizer } from '../../parts/PartNameNormalizer.js';
+import { PartNormalizer } from '../../parts/PartNormalizer.js';
 import { getSafeModelSlug } from '../../publicationRules.js';
 import { isDePublishedModel } from '../../i18n/dePublication.js';
 import { getAffiliateDataDir, getEbayOfferStorePath } from '../../affiliate/AffiliateStoragePaths.js';
+import { selectPublishableEbayOffer } from '../../affiliate/EbayAffiliateProvider.js';
+import { EbayBrowseApiClient } from '../../affiliate/EbayBrowseApiClient.js';
+import {
+  COMMITTED_EBAY_CAMPAIGN_ID,
+  evaluateMarketShipping,
+  isAffiliateOutputEnabled,
+  validateMarketAffiliateUrl
+} from '../../affiliate/MarketContext.js';
+import { VerifiedOfferRegistry } from '../../affiliate/VerifiedOfferRegistry.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -30,6 +40,11 @@ const ROOT_DIR = path.resolve(__dirname, '..', '..', '..');
 
 let cachedStoreSignature = null;
 let cachedDeDirectPartSet = new Set();
+
+export function resetDePartIndexationCache() {
+  cachedStoreSignature = null;
+  cachedDeDirectPartSet = new Set();
+}
 
 function readJsonSafe(filePath) {
   try {
@@ -40,8 +55,28 @@ function readJsonSafe(filePath) {
   }
 }
 
-function resolveStoreSignature(paths) {
-  return paths.map((p) => {
+/**
+ * Authoritative persistent store reader: when a persistent runtime store file
+ * exists on disk, NEVER fall back to stale repository files — so retracted,
+ * suspended, or non-DE offers in production cannot be resurrected by git copies.
+ */
+function readAuthoritativeAffiliateDoc(primaryPath, fallbackPath) {
+  if (primaryPath && fs.existsSync(primaryPath)) {
+    return { path: primaryPath, doc: readJsonSafe(primaryPath), authoritative: true };
+  }
+  if (fallbackPath && fallbackPath !== primaryPath && fs.existsSync(fallbackPath)) {
+    return { path: fallbackPath, doc: readJsonSafe(fallbackPath), authoritative: false };
+  }
+  return { path: null, doc: null, authoritative: false };
+}
+
+function normalizePartKey(rawPartNumber) {
+  return PartNormalizer.normalizePartNumber(rawPartNumber)
+    || String(rawPartNumber || '').replace(/[^0-9A-Za-z]/g, '');
+}
+
+function resolveStoreSignature(paths, nowBucket) {
+  const fileSig = paths.map((p) => {
     try {
       const st = fs.statSync(p);
       return `${p}:${st.size}:${Math.trunc(st.mtimeMs)}`;
@@ -49,51 +84,112 @@ function resolveStoreSignature(paths) {
       return `${p}:missing`;
     }
   }).join('|');
+  const envSig = [
+    process.env.AFFILIATE_ENABLED || '',
+    process.env.EBAY_ENABLED || '',
+    process.env.EBAY_AFFILIATE_ENABLED || '',
+    process.env.EBAY_EPN_CAMPAIGN_ID || '',
+    process.env.AMAZON_AFFILIATE_ENABLED || '',
+    process.env.AMAZON_DIRECT_ASIN_ENABLED || '',
+    process.env.AMAZON_ASSOCIATE_TAG_DE || '',
+    String(nowBucket)
+  ].join(':');
+  return `${fileSig}##${envSig}`;
 }
 
 /**
  * Loads the set of normalized OEM part numbers with at least one confirmed
- * German direct offer (`ships_to_de === true`) from the active affiliate stores.
- * Uses file mtime/size memoization so sitemap generation stays fast while tests
- * or runtime updates see changes immediately.
+ * German direct offer that passes the exact same publication & resolver gates
+ * as `resolveGermanOffers`, `VerifiedOfferRegistry`, and `databaseMonitor`.
  *
+ * Uses file mtime/size + config memoization (unless custom path overrides are
+ * passed) and strictly prefers existing persistent store files over stale
+ * repository fallbacks.
+ *
+ * @param {Object} [options]
  * @returns {Set<string>}
  */
-export function getConfirmedDeDirectPartNumbers() {
-  const ebayPath = getEbayOfferStorePath();
-  const amazonPath = path.join(getAffiliateDataDir(), 'verified_amazon_registry.json');
-  const repoAmazonFallback = path.join(ROOT_DIR, 'data', 'affiliate', 'verified_amazon_registry.json');
-  const repoEbayFallback = path.join(ROOT_DIR, 'data', 'affiliate', 'ebay_offers.json');
+export function getConfirmedDeDirectPartNumbers(options = {}) {
+  if (!isAffiliateOutputEnabled()) {
+    return new Set();
+  }
+
+  const hasCustomOverrides = Boolean(
+    options.ebayStorePath || options.repoEbayPath || options.amazonStorePath
+    || options.repoAmazonPath || options.apiClient || options.campaignId || options.now != null
+  );
+
+  const ebayPath = options.ebayStorePath || getEbayOfferStorePath();
+  const amazonPath = options.amazonStorePath || path.join(getAffiliateDataDir(), 'verified_amazon_registry.json');
+  const repoEbayFallback = options.repoEbayPath || path.join(ROOT_DIR, 'data', 'affiliate', 'ebay_offers.json');
+  const repoAmazonFallback = options.repoAmazonPath || path.join(ROOT_DIR, 'data', 'affiliate', 'verified_amazon_registry.json');
+  const nowMs = Number.isFinite(Number(options.now)) ? Number(options.now) : Date.now();
+  // Bucket by hour so 30-day German evidence expiry re-evaluates automatically.
+  const nowBucket = Math.floor(nowMs / (60 * 60 * 1000));
+
   const paths = [...new Set([ebayPath, repoEbayFallback, amazonPath, repoAmazonFallback])];
-  const sig = resolveStoreSignature(paths);
-  if (cachedStoreSignature === sig && cachedDeDirectPartSet.size > 0) {
+  const sig = resolveStoreSignature(paths, nowBucket);
+  if (!hasCustomOverrides && cachedStoreSignature === sig) {
     return cachedDeDirectPartSet;
   }
 
   const deParts = new Set();
-  for (const candidateEbay of [...new Set([ebayPath, repoEbayFallback])]) {
-    const ebayDoc = readJsonSafe(candidateEbay);
-    const offers = Array.isArray(ebayDoc?.offers) ? ebayDoc.offers : [];
-    for (const offer of offers) {
-      if (!offer || offer.is_direct === false || offer.ships_to_de !== true) continue;
-      if (offer.status && offer.status !== 'ACTIVE') continue;
-      const pn = String(offer.part_number || '').replace(/[^0-9A-Za-z]/g, '');
-      if (pn) deParts.add(pn);
+
+  // 1. eBay DE direct offers — exact publication gate parity with EbayAffiliateProvider & GermanLayout
+  const ebayAllowed = process.env.EBAY_ENABLED !== 'false'
+    && process.env.EBAY_AFFILIATE_ENABLED !== 'false';
+  if (ebayAllowed) {
+    const { doc: ebayDoc } = readAuthoritativeAffiliateDoc(ebayPath, repoEbayFallback);
+    const ebayOffers = Array.isArray(ebayDoc?.offers) ? ebayDoc.offers : [];
+    const apiClient = options.apiClient || new EbayBrowseApiClient({
+      epnCampaignId: options.campaignId || process.env.EBAY_EPN_CAMPAIGN_ID || COMMITTED_EBAY_CAMPAIGN_ID
+    });
+    for (const offer of ebayOffers) {
+      if (!offer || typeof offer !== 'object') continue;
+      if (offer.is_direct === false) continue;
+      const pn = normalizePartKey(offer.part_number);
+      if (!pn) continue;
+      const publishable = selectPublishableEbayOffer(offer, pn, { market: 'DE', apiClient });
+      if (!publishable) continue;
+      if (!evaluateMarketShipping(offer, 'DE', nowMs).confirmed) continue;
+      if (!validateMarketAffiliateUrl(publishable.url, 'DE').valid) continue;
+      deParts.add(pn);
     }
   }
 
-  for (const candidateAmz of [...new Set([amazonPath, repoAmazonFallback])]) {
-    const amazonDoc = readJsonSafe(candidateAmz);
+  // 2. Amazon DE direct offers — exact VerifiedOfferRegistry Two-Gate, freshness & market gate parity
+  const amazonEnabled = process.env.AMAZON_AFFILIATE_ENABLED !== 'false'
+    && process.env.AMAZON_AFFILIATE_ENABLED !== '0';
+  if (amazonEnabled) {
+    const { doc: amazonDoc } = readAuthoritativeAffiliateDoc(amazonPath, repoAmazonFallback);
     const amazonOffers = Array.isArray(amazonDoc?.offers) ? amazonDoc.offers : [];
-    for (const offer of amazonOffers) {
-      if (!offer || offer.status !== 'ACTIVE' || offer.ships_to_de !== true) continue;
-      const pn = String(offer.part_number || '').replace(/[^0-9A-Za-z]/g, '');
-      if (pn) deParts.add(pn);
+    if (amazonOffers.length > 0) {
+      const registry = new VerifiedOfferRegistry({
+        productionActivationAllowed: process.env.AMAZON_DIRECT_ASIN_ENABLED !== 'false'
+      });
+      registry.importRegistry({ offers: amazonOffers });
+      const candidateParts = new Set();
+      for (const offer of amazonOffers) {
+        if (!offer || offer.status !== 'ACTIVE') continue;
+        const pn = normalizePartKey(offer.part_number);
+        if (pn) candidateParts.add(pn);
+      }
+      for (const pn of candidateParts) {
+        const activeForDe = registry.getActiveOffersForMarket(pn, 'DE') || [];
+        const hasValidDeUrl = activeForDe.some((offer) => {
+          const tag = offer.affiliate_tag || process.env.AMAZON_ASSOCIATE_TAG_DE || 'srihldecode00-21';
+          const candidateUrl = offer.affiliate_url || (offer.asin ? `https://amazon.de/dp/${offer.asin}?tag=${encodeURIComponent(tag)}` : '');
+          return Boolean(candidateUrl && validateMarketAffiliateUrl(candidateUrl, 'DE').valid);
+        });
+        if (hasValidDeUrl) deParts.add(pn);
+      }
     }
   }
 
-  cachedStoreSignature = sig;
-  cachedDeDirectPartSet = deParts;
+  if (!hasCustomOverrides) {
+    cachedStoreSignature = sig;
+    cachedDeDirectPartSet = deParts;
+  }
   return deParts;
 }
 
