@@ -143,8 +143,11 @@ export async function auditLiveSitemaps(baseUrl, { deIndexApproved = process.env
           `DE locs=${xmlCheck.locs.length}, niet-DE=${nonDe.length} (DE_INDEX_APPROVED=${deIndexApproved})`);
       }
     } else {
-      const hasMainSitemap = getRes.body.includes(`${baseUrl}/sitemap.xml`);
-      const hasDeSitemap = getRes.body.includes(`${baseUrl}/de/sitemap.xml`);
+      const expectedOrigin = /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/i.test(baseUrl)
+        ? 'https://www.stihldecoder.nl'
+        : baseUrl;
+      const hasMainSitemap = getRes.body.includes(`${expectedOrigin}/sitemap.xml`);
+      const hasDeSitemap = getRes.body.includes(`${expectedOrigin}/de/sitemap.xml`);
       record('sitemap.robots.references', hasMainSitemap && (deIndexApproved ? hasDeSitemap : !hasDeSitemap),
         `robots.txt vermeldt /sitemap.xml=${hasMainSitemap} en /de/sitemap.xml=${hasDeSitemap}`);
     }
