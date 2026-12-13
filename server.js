@@ -40,7 +40,7 @@ import { renderBreadcrumbsHtml } from './src/components/Breadcrumbs.js';
 import { AffiliateOfferResolver } from './src/affiliate/AffiliateOfferResolver.js';
 import { defaultVerifiedOfferRegistry } from './src/affiliate/VerifiedOfferRegistry.js';
 import { reconcileEbayStoreFromArchive, reconcileNeedsEvidenceLedgerFromArchive } from './src/affiliate/EbayStoreBootstrap.js';
-import { getEbayOfferStorePath, getNeedsEvidenceLedgerPath, getPhase109OutputDir, resolveStorageRoot } from './src/affiliate/AffiliateStoragePaths.js';
+import { getEbayOfferStorePath, getNeedsEvidenceLedgerPath, getPhase109OutputDir, resolveStorageRoot, getAmazonContinuousQueuePath, getAmazonContinuousStatusPath, getAmazonActiveOverlayPath } from './src/affiliate/AffiliateStoragePaths.js';
 
 // Phase 96: proven eBay offers are committed to data/affiliate/ebay_offers.json,
 // while the site reads the persistent store. Add the committed ACTIVE offers to
@@ -1669,6 +1669,95 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // 9d. Protected Amazon Continuous Growth Overview: GET/POST /intern/amazon-continuous
+  //
+  // Phase 113 — the continuous engine writes its measured status to the
+  // persistent disk. This route exposes that document and the pause/resume and
+  // kill-switch controls to an authenticated operator only. It fails closed when
+  // no key is configured and is never indexable.
+  if (normalizedInternalPath === '/intern/amazon-continuous') {
+    const expectedKey = process.env.INTERNAL_DASHBOARD_KEY || process.env.ADMIN_AUDIT_KEY || process.env.ADMIN_KEY || '';
+    const authHeader = req.headers['authorization'] || '';
+    const bearerKey = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : null;
+    const headerKey = req.headers['x-admin-key'] || req.headers['x-dashboard-key'] || null;
+    const queryKey = urlObj.searchParams.get('key');
+    const providedKey = headerKey || bearerKey || queryKey || '';
+    const noStore = {
+      'Content-Type': 'application/json; charset=UTF-8',
+      'X-Robots-Tag': 'noindex, nofollow',
+      'Cache-Control': 'no-store, no-cache, must-revalidate'
+    };
+
+    if (!expectedKey) {
+      res.writeHead(503, noStore);
+      res.end(JSON.stringify({ error: 'Beheerderstoegang tot de Amazon-engine is niet geconfigureerd op deze server.' }));
+      return;
+    }
+    if (!providedKey || !timingSafeEqual(providedKey, expectedKey)) {
+      res.writeHead(401, noStore);
+      res.end(JSON.stringify({ error: 'Geen toegang tot de Amazon-engine. Ongeldige of ontbrekende beheerderssleutel.' }));
+      return;
+    }
+
+    const queuePath = getAmazonContinuousQueuePath();
+    const statusPath = getAmazonContinuousStatusPath();
+    if (req.method === 'POST') {
+      const action = String(urlObj.searchParams.get('action') || '').toLowerCase();
+      if (!['pause', 'resume', 'kill-on', 'kill-off', 'run-once'].includes(action)) {
+        res.writeHead(400, noStore);
+        res.end(JSON.stringify({ error: 'Onbekende actie. Gebruik pause, resume, kill-on, kill-off of run-once.' }));
+        return;
+      }
+      try {
+        const { loadAmazonQueue, saveAmazonQueue, pauseAmazonQueue, resumeAmazonQueue, setAmazonQueueKillSwitch } = await import('./src/affiliate/AmazonContinuousQueue.js');
+        if (action === 'run-once') {
+          const { runAmazonContinuousCycle } = await import('./src/affiliate/AmazonContinuousEngine.js');
+          const result = await runAmazonContinuousCycle({ queuePath, statusPath });
+          res.writeHead(200, noStore);
+          res.end(JSON.stringify({ action, processed: result.processed, reason: result.reason || null, status: result.status }, null, 2));
+          return;
+        }
+        let queue = loadAmazonQueue(queuePath);
+        if (action === 'pause') pauseAmazonQueue(queue, 'operator');
+        if (action === 'resume') resumeAmazonQueue(queue);
+        if (action === 'kill-on') setAmazonQueueKillSwitch(queue, true, 'operator_kill_switch');
+        if (action === 'kill-off') setAmazonQueueKillSwitch(queue, false);
+        saveAmazonQueue(queuePath, queue);
+        res.writeHead(200, noStore);
+        res.end(JSON.stringify({ action, paused: queue.control.paused, killed: queue.control.killed }, null, 2));
+        return;
+      } catch (error) {
+        res.writeHead(500, noStore);
+        res.end(JSON.stringify({ error: 'Actie mislukt.', message: String(error.message || error) }));
+        return;
+      }
+    }
+
+    let statusDoc = null;
+    try {
+      if (fs.existsSync(statusPath)) statusDoc = JSON.parse(fs.readFileSync(statusPath, 'utf8'));
+    } catch {
+      statusDoc = null;
+    }
+    if (!statusDoc) {
+      const { loadAmazonQueue, buildAmazonQueueStatus } = await import('./src/affiliate/AmazonContinuousQueue.js');
+      statusDoc = buildAmazonQueueStatus(loadAmazonQueue(queuePath));
+    }
+    let overlayTotal = 0;
+    try {
+      const overlayPath = getAmazonActiveOverlayPath();
+      if (fs.existsSync(overlayPath)) {
+        const overlay = JSON.parse(fs.readFileSync(overlayPath, 'utf8'));
+        overlayTotal = Array.isArray(overlay.offers) ? overlay.offers.length : 0;
+      }
+    } catch {
+      overlayTotal = 0;
+    }
+    res.writeHead(200, noStore);
+    res.end(JSON.stringify({ ...statusDoc, runtime_activated_offers: overlayTotal }, null, 2));
+    return;
+  }
+
   // 10. 301 Permanent Redirect for Legacy Routes (/modellen/* -> /:category/:slug/)
   if (pathname.startsWith('/modellen')) {
     const parts = pathname.split('/').filter(Boolean);
@@ -2341,6 +2430,47 @@ if (process.env.NODE_ENV !== 'test') {
     });
   }
 }
+
+// Phase 113 — in-process continuous Amazon cycle. Render runs one web service
+// with a persistent disk, so the scheduler runs inside that service instead of
+// a second paid worker. The engine takes the file lock before any work, which
+// makes a second scheduler harmless. It stays off unless the owner enables it.
+function startAmazonContinuousScheduler() {
+  if (process.env.AMAZON_CONTINUOUS_ENABLED !== 'true') {
+    console.log('[amazon-continuous] scheduler disabled (AMAZON_CONTINUOUS_ENABLED is not true)');
+    return null;
+  }
+  const intervalSeconds = Math.max(60, Number(process.env.AMAZON_CONTINUOUS_INTERVAL_SECONDS) || 900);
+  let running = false;
+  const tick = async () => {
+    if (running) return;
+    running = true;
+    try {
+      const { runAmazonContinuousCycle } = await import('./src/affiliate/AmazonContinuousEngine.js');
+      const result = await runAmazonContinuousCycle({ refreshSources: false });
+      if (result.processed) {
+        console.log(`[amazon-continuous] ${result.key}: ${result.candidate_status}${result.reasons?.length ? ` (${result.reasons.slice(0, 3).join('; ')})` : ''}`);
+        if (result.candidate_status === 'ACTIVE') {
+          try { AffiliateOfferResolver.refreshDefaultAmazonRegistry(); } catch (error) { console.error('[amazon-continuous] registry refresh failed:', error.message); }
+        }
+      } else {
+        console.log(`[amazon-continuous] no candidate: ${result.reason}`);
+      }
+    } catch (error) {
+      console.error('[amazon-continuous] cycle failed:', error.message);
+    } finally {
+      running = false;
+    }
+  };
+  const timer = setInterval(tick, intervalSeconds * 1000);
+  timer.unref();
+  const first = setTimeout(tick, 60 * 1000);
+  first.unref();
+  console.log(`[amazon-continuous] scheduler enabled: one candidate every ${intervalSeconds}s`);
+  return timer;
+}
+
+startAmazonContinuousScheduler();
 
 export { server, renderPartNumberHubHtml, renderPartNumberSeriesHtml };
 

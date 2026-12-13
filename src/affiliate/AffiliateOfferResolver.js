@@ -326,6 +326,20 @@ export class AffiliateOfferResolver {
   /**
    * Static helper: reload the shared resolver's eBay offers after a publication.
    */
+  /**
+   * Phase 113 — reload the shared Amazon registry after the continuous engine
+   * added an ACTIVE offer to the persistent overlay. Without this the running
+   * web process would keep serving its first registry snapshot until a restart.
+   *
+   * @returns {boolean} true when the shared resolver was refreshed
+   */
+  static refreshDefaultAmazonRegistry() {
+    if (!defaultResolverInstance?.verifiedRegistry || typeof defaultResolverInstance.loadManualOverrides !== 'function') return false;
+    defaultResolverInstance.loaded = false;
+    defaultResolverInstance.loadManualOverrides();
+    return true;
+  }
+
   static refreshDefaultEbayOffers(options = {}) {
     return defaultResolverInstance.refreshEbayOffers(options);
   }
