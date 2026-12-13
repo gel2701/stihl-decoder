@@ -21,7 +21,7 @@ import { getAllIndexablePartsList } from '../seo/PartIndexationRegistry.js';
 import { getPartIndexationPilotList } from '../seo/PartIndexationPilot.js';
 import { AUTHORITY_PAGES } from './AuthorityPagesTemplate.js';
 import { DATABASE_MONITOR_PATH } from '../config.js';
-import { isDeIndexApproved, getDeIndexableModels, getDeModelPath, getDeModelPartsPath, getDePartPath } from '../i18n/dePublication.js';
+import { isDeIndexApproved, getDeIndexableModels, getDeModelPath, getDeModelPartsPath, getDePartPath, APPROVED_LINKED_INDEXABLE_SLUGS } from '../i18n/dePublication.js';
 import { getDeIndexablePartNumbers } from './de/dePartIndexation.js';
 
 // AI-crawlers die expliciet bevestigd mogen crawlen. De privéroutes blijven
@@ -59,7 +59,7 @@ export const SITEMAP_PATHS = Object.freeze({
  * catalog belong here. That keeps the sitemap a curated set instead of a dump of
  * every linked record.
  */
-export const NL_SITEMAP_EXTRA_MODEL_SLUGS = Object.freeze(['044', '046', 'ms-440', 'ms-461']);
+export const NL_SITEMAP_EXTRA_MODEL_SLUGS = APPROVED_LINKED_INDEXABLE_SLUGS;
 
 const NL_SITEMAP_EXTRA_MODEL_SLUG_SET = new Set(NL_SITEMAP_EXTRA_MODEL_SLUGS);
 

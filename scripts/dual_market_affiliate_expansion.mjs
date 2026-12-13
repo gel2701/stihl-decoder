@@ -69,6 +69,7 @@ import { extractPartNumbers } from '../src/affiliate/OfferEvidenceMatcher.js';
 import { buildProductIdentityIndex, lookupIdentity, verifiedReplacementRows } from '../src/affiliate/ProductIdentityIndex.js';
 import { resolveKnowledgeBank } from '../src/knowledge/KnowledgeBankPath.js';
 import { buildKnowledgeEvidenceIndex, loadDerivedEvidence } from '../src/knowledge/SharedKnowledgeBank.js';
+import { allocateDailyWorkflowBudget } from '../src/affiliate/WorkflowCoordinator.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -305,10 +306,18 @@ async function main() {
       .filter(Boolean)
   );
 
+  const autoBudget = hasFlag('--auto-budget');
   const quotaBefore = await clientDe.getRateLimitQuota();
   report.execution.quota_before = quotaBefore.search_quota || null;
   const remaining = quotaBefore.search_quota?.remaining ?? null;
-  const effectiveBudget = remaining == null ? budgetCap : Math.min(budgetCap, Math.max(0, remaining - quotaReserve));
+  const budgetPlan = allocateDailyWorkflowBudget({
+    remainingQuota: remaining == null ? budgetCap : remaining,
+    limit: quotaBefore.search_quota?.limit ?? 5000,
+    safetyReserve: quotaReserve,
+    requestedCap: autoBudget ? budgetCap : budgetCap
+  });
+  report.execution.budget_plan = budgetPlan;
+  const effectiveBudget = remaining == null ? budgetCap : budgetPlan.total_budget;
 
   const dePartsBefore = new Set(
     offers
@@ -741,6 +750,31 @@ async function main() {
 
   const afterStore = loadEbayOfferStore(STORE_PATH);
   report.ebay_after = auditOffersByMarket(afterStore.offers.filter(o => o.status === 'ACTIVE'));
+
+  const telDe = typeof clientDe.getTelemetrySnapshot === 'function' ? clientDe.getTelemetrySnapshot() : {};
+  const telNl = typeof clientNl.getTelemetrySnapshot === 'function' ? clientNl.getTelemetrySnapshot() : {};
+  const searchCalls = (telDe.search_calls || 0) + (telNl.search_calls || 0);
+  const getItemCalls = (telDe.get_item_calls || 0) + (telNl.get_item_calls || 0);
+  const getItemsCalls = (telDe.get_items_calls || 0) + (telNl.get_items_calls || 0);
+  const oauthCalls = (telDe.oauth_calls || 0) + (telNl.oauth_calls || 0);
+  const rateLimitCalls = (telDe.rate_limit_calls || 0) + (telNl.rate_limit_calls || 0);
+  const cacheHits = (telDe.total_cache_hits || 0) + (telNl.total_cache_hits || 0);
+  const totalHttpRequests = (telDe.total_http_requests || 0) + (telNl.total_http_requests || 0);
+  const totalNewFirstLinks = (report.execution.first_de_buyable_parts_added || 0) + (report.execution.first_nl_buyable_parts_added || 0);
+  report.execution.api_telemetry = {
+    search_calls: searchCalls,
+    get_item_calls: getItemCalls,
+    get_items_calls: getItemsCalls,
+    oauth_calls: oauthCalls,
+    rate_limit_calls: rateLimitCalls,
+    cache_hits: cacheHits,
+    total_http_requests: totalHttpRequests,
+    browse_quota_calls: searchCalls + getItemCalls + getItemsCalls,
+    new_buyable_parts_total: totalNewFirstLinks,
+    new_buyable_parts_per_call: (searchCalls + getItemCalls + getItemsCalls) > 0
+      ? Number((totalNewFirstLinks / (searchCalls + getItemCalls + getItemsCalls)).toFixed(4))
+      : null
+  };
 
   fs.mkdirSync(REPORT_DIR, { recursive: true });
   if (!dryRun) {

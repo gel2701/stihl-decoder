@@ -28,6 +28,7 @@ import {
 import { listMessageKeys, translate, getMessages } from '../src/i18n/index.js';
 import {
   DE_PILOT_MODELS,
+  DE_INDEX_EXTRA_LINKED_SLUGS,
   getDePublishedModels,
   getDeIndexableModels,
   getDeModelPath,
@@ -233,7 +234,7 @@ test('German catalog publishes all canonical documented models while separating 
   }
   assert.equal(isDePilotModel(ms170), true);
   assert.equal(isDePublishedModel(database.models.find(model => model.slug === 'ms-150')), true);
-  const linkedNonIndexable = database.models.find(model => model.data_status === 'EVIDENCE_STORE_LINKED' && !['044', '046', 'ms-440', 'ms-461'].includes(model.slug));
+  const linkedNonIndexable = database.models.find(model => model.data_status === 'EVIDENCE_STORE_LINKED' && !DE_INDEX_EXTRA_LINKED_SLUGS.has(model.slug));
   if (linkedNonIndexable) {
     assert.equal(isDePublishedModel(linkedNonIndexable), true);
     assert.equal(isDeIndexableModel(linkedNonIndexable), false);

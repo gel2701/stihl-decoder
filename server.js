@@ -385,6 +385,26 @@ function isSameOriginRequest(req) {
   return true;
 }
 
+function extractCoarseVisitorCountry(req) {
+  const candidates = [
+    ['cf-ipcountry', req?.headers?.['cf-ipcountry']],
+    ['x-visitor-country', req?.headers?.['x-visitor-country']],
+    ['x-country-code', req?.headers?.['x-country-code']]
+  ];
+  for (const [source, raw] of candidates) {
+    const code = String(raw || '').trim().toUpperCase();
+    if (/^[A-Z]{2}$/.test(code) && code !== 'XX' && code !== 'T1') {
+      return { country: code, source };
+    }
+  }
+  return { country: 'UNKNOWN', source: 'unknown' };
+}
+
+function siteLanguageForPath(pagePath = '/') {
+  const clean = String(pagePath || '/');
+  return (clean === '/de' || clean.startsWith('/de/')) ? 'de-DE' : 'nl-NL';
+}
+
 const server = http.createServer(async (req, res) => {
   installSiteAnalyticsResponseInjection(res, process.env.NODE_ENV === 'test' && new URL(req.url, 'http://localhost').searchParams.get('test') === '1');
   installSecurityHeaders(res);
@@ -569,6 +589,18 @@ const server = http.createServer(async (req, res) => {
       const germanPartDigits = rawGermanPart.replace(/[^0-9]/g, '');
       if (germanPartDigits.length === 11) {
         const resolvedGermanPart = PartCatalogResolver.resolvePartNumber(germanPartDigits, database);
+        if (resolvedGermanPart) {
+          const visitorGeo = extractCoarseVisitorCountry(req);
+          logStihlEvent(EVENT_TYPES.PART_PAGE_VIEW, {
+            part_number: germanPartDigits,
+            page_path: pathname,
+            site_language: 'de-DE',
+            locale: 'de-DE',
+            market: 'DE',
+            visitor_country: visitorGeo.country,
+            visitor_country_source: visitorGeo.source
+          }, req.headers['user-agent']);
+        }
         const html = renderGermanPartPage(germanPartDigits, database);
         sendGermanHtml(html, resolvedGermanPart ? 200 : 404);
         return;
@@ -587,12 +619,16 @@ const server = http.createServer(async (req, res) => {
 
       if (germanModel && getSafeCategorySlug(germanModel) === germanCategorySlug && isDePublishedModel(germanModel)) {
         if (!germanPartsSegment) {
+          const visitorGeo = extractCoarseVisitorCountry(req);
           logStihlEvent(EVENT_TYPES.MODEL_PAGE_VIEW, {
             model: germanModel.model_name,
             model_slug: germanModelSlug,
             page_path: pathname,
+            site_language: 'de-DE',
             locale: 'de-DE',
-            market: 'DE'
+            market: 'DE',
+            visitor_country: visitorGeo.country,
+            visitor_country_source: visitorGeo.source
           }, req.headers['user-agent']);
           sendGermanHtml(renderGermanModelPage(germanModel, database));
           return;
@@ -1275,10 +1311,22 @@ const server = http.createServer(async (req, res) => {
       const isMobileUa = /mobile|android|iphone|ipad|ipod|blackberry|opera mini|iemobile/i.test(ua);
       const deviceType = data.device_type || (isMobileUa ? 'mobile' : 'desktop');
       const placement = data.placement || (isProductVerified ? 'verified_product_card' : 'search_fallback');
+      const visitorGeo = extractCoarseVisitorCountry(req);
+      const clickPagePath = data.page_path || '/';
+      const clickSiteLanguage = siteLanguageForPath(clickPagePath);
+      const clickMarket = (typeof data.marketplace === 'string' && /\.de$/i.test(data.marketplace.trim())) || destinationHost.endsWith('.de')
+        ? 'DE'
+        : 'NL';
 
       logStihlEvent(EVENT_TYPES.AFFILIATE_CLICK, {
         provider: data.provider || 'amazon',
         marketplace: data.marketplace || destinationHost,
+        market: clickMarket,
+        site_language: clickSiteLanguage,
+        locale: clickSiteLanguage,
+        visitor_country: visitorGeo.country,
+        visitor_country_source: visitorGeo.source,
+        revenue_status: 'OUTBOUND_CLICK_UNCONFIRMED',
         offer_type: offerType,
         match_type: data.match_type || offerType,
         link_type: linkType,
@@ -1291,8 +1339,8 @@ const server = http.createServer(async (req, res) => {
         query_variant: data.query_variant || null,
         section_context: data.section_context || null,
         wave_identifier: data.wave_identifier || null,
-        page_path: data.page_path || '/',
-        source_page: data.page_path || '/',
+        page_path: clickPagePath,
+        source_page: clickPagePath,
         placement: placement,
         device_type: deviceType,
         is_mobile: deviceType === 'mobile',
@@ -1311,6 +1359,12 @@ const server = http.createServer(async (req, res) => {
       logStihlEvent(specificEventType, {
         provider: data.provider || 'amazon',
         marketplace: data.marketplace || destinationHost,
+        market: clickMarket,
+        site_language: clickSiteLanguage,
+        locale: clickSiteLanguage,
+        visitor_country: visitorGeo.country,
+        visitor_country_source: visitorGeo.source,
+        revenue_status: 'OUTBOUND_CLICK_UNCONFIRMED',
         offer_type: offerType,
         match_type: data.match_type || offerType,
         link_type: linkType,
@@ -1323,8 +1377,8 @@ const server = http.createServer(async (req, res) => {
         query_variant: data.query_variant || null,
         section_context: data.section_context || null,
         wave_identifier: data.wave_identifier || null,
-        page_path: data.page_path || '/',
-        source_page: data.page_path || '/',
+        page_path: clickPagePath,
+        source_page: clickPagePath,
         placement: placement,
         device_type: deviceType,
         is_mobile: deviceType === 'mobile',
@@ -1712,10 +1766,16 @@ const server = http.createServer(async (req, res) => {
       const partHtml = renderPartDetailPageHtml(cleanDigits, database, PRIMARY_ORIGIN);
       const isIndexable = isPartIndexable(cleanDigits);
       const indexEntry = isIndexable ? getIndexablePartEntry(cleanDigits) : null;
+      const nlPartGeo = extractCoarseVisitorCountry(req);
       logStihlEvent(EVENT_TYPES.PART_SEARCH, { part_number: cleanDigits }, req.headers['user-agent']);
       logStihlEvent(EVENT_TYPES.PART_PAGE_VIEW, {
         part_number: cleanDigits,
         page_path: pathname,
+        site_language: 'nl-NL',
+        locale: 'nl-NL',
+        market: 'NL',
+        visitor_country: nlPartGeo.country,
+        visitor_country_source: nlPartGeo.source,
         seo_tier: indexEntry?.seo_tier || (isIndexable ? 'SEO_TIER_A' : 'SEO_TIER_C'),
         commercial_tier: indexEntry?.commercial_tier || 'COMMERCIAL_UNKNOWN',
         wave_identifier: indexEntry?.wave_identifier || (isIndexable ? 'indexed' : 'noindex')
@@ -1777,8 +1837,18 @@ const server = http.createServer(async (req, res) => {
         return;
       }
       const html = renderModelPageHtml(targetModel, database, PRIMARY_ORIGIN);
+      const nlModelGeo = extractCoarseVisitorCountry(req);
       logStihlEvent(EVENT_TYPES.MODEL_IDENTIFIED, { model: targetModel.model_name }, req.headers['user-agent']);
-      logStihlEvent(EVENT_TYPES.MODEL_PAGE_VIEW, { model: targetModel.model_name, model_slug: modelSlug, page_path: pathname }, req.headers['user-agent']);
+      logStihlEvent(EVENT_TYPES.MODEL_PAGE_VIEW, {
+        model: targetModel.model_name,
+        model_slug: modelSlug,
+        page_path: pathname,
+        site_language: 'nl-NL',
+        locale: 'nl-NL',
+        market: 'NL',
+        visitor_country: nlModelGeo.country,
+        visitor_country_source: nlModelGeo.source
+      }, req.headers['user-agent']);
       res.writeHead(200, { 'Content-Type': 'text/html; charset=UTF-8' });
       res.end(html);
       return;
