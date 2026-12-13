@@ -203,8 +203,22 @@ test('an affiliate click does not fire site_click a second time', () => {
 
 test('the analytics script cache version moves with the change', () => {
   const injector = fs.readFileSync(path.join(rootDir, 'src', 'components', 'SiteAnalyticsInjector.js'), 'utf8');
-  assert.match(injector, /SiteAnalytics\.js\?v=de18-1/);
+  assert.match(injector, /SiteAnalytics\.js\?v=de18-2/);
   assert.match(injector, /G-P2V0J69LDX/, 'the GA4 measurement id must stay the same');
+});
+
+test('every affiliate handler sends market, language and button type', () => {
+  const analytics = fs.readFileSync(path.join(rootDir, 'src', 'components', 'SiteAnalytics.js'), 'utf8');
+  assert.match(analytics, /window\.stihlAffiliateEventParams = function/, 'one shared helper must derive the three fields');
+
+  // The three page templates ship their own inline handler; each one must use
+  // the shared helper, so a pay click on a parts page carries the same fields as
+  // a click on a model page.
+  for (const file of ['ModelPartsPageTemplate.js', 'PartDetailPageTemplate.js', 'PartsDiscoveryPageTemplate.js']) {
+    const source = fs.readFileSync(path.join(rootDir, 'src', 'components', file), 'utf8');
+    const gtagCall = (source.match(/window\.gtag\('event', 'affiliate_click', \{[\s\S]{0,200}/) || [])[0] || '';
+    assert.ok(gtagCall.includes('window.stihlAffiliateEventParams'), `${file}: the affiliate_click event must carry the shared market fields`);
+  }
 });
 
 // ---------------------------------------------------------------- decoder page
