@@ -238,7 +238,7 @@ export function renderIssueBody(report) {
   lines.push('### Wat dit issue wel en niet doet');
   lines.push('');
   lines.push('- Het rekent de bestaande DE-16-planning door. Het bezoekt geen Amazon-pagina en verlengt geen bewijs.');
-  lines.push('-Een verversing vraagt nog steeds een geassisteerde browsenrun: `npm run queue:de16`, daarna de batch en `amazon_de_refresh.mjs --apply --phase DE-16`.');
+  lines.push('- Een verversing vraagt nog steeds een geassisteerde browsenrun: `npm run queue:de16`, daarna de batch en `amazon_de_refresh.mjs --apply --phase DE-16`.');
   lines.push(`- Runbook: \`${report.actions.runbook}\`.`);
   lines.push('');
   lines.push('_Automatisch bijgewerkt door `.github/workflows/de-evidence-monitor.yml`._');
