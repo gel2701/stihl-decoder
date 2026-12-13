@@ -20,7 +20,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 import { AffiliateProvider } from '../src/affiliate/AffiliateProvider.js';
-import { AmazonAffiliateProvider, AMAZON_MATCH_TYPES, isValidAsin } from '../src/affiliate/AmazonAffiliateProvider.js';
+import { AmazonAffiliateProvider, AMAZON_MATCH_TYPES, isValidAsin, buildCanonicalPartSearchUrl } from '../src/affiliate/AmazonAffiliateProvider.js';
 import { AffiliateOfferResolver } from '../src/affiliate/AffiliateOfferResolver.js';
 import { renderAffiliateDisclosureHtml, AFFILIATE_DISCLOSURE_TEXT } from '../src/affiliate/AffiliateDisclosure.js';
 import { trackEvent, EVENT_TYPES } from '../src/components/AnalyticsTracker.js';
@@ -36,6 +36,20 @@ const rootDir = path.resolve(__dirname, '..');
 console.log('===============================================================');
 console.log('🧪 RUNNING PHASE 54A — PARTS & AMAZON AFFILIATE TEST SUITE');
 console.log('===============================================================\n');
+
+const catalogParts = JSON.parse(fs.readFileSync(path.join(rootDir, 'data/parts_catalog.json'), 'utf8')).parts;
+const tags = { AMAZON_ASSOCIATE_TAG_NL: 'srihldecoder2-21', AMAZON_ASSOCIATE_TAG_DE: 'srihldecode00-21' };
+assert.equal(catalogParts.length, 18480);
+for (const part of catalogParts) for (const market of ['amazon.nl', 'amazon.de']) {
+  const url = new URL(buildCanonicalPartSearchUrl(part.part_number, market, tags));
+  assert.equal(url.hostname, `www.${market}`);
+  assert.equal(url.searchParams.get('k'), part.part_number_display);
+  assert.equal(url.searchParams.get('tag'), market === 'amazon.nl' ? tags.AMAZON_ASSOCIATE_TAG_NL : tags.AMAZON_ASSOCIATE_TAG_DE);
+  assert.deepEqual([...url.searchParams.keys()], ['k', 'tag']);
+}
+assert.equal(buildCanonicalPartSearchUrl('invalid', 'amazon.nl', tags), null);
+assert.equal(buildCanonicalPartSearchUrl('11230302016', 'amazon.com', tags), null);
+assert.equal(buildCanonicalPartSearchUrl('11230302016', 'amazon.de', { AMAZON_ASSOCIATE_TAG_NL: tags.AMAZON_ASSOCIATE_TAG_NL }), null);
 
 // ============================================================================
 // Test 1: Base AffiliateProvider interface contract
@@ -613,6 +627,13 @@ process.env.AMAZON_ASSOCIATE_TAG = 'stihltest-21';
 
 const samplePartNo = '11270201216';
 const htmlWithAffiliate = renderPartDetailPageHtml(samplePartNo);
+assert(htmlWithAffiliate.includes('Zoek dit onderdeel op Amazon.nl'));
+assert(!htmlWithAffiliate.includes('Zoek dit onderdeel op Amazon.de'));
+process.env.AMAZON_ASSOCIATE_TAG_DE = 'srihldecode00-21';
+const htmlWithBothMarkets = renderPartDetailPageHtml(samplePartNo);
+assert(htmlWithBothMarkets.includes('Zoek dit onderdeel op Amazon.de'));
+assert(htmlWithBothMarkets.includes('tag=srihldecode00-21'));
+delete process.env.AMAZON_ASSOCIATE_TAG_DE;
 assert(htmlWithAffiliate.includes('Zoek dit onderdeel online'), 'Page must contain "Zoek dit onderdeel online" section when only search links exist');
 assert(!htmlWithAffiliate.includes('Waar te koop'), 'Page must NOT contain "Waar te koop" section when only search links exist');
 assert(htmlWithAffiliate.includes('Zoek op Amazon'), 'Must render honest search Amazon CTA');
