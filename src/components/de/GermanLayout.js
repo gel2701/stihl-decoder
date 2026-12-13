@@ -314,15 +314,21 @@ export function renderGermanShippingSearchNotice(searchOffers = []) {
  * @param {Object} params
  * @param {string} params.partNumber
  * @param {string} [params.partName]
+ * @param {Object} [params.ebayProvider] optional eBay provider seam
+ * @param {Object} [params.verifiedRegistry] optional verified-offer registry
  * @returns {{direct_offers: Array<Object>, search_offers: Array<Object>, needs_evidence: Array<Object>}}
  */
-export function resolveGermanOffers({ partNumber, partName = '' } = {}) {
+export function resolveGermanOffers({ partNumber, partName = '', ebayProvider, verifiedRegistry } = {}) {
   if (!isAffiliateOutputEnabled()) {
     return { direct_offers: [], search_offers: [], needs_evidence: [] };
   }
   // Phase DE-10: ask for offers that are buyable in the German market, so a
   // confirmed German delivery is enough and a Dutch proof is never required.
-  const multiOffer = getPartAffiliateOffers(partNumber, partName, { market: 'DE' });
+  const multiOffer = getPartAffiliateOffers(partNumber, partName, {
+    market: 'DE',
+    ...(ebayProvider ? { ebayProvider } : {}),
+    ...(verifiedRegistry ? { verifiedRegistry } : {})
+  });
   const candidates = Array.isArray(multiOffer?.direct_offers) ? multiOffer.direct_offers : [];
 
   // A direct offer is only usable when its URL is market-conform (right domain,
@@ -355,12 +361,22 @@ export function resolveGermanOffers({ partNumber, partName = '' } = {}) {
  * @param {string} [params.partName]
  * @param {boolean} [params.compact]
  * @param {boolean} [params.withDisclosure]
+ * @param {Object} [params.ebayProvider] optional eBay provider seam
+ * @param {Object} [params.verifiedRegistry] optional verified-offer registry
  * @param {Object|null} [params.resolved] pre-resolved offer set (avoids a second lookup)
  * @returns {string}
  */
-export function renderGermanOfferBlock({ partNumber, partName = '', compact = false, withDisclosure = true, resolved = null } = {}) {
+export function renderGermanOfferBlock({
+  partNumber,
+  partName = '',
+  compact = false,
+  withDisclosure = true,
+  ebayProvider,
+  verifiedRegistry,
+  resolved = null
+} = {}) {
   if (!isAffiliateOutputEnabled()) return '';
-  const offerSet = resolved || resolveGermanOffers({ partNumber, partName });
+  const offerSet = resolved || resolveGermanOffers({ partNumber, partName, ebayProvider, verifiedRegistry });
   const directOffers = offerSet.direct_offers;
   const searchOffers = offerSet.search_offers;
   const needsEvidence = offerSet.needs_evidence;

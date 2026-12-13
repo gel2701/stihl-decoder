@@ -182,14 +182,74 @@ async function main() {
     }
   }
 
-  if (applyImport && importedSpecFields.length > 0) {
-    specReg.wave8j_import = {
+  // 3. Audit the 194 outside-catalog part numbers strictly by proof status
+  const outsideCatalogSummary = new Map();
+  for (const rec of partEvidence.records) {
+    if (catalogParts.has(rec.part_number)) continue;
+    let entry = outsideCatalogSummary.get(rec.part_number);
+    if (!entry) {
+      entry = {
+        part_number: rec.part_number,
+        documentary_facts: 0,
+        unverified_facts: 0,
+        fact_types: new Set(),
+        models: new Set(),
+        sources: new Set(),
+        earliest_evidence_date: rec.original_evidence_date || null
+      };
+      outsideCatalogSummary.set(rec.part_number, entry);
+    }
+    if (rec.proof_status === PROOF_STATUS.DOCUMENTARY) {
+      entry.documentary_facts += 1;
+      if (rec.fact_type === FACT_TYPE.MODEL_COMPATIBILITY && rec.value) entry.models.add(rec.value);
+    } else {
+      entry.unverified_facts += 1;
+    }
+    if (rec.fact_type) entry.fact_types.add(rec.fact_type);
+    if (rec.source_file) entry.sources.add(sanitizeTextForCloud(rec.source_file));
+  }
+  const outsideCatalogDocumentary = [...outsideCatalogSummary.values()]
+    .filter(e => e.documentary_facts > 0)
+    .map(e => ({
+      part_number: e.part_number,
+      proof_status: PROOF_STATUS.DOCUMENTARY,
+      documentary_facts: e.documentary_facts,
+      fact_types: [...e.fact_types].sort(),
+      models: [...e.models].sort(),
+      sources: [...e.sources].sort(),
+      original_evidence_date: e.earliest_evidence_date
+    }));
+  const outsideCatalogUnverifiedHeldCount = [...outsideCatalogSummary.values()]
+    .filter(e => e.documentary_facts === 0).length;
+
+  const supplementalPath = path.join(ROOT, 'data', 'knowledge_bank_supplemental.json');
+  if (applyImport) {
+    if (importedSpecFields.length > 0) {
+      specReg.wave8j_import = {
+        import_version: IMPORT_VERSION,
+        applied_at: new Date().toISOString(),
+        fields_added: importedSpecFields.length,
+        models_enriched: [...new Set(importedSpecFields.map(f => f.model_id))]
+      };
+      fs.writeFileSync(specRegPath, `${JSON.stringify(specReg, null, 2)}\n`);
+    }
+    const supplementalDoc = {
+      schema_version: 'knowledge-bank-supplemental-v1',
       import_version: IMPORT_VERSION,
-      applied_at: new Date().toISOString(),
-      fields_added: importedSpecFields.length,
-      models_enriched: [...new Set(importedSpecFields.map(f => f.model_id))]
+      updated_at: new Date().toISOString(),
+      policy_note: 'Canonical 18,480 parts and 181,394 fitments remain immutable; verified documentary KB relations and outside-catalog parts are recorded here with original provenance dates.',
+      supplemental_documentary_fitments_count: documentaryFitmentNew.length,
+      supplemental_documentary_fitments: documentaryFitmentNew.map(f => ({
+        ...f,
+        proof_status: PROOF_STATUS.DOCUMENTARY,
+        in_canonical_catalog: catalogParts.has(f.part_number),
+        document_title: sanitizeTextForCloud(f.document_title)
+      })),
+      outside_catalog_documentary_count: outsideCatalogDocumentary.length,
+      outside_catalog_unverified_held_count: outsideCatalogUnverifiedHeldCount,
+      outside_catalog_documentary_parts: outsideCatalogDocumentary
     };
-    fs.writeFileSync(specRegPath, `${JSON.stringify(specReg, null, 2)}\n`);
+    fs.writeFileSync(supplementalPath, `${JSON.stringify(supplementalDoc, null, 2)}\n`);
   }
 
   const report = {
@@ -202,9 +262,12 @@ async function main() {
       extracted_documentary_parts: documentaryParts.size,
       in_stihldecoder_catalog: extractedInCatalog.size,
       outside_catalog_new_numbers: extractedNewOutsideCatalog.size,
+      outside_catalog_documentary_parts: outsideCatalogDocumentary.length,
+      outside_catalog_unverified_held: outsideCatalogUnverifiedHeldCount,
       overlap_with_open_ledger_parts: [...extractedParts].filter(p => openParts.has(p)).length,
       overlap_with_open_ledger_documentary: [...documentaryParts].filter(p => openParts.has(p)).length,
       new_documentary_model_part_relations: documentaryFitmentNew.length,
+      supplemental_registry_written: applyImport,
       sample_new_model_part_relations: documentaryFitmentNew.slice(0, 25)
     },
     technical_and_repair_comparison: {
