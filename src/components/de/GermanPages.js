@@ -42,6 +42,8 @@ import { buildRepairToPartsLinks } from '../../RepairToPartsIntelligence.js';
 import { resolveTechnicalFields } from '../../TechnicalFieldResolver.js';
 import { PartCatalogResolver } from '../../parts/PartCatalogResolver.js';
 import { PartNameNormalizer } from '../../parts/PartNameNormalizer.js';
+import { SERVICE_KITS_REGISTRY } from '../../data/serviceKitsRegistry.js';
+import { isPartIndexable } from '../../seo/PartIndexationRegistry.js';
 import {
   buildPublicEvidenceFields,
   buildPublicEvidenceFieldMap,
@@ -1419,6 +1421,43 @@ export function renderGermanPartPage(partNumber, database = {}) {
     .map(entry => findModelForCompatEntry(entry, database))
     .filter(model => Boolean(model) && isDePublishedModel(model));
   const uniquePilotModels = [...new Map(pilotModels.map(model => [getSafeModelSlug(model), model])).values()];
+  const resolvedOffers = resolveGermanOffers({ partNumber: normalized, partName });
+
+  const serviceKits = Array.isArray(SERVICE_KITS_REGISTRY?.kits) ? SERVICE_KITS_REGISTRY.kits : [];
+  const exactServiceKit = serviceKits.find(kit => String(kit?.part_number || '').replace(/[^0-9A-Z]/gi, '') === normalized) || null;
+  const containingServiceKits = exactServiceKit
+    ? []
+    : serviceKits.filter(kit => Array.isArray(kit?.loose_parts) && kit.loose_parts.some(lp => String(lp?.part_number || '').replace(/[^0-9A-Z]/gi, '') === normalized)).slice(0, 4);
+
+  const serviceKitHtml = exactServiceKit ? `
+    <section class="bg-gray-900 border border-emerald-700/40 rounded-2xl p-5 space-y-2 text-xs">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base font-bold text-white">Offizielles STIHL Service Kit ${escapeHtml(exactServiceKit.kit_number || '')}</h2>
+        <span class="px-2 py-0.5 rounded bg-emerald-950/60 border border-emerald-700/50 text-emerald-300 text-2xs font-bold">Vollständiges Wartungsset</span>
+      </div>
+      <p class="text-gray-300">${escapeHtml(exactServiceKit.title || `STIHL Service Kit ${exactServiceKit.kit_number || ''}`)}</p>
+      ${Array.isArray(exactServiceKit.contents) && exactServiceKit.contents.length > 0
+        ? `<p class="text-gray-400"><strong class="text-gray-200">Inhalt:</strong> ${escapeHtml(exactServiceKit.contents.join(', '))}</p>`
+        : ''}
+      ${exactServiceKit.official_source_url
+        ? `<p><a href="${escapeHtml(exactServiceKit.official_source_url)}" target="_blank" rel="noopener noreferrer" class="text-orange-400 hover:underline font-semibold">Offizielle STIHL Produktquelle ↗</a></p>`
+        : ''}
+    </section>` : (containingServiceKits.length > 0 ? `
+    <section class="bg-gray-900 border border-gray-800 rounded-2xl p-5 space-y-2 text-xs">
+      <h2 class="text-base font-bold text-white">Enthalten in folgenden STIHL Wartungssets (Service Kits)</h2>
+      <p class="text-gray-400">Einzelteil ${escapeHtml(displayNumber)} wird im Rahmen der folgenden vollständigen STIHL Service Kits geführt (Einzelteil und Komplettset bleiben getrennt):</p>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        ${containingServiceKits.map((kit) => {
+          const kitPartNo = String(kit.part_number || '').replace(/[^0-9A-Z]/gi, '');
+          const kitFormatted = kit.part_number_formatted || kitPartNo;
+          return `<li class="bg-gray-950 border border-gray-800 rounded-xl p-3 space-y-1">
+            <p class="font-bold text-white">Service Kit ${escapeHtml(kit.kit_number || '')} · <span class="font-mono text-orange-400">${escapeHtml(kitFormatted)}</span></p>
+            ${Array.isArray(kit.contents) && kit.contents.length > 0 ? `<p class="text-2xs text-gray-400">Inhalt: ${escapeHtml(kit.contents.join(', '))}</p>` : ''}
+            ${kitPartNo ? `<a href="${escapeHtml(getDePartPath(kitPartNo))}" class="inline-block text-orange-400 hover:underline font-semibold">Komplettset ansehen →</a>` : ''}
+          </li>`;
+        }).join('')}
+      </ul>
+    </section>` : '');
 
   const breadcrumbItems = [
     { name: t('common.home'), path: HOME_PATH },
@@ -1436,33 +1475,55 @@ export function renderGermanPartPage(partNumber, database = {}) {
 
     <section class="bg-gray-900 border border-gray-800 rounded-2xl p-5 space-y-3">
       <h2 class="text-lg font-bold text-white">${escapeHtml(t('parts.buyTitle'))}</h2>
-      ${renderGermanOfferBlock({ partNumber: normalized, partName })}
+      ${renderGermanOfferBlock({ partNumber: normalized, partName, resolved: resolvedOffers })}
     </section>
+
+    ${serviceKitHtml}
 
     ${uniquePilotModels.length > 0 ? `
     <section class="space-y-2 text-xs">
-      <h2 class="text-lg font-bold text-white">${escapeHtml(t('part.compatibleModels'))}</h2>
+      <h2 class="text-lg font-bold text-white">${escapeHtml(t('part.compatibleModels'))} (${uniquePilotModels.length})</h2>
       <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-        ${uniquePilotModels.map((model) => `<li class="bg-gray-900 border border-gray-800 rounded-xl p-3"><a href="${escapeHtml(getDeModelPath(model))}" class="text-orange-400 font-bold hover:underline">STIHL ${escapeHtml(model.model_name)}</a></li>`).join('')}
+        ${uniquePilotModels.map((model) => `<li class="bg-gray-900 border border-gray-800 rounded-xl p-3 flex items-center justify-between gap-2"><a href="${escapeHtml(getDeModelPath(model))}" class="text-orange-400 font-bold hover:underline">STIHL ${escapeHtml(model.model_name)}</a><a href="${escapeHtml(getDeModelPartsPath(model))}" class="text-2xs text-gray-300 hover:text-orange-300 hover:underline whitespace-nowrap">Ersatzteile →</a></li>`).join('')}
       </ul>
     </section>` : ''}
+
+    <section class="bg-gray-900 border border-gray-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="text-gray-300">Maschine über die Seriennummer bestimmen oder Wartungsdaten im Maschinenpass speichern:</div>
+      <div class="flex flex-wrap gap-2">
+        <a href="${DECODER_PATH}" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-white font-semibold">Seriennummer prüfen →</a>
+        <a href="${PASSPORT_PATH}" class="px-3 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-500 text-white font-semibold">Zum Maschinenpass →</a>
+      </div>
+    </section>
 
     ${renderAffiliateDisclosureHtml({ locale: 'de-DE' })}
   `;
 
+  const hasCustomPartName = Boolean(partName && partName !== displayNumber && partName !== normalized);
+  const seoTitle = hasCustomPartName
+    ? `STIHL ${displayNumber} ${partName} | STIHLDecoder`
+    : t('part.title', { part: displayNumber });
+  const seoDescription = trimMeta(
+    hasCustomPartName
+      ? `STIHL ${displayNumber} (${partName})${uniquePilotModels.length > 0 ? ` für ${uniquePilotModels.length} kompatible STIHL-Modelle` : ''}: Baugruppen, kompatible Maschinen und geprüfte Kaufoptionen mit Lieferstatus für Deutschland.`
+      : t('part.description', { part: displayNumber })
+  );
+  const hasPartSubstance = uniquePilotModels.length > 0 && (isPartIndexable(normalized) || resolvedOffers.direct_offers.length > 0);
+
   const jsonLdData = buildGermanJsonLd({
     path,
-    name: t('part.title', { part: displayNumber }),
-    description: t('part.description', { part: displayNumber }),
+    name: seoTitle,
+    description: seoDescription,
     breadcrumbs: renderGermanBreadcrumbItems(breadcrumbItems)
   });
 
   return renderGermanDocument({
-    title: t('part.title', { part: displayNumber }),
-    description: t('part.description', { part: displayNumber }),
+    title: seoTitle,
+    description: seoDescription,
     path,
     neutralPath: `/onderdeelnummer/${normalized}/`,
     bodyHtml: body,
+    robotsContent: hasPartSubstance ? getDeRobotsContent() : 'noindex, follow',
     jsonLdData
   });
 }
