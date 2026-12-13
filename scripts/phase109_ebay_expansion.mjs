@@ -65,6 +65,7 @@ import {
   runAutonomousBatches
 } from '../src/affiliate/AutonomousBatchRunner.js';
 import { getEbayOfferStorePath, getPhase109OutputDir } from '../src/affiliate/AffiliateStoragePaths.js';
+import { importMeasuredOffers, resolveCommittedArchivePath } from '../src/affiliate/MeasuredOfferImporter.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -1422,6 +1423,57 @@ async function runStatus(outDir) {
 }
 
 /**
+ * Phase 109H — `--mode reconcile_measured`: classify externally measured
+ * offers against the real production snapshot and import only the ones whose
+ * stored evidence still passes the existing gate into the committed archive.
+ *
+ * The committed archive is the only write target; the persistent store is
+ * reached by the existing boot reconciliation. No blind import: without a
+ * production snapshot and a source store this mode refuses to run.
+ */
+async function runReconcileMeasured(outDir) {
+  const measuredPath = path.resolve(ROOT, argVal('--measured', 'output/phase109g/measured/PHASE109G_MEASURED_RUN.json'));
+  const sourceStoreArg = argVal('--source-store', null);
+  const snapshotArg = argVal('--production-snapshot', null);
+  if (!sourceStoreArg || !snapshotArg) {
+    console.error(JSON.stringify({
+      status: 'BLOCKED_MISSING_INPUT',
+      requires: ['--source-store', '--production-snapshot'],
+      note: 'Een import zonder productiestand en bronstore is een blinde import en wordt geweigerd.'
+    }, null, 2));
+    process.exitCode = 2;
+    return null;
+  }
+  const measuredDoc = readJsonSafe(measuredPath, null);
+  if (!measuredDoc || !Array.isArray(measuredDoc.accepted_offers)) {
+    console.error(JSON.stringify({ status: 'BLOCKED_MEASURED_ARTIFACT_MISSING', path: measuredPath }, null, 2));
+    process.exitCode = 2;
+    return null;
+  }
+
+  const receipt = importMeasuredOffers({
+    measured: measuredDoc.accepted_offers,
+    sourceStorePath: path.resolve(ROOT, sourceStoreArg),
+    productionSnapshot: path.resolve(ROOT, snapshotArg),
+    archivePath: resolveCommittedArchivePath(ROOT),
+    campaignId: process.env.EBAY_EPN_CAMPAIGN_ID || '',
+    since: argVal('--since', null) || undefined,
+    maxImports: argVal('--max-imports', null) ? Number(argVal('--max-imports')) : undefined,
+    includeRunStoreDeltas: !process.argv.includes('--no-run-store-deltas')
+  });
+
+  writeJsonAtomic(path.join(outDir, 'PHASE109H_IMPORT_RECEIPT.json'), receipt);
+  console.log(JSON.stringify({
+    production_baseline: receipt.production_baseline,
+    counts: receipt.counts,
+    import: receipt.import,
+    archive: receipt.archive
+  }, null, 2));
+  if (receipt.import.applied && !receipt.import.verified) process.exitCode = 3;
+  return receipt;
+}
+
+/**
  * Phase 109G — `--mode autonomous`: run batches until a stop condition.
  *
  * The lock, the state and the status live on the persistent disk, so a restart
@@ -1735,7 +1787,7 @@ async function main() {
           ? '109g'
           : (['build_109e_plan', 'audit_evidence'].includes(mode) ? '109e' : '109')))))).toLowerCase();
   const explicitOutDir = argVal('--out-dir', null);
-  const phaseDirName = phaseMode === '109b'
+  const phaseDirName = mode === 'reconcile_measured' ? 'phase109h' : phaseMode === '109b'
     ? 'phase109b'
     : (phaseMode === '109d'
       ? 'phase109d'
@@ -1819,6 +1871,10 @@ async function main() {
   }
   if (mode === 'status') {
     await runStatus(outDir);
+    return;
+  }
+  if (mode === 'reconcile_measured') {
+    await runReconcileMeasured(outDir);
     return;
   }
   if (mode === 'audit_evidence') {
