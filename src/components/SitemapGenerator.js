@@ -21,7 +21,7 @@ import { getAllIndexablePartsList } from '../seo/PartIndexationRegistry.js';
 import { getPartIndexationPilotList } from '../seo/PartIndexationPilot.js';
 import { AUTHORITY_PAGES } from './AuthorityPagesTemplate.js';
 import { DATABASE_MONITOR_PATH } from '../config.js';
-import { isDeIndexApproved, getDePublishedModels, getDeModelPath, getDeModelPartsPath } from '../i18n/dePublication.js';
+import { isDeIndexApproved, getDeIndexableModels, getDeModelPath, getDeModelPartsPath } from '../i18n/dePublication.js';
 
 // AI-crawlers die expliciet bevestigd mogen crawlen. De privéroutes blijven
 // ook voor deze groepen geblokkeerd, zodat een expliciete allow geen
@@ -139,7 +139,7 @@ function buildSitemapEntries(baseUrl = PRIMARY_ORIGIN, database = {}) {
     add({ loc: `${baseUrl}/de/`, priority: '0.9', changefreq: 'weekly' }, 'de');
     add({ loc: `${baseUrl}/de/impressum/`, priority: '0.3', changefreq: 'yearly' }, 'de');
     add({ loc: `${baseUrl}/de/datenschutz/`, priority: '0.3', changefreq: 'yearly' }, 'de');
-    getDePublishedModels(database).forEach((model) => {
+    getDeIndexableModels(database).forEach((model) => {
       const deModelPath = getDeModelPath(model);
       const dePartsPath = getDeModelPartsPath(model);
       if (!deModelPath) return;

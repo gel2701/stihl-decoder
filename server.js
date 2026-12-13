@@ -126,11 +126,12 @@ import {
   renderGermanModelPartsPage,
   renderGermanPartPage,
   renderGermanDecoderPage,
+  renderGermanPassportPage,
   renderGermanLegalPage,
   renderGermanNotFoundPage
 } from './src/components/de/GermanPages.js';
 import { renderGermanImprintPage, renderGermanPrivacyPage } from './src/components/de/GermanLegalPages.js';
-import { isDePilotModel, isDeIndexApproved } from './src/i18n/dePublication.js';
+import { isDePublishedModel, isDeIndexApproved } from './src/i18n/dePublication.js';
 import { validateFeedbackSubmission, saveFeedbackEntry } from './src/feedback/FeedbackStore.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -489,7 +490,8 @@ const server = http.createServer(async (req, res) => {
     }
 
     // Canonical trailing-slash form for the fixed German entry points.
-    if (pathname === '/de/modelle' || pathname === '/de/seriennummer' || pathname === '/de/rechtliches' ||
+    if (pathname === '/de/modelle' || pathname === '/de/seriennummer' || pathname === '/de/maschinenpass' ||
+        pathname === '/de/meine-maschinen' || pathname === '/de/rechtliches' ||
         pathname === '/de/impressum' || pathname === '/de/datenschutz') {
       res.writeHead(301, { Location: `${PRIMARY_ORIGIN}${pathname}/` });
       res.end();
@@ -506,6 +508,11 @@ const server = http.createServer(async (req, res) => {
 
     if (pathname === '/de/seriennummer/') {
       sendGermanHtml(renderGermanDecoderPage(database, { input: urlObj.searchParams.get('nr') || '' }));
+      return;
+    }
+
+    if (pathname === '/de/maschinenpass/' || pathname === '/de/meine-maschinen/') {
+      sendGermanHtml(renderGermanPassportPage(database));
       return;
     }
 
@@ -548,7 +555,7 @@ const server = http.createServer(async (req, res) => {
       const germanPartsSegment = germanParts[3] || null;
       const germanModel = findModelBySlug(germanModelSlug, database);
 
-      if (germanModel && getSafeCategorySlug(germanModel) === germanCategorySlug && isDePilotModel(germanModel)) {
+      if (germanModel && getSafeCategorySlug(germanModel) === germanCategorySlug && isDePublishedModel(germanModel)) {
         if (!germanPartsSegment) {
           logStihlEvent(EVENT_TYPES.MODEL_PAGE_VIEW, {
             model: germanModel.model_name,

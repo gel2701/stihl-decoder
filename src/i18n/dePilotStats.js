@@ -13,6 +13,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
+import { getSafeModelSlug } from '../publicationRules.js';
 import { auditOffersByMarket } from '../affiliate/MarketContext.js';
 import { getEbayOfferStorePath } from '../affiliate/AffiliateStoragePaths.js';
 import { mergeGermanEvidenceIntoOffers } from '../affiliate/GermanRepositoryEvidence.js';
@@ -71,7 +72,13 @@ export function collectGermanPilotStats(database = {}) {
   const partsByModel = [];
 
   for (const model of models) {
-    const modelSections = PartCatalogResolver.getSectionsForModel(model, null, null, database);
+    let modelSections = PartCatalogResolver.getSectionsForModel(model, null, null, database);
+    if (modelSections.length === 0) {
+      const configurations = PartCatalogResolver.getConfigurationsForModel(model, database);
+      if (configurations.length > 0 && configurations[0].configuration_key) {
+        modelSections = PartCatalogResolver.getSectionsForModel(model, null, configurations[0].configuration_key, database);
+      }
+    }
     let modelParts = 0;
     for (const section of modelSections) {
       sections += 1;
@@ -83,7 +90,7 @@ export function collectGermanPilotStats(database = {}) {
       }
     }
     partsByModel.push({
-      slug: model.slug || model.id,
+      slug: getSafeModelSlug(model) || model.slug || model.id,
       model: model.model_name,
       category: model.category_slug,
       parts: modelParts,
