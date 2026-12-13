@@ -116,7 +116,7 @@ test('the buy route lists only parts with a confirmed German direct offer', () =
   const offer = {
     provider: 'amazon',
     marketplace: 'amazon.de',
-    url: 'https://www.amazon.de/dp/B000TEST01?tag=srihldecode00-21',
+    url: 'https://www.amazon.de/gp/product/B000TEST01?tag=srihldecode00-21',
     is_direct: true,
     offer_type: 'DIRECT_ASIN',
     asin: 'B000TEST01'
@@ -140,7 +140,7 @@ test('a model page with confirmed German offers renders the buy route with real 
   const offer = {
     provider: 'amazon',
     marketplace: 'amazon.de',
-    url: 'https://www.amazon.de/dp/B000TEST01?tag=srihldecode00-21',
+    url: 'https://www.amazon.de/gp/product/B000TEST01?tag=srihldecode00-21',
     is_direct: true,
     offer_type: 'DIRECT_ASIN',
     asin: 'B000TEST01'
