@@ -394,4 +394,18 @@ test('Wave 8O §2-§3: strict CI gate rejects neutral/skipped, verifies head SHA
   assert.ok(normRes.pkcs8Pem.includes('-----BEGIN PRIVATE KEY-----'));
   const jwt = buildGitHubAppJwt('6199390', normRes.pkcs8Pem, 1700000000);
   assert.equal(jwt.split('.').length, 3);
+
+  // Artifact lossless reconciliation preserves unverified DE NEEDS_EVIDENCE (null/undefined)
+  const unverifiedDeOffer = {
+    ...nlCrossBorderFromDe,
+    item_id: 'v1|888|0',
+    part_number: '11231201613',
+    ships_to_de: undefined
+  };
+  delete unverifiedDeOffer.shipping_status_de;
+  const reconciledUnverified = reconcileEbayOfferArrays([unverifiedDeOffer], [unverifiedDeOffer]);
+  const keptOffer = reconciledUnverified.offers.find((o) => o.item_id === 'v1|888|0');
+  assert.ok(keptOffer);
+  assert.notEqual(keptOffer.ships_to_de, false);
+  assert.equal(keptOffer.shipping_status_de || null, null);
 });

@@ -149,6 +149,14 @@ export function reconcileEbayOfferArrays(baseOffers = [], incomingOffers = [], o
     if (!rawIncoming || typeof rawIncoming !== 'object' || !rawIncoming.item_id) continue;
     const canonical = toCanonicalEbayOffer(rawIncoming, { campaignId }) || rawIncoming;
     if (!canonical.item_id) continue;
+    // Preserve unverified NEEDS_EVIDENCE state instead of letting canonical coercion
+    // turn omitted market booleans into synthetic DOES_NOT_SHIP (false).
+    if (canonical.ships_to_de === false && rawIncoming.ships_to_de !== false && !rawIncoming.shipping_status_de) {
+      canonical.ships_to_de = rawIncoming.ships_to_de ?? null;
+    }
+    if (canonical.ships_to_nl === false && rawIncoming.ships_to_nl !== false && !rawIncoming.shipping_status) {
+      canonical.ships_to_nl = rawIncoming.ships_to_nl ?? null;
+    }
     const key = normalizeKey(canonical);
     const prev = merged.get(key);
     if (!prev) {
