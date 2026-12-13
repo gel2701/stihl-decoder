@@ -159,7 +159,8 @@ export function selectPublishableMarketEbayRows(ebayActiveRows, marketCode, opti
     const offer = selectPublishableEbayOffer(row, part, { market: marketCode, apiClient });
     if (!offer) continue;
     if (marketCode && !evaluateMarketShipping(row, marketCode).confirmed) continue;
-    if (marketCode && !validateMarketAffiliateUrl(offer.url, marketCode).valid) continue;
+    if (marketCode === 'DE' && !validateMarketAffiliateUrl(offer.url, 'DE').valid) continue;
+    if (marketCode === 'NL' && !validateMarketAffiliateUrl(offer.url, 'NL').valid && !validateMarketAffiliateUrl(offer.url, 'DE').valid) continue;
     const key = `${part}:${offer.marketplace_id}:${offer.item_id}`;
     if (seen.has(key)) continue;
     seen.add(key);
@@ -190,6 +191,7 @@ function buildDualMarketMetrics({
     ? new Set([...(deAmzParts || []), ...(deEbayParts || [])])
     : null;
 
+  const countryUnionParts = (nlBuyable && deBuyable) ? new Set([...nlBuyable, ...deBuyable]) : null;
   let bothCountriesParts = null;
   let nlOnlyParts = null;
   let deOnlyParts = null;
@@ -244,6 +246,7 @@ function buildDualMarketMetrics({
       ebay_offers: deEbayRows ? deEbayRows.length : null
     },
     overlap: {
+      country_union_unique_parts: countryUnionParts ? countryUnionParts.size : null,
       both_countries_unique_parts: bothCountriesParts ? bothCountriesParts.size : null,
       nl_only_unique_parts: nlOnlyParts ? nlOnlyParts.size : null,
       de_only_unique_parts: deOnlyParts ? deOnlyParts.size : null
@@ -460,10 +463,13 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
   const ebayPublishedRows = [];
   if (ebayActiveRows) {
     const seenPublished = new Set();
+    const pubApiClient = new EbayBrowseApiClient({
+      epnCampaignId: process.env.EBAY_EPN_CAMPAIGN_ID || COMMITTED_EBAY_CAMPAIGN_ID
+    });
     for (const row of ebayActiveRows) {
       const part = normalizePartKey(row.part_number);
       if (!part) continue;
-      const offer = selectPublishableEbayOffer(row, part);
+      const offer = selectPublishableEbayOffer(row, part, { apiClient: pubApiClient });
       if (!offer) continue;
       const key = `${offer.marketplace_id}:${offer.item_id}`;
       if (seenPublished.has(key)) continue;

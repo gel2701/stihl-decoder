@@ -62,7 +62,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: de-evidence-refresh
+  group: affiliate-ebay-quota-shared
   cancel-in-progress: false
 
 jobs:
@@ -151,7 +151,7 @@ jobs:
 
       - name: Open or update the refresh pull request
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.AUTONOMOUS_PR_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           set -Eeuo pipefail
           trap 'code=$?; echo "::error title=PR-stap mislukt::exit ${code} bij: ${BASH_COMMAND}"' ERR
@@ -233,7 +233,7 @@ jobs:
         # workflows. Zonder deze expliciete dispatch blijft CI dus 'pending' en
         # kan het bewijs nooit gemerged of gedeployed worden.
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.AUTONOMOUS_PR_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           set -uo pipefail
           branch='automation/de-evidence-refresh'
@@ -251,7 +251,7 @@ jobs:
       - name: Enable merge after green CI
         if: vars.DE_REFRESH_AUTO_MERGE == 'true'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.AUTONOMOUS_PR_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           set -uo pipefail
           number=$(gh pr list --head 'automation/de-evidence-refresh' --state open --json number --jq '.[0].number')

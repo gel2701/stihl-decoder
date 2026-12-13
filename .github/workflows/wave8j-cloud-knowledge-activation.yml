@@ -136,10 +136,10 @@ jobs:
             --max-enrichments "${{ inputs.max_enrichments }}" \
             --page-size 200 \
             --stall-limit 8 \
-            --safety-margin 60 \
+            --safety-margin 400 \
             --wave WAVE8J \
             --batch-id "wave8j_cloud_${{ github.run_number }}"
-          node scripts/dual_market_affiliate_expansion.mjs --live --budget=400 --max-sellers=25 --max-seller-pages=4 --max-parts=150
+          node scripts/dual_market_affiliate_expansion.mjs --live --auto-budget --budget=400 --max-sellers=25 --max-seller-pages=4 --max-parts=150
 
       - name: Run affiliate consistency & contract safety gates
         run: |
@@ -161,7 +161,7 @@ jobs:
       - name: Open PR with cloud-activated eBay offers & evidence recovery (No Codex Review)
         if: inputs.run_live_activation == 'true' && inputs.create_pr && success()
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.AUTONOMOUS_PR_TOKEN || github.token }}
         run: |
           set -Eeuo pipefail
           if git status --porcelain data/affiliate/ | grep -q .; then

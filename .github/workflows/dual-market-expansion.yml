@@ -147,10 +147,19 @@ jobs:
             data/affiliate/ebay_offers.json
           retention-days: 14
 
+      - name: Generate GitHub App token if configured (preferred minimal-scope release auth)
+        id: app_token
+        if: (github.event_name == 'schedule' || inputs.create_pr) && vars.AUTONOMOUS_APP_ID != '' && success()
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ vars.AUTONOMOUS_APP_ID }}
+          private-key: ${{ secrets.AUTONOMOUS_APP_PRIVATE_KEY }}
+
       - name: Open PR with lossless rebase & optional post-CI autonomous release (No Codex Review)
         if: (github.event_name == 'schedule' || inputs.create_pr) && success()
         env:
-          GH_TOKEN: ${{ github.token }}
+          HAS_CUSTOM_TOKEN: ${{ (steps.app_token.outputs.token != '' || secrets.AUTONOMOUS_PR_TOKEN != '') && 'true' || 'false' }}
+          GH_TOKEN: ${{ steps.app_token.outputs.token || secrets.AUTONOMOUS_PR_TOKEN || github.token }}
         run: |
           set -Eeuo pipefail
           if git status --porcelain data/affiliate/ | grep -q .; then
@@ -180,6 +189,9 @@ jobs:
               GIT_EDITOR=true git rebase --continue || { git rebase --abort; exit 1; }
             fi
 
+            if [ "$HAS_CUSTOM_TOKEN" = "true" ]; then
+              git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+            fi
             git push -u origin "$BRANCH" --force-with-lease
             PR_BODY=$(printf '%s\n' \
               'Automatische Dual Market Affiliate Expansion (NL 1017AB + DE 10115) via eBay Browse API.' \
@@ -194,19 +206,30 @@ jobs:
               --body "$PR_BODY")
             PR_NUMBER=$(echo "$PR_URL" | grep -oE '[0-9]+$' || true)
             HEAD_SHA=$(git rev-parse HEAD)
-            gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH" || true
+            if [ "$HAS_CUSTOM_TOKEN" != "true" ]; then
+              gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH" || true
+            fi
 
             AUTO_MERGE="false"
             if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.auto_merge_after_ci }}" = "true" ]; then
               AUTO_MERGE="true"
             fi
             if [ -n "$PR_NUMBER" ]; then
+              HELPER_STATUS=0
               node scripts/wave8n_automerge_helper.mjs \
                 --repo="$GITHUB_REPOSITORY" \
                 --pr="$PR_NUMBER" \
                 --sha="$HEAD_SHA" \
                 --auto-merge="$AUTO_MERGE" \
-                --out="output/dual-market/AUTONOMOUS_RELEASE_REPORT.json" || true
+                --out="output/dual-market/AUTONOMOUS_RELEASE_REPORT.json" || HELPER_STATUS=$?
+              if [ -f output/dual-market/AUTONOMOUS_RELEASE_REPORT.json ] && [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+                echo "" >> "$GITHUB_STEP_SUMMARY"
+                echo "### Autonomous Release Status (PR #${PR_NUMBER})" >> "$GITHUB_STEP_SUMMARY"
+                node -e "const r=require('./output/dual-market/AUTONOMOUS_RELEASE_REPORT.json'); console.log('- **merge_status**: ' + r.merge_status); if(r.failure_reason) console.log('- **reason**: ' + r.failure_reason); if(r.live_validation) console.log('- **live_validation**: ' + JSON.stringify(r.live_validation));" >> "$GITHUB_STEP_SUMMARY"
+              fi
+              if [ "$HELPER_STATUS" -ne 0 ]; then
+                exit "$HELPER_STATUS"
+              fi
             fi
           else
             echo "No changes to affiliate stores."

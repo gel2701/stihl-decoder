@@ -41,6 +41,10 @@ import {
   reconcileEbayOfferArrays,
   DEFAULT_SAFETY_QUOTA_RESERVE
 } from '../src/affiliate/WorkflowCoordinator.js';
+import {
+  evaluateStrictRequiredChecks,
+  verifyPreMergeSafetyGate
+} from '../scripts/wave8n_automerge_helper.mjs';
 import { EbayBrowseApiClient } from '../src/affiliate/EbayBrowseApiClient.js';
 import { COMMITTED_EBAY_CAMPAIGN_ID } from '../src/affiliate/MarketContext.js';
 import { selectPublishableMarketEbayRows } from '../src/databaseMonitor.js';
@@ -319,4 +323,57 @@ test('Wave 8N §2-§3: WorkflowCoordinator allocates reserve-protected budgets, 
     'total_cache_hits',
     'total_http_requests'
   ]);
+});
+
+test('Wave 8O §2-§3: strict CI gate rejects neutral/skipped, verifies head SHA & reconciles NL cross-border eBay offers', () => {
+  const mkChecks = (overrideName, overrideConclusion) => [
+    { id: 1, name: 'quality-gate', status: 'completed', conclusion: 'success' },
+    { id: 2, name: 'node-contract-tests', status: 'completed', conclusion: 'success' },
+    { id: 3, name: 'browser-e2e', status: 'completed', conclusion: 'success' },
+    { id: 4, name: 'trust-audit', status: 'completed', conclusion: 'success' }
+  ].map((c) => (c.name === overrideName ? { ...c, conclusion: overrideConclusion } : c));
+
+  assert.equal(evaluateStrictRequiredChecks(mkChecks(null, null)).ready, true);
+  assert.equal(evaluateStrictRequiredChecks(mkChecks('browser-e2e', 'neutral')).ready, false);
+  assert.equal(evaluateStrictRequiredChecks(mkChecks('trust-audit', 'skipped')).ready, false);
+
+  assert.equal(
+    verifyPreMergeSafetyGate({ state: 'OPEN', headRefOid: 'abc123', mergeable: 'MERGEABLE', mergeStateStatus: 'CLEAN' }, 'abc123').ok,
+    true
+  );
+  assert.equal(
+    verifyPreMergeSafetyGate({ state: 'OPEN', headRefOid: 'changed', mergeable: 'MERGEABLE', mergeStateStatus: 'CLEAN' }, 'abc123').ok,
+    false
+  );
+
+  const nlCrossBorderFromDe = {
+    item_id: 'v1|777|0',
+    part_number: '11231201612',
+    marketplace: 'EBAY_DE',
+    title: 'STIHL 1123 120 1612',
+    decision: 'ACCEPT',
+    status: 'ACTIVE',
+    match_type: 'EXACT_MPN',
+    ships_to_nl: true,
+    shipping_status: 'SHIPS_TO_NL_CONFIRMED',
+    shipping_evidence: { confirmed: true, checked_at: new Date().toISOString() },
+    ships_to_de: false,
+    affiliate_url: `https://www.ebay.de/itm/777?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=${COMMITTED_EBAY_CAMPAIGN_ID}&toolid=10001`
+  };
+  const deOnlyNoNl = {
+    ...nlCrossBorderFromDe,
+    item_id: 'v1|666|0',
+    part_number: '00004007000',
+    ships_to_nl: false,
+    shipping_status: 'DOES_NOT_SHIP_TO_NL',
+    ships_to_de: true,
+    shipping_status_de: 'SHIPS_TO_DE_CONFIRMED',
+    shipping_evidence_de: { confirmed: true, checked_at: new Date().toISOString(), delivery_country: 'DE' },
+    last_shipping_verified_de: new Date().toISOString(),
+    affiliate_url_de: `https://www.ebay.de/itm/666?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=${COMMITTED_EBAY_CAMPAIGN_ID}&toolid=10001`,
+    affiliate_url: `https://www.ebay.de/itm/666?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=${COMMITTED_EBAY_CAMPAIGN_ID}&toolid=10001`
+  };
+
+  assert.deepEqual(selectPublishableMarketEbayRows([nlCrossBorderFromDe, deOnlyNoNl], 'NL').map((r) => r.part_number), ['11231201612']);
+  assert.deepEqual(selectPublishableMarketEbayRows([nlCrossBorderFromDe, deOnlyNoNl], 'DE').map((r) => r.part_number), ['00004007000']);
 });

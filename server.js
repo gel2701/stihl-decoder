@@ -1157,7 +1157,11 @@ const server = http.createServer(async (req, res) => {
       },
       combined: {
         store_unique_parts_with_buy_option: coverage.uniquePartsWithBuyOption,
-        published_unique_parts_with_buy_option: coverage.publishedUniquePartsWithBuyOption
+        published_unique_parts_with_buy_option: coverage.publishedUniquePartsWithBuyOption,
+        country_union_unique_parts: coverage.dualMarket?.overlap?.country_union_unique_parts ?? null,
+        discrepancy_parts: (Number.isFinite(coverage.publishedUniquePartsWithBuyOption) && Number.isFinite(coverage.dualMarket?.overlap?.country_union_unique_parts))
+          ? Math.abs(coverage.publishedUniquePartsWithBuyOption - coverage.dualMarket.overlap.country_union_unique_parts)
+          : null
       },
       markets: coverage.dualMarket || null,
       gsc_priority_coverage: coverage.gscPriorityCoverage,
