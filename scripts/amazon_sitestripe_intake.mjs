@@ -49,6 +49,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     candidates.set(key, candidate);
     added++;
   }
+  fs.mkdirSync(path.dirname(destination), { recursive: true });
   const temp = `${destination}.${process.pid}.tmp`;
   fs.writeFileSync(temp, JSON.stringify({ candidates: [...candidates.values()] }, null, 2) + '\n', { flag: 'wx' });
   fs.renameSync(temp, destination);
