@@ -132,8 +132,11 @@ test('Phase 102 — 3. dynamic KPI concordance and strict first-purchase link se
   assert.ok(queueDoc.summary.total_primary_queue >= 400, 'Combined priority queue must include >= 400 candidates');
 
   const preAmParts = new Set(prePhase102Offers.map(o => PartNormalizer.normalizePartNumber(o.part_number)));
+  const phase102Cutoff = activation.generated_at || baseline.generated_at;
   const ebParts = new Set(
-    ebayStore.offers.filter(o => o.status === 'ACTIVE').map(o => PartNormalizer.normalizePartNumber(o.part_number))
+    ebayStore.offers
+      .filter(o => o.status === 'ACTIVE' && (!o.first_seen_at || !phase102Cutoff || o.first_seen_at <= phase102Cutoff))
+      .map(o => PartNormalizer.normalizePartNumber(o.part_number))
   );
   const preCombined = new Set([...preAmParts, ...ebParts]);
 
