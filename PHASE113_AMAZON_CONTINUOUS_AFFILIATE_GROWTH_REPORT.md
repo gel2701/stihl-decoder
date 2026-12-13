@@ -84,6 +84,16 @@ Gemeten op 13 december 2026 in deze werkmap, met een tijdelijke opslagmap:
 | CI-status | **Niet uitgevoerd** — geen push/PR vanuit deze omgeving |
 | PR-nummer | **Geen** — nog geen PR aangemaakt |
 
+## 5b. Correctie na fase 113A
+
+De meting van de 64 `READY_FOR_ACTIVATION` in §4 is te hoog. Die meting laadde
+de registry zonder de bestaande ACTIVE-aanbiedingen, waardoor 46 van de 64 in
+werkelijkheid `ALREADY_ACTIVE` zijn en één kandidaat een set met een tweede
+component verkoopt. Tegen de echte registry blijven **17** kandidaten volledig
+activeerbaar over 16 unieke onderdelen. Zie
+`PHASE113A_AMAZON_CONTINUOUS_RELEASE_REPORT.md` en
+`output/phase113a/PHASE113A_READY_CANDIDATES.md`.
+
 ## 6. Tests
 
 - `node --test tests/phase113_amazon_continuous_engine.test.js` → **16/16 pass**.

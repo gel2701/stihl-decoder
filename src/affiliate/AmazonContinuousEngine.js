@@ -51,6 +51,10 @@ const TAG_BY_MARKETPLACE = {
 
 const COMPLETE_MACHINE_RE = /\b(?:accu[- ]?kettingzaag|akku[- ]?kettensäge|accu[- ]?bosmaaier|benzine[- ]?bosmaaier|benzine[- ]?kettingzaag|benzin[- ]?kettensäge|zonder accu en oplader|ohne akku|handsproeier)\b/i;
 const AFTERMARKET_BRAND_RE = /\b(?:stens|sägenspezi|saegenspezi|hipa|adefol|oregon|rotary|gartenwelt|proline|vhbw|mtanlo|haishine|shentian)\b/i;
+// A listing that combines the part with a second component is a set. The part
+// number alone then does not prove that the buyer receives that single part, so
+// the candidate needs evidence instead of activation.
+const MULTI_COMPONENT_SET_RE = /\b(?:luchtfilter|luftfilter|air\s*filter|bobine|ignition\s*coil|z[uü]ndspule|filter)\b.*\b(?:set|kit|met|mit|und|en|with|and)\b.*\b(?:bougie|z[uü]ndkerze|spark\s*plug|benzinefilter|brandstoffilter|kraftstofffilter)\b/i;
 
 const today = now => new Date(Number(now) || Date.now()).toISOString().split('T')[0];
 
@@ -160,7 +164,9 @@ export function buildContinuousOffer(input) {
 
 function rejectionReasons(errors = []) {
   const hard = /MISMATCH|CONTRADICTION|UNTRUSTED|SELF_CERTIFIED|INVALID|PROHIBITED|DISALLOWED|KNOWN_PART_NUMBER|BORE_DIMENSION|PUBLIC_DISPLAY_BLOCKED|BLOCKED_CONFLICT/i;
-  return errors.some(error => hard.test(error));
+  // A quantity contradiction is an unresolved ambiguity, not proof that the
+  // physical part is wrong. Those candidates go back to NEEDS_EVIDENCE.
+  return errors.some(error => hard.test(error) && !/^PACKAGE_QUANTITY_MISMATCH/i.test(String(error)));
 }
 
 /**
@@ -217,15 +223,39 @@ export function evaluateAmazonCandidate(input) {
   }
   const mentioned = partNumbersInText(title);
   if (mentioned.length > 1) {
-    return { status: AMAZON_QUEUE_STATUSES.REJECTED, reasons: ['MULTIPLE_PART_NUMBERS_IN_TITLE'], offer: null, evidence: {} };
+    // Several part numbers in one title make the match ambiguous, not wrong.
+    // Phase 113A: such a candidate stays in the working stock until the
+    // ambiguity is resolved with new evidence. It is never activated.
+    return {
+      status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
+      reasons: ['AMBIGUOUS_MULTIPLE_PART_NUMBERS'],
+      offer: null,
+      evidence: { part_numbers_in_title: mentioned }
+    };
   }
   if (COMPLETE_MACHINE_RE.test(title)) {
     return { status: AMAZON_QUEUE_STATUSES.REJECTED, reasons: ['PRODUCT_TYPE_MISMATCH_COMPLETE_MACHINE'], offer: null, evidence: {} };
   }
 
+  if (MULTI_COMPONENT_SET_RE.test(title)) {
+    return {
+      status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
+      reasons: ['AMBIGUOUS_KIT_OR_ASSEMBLY:MULTI_COMPONENT_SET'],
+      offer: null,
+      evidence: { multi_component_set: true }
+    };
+  }
+
   const packaging = classifyPackagingFromText(title, candidate);
   if (packaging.package_class !== 'SINGLE_UNIT' && packaging.package_class !== 'MULTIPACK') {
-    return { status: AMAZON_QUEUE_STATUSES.REJECTED, reasons: [`PRODUCT_TYPE_MISMATCH:${packaging.package_class}`], offer: null, evidence: {} };
+    // A kit or assembly can contain the part, so the match is not proven wrong.
+    // It needs disambiguating evidence and stays out of the ACTIVE stock.
+    return {
+      status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
+      reasons: [`AMBIGUOUS_KIT_OR_ASSEMBLY:${packaging.package_class}`],
+      offer: null,
+      evidence: { package_class: packaging.package_class }
+    };
   }
   if (packaging.is_multipack) reasons.push('MULTIPACK_LISTING_REVIEW');
 

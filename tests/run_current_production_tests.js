@@ -212,7 +212,9 @@ export const currentProductionSuites = [
   'tests/dual_market_expansion.test.js',
   'tests/de_international_parity.test.js',
   'tests/wave8m_sitemap_seo_analytics.test.js',
-  'tests/wave8n_autonomous_growth.test.js'
+  'tests/wave8n_autonomous_growth.test.js',
+  'tests/phase113_amazon_continuous_engine.test.js',
+  'tests/phase113a_amazon_continuous_admin.test.js'
 ];
 
 export const SUITE_DURATION_HINTS_MS = {

@@ -30,6 +30,12 @@ import {
 } from '../src/affiliate/AmazonContinuousSources.js';
 import { VerifiedOfferRegistry } from '../src/affiliate/VerifiedOfferRegistry.js';
 import { acquireBatchLock } from '../src/affiliate/AffiliateBatchLock.js';
+import {
+  getAmazonActiveOverlayPath,
+  getAmazonContinuousQueuePath,
+  getAmazonContinuousStatusPath,
+  resolveStorageRoot
+} from '../src/affiliate/AffiliateStoragePaths.js';
 
 const PART = '11230302016';
 const ASIN = 'B001OK9XF8';
@@ -120,6 +126,33 @@ test('technical match, wrong part, wrong product type, missing brand and missing
   const noDelivery = evaluateAmazonCandidate({ candidate: fullCandidate({ delivery_status: 'UNKNOWN' }), registry, env });
   assert.equal(noDelivery.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
   assert.deepEqual(noDelivery.reasons, ['MISSING_DELIVERY_PROOF']);
+});
+
+test('ambiguous part numbers and kits need evidence instead of a final rejection', () => {
+  const registry = { getOffer: () => null };
+  const multiple = evaluateAmazonCandidate({
+    candidate: fullCandidate({ product_title: 'Rotary filter 1123 030 2016 en 1123 030 2017 voor STIHL' }),
+    registry,
+    env
+  });
+  assert.equal(multiple.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
+  assert.deepEqual(multiple.reasons, ['AMBIGUOUS_MULTIPLE_PART_NUMBERS']);
+
+  const kit = evaluateAmazonCandidate({
+    candidate: fullCandidate({ product_title: 'Rotary tune-up kit 1123 030 2016 voor STIHL' }),
+    registry,
+    env
+  });
+  assert.equal(kit.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
+  assert.match(kit.reasons[0], /^AMBIGUOUS_KIT_OR_ASSEMBLY:/);
+
+  const setWithPlug = evaluateAmazonCandidate({
+    candidate: fullCandidate({ product_title: 'Luchtfilter voor Stihl FS120, vervanging 1123 030 2016, luchtfilter set met BPMR7A bougie benzine filter' }),
+    registry,
+    env
+  });
+  assert.equal(setWithPlug.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
+  assert.match(setWithPlug.reasons[0], /^AMBIGUOUS_KIT_OR_ASSEMBLY:/);
 });
 
 test('existing ACTIVE offer is recognised and never overwritten', () => {
@@ -367,6 +400,19 @@ test('a broken source does not stop the other sources', async () => {
   } finally {
     workspace.cleanup();
   }
+});
+
+test('the queue paths follow the persistent Render disk', () => {
+  const env = { RENDER_DISK_PATH: '/var/data' };
+  const storage = resolveStorageRoot(env, () => false);
+  assert.equal(storage.persistent, true);
+  assert.equal(storage.root, '/var/data');
+  assert.equal(storage.source, 'RENDER_DISK_PATH');
+  assert.equal(getAmazonContinuousQueuePath(env, () => false), '/var/data/affiliate/amazon_continuous_queue.json');
+  assert.equal(getAmazonContinuousStatusPath(env, () => false), '/var/data/affiliate/amazon_continuous_status.json');
+  assert.equal(getAmazonActiveOverlayPath(env, () => false), '/var/data/affiliate/amazon_active_overlay.json');
+  const fallback = resolveStorageRoot({}, () => false);
+  assert.equal(fallback.persistent, false, 'without a persistent disk the engine must report a non-persistent path');
 });
 
 test('title matching is exact and formatted numbers are accepted', () => {

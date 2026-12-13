@@ -80,6 +80,26 @@ Protected overview: `GET /intern/amazon-continuous` with
 `INTERNAL_DASHBOARD_KEY`, `ADMIN_AUDIT_KEY` or `ADMIN_KEY`. Actions:
 `POST /intern/amazon-continuous?action=pause|resume|kill-on|kill-off|run-once`.
 
+## Review, preflight and pilot (phase 113A)
+
+```bash
+# Reproducible review of the archived candidates (ready list + rejected list)
+node scripts/phase113a_review_candidates.mjs
+
+# Production prerequisites: storage, write rights, lock, registry, overlay,
+# admin key presence, scheduler flags, queue checkpoint
+node scripts/phase113a_preflight.mjs
+```
+
+The review writes `output/phase113a/phase113a_candidate_review.json`,
+`PHASE113A_READY_CANDIDATES.md` and `PHASE113A_REJECTED_REVIEW.md`. It never
+writes the queue, the registry or the overlay.
+
+Rejection policy: only a proven wrong part number or a complete machine stays
+`REJECTED`. An ambiguous title (several part numbers), a kit or assembly and a
+quantity contradiction return to `NEEDS_EVIDENCE` with a reason. They never
+activate without new evidence.
+
 ## Limits
 
 - One candidate per cycle and one worker at a time.
