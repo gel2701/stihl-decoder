@@ -540,11 +540,12 @@ export function summarizeAnalyticsRows(rows = [], options = {}) {
     maintenance_added: countRealType(EVENT_TYPES.MAINTENANCE_ADDED)
   };
 
-  return {
+  const hasConfirmedReport = ledgerSummary.reports_imported > 0;
+  const summary = {
     schema_version: 'wave9a-analytics-summary-v3',
     generatedAt: new Date(nowMs).toISOString(),
-    revenue_status: ledgerSummary.reports_imported > 0 ? 'MEASURED_CONFIRMED_REPORT' : 'OUTBOUND_CLICK_UNCONFIRMED',
-    revenue_note: ledgerSummary.reports_imported > 0
+    revenue_status: 'OUTBOUND_CLICK_UNCONFIRMED',
+    revenue_note: hasConfirmedReport
       ? 'Bevestigde verkopen en commissies zijn uitsluitend afkomstig uit gededupliceerde Amazon Associates / eBay EPN CSV-importen; uitgaande klikken gelden nooit als verkoop.'
       : 'Uitgaande kliks zijn nog niet bevestigde commissies; geen PII opgeslagen.',
     organic_visitors: {
@@ -608,6 +609,10 @@ export function summarizeAnalyticsRows(rows = [], options = {}) {
       top_pages_with_ctr: pageCtrBreakdown
     }
   };
+  if (hasConfirmedReport) {
+    summary.revenue_status = 'MEASURED_CONFIRMED_REPORT';
+  }
+  return summary;
 }
 
 /**
