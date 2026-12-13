@@ -60,7 +60,7 @@ jobs:
   dual-market-nl-de:
     name: dual-market-nl-de
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     env:
       EBAY_ENABLED: 'true'
       EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
@@ -73,6 +73,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
+          persist-credentials: false
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
@@ -154,11 +155,14 @@ jobs:
         with:
           app-id: ${{ vars.AUTONOMOUS_APP_ID }}
           private-key: ${{ secrets.AUTONOMOUS_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
 
       - name: Open PR with lossless rebase & optional post-CI autonomous release (No Codex Review)
         if: (github.event_name == 'schedule' || inputs.create_pr) && success()
         env:
-          HAS_CUSTOM_TOKEN: ${{ (steps.app_token.outputs.token != '' || secrets.AUTONOMOUS_PR_TOKEN != '') && 'true' || 'false' }}
+          APP_TOKEN: ${{ steps.app_token.outputs.token }}
+          PAT_TOKEN: ${{ secrets.AUTONOMOUS_PR_TOKEN }}
           GH_TOKEN: ${{ steps.app_token.outputs.token || secrets.AUTONOMOUS_PR_TOKEN || github.token }}
         run: |
           set -Eeuo pipefail
@@ -189,7 +193,10 @@ jobs:
               GIT_EDITOR=true git rebase --continue || { git rebase --abort; exit 1; }
             fi
 
-            if [ "$HAS_CUSTOM_TOKEN" = "true" ]; then
+            HAS_CUSTOM_TOKEN="false"
+            if [ -n "${APP_TOKEN:-}" ] || [ -n "${PAT_TOKEN:-}" ]; then
+              HAS_CUSTOM_TOKEN="true"
+              git config --unset-all http.https://github.com/.extraheader || true
               git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
             fi
             git push -u origin "$BRANCH" --force-with-lease
