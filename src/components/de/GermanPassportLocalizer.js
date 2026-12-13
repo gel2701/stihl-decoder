@@ -201,6 +201,8 @@ const PASSPORT_HUB_REPLACEMENTS = [
   ["'📄 Paspoort bekijken'", "'📄 Pass ansehen'"],
   ["'➕ Serienummer toevoegen'", "'➕ Seriennummer hinzufügen'"],
   ["'🛠️ Onderhoud'", "'🛠️ Wartung'"],
+  ["'🔧 Onderdelen'", "'🔧 Ersatzteile'"],
+  ['🔧 Onderdelen', '🔧 Ersatzteile'],
   ["'Kopieer SN'", "'SN kopieren'"],
   ["'SN gekopieerd ✓'", "'SN kopiert ✓'"],
   ["'Gekopieerd ✓'", "'Kopiert ✓'"],

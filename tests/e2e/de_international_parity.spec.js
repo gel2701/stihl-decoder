@@ -143,6 +143,7 @@ test.describe('Full International Machine & Serial Database Parity (NL <-> DE)',
     await expect(page.locator('#dossier-grid')).toContainText('STIHL MS 170');
     await expect(page.locator('#dossier-grid')).toContainText('Noch nicht hinzugefügt');
     expect(await page.locator('#dossier-grid a[href*="stopheling"]').count()).toBe(0);
+    await expect(page.locator('#dossier-grid a[href="/de/kettingzagen/ms-170/ersatzteile/"]')).toContainText('Ersatzteile');
     await page.locator('#dossier-grid button', { hasText: /Pass ansehen/i }).first().click();
     await expect(page.locator('#modal-passport')).toBeVisible();
     await page.click('#btn-close-passport');
@@ -151,6 +152,7 @@ test.describe('Full International Machine & Serial Database Parity (NL <-> DE)',
     await page.goto('/stihl-paspoort/');
     await expect(page.locator('#metric-machines-count')).toHaveText('1');
     await expect(page.locator('#dossier-grid')).toContainText('STIHL MS 170');
+    await expect(page.locator('#dossier-grid a[href="/kettingzagen/ms-170/onderdelen/"]')).toContainText('Onderdelen');
 
     // Switch back to DE and add serial number
     await page.goto('/de/maschinenpass/');
@@ -160,5 +162,30 @@ test.describe('Full International Machine & Serial Database Parity (NL <-> DE)',
     await page.fill('#input-enrich-serial-val', '184592301');
     await page.click('#form-enrich-serial button[type="submit"]');
     await expect(page.locator('#dossier-grid')).toContainText('184592301');
+  });
+
+  test('German part page and mobile Maschinenpass model-only PNG/PDF export convert to parts cleanly', async ({ page }) => {
+    const partRes = await page.goto('/de/ersatzteil/11300074100/');
+    expect(partRes.status()).toBe(200);
+    await expect(page.locator('h1')).toContainText('1130 007 4100');
+    await expect(page.locator('body')).toContainText('Offizielles STIHL Service Kit');
+    await expect(page.locator('a[href="/de/kettingzagen/ms-170/ersatzteile/"]')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Zum Maschinenpass →' })).toBeVisible();
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/de/maschinenpass/#maak=ms-261');
+    await expect(page.locator('#modal-model-passport')).toBeVisible();
+    await expect(page.locator('#model-passport-preview')).toContainText('STIHL MS 261');
+    await expect(page.locator('#btn-mp-parts-link')).toHaveAttribute('href', '/de/kettingzagen/ms-261/ersatzteile/');
+    await expect(page.locator('#btn-mp-parts-link')).toContainText('Ersatzteile');
+
+    const [pngDownload] = await Promise.all([
+      page.waitForEvent('download', { timeout: 30000 }),
+      page.click('#btn-mp-download')
+    ]);
+    expect(pngDownload.suggestedFilename()).toMatch(/\.png$/i);
+
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);
+    expect(overflow).toBe(false);
   });
 });

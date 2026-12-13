@@ -8,7 +8,7 @@ import { renderBreadcrumbsHtml } from './Breadcrumbs.js';
 import { getModelVerificationSummary } from '../canonicalData.js';
 import { SERVICE_KITS_REGISTRY } from '../data/serviceKitsRegistry.js';
 import { AffiliateOfferResolver } from '../affiliate/AffiliateOfferResolver.js';
-import { getSafeModelPath } from '../publicationRules.js';
+import { getSafeModelPath, getSafeCategorySlug } from '../publicationRules.js';
 import { PRIMARY_ORIGIN } from '../config.js';
 import { isDeIndexApproved } from '../i18n/dePublication.js';
 import { consolidateOffersForDisplay, getPartAffiliateOffers } from '../search/IntelligentPartsSearchEngine.js';
@@ -253,6 +253,7 @@ export function renderPassportHubHtml({ intent, database, baseUrl, seoMetaHtml, 
     slug: m.slug || m.id,
     name: m.model_name || m.name,
     category: m.category || 'Kettingzaag',
+    categorySlug: getSafeCategorySlug(m),
     series: m.series || m.seriesCode || null
   })).sort((a, b) => a.name.localeCompare(b.name));
 
@@ -454,7 +455,7 @@ ${topHeaderMarkup}
           <label for="select-model" class="sr-only">Beschikbaar STIHL-model</label>
           <select id="select-model" class="w-full bg-neutral-950 border border-neutral-700 rounded-xl px-3 py-2.5 text-white font-medium focus:outline-none focus:border-orange-500" required>
             <option value="">-- Selecteer model --</option>
-            ${modelOptions.map((m) => `<option value="${m.slug}" data-name="${m.name}" data-category="${m.category}" data-series="${m.series || ''}">STIHL ${m.name} (${m.category})</option>`).join('')}
+            ${modelOptions.map((m) => `<option value="${m.slug}" data-name="${m.name}" data-category="${m.category}" data-category-slug="${m.categorySlug}" data-series="${m.series || ''}">STIHL ${m.name} (${m.category})</option>`).join('')}
           </select>
         </div>
 
@@ -899,6 +900,7 @@ ${topHeaderMarkup}
         <div class="flex flex-wrap items-center gap-2">
           <button id="btn-mp-download" type="button" class="bg-neutral-800 hover:bg-neutral-700 text-neutral-200 font-bold px-3 py-2 rounded-xl text-xs cursor-pointer">💾 PNG downloaden</button>
           <button id="btn-mp-download-pdf" type="button" class="bg-neutral-800 hover:bg-neutral-700 text-neutral-200 font-bold px-3 py-2 rounded-xl text-xs cursor-pointer">📄 PDF downloaden</button>
+          <a id="btn-mp-parts-link" href="#" class="hidden bg-neutral-800 hover:bg-neutral-700 text-orange-300 border border-orange-500/40 font-bold px-3 py-2 rounded-xl text-xs no-underline inline-flex items-center gap-1">🔧 Onderdelen</a>
           <button id="btn-mp-save" type="button" class="bg-orange-600 hover:bg-orange-500 text-white font-bold px-3 py-2 rounded-xl text-xs cursor-pointer">➕ Voeg toe aan Mijn Machines</button>
         </div>
         <button id="btn-mp-close-bottom" type="button" class="px-4 py-2 bg-neutral-800 hover:bg-neutral-700 text-white font-bold rounded-xl cursor-pointer">Sluiten</button>
@@ -1370,6 +1372,15 @@ ${!isGermanLocale ? `    function bindPassportModalStopHeling(container, dossier
           }, 100);
         };
         actionsDiv.appendChild(maintBtn);
+
+        const partsHref = buildModelPartsHref(d.identity?.model_slug, d.identity?.category_slug || null);
+        if (partsHref) {
+          const partsLink = document.createElement('a');
+          partsLink.href = partsHref;
+          partsLink.className = 'bg-neutral-800 hover:bg-neutral-700 text-orange-300 border border-orange-500/30 text-2xs font-bold py-2 px-2.5 rounded-xl transition text-center whitespace-nowrap no-underline';
+          partsLink.textContent = '🔧 Onderdelen';
+          actionsDiv.appendChild(partsLink);
+        }
 
 ${!isGermanLocale ? `        if (!IS_GERMAN_LOCALE) {
           const stopHelingLink = document.createElement('a');
@@ -1870,8 +1881,20 @@ ${!isGermanLocale ? `        if (!IS_GERMAN_LOCALE) {
         slug: opt.value,
         name: opt.getAttribute('data-name') || opt.value,
         category: opt.getAttribute('data-category') || 'Kettingzaag',
+        categorySlug: opt.getAttribute('data-category-slug') || null,
         series: opt.getAttribute('data-series') || null
       };
+    }
+
+    function buildModelPartsHref(slug, fallbackCategorySlug) {
+      const cleanSlug = String(slug || '').trim();
+      if (!cleanSlug) return null;
+      const meta = readModelOption(cleanSlug);
+      const catSlug = String((meta && meta.categorySlug) || fallbackCategorySlug || '').trim();
+      if (!catSlug) return null;
+      return IS_GERMAN_LOCALE
+        ? ('/de/' + encodeURIComponent(catSlug) + '/' + encodeURIComponent(cleanSlug) + '/ersatzteile/')
+        : ('/' + encodeURIComponent(catSlug) + '/' + encodeURIComponent(cleanSlug) + '/onderdelen/');
     }
 
     function buildModelPassportDossier(values) {
@@ -1930,6 +1953,17 @@ ${!isGermanLocale ? `        if (!IS_GERMAN_LOCALE) {
       const transient = currentModelPassportInput();
       container.innerHTML = renderStihlPassportHtml(transient, null, { locale: PASSPORT_LOCALE });
       if (!IS_GERMAN_LOCALE) bindPassportModalStopHeling(container, activeModelPassport.dossier_id);
+      const mpPartsLink = document.getElementById('btn-mp-parts-link');
+      if (mpPartsLink) {
+        const partsHref = buildModelPartsHref(activeModelPassport?.identity?.model_slug, activeModelPassport?.identity?.category_slug || null);
+        if (partsHref) {
+          mpPartsLink.href = partsHref;
+          mpPartsLink.classList.remove('hidden');
+        } else {
+          mpPartsLink.href = '#';
+          mpPartsLink.classList.add('hidden');
+        }
+      }
     }
 
     function openModelPassport(dossier) {

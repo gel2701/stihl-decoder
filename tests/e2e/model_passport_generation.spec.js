@@ -159,5 +159,6 @@ test.describe('Model-only machine passport', () => {
     await page.waitForURL('**/de/maschinenpass/**');
     await expect(page.locator('#modal-model-passport')).toBeVisible();
     await expect(page.locator('#model-passport-preview')).toContainText('STIHL MS 260');
+    await expect(page.locator('#btn-mp-parts-link')).toHaveAttribute('href', '/de/kettingzagen/ms-260/ersatzteile/');
   });
 });
