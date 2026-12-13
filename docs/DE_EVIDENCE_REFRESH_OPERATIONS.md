@@ -297,6 +297,47 @@ due: een verversing op de meetdag zelf houdt dezelfde vervaldatum (12 december +
   oninbare records zodra de capaciteit niet meer toereikend is. Draai het commando
   bij elke run en minstens één keer per week.
 
+### DE-17 — dagelijkse bewaking zonder browser
+
+`.github/workflows/de-evidence-monitor.yml` draait dagelijks (05:10 UTC) en met de
+hand. De job start `scripts/de17_evidence_monitor.mjs`, dat de bestaande
+DE-16-planning doorrekent en één GitHub-issue bijwerkt.
+
+```bash
+npm run monitor:de17          # samenvatting in de terminal
+npm run monitor:de17 -- --json   # volledige meting
+npm run test:de17             # 9 contractchecks op de bewaking
+```
+
+Wat de job meldt: aantal geldige, verlopen en ontbrekende bewijzen, de dagelijkse
+capaciteit, de vervaldatums met het moment waarop ze ingepland staan en de marge,
+de onderdelen met één Duitse koopoptie, en de 155 kandidaten met hun cooldown.
+
+Wat de job niet doet: geen Amazon-pagina bezoeken, geen bewijs schrijven, geen
+datum verschuiven. De browsenrun blijft geassisteerd (`npm run queue:de16` plus
+de batch).
+
+Het issue wordt gevonden via een verborgen marker in de body, dus er komt nooit
+een tweede issue. Een commentaar verschijnt alleen als de alertstand verandert
+(`CAPACITY_OK|IDLE` → `…|DUE`, of een capaciteitstekort). Een rustige dag levert
+dus geen nieuwe melding op, alleen een bijgewerkte body.
+
+### DE-17 — waarom er geen nieuwe ASIN's bijkomen
+
+De 209 alternatieve listings uit DE-12/DE-13 (206 daarvan horen bij de 155
+kandidaten, 205 noemen het onderdeelnummer in de titel, 208 leveren volgens de
+vroegere meting in Duitsland) hebben **geen enkele onafhankelijke, niet-
+marktplaatsbron** die het ASIN noemt. Volgens AGENTS.md regel 4 is een
+markplaatstitel geen bewijs, dus zij blijven `NEEDS_EVIDENCE` /
+`ASIN_IDENTITY_UNVERIFIED`. Meten helpt daar niet: de Duitse levering is niet de
+ontbrekende schakel, de productidentiteit is dat.
+
+Een Duitse koopoptie voor zo'n onderdeel kan daarom alleen via een kanaal dat
+niet aan een ASIN-identiteit hangt: eBay.de met een geldig Duits
+leveringsbewijs. Die route vraagt eBay-credentials (`EBAY_CLIENT_ID`,
+`EBAY_CLIENT_SECRET`, `EBAY_EPN_CAMPAIGN_ID`); zonder die secrets meldt de
+bestaande run `BLOCKED_NO_CREDENTIALS` en wordt er niets geactiveerd.
+
 ## Indexatie
 
 `DE_INDEX_APPROVED` staat sinds DE-3/DE-4 **open** (`render.yaml` zet de vlag op
