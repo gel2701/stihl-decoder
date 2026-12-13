@@ -157,10 +157,12 @@ Dit is een lokale pilot, niet de productiepilot. Zie §8.
 
 ## 8. Wat niet is uitgevoerd en waarom
 
-1. **Render-uitrol.** De Render-integratie geeft `Unauthorized` op elke
-   API-aanroep. Daardoor kon ik de service, de omgevingsvariabelen
-   (`AMAZON_CONTINUOUS_ENABLED=true`) en de deploy niet instellen of
-   controleren. De productiepilot is daarom niet uitgevoerd.
+1. **Render-beheer.** De merge is automatisch gedeployed: productie meldt
+   `commit: c267b59…` op `main`. De Render-integratie geeft echter `Unauthorized`
+   op elke API-aanroep. Daardoor kon ik `AMAZON_CONTINUOUS_ENABLED=true` niet
+   zetten en de scheduler niet starten. Ook is er in productie geen
+   beheersleutel geconfigureerd: `/intern/amazon-continuous` geeft 503. De
+   productiepilot is daarom niet uitgevoerd.
 2. **Geen geautoriseerde discovery-bron.** Creators API-credentials,
    leveranciersfeed, SiteStripe-batch en bestaande-linkbestand ontbreken. Nieuwe
    ASIN's worden dus niet automatisch ontdekt. Dat wordt niet geclaimd.
@@ -176,11 +178,11 @@ automatische activatie staat uit, en de engine is zonder die variabele inert.
 |---|---|
 | Fase 113-code gecommit | **Ja** — `f95a68e`, daarna de Fase 113A-commit op deze branch |
 | PR-nummer | **#360** |
-| PR gemerged | **Nee** — groene CI op `5cff8c4`, merge volgt via de releasecoördinator |
-| Definitieve main-commit | **Nog geen** |
-| GitHub CI | **Groen** op `5cff8c4`: 6/6 contract-shards, `node-contract-tests`, `trust-audit` en `browser-e2e`. Shard 3 faalde eerst op `phase56p_mb_drive_expansion` (netwerkafhankelijke manual-cache met lege bytes); de herexecutie van die shard was groen. |
-| Render-deployment | **Geblokkeerd** — Render-API geeft `Unauthorized` |
-| Worker productie actief | **Nee** — geblokkeerd door dezelfde Render-toegang |
+| PR gemerged | **Ja** — squash-merge op 13 december 2026 |
+| Definitieve main-commit | **`c267b59af6ff617053f2a3ed6175167180e9cd66`** |
+| GitHub CI | **Groen** op de merge-head `f58363c`: 6/6 contract-shards, `node-contract-tests`, `trust-audit` en `browser-e2e`. Een eerdere ronde faalde op `phase56p_mb_drive_expansion` (netwerkafhankelijke manual-cache met lege bytes); de herexecutie van die shard was groen. Aan de tests is niets verzwakt. |
+| Render-deployment | **Gedeployed** — `/api/version` meldt `commit: c267b59…`, `branch: main`, `environment: production` |
+| Worker productie actief | **Nee** — `AMAZON_CONTINUOUS_ENABLED` is niet gezet; de Render-API geeft `Unauthorized`, dus ik kon de variabele niet zetten |
 | Automatische activatie | **Uit** — `AMAZON_CONTINUOUS_ACTIVATION_ENABLED` niet gezet |
 | Persistente opslag getest | **Ja, lokaal** — schrijven, lezen, lock en herstart; Render-schijf niet bevestigd |
 | Scheduler getest | **Nee in productie**; de cyclus zelf is tien keer via de CLI uitgevoerd |
@@ -194,7 +196,7 @@ automatische activatie staat uit, en de engine is zonder die variabele inert.
 | Checkpoint na herstart behouden | **Ja** |
 | Onbevoegde beheerverzoeken geblokkeerd | **Ja** — 401 zonder of met verkeerde sleutel, 503 zonder configuratie |
 | Nieuwe ACTIVE | **0** |
-| Openstaande blokkades | Render-API niet geautoriseerd; geen geautoriseerde live discovery-bron; PR en CI nog niet afgerond |
+| Openstaande blokkades | Render-API niet geautoriseerd (variabelen en scheduler niet te zetten); geen beheersleutel in productie, dus `/intern/amazon-continuous` geeft 503; geen geautoriseerde live discovery-bron; productiepilot niet uitgevoerd |
 
 ## 10. Wat de eigenaar nu moet doen
 
@@ -219,6 +221,10 @@ tests, één CI-ronde, squash-merge door de releasecoördinator.
   (`0478-111-9828-B must have non-trivial byte length`). Die suite haalt manuals
   van het netwerk; de cache kwam leeg terug. De suite is lokaal groen (41/41) en
   de herexecutie van shard 3 in CI was groen. Aan de tests is niets verzwakt.
-- De squash-merge-SHA op `main` staat in de laatste chatboodschap van deze fase.
-- Na de merge deployt Render automatisch vanaf `main`. De Render-omgevingsvariabele
-  `AMAZON_CONTINUOUS_ENABLED` kon niet worden gezet (zie §8).
+- Squash-merge-SHA op `main`: `c267b59af6ff617053f2a3ed6175167180e9cd66`.
+- Productie na de deploy: `/api/version` meldt dat commit `c267b59…` draait,
+  `/intern/amazon-continuous` geeft 503 (geen beheersleutel),
+  `/api/database-monitor/coverage.json` meldt 3.446 ACTIVE Amazon-aanbiedingen
+  over 2.171 unieke onderdelen vóór en na de release.
+- De Render-omgevingsvariabele `AMAZON_CONTINUOUS_ENABLED` kon niet worden gezet
+  (zie §8).
