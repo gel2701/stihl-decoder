@@ -17,6 +17,7 @@ import { fileURLToPath } from 'url';
 import { PartNormalizer } from '../parts/PartNormalizer.js';
 import { evaluateMarketShipping, readMarketShippingFact } from './MarketContext.js';
 import { TwoGateVerifier, VALID_OFFER_STATUSES, classifyPackagingFromText } from './TwoGateVerifier.js';
+import { getAmazonActiveOverlayPath } from './AffiliateStoragePaths.js';
 import {
   AMAZON_MATCH_TYPES,
   COMMERCIAL_TIERS,
@@ -216,9 +217,10 @@ export class VerifiedOfferRegistry {
       : (process.env.AMAZON_PILOT_ACTIVE_PARTS
           ? new Set(process.env.AMAZON_PILOT_ACTIVE_PARTS.split(',').map(s => PartNormalizer.normalizePartNumber(s.trim())).filter(Boolean))
           : null);
+    this.overlayPath = options.overlayPath || null;
     this.offers = new OfferMap(); // compositeKey -> record (with normPart fallback lookup)
     this.partIndex = new Map(); // normPart -> Array<record>
-    this._loadedFileState = null; // { filePath, mtimeMs, size, productionActivationAllowed }
+    this._loadedFileState = null; // { filePath, mtimeMs, size, overlayMtimeMs, overlaySize, productionActivationAllowed }
   }
 
   /**
@@ -1260,12 +1262,20 @@ export class VerifiedOfferRegistry {
       const targetPath = path.resolve(filePath);
       if (fs.existsSync(targetPath)) {
         const stat = fs.statSync(targetPath);
+        // Phase 113: the continuous engine writes proven ACTIVE offers to a
+        // persistent overlay. It is part of the load state, so a new activation
+        // is picked up without a restart and an unchanged file is not re-read.
+        const overlayPath = path.resolve(options.overlayPath || this.overlayPath || getAmazonActiveOverlayPath());
+        let overlayStat = null;
+        try { overlayStat = fs.existsSync(overlayPath) ? fs.statSync(overlayPath) : null; } catch { overlayStat = null; }
         if (
           !options.force &&
           this._loadedFileState &&
           this._loadedFileState.filePath === targetPath &&
           this._loadedFileState.mtimeMs === stat.mtimeMs &&
           this._loadedFileState.size === stat.size &&
+          this._loadedFileState.overlayMtimeMs === (overlayStat ? overlayStat.mtimeMs : null) &&
+          this._loadedFileState.overlaySize === (overlayStat ? overlayStat.size : null) &&
           this._loadedFileState.productionActivationAllowed === this.productionActivationAllowed &&
           this.offers.size > 0
         ) {
@@ -1274,10 +1284,13 @@ export class VerifiedOfferRegistry {
         const raw = fs.readFileSync(targetPath, 'utf8');
         const doc = JSON.parse(raw);
         this.importRegistry(doc);
+        this.importActiveOverlay(overlayPath);
         this._loadedFileState = {
           filePath: targetPath,
           mtimeMs: stat.mtimeMs,
           size: stat.size,
+          overlayMtimeMs: overlayStat ? overlayStat.mtimeMs : null,
+          overlaySize: overlayStat ? overlayStat.size : null,
           productionActivationAllowed: this.productionActivationAllowed
         };
         return true;
@@ -1286,6 +1299,40 @@ export class VerifiedOfferRegistry {
       console.warn(`[VerifiedOfferRegistry] Warning loading registry from ${filePath}: ${err.message}`);
     }
     return false;
+  }
+
+  /**
+   * Phase 113 — add the runtime activations without touching the committed
+   * baseline. An overlay record is only added when the baseline has no ACTIVE
+   * record for the same part/marketplace/ASIN, it passes Two-Gate again, and
+   * production activation is allowed. Anything else is ignored, never promoted.
+   *
+   * @param {string} overlayPath
+   * @returns {{ imported: number, rejected: number }}
+   */
+  importActiveOverlay(overlayPath) {
+    const result = { imported: 0, rejected: 0 };
+    if (!this.productionActivationAllowed) return result;
+    let doc;
+    try {
+      if (!fs.existsSync(overlayPath)) return result;
+      doc = JSON.parse(fs.readFileSync(overlayPath, 'utf8'));
+    } catch {
+      return result;
+    }
+    if (!doc || !Array.isArray(doc.offers)) return result;
+    for (const item of doc.offers) {
+      if (!item || typeof item !== 'object') { result.rejected += 1; continue; }
+      const normPart = PartNormalizer.normalizePartNumber(item.part_number);
+      const mkt = (item.marketplace || 'amazon.nl').trim().toLowerCase();
+      const asin = (item.asin || '').trim().toUpperCase();
+      const existing = this.offers.get(`${normPart}:${mkt}:${asin}`);
+      if (existing && existing.status === 'ACTIVE') continue;
+      const registered = this.registerOffer({ ...item, status: 'ACTIVE' });
+      if (registered.success && registered.offer?.status === 'ACTIVE') result.imported += 1;
+      else result.rejected += 1;
+    }
+    return result;
   }
 
   /**

@@ -81,6 +81,8 @@
     "audit:de4c": "node scripts/de4c_evidence_audit.mjs",
     "refresh:de4c": "node scripts/de4c_refresh_de_evidence.mjs",
     "test:de4c": "node tests/de4c_german_durability.test.js",
+    "amazon:continuous": "node scripts/phase113_amazon_continuous_worker.mjs --once",
+    "amazon:continuous:status": "node scripts/phase113_amazon_continuous_worker.mjs --status",
     "amazon:de1:inventory": "node scripts/amazon_de1_inventory.mjs",
     "amazon:de1:activate": "node scripts/amazon_de1_activate.mjs",
     "test:amazon:de1": "node tests/amazon_de1_german_activation.test.js"

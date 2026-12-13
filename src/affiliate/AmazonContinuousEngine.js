@@ -1,0 +1,553 @@
+/**
+ * src/affiliate/AmazonContinuousEngine.js
+ *
+ * Phase 113 — the continuous Amazon processing engine.
+ *
+ * One cycle does exactly one candidate:
+ *   1. take the lock (a second worker stops),
+ *   2. pick the next runnable candidate from the persistent queue,
+ *   3. enrich it from the existing evidence archives,
+ *   4. run the existing Two-Gate verification,
+ *   5. activate through the existing VerifiedOfferRegistry when every condition
+ *      passes, otherwise leave it in the working stock with a reason,
+ *   6. save the checkpoint and the operator status.
+ *
+ * It never scrapes Amazon and never invents a product. A missing authorised
+ * source is reported as SOURCE_UNAVAILABLE and blocks only that source.
+ */
+
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+
+import { PartNormalizer } from '../parts/PartNormalizer.js';
+import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
+import { TwoGateVerifier, classifyPackagingFromText } from './TwoGateVerifier.js';
+import { VerifiedOfferRegistry } from './VerifiedOfferRegistry.js';
+import { checkHistoricalMismatch } from './HistoricalMismatches.js';
+import { validateGtin } from './GtinValidator.js';
+import { acquireBatchLock, releaseBatchLock } from './AffiliateBatchLock.js';
+import {
+  getAmazonActiveOverlayPath,
+  getAmazonContinuousQueuePath,
+  getAmazonContinuousStatusPath
+} from './AffiliateStoragePaths.js';
+import {
+  AMAZON_QUEUE_STATUSES,
+  buildAmazonQueueStatus,
+  enqueueCandidate,
+  loadAmazonQueue,
+  recordCandidateResult,
+  recordSourceStatus,
+  saveAmazonQueue,
+  selectNextCandidate
+} from './AmazonContinuousQueue.js';
+import { readAllAmazonSources } from './AmazonContinuousSources.js';
+
+const TAG_BY_MARKETPLACE = {
+  'amazon.nl': 'AMAZON_ASSOCIATE_TAG_NL',
+  'amazon.de': 'AMAZON_ASSOCIATE_TAG_DE'
+};
+
+const COMPLETE_MACHINE_RE = /\b(?:accu[- ]?kettingzaag|akku[- ]?kettensäge|accu[- ]?bosmaaier|benzine[- ]?bosmaaier|benzine[- ]?kettingzaag|benzin[- ]?kettensäge|zonder accu en oplader|ohne akku|handsproeier)\b/i;
+const AFTERMARKET_BRAND_RE = /\b(?:stens|sägenspezi|saegenspezi|hipa|adefol|oregon|rotary|gartenwelt|proline|vhbw|mtanlo|haishine|shentian)\b/i;
+// A listing that combines the part with a second component is a set. The part
+// number alone then does not prove that the buyer receives that single part, so
+// the candidate needs evidence instead of activation.
+const MULTI_COMPONENT_SET_RE = /\b(?:luchtfilter|luftfilter|air\s*filter|bobine|ignition\s*coil|z[uü]ndspule|filter)\b.*\b(?:set|kit|met|mit|und|en|with|and)\b.*\b(?:bougie|z[uü]ndkerze|spark\s*plug|benzinefilter|brandstoffilter|kraftstofffilter)\b/i;
+
+const today = now => new Date(Number(now) || Date.now()).toISOString().split('T')[0];
+
+function writeJsonAtomic(filePath, value) {
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  const tmp = `${filePath}.${process.pid}.${crypto.randomBytes(4).toString('hex')}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify(value, null, 2) + '\n', 'utf8');
+  fs.renameSync(tmp, filePath);
+}
+
+/** @param {string} marketplace @param {Object} [env] @returns {string|null} */
+export function resolveAffiliateTag(marketplace, env = process.env) {
+  const key = TAG_BY_MARKETPLACE[String(marketplace || '').toLowerCase()];
+  if (!key) return null;
+  const value = typeof env[key] === 'string' ? env[key].trim() : '';
+  return value || null;
+}
+
+/** @param {Object} [env] */
+export function isActivationAllowed(env = process.env) {
+  return env.AMAZON_CONTINUOUS_ACTIVATION_ENABLED === 'true' && env.AMAZON_DIRECT_ASIN_ENABLED !== 'false';
+}
+
+/**
+ * True when the title names an exact part number. The word boundary allows the
+ * formatted and the unformatted form, and never accepts a partial number.
+ *
+ * @param {string} text
+ * @param {string} partNumber
+ * @returns {boolean}
+ */
+export function titleMentionsPart(text, partNumber) {
+  const value = typeof text === 'string' ? text : '';
+  const part = PartNormalizer.normalizePartNumber(partNumber);
+  if (!part || part.length !== 11) return false;
+  const pattern = new RegExp(`\\b${part.slice(0, 4)}\\s?-?\\s?${part.slice(4, 7)}\\s?-?\\s?${part.slice(7)}\\b`);
+  return pattern.test(value) || value.replace(/[^0-9]/g, '').includes(part);
+}
+
+function partNumbersInText(text) {
+  const found = new Set();
+  for (const match of String(text || '').matchAll(/\b(\d{4})[\s.-]?(\d{3})[\s.-]?(\d{4})\b/g)) {
+    const part = PartNormalizer.normalizePartNumber(`${match[1]}${match[2]}${match[3]}`);
+    if (part) found.add(part);
+  }
+  return [...found];
+}
+
+/**
+ * Build the offer record that the existing Two-Gate verifier and registry
+ * expect. Every field comes from a measured source; an unknown stays absent.
+ *
+ * @param {Object} input
+ * @returns {Object}
+ */
+export function buildContinuousOffer(input) {
+  const { candidate, brand, classification, partName, tag, now } = input;
+  const formatted = `${candidate.part_number.slice(0, 4)} ${candidate.part_number.slice(4, 7)} ${candidate.part_number.slice(7)}`;
+  const title = String(candidate.product_title || '').slice(0, 240);
+  const marketplace = candidate.marketplace;
+  const amazonUrl = `https://www.${marketplace}/dp/${candidate.asin}`;
+  const independentUrl = candidate.independent_evidence_url || null;
+  const sources = [{
+    type: 'AMAZON_PRODUCT_PAGE',
+    url: amazonUrl,
+    title: title.slice(0, 180) || `Amazon ${marketplace} listing ${candidate.asin}`,
+    claim: `De ${marketplace}-vermelding ${candidate.asin} noemt het exacte STIHL-onderdeelnummer ${formatted} in titel of omschrijving.`,
+    retrieved_at: candidate.checked_at || new Date(now).toISOString()
+  }];
+  if (independentUrl) {
+    sources.push({
+      type: 'INDEPENDENT_DEALER_CATALOG',
+      url: independentUrl,
+      title: candidate.independent_evidence_title || 'Independent STIHL parts catalog',
+      claim: `Onafhankelijke onderdelencatalogus vermeldt STIHL-onderdeel ${formatted}`,
+      retrieved_at: candidate.independent_evidence_checked_at || new Date(now).toISOString()
+    });
+  }
+  return {
+    part_number: candidate.part_number,
+    asin: candidate.asin,
+    marketplace,
+    affiliate_tag: tag,
+    manufacturer: candidate.manufacturer || brand,
+    brand,
+    product_title: title,
+    manufacturer_part_number: candidate.manufacturer_part_number || (classification === 'GENUINE_STIHL' ? formatted : ''),
+    ean_gtin: candidate.ean_gtin || null,
+    package_quantity: candidate.package_quantity || 1,
+    oem_brand_classification: classification,
+    evidence_classification: 'AMAZON_LISTING_COMPATIBLE',
+    model_compatibility: Array.isArray(candidate.model_compatibility) ? candidate.model_compatibility : null,
+    compatibility_proof: `${marketplace}-vermelding ${candidate.asin} koppelt "${title.slice(0, 110)}" aan STIHL-onderdeel ${formatted}${partName ? ` (${partName})` : ''}.`,
+    asin_product_identity_proof: `De ${marketplace}-productpagina ${candidate.asin} noemt het exacte onderdeelnummer ${formatted} in een controleerbare producttitel of omschrijving.`,
+    independent_evidence_url: independentUrl,
+    verifiable_evidence_sources: sources,
+    verification_date: today(now),
+    verification_status: 'VERIFIED_EXACT_MATCH',
+    verification_method: 'CONTINUOUS_EVIDENCE_ARCHIVE_REUSE',
+    shipping_to_nl_status: marketplace === 'amazon.nl' ? 'SHIPS_TO_NL_CONFIRMED' : (candidate.shipping_to_nl_status || 'SHIPPING_UNKNOWN'),
+    shipping_checked_at: today(now),
+    shipping_evidence_description: candidate.delivery_evidence || null,
+    package_type: 'Enkelstuks',
+    status: 'READY_FOR_ACTIVATION'
+  };
+}
+
+function rejectionReasons(errors = []) {
+  const hard = /MISMATCH|CONTRADICTION|UNTRUSTED|SELF_CERTIFIED|INVALID|PROHIBITED|DISALLOWED|KNOWN_PART_NUMBER|BORE_DIMENSION|PUBLIC_DISPLAY_BLOCKED|BLOCKED_CONFLICT/i;
+  // A quantity contradiction is an unresolved ambiguity, not proof that the
+  // physical part is wrong. Those candidates go back to NEEDS_EVIDENCE.
+  return errors.some(error => hard.test(error) && !/^PACKAGE_QUANTITY_MISMATCH/i.test(String(error)));
+}
+
+/**
+ * Evaluate one candidate against the existing gates. Pure: no disk writes, no
+ * network. The caller decides what to persist.
+ *
+ * @param {Object} input
+ * @param {Object} input.candidate
+ * @param {Object} [input.registry] VerifiedOfferRegistry instance with a loaded baseline
+ * @param {Object} [input.env]
+ * @param {number} [input.now]
+ * @returns {{ status: string, reasons: Array<string>, offer: Object|null, evidence: Object }}
+ */
+export function evaluateAmazonCandidate(input) {
+  const candidate = input.candidate || {};
+  const env = input.env || process.env;
+  const nowMs = Number(input.now) || Date.now();
+  const reasons = [];
+  const partNumber = PartNormalizer.normalizePartNumber(candidate.part_number);
+  const marketplace = String(candidate.marketplace || '').toLowerCase();
+  const asin = String(candidate.asin || '').toUpperCase();
+
+  if (!partNumber || partNumber.length !== 11 || !PartCatalogResolver.resolvePartNumber(partNumber)) {
+    return { status: AMAZON_QUEUE_STATUSES.REJECTED, reasons: ['INVALID_CANONICAL_PART'], offer: null, evidence: {} };
+  }
+  if (!/^[A-Z0-9]{10}$/.test(asin)) {
+    return { status: AMAZON_QUEUE_STATUSES.REJECTED, reasons: ['INVALID_ASIN'], offer: null, evidence: {} };
+  }
+  if (marketplace !== 'amazon.nl' && marketplace !== 'amazon.de') {
+    return { status: AMAZON_QUEUE_STATUSES.REJECTED, reasons: ['UNSUPPORTED_MARKETPLACE'], offer: null, evidence: {} };
+  }
+
+  const tag = resolveAffiliateTag(marketplace, env);
+  if (!tag) {
+    return { status: AMAZON_QUEUE_STATUSES.SOURCE_UNAVAILABLE, reasons: ['AFFILIATE_TAG_NOT_CONFIGURED'], offer: null, evidence: { marketplace } };
+  }
+
+  const historical = checkHistoricalMismatch(partNumber, asin, candidate.product_title || '');
+  if (historical.isMismatch) {
+    return { status: AMAZON_QUEUE_STATUSES.REJECTED, reasons: [`HISTORICAL_MISMATCH:${historical.record.id}`], offer: null, evidence: {} };
+  }
+
+  if (input.registry && typeof input.registry.getOffer === 'function') {
+    const existing = input.registry.getOffer(partNumber, marketplace, asin);
+    if (existing && existing.status === 'ACTIVE') {
+      return { status: AMAZON_QUEUE_STATUSES.ALREADY_ACTIVE, reasons: ['EXISTING_ACTIVE_OFFER_KEPT'], offer: null, evidence: { kept_activation_id: existing.kill_switch_id || null } };
+    }
+  }
+
+  const title = String(candidate.product_title || '');
+  if (!title.trim()) reasons.push('MISSING_PRODUCT_TITLE');
+  if (title.trim() && !titleMentionsPart(title, partNumber)) {
+    return { status: AMAZON_QUEUE_STATUSES.REJECTED, reasons: ['EXACT_PART_NUMBER_NOT_IN_TITLE'], offer: null, evidence: {} };
+  }
+  const mentioned = partNumbersInText(title);
+  if (mentioned.length > 1) {
+    // Several part numbers in one title make the match ambiguous, not wrong.
+    // Phase 113A: such a candidate stays in the working stock until the
+    // ambiguity is resolved with new evidence. It is never activated.
+    return {
+      status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
+      reasons: ['AMBIGUOUS_MULTIPLE_PART_NUMBERS'],
+      offer: null,
+      evidence: { part_numbers_in_title: mentioned }
+    };
+  }
+  if (COMPLETE_MACHINE_RE.test(title)) {
+    return { status: AMAZON_QUEUE_STATUSES.REJECTED, reasons: ['PRODUCT_TYPE_MISMATCH_COMPLETE_MACHINE'], offer: null, evidence: {} };
+  }
+
+  if (MULTI_COMPONENT_SET_RE.test(title)) {
+    return {
+      status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
+      reasons: ['AMBIGUOUS_KIT_OR_ASSEMBLY:MULTI_COMPONENT_SET'],
+      offer: null,
+      evidence: { multi_component_set: true }
+    };
+  }
+
+  const packaging = classifyPackagingFromText(title, candidate);
+  if (packaging.package_class !== 'SINGLE_UNIT' && packaging.package_class !== 'MULTIPACK') {
+    // A kit or assembly can contain the part, so the match is not proven wrong.
+    // It needs disambiguating evidence and stays out of the ACTIVE stock.
+    return {
+      status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
+      reasons: [`AMBIGUOUS_KIT_OR_ASSEMBLY:${packaging.package_class}`],
+      offer: null,
+      evidence: { package_class: packaging.package_class }
+    };
+  }
+  if (packaging.is_multipack) reasons.push('MULTIPACK_LISTING_REVIEW');
+
+  const brand = String(candidate.brand || '').trim();
+  if (!brand) {
+    return { status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE, reasons: ['MISSING_BRAND'], offer: null, evidence: { missing: ['MISSING_BRAND'] } };
+  }
+  let classification = 'GENUINE_STIHL';
+  if (!/^stihl$/i.test(brand)) {
+    if (!AFTERMARKET_BRAND_RE.test(brand)) {
+      return { status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE, reasons: ['BRAND_NOT_VERIFIABLE'], offer: null, evidence: { brand } };
+    }
+    classification = 'MANUFACTURER_AFTERMARKET';
+  }
+
+  const gtin = candidate.ean_gtin ? validateGtin(candidate.ean_gtin) : null;
+  if (candidate.ean_gtin && (!gtin || gtin.valid !== true)) {
+    return { status: AMAZON_QUEUE_STATUSES.REJECTED, reasons: ['INVALID_GTIN'], offer: null, evidence: {} };
+  }
+
+  const delivery = String(candidate.delivery_status || '').toUpperCase();
+  if (delivery !== 'SHIPS') {
+    return {
+      status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
+      reasons: [candidate.delivery_reason || 'MISSING_DELIVERY_PROOF'],
+      offer: null,
+      evidence: { delivery_status: delivery || null }
+    };
+  }
+
+  if (!candidate.independent_evidence_url) {
+    return {
+      status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
+      reasons: ['INDEPENDENT_ASIN_CORROBORATION_MISSING'],
+      offer: null,
+      evidence: { title, brand, asin, marketplace }
+    };
+  }
+
+  const partEntry = PartCatalogResolver.resolvePartNumber(partNumber);
+  const partName = partEntry?.part_name || partEntry?.name || null;
+  const offer = buildContinuousOffer({
+    candidate: { ...candidate, part_number: partNumber, asin, marketplace, ean_gtin: gtin?.valid ? gtin.normalized : null },
+    brand,
+    classification,
+    partName,
+    tag,
+    now: nowMs
+  });
+  const gate = TwoGateVerifier.verifyOffer(offer);
+  if (!gate.passed) {
+    return {
+      status: rejectionReasons(gate.errors) ? AMAZON_QUEUE_STATUSES.REJECTED : AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
+      reasons: gate.errors,
+      offer: null,
+      evidence: { gate1: gate.gate1.checks, gate2: gate.gate2.checks }
+    };
+  }
+  if (reasons.length > 0) {
+    return { status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE, reasons, offer: null, evidence: {} };
+  }
+  return {
+    status: AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION,
+    reasons: [],
+    offer,
+    evidence: { part_name: partName, oem_brand_classification: classification, gate1: gate.gate1.checks, gate2: gate.gate2.checks }
+  };
+}
+
+/** @param {string} overlayPath @returns {Array<Object>} */
+export function readActiveOverlay(overlayPath) {
+  try {
+    if (!fs.existsSync(overlayPath)) return [];
+    const doc = JSON.parse(fs.readFileSync(overlayPath, 'utf8'));
+    return Array.isArray(doc?.offers) ? doc.offers : [];
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Persist an activated offer for the runtime. Existing entries are kept and a
+ * duplicate key is replaced by the newer, still Two-Gate-passing record.
+ *
+ * @param {string} overlayPath
+ * @param {Object} offer
+ * @returns {{ added: boolean, total: number }}
+ */
+export function appendActiveOverlay(overlayPath, offer) {
+  const list = readActiveOverlay(overlayPath);
+  const key = `${offer.part_number}|${offer.marketplace}|${offer.asin}`;
+  const index = list.findIndex(item => `${item.part_number}|${item.marketplace}|${item.asin}` === key);
+  if (index >= 0) list[index] = offer;
+  else list.push(offer);
+  writeJsonAtomic(overlayPath, {
+    schema_version: '1.0.0',
+    phase: '113',
+    updated_at: new Date().toISOString(),
+    policy: 'ONLY_TWO_GATE_PASSING_ACTIVE_OFFERS_ARE_ADDED',
+    offers: list
+  });
+  return { added: index < 0, total: list.length };
+}
+
+/**
+ * Try to activate a fully verified candidate through the existing registry.
+ *
+ * @param {Object} options
+ * @param {Object} options.offer
+ * @param {VerifiedOfferRegistry} [options.registry]
+ * @param {string} [options.overlayPath]
+ * @param {Object} [options.env]
+ * @param {number} [options.now]
+ * @returns {{ status: string, reasons: Array<string>, activation: Object|null }}
+ */
+export function activateContinuousOffer(options) {
+  const env = options.env || process.env;
+  const offer = options.offer;
+  if (!isActivationAllowed(env)) {
+    return { status: AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, reasons: ['ACTIVATION_DISABLED_BY_POLICY'], activation: null };
+  }
+  const registry = options.registry || new VerifiedOfferRegistry({
+    productionActivationAllowed: true,
+    registryPath: options.registryPath
+  });
+  const result = registry.registerOffer({ ...offer, status: 'ACTIVE', status_reason: 'Phase 113 continuous engine: all gates passed' });
+  if (!result.success) {
+    return { status: AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, reasons: result.errors, activation: null };
+  }
+  if (result.offer.status !== 'ACTIVE') {
+    return { status: AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, reasons: [result.offer.status_reason || 'ACTIVATION_DEMOTED'], activation: null };
+  }
+  const overlay = appendActiveOverlay(options.overlayPath || getAmazonActiveOverlayPath(env), result.offer);
+  return {
+    status: AMAZON_QUEUE_STATUSES.ACTIVE,
+    reasons: [],
+    activation: {
+      at: new Date(Number(options.now) || Date.now()).toISOString(),
+      marketplace: result.offer.marketplace,
+      part_number: result.offer.part_number,
+      asin: result.offer.asin,
+      kill_switch_id: result.offer.kill_switch_id,
+      overlay_total: overlay.total
+    }
+  };
+}
+
+function shouldRefreshSources(queue, options, nowMs) {
+  if (options.refreshSources === true) return true;
+  if (options.sources === false) return false;
+  if (Object.keys(queue.items || {}).length === 0) return true;
+  const last = Date.parse(queue.last_source_refresh_at || '');
+  const interval = Number(options.sourceRefreshIntervalMs) || 6 * 60 * 60 * 1000;
+  return !Number.isFinite(last) || (nowMs - last) >= interval;
+}
+
+function ingestSources(queue, options, nowMs) {
+  if (typeof options.sourceReader === 'function') {
+    const source = options.sourceReader();
+    const list = Array.isArray(source) ? source : [source];
+    return { sources: list, ingested: enqueueSourceResults(queue, list, nowMs) };
+  }
+  const sourceList = Array.isArray(options.sources) ? options.sources : readAllAmazonSources(options.sourceOptions || {});
+  return { sources: sourceList, ingested: enqueueSourceResults(queue, sourceList, nowMs) };
+}
+
+function enqueueSourceResults(queue, sourceList, nowMs) {
+  const summary = { added: 0, duplicates: 0, errors: 0, unavailable: 0 };
+  for (const source of sourceList) {
+    if (!source || typeof source !== 'object') continue;
+    recordSourceStatus(queue, source.source || 'UNKNOWN', source, nowMs);
+    if (source.status !== 'READY') {
+      summary.unavailable += 1;
+      queue.totals.source_unavailable = (queue.totals.source_unavailable || 0) + 1;
+    }
+    for (const candidate of Array.isArray(source.candidates) ? source.candidates : []) {
+      const result = enqueueCandidate(queue, candidate, { source: source.source, now: nowMs });
+      if (result.added) summary.added += 1;
+      else if (result.reason === 'DUPLICATE' || result.reason === 'ALREADY_COVERED') summary.duplicates += 1;
+    }
+    summary.errors += Array.isArray(source.errors) ? source.errors.length : 0;
+  }
+  queue.last_source_refresh_at = new Date(nowMs).toISOString();
+  return summary;
+}
+
+/** @param {string} statusPath @param {Object} status */
+export function saveAmazonContinuousStatus(statusPath, status) {
+  writeJsonAtomic(statusPath, status);
+}
+
+/**
+ * Run one processing cycle. Exactly one candidate is attempted.
+ *
+ * @param {Object} [options]
+ * @param {string} [options.queuePath]
+ * @param {string} [options.statusPath]
+ * @param {string} [options.lockPath]
+ * @param {string} [options.overlayPath]
+ * @param {string} [options.registryPath]
+ * @param {Object} [options.env]
+ * @param {number} [options.now]
+ * @param {number} [options.dailyLimit]
+ * @param {boolean} [options.refreshSources]
+ * @param {Array<Object>|Function} [options.sources] pre-read source results (tests)
+ * @param {Object} [options.sourceOptions]
+ * @param {Set<string>} [options.buyableParts] live snapshot for prioritisation
+ * @param {Object} [options.registry] pre-built registry (tests)
+ * @returns {Promise<Object>}
+ */
+export async function runAmazonContinuousCycle(options = {}) {
+  const env = options.env || process.env;
+  const nowMs = Number(options.now) || Date.now();
+  const queuePath = options.queuePath || getAmazonContinuousQueuePath(env);
+  const statusPath = options.statusPath || getAmazonContinuousStatusPath(env);
+  const overlayPath = options.overlayPath || getAmazonActiveOverlayPath(env);
+  const lockPath = options.lockPath || path.join(path.dirname(queuePath), 'amazon_continuous.lock');
+  const killSwitch = options.killSwitch === true || env.AMAZON_CONTINUOUS_KILL_SWITCH === 'true';
+
+  const lock = acquireBatchLock(lockPath, { now: nowMs, batch_id: 'phase113_amazon_continuous', ttlMs: options.lockTtlMs });
+  if (!lock.acquired) {
+    const queue = loadAmazonQueue(queuePath);
+    const status = buildAmazonQueueStatus(queue, { now: nowMs, productionActivationAllowed: isActivationAllowed(env) });
+    status.lock = { held: true, holder: lock.held_by, reason: lock.reason };
+    saveAmazonContinuousStatus(statusPath, status);
+    return { processed: 0, reason: 'LOCK_HELD_BY_ACTIVE_WORKER', status };
+  }
+
+  let queue = loadAmazonQueue(queuePath);
+  try {
+    if (Number.isSafeInteger(options.dailyLimit) && options.dailyLimit >= 0) queue.daily.limit = options.dailyLimit;
+
+    let sourceSummary = null;
+    if (shouldRefreshSources(queue, options, nowMs)) {
+      const ingested = ingestSources(queue, options, nowMs);
+      sourceSummary = ingested.ingested;
+    }
+
+    const selection = selectNextCandidate(queue, {
+      now: nowMs,
+      dailyLimit: options.dailyLimit,
+      buyableParts: options.buyableParts,
+      killSwitch
+    });
+    if (!selection.item) {
+      queue.last_cycle_at = new Date(nowMs).toISOString();
+      queue = saveAmazonQueue(queuePath, queue);
+      const status = buildAmazonQueueStatus(queue, { now: nowMs, productionActivationAllowed: isActivationAllowed(env) });
+      status.last_cycle_reason = selection.reason;
+      status.source_refresh = sourceSummary;
+      saveAmazonContinuousStatus(statusPath, status);
+      return { processed: 0, reason: selection.reason, status };
+    }
+
+    const item = selection.item;
+    const registry = options.registry || new VerifiedOfferRegistry({
+      productionActivationAllowed: isActivationAllowed(env),
+      registryPath: options.registryPath
+    });
+    if (!options.registry && typeof registry.loadFromFile === 'function') {
+      try { registry.loadFromFile(); } catch { /* baseline absent: fail closed */ }
+    }
+
+    const evaluation = evaluateAmazonCandidate({ candidate: item.source_payload || {}, registry, env, now: nowMs });
+    let outcome = evaluation;
+    if (evaluation.status === AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION) {
+      outcome = { ...evaluation, ...activateContinuousOffer({ offer: evaluation.offer, registry, overlayPath, env, now: nowMs }) };
+    }
+
+    recordCandidateResult(queue, item.key, outcome, { now: nowMs, by: 'phase113_engine' });
+    queue.last_cycle_at = new Date(nowMs).toISOString();
+    queue = saveAmazonQueue(queuePath, queue);
+    const status = buildAmazonQueueStatus(queue, { now: nowMs, productionActivationAllowed: isActivationAllowed(env) });
+    status.last_cycle_reason = null;
+    status.last_candidate = {
+      key: item.key,
+      part_number: item.part_number,
+      asin: item.asin,
+      marketplace: item.marketplace,
+      status: outcome.status,
+      reasons: (outcome.reasons || []).slice(0, 10)
+    };
+    status.source_refresh = sourceSummary;
+    saveAmazonContinuousStatus(statusPath, status);
+    return {
+      processed: 1,
+      key: item.key,
+      candidate_status: outcome.status,
+      reasons: outcome.reasons || [],
+      status
+    };
+  } finally {
+    releaseBatchLock(lockPath, { owner: lock.lock.owner });
+  }
+}

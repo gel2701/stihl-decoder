@@ -136,6 +136,43 @@ export function getPhase109OutputDir(phaseDirName = 'phase109', env = process.en
 }
 
 /**
+ * Phase 113 — persistent Amazon continuous queue and its operator status file.
+ * They live next to the other affiliate state so a deploy keeps both the
+ * checkpoint and the activation journal.
+ *
+ * @param {Object} [env]
+ * @param {(p: string) => boolean} [exists]
+ * @returns {string}
+ */
+export function getAmazonContinuousQueuePath(env = process.env, exists = fs.existsSync) {
+  const override = typeof env.AMAZON_CONTINUOUS_QUEUE_PATH === 'string' ? env.AMAZON_CONTINUOUS_QUEUE_PATH.trim() : '';
+  if (override) return path.resolve(override);
+  return path.join(getAffiliateDataDir(env, exists), 'amazon_continuous_queue.json');
+}
+
+/** @param {Object} [env] @param {(p: string) => boolean} [exists] @returns {string} */
+export function getAmazonContinuousStatusPath(env = process.env, exists = fs.existsSync) {
+  const override = typeof env.AMAZON_CONTINUOUS_STATUS_PATH === 'string' ? env.AMAZON_CONTINUOUS_STATUS_PATH.trim() : '';
+  if (override) return path.resolve(override);
+  return path.join(getAffiliateDataDir(env, exists), 'amazon_continuous_status.json');
+}
+
+/**
+ * Phase 113 — activated offers that the runtime must publish without waiting for
+ * a new deploy. The file only ever adds Two-Gate-passing ACTIVE offers; the
+ * committed registry stays the baseline and is never rewritten.
+ *
+ * @param {Object} [env]
+ * @param {(p: string) => boolean} [exists]
+ * @returns {string}
+ */
+export function getAmazonActiveOverlayPath(env = process.env, exists = fs.existsSync) {
+  const override = typeof env.AMAZON_ACTIVE_OVERLAY_PATH === 'string' ? env.AMAZON_ACTIVE_OVERLAY_PATH.trim() : '';
+  if (override) return path.resolve(override);
+  return path.join(getAffiliateDataDir(env, exists), 'amazon_active_overlay.json');
+}
+
+/**
  * True when findings survive a deploy (persistent disk configured).
  *
  * @param {Object} [env]
