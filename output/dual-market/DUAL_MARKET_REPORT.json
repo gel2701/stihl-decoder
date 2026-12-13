@@ -1,7 +1,7 @@
 {
   "schema_version": "dual-market-expansion-v1",
-  "generated_at": "2026-12-13T00:10:33.398Z",
-  "mode": "PLAN_AND_AUDIT_ONLY",
+  "generated_at": "2026-12-13T00:16:13.064Z",
+  "mode": "LIVE",
   "postcodes": {
     "NL": "1017AB",
     "DE": "10115"
@@ -43,19 +43,50 @@
     "nl_gap_parts": 0
   },
   "execution": {
-    "api_calls": 0,
-    "seller_sweeps": 0,
-    "part_queries": 0,
+    "api_calls": 574,
+    "seller_sweeps": 181,
+    "part_queries": 393,
     "nl_part_queries": 0,
-    "quota_before": null,
-    "quota_after": null,
+    "quota_before": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 1230,
+      "limit": 5000,
+      "remaining": 3770,
+      "reset": "2026-12-13T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "quota_after": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 1790,
+      "limit": 5000,
+      "remaining": 3210,
+      "reset": "2026-12-13T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
     "rate_limited": false,
-    "ebay_nl_confirmed_to_de_new": 0,
-    "ebay_de_direct_confirmed_to_de_new": 0,
-    "ebay_de_projected_offers_added": 0,
+    "ebay_nl_confirmed_to_de_new": 627,
+    "ebay_de_direct_confirmed_to_de_new": 187,
+    "ebay_de_projected_offers_added": 254,
     "ebay_de_confirmed_to_nl_new": 0,
-    "first_de_buyable_parts_added": 0,
+    "first_de_buyable_parts_added": 353,
     "first_nl_buyable_parts_added": 0,
-    "saved_offers_total": 0
+    "saved_offers_total": 1407
+  },
+  "ebay_after": {
+    "total": 9964,
+    "NL": {
+      "confirmed": 9964,
+      "needs_evidence": 0,
+      "does_not_ship": 0
+    },
+    "DE": {
+      "confirmed": 3224,
+      "needs_evidence": 5081,
+      "does_not_ship": 1659
+    },
+    "both": 3224,
+    "none": 0
   }
 }
