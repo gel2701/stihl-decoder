@@ -191,7 +191,8 @@ test('Phase 95 — 4. live runtime offer resolution, commercial UX badges, & SSR
     assert.ok(aHtml.includes('Aftermarket ('), 'Aftermarket badge must render distinctly');
     assert.ok(gHtml.includes('srihldecoder2-21'), 'Direct verified page must carry affiliate tag');
     assert.ok(gHtml.includes('data-placement="verified_product_card"') && gHtml.includes('data-offer-type="DIRECT_ASIN"') || gHtml.includes('data-offer-type="MANUAL_ASIN"'), 'Verified product offer card must be rendered');
-    assert.ok(!gHtml.includes('data-placement="search_fallback"') && !gHtml.includes('data-offer-type="SEARCH_LINK"'), 'Direct verified page must not render a search-fallback offer card');
+    assert.ok(!gHtml.includes('data-placement="search_fallback"'), 'Direct verified page must not render a search-fallback offer card');
+    assert.ok(gHtml.includes('data-offer-type="SEARCH_LINK"') && gHtml.includes('Zoekresultaten zijn geen geverifieerde productaanbiedingen.'), 'Optional search navigation must remain separate from direct offer cards');
   } finally {
     process.env = originalEnv;
   }

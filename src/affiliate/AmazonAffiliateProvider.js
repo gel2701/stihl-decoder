@@ -5,6 +5,7 @@
 
 import { AffiliateProvider } from './AffiliateProvider.js';
 import { PartNormalizer } from '../parts/PartNormalizer.js';
+import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
 import {
   PRODUCTION_VERIFIED_CLASSIFICATIONS,
   isProductionVerifiedClassification,
@@ -56,6 +57,15 @@ export const ALLOWED_AMAZON_MARKETPLACES = new Set([
   'amazon.de',
   'amazon.com'
 ]);
+
+export function buildCanonicalPartSearchUrl(partNumber, marketplace, env = process.env) {
+  const canonical = PartNormalizer.normalizePartNumber(partNumber);
+  if (!canonical || !PartCatalogResolver.resolvePartNumber(canonical) || !['amazon.nl', 'amazon.de'].includes(marketplace)) return null;
+  const tag = marketplace === 'amazon.nl' ? (env.AMAZON_ASSOCIATE_TAG_NL || env.AMAZON_ASSOCIATE_TAG) : env.AMAZON_ASSOCIATE_TAG_DE;
+  if (typeof tag !== 'string' || !/^[a-z0-9-]+-\d{2}$/i.test(tag)) return null;
+  const params = new URLSearchParams({ k: PartNormalizer.formatPartNumber(canonical), tag });
+  return `https://www.${marketplace}/s?${params}`;
+}
 
 export const ASIN_REGEX = /^[A-Z0-9]{10}$/;
 
