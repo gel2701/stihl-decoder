@@ -15,7 +15,11 @@ import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
 import { AffiliateOfferResolver } from '../affiliate/AffiliateOfferResolver.js';
 import { buildModelVariantIntelligence } from '../VariantIntelligence.js';
 import { buildRepairToPartsLinks } from '../RepairToPartsIntelligence.js';
-import { consolidateOffersForDisplay } from '../search/IntelligentPartsSearchEngine.js';
+import { buildRepairSymptomDiagnostics, renderRepairSymptomSectionHtml, getPartOriginBadge } from '../RepairSymptomIntelligence.js';
+import { consolidateOffersForDisplay, getPartAffiliateOffers } from '../search/IntelligentPartsSearchEngine.js';
+import { renderMultiMarketplaceButtonsHtml } from './MarketplaceButtons.js';
+import { partitionOffersForMarket, sortOffersForMarket, validateMarketAffiliateUrl } from '../affiliate/MarketContext.js';
+import { PartNameNormalizer } from '../parts/PartNameNormalizer.js';
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
 import { renderModelKnowledgeBlockHtml } from './ModelKnowledgeBlock.js';
 import { renderModelSearchIntentBlockHtml } from './ModelSearchIntentBlock.js';
@@ -57,6 +61,45 @@ function getSharedAffiliateResolver() {
     sharedAffiliateResolver.ensureLoaded();
   }
   return sharedAffiliateResolver;
+}
+
+const NL_MODEL_BUY_LIMIT = 6;
+const NL_MODEL_BUY_SCAN_LIMIT = 60;
+
+function collectNlBuyableParts(modelSections = [], modelName = '', limit = NL_MODEL_BUY_LIMIT) {
+  const rows = [];
+  const seenPn = new Set();
+  let scanned = 0;
+
+  for (const section of modelSections) {
+    for (const part of section.parts || []) {
+      if (rows.length >= limit || scanned >= NL_MODEL_BUY_SCAN_LIMIT) return rows;
+      const pn = part?.part_number;
+      if (!pn || seenPn.has(pn)) continue;
+      scanned += 1;
+      const multi = getPartAffiliateOffers(pn, part.part_name || '', { market: 'NL' });
+      const candidates = Array.isArray(multi?.direct_offers) ? multi.direct_offers : [];
+      const nlValid = candidates.filter(o => o && o.url && validateMarketAffiliateUrl(o.url, 'NL').valid);
+      const nlDirect = sortOffersForMarket(partitionOffersForMarket(nlValid, 'NL').direct_offers, 'NL');
+      if (nlDirect.length === 0) continue;
+
+      seenPn.add(pn);
+      const badge = getPartOriginBadge({ part_name: part.part_name, available_offers: nlDirect }, 'nl-NL');
+      const buttonsHtml = renderMultiMarketplaceButtonsHtml(
+        { direct_offers: nlDirect, search_offers: [] },
+        { locale: 'nl-NL', partNumber: pn, compact: true, sectionContext: 'model_buyable', modelContext: modelName }
+      );
+      if (!buttonsHtml) continue;
+      rows.push({
+        partNumber: pn,
+        partNumberDisplay: PartNameNormalizer?.formatPartNumber ? PartNameNormalizer.formatPartNumber(pn) : pn,
+        partName: part.part_name || pn,
+        badge,
+        buttonsHtml
+      });
+    }
+  }
+  return rows;
 }
 
 let cachedVariantsCatalog = null;
@@ -272,6 +315,17 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
   const hasParts = Boolean(safePartsPath && PartCatalogResolver.hasPartsForModel(model, database));
   const modelSections = hasParts ? PartCatalogResolver.getSectionsForModel(model, null, null, database) : [];
 
+  const modelPartCount = modelSections.reduce((acc, section) => acc + section.parts.length, 0);
+  const intentSignals = getSearchIntentSignalsForModel(model.model_name);
+  const seoProfile = buildModelSeoProfile(model, database, {
+    hasParts: modelSections.length > 0,
+    sectionCount: modelSections.length,
+    partCount: modelPartCount,
+    intents: intentSignals.status === 'MEASURED_GSC' ? intentSignals.intents : [],
+    primaryIntent: intentSignals.primaryIntent
+  });
+  const nlBuyableParts = hasParts ? collectNlBuyableParts(modelSections, model.model_name) : [];
+
   const breadcrumbs = [
     { name: 'Home', url: '/' },
     ...(categorySlug ? [{ name: model.category || 'Modellen', url: `/${categorySlug}/` }] : []),
@@ -287,17 +341,8 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
       modelKey: slug
     },
     breadcrumbs,
-    url: canonicalUrl
-  });
-
-  const modelPartCount = modelSections.reduce((acc, section) => acc + section.parts.length, 0);
-  const intentSignals = getSearchIntentSignalsForModel(model.model_name);
-  const seoProfile = buildModelSeoProfile(model, database, {
-    hasParts: modelSections.length > 0,
-    sectionCount: modelSections.length,
-    partCount: modelPartCount,
-    intents: intentSignals.status === 'MEASURED_GSC' ? intentSignals.intents : [],
-    primaryIntent: intentSignals.primaryIntent
+    url: canonicalUrl,
+    faqItems: seoProfile?.faqs || []
   });
 
   const metaTitle = seoProfile?.metaTitle
@@ -361,7 +406,7 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
 <html lang="nl" class="dark">
 <head>
   ${seoMetaHtml}
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preload" href="/css/tailwind.css" as="style">
   <link rel="stylesheet" href="/css/tailwind.css">
   <link rel="stylesheet" href="/css/styles.css">
 </head>
@@ -436,6 +481,30 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
         <span>Bekijk Onderdelen →</span>
       </a>
     </div>
+    ` : ''}
+
+    ${nlBuyableParts.length > 0 ? `
+    <section class="bg-gray-900 border border-orange-500/30 rounded-2xl p-5 space-y-3" data-nl-model-buyable="${nlBuyableParts.length}">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-bold text-white">Directe koopmogelijkheden voor STIHL ${model.model_name}</h2>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-3xs font-bold">Verzending NL bevestigd</span>
+      </div>
+      <p class="text-xs text-gray-300 leading-relaxed">Selectie van ${nlBuyableParts.length} passende onderdelen met geverifieerde Nederlandse webshoplichting en herkomstaanduiding. Bekijk de webshop voor actuele prijs en voorraad.</p>
+      <ul class="space-y-2">
+        ${nlBuyableParts.map(({ partNumber, partNumberDisplay, partName, badge, buttonsHtml }) => `
+        <li class="bg-gray-950/75 border border-gray-800 rounded-xl p-3 space-y-2" data-nl-buyable-part="${partNumber}">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-baseline gap-2">
+              <a href="/onderdeelnummer/${partNumber}/" class="font-mono text-sm font-bold text-white hover:text-orange-400 hover:underline">${partNumberDisplay}</a>
+              <span class="text-2xs text-gray-300">${partName}</span>
+            </div>
+            <span class="inline-flex items-center px-2 py-0.5 rounded border text-3xs font-bold ${badge.cssClass}">${badge.label}</span>
+          </div>
+          ${buttonsHtml}
+        </li>`).join('')}
+      </ul>
+      ${safePartsPath ? `<a href="${safePartsPath}" class="inline-flex px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold transition" data-nl-buyable-all="${modelPartCount}">Alle ${modelPartCount} onderdelen voor STIHL ${model.model_name} bekijken →</a>` : ''}
+    </section>
     ` : ''}
 
     <!-- Prominent Decoder Tool Card -->
@@ -600,7 +669,12 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
         const hasTestPressures = Boolean(repairIntel.test_pressures && (repairIntel.test_pressures.crankcase_overpressure || repairIntel.test_pressures.crankcase_vacuum || repairIntel.test_pressures.carburetor_pressure));
         const hasBearingsSeals = Boolean(repairIntel.bearings_and_seals && (repairIntel.bearings_and_seals.oil_seals?.length || repairIntel.bearings_and_seals.crankshaft_bearings?.length));
         const hasValveClearance = Boolean(repairIntel.valve_clearance_mm);
-        const offerLookup = (pn, name) => getSharedAffiliateResolver().resolveOffers({ partNumber: pn, partName: name });
+        const offerLookup = (pn, name) => {
+          const multi = getPartAffiliateOffers(pn, name, { market: 'NL' });
+          const direct = Array.isArray(multi?.direct_offers) ? multi.direct_offers : [];
+          const valid = direct.filter(o => o && o.url && validateMarketAffiliateUrl(o.url, 'NL').valid);
+          return sortOffersForMarket(partitionOffersForMarket(valid, 'NL').direct_offers, 'NL');
+        };
         const repairToParts = buildRepairToPartsLinks({
           slug,
           technicalSpecs: resolvedFields?.technicalSpecs,
@@ -618,6 +692,14 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
         const hasCarbLink = validPartsLinks.some(l => l.group === 'CARBURATEUR_REVISIE');
         const hasCylinderLink = validPartsLinks.some(l => l.group === 'CILINDER_ZUIGER');
         const hasAnyBuyLink = validPartsLinks.some(l => l.has_direct_offer) || serviceKitIntel.some(sk => sk.has_direct_offer);
+        const symptomDiagnostics = buildRepairSymptomDiagnostics({
+          model,
+          technicalSpecs: resolvedFields?.technicalSpecs,
+          repairIntelligence: repairIntel,
+          repairToParts,
+          locale: 'nl-NL'
+        });
+        const hasSymptoms = symptomDiagnostics.symptoms.length > 0;
 
         const escapeAttr = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/'/g, '&#39;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         const renderTrackedMarketplaceButtons = (offers = [], partNumber, partName, sectionContext) => {
@@ -650,7 +732,8 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
           !hasTimetables &&
           !hasAnyServiceKits &&
           !hasMaint &&
-          validPartsLinks.length === 0
+          validPartsLinks.length === 0 &&
+          !hasSymptoms
         ) {
           return '';
         }
@@ -663,12 +746,24 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
             </h3>
             <nav class="flex flex-wrap items-center gap-2 text-2xs" aria-label="Snelle reparatie- en onderdelennavigatie" data-repair-contextual-ctas="wave6">
               ${hasParts ? `<a href="/${categorySlug}/${slug}/onderdelen/" class="px-3 py-1.5 rounded-lg bg-orange-600/20 border border-orange-500/40 text-orange-300 hover:bg-orange-600/30 font-semibold transition">Bekijk passende onderdelen →</a>` : ''}
+              ${hasSymptoms ? `<a href="#repair-symptom-intelligence" class="px-3 py-1.5 rounded-lg bg-orange-600/20 border border-orange-500/40 text-orange-300 hover:bg-orange-600/30 font-semibold transition">Storingen &amp; oorzaken ↓</a>` : ''}
               ${hasAnyServiceKits ? `<a href="#service-kit-intelligence" class="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-gray-200 hover:border-orange-500/50 font-semibold transition">Bekijk onderhoudsset ↓</a>` : ''}
               ${hasPlugLink ? `<a href="#reparatie-kop-bougie" class="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-gray-200 hover:border-orange-500/50 font-semibold transition">Bekijk passende bougie ↓</a>` : ''}
               ${hasCarbLink ? `<a href="#reparatie-kop-carburateur" class="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-gray-200 hover:border-orange-500/50 font-semibold transition">Bekijk carburateuronderdelen ↓</a>` : ''}
               ${hasCylinderLink ? `<a href="#reparatie-kop-cilinder" class="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-gray-200 hover:border-orange-500/50 font-semibold transition">Bekijk cilinder en zuiger ↓</a>` : ''}
               ${hasAnyBuyLink ? `<a href="#reparatie-koppelingen" class="px-3 py-1.5 rounded-lg bg-emerald-600/15 border border-emerald-500/35 text-emerald-300 hover:bg-emerald-600/25 font-semibold transition">Bekijk koopmogelijkheden ↓</a>` : ''}
             </nav>
+            ${hasSymptoms ? renderRepairSymptomSectionHtml({
+              diagnostics: symptomDiagnostics,
+              locale: 'nl-NL',
+              modelName: model.model_name,
+              renderMarketplaceButtons: (offers, ctx) => {
+                const valid = (offers || []).filter(o => o && o.url && validateMarketAffiliateUrl(o.url, 'NL').valid);
+                const direct = sortOffersForMarket(partitionOffersForMarket(valid, 'NL').direct_offers, 'NL');
+                if (!direct.length) return '';
+                return renderMultiMarketplaceButtonsHtml({ direct_offers: direct, search_offers: [] }, ctx);
+              }
+            }) : ''}
             ${repairCards.length > 0 ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">${repairCards.join('')}</div>` : ''}
 
             ${(hasTorquesTable || hasTestPressures || hasBearingsSeals || hasValveClearance || hasWearLimits || hasSpecialTools || hasTimetables) ? `

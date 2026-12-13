@@ -131,25 +131,24 @@ function buildTitle(modelName, context) {
 function buildDescription(modelName, { hasParts, partCount, sectionCount, specs }) {
   const sentences = [];
   if (hasParts && partCount > 0) {
-    sentences.push(`${partCount} canonieke onderdelen voor de STIHL ${modelName} in ${sectionCount} secties met tekeningposities.`);
+    sentences.push(`${partCount} STIHL ${modelName} onderdelen in ${sectionCount} secties met tekeningposities en koopopties.`);
   } else {
     sentences.push(`Modeldata en bronstatus van de STIHL ${modelName}.`);
   }
   if (specs.length > 0) {
     sentences.push(`Bevestigd: ${specs.slice(0, 2).map((spec) => `${spec.label} ${spec.value}`).join(' en ')}.`);
   } else if (hasParts && partCount > 0) {
-    // A page that really shows parts should say so in the snippet. The old
-    // fallback only mentioned what is missing, which costs clicks on queries
-    // where the parts list is exactly what the visitor wants.
-    sentences.push('Bekijk de onderdelen en de koopopties per onderdeel.');
+    sentences.push('Directe zoekhulp voor onderhoudssets, filters en slijtagedelen.');
   } else {
     sentences.push('Ontbrekende fabrieksgegevens staan als niet gedocumenteerd vermeld.');
   }
 
-  const closing = `Plus uitleg waar u het serienummer vindt.`;
+  const closing = 'Inclusief storingen, serienummer & bouwjaarcontrole.';
   let description = sentences.join(' ');
   if (`${description} ${closing}`.length <= MAX_DESCRIPTION_LENGTH) {
     description = `${description} ${closing}`;
+  } else if (`${description} Plus uitleg waar u het serienummer vindt.`.length <= MAX_DESCRIPTION_LENGTH) {
+    description = `${description} Plus uitleg waar u het serienummer vindt.`;
   }
   if (description.length < MIN_DESCRIPTION_LENGTH) {
     const extra = 'Specificaties en onderdelen worden per uitvoering bijgehouden; niets wordt als nul of schatting gepresenteerd.';
@@ -217,6 +216,16 @@ function buildFaqs(modelName, { hasParts, partCount, sectionCount, specs, family
       ? `De bronlaag bevestigt ${specs.map((spec) => `${spec.label} ${spec.value}`).join(', ')}. Overige fabrieksgegevens worden pas getoond wanneer een primaire bron ze eenduidig bevestigt.`
       : `Voor de STIHL ${modelName} is nog geen technische specificatie met voldoende bronbewijs vastgelegd. Ontbrekende waarden worden niet als nul of schatting gepresenteerd.`
   });
+
+  if (hasParts || specs.length > 0) {
+    faqs.push({
+      key: 'repair',
+      question: `Welke gegevens helpen bij onderhoud of storingen aan de STIHL ${modelName}?`,
+      answer: specs.length > 0
+        ? `Op deze modelpagina staan de gedocumenteerde fabrieks- en afstelwaarden (${specs.slice(0, 3).map((s) => `${s.label} ${s.value}`).join(', ')}) samen met bijbehorende mogelijke oorzaken, controles en bewezen onderdelen of onderhoudssets.`
+        : `Gebruik het overzicht met bewezen onderdelen en onderhoudssets voor de STIHL ${modelName} en controleer altijd eerst typeplaatje, uitvoering en veiligheidsvoorschriften.`
+    });
+  }
 
   if (family && Array.isArray(family.pages) && family.pages.length > 1) {
     const siblings = family.pages

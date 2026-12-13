@@ -698,6 +698,11 @@ export function getQueryOpportunities(mapping = buildKeywordMapping(), options =
     .sort((a, b) => (b.impressions || 0) - (a.impressions || 0))
     .map((row) => ({ query: row.query, impressions: row.impressions, average_position: row.average_position, target_url: row.target_url }));
 
+  const positionsFourToTwenty = rows
+    .filter((row) => Number.isFinite(row.average_position) && row.average_position >= 4 && row.average_position <= 20)
+    .sort((a, b) => (b.impressions || 0) - (a.impressions || 0))
+    .map((row) => ({ query: row.query, clicks: row.clicks, impressions: row.impressions, ctr: row.ctr, average_position: row.average_position, target_url: row.target_url, intent: row.target_intent }));
+
   const withoutLandingPage = rows
     .filter((row) => !row.target_url)
     .sort((a, b) => (b.impressions || 0) - (a.impressions || 0))
@@ -717,6 +722,7 @@ export function getQueryOpportunities(mapping = buildKeywordMapping(), options =
 
   return {
     high_impressions_low_ctr: highImpressionsLowCtr,
+    positions_4_20: positionsFourToTwenty,
     positions_11_20: positionsElevenToTwenty,
     without_landing_page: withoutLandingPage,
     parts_queries: partsQueries.map((row) => ({ query: row.query, impressions: row.impressions, target_url: row.target_url, intent: row.target_intent })),
