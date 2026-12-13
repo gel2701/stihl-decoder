@@ -129,7 +129,7 @@ async function waitForRequiredChecks(repo, headSha, timeoutMs = 12 * 60 * 1000) 
   return { ready: false, reason: 'CI_TIMEOUT', checks: {} };
 }
 
-async function waitForLiveCommit(baseUrl, expectedShaPrefix, timeoutMs = 6 * 60 * 1000) {
+async function waitForLiveCommit(baseUrl, expectedShaPrefix, timeoutMs = 8 * 60 * 1000) {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
     try {
@@ -183,9 +183,14 @@ async function main() {
     } else if (!allowMerge) {
       summary.merge_status = 'CI_GREEN_AUTO_MERGE_DISABLED';
     } else {
-      // Re-verify PR head SHA, conflict state, and CI right before merging (zero race window)
-      const prMetaRaw = gh(['pr', 'view', prNumber, '--repo', repo, '--json', 'headRefOid,mergeable,mergeStateStatus,state'], true);
-      const prMeta = prMetaRaw ? JSON.parse(prMetaRaw) : null;
+      // Re-verify PR head SHA, conflict state, and CI right before merging (allow brief GitHub mergeable settle)
+      let prMeta = null;
+      for (let attempt = 0; attempt < 4; attempt++) {
+        const prMetaRaw = gh(['pr', 'view', prNumber, '--repo', repo, '--json', 'headRefOid,mergeable,mergeStateStatus,state'], true);
+        prMeta = prMetaRaw ? JSON.parse(prMetaRaw) : null;
+        if (!prMeta || (prMeta.mergeable !== 'UNKNOWN' && prMeta.mergeStateStatus !== 'UNKNOWN')) break;
+        await sleep(8000);
+      }
       const preGate = verifyPreMergeSafetyGate(prMeta, headSha);
       summary.pre_merge_gate = preGate;
 
@@ -195,6 +200,7 @@ async function main() {
           summary.merge_status = 'HALTED_MERGE_PERMISSION_OR_RULESET';
         }
         summary.failure_reason = `Pre-merge gate stopped safely (${preGate.reason}; mergeState=${prMeta?.mergeStateStatus || 'unknown'})`;
+        exitCode = 1;
       } else {
         // Re-check strict CI one final time on verified headSha before squash-merge
         const finalRunsRaw = gh(['api', `repos/${repo}/commits/${headSha}/check-runs`], true);
@@ -273,6 +279,7 @@ async function main() {
           } else {
             summary.merge_status = 'HALTED_MERGE_PERMISSION_OR_RULESET';
             summary.failure_reason = 'Repository token or ruleset blocked gh pr merge';
+            exitCode = 1;
           }
         }
       }
