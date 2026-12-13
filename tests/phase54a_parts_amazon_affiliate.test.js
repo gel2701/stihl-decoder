@@ -633,6 +633,8 @@ process.env.AMAZON_ASSOCIATE_TAG_DE = 'srihldecode00-21';
 const htmlWithBothMarkets = renderPartDetailPageHtml(samplePartNo);
 assert(htmlWithBothMarkets.includes('Zoek dit onderdeel op Amazon.de'));
 assert(htmlWithBothMarkets.includes('tag=srihldecode00-21'));
+assert.equal((htmlWithBothMarkets.match(/placement:'part_detail_search'/g) || []).length, 2);
+assert(htmlWithBothMarkets.includes("marketplace:'amazon.de',part_number:'11270201216',offer_type:'SEARCH_LINK'"));
 delete process.env.AMAZON_ASSOCIATE_TAG_DE;
 assert(htmlWithAffiliate.includes('Zoek dit onderdeel online'), 'Page must contain "Zoek dit onderdeel online" section when only search links exist');
 assert(!htmlWithAffiliate.includes('Waar te koop'), 'Page must NOT contain "Waar te koop" section when only search links exist');
