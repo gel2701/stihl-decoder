@@ -1,6 +1,9 @@
 name: Dual Market Affiliate Expansion (NL + DE)
 
 on:
+  schedule:
+    # Daily commercial run 30 minutes after the 08:00Z eBay Browse quota reset.
+    - cron: '30 8 * * *'
   workflow_dispatch:
     inputs:
       budget:
@@ -87,12 +90,32 @@ jobs:
         run: |
           node scripts/dual_market_affiliate_expansion.mjs \
             --live \
-            --budget=${{ inputs.budget }} \
-            --max-sellers=${{ inputs.max_sellers }} \
-            --max-seller-pages=${{ inputs.max_seller_pages }} \
-            --max-parts=${{ inputs.max_parts }} \
-            --max-de-gap-parts=${{ inputs.max_de_gap_parts }} \
-            --max-enrichments=${{ inputs.max_enrichments }}
+            --budget=${{ inputs.budget || '900' }} \
+            --max-sellers=${{ inputs.max_sellers || '60' }} \
+            --max-seller-pages=${{ inputs.max_seller_pages || '10' }} \
+            --max-parts=${{ inputs.max_parts || '250' }} \
+            --max-de-gap-parts=${{ inputs.max_de_gap_parts || '350' }} \
+            --max-enrichments=${{ inputs.max_enrichments || '120' }}
+
+      - name: Generate Daily Commercial Coverage & Telemetry Report
+        if: always()
+        run: |
+          node -e "
+            const fs = require('fs');
+            if (!fs.existsSync('output/dual-market/DUAL_MARKET_REPORT.json')) process.exit(0);
+            const r = JSON.parse(fs.readFileSync('output/dual-market/DUAL_MARKET_REPORT.json', 'utf8'));
+            const ex = r.execution || {};
+            const lines = [
+              '# Daily Dual Market Commercial Summary (' + (r.generated_at || new Date().toISOString()).slice(0, 10) + ')',
+              '',
+              '- **API calls used**: ' + (ex.api_calls ?? 0) + ' (remaining: ' + (ex.quota_after?.remaining ?? 'n/a') + '/' + (ex.quota_after?.limit ?? 5000) + ')',
+              '- **First DE buyable parts added**: ' + (ex.first_de_buyable_parts_added ?? 0),
+              '- **First NL buyable parts added**: ' + (ex.first_nl_buyable_parts_added ?? 0),
+              '- **eBay repo ACTIVE total**: ' + (r.ebay_after?.total ?? 'n/a') + ' (NL confirmed: ' + (r.ebay_after?.NL?.confirmed ?? 'n/a') + ', DE confirmed: ' + (r.ebay_after?.DE?.confirmed ?? 'n/a') + ')'
+            ];
+            fs.writeFileSync('output/dual-market/DAILY_COMMERCIAL_REPORT.md', lines.join('\n') + '\n');
+            console.log(lines.join('\n'));
+          "
 
       - name: Validate affiliate consistency, DE contracts & dual-market gates
         run: |
@@ -107,11 +130,12 @@ jobs:
           name: dual-market-report-${{ github.run_id }}
           path: |
             output/dual-market/DUAL_MARKET_REPORT.json
+            output/dual-market/DAILY_COMMERCIAL_REPORT.md
             data/affiliate/ebay_offers.json
           retention-days: 14
 
       - name: Open PR with dual-market expansion results (No Codex Review)
-        if: inputs.create_pr && success()
+        if: (github.event_name == 'schedule' || inputs.create_pr) && success()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -135,6 +159,7 @@ jobs:
               --head "$BRANCH" \
               --title "feat(dual-market): NL + DE international delivery expansion (#${GITHUB_RUN_NUMBER})" \
               --body "$PR_BODY"
+            gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH" || true
           else
             echo "No changes to affiliate stores."
           fi

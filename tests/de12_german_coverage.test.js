@@ -164,13 +164,15 @@ test('every DE-12 parts page shows a direct Amazon.de button with the German tag
 
 // ------------------------------------------------------------------- sitemap
 
-test('the German sitemap advertises every DE-12 page and the Dutch sitemap stays German-free', () => {
+test('the German sitemap advertises every DE-12 page and the Dutch sitemap stays German-free', async () => {
+  const { getDeIndexablePartNumbers } = await import('../src/components/de/dePartIndexation.js');
   const deLocs = locs(generateDeSitemapXml(BASE, database));
   const nlLocs = locs(generateNlSitemapXml(BASE, database));
   const dePaths = deLocs.map(pathOf);
   const indexableModels = getDeIndexableModels(database);
-  const expectedCount = 3 + indexableModels.length + indexableModels.filter(m => PartCatalogResolver.hasPartsForModel(m, database)).length;
-  assert.equal(dePaths.length, expectedCount, 'home, legal pages and indexable German model/parts URLs');
+  const indexableParts = getDeIndexablePartNumbers(database);
+  const expectedCount = 3 + indexableModels.length + indexableModels.filter(m => PartCatalogResolver.hasPartsForModel(m, database)).length + indexableParts.length;
+  assert.equal(dePaths.length, expectedCount, 'home, legal pages and indexable German model/parts/part-detail URLs');
   assert.equal(new Set(dePaths).size, dePaths.length, 'the German sitemap must not repeat a URL');
   assert.ok(dePaths.every(pathname => pathname && pathname.startsWith('/de/')), 'only German URLs in the German sitemap');
   for (const slug of DE12_MODEL_SLUGS) {

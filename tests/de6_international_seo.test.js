@@ -35,9 +35,11 @@ const {
   getDeIndexableModels,
   getDeModelPath,
   getDeModelPartsPath,
+  getDePartPath,
   getDeEvidenceStatusLabel
 } = await import('../src/i18n/dePublication.js');
-const { renderGermanModelPage, renderGermanModelPartsPage } = await import('../src/components/de/GermanPages.js');
+const { getDeIndexablePartNumbers } = await import('../src/components/de/dePartIndexation.js');
+const { renderGermanModelPage, renderGermanModelPartsPage, renderGermanPartPage } = await import('../src/components/de/GermanPages.js');
 const { renderModelPageHtml } = await import('../src/components/ModelPageTemplate.js');
 const { renderModelPartsPageHtml } = await import('../src/components/ModelPartsPageTemplate.js');
 const {
@@ -132,6 +134,7 @@ test('the German sitemap holds only German indexable URLs and covers every index
   assert.deepEqual(urls.slice(0, 3), [`${BASE}/de/`, `${BASE}/de/impressum/`, `${BASE}/de/datenschutz/`]);
 
   const indexableModels = getDeIndexableModels(database);
+  const indexableParts = getDeIndexablePartNumbers(database);
   const expected = [`${BASE}/de/`, `${BASE}/de/impressum/`, `${BASE}/de/datenschutz/`];
   for (const model of indexableModels) {
     expected.push(`${BASE}${getDeModelPath(model)}`);
@@ -139,6 +142,10 @@ test('the German sitemap holds only German indexable URLs and covers every index
       expected.push(`${BASE}${getDeModelPartsPath(model)}`);
     }
   }
+  for (const partNumber of indexableParts) {
+    expected.push(`${BASE}${getDePartPath(partNumber)}`);
+  }
+  assert.ok(indexableParts.length >= 1500, `Expected qualified German individual part URLs in sitemap, got ${indexableParts.length}`);
   assert.deepEqual(urls.slice().sort(), expected.slice().sort());
   assert.equal(urls.length, expected.length);
 });
@@ -156,6 +163,12 @@ test('every German sitemap URL answers with an indexable, self-canonical page', 
       assert.equal(canonicalOf(partsHtml), partsUrl, `${model.slug}: parts canonical must be self-referencing`);
       assert.match(headBlock(partsHtml), /<meta name="robots" content="index, follow">/);
     }
+  }
+  for (const partNumber of getDeIndexablePartNumbers(database).slice(0, 15)) {
+    const partUrl = `${BASE}${getDePartPath(partNumber)}`;
+    const partHtml = renderGermanPartPage(partNumber, database);
+    assert.equal(canonicalOf(partHtml), partUrl, `${partNumber}: part canonical must be self-referencing`);
+    assert.match(headBlock(partHtml), /<meta name="robots" content="index, follow">/);
   }
 });
 
