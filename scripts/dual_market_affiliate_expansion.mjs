@@ -69,7 +69,7 @@ import { extractPartNumbers } from '../src/affiliate/OfferEvidenceMatcher.js';
 import { buildProductIdentityIndex, lookupIdentity, verifiedReplacementRows } from '../src/affiliate/ProductIdentityIndex.js';
 import { resolveKnowledgeBank } from '../src/knowledge/KnowledgeBankPath.js';
 import { buildKnowledgeEvidenceIndex, loadDerivedEvidence } from '../src/knowledge/SharedKnowledgeBank.js';
-import { allocateDailyWorkflowBudget } from '../src/affiliate/WorkflowCoordinator.js';
+import { allocateDailyWorkflowBudget, DEFAULT_SAFETY_QUOTA_RESERVE } from '../src/affiliate/WorkflowCoordinator.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -163,7 +163,7 @@ async function main() {
   const maxParts = readNumArg('--max-parts', 350);
   const maxDeGapParts = readNumArg('--max-de-gap-parts', 350);
   const maxEnrichments = readNumArg('--max-enrichments', 120);
-  const quotaReserve = readNumArg('--quota-reserve', 200);
+  const quotaReserve = readNumArg('--quota-reserve', DEFAULT_SAFETY_QUOTA_RESERVE);
   const now = Date.now();
   const campaignId = getEbayCampaignId();
 

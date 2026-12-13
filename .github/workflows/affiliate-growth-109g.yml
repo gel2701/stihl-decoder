@@ -44,7 +44,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: affiliate-growth-109g
+  group: affiliate-ebay-quota-shared
   cancel-in-progress: false
 
 jobs:
@@ -128,7 +128,7 @@ jobs:
       - name: Open or update the growth pull request (only when enabled)
         if: vars.AFFILIATE_GROWTH_RUNNER == 'github'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.AUTONOMOUS_PR_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           set -Eeuo pipefail
           if git diff --quiet -- data/affiliate/ebay_offers.json output/phase109g; then
@@ -173,7 +173,7 @@ jobs:
       - name: Start CI on the growth branch (only when enabled)
         if: vars.AFFILIATE_GROWTH_RUNNER == 'github'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.AUTONOMOUS_PR_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           set -uo pipefail
           branch='automation/affiliate-growth'

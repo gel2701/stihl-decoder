@@ -152,7 +152,7 @@ async function main() {
   const maxGetItems = Number(arg('--max-get-items', '60')) || 0;
   const maxCalls = Number(arg('--max-calls', '0')) || 0;
   const stallLimit = Number(arg('--stall-limit', '8')) || 8;
-  const safetyMargin = Number(arg('--safety-margin', '60')) || 60;
+  const safetyMargin = Number(arg('--safety-margin', '400')) || 400;
   const pageSize = Math.min(200, Math.max(50, Number(arg('--page-size', '200')) || 200));
   const waveTag = String(arg('--wave', '8H')).toUpperCase();
   const maxEnrichments = Number(arg('--max-enrichments', '0')) || 0;
