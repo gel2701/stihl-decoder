@@ -86,6 +86,19 @@
     return (path === '/de' || path.indexOf('/de/') === 0) ? 'de-DE' : 'nl-NL';
   }
 
+  // The parts templates carry their own inline click handler, so they cannot use
+  // the closure above. They read the three market fields from this one helper
+  // instead of each holding a copy of the derivation.
+  window.stihlAffiliateEventParams = function stihlAffiliateEventParams(data, el) {
+    var marketplace = (data && data.marketplace) || (el && el.dataset && el.dataset.marketplace) || 'amazon.nl';
+    var linkType = (data && data.link_type) || ((data && data.offer_type === 'SEARCH_LINK') ? 'SEARCH_FALLBACK' : 'DIRECT_OFFER');
+    return {
+      market: marketForClick(marketplace, el),
+      locale: localeForPage(),
+      button_type: linkType === 'DIRECT_OFFER' ? 'BUY_DIRECT' : 'SEARCH_FALLBACK'
+    };
+  };
+
   window.trackStihlEvent = function trackStihlEvent(eventName, params = {}) {
     if (!testMode && getConsent() === 'granted' && typeof window.gtag === 'function') {
       window.gtag('event', eventName, {

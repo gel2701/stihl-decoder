@@ -677,6 +677,7 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
           });
           if (window.__stihlTestMode !== true && typeof window.gtag === 'function') {
             window.gtag('event', 'affiliate_click', {
+              ...(window.stihlAffiliateEventParams ? window.stihlAffiliateEventParams(data, el) : {}),
               event_category: 'commercial_outbound',
               model: (data && data.model) || '',
               part_number: (data && data.part_number) || '',
