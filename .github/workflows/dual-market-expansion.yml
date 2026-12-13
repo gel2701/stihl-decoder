@@ -1,0 +1,128 @@
+name: Dual Market Affiliate Expansion (NL + DE)
+
+on:
+  workflow_dispatch:
+    inputs:
+      budget:
+        description: 'Max eBay Browse API calls for NL + DE dual-market expansion'
+        required: true
+        default: '1400'
+        type: string
+      max_sellers:
+        description: 'Max international proven sellers to sweep in bulk on EBAY_DE'
+        required: true
+        default: '80'
+        type: string
+      max_seller_pages:
+        description: 'Max 200-item pages per seller'
+        required: true
+        default: '10'
+        type: string
+      max_parts:
+        description: 'Max remaining single-market parts to query directly'
+        required: true
+        default: '350'
+        type: string
+      create_pr:
+        description: 'Open PR back to main with dual-market shipping/offer updates (No Codex Review)'
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: dual-market-expansion
+  cancel-in-progress: false
+
+jobs:
+  dual-market-nl-de:
+    name: dual-market-nl-de
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      EBAY_ENABLED: 'true'
+      EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+      EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+      EBAY_EPN_CAMPAIGN_ID: ${{ secrets.EBAY_EPN_CAMPAIGN_ID }}
+      NODE_OPTIONS: '--max-old-space-size=3072'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Restore seeded SQLite database cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            data/stihl_database.db
+            data/.seed_stamp.json
+          key: sqlite-seed-v1-${{ hashFiles('data/seed.cjs', 'data/stihl_database.json', 'data/canonical_manifest.json', 'data/parts/**', 'data/parts_catalog.json', 'data/parts_supersessions.json', 'data/parts_section_enrichment.json', 'data/parts_model_configurations.json', 'data/model_part_fitments.json', 'data/part_fitment_evidence.json', 'data/model_part_fitment_section_contexts.json', 'data/part_fitment_scope_resolutions.json', 'data/official_serial_*.json', 'data/harvest/phase54f/accepted_evidence.jsonl') }}
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Dual Market Affiliate Expansion (NL 1017AB + DE 10115)
+        run: |
+          node scripts/dual_market_affiliate_expansion.mjs \
+            --live \
+            --budget=${{ inputs.budget }} \
+            --max-sellers=${{ inputs.max_sellers }} \
+            --max-seller-pages=${{ inputs.max_seller_pages }} \
+            --max-parts=${{ inputs.max_parts }}
+
+      - name: Validate affiliate consistency, DE contracts & dual-market gates
+        run: |
+          npm run test:gate
+          node tests/dual_market_expansion.test.js
+          node tests/de2_de_activation.test.js
+
+      - name: Upload Dual Market report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dual-market-report-${{ github.run_id }}
+          path: |
+            output/dual-market/DUAL_MARKET_REPORT.json
+            data/affiliate/ebay_offers.json
+          retention-days: 14
+
+      - name: Open PR with dual-market expansion results (No Codex Review)
+        if: inputs.create_pr && success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          if git status --porcelain data/affiliate/ | grep -q .; then
+            BRANCH="automation/dual-market-${GITHUB_RUN_NUMBER}"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git checkout -b "$BRANCH"
+            git add data/affiliate/ output/dual-market/
+            git commit -m "feat(dual-market): expand ACTIVE offers across NL (1017AB) and DE (10115) (#${GITHUB_RUN_NUMBER})"
+            git push -u origin "$BRANCH"
+            PR_BODY=$(printf '%s\n' \
+              'Automatische Dual Market Affiliate Expansion (NL 1017AB + DE 10115) via eBay Browse API.' \
+              '' \
+              '- Hergebruikt bestaande bewezen productidentiteiten zonder herverificatie.' \
+              '- Registreert verzendstatus, verzendkosten, postcodecontext, bewijsdatum en marketplace-conforme affiliatelink per land afzonderlijk.' \
+              '- Geen Codex Review.')
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "feat(dual-market): NL + DE international delivery expansion (#${GITHUB_RUN_NUMBER})" \
+              --body "$PR_BODY"
+          else
+            echo "No changes to affiliate stores."
+          fi
