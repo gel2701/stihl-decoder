@@ -151,12 +151,10 @@ jobs:
       - name: Generate GitHub App token if configured (preferred minimal-scope release auth)
         id: app_token
         if: (github.event_name == 'schedule' || inputs.create_pr) && vars.AUTONOMOUS_APP_ID != '' && success()
-        uses: actions/create-github-app-token@v1
-        with:
-          app-id: ${{ vars.AUTONOMOUS_APP_ID }}
-          private-key: ${{ secrets.AUTONOMOUS_APP_PRIVATE_KEY }}
-          owner: ${{ github.repository_owner }}
-          repositories: ${{ github.event.repository.name }}
+        env:
+          AUTONOMOUS_APP_ID: ${{ vars.AUTONOMOUS_APP_ID }}
+          AUTONOMOUS_APP_PRIVATE_KEY: ${{ secrets.AUTONOMOUS_APP_PRIVATE_KEY }}
+        run: node scripts/github_app_token.mjs
 
       - name: Open PR with lossless rebase & optional post-CI autonomous release (No Codex Review)
         if: (github.event_name == 'schedule' || inputs.create_pr) && success()

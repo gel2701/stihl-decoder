@@ -45,6 +45,11 @@ import {
   evaluateStrictRequiredChecks,
   verifyPreMergeSafetyGate
 } from '../scripts/wave8n_automerge_helper.mjs';
+import {
+  normalizeGitHubAppPrivateKey,
+  buildGitHubAppJwt
+} from '../scripts/github_app_token.mjs';
+import crypto from 'node:crypto';
 import { EbayBrowseApiClient } from '../src/affiliate/EbayBrowseApiClient.js';
 import { COMMITTED_EBAY_CAMPAIGN_ID } from '../src/affiliate/MarketContext.js';
 import { selectPublishableMarketEbayRows } from '../src/databaseMonitor.js';
@@ -376,4 +381,17 @@ test('Wave 8O §2-§3: strict CI gate rejects neutral/skipped, verifies head SHA
 
   assert.deepEqual(selectPublishableMarketEbayRows([nlCrossBorderFromDe, deOnlyNoNl], 'NL').map((r) => r.part_number), ['11231201612']);
   assert.deepEqual(selectPublishableMarketEbayRows([nlCrossBorderFromDe, deOnlyNoNl], 'DE').map((r) => r.part_number), ['00004007000']);
+
+  // GitHub App PEM normalization (handles PKCS#1, escaped \n and single-line pasting)
+  const { privateKey: pkcs1Sample } = crypto.generateKeyPairSync('rsa', {
+    modulusLength: 2048,
+    privateKeyEncoding: { type: 'pkcs1', format: 'pem' },
+    publicKeyEncoding: { type: 'spki', format: 'pem' }
+  });
+  const escapedSingleLine = pkcs1Sample.replace(/\r?\n/g, '\\n');
+  const normRes = normalizeGitHubAppPrivateKey(escapedSingleLine);
+  assert.equal(normRes.detectedFormat, 'RSA PRIVATE KEY');
+  assert.ok(normRes.pkcs8Pem.includes('-----BEGIN PRIVATE KEY-----'));
+  const jwt = buildGitHubAppJwt('6199390', normRes.pkcs8Pem, 1700000000);
+  assert.equal(jwt.split('.').length, 3);
 });
