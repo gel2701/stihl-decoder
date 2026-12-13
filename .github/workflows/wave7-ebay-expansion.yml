@@ -43,6 +43,10 @@ permissions:
   contents: write
   pull-requests: write
 
+concurrency:
+  group: affiliate-ebay-quota-shared
+  cancel-in-progress: false
+
 jobs:
   ebay-live-expansion:
     runs-on: ubuntu-latest
@@ -105,6 +109,7 @@ jobs:
             --max-sweeps "${{ inputs.max_sweeps }}" \
             --max-gsc-parts "${{ inputs.max_gsc_parts }}" \
             --max-shipping-recoveries "${{ inputs.max_shipping_recoveries }}" \
+            --safety-margin 500 \
             --memory-limit-mb null | tee output/wave7/wave7_ebay_live_run.log
 
       - name: Validate eBay store & affiliate consistency gates
@@ -128,7 +133,7 @@ jobs:
       - name: Open PR with new verified eBay offers (No auto-merge, No Codex Review)
         if: inputs.create_pr && success()
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.AUTONOMOUS_PR_TOKEN || github.token }}
         run: |
           if git status --porcelain data/affiliate/ebay_offers.json data/affiliate/ebay_shipping_evidence.json output/phase109f/ | grep -q .; then
             BRANCH="automation/wave7-ebay-live-${GITHUB_RUN_NUMBER}"
