@@ -109,7 +109,7 @@ export function renderCategoryPageHtml(categorySlug, database, baseUrl = PRIMARY
 <html lang="nl" class="dark">
 <head>
   ${seoMetaHtml}
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preload" href="/css/tailwind.css" as="style">
   <link rel="stylesheet" href="/css/tailwind.css">
   <link rel="stylesheet" href="/css/styles.css">
 </head>

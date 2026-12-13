@@ -19,6 +19,7 @@ import { isPartIndexationPilotEnabled, getPartIndexationPilotEntry } from '../se
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
 import { getVerifiedIndexedPart } from '../parts/VerifiedPartNumberIndex.js';
 import { consolidateOffersForDisplay } from '../search/IntelligentPartsSearchEngine.js';
+import { getPartOriginBadge } from '../RepairSymptomIntelligence.js';
 
 export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = null, baseUrl = PRIMARY_ORIGIN) {
   let resolved = null;
@@ -147,6 +148,22 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
     marketplace,
     url: buildCanonicalPartSearchUrl(resolved.part_number, marketplace)
   })).filter(link => link.url) : [];
+  const partOriginBadge = getPartOriginBadge({ part_name: displayPartName, available_offers: offers }, 'nl-NL');
+  const hasNlShippingQuick = offers.some(o => o && (o.is_verified || o.match_type === 'MANUAL_ASIN' || o.is_direct !== false) && o.offer_type !== 'SEARCH_LINK' && (o.ships_to_nl === true || o.shipping_verified_nl === true || o.country_shipping_status?.NL?.status === 'CONFIRMED_NL' || o.marketplace === 'amazon.nl' || o.marketplace === 'ebay.nl'));
+  const partFaqs = isIndexable ? [
+    {
+      question: `Op welke STIHL machines past onderdeel ${formattedPartNo}?`,
+      answer: compatibleModels.length > 0
+        ? `In de canonieke onderdelencatalogus is STIHL ${formattedPartNo} (${displayPartName}) gekoppeld aan ${compatibleModels.length} machine(s), waaronder ${compatibleModels.slice(0, 4).map(m => m.model_name).join(', ')}. Controleer altijd typeplaatje en tekeningpositie van uw specifieke uitvoering.`
+        : `Controleer via het typeplaatje en de onderdelentekening of STIHL ${formattedPartNo} (${displayPartName}) aansluit op uw machine-uitvoering.`
+    },
+    {
+      question: `Is STIHL ${formattedPartNo} verkrijgbaar als origineel STIHL of passend alternatief?`,
+      answer: offers.some(o => o && o.offer_type !== 'SEARCH_LINK' && (o.is_verified || o.match_type === 'MANUAL_ASIN' || o.is_direct !== false))
+        ? `Elke geverifieerde aanbieding op deze pagina toont expliciet of het om Origineel STIHL, een passend alternatief of een complete onderhoudsset gaat, inclusief controle op verzending naar Nederland.`
+        : `Op deze pagina wordt onderscheid gemaakt tussen originele STIHL-onderdelen en passende alternatieven zodra een gecontroleerde aanbieding beschikbaar is.`
+    }
+  ] : [];
 
   // Group fitments by section (meaningful, resolved diagram sections only, including verified multi-section contexts)
   const sectionMap = new Map();
@@ -278,6 +295,17 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
     "category": "Tuin- en bosbouwmachine onderdelen"
   }
   </script>
+  ${partFaqs.length > 0 ? `<script type="application/ld+json">
+${JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: partFaqs.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer }
+  }))
+}, null, 2)}
+  </script>` : ''}
   ` : ''}
   <link rel="preload" href="/css/tailwind.css" as="style">
   <link rel="stylesheet" href="/css/tailwind.css">
@@ -336,9 +364,15 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
     <!-- Compact purchase actions: visible immediately on mobile before technical details. -->
     ${offers.length > 0 ? `
     <nav aria-label="Snel bestellen" class="rounded-xl border border-orange-500/30 bg-orange-950/20 p-3 sm:p-4">
-      <div class="flex flex-wrap items-center gap-2 mb-2">
-        <span class="text-sm font-bold text-white">Direct bestellen</span>
-        <span class="text-xs text-gray-300">Prijs en beschikbaarheid bij de webshop</span>
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-sm font-bold text-white">Direct bestellen</span>
+          <span class="text-xs text-gray-300">Prijs en beschikbaarheid bij de webshop</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="inline-flex items-center px-2 py-0.5 rounded border text-3xs font-bold ${partOriginBadge.cssClass}">${partOriginBadge.label}</span>
+          ${hasNlShippingQuick ? '<span class="inline-flex items-center px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-3xs font-bold">Verzending NL bevestigd</span>' : ''}
+        </div>
       </div>
       <div class="flex flex-col sm:flex-row flex-wrap gap-2">
         ${offers.map((offer, offerIdx) => {
@@ -791,6 +825,20 @@ ${supersessionHtml}
         }).join('')}
       </div>
     </section>
+
+    ${partFaqs.length > 0 ? `
+    <!-- Visible FAQ Section matching FAQPage Schema -->
+    <section class="bg-gray-900 border border-gray-800 rounded-2xl p-6 space-y-3 text-xs" id="onderdeel-faq">
+      <h2 class="text-lg font-bold text-white">Veelgestelde vragen over STIHL ${formattedPartNo}</h2>
+      <div class="space-y-3">
+        ${partFaqs.map((item) => `
+          <div class="bg-gray-950/75 border border-gray-800/80 rounded-xl p-4 space-y-1">
+            <h3 class="font-bold text-white text-xs">${item.question}</h3>
+            <p class="text-gray-300 leading-relaxed">${item.answer}</p>
+          </div>`).join('')}
+      </div>
+    </section>
+    ` : ''}
 
     <!-- Verification Disclaimer -->
     <section class="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-5 text-xs text-amber-200 space-y-2">

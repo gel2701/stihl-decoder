@@ -87,12 +87,15 @@ export function computeWindows(nowIso, lagDays = DEFAULT_LAG_DAYS) {
   const end = shiftDays(today, -Math.max(0, lagDays));
   const windows = {
     last7: { start: isoDate(shiftDays(end, -6)), end: isoDate(end) },
-    last28: { start: isoDate(shiftDays(end, -27)), end: isoDate(end) }
+    last28: { start: isoDate(shiftDays(end, -27)), end: isoDate(end) },
+    last90: { start: isoDate(shiftDays(end, -89)), end: isoDate(end) }
   };
   const last7Start = shiftDays(end, -6);
   const last28Start = shiftDays(end, -27);
+  const last90Start = shiftDays(end, -89);
   windows.previous7 = { start: isoDate(shiftDays(last7Start, -7)), end: isoDate(shiftDays(last7Start, -1)) };
   windows.previous28 = { start: isoDate(shiftDays(last28Start, -28)), end: isoDate(shiftDays(last28Start, -1)) };
+  windows.previous90 = { start: isoDate(shiftDays(last90Start, -90)), end: isoDate(shiftDays(last90Start, -1)) };
   return windows;
 }
 
@@ -228,7 +231,7 @@ async function getAccessToken(env) {
 }
 
 /** Eén searchAnalytics-aanroep met paginering; levert kale rijen. */
-export async function querySearchAnalytics({ token, property, window, dimensions, rowLimit = ROW_LIMIT, fetchImpl = null }) {
+export async function querySearchAnalytics({ token, property, window, dimensions, dimensionFilterGroups = null, rowLimit = ROW_LIMIT, fetchImpl = null }) {
   const url = `${API_BASE}/${encodeURIComponent(property)}/searchAnalytics/query`;
   const rows = [];
   for (let page = 0; page < MAX_PAGES; page += 1) {
@@ -239,7 +242,8 @@ export async function querySearchAnalytics({ token, property, window, dimensions
       type: 'web',
       dataState: 'final',
       rowLimit,
-      startRow: page * rowLimit
+      startRow: page * rowLimit,
+      ...(Array.isArray(dimensionFilterGroups) && dimensionFilterGroups.length > 0 ? { dimensionFilterGroups } : {})
     };
     const payload = fetchImpl
       ? await fetchImpl({ url, body, token })
@@ -336,14 +340,28 @@ export async function main({ env = process.env, fetchImpl = null, nowIso = argVa
 
   try {
     const { token } = await getAccessToken(env);
-    const fetchWindow = async (window, dimensions) => querySearchAnalytics({
-      token, property, window, dimensions, fetchImpl
+    const fetchWindow = async (window, dimensions, dimensionFilterGroups = null) => querySearchAnalytics({
+      token, property, window, dimensions, dimensionFilterGroups, fetchImpl
     }).then((rows) => rows.map(toMetricRow));
+
+    const countryFilter = (iso3) => [{
+      groupType: 'and',
+      filters: [{ dimension: 'country', operator: 'equals', expression: iso3 }]
+    }];
 
     const last28Queries = await fetchWindow(windows.last28, ['query']);
     const last28Pages = await fetchWindow(windows.last28, ['page']);
+    const last28Countries = await fetchWindow(windows.last28, ['country']);
+    const last28Devices = await fetchWindow(windows.last28, ['device']);
+    const last28NlQueries = await fetchWindow(windows.last28, ['query'], countryFilter('nld')).catch(() => []);
+    const last28DeQueries = await fetchWindow(windows.last28, ['query'], countryFilter('deu')).catch(() => []);
+    const last28NlPages = await fetchWindow(windows.last28, ['page'], countryFilter('nld')).catch(() => []);
+    const last28DePages = await fetchWindow(windows.last28, ['page'], countryFilter('deu')).catch(() => []);
     const last7Queries = await fetchWindow(windows.last7, ['query']);
     const last7Pages = await fetchWindow(windows.last7, ['page']);
+    const last90Queries = await fetchWindow(windows.last90, ['query']).catch(() => []);
+    const last90Pages = await fetchWindow(windows.last90, ['page']).catch(() => []);
+    const last90Countries = await fetchWindow(windows.last90, ['country']).catch(() => []);
     const previous28Queries = await fetchWindow(windows.previous28, ['query']);
     const previous7Queries = await fetchWindow(windows.previous7, ['query']);
     const totalsRows = await querySearchAnalytics({
@@ -381,7 +399,7 @@ export async function main({ env = process.env, fetchImpl = null, nowIso = argVa
     const snapshotPath = path.join(gscDir, `api_snapshot_${windows.last28.end}.json`);
     const exportPath = path.join(gscDir, `gsc_export_${windows.last28.start}_${windows.last28.end}.json`);
     const snapshot = {
-      schema_version: '1.0.0',
+      schema_version: '1.1.0',
       phase: '104c',
       generated_at: new Date().toISOString(),
       property,
@@ -391,8 +409,14 @@ export async function main({ env = process.env, fetchImpl = null, nowIso = argVa
       counts: {
         last28_queries: last28Queries.length,
         last28_pages: last28Pages.length,
+        last28_countries: last28Countries.length,
+        last28_devices: last28Devices.length,
+        last28_nl_queries: last28NlQueries.length,
+        last28_de_queries: last28DeQueries.length,
         last7_queries: last7Queries.length,
         last7_pages: last7Pages.length,
+        last90_queries: last90Queries.length,
+        last90_pages: last90Pages.length,
         previous28_queries: previous28Queries.length,
         previous7_queries: previous7Queries.length
       },
@@ -401,10 +425,17 @@ export async function main({ env = process.env, fetchImpl = null, nowIso = argVa
       queries: {
         last7: last7Queries,
         last28: last28Queries,
+        last90: last90Queries,
         previous7: previous7Queries,
         previous28: previous28Queries
       },
-      pages: { last7: last7Pages, last28: last28Pages }
+      pages: { last7: last7Pages, last28: last28Pages, last90: last90Pages },
+      countries: { last28: last28Countries, last90: last90Countries },
+      devices: { last28: last28Devices },
+      markets: {
+        nl: { queries_last28: last28NlQueries, pages_last28: last28NlPages },
+        de: { queries_last28: last28DeQueries, pages_last28: last28DePages }
+      }
     };
 
     fs.mkdirSync(gscDir, { recursive: true });
