@@ -86,7 +86,7 @@ test('classifies a new listing for a buyable part as PART_ALREADY_BUYABLE', () =
     campaignId: CAMPAIGN
   });
   assert.equal(result.classification, IMPORT_CLASSIFICATIONS.PART_ALREADY_BUYABLE);
-  assert.equal(result.reason, null);
+  assert.equal(result.reason, 'OEM_OFFER_PREFERRED');
 });
 
 test('classifies a gated offer for a production-missing part as READY_TO_ACTIVATE', () => {
@@ -155,7 +155,7 @@ test('a second aftermarket offer on the same marketplace is not visible', () => 
     productionMarketplaces: new Map([['11231201613', new Set(['ebay.nl'])]])
   });
   assert.equal(slot.visible, false);
-  assert.equal(slot.reason, 'MARKETPLACE_SLOT_ALREADY_FILLED');
+  assert.equal(slot.reason, 'EBAY_BUTTON_ALREADY_PRESENT');
 });
 
 test('a genuine STIHL offer upgrades an aftermarket slot and is imported', () => {
@@ -185,11 +185,12 @@ test('a genuine STIHL offer upgrades an aftermarket slot and is imported', () =>
   assert.equal(receipt.import.verified, true);
 });
 
-test('a DE offer for a part with only an NL link is imported as new DE coverage', () => {
+test('a second eBay offer on a part that already shows an eBay link adds no button', () => {
   const dir = tmpDir();
   const storePath = seedArchive(path.join(dir, 'run', 'ebay_offers.json'), [
     makeOffer('11231201613', 'v1|30|0', 'EBAY_DE', {
       brand: 'Nachbau',
+      title: 'STIHL passend 1123 120 1613 Nachbau',
       ships_to_nl: false,
       shipping_status: 'SHIPPING_UNKNOWN',
       ships_to_de: true,
@@ -211,8 +212,9 @@ test('a DE offer for a part with only an NL link is imported as new DE coverage'
     campaignId: CAMPAIGN,
     includeRunStoreDeltas: false
   });
-  assert.equal(receipt.import.extra_offers_de, 1);
-  assert.equal(receipt.import.extra_offers_nl, 0);
+  assert.equal(receipt.counts.extra_offer_visible, 0, 'one eBay button per part');
+  assert.equal(receipt.counts.extra_offer_slot_filled, 1);
+  assert.equal(receipt.import.records_selected, 0);
 });
 
 test('import writes only production-missing records and preserves existing ones', () => {

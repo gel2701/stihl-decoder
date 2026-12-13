@@ -29,14 +29,15 @@
  *  4. Import is add-only and idempotent: existing archive records are preserved
  *     and a second run of the same input adds nothing.
  *  5. Phase 109I: an extra offer for a part that already sells is only imported
- *     when the existing display rules can actually show it. The part page
- *     keeps ONE direct offer per marketplace (`directByMarketplace` in
- *     `IntelligentPartsSearchEngine.getPartAffiliateOffers`) and orders offers
- *     by class (genuine STIHL before aftermarket) before it picks that one. So:
- *       - a genuine STIHL offer is visible unless that marketplace already has
- *         one in the archive;
- *       - an aftermarket offer is visible only when neither the archive nor
- *         production has any direct link on that marketplace for the part.
+ *     when the existing display rules can actually show it. The part page keeps
+ *     ONE direct offer per provider (`directByMarketplace` in
+ *     `IntelligentPartsSearchEngine.getPartAffiliateOffers`) and then again one
+ *     per provider + OEM tier + package (`consolidateOffersForDisplay`), so a
+ *     second eBay offer on the same part never becomes a second button. So:
+ *       - a genuine STIHL offer is visible when the part has no genuine offer
+ *         yet, because the renderer ranks genuine STIHL before aftermarket;
+ *       - an aftermarket offer is visible only when the part has no eBay direct
+ *         link at all, in the archive or in production.
  *
  * It never touches the persistent store itself, so a blind import cannot happen
  * on a host that happens to mount `/var/data`.
@@ -152,20 +153,21 @@ export function buildArchiveDisplayIndex(archivePath) {
  * @returns {{visible: boolean, reason: string|null}}
  */
 export function measureDisplaySlot({ part, offer, archiveIndex, productionMarketplaces }) {
-  const marketplace = displayMarketplace(offer?.marketplace);
   const tier = offerTier(offer);
-  const archiveTier = archiveIndex?.tierByPartMarketplace?.get(norm(part))?.get(marketplace);
+  const archiveSlots = archiveIndex?.tierByPartMarketplace?.get(norm(part)) || new Map();
+  const archiveTiers = [...archiveSlots.values()];
   const productionMarkets = productionMarketplaces?.get(norm(part)) || new Set();
+  const productionHasEbay = [...productionMarkets].some((market) => String(market).startsWith('ebay.'));
 
   if (tier === OEM_TIER) {
-    if (archiveTier === OEM_TIER) return { visible: false, reason: 'OEM_OFFER_ALREADY_ACTIVE' };
-    return { visible: true, reason: archiveTier === AFTERMARKET_TIER ? 'OEM_UPGRADE_VISIBLE' : null };
+    if (archiveTiers.includes(OEM_TIER)) return { visible: false, reason: 'OEM_OFFER_ALREADY_ACTIVE' };
+    // The renderer ranks genuine STIHL above aftermarket for the one eBay slot.
+    return { visible: true, reason: archiveTiers.includes(AFTERMARKET_TIER) ? 'OEM_UPGRADE_VISIBLE' : 'OEM_OFFER_PREFERRED' };
   }
 
-  // Aftermarket: any existing direct link on that marketplace wins the slot,
-  // because the renderer keeps only one offer per marketplace.
-  if (archiveTier !== undefined) return { visible: false, reason: 'MARKETPLACE_SLOT_ALREADY_FILLED' };
-  if (productionMarkets.has(marketplace)) return { visible: false, reason: 'PRODUCTION_MARKETPLACE_ALREADY_COVERED' };
+  // Aftermarket: one eBay button per part. Any existing eBay link, in the
+  // archive or in production, keeps that button.
+  if (archiveTiers.length > 0 || productionHasEbay) return { visible: false, reason: 'EBAY_BUTTON_ALREADY_PRESENT' };
   return { visible: true, reason: null };
 }
 
@@ -323,8 +325,8 @@ export function importMeasuredOffers(options = {}) {
   });
 
   const count = (name) => classifications.filter((c) => c.classification === name).length;
-  const visibleExtraOffers = classifications.filter((c) => c.classification === IMPORT_CLASSIFICATIONS.PART_ALREADY_BUYABLE && c.reason !== 'MARKETPLACE_SLOT_ALREADY_FILLED'
-    && c.reason !== 'PRODUCTION_MARKETPLACE_ALREADY_COVERED'
+  const visibleExtraOffers = classifications.filter((c) => c.classification === IMPORT_CLASSIFICATIONS.PART_ALREADY_BUYABLE
+    && c.reason !== 'EBAY_BUTTON_ALREADY_PRESENT'
     && c.reason !== 'OEM_OFFER_ALREADY_ACTIVE');
   const counts = {
     measured_offers: classifications.length,
