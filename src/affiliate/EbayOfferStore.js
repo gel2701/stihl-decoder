@@ -147,6 +147,9 @@ export function toCanonicalEbayOffer(offer, options = {}) {
     ships_to_nl: shipsToNl,
     shipping_status: shipsToNl ? SHIPPING_STATUS.CONFIRMED : SHIPPING_STATUS.UNKNOWN,
     shipping_evidence: offer.shipping_evidence || offer.evidence?.shipping || null,
+    last_shipping_verified_nl: offer.last_shipping_verified_nl || (shipsToNl ? (offer.shipping_evidence?.confirmed_at || offer.checked_at || null) : null),
+    shipping_destinations_nl: Array.isArray(offer.shipping_destinations_nl) ? offer.shipping_destinations_nl : null,
+    affiliate_url_nl: offer.affiliate_url_nl || (marketplace === 'EBAY_NL' ? affiliate.url : null),
     product_evidence: offer.product_evidence || offer.evidence?.product || null,
     // German market facts (Phase DE-2). Written only from German evidence.
     ships_to_de: shipsToDe,
@@ -154,7 +157,10 @@ export function toCanonicalEbayOffer(offer, options = {}) {
     shipping_evidence_de: offer.shipping_evidence_de || null,
     last_shipping_verified_de: offer.last_shipping_verified_de || null,
     shipping_cost_de: Number.isFinite(Number(offer.shipping_cost_de)) ? Number(offer.shipping_cost_de) : null,
+    shipping_destinations_de: Array.isArray(offer.shipping_destinations_de) ? offer.shipping_destinations_de : null,
+    affiliate_url_de: offer.affiliate_url_de || (isGermanAffiliateUrl(affiliate.url) ? affiliate.url : null),
     de_activation: offer.de_activation || null,
+    cross_market_source_marketplace: offer.cross_market_source_marketplace || null,
     affiliate_url: affiliate.url,
     item_url: affiliate.url,
     itemAffiliateWebUrl: affiliate.url,
@@ -211,7 +217,14 @@ const EVIDENCE_FIELDS = [
   'match_basis',
   'condition',
   'item_price',
-  'shipping_cost_nl'
+  'shipping_cost_nl',
+  'last_shipping_verified_nl',
+  'shipping_destinations_nl',
+  'affiliate_url_nl',
+  'shipping_cost_de',
+  'last_shipping_verified_de',
+  'shipping_destinations_de',
+  'affiliate_url_de'
 ];
 
 /**
@@ -260,6 +273,9 @@ export function mergeEbayOfferRecord(previous, incoming, now = new Date().toISOS
     if (field === 'first_seen_at') continue;
     if (isEmptyValue(value)) continue;
     const stored = previous[field];
+    if ((field === 'ships_to_nl' || field === 'ships_to_de') && stored === true && value === false) {
+      continue;
+    }
     if (CONFLICT_FIELDS.has(field) && !isEmptyValue(stored) && String(stored) !== String(value)) {
       conflicts.push({ field, stored, incoming: value, at: now });
       continue;
