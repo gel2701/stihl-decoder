@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 
 import {
   NL_POSTCODE,
@@ -15,7 +18,8 @@ import {
   NL_REFERENCE_ZIP,
   DE_REFERENCE_ZIP
 } from '../src/affiliate/EbayBrowseApiClient.js';
-import { toCanonicalEbayOffer, ebayOfferKey } from '../src/affiliate/EbayOfferStore.js';
+import { toCanonicalEbayOffer, ebayOfferKey, saveEbayOfferStore, loadEbayOfferStore } from '../src/affiliate/EbayOfferStore.js';
+import { reconcileEbayStoreFromArchive } from '../src/affiliate/EbayStoreBootstrap.js';
 import { collectDatabaseMonitorStats, collectBuyablePartsSnapshot } from '../src/databaseMonitor.js';
 import { renderDatabaseMonitorHtml } from '../src/components/DatabaseMonitorTemplate.js';
 import { evaluateMarketShipping } from '../src/affiliate/MarketContext.js';
@@ -188,4 +192,57 @@ test('Database Monitor computes and renders NL, DE, Both, NL-only, DE-only, and 
   assert.ok(html.includes('In beide landen'));
   assert.ok(html.includes('Uitsluitend NL'));
   assert.ok(html.includes('Uitsluitend DE'));
+});
+
+test('EbayStoreBootstrap propagates newly confirmed DE facts onto existing persistent store offers idempotently', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dual-bootstrap-'));
+  try {
+    const archivePath = path.join(dir, 'archive.json');
+    const storePath = path.join(dir, 'store', 'ebay_offers.json');
+
+    const nlOnlyBase = {
+      part_number: '11231201612',
+      item_id: 'v1|999111222|0',
+      marketplace: 'EBAY_DE',
+      status: 'ACTIVE',
+      decision: 'ACCEPT',
+      match_type: 'EXACT_MPN',
+      title: 'STIHL 1123 120 1612',
+      ships_to_nl: true,
+      shipping_status: 'SHIPS_TO_NL_CONFIRMED',
+      shipping_cost_nl: 6.5,
+      shipping_evidence: { source: 'BROWSE_DELIVERY_COUNTRY_FILTER', delivery_country: 'NL', confirmed: true, confirmed_at: '2026-12-01T00:00:00.000Z' },
+      affiliate_url: DE_URL,
+      checked_at: '2026-12-01T00:00:00.000Z'
+    };
+    saveEbayOfferStore(storePath, [nlOnlyBase], { campaignId: CAMPAIGN });
+
+    const enrichedArchive = {
+      ...nlOnlyBase,
+      ships_to_de: true,
+      shipping_status_de: DE_SHIPPING_STATUS.CONFIRMED,
+      shipping_cost_de: 4.9,
+      shipping_evidence_de: { source: 'BROWSE_DELIVERY_COUNTRY_FILTER', delivery_country: 'DE', confirmed: true, confirmed_at: '2026-12-13T00:10:00.000Z' },
+      last_shipping_verified_de: '2026-12-13T00:10:00.000Z',
+      affiliate_url_de: DE_URL
+    };
+    saveEbayOfferStore(archivePath, [enrichedArchive], { campaignId: CAMPAIGN });
+
+    const first = reconcileEbayStoreFromArchive({ archivePath, storePath, campaignId: CAMPAIGN });
+    assert.equal(first.applied, true);
+    assert.equal(first.added, 0);
+    assert.equal(first.updated, 1);
+
+    const stored = loadEbayOfferStore(storePath).offers[0];
+    assert.equal(stored.ships_to_nl, true);
+    assert.equal(stored.ships_to_de, true);
+    assert.equal(stored.shipping_status_de, DE_SHIPPING_STATUS.CONFIRMED);
+    assert.equal(stored.shipping_cost_de, 4.9);
+
+    const second = reconcileEbayStoreFromArchive({ archivePath, storePath, campaignId: CAMPAIGN });
+    assert.equal(second.applied, false);
+    assert.equal(second.reason, 'ALREADY_IN_SYNC');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

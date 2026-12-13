@@ -45,29 +45,37 @@ const norm = (part) => PartNormalizer.normalizePartNumber(part);
  * @param {string} storePath
  * @returns {Set<string>}
  */
-function readStoreKeys(storePath) {
-  const keys = new Set();
-  if (!storePath || !fs.existsSync(storePath)) return keys;
+function readStoreState(storePath) {
+  const state = new Map();
+  if (!storePath || !fs.existsSync(storePath)) return state;
   streamEbayOfferRecords(storePath, (record) => {
     if (!record || typeof record !== 'object') return;
     const part = norm(record.part_number) || record.part_number;
     const key = ebayOfferKey(record.item_id, record.marketplace, part);
-    if (key) keys.add(key);
+    if (!key) return;
+    state.set(key, {
+      hasNl: record.ships_to_nl === true,
+      hasDe: record.ships_to_de === true && String(record.shipping_status_de || '') === 'SHIPS_TO_DE_CONFIRMED',
+      nlVerifiedAt: record.last_shipping_verified_nl || null,
+      deVerifiedAt: record.last_shipping_verified_de || record.shipping_evidence_de?.confirmed_at || null,
+      hasDeCost: record.shipping_cost_de != null,
+      hasDeUrl: Boolean(record.affiliate_url_de)
+    });
   });
-  return keys;
+  return state;
 }
 
 /**
- * Collects the publishable archive records that are absent from the store. Only
- * the missing records are retained, so memory use is proportional to the delta
- * instead of to the whole archive.
+ * Collects archive records that are either absent from the store or carry newer /
+ * missing per-country (NL / DE) confirmed shipping facts. Only the delta records
+ * are retained so memory use stays proportional to the change set.
  *
  * @param {string} archivePath
- * @param {Set<string>} presentKeys
- * @returns {{ missing: Array<Object>, archiveActive: number }}
+ * @param {Map<string, Object>} presentState
+ * @returns {{ pending: Array<Object>, archiveActive: number }}
  */
-function collectMissingArchiveOffers(archivePath, presentKeys) {
-  const missing = [];
+function collectMissingArchiveOffers(archivePath, presentState) {
+  const pending = [];
   let archiveActive = 0;
   streamEbayOfferRecords(archivePath, (record) => {
     if (!record || typeof record !== 'object') return;
@@ -75,10 +83,31 @@ function collectMissingArchiveOffers(archivePath, presentKeys) {
     archiveActive += 1;
     const part = norm(record.part_number) || record.part_number;
     const key = ebayOfferKey(record.item_id, record.marketplace, part);
-    if (!key || presentKeys.has(key)) return;
-    missing.push(record);
+    if (!key) return;
+    const current = presentState.get(key);
+    if (!current) {
+      pending.push(record);
+      return;
+    }
+    const archHasDe = record.ships_to_de === true && String(record.shipping_status_de || '') === 'SHIPS_TO_DE_CONFIRMED';
+    const archDeVerified = record.last_shipping_verified_de || record.shipping_evidence_de?.confirmed_at || null;
+    const deUpgrade = archHasDe && (
+      !current.hasDe
+      || (!current.hasDeCost && record.shipping_cost_de != null)
+      || (!current.hasDeUrl && Boolean(record.affiliate_url_de))
+      || (archDeVerified && (!current.deVerifiedAt || archDeVerified > current.deVerifiedAt))
+    );
+    const archHasNl = record.ships_to_nl === true;
+    const archNlVerified = record.last_shipping_verified_nl || null;
+    const nlUpgrade = archHasNl && (
+      !current.hasNl
+      || (archNlVerified && (!current.nlVerifiedAt || archNlVerified > current.nlVerifiedAt))
+    );
+    if (deUpgrade || nlUpgrade) {
+      pending.push(record);
+    }
   });
-  return { missing, archiveActive };
+  return { missing: pending, archiveActive };
 }
 
 /**
@@ -86,7 +115,7 @@ function collectMissingArchiveOffers(archivePath, presentKeys) {
  * @param {string} options.archivePath committed store (repository copy)
  * @param {string} options.storePath store the site reads
  * @param {string} [options.campaignId]
- * @returns {{ applied: boolean, reason?: string, archive_offers?: number, already_present?: number, added?: number, rejected?: number, verified_active_after?: number, verified_delta?: number, verified?: boolean }}
+ * @returns {{ applied: boolean, reason?: string, archive_offers?: number, already_present?: number, added?: number, updated?: number, rejected?: number, verified_active_after?: number, verified_delta?: number, verified?: boolean }}
  */
 export function reconcileEbayStoreFromArchive(options = {}) {
   const archivePath = options.archivePath;
@@ -119,8 +148,8 @@ export function reconcileEbayStoreFromArchive(options = {}) {
     || process.env.EBAY_EPN_CAMPAIGN_ID
     || '';
 
-  const presentKeys = readStoreKeys(storePath);
-  const { missing, archiveActive } = collectMissingArchiveOffers(archivePath, presentKeys);
+  const presentState = readStoreState(storePath);
+  const { missing, archiveActive } = collectMissingArchiveOffers(archivePath, presentState);
   if (archiveActive === 0) return { applied: false, reason: 'ARCHIVE_EMPTY' };
 
   if (missing.length === 0) {
@@ -139,6 +168,7 @@ export function reconcileEbayStoreFromArchive(options = {}) {
     archive_offers: archiveActive,
     already_present: archiveActive - missing.length,
     added: result.added,
+    updated: result.updated,
     rejected: result.rejected,
     conflicts: result.conflicts,
     verified_active_before: beforeSummary.active,
