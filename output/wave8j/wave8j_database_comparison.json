@@ -1,16 +1,19 @@
 {
   "schema_version": "wave8j-database-comparison-v1",
   "import_version": "wave8j-knowledge-v2",
-  "generated_at": "2026-12-12T23:16:40.317Z",
+  "generated_at": "2026-12-13T00:50:18.029Z",
   "applied": true,
   "parts_comparison": {
     "extracted_unique_parts": 1109,
     "extracted_documentary_parts": 151,
     "in_stihldecoder_catalog": 915,
     "outside_catalog_new_numbers": 194,
-    "overlap_with_open_ledger_parts": 40,
-    "overlap_with_open_ledger_documentary": 6,
+    "outside_catalog_documentary_parts": 88,
+    "outside_catalog_unverified_held": 106,
+    "overlap_with_open_ledger_parts": 51,
+    "overlap_with_open_ledger_documentary": 7,
     "new_documentary_model_part_relations": 279,
+    "supplemental_registry_written": true,
     "sample_new_model_part_relations": [
       {
         "part_number": "56057724006",
@@ -241,77 +244,10 @@
   },
   "technical_and_repair_comparison": {
     "model_facts_loaded": 5640,
-    "new_verified_fields_imported": 6,
-    "new_technical_specs_count": 2,
-    "new_repair_and_maintenance_count": 4,
-    "imported_fields": [
-      {
-        "model_id": "036",
-        "model_name": "036",
-        "category": "REPAIR_ADJUSTMENT",
-        "field": "ignition_air_gap_mm",
-        "value": "0.2 - 0.3",
-        "source_file": "stihl_models_full_documentation_archive.zip",
-        "locator": "CHAIN_STIHL_036_BA_FULL.md",
-        "document_title": "STIHL Full Technical Documentation - Model 036 BA",
-        "original_evidence_date": "2026-08-30T16:02:30.000Z"
-      },
-      {
-        "model_id": "036",
-        "model_name": "036",
-        "category": "REPAIR_DATA",
-        "field": "starter_rope_spec",
-        "value": "Ø 3.5 mm",
-        "source_file": "stihl_models_full_documentation_archive.zip",
-        "locator": "CHAIN_STIHL_036_BA_FULL.md",
-        "document_title": "STIHL Full Technical Documentation - Model 036 BA",
-        "original_evidence_date": "2026-08-30T16:02:30.000Z"
-      },
-      {
-        "model_id": "066",
-        "model_name": "066",
-        "category": "TECHNICAL_SPEC",
-        "field": "bore_mm",
-        "value": 54,
-        "source_file": "stihl_models_full_documentation_archive.zip",
-        "locator": "CHAIN_STIHL_066_TI_FULL.md",
-        "document_title": "STIHL Full Technical Documentation - Model 066 TI",
-        "original_evidence_date": "2026-08-30T16:02:32.000Z"
-      },
-      {
-        "model_id": "066",
-        "model_name": "066",
-        "category": "TECHNICAL_SPEC",
-        "field": "stroke_mm",
-        "value": 40,
-        "source_file": "stihl_models_full_documentation_archive.zip",
-        "locator": "CHAIN_STIHL_066_TI_FULL.md",
-        "document_title": "STIHL Full Technical Documentation - Model 066 TI",
-        "original_evidence_date": "2026-08-30T16:02:32.000Z"
-      },
-      {
-        "model_id": "066",
-        "model_name": "066",
-        "category": "REPAIR_ADJUSTMENT",
-        "field": "ignition_air_gap_mm",
-        "value": "0.2 - 0.3",
-        "source_file": "stihl_models_full_documentation_archive.zip",
-        "locator": "CHAIN_STIHL_066_TI_FULL.md",
-        "document_title": "STIHL Full Technical Documentation - Model 066 TI",
-        "original_evidence_date": "2026-08-30T16:02:32.000Z"
-      },
-      {
-        "model_id": "066",
-        "model_name": "066",
-        "category": "REPAIR_DATA",
-        "field": "starter_rope_spec",
-        "value": "Ø 4.5 mm",
-        "source_file": "stihl_models_full_documentation_archive.zip",
-        "locator": "CHAIN_STIHL_066_TI_FULL.md",
-        "document_title": "STIHL Full Technical Documentation - Model 066 TI",
-        "original_evidence_date": "2026-08-30T16:02:32.000Z"
-      }
-    ],
+    "new_verified_fields_imported": 0,
+    "new_technical_specs_count": 0,
+    "new_repair_and_maintenance_count": 0,
+    "imported_fields": [],
     "skipped_conflicts_count": 18
   }
 }

@@ -304,13 +304,180 @@ function isolateVariantSuffix(name, baseName) {
   return { suffixRaw: '', hasInjectionI };
 }
 
+const TOKEN_DEFINITIONS_DE = {
+  TWO_MIX: {
+    code: '2-MIX',
+    label: 'STIHL 2-MIX-Motortechnologie',
+    explanation: 'Spülvorlagen-Zweitaktmotor mit Vierkanaltechnik für geringeren Kraftstoffverbrauch und weniger Abgas; arbeitet mit klassischem Vergaser (kein M-Tronic, sofern nicht zusätzlich als C-M/C-EM bezeichnet).'
+  },
+  FOUR_MIX: {
+    code: '4-MIX',
+    label: 'STIHL 4-MIX-Motortechnologie',
+    explanation: 'Ventilgesteuerter Viertaktmotor mit Zweitakt-Gemischschmierung (erfordert regelmäßige Kontrolle des Ventilspiels).'
+  },
+  I_INJECTION: {
+    code: 'i (STIHL Injection)',
+    label: 'STIHL Injection (elektronische Kraftstoffeinspritzung)',
+    explanation: 'Direkte elektronische Einspritzung ohne klassische Vergasereinstellung.'
+  },
+  M_TRONIC: {
+    code: 'M-Tronic',
+    label: 'STIHL M-Tronic (elektronisches Motormanagement)',
+    explanation: 'Vollelektronische Steuerung von Zündzeitpunkt und Kraftstoffdosierung (C-M / C-EM / TC-EM, ohne manuelle H/L-Stellschrauben).'
+  },
+  ERGOSTART: {
+    code: 'E (ErgoStart)',
+    label: 'STIHL ErgoStart',
+    explanation: 'Zusätzlicher Federmechanismus im Anwerfseil für gleichmäßiges, kraftsparendes Starten (moderne Ausführungen C-E / C-BE / RC-E / C-EM).'
+  },
+  ELECTRONIC_IGNITION: {
+    code: 'E (Elektronische Zündung)',
+    label: 'Elektronische Zündung (kontaktlos)',
+    explanation: 'Bei klassischen STIHL-Modellen (z. B. 009 E, 011 AVE, 032 AVE, FS 80 E) steht E für kontaktlose elektronische Magnetzündung — nicht für ErgoStart.'
+  },
+  ELECTRIC_STARTER: {
+    code: 'F / Elektrostart',
+    label: 'Elektrostarter (Elektrostart)',
+    explanation: 'Integrierter elektrischer Anlasser vom Bediengriff aus (F z. B. bei FR 460 TC-EFM oder Elektrostart E bei Benzin-Rasenmähern).'
+  },
+  QUICK_CHAIN_TENSIONING: {
+    code: 'B',
+    label: 'Kettenschnellspannung (B)',
+    explanation: 'Werkzeuglose Schnellspannung der Sägekette über Stellrad am Kettenraddeckel.'
+  },
+  BARRIER_BAR: {
+    code: 'B (Bügel / Abstandshalter)',
+    label: 'Schutz-/Abstandsbügel',
+    explanation: 'Sicherheits- oder Abstandsbügel an bestimmten Motorsensen.'
+  },
+  QUICKSTOP_SUPER: {
+    code: 'Q / QS',
+    label: 'QuickStop Super Kettenbremse (Nachlaufbremse)',
+    explanation: 'Zusätzliche Sicherheits-Kettenbremse, die die Kette auch beim Loslassen des hinteren Handgriffs sofort stoppt.'
+  },
+  QUIET_009: {
+    code: 'Q (Quiet / QuickStop)',
+    label: 'Quiet-/QuickStop-Ausführung',
+    explanation: 'Geräuschgedämpfte bzw. QuickStop-Ausführung innerhalb der klassischen 009–051 Serie.'
+  },
+  HANDLE_HEATING: {
+    code: 'W',
+    label: 'Elektrische Griffheizung',
+    explanation: 'Schaltbare Handgriffheizung über Polradgenerator für Arbeiten bei Frost.'
+  },
+  CARB_AND_HANDLE_HEATING: {
+    code: 'VW / WVH',
+    label: 'Vergaser- und Griffheizung',
+    explanation: 'Elektrische Beheizung von Handgriff und Vergaser gegen Vereisung.'
+  },
+  CATALYST: {
+    code: 'D',
+    label: 'Abgaskatalysator',
+    explanation: 'Ausführung mit Katalysator im Schalldämpfer.'
+  },
+  TOP_HANDLE: {
+    code: 'T (Top-Handle)',
+    label: 'Baumpflegesäge mit oberem Handgriff',
+    explanation: 'Kompakte Top-Handle-Bauform, ausschließlich für geschulte Baumpfleger vorgesehen.'
+  },
+  SEPARABLE_SHAFT: {
+    code: 'T (Teilbarer Schaft)',
+    label: 'Teilbarer Antriebsschaft',
+    explanation: 'Der Schaft lässt sich für kompakten Transport oder modularen Einsatz trennen.'
+  },
+  TRIM_BLADE: {
+    code: 'T (Trimmschnitt)',
+    label: 'T-Ausführung (hohe Messergeschwindigkeit)',
+    explanation: 'Heckenschere mit engerem Zahnabstand und höherer Hubzahl für feinen Formschnitt.'
+  },
+  PRUNE_BLADE: {
+    code: 'R (Rückschnitt)',
+    label: 'R-Ausführung (Rückschnitt / hohes Drehmoment)',
+    explanation: 'Heckenschere mit größerem Zahnabstand und höherer Schneidkraft für stärkere Äste.'
+  },
+  LOOP_HANDLE: {
+    code: 'R (Rundgriff)',
+    label: 'Rundgriff',
+    explanation: 'Runder Bügelgriff für Arbeiten bei beengten Platzverhältnissen und am Hang.'
+  },
+  WRAP_HANDLE_RESCUE: {
+    code: 'R (Rundumgriff / Rettungssäge)',
+    label: 'Rundumgriff / Rettungsausführung',
+    explanation: 'Zusätzlicher Rundum-Handgriff bzw. verstärkte Rettungssägen-Konfiguration.'
+  },
+  RX_TRIMMER: {
+    code: 'RX',
+    label: 'Leichter Trimmer mit Rundgriff',
+    explanation: 'Gewichtsoptimierte Trimmerausführung mit schlankerem Winkelgetriebe.'
+  },
+  SHORT_SHAFT: {
+    code: 'K',
+    label: 'Kurzer Schaft (Kurz)',
+    explanation: 'Verkürzte Schaftlänge für bessere Balance in beengter Arbeitsumgebung.'
+  },
+  LONG_OR_LOW_NOISE: {
+    code: 'L',
+    label: 'Geräuschgedämpft / Verlängerter Schaft (modellabhängig)',
+    explanation: 'Bei klassischen Motorsägen/Blasgeräten leise Ausführung; bei Teleskopmodellen längerer Schaft.'
+  },
+  COMFORT: {
+    code: 'C',
+    label: 'Komfort-Ausführung (C)',
+    explanation: 'Gruppenbezeichnung für STIHL-Komfortmerkmale; die konkreten Ausstattungsdetails folgen in den nachfolgenden Buchstaben (z. B. B, E, Q, M).'
+  },
+  ANTIVIBRATION: {
+    code: 'AV / AVE',
+    label: 'STIHL Antivibrationssystem',
+    explanation: 'Schwingungsdämpfende Gummi- oder Federelemente zwischen Motorblock und Handgriffen.'
+  },
+  SUPER_EDITION: {
+    code: 'S (Super)',
+    label: 'Super-Ausführung (klassische Leistungsvariante)',
+    explanation: 'Klassische Leistungs-/Hubraumvariante innerhalb der älteren 0-Serie (z. B. 024 S, 034 S, 038 S, 056 S, 076 S).'
+  },
+  MAGNUM_EDITION: {
+    code: 'MAGNUM',
+    label: 'STIHL Magnum-Ausführung',
+    explanation: 'Nordamerikanische/Export-Bezeichnung für großvolumige Sägen mit gesteigerter Leistung (kein M-Tronic).'
+  },
+  VARIO_DRIVE: {
+    code: 'V (Vario)',
+    label: 'Stufenloser Vario-Radantrieb',
+    explanation: 'Rasenmäher-Ausführung mit stufenlos regulierbarer Fahrgeschwindigkeit.'
+  },
+  PRO_EDITION: {
+    code: 'PRO',
+    label: 'PRO-Ausführung',
+    explanation: 'Professionelle Mäherausführung mit verstärktem Antrieb bzw. Gehäuse.'
+  },
+  PLUS_EDITION: {
+    code: 'PLUS',
+    label: 'PLUS-Ausführung',
+    explanation: 'Erweiterte Zubehör-/Schlauchtrommel-Konfiguration in der Hochdruckreiniger-Serie.'
+  }
+};
+
+function localizeFeature(key, def, locale = 'nl-NL') {
+  if (!def) return null;
+  if (String(locale || '').toLowerCase().startsWith('de')) {
+    const deDef = TOKEN_DEFINITIONS_DE[key];
+    if (deDef) {
+      return { ...def, ...deDef };
+    }
+  }
+  return def;
+}
+
 /**
  * Decodes verified STIHL variant suffix semantics in context of model category, drive & era.
  * @param {string} rawVariantName
  * @param {object} modelObj
+ * @param {{locale?: string}} [options]
  * @returns {object}
  */
-export function decodeStihlVariant(rawVariantName, modelObj = {}) {
+export function decodeStihlVariant(rawVariantName, modelObj = {}, options = {}) {
+  const locale = options?.locale || 'nl-NL';
+  const isGerman = String(locale).toLowerCase().startsWith('de');
   const name = normalizeText(rawVariantName || modelObj.model_name);
   const baseName = normalizeText(modelObj.base_model_name || modelObj.model_name);
   const role = getCategoryRole({ ...modelObj, model_name: name || baseName });
@@ -329,7 +496,9 @@ export function decodeStihlVariant(rawVariantName, modelObj = {}) {
 
   const features = [];
   const unconfirmedTokens = [];
-  const pushFeature = (def) => {
+  const pushFeature = (defKey) => {
+    const rawDef = typeof defKey === 'string' ? TOKEN_DEFINITIONS[defKey] : defKey;
+    const def = typeof defKey === 'string' ? localizeFeature(defKey, rawDef, locale) : rawDef;
     if (def && !features.some((f) => f.code === def.code)) features.push(def);
   };
 
@@ -340,9 +509,9 @@ export function decodeStihlVariant(rawVariantName, modelObj = {}) {
     /\b4-?MIX\b/i.test(upperSuffix) ||
     FOUR_MIX_SLUGS.has(slugGuess)
   );
-  if (isTwoMix && drive.isCombustion) pushFeature(TOKEN_DEFINITIONS.TWO_MIX);
-  if (isFourMix && drive.isCombustion) pushFeature(TOKEN_DEFINITIONS.FOUR_MIX);
-  if (hasInjectionI && drive.isCombustion) pushFeature(TOKEN_DEFINITIONS.I_INJECTION);
+  if (isTwoMix && drive.isCombustion) pushFeature('TWO_MIX');
+  if (isFourMix && drive.isCombustion) pushFeature('FOUR_MIX');
+  if (hasInjectionI && drive.isCombustion) pushFeature('I_INJECTION');
 
   // Strip multi-char keywords before inspecting single-letter equipment tokens
   let working = upperSuffix
@@ -352,16 +521,16 @@ export function decodeStihlVariant(rawVariantName, modelObj = {}) {
     .trim();
 
   if (/\bMAGNUM\b/.test(working)) {
-    if (drive.isCombustion) pushFeature(TOKEN_DEFINITIONS.MAGNUM_EDITION);
+    if (drive.isCombustion) pushFeature('MAGNUM_EDITION');
     working = working.replace(/\bMAGNUM\b/g, ' ').trim();
   }
   if (/\bPLUS\b/.test(working)) {
-    if (role === 'CLEANER') pushFeature(TOKEN_DEFINITIONS.PLUS_EDITION);
+    if (role === 'CLEANER') pushFeature('PLUS_EDITION');
     else unconfirmedTokens.push('PLUS');
     working = working.replace(/\bPLUS\b/g, ' ').trim();
   }
   if (/\bPRO\b/.test(working)) {
-    if (role === 'MOWER') pushFeature(TOKEN_DEFINITIONS.PRO_EDITION);
+    if (role === 'MOWER') pushFeature('PRO_EDITION');
     else unconfirmedTokens.push('PRO');
     working = working.replace(/\bPRO\b/g, ' ').trim();
   }
@@ -371,81 +540,81 @@ export function decodeStihlVariant(rawVariantName, modelObj = {}) {
   if (compact) {
     if (drive.isMower) {
       // Lawn mowers / iMow have mower-specific suffixes, NEVER handheld M-Tronic / ErgoStart / loop handle
-      if (compact.includes('E') && drive.isCombustion) pushFeature(TOKEN_DEFINITIONS.ELECTRIC_STARTER);
-      if (compact.includes('V')) pushFeature(TOKEN_DEFINITIONS.VARIO_DRIVE);
-      if (compact.includes('C')) pushFeature(TOKEN_DEFINITIONS.COMFORT);
+      if (compact.includes('E') && drive.isCombustion) pushFeature('ELECTRIC_STARTER');
+      if (compact.includes('V')) pushFeature('VARIO_DRIVE');
+      if (compact.includes('C')) pushFeature('COMFORT');
       for (const tk of ['M', 'X', 'R']) {
         if (compact.includes(tk)) unconfirmedTokens.push(tk);
       }
     } else if (compact.startsWith('AV')) {
-      pushFeature(TOKEN_DEFINITIONS.ANTIVIBRATION);
-      if (compact.includes('S')) pushFeature(TOKEN_DEFINITIONS.SUPER_EDITION);
-      if (compact.includes('T')) pushFeature(TOKEN_DEFINITIONS.TOP_HANDLE);
-      if (compact.includes('E')) pushFeature(TOKEN_DEFINITIONS.ELECTRONIC_IGNITION);
-      if (compact.includes('Q')) pushFeature(TOKEN_DEFINITIONS.QUICKSTOP_SUPER);
+      pushFeature('ANTIVIBRATION');
+      if (compact.includes('S')) pushFeature('SUPER_EDITION');
+      if (compact.includes('T')) pushFeature('TOP_HANDLE');
+      if (compact.includes('E')) pushFeature('ELECTRONIC_IGNITION');
+      if (compact.includes('Q')) pushFeature('QUICKSTOP_SUPER');
     } else if (/^E?L?Q$/.test(compact) && classic) {
-      if (compact.includes('E')) pushFeature(TOKEN_DEFINITIONS.ELECTRONIC_IGNITION);
-      if (compact.includes('L')) pushFeature(TOKEN_DEFINITIONS.LONG_OR_LOW_NOISE);
-      if (compact.includes('Q')) pushFeature(TOKEN_DEFINITIONS.QUIET_009);
+      if (compact.includes('E')) pushFeature('ELECTRONIC_IGNITION');
+      if (compact.includes('L')) pushFeature('LONG_OR_LOW_NOISE');
+      if (compact.includes('Q')) pushFeature('QUIET_009');
     } else {
       // Exact M-Tronic tokens only (C-M, C-EM, C-BM, TC-M, TC-EM, TC-EFM) on 2-stroke handheld combustion machines
       const hasMTronicToken = drive.isCombustion && !isFourMix && /(?:^|\b)(?:TC-?EFM|TC-?EM|TC-?M|C-?BM|C-?EM|C-?M)(?:\b|\s|$)/.test(working);
-      if (hasMTronicToken) pushFeature(TOKEN_DEFINITIONS.M_TRONIC);
+      if (hasMTronicToken) pushFeature('M_TRONIC');
 
       if (/\bRX\b/.test(working)) {
-        pushFeature(TOKEN_DEFINITIONS.RX_TRIMMER);
+        pushFeature('RX_TRIMMER');
       } else if (/(?:^|\b|-)R(?:C|C-E)?\b|^R\b/.test(working) || compact === 'R') {
-        if (role === 'HEDGETRIMMER') pushFeature(TOKEN_DEFINITIONS.PRUNE_BLADE);
-        else if (role === 'CHAINSAW') pushFeature(TOKEN_DEFINITIONS.WRAP_HANDLE_RESCUE);
-        else pushFeature(TOKEN_DEFINITIONS.LOOP_HANDLE);
+        if (role === 'HEDGETRIMMER') pushFeature('PRUNE_BLADE');
+        else if (role === 'CHAINSAW') pushFeature('WRAP_HANDLE_RESCUE');
+        else pushFeature('LOOP_HANDLE');
       }
 
       if (/(?:^|\b|[RT])C(?:-|\b|$)/.test(working)) {
-        pushFeature(TOKEN_DEFINITIONS.COMFORT);
+        pushFeature('COMFORT');
       }
 
       if (compact.includes('B')) {
-        if (role === 'CHAINSAW' || role === 'HEDGETRIMMER') pushFeature(TOKEN_DEFINITIONS.QUICK_CHAIN_TENSIONING);
-        else pushFeature(TOKEN_DEFINITIONS.BARRIER_BAR);
+        if (role === 'CHAINSAW' || role === 'HEDGETRIMMER') pushFeature('QUICK_CHAIN_TENSIONING');
+        else pushFeature('BARRIER_BAR');
       }
 
       if (compact.includes('E') && drive.isCombustion) {
-        if (classic) pushFeature(TOKEN_DEFINITIONS.ELECTRONIC_IGNITION);
-        else pushFeature(TOKEN_DEFINITIONS.ERGOSTART);
+        if (classic) pushFeature('ELECTRONIC_IGNITION');
+        else pushFeature('ERGOSTART');
       }
 
       if (compact.includes('F') && drive.isCombustion && /EFM/.test(compact)) {
-        pushFeature(TOKEN_DEFINITIONS.ELECTRIC_STARTER);
+        pushFeature('ELECTRIC_STARTER');
       }
 
       if (compact.includes('Q')) {
-        pushFeature(TOKEN_DEFINITIONS.QUICKSTOP_SUPER);
+        pushFeature('QUICKSTOP_SUPER');
       }
 
       if (compact.includes('VW') || compact.includes('WVH')) {
-        pushFeature(TOKEN_DEFINITIONS.CARB_AND_HANDLE_HEATING);
+        pushFeature('CARB_AND_HANDLE_HEATING');
       } else if (compact.includes('W')) {
-        pushFeature(TOKEN_DEFINITIONS.HANDLE_HEATING);
+        pushFeature('HANDLE_HEATING');
       }
 
       if (compact.includes('D')) {
-        pushFeature(TOKEN_DEFINITIONS.CATALYST);
+        pushFeature('CATALYST');
       }
 
       if (/\bTC?\b|TC-/.test(working)) {
-        if (role === 'CHAINSAW') pushFeature(TOKEN_DEFINITIONS.TOP_HANDLE);
-        else if (role === 'HEDGETRIMMER') pushFeature(TOKEN_DEFINITIONS.TRIM_BLADE);
-        else pushFeature(TOKEN_DEFINITIONS.SEPARABLE_SHAFT);
+        if (role === 'CHAINSAW') pushFeature('TOP_HANDLE');
+        else if (role === 'HEDGETRIMMER') pushFeature('TRIM_BLADE');
+        else pushFeature('SEPARABLE_SHAFT');
       }
 
       if (/\bK\b/.test(working)) {
-        pushFeature(TOKEN_DEFINITIONS.SHORT_SHAFT);
+        pushFeature('SHORT_SHAFT');
       }
       if (/\bL\b/.test(working)) {
-        pushFeature(TOKEN_DEFINITIONS.LONG_OR_LOW_NOISE);
+        pushFeature('LONG_OR_LOW_NOISE');
       }
       if (compact === 'S' && classic) {
-        pushFeature(TOKEN_DEFINITIONS.SUPER_EDITION);
+        pushFeature('SUPER_EDITION');
       } else if (compact === 'S' && !classic) {
         unconfirmedTokens.push('S');
       }
@@ -472,9 +641,13 @@ export function decodeStihlVariant(rawVariantName, modelObj = {}) {
     unconfirmed_tokens: [...new Set(unconfirmedTokens)],
     alters_specs_or_weight: altersSpecsOrWeight,
     inheritance_note: altersSpecsOrWeight
-      ? 'Deze uitvoering bevat uitrustingskenmerken die gewicht, afmetingen of onderdelenskeuze kunnen beïnvloeden; waarden worden niet blind van het basismodel gekopieerd zonder afzonderlijk bewijs.'
+      ? (isGerman
+        ? 'Diese Ausführung enthält Ausstattungsmerkmale, die Gewicht, Abmessungen oder Teilewahl beeinflussen können; Werte werden ohne gesonderten Beleg nicht blind vom Grundmodell übernommen.'
+        : 'Deze uitvoering bevat uitrustingskenmerken die gewicht, afmetingen of onderdelenskeuze kunnen beïnvloeden; waarden worden niet blind van het basismodel gekopieerd zonder afzonderlijk bewijs.')
       : (unconfirmedTokens.length > 0
-        ? `Aanduiding "${unconfirmedTokens.join(', ')}" heeft geen generiek bevestigd technologiekenmerk zonder aanvullende modeldocumentatie.`
+        ? (isGerman
+          ? `Die Kennung "${unconfirmedTokens.join(', ')}" belegt ohne ergänzende Modelldokumentation kein allgemeines Technologiemerkmal.`
+          : `Aanduiding "${unconfirmedTokens.join(', ')}" heeft geen generiek bevestigd technologiekenmerk zonder aanvullende modeldocumentatie.`)
         : null)
   };
 }
@@ -483,10 +656,12 @@ export function decodeStihlVariant(rawVariantName, modelObj = {}) {
  * Builds deduplicated Variant Intelligence entries for a model from parts_model_variants.json.
  * @param {object} modelObj
  * @param {Array} allVariants
+ * @param {{locale?: string}} [options]
  * @returns {object}
  */
-export function buildModelVariantIntelligence(modelObj, allVariants = []) {
+export function buildModelVariantIntelligence(modelObj, allVariants = [], options = {}) {
   if (!modelObj) return { variants: [], base_decoded: null, documented_count: 0 };
+  const locale = options?.locale || 'nl-NL';
   const cid = String(modelObj.canonical_model_id || modelObj.slug || '').replace(/-/g, '_').toLowerCase();
   const baseNameLower = String(modelObj.model_name || '').toLowerCase();
   const matching = allVariants.filter((v) => {
@@ -495,14 +670,14 @@ export function buildModelVariantIntelligence(modelObj, allVariants = []) {
     return vCid === cid || (baseNameLower && vBase === baseNameLower);
   });
 
-  const baseDecoded = decodeStihlVariant(modelObj.model_name, modelObj);
+  const baseDecoded = decodeStihlVariant(modelObj.model_name, modelObj, { locale });
   const seen = new Set();
   const variants = [];
   for (const row of matching) {
     const key = String(row.variant_name || '').trim();
     if (!key || seen.has(key.toLowerCase())) continue;
     seen.add(key.toLowerCase());
-    const decoded = decodeStihlVariant(key, { ...modelObj, base_model_name: row.base_model_name });
+    const decoded = decodeStihlVariant(key, { ...modelObj, base_model_name: row.base_model_name }, { locale });
     variants.push({
       variant_name: key,
       variant_key: row.variant_key || null,

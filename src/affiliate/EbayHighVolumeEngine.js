@@ -32,6 +32,9 @@ import {
   evaluateShippingEvidence,
   SHIPPING_STATUS
 } from './EbayShippingEvidence.js';
+import { DE_SHIPPING_STATUS } from './DeMarketActivation.js';
+import { validateMarketAffiliateUrl } from './MarketContext.js';
+import { extractShippingCostForCountry } from './DualMarketShipping.js';
 
 const MATCH_BASIS_BY_TYPE = Object.freeze({
   [MATCH_TYPES.EXACT_MPN]: 'MPN_EXACT',
@@ -187,7 +190,8 @@ export class EbayHighVolumeEngine {
    *
    * @returns {{decision: 'ACCEPT'|'REVIEW'|'REJECT', reason_codes: string[], first_blocking_step: string|null, offer: Object|null, match_type: string|null, status: string, evidence_gaps: string[]}}
    */
-  evaluateOffer(item, targetPart, classification = {}) {
+  evaluateOffer(item, targetPart, classification = {}, options = {}) {
+    const targetMarket = String(options?.market || 'NL').toUpperCase() === 'DE' ? 'DE' : 'NL';
     const reason_codes = [];
     const add = code => { if (!reason_codes.includes(code)) reason_codes.push(code); };
 
@@ -345,18 +349,48 @@ export class EbayHighVolumeEngine {
       if (!hasEbayHost) add('AFFILIATE_URL_INVALID');
       const campids = parsedAff.searchParams.getAll('campid');
       if (!campaignId || campids.length !== 1 || campids[0] !== campaignId) add('CAMPAIGN_ID_MISMATCH');
+      if (targetMarket === 'DE' && !validateMarketAffiliateUrl(norm.itemAffiliateWebUrl, 'DE').valid) {
+        add('AFFILIATE_URL_INVALID');
+      }
     }
 
-    // Rule 5: NL shipping evidence (item options first, deliveryCountry filter second).
-    const shipping = evaluateShippingEvidence({
-      shippingOptions: norm.shippingOptions,
-      itemDetailShippingOptions: norm.itemDetailShippingOptions,
-      browseDeliveryEvidence: norm.shippingEvidence
-    });
+    // Rule 5: market-scoped shipping proof (never inferred across borders).
+    let shipping;
+    if (targetMarket === 'DE') {
+      const allDeOpts = [
+        ...(Array.isArray(norm.shippingOptions) ? norm.shippingOptions : []),
+        ...(Array.isArray(norm.itemDetailShippingOptions) ? norm.itemDetailShippingOptions : [])
+      ];
+      const logisticsDe = extractShippingCostForCountry(allDeOpts, 'DE');
+      const rawDeEvidence = options?.browseDeliveryEvidenceDe || item.shipping_evidence_de || null;
+      const deBrowseConfirmed = rawDeEvidence?.confirmed === true
+        && String(rawDeEvidence?.delivery_country || '').toUpperCase() === 'DE';
+      const priorDeConfirmed = item.ships_to_de === true
+        && String(item.shipping_status_de || '') === DE_SHIPPING_STATUS.CONFIRMED;
+      const deConfirmed = !logisticsDe.explicitlyExcluded && (deBrowseConfirmed || priorDeConfirmed);
+      shipping = {
+        status: logisticsDe.explicitlyExcluded
+          ? SHIPPING_STATUS.DOES_NOT_SHIP
+          : (deConfirmed ? SHIPPING_STATUS.CONFIRMED : SHIPPING_STATUS.UNKNOWN),
+        shipping_cost_nl: null,
+        shipping_cost_de: item.shipping_cost_de ?? item.shipping_cost ?? logisticsDe.cost ?? null,
+        destinations_de: logisticsDe.destinations.length ? logisticsDe.destinations : ['DE'],
+        evidence: deBrowseConfirmed ? rawDeEvidence : (item.shipping_evidence_de || null),
+        verified_at: rawDeEvidence?.confirmed_at || item.last_shipping_verified_de || new Date().toISOString()
+      };
+    } else {
+      shipping = evaluateShippingEvidence({
+        shippingOptions: norm.shippingOptions,
+        itemDetailShippingOptions: norm.itemDetailShippingOptions,
+        browseDeliveryEvidence: norm.shippingEvidence
+      });
+    }
     if (shipping.status !== SHIPPING_STATUS.CONFIRMED) add('SHIPPING_NOT_CONFIRMED');
 
     const evidenceGaps = [...(identity.evidence_gaps || [])];
-    if (shipping.status !== SHIPPING_STATUS.CONFIRMED) evidenceGaps.push('SHIPPING_TO_NL');
+    if (shipping.status !== SHIPPING_STATUS.CONFIRMED) {
+      evidenceGaps.push(targetMarket === 'DE' ? 'SHIPPING_TO_DE' : 'SHIPPING_TO_NL');
+    }
 
     const blocking = reason_codes.find(code => REJECT_CODES.has(code)) || null;
     if (blocking) {
@@ -374,7 +408,7 @@ export class EbayHighVolumeEngine {
     if (shipping.status === SHIPPING_STATUS.UNKNOWN) {
       return {
         decision: 'REVIEW', reason_codes, first_blocking_step: 'SHIPPING_NOT_CONFIRMED',
-        offer: this.buildOffer(norm, inMpn, false, { identity, shipping, decision: 'REVIEW', evidenceGaps }),
+        offer: this.buildOffer(norm, inMpn, false, { identity, shipping, decision: 'REVIEW', evidenceGaps, targetMarket }),
         match_type: identity.match_type, status: OFFER_STATUSES.NEEDS_EVIDENCE, evidence_gaps: evidenceGaps
       };
     }
@@ -383,13 +417,13 @@ export class EbayHighVolumeEngine {
       return {
         decision: 'REVIEW', reason_codes,
         first_blocking_step: 'PRODUCT_IDENTITY_EVIDENCE_MISSING',
-        offer: this.buildOffer(norm, inMpn, true, { identity, shipping, decision: 'REVIEW', evidenceGaps }),
+        offer: this.buildOffer(norm, inMpn, targetMarket === 'NL', { identity, shipping, decision: 'REVIEW', evidenceGaps, targetMarket }),
         match_type: identity.match_type, status: OFFER_STATUSES.NEEDS_EVIDENCE, evidence_gaps: evidenceGaps
       };
     }
     return {
       decision: 'ACCEPT', reason_codes, first_blocking_step: null,
-      offer: this.buildOffer(norm, inMpn, true, { identity, shipping, decision: 'ACCEPT', evidenceGaps }),
+      offer: this.buildOffer(norm, inMpn, targetMarket === 'NL', { identity, shipping, decision: 'ACCEPT', evidenceGaps, targetMarket }),
       match_type: identity.match_type, status: OFFER_STATUSES.ACTIVE, evidence_gaps: evidenceGaps
     };
   }
@@ -404,10 +438,13 @@ export class EbayHighVolumeEngine {
    */
   buildOffer(item, inMpn, shipsToNl, extra = {}) {
     const decision = extra.decision || (inMpn ? 'ACCEPT' : 'REVIEW');
+    const targetMarket = extra.targetMarket === 'DE' ? 'DE' : 'NL';
     const matchType = extra.identity?.match_type ?? (inMpn ? MATCH_TYPES.EXACT_MPN : MATCH_TYPES.TITLE_ONLY_NEEDS_EVIDENCE);
-    const shippingStatus = extra.shipping?.status
-      ?? (shipsToNl ? SHIPPING_STATUS.CONFIRMED : SHIPPING_STATUS.UNKNOWN);
+    const shippingStatus = targetMarket === 'DE'
+      ? SHIPPING_STATUS.UNKNOWN
+      : (extra.shipping?.status ?? (shipsToNl ? SHIPPING_STATUS.CONFIRMED : SHIPPING_STATUS.UNKNOWN));
     const affiliateUrl = item.itemAffiliateWebUrl || '';
+    const deConfirmed = targetMarket === 'DE' && extra.shipping?.status === SHIPPING_STATUS.CONFIRMED;
     return {
       decision,
       status: STATUS_BY_DECISION[decision] || OFFER_STATUSES.NEEDS_EVIDENCE,
@@ -424,15 +461,22 @@ export class EbayHighVolumeEngine {
       item_price: item.price?.value ? Number(item.price.value) : null,
       currency: item.price?.currency || 'EUR',
       shipping_cost: item.shippingOptions?.[0]?.shippingCost?.value ? Number(item.shippingOptions[0].shippingCost.value) : null,
-      shipping_cost_nl: extra.shipping?.shipping_cost_nl ?? null,
-      ships_to_nl: Boolean(shipsToNl),
+      shipping_cost_nl: targetMarket === 'NL' ? (extra.shipping?.shipping_cost_nl ?? null) : null,
+      shipping_cost_de: deConfirmed ? (extra.shipping?.shipping_cost_de ?? null) : null,
+      ships_to_nl: targetMarket === 'DE' ? false : Boolean(shipsToNl),
+      ships_to_de: deConfirmed,
       shipping_status: shippingStatus,
-      shipping_evidence: extra.shipping?.evidence || null,
+      shipping_status_de: deConfirmed ? DE_SHIPPING_STATUS.CONFIRMED : DE_SHIPPING_STATUS.UNKNOWN,
+      shipping_destinations_de: deConfirmed ? (extra.shipping?.destinations_de || ['DE']) : undefined,
+      shipping_evidence: targetMarket === 'NL' ? (extra.shipping?.evidence || null) : null,
+      shipping_evidence_de: deConfirmed ? (extra.shipping?.evidence || null) : null,
+      last_shipping_verified_de: deConfirmed ? (extra.shipping?.verified_at || new Date().toISOString()) : null,
       condition: item.condition || 'NEW',
       marketplace: item.marketplace || null,
       marketplaceId: item.marketplace || null,
       item_url: affiliateUrl || null,
       affiliate_url: affiliateUrl,
+      ...(deConfirmed && validateMarketAffiliateUrl(affiliateUrl, 'DE').valid ? { affiliate_url_de: affiliateUrl } : {}),
       itemAffiliateWebUrl: affiliateUrl,
       evidence: {
         product: {

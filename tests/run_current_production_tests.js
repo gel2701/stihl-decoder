@@ -208,7 +208,9 @@ export const currentProductionSuites = [
   'tests/passport_model_data_integrity.test.js',
   'tests/ci_sharding_and_seed_cache.test.js',
   'tests/wave8i_shared_knowledge.test.js',
-  'tests/wave8j_knowledge_bank.test.js'
+  'tests/wave8j_knowledge_bank.test.js',
+  'tests/dual_market_expansion.test.js',
+  'tests/de_international_parity.test.js'
 ];
 
 export const SUITE_DURATION_HINTS_MS = {
@@ -249,7 +251,8 @@ export const SUITE_DURATION_HINTS_MS = {
   'tests/de1_german_market.test.js': 5181,
   'tests/phase104b_gsc_activation.test.js': 5093,
   'tests/passport_model_data_integrity.test.js': 5000,
-  'tests/ci_sharding_and_seed_cache.test.js': 2500
+  'tests/ci_sharding_and_seed_cache.test.js': 2500,
+  'tests/de_international_parity.test.js': 5000
 };
 
 // Co-locate related artifact-mutating suites cleanly when sharding locally or on shared dirs

@@ -29,10 +29,13 @@ import { listMessageKeys, translate, getMessages } from '../src/i18n/index.js';
 import {
   DE_PILOT_MODELS,
   getDePublishedModels,
+  getDeIndexableModels,
   getDeModelPath,
   getDeModelPartsPath,
   getDeRobotsContent,
-  isDePilotModel
+  isDePilotModel,
+  isDePublishedModel,
+  isDeIndexableModel
 } from '../src/i18n/dePublication.js';
 import {
   MARKETS,
@@ -218,22 +221,23 @@ test('market URL validation rejects a Dutch tag on a German link and vice versa'
 });
 
 // --------------------------------------------------------------- German pilot gate
-test('German pilot selects existing, documented models only', () => {
+test('German catalog publishes all canonical documented models while separating indexable set', () => {
   const published = getDePublishedModels(database);
-  assert.equal(published.length, DE_PILOT_MODELS.length);
-  // The published German catalog grew in controlled batches: 24 at launch, 36
-  // after DE-6, 43 after DE-9 and 68 after DE-12. The bound keeps the list
-  // deliberate instead of letting every database model become a German page.
-  // The upper bound was the DE-1 pilot range. DE-13 completes coverage, so the
-  // guard now only requires a real pilot set and a catalogue that does not
-  // silently balloon past the documented German model universe.
-  assert.ok(published.length >= 20 && published.length <= 200, 'German catalog must stay between 20 and 200 models');
+  const indexable = getDeIndexableModels(database);
+  assert.equal(published.length, database.models.length);
+  assert.ok(published.length >= DE_PILOT_MODELS.length);
+  assert.ok(indexable.length > 0 && indexable.length <= published.length);
   for (const model of published) {
     assert.ok(getDeModelPath(model), `${model.model_name} must have a German path`);
     assert.ok(getDeModelPartsPath(model), `${model.model_name} must have a German parts path`);
   }
   assert.equal(isDePilotModel(ms170), true);
-  assert.equal(isDePilotModel(database.models.find(model => model.slug === 'ms-150')), false);
+  assert.equal(isDePublishedModel(database.models.find(model => model.slug === 'ms-150')), true);
+  const linkedNonIndexable = database.models.find(model => model.data_status === 'EVIDENCE_STORE_LINKED' && !['044', '046', 'ms-440', 'ms-461'].includes(model.slug));
+  if (linkedNonIndexable) {
+    assert.equal(isDePublishedModel(linkedNonIndexable), true);
+    assert.equal(isDeIndexableModel(linkedNonIndexable), false);
+  }
 });
 
 test('German pages stay out of the index until the editorial gate opens', () => {
@@ -312,13 +316,16 @@ test('German parts page keeps part numbers verbatim and never shows a Dutch-link
   assert.ok(!html.includes(`href="${directAmazonPattern}`) || html.includes('Lieferung nach Deutschland'), 'a direct Amazon.de link requires German shipping evidence');
 });
 
-test('German search page filters the pilot and explains models outside it', () => {
+test('German search page includes previously pilot-excluded models like MS 150 and handles unknown queries', () => {
   const hit = renderGermanModelSearchPage(database, { query: 'MS 261' });
-  assert.ok(hit.includes('data-de-search-count="1"'));
+  assert.ok(/data-de-search-count="[1-9]\d*"/.test(hit));
   assert.ok(hit.includes('STIHL MS 261'));
 
-  const outside = renderGermanModelSearchPage(database, { query: 'MS 150' });
-  assert.ok(outside.includes('Noch nicht auf Deutsch verfügbar'));
+  const ms150Hit = renderGermanModelSearchPage(database, { query: 'MS 150' });
+  assert.ok(ms150Hit.includes('STIHL MS 150'));
+
+  const missing = renderGermanModelSearchPage(database, { query: 'ZZZ-UNBEKANNT-9999' });
+  assert.ok(missing.includes('Keine Modelle gefunden'));
 });
 
 test('German serial decoder renders format signals for a serial and a part number', () => {
@@ -375,10 +382,15 @@ test('Dutch model page keeps its URL, canonical and language, and gains German a
     delete process.env.DE_INDEX_APPROVED;
   }
 
-  const outsidePilot = database.models.find(model => model.slug === 'ms-150');
-  if (outsidePilot) {
-    const html = renderModelPageHtml(outsidePilot, database, 'https://www.stihldecoder.nl');
-    assert.equal(html.includes('hreflang="de-DE"'), false, 'no German alternate for unpublished models');
+  const linkedNonIndexable = database.models.find(model => !isDeIndexableModel(model));
+  if (linkedNonIndexable) {
+    process.env.DE_INDEX_APPROVED = 'true';
+    try {
+      const html = renderModelPageHtml(linkedNonIndexable, database, 'https://www.stihldecoder.nl');
+      assert.equal(html.includes('<link rel="alternate" hreflang="de-DE"'), false, 'no German alternate link tag for non-indexable linked models');
+    } finally {
+      delete process.env.DE_INDEX_APPROVED;
+    }
   }
 });
 

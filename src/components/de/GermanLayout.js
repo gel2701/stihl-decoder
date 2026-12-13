@@ -99,7 +99,7 @@ function normalizeAlternatePath(value) {
  * @param {string} params.neutralPath Dutch path of the equivalent page
  * @returns {string}
  */
-function renderHeader({ neutralPath = '/' }) {
+export function renderHeader({ neutralPath = '/' }) {
   const dutchHref = neutralPath || '/';
   return `
   <header class="border-b border-gray-800 bg-gray-900/80 backdrop-blur sticky top-0 z-50">
@@ -115,6 +115,7 @@ function renderHeader({ neutralPath = '/' }) {
         <a href="/de/" class="px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Startseite</a>
         <a href="/de/modelle/" class="px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Modellsuche</a>
         <a href="/de/seriennummer/" class="px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Seriennummern-Decoder</a>
+        <a href="/de/maschinenpass/" class="px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Maschinenpass</a>
         <a href="/de/rechtliches/" class="px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Rechtliches</a>
         <a href="${escapeHtml(dutchHref)}" hreflang="nl-NL" lang="nl" class="px-2.5 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700 transition">Nederlands</a>
       </nav>
@@ -127,7 +128,7 @@ function renderHeader({ neutralPath = '/' }) {
  * @param {string} params.neutralPath
  * @returns {string}
  */
-function renderFooter({ neutralPath = '/' }) {
+export function renderFooter({ neutralPath = '/' }) {
   return `
   <footer class="border-t border-gray-800 bg-gray-950 py-8 mt-12 text-xs text-gray-500">
     <div class="max-w-6xl mx-auto px-4 space-y-3 text-center">
@@ -304,11 +305,31 @@ export function renderGermanShippingSearchNotice(searchOffers = []) {
  * @param {boolean} [params.withDisclosure]
  * @returns {string}
  */
-export function renderGermanOfferBlock({ partNumber, partName = '', compact = false, withDisclosure = true } = {}) {
-  if (!isAffiliateOutputEnabled()) return '';
+/**
+ * Resolves the German offer set for one part number.
+ *
+ * Exported so a page can ask whether a part has a confirmed German direct offer
+ * before it renders a block; the decision uses the same gate as the block
+ * itself, so no page can advertise a part the block would withhold.
+ *
+ * @param {Object} params
+ * @param {string} params.partNumber
+ * @param {string} [params.partName]
+ * @param {Object} [params.ebayProvider] optional eBay provider seam
+ * @param {Object} [params.verifiedRegistry] optional verified-offer registry
+ * @returns {{direct_offers: Array<Object>, search_offers: Array<Object>, needs_evidence: Array<Object>}}
+ */
+export function resolveGermanOffers({ partNumber, partName = '', ebayProvider, verifiedRegistry } = {}) {
+  if (!isAffiliateOutputEnabled()) {
+    return { direct_offers: [], search_offers: [], needs_evidence: [] };
+  }
   // Phase DE-10: ask for offers that are buyable in the German market, so a
   // confirmed German delivery is enough and a Dutch proof is never required.
-  const multiOffer = getPartAffiliateOffers(partNumber, partName, { market: 'DE' });
+  const multiOffer = getPartAffiliateOffers(partNumber, partName, {
+    market: 'DE',
+    ...(ebayProvider ? { ebayProvider } : {}),
+    ...(verifiedRegistry ? { verifiedRegistry } : {})
+  });
   const candidates = Array.isArray(multiOffer?.direct_offers) ? multiOffer.direct_offers : [];
 
   // A direct offer is only usable when its URL is market-conform (right domain,
@@ -322,6 +343,45 @@ export function renderGermanOfferBlock({ partNumber, partName = '', compact = fa
   const searchOffers = buildMarketSearchOffers({ partNumber, partName, market: 'DE' })
     .filter(offer => !directMarketplaces.has(String(offer.marketplace || '').toLowerCase()));
 
+  return {
+    direct_offers: directOffers,
+    search_offers: searchOffers,
+    needs_evidence: Array.isArray(partitioned.needs_evidence) ? partitioned.needs_evidence : []
+  };
+}
+
+/**
+ * German commercial block for one part.
+ *
+ * Only offers whose German delivery evidence is confirmed are rendered as direct
+ * offers. Everything else stays a clearly marked search link, so an unproven
+ * delivery is never presented as a guaranteed one.
+ *
+ * @param {Object} params
+ * @param {string} params.partNumber
+ * @param {string} [params.partName]
+ * @param {boolean} [params.compact]
+ * @param {boolean} [params.withDisclosure]
+ * @param {Object} [params.ebayProvider] optional eBay provider seam
+ * @param {Object} [params.verifiedRegistry] optional verified-offer registry
+ * @param {Object|null} [params.resolved] pre-resolved offer set (avoids a second lookup)
+ * @returns {string}
+ */
+export function renderGermanOfferBlock({
+  partNumber,
+  partName = '',
+  compact = false,
+  withDisclosure = true,
+  ebayProvider,
+  verifiedRegistry,
+  resolved = null
+} = {}) {
+  if (!isAffiliateOutputEnabled()) return '';
+  const offerSet = resolved || resolveGermanOffers({ partNumber, partName, ebayProvider, verifiedRegistry });
+  const directOffers = offerSet.direct_offers;
+  const searchOffers = offerSet.search_offers;
+  const needsEvidence = offerSet.needs_evidence;
+
   const buttonsHtml = (directOffers.length > 0 || searchOffers.length > 0)
     ? renderMultiMarketplaceButtonsHtml(
       { direct_offers: directOffers, search_offers: searchOffers },
@@ -329,7 +389,7 @@ export function renderGermanOfferBlock({ partNumber, partName = '', compact = fa
     )
     : '';
 
-  const needsEvidenceCount = partitioned.needs_evidence.length;
+  const needsEvidenceCount = needsEvidence.length;
   const evidenceNote = needsEvidenceCount > 0
     ? `<p class="text-2xs text-amber-300/90 leading-relaxed" data-de-needs-evidence="${needsEvidenceCount}">${escapeHtml(translate('de-DE', 'parts.needsEvidenceCount', { count: needsEvidenceCount }))}</p>`
     : '';

@@ -312,7 +312,7 @@ test('the consent notice is height-capped so it cannot hide the mobile page', ()
   assert.match(source, /max-height:45vh/);
   assert.match(source, /overflow-y:auto/);
   const injector = fs.readFileSync(path.join(rootDir, 'src', 'components', 'SiteAnalyticsInjector.js'), 'utf8');
-  assert.match(injector, /SiteAnalytics\.js\?v=de4-1/, 'the cache-busting version must move with the change');
+  assert.match(injector, /SiteAnalytics\.js\?v=de18-2/, 'the cache-busting version must move with the change');
 });
 
 console.log('===============================================================');

@@ -1,347 +1,113 @@
 {
   "schema_version": "wave8i-knowledge-recovery-v1",
-  "generated_at": "2026-12-12T19:37:53.223Z",
+  "generated_at": "2026-12-13T02:20:48.039Z",
   "knowledge_bank": {
-    "status": "ACCESS_UNAVAILABLE",
-    "reason": "WINDOWS_PATH_NOT_MOUNTED",
-    "path": "C:\\Users\\GelliusSnippe\\.agents\\stihl-knowledge-bank",
-    "required_location": "C:\\Users\\GelliusSnippe\\.agents\\stihl-knowledge-bank",
-    "message": "This runtime has no access to the Windows filesystem. The archives are not missing; they are outside this environment.",
-    "remediation": [
-      "On the workstation: node scripts/stihl_knowledge_bank.mjs build --source \"C:\\Users\\GelliusSnippe\\.agents\"",
-      "Then expose the bank to agents and set STIHL_KNOWLEDGE_BANK_PATH=C:\\Users\\GelliusSnippe\\.agents\\stihl-knowledge-bank"
-    ],
-    "env_var": "STIHL_KNOWLEDGE_BANK_PATH",
-    "claim": "ACCESS_PROBLEM_NOT_MISSING_FILES"
+    "status": "READY",
+    "path": "/home/runner/work/_temp/stihl-knowledge-bank",
+    "manifest": {
+      "files": 16,
+      "integrity": {
+        "checked": 16,
+        "match": 0,
+        "drift": 0,
+        "absent": 0,
+        "unreadable": 0,
+        "source_manifest_only": 16,
+        "archives_not_parsed": 0
+      },
+      "duplicates": [],
+      "archives_inventory_only": 0
+    },
+    "evidence": {
+      "records": 4749,
+      "invalid": 0,
+      "usable": 1720,
+      "unverified": 3029,
+      "marketplace_derived": 0,
+      "gtins": 0,
+      "oem_numbers": 151,
+      "models": 302,
+      "alternatives": 0,
+      "technical": 0,
+      "service": 0,
+      "conflicts": 0
+    }
   },
   "production": {
     "available": true,
     "error": null,
-    "generated_at": "2026-12-12T19:37:52.869Z",
+    "generated_at": "2026-12-13T02:20:47.637Z",
     "source": "PRODUCTION_SNAPSHOT",
-    "unique_parts": 7190,
-    "ebay_active_offers": 12100,
+    "unique_parts": 7485,
+    "ebay_active_offers": 12734,
     "amazon_active_offers": 3446,
-    "ebay_unique_parts": 5519,
+    "ebay_unique_parts": 5838,
     "amazon_unique_parts": 2171,
     "store_path_type": "PERSISTENT_STORE",
     "marketplaces": {
-      "EBAY_NL": 4258,
-      "EBAY_DE": 2198,
+      "EBAY_NL": 4425,
+      "EBAY_DE": 2596,
       "AMAZON_NL": 1617,
       "AMAZON_DE": 1823
     }
   },
   "repository": {
-    "repository_active_offers": 9438,
-    "repository_active_parts": 3306,
-    "matched_on_production": 9415,
-    "not_yet_on_production": 23,
-    "not_yet_on_production_parts": 23,
+    "repository_active_offers": 10055,
+    "repository_active_parts": 3602,
+    "matched_on_production": 10055,
+    "not_yet_on_production": 0,
+    "not_yet_on_production_parts": 0,
     "claims": {
       "production_available": true,
-      "admissible": 23,
-      "first_direct_link": 23,
-      "first_ebay_link": 23,
+      "admissible": 0,
+      "first_direct_link": 0,
+      "first_ebay_link": 0,
       "first_amazon_link": 0,
-      "first_nl_opportunity": 23,
+      "first_nl_opportunity": 0,
       "first_de_opportunity": 0,
       "additional_offer": 0,
       "inadmissible": 0,
       "blocked": {}
     },
-    "samples": [
-      {
-        "part_number": "95120032333",
-        "marketplace": "ebay.nl",
-        "claim_type": "FIRST_DIRECT_LINK",
-        "firsts": [
-          "FIRST_DIRECT_LINK",
-          "FIRST_EBAY_LINK",
-          "FIRST_NL_OPPORTUNITY"
-        ],
-        "production_marketplaces": []
-      },
-      {
-        "part_number": "11350281002",
-        "marketplace": "ebay.nl",
-        "claim_type": "FIRST_DIRECT_LINK",
-        "firsts": [
-          "FIRST_DIRECT_LINK",
-          "FIRST_EBAY_LINK",
-          "FIRST_NL_OPPORTUNITY"
-        ],
-        "production_marketplaces": []
-      },
-      {
-        "part_number": "42377901304",
-        "marketplace": "ebay.nl",
-        "claim_type": "FIRST_DIRECT_LINK",
-        "firsts": [
-          "FIRST_DIRECT_LINK",
-          "FIRST_EBAY_LINK",
-          "FIRST_NL_OPPORTUNITY"
-        ],
-        "production_marketplaces": []
-      },
-      {
-        "part_number": "11421216900",
-        "marketplace": "ebay.nl",
-        "claim_type": "FIRST_DIRECT_LINK",
-        "firsts": [
-          "FIRST_DIRECT_LINK",
-          "FIRST_EBAY_LINK",
-          "FIRST_NL_OPPORTUNITY"
-        ],
-        "production_marketplaces": []
-      },
-      {
-        "part_number": "11221419001",
-        "marketplace": "ebay.nl",
-        "claim_type": "FIRST_DIRECT_LINK",
-        "firsts": [
-          "FIRST_DIRECT_LINK",
-          "FIRST_EBAY_LINK",
-          "FIRST_NL_OPPORTUNITY"
-        ],
-        "production_marketplaces": []
-      },
-      {
-        "part_number": "11424421603",
-        "marketplace": "ebay.nl",
-        "claim_type": "FIRST_DIRECT_LINK",
-        "firsts": [
-          "FIRST_DIRECT_LINK",
-          "FIRST_EBAY_LINK",
-          "FIRST_NL_OPPORTUNITY"
-        ],
-        "production_marketplaces": []
-      },
-      {
-        "part_number": "11231419000",
-        "marketplace": "ebay.nl",
-        "claim_type": "FIRST_DIRECT_LINK",
-        "firsts": [
-          "FIRST_DIRECT_LINK",
-          "FIRST_EBAY_LINK",
-          "FIRST_NL_OPPORTUNITY"
-        ],
-        "production_marketplaces": []
-      },
-      {
-        "part_number": "46011904000",
-        "marketplace": "ebay.nl",
-        "claim_type": "FIRST_DIRECT_LINK",
-        "firsts": [
-          "FIRST_DIRECT_LINK",
-          "FIRST_EBAY_LINK",
-          "FIRST_NL_OPPORTUNITY"
-        ],
-        "production_marketplaces": []
-      },
-      {
-        "part_number": "00009374142",
-        "marketplace": "ebay.nl",
-        "claim_type": "FIRST_DIRECT_LINK",
-        "firsts": [
-          "FIRST_DIRECT_LINK",
-          "FIRST_EBAY_LINK",
-          "FIRST_NL_OPPORTUNITY"
-        ],
-        "production_marketplaces": []
-      },
-      {
-        "part_number": "11251605501",
-        "marketplace": "ebay.nl",
-        "claim_type": "FIRST_DIRECT_LINK",
-        "firsts": [
-          "FIRST_DIRECT_LINK",
-          "FIRST_EBAY_LINK",
-          "FIRST_NL_OPPORTUNITY"
-        ],
-        "production_marketplaces": []
-      },
-      {
-        "part_number": "11307910600",
-        "marketplace": "ebay.nl",
-        "claim_type": "FIRST_DIRECT_LINK",
-        "firsts": [
-          "FIRST_DIRECT_LINK",
-          "FIRST_EBAY_LINK",
-          "FIRST_NL_OPPORTUNITY"
-        ],
-        "production_marketplaces": []
-      },
-      {
-        "part_number": "11211412100",
-        "marketplace": "ebay.nl",
-        "claim_type": "FIRST_DIRECT_LINK",
-        "firsts": [
-          "FIRST_DIRECT_LINK",
-          "FIRST_EBAY_LINK",
-          "FIRST_NL_OPPORTUNITY"
-        ],
-        "production_marketplaces": []
-      },
-      {
-        "part_number": "96360030420",
-        "marketplace": "ebay.nl",
-        "claim_type": "FIRST_DIRECT_LINK",
-        "firsts": [
-          "FIRST_DIRECT_LINK",
-          "FIRST_EBAY_LINK",
-          "FIRST_NL_OPPORTUNITY"
-        ],
-        "production_marketplaces": []
-      },
-      {
-        "part_number": "11407906101",
-        "marketplace": "ebay.nl",
-        "claim_type": "FIRST_DIRECT_LINK",
-        "firsts": [
-          "FIRST_DIRECT_LINK",
-          "FIRST_EBAY_LINK",
-          "FIRST_NL_OPPORTUNITY"
-        ],
-        "production_marketplaces": []
-      },
-      {
-        "part_number": "11186427801",
-        "marketplace": "ebay.nl",
-        "claim_type": "FIRST_DIRECT_LINK",
-        "firsts": [
-          "FIRST_DIRECT_LINK",
-          "FIRST_EBAY_LINK",
-          "FIRST_NL_OPPORTUNITY"
-        ],
-        "production_marketplaces": []
-      },
-      {
-        "part_number": "11061291110",
-        "marketplace": "ebay.nl",
-        "claim_type": "FIRST_DIRECT_LINK",
-        "firsts": [
-          "FIRST_DIRECT_LINK",
-          "FIRST_EBAY_LINK",
-          "FIRST_NL_OPPORTUNITY"
-        ],
-        "production_marketplaces": []
-      },
-      {
-        "part_number": "11440847800",
-        "marketplace": "ebay.nl",
-        "claim_type": "FIRST_DIRECT_LINK",
-        "firsts": [
-          "FIRST_DIRECT_LINK",
-          "FIRST_EBAY_LINK",
-          "FIRST_NL_OPPORTUNITY"
-        ],
-        "production_marketplaces": []
-      },
-      {
-        "part_number": "11427901700",
-        "marketplace": "ebay.nl",
-        "claim_type": "FIRST_DIRECT_LINK",
-        "firsts": [
-          "FIRST_DIRECT_LINK",
-          "FIRST_EBAY_LINK",
-          "FIRST_NL_OPPORTUNITY"
-        ],
-        "production_marketplaces": []
-      },
-      {
-        "part_number": "11411216900",
-        "marketplace": "ebay.nl",
-        "claim_type": "FIRST_DIRECT_LINK",
-        "firsts": [
-          "FIRST_DIRECT_LINK",
-          "FIRST_EBAY_LINK",
-          "FIRST_NL_OPPORTUNITY"
-        ],
-        "production_marketplaces": []
-      },
-      {
-        "part_number": "42417109000",
-        "marketplace": "ebay.nl",
-        "claim_type": "FIRST_DIRECT_LINK",
-        "firsts": [
-          "FIRST_DIRECT_LINK",
-          "FIRST_EBAY_LINK",
-          "FIRST_NL_OPPORTUNITY"
-        ],
-        "production_marketplaces": []
-      },
-      {
-        "part_number": "42824312100",
-        "marketplace": "ebay.nl",
-        "claim_type": "FIRST_DIRECT_LINK",
-        "firsts": [
-          "FIRST_DIRECT_LINK",
-          "FIRST_EBAY_LINK",
-          "FIRST_NL_OPPORTUNITY"
-        ],
-        "production_marketplaces": []
-      },
-      {
-        "part_number": "11434421600",
-        "marketplace": "ebay.nl",
-        "claim_type": "FIRST_DIRECT_LINK",
-        "firsts": [
-          "FIRST_DIRECT_LINK",
-          "FIRST_EBAY_LINK",
-          "FIRST_NL_OPPORTUNITY"
-        ],
-        "production_marketplaces": []
-      },
-      {
-        "part_number": "48714901200",
-        "marketplace": "ebay.nl",
-        "claim_type": "FIRST_DIRECT_LINK",
-        "firsts": [
-          "FIRST_DIRECT_LINK",
-          "FIRST_EBAY_LINK",
-          "FIRST_NL_OPPORTUNITY"
-        ],
-        "production_marketplaces": []
-      }
-    ]
+    "samples": []
   },
   "candidates": {
-    "candidates": 1029,
-    "unique_parts": 784,
-    "first_link_potential_parts": 381,
+    "candidates": 1346,
+    "unique_parts": 981,
+    "first_link_potential_parts": 527,
     "first_link_potential_by_marketplace": {
-      "EBAY_NL": 327,
-      "EBAY_DE": 612
+      "EBAY_DE": 639,
+      "EBAY_NL": 557
     },
     "blocking_reasons": {
-      "PRODUCT_IDENTITY_EVIDENCE_MISSING": 7,
-      "PRODUCT_IDENTITY_EVIDENCE": 1022,
-      "SHIPPING_TO_NL": 460
+      "PRODUCT_IDENTITY_EVIDENCE_MISSING": 149,
+      "PRODUCT_IDENTITY_EVIDENCE": 1197,
+      "SHIPPING_TO_NL": 440
     },
     "production_claims": {
       "production_available": true,
-      "first_direct_link": 381,
-      "first_ebay_link": 541,
+      "first_direct_link": 527,
+      "first_ebay_link": 686,
       "first_amazon_link": 0,
-      "first_nl_opportunity": 286,
-      "first_de_opportunity": 420,
-      "additional_offer": 90,
+      "first_nl_opportunity": 452,
+      "first_de_opportunity": 438,
+      "additional_offer": 150,
       "inadmissible": 0,
       "blocked": {}
     }
   },
   "ledger": {
-    "open": 1029,
+    "open": 1346,
     "recovered": 120,
     "rejected": 2,
     "stale": 0,
-    "total": 1151,
+    "total": 1468,
     "last_batch": null
   },
   "knowledge_import": {
-    "applied": false,
-    "reason": "KNOWLEDGE_BANK_ACCESS_UNAVAILABLE",
-    "note": "No knowledge-bank fact was imported. No fact was invented to fill the gap."
+    "applied": true,
+    "part_numbers": 0,
+    "gtins": 0,
+    "models": 302
   }
 }

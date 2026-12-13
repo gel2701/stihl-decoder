@@ -1,46 +1,44 @@
 # Wave 8I — Shared Knowledge Bank & Production-First Admission
 
-Generated: 2026-12-12T19:37:53.223Z
+Generated: 2026-12-13T02:20:48.039Z
 
 ## 1. Knowledge bank
 
-- Status: **ACCESS_UNAVAILABLE**
+- Status: **READY**
 - Environment variable: `STIHL_KNOWLEDGE_BANK_PATH`
-- Required location: `C:\Users\GelliusSnippe\.agents\stihl-knowledge-bank`
-- Reason: `WINDOWS_PATH_NOT_MOUNTED`
-- Note: This runtime has no access to the Windows filesystem. The archives are not missing; they are outside this environment.
+- Required location: `undefined`
 
-The archives are **not reported as missing**. This runtime cannot reach the workstation location.
-
-1. On the workstation: node scripts/stihl_knowledge_bank.mjs build --source "C:\Users\GelliusSnippe\.agents"
-1. Then expose the bank to agents and set STIHL_KNOWLEDGE_BANK_PATH=C:\Users\GelliusSnippe\.agents\stihl-knowledge-bank
+- Files in manifest: 16
+- Evidence records: 4749
+- Usable as proof: 1720
+- Unverified source facts: 3029
 
 ## 2. Production
 
 - Snapshot: available
-- Generated at: 2026-12-12T19:37:52.869Z
-- Unique buyable parts: 7190
-- eBay ACTIVE offers: 12100
+- Generated at: 2026-12-13T02:20:47.637Z
+- Unique buyable parts: 7485
+- eBay ACTIVE offers: 12734
 - Amazon ACTIVE offers: 3446
 
 ## 3. Repository versus production
 
-- Repository ACTIVE offers: 9438
-- Repository ACTIVE parts: 3306
-- Matched on production: 9415
-- Not yet on production: 23 (23 parts)
-- Admissible first links among those: 23 direct, 23 eBay, 0 Amazon
+- Repository ACTIVE offers: 10055
+- Repository ACTIVE parts: 3602
+- Matched on production: 10055
+- Not yet on production: 0 (0 parts)
+- Admissible first links among those: 0 direct, 0 eBay, 0 Amazon
 - Inadmissible (no production data): 0
 
 ## 4. Open NEEDS_EVIDENCE queue
 
-- Candidates: 1029
-- Unique parts: 784
-- Parts without any production buy link: 381
+- Candidates: 1346
+- Unique parts: 981
+- Parts without any production buy link: 527
 
 | Blocking reason | Candidates |
 | --- | --- |
-| PRODUCT_IDENTITY_EVIDENCE | 1022 |
-| SHIPPING_TO_NL | 460 |
-| PRODUCT_IDENTITY_EVIDENCE_MISSING | 7 |
+| PRODUCT_IDENTITY_EVIDENCE | 1197 |
+| SHIPPING_TO_NL | 440 |
+| PRODUCT_IDENTITY_EVIDENCE_MISSING | 149 |
 

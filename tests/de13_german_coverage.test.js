@@ -38,6 +38,7 @@ const {
   DE12_MODEL_SLUGS,
   DE13_MODEL_SLUGS,
   getDePublishedModels,
+  getDeIndexableModels,
   getDeModelPath,
   getDeModelPartsPath
 } = await import('../src/i18n/dePublication.js');
@@ -101,8 +102,8 @@ function partsOf(model) {
 test('the DE-13 batch is published and every entry resolves to a real model record', () => {
   assert.equal(DE13_MODEL_SLUGS.length, 77, 'DE-13 publishes 77 models');
   assert.equal(DE12_MODEL_SLUGS.length, 27, 'the DE-12 batch stays untouched');
-  assert.equal(DE_PILOT_MODELS.length, 147, 'the German catalog grew from 70 to 147 models');
-  assert.equal(models.length, DE_PILOT_MODELS.length, 'every declared German model must resolve in the database');
+  assert.equal(DE_PILOT_MODELS.length, 147, 'the historical DE-13 pilot set stays recorded');
+  assert.equal(models.length, database.models.length, 'every canonical database model is published in German');
   assert.equal(new Set(DE13_MODEL_SLUGS).size, DE13_MODEL_SLUGS.length, 'no duplicate slug in the batch');
   for (const slug of DE13_MODEL_SLUGS) {
     const model = bySlug.get(slug);
@@ -173,7 +174,9 @@ test('the German sitemap advertises every DE-13 page and the Dutch sitemap stays
   const deLocs = locs(generateDeSitemapXml(BASE, database));
   const nlLocs = locs(generateNlSitemapXml(BASE, database));
   const dePaths = deLocs.map(pathOf);
-  assert.equal(dePaths.length, 3 + models.length * 2, 'home, legal pages and two URLs per published model');
+  const indexableModels = getDeIndexableModels(database);
+  const expectedCount = 3 + indexableModels.length + indexableModels.filter(m => PartCatalogResolver.hasPartsForModel(m, database)).length;
+  assert.equal(dePaths.length, expectedCount, 'home, legal pages and indexable German model/parts URLs');
   assert.equal(new Set(dePaths).size, dePaths.length, 'the German sitemap must not repeat a URL');
   assert.ok(dePaths.every(pathname => pathname && pathname.startsWith('/de/')), 'only German URLs in the German sitemap');
   for (const slug of DE13_MODEL_SLUGS) {
@@ -208,7 +211,7 @@ test('the publication audit records the same batch and no page without a buy but
   const audit = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'affiliate', 'de13_publication.json'), 'utf8'));
   assert.equal(audit.phase, 'DE-13');
   assert.equal(audit.batch.models, DE13_MODEL_SLUGS.length);
-  assert.equal(audit.after_published.models, models.length);
+  assert.equal(audit.after_published.models, DE_PILOT_MODELS.length);
   assert.ok(audit.after_published.direct_german_parts > audit.before_published.direct_german_parts,
     'the batch must add parts with a direct German buy option');
   const withoutButton = audit.pages.filter(page => !page.has_direct_german_button);

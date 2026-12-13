@@ -31,6 +31,7 @@ process.env.DE_INDEX_APPROVED = 'true';
 const {
   DE_PILOT_MODELS,
   getDePublishedModels,
+  getDeIndexableModels,
   getDeModelPath,
   getDeModelPartsPath,
   getDeModelCategoryLabel
@@ -76,10 +77,8 @@ function locs(xml) {
 }
 
 test('the DE-9 batch is published in German with a documented parts catalog', () => {
-  // The catalog keeps growing after DE-9 (43 after DE-9, 70 after DE-12, 147
-  // after DE-13); this suite only needs its own seven slugs to stay published.
-  assert.ok(DE_PILOT_MODELS.length >= 43, 'the German catalog grew from 36 to at least 43 models in DE-9');
-  assert.equal(models.length, DE_PILOT_MODELS.length, 'every declared German model must resolve in the database');
+  assert.ok(DE_PILOT_MODELS.length >= 43, 'the historical DE-9 batch remains registered');
+  assert.equal(models.length, database.models.length, 'every canonical model is published in German');
 
   for (const slug of DE9_MODELS) {
     const model = models.find(entry => entry.slug === slug);
@@ -110,7 +109,9 @@ test('every DE-9 model already has German direct offers for a large share of its
 
 test('the German sitemap advertises the DE-9 URLs and the Dutch sitemap keeps them out', () => {
   const deLocs = locs(generateDeSitemapXml(BASE, database));
-  assert.equal(deLocs.length, 3 + models.length * 2);
+  const indexableModels = getDeIndexableModels(database);
+  const expectedCount = 3 + indexableModels.length + indexableModels.filter(m => PartCatalogResolver.hasPartsForModel(m, database)).length;
+  assert.equal(deLocs.length, expectedCount);
 
   for (const slug of DE9_MODELS) {
     const model = models.find(entry => entry.slug === slug);

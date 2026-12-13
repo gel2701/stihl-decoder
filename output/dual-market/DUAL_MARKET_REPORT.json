@@ -1,0 +1,96 @@
+{
+  "schema_version": "dual-market-expansion-v1",
+  "generated_at": "2026-12-13T02:41:29.237Z",
+  "mode": "LIVE",
+  "postcodes": {
+    "NL": "1017AB",
+    "DE": "10115"
+  },
+  "ebay_before": {
+    "total": 10152,
+    "NL": {
+      "confirmed": 9985,
+      "needs_evidence": 0,
+      "does_not_ship": 167
+    },
+    "DE": {
+      "confirmed": 3604,
+      "needs_evidence": 5080,
+      "does_not_ship": 1468
+    },
+    "both": 3437,
+    "none": 0
+  },
+  "amazon_audit": {
+    "active_offers": 3446,
+    "nl_confirmed_offers": 3430,
+    "de_confirmed_offers": 1674,
+    "nl_unique_parts": 2166,
+    "de_unique_parts": 1668,
+    "both_unique_parts": 1668,
+    "shared_asin_confirmed_both": 1674,
+    "amazon_de_missing_de_delivery_check": 155,
+    "policy_note": "Amazon ASINs are never auto-copied across marketplaces without independent product identity + 10115/1017AB delivery proof."
+  },
+  "plan_totals": {
+    "active_offers": 10152,
+    "nl_unique_parts": 3598,
+    "de_unique_parts": 1759,
+    "dual_market_sellers": 138,
+    "direct_ebay_de_missing_de_check": 0,
+    "ebay_nl_offers_eligible_for_de_check": 5954,
+    "de_gap_parts": 1698,
+    "nl_gap_parts": 40
+  },
+  "execution": {
+    "api_calls": 553,
+    "seller_sweeps": 93,
+    "part_queries": 300,
+    "nl_part_queries": 40,
+    "quota_before": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 4190,
+      "limit": 5000,
+      "remaining": 810,
+      "reset": "2026-12-13T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "quota_after": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 4840,
+      "limit": 5000,
+      "remaining": 160,
+      "reset": "2026-12-13T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "rate_limited": false,
+    "ebay_nl_confirmed_to_de_new": 2,
+    "ebay_de_direct_confirmed_to_de_new": 0,
+    "ebay_de_projected_offers_added": 1,
+    "ebay_de_confirmed_to_nl_new": 6,
+    "de_gap_seller_first_links_added": 0,
+    "de_gap_direct_first_links_added": 68,
+    "de_gap_enrichments": 120,
+    "first_de_buyable_parts_added": 69,
+    "first_nl_buyable_parts_added": 6,
+    "calls_per_first_de_link": 8.01,
+    "saved_offers_total": 408
+  },
+  "ebay_after": {
+    "total": 10221,
+    "NL": {
+      "confirmed": 9992,
+      "needs_evidence": 0,
+      "does_not_ship": 229
+    },
+    "DE": {
+      "confirmed": 3675,
+      "needs_evidence": 5078,
+      "does_not_ship": 1468
+    },
+    "both": 3446,
+    "none": 0
+  }
+}

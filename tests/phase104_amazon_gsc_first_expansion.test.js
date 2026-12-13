@@ -148,9 +148,12 @@ test('Phase 104 — 3. disjoint GSC queue, persistent ledger, conversion metrics
   assert.ok(Array.isArray(activation.strategy_conversion) && activation.strategy_conversion.length >= 2);
   assert.ok(Array.isArray(activation.category_conversion) && activation.category_conversion.length >= 3);
 
+  const phase104BaselineTs = Date.parse(baseline.generated_at);
   const preAmParts = new Set(prePhase104Offers.map(o => PartNormalizer.normalizePartNumber(o.part_number)));
   const ebParts = new Set(
-    ebayStore.offers.filter(o => o.status === 'ACTIVE').map(o => PartNormalizer.normalizePartNumber(o.part_number))
+    ebayStore.offers
+      .filter(o => o.status === 'ACTIVE' && (!o.first_seen_at || Date.parse(o.first_seen_at) <= phase104BaselineTs))
+      .map(o => PartNormalizer.normalizePartNumber(o.part_number))
   );
   const preCombined = new Set([...preAmParts, ...ebParts]);
 

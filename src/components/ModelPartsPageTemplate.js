@@ -22,7 +22,7 @@ import { PartNormalizer } from '../parts/PartNormalizer.js';
 import { PartNameNormalizer } from '../parts/PartNameNormalizer.js';
 import { getPartAffiliateOffers } from '../search/IntelligentPartsSearchEngine.js';
 import { renderMultiMarketplaceButtonsHtml } from './MarketplaceButtons.js';
-import { getDeModelPartsPath, isDeIndexApproved } from '../i18n/dePublication.js';
+import { getDeModelPartsPath, isDeIndexApproved, isDeIndexableModel } from '../i18n/dePublication.js';
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
 
 function renderSafeTechnicalValue(model, field, database, formatter) {
@@ -114,7 +114,7 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
   // advertise a German URL that does not exist (DE-7).
   const dePartsPath = getDeModelPartsPath(model);
   const nlPartsPath = getSafeModelPath(model) ? `${getSafeModelPath(model)}onderdelen/` : null;
-  const alternatePaths = isDeIndexApproved() && dePartsPath && nlPartsPath
+  const alternatePaths = isDeIndexApproved() && isDeIndexableModel(model) && hasRenderableParts && dePartsPath && nlPartsPath
     ? { 'nl-NL': nlPartsPath, 'de-DE': dePartsPath }
     : null;
 
@@ -677,6 +677,7 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
           });
           if (window.__stihlTestMode !== true && typeof window.gtag === 'function') {
             window.gtag('event', 'affiliate_click', {
+              ...(window.stihlAffiliateEventParams ? window.stihlAffiliateEventParams(data, el) : {}),
               event_category: 'commercial_outbound',
               model: (data && data.model) || '',
               part_number: (data && data.part_number) || '',

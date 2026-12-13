@@ -21,13 +21,20 @@ const activation = JSON.parse(fs.readFileSync('output/phase97/PHASE97_EBAY_ACTIV
 const activeOffers = store.offers.filter(offer => offer.status === 'ACTIVE');
 const storeParts = new Set(activeOffers.map(offer => offer.part_number));
 
-test('Phase 97 — 1. the store never shrinks and keeps its NL/campaign contract', () => {
+test('Phase 97 — 1. the store never shrinks and keeps its NL/DE delivery & campaign contract', () => {
   assert.ok(activeOffers.length >= 2968, 'the Phase 96 store must never shrink');
   assert.ok(storeParts.size >= 503, 'no part may lose its eBay offer');
   for (const offer of activeOffers) {
-    assert.equal(offer.ships_to_nl, true, `${offer.item_id} must ship to NL`);
-    assert.equal(offer.shipping_status, 'SHIPS_TO_NL_CONFIRMED');
+    const nlConfirmed = offer.ships_to_nl === true && offer.shipping_status === 'SHIPS_TO_NL_CONFIRMED';
+    const deConfirmed = offer.ships_to_de === true && offer.shipping_status_de === 'SHIPS_TO_DE_CONFIRMED';
+    if (offer.ships_to_nl === true) {
+      assert.equal(offer.shipping_status, 'SHIPS_TO_NL_CONFIRMED', `${offer.item_id} must carry SHIPS_TO_NL_CONFIRMED`);
+    }
+    assert.ok(nlConfirmed || deConfirmed, `${offer.item_id} must carry confirmed NL or DE shipping proof`);
     assert.ok(String(offer.affiliate_url || '').includes(`campid=${CAMPAIGN}`));
+  }
+  for (const offer of activation.accepted_offers) {
+    assert.equal(offer.ships_to_nl, true, `${offer.item_id} Phase 97 batch offer must ship to NL`);
   }
 });
 
