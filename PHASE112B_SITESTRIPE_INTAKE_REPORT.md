@@ -1,0 +1,7 @@
+# Fase 112B — SiteStripe-intake, afzonderlijke oplevering
+
+Deze PR vult zoeklink-PR #331 niet aan met een live worker. `scripts/amazon_sitestripe_intake.mjs --file <batch.json>` accepteert maximaal 500 handmatig aangeleverde `{part_number,url}`-records, alleen exacte Amazon.nl/DE-ASIN-URLs met geconfigureerde regionale tag. Canonieke catalogus en HistoricalMismatches worden gecontroleerd; Two-Gate blijft verplicht. Kandidaten worden als `ASIN_IDENTITY_UNVERIFIED`/`NEEDS_EVIDENCE` opgeslagen op affiliate-opslagpad, nooit in ACTIVE-registry. Bestaande registry-triples en al ingevoerde triples worden overgeslagen. Atomisch bestand en hervatten zijn getest met tijdelijke opslag: eerste batch `added:1`, herhaling `added:0`, `active:0`.
+
+Geen echte SiteStripe-productlinks aangeleverd; nieuwe ASINs, technische matches, ACTIVE en nieuwe kooplinks: **0**. Geen Creators API-credentials, goedgekeurde productfeed of Omkar-datarechten aanwezig. Render `render.yaml` bevat alleen webservice en geen Amazon-background-job; automatische uitvoering **niet getest/ingeschakeld**. Brongebonden quota, backoff en geautoriseerde scheduler vereisen aparte goedkeuring. SiteStripe-link alleen mag geen ASIN-identiteitsbewijs of productfitment worden genoemd. Geen eBay-code/register gewijzigd.
+
+Gerichte tests: `node --test tests/amazon_sitestripe_intake.test.js`, `node --check scripts/amazon_sitestripe_intake.mjs`, `npm run test:gate`, `git diff --check`. PR en CI: nog te bepalen.
