@@ -38,6 +38,8 @@ import { saveEbayOfferStore, loadEbayOfferStore } from '../src/affiliate/EbayOff
 import { getEbayOfferStorePath, getEbayEvidenceRegistryPath } from '../src/affiliate/AffiliateStoragePaths.js';
 import { AffiliateOfferResolver } from '../src/affiliate/AffiliateOfferResolver.js';
 import { PartNormalizer } from '../src/parts/PartNormalizer.js';
+import { ContainerMemoryGuard, MEMORY_GUARD_STATUS } from '../src/affiliate/ContainerMemoryGuard.js';
+import { acquireAffiliateStoreLock, releaseAffiliateStoreLock } from '../src/affiliate/AffiliateStoreLock.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -75,6 +77,14 @@ const DIAGNOSTICS = args.includes('--diagnostics');
 // gracefully before the container limit is exceeded.
 const MEMORY_BUDGET_MB = Math.max(128, Number(readArg('--memory-budget-mb', 400)));
 const RESULT_EVERY_PARTS = Math.max(1, Number(readArg('--result-every-parts', 5)));
+// Phase 108D: guard the *container* budget (web server + batch) instead of
+// only the batch RSS. The 512 MiB Render Starter already uses ~348 MiB for the
+// production web server, so a 400 MiB batch RSS was guaranteed to OOM.
+const MEMORY_RESERVE_MB = Math.max(16, Number(readArg('--memory-reserve-mb', 64)));
+const MIN_AVAILABLE_MEMORY_MB = Math.max(16, Number(readArg('--min-available-mb', 96)));
+const CONTAINER_LIMIT_MB = Number(readArg('--container-limit-mb', 0)) > 0
+  ? Number(readArg('--container-limit-mb'))
+  : null;
 
 process.env.EBAY_ENABLED = 'true';
 
@@ -86,6 +96,27 @@ const RESULT_FILE = path.join(OUT_DIR, 'batches', `${BATCH_ID}_result.json`);
 const LOCK_FILE = path.join(OUT_DIR, 'batches', `${BATCH_ID}.lock`);
 
 const rssMb = () => Math.round(process.memoryUsage().rss / 1048576);
+const memoryGuard = new ContainerMemoryGuard({
+  reserveMb: MEMORY_RESERVE_MB,
+  minAvailableMb: MIN_AVAILABLE_MEMORY_MB,
+  processBudgetMb: MEMORY_BUDGET_MB,
+  containerLimitMb: CONTAINER_LIMIT_MB
+});
+const writeJsonAtomic = (file, value) => {
+  const tmp = `${file}.${process.pid}.${Math.random().toString(36).slice(2, 8)}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify(value, null, 2) + '\n', 'utf8');
+  fs.renameSync(tmp, file);
+};
+const countStore = doc => {
+  const offers = Array.isArray(doc?.offers) ? doc.offers : [];
+  const active = offers.filter(offer => offer.status === 'ACTIVE');
+  return {
+    offers_total: offers.length,
+    active_total: active.length,
+    active_nl: active.filter(offer => offer.marketplace === 'EBAY_NL').length,
+    active_de: active.filter(offer => offer.marketplace === 'EBAY_DE').length
+  };
+};
 
 // One batch at a time on the shared persistent disk: a second concurrent run
 // over the same checkpoint would interleave writes and spend quota twice.
@@ -131,6 +162,29 @@ function releaseBatchLock() {
 
 acquireBatchLock();
 process.on('exit', releaseBatchLock);
+
+// Phase 108D: one global atomic lock per persistent store, so a different
+// batch id can never rewrite the same ebay_offers.json concurrently.
+let storeLock = null;
+try {
+  storeLock = acquireAffiliateStoreLock({
+    storePath: STORE,
+    kind: 'PHASE100_EBAY_ACTIVATION',
+    batchId: BATCH_ID,
+    reset: RESET
+  });
+} catch (error) {
+  console.error(JSON.stringify({
+    activation_blocker: error?.code || 'AFFILIATE_STORE_LOCK_FAILED',
+    batch_id: BATCH_ID,
+    holder: error?.holder || null,
+    lock_path: error?.lock_path || null
+  }, null, 2));
+  process.exit(Number(error?.exitCode) || 5);
+}
+process.on('exit', () => {
+  try { releaseAffiliateStoreLock({ lockPath: storeLock.lock_path }); } catch { /* already gone */ }
+});
 
 const apiClient = new EbayBrowseApiClient({});
 const preflight = apiClient.preflight();
@@ -194,17 +248,25 @@ const storeBefore = loadEbayOfferStore(STORE);
 const activeBefore = new Set(
   storeBefore.offers.filter(offer => offer.status === 'ACTIVE').map(offer => offer.part_number)
 );
+// Phase 108D: the report counts offers from this snapshot and from every save
+// it already performed; it never reloads the whole store again.
+let storeCountsAfter = countStore(storeBefore);
+const offerKey = offer => `${offer.part_number}:${offer.marketplace}:${offer.item_id}`;
+const storedKeys = new Set(storeBefore.offers.map(offerKey));
+const persistedAcceptedKeys = new Set(progress.accepted_offers.map(offerKey).filter(key => storedKeys.has(key)));
 
 const startedAt = Date.now();
 let stoppedByBudget = false;
 let stoppedByMemory = false;
+let memoryStop = null;
 let activationError = null;
 let processedThisRun = 0;
 let peakRssMb = rssMb();
 
 const persistProgress = () => {
   progress.updated_at = new Date().toISOString();
-  fs.writeFileSync(PROGRESS_FILE, JSON.stringify(progress, null, 2) + '\n', 'utf8');
+  // Phase 108D: atomic checkpoint (tmp + rename), never a half-written file.
+  writeJsonAtomic(PROGRESS_FILE, progress);
 };
 
 const writeInterimResult = () => {
@@ -215,18 +277,22 @@ const saveAccepted = offers => {
   if (DRY_RUN || offers.length === 0) return;
   const saved = saveEbayOfferStore(STORE, offers, { campaignId: CAMPAIGN });
   if (saved.rejected > 0) activationError = `store_rejected_${saved.rejected}`;
+  if (saved.doc) storeCountsAfter = countStore(saved.doc);
+  for (const offer of offers) persistedAcceptedKeys.add(offerKey(offer));
 };
 
-const writeResult = complete => {
-  const storeAfter = loadEbayOfferStore(STORE);
-  const present = new Set(storeAfter.offers.map(offer => `${offer.part_number}:${offer.marketplace}:${offer.item_id}`));
-  const accepted = progress.accepted_offers.filter(offer => present.has(`${offer.part_number}:${offer.marketplace}:${offer.item_id}`));
+const writeResult = (complete, options = {}) => {
+  // Phase 108D: no second full store reload; offers were persisted above.
+  const accepted = progress.accepted_offers.filter(offer => persistedAcceptedKeys.has(offerKey(offer)));
   const acceptedParts = [...new Set(accepted.map(offer => offer.part_number))];
   const perPart = progress.per_part;
 
   const resolverMisses = [];
   let resolverResolved = 0;
-  if (acceptedParts.length > 0) {
+  const resolverSkipped = options.lightweight === true
+    ? 'SKIPPED_MEMORY_BUDGET'
+    : (acceptedParts.length === 0 ? 'SKIPPED_NO_ACCEPTED' : null);
+  if (acceptedParts.length > 0 && options.lightweight !== true) {
     const resolver = new AffiliateOfferResolver({ ebayStorePath: STORE });
     for (const part of acceptedParts) {
       const offers = resolver.resolveOffers({ partNumber: part, partName: '' });
@@ -253,7 +319,9 @@ const writeResult = complete => {
     store: {
       path: path.relative(ROOT, STORE).replace(/\\/g, '/'),
       offers_before: storeBefore.offers.length,
-      offers_after: storeAfter.offers.length
+      offers_after: storeCountsAfter.offers_total,
+      active_after: storeCountsAfter.active_total,
+      after_source: 'INCREMENTAL_STORE_FORECAST'
     },
     metrics: {
       parts_in_batch: BATCH_TOTAL,
@@ -289,13 +357,21 @@ const writeResult = complete => {
       resolver_resolved_new_parts: resolverResolved,
       resolver_misses: resolverMisses,
       remaining_parts: BATCH_TOTAL - processed.size,
-      duration_ms: Date.now() - startedAt
+      duration_ms: Date.now() - startedAt,
+      resolver_check: resolverSkipped
     },
     quota: progress.quota || null,
     memory: {
+      status: stoppedByMemory ? MEMORY_GUARD_STATUS.CONTAINER_MEMORY_BUDGET : memoryGuard.summary().status,
       budget_mb: MEMORY_BUDGET_MB,
-      peak_rss_mb: peakRssMb,
-      stopped_by_memory: stoppedByMemory
+      peak_rss_mb: Math.max(peakRssMb, memoryGuard.summary().peak_process_rss_mb || 0),
+      container_limit_mb: memoryStop?.container_limit_mb ?? memoryGuard.summary().container_limit_mb ?? null,
+      container_usage_mb: memoryStop?.container_usage_mb ?? memoryGuard.summary().container_usage_mb ?? null,
+      reserve_mb: MEMORY_RESERVE_MB,
+      min_available_mb: MIN_AVAILABLE_MEMORY_MB,
+      stopped_by_memory: stoppedByMemory,
+      guard: memoryGuard.summary(),
+      stop: memoryStop
     },
     accepted_offers: accepted.map(offer => ({
       part_number: offer.part_number,
@@ -334,7 +410,7 @@ const writeResult = complete => {
     evidence_registry: evidenceRegistry.summary()
   };
 
-  fs.writeFileSync(RESULT_FILE, JSON.stringify(report, null, 2) + '\n', 'utf8');
+  writeJsonAtomic(RESULT_FILE, report);
   return report;
 };
 
@@ -343,11 +419,15 @@ for (const entry of parts) {
   const part = PartNormalizer.normalizePartNumber(entry.part_number);
   if (!part) continue;
   if (processed.has(part)) continue;
-  peakRssMb = Math.max(peakRssMb, rssMb());
-  if (peakRssMb >= MEMORY_BUDGET_MB) {
-    // Stop before the container limit (512 MiB on Render Starter) is reached;
-    // the checkpoint keeps every finished part and the batch can resume.
+  const partMemory = memoryGuard.check('BEFORE_API_REQUEST');
+  if (Number.isFinite(partMemory.process_rss_mb)) {
+    peakRssMb = Math.max(peakRssMb, partMemory.process_rss_mb);
+  }
+  if (!partMemory.ok) {
+    // Stop before the *container* limit is reached; the checkpoint keeps every
+    // finished part and the batch resumes without spending more API calls.
     stoppedByMemory = true;
+    memoryStop = partMemory;
     break;
   }
   if (Date.now() - startedAt > TIME_BUDGET_MS) {
@@ -514,22 +594,29 @@ for (const entry of parts) {
   process.stdout.write(`  ${part}: ${outcome.decision} (active=${outcome.candidates.active.length}, review=${outcome.candidates.review.length}, reject=${outcome.candidates.rejected.length}, raw=${outcome.summary.raw_results})\n`);
 }
 
-if (!DRY_RUN && progress.accepted_offers.length > 0) {
+const unsavedAccepted = progress.accepted_offers.filter(offer => !persistedAcceptedKeys.has(offerKey(offer)));
+if (!DRY_RUN && unsavedAccepted.length > 0) {
   // Idempotent: the store merges by part + marketplace + item id.
-  saveAccepted(progress.accepted_offers);
+  saveAccepted(unsavedAccepted);
 }
 evidenceRegistry.save(EVIDENCE);
 
   progress.complete = processed.size >= BATCH_TOTAL && !stoppedByBudget && !stoppedByMemory;
 persistProgress();
-const report = writeResult(progress.complete);
+const publishMemory = memoryGuard.check('BEFORE_RESULT_PUBLISH');
+const report = writeResult(progress.complete, { lightweight: !publishMemory.ok });
   console.log(JSON.stringify({
     batch_id: BATCH_ID,
     complete: report.complete,
     processed_this_run: processedThisRun,
-    stopped: stoppedByMemory ? 'MEMORY_BUDGET' : (stoppedByBudget ? 'TIME_BUDGET' : null),
+    stopped: stoppedByMemory
+      ? MEMORY_GUARD_STATUS.CONTAINER_MEMORY_BUDGET
+      : (stoppedByBudget ? 'TIME_BUDGET' : null),
+    memory_status: report.memory.status,
     memory_budget_mb: MEMORY_BUDGET_MB,
-    peak_rss_mb: peakRssMb,
+    container_limit_mb: report.memory.container_limit_mb,
+    container_usage_mb: report.memory.container_usage_mb,
+    peak_rss_mb: report.memory.peak_rss_mb,
     metrics: report.metrics,
     activation_blocker: report.activation_blocker
   }, null, 2));
