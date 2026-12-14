@@ -48,3 +48,13 @@ All coding agents working on this repository must read, adhere to, and execute t
     - Every new or expanded machine model, technical specification, repair dataset, maintenance interval, service kit, variant rule, or verified serial record applies automatically to **all supported language versions** (`nl-NL` at `/`, `de-DE` at `/de/`).
     - Country differences are restricted to **interface presentation, language/terminology, commercial marketplace rules (`NL` vs `DE` shipping/affiliate links), SEO indexation gating, and country-specific external checks** (e.g., never present NL `StopHeling.nl` theft lookup as German coverage).
     - Never introduce a publication cap or NL-only feature without explicit justification; protect parity with automated NL vs DE contract tests (`tests/de_international_parity.test.js`) and Playwright browser checks (`tests/e2e/de_international_parity.spec.js`).
+14. **Agent Coordination (mandatory for every coding agent)**: `docs/AGENT_COORDINATION.md` is the single synchronisation source for all current and future agents. `docs/RELEASE_MERGE_PROTOCOL.md` stays in force and always takes precedence on release order. Every coding agent must:
+   - **Read `docs/AGENT_COORDINATION.md` before starting work**, together with this file and the release protocol.
+   - **Register its own work**: agent name, phase, branch, responsibility, files and expected milestone.
+   - **Check for conflicts with other agents** in the file-ownership table before touching a file; report a conflict instead of overwriting.
+   - **Respect the owner-approved policy decisions** listed in that file (Amazon Compatibility First and Activation First, Route A / Route B / Route C, the 15-candidate release limit and every unchanged safety gate). A different interpretation is raised and settled first, never applied silently.
+   - **Update progress at every important milestone**: measurement, blocked source, merge, production commit.
+   - **Register the results after a merge**: PR number, squash SHA, production commit and the measured production state.
+   - **Never overwrite another agent's work.** Deliver data to that agent in the existing format instead of changing its rules.
+   - **Resolve contradictory policy interpretations together first**, then record the outcome in the change log of `docs/AGENT_COORDINATION.md`.
+   - **No fabricated evidence, no second affiliate engine and no Codex Review** apply to this coordination too.
