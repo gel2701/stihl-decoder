@@ -344,6 +344,37 @@ test('the phase 115 owner release is bounded, unique and free of set titles', ()
   }
 });
 
+test('every phase 115B owner release is bounded, unique and free of set titles', () => {
+  const dir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', 'data', 'affiliate');
+  const files = fs.readdirSync(dir).filter(name => /^amazon_owner_release_115b\d+\.json$/.test(name)).sort();
+  assert.ok(files.length > 0, 'at least one 115B release exists');
+  const approvals = new Set();
+  for (const file of files) {
+    const release = loadOwnerRelease(path.join(dir, file));
+    assert.ok(release, `${file} is valid`);
+    assert.ok(release.candidates.length > 0 && release.candidates.length <= RELEASED_ACTIVATION_MAX, `${file} stays inside the batch bound`);
+    assert.match(release.approval_id, /^PHASE115B-OWNER-RELEASE-2026-12-14-B\d+$/);
+    assert.equal(approvals.has(release.approval_id), false, 'every release has its own approval id');
+    approvals.add(release.approval_id);
+    const keys = new Set();
+    const parts = new Set();
+    for (const candidate of release.candidates) {
+      const key = `${candidate.part_number}|${candidate.marketplace}|${candidate.asin}`;
+      assert.equal(keys.has(key), false, `${file} lists a combination once`);
+      assert.equal(parts.has(candidate.part_number), false, `${file} keeps one candidate per part`);
+      keys.add(key);
+      parts.add(candidate.part_number);
+      assert.match(candidate.asin, /^[A-Z0-9]{10}$/);
+      assert.ok(candidate.independent_evidence_url, 'every released candidate has independent evidence');
+      assert.doesNotMatch(
+        String(candidate.product_title || ''),
+        /(?:^|\s)\d{1,3}\s*(?:stk|stks|stuks|st[üu]ck|stueck|st\.|pieces|pcs|teil|teile|tlg)\b|(?:set|satz|kit)\b|kompleet|compleet|complete\b|vollst[äa]ndig/i,
+        'no released title names a quantity or a set'
+      );
+    }
+  }
+});
+
 test('an owner release selector is whitelisted and anything else fails closed', async () => {
   assert.match(resolveOwnerReleasePath({}, '115a'), /amazon_owner_release_115a\.json$/);
   assert.match(resolveOwnerReleasePath({}, ''), /amazon_owner_release_113d\.json$/);

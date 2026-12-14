@@ -1,0 +1,2056 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "115b",
+  "generated_at": "2026-12-14T18:06:55.540Z",
+  "policies": {
+    "reads_only": true,
+    "network_calls": 0,
+    "invented_evidence": false,
+    "production_snapshot": "output/phase115b/production_buyable_parts.json",
+    "production_snapshot_generated_at": "2026-12-14T18:02:01.375Z",
+    "evidence_selection": "per part-ASIN-marketplace key the recorded check with the most complete delivery and brand proof wins (newest on a tie)"
+  },
+  "reconciliation": {
+    "measured_ready_phase115": 108,
+    "measured_keys_evaluated": 79,
+    "recovered_from_later_archive_check": 6,
+    "prior_release_excluded": 29,
+    "already_active_baseline": 2644,
+    "in_registry_not_active": 31,
+    "ready_now": 85,
+    "packaging_held": 26,
+    "needs_evidence": 5640,
+    "rejected": 625,
+    "released": 59
+  },
+  "stats": {
+    "archive_keys": 9023,
+    "per_phase_counts": {
+      "phase87": 0,
+      "phase87_1": 104,
+      "phase87_2": 208,
+      "phase87_3": 407,
+      "phase88": 1373,
+      "phase89": 2688,
+      "phase90": 1945,
+      "phase92": 1326,
+      "phase93": 646,
+      "phase94": 381,
+      "phase95": 366,
+      "phase100_amazon": 242,
+      "phase101_amazon": 105,
+      "phase102_amazon": 190,
+      "phase103_amazon": 143,
+      "phase104_amazon": 120,
+      "phase105_bulk": 117,
+      "phase106_bulk": 77,
+      "phase108": 29,
+      "phase110_amazon": 12,
+      "phase111_wave5": 0,
+      "phase112_wave6": 0,
+      "phase113_wave7": 0
+    },
+    "production_buyable_parts": 7545
+  },
+  "priority_counts": {
+    "C1": 1,
+    "C2": 58
+  },
+  "releases": [
+    {
+      "release": "115b1",
+      "approval_id": "PHASE115B-OWNER-RELEASE-2026-12-14-B1",
+      "candidates": 15,
+      "priority_a": 0,
+      "priority_b": 0,
+      "priority_c1": 1,
+      "priority_c2": 14,
+      "amazon_nl": 15,
+      "amazon_de": 0,
+      "recovered_from_later_archive_check": 2,
+      "parts": [
+        "00003500520",
+        "00006421223",
+        "30030005217",
+        "30050004809",
+        "40017133805",
+        "41283500505",
+        "42281402850",
+        "00006421231",
+        "07811201117",
+        "30050004709",
+        "36390000062",
+        "36520000066",
+        "42821900600",
+        "42231901001",
+        "00001957200"
+      ]
+    },
+    {
+      "release": "115b2",
+      "approval_id": "PHASE115B-OWNER-RELEASE-2026-12-14-B2",
+      "candidates": 15,
+      "priority_a": 0,
+      "priority_b": 0,
+      "priority_c1": 0,
+      "priority_c2": 15,
+      "amazon_nl": 7,
+      "amazon_de": 8,
+      "recovered_from_later_archive_check": 0,
+      "parts": [
+        "11216402004",
+        "11236603001",
+        "11296402000",
+        "64217104300",
+        "11251957200",
+        "41803500418",
+        "00003500520",
+        "30050083409",
+        "00003505800",
+        "41197136500",
+        "11416403203",
+        "42821900600",
+        "41801201800",
+        "00003503500",
+        "42291201800"
+      ]
+    },
+    {
+      "release": "115b3",
+      "approval_id": "PHASE115B-OWNER-RELEASE-2026-12-14-B3",
+      "candidates": 15,
+      "priority_a": 0,
+      "priority_b": 0,
+      "priority_c1": 0,
+      "priority_c2": 15,
+      "amazon_nl": 10,
+      "amazon_de": 5,
+      "recovered_from_later_archive_check": 2,
+      "parts": [
+        "11237912805",
+        "41801201800",
+        "42011410300",
+        "42231410300",
+        "11173505800",
+        "11236401900",
+        "11394001307",
+        "42821801100",
+        "11417929100",
+        "11304001302",
+        "11211200611",
+        "42011401801",
+        "40067102126",
+        "41376400100",
+        "41801904000"
+      ]
+    },
+    {
+      "release": "115b4",
+      "approval_id": "PHASE115B-OWNER-RELEASE-2026-12-14-B4",
+      "candidates": 13,
+      "priority_a": 0,
+      "priority_b": 0,
+      "priority_c1": 0,
+      "priority_c2": 13,
+      "amazon_nl": 0,
+      "amazon_de": 13,
+      "recovered_from_later_archive_check": 0,
+      "parts": [
+        "11417929100",
+        "41801201800",
+        "00003505802",
+        "11236401900",
+        "11237909900",
+        "11256403201",
+        "11394001307",
+        "11470802101",
+        "41266427600",
+        "41341410300",
+        "41401904009",
+        "42821801100",
+        "11334001350"
+      ]
+    },
+    {
+      "release": "115b5",
+      "approval_id": "PHASE115B-OWNER-RELEASE-2026-12-14-B5",
+      "candidates": 1,
+      "priority_a": 0,
+      "priority_b": 0,
+      "priority_c1": 0,
+      "priority_c2": 1,
+      "amazon_nl": 0,
+      "amazon_de": 1,
+      "recovered_from_later_archive_check": 0,
+      "parts": [
+        "41801201800"
+      ]
+    }
+  ],
+  "packaging_held": [
+    {
+      "part_number": "42371900600",
+      "asin": "B0FHB96PX3",
+      "marketplace": "amazon.nl",
+      "title": "Kabelkatrolset voor STIHL BG56C BG86C SH86C SH56C bladblazer, kabelkatrol met startkabel, vervanging 4237-190-0600",
+      "status": "READY_FOR_ACTIVATION"
+    },
+    {
+      "part_number": "11210201217",
+      "asin": "B00NMY7D2Y",
+      "marketplace": "amazon.de",
+      "title": "Stens New Stens cilinderbouwset 632-542 voor Stihl 1121 020 1217 (44,7 mm)",
+      "status": "READY_FOR_ACTIVATION"
+    },
+    {
+      "part_number": "11286403205",
+      "asin": "B089YVNXWP",
+      "marketplace": "amazon.de",
+      "title": "Schneckengetriebe für Stihl 044 MS440 Accessoires Kraftstoffleitung Feder Tonabnehmer Leitungsfilter Stopfen Komplettes Reparaturset 1128 640 3205",
+      "status": "READY_FOR_ACTIVATION"
+    },
+    {
+      "part_number": "00003500525",
+      "asin": "B08MJQYXYQ",
+      "marketplace": "amazon.nl",
+      "title": "4 STKS Kettingzaag Brandstoftank Gas Cap Voor Stihl MS210 MS230 MS240 MS250 MS260 MS340 MS360 S380 Vervangende Onderdelen Voor 000 350 0525",
+      "status": "READY_FOR_ACTIVATION"
+    },
+    {
+      "part_number": "42281900600",
+      "asin": "B0B8HKVRNP",
+      "marketplace": "amazon.nl",
+      "title": "2 stks Terugslag Starter Lente Voor Stihl BG45 BG46 BG55 BG65 BG85 HS45 4228 190 0600, Recoil Starter Lente",
+      "status": "READY_FOR_ACTIVATION"
+    },
+    {
+      "part_number": "41801410300",
+      "asin": "B0C783BRLT",
+      "marketplace": "amazon.nl",
+      "title": "Luchtfilterset voor Stihl FS91 FS91R KM91R FS89 FS131 FS311 FC96 met K54 Oliebubbels Bougies Brandstoffilter Vervangingsonderdelen OEM 4180-141-0300 4180 007 100",
+      "status": "READY_FOR_ACTIVATION"
+    },
+    {
+      "part_number": "11431200611",
+      "asin": "B0DRNQ1GYT",
+      "marketplace": "amazon.nl",
+      "title": "Carburateur voor Stihl MS231 MS251 MS231C MS251C MS241 MS241 kettingzaag, 1143 120 0611, carburateur set met bougie 188-512-1 primerperen 530047721 kettingmoer",
+      "status": "READY_FOR_ACTIVATION"
+    },
+    {
+      "part_number": "11436403201",
+      "asin": "B0BS48G951",
+      "marketplace": "amazon.nl",
+      "title": "vhbw Vervangende oliepomp voor Stihl 1143 640 3201 voor motorzaag, kunststof/ijzer, 4,9 x 4,7 x 1,1 cm, instelbaar",
+      "status": "READY_FOR_ACTIVATION"
+    },
+    {
+      "part_number": "11436403201",
+      "asin": "B0GYQGLW8Y",
+      "marketplace": "amazon.nl",
+      "title": "vhbw Oliepomp vervanging voor Stihl 1143 640 3201 voor kettingzaag - kunststof/ijzer, 4,9 x 4,7 x 1,1 cm, instelbaar",
+      "status": "READY_FOR_ACTIVATION"
+    },
+    {
+      "part_number": "11391602000",
+      "asin": "B08G1F8JZC",
+      "marketplace": "amazon.nl",
+      "title": "3/8 Spur Tandwiel Koppeling Cover Kit voor Stihl MS211 MS171 MS181 MS171C MS181C MS211C Kettingzaag Vervanging Onderdelen 6 Tanden # 1139 160 2000",
+      "status": "READY_FOR_ACTIVATION"
+    },
+    {
+      "part_number": "42411200625",
+      "asin": "B0HDNRJH99",
+      "marketplace": "amazon.nl",
+      "title": "carburateurset voor Stihl BR200 4241-120-0625",
+      "status": "READY_FOR_ACTIVATION"
+    },
+    {
+      "part_number": "11211201625",
+      "asin": "B08H8N925D",
+      "marketplace": "amazon.nl",
+      "title": "Lucht/brandstoffilterset met bougie voor Stihl MS240 028AV 024 026 vervangingsonderdelen voor 1121 120 1625 kettingzaag",
+      "status": "READY_FOR_ACTIVATION"
+    },
+    {
+      "part_number": "41401242800",
+      "asin": "B0BZV232Y5",
+      "marketplace": "amazon.nl",
+      "title": "4140-124-2800, carburateur reconstructie kit voor Stihl Fs45 Fs46 Fs46c Fs55 Fs55r Q-S153",
+      "status": "READY_FOR_ACTIVATION"
+    },
+    {
+      "part_number": "42371900600",
+      "asin": "B0FHB96PX3",
+      "marketplace": "amazon.de",
+      "title": "Set mit Kabelrollen für Stihl BG56C BG86C SH86C SH56C Laubbläser, Kabelrolle mit Startkabel, Ersatz 4237-190-0600",
+      "status": "READY_FOR_ACTIVATION"
+    },
+    {
+      "part_number": "11436403201",
+      "asin": "B0GYQGLW8Y",
+      "marketplace": "amazon.de",
+      "title": "vhbw Ölpumpe Ersatz für Stihl 1143 640 3201 für Motorsäge",
+      "status": "READY_FOR_ACTIVATION"
+    },
+    {
+      "part_number": "11211201625",
+      "asin": "B08H8N925D",
+      "marketplace": "amazon.de",
+      "title": "Luchtbrandstoffilter kabel kit met bougie voor Stihl 024 028AV 026 MS240 reserveonderdelen voor 1121 120 1625 serie",
+      "status": "READY_FOR_ACTIVATION"
+    },
+    {
+      "part_number": "41337134102",
+      "asin": "B01FRJMAGA",
+      "marketplace": "amazon.de",
+      "title": "50 Stück (1 Fall) 20,3 x 5,1 cm Kantenschneider, Klingen für rot max: 6367–15110, McCulloch: 301272, Stihl: 4133 713 4102",
+      "status": "READY_FOR_ACTIVATION"
+    },
+    {
+      "part_number": "41801201800",
+      "asin": "B07DB819NF",
+      "marketplace": "amazon.de",
+      "title": "Luchtfilter-bougieset voor Stihl KM HL HT FC SP 87 FS90 FS100 FS110 bosmaaier, vervanging voor 4180 120 1800, incl. brandstoffilter en luchtfilterwatten",
+      "status": "READY_FOR_ACTIVATION"
+    },
+    {
+      "part_number": "00003503502",
+      "asin": "B01LWNH2AC",
+      "marketplace": "amazon.de",
+      "title": "Stens Kraftstofffilter 610-202 Kompatibel mit/Ersatz für: Stihl Trimmer 0000 350 3502; TS410 und TS420 Cutquik Sägen",
+      "status": "READY_FOR_ACTIVATION"
+    },
+    {
+      "part_number": "07813198411",
+      "asin": "B08B3N5BCW",
+      "marketplace": "amazon.nl",
+      "title": "STIHL 2-takt motorolie HP 2 x 1 liter doseerfles 0781 319 8411",
+      "status": "READY_FOR_ACTIVATION"
+    },
+    {
+      "part_number": "41401242800",
+      "asin": "B07H8WTKH8",
+      "marketplace": "amazon.de",
+      "title": "3 Teile/los Luftfilter für STIHL FS38 FS45 FS46 FS55 FS55R FS55RC KM55 KM55R Trimmer 4140-124-2800",
+      "status": "READY_FOR_ACTIVATION"
+    },
+    {
+      "part_number": "41801410300",
+      "asin": "B0CL64SHGN",
+      "marketplace": "amazon.de",
+      "title": "Luftfilter-Set für Stihl KM91R KM131 FS89 FS91 FS111 FS131 FS311 für Stihl 4180-141-0300 41801410300 Motorsense",
+      "status": "READY_FOR_ACTIVATION"
+    },
+    {
+      "part_number": "41801410300",
+      "asin": "B0F9WVN64K",
+      "marketplace": "amazon.de",
+      "title": "Luchtfilterset voor Stihl FS91 FS91R KM91R KM131 FS89 FS91 FS111 FS131 FS311 bosmaaier, met bougie, brandstoffilter, tankdeksel, vervanging voor 4180-141-0300",
+      "status": "READY_FOR_ACTIVATION"
+    },
+    {
+      "part_number": "00009511100",
+      "asin": "B0H2Z27CVQ",
+      "marketplace": "amazon.de",
+      "title": "4 Stk Rückholstarter Schraube für Stihl FS 40, FS 40 C, FS 50, FS 50 C, FS 38, FS 45, FS 45 C, FS 45 L, FS 46,Freischneider, Schraube mit Steckschlüssel, Kabelbinder, Ersetzt 0000 951 1100",
+      "status": "READY_FOR_ACTIVATION"
+    },
+    {
+      "part_number": "56057504327",
+      "asin": "B007TK0B6W",
+      "marketplace": "amazon.nl",
+      "title": "Stihl Echte 5605 750 4327 4mm 5/32 \"File Houder Compleet met Bestand voor het Slijpen 1/4\" en 3/8\" Picco Ketting",
+      "status": "READY_FOR_ACTIVATION"
+    },
+    {
+      "part_number": "42010071014",
+      "asin": "B00JW5PZSG",
+      "marketplace": "amazon.nl",
+      "title": "Stens 635-400 Water Attachment Kit, Stihl 4201 007 1014",
+      "status": "READY_FOR_ACTIVATION"
+    }
+  ],
+  "blockers": {
+    "needs_evidence": {
+      "BRAND_NOT_VERIFIABLE": 4384,
+      "AMBIGUOUS_MULTIPLE_PART_NUMBERS": 449,
+      "AMBIGUOUS_KIT_OR_ASSEMBLY:TUNE_UP_KIT": 53,
+      "AMBIGUOUS_KIT_OR_ASSEMBLY:REPAIR_KIT": 91,
+      "INDEPENDENT_ASIN_CORROBORATION_MISSING": 58,
+      "PACKAGE_QUANTITY_MISMATCH: Product description indicates a multi-pack, but candidate package_quantity is 1.": 14,
+      "AMBIGUOUS_KIT_OR_ASSEMBLY:COMPLETE_ASSEMBLY": 83,
+      "MISSING_BRAND": 448,
+      "AMBIGUOUS_KIT_OR_ASSEMBLY:MULTI_COMPONENT_SET": 47,
+      "NO_DE_OR_NL_DELIVERY_FACT": 3,
+      "AMBIGUOUS_KIT_OR_ASSEMBLY:SERVICE_KIT": 10
+    },
+    "rejected": {
+      "PRODUCT_TYPE_MISMATCH_COMPLETE_MACHINE": 43,
+      "EXACT_PART_NUMBER_NOT_IN_TITLE": 582
+    },
+    "needs_evidence_total": 5640,
+    "rejected_total": 625,
+    "needs_evidence_uncovered_parts": 602
+  },
+  "rows": [
+    {
+      "part_number": "42821900600",
+      "asin": "B01HGPHT6Y",
+      "marketplace": "amazon.nl",
+      "title": "Echte Stihl TS410 REWIND SPRING OUDE TYPE 4282 190 0600",
+      "brand": "Stihl",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": false,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": true,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "07811201117",
+      "asin": "B001PH42LA",
+      "marketplace": "amazon.nl",
+      "title": "STIHL 0781 120 1117 Tandwielvet 80 g",
+      "brand": "Stihl",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": false,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": true,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "42821801100",
+      "asin": "B005FC6XM2",
+      "marketplace": "amazon.nl",
+      "title": "Gaskabel voor Stihl vervangt Stihl 4282-180-1100",
+      "brand": "Rotary",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": false,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "11304001302",
+      "asin": "B08J7YLLFG",
+      "marketplace": "amazon.nl",
+      "title": "Ontstekingspoel geschikt voor Stihl MS170 MS180 017 018 MS170C MS180C met Luchtfilter L7T/BPMR7A Bougiekettingzaag Vervangingsonderdelen voor 1130 400 1302",
+      "brand": "Adefol",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de",
+        "ebay.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase100_amazon"
+    },
+    {
+      "part_number": "41801201800",
+      "asin": "B08TRKMSCV",
+      "marketplace": "amazon.de",
+      "title": "Stihl OEM-Teile Luftfilter für Stihl KM130, KM130R Kombi-Motoren - 4180 120 1800, 4180-120-1800, 41801201800",
+      "brand": "Stihl",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": true,
+      "archive_phase": "phase88"
+    },
+    {
+      "part_number": "11334001350",
+      "asin": "B08F7JDL36",
+      "marketplace": "amazon.de",
+      "title": "Contactspoel voor STIHL MS270 MS280-serie, duurzame ontstekingsspoelmodule, professionele serieonderdelen, accessoires voor ontstekingsspoelen #1133-400-1350 (ontstekingsspoel)",
+      "brand": "De Adefol Store openen",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase88"
+    },
+    {
+      "part_number": "36390000062",
+      "asin": "B007TJKIXO",
+      "marketplace": "amazon.nl",
+      "title": "Stihl Zaagketting .325\" 1,6 mm 62 GL 37 cm massieve beitel RSC 3639 000 0062",
+      "brand": "Stihl",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": true,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "11173505800",
+      "asin": "B0G58GHV2K",
+      "marketplace": "amazon.nl",
+      "title": "Ontluchtingsslang voor Stihl 021 023 025 MS250 028 029 MS290 038 048 motorzagen vervanging voor OEM 1117-350-5800",
+      "brand": "Haishine",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "00006421231",
+      "asin": "B003RJTMJ6",
+      "marketplace": "amazon.nl",
+      "title": "STIHL 0000 642 1231 Velgtandwiel Aantal 1",
+      "brand": "Stihl",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": true,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "36520000066",
+      "asin": "B005EBBCBG",
+      "marketplace": "amazon.nl",
+      "title": "Stihl 3652 000 0066 zaagketting 3/8\" 1, 6 mm 66 GL - 45 cm halfbeitel Rmc, 1 W, 1 V",
+      "brand": "Stihl",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": true,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "11236401900",
+      "asin": "B0FS65BC57",
+      "marketplace": "amazon.nl",
+      "title": "spanslede voor Stihl HT73 MS230 1123-640-1900",
+      "brand": "Haishine",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "11394001307",
+      "asin": "B098NWDF83",
+      "marketplace": "amazon.nl",
+      "title": "Ontstekingsmodule voor Stihl MS181 MS211 MS211C MS171 Kettingzaag Vervangingsonderdelen met Bougie 1139 400 1307",
+      "brand": "Adefol",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "30050004709",
+      "asin": "B00E6RW7Y0",
+      "marketplace": "amazon.nl",
+      "title": "STIHL ROLLOMATISCHE E CHAINSAW CHAIN GUIDE BAR MS 250 14\" .325\" 1.6 3005 000 4709",
+      "brand": "Stihl",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": true,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "42821900600",
+      "asin": "B01HGPHT6Y",
+      "marketplace": "amazon.de",
+      "title": "Original Stihl TS410 RÜCKLAUF FRÜHLING ALT TYP 4282 190 0600",
+      "brand": "Stihl",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": true,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "00003505802",
+      "asin": "B0FT3JB9BR",
+      "marketplace": "amazon.de",
+      "title": "Brandstoftankontluchting geschikt voor Stihl MS192 MS193 MS194 MS200 MS201 MS201C MS210 MS211 MS230 MS650 kettingzaag, met brandstoftankontluchter, vervanging 0000 350 5802",
+      "brand": "De Mtanlo Store openen",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "11237909900",
+      "asin": "B005KQXL9Q",
+      "marketplace": "amazon.de",
+      "title": "Rotary AV Puffer Stihl # 1123–790–9900",
+      "brand": "Rotary",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "41801904000",
+      "asin": "B004HSFE5C",
+      "marketplace": "amazon.de",
+      "title": "Stens - 150-727 Seilzugstarter-Montage, Stihl 4180 190 4000, ea, 1",
+      "brand": "Stens",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": false,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de",
+        "ebay.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase90"
+    },
+    {
+      "part_number": "41401904009",
+      "asin": "B07DVDNHZK",
+      "marketplace": "amazon.de",
+      "title": "Touwstarter Assy voor Stihl FS38 FS45 FS46 FS55 FC55 HL45 KM55 Trimmer kantensnijder onkruidfrees # 4140 190 4009",
+      "brand": "De Haishine Store openen",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de",
+        "ebay.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "41266427600",
+      "asin": "B08SJJB3B3",
+      "marketplace": "amazon.de",
+      "title": "Blade adapter opzetstuk Rider Plate Thrust Washer voor Stihl FS120 FS200 FS250 onderdelen voor 4126 642 7600",
+      "brand": "De Adefol Store openen",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de",
+        "ebay.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "11394001307",
+      "asin": "B098NWDF83",
+      "marketplace": "amazon.de",
+      "title": "Bougiemodule voor Stihl MS181 MS211 MS211C MS171 serie reserveonderdelen met bougie 1139 400 1307",
+      "brand": "De Adefol Store openen",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "41341410300",
+      "asin": "B0DRNP1PCT",
+      "marketplace": "amazon.de",
+      "title": "Luchtfilter voor Stihl FS120 FS200 FS250 FS300, OEM 4134 141 0300",
+      "brand": "De Mtanlo Store openen",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de",
+        "ebay.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "11416403203",
+      "asin": "B083XXCPGD",
+      "marketplace": "amazon.de",
+      "title": "STIHL ÖLPUMPE 1141 640 3203 | 795711810948",
+      "brand": "Stihl",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": true,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "11236401900",
+      "asin": "B0FS65BC57",
+      "marketplace": "amazon.de",
+      "title": "Teile Spannschlitten für Stihl HT73, MS230 Kettensäge，Ersetzt 1123 640 1900, 1123-640-1900, 11236401900",
+      "brand": "De Haishine Store openen",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "11470802101",
+      "asin": "B0HDNTF1GF",
+      "marketplace": "amazon.de",
+      "title": "Seilzugstarter für Stihl MS500i MS500i-R Kettensäge 1147 080 2101",
+      "brand": "De Haishine Store openen",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "11256403201",
+      "asin": "B00NMXNQ76",
+      "marketplace": "amazon.de",
+      "title": "Stens Ölpumpe 635-402 für Stihl 1125 640 3201",
+      "brand": "Stens",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de"
+      ],
+      "oem": false,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "42821801100",
+      "asin": "B005FC6XM2",
+      "marketplace": "amazon.de",
+      "title": "Gaszug für Stihl ersetzt Stihl 4282-180-1100",
+      "brand": "Rotary",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "41283500505",
+      "asin": "B00YV2IR2G",
+      "marketplace": "amazon.nl",
+      "title": "Stihl Non Echte 4128 350 0505 Brandstof Benzine Filler Cap",
+      "brand": "Stihl",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": true,
+      "archive_phase": "phase90"
+    },
+    {
+      "part_number": "42281402850",
+      "asin": "B007TK0WGG",
+      "marketplace": "amazon.nl",
+      "title": "Stihl Originele 4228 140 2850 filterbehuizing",
+      "brand": "Stihl",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": true,
+      "archive_phase": "phase90"
+    },
+    {
+      "part_number": "42231410300",
+      "asin": "B0015MIGF8",
+      "marketplace": "amazon.nl",
+      "title": "Stens 605-228 Luchtfilter vervangt Stihl 4223 141 0300 Napa 7-08321 Gb 11034",
+      "brand": "Stens",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de",
+        "ebay.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase90"
+    },
+    {
+      "part_number": "42011410300",
+      "asin": "B018YI7TFI",
+      "marketplace": "amazon.nl",
+      "title": "Vervangende luchtfilter voor Stihl TS350, TS360,TS510# 4201-141-0300 door Rotary",
+      "brand": "Rotary",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase90"
+    },
+    {
+      "part_number": "11237912805",
+      "asin": "B005KQXWAE",
+      "marketplace": "amazon.nl",
+      "title": "Av Buffer Stihl #1123-791-2805 tabletbehuizing",
+      "brand": "Rotary",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de",
+        "ebay.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase90"
+    },
+    {
+      "part_number": "41801201800",
+      "asin": "B0148X38YO",
+      "marketplace": "amazon.nl",
+      "title": "Rotary 4180-120-1800 Luchtfilter voor Stihl",
+      "brand": "Rotary",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase90"
+    },
+    {
+      "part_number": "41197136500",
+      "asin": "B08231R2TG",
+      "marketplace": "amazon.de",
+      "title": "Stihl OEM-Teil 4119-713-6500 Feststellschraube Rasentrimmer FS106 (41197136500, 4119 713 6500)",
+      "brand": "Stihl",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": true,
+      "archive_phase": "phase90"
+    },
+    {
+      "part_number": "00003505800",
+      "asin": "B00O80F0VC",
+      "marketplace": "amazon.de",
+      "title": "STIHL Tankventilatie 0000 350 5800 / 795711479152",
+      "brand": "Stihl",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de",
+        "ebay.nl"
+      ],
+      "oem": true,
+      "archive_phase": "phase90"
+    },
+    {
+      "part_number": "40067102126",
+      "asin": "B0H1HJVZZ1",
+      "marketplace": "amazon.de",
+      "title": "Autocut C6-2 maaikop voor Stihl FS38 FS40 FS45 FS50 FSE60 FSE71 FSE81 FSA60R FSA86R FSB-KM, voor Autocut C 6-2, vervangt 4006 710 2126 (met 2 draden, 2,0 mm)",
+      "brand": "De Mtanlo Store openen",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase90"
+    },
+    {
+      "part_number": "41801201800",
+      "asin": "B07DB5WFYR",
+      "marketplace": "amazon.de",
+      "title": "Lucht-brandstoffilter bougie 2-dlg. Bougie voor STIHL FS90 FS90R FS100RX FS110R FS130R HL90 100 KM100 KM130 Trimmer 4180-120-1800",
+      "brand": "De Haishine Store openen",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase90"
+    },
+    {
+      "part_number": "41376400100",
+      "asin": "B07F24SYV6",
+      "marketplace": "amazon.de",
+      "title": "Hoekaandrijving voor Stihl FS120 FS130 FS90 FS100 4137 640 0100",
+      "brand": "De Haishine Store openen",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase90"
+    },
+    {
+      "part_number": "00003503500",
+      "asin": "B001OK8NQI",
+      "marketplace": "amazon.nl",
+      "title": "Stens 610186 Brandstoffilter vervangt Zama ZF5 Stihl 0000 350 3500",
+      "brand": "Stens",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de",
+        "ebay.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase92"
+    },
+    {
+      "part_number": "00006421223",
+      "asin": "B076FWKPGH",
+      "marketplace": "amazon.nl",
+      "title": "Stihl Ringtandwiel 3/87Z 00006421223, 0795711000103",
+      "brand": "Stihl",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de",
+        "ebay.nl"
+      ],
+      "oem": true,
+      "archive_phase": "phase92"
+    },
+    {
+      "part_number": "42291201800",
+      "asin": "B08KDGZD3J",
+      "marketplace": "amazon.nl",
+      "title": "Luchtfilter voor Stihl BG55 BG45 BG46 BG65 BG85 SH85 SH55 BR45 BR45C Backback Bladblazer 42291201800",
+      "brand": "Adefol",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase92"
+    },
+    {
+      "part_number": "30050004809",
+      "asin": "B001J4W2HU",
+      "marketplace": "amazon.nl",
+      "title": "Stihl Geleiderail zwaard 3005/4809 3/8 inch, 1,3 mm, lengte 35 cm, 1 stuk, 30050004809",
+      "brand": "Stihl",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": true,
+      "archive_phase": "phase92"
+    },
+    {
+      "part_number": "40017133805",
+      "asin": "B008A04JQI",
+      "marketplace": "amazon.nl",
+      "title": "Stihl 40017133805 bosmaaier, metalen lemmet, penselen, metalen lemmet, grijs/oranje",
+      "brand": "Stihl",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": true,
+      "archive_phase": "phase92"
+    },
+    {
+      "part_number": "30030005217",
+      "asin": "B00977L5N8",
+      "marketplace": "amazon.nl",
+      "title": "Stihl 11 Z 3003 000 5217-45 cm x 1,6 mm",
+      "brand": "Stihl",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": true,
+      "archive_phase": "phase92"
+    },
+    {
+      "part_number": "00003500520",
+      "asin": "B01A9F2XRS",
+      "marketplace": "amazon.nl",
+      "title": "STENS 610-296 tankdeksel, vervangt Stihl 0000 350 0520",
+      "brand": "Stens",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C1",
+      "priority_label": "NEW_MARKETPLACE_LINK",
+      "production_markets": [
+        "amazon.de"
+      ],
+      "oem": false,
+      "archive_phase": "phase100_amazon"
+    },
+    {
+      "part_number": "00003500520",
+      "asin": "B003RJMB6M",
+      "marketplace": "amazon.de",
+      "title": "Stihl Tanksluiting/sprit voor 026. 00003500520,",
+      "brand": "Stihl",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de"
+      ],
+      "oem": true,
+      "archive_phase": "phase92"
+    },
+    {
+      "part_number": "41801201800",
+      "asin": "B01FFSP3Y4",
+      "marketplace": "amazon.de",
+      "title": "Stens - 100-705 Luftfilter, Stihl 4180 120 1800, ea, 1",
+      "brand": "Stens",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase92"
+    },
+    {
+      "part_number": "11211200611",
+      "asin": "B08LKBHT9M",
+      "marketplace": "amazon.de",
+      "title": "Carburateur WT-194 metaal voor kettingzaag Stihl 024 026 MS240 MS260 MS240 260 Walbro WT-194 1121 120 0611 met tankdeksel, brandstoffilter",
+      "brand": "De Mtanlo Store openen",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase92"
+    },
+    {
+      "part_number": "42011401801",
+      "asin": "B00AZ0RZDK",
+      "marketplace": "amazon.de",
+      "title": "Rotary Corp Luftfilter für Stihl Repl 4201-140-1801",
+      "brand": "Rotary",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase92"
+    },
+    {
+      "part_number": "30050083409",
+      "asin": "B00G2CEX0I",
+      "marketplace": "amazon.de",
+      "title": "Stihl 30050083409 Kettenführung, Originalteil, 35 cm",
+      "brand": "Stihl",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": true,
+      "archive_phase": "phase92"
+    },
+    {
+      "part_number": "11417929100",
+      "asin": "B0G39CC1YX",
+      "marketplace": "amazon.de",
+      "title": "Kettingzagen kettingremgreep geschikt voor Stihl MS261 MS261C, vervanging voor OEM 1141-792-9100, 11417929100",
+      "brand": "De Mtanlo Store openen",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase92"
+    },
+    {
+      "part_number": "41803500418",
+      "asin": "B08TRM6B3N",
+      "marketplace": "amazon.de",
+      "title": "STIHL Brandstoftank 4180 350 0418 | 795711967321",
+      "brand": "Stihl",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": true,
+      "archive_phase": "phase93"
+    },
+    {
+      "part_number": "11251957200",
+      "asin": "B003RJTC00",
+      "marketplace": "amazon.nl",
+      "title": "STIHL KLINKE 1125 195 7200 | 795711501280",
+      "brand": "Stihl",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de",
+        "ebay.nl"
+      ],
+      "oem": true,
+      "archive_phase": "phase102_amazon"
+    },
+    {
+      "part_number": "11417929100",
+      "asin": "B0G39CC1YX",
+      "marketplace": "amazon.nl",
+      "title": "Kettingzagen kettingremgreep geschikt voor Stihl MS261 MS261C, vervanging voor OEM 1141-792-9100, 11417929100",
+      "brand": "Mtanlo",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase102_amazon"
+    },
+    {
+      "part_number": "11296402000",
+      "asin": "B007TK181O",
+      "marketplace": "amazon.nl",
+      "title": "Stihl Originele 1129 640 2000 3/8\" Picco 6-tanden kettingwiel",
+      "brand": "Stihl",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": true,
+      "archive_phase": "phase103_amazon"
+    },
+    {
+      "part_number": "11216402004",
+      "asin": "B007TK1CE2",
+      "marketplace": "amazon.nl",
+      "title": "Stihl 1121 640 2004 originele tandwiel, 8 mm (0,325 inch), 7 tanden",
+      "brand": "Stihl",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de",
+        "ebay.nl"
+      ],
+      "oem": true,
+      "archive_phase": "phase103_amazon"
+    },
+    {
+      "part_number": "11236603001",
+      "asin": "B07HY8T9L5",
+      "marketplace": "amazon.nl",
+      "title": "STIHL 11236603001 Spanring",
+      "brand": "Stihl",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.nl"
+      ],
+      "oem": true,
+      "archive_phase": "phase103_amazon"
+    },
+    {
+      "part_number": "00001957200",
+      "asin": "B01HGRMBP6",
+      "marketplace": "amazon.nl",
+      "title": "Echte Stihl TS400 TS410 STARTER PAWL 0000 195 7200",
+      "brand": "Stihl",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.nl"
+      ],
+      "oem": true,
+      "archive_phase": "phase103_amazon"
+    },
+    {
+      "part_number": "64217104300",
+      "asin": "B00CIRONZQ",
+      "marketplace": "amazon.nl",
+      "title": "Stihl 64217104300 Autocut Fse31 Maaikop, 1 stuk",
+      "brand": "Stihl",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de"
+      ],
+      "oem": true,
+      "archive_phase": "phase103_amazon"
+    },
+    {
+      "part_number": "42231901001",
+      "asin": "B01HGQT5UG",
+      "marketplace": "amazon.nl",
+      "title": "Echte Stihl TS400 TS410 ROPE ROTOR STARTER PULLEY 4223 190 1001",
+      "brand": "Stihl",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": false,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.nl",
+        "ebay.nl"
+      ],
+      "oem": true,
+      "archive_phase": "phase110_amazon"
+    },
+    {
+      "part_number": "42371900600",
+      "asin": "B0FHB96PX3",
+      "marketplace": "amazon.nl",
+      "title": "Kabelkatrolset voor STIHL BG56C BG86C SH86C SH56C bladblazer, kabelkatrol met startkabel, vervanging 4237-190-0600",
+      "brand": "Adefol",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": false,
+      "packaging_review": true,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "11210201217",
+      "asin": "B00NMY7D2Y",
+      "marketplace": "amazon.de",
+      "title": "Stens New Stens cilinderbouwset 632-542 voor Stihl 1121 020 1217 (44,7 mm)",
+      "brand": "Stens",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": true,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase87_3"
+    },
+    {
+      "part_number": "11286403205",
+      "asin": "B089YVNXWP",
+      "marketplace": "amazon.de",
+      "title": "Schneckengetriebe für Stihl 044 MS440 Accessoires Kraftstoffleitung Feder Tonabnehmer Leitungsfilter Stopfen Komplettes Reparaturset 1128 640 3205",
+      "brand": "De Mtanlo Store openen",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": true,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase87_3"
+    },
+    {
+      "part_number": "00003500525",
+      "asin": "B08MJQYXYQ",
+      "marketplace": "amazon.nl",
+      "title": "4 STKS Kettingzaag Brandstoftank Gas Cap Voor Stihl MS210 MS230 MS240 MS250 MS260 MS340 MS360 S380 Vervangende Onderdelen Voor 000 350 0525",
+      "brand": "Adefol",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": true,
+      "priority": "C1",
+      "priority_label": "NEW_MARKETPLACE_LINK",
+      "production_markets": [
+        "amazon.de",
+        "ebay.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "42281900600",
+      "asin": "B0B8HKVRNP",
+      "marketplace": "amazon.nl",
+      "title": "2 stks Terugslag Starter Lente Voor Stihl BG45 BG46 BG55 BG65 BG85 HS45 4228 190 0600, Recoil Starter Lente",
+      "brand": "Mtanlo",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": true,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "41801410300",
+      "asin": "B0C783BRLT",
+      "marketplace": "amazon.nl",
+      "title": "Luchtfilterset voor Stihl FS91 FS91R KM91R FS89 FS131 FS311 FC96 met K54 Oliebubbels Bougies Brandstoffilter Vervangingsonderdelen OEM 4180-141-0300 4180 007 100",
+      "brand": "Mtanlo",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": true,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de",
+        "ebay.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "11431200611",
+      "asin": "B0DRNQ1GYT",
+      "marketplace": "amazon.nl",
+      "title": "Carburateur voor Stihl MS231 MS251 MS231C MS251C MS241 MS241 kettingzaag, 1143 120 0611, carburateur set met bougie 188-512-1 primerperen 530047721 kettingmoer",
+      "brand": "Mtanlo",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": true,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "11436403201",
+      "asin": "B0BS48G951",
+      "marketplace": "amazon.nl",
+      "title": "vhbw Vervangende oliepomp voor Stihl 1143 640 3201 voor motorzaag, kunststof/ijzer, 4,9 x 4,7 x 1,1 cm, instelbaar",
+      "brand": "vhbw",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": true,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de"
+      ],
+      "oem": false,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "11436403201",
+      "asin": "B0GYQGLW8Y",
+      "marketplace": "amazon.nl",
+      "title": "vhbw Oliepomp vervanging voor Stihl 1143 640 3201 voor kettingzaag - kunststof/ijzer, 4,9 x 4,7 x 1,1 cm, instelbaar",
+      "brand": "vhbw",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": true,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de"
+      ],
+      "oem": false,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "11391602000",
+      "asin": "B08G1F8JZC",
+      "marketplace": "amazon.nl",
+      "title": "3/8 Spur Tandwiel Koppeling Cover Kit voor Stihl MS211 MS171 MS181 MS171C MS181C MS211C Kettingzaag Vervanging Onderdelen 6 Tanden # 1139 160 2000",
+      "brand": "Mtanlo",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": true,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "42411200625",
+      "asin": "B0HDNRJH99",
+      "marketplace": "amazon.nl",
+      "title": "carburateurset voor Stihl BR200 4241-120-0625",
+      "brand": "Haishine",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": true,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "11211201625",
+      "asin": "B08H8N925D",
+      "marketplace": "amazon.nl",
+      "title": "Lucht/brandstoffilterset met bougie voor Stihl MS240 028AV 024 026 vervangingsonderdelen voor 1121 120 1625 kettingzaag",
+      "brand": "Adefol",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": false,
+      "packaging_review": true,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de"
+      ],
+      "oem": false,
+      "archive_phase": "phase90"
+    },
+    {
+      "part_number": "41401242800",
+      "asin": "B0BZV232Y5",
+      "marketplace": "amazon.nl",
+      "title": "4140-124-2800, carburateur reconstructie kit voor Stihl Fs45 Fs46 Fs46c Fs55 Fs55r Q-S153",
+      "brand": "Mtanlo",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": true,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de",
+        "ebay.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "42371900600",
+      "asin": "B0FHB96PX3",
+      "marketplace": "amazon.de",
+      "title": "Set mit Kabelrollen für Stihl BG56C BG86C SH86C SH56C Laubbläser, Kabelrolle mit Startkabel, Ersatz 4237-190-0600",
+      "brand": "De Adefol Store openen",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": true,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "11436403201",
+      "asin": "B0GYQGLW8Y",
+      "marketplace": "amazon.de",
+      "title": "vhbw Ölpumpe Ersatz für Stihl 1143 640 3201 für Motorsäge",
+      "brand": "De vhbw Store openen",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": true,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de"
+      ],
+      "oem": false,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "11211201625",
+      "asin": "B08H8N925D",
+      "marketplace": "amazon.de",
+      "title": "Luchtbrandstoffilter kabel kit met bougie voor Stihl 024 028AV 026 MS240 reserveonderdelen voor 1121 120 1625 serie",
+      "brand": "De Adefol Store openen",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": true,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de"
+      ],
+      "oem": false,
+      "archive_phase": "phase89"
+    },
+    {
+      "part_number": "41337134102",
+      "asin": "B01FRJMAGA",
+      "marketplace": "amazon.de",
+      "title": "50 Stück (1 Fall) 20,3 x 5,1 cm Kantenschneider, Klingen für rot max: 6367–15110, McCulloch: 301272, Stihl: 4133 713 4102",
+      "brand": "Stens",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": true,
+      "priority": "C1",
+      "priority_label": "NEW_MARKETPLACE_LINK",
+      "production_markets": [
+        "amazon.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase90"
+    },
+    {
+      "part_number": "41801201800",
+      "asin": "B07DB819NF",
+      "marketplace": "amazon.de",
+      "title": "Luchtfilter-bougieset voor Stihl KM HL HT FC SP 87 FS90 FS100 FS110 bosmaaier, vervanging voor 4180 120 1800, incl. brandstoffilter en luchtfilterwatten",
+      "brand": "De Haishine Store openen",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": true,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase90"
+    },
+    {
+      "part_number": "00003503502",
+      "asin": "B01LWNH2AC",
+      "marketplace": "amazon.de",
+      "title": "Stens Kraftstofffilter 610-202 Kompatibel mit/Ersatz für: Stihl Trimmer 0000 350 3502; TS410 und TS420 Cutquik Sägen",
+      "brand": "Stens",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": true,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de",
+        "ebay.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase90"
+    },
+    {
+      "part_number": "07813198411",
+      "asin": "B08B3N5BCW",
+      "marketplace": "amazon.nl",
+      "title": "STIHL 2-takt motorolie HP 2 x 1 liter doseerfles 0781 319 8411",
+      "brand": "Stihl",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": true,
+      "priority": "C1",
+      "priority_label": "NEW_MARKETPLACE_LINK",
+      "production_markets": [
+        "amazon.de"
+      ],
+      "oem": true,
+      "archive_phase": "phase92"
+    },
+    {
+      "part_number": "41401242800",
+      "asin": "B07H8WTKH8",
+      "marketplace": "amazon.de",
+      "title": "3 Teile/los Luftfilter für STIHL FS38 FS45 FS46 FS55 FS55R FS55RC KM55 KM55R Trimmer 4140-124-2800",
+      "brand": "De Haishine Store openen",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": true,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de",
+        "ebay.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase92"
+    },
+    {
+      "part_number": "41801410300",
+      "asin": "B0CL64SHGN",
+      "marketplace": "amazon.de",
+      "title": "Luftfilter-Set für Stihl KM91R KM131 FS89 FS91 FS111 FS131 FS311 für Stihl 4180-141-0300 41801410300 Motorsense",
+      "brand": "De Haishine Store openen",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": true,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de",
+        "ebay.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase92"
+    },
+    {
+      "part_number": "41801410300",
+      "asin": "B0F9WVN64K",
+      "marketplace": "amazon.de",
+      "title": "Luchtfilterset voor Stihl FS91 FS91R KM91R KM131 FS89 FS91 FS111 FS131 FS311 bosmaaier, met bougie, brandstoffilter, tankdeksel, vervanging voor 4180-141-0300",
+      "brand": "De Mtanlo Store openen",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": true,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "amazon.nl",
+        "ebay.de",
+        "ebay.nl"
+      ],
+      "oem": false,
+      "archive_phase": "phase92"
+    },
+    {
+      "part_number": "00009511100",
+      "asin": "B0H2Z27CVQ",
+      "marketplace": "amazon.de",
+      "title": "4 Stk Rückholstarter Schraube für Stihl FS 40, FS 40 C, FS 50, FS 50 C, FS 38, FS 45, FS 45 C, FS 45 L, FS 46,Freischneider, Schraube mit Steckschlüssel, Kabelbinder, Ersetzt 0000 951 1100",
+      "brand": "De Haishine Store openen",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": true,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.de",
+        "ebay.de"
+      ],
+      "oem": false,
+      "archive_phase": "phase95"
+    },
+    {
+      "part_number": "56057504327",
+      "asin": "B007TK0B6W",
+      "marketplace": "amazon.nl",
+      "title": "Stihl Echte 5605 750 4327 4mm 5/32 \"File Houder Compleet met Bestand voor het Slijpen 1/4\" en 3/8\" Picco Ketting",
+      "brand": "Stihl",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": true,
+      "priority": "C2",
+      "priority_label": "EXTRA_AMAZON_OPTION",
+      "production_markets": [
+        "amazon.nl",
+        "ebay.de"
+      ],
+      "oem": true,
+      "archive_phase": "phase105_bulk"
+    },
+    {
+      "part_number": "42010071014",
+      "asin": "B00JW5PZSG",
+      "marketplace": "amazon.nl",
+      "title": "Stens 635-400 Water Attachment Kit, Stihl 4201 007 1014",
+      "brand": "Stens",
+      "status": "READY_FOR_ACTIVATION",
+      "reasons": [],
+      "from_measurement": true,
+      "packaging_review": true,
+      "priority": "C1",
+      "priority_label": "NEW_MARKETPLACE_LINK",
+      "production_markets": [
+        "amazon.de"
+      ],
+      "oem": false,
+      "archive_phase": "phase108"
+    }
+  ]
+}
