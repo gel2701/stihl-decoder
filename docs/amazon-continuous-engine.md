@@ -64,6 +64,46 @@ The overlay is additive only. The committed
 `data/affiliate/verified_amazon_registry.json` stays the baseline and is never
 rewritten by the engine. Every overlay offer passes Two-Gate again on load.
 
+## Scheduler counter (phase 113D)
+
+`totals.cycles` counts every finished cycle. The engine calls
+`recordCycleCompletion()` exactly once after it holds the lock and has written
+its checkpoint:
+
+- a cycle that processes a candidate and a cycle without a runnable candidate
+  both count once;
+- a rejected lock attempt by a second worker is not a cycle and never counts;
+- the counter is saved with the checkpoint, so a restart continues the sequence.
+
+The older counters keep their meaning: `processed` counts evaluated candidates
+and `daily.processed` counts the same per UTC day.
+
+## Owner-released activation batch (phase 113D)
+
+Automatic activation stays behind `AMAZON_CONTINUOUS_ACTIVATION_ENABLED`. Besides
+that automatic switch there is one explicit, bounded release:
+
+```bash
+curl -s -X POST \
+  -H "x-admin-key: $ADMIN_AUDIT_KEY" \
+  'https://www.stihldecoder.nl/intern/amazon-continuous?action=activate-released&approval=PHASE113D-OWNER-RELEASE-2026-12-14'
+```
+
+The candidate list, the batch bound and the approval id come from
+`data/affiliate/amazon_owner_release_113d.json` (`AMAZON_OWNER_RELEASE_PATH`
+overrides the path). Rules:
+
+- the batch is capped at 15 candidates and the id in the request must equal the
+  document id;
+- the kill switch from the environment or the queue stops the batch;
+- every candidate is evaluated again on the current evidence and registry, so
+  Two-Gate, GTIN, HistoricalMismatches, the marketplace tag and the duplicate
+  check all still apply;
+- only the runtime overlay is written; the committed baseline is never changed;
+- a second run finds the offers ACTIVE and activates nothing twice.
+
+`&dry_run=true` evaluates the batch and writes nothing.
+
 ## Operator commands
 
 ```bash

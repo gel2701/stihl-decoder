@@ -385,6 +385,37 @@ export function recordCandidateResult(queue, key, result = {}, options = {}) {
   return queue.items[key];
 }
 
+/**
+ * Record one finished processing cycle.
+ *
+ * Phase 113D — the cycle counter was never incremented, so `totals.cycles`
+ * stayed at 0 while the scheduler ran. The engine calls this exactly once after
+ * it holds the lock and has written its checkpoint:
+ *
+ *   - a rejected lock attempt is not a cycle by this worker and is not counted,
+ *   - the count is persisted with the checkpoint, so a restart continues the
+ *     sequence instead of repeating it,
+ *   - historical numbers are never invented; the counter starts where the saved
+ *     queue says it is.
+ *
+ * @param {Object} queue
+ * @param {number} [now]
+ * @param {Object} [details]
+ * @param {string|null} [details.reason] why the cycle processed nothing
+ * @param {string|null} [details.key] the candidate that was attempted
+ * @returns {Object} the same queue
+ */
+export function recordCycleCompletion(queue, now = Date.now(), details = {}) {
+  const at = new Date(Number(now) || Date.now()).toISOString();
+  queue.totals = queue.totals && typeof queue.totals === 'object' ? queue.totals : {};
+  queue.totals.cycles = (Number(queue.totals.cycles) || 0) + 1;
+  queue.last_cycle_at = at;
+  if (details.reason) queue.last_cycle_reason = String(details.reason);
+  if (details.key) queue.last_cycle_key = String(details.key);
+  queue.updated_at = at;
+  return queue;
+}
+
 /** @param {Object} queue @param {string} [reason] @param {number} [now] */
 export function pauseAmazonQueue(queue, reason = '', now = Date.now()) {
   const at = new Date(now).toISOString();

@@ -2043,9 +2043,9 @@ const server = http.createServer(async (req, res) => {
     const statusPath = getAmazonContinuousStatusPath();
     if (req.method === 'POST') {
       const action = String(urlObj.searchParams.get('action') || '').toLowerCase();
-      if (!['pause', 'resume', 'kill-on', 'kill-off', 'run-once'].includes(action)) {
+      if (!['pause', 'resume', 'kill-on', 'kill-off', 'run-once', 'activate-released'].includes(action)) {
         res.writeHead(400, noStore);
-        res.end(JSON.stringify({ error: 'Onbekende actie. Gebruik pause, resume, kill-on, kill-off of run-once.' }));
+        res.end(JSON.stringify({ error: 'Onbekende actie. Gebruik pause, resume, kill-on, kill-off, run-once of activate-released.' }));
         return;
       }
       try {
@@ -2055,6 +2055,24 @@ const server = http.createServer(async (req, res) => {
           const result = await runAmazonContinuousCycle({ queuePath, statusPath });
           res.writeHead(200, noStore);
           res.end(JSON.stringify({ action, processed: result.processed, reason: result.reason || null, status: result.status }, null, 2));
+          return;
+        }
+        // Phase 113D — explicit owner release. The candidate list, the batch
+        // bound and the approval id live in a committed release document. The
+        // automatic scheduler keeps its own environment gate and stays off.
+        if (action === 'activate-released') {
+          const { runReleasedActivation } = await import('./src/affiliate/AmazonContinuousEngine.js');
+          const result = await runReleasedActivation({
+            approvalId: String(urlObj.searchParams.get('approval') || ''),
+            queuePath,
+            statusPath,
+            dryRun: urlObj.searchParams.get('dry_run') === 'true'
+          });
+          if (result.activated > 0) {
+            try { AffiliateOfferResolver.refreshDefaultAmazonRegistry(); } catch (error) { console.error('[amazon-continuous] registry refresh failed:', error.message); }
+          }
+          res.writeHead(200, noStore);
+          res.end(JSON.stringify({ action, ...result }, null, 2));
           return;
         }
         let queue = loadAmazonQueue(queuePath);

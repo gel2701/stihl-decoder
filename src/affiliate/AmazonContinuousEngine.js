@@ -30,14 +30,17 @@ import { acquireBatchLock, releaseBatchLock } from './AffiliateBatchLock.js';
 import {
   getAmazonActiveOverlayPath,
   getAmazonContinuousQueuePath,
-  getAmazonContinuousStatusPath
+  getAmazonContinuousStatusPath,
+  projectRoot
 } from './AffiliateStoragePaths.js';
 import {
   AMAZON_QUEUE_STATUSES,
   buildAmazonQueueStatus,
+  candidateKey,
   enqueueCandidate,
   loadAmazonQueue,
   recordCandidateResult,
+  recordCycleCompletion,
   recordSourceStatus,
   saveAmazonQueue,
   selectNextCandidate
@@ -501,7 +504,7 @@ export async function runAmazonContinuousCycle(options = {}) {
       killSwitch
     });
     if (!selection.item) {
-      queue.last_cycle_at = new Date(nowMs).toISOString();
+      recordCycleCompletion(queue, nowMs, { reason: selection.reason });
       queue = saveAmazonQueue(queuePath, queue);
       const status = buildAmazonQueueStatus(queue, { now: nowMs, productionActivationAllowed: isActivationAllowed(env) });
       status.last_cycle_reason = selection.reason;
@@ -526,7 +529,7 @@ export async function runAmazonContinuousCycle(options = {}) {
     }
 
     recordCandidateResult(queue, item.key, outcome, { now: nowMs, by: 'phase113_engine' });
-    queue.last_cycle_at = new Date(nowMs).toISOString();
+    recordCycleCompletion(queue, nowMs, { key: item.key, reason: null });
     queue = saveAmazonQueue(queuePath, queue);
     const status = buildAmazonQueueStatus(queue, { now: nowMs, productionActivationAllowed: isActivationAllowed(env) });
     status.last_cycle_reason = null;
@@ -550,4 +553,180 @@ export async function runAmazonContinuousCycle(options = {}) {
   } finally {
     releaseBatchLock(lockPath, { owner: lock.lock.owner });
   }
+}
+
+/** Phase 113D — the hard upper bound of one owner-released activation batch. */
+export const RELEASED_ACTIVATION_MAX = 15;
+
+const RELEASE_PATH_DEFAULT = path.join(projectRoot, 'data', 'affiliate', 'amazon_owner_release_113d.json');
+
+/**
+ * Path of the owner release document. The file records the owner's explicit
+ * release of a fixed, small list of candidates; it is not a discovery source.
+ *
+ * @param {Object} [env]
+ * @returns {string}
+ */
+export function resolveOwnerReleasePath(env = process.env) {
+  const configured = typeof env.AMAZON_OWNER_RELEASE_PATH === 'string' ? env.AMAZON_OWNER_RELEASE_PATH.trim() : '';
+  return configured || RELEASE_PATH_DEFAULT;
+}
+
+/**
+ * Read and validate the owner release document. Fails closed: an unreadable or
+ * incomplete document returns null, never a partial list.
+ *
+ * @param {string} releasePath
+ * @returns {Object|null}
+ */
+export function loadOwnerRelease(releasePath) {
+  try {
+    if (!releasePath || !fs.existsSync(releasePath)) return null;
+    const doc = JSON.parse(fs.readFileSync(releasePath, 'utf8'));
+    if (!doc || typeof doc !== 'object') return null;
+    const approvalId = String(doc.approval_id || '').trim();
+    const candidates = Array.isArray(doc.candidates) ? doc.candidates : [];
+    if (!approvalId || candidates.length === 0) return null;
+    const normalised = [];
+    for (const item of candidates) {
+      const part = String(item?.part_number || '').replace(/[^0-9]/g, '');
+      const asin = String(item?.asin || '').trim().toUpperCase();
+      const marketplace = String(item?.marketplace || '').trim().toLowerCase();
+      if (part.length !== 11 || !/^[A-Z0-9]{10}$/.test(asin)) return null;
+      if (marketplace !== 'amazon.nl' && marketplace !== 'amazon.de') return null;
+      normalised.push({ ...item, part_number: part, asin, marketplace });
+    }
+    return {
+      approval_id: approvalId,
+      phase: doc.phase || null,
+      released_by: doc.released_by || null,
+      released_at: doc.released_at || null,
+      instruction: doc.instruction || null,
+      max_candidates: Number.isSafeInteger(doc.max_candidates) ? doc.max_candidates : RELEASED_ACTIVATION_MAX,
+      candidates: normalised
+    };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Phase 113D — activate one owner-released batch through the existing route.
+ *
+ * The automatic engine stays policy-gated by `AMAZON_CONTINUOUS_ACTIVATION_ENABLED`.
+ * This function is the separate, explicit release that the owner instruction
+ * asks for: it runs only for the exact candidates in the committed release
+ * document, only with the matching approval id, only while the kill switch is
+ * off, and it re-runs the same evidence evaluation, Two-Gate check, duplicate
+ * check and registry rules for every candidate. It never adds a second gate and
+ * never writes the committed baseline: activations go to the persistent runtime
+ * overlay.
+ *
+ * @param {Object} [options]
+ * @param {string} [options.approvalId] must equal the release document id
+ * @param {string} [options.releasePath]
+ * @param {string} [options.queuePath]
+ * @param {string} [options.statusPath]
+ * @param {string} [options.overlayPath]
+ * @param {string} [options.registryPath]
+ * @param {Object} [options.env]
+ * @param {number} [options.now]
+ * @param {boolean} [options.dryRun]
+ * @returns {Promise<Object>}
+ */
+export async function runReleasedActivation(options = {}) {
+  const env = options.env || process.env;
+  const nowMs = Number(options.now) || Date.now();
+  const releasePath = options.releasePath || resolveOwnerReleasePath(env);
+  const queuePath = options.queuePath || getAmazonContinuousQueuePath(env);
+  const statusPath = options.statusPath || getAmazonContinuousStatusPath(env);
+  const overlayPath = options.overlayPath || getAmazonActiveOverlayPath(env);
+  const killSwitch = options.killSwitch === true || env.AMAZON_CONTINUOUS_KILL_SWITCH === 'true';
+
+  if (killSwitch) return { applied: false, reason: 'KILL_SWITCH_ACTIVE', activation_allowed_by: null, results: [] };
+
+  const release = loadOwnerRelease(releasePath);
+  if (!release) return { applied: false, reason: 'OWNER_RELEASE_MISSING_OR_INVALID', release_path: releasePath, results: [] };
+  if (String(options.approvalId || '').trim() !== release.approval_id) {
+    return { applied: false, reason: 'APPROVAL_ID_MISMATCH', approval_id: release.approval_id, results: [] };
+  }
+  const limit = Math.min(Number(release.max_candidates) || RELEASED_ACTIVATION_MAX, RELEASED_ACTIVATION_MAX);
+  if (release.candidates.length > limit) {
+    return { applied: false, reason: 'RELEASE_EXCEEDS_BATCH_LIMIT', batch_limit: limit, results: [] };
+  }
+
+  const queue = loadAmazonQueue(queuePath);
+  if (queue.control?.killed === true) {
+    return { applied: false, reason: 'KILL_SWITCH_ACTIVE', killed_reason: queue.control?.killed_reason || null, results: [] };
+  }
+
+  const registry = new VerifiedOfferRegistry({
+    productionActivationAllowed: true,
+    registryPath: options.registryPath,
+    overlayPath
+  });
+  if (typeof registry.loadFromFile === 'function') {
+    try { registry.loadFromFile(options.registryPath, { overlayPath }); } catch { /* baseline absent: fail closed */ }
+  }
+
+  // The explicit release is the authorisation for this bounded batch. The
+  // automatic scheduler keeps its own environment gate and stays off.
+  const activationEnv = { ...env, AMAZON_CONTINUOUS_ACTIVATION_ENABLED: 'true' };
+  const results = [];
+  for (const candidate of release.candidates) {
+    const evaluation = evaluateAmazonCandidate({ candidate, registry, env, now: nowMs });
+    let outcome = evaluation;
+    if (!options.dryRun && evaluation.status === AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION) {
+      outcome = {
+        ...evaluation,
+        ...activateContinuousOffer({ offer: evaluation.offer, registry, overlayPath, env: activationEnv, now: nowMs })
+      };
+    }
+    const entry = {
+      part_number: candidate.part_number,
+      asin: candidate.asin,
+      marketplace: candidate.marketplace,
+      status: outcome.status,
+      reasons: (outcome.reasons || []).slice(0, 10),
+      activation: outcome.activation || null
+    };
+    results.push(entry);
+
+    if (!options.dryRun) {
+      const key = candidateKey(candidate);
+      if (key && !queue.items[key]) enqueueCandidate(queue, candidate, { source: 'OWNER_RELEASE', now: nowMs });
+      if (key && queue.items[key]) {
+        recordCandidateResult(queue, key, outcome, { now: nowMs, by: `owner_release:${release.approval_id}` });
+      }
+    }
+  }
+
+  const summary = {
+    applied: options.dryRun !== true,
+    approval_id: release.approval_id,
+    released_at: release.released_at,
+    batch_limit: limit,
+    evaluated: results.length,
+    activated: results.filter(r => r.status === AMAZON_QUEUE_STATUSES.ACTIVE).length,
+    already_active: results.filter(r => r.status === AMAZON_QUEUE_STATUSES.ALREADY_ACTIVE).length,
+    needs_evidence: results.filter(r => r.status === AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE).length,
+    rejected: results.filter(r => r.status === AMAZON_QUEUE_STATUSES.REJECTED).length,
+    results
+  };
+
+  if (options.dryRun) return summary;
+
+  const saved = saveAmazonQueue(queuePath, queue);
+  const status = buildAmazonQueueStatus(saved, { now: nowMs, productionActivationAllowed: isActivationAllowed(env) });
+  status.owner_release = {
+    approval_id: summary.approval_id,
+    at: new Date(nowMs).toISOString(),
+    evaluated: summary.evaluated,
+    activated: summary.activated,
+    already_active: summary.already_active,
+    needs_evidence: summary.needs_evidence,
+    rejected: summary.rejected
+  };
+  saveAmazonContinuousStatus(statusPath, status);
+  return summary;
 }
