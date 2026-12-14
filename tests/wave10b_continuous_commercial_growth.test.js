@@ -376,7 +376,8 @@ test('Wave 10B §13: the monitor reports the quota-window outcome and pending pu
       ledgerPath,
       overlayPath,
       amazonStatusPath: statusPath,
-      ebayActiveRows: [{ status: 'ACTIVE' }, { status: 'ACTIVE' }]
+      ebayActiveRows: [{ status: 'ACTIVE' }, { status: 'ACTIVE' }],
+      repoActiveCount: 13567
     });
     assert.equal(pending.ebay.window_outcome, EBAY_DAILY_RUN_OUTCOMES.RELEASE_PENDING);
     assert.equal(pending.ebay.publication_pending, true);
@@ -392,7 +393,8 @@ test('Wave 10B §13: the monitor reports the quota-window outcome and pending pu
       ledgerPath,
       overlayPath,
       amazonStatusPath: statusPath,
-      ebayActiveRows: new Array(13650).fill({ status: 'ACTIVE' })
+      ebayActiveRows: new Array(13650).fill({ status: 'ACTIVE' }),
+      repoActiveCount: 13650
     });
     assert.equal(landed.ebay.window_outcome, EBAY_DAILY_RUN_OUTCOMES.COMMERCIAL_RUN_COMPLETED);
     assert.equal(landed.ebay.commercial_run_completed, true);

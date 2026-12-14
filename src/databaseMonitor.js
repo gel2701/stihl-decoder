@@ -711,6 +711,7 @@ export function collectCommercialHealthSnapshot({
   ledgerPath = getDailyRunLedgerPath(),
   ebayStoreMtimeMs = null,
   ebayActiveRows = null,
+  repoActiveCount = null,
   allActiveAmazonOffers = null,
   overlayOffers = null,
   dualMarket = null
@@ -719,7 +720,19 @@ export function collectCommercialHealthSnapshot({
   const dailyRunLedger = loadDailyRunLedger(ledgerPath);
   const quotaWindowStartUtc = resolveQuotaWindowStart(new Date(nowMs)).toISOString();
   const windowRecord = findDailyRunOutcome(dailyRunLedger, quotaWindowStartUtc);
-  const activeEbayCount = Array.isArray(ebayActiveRows) ? ebayActiveRows.length : null;
+  // The ledger counts come from the repository offer file of the workflow run,
+  // not from the persistent production store. Compare against the same source.
+  let committedActiveCount = Number.isFinite(Number(repoActiveCount)) ? Number(repoActiveCount) : null;
+  if (committedActiveCount === null) {
+    try {
+      const committed = readJsonFile('data/affiliate/ebay_offers.json');
+      const rows = Array.isArray(committed?.offers) ? committed.offers : [];
+      committedActiveCount = rows.filter(offer => offer && offer.status === 'ACTIVE').length;
+    } catch {
+      committedActiveCount = null;
+    }
+  }
+  const activeEbayCount = committedActiveCount;
   const publicationLanded = Boolean(
     windowRecord
     && PENDING_PUBLICATION_OUTCOMES.includes(windowRecord.outcome)
