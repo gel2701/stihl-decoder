@@ -3,7 +3,7 @@
 **Datum:** 2026-12-14
 **Uitgangscommit (`main` en productie bij aanvang):** `9c68135` (`docs(amazon): fase 114 rapport met gemeten dekking en bronblokkades (#386)`)
 **Productie:** <https://www.stihldecoder.nl> · Render-service `stihl-decoder`
-**Branch:** `freebuff/wave10b-continuous-commercial`
+**Branch:** `freebuff/3bf727302c64121fb383f69f`
 **PR:** volgt in §13
 
 ---
@@ -376,7 +376,7 @@ Volledige CI (`node-contract-tests` 6 shards, `trust-audit`, `browser-e2e`) draa
 
 | Stap | Resultaat |
 | --- | --- |
-| Featurebranch | `freebuff/wave10b-continuous-commercial` vanaf `9c68135` |
+| Featurebranch | `freebuff/3bf727302c64121fb383f69f` vanaf `9c68135` |
 | PR | volgt |
 | CI | volgt |
 | Productie | volgt na merge |
