@@ -12,9 +12,9 @@ over 2.171 onderdelen. De beheerroute geeft geen 503 meer maar 401, dus er is nu
 een beheersleutel geconfigureerd.
 
 De status van deployment `dep-dcfmd28m7kps73essqp0` zelf kan ik niet lezen: de
-Render-API geeft 401. Dat de nieuwe deployment is uitgerold, is daarmee **niet
-aantoonbaar**. Wel staat vast dat productie de juiste commit serveert en gezond
-is.
+Render-API geeft 401. Na de merge van dit rapport serveert productie echter de
+nieuwe mergecommit `9c52b017`, en dat bewijst dat de deploystroom vanaf `main`
+werkt. Zie §13.
 
 Twee onderdelen kon ik niet meten:
 
@@ -38,6 +38,7 @@ activatievoorraad van de 17 READY-kandidaten.
 | Website | HTTP 200 op `/` |
 | `/api/version` | commit `19aea5b2745825d626f12055ddfd90113d83d2cf`, `branch: main`, `environment: production` |
 | Deploystatus van `dep-dcfmd28m7kps73essqp0` | **Niet leesbaar** — HTTP 401 op de Render-API |
+| Deploy na de merge van dit rapport | `/api/version` = `9c52b0171203efdd13e6f7f997c6da40a36edb48` — de auto-deploy vanaf `main` werkt |
 | `deployed_at` | Dit veld is `new Date()` bij het antwoord (`server.js` regel 511), dus servertijd en **geen** deploy- of starttijdstip. Het bewijst niets over de deployment |
 | Database | `connected: true`, `persistent: true`, `path_type: persistent_disk`, `schema_version: 3`, `last_error: null` |
 | Dekking (`/api/database-monitor/coverage.json`) | 18.480 onderdelen, 181.394 fitments, 3.446 ACTIVE Amazon-aanbiedingen over 2.171 onderdelen |
@@ -241,7 +242,7 @@ ongeldig overlay-record bijgekomen.
 | Bestaande zoeklinks | **Intact** (steekproef 2 pagina's, beide tags correct) |
 | Nieuwe ACTIVE | **0** |
 | Blokkades | Zie §11 |
-| PR-nummer | Zie §12 |
+| PR-nummer | #373, squash-gemerged als `9c52b0171203efdd13e6f7f997c6da40a36edb48` |
 
 ## 11. Blokkades
 
@@ -259,7 +260,7 @@ ongeldig overlay-record bijgekomen.
 
 1. Zet `ADMIN_AUDIT_KEY` als **project secret** in Freebuff (Settings → Project
    settings → Secrets). De waarde komt dan in mijn commando-omgeving en ik kan
-   hem gebruiken zonder hem te tonen.
+   hem gebruiken zonder hem te tonen. Plak de sleutel niet in de chat.
 2. Daarna lees ik `GET /intern/amazon-continuous` met die sleutel uit: de
    401/401/200-test, de wachtrijtotalen, `daily_processed`, de laatste cyclus en
    de kill-switchstand.
@@ -267,7 +268,15 @@ ongeldig overlay-record bijgekomen.
    statusdocument, dat per cyclus wordt bijgewerkt. Daarna vul ik §6, §7 en §10
    aan met echte productiecijfers en merge ik die aanvulling.
 
-## 13. Wijzigingen in deze fase
+## 13. Release
+
+PR #373 is squash-gemerged als `9c52b0171203efdd13e6f7f997c6da40a36edb48`.
+Productie serveert die commit (`branch: main`, `environment: production`),
+`/` en `/onderdeelnummer/00009302246/` geven 200, de dekking bleef 3.446 ACTIVE
+over 2.171 onderdelen en `/intern/amazon-continuous` geeft nog steeds 401 zonder
+sleutel.
+
+## 14. Wijzigingen in deze fase
 
 - `scripts/phase113b_activation_inventory.mjs` — `two_gate` las een object als
   boolean en meldde daardoor ten onrechte `FAIL`. Nu telt elke naamcontrole per
