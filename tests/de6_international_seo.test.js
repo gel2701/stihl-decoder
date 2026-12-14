@@ -39,6 +39,7 @@ const {
   getDeEvidenceStatusLabel
 } = await import('../src/i18n/dePublication.js');
 const { getDeIndexablePartNumbers } = await import('../src/components/de/dePartIndexation.js');
+const { getAllRepairAuthorityEntries } = await import('../src/repair/RepairAuthorityCatalog.js');
 const { renderGermanModelPage, renderGermanModelPartsPage, renderGermanPartPage } = await import('../src/components/de/GermanPages.js');
 const { renderModelPageHtml } = await import('../src/components/ModelPageTemplate.js');
 const { renderModelPartsPageHtml } = await import('../src/components/ModelPartsPageTemplate.js');
@@ -144,6 +145,9 @@ test('the German sitemap holds only German indexable URLs and covers every index
   }
   for (const partNumber of indexableParts) {
     expected.push(`${BASE}${getDePartPath(partNumber)}`);
+  }
+  for (const entry of getAllRepairAuthorityEntries()) {
+    expected.push(`${BASE}${entry.dePath}`);
   }
   assert.ok(indexableParts.length >= 1500, `Expected qualified German individual part URLs in sitemap, got ${indexableParts.length}`);
   assert.deepEqual(urls.slice().sort(), expected.slice().sort());

@@ -16,6 +16,7 @@ import { AffiliateOfferResolver } from '../affiliate/AffiliateOfferResolver.js';
 import { buildModelVariantIntelligence } from '../VariantIntelligence.js';
 import { buildRepairToPartsLinks } from '../RepairToPartsIntelligence.js';
 import { buildRepairSymptomDiagnostics, renderRepairSymptomSectionHtml, getPartOriginBadge } from '../RepairSymptomIntelligence.js';
+import { getRepairAuthorityEntriesForModel } from '../repair/RepairAuthorityCatalog.js';
 import { consolidateOffersForDisplay, getPartAffiliateOffers } from '../search/IntelligentPartsSearchEngine.js';
 import { renderMultiMarketplaceButtonsHtml } from './MarketplaceButtons.js';
 import { partitionOffersForMarket, sortOffersForMarket, validateMarketAffiliateUrl } from '../affiliate/MarketContext.js';
@@ -752,6 +753,7 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
               ${hasParts ? `<a href="/${categorySlug}/${slug}/onderdelen/" class="px-3 py-1.5 rounded-lg bg-orange-600/20 border border-orange-500/40 text-orange-300 hover:bg-orange-600/30 font-semibold transition">Bekijk passende onderdelen →</a>` : ''}
               ${hasSymptoms ? `<a href="#repair-symptom-intelligence" class="px-3 py-1.5 rounded-lg bg-orange-600/20 border border-orange-500/40 text-orange-300 hover:bg-orange-600/30 font-semibold transition">Storingen &amp; oorzaken ↓</a>` : ''}
               <a href="/storingen/?model=${encodeURIComponent(slug)}" class="px-3 py-1.5 rounded-lg bg-gray-900 border border-orange-500/40 text-orange-300 hover:bg-orange-600/20 font-semibold transition" data-model-repair-finder-link="${slug}">Storingszoeker (${model.model_name}) →</a>
+              ${getRepairAuthorityEntriesForModel(slug).map((entry) => `<a href="${entry.nlPath}" class="px-3 py-1.5 rounded-lg bg-orange-600/15 border border-orange-500/40 text-orange-300 hover:bg-orange-600/25 font-semibold transition" data-model-repair-authority-link="${entry.id}">${entry.nlH1.split(' — ')[0]} →</a>`).join('')}
               ${hasAnyServiceKits ? `<a href="#service-kit-intelligence" class="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-gray-200 hover:border-orange-500/50 font-semibold transition">Bekijk onderhoudsset ↓</a>` : ''}
               ${hasPlugLink ? `<a href="#reparatie-kop-bougie" class="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-gray-200 hover:border-orange-500/50 font-semibold transition">Bekijk passende bougie ↓</a>` : ''}
               ${hasCarbLink ? `<a href="#reparatie-kop-carburateur" class="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-gray-200 hover:border-orange-500/50 font-semibold transition">Bekijk carburateuronderdelen ↓</a>` : ''}

@@ -267,6 +267,8 @@ export function parseEbayEpnReport(csvText, { currency: explicitCurrency = null,
 
   const colTxId = findCol([/transaction\s*id/, /^tx\s*id$/, /event\s*id/, /unique\s*id/]);
   const colDate = findCol([/transaction\s*date/, /event\s*date/, /posting\s*date/, /^date$/, /datum/]);
+  const colPeriodStart = findCol([/^start\s*date$/, /^begin\s*datum$/, /^from\s*date$/]);
+  const colPeriodEnd = findCol([/^end\s*date$/, /^eind\s*datum$/, /^to\s*date$/]);
   const colCampaign = findCol([/campaign\s*id/, /campaign\s*name/, /campaign/, /rotat/]);
   const colMarketplace = findCol([/program|site|marketplace|country/]);
   const colItemId = findCol([/item\s*id/, /listing\s*id/, /product/]);
@@ -284,7 +286,9 @@ export function parseEbayEpnReport(csvText, { currency: explicitCurrency = null,
     const rawLine = cells.join('|');
     if (/^totaal|^total\b/i.test(cells[0] || '')) continue;
 
-    const dateIso = colDate >= 0 ? normalizeIsoDate(cells[colDate]) : (periodEnd || periodStart || null);
+    const rowPeriodStart = colPeriodStart >= 0 ? normalizeIsoDate(cells[colPeriodStart]) : periodStart;
+    const rowPeriodEnd = colPeriodEnd >= 0 ? normalizeIsoDate(cells[colPeriodEnd]) : periodEnd;
+    const dateIso = colDate >= 0 ? normalizeIsoDate(cells[colDate]) : (rowPeriodEnd || rowPeriodStart || null);
     const earningsRaw = colEarnings >= 0 ? cells[colEarnings] : null;
     const earnings = colEarnings >= 0 ? (parseLocaleNumber(earningsRaw) ?? 0) : 0;
     const sales = colSales >= 0 ? (parseLocaleNumber(cells[colSales]) ?? 0) : 0;
@@ -322,8 +326,8 @@ export function parseEbayEpnReport(csvText, { currency: explicitCurrency = null,
       provider: 'ebay',
       marketplace,
       date: dateIso,
-      period_start: periodStart || dateIso,
-      period_end: periodEnd || dateIso,
+      period_start: rowPeriodStart || dateIso,
+      period_end: rowPeriodEnd || dateIso,
       granularity,
       transaction_id: txId || null,
       item_id: itemId || null,
@@ -371,8 +375,10 @@ export function normalizeAmazonReportRows(
   const defaultDate = periodEnd || periodStart || null;
 
   for (const r of reportRows) {
+    const rowStart = r.period_start ? normalizeIsoDate(r.period_start) : periodStart;
+    const rowEnd = r.period_end ? normalizeIsoDate(r.period_end) : periodEnd;
     const hasRowDate = Boolean(r.date && normalizeIsoDate(r.date));
-    const rowDate = normalizeIsoDate(r.date) || defaultDate;
+    const rowDate = normalizeIsoDate(r.date) || rowEnd || rowStart || defaultDate;
     const asin = r.asin || '';
     const title = r.title || '';
     const trackingId = r.tracking_id || '';
@@ -407,7 +413,8 @@ export function normalizeAmazonReportRows(
       status = COMMISSION_LIFECYCLES.CONFIRMED;
     }
 
-    const granularity = hasRowDate
+    const isSpanningRow = Boolean(rowStart && rowEnd && rowStart !== rowEnd);
+    const granularity = !isSpanningRow && hasRowDate
       ? (asin ? 'daily_item' : 'daily_rollup')
       : 'period_aggregate';
 
@@ -415,8 +422,8 @@ export function normalizeAmazonReportRows(
       provider: 'amazon',
       marketplace: mp,
       date: rowDate,
-      period_start: periodStart || rowDate,
-      period_end: periodEnd || rowDate,
+      period_start: rowStart || rowDate,
+      period_end: rowEnd || rowDate,
       granularity,
       asin: asin || null,
       title: title || null,
@@ -546,8 +553,23 @@ function parseCandidateRowsForImport({ provider, csvText, marketplace = null, cu
   return { sourceKind, candidateRows, periodMeta };
 }
 
+function enumerateIsoDatesBetween(startIso, endIso, maxDays = 400) {
+  if (!startIso || !endIso || startIso > endIso) return [];
+  const startMs = Date.parse(`${startIso}T12:00:00Z`);
+  const endMs = Date.parse(`${endIso}T12:00:00Z`);
+  if (!Number.isFinite(startMs) || !Number.isFinite(endMs)) return [];
+  const totalDays = Math.floor((endMs - startMs) / 86400000) + 1;
+  if (totalDays > maxDays) return null;
+  const out = [];
+  for (let i = 0; i < totalDays; i += 1) {
+    out.push(new Date(startMs + i * 86400000).toISOString().slice(0, 10));
+  }
+  return out;
+}
+
 function applyCandidateRowsToLedger(ledger, candidateRows, {
   replaceOverlappingPeriods = true,
+  allowConflictPreview = false,
   nowIso = new Date().toISOString()
 } = {}) {
   const byEntityKey = new Map();
@@ -560,51 +582,157 @@ function applyCandidateRowsToLedger(ledger, candidateRows, {
   let rowsSkippedDuplicate = 0;
   let rowsSupersededOverlap = 0;
   const overlapWarnings = [];
+  const overlapConflicts = [];
   const lifecycleCounts = {};
   const currenciesSeen = new Set();
   const unconvertedCurrencies = new Set();
 
-  // First check aggregate period overlaps against existing period aggregates
-  const newAggregateRangesByScope = new Map();
+  const incomingAggregatesByScope = new Map();
+  const incomingDetailDatesByMarket = new Map();
+  const incomingDetailsByMarket = new Map();
+
   for (const row of candidateRows) {
     if (row.granularity === 'period_aggregate' && row.period_start && row.period_end) {
       const scope = computeAggregateScopeKey(row);
-      const list = newAggregateRangesByScope.get(scope) || [];
-      list.push({ start: row.period_start, end: row.period_end, entity_key: row.entity_key });
-      newAggregateRangesByScope.set(scope, list);
+      const list = incomingAggregatesByScope.get(scope) || [];
+      list.push({ start: row.period_start, end: row.period_end, entity_key: row.entity_key, marketKey: `${row.provider}|${row.marketplace}` });
+      incomingAggregatesByScope.set(scope, list);
+    } else if (row.date) {
+      const mKey = `${row.provider}|${row.marketplace}`;
+      const dates = incomingDetailDatesByMarket.get(mKey) || new Set();
+      dates.add(row.date);
+      incomingDetailDatesByMarket.set(mKey, dates);
+      const list = incomingDetailsByMarket.get(mKey) || [];
+      list.push(row);
+      incomingDetailsByMarket.set(mKey, list);
     }
   }
 
-  if (newAggregateRangesByScope.size > 0) {
-    const survivingEntries = [];
-    for (const existing of ledger.entries) {
-      if (existing.granularity === 'period_aggregate' && existing.period_start && existing.period_end) {
-        const scope = computeAggregateScopeKey(existing);
-        const candidates = newAggregateRangesByScope.get(scope) || [];
-        const overlappedByAnotherKey = candidates.find(
-          c => c.entity_key !== existing.entity_key && datesOverlap(existing.period_start, existing.period_end, c.start, c.end)
-        );
-        if (overlappedByAnotherKey) {
-          overlapWarnings.push({
-            type: 'OVERLAPPING_PERIOD_AGGREGATE',
-            scope,
-            existing_period: `${existing.period_start}..${existing.period_end}`,
-            incoming_period: `${overlappedByAnotherKey.start}..${overlappedByAnotherKey.end}`,
-            action: replaceOverlappingPeriods ? 'SUPERSEDED_EXISTING' : 'KEPT_EXISTING'
+  // 1. Incoming aggregates vs existing details in same provider/marketplace
+  for (const aggList of incomingAggregatesByScope.values()) {
+    for (const agg of aggList) {
+      for (const existing of ledger.entries) {
+        if (existing.granularity === 'period_aggregate') continue;
+        if (`${existing.provider}|${existing.marketplace}` !== agg.marketKey) continue;
+        const d = existing.date || existing.period_end || existing.period_start;
+        if (d && d >= agg.start && d <= agg.end) {
+          overlapConflicts.push({
+            type: 'AGGREGATE_VS_DETAIL_OVERLAP_BLOCKED',
+            code: 'AGGREGATE_VS_DETAIL_OVERLAP_BLOCKED',
+            severity: 'ERROR',
+            scope: agg.marketKey,
+            existing_detail_date: d,
+            incoming_period: `${agg.start}..${agg.end}`,
+            message: `Periodeaggregaat (${agg.start} t/m ${agg.end}) overlapt met al aanwezige dag-/transactiedetails (${d}); geblokkeerd om dubbeltelling te voorkomen.`
           });
-          if (replaceOverlappingPeriods) {
-            rowsSupersededOverlap += 1;
-            continue;
-          }
         }
       }
-      survivingEntries.push(existing);
     }
-    if (rowsSupersededOverlap > 0) {
-      ledger.entries = survivingEntries;
-      byEntityKey.clear();
-      ledger.entries.forEach((entry, idx) => byEntityKey.set(entry.entity_key, idx));
+  }
+
+  const supersededKeys = new Set();
+
+  // 2. Incoming aggregates vs existing aggregates (only full containment or exact entity_key may replace!)
+  if (incomingAggregatesByScope.size > 0) {
+    for (const existing of ledger.entries) {
+      if (existing.granularity !== 'period_aggregate' || !existing.period_start || !existing.period_end) continue;
+      const scope = computeAggregateScopeKey(existing);
+      const candidates = incomingAggregatesByScope.get(scope) || [];
+      const conflictingOrCovering = candidates.find(
+        c => c.entity_key !== existing.entity_key && datesOverlap(existing.period_start, existing.period_end, c.start, c.end)
+      );
+      if (!conflictingOrCovering) continue;
+
+      const isFullContainment = conflictingOrCovering.start <= existing.period_start && conflictingOrCovering.end >= existing.period_end;
+      if (isFullContainment && replaceOverlappingPeriods) {
+        supersededKeys.add(existing.entity_key);
+        overlapWarnings.push({
+          type: 'FULL_PERIOD_AGGREGATE_SUPERSEDED',
+          severity: 'INFO',
+          scope,
+          existing_period: `${existing.period_start}..${existing.period_end}`,
+          incoming_period: `${conflictingOrCovering.start}..${conflictingOrCovering.end}`,
+          action: 'SUPERSEDED_FULL_CONTAINMENT',
+          message: `Bestaand aggregaat (${existing.period_start}..${existing.period_end}) wordt volledig gedekt door nieuw rapport (${conflictingOrCovering.start}..${conflictingOrCovering.end}) en netjes vervangen.`
+        });
+      } else {
+        overlapConflicts.push({
+          type: 'PARTIAL_PERIOD_OVERLAP_BLOCKED',
+          code: 'PARTIAL_PERIOD_OVERLAP_BLOCKED',
+          severity: 'ERROR',
+          scope,
+          existing_period: `${existing.period_start}..${existing.period_end}`,
+          incoming_period: `${conflictingOrCovering.start}..${conflictingOrCovering.end}`,
+          action: 'BLOCKED_PRESERVED_EXISTING',
+          message: `Gedeeltelijke periode-overlap gedetecteerd (bestaand ${existing.period_start}..${existing.period_end} vs nieuw ${conflictingOrCovering.start}..${conflictingOrCovering.end}). Geblokkeerd om historisch dataverlies of dubbeltelling te voorkomen.`
+        });
+      }
     }
+  }
+
+  // 3. Incoming daily/transaction rows vs existing aggregates
+  if (incomingDetailDatesByMarket.size > 0) {
+    for (const existing of ledger.entries) {
+      if (existing.granularity !== 'period_aggregate' || !existing.period_start || !existing.period_end) continue;
+      if (supersededKeys.has(existing.entity_key)) continue;
+      const mKey = `${existing.provider}|${existing.marketplace}`;
+      const detailDates = incomingDetailDatesByMarket.get(mKey);
+      if (!detailDates) continue;
+      const intersectingDates = [...detailDates].filter(d => d >= existing.period_start && d <= existing.period_end);
+      if (intersectingDates.length === 0) continue;
+
+      const fullPeriodDays = enumerateIsoDatesBetween(existing.period_start, existing.period_end);
+      const hasFullDailyCoverage = Array.isArray(fullPeriodDays)
+        && fullPeriodDays.length > 0
+        && fullPeriodDays.every(d => detailDates.has(d))
+        && (incomingDetailsByMarket.get(mKey) || []).some(r => r.granularity === 'daily_item' || r.granularity === 'daily_rollup');
+
+      if (hasFullDailyCoverage && replaceOverlappingPeriods) {
+        supersededKeys.add(existing.entity_key);
+        overlapWarnings.push({
+          type: 'AGGREGATE_RECONCILED_BY_DAILY_DETAIL',
+          severity: 'INFO',
+          scope: mKey,
+          existing_period: `${existing.period_start}..${existing.period_end}`,
+          action: 'SUPERSEDED_BY_FULL_DAILY_DETAIL',
+          message: `Periodeaggregaat (${existing.period_start}..${existing.period_end}) wordt vervangen door volledige dagdetails zonder dataverlies.`
+        });
+      } else {
+        overlapConflicts.push({
+          type: 'DETAIL_VS_AGGREGATE_OVERLAP_BLOCKED',
+          code: 'DETAIL_VS_AGGREGATE_OVERLAP_BLOCKED',
+          severity: 'ERROR',
+          scope: mKey,
+          existing_period: `${existing.period_start}..${existing.period_end}`,
+          incoming_overlap_dates: intersectingDates.slice(0, 5),
+          action: 'BLOCKED_PRESERVED_EXISTING',
+          message: `Losse transactie- of deelrapportage (${intersectingDates[0]}) overlapt met bestaand periodeaggregaat (${existing.period_start}..${existing.period_end}). Exporteer volledige dagdetails of voorkom dubbeltelling.`
+        });
+      }
+    }
+  }
+
+  if (overlapConflicts.length > 0 && !allowConflictPreview) {
+    return {
+      blocked: true,
+      overlapConflicts,
+      overlapWarnings: [...overlapConflicts, ...overlapWarnings],
+      rowsAdded: 0,
+      rowsUpdated: 0,
+      rowsSkippedDuplicate: 0,
+      rowsSupersededOverlap: 0,
+      lifecycleCounts,
+      currencies: [...currenciesSeen],
+      unconvertedCurrencies: [...unconvertedCurrencies]
+    };
+  }
+
+  if (supersededKeys.size > 0) {
+    const surviving = ledger.entries.filter(e => !supersededKeys.has(e.entity_key));
+    rowsSupersededOverlap = ledger.entries.length - surviving.length;
+    ledger.entries = surviving;
+    byEntityKey.clear();
+    ledger.entries.forEach((entry, idx) => byEntityKey.set(entry.entity_key, idx));
   }
 
   // Upsert candidate rows by stable financial entity_key
@@ -614,6 +742,8 @@ function applyCandidateRowsToLedger(ledger, candidateRows, {
       unconvertedCurrencies.add(row.currency);
     }
     lifecycleCounts[row.status] = (lifecycleCounts[row.status] || 0) + 1;
+
+    if (overlapConflicts.length > 0) continue;
 
     const existingIdx = byEntityKey.get(row.entity_key);
     if (existingIdx !== undefined) {
@@ -643,11 +773,13 @@ function applyCandidateRowsToLedger(ledger, candidateRows, {
   }
 
   return {
+    blocked: overlapConflicts.length > 0,
+    overlapConflicts,
+    overlapWarnings: [...overlapConflicts, ...overlapWarnings],
     rowsAdded,
     rowsUpdated,
     rowsSkippedDuplicate,
     rowsSupersededOverlap,
-    overlapWarnings,
     lifecycleCounts,
     currencies: [...currenciesSeen],
     unconvertedCurrencies: [...unconvertedCurrencies]
@@ -687,7 +819,7 @@ export function previewPartnerCommissionCsv({
     nowIso: new Date().toISOString()
   });
 
-  if (candidateRows.length > 0 && baseLedger.imports.length === 0) {
+  if (!stats.blocked && candidateRows.length > 0 && baseLedger.imports.length === 0) {
     baseLedger.imports.push({
       import_id: 'preview_simulation',
       provider: sourceKind,
@@ -713,7 +845,8 @@ export function previewPartnerCommissionCsv({
   }
 
   return {
-    status: 'PREVIEW_READY',
+    status: stats.blocked ? 'PREVIEW_BLOCKED_PARTIAL_OVERLAP' : 'PREVIEW_READY',
+    blocked: stats.blocked,
     provider: sourceKind,
     filename: filename ? path.basename(filename) : null,
     file_sha256: fileHash,
@@ -727,6 +860,7 @@ export function previewPartnerCommissionCsv({
     currencies: stats.currencies,
     unconverted_currencies: stats.unconvertedCurrencies,
     lifecycle_breakdown: stats.lifecycleCounts,
+    overlap_conflicts: stats.overlapConflicts,
     warnings,
     sample_rows: candidateRows.slice(0, 10).map((r) => ({
       marketplace: r.marketplace,
@@ -748,7 +882,7 @@ export function previewPartnerCommissionCsv({
 /**
  * Safely imports an Amazon Associates or eBay EPN report CSV into the ledger,
  * updating changed transactions by stable entity key, tracking returns/clawbacks,
- * and preventing overlapping duplicate double-counting.
+ * refusing partial overlaps that would lose historical days or double-count details.
  */
 export function importPartnerCommissionCsv({
   provider,
@@ -780,6 +914,14 @@ export function importPartnerCommissionCsv({
     nowIso
   });
 
+  if (stats.blocked) {
+    const firstMsg = stats.overlapConflicts[0]?.message || 'Gedeeltelijke of tegenstrijdige periode-overlap geblokkeerd.';
+    const err = new Error(firstMsg);
+    err.code = stats.overlapConflicts[0]?.type || 'PARTIAL_PERIOD_OVERLAP_BLOCKED';
+    err.conflicts = stats.overlapConflicts;
+    throw err;
+  }
+
   if (!alreadyImportedFile) {
     ledger.imports.push({
       import_id: `imp_${fileHash.slice(0, 12)}`,
@@ -798,7 +940,7 @@ export function importPartnerCommissionCsv({
       rows_superseded_overlap: stats.rowsSupersededOverlap
     });
   }
-  ledger.schema_version = 'wave9b.1';
+  ledger.schema_version = 'wave9c.1';
   ledger.updated_at = nowIso;
 
   if (persist) {
@@ -1000,15 +1142,68 @@ export function summarizeCommissionLedger({
   }
 
   const windows = {};
+  const incompleteWindows = [];
   for (const [key, days] of Object.entries(WINDOW_DAYS)) {
     const cutoffMs = nowMs - days * 86400 * 1000;
-    const subset = entries.filter((row) => {
-      const refDate = row.date || row.period_end || row.period_start;
-      if (!refDate) return false;
-      const ms = Date.parse(`${refDate}T12:00:00Z`);
-      return Number.isFinite(ms) && ms >= cutoffMs && ms <= nowMs + 86400 * 1000;
-    });
-    windows[key] = summarizeSubset(subset, visitorsByWindow[key] ?? null);
+    const upperMs = nowMs + 86400 * 1000;
+    const subset = [];
+    const spanningAggregates = [];
+
+    for (const row of entries) {
+      const isMultiDayAgg = row.granularity === 'period_aggregate'
+        && row.period_start
+        && row.period_end
+        && row.period_start < row.period_end;
+
+      if (isMultiDayAgg) {
+        const startMs = Date.parse(`${row.period_start}T12:00:00Z`);
+        const endMs = Date.parse(`${row.period_end}T12:00:00Z`);
+        if (!Number.isFinite(startMs) || !Number.isFinite(endMs)) continue;
+        if (startMs >= cutoffMs && endMs <= upperMs) {
+          subset.push(row);
+        } else if (startMs < cutoffMs && endMs >= cutoffMs) {
+          spanningAggregates.push(`${row.period_start}..${row.period_end}`);
+        }
+      } else {
+        const refDate = row.date || row.period_end || row.period_start;
+        if (!refDate) continue;
+        const ms = Date.parse(`${refDate}T12:00:00Z`);
+        if (Number.isFinite(ms) && ms >= cutoffMs && ms <= upperMs) {
+          subset.push(row);
+        }
+      }
+    }
+
+    const baseSummary = summarizeSubset(subset, visitorsByWindow[key] ?? null);
+    const uniqueSpanning = [...new Set(spanningAggregates)];
+    if (uniqueSpanning.length > 0) {
+      const hasExact = subset.length > 0;
+      const windowStatus = hasExact ? 'INCOMPLETE_WITH_SPANNING_AGGREGATE' : 'UNKNOWN_SPANNING_AGGREGATE';
+      incompleteWindows.push({
+        window: key,
+        reason: 'SPANNING_PERIOD_AGGREGATE',
+        spanning_aggregate_periods: uniqueSpanning
+      });
+      windows[key] = {
+        ...baseSummary,
+        data_status: hasExact ? baseSummary.data_status : 'UNKNOWN_SPANNING_AGGREGATE',
+        period_coverage_status: windowStatus,
+        confirmed_sales: hasExact ? baseSummary.confirmed_sales : null,
+        confirmed_commission_eur: hasExact ? baseSummary.confirmed_commission_eur : null,
+        revenue_per_1000_visitors_eur: hasExact ? baseSummary.revenue_per_1000_visitors_eur : null,
+        spanning_aggregate_periods: uniqueSpanning,
+        display_sales: hasExact ? baseSummary.display_sales : 'Onbekend',
+        display_commission: hasExact
+          ? `${baseSummary.display_commission} (excl. overschrijdend periodeaggregaat)`
+          : 'Onbekend (periodeaggregaat overschrijdt tijdvak)'
+      };
+    } else {
+      windows[key] = {
+        ...baseSummary,
+        period_coverage_status: imports.length === 0 ? 'NO_REPORT' : (subset.length > 0 ? 'COMPLETE_WINDOW' : 'NO_ROWS_IN_WINDOW'),
+        spanning_aggregate_periods: []
+      };
+    }
   }
 
   return {
@@ -1017,6 +1212,7 @@ export function summarizeCommissionLedger({
     total_deduped_entries: entries.length,
     last_import_at: ledger.updated_at || null,
     coverage_by_provider_marketplace: coverageByProviderMarketplace,
+    incomplete_windows: incompleteWindows,
     imports: imports.slice(-10),
     windows,
     overall: summarizeSubset(entries, visitorsByWindow['90d'] ?? null)

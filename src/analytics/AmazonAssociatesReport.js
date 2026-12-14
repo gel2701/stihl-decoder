@@ -152,6 +152,8 @@ export function parseAssociatesCsv(text) {
   const colReturned = extraColIndex([/^retouren$/, /^returned/, /^zurueckgesendet$/, /^ruecksendungen$/]);
   const colRevenue = extraColIndex([/^omzet$/, /^revenue$/, /^einnahmen$/, /^verzonden\s*omzet$/, /^shipped\s*revenue$/]);
   const colCurrency = extraColIndex([/^valuta$/, /^currency$/, /^waehrung$/]);
+  const colPeriodStart = extraColIndex([/^start\s*date$/, /^begin\s*datum$/, /^periode\s*start$/, /^from\s*date$/]);
+  const colPeriodEnd = extraColIndex([/^end\s*date$/, /^eind\s*datum$/, /^periode\s*eind$/, /^to\s*date$/]);
 
   const rows = [];
   const skipped = [];
@@ -171,6 +173,8 @@ export function parseAssociatesCsv(text) {
     const rawCurrency = colCurrency >= 0 ? String(fields[colCurrency] || '').trim().toUpperCase() : '';
     rows.push({
       date: columns.date_index != null ? fields[columns.date_index] || null : null,
+      period_start: colPeriodStart >= 0 ? fields[colPeriodStart] || null : null,
+      period_end: colPeriodEnd >= 0 ? fields[colPeriodEnd] || null : null,
       tracking_id: columns.tracking_id_index != null ? fields[columns.tracking_id_index] || null : null,
       asin: colAsin >= 0 ? String(fields[colAsin] || '').trim() || null : null,
       title: colTitle >= 0 ? String(fields[colTitle] || '').trim() || null : null,
