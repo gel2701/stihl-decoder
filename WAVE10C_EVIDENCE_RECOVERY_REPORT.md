@@ -348,10 +348,20 @@ leveranciersfeed of SiteStripe-data, geen nieuwe regel.
 | Onderdeel | Waarde |
 |---|---|
 | Branch | `freebuff/3bf727302c64121fb383f69f` |
-| PR | volgt |
-| Verplichte CI | `node-contract-tests`, `browser-e2e`, `trust-audit` |
+| Head vóór merge | `f3690ca515fc73a2a8533c4ebba2809120b2107f` |
+| PR | #392 |
+| CI-run | `49350552838` — success (quality-gate, trust-audit, browser-e2e, 6 contractshards, node-contract-tests) |
+| Squash-merge op `main` | `f1fbf4ae68fa5057f643cb66051290657b86d93f` |
 | Merge-methode | squash, geen bypass |
+| Render-deploy | `f1fbf4a`, `deployed_at 2026-12-14T17:48:24Z` |
 | Codex Review | niet gebruikt |
+
+Na de deploy live gecontroleerd (`/api/version` = `f1fbf4a`,
+`/api/database-monitor/coverage.json` om 17:48Z, `/database-monitor/` HTTP 200):
+3.475 ACTIVE Amazon (1.638 NL / 1.837 DE), 2.173 unieke Amazon-onderdeelnummers,
+overlay 29 aanbiedingen met `overlay_rejected: 0` (handhaving staat uit), 13.650 ACTIVE eBay,
+7.545 unieke koopbare onderdelen NL en 3.755 DE. De stand is gelijk aan de meting vóór de deploy:
+deze wave activeert en verwijdert niets.
 
 Gerichte lokale tests: `npm run test:gate`, `tests/wave10c_evidence_recovery.test.js` (8 tests),
 `tests/wave10b_continuous_commercial_growth.test.js` (13 tests), `tests/wave10a_*`,
