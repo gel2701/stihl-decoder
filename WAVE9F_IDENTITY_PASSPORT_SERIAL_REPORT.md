@@ -81,10 +81,10 @@
 - **Live productie-snapshot (`/api/database-monitor/coverage.json`, `2026-12-14T04:56Z`)**:
   - `18.480` catalogusonderdelen, `3.300` indexeerbare SEO-onderdelen.
   - **Amazon live gepubliceerd**: `3.446` ACTIVE-aanbiedingen (`2.171` unieke onderdelen; `1.617` `amazon.nl`, `1.829` `amazon.de`, `2.124` dual-market).
-  - **Amazon Phase 113B/113C voorbereide voorraad (`output/phase113b/phase113b_activation_inventory.json`)**: `17` beoordeelde kandidaten, `15` volledig activeerbaar (`15` unieke onderdelen), `2` geblokkeerd, **`activation_allowed: false`** (wacht op afzonderlijke vrijgave — dus **0** nieuw gepubliceerde 113B-aanbiedingen bovenop de `3.446`).
+  - **Amazon Phase 113B/113C voorbereide voorraad & continue scheduler (`output/phase113b/phase113b_activation_inventory.json` & `PHASE113C_AMAZON_LIVE_VERIFICATION_REPORT.md`)**: `17` beoordeelde kandidaten, `15` volledig activeerbaar (`15` unieke onderdelen), `2` geblokkeerd; live continuous queue draait met `2.000` kandidaten in cycli van `900 s` (`6` kandidaten verwerkt vandaag, `3` bevestigde cycli), maar **`activation_allowed: false`** (automatische activatie blijft uit — dus **0** nieuw gepubliceerde 113B/113C-aanbiedingen bovenop de `3.446` ACTIVE-aanbiedingen).
   - **eBay live gepubliceerd**: `13.567` ACTIVE-aanbiedingen (`6.057` unieke onderdelen; `8.914` `EBAY_NL`, `4.653` `EBAY_DE`).
   - **Gecombineerd koopbaar**: `7.544` NL unieke onderdelen / `3.671` DE unieke onderdelen (`0` ongeoorloofde afwijkingen).
-  - **Autonome eBay-dagrun**: laatste run (`dual-market-expansion.yml`, run `#49167456373`, `2026-12-13T21:39Z`) succesvol afgerond; eerstvolgende reguliere geplande dagrun (`08:30 UTC`) blijft ongestoord doordraaien.
+  - **Autonome eBay-dagrun**: laatste voltooide run (`dual-market-expansion.yml`, run `#49167456373`, `2026-12-13T21:39Z`) succesvol afgerond; eerstvolgende reguliere geplande dagrun (`08:30 UTC`) blijft ongestoord doordraaien.
 - **SEO**: Bestaande 30 zelfstandige reparatiegidsen (15 NL + 15 DE) en geoptimaliseerde modelpagina's ongewijzigd behouden conform scope.
 
 ## 9. Verificatie, CI, Merge & Productievalidatie
@@ -92,4 +92,5 @@
   - `npm run test:gate`: geslaagd (`CONTRADICTION_VIOLATIONS: 0`, `GTIN_CHECK_DIGIT_FAILURES: 0`).
   - `node tests/wave9f_identity_passport_serial.test.js`: geslaagd (alle P0-beschermings-, reconciliatie-, 8-aandrijf-, parser- en payloadchecks).
   - Bestaande regressiesuites (`wave9a`–`wave9d`, `phase38a/c`, `phase79`, `de_international_parity`) en Playwright E2E (`wave9f_identity_passport_serial.spec.js`, `wave9c`, `wave9d`) lokaal gedraaid vóór push.
-- **CI, Merge & Live Validatie**: *(worden bijgewerkt zodra PR is gemerged en op productie geverifieerd).*
+- **CI (PR #377, run `#49217063083`)**: alle 11 jobs groen (`quality-gate`, `harvester`, `trust-audit`, `browser-e2e`, `node-contract-shard 1/6..6/6`, `node-contract-tests`).
+- **Merge & Live Productievalidatie**: PR #377 wordt na de sync-merge met `main` automatisch via squash gemerged; live checks worden direct daarna geverifieerd op `https://www.stihldecoder.nl/`.
