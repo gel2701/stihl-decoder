@@ -46,11 +46,21 @@ export function buildAmazonGrowthReport(options = {}) {
     overlayPath: options.overlayPath
   });
   const merged = activeSet.available ? activeSet.merged_offers : [];
-  const runtimeNl = resolveRuntimeActiveAmazonOffers(merged, 'NL');
-  const runtimeDe = resolveRuntimeActiveAmazonOffers(merged, 'DE');
-  const runtimeTotal = countActiveAmazonOffers([...runtimeNl, ...runtimeDe], 'ALL');
+  // The overlay is already merged and validated, so the runtime gate must not
+  // import it a second time. Union the two market passes exactly like the public
+  // coverage endpoints do, otherwise DE offers count twice.
+  const keepOverlayOut = { includeOverlay: false };
+  const runtimeNl = resolveRuntimeActiveAmazonOffers(merged, 'NL', keepOverlayOut);
+  const runtimeDe = resolveRuntimeActiveAmazonOffers(merged, 'DE', keepOverlayOut);
+  const runtimeUnion = new Map();
+  for (const offer of [...runtimeNl, ...runtimeDe]) {
+    const key = activeOfferKey(offer);
+    if (key && !runtimeUnion.has(key)) runtimeUnion.set(key, offer);
+  }
+  const allActiveOffers = [...runtimeUnion.values()];
+  const runtimeTotal = countActiveAmazonOffers(allActiveOffers, 'ALL');
   const uniquePartsWithDirectLink = new Set(
-    [...runtimeNl, ...runtimeDe]
+    allActiveOffers
       .map(offer => clean(offer.part_number))
       .filter(Boolean)
   ).size;
@@ -95,9 +105,9 @@ export function buildAmazonGrowthReport(options = {}) {
   return {
     generated_at: new Date(nowMs).toISOString(),
     active: {
-      amazon_nl: runtimeNl.length,
-      amazon_de: runtimeDe.length,
-      total: runtimeNl.length + runtimeDe.length,
+      amazon_nl: runtimeTotal.marketplaces['amazon.nl'] || 0,
+      amazon_de: runtimeTotal.marketplaces['amazon.de'] || 0,
+      total: allActiveOffers.length,
       unique_parts_with_direct_link: uniquePartsWithDirectLink,
       unique_parts: runtimeTotal.unique_parts,
       marketplaces: runtimeTotal.marketplaces
@@ -126,10 +136,10 @@ export function buildAmazonGrowthReport(options = {}) {
       overlay_rejected: activeSet.overlay_rejected,
       overlay_rejected_reasons: activeSet.overlay_rejected_reasons,
       overlay_duplicate_keys: activeSet.duplicate_keys,
-      overlay_offers_in_runtime: overlayOffers.length,
+      overlay_offers_in_runtime: overlayOffers.filter(offer => runtimeUnion.has(activeOfferKey(offer))).length,
       file_active_total: baselineActiveCounts.active + activeSet.overlay_accepted,
-      runtime_active_total: runtimeNl.length + runtimeDe.length,
-      suppressed_by_runtime_gate: Math.max(0, (baselineActiveCounts.active + activeSet.overlay_accepted) - (runtimeNl.length + runtimeDe.length)),
+      runtime_active_total: allActiveOffers.length,
+      suppressed_by_runtime_gate: Math.max(0, (baselineActiveCounts.active + activeSet.overlay_accepted) - allActiveOffers.length),
       public_endpoints_use_same_function: true
     }
   };
