@@ -4,7 +4,7 @@
 **Uitgangscommit (`main` en productie bij aanvang):** `9c68135` (`docs(amazon): fase 114 rapport met gemeten dekking en bronblokkades (#386)`)
 **Productie:** <https://www.stihldecoder.nl> · Render-service `stihl-decoder`
 **Branch:** `freebuff/3bf727302c64121fb383f69f`
-**PR:** volgt in §13
+**PR:** #388 (gemerged, squash `2effeba`)
 
 ---
 
@@ -29,30 +29,37 @@ Deze wave levert twee P0-herstelwerkzaamheden en één harde, onwelkome meting:
    nu zijn verwijderd. Er is niets geactiveerd dat niet bewezen is, en er is geen bestaande ACTIVE
    aanbieding verwijderd.
 
-De productiestand is na deze wave gelijk aan de stand ervoor. Amazon-automatische activatie staat
-in productie **uit** (`activation_enabled: false`, live gemeten); dat is de belangrijkste resterende
-commerciële blokkade.
+Wave 10B publiceerde zelf **0** nieuwe aanbiedingen. De productie groeide in dezelfde periode met
+**+14** Amazon-aanbiedingen en **+1** Nederlands koopbaar onderdeel door de parallelle fase
+115-vrijgave (PR #389/#390); die groei is niet aan deze wave toe te schrijven. Amazon-automatische
+activatie staat in productie **uit** (`activation_enabled: false`, live gemeten); dat is de
+belangrijkste resterende commerciële blokkade.
 
 ---
 
 ## 2. Meetpunten vóór en na
 
 Live gemeten via `https://www.stihldecoder.nl/api/database-monitor/coverage.json` om
-**14:44:57Z** (voor) en **14:57:13Z** (na). Beide metingen komen van dezelfde productiecommit
-`9c68135`.
+**14:44:57Z** (voor, commit `9c68135`) en **15:38Z** (na, commit `2effeba`).
 
 | Meetpunt | Voor | Na | Netto verschil |
 |---|---:|---:|---:|
-| ACTIVE Amazon NL | 1.632 | 1.632 | 0 |
-| ACTIVE Amazon DE | 1.829 | 1.829 | 0 |
-| ACTIVE Amazon totaal | 3.461 | 3.461 | 0 |
+| ACTIVE Amazon NL | 1.632 | 1.638 | +6 |
+| ACTIVE Amazon DE | 1.829 | 1.837 | +8 |
+| ACTIVE Amazon totaal | 3.461 | 3.475 | +14 |
 | ACTIVE eBay totaal | 13.650 | 13.650 | 0 |
-| Unieke koopbare onderdelen NL | 7.544 | 7.544 | 0 |
+| Unieke koopbare onderdelen NL | 7.544 | 7.545 | +1 |
 | Unieke koopbare onderdelen DE | 3.755 | 3.755 | 0 |
-| Totale unieke koopbare onderdelen | 7.544 | 7.544 | 0 |
-| READY_FOR_ACTIVATION | 88 (historische opgave) | 0 (strikt gemeten) | −88 |
+| Totale unieke koopbare onderdelen | 7.544 | 7.545 | +1 |
+| READY_FOR_ACTIVATION | 88 (historische opgave) | 23 (runtime) · 0 (strikte archiefmeting) | zie §2a |
 | Aangevuld bewijs | 0 | 4.449 kandidaten met vastgelegde NL-bestemming + 7 met werkelijk waargenomen MPN | +4.456 |
-| NEEDS_EVIDENCE | niet reproduceerbaar | 8.237 | — |
+| NEEDS_EVIDENCE | niet reproduceerbaar | 8.237 (archief) · 21 (runtime Queue) | — |
+
+**Belangrijk:** de +14 Amazon-aanbiedingen en +1 Nederlands koopbaar onderdeel zijn **niet** door
+deze wave geactiveerd. Zij komen uit de parallelle eigenaarvrijgave van fase 115 (PR #389/#390),
+die tijdens deze wave op `main` is gemerged. Wave 10B zelf heeft **0** nieuwe aanbiedingen
+gepubliceerd; dat is het directe gevolg van de strikte bewijsregel en van de uitgeschakelde
+Amazon-activatie in productie.
 
 Toelichting op de READY-regel:
 
@@ -65,8 +72,19 @@ Toelichting op de READY-regel:
 - `output/phase113a/phase113a_candidate_review.json` (de bron van de 17 vrijgegeven kandidaten)
   meet 17 READY over 2.000 kandidaten. De 88 is met de gecommitte artefacten niet reproduceerbaar.
 
-De daling is **geen verlies van aanbiedingen**: READY is werkkapitaal, geen live dekking. De
-productiedekking is ongewijzigd.
+De daling is **geen verlies van aanbiedingen**: READY is werkkapitaal, geen live dekking.
+
+### 2a. READY: drie verschillende getallen
+
+| Bron | READY_FOR_ACTIVATION | Wat het is |
+| --- | ---: | --- |
+| Historische opgave Wave 10A | 88 | runtime-wachtrijstand, niet reproduceerbaar zonder beheerssleutel |
+| Runtime Queue na deploy (15:38Z) | 23 | opgeslagen status van vóór de nieuwe bewijsregel; wordt bij herbeoordeling bijgesteld |
+| Strikte archiefmeting (9.023 kandidaten) | 0 | volledig bewijs onder de bestaande regels |
+| Gesimuleerde oude importregel | 264 | wat de oude regel als READY zou tellen (geen productiemeting) |
+
+De 23 runtime-kandidaten zijn dus geen bewijs dat er 23 activeerbare aanbiedingen zijn; zij zijn
+nog niet opnieuw door de strikte regel gegaan.
 
 ---
 
@@ -215,14 +233,18 @@ De overlay staat dus niet alleen in Database Monitor maar werkelijk op de onderd
 
 ## 5. Amazon-productieconfiguratie (gemeten, zonder geheimen)
 
-| Instelling | Gemeten status | Bron |
+| Instelling | Gemeten status (15:38Z, commit `2effeba`) | Bron |
 | --- | --- | --- |
 | `AMAZON_CONTINUOUS_ENABLED` | **true** (scheduler draait) | `coverage.json → commercial_engines.amazon.scheduler_enabled` |
 | `AMAZON_CONTINUOUS_ACTIVATION_ENABLED` | **false** (activatie dicht) | `coverage.json → commercial_engines.amazon.activation_enabled` |
 | `AMAZON_DIRECT_ASIN_ENABLED` | onbekend (niet publiek) | Render-env niet leesbaar |
-| `AMAZON_CONTINUOUS_INTERVAL_SECONDS` / `_BATCH_SIZE` | onbekend | Render-env niet leesbaar |
+| `AMAZON_CONTINUOUS_INTERVAL_SECONDS` | onbekend (22 cycli op 163 verwerkte kandidaten wijst op de bestaande 900 s-stand) | Render-env niet leesbaar |
+| `AMAZON_CONTINUOUS_BATCH_SIZE` | **5** (gemeten laatste batch) | `commercial_engines.amazon.last_batch_size` |
+| Daglimiet | **200** (niet 400) | `commercial_engines.amazon.daily_limit` |
+| Wachtrij | 2.012 kandidaten, 23 READY, 21 NEEDS_EVIDENCE | `commercial_engines.amazon` |
+| Actieve bron | `EVIDENCE_ARCHIVE` | `commercial_engines.amazon.active_sources` |
 | `AMAZON_ASSOCIATE_TAG_NL` / `_DE` | tag aanwezig (kooplinks met `srihldecoder2-21` werken) | productiepagina's |
-| Kill-switch | uit (scheduler produceert cycli) | queue-status in rapport 113D |
+| Kill-switch | uit (scheduler produceert cycli) | `cycles_total: 22` |
 | Persistente schijf | `/var/data`, `persistent: true` | `/api/version` |
 
 **Concrete blokkades:**
@@ -342,8 +364,8 @@ geen verzonnen MPN, `PART_ONLY`-bewijs, NL-bestemming (inclusief `glowLoc` en bu
 tegenstrijdig/geweigerd verzendbewijs, verouderd bewijs en de monitoruitkomsten.
 
 Volledige CI op PR #388: `quality-gate`, `trust-audit`, `browser-e2e`, alle zes
-`node-contract-shard`-jobs en de aggregatie `node-contract-tests` zijn **groen** op head
-`f459a64` (run `49316591211`).
+`node-contract-shard`-jobs en de aggregatie `node-contract-tests` zijn **groen** op de
+uiteindelijke head `27154ad` (run `49321038872`).
 
 ---
 
@@ -379,11 +401,13 @@ Volledige CI op PR #388: `quality-gate`, `trust-audit`, `browser-e2e`, alle zes
 | Stap | Resultaat |
 | --- | --- |
 | Featurebranch | `freebuff/3bf727302c64121fb383f69f` vanaf `9c68135` |
-| PR | **#388** — <https://github.com/gel2701/stihl-decoder/pull/388> |
-| Codecommit | `7d82378` (code + tests + rapport), `7287f09` (branchnaam), `f459a64` (monitorvergelijking) |
-| CI op `f459a64` | run `49316591211`: `quality-gate`, `trust-audit`, `browser-e2e`, `node-contract-shard (1/6 … 6/6)` en `node-contract-tests` — alle groen |
-| Squash-merge | volgt na de CI op de definitieve head |
-| Productie | volgt na de Render-deploy |
+| PR | **#388** — <https://github.com/gel2701/stihl-decoder/pull/388> (gemerged) |
+| Commits | `7d82378` (code + tests + rapport), `7287f09` (branchnaam), `f459a64` (monitorvergelijking), `93c3ce8` (releasegegevens), `8bf1368` en `27154ad` (samenvoegen actuele `main`, inclusief fase 115) |
+| CI op `27154ad` | run `49321038872`: `quality-gate`, `trust-audit`, `browser-e2e`, `node-contract-shard (1/6 … 6/6)` en `node-contract-tests` — alle groen |
+| Squash-merge | **`2effeba6609248fe5ee369c680df1372061e0497`** op `main` |
+| Render-deploy | **15:35:14Z**, `/api/version` = `2effeba`, `environment: production` |
+| Productie na deploy | `/api/database-monitor/coverage.json` HTTP 200 met de nieuwe `window_outcome`- en `commercial_outcomes`-velden; `/database-monitor/` HTTP 200 met "Quotumvenster", "Commerciële batch afgerond" en de overlay-bewijsregel |
+| Overlay-kooplinks | 15/15 onderdeelpagina's HTTP 200 met de getagde directe link (vóór de deploy gemeten; overlay staat nu op 29 aanbiedingen) |
 
 ---
 
