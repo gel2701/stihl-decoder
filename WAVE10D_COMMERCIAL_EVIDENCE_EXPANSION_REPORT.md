@@ -345,6 +345,9 @@ tegenover elkaar weggezet.
 | Deploy | `d73ad9c`, `/api/version` meldt dezelfde commit |
 | Productie na deploy (22:35Z) | Amazon 3.475 (NL 1.638 / DE 1.837), 2.173 unieke Amazon-onderdelen, overlay 29 met `overlay_rejected: 0`, eBay 13.650, NL 7.545, DE 3.755 |
 | Kennisbankrun | `49409200743` — success, 0 eBay-calls |
+| Docs-PR | #398, squash `634a97cae3099bfb52b1bee30ba4eb502775a635` |
+| Deploy na het rapport | `634a97c`, `/api/version` meldt dezelfde commit om 22:46Z |
+| Productie na het rapport (22:46Z) | gelijk: 3.475 Amazon, 13.650 eBay, 7.545 NL, 3.755 DE, overlay 29 met `overlay_rejected: 0`, `/database-monitor/` HTTP 200 |
 
 Gerichte lokale tests: `node --check` op beide nieuwe bestanden,
 `tests/wave10d_commercial_evidence_expansion.test.js` (7 tests),
