@@ -40,7 +40,7 @@ wijzigt niet de regels van de ander.
 
 ## 4. Actuele branches en PR's
 
-Peildatum: **2026-12-14 23:20Z**, `main` = `d13063d42a4db97d1b29adb6a65b79671672c87a`.
+Peildatum: **2026-12-14 23:29Z**, `main` = `50b9cbb7dab01974a33052007db172a4af5d8ee3`, productie = dezelfde commit.
 
 | Agent | Branch | PR | Squash-merge op `main` | Status |
 |---|---|---|---|---|
@@ -49,6 +49,7 @@ Peildatum: **2026-12-14 23:20Z**, `main` = `d13063d42a4db97d1b29adb6a65b79671672
 | Agent 2 | `freebuff/3bf727302c64121fb383f69f` | #396 (bewijsuitbreiding) | `d73ad9c04d4efd17c8bf351b74ad0a0fe4337562` | gemerged, CI groen (11 checks) |
 | Agent 2 | idem | #398 (rapport) | `634a97cae3099bfb52b1bee30ba4eb502775a635` | gemerged |
 | Agent 2 | idem | #399 (releasegegevens) | `d13063d42a4db97d1b29adb6a65b79671672c87a` | gemerged |
+| Agent 2 | idem | #401 (dit coördinatiebestand) | `50b9cbb7dab01974a33052007db172a4af5d8ee3` | gemerged, CI groen, productie gevalideerd |
 
 Er staat geen open PR van Agent 1 of Agent 2 open. Automatiseringsbranches
 (`automation/dual-market-*`, `automation/de-evidence-refresh`, `automation/affiliate-growth`)
@@ -207,6 +208,7 @@ Kennisbank (run `49409200743`, 0 eBay-calls): `READY`, 16 manifestbestanden, 4.7
 
 | Datum (UTC) | Agent | Wijziging | Bewijs |
 |---|---|---|---|
+| 2026-12-14 23:29 | Agent 2 (Wave 10D) | Coördinatiebestand en richtlijn 14 in `AGENTS.md` gemerged; productiecommit `50b9cbb`; productiestand ongewijzigd (3.574 / 13.650 / 7.545 / 3.755, overlay 128, 0 afgekeurd) | PR #401, deploy 23:28Z |
 | 2026-12-14 23:20 | Agent 2 (Wave 10D) | Bestand aangemaakt; Agent 1 en Agent 2, fasen, branches, bestandseigendom, beleid, resultaten, blokkades en afhankelijkheden vastgelegd | `main` = `d13063d`, PR #396/#398/#399 |
 | 2026-12-14 22:52 | Agent 1 (Fase 116) | Route A/B/C hersteld, 275 `READY`, 99 geactiveerd, 19 releases | PR #397 `fdeecec`, PR #400 `3f25d7d` |
 
