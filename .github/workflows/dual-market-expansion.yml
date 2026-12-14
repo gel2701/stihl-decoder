@@ -107,6 +107,7 @@ jobs:
           GITHUB_RUN_ID: ${{ github.run_id }}
           FORCE_RUN: ${{ inputs.force_run }}
           SKIP_LIVE_API: ${{ inputs.skip_live_api }}
+          BUDGET: ${{ inputs.budget || '1400' }}
           RECOVER_RUN_IDS: ${{ inputs.recover_run_ids }}
         run: node scripts/check_daily_ebay_run_guard.mjs
 
@@ -137,10 +138,10 @@ jobs:
           node scripts/github_app_token.mjs
 
       - name: Recover and deduplicate saved dual-market artifacts
-        if: steps.daily_guard.outputs.should_run == 'true' && inputs.recover_run_ids != '' && success()
+        if: steps.daily_guard.outputs.should_run == 'true' && steps.daily_guard.outputs.recover_run_ids != '' && success()
         env:
           GH_TOKEN: ${{ github.token }}
-          RECOVER_RUN_IDS: ${{ inputs.recover_run_ids }}
+          RECOVER_RUN_IDS: ${{ steps.daily_guard.outputs.recover_run_ids }}
         run: |
           set -Eeuo pipefail
           IFS=',' read -ra RUN_IDS <<< "$RECOVER_RUN_IDS"
@@ -163,9 +164,9 @@ jobs:
           done
 
       - name: Run Dual Market Affiliate Expansion (NL 1017AB + DE 10115)
-        if: steps.daily_guard.outputs.should_run == 'true'
+        if: steps.daily_guard.outputs.should_run == 'true' && steps.daily_guard.outputs.mode != 'RECOVERY' && steps.daily_guard.outputs.mode != 'PUBLICATION_RECOVERY'
         run: |
-          if [ "${{ inputs.skip_live_api }}" = "true" ] || [ "${{ inputs.budget || '1400' }}" = "0" ]; then
+          if [ "${{ steps.daily_guard.outputs.skip_live_api }}" = "true" ] || [ "${{ inputs.budget || '1400' }}" = "0" ]; then
             echo "Skipping live eBay Browse API calls (audit/recovery-only mode; quota preserved)."
             node scripts/dual_market_affiliate_expansion.mjs
           else
@@ -206,6 +207,28 @@ jobs:
             cat output/dual-market/DAILY_COMMERCIAL_REPORT.md >> "$GITHUB_STEP_SUMMARY"
           fi
 
+      - name: Record durable daily run outcome for this quota window
+        id: outcome
+        if: steps.daily_guard.outputs.should_run == 'true'
+        run: |
+          set -Eeuo pipefail
+          MODE="${{ steps.daily_guard.outputs.mode }}"
+          if [ "$MODE" = "RECOVERY" ] || [ "$MODE" = "PUBLICATION_RECOVERY" ]; then
+            OUTCOME="RECOVERY_ONLY"
+          elif [ "$MODE" = "AUDIT" ]; then
+            OUTCOME="AUDIT_ONLY"
+          else
+            NEW_OFFERS=0
+            if [ -f output/dual-market/DUAL_MARKET_REPORT.json ]; then
+              NEW_OFFERS=$(node -e "const r=require('./output/dual-market/DUAL_MARKET_REPORT.json');const b=r.ebay_before?.total??0;const a=r.ebay_after?.total??b;console.log(Math.max(0,a-b))")
+            fi
+            if [ "${NEW_OFFERS:-0}" -gt 0 ]; then OUTCOME="RELEASE_PENDING"; else OUTCOME="COMMERCIAL_RUN_COMPLETED_NO_NEW_OFFERS"; fi
+          fi
+          node scripts/record_ebay_daily_run_outcome.mjs \
+            --outcome="$OUTCOME" \
+            --mode="$MODE" \
+            --reason="${{ steps.daily_guard.outputs.reason }}"
+
       - name: Validate affiliate consistency, DE contracts & dual-market gates
         if: steps.daily_guard.outputs.should_run == 'true'
         run: |
@@ -234,7 +257,7 @@ jobs:
         run: node scripts/github_app_token.mjs
 
       - name: Open PR with lossless rebase & optional post-CI autonomous release (No Codex Review)
-        if: steps.daily_guard.outputs.should_run == 'true' && (github.event_name == 'schedule' || inputs.create_pr) && success()
+        if: steps.daily_guard.outputs.should_run == 'true' && steps.daily_guard.outputs.mode != 'AUDIT' && (github.event_name == 'schedule' || inputs.create_pr) && success()
         env:
           APP_TOKEN: ${{ steps.app_token_release.outputs.token || steps.app_token.outputs.token }}
           PAT_TOKEN: ${{ secrets.AUTONOMOUS_PR_TOKEN }}
@@ -246,8 +269,15 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git checkout -b "$BRANCH"
+            if git diff --quiet -- data/affiliate/ebay_offers.json; then
+              TITLE="chore(ebay): dagrun-resultaat ${GITHUB_RUN_NUMBER} vastgelegd"
+              COMMIT_MSG="chore(ebay): dagrun-resultaat vastgelegd (#${GITHUB_RUN_NUMBER})"
+            else
+              TITLE="feat(dual-market): NL + DE international delivery expansion (#${GITHUB_RUN_NUMBER})"
+              COMMIT_MSG="feat(dual-market): expand ACTIVE offers across NL (1017AB) and DE (10115) (#${GITHUB_RUN_NUMBER})"
+            fi
             git add data/affiliate/ output/dual-market/
-            git commit -m "feat(dual-market): expand ACTIVE offers across NL (1017AB) and DE (10115) (#${GITHUB_RUN_NUMBER})"
+            git commit -m "$COMMIT_MSG"
 
             # Losslessly reconcile if parallel affiliate PRs updated main during this run
             git fetch origin main
@@ -287,7 +317,7 @@ jobs:
                 if PR_URL=$(gh pr create \
                   --base main \
                   --head "$BRANCH" \
-                  --title "feat(dual-market): NL + DE international delivery expansion (#${GITHUB_RUN_NUMBER})" \
+                  --title "$TITLE" \
                   --body "$PR_BODY"); then
                   PR_NUMBER=$(echo "$PR_URL" | grep -oE '[0-9]+$' || true)
                   break
@@ -339,7 +369,7 @@ jobs:
       - name: Log idempotent daily skip
         if: steps.daily_guard.outputs.should_run != 'true'
         run: |
-          echo "Skipped duplicate run cleanly: ${{ steps.daily_guard.outputs.reason }}"
+          echo "Skipped without spending quota: ${{ steps.daily_guard.outputs.reason }} (mode: ${{ steps.daily_guard.outputs.mode }})"
           if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
             echo "## Dual Market Daily Expansion — Skipped (${{ steps.daily_guard.outputs.reason }})" >> "$GITHUB_STEP_SUMMARY"
           fi

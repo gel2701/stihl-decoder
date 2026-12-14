@@ -172,7 +172,7 @@ test('Wave 10A §5: priority scoring orders uncovered & READY_FOR_ACTIVATION ahe
     product_title: 'Rotary 1110 400 7005 filter',
     brand: 'Rotary',
     delivery_status: 'SHIPS',
-    delivery_evidence: 'Bezorging morgen'
+    delivery_evidence: 'Bezorging morgen. Bezorgen in Nederland'
   };
   const readyUncovered = {
     part_number: '00009302246',
@@ -181,7 +181,7 @@ test('Wave 10A §5: priority scoring orders uncovered & READY_FOR_ACTIVATION ahe
     product_title: 'Rotary 0000 930 2246 maaidraad',
     brand: 'Rotary',
     delivery_status: 'SHIPS',
-    delivery_evidence: 'Bezorging morgen',
+    delivery_evidence: 'Bezorging morgen. Bezorgen in Nederland',
     independent_evidence_url: 'https://www.sparepartsworld.co.uk/test/P1'
   };
   const { key: keyDisc } = enqueueCandidate(queue, discoveredCovered, { now });
@@ -223,7 +223,7 @@ test('Wave 10A §5: runAmazonContinuousCycle supports bounded batchSize while co
       brand: 'Rotary',
       manufacturer_part_number: '1123 030 2016',
       delivery_status: 'SHIPS',
-      delivery_evidence: 'Bezorging morgen',
+      delivery_evidence: 'Bezorging morgen. Bezorgen in Nederland',
       independent_evidence_url: 'https://www.sparepartsworld.co.uk/test/1'
     };
     const c2 = { ...c1, asin: 'B0BATCH002' };

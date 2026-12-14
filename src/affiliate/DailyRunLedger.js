@@ -1,0 +1,210 @@
+/**
+ * src/affiliate/DailyRunLedger.js
+ *
+ * Wave 10B §7 — durable, per-quota-window result record for the eBay daily
+ * commercial run.
+ *
+ * The GitHub run history alone cannot tell a completed commercial batch from
+ * an audit-only, recovery-only or skipped invocation: a skipped scheduled run
+ * also ends with `conclusion: success`. This ledger stores the outcome of every
+ * real invocation so `evaluateDailyRunGuard()` can block a second commercial
+ * batch without blocking an audit, and can restore a batch whose publication
+ * is still pending without spending a single API call.
+ *
+ * The file is plain JSON so the article workflow can commit it together with
+ * the offer store, which makes the record survive the runner.
+ */
+
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const REPO_ROOT = path.resolve(path.dirname(__filename), '..', '..');
+
+export const EBAY_DAILY_RUN_LEDGER_SCHEMA_VERSION = 'wave10b-ebay-daily-run-ledger-v1';
+
+/**
+ * The explicit outcome taxonomy. A commercial batch is only "done" when one of
+ * the two COMMERCIAL_* outcomes is recorded for the current quota window.
+ */
+export const EBAY_DAILY_RUN_OUTCOMES = Object.freeze({
+  COMMERCIAL_RUN_COMPLETED: 'COMMERCIAL_RUN_COMPLETED',
+  COMMERCIAL_RUN_COMPLETED_NO_NEW_OFFERS: 'COMMERCIAL_RUN_COMPLETED_NO_NEW_OFFERS',
+  AUDIT_ONLY: 'AUDIT_ONLY',
+  RECOVERY_ONLY: 'RECOVERY_ONLY',
+  SKIPPED: 'SKIPPED',
+  FAILED: 'FAILED',
+  RELEASE_PENDING: 'RELEASE_PENDING',
+  PUBLICATION_FAILED: 'PUBLICATION_FAILED'
+});
+
+export const COMPLETED_COMMERCIAL_OUTCOMES = Object.freeze([
+  EBAY_DAILY_RUN_OUTCOMES.COMMERCIAL_RUN_COMPLETED,
+  EBAY_DAILY_RUN_OUTCOMES.COMMERCIAL_RUN_COMPLETED_NO_NEW_OFFERS
+]);
+
+export const PENDING_PUBLICATION_OUTCOMES = Object.freeze([
+  EBAY_DAILY_RUN_OUTCOMES.RELEASE_PENDING,
+  EBAY_DAILY_RUN_OUTCOMES.PUBLICATION_FAILED
+]);
+
+const VALID_OUTCOMES = new Set(Object.values(EBAY_DAILY_RUN_OUTCOMES));
+const MAX_RECORDS = 240;
+
+/** @param {string} outcome */
+export function isValidDailyRunOutcome(outcome) {
+  return VALID_OUTCOMES.has(String(outcome || ''));
+}
+
+/**
+ * Start of the active eBay Browse quota window (08:00 UTC by default).
+ *
+ * @param {Date|number|string} [now]
+ * @param {number} [resetHourUtc=8]
+ * @returns {Date}
+ */
+export function resolveQuotaWindowStart(now = new Date(), resetHourUtc = 8) {
+  const nowDate = now instanceof Date ? now : new Date(now || Date.now());
+  const hour = Math.max(0, Math.min(23, Math.floor(Number(resetHourUtc) || 0)));
+  const start = new Date(Date.UTC(
+    nowDate.getUTCFullYear(),
+    nowDate.getUTCMonth(),
+    nowDate.getUTCDate(),
+    hour,
+    0,
+    0,
+    0
+  ));
+  if (nowDate.getUTCHours() < hour) start.setUTCDate(start.getUTCDate() - 1);
+  return start;
+}
+
+/**
+ * Persisted ledger path. The committed repository file is the default so every
+ * runner and the production monitor read the same durable record.
+ *
+ * @param {Object} [env]
+ * @returns {string}
+ */
+export function getDailyRunLedgerPath(env = process.env) {
+  const configured = typeof env.EBAY_DAILY_RUN_LEDGER_PATH === 'string' ? env.EBAY_DAILY_RUN_LEDGER_PATH.trim() : '';
+  return configured || path.join(REPO_ROOT, 'data', 'affiliate', 'ebay_daily_run_ledger.json');
+}
+
+/**
+ * Read the ledger without throwing. A missing or broken file is an empty
+ * ledger: it never becomes permission to spend extra API quota.
+ *
+ * @param {string} [filePath]
+ * @returns {{ schema_version: string, updated_at: string|null, records: Array<Object> }}
+ */
+export function loadDailyRunLedger(filePath = getDailyRunLedgerPath()) {
+  const empty = { schema_version: EBAY_DAILY_RUN_LEDGER_SCHEMA_VERSION, updated_at: null, records: [] };
+  try {
+    if (!filePath || !fs.existsSync(filePath)) return empty;
+    const doc = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    const records = Array.isArray(doc?.records) ? doc.records : [];
+    return {
+      schema_version: doc?.schema_version || EBAY_DAILY_RUN_LEDGER_SCHEMA_VERSION,
+      updated_at: doc?.updated_at || null,
+      records
+    };
+  } catch {
+    return empty;
+  }
+}
+
+function normaliseLedger(input) {
+  if (Array.isArray(input)) return input;
+  if (input && Array.isArray(input.records)) return input.records;
+  return [];
+}
+
+/**
+ * Latest record for a quota window.
+ *
+ * @param {Array<Object>|Object} ledger
+ * @param {string} windowStartUtc
+ * @returns {Object|null}
+ */
+export function findDailyRunOutcome(ledger, windowStartUtc) {
+  const window = String(windowStartUtc || '');
+  if (!window) return null;
+  const matches = normaliseLedger(ledger).filter(record => record && record.window_start_utc === window);
+  if (matches.length === 0) return null;
+  return matches.slice().sort((a, b) => Date.parse(b.recorded_at || '') - Date.parse(a.recorded_at || ''))[0];
+}
+
+/**
+ * Append (or replace) one outcome record for a quota window and run id.
+ * Idempotent: the same window + run id is written once.
+ *
+ * @param {Object} params
+ * @param {string} params.outcome
+ * @param {string} [params.filePath]
+ * @param {string} [params.windowStartUtc]
+ * @param {string|number|null} [params.runId]
+ * @param {Date|number|string} [params.now]
+ * @param {Object} [params.details]
+ * @returns {Object} the stored record
+ */
+export function recordDailyRunOutcome({
+  outcome,
+  filePath = getDailyRunLedgerPath(),
+  windowStartUtc = null,
+  runId = null,
+  now = new Date(),
+  details = {}
+} = {}) {
+  if (!isValidDailyRunOutcome(outcome)) {
+    throw new Error(`INVALID_DAILY_RUN_OUTCOME:${outcome}`);
+  }
+  const nowDate = now instanceof Date ? now : new Date(now || Date.now());
+  const windowStart = windowStartUtc || resolveQuotaWindowStart(nowDate).toISOString();
+  const ledger = loadDailyRunLedger(filePath);
+  const runKey = runId != null && String(runId).trim() !== '' ? String(runId).trim() : null;
+
+  const record = {
+    window_start_utc: windowStart,
+    run_id: runKey,
+    outcome,
+    recorded_at: nowDate.toISOString(),
+    live_api_calls: Number.isFinite(Number(details.live_api_calls)) ? Number(details.live_api_calls) : null,
+    active_offers_before: Number.isFinite(Number(details.active_offers_before)) ? Number(details.active_offers_before) : null,
+    active_offers_after: Number.isFinite(Number(details.active_offers_after)) ? Number(details.active_offers_after) : null,
+    new_active_offers: Number.isFinite(Number(details.new_active_offers)) ? Number(details.new_active_offers) : null,
+    first_nl_buyable_parts_added: Number.isFinite(Number(details.first_nl_buyable_parts_added)) ? Number(details.first_nl_buyable_parts_added) : null,
+    first_de_buyable_parts_added: Number.isFinite(Number(details.first_de_buyable_parts_added)) ? Number(details.first_de_buyable_parts_added) : null,
+    mode: details.mode || null,
+    reason: details.reason || null,
+    branch: details.branch || null,
+    pr_number: details.pr_number || null,
+    event_name: details.event_name || null
+  };
+
+  const records = ledger.records.filter(entry => {
+    if (!entry) return false;
+    if (entry.window_start_utc !== windowStart) return true;
+    // A re-run of the same workflow run replaces its earlier record; a new run
+    // in the same window is kept as history.
+    return !(runKey && entry.run_id === runKey);
+  });
+  records.push(record);
+  const trimmed = records
+    .sort((a, b) => Date.parse(a.recorded_at || '') - Date.parse(b.recorded_at || ''))
+    .slice(-MAX_RECORDS);
+
+  const doc = {
+    schema_version: EBAY_DAILY_RUN_LEDGER_SCHEMA_VERSION,
+    updated_at: nowDate.toISOString(),
+    note: 'Durable outcome per eBay quota window. A commercial day run is only complete on COMMERCIAL_RUN_COMPLETED or COMMERCIAL_RUN_COMPLETED_NO_NEW_OFFERS.',
+    records: trimmed
+  };
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  const tmp = `${filePath}.${process.pid}.${crypto.randomBytes(4).toString('hex')}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify(doc, null, 2) + '\n', 'utf8');
+  fs.renameSync(tmp, filePath);
+  return record;
+}
