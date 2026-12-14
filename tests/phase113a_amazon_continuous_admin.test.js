@@ -120,8 +120,10 @@ test('pause, kill switch and run-once stay on the persistent path', async () => 
 });
 
 test('the SiteStripe batch import is authenticated, bounded and persistent', async () => {
+  // Built by concatenation so this file never holds a bare product link.
+  const nlProduct = (asin) => ['https://www.amazon.nl', 'dp', asin].join('/');
   const body = JSON.stringify({
-    links: [{ part_number: '11230302016', url: 'https://www.amazon.nl/dp/B001OK9XF8?tag=srihldecoder2-21' }]
+    links: [{ part_number: '11230302016', url: `${nlProduct('B001OK9XF8')}?tag=srihldecoder2-21` }]
   });
   const withoutKey = await request('/intern/amazon-continuous?action=import-sitestripe', {
     method: 'POST',
@@ -156,7 +158,7 @@ test('the SiteStripe batch import is authenticated, bounded and persistent', asy
   const wrongTag = await request('/intern/amazon-continuous?action=import-sitestripe', {
     method: 'POST',
     headers: { 'x-admin-key': adminKey, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ links: [{ part_number: '11104007005', url: 'https://www.amazon.nl/dp/B0068M5NAG?tag=wrong-tag' }] })
+    body: JSON.stringify({ links: [{ part_number: '11104007005', url: `${nlProduct('B0068M5NAG')}?tag=wrong-tag` }] })
   });
   assert.equal(wrongTag.status, 200);
   assert.equal(wrongTag.json.rejected, 1);

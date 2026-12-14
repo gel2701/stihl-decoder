@@ -14,25 +14,25 @@
     "PHASE59F1_ACTIVATION_CANDIDATES.json",
     "PHASE60_1_VERIFIED_OFFERS.json"
   ],
-  "input_fingerprint": "9147f43858be8a2b301d22d06e6f9f5667a6d0d8edc5030c42c84eef272592cc",
+  "input_fingerprint": "01f3be2da30faacd739d2cf36f628b45c4225ecb109a7449de58517bdc29799f",
   "batch_size": 25,
   "counts": {
     "parts": 250,
     "unique_parts": 250,
-    "active_existing_verified": 105,
+    "active_existing_verified": 106,
     "new_verified": 0,
     "permitted_searches_performed": 0,
-    "unique_asins": 106,
-    "unique_mappings": 108,
+    "unique_asins": 107,
+    "unique_mappings": 109,
     "part_statuses": {
-      "VERIFIED": 105,
+      "VERIFIED": 106,
       "STAGED": 0,
       "REJECTED": 1,
-      "RESEARCH_REQUIRED": 144,
+      "RESEARCH_REQUIRED": 143,
       "NO_CANDIDATE": 0
     },
     "candidate_mappings": {
-      "VERIFIED": 105,
+      "VERIFIED": 106,
       "STAGED": 1,
       "REJECTED": 2
     },
@@ -68,7 +68,7 @@
       "Luxuyvarna": 1,
       "MCHNIC": 3,
       "MaxPower": 1,
-      "Moliuoly": 2,
+      "Moliuoly": 3,
       "MospdyGear": 1,
       "Mtanlo": 1,
       "Niterra Co., Ltd. (NGK Spark Plugs)": 3,
@@ -106,7 +106,7 @@
       "vhbw": 1
     },
     "marketplaces": {
-      "amazon.nl": 108
+      "amazon.nl": 109
     },
     "categories": {
       "antivibratie": 9,
@@ -2458,18 +2458,52 @@
       "search_profile": {
         "query": "STIHL 4140 358 7702 Stihl 41403587702 Fuel Hose For FS38 FS45 FS55 FS100 FS130 KM55 KM100",
         "marketplace": "amazon.nl",
-        "research_required": true,
+        "research_required": false,
         "searches_performed": 0
       },
       "catalog_sources": [
         "sparepartsworld",
         "ghs"
       ],
-      "candidates": [],
-      "status": "RESEARCH_REQUIRED",
-      "activation_state": "INACTIVE",
-      "research_status": "RESEARCH_REQUIRED",
-      "current_link_type": "SEARCH_FALLBACK",
+      "candidates": [
+        {
+          "asin": "B0HLK6SM8Z",
+          "marketplace": "amazon.nl",
+          "status": "VERIFIED",
+          "activation_state": "ACTIVE",
+          "research_status": "EXISTING_REGISTRY_VERIFIED",
+          "source": "data/affiliate/verified_amazon_registry.json",
+          "source_timestamp": "2026-11-17",
+          "manufacturer": "Moliuoly",
+          "manufacturer_part_number": "4140 358 7702",
+          "ean_gtin": null,
+          "package_quantity": 1,
+          "evidence_sources": [
+            {
+              "type": "AMAZON_PRODUCT_PAGE",
+              "url": "https://www.amazon.nl/dp/B0HLK6SM8Z",
+              "title": "Brandstofleiding met filter vervanging voor Stihl FS45 FS46 FS55 FS55R FS38 bosmaaier, geschikt voor onderdeelnummer 4140-358-7702",
+              "claim": "Live amazon.nl-vermelding B0HLK6SM8Z toont \"Brandstofleiding met filter vervanging voor Stihl FS45 FS46 FS55 FS55R FS38 bosmaaier, geschikt voor onderdeelnummer 4140-358-7702\" met STIHL-nummer 4140 358 7702; verzending naar Nederlands afleveradres gecontroleerd op 2026-11-17.",
+              "checked_at": "2026-11-17T00:04:17.770Z",
+              "delivery_to_nl": true,
+              "seller_byline": "Merk: Moliuoly"
+            },
+            {
+              "type": "EXTERNAL_PARTS_CATALOG",
+              "url": "https://www.lsengineers.co.uk/catalogsearch/result/?q=4140%20358%207702",
+              "title": "STIHL 4140 358 7702 Catalog Reference",
+              "claim": "Onafhankelijke canonieke onderdelencatalogus bevestigt STIHL-nummer 4140 358 7702.",
+              "checked_at": "2026-11-17T00:04:17.770Z"
+            }
+          ],
+          "gate_1": "PASS",
+          "gate_2": "PASS"
+        }
+      ],
+      "status": "VERIFIED",
+      "activation_state": "ACTIVE",
+      "research_status": "EXISTING_REGISTRY_VERIFIED",
+      "current_link_type": "EXISTING_ACTIVE_REGISTRY_LINK",
       "search_fallback_url": "https://www.amazon.nl/s?k=STIHL%204140%20358%207702&tag=srihldecoder2-21"
     },
     {
