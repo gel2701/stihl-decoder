@@ -235,8 +235,14 @@ buyer would not receive the single part.
 ```bash
 curl -s -X POST \
   -H "x-admin-key: $ADMIN_AUDIT_KEY" \
-  'https://www.stihldecoder.nl/intern/amazon-continuous?action=activate-released&approval=PHASE115-OWNER-RELEASE-2026-12-14'
+  'https://www.stihldecoder.nl/intern/amazon-continuous?action=activate-released&release=115a&approval=PHASE115-OWNER-RELEASE-2026-12-14'
 ```
+
+`release=<name>` selects `data/affiliate/amazon_owner_release_<name>.json`. The
+name must match `[a-z0-9][a-z0-9_-]{0,30}`; without it the 113D document stays
+the default. The selector grants nothing by itself: the approval id in the
+request must still equal the id inside the selected document, and
+`AMAZON_OWNER_RELEASE_PATH` still overrides both.
 
 Same rules as phase 113D: every candidate is re-evaluated, the batch is capped
 at 15, the kill switch stops it, and only the runtime overlay is written.

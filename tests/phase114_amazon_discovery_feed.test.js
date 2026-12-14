@@ -16,7 +16,7 @@ import {
   collectAmazonActiveOfferSet,
   countActiveAmazonOffers
 } from '../src/affiliate/AmazonActiveOfferSet.js';
-import { buildContinuousOffer, loadOwnerRelease, RELEASED_ACTIVATION_MAX } from '../src/affiliate/AmazonContinuousEngine.js';
+import { buildContinuousOffer, loadOwnerRelease, resolveOwnerReleasePath, runReleasedActivation, RELEASED_ACTIVATION_MAX } from '../src/affiliate/AmazonContinuousEngine.js';
 import { ARCHIVE_PHASES, readEvidenceArchiveSource } from '../src/affiliate/AmazonContinuousSources.js';
 import { importSiteStripeBatch, SITESTRIPE_BATCH_MAX } from '../src/affiliate/AmazonSiteStripeIntake.js';
 import { buildAmazonGrowthReport } from '../src/affiliate/AmazonGrowthReport.js';
@@ -342,4 +342,16 @@ test('the phase 115 owner release is bounded, unique and free of set titles', ()
       'no released title names a quantity or a set'
     );
   }
+});
+
+test('an owner release selector is whitelisted and anything else fails closed', async () => {
+  assert.match(resolveOwnerReleasePath({}, '115a'), /amazon_owner_release_115a\.json$/);
+  assert.match(resolveOwnerReleasePath({}, ''), /amazon_owner_release_113d\.json$/);
+  assert.equal(resolveOwnerReleasePath({}, '../escape'), '');
+  assert.equal(resolveOwnerReleasePath({}, 'a/b'), '');
+  assert.equal(resolveOwnerReleasePath({}, 'has space'), '');
+
+  const result = await runReleasedActivation({ approvalId: 'NOT-RELEASED', releaseName: 'does-not-exist', dryRun: true });
+  assert.equal(result.applied, false);
+  assert.equal(result.reason, 'OWNER_RELEASE_MISSING_OR_INVALID');
 });
