@@ -48,7 +48,7 @@ De opdracht splitst het werk in twee agents. Deze wave heeft zich aan die grens 
 
 | Onderdeel | Eigenaar | Wat Wave 10D deed |
 |---|---|---|
-| `AMAZON_LISTING_COMPATIBLE`, `TwoGateVerifier`, centrale matchingregels | Fase 116 | **niet gewijzigd** |
+| `AMAZON_LISTING_COMPATIBLE`, `TwoGateVerifier`, centrale matchingregels | Fase 116 | **niet gewijzigd** (Fase 116 is om 22:56Z alsnog gemerged: PR #397, `fdeecec`) |
 | Herbeoordeling van de 184 bijna-kandidaten | Fase 116 | niet opnieuw uitgevoerd; wel aanvullend bewijs geleverd |
 | De 29 runtime-overlay-aanbiedingen | Fase 116 | niet opgeschort, niet gewijzigd |
 | Eigenaarreleases (max. 15) | bestaande procedure | geen nieuw releasedocument gemaakt |
@@ -315,9 +315,13 @@ tegenover elkaar weggezet.
 
 ## 12. Resterende blokkades
 
-1. **Fase 116 is niet gemerged.** `main` bevat Wave 10C plus Fase 115/115B. Zolang
-   `AMAZON_LISTING_COMPATIBLE` niet is hersteld, activeert geen enkele kandidaat, ook niet
-   met een alternatief ASIN.
+1. **Fase 116 is ná deze meting gemerged.** Op het moment van meten en van de eerste merge
+   bevatte `main` Wave 10C plus Fase 115/115B, zonder `AMAZON_LISTING_COMPATIBLE`. Om
+   22:56Z is PR #397 (`fdeecec`) gemerged en staat het praktische matchingbeleid (Route A/B)
+   wel op `main`. De meting in dit rapport is dus gedaan onder de regels van vóór die merge;
+   de herbeoordeling van de 338 rijen is nu werk voor de eigenaar van Fase 116.
+   Zonder beheerstoegang tot Render kan deze wave geen eigenaarrelease uitvoeren; de
+   activatie zelf blijft dus open.
 2. **Geen Amazon Creators API-referenties.** Zonder `AMAZON_CREATORS_CLIENT_ID` en
    `AMAZON_CREATORS_CLIENT_SECRET` komt er geen nieuwe ASIN bij.
 3. **Geen waargenomen fabrikantonderdeelnummer in 9.016 rijen.** Dit is het grootste
