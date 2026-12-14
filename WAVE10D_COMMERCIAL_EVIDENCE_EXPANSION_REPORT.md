@@ -48,7 +48,7 @@ De opdracht splitst het werk in twee agents. Deze wave heeft zich aan die grens 
 
 | Onderdeel | Eigenaar | Wat Wave 10D deed |
 |---|---|---|
-| `AMAZON_LISTING_COMPATIBLE`, `TwoGateVerifier`, centrale matchingregels | Fase 116 | **niet gewijzigd** |
+| `AMAZON_LISTING_COMPATIBLE`, `TwoGateVerifier`, centrale matchingregels | Fase 116 | **niet gewijzigd** (Fase 116 is om 22:56Z alsnog gemerged: PR #397, `fdeecec`) |
 | Herbeoordeling van de 184 bijna-kandidaten | Fase 116 | niet opnieuw uitgevoerd; wel aanvullend bewijs geleverd |
 | De 29 runtime-overlay-aanbiedingen | Fase 116 | niet opgeschort, niet gewijzigd |
 | Eigenaarreleases (max. 15) | bestaande procedure | geen nieuw releasedocument gemaakt |
@@ -311,13 +311,22 @@ matchingbeleid van Fase 116 en op de bestaande eigenaarrelease (max. 15), en de 
 is nooit door zijn cron gestart. Wave 10D heeft daar niets aan verzonnen en niets
 tegenover elkaar weggezet.
 
+**Nagemeten om 23:12Z, na de merge van Fase 116 (PR #397 en #400):** Amazon staat op
+**3.574** ACTIVE (was 3.475) en de overlay op **128** aanbiedingen. Die +99 zijn activaties
+van de Fase 116-agent, niet van Wave 10D; ze staan hier alleen zodat de nulstand van deze
+wave niet met de latere stand wordt verward. NL (7.545) en DE (3.755) zijn gelijk gebleven.
+
 ---
 
 ## 12. Resterende blokkades
 
-1. **Fase 116 is niet gemerged.** `main` bevat Wave 10C plus Fase 115/115B. Zolang
-   `AMAZON_LISTING_COMPATIBLE` niet is hersteld, activeert geen enkele kandidaat, ook niet
-   met een alternatief ASIN.
+1. **Fase 116 is ná deze meting gemerged.** Op het moment van meten en van de eerste merge
+   bevatte `main` Wave 10C plus Fase 115/115B, zonder `AMAZON_LISTING_COMPATIBLE`. Om
+   22:56Z is PR #397 (`fdeecec`) gemerged en staat het praktische matchingbeleid (Route A/B)
+   wel op `main`. De meting in dit rapport is dus gedaan onder de regels van vóór die merge;
+   de herbeoordeling van de 338 rijen is nu werk voor de eigenaar van Fase 116.
+   Zonder beheerstoegang tot Render kan deze wave geen eigenaarrelease uitvoeren; de
+   activatie zelf blijft dus open.
 2. **Geen Amazon Creators API-referenties.** Zonder `AMAZON_CREATORS_CLIENT_ID` en
    `AMAZON_CREATORS_CLIENT_SECRET` komt er geen nieuwe ASIN bij.
 3. **Geen waargenomen fabrikantonderdeelnummer in 9.016 rijen.** Dit is het grootste
@@ -345,6 +354,9 @@ tegenover elkaar weggezet.
 | Deploy | `d73ad9c`, `/api/version` meldt dezelfde commit |
 | Productie na deploy (22:35Z) | Amazon 3.475 (NL 1.638 / DE 1.837), 2.173 unieke Amazon-onderdelen, overlay 29 met `overlay_rejected: 0`, eBay 13.650, NL 7.545, DE 3.755 |
 | Kennisbankrun | `49409200743` — success, 0 eBay-calls |
+| Docs-PR | #398, squash `634a97cae3099bfb52b1bee30ba4eb502775a635` |
+| Deploy na het rapport | `634a97c`, `/api/version` meldt dezelfde commit om 22:46Z |
+| Productie na het rapport (22:46Z) | gelijk: 3.475 Amazon, 13.650 eBay, 7.545 NL, 3.755 DE, overlay 29 met `overlay_rejected: 0`, `/database-monitor/` HTTP 200 |
 
 Gerichte lokale tests: `node --check` op beide nieuwe bestanden,
 `tests/wave10d_commercial_evidence_expansion.test.js` (7 tests),
