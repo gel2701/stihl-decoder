@@ -78,6 +78,18 @@ const rows = ready.map(item => {
     archive_path: item.archive_path
   };
 
+  const deliveryText = String(candidate.delivery_evidence || '');
+  const hasNlDeliveryOnDe = candidate.marketplace === 'amazon.de'
+    && candidate.cannotShipNl !== true
+    && candidate.ships_to_nl !== false
+    && (candidate.ships_to_nl === true || /bezorgen\s+in\s+nederland|lieferung\s+nach\s+(?:den\s+)?niederlande|delivery\s+to\s+the\s+netherlands/i.test(deliveryText));
+  if (hasNlDeliveryOnDe) {
+    candidate.ships_to_nl = true;
+    candidate.shipping_evidence_url = `https://www.amazon.de/dp/${candidate.asin}`;
+    candidate.shipping_checked_at = item.checked_at || new Date(now).toISOString();
+  }
+  const hasDeDelivery = candidate.marketplace === 'amazon.de' && candidate.ships_to_de === true;
+
   const existing = registry.getOffer(candidate.part_number, candidate.marketplace, candidate.asin);
   const evaluation = evaluateAmazonCandidate({ candidate, registry, env, now });
 
@@ -91,8 +103,12 @@ const rows = ready.map(item => {
     blockers.push(...(evaluation.reasons.length ? evaluation.reasons : [`ENGINE_STATUS_${evaluation.status}`]));
   }
   if (!linkCheck.valid) blockers.push(...(linkCheck.errors || ['INVALID_AFFILIATE_LINK']).map(String));
-  if (String(candidate.delivery_status || '').toUpperCase() !== 'SHIPS') blockers.push('DELIVERY_EVIDENCE_MISSING');
-  if (candidate.marketplace === 'amazon.de' && !candidate.ships_to_nl) blockers.push('SHIPS_TO_NL_NOT_RECORDED');
+  if (String(candidate.delivery_status || '').toUpperCase() !== 'SHIPS' && !hasDeDelivery && !hasNlDeliveryOnDe) {
+    blockers.push('DELIVERY_EVIDENCE_MISSING');
+  }
+  if (candidate.marketplace === 'amazon.de' && !hasDeDelivery && !hasNlDeliveryOnDe) {
+    blockers.push('DE_OR_NL_DELIVERY_NOT_RECORDED');
+  }
 
   const candidateBlockers = blockers.filter(reason => reason !== 'ACTIVATION_DISABLED_BY_POLICY');
 

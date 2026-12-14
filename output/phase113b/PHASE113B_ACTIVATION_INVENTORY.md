@@ -1,6 +1,6 @@
 # Fase 113B — activatievoorraad van de READY-kandidaten
 
-Gemeten: 2026-12-14T03:51:38.971Z
+Gemeten: 2026-12-14T12:14:48.332Z
 
 Bron: `output/phase113a/phase113a_candidate_review.json`.
 
@@ -9,8 +9,8 @@ Bron: `output/phase113a/phase113a_candidate_review.json`.
 | Opnieuw gecontroleerd | 17 |
 | Unieke onderdelen | 16 |
 | Inmiddels al ACTIVE in de registry | 0 |
-| Volledig activeerbaar | 15 over 15 onderdelen |
-| Geblokkeerd door een productievoorwaarde | 2 |
+| Volledig activeerbaar | 17 over 16 onderdelen |
+| Geblokkeerd door een productievoorwaarde | 0 |
 
 Onderdelen met meer dan één kandidaat: 11236403200.
 
@@ -31,8 +31,8 @@ Onderdelen met meer dan één kandidaat: 11236403200.
 | 13 | 11237909900 | B005KQXL9Q | amazon.nl | PASS | NOT_IN_REGISTRY | aanwezig | SHIPS | ja | — |
 | 14 | 42411953501 | B083QQ5KCG | amazon.nl | PASS | NOT_IN_REGISTRY | aanwezig | SHIPS | ja | — |
 | 15 | 41801602000 | B082T28QD6 | amazon.nl | PASS | NOT_IN_REGISTRY | aanwezig | SHIPS | ja | — |
-| 16 | 11236403200 | B0CGF1XXF1 | amazon.de | PASS | NOT_IN_REGISTRY | aanwezig | SHIPS | nee | SHIPS_TO_NL_NOT_RECORDED |
-| 17 | 11334001350 | B08F7JDL36 | amazon.de | PASS | NOT_IN_REGISTRY | aanwezig | SHIPS | nee | SHIPS_TO_NL_NOT_RECORDED |
+| 16 | 11236403200 | B0CGF1XXF1 | amazon.de | PASS | NOT_IN_REGISTRY | aanwezig | SHIPS | ja | — |
+| 17 | 11334001350 | B08F7JDL36 | amazon.de | PASS | NOT_IN_REGISTRY | aanwezig | SHIPS | ja | — |
 
 Automatische activering staat uit. Deze lijst is alleen een voorraad: elke regel
 activeert pas na afzonderlijke vrijgave door de eigenaar en na een nieuwe

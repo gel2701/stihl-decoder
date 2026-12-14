@@ -113,19 +113,50 @@ function partNumbersInText(text) {
  * @param {Object} input
  * @returns {Object}
  */
+const MAX_GERMAN_EVIDENCE_AGE_MS = 30 * 24 * 60 * 60 * 1000;
+
+function hasConfirmedNlDeliveryOnDe(candidate) {
+  if (!candidate || candidate.cannotShipNl === true || candidate.ships_to_nl === false) return false;
+  const statusStr = String(candidate.shipping_to_nl_status || '').toUpperCase();
+  if (statusStr === 'DOES_NOT_SHIP_TO_NL' || statusStr === 'SHIPPING_REJECTED') return false;
+  const deliveryText = String(candidate.delivery_evidence || candidate.shipping_evidence_description || '');
+  const explicitlyNl = candidate.ships_to_nl === true
+    || statusStr === 'SHIPS_TO_NL_CONFIRMED'
+    || /bezorgen\s+in\s+nederland|lieferung\s+nach\s+(?:den\s+)?niederlande|delivery\s+to\s+the\s+netherlands/i.test(deliveryText);
+  return explicitlyNl && Boolean(deliveryText || candidate.shipping_evidence_nl || candidate.shipping_evidence_url);
+}
+
+function hasFreshDeDelivery(candidate, nowMs) {
+  if (!candidate || candidate.ships_to_de === false) return false;
+  const statusDe = String(candidate.shipping_status_de || '').toUpperCase();
+  if (statusDe === 'DOES_NOT_SHIP_TO_DE' || statusDe === 'SHIPPING_REJECTED_DE') return false;
+  const confirmed = candidate.ships_to_de === true || statusDe === 'SHIPS_TO_DE_CONFIRMED';
+  if (!confirmed) return false;
+  const rawAt = candidate.last_shipping_verified_de
+    || candidate.shipping_checked_at_de
+    || (candidate.shipping_evidence_de && (candidate.shipping_evidence_de.confirmed_at || candidate.shipping_evidence_de.checked_at))
+    || null;
+  const parsedAt = Date.parse(rawAt || '');
+  if (!Number.isFinite(parsedAt)) return false;
+  return (nowMs - parsedAt) <= MAX_GERMAN_EVIDENCE_AGE_MS;
+}
+
 export function buildContinuousOffer(input) {
   const { candidate, brand, classification, partName, tag, now } = input;
+  const nowMs = Number(now) || Date.now();
   const formatted = `${candidate.part_number.slice(0, 4)} ${candidate.part_number.slice(4, 7)} ${candidate.part_number.slice(7)}`;
   const title = String(candidate.product_title || '').slice(0, 240);
   const marketplace = candidate.marketplace;
   const amazonUrl = `https://www.${marketplace}/dp/${candidate.asin}`;
   const independentUrl = candidate.independent_evidence_url || null;
+  const shippingUrl = candidate.shipping_evidence_url || amazonUrl;
+  const shippingCheckedAt = candidate.shipping_checked_at || candidate.checked_at || today(nowMs);
   const sources = [{
     type: 'AMAZON_PRODUCT_PAGE',
     url: amazonUrl,
     title: title.slice(0, 180) || `Amazon ${marketplace} listing ${candidate.asin}`,
     claim: `De ${marketplace}-vermelding ${candidate.asin} noemt het exacte STIHL-onderdeelnummer ${formatted} in titel of omschrijving.`,
-    retrieved_at: candidate.checked_at || new Date(now).toISOString()
+    retrieved_at: candidate.checked_at || new Date(nowMs).toISOString()
   }];
   if (independentUrl) {
     sources.push({
@@ -133,10 +164,16 @@ export function buildContinuousOffer(input) {
       url: independentUrl,
       title: candidate.independent_evidence_title || 'Independent STIHL parts catalog',
       claim: `Onafhankelijke onderdelencatalogus vermeldt STIHL-onderdeel ${formatted}`,
-      retrieved_at: candidate.independent_evidence_checked_at || new Date(now).toISOString()
+      retrieved_at: candidate.independent_evidence_checked_at || new Date(nowMs).toISOString()
     });
   }
-  return {
+
+  const nlConfirmed = marketplace === 'amazon.nl'
+    ? (candidate.cannotShipNl !== true && candidate.ships_to_nl !== false)
+    : hasConfirmedNlDeliveryOnDe(candidate);
+  const deConfirmed = marketplace === 'amazon.de' && hasFreshDeDelivery(candidate, nowMs);
+
+  const offer = {
     part_number: candidate.part_number,
     asin: candidate.asin,
     marketplace,
@@ -154,15 +191,46 @@ export function buildContinuousOffer(input) {
     asin_product_identity_proof: `De ${marketplace}-productpagina ${candidate.asin} noemt het exacte onderdeelnummer ${formatted} in een controleerbare producttitel of omschrijving.`,
     independent_evidence_url: independentUrl,
     verifiable_evidence_sources: sources,
-    verification_date: today(now),
+    verification_date: today(nowMs),
     verification_status: 'VERIFIED_EXACT_MATCH',
     verification_method: 'CONTINUOUS_EVIDENCE_ARCHIVE_REUSE',
-    shipping_to_nl_status: marketplace === 'amazon.nl' ? 'SHIPS_TO_NL_CONFIRMED' : (candidate.shipping_to_nl_status || 'SHIPPING_UNKNOWN'),
-    shipping_checked_at: today(now),
-    shipping_evidence_description: candidate.delivery_evidence || null,
+    ships_to_nl: nlConfirmed ? true : (candidate.ships_to_nl === false || candidate.cannotShipNl === true ? false : null),
+    shipping_to_nl_status: nlConfirmed
+      ? 'SHIPS_TO_NL_CONFIRMED'
+      : (candidate.ships_to_nl === false || candidate.cannotShipNl === true
+          ? 'DOES_NOT_SHIP_TO_NL'
+          : (candidate.shipping_to_nl_status || 'SHIPPING_UNKNOWN')),
+    shipping_checked_at: shippingCheckedAt,
+    shipping_evidence_url: nlConfirmed ? shippingUrl : (candidate.shipping_evidence_url || null),
+    shipping_evidence_description: candidate.delivery_evidence || candidate.shipping_evidence_description || null,
     package_type: 'Enkelstuks',
     status: 'READY_FOR_ACTIVATION'
   };
+
+  if (deConfirmed) {
+    const deVerifiedAt = candidate.last_shipping_verified_de
+      || candidate.shipping_checked_at_de
+      || candidate.shipping_evidence_de?.confirmed_at
+      || candidate.shipping_evidence_de?.checked_at
+      || shippingCheckedAt;
+    offer.ships_to_de = true;
+    offer.shipping_status_de = 'SHIPS_TO_DE_CONFIRMED';
+    offer.last_shipping_verified_de = deVerifiedAt;
+    offer.shipping_evidence_de = typeof candidate.shipping_evidence_de === 'object' && candidate.shipping_evidence_de
+      ? candidate.shipping_evidence_de
+      : {
+          source: 'CONTINUOUS_DELIVERY_EVIDENCE',
+          marketplace,
+          asin: candidate.asin,
+          url: amazonUrl,
+          delivery_text: candidate.delivery_evidence || null,
+          checked_at: deVerifiedAt,
+          confirmed: true,
+          confirmed_at: deVerifiedAt
+        };
+  }
+
+  return offer;
 }
 
 function rejectionReasons(errors = []) {
@@ -280,13 +348,26 @@ export function evaluateAmazonCandidate(input) {
   }
 
   const delivery = String(candidate.delivery_status || '').toUpperCase();
-  if (delivery !== 'SHIPS') {
-    return {
-      status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
-      reasons: [candidate.delivery_reason || 'MISSING_DELIVERY_PROOF'],
-      offer: null,
-      evidence: { delivery_status: delivery || null }
-    };
+  if (marketplace === 'amazon.nl') {
+    if (delivery !== 'SHIPS' || candidate.cannotShipNl === true || candidate.ships_to_nl === false) {
+      return {
+        status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
+        reasons: [candidate.delivery_reason || 'MISSING_DELIVERY_PROOF'],
+        offer: null,
+        evidence: { delivery_status: delivery || null, marketplace }
+      };
+    }
+  } else if (marketplace === 'amazon.de') {
+    const deOk = hasFreshDeDelivery(candidate, nowMs);
+    const nlOk = hasConfirmedNlDeliveryOnDe(candidate);
+    if (!deOk && !nlOk) {
+      return {
+        status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
+        reasons: [candidate.delivery_reason || 'MISSING_DE_OR_NL_DELIVERY_PROOF'],
+        offer: null,
+        evidence: { delivery_status: delivery || null, ships_to_de: Boolean(candidate.ships_to_de), ships_to_nl: Boolean(candidate.ships_to_nl), marketplace }
+      };
+    }
   }
 
   if (!candidate.independent_evidence_url) {
@@ -503,6 +584,8 @@ export async function runAmazonContinuousCycle(options = {}) {
   const overlayPath = options.overlayPath || getAmazonActiveOverlayPath(env);
   const lockPath = options.lockPath || path.join(path.dirname(queuePath), 'amazon_continuous.lock');
   const killSwitch = options.killSwitch === true || env.AMAZON_CONTINUOUS_KILL_SWITCH === 'true';
+  const rawBatchSize = options.batchSize ?? env.AMAZON_CONTINUOUS_BATCH_SIZE ?? 1;
+  const batchSize = Math.min(25, Math.max(1, Math.floor(Number(rawBatchSize) || 1)));
 
   const lock = acquireBatchLock(lockPath, { now: nowMs, batch_id: 'phase113_amazon_continuous', ttlMs: options.lockTtlMs });
   if (!lock.acquired) {
@@ -523,58 +606,89 @@ export async function runAmazonContinuousCycle(options = {}) {
       sourceSummary = ingested.ingested;
     }
 
-    const selection = selectNextCandidate(queue, {
-      now: nowMs,
-      dailyLimit: options.dailyLimit,
-      buyableParts: options.buyableParts,
-      priorityParts: options.priorityParts || readDiscoveryPriorityParts(),
-      killSwitch
-    });
-    if (!selection.item) {
-      recordCycleCompletion(queue, nowMs, { reason: selection.reason });
-      queue = saveAmazonQueue(queuePath, queue);
-      const status = buildAmazonQueueStatus(queue, { now: nowMs, productionActivationAllowed: isActivationAllowed(env) });
-      status.last_cycle_reason = selection.reason;
-      status.source_refresh = sourceSummary;
-      saveAmazonContinuousStatus(statusPath, status);
-      return { processed: 0, reason: selection.reason, status };
-    }
-
-    const item = selection.item;
     const registry = options.registry || new VerifiedOfferRegistry({
       productionActivationAllowed: isActivationAllowed(env),
-      registryPath: options.registryPath
+      registryPath: options.registryPath,
+      overlayPath
     });
     if (!options.registry && typeof registry.loadFromFile === 'function') {
-      try { registry.loadFromFile(); } catch { /* baseline absent: fail closed */ }
+      try { registry.loadFromFile(options.registryPath, { overlayPath }); } catch { /* baseline absent: fail closed */ }
     }
 
-    const evaluation = evaluateAmazonCandidate({ candidate: item.source_payload || {}, registry, env, now: nowMs });
-    let outcome = evaluation;
-    if (evaluation.status === AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION) {
-      outcome = { ...evaluation, ...activateContinuousOffer({ offer: evaluation.offer, registry, overlayPath, env, now: nowMs }) };
+    const batchResults = [];
+    let stopReason = null;
+    let consecutiveSourceErrors = 0;
+
+    for (let idx = 0; idx < batchSize; idx += 1) {
+      const stepNowMs = nowMs + idx;
+      const selection = selectNextCandidate(queue, {
+        now: stepNowMs,
+        dailyLimit: options.dailyLimit,
+        buyableParts: options.buyableParts,
+        priorityParts: options.priorityParts || readDiscoveryPriorityParts(),
+        killSwitch
+      });
+      if (!selection.item) {
+        stopReason = selection.reason;
+        break;
+      }
+
+      const item = selection.item;
+      const evaluation = evaluateAmazonCandidate({ candidate: item.source_payload || {}, registry, env, now: stepNowMs });
+      let outcome = evaluation;
+      if (evaluation.status === AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION) {
+        outcome = { ...evaluation, ...activateContinuousOffer({ offer: evaluation.offer, registry, overlayPath, env, now: stepNowMs }) };
+      }
+
+      recordCandidateResult(queue, item.key, outcome, { now: stepNowMs, by: 'phase113_engine' });
+      batchResults.push({
+        key: item.key,
+        part_number: item.part_number,
+        asin: item.asin,
+        marketplace: item.marketplace,
+        status: outcome.status,
+        reasons: (outcome.reasons || []).slice(0, 10)
+      });
+
+      if (outcome.status === AMAZON_QUEUE_STATUSES.SOURCE_UNAVAILABLE) {
+        consecutiveSourceErrors += 1;
+        if (consecutiveSourceErrors >= 3) {
+          stopReason = 'SOURCE_UNAVAILABLE_BACKOFF';
+          break;
+        }
+      } else {
+        consecutiveSourceErrors = 0;
+      }
     }
 
-    recordCandidateResult(queue, item.key, outcome, { now: nowMs, by: 'phase113_engine' });
-    recordCycleCompletion(queue, nowMs, { key: item.key, reason: null });
+    if (batchResults.length === 0) {
+      recordCycleCompletion(queue, nowMs, { reason: stopReason });
+      queue = saveAmazonQueue(queuePath, queue);
+      const status = buildAmazonQueueStatus(queue, { now: nowMs, productionActivationAllowed: isActivationAllowed(env) });
+      status.last_cycle_reason = stopReason;
+      status.last_batch_size = 0;
+      status.source_refresh = sourceSummary;
+      saveAmazonContinuousStatus(statusPath, status);
+      return { processed: 0, reason: stopReason, status };
+    }
+
+    const lastResult = batchResults[batchResults.length - 1];
+    recordCycleCompletion(queue, nowMs, { key: lastResult.key, reason: stopReason });
     queue = saveAmazonQueue(queuePath, queue);
     const status = buildAmazonQueueStatus(queue, { now: nowMs, productionActivationAllowed: isActivationAllowed(env) });
-    status.last_cycle_reason = null;
-    status.last_candidate = {
-      key: item.key,
-      part_number: item.part_number,
-      asin: item.asin,
-      marketplace: item.marketplace,
-      status: outcome.status,
-      reasons: (outcome.reasons || []).slice(0, 10)
-    };
+    status.last_cycle_reason = stopReason;
+    status.last_batch_size = batchResults.length;
+    status.last_candidate = lastResult;
+    status.last_batch = batchResults;
     status.source_refresh = sourceSummary;
     saveAmazonContinuousStatus(statusPath, status);
     return {
-      processed: 1,
-      key: item.key,
-      candidate_status: outcome.status,
-      reasons: outcome.reasons || [],
+      processed: batchResults.length,
+      key: lastResult.key,
+      candidate_status: lastResult.status,
+      reasons: lastResult.reasons,
+      batch_results: batchResults,
+      reason: stopReason,
       status
     };
   } finally {

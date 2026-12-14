@@ -111,6 +111,7 @@ export function collectAmazonActiveOfferSet(options = {}) {
 
   const overlayDoc = readJson(overlayPath);
   const overlayRows = Array.isArray(overlayDoc?.offers) ? overlayDoc.offers : [];
+  const acceptedOffers = [];
   let accepted = 0;
   let rejected = 0;
   let duplicates = 0;
@@ -145,6 +146,7 @@ export function collectAmazonActiveOfferSet(options = {}) {
       continue;
     }
     merged.set(key, row);
+    acceptedOffers.push(row);
     accepted += 1;
   }
 
@@ -155,6 +157,7 @@ export function collectAmazonActiveOfferSet(options = {}) {
     baseline_offers: baseline,
     overlay_records: overlayRows.length,
     overlay_accepted: accepted,
+    overlay_offers: acceptedOffers,
     overlay_rejected: rejected,
     overlay_rejected_reasons: rejectedReasons.slice(0, 50),
     duplicate_keys: duplicates,

@@ -41,7 +41,7 @@ export const RUNNABLE_STATUSES = new Set([
 /** Commercial priority models from the GSC work queue (Phase 105). */
 export const GSC_PRIORITY_MODELS = Object.freeze(['MS 201', 'MS 261', 'MS 880', 'FS 90', 'MS 200']);
 
-export const DEFAULT_DAILY_LIMIT = 200;
+export const DEFAULT_DAILY_LIMIT = 400;
 export const DEFAULT_MAX_ATTEMPTS = 5;
 export const DEFAULT_BACKOFF_BASE_MS = 15 * 60 * 1000;
 export const DEFAULT_BACKOFF_MAX_MS = 24 * 60 * 60 * 1000;
@@ -80,7 +80,9 @@ export function evidenceFingerprint(candidate = {}) {
     source: clean(candidate.source),
     evidence_url: clean(candidate.independent_evidence_url),
     delivery: clean(candidate.delivery_status || candidate.deliveryBlock || ''),
-    checked_at: clean(candidate.checked_at || candidate.verification_date)
+    ships_to_nl: candidate.ships_to_nl ?? null,
+    ships_to_de: candidate.ships_to_de ?? null,
+    checked_at: clean(candidate.last_shipping_verified_de || candidate.shipping_checked_at || candidate.checked_at || candidate.verification_date)
   });
   return crypto.createHash('sha1').update(payload).digest('hex');
 }
@@ -183,6 +185,9 @@ export function enqueueCandidate(queue, candidate, options = {}) {
     }
     const changed = existing.evidence_fingerprint !== fingerprint;
     const sources = new Set([...(existing.sources || []), options.source || candidate.source].filter(Boolean));
+    const reopenStatuses = existing.status === AMAZON_QUEUE_STATUSES.REJECTED
+      || (existing.status === AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE && existing.awaiting_new_evidence === true);
+    const shouldReopen = Boolean(changed && reopenStatuses);
     queue.items[key] = {
       ...existing,
       sources: [...sources],
@@ -190,16 +195,15 @@ export function enqueueCandidate(queue, candidate, options = {}) {
       evidence: changed ? { ...(candidate.evidence || {}), ...(existing.evidence || {}) } : existing.evidence,
       source_payload: changed ? { ...existing.source_payload, ...candidate } : existing.source_payload,
       reopened_at: changed ? now : existing.reopened_at || null,
-      status: existing.status === AMAZON_QUEUE_STATUSES.REJECTED && changed
-        ? AMAZON_QUEUE_STATUSES.DISCOVERED
-        : existing.status,
+      status: shouldReopen ? AMAZON_QUEUE_STATUSES.DISCOVERED : existing.status,
+      awaiting_new_evidence: changed ? false : existing.awaiting_new_evidence === true,
       parked: changed ? false : existing.parked === true,
-      attempts: existing.status === AMAZON_QUEUE_STATUSES.REJECTED && changed ? 0 : existing.attempts,
-      next_attempt_at: existing.status === AMAZON_QUEUE_STATUSES.REJECTED && changed ? now : existing.next_attempt_at,
+      attempts: shouldReopen ? 0 : existing.attempts,
+      next_attempt_at: shouldReopen ? now : existing.next_attempt_at,
       updated_at: now
     };
     queue.updated_at = now;
-    return { added: false, reopened: existing.status === AMAZON_QUEUE_STATUSES.REJECTED && changed, key, reason: changed ? 'EVIDENCE_UPDATED' : 'DUPLICATE' };
+    return { added: false, reopened: shouldReopen, key, reason: changed ? 'EVIDENCE_UPDATED' : 'DUPLICATE' };
   }
 
   queue.items[key] = {
@@ -212,6 +216,8 @@ export function enqueueCandidate(queue, candidate, options = {}) {
     source_payload: candidate,
     evidence: candidate.evidence || {},
     evidence_fingerprint: fingerprint,
+    last_evaluated_fingerprint: null,
+    awaiting_new_evidence: false,
     attempts: 0,
     max_attempts: Number.isSafeInteger(candidate.max_attempts) ? candidate.max_attempts : DEFAULT_MAX_ATTEMPTS,
     next_attempt_at: now,
@@ -235,22 +241,22 @@ function asPriorityBasis(queue, item, context) {
   // 0. Parts from the existing Phase 112 discovery work queue (zero-link stock).
   if (priorityParts && priorityParts.has(item.part_number)) score += 300;
   // 1. Parts without any direct buy link first (only when the live snapshot is known).
-  if (covered === false) score += 1000;
-  // 2. GSC priority models.
+  if (covered === false) score += 2000;
+  // 2. Strict status readiness priority: READY_FOR_ACTIVATION > TECHNICAL_MATCH_ACCEPTED > DISCOVERED > NEEDS_EVIDENCE.
+  if (item.status === AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION) score += 1000;
+  else if (item.status === AMAZON_QUEUE_STATUSES.TECHNICAL_MATCH_ACCEPTED) score += 500;
+  else if (item.status === AMAZON_QUEUE_STATUSES.DISCOVERED) score += 250;
+  // 3. GSC priority models.
   const models = Array.isArray(item.source_payload?.model_compatibility)
     ? item.source_payload.model_compatibility
     : (Array.isArray(context.modelCompatibility) ? context.modelCompatibility : []);
   const priorityModels = new Set(context.priorityModels || GSC_PRIORITY_MODELS);
-  if (models.some(model => [...priorityModels].some(pm => String(model).toUpperCase().includes(pm.toUpperCase())))) score += 200;
-  // 3. Fully technical candidates and candidates that miss one condition.
-  if (item.status === AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION) score += 120;
-  if (item.status === AMAZON_QUEUE_STATUSES.TECHNICAL_MATCH_ACCEPTED) score += 80;
-  if (item.status === AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE) score += 40;
-  // 4. Candidates that already carry complete technical evidence.
+  if (models.some(model => [...priorityModels].some(pm => String(model).toUpperCase().includes(pm.toUpperCase())))) score += 150;
+  // 4. Candidates that already carry complete technical & shipping evidence.
   const payload = item.source_payload || {};
   if (payload.independent_evidence_url) score += 60;
-  if (payload.delivery_status === 'SHIPS') score += 20;
-  if (/^stihl$/i.test(String(payload.brand || '')) || /\b(?:stens|sägenspezi|saegenspezi|hipa|adefol|oregon|rotary|gartenwelt|proline|vhbw)\b/i.test(String(payload.brand || ''))) score += 20;
+  if (payload.delivery_status === 'SHIPS' || payload.ships_to_de === true || payload.ships_to_nl === true) score += 20;
+  if (/^stihl$/i.test(String(payload.brand || '')) || /\b(?:stens|sägenspezi|saegenspezi|hipa|adefol|oregon|rotary|gartenwelt|proline|vhbw|mtanlo|haishine|shentian)\b/i.test(String(payload.brand || ''))) score += 20;
   // 5. Explicit source priority (SiteStripe intake by the owner goes first).
   score += Number(item.priority) || 0;
   return score;
@@ -285,6 +291,9 @@ export function selectNextCandidate(queue, options = {}) {
   const candidates = Object.values(queue.items).filter(item => {
     if (!RUNNABLE_STATUSES.has(item.status)) return false;
     if (item.parked === true) return false;
+    if (item.awaiting_new_evidence === true && item.evidence_fingerprint && item.evidence_fingerprint === item.last_evaluated_fingerprint) {
+      return false;
+    }
     if (item.status === AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE && item.attempts >= item.max_attempts) return false;
     const nextAt = Date.parse(item.next_attempt_at || '');
     return !Number.isFinite(nextAt) || nextAt <= nowMs;
@@ -327,6 +336,8 @@ export function nextAttemptAt(attempts, options = {}) {
  * @param {Object} [options]
  * @returns {Object} updated item
  */
+const TRANSIENT_NEEDS_EVIDENCE_RE = /^(?:ACTIVATION_DISABLED|SOURCE_UNAVAILABLE|LOCK_|RATE_LIMIT|TIMEOUT|DAILY_LIMIT)/i;
+
 export function recordCandidateResult(queue, key, result = {}, options = {}) {
   const nowMs = Number(options.now) || Date.now();
   const now = new Date(nowMs).toISOString();
@@ -338,13 +349,18 @@ export function recordCandidateResult(queue, key, result = {}, options = {}) {
     ? result.status
     : AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE;
   const attempts = (item.attempts || 0) + (status === AMAZON_QUEUE_STATUSES.ACTIVE || status === AMAZON_QUEUE_STATUSES.ALREADY_ACTIVE ? 0 : 1);
+  const reasonsList = Array.isArray(result.reasons) ? result.reasons.slice(0, 20) : [];
+  const hasTransientReason = reasonsList.some(r => TRANSIENT_NEEDS_EVIDENCE_RE.test(String(r || '')));
+  const awaitingNewEvidence = status === AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE && !hasTransientReason;
 
   queue.items[key] = {
     ...item,
     status,
     attempts,
+    last_evaluated_fingerprint: item.evidence_fingerprint || null,
+    awaiting_new_evidence: awaitingNewEvidence,
     last_error: result.error || null,
-    last_reasons: Array.isArray(result.reasons) ? result.reasons.slice(0, 20) : [],
+    last_reasons: reasonsList,
     next_attempt_at: [
       AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
       AMAZON_QUEUE_STATUSES.DISCOVERED,
@@ -357,7 +373,7 @@ export function recordCandidateResult(queue, key, result = {}, options = {}) {
     evidence: { ...(item.evidence || {}), ...(result.evidence || {}) },
     activation: result.activation || item.activation || null,
     updated_at: now,
-    history: [...(item.history || []), { at: now, status, reasons: Array.isArray(result.reasons) ? result.reasons.slice(0, 5) : [], by: options.by || 'engine' }].slice(-25)
+    history: [...(item.history || []), { at: now, status, reasons: reasonsList.slice(0, 5), by: options.by || 'engine' }].slice(-25)
   };
 
   if (queue.daily.date !== utcDay(nowMs)) {
@@ -475,6 +491,25 @@ function countByStatus(queue) {
   return counts;
 }
 
+function collectBlockedReasonSummary(queue) {
+  const counts = new Map();
+  let awaitingNewEvidenceCount = 0;
+  for (const item of Object.values(queue.items || {})) {
+    if (!item || typeof item !== 'object') continue;
+    if (item.awaiting_new_evidence === true) awaitingNewEvidenceCount += 1;
+    if (![AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE, AMAZON_QUEUE_STATUSES.REJECTED, AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, AMAZON_QUEUE_STATUSES.SOURCE_UNAVAILABLE].includes(item.status)) {
+      continue;
+    }
+    const reason = (Array.isArray(item.last_reasons) && item.last_reasons[0]) || item.status;
+    counts.set(reason, (counts.get(reason) || 0) + 1);
+  }
+  const topReasons = [...counts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 12)
+    .map(([reason, count]) => ({ reason, count }));
+  return { awaitingNewEvidenceCount, topReasons };
+}
+
 /**
  * The operator overview. Measured numbers only; a value that cannot be
  * measured stays null.
@@ -492,6 +527,7 @@ export function buildAmazonQueueStatus(queue, options = {}) {
   const activeToday = activations.filter(a => String(a.at || '').slice(0, 10) === today);
   const activeWeek = activations.filter(a => Date.parse(a.at || '') >= weekAgo);
   const counts = countByStatus(queue);
+  const { awaitingNewEvidenceCount, topReasons } = collectBlockedReasonSummary(queue);
   const uniqueActivatedParts = new Set(activations.map(a => a.part_number)).size;
   const sourceErrors = Object.entries(queue.source_status || {})
     .filter(([, value]) => value && value.status !== 'READY')
@@ -509,6 +545,8 @@ export function buildAmazonQueueStatus(queue, options = {}) {
     new_active_7d: activeWeek.length,
     new_unique_parts_with_buy_link: uniqueActivatedParts,
     needs_additional_evidence: counts.NEEDS_EVIDENCE + counts.TECHNICAL_MATCH_ACCEPTED,
+    awaiting_new_evidence: awaitingNewEvidenceCount,
+    top_blocked_reasons: topReasons,
     ready_for_activation: counts.READY_FOR_ACTIVATION,
     active_sources: Object.entries(queue.source_status || {})
       .filter(([, value]) => value && value.status === 'READY')

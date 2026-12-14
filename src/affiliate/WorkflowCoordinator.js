@@ -230,3 +230,82 @@ export function reconcileEbayOfferArrays(baseOffers = [], incomingOffers = [], o
     }
   };
 }
+
+/**
+ * Evaluates whether a scheduled eBay dual-market workflow invocation should run
+ * or skip because a successful live run already completed within the current
+ * eBay daily quota window (starting at 08:00 UTC).
+ *
+ * @param {Object} [params]
+ * @param {Array<Object>} [params.runs]
+ * @param {string} [params.eventName='schedule']
+ * @param {boolean} [params.forceRun=false]
+ * @param {boolean} [params.skipLiveApi=false]
+ * @param {string} [params.recoverRunIds='']
+ * @param {Date|number|string} [params.now]
+ * @param {number} [params.resetHourUtc=8]
+ * @param {number|string|null} [params.currentRunId=null]
+ * @returns {{ should_run: boolean, reason: string, window_start_utc: string, matching_success_run_ids: Array<string|number> }}
+ */
+export function evaluateDailyRunGuard({
+  runs = [],
+  eventName = 'schedule',
+  forceRun = false,
+  skipLiveApi = false,
+  recoverRunIds = '',
+  now = new Date(),
+  resetHourUtc = 8,
+  currentRunId = null
+} = {}) {
+  const nowDate = now instanceof Date ? now : new Date(now || Date.now());
+  const windowStart = new Date(Date.UTC(
+    nowDate.getUTCFullYear(),
+    nowDate.getUTCMonth(),
+    nowDate.getUTCDate(),
+    resetHourUtc,
+    0,
+    0,
+    0
+  ));
+  if (nowDate.getUTCHours() < resetHourUtc) {
+    windowStart.setUTCDate(windowStart.getUTCDate() - 1);
+  }
+  const windowStartMs = windowStart.getTime();
+  const windowStartIso = windowStart.toISOString();
+
+  if (forceRun || skipLiveApi || String(recoverRunIds || '').trim().length > 0 || eventName !== 'schedule') {
+    return {
+      should_run: true,
+      reason: forceRun ? 'FORCE_RUN_ENABLED' : (eventName !== 'schedule' ? `EVENT_${String(eventName || 'dispatch').toUpperCase()}` : 'RECOVERY_OR_AUDIT_MODE'),
+      window_start_utc: windowStartIso,
+      matching_success_run_ids: []
+    };
+  }
+
+  const currentIdStr = currentRunId != null ? String(currentRunId) : null;
+  const completedToday = (Array.isArray(runs) ? runs : []).filter((r) => {
+    if (!r || typeof r !== 'object') return false;
+    const rid = r.databaseId ?? r.id ?? null;
+    if (currentIdStr && rid != null && String(rid) === currentIdStr) return false;
+    if (r.status && r.status !== 'completed') return false;
+    if (r.conclusion !== 'success') return false;
+    const createdMs = Date.parse(r.createdAt || r.created_at || '');
+    return Number.isFinite(createdMs) && createdMs >= windowStartMs;
+  });
+
+  if (completedToday.length > 0) {
+    return {
+      should_run: false,
+      reason: 'DAILY_RUN_ALREADY_COMPLETED_IN_QUOTA_WINDOW',
+      window_start_utc: windowStartIso,
+      matching_success_run_ids: completedToday.map(r => r.databaseId ?? r.id).filter(Boolean)
+    };
+  }
+
+  return {
+    should_run: true,
+    reason: 'MISSED_OR_PENDING_DAILY_RUN',
+    window_start_utc: windowStartIso,
+    matching_success_run_ids: []
+  };
+}

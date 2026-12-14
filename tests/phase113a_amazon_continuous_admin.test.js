@@ -174,7 +174,7 @@ test('the public coverage endpoints report the runtime ACTIVE set', async () => 
   assert.ok(Number.isFinite(coverage.json.amazon.registry_offers));
 
   const buyable = await request('/api/database-monitor/buyable-parts.json');
-  assert.equal(buyable.status, 200);
+  assert.equal(buyable.status, 200, buyable.body.slice(0, 400));
   assert.ok(Number.isFinite(buyable.json.amazon_active_offers_count));
   assert.equal(buyable.json.amazon_active_offers_count, coverage.json.amazon.active_offers);
   assert.ok(Number.isFinite(buyable.json.amazon_overlay_offers_count));

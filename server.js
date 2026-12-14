@@ -1222,8 +1222,9 @@ const server = http.createServer(async (req, res) => {
       },
       markets: coverage.dualMarket || null,
       gsc_priority_coverage: coverage.gscPriorityCoverage,
+      commercial_engines: coverage.commercialEngines || null,
       definitions: {
-        active_offer: 'status ACTIVE in de persistente store',
+        active_offer: 'status ACTIVE in de persistente store en runtime-overlay',
         published_direct_offer: "status ACTIVE en door dezelfde publicatiepoort als de productpagina's",
         unique_parts_with_buy_option: 'unieke onderdeelnummers met minimaal één Amazon- of eBayspecifieke kooplink',
         search_fallback_is_not_a_direct_link: true
@@ -3030,17 +3031,28 @@ function startAmazonContinuousScheduler() {
     console.log('[amazon-continuous] scheduler disabled (AMAZON_CONTINUOUS_ENABLED is not true)');
     return null;
   }
-  const intervalSeconds = Math.max(60, Number(process.env.AMAZON_CONTINUOUS_INTERVAL_SECONDS) || 900);
+  const intervalSeconds = Math.max(60, Number(process.env.AMAZON_CONTINUOUS_INTERVAL_SECONDS) || 300);
+  const batchSize = Math.min(20, Math.max(1, Number(process.env.AMAZON_CONTINUOUS_BATCH_SIZE) || 5));
   let running = false;
   const tick = async () => {
     if (running) return;
     running = true;
     try {
       const { runAmazonContinuousCycle } = await import('./src/affiliate/AmazonContinuousEngine.js');
-      const result = await runAmazonContinuousCycle({ refreshSources: false });
+      let buyableParts;
+      try {
+        const snap = collectBuyablePartsSnapshot();
+        if (Array.isArray(snap?.buyable_part_numbers)) buyableParts = new Set(snap.buyable_part_numbers);
+      } catch {
+        buyableParts = undefined;
+      }
+      const result = await runAmazonContinuousCycle({ refreshSources: false, batchSize, buyableParts });
       if (result.processed) {
-        console.log(`[amazon-continuous] ${result.key}: ${result.candidate_status}${result.reasons?.length ? ` (${result.reasons.slice(0, 3).join('; ')})` : ''}`);
-        if (result.candidate_status === 'ACTIVE') {
+        const activatedCount = Array.isArray(result.batch_results)
+          ? result.batch_results.filter(r => r.status === 'ACTIVE').length
+          : (result.candidate_status === 'ACTIVE' ? 1 : 0);
+        console.log(`[amazon-continuous] batch=${result.processed} (activated=${activatedCount}) last=${result.key}: ${result.candidate_status}${result.reasons?.length ? ` (${result.reasons.slice(0, 3).join('; ')})` : ''}`);
+        if (activatedCount > 0) {
           try { AffiliateOfferResolver.refreshDefaultAmazonRegistry(); } catch (error) { console.error('[amazon-continuous] registry refresh failed:', error.message); }
         }
       } else {
@@ -3056,7 +3068,7 @@ function startAmazonContinuousScheduler() {
   timer.unref();
   const first = setTimeout(tick, 60 * 1000);
   first.unref();
-  console.log(`[amazon-continuous] scheduler enabled: one candidate every ${intervalSeconds}s`);
+  console.log(`[amazon-continuous] scheduler enabled: batch=${batchSize} every ${intervalSeconds}s`);
   return timer;
 }
 

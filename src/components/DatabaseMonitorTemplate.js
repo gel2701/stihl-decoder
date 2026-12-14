@@ -466,6 +466,79 @@ export function renderDatabaseMonitorHtml(stats, baseUrl = PRIMARY_ORIGIN) {
     </section>`;
     })() : ''}
 
+    ${stats?.commercialEngines ? (() => {
+      const ce = stats.commercialEngines;
+      const eb = ce.ebay || {};
+      const am = ce.amazon || {};
+      const tg = ce.targets || {};
+      const alerts = Array.isArray(ce.alerts) ? ce.alerts : [];
+      const topBlocked = Array.isArray(am.top_blocked_reasons) ? am.top_blocked_reasons.slice(0, 6) : [];
+      return `
+    <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-4" data-database-coverage="commercial-engines">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 pb-2">
+        <h2 class="text-lg font-bold text-white">Commerciële groei &amp; autonome affiliate-engines</h2>
+        <span class="text-2xs font-mono text-gray-400">Dagelijkse status · geen persoonsgegevens</span>
+      </div>
+
+      ${alerts.length > 0 ? `
+      <div class="space-y-2" data-engine-alerts>
+        ${alerts.map((al) => `
+        <div class="rounded-xl px-3.5 py-2 text-xs border ${al.severity === 'warning' ? 'bg-amber-500/10 border-amber-500/35 text-amber-200' : 'bg-gray-950/60 border-gray-800 text-gray-300'}">
+          <span class="font-mono font-bold mr-2">[${al.code}]</span>${al.message}
+        </div>`).join('')}
+      </div>` : ''}
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+        <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3">
+          <span class="text-2xs text-gray-400 block">NL koopbare onderdelen</span>
+          <span class="text-lg font-black text-white font-mono">${formatCount(tg.nl_buyable_parts?.current)}</span>
+          <span class="text-3xs text-gray-400 block">Doel: ${formatCount(tg.nl_buyable_parts?.target_1)} → ${formatCount(tg.nl_buyable_parts?.target_2)}</span>
+        </div>
+        <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3">
+          <span class="text-2xs text-gray-400 block">DE koopbare onderdelen</span>
+          <span class="text-lg font-black text-white font-mono">${formatCount(tg.de_buyable_parts?.current)}</span>
+          <span class="text-3xs text-gray-400 block">Doel: ${formatCount(tg.de_buyable_parts?.target_1)} → ${formatCount(tg.de_buyable_parts?.target_2)}</span>
+        </div>
+        <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3">
+          <span class="text-2xs text-gray-400 block">eBay ACTIVE totaal</span>
+          <span class="text-lg font-black text-white font-mono">${formatCount(tg.ebay_active_offers?.current)}</span>
+          <span class="text-3xs text-gray-400 block">Nieuw vandaag / 7d: ${formatCount(eb.new_active_today)} / ${formatCount(eb.new_active_7d)} · Doel: ${formatCount(tg.ebay_active_offers?.target_1)}</span>
+        </div>
+        <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3">
+          <span class="text-2xs text-gray-400 block">Amazon ACTIVE totaal</span>
+          <span class="text-lg font-black text-white font-mono">${formatCount(tg.amazon_active_offers?.current)}</span>
+          <span class="text-3xs text-gray-400 block">Overlay: ${formatCount(am.runtime_overlay_offers)} · Nieuw vandaag / 7d: ${formatCount(am.new_active_today)} / ${formatCount(am.new_active_7d)}</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3.5 space-y-1.5">
+          <h3 class="font-bold text-white">eBay dagelijkse Dual Market workflow</h3>
+          <div class="text-2xs text-gray-300 space-y-1">
+            <div>Laatste gemeten run: <span class="font-mono text-white">${eb.last_run_at || 'Niet gemeten'}</span></div>
+            <div>Budget / API-quotum resterend: <span class="font-mono text-white">${eb.budget_status || 'Niet gemeten'} · ${formatCount(eb.quota_remaining)} / ${formatCount(eb.quota_limit)}</span></div>
+            <div>Eerste kooplinks laatste run: <span class="font-mono text-white">NL +${formatCount(eb.first_nl_buyable_parts_added_last_run)} · DE +${formatCount(eb.first_de_buyable_parts_added_last_run)}</span></div>
+          </div>
+        </div>
+        <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3.5 space-y-1.5">
+          <h3 class="font-bold text-white">Amazon Continuous Worker</h3>
+          <div class="text-2xs text-gray-300 space-y-1">
+            <div>Scheduler / Activatie: <span class="font-mono text-white">${am.scheduler_enabled ? 'ENABLED' : 'DISABLED'} / ${am.activation_enabled ? 'ACTIVE' : 'GATED'}</span></div>
+            <div>Laatste cyclus: <span class="font-mono text-white">${am.last_cycle_at || 'Niet gemeten'} (cycli: ${formatCount(am.cycles_total)})</span></div>
+            <div>Vandaag verwerkt / limiet: <span class="font-mono text-white">${formatCount(am.processed_today)} / ${formatCount(am.daily_limit)}</span> · Batch: <span class="font-mono text-white">${formatCount(am.last_batch_size)}</span></div>
+            <div>Voorraad READY / NEEDS_EVIDENCE: <span class="font-mono text-white">${formatCount(am.ready_for_activation)} / ${formatCount(am.needs_additional_evidence)}</span> (wachtend zonder nieuw bewijs: ${formatCount(am.awaiting_new_evidence)})</div>
+          </div>
+        </div>
+      </div>
+
+      ${topBlocked.length > 0 ? `
+      <div class="text-2xs text-gray-300">
+        <span class="font-bold text-gray-200 mr-2">Belangrijkste blokkaderedenen in werkvoorraad:</span>
+        ${topBlocked.map(b => `<span class="inline-block font-mono bg-gray-950 border border-gray-800 rounded px-2 py-0.5 mr-1.5 mb-1">${b.reason}: ${formatCount(b.count)}</span>`).join('')}
+      </div>` : ''}
+    </section>`;
+    })() : ''}
+
     ${stats?.gscPriorityCoverage ? `
     <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-3" data-database-coverage="gsc-priority-models">
       <h2 class="text-lg font-bold text-white border-b border-gray-800 pb-2">Dekking van de GSC-prioriteitsmodellen</h2>
