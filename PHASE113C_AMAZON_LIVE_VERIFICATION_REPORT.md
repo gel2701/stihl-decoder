@@ -9,9 +9,8 @@ Productie: `https://www.stihldecoder.nl` · Render-service `stihl-decoder` (`srv
 De productie antwoordt met HTTP 200, de database is verbonden en persistent en de
 Amazon-dekking is ongewijzigd: 3.446 ACTIVE over 2.171 onderdelen. De beheerroute
 geeft met de beheersleutel **200** en levert het echte statusdocument van de
-wachtrij. Daaruit blijkt dat de scheduler in productie draait: **twee
-opeenvolgende cycli, precies 900 s uit elkaar** (04:33:52 en 04:48:52 UTC), elk
-met één kandidaat. Automatische activatie staat uit, dus geen enkele cyclus heeft
+wachtrij. Daaruit blijkt dat de scheduler in productie draait: **drie opeenvolgende cycli, precies
+900 s uit elkaar** (04:33:52, 04:48:52 en 05:03:52 UTC), elk met één kandidaat. Automatische activatie staat uit, dus geen enkele cyclus heeft
 iets geactiveerd.
 
 Productie serveert nu commit `4f3d5d4` (PR #374, door de eigenaar gemerged na mijn
@@ -22,7 +21,7 @@ Wat ik niet kon meten: de deploystatus van `dep-dcfmd28m7kps73essqp0` en de
 Render-logregels. De Render-API geeft op elk verzoek 401.
 
 Wat ik wel heb gemeten: de beheerroute (401/401/200), het volledige
-statusdocument van de wachtrij, twee opeenvolgende schedulercycli van 900 s, de
+statusdocument van de wachtrij, drie opeenvolgende schedulercycli van 900 s, de
 dekking vóór en na, de zoeklinks, de affiliate-tags en de volledige
 activatievoorraad van de 17 READY-kandidaten.
 
@@ -99,18 +98,20 @@ heb het elke 45 s uitgelezen. Twee opeenvolgende cycli zijn daarmee bevestigd:
 | --- | --- | --- | --- | --- |
 | 1 | `2026-12-14T04:33:52.501Z` | 5 | `00003500532 \| amazon.nl \| B007TK1CFG` | `NEEDS_EVIDENCE` — `AMBIGUOUS_MULTIPLE_PART_NUMBERS` |
 | 2 | `2026-12-14T04:48:52.502Z` | 6 | `00001903400 \| amazon.nl \| B005ESHWO0` | `READY_FOR_ACTIVATION` — `ACTIVATION_DISABLED_BY_POLICY` |
+| 3 | `2026-12-14T05:03:52.502Z` | 7 | `00003500514 \| amazon.nl \| B01HIMBJW0` | `NEEDS_EVIDENCE` — `AMBIGUOUS_MULTIPLE_PART_NUMBERS` |
 
-Het verschil tussen beide tijdstempels is 900,001 s: precies het ingestelde
-interval. Tussen de cycli bleef het document ongewijzigd (metingen om 04:45:55,
-04:47:52 en 04:56:15 UTC), dus er loopt geen tweede, snellere lus. Per cyclus
-verschoof de cursor één kandidaat en steeg `daily_processed` met één: één
-kandidaat per cyclus, zoals de code voorschrijft.
+De verschillen zijn 900,001 s en 900,000 s: precies het ingestelde interval.
+Tussen de cycli bleef het document ongewijzigd (metingen om 04:45:55, 04:47:52 en
+04:56:15 UTC), dus er loopt geen tweede, snellere lus. Per cyclus verschoof de
+cursor één kandidaat en steeg `daily_processed` met één: één kandidaat per
+cyclus, zoals de code voorschrijft. Elke cyclus beoordeelt een andere kandidaat,
+met een eigen oordeel.
 
 | Punt | Meting |
 | --- | --- |
 | Scheduler gestart bij `server.js` | Ja — cycli verschijnen zonder handmatige `POST action=run-once` |
-| Interval 900 s | **Bevestigd**: 900,001 s tussen twee opeenvolgende cycli |
-| Automatische cycli bevestigd | **2 opeenvolgende** |
+| Interval 900 s | **Bevestigd**: 900,001 s en 900,000 s tussen opeenvolgende cycli |
+| Automatische cycli bevestigd | **3 opeenvolgende** |
 | Eén kandidaat per cyclus | Ja — cursor +1, `daily_processed` +1 per cyclus |
 | Tweede worker geblokkeerd | Geen tweede lus zichtbaar; de bestandslock in de code is niet opnieuw getest in productie |
 | Checkpoints | Ja — cursor en `daily_processed` staan na elke cyclus op schijf |
@@ -136,7 +137,7 @@ dat is een codewijziging die buiten deze opdracht valt.
 | `new_active_today` / `new_active_7d` | 0 / 0 |
 | `tries_without_new_evidence` | 2 |
 | `last_successful_cycle` | `null` — er is nog geen cyclus met een activatie of nieuwe evidence |
-| `last_cycle_at` | `2026-12-14T04:48:52.502Z` |
+| `last_cycle_at` | `2026-12-14T05:03:52.502Z` |
 | `paused` / `killed` | `false` / `false`, `killed_reason: null` |
 | `production_activation_allowed` | `false` |
 | `runtime_activated_offers` | 0 |
@@ -253,12 +254,12 @@ ongeldig overlay-record bijgekomen.
 | Productiecommit | `4f3d5d43b71ffb63ad7661b6aa285b3c937a65e4` |
 | Productiepreflight | **Niet uitgevoerd** in de container; lokaal met doelconfiguratie 10/10 PASS |
 | Scheduler ingeschakeld | **Ja** — cycli zonder handmatige actie |
-| Automatische cycli bevestigd | **2 opeenvolgend** (04:33:52 en 04:48:52 UTC) |
-| Schedulerinterval | **900 s gemeten** (900,001 s tussen beide cycli) |
+| Automatische cycli bevestigd | **3 opeenvolgend** (04:33:52, 04:48:52 en 05:03:52 UTC) |
+| Schedulerinterval | **900 s gemeten** (900,001 s en 900,000 s tussen de cycli) |
 | Persistente wachtrij | **2.000 kandidaten**, statusdocument op `persistent_disk` |
 | Kandidaten in queue | 2.000 (1.997 `DISCOVERED`, 2 `NEEDS_EVIDENCE`, 1 `READY_FOR_ACTIVATION`) |
-| Vandaag verwerkt | 6 van 200 |
-| Laatste automatische cyclus | `2026-12-14T04:48:52.502Z` |
+| Vandaag verwerkt | 7 van 200 |
+| Laatste automatische cyclus | `2026-12-14T05:03:52.502Z` |
 | Beveiligde beheerroute | **401 zonder sleutel, 401 met ongeldige sleutel, 200 met de beheersleutel** |
 | Automatische activatie | **Uit** — `production_activation_allowed: false`, `ACTIVATION_DISABLED_BY_POLICY`, 0 geactiveerd |
 | READY-kandidaten gecontroleerd | 17 over 16 onderdelen |
@@ -269,7 +270,7 @@ ongeldig overlay-record bijgekomen.
 | Bestaande zoeklinks | **Intact** (steekproef 2 pagina's, beide tags correct) |
 | Nieuwe ACTIVE | **0** |
 | Blokkades | Zie §11 |
-| PR-nummer | #376, squash-gemerged als `PENDING` |
+| PR-nummer | #376 |
 
 ## 11. Blokkades
 
@@ -299,7 +300,7 @@ ongeldig overlay-record bijgekomen.
 
 ## 13. Release
 
-Deze aanvulling gaat via een eigen PR vanaf `4f3d5d4` (protocol
+Deze aanvulling gaat via PR #376 vanaf `4f3d5d4` (protocol
 `docs/RELEASE_MERGE_PROTOCOL.md`: gerichte checks, groene CI, squash-merge,
 productiecontrole). Na de merge controleer ik `/api/version`, `/`,
 `/onderdeelnummer/00009302246/` en `GET /intern/amazon-continuous`.
