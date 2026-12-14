@@ -172,19 +172,42 @@ function partCandidatesFromText(check) {
 
 /** @param {string} marketplace @param {Object} check */
 export function deliveryFromCheck(marketplace, check) {
-  if (!check || check.isDead === true || Number(check.http_status || 200) !== 200) return { status: 'UNKNOWN', reason: 'SOURCE_PAGE_NOT_LIVE' };
+  if (!check || check.isDead === true || Number(check.http_status || 200) !== 200) {
+    return { status: 'UNKNOWN', ships_to_nl: null, ships_to_de: null, reason: 'SOURCE_PAGE_NOT_LIVE' };
+  }
   if (marketplace === 'amazon.nl') {
-    if (check.cannotShipNl === true) return { status: 'DOES_NOT_SHIP', reason: 'NL_DELIVERY_REFUSED' };
+    if (check.cannotShipNl === true || check.ships_to_nl === false) {
+      return { status: 'DOES_NOT_SHIP', ships_to_nl: false, ships_to_de: null, reason: 'NL_DELIVERY_REFUSED' };
+    }
     const block = clean(check.deliveryBlock || (Array.isArray(check.delivery) ? check.delivery[0] : ''));
-    if (!block) return { status: 'UNKNOWN', reason: 'NO_DELIVERY_FACT' };
-    return { status: 'SHIPS', reason: null, evidence: block };
+    if (!block) return { status: 'UNKNOWN', ships_to_nl: null, ships_to_de: null, reason: 'NO_DELIVERY_FACT' };
+    return { status: 'SHIPS', ships_to_nl: true, ships_to_de: null, reason: null, evidence: block };
   }
   if (marketplace === 'amazon.de') {
     const block = clean(check.deliveryBlock || (Array.isArray(check.delivery) ? check.delivery[0] : ''));
-    if (!/deutschland|\bde\b|lieferung|bezorging/i.test(block)) return { status: 'UNKNOWN', reason: 'NO_DE_DELIVERY_FACT' };
-    return { status: 'SHIPS', reason: null, evidence: block };
+    const shipsToDe = check.ships_to_de === true
+      || /(?:lieferung\s+nach\s+(?:10115|deutschland)|versand\s+nach\s+deutschland|delivery\s+to\s+germany|bezorgen\s+in\s+duitsland|\b10115\s+berlin\b)/i.test(block);
+    const shipsToNl = check.cannotShipNl !== true
+      && check.ships_to_nl !== false
+      && (check.ships_to_nl === true || /bezorgen\s+in\s+nederland|lieferung\s+nach\s+(?:den\s+)?niederlande|delivery\s+to\s+the\s+netherlands/i.test(block));
+    if (!shipsToDe && !shipsToNl) {
+      return {
+        status: 'UNKNOWN',
+        ships_to_nl: check.cannotShipNl === true || check.ships_to_nl === false ? false : null,
+        ships_to_de: check.ships_to_de === false ? false : null,
+        reason: 'NO_DE_OR_NL_DELIVERY_FACT'
+      };
+    }
+    return {
+      status: 'SHIPS',
+      ships_to_nl: shipsToNl ? true : (check.cannotShipNl === true || check.ships_to_nl === false ? false : null),
+      ships_to_de: shipsToDe ? true : (check.ships_to_de === false ? false : null),
+      reason: null,
+      evidence: block || null,
+      ships_to_de_evidence: shipsToDe ? (check.shipping_evidence_de || block || null) : null
+    };
   }
-  return { status: 'UNKNOWN', reason: 'UNSUPPORTED_MARKETPLACE' };
+  return { status: 'UNKNOWN', ships_to_nl: null, ships_to_de: null, reason: 'UNSUPPORTED_MARKETPLACE' };
 }
 
 /**
@@ -202,7 +225,7 @@ export function deliveryFromCheck(marketplace, check) {
 export function readEvidenceArchiveSource(options = {}) {
   const root = options.root || AMAZON_CONTINUOUS_ROOT;
   const phases = Array.isArray(options.phases) && options.phases.length > 0 ? options.phases : ARCHIVE_PHASES;
-  const maxCandidates = Number.isSafeInteger(options.maxCandidates) && options.maxCandidates > 0 ? options.maxCandidates : 2000;
+  const maxCandidates = Number.isSafeInteger(options.maxCandidates) && options.maxCandidates > 0 ? options.maxCandidates : 10000;
   const candidates = [];
   const errors = [];
   const seen = new Set();
@@ -236,6 +259,8 @@ export function readEvidenceArchiveSource(options = {}) {
         seen.add(key);
         const delivery = deliveryFromCheck(marketplace, check);
         const independent = independentEvidence.get(part) || null;
+        const pageUrl = `https://www.${marketplace}/dp/${asin}`;
+        const deVerifiedAt = delivery.ships_to_de === true ? (check.last_shipping_verified_de || check.checked_at || null) : null;
         candidates.push({
           part_number: part,
           asin,
@@ -251,6 +276,26 @@ export function readEvidenceArchiveSource(options = {}) {
           delivery_status: delivery.status,
           delivery_evidence: delivery.evidence || null,
           delivery_reason: delivery.reason || null,
+          cannotShipNl: check.cannotShipNl === true,
+          ships_to_nl: delivery.ships_to_nl,
+          ships_to_de: delivery.ships_to_de,
+          shipping_evidence_url: delivery.ships_to_nl === true ? pageUrl : null,
+          shipping_checked_at: delivery.ships_to_nl === true ? (check.checked_at || null) : null,
+          shipping_evidence_de: delivery.ships_to_de === true
+            ? (typeof check.shipping_evidence_de === 'object' && check.shipping_evidence_de
+                ? check.shipping_evidence_de
+                : {
+                    source: 'ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK',
+                    marketplace,
+                    asin,
+                    url: pageUrl,
+                    delivery_text: delivery.ships_to_de_evidence,
+                    checked_at: deVerifiedAt,
+                    confirmed: true,
+                    confirmed_at: deVerifiedAt
+                  })
+            : null,
+          last_shipping_verified_de: deVerifiedAt,
           archive_phase: phase,
           archive_path: path.relative(root, file),
           independent_evidence_url: independent?.url || null,

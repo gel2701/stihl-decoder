@@ -2,10 +2,18 @@ name: Dual Market Affiliate Expansion (NL + DE)
 
 on:
   schedule:
-    # Daily commercial run 30 minutes after the 08:00Z eBay Browse quota reset.
+    # Primary daily run 30 minutes after the 08:00Z eBay Browse quota reset.
     - cron: '30 8 * * *'
+    # Off-peak idempotent catch-up slots when GitHub drops/delays the 08:30Z cron.
+    - cron: '42 11 * * *'
+    - cron: '47 14 * * *'
   workflow_dispatch:
     inputs:
+      force_run:
+        description: 'Run even if a successful daily expansion already completed today'
+        required: false
+        default: false
+        type: boolean
       budget:
         description: 'Max eBay Browse API calls for NL + DE dual-market expansion'
         required: true
@@ -91,7 +99,19 @@ jobs:
           node-version: '22'
           cache: 'npm'
 
+      - name: Idempotent daily run & missed-run recovery guard
+        id: daily_guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          FORCE_RUN: ${{ inputs.force_run }}
+          SKIP_LIVE_API: ${{ inputs.skip_live_api }}
+          RECOVER_RUN_IDS: ${{ inputs.recover_run_ids }}
+        run: node scripts/check_daily_ebay_run_guard.mjs
+
       - name: Restore seeded SQLite database cache
+        if: steps.daily_guard.outputs.should_run == 'true'
         uses: actions/cache@v4
         with:
           path: |
@@ -100,11 +120,12 @@ jobs:
           key: sqlite-seed-v1-${{ hashFiles('data/seed.cjs', 'data/stihl_database.json', 'data/canonical_manifest.json', 'data/parts/**', 'data/parts_catalog.json', 'data/parts_supersessions.json', 'data/parts_section_enrichment.json', 'data/parts_model_configurations.json', 'data/model_part_fitments.json', 'data/part_fitment_evidence.json', 'data/model_part_fitment_section_contexts.json', 'data/part_fitment_scope_resolutions.json', 'data/official_serial_*.json', 'data/harvest/phase54f/accepted_evidence.jsonl') }}
 
       - name: Install dependencies
+        if: steps.daily_guard.outputs.should_run == 'true'
         run: npm ci
 
       - name: Mandatory GitHub App authentication preflight (before any eBay API calls)
         id: app_token
-        if: github.event_name == 'schedule' || inputs.create_pr || !inputs.skip_live_api
+        if: steps.daily_guard.outputs.should_run == 'true' && (github.event_name == 'schedule' || inputs.create_pr || !inputs.skip_live_api)
         env:
           AUTONOMOUS_APP_ID: ${{ vars.AUTONOMOUS_APP_ID }}
           AUTONOMOUS_APP_PRIVATE_KEY: ${{ secrets.AUTONOMOUS_APP_PRIVATE_KEY }}
@@ -116,7 +137,7 @@ jobs:
           node scripts/github_app_token.mjs
 
       - name: Recover and deduplicate saved dual-market artifacts
-        if: inputs.recover_run_ids != '' && success()
+        if: steps.daily_guard.outputs.should_run == 'true' && inputs.recover_run_ids != '' && success()
         env:
           GH_TOKEN: ${{ github.token }}
           RECOVER_RUN_IDS: ${{ inputs.recover_run_ids }}
@@ -142,6 +163,7 @@ jobs:
           done
 
       - name: Run Dual Market Affiliate Expansion (NL 1017AB + DE 10115)
+        if: steps.daily_guard.outputs.should_run == 'true'
         run: |
           if [ "${{ inputs.skip_live_api }}" = "true" ] || [ "${{ inputs.budget || '1400' }}" = "0" ]; then
             echo "Skipping live eBay Browse API calls (audit/recovery-only mode; quota preserved)."
@@ -159,7 +181,7 @@ jobs:
           fi
 
       - name: Generate Daily Commercial Coverage & Telemetry Report
-        if: always()
+        if: steps.daily_guard.outputs.should_run == 'true' && always()
         run: |
           node -e "
             const fs = require('fs');
@@ -185,6 +207,7 @@ jobs:
           fi
 
       - name: Validate affiliate consistency, DE contracts & dual-market gates
+        if: steps.daily_guard.outputs.should_run == 'true'
         run: |
           npm run test:gate
           node tests/dual_market_expansion.test.js
@@ -192,7 +215,7 @@ jobs:
           node tests/wave8n_autonomous_growth.test.js
 
       - name: Upload Dual Market report artifact
-        if: always()
+        if: steps.daily_guard.outputs.should_run == 'true' && always()
         uses: actions/upload-artifact@v4
         with:
           name: dual-market-report-${{ github.run_id }}
@@ -204,14 +227,14 @@ jobs:
 
       - name: Refresh GitHub App token before release push/merge
         id: app_token_release
-        if: (github.event_name == 'schedule' || inputs.create_pr) && vars.AUTONOMOUS_APP_ID != '' && success()
+        if: steps.daily_guard.outputs.should_run == 'true' && (github.event_name == 'schedule' || inputs.create_pr) && vars.AUTONOMOUS_APP_ID != '' && success()
         env:
           AUTONOMOUS_APP_ID: ${{ vars.AUTONOMOUS_APP_ID }}
           AUTONOMOUS_APP_PRIVATE_KEY: ${{ secrets.AUTONOMOUS_APP_PRIVATE_KEY }}
         run: node scripts/github_app_token.mjs
 
       - name: Open PR with lossless rebase & optional post-CI autonomous release (No Codex Review)
-        if: (github.event_name == 'schedule' || inputs.create_pr) && success()
+        if: steps.daily_guard.outputs.should_run == 'true' && (github.event_name == 'schedule' || inputs.create_pr) && success()
         env:
           APP_TOKEN: ${{ steps.app_token_release.outputs.token || steps.app_token.outputs.token }}
           PAT_TOKEN: ${{ secrets.AUTONOMOUS_PR_TOKEN }}
@@ -306,9 +329,17 @@ jobs:
           fi
 
       - name: Upload autonomous release report artifact
-        if: always()
+        if: steps.daily_guard.outputs.should_run == 'true' && always()
         uses: actions/upload-artifact@v4
         with:
           name: dual-market-release-report-${{ github.run_id }}
           path: output/dual-market/
           retention-days: 14
+
+      - name: Log idempotent daily skip
+        if: steps.daily_guard.outputs.should_run != 'true'
+        run: |
+          echo "Skipped duplicate run cleanly: ${{ steps.daily_guard.outputs.reason }}"
+          if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+            echo "## Dual Market Daily Expansion — Skipped (${{ steps.daily_guard.outputs.reason }})" >> "$GITHUB_STEP_SUMMARY"
+          fi
