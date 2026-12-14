@@ -1,11 +1,17 @@
 /**
  * src/affiliate/AmazonOverlayEvidencePolicy.js
  *
- * Wave 10C §6 — explicit evidence review of the runtime-overlay offers.
+ * Phase 116 — evidence review of the runtime-overlay offers under the restored
+ * practical matching policy.
  *
  * The runtime overlay publishes offers without a new deploy. Those offers were
  * added under earlier evidence rules. This module answers one question per
  * offer: does its recorded evidence meet the current rule set?
+ *
+ * Two routes are accepted:
+ *   Route A — a dated independent source names this ASIN for this part.
+ *   Route B — the recorded, dated Amazon listing names the exact part number and
+ *             a physical product type. No independent ASIN document is needed.
  *
  * It never removes a candidate and never writes a store. When the operator turns
  * enforcement on (`AMAZON_OVERLAY_EVIDENCE_ENFORCEMENT=true`), an offer with an
@@ -13,8 +19,7 @@
  * takes over. With enforcement off the behaviour is unchanged.
  */
 
-/** Kept in step with `SUPPORTED_INDEPENDENT_EVIDENCE_SCOPE` in the engine. */
-const SUPPORTED_INDEPENDENT_EVIDENCE_SCOPE = 'ASIN_PART_RELATION';
+import { EVIDENCE_ROUTES, classifyEvidenceRoute } from './AmazonMatchingPolicy.js';
 
 export const OVERLAY_EVIDENCE_OUTCOMES = Object.freeze({
   FULLY_PROVEN: 'FULLY_PROVEN',
@@ -26,22 +31,32 @@ export const OVERLAY_EVIDENCE_OUTCOMES = Object.freeze({
  * Inspect the evidence of one overlay offer. Pure: no disk, no network.
  *
  * @param {Object} offer
- * @returns {{ outcome: string, gap: boolean, reason: string|null, missing: Array<string> }}
+ * @returns {{ outcome: string, gap: boolean, reason: string|null, missing: Array<string>, evidence_route: string }}
  */
 export function reviewOverlayOfferEvidence(offer = {}) {
   const provenance = offer?.evidence_provenance || {};
   const missing = [];
-  const scope = String(offer?.independent_evidence_scope || provenance.independent_evidence_scope || '').toUpperCase();
-  const independentUrl = offer?.independent_evidence_url || provenance.independent_evidence_url || null;
-  if (!independentUrl) {
-    missing.push('INDEPENDENT_ASIN_CORROBORATION_MISSING');
-  } else if (scope !== SUPPORTED_INDEPENDENT_EVIDENCE_SCOPE) {
-    missing.push(scope === 'PART_ONLY' ? 'INDEPENDENT_ASIN_RELATION_UNSUPPORTED' : 'INDEPENDENT_EVIDENCE_SCOPE_UNKNOWN');
+
+  // One shared policy decides the route for a stored offer and for a new
+  // candidate. The stored record supplies the part number, the title, the ASIN,
+  // the marketplace and the recorded observation date.
+  const route = classifyEvidenceRoute({
+    part_number: offer?.part_number,
+    asin: offer?.asin,
+    marketplace: offer?.marketplace,
+    product_title: offer?.product_title || offer?.title || '',
+    independent_evidence_url: offer?.independent_evidence_url || provenance.independent_evidence_url || null,
+    independent_evidence_scope: offer?.independent_evidence_scope || provenance.independent_evidence_scope || null,
+    independent_evidence_checked_at: offer?.independent_evidence_checked_at || provenance.independent_evidence_checked_at || null,
+    listing_observed_at: offer?.listing_observed_at || provenance.listing_observed_at || null,
+    checked_at: offer?.checked_at || provenance.listing_observed_at || null,
+    archive_path: offer?.listing_observation_reference || provenance.listing_observation_reference || null,
+    evidence_provenance: provenance
+  });
+  if (route.route === EVIDENCE_ROUTES.NEEDS_EVIDENCE) {
+    missing.push(route.reason || 'EVIDENCE_ROUTE_UNRESOLVED');
   }
-  const checkedAt = offer?.independent_evidence_checked_at || provenance.independent_evidence_checked_at || null;
-  if (independentUrl && !Number.isFinite(Date.parse(String(checkedAt || '')))) {
-    missing.push('INDEPENDENT_EVIDENCE_UNDATED');
-  }
+
   const destinationContext = String(offer?.delivery_destination_context || provenance.delivery_destination_context || '').toUpperCase();
   const marketplace = String(offer?.marketplace || '').toLowerCase();
   if (marketplace === 'amazon.nl') {
@@ -53,13 +68,14 @@ export function reviewOverlayOfferEvidence(offer = {}) {
     if (!deOk) missing.push('DE_DELIVERY_NOT_EVIDENCED');
   }
   if (missing.length === 0) {
-    return { outcome: OVERLAY_EVIDENCE_OUTCOMES.FULLY_PROVEN, gap: false, reason: null, missing };
+    return { outcome: OVERLAY_EVIDENCE_OUTCOMES.FULLY_PROVEN, gap: false, reason: null, missing, evidence_route: route.route };
   }
   return {
     outcome: OVERLAY_EVIDENCE_OUTCOMES.SUSPEND_AS_VERIFIED_BUY_LINK,
     gap: true,
     reason: missing[0],
-    missing
+    missing,
+    evidence_route: route.route
   };
 }
 
