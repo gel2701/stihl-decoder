@@ -341,7 +341,9 @@ mislukte GitHub-query faalt dicht, publicatieherstel zonder live calls, ledger-i
 geen verzonnen MPN, `PART_ONLY`-bewijs, NL-bestemming (inclusief `glowLoc` en buitenland),
 tegenstrijdig/geweigerd verzendbewijs, verouderd bewijs en de monitoruitkomsten.
 
-Volledige CI (`node-contract-tests` 6 shards, `trust-audit`, `browser-e2e`) draait op de PR.
+Volledige CI op PR #388: `quality-gate`, `trust-audit`, `browser-e2e`, alle zes
+`node-contract-shard`-jobs en de aggregatie `node-contract-tests` zijn **groen** op head
+`f459a64` (run `49316591211`).
 
 ---
 
@@ -377,9 +379,11 @@ Volledige CI (`node-contract-tests` 6 shards, `trust-audit`, `browser-e2e`) draa
 | Stap | Resultaat |
 | --- | --- |
 | Featurebranch | `freebuff/3bf727302c64121fb383f69f` vanaf `9c68135` |
-| PR | volgt |
-| CI | volgt |
-| Productie | volgt na merge |
+| PR | **#388** — <https://github.com/gel2701/stihl-decoder/pull/388> |
+| Codecommit | `7d82378` (code + tests + rapport), `7287f09` (branchnaam), `f459a64` (monitorvergelijking) |
+| CI op `f459a64` | run `49316591211`: `quality-gate`, `trust-audit`, `browser-e2e`, `node-contract-shard (1/6 … 6/6)` en `node-contract-tests` — alle groen |
+| Squash-merge | volgt na de CI op de definitieve head |
+| Productie | volgt na de Render-deploy |
 
 ---
 
