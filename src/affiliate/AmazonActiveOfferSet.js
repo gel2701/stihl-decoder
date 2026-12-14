@@ -22,6 +22,7 @@ import path from 'node:path';
 
 import { PartNormalizer } from '../parts/PartNormalizer.js';
 import { TwoGateVerifier } from './TwoGateVerifier.js';
+import { shouldSuspendOverlayOffer } from './AmazonOverlayEvidencePolicy.js';
 import {
   getAffiliateDataDir,
   getAmazonActiveOverlayPath,
@@ -127,6 +128,16 @@ export function collectAmazonActiveOfferSet(options = {}) {
     if (clean(row.status).toUpperCase() !== 'ACTIVE') {
       rejected += 1;
       rejectedReasons.push({ key, reason: 'NOT_ACTIVE' });
+      continue;
+    }
+    // Wave 10C §6 — an overlay offer whose recorded evidence does not meet the
+    // current rule set is withheld from the ACTIVE set when the operator turns
+    // enforcement on. The candidate stays in the registry; the page falls back
+    // to its search link. Enforcement is off by default.
+    const evidenceReview = shouldSuspendOverlayOffer(row, env);
+    if (evidenceReview.suspend) {
+      rejected += 1;
+      rejectedReasons.push({ key, reason: `EVIDENCE_SUSPENDED:${evidenceReview.reason}` });
       continue;
     }
     if (baselineActiveKeys.has(key)) {

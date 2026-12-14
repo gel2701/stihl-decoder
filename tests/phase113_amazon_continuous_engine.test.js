@@ -63,6 +63,8 @@ function fullCandidate(overrides = {}) {
     delivery_evidence: 'Levering naar Nederland bevestigd',
     checked_at: '2026-12-12T10:00:00.000Z',
     independent_evidence_url: INDEPENDENT,
+    // Wave 10C §7: an independent source must name the ASIN relation.
+    independent_evidence_scope: 'ASIN_PART_RELATION',
     independent_evidence_title: 'Garden Hire Spares STIHL parts catalog',
     independent_evidence_checked_at: '2026-12-12T10:00:00.000Z',
     ...overrides
@@ -128,13 +130,26 @@ test('technical match, wrong part, wrong product type, missing brand and missing
 
   const wrongPart = evaluateAmazonCandidate({ candidate: fullCandidate({ product_title: 'Rotary 1123 030 2017 air filter for STIHL' }), registry, env });
   assert.equal(wrongPart.status, AMAZON_QUEUE_STATUSES.REJECTED);
-  assert.deepEqual(wrongPart.reasons, ['EXACT_PART_NUMBER_NOT_IN_TITLE']);
+  // Wave 10C §5: a different part number in the title is a proven mismatch. A
+  // title without any part number is unresolved evidence, not a rejection.
+  assert.deepEqual(wrongPart.reasons, ['PROVEN_MISMATCH_DIFFERENT_PART_NUMBER', 'TITLE_NAMES_11230302017']);
 
   const machine = evaluateAmazonCandidate({ candidate: fullCandidate({ product_title: 'Akku-Kettensäge MS 201 1123 030 2016' }), registry, env });
   assert.equal(machine.status, AMAZON_QUEUE_STATUSES.REJECTED);
   assert.deepEqual(machine.reasons, ['PRODUCT_TYPE_MISMATCH_COMPLETE_MACHINE']);
 
-  const noBrand = evaluateAmazonCandidate({ candidate: fullCandidate({ brand: '' }), registry, env });
+  // Wave 10C §4: a product-brand mention in the title supplies the brand; a
+  // title that only names STIHL as the compatible machine does not.
+  const derived = evaluateAmazonCandidate({ candidate: fullCandidate({ brand: '' }), registry, env });
+  assert.equal(derived.status, AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, derived.reasons.join('; '));
+  assert.equal(derived.offer.brand, 'Rotary');
+  assert.equal(derived.offer.evidence_provenance.brand_source, 'TITLE_AFTERMARKET_BRAND_MENTION');
+
+  const noBrand = evaluateAmazonCandidate({
+    candidate: fullCandidate({ brand: '', product_title: 'Luchtfilter 1123 030 2016 voor STIHL' }),
+    registry,
+    env
+  });
   assert.equal(noBrand.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
   assert.deepEqual(noBrand.reasons, ['MISSING_BRAND']);
 

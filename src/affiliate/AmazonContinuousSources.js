@@ -149,14 +149,118 @@ export const ARCHIVE_PHASES = Object.freeze([
   'phase112_wave6', 'phase113_wave7'
 ]);
 
-function brandFromCheck(check) {
+/**
+ * Wave 10C §4 — brand evidence with provenance.
+ *
+ * A marketplace seller name is not a manufacturer brand. A product title that
+ * names STIHL as the maker of the item ("Stihl OEM", "Original Stihl",
+ * "STIHL 0000 930 2246", or a leading "Stihl" before a product noun) is a
+ * recorded brand mention. "Voor Stihl MS 261" is compatibility, not a brand
+ * claim, and never becomes a brand.
+ */
+const STORE_NAME_RE = /(?:store\s+openen|open\s+store|\bstore\b|\bshop\b|\bhandel\b|\bgmbh\b|\bs\.?a\.?r\.?l\b|\bb\.?v\.?\b|\bv\.?o\.?f\.?\b|\bwebshop\b|\bonlineshop\b|\bseller\b|\bverk(?:ä|ae)ufer\b|\bamazon\b|\bebay\b)/i;
+const OEM_OR_GENUINE_RE = /\b(?:oem|o\.e\.m\.?|originele?|origineel|original|originalteil|original-?ersatzteil|genuine|echt)\b[\s-]*$/i;
+const COMPAT_PREFIX_RE = /\b(?:voor|f\u00fcr|fuer|for|geschikt(?:\s+voor)?|passend(?:\s+voor)?|geeignet(?:\s+f\u00fcr)?|kompatibel(?:\s+mit)?|compatible\s+with|zu|t\.b\.v\.|bij|de|ersetzt|ersatz(?:teil)?|alternatief|alternative|vervangend|vervanging|replacement|nachbau|\u00e4hnlich|aehnlich|replika)\s*$/i;
+const MACHINE_MODEL_RE = /^\s*(?:MS|FS|HS|BG|BR|TS|KM|FC|HL|RE|BT|SE|PS|SP|SR|MM|HT|MSA|FSA)\s?\d{2,4}/i;
+const PART_SEQUENCE_RE = /^\s*\d{4}[\s.-]?\d{3}[\s.-]?\d{4}\b/;
+const AFTERMARKET_BRANDS = Object.freeze(['stens', 's\u00e4genspezi', 'saegenspezi', 'hipa', 'adefol', 'oregon', 'rotary', 'gartenwelt', 'proline', 'vhbw', 'mtanlo', 'haishine', 'shentian']);
+
+/**
+ * Find a manufacturer brand mention in free product text.
+ *
+ * @param {string} text
+ * @returns {{ brand: string, source: string, snippet: string, confidence: string }|null}
+ */
+export function productBrandMention(text) {
+  const value = String(text || '');
+  if (!value) return null;
+  // The leading brand wins: "Rotary air filter STIHL 1123 030 2016" sells a
+  // Rotary part, not a genuine STIHL part. A later mention only counts when no
+  // aftermarket brand leads the title.
+  const aftermarket = aftermarketBrandMention(value);
+  if (aftermarket && aftermarket.index <= 16) return aftermarket.mention;
+  for (const match of value.matchAll(/\bstihl\b/gi)) {
+    const index = Number(match.index) || 0;
+    const before = value.slice(Math.max(0, index - 24), index);
+    const after = value.slice(index + match[0].length);
+    if (COMPAT_PREFIX_RE.test(before)) continue;
+    if (MACHINE_MODEL_RE.test(after)) continue;
+    const explicit = OEM_OR_GENUINE_RE.test(before) || PART_SEQUENCE_RE.test(after);
+    if (explicit || index <= 16) {
+      return {
+        brand: 'STIHL',
+        source: 'TITLE_PRODUCT_BRAND_MENTION',
+        snippet: value.slice(Math.max(0, index - 24), Math.min(value.length, index + 40)).trim(),
+        confidence: explicit ? 'EXPLICIT_OEM_OR_PART_NUMBER' : 'LEADING_PRODUCT_MENTION'
+      };
+    }
+  }
+  return aftermarket?.mention || null;
+}
+
+/**
+ * Find an aftermarket brand mention and its position.
+ *
+ * @param {string} value
+ * @returns {{ index: number, mention: Object }|null}
+ */
+function aftermarketBrandMention(value) {
+  for (const brand of AFTERMARKET_BRANDS) {
+    const pattern = new RegExp(`\\b${brand.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
+    const found = value.match(pattern);
+    if (!found) continue;
+    const index = Number(found.index) || 0;
+    const before = value.slice(Math.max(0, index - 24), index);
+    if (COMPAT_PREFIX_RE.test(before)) continue;
+    if (index > 16 && !OEM_OR_GENUINE_RE.test(before)) continue;
+    return {
+      index,
+      mention: {
+        brand: brand.replace(/\b\w/g, c => c.toUpperCase()),
+        source: 'TITLE_AFTERMARKET_BRAND_MENTION',
+        snippet: value.slice(Math.max(0, index - 24), Math.min(value.length, index + 40)).trim(),
+        confidence: 'EXPLICIT_BRAND_MENTION'
+      }
+    };
+  }
+  return null;
+}
+
+/**
+ * Resolve the manufacturer brand of one archived product check and record where
+ * the claim comes from. Never invents a brand: a seller name alone yields no
+ * brand.
+ *
+ * @param {Object} check
+ * @returns {{ brand: string|null, source: string|null, status: string, snippet?: string, confidence?: string }}
+ */
+export function deriveBrandEvidence(check = {}) {
   const byline = clean(check.byline).replace(/^(?:merk|marke|marca|brand)\s*:\s*/i, '').trim();
-  if (byline) return byline;
+  if (byline && !STORE_NAME_RE.test(byline) && byline.length <= 48) {
+    return { brand: byline, source: 'ARCHIVE_BYLINE', status: 'RECORDED' };
+  }
   const spec = String(check.techSpecs || '');
-  return clean(
+  const specBrand = clean(
     spec.match(/(?:merknaam|marke|markenname|brand)\s*:\s*([^|]+)/i)?.[1]
     || spec.match(/(?:fabrikant|hersteller|manufacturer)\s*:\s*([^|]+)/i)?.[1]
   );
+  if (specBrand && !STORE_NAME_RE.test(specBrand) && specBrand.length <= 48) {
+    return { brand: specBrand, source: 'ARCHIVE_TECHSPECS', status: 'RECORDED' };
+  }
+  const mention = productBrandMention([check.title, check.product_title, check.pageTitle, check.description].filter(Boolean).join(' | '));
+  if (mention) return { ...mention, status: 'RECORDED' };
+  return { brand: null, source: null, status: byline ? 'STORE_NAME_ONLY' : 'MISSING' };
+}
+
+/**
+ * True when a value can be a manufacturer brand. A seller name is not a brand.
+ *
+ * @param {string} value
+ * @returns {boolean}
+ */
+export function isManufacturerBrandName(value) {
+  const clean_ = clean(value);
+  return Boolean(clean_) && clean_.length <= 48 && !STORE_NAME_RE.test(clean_);
 }
 
 function mpnFromCheck(check) {
@@ -170,15 +274,38 @@ function mpnFromCheck(check) {
   return raw || null;
 }
 
-function gtinFromCheck(check) {
+/**
+ * Wave 10C §3 — GTIN corroboration from the recorded page text. A label (`EAN`, `GTIN`,
+ * `UPC`) in the techspecs, the description or the title is preferred; a bare
+ * 13/14-digit number is only used from the technical table. Every value is
+ * checksum-validated before it is stored.
+ *
+ * @param {Object} check
+ * @returns {{ gtin: string, source: string }|null}
+ */
+export function gtinEvidenceFromCheck(check = {}) {
   const spec = String(check.techSpecs || '');
-  const raw = clean(
-    spec.match(/(?:ean|upc|gtin)\s*:\s*(\d{8,14})/i)?.[1]
-    || String(check.techSpecs || '').match(/\b(\d{13,14})\b/)?.[1]
-  );
-  if (!raw) return null;
-  const result = validateGtin(raw);
-  return result.valid ? result.normalized : null;
+  const labelSources = [
+    ['ARCHIVE_TECHSPECS_LABEL_VALIDATED', spec],
+    ['ARCHIVE_DESCRIPTION_LABEL_VALIDATED', [check.description, ...(Array.isArray(check.bullets) ? check.bullets : [])].filter(Boolean).join(' ')],
+    ['ARCHIVE_TITLE_LABEL_VALIDATED', [check.title, check.pageTitle].filter(Boolean).join(' ')]
+  ];
+  for (const [source, text] of labelSources) {
+    const raw = clean(String(text || '').match(/(?:ean|upc|gtin|strichcode|barcode)\s*[:\-]?\s*(\d{8,14})/i)?.[1]);
+    if (!raw) continue;
+    const result = validateGtin(raw);
+    if (result.valid) return { gtin: result.normalized, source };
+  }
+  const bare = clean(spec.match(/\b(\d{13,14})\b/)?.[1]);
+  if (bare) {
+    const result = validateGtin(bare);
+    if (result.valid) return { gtin: result.normalized, source: 'ARCHIVE_TECHSPECS_VALIDATED' };
+  }
+  return null;
+}
+
+function gtinFromCheck(check) {
+  return gtinEvidenceFromCheck(check)?.gtin || null;
 }
 
 const NL_REFUSAL_RE = /(?:niet|geen)\s+(?:mogelijk\s+)?(?:bezorgd?|geleverd?|verzonden?)[^.]{0,40}(?:in|naar)\s+nederland|(?:does\s+not|cannot|can\s?not|will\s+not)\s+(?:ship|be\s+shipped|deliver)[^.]{0,30}(?:to\s+)?(?:the\s+)?netherlands|nicht\s+(?:nach|in)\s+(?:die\s+|den\s+)?niederlande|keine\s+lieferung\s+(?:nach|in)\s+(?:die\s+|den\s+)?niederlande/i;
@@ -389,6 +516,8 @@ export function readEvidenceArchiveSource(options = {}) {
         const delivery = deliveryFromCheck(marketplace, check, { now: options.now });
         const independent = independentEvidence.get(part) || null;
         const observedMpn = mpnFromCheck(check);
+        const brandEvidence = deriveBrandEvidence(check);
+        const gtinEvidence = gtinEvidenceFromCheck(check);
         const pageUrl = `https://www.${marketplace}/dp/${asin}`;
         const deVerifiedAt = delivery.ships_to_de === true ? (check.last_shipping_verified_de || check.checked_at || null) : null;
         candidates.push({
@@ -397,15 +526,19 @@ export function readEvidenceArchiveSource(options = {}) {
           marketplace,
           source: SOURCE_IDS.EVIDENCE_ARCHIVE,
           product_title: clean(check.title || check.pageTitle).slice(0, 300),
-          brand: brandFromCheck(check),
+          brand: brandEvidence.brand || '',
+          brand_source: brandEvidence.source || null,
+          brand_evidence_status: brandEvidence.status,
+          brand_evidence_snippet: brandEvidence.snippet || null,
+          brand_evidence_confidence: brandEvidence.confidence || null,
           // Wave 10B §8 Problem A: the part we searched for is never reported as
           // a manufacturer part number that was actually observed on the page.
           canonical_part_number: part,
           searched_part_number: PartNormalizer.normalizePartNumber(check.part_number || check.searched_part_number) || part,
           manufacturer_part_number: observedMpn || null,
           manufacturer_part_number_source: observedMpn ? 'ARCHIVE_TECHSPECS' : null,
-          ean_gtin: gtinFromCheck(check),
-          gtin_source: gtinFromCheck(check) ? 'ARCHIVE_TECHSPECS_VALIDATED' : null,
+          ean_gtin: gtinEvidence?.gtin || null,
+          gtin_source: gtinEvidence?.source || null,
           description: clean(check.description).slice(0, 1200),
           bullets: Array.isArray(check.bullets) ? check.bullets.slice(0, 10) : [],
           checked_at: check.checked_at || null,
