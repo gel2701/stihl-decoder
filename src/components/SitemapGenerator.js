@@ -138,6 +138,7 @@ function buildSitemapEntries(baseUrl = PRIMARY_ORIGIN, database = {}) {
   // `noindex` and must not be advertised to crawlers.
   if (isDeIndexApproved()) {
     add({ loc: `${baseUrl}/de/`, priority: '0.9', changefreq: 'weekly' }, 'de');
+    add({ loc: `${baseUrl}/de/stoerungen/`, priority: '0.8', changefreq: 'weekly' }, 'de');
     add({ loc: `${baseUrl}/de/impressum/`, priority: '0.3', changefreq: 'yearly' }, 'de');
     add({ loc: `${baseUrl}/de/datenschutz/`, priority: '0.3', changefreq: 'yearly' }, 'de');
     getDeIndexableModels(database).forEach((model) => {
@@ -157,6 +158,9 @@ function buildSitemapEntries(baseUrl = PRIMARY_ORIGIN, database = {}) {
       }
     });
   }
+
+  // Central NL Repair Symptom Finder (Wave 9B)
+  add({ loc: `${baseUrl}/storingen/`, priority: '0.8', changefreq: 'weekly' });
 
   // 4. Comparison Pages
   INDEXABLE_COMPARISONS.forEach(comp => {

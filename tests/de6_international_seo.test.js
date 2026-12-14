@@ -131,11 +131,11 @@ test('the German sitemap holds only German indexable URLs and covers every index
   assert.equal(countMatches(de, /<url>/g), urls.length);
   assert.equal(new Set(urls).size, urls.length, 'the German sitemap contains duplicate URLs');
   assert.ok(urls.every(url => url.startsWith(`${BASE}/de/`)), 'the German sitemap may not contain Dutch URLs');
-  assert.deepEqual(urls.slice(0, 3), [`${BASE}/de/`, `${BASE}/de/impressum/`, `${BASE}/de/datenschutz/`]);
+  assert.deepEqual(urls.slice(0, 4), [`${BASE}/de/`, `${BASE}/de/stoerungen/`, `${BASE}/de/impressum/`, `${BASE}/de/datenschutz/`]);
 
   const indexableModels = getDeIndexableModels(database);
   const indexableParts = getDeIndexablePartNumbers(database);
-  const expected = [`${BASE}/de/`, `${BASE}/de/impressum/`, `${BASE}/de/datenschutz/`];
+  const expected = [`${BASE}/de/`, `${BASE}/de/stoerungen/`, `${BASE}/de/impressum/`, `${BASE}/de/datenschutz/`];
   for (const model of indexableModels) {
     expected.push(`${BASE}${getDeModelPath(model)}`);
     if (PartCatalogResolver.hasPartsForModel(model, database)) {

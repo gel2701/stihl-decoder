@@ -173,6 +173,20 @@ export function getAmazonActiveOverlayPath(env = process.env, exists = fs.exists
 }
 
 /**
+ * Wave 9B — Persistent affiliate commission ledger path (Amazon Associates & eBay EPN).
+ * Lives on Render's persistent disk (`/var/data/analytics/commission_ledger.json`) when mounted.
+ *
+ * @param {Object} [env]
+ * @param {(p: string) => boolean} [exists]
+ * @returns {string}
+ */
+export function getCommissionLedgerPath(env = process.env, exists = fs.existsSync) {
+  const override = typeof env.COMMISSION_LEDGER_PATH === 'string' ? env.COMMISSION_LEDGER_PATH.trim() : '';
+  if (override) return path.resolve(override);
+  return path.join(resolveStorageRoot(env, exists).root, 'analytics', 'commission_ledger.json');
+}
+
+/**
  * True when findings survive a deploy (persistent disk configured).
  *
  * @param {Object} [env]

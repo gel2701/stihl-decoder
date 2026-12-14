@@ -30,6 +30,7 @@ import { renderPrivacyPolicyHtml } from './src/components/PrivacyPolicyTemplate.
 import { PartCatalogResolver } from './src/parts/PartCatalogResolver.js';
 import { PartNormalizer } from './src/parts/PartNormalizer.js';
 import { renderGuidePageHtml } from './src/components/GuidePageTemplate.js';
+import { renderRepairFinderHtml } from './src/components/RepairFinderTemplate.js';
 import { generateSitemapXml, generateSitemapIndexXml, generateNlSitemapXml, generateDeSitemapXml, generateRobotsTxt } from './src/components/SitemapGenerator.js';
 import { generateSeoAuditReport } from './src/components/SeoAuditEngine.js';
 import { renderInternalQualityDashboardHtml } from './src/components/InternalQualityDashboardTemplate.js';
@@ -40,7 +41,9 @@ import { renderBreadcrumbsHtml } from './src/components/Breadcrumbs.js';
 import { AffiliateOfferResolver } from './src/affiliate/AffiliateOfferResolver.js';
 import { defaultVerifiedOfferRegistry } from './src/affiliate/VerifiedOfferRegistry.js';
 import { reconcileEbayStoreFromArchive, reconcileNeedsEvidenceLedgerFromArchive } from './src/affiliate/EbayStoreBootstrap.js';
-import { getEbayOfferStorePath, getNeedsEvidenceLedgerPath, getPhase109OutputDir, resolveStorageRoot, getAmazonContinuousQueuePath, getAmazonContinuousStatusPath, getAmazonActiveOverlayPath } from './src/affiliate/AffiliateStoragePaths.js';
+import { getEbayOfferStorePath, getNeedsEvidenceLedgerPath, getPhase109OutputDir, resolveStorageRoot, getAmazonContinuousQueuePath, getAmazonContinuousStatusPath, getAmazonActiveOverlayPath, getCommissionLedgerPath, isPersistentStorageConfigured } from './src/affiliate/AffiliateStoragePaths.js';
+import { previewPartnerCommissionCsv, importPartnerCommissionCsv, summarizeCommissionLedger } from './src/analytics/PartnerRevenueLedger.js';
+import { renderAdminRevenueImportAuthGateHtml, renderAdminRevenueImportHtml } from './src/components/AdminRevenueImportTemplate.js';
 
 // Phase 96: proven eBay offers are committed to data/affiliate/ebay_offers.json,
 // while the site reads the persistent store. Add the committed ACTIVE offers to
@@ -542,7 +545,7 @@ const server = http.createServer(async (req, res) => {
     // Canonical trailing-slash form for the fixed German entry points.
     if (pathname === '/de/modelle' || pathname === '/de/seriennummer' || pathname === '/de/maschinenpass' ||
         pathname === '/de/meine-maschinen' || pathname === '/de/rechtliches' ||
-        pathname === '/de/impressum' || pathname === '/de/datenschutz') {
+        pathname === '/de/impressum' || pathname === '/de/datenschutz' || pathname === '/de/stoerungen') {
       res.writeHead(301, { Location: `${PRIMARY_ORIGIN}${pathname}/` });
       res.end();
       return;
@@ -552,6 +555,16 @@ const server = http.createServer(async (req, res) => {
       sendGermanHtml(renderGermanModelSearchPage(database, {
         query: urlObj.searchParams.get('q') || '',
         category: urlObj.searchParams.get('kategorie') || ''
+      }));
+      return;
+    }
+
+    if (pathname === '/de/stoerungen/') {
+      sendGermanHtml(renderRepairFinderHtml(database, {
+        locale: 'de-DE',
+        origin: PRIMARY_ORIGIN,
+        modelQuery: urlObj.searchParams.get('modell') || urlObj.searchParams.get('model') || '',
+        symptomQuery: urlObj.searchParams.get('symptom') || ''
       }));
       return;
     }
@@ -1219,6 +1232,24 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // 5a-quater. Central NL Repair Symptom Finder (/storingen/)
+  if (pathname === '/storingen' || pathname === '/storingen/') {
+    if (pathname === '/storingen') {
+      res.writeHead(301, { Location: `${PRIMARY_ORIGIN}/storingen/${urlObj.search || ''}` });
+      res.end();
+      return;
+    }
+    const html = renderRepairFinderHtml(database, {
+      locale: 'nl-NL',
+      origin: PRIMARY_ORIGIN,
+      modelQuery: urlObj.searchParams.get('model') || '',
+      symptomQuery: urlObj.searchParams.get('symptoom') || urlObj.searchParams.get('symptom') || ''
+    });
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=UTF-8' });
+    res.end(html);
+    return;
+  }
+
   // 5b. Privacy Policy & Cookie Statement (Phase 59B Legal Compliance Route)
   if (pathname === '/privacy' || pathname === '/privacy/' || pathname === '/cookiebeleid' || pathname === '/cookiebeleid/') {
     const html = renderPrivacyPolicyHtml(PRIMARY_ORIGIN);
@@ -1790,6 +1821,127 @@ const server = http.createServer(async (req, res) => {
     }
     res.writeHead(200, noStore);
     res.end(JSON.stringify({ ...statusDoc, runtime_activated_offers: overlayTotal }, null, 2));
+    return;
+  }
+
+  // 9e. Protected Admin Revenue CSV Import UI & API (Wave 9B)
+  // Fail-closed behind INTERNAL_DASHBOARD_KEY / ADMIN_AUDIT_KEY / ADMIN_KEY.
+  if (
+    normalizedInternalPath === '/admin/revenue-import' ||
+    normalizedInternalPath === '/api/admin/revenue-import/status' ||
+    normalizedInternalPath === '/api/admin/revenue-import/preview' ||
+    normalizedInternalPath === '/api/admin/revenue-import/commit'
+  ) {
+    const expectedKey = process.env.INTERNAL_DASHBOARD_KEY || process.env.ADMIN_AUDIT_KEY || process.env.ADMIN_KEY || '';
+    const authHeader = req.headers['authorization'] || '';
+    const bearerKey = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : null;
+    const headerKey = req.headers['x-admin-key'] || req.headers['x-dashboard-key'] || null;
+    const queryKey = normalizedInternalPath === '/admin/revenue-import' ? urlObj.searchParams.get('key') : null;
+    const providedKey = headerKey || bearerKey || queryKey || '';
+    const isApiRoute = normalizedInternalPath.startsWith('/api/');
+    const noStoreHeaders = {
+      'X-Robots-Tag': 'noindex, nofollow',
+      'Cache-Control': 'no-store, no-cache, must-revalidate'
+    };
+
+    if (!expectedKey) {
+      res.writeHead(503, {
+        ...noStoreHeaders,
+        'Content-Type': isApiRoute ? 'application/json; charset=UTF-8' : 'text/html; charset=UTF-8'
+      });
+      res.end(isApiRoute
+        ? JSON.stringify({ error: 'Beheerderstoegang tot omzetimport is niet geconfigureerd op deze server.' })
+        : renderAdminRevenueImportAuthGateHtml({ statusCode: 503, message: 'Beheerderstoegang tot omzetimport is momenteel niet geconfigureerd op deze server (ADMIN_AUDIT_KEY ontbreekt).' }));
+      return;
+    }
+
+    if (!providedKey || !timingSafeEqual(providedKey, expectedKey)) {
+      res.writeHead(401, {
+        ...noStoreHeaders,
+        'Content-Type': isApiRoute ? 'application/json; charset=UTF-8' : 'text/html; charset=UTF-8'
+      });
+      res.end(isApiRoute
+        ? JSON.stringify({ error: 'Geen toegang tot omzetimport. Ongeldige of ontbrekende beheerderssleutel.' })
+        : renderAdminRevenueImportAuthGateHtml({ statusCode: 401, message: 'Beheerdersauthenticatie vereist. Voer ADMIN_AUDIT_KEY in om CSV-rapportages te importeren.' }));
+      return;
+    }
+
+    const ledgerPath = getCommissionLedgerPath();
+
+    if (normalizedInternalPath === '/admin/revenue-import' && req.method === 'GET') {
+      const summary = summarizeCommissionLedger({ ledgerPath });
+      const html = renderAdminRevenueImportHtml({
+        summary,
+        initialKey: providedKey,
+        storagePersistent: isPersistentStorageConfigured(),
+        ledgerPath
+      });
+      res.writeHead(200, { ...noStoreHeaders, 'Content-Type': 'text/html; charset=UTF-8' });
+      res.end(html);
+      return;
+    }
+
+    if (normalizedInternalPath === '/api/admin/revenue-import/status' && req.method === 'GET') {
+      const summary = summarizeCommissionLedger({ ledgerPath });
+      res.writeHead(200, { ...noStoreHeaders, 'Content-Type': 'application/json; charset=UTF-8' });
+      res.end(JSON.stringify({
+        status: 'AUTHORIZED',
+        storage_persistent: isPersistentStorageConfigured(),
+        ledger_path: ledgerPath,
+        summary
+      }));
+      return;
+    }
+
+    if ((normalizedInternalPath === '/api/admin/revenue-import/preview' || normalizedInternalPath === '/api/admin/revenue-import/commit') && req.method === 'POST') {
+      const bodyObj = await readJsonBody(req, res, 5 * 1024 * 1024);
+      if (!bodyObj) return;
+      const csvText = typeof bodyObj.csvText === 'string' ? bodyObj.csvText : '';
+      if (!csvText.trim()) {
+        res.writeHead(400, { ...noStoreHeaders, 'Content-Type': 'application/json; charset=UTF-8' });
+        res.end(JSON.stringify({ error: 'CSV-tekst ontbreekt.' }));
+        return;
+      }
+      try {
+        if (normalizedInternalPath === '/api/admin/revenue-import/preview') {
+          const preview = previewPartnerCommissionCsv({
+            provider: bodyObj.provider,
+            csvText,
+            marketplace: bodyObj.marketplace || null,
+            currency: bodyObj.currency || null,
+            fxRatesToEur: bodyObj.fxRatesToEur || null,
+            replaceOverlappingPeriods: bodyObj.replaceOverlappingPeriods !== false,
+            filename: bodyObj.filename || null,
+            ledgerPath
+          });
+          res.writeHead(200, { ...noStoreHeaders, 'Content-Type': 'application/json; charset=UTF-8' });
+          res.end(JSON.stringify(preview));
+          return;
+        }
+        const commitResult = importPartnerCommissionCsv({
+          provider: bodyObj.provider,
+          csvText,
+          marketplace: bodyObj.marketplace || null,
+          currency: bodyObj.currency || null,
+          fxRatesToEur: bodyObj.fxRatesToEur || null,
+          replaceOverlappingPeriods: bodyObj.replaceOverlappingPeriods !== false,
+          filename: bodyObj.filename || null,
+          ledgerPath,
+          persist: true
+        });
+        const updatedSummary = summarizeCommissionLedger({ ledgerPath });
+        res.writeHead(200, { ...noStoreHeaders, 'Content-Type': 'application/json; charset=UTF-8' });
+        res.end(JSON.stringify({ ...commitResult, summary: updatedSummary }));
+        return;
+      } catch (err) {
+        res.writeHead(400, { ...noStoreHeaders, 'Content-Type': 'application/json; charset=UTF-8' });
+        res.end(JSON.stringify({ error: String(err?.message || err) }));
+        return;
+      }
+    }
+
+    res.writeHead(405, { ...noStoreHeaders, 'Content-Type': 'application/json; charset=UTF-8' });
+    res.end(JSON.stringify({ error: 'Methode niet toegestaan.' }));
     return;
   }
 

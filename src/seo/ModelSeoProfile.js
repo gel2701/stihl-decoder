@@ -24,6 +24,34 @@ import {
   getSingleValuePublicFact
 } from '../publicEvidence.js';
 import { getSafeCategorySlug } from '../publicationRules.js';
+import { resolveTechnicalFields } from '../TechnicalFieldResolver.js';
+
+const MODEL_DISAMBIGUATION_HINTS = Object.freeze({
+  'ms-200': {
+    shortTag: 'Achterhandgreep',
+    introSentence: 'Deze pagina betreft de MS 200 met traditionele achterhandgreep (serie 1129); voor de boomverzorgingszaag met tophandle zie afzonderlijk de STIHL MS 200 T.',
+    faqQuestion: 'Wat is het verschil tussen de STIHL MS 200 (achterhandgreep) en de MS 200 T?',
+    faqAnswer: 'De STIHL MS 200 en MS 200 T delen motorbasis serie 1129 maar verschillen in greepopbouw en uitvoering (achterhandgreep versus top-handle boomverzorgingszaag). Beide hebben een eigen model- en onderdelensectie in de catalogus.'
+  },
+  'ms-200-t': {
+    shortTag: 'Top-Handle',
+    introSentence: 'Dit betreft specifiek de STIHL MS 200 T top-handle boomverzorgingszaag (serie 1129), afzonderlijk vastgelegd naast de MS 200 achterhandgreep-uitvoering en opvolger MS 201 TC-M.',
+    faqQuestion: 'Is de STIHL MS 200 T gelijk aan de MS 200 of MS 201 TC-M?',
+    faqAnswer: 'Nee. De STIHL MS 200 T is de top-handle boomverzorgingszaag uit serie 1129, terwijl de MS 200 de achterhandgreep-uitvoering is en de MS 201 TC-M tot de modernere serie 1145 behoort.'
+  },
+  'ms-341': {
+    shortTag: '59 cc',
+    introSentence: 'De STIHL MS 341 uit profi-serie 1135 wordt afzonderlijk van de zwaardere MS 361 bijgehouden met eigen cilinder-, zuiger- en onderdelenkoppelingen.',
+    faqQuestion: 'Waarin onderscheidt de STIHL MS 341 zich van de MS 361 in serie 1135?',
+    faqAnswer: 'Beide modellen vallen onder serie 1135, maar de STIHL MS 341 en MS 361 hebben eigen gedocumenteerde motorgegevens en aparte onderdelensecties die niet onderling worden gemengd.'
+  },
+  'she-71': {
+    shortTag: 'Bladzuiger 230V',
+    introSentence: 'De STIHL SHE 71 is een elektrische bladzuiger en versnipperaar op netstroom (230V), afzonderlijk gedocumenteerd naast de BGE 71 die uitsluitend als bladblazer functioneert.',
+    faqQuestion: 'Wat is het verschil tussen de STIHL SHE 71 en de BGE 71?',
+    faqAnswer: 'De STIHL SHE 71 combineert zuigen, versnipperen en blazen op 230V netstroom, terwijl de BGE 71 als elektrische bladblazer is geregistreerd. Beide hebben eigen onderdelenkoppelingen.'
+  }
+});
 
 const TITLE_SUFFIX = ' | STIHLDecoder';
 const MAX_TITLE_LENGTH = 70;
@@ -82,13 +110,29 @@ function normalizeScalar(rawValue) {
   return trimmed;
 }
 
-function readConfirmedSpecs(slug, database) {
+function readConfirmedSpecs(model, slug, database) {
   const fieldMap = buildPublicEvidenceFieldMap(slug, database);
+  const resolved = resolveTechnicalFields({
+    exactModelObj: model,
+    model_slug: slug,
+    model: model?.model_name,
+    baseModel: model?.model_name,
+    resolvedModel: model?.model_name,
+    identityStatus: 'MODEL_CONFIRMED',
+    category: model?.category
+  }, database);
+
   const specs = [];
   for (const definition of SPEC_FIELDS) {
-    const fact = getSingleValuePublicFact(fieldMap[definition.key] || []);
-    if (!fact || fact.public_evidence_status === 'OFFICIAL_CONFLICTED') continue;
-    const value = normalizeScalar(fact.normalized_value ?? fact.value);
+    const peFact = getSingleValuePublicFact(fieldMap[definition.key] || []);
+    const resolvedField = resolved?.publicEvidenceFields?.[definition.key];
+    if (peFact?.public_evidence_status === 'OFFICIAL_CONFLICTED' || resolvedField?.evidence_status === 'OFFICIAL_CONFLICTED') {
+      continue;
+    }
+    const rawVal = (peFact && peFact.single_value_eligible !== false)
+      ? (peFact.normalized_value ?? peFact.value)
+      : (resolvedField?.single_value_eligible ? resolvedField.value : resolved?.technicalSpecs?.[definition.key]);
+    const value = normalizeScalar(rawVal);
     if (value === null) continue;
     specs.push({ key: definition.key, label: definition.label, value: definition.format(value) });
   }
@@ -123,15 +167,21 @@ function chooseNouns({ hasParts }) {
 
 function buildTitle(modelName, context) {
   const nouns = chooseNouns(context);
-  let title = `STIHL ${modelName}: ${nouns.slice(0, 2).join(' & ')}${TITLE_SUFFIX}`;
+  const hint = context.disambiguation?.shortTag ? ` (${context.disambiguation.shortTag})` : '';
+  let title = `STIHL ${modelName}${hint}: ${nouns.slice(0, 2).join(' & ')}${TITLE_SUFFIX}`;
+  if (title.length > MAX_TITLE_LENGTH) title = `STIHL ${modelName}: ${nouns.slice(0, 2).join(' & ')}${TITLE_SUFFIX}`;
   if (title.length > MAX_TITLE_LENGTH) title = `STIHL ${modelName}: ${nouns[0]}${TITLE_SUFFIX}`;
   return title;
 }
 
-function buildDescription(modelName, { hasParts, partCount, sectionCount, specs }) {
+function formatSectionsText(sectionCount) {
+  return sectionCount === 1 ? '1 sectie' : `${sectionCount} secties`;
+}
+
+function buildDescription(modelName, { hasParts, partCount, sectionCount, specs, disambiguation }) {
   const sentences = [];
   if (hasParts && partCount > 0) {
-    sentences.push(`${partCount} STIHL ${modelName} onderdelen in ${sectionCount} secties met tekeningposities en koopopties.`);
+    sentences.push(`${partCount} STIHL ${modelName} onderdelen in ${formatSectionsText(sectionCount)} met koopopties.`);
   } else {
     sentences.push(`Modeldata en bronstatus van de STIHL ${modelName}.`);
   }
@@ -143,7 +193,9 @@ function buildDescription(modelName, { hasParts, partCount, sectionCount, specs 
     sentences.push('Ontbrekende fabrieksgegevens staan als niet gedocumenteerd vermeld.');
   }
 
-  const closing = 'Inclusief storingen, serienummer & bouwjaarcontrole.';
+  const closing = disambiguation?.shortTag
+    ? `${disambiguation.shortTag} · storingen, serienummer & bouwjaarcontrole.`
+    : 'Inclusief storingen, serienummer & bouwjaarcontrole.';
   let description = sentences.join(' ');
   if (`${description} ${closing}`.length <= MAX_DESCRIPTION_LENGTH) {
     description = `${description} ${closing}`;
@@ -163,16 +215,19 @@ function buildDescription(modelName, { hasParts, partCount, sectionCount, specs 
 
 function buildHeadline(modelName, context) {
   const nouns = chooseNouns(context);
-  const headline = `STIHL ${modelName}: ${nouns.join(', ')}`;
-  return headline;
+  const hint = context.disambiguation?.shortTag ? ` (${context.disambiguation.shortTag})` : '';
+  return `STIHL ${modelName}${hint}: ${nouns.join(', ')}`;
 }
 
-function buildIntro(modelName, { noun, seriesCode, hasParts, partCount, sectionCount, specs, primaryIntent, family }) {
+function buildIntro(modelName, { noun, seriesCode, hasParts, partCount, sectionCount, specs, family, disambiguation }) {
   const sentences = [];
   sentences.push(`De STIHL ${modelName} is een ${noun}${seriesCode ? ` uit serie ${seriesCode}` : ''}.`);
+  if (disambiguation?.introSentence) {
+    sentences.push(disambiguation.introSentence);
+  }
 
   if (hasParts && partCount > 0) {
-    sentences.push(`De catalogus koppelt ${partCount} canonieke onderdelen in ${sectionCount} secties aan dit model, met tekeningposities en de bestaande koopmogelijkheden per onderdeel.`);
+    sentences.push(`De catalogus koppelt ${partCount} canonieke onderdelen in ${formatSectionsText(sectionCount)} aan dit model, met tekeningposities en de bestaande koopmogelijkheden per onderdeel.`);
   } else {
     sentences.push('Voor dit model zijn nog geen onderdelen met tekeningposities gepubliceerd.');
   }
@@ -192,14 +247,14 @@ function buildIntro(modelName, { noun, seriesCode, hasParts, partCount, sectionC
   return sentences.join(' ');
 }
 
-function buildFaqs(modelName, { hasParts, partCount, sectionCount, specs, family, primaryIntent }) {
+function buildFaqs(modelName, { hasParts, partCount, sectionCount, specs, family, primaryIntent, disambiguation }) {
   const faqs = [];
 
   if (hasParts && partCount > 0) {
     faqs.push({
       key: 'parts',
       question: `Welke onderdelen en tekeningposities zijn er voor de STIHL ${modelName}?`,
-      answer: `De database koppelt ${partCount} canonieke onderdelen in ${sectionCount} secties aan de STIHL ${modelName}. De onderdelengids toont de volledige lijst met tekeningposities en de koopmogelijkheden die de bestaande affiliatecontroles hebben doorstaan.`
+      answer: `De database koppelt ${partCount} canonieke onderdelen in ${formatSectionsText(sectionCount)} aan de STIHL ${modelName}. De onderdelengids toont de volledige lijst met tekeningposities en de koopmogelijkheden die de bestaande affiliatecontroles hebben doorstaan.`
     });
   } else {
     faqs.push({
@@ -224,6 +279,14 @@ function buildFaqs(modelName, { hasParts, partCount, sectionCount, specs, family
       answer: specs.length > 0
         ? `Op deze modelpagina staan de gedocumenteerde fabrieks- en afstelwaarden (${specs.slice(0, 3).map((s) => `${s.label} ${s.value}`).join(', ')}) samen met bijbehorende mogelijke oorzaken, controles en bewezen onderdelen of onderhoudssets.`
         : `Gebruik het overzicht met bewezen onderdelen en onderhoudssets voor de STIHL ${modelName} en controleer altijd eerst typeplaatje, uitvoering en veiligheidsvoorschriften.`
+    });
+  }
+
+  if (disambiguation?.faqQuestion) {
+    faqs.push({
+      key: 'disambiguation',
+      question: disambiguation.faqQuestion,
+      answer: disambiguation.faqAnswer
     });
   }
 
@@ -266,7 +329,8 @@ export function buildModelSeoProfile(model, database = {}, options = {}) {
   const hasParts = Boolean(options.hasParts);
   const partCount = Number.isFinite(options.partCount) ? options.partCount : 0;
   const sectionCount = Number.isFinite(options.sectionCount) ? options.sectionCount : 0;
-  const specs = readConfirmedSpecs(slug, database);
+  const specs = readConfirmedSpecs(model, slug, database);
+  const disambiguation = MODEL_DISAMBIGUATION_HINTS[slug] || null;
   const baseline = loadKeywordBaseline();
   const family = findFamilyForModel(model.model_name, baseline);
 
@@ -291,6 +355,7 @@ export function buildModelSeoProfile(model, database = {}, options = {}) {
     primaryIntent,
     secondaryIntent,
     family,
+    disambiguation,
     noun,
     seriesCode: model.series_code || null
   };
