@@ -16,7 +16,8 @@ import {
   collectAmazonActiveOfferSet,
   countActiveAmazonOffers
 } from '../src/affiliate/AmazonActiveOfferSet.js';
-import { buildContinuousOffer } from '../src/affiliate/AmazonContinuousEngine.js';
+import { buildContinuousOffer, loadOwnerRelease, RELEASED_ACTIVATION_MAX } from '../src/affiliate/AmazonContinuousEngine.js';
+import { ARCHIVE_PHASES, readEvidenceArchiveSource } from '../src/affiliate/AmazonContinuousSources.js';
 import { importSiteStripeBatch, SITESTRIPE_BATCH_MAX } from '../src/affiliate/AmazonSiteStripeIntake.js';
 import { buildAmazonGrowthReport } from '../src/affiliate/AmazonGrowthReport.js';
 import { loadAmazonQueue } from '../src/affiliate/AmazonContinuousQueue.js';
@@ -277,5 +278,68 @@ test('the growth report reads the merged ACTIVE set and the persistent queue', (
     if (previousDataDir === undefined) delete process.env.AFFILIATE_DATA_DIR;
     else process.env.AFFILIATE_DATA_DIR = previousDataDir;
     workspace.cleanup();
+  }
+});
+
+// ---------------------------------------------------------------------------
+// Phase 115 — the archive reader must cover every archive, and the bounded
+// owner release must stay valid.
+// ---------------------------------------------------------------------------
+
+test('the configured archive phases cover every product-check archive on disk', () => {
+  const outputDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', 'output');
+  const onDisk = fs.readdirSync(outputDir, { withFileTypes: true })
+    .filter(entry => entry.isDirectory())
+    .map(entry => entry.name)
+    .filter(name => ['nl', 'de'].some(suffix => fs.existsSync(path.join(outputDir, name, `product_checks_amazon_${suffix}.json`))))
+    .sort();
+  assert.ok(onDisk.length > 0, 'the repository contains product-check archives');
+  const missing = onDisk.filter(name => !ARCHIVE_PHASES.includes(name));
+  assert.deepEqual(missing, [], 'every archive on disk is read by source B');
+});
+
+test('the archive reader turns a newly registered archive phase into a candidate', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'phase115-archive-'));
+  try {
+    writeJson(path.join(root, 'output', 'phase113_wave7', 'product_checks_amazon_nl.json'), [{
+      asin: ASIN,
+      title: 'Rotary 1123 030 2016 luchtfilter voor STIHL',
+      pageTitle: 'Rotary 1123 030 2016 luchtfilter',
+      description: 'Luchtfilter voor STIHL motorkettingzaag',
+      techSpecs: 'Merk: Rotary | Partnummer: 1123 030 2016',
+      bullets: ['Past op STIHL'],
+      deliveryBlock: 'Bezorgen in Nederland',
+      checked_at: '2026-12-14T09:00:00.000Z',
+      http_status: 200
+    }]);
+    const source = readEvidenceArchiveSource({ root, phases: ['phase113_wave7'] });
+    assert.equal(source.status, 'READY');
+    assert.equal(source.candidates.length, 1);
+    assert.equal(source.candidates[0].part_number, PART);
+    assert.equal(source.candidates[0].asin, ASIN);
+    assert.equal(source.candidates[0].archive_phase, 'phase113_wave7');
+    assert.equal(source.candidates[0].delivery_status, 'SHIPS');
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('the phase 115 owner release is bounded, unique and free of set titles', () => {
+  const releasePath = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', 'data', 'affiliate', 'amazon_owner_release_115a.json');
+  const release = loadOwnerRelease(releasePath);
+  assert.ok(release, 'the release document is valid');
+  assert.equal(release.approval_id, 'PHASE115-OWNER-RELEASE-2026-12-14');
+  assert.ok(release.candidates.length > 0 && release.candidates.length <= RELEASED_ACTIVATION_MAX);
+  const parts = new Set(release.candidates.map(candidate => candidate.part_number));
+  assert.equal(parts.size, release.candidates.length, 'one candidate per part');
+  for (const candidate of release.candidates) {
+    assert.match(candidate.asin, /^[A-Z0-9]{10}$/);
+    assert.ok(['amazon.nl', 'amazon.de'].includes(candidate.marketplace));
+    assert.ok(candidate.independent_evidence_url, 'every released candidate has independent evidence');
+    assert.doesNotMatch(
+      String(candidate.product_title || ''),
+      /(?:^|\s)\d{1,3}\s*(?:stk|stks|stuks|st[üu]ck|stueck|st\.|pieces|pcs|teil|teile|tlg)\b|(?:set|satz|kit)\b|kompleet|compleet|complete\b|vollst[äa]ndig/i,
+      'no released title names a quantity or a set'
+    );
   }
 });
