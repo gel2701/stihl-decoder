@@ -246,3 +246,36 @@ request must still equal the id inside the selected document, and
 
 Same rules as phase 113D: every candidate is re-evaluated, the batch is capped
 at 15, the kill switch stops it, and only the runtime overlay is written.
+
+## Owner releases 115B (phase 115B)
+
+`scripts/phase115b_release_plan.mjs` turns the rest of the measured stock into
+`data/affiliate/amazon_owner_release_115b1.json` … `115b5.json`. Each document
+has its own approval id (`PHASE115B-OWNER-RELEASE-2026-12-14-B1` … `-B5`), at
+most 15 candidates, and never the same combination or the same part twice.
+
+It reads the Phase 115 measurement, every committed release document, the
+evidence archive and a snapshot of the live buyable parts. Priority comes from
+that snapshot: `A` = the part has no buy option at all, `B` = eBay only,
+`C1` = the part has an Amazon link on the other marketplace only, `C2` = the
+part already has this marketplace. OEM before aftermarket, NL before DE.
+
+For a part-ASIN-marketplace key the planner uses the recorded archive check with
+the most complete delivery and brand proof. Phase 115 kept the oldest check, so
+some keys stayed `NEEDS_EVIDENCE` on `MISSING_BRAND` while a later archive held
+the brand and the delivery fact. That is reuse of recorded evidence, not new or
+softened proof: every candidate still passes the same gates.
+
+```bash
+curl -s https://www.stihldecoder.nl/api/database-monitor/buyable-parts.json -o output/phase115b/production_buyable_parts.json
+node scripts/phase115b_release_plan.mjs
+node scripts/phase115b_evidence_gaps.mjs
+
+# Per release: dry run first, then the real activation.
+curl -s -X POST -H "x-admin-key: $ADMIN_AUDIT_KEY" \
+  'https://www.stihldecoder.nl/intern/amazon-continuous?action=activate-released&release=115b1&approval=PHASE115B-OWNER-RELEASE-2026-12-14-B1&dry_run=true'
+```
+
+`scripts/phase115b_evidence_gaps.mjs` measures how many keys hold a later check
+with a delivery or brand fact, and how many of those turn a blocked combination
+into a ready one. Both scripts read only.
