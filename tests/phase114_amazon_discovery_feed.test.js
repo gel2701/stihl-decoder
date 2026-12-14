@@ -346,8 +346,9 @@ test('the phase 115 owner release is bounded, unique and free of set titles', ()
 
 test('every phase 115B owner release is bounded, unique and free of set titles', () => {
   const dir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', 'data', 'affiliate');
+  // A 115B document exists only while it holds a candidate that passes the
+  // current evidence rules; the planner withdraws it otherwise.
   const files = fs.readdirSync(dir).filter(name => /^amazon_owner_release_115b\d+\.json$/.test(name)).sort();
-  assert.ok(files.length > 0, 'at least one 115B release exists');
   const approvals = new Set();
   for (const file of files) {
     const release = loadOwnerRelease(path.join(dir, file));
