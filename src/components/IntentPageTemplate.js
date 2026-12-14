@@ -52,7 +52,7 @@ export function renderIntentPageHtml(intent, database, baseUrl = PRIMARY_ORIGIN)
 <html lang="nl" class="dark">
 <head>
   ${seoMetaHtml}
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preload" href="/css/tailwind.css" as="style">
   <link rel="stylesheet" href="/css/tailwind.css">
   <link rel="stylesheet" href="/css/styles.css">
 </head>
@@ -214,9 +214,27 @@ function pickServiceKitOffers(partNumber, partName, market = 'NL') {
   return direct;
 }
 
+const SERVICE_KIT_MAP_CACHE = new Map();
+
 function buildServiceKitMapForModels(modelOptions = [], market = 'NL') {
+  const normalizedMarket = String(market || 'NL').toUpperCase() === 'DE' ? 'DE' : 'NL';
+  const cacheKey = `${normalizedMarket}:${modelOptions.length}`;
+  if (process.env.STIHL_DISABLE_PASSPORT_CACHE !== '1' && SERVICE_KIT_MAP_CACHE.has(cacheKey)) {
+    return SERVICE_KIT_MAP_CACHE.get(cacheKey);
+  }
+
   const bySlug = SERVICE_KITS_REGISTRY?.by_model_slug || {};
   const map = {};
+  const offerMemo = new Map();
+  const pickCachedOffer = (pn, name) => {
+    if (!pn) return [];
+    const k = `${normalizedMarket}:${pn}`;
+    if (offerMemo.has(k)) return offerMemo.get(k);
+    const resolved = pickServiceKitOffers(pn, name, normalizedMarket);
+    offerMemo.set(k, resolved);
+    return resolved;
+  };
+
   for (const model of modelOptions) {
     const slug = model.slug;
     const kits = slug ? bySlug[slug] : null;
@@ -232,15 +250,18 @@ function buildServiceKitMapForModels(modelOptions = [], market = 'NL') {
         contents: (Array.isArray(kit.contents) ? kit.contents : []).slice(0, 8).map(item => String(item).slice(0, 80)),
         revision_restrictions: (Array.isArray(kit.revision_restrictions) ? kit.revision_restrictions : []).slice(0, 3),
         official_source_url: kit.official_source_url || null,
-        offers: pickServiceKitOffers(partNumber, kit.title, market),
+        offers: pickCachedOffer(partNumber, kit.title),
         loose_parts: (Array.isArray(kit.loose_parts) ? kit.loose_parts : []).slice(0, 5).map((part) => ({
           part_number: part.part_number || null,
           part_name: String(part.part_name || '').slice(0, 80),
           role: part.role || null,
-          offers: pickServiceKitOffers(part.part_number, part.part_name, market)
+          offers: pickCachedOffer(part.part_number, part.part_name)
         }))
       };
     });
+  }
+  if (process.env.STIHL_DISABLE_PASSPORT_CACHE !== '1') {
+    SERVICE_KIT_MAP_CACHE.set(cacheKey, map);
   }
   return map;
 }
@@ -330,6 +351,9 @@ ${topHeaderMarkup}
         </button>
         <a href="#dossier-grid" class="text-xs text-neutral-300 hover:text-orange-400 font-bold px-4 py-3 rounded-xl border border-neutral-700 bg-neutral-950 transition text-center">
           Mijn opgeslagen machines bekijken
+        </a>
+        <a href="${isGermanLocale ? '/de/stoerungen/' : '/storingen/'}" class="text-xs text-orange-300 hover:text-orange-200 font-bold px-4 py-3 rounded-xl border border-orange-500/35 bg-orange-950/30 transition text-center" data-passport-repair-link="true">
+          ${isGermanLocale ? '🩺 Störungssuche öffnen →' : '🩺 Storingszoeker openen →'}
         </a>
       </div>
       <p class="text-2xs text-neutral-400 leading-relaxed">

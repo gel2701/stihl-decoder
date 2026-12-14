@@ -52,12 +52,13 @@ export default Object.freeze({
   'category.accu-kettingzagen': 'Akku-Motorsägen',
 
   // Homepage
-  'home.title': 'STIHLDecoder — unabhängiger STIHL Seriennummern- und Ersatzteil-Decoder',
-  'home.description': 'STIHL Seriennummern und Ersatzteilnummern prüfen, Herkunftssignale einordnen und die dokumentierte Quellenlage zu Modellen und Ersatzteilen einsehen.',
-  'home.h1': 'STIHL Seriennummer entschlüsseln und Ersatzteile finden',
+  'home.title': 'STIHL Ersatzteile, Technische Daten & Modellkatalog | STIHLDecoder',
+  'home.description': 'Unabhängiger Katalog für 500+ STIHL Modelle: belegte technische Daten, 18.480 Ersatzteilnummern mit Lieferstatus DE, Störungssuche und Seriennummern-Decoder.',
+  'home.h1': 'STIHL Ersatzteile, Technische Daten & Modelle im Überblick',
   'home.lead': 'STIHLDecoder nutzt dieselbe zentrale Maschinen-, Seriennummern- und Ersatzteildatenbank sowie dieselbe Quellenprüfung wie die niederländische Fassung. Unterschiedlich sind die Oberfläche, der Markt der Kauflinks und die Prüfung der Lieferung nach Deutschland.',
   'home.decoderCta': 'Seriennummer prüfen',
   'home.searchCta': 'Modell suchen',
+  'home.repairCta': 'Störungssuche öffnen',
   'home.pilotTitle': 'Vollständiger Maschinen- und Ersatzteilkatalog',
   'home.pilotModelsLabel': 'Modelle mit deutscher Seite',
   'home.pilotPartsLabel': 'Dokumentierte Ersatzteile',
@@ -69,12 +70,11 @@ export default Object.freeze({
   'home.independenceBody': 'STIHLDecoder ist ein unabhängiges Informationsangebot und steht in keiner Verbindung zu ANDREAS STIHL AG & Co. KG.',
 
   // Serial decoder
-  'decoder.title': 'STIHL Seriennummer entschlüsseln',
-  'decoder.description': 'Format und Herkunft einer STIHL Seriennummer oder Ersatzteilnummer prüfen. Ohne Typenschild oder Primärquelle wird kein Modell und kein Baujahr bestätigt.',
-  // DE-18: the German visitors search for "stihl seriennummer prüfen". The title
-  // names that task; the description keeps the evidence limit of the page.
-  'decoder.metaTitle': 'STIHL Seriennummer prüfen: Format, Werk & Baujahr',
-  'decoder.metaDescription': 'STIHL Seriennummer prüfen: Format, Werkcode und Herkunft einer Seriennummer oder 11-stelligen Ersatzteilnummer. Baujahr nur mit Primärquelle.',
+  'decoder.title': 'STIHL Seriennummer prüfen & entschlüsseln',
+  'decoder.description': 'Format, Werkcode und Baujahresbereich einer STIHL Seriennummer oder 11-stelligen Ersatzteilnummer prüfen. Ohne Typenschild oder Primärquelle wird kein Modell und kein Baujahr bestätigt.',
+  // DE-18 & Wave 9B: focused specifically on "stihl seriennummer prüfen" to prevent cannibalization with /de/.
+  'decoder.metaTitle': 'STIHL Seriennummer prüfen: Baujahr, Werkcode & Modell',
+  'decoder.metaDescription': 'STIHL Seriennummer prüfen (9-stellig): Werkcode, Format & Herkunft entschlüsseln sowie 11-stellige Ersatzteilnummern erkennen. Baujahr nur mit Primärquelle.',
   'decoder.lead': 'Geben Sie eine Seriennummer oder eine 11-stellige Ersatzteilnummer ein. Ausgegeben werden nur Signale, die sich belegbar aus der Eingabe ergeben.',
   'decoder.label': 'Seriennummer oder Ersatzteilnummer',
   'decoder.placeholder': 'z. B. 1130 123 456 oder 1121 021 0800',

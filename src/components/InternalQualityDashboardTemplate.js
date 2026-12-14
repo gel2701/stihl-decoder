@@ -85,7 +85,7 @@ export function renderInternalQualityDashboardHtml(report, baseUrl = 'https://ww
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Interne Kwaliteitsaudit — Catalogusdekking & Evidence | STIHLDecoder</title>
   <meta name="robots" content="noindex, nofollow">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preload" href="/css/tailwind.css" as="style">
   <link rel="stylesheet" href="/css/tailwind.css">
   <link rel="stylesheet" href="/css/styles.css">
 </head>

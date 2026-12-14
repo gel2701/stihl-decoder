@@ -114,6 +114,7 @@ export function renderHeader({ neutralPath = '/' }) {
       <nav class="flex flex-wrap items-center gap-2 text-xs font-medium" aria-label="Hauptnavigation">
         <a href="/de/" class="px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Startseite</a>
         <a href="/de/modelle/" class="px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Modellsuche</a>
+        <a href="/de/stoerungen/" class="px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Störungssuche</a>
         <a href="/de/seriennummer/" class="px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Seriennummern-Decoder</a>
         <a href="/de/maschinenpass/" class="px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Maschinenpass</a>
         <a href="/de/rechtliches/" class="px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Rechtliches</a>

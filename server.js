@@ -30,6 +30,9 @@ import { renderPrivacyPolicyHtml } from './src/components/PrivacyPolicyTemplate.
 import { PartCatalogResolver } from './src/parts/PartCatalogResolver.js';
 import { PartNormalizer } from './src/parts/PartNormalizer.js';
 import { renderGuidePageHtml } from './src/components/GuidePageTemplate.js';
+import { renderRepairFinderHtml } from './src/components/RepairFinderTemplate.js';
+import { renderRepairAuthorityPageHtml } from './src/components/RepairAuthorityPageTemplate.js';
+import { findRepairAuthorityEntryByNlPath, findRepairAuthorityEntryByDePath } from './src/repair/RepairAuthorityCatalog.js';
 import { generateSitemapXml, generateSitemapIndexXml, generateNlSitemapXml, generateDeSitemapXml, generateRobotsTxt } from './src/components/SitemapGenerator.js';
 import { generateSeoAuditReport } from './src/components/SeoAuditEngine.js';
 import { renderInternalQualityDashboardHtml } from './src/components/InternalQualityDashboardTemplate.js';
@@ -40,7 +43,9 @@ import { renderBreadcrumbsHtml } from './src/components/Breadcrumbs.js';
 import { AffiliateOfferResolver } from './src/affiliate/AffiliateOfferResolver.js';
 import { defaultVerifiedOfferRegistry } from './src/affiliate/VerifiedOfferRegistry.js';
 import { reconcileEbayStoreFromArchive, reconcileNeedsEvidenceLedgerFromArchive } from './src/affiliate/EbayStoreBootstrap.js';
-import { getEbayOfferStorePath, getNeedsEvidenceLedgerPath, getPhase109OutputDir, resolveStorageRoot, getAmazonContinuousQueuePath, getAmazonContinuousStatusPath, getAmazonActiveOverlayPath } from './src/affiliate/AffiliateStoragePaths.js';
+import { getEbayOfferStorePath, getNeedsEvidenceLedgerPath, getPhase109OutputDir, resolveStorageRoot, getAmazonContinuousQueuePath, getAmazonContinuousStatusPath, getAmazonActiveOverlayPath, getCommissionLedgerPath, isPersistentStorageConfigured } from './src/affiliate/AffiliateStoragePaths.js';
+import { previewPartnerCommissionCsv, importPartnerCommissionCsv, summarizeCommissionLedger } from './src/analytics/PartnerRevenueLedger.js';
+import { renderAdminRevenueImportAuthGateHtml, renderAdminRevenueImportHtml } from './src/components/AdminRevenueImportTemplate.js';
 
 // Phase 96: proven eBay offers are committed to data/affiliate/ebay_offers.json,
 // while the site reads the persistent store. Add the committed ACTIVE offers to
@@ -542,7 +547,7 @@ const server = http.createServer(async (req, res) => {
     // Canonical trailing-slash form for the fixed German entry points.
     if (pathname === '/de/modelle' || pathname === '/de/seriennummer' || pathname === '/de/maschinenpass' ||
         pathname === '/de/meine-maschinen' || pathname === '/de/rechtliches' ||
-        pathname === '/de/impressum' || pathname === '/de/datenschutz') {
+        pathname === '/de/impressum' || pathname === '/de/datenschutz' || pathname === '/de/stoerungen') {
       res.writeHead(301, { Location: `${PRIMARY_ORIGIN}${pathname}/` });
       res.end();
       return;
@@ -556,12 +561,57 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
+    if (pathname === '/de/stoerungen/') {
+      sendGermanHtml(renderRepairFinderHtml(database, {
+        locale: 'de-DE',
+        origin: PRIMARY_ORIGIN,
+        modelQuery: urlObj.searchParams.get('modell') || urlObj.searchParams.get('model') || '',
+        symptomQuery: urlObj.searchParams.get('symptom') || ''
+      }));
+      return;
+    }
+
+    if (pathname === '/de/reparatur' || pathname === '/de/reparatur/') {
+      res.writeHead(301, { Location: `${PRIMARY_ORIGIN}/de/stoerungen/` });
+      res.end();
+      return;
+    }
+
+    if (pathname.startsWith('/de/reparatur/')) {
+      const deRepairEntry = findRepairAuthorityEntryByDePath(pathname);
+      if (deRepairEntry) {
+        if (pathname !== deRepairEntry.dePath) {
+          res.writeHead(301, { Location: `${PRIMARY_ORIGIN}${deRepairEntry.dePath}` });
+          res.end();
+          return;
+        }
+        sendGermanHtml(renderRepairAuthorityPageHtml({
+          entry: deRepairEntry,
+          database,
+          locale: 'de-DE',
+          origin: PRIMARY_ORIGIN
+        }));
+        return;
+      }
+      sendGermanHtml(renderGermanNotFoundPage({ path: pathname }), 404);
+      return;
+    }
+
     if (pathname === '/de/seriennummer/') {
       sendGermanHtml(renderGermanDecoderPage(database, { input: urlObj.searchParams.get('nr') || '' }));
       return;
     }
 
     if (pathname === '/de/maschinenpass/' || pathname === '/de/meine-maschinen/') {
+      const dePassportGeo = extractCoarseVisitorCountry(req);
+      logStihlEvent(EVENT_TYPES.PASSPORT_VIEW, {
+        page_path: pathname,
+        site_language: 'de-DE',
+        locale: 'de-DE',
+        market: 'DE',
+        visitor_country: dePassportGeo.country,
+        visitor_country_source: dePassportGeo.source
+      }, req.headers['user-agent']);
       sendGermanHtml(renderGermanPassportPage(database));
       return;
     }
@@ -634,6 +684,17 @@ const server = http.createServer(async (req, res) => {
           return;
         }
         if (germanPartsSegment === 'ersatzteile') {
+          const visitorGeoParts = extractCoarseVisitorCountry(req);
+          logStihlEvent(EVENT_TYPES.MODEL_PARTS_PAGE_VIEW, {
+            model: germanModel.model_name,
+            model_slug: germanModelSlug,
+            page_path: pathname,
+            site_language: 'de-DE',
+            locale: 'de-DE',
+            market: 'DE',
+            visitor_country: visitorGeoParts.country,
+            visitor_country_source: visitorGeoParts.source
+          }, req.headers['user-agent']);
           sendGermanHtml(renderGermanModelPartsPage(germanModel, database));
           return;
         }
@@ -1199,6 +1260,52 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // 5a-quater. Central NL Repair Symptom Finder (/storingen/)
+  if (pathname === '/storingen' || pathname === '/storingen/') {
+    if (pathname === '/storingen') {
+      res.writeHead(301, { Location: `${PRIMARY_ORIGIN}/storingen/${urlObj.search || ''}` });
+      res.end();
+      return;
+    }
+    const html = renderRepairFinderHtml(database, {
+      locale: 'nl-NL',
+      origin: PRIMARY_ORIGIN,
+      modelQuery: urlObj.searchParams.get('model') || '',
+      symptomQuery: urlObj.searchParams.get('symptoom') || urlObj.searchParams.get('symptom') || ''
+    });
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=UTF-8' });
+    res.end(html);
+    return;
+  }
+
+  // 5a-quinquies. Curated NL Indexable Repair Authority Pages (/reparatie/<slug>/)
+  if (pathname === '/reparatie' || pathname === '/reparatie/') {
+    res.writeHead(301, { Location: `${PRIMARY_ORIGIN}/storingen/` });
+    res.end();
+    return;
+  }
+  if (pathname.startsWith('/reparatie/')) {
+    const nlRepairEntry = findRepairAuthorityEntryByNlPath(pathname);
+    if (nlRepairEntry) {
+      if (pathname !== nlRepairEntry.nlPath) {
+        res.writeHead(301, { Location: `${PRIMARY_ORIGIN}${nlRepairEntry.nlPath}` });
+        res.end();
+        return;
+      }
+      const html = renderRepairAuthorityPageHtml({
+        entry: nlRepairEntry,
+        database,
+        locale: 'nl-NL',
+        origin: PRIMARY_ORIGIN
+      });
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=UTF-8' });
+      res.end(html);
+      return;
+    }
+    renderNotFound(res);
+    return;
+  }
+
   // 5b. Privacy Policy & Cookie Statement (Phase 59B Legal Compliance Route)
   if (pathname === '/privacy' || pathname === '/privacy/' || pathname === '/cookiebeleid' || pathname === '/cookiebeleid/') {
     const html = renderPrivacyPolicyHtml(PRIMARY_ORIGIN);
@@ -1515,7 +1622,18 @@ const server = http.createServer(async (req, res) => {
         const selectedConfig = urlObj.searchParams.get('config') || null;
         const selectedVariant = urlObj.searchParams.get('variant') || null;
         const partsHtml = renderModelPartsPageHtml(targetModel, database, PRIMARY_ORIGIN, { configurationKey: selectedConfig, variantKey: selectedVariant });
+        const nlPartsGeo = extractCoarseVisitorCountry(req);
         logStihlEvent(EVENT_TYPES.PART_SEARCH, { model: targetModel.model_name }, req.headers['user-agent']);
+        logStihlEvent(EVENT_TYPES.MODEL_PARTS_PAGE_VIEW, {
+          model: targetModel.model_name,
+          model_slug: modelSlug,
+          page_path: `/${canonicalCategory}/${modelSlug}/onderdelen/`,
+          site_language: 'nl-NL',
+          locale: 'nl-NL',
+          market: 'NL',
+          visitor_country: nlPartsGeo.country,
+          visitor_country_source: nlPartsGeo.source
+        }, req.headers['user-agent']);
         res.writeHead(200, { 'Content-Type': 'text/html; charset=UTF-8' });
         res.end(partsHtml);
         return;
@@ -1762,6 +1880,127 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // 9e. Protected Admin Revenue CSV Import UI & API (Wave 9B)
+  // Fail-closed behind INTERNAL_DASHBOARD_KEY / ADMIN_AUDIT_KEY / ADMIN_KEY.
+  if (
+    normalizedInternalPath === '/admin/revenue-import' ||
+    normalizedInternalPath === '/api/admin/revenue-import/status' ||
+    normalizedInternalPath === '/api/admin/revenue-import/preview' ||
+    normalizedInternalPath === '/api/admin/revenue-import/commit'
+  ) {
+    const expectedKey = process.env.INTERNAL_DASHBOARD_KEY || process.env.ADMIN_AUDIT_KEY || process.env.ADMIN_KEY || '';
+    const authHeader = req.headers['authorization'] || '';
+    const bearerKey = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : null;
+    const headerKey = req.headers['x-admin-key'] || req.headers['x-dashboard-key'] || null;
+    const queryKey = normalizedInternalPath === '/admin/revenue-import' ? urlObj.searchParams.get('key') : null;
+    const providedKey = headerKey || bearerKey || queryKey || '';
+    const isApiRoute = normalizedInternalPath.startsWith('/api/');
+    const noStoreHeaders = {
+      'X-Robots-Tag': 'noindex, nofollow',
+      'Cache-Control': 'no-store, no-cache, must-revalidate'
+    };
+
+    if (!expectedKey) {
+      res.writeHead(503, {
+        ...noStoreHeaders,
+        'Content-Type': isApiRoute ? 'application/json; charset=UTF-8' : 'text/html; charset=UTF-8'
+      });
+      res.end(isApiRoute
+        ? JSON.stringify({ error: 'Beheerderstoegang tot omzetimport is niet geconfigureerd op deze server.' })
+        : renderAdminRevenueImportAuthGateHtml({ statusCode: 503, message: 'Beheerderstoegang tot omzetimport is momenteel niet geconfigureerd op deze server (ADMIN_AUDIT_KEY ontbreekt).' }));
+      return;
+    }
+
+    if (!providedKey || !timingSafeEqual(providedKey, expectedKey)) {
+      res.writeHead(401, {
+        ...noStoreHeaders,
+        'Content-Type': isApiRoute ? 'application/json; charset=UTF-8' : 'text/html; charset=UTF-8'
+      });
+      res.end(isApiRoute
+        ? JSON.stringify({ error: 'Geen toegang tot omzetimport. Ongeldige of ontbrekende beheerderssleutel.' })
+        : renderAdminRevenueImportAuthGateHtml({ statusCode: 401, message: 'Beheerdersauthenticatie vereist. Voer ADMIN_AUDIT_KEY in om CSV-rapportages te importeren.' }));
+      return;
+    }
+
+    const ledgerPath = getCommissionLedgerPath();
+
+    if (normalizedInternalPath === '/admin/revenue-import' && req.method === 'GET') {
+      const summary = summarizeCommissionLedger({ ledgerPath });
+      const html = renderAdminRevenueImportHtml({
+        summary,
+        initialKey: providedKey,
+        storagePersistent: isPersistentStorageConfigured(),
+        ledgerPath
+      });
+      res.writeHead(200, { ...noStoreHeaders, 'Content-Type': 'text/html; charset=UTF-8' });
+      res.end(html);
+      return;
+    }
+
+    if (normalizedInternalPath === '/api/admin/revenue-import/status' && req.method === 'GET') {
+      const summary = summarizeCommissionLedger({ ledgerPath });
+      res.writeHead(200, { ...noStoreHeaders, 'Content-Type': 'application/json; charset=UTF-8' });
+      res.end(JSON.stringify({
+        status: 'AUTHORIZED',
+        storage_persistent: isPersistentStorageConfigured(),
+        ledger_path: ledgerPath,
+        summary
+      }));
+      return;
+    }
+
+    if ((normalizedInternalPath === '/api/admin/revenue-import/preview' || normalizedInternalPath === '/api/admin/revenue-import/commit') && req.method === 'POST') {
+      const bodyObj = await readJsonBody(req, res, 5 * 1024 * 1024);
+      if (!bodyObj) return;
+      const csvText = typeof bodyObj.csvText === 'string' ? bodyObj.csvText : '';
+      if (!csvText.trim()) {
+        res.writeHead(400, { ...noStoreHeaders, 'Content-Type': 'application/json; charset=UTF-8' });
+        res.end(JSON.stringify({ error: 'CSV-tekst ontbreekt.' }));
+        return;
+      }
+      try {
+        if (normalizedInternalPath === '/api/admin/revenue-import/preview') {
+          const preview = previewPartnerCommissionCsv({
+            provider: bodyObj.provider,
+            csvText,
+            marketplace: bodyObj.marketplace || null,
+            currency: bodyObj.currency || null,
+            fxRatesToEur: bodyObj.fxRatesToEur || null,
+            replaceOverlappingPeriods: bodyObj.replaceOverlappingPeriods !== false,
+            filename: bodyObj.filename || null,
+            ledgerPath
+          });
+          res.writeHead(200, { ...noStoreHeaders, 'Content-Type': 'application/json; charset=UTF-8' });
+          res.end(JSON.stringify(preview));
+          return;
+        }
+        const commitResult = importPartnerCommissionCsv({
+          provider: bodyObj.provider,
+          csvText,
+          marketplace: bodyObj.marketplace || null,
+          currency: bodyObj.currency || null,
+          fxRatesToEur: bodyObj.fxRatesToEur || null,
+          replaceOverlappingPeriods: bodyObj.replaceOverlappingPeriods !== false,
+          filename: bodyObj.filename || null,
+          ledgerPath,
+          persist: true
+        });
+        const updatedSummary = summarizeCommissionLedger({ ledgerPath });
+        res.writeHead(200, { ...noStoreHeaders, 'Content-Type': 'application/json; charset=UTF-8' });
+        res.end(JSON.stringify({ ...commitResult, summary: updatedSummary }));
+        return;
+      } catch (err) {
+        res.writeHead(400, { ...noStoreHeaders, 'Content-Type': 'application/json; charset=UTF-8' });
+        res.end(JSON.stringify({ error: String(err?.message || err) }));
+        return;
+      }
+    }
+
+    res.writeHead(405, { ...noStoreHeaders, 'Content-Type': 'application/json; charset=UTF-8' });
+    res.end(JSON.stringify({ error: 'Methode niet toegestaan.' }));
+    return;
+  }
+
   // 10. 301 Permanent Redirect for Legacy Routes (/modellen/* -> /:category/:slug/)
   if (pathname.startsWith('/modellen')) {
     const parts = pathname.split('/').filter(Boolean);
@@ -1828,6 +2067,17 @@ const server = http.createServer(async (req, res) => {
       const intentPages = database.intent_pages || [];
       const matchedIntent = intentPages.find(ip => ip.slug === cleanPath);
       if (matchedIntent) {
+        if (cleanPath === 'stihl-paspoort' || cleanPath === 'mijn-machines') {
+          const nlPassportGeo = extractCoarseVisitorCountry(req);
+          logStihlEvent(EVENT_TYPES.PASSPORT_VIEW, {
+            page_path: `/${cleanPath}/`,
+            site_language: 'nl-NL',
+            locale: 'nl-NL',
+            market: 'NL',
+            visitor_country: nlPassportGeo.country,
+            visitor_country_source: nlPassportGeo.source
+          }, req.headers['user-agent']);
+        }
         const html = renderIntentPageHtml(matchedIntent, database, PRIMARY_ORIGIN);
         res.writeHead(200, { 'Content-Type': 'text/html; charset=UTF-8' });
         res.end(html);
@@ -2095,8 +2345,8 @@ function renderPartNumberHubHtml(database, baseUrl) {
     `;
   }).join('');
 
-  // Curated popular models with parts catalog support for direct internal linking
-  const popularSlugs = ['ms-170', 'ms-180', 'ms-200', 'ms-261', 'ms-361', 'fs-55', 'br-600', 'ts-420'];
+  // Curated popular & high-intent priority models with parts catalog support
+  const popularSlugs = ['ms-210', 'ms-261', 'ms-440', 'br-600', 'bg-86', 'ms-200', 'ms-170', 'fs-55'];
   const popularModelLinks = popularSlugs.map((slug) => {
     const model = (database.models || []).find((m) => m.data_status !== 'EVIDENCE_STORE_LINKED' && ((m.slug || m.id).toLowerCase() === slug || m.slug === slug));
     if (!model) return '';
@@ -2139,7 +2389,7 @@ function renderPartNumberHubHtml(database, baseUrl) {
       {
         '@type': 'WebPage',
         'name': 'STIHL Onderdeelnummer Opzoeken & Onderdelen Gids',
-        'description': 'Zoek STIHL onderdeelnummers (Teilenummer) en 4-cijferige serie prefixes op. Verifieer bij welke STIHL modellen een onderdeel past.',
+        'description': 'Zoek alle 18.480 STIHL onderdeelnummers (Teilenummer) en 4-cijferige serie prefixes op. Verifieer direct bij welke STIHL modellen een onderdeel past.',
         'url': `${baseUrl}/onderdeelnummer/`,
         'inLanguage': 'nl-NL'
       }
@@ -2152,7 +2402,7 @@ function renderPartNumberHubHtml(database, baseUrl) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>STIHL Onderdeelnummer Opzoeken & Onderdelen Gids | STIHLDecoder</title>
-  <meta name="description" content="Zoek STIHL onderdeelnummers (Teilenummer) en 4-cijferige serie prefixes op. Verifieer bij welke STIHL modellen een onderdeel past.">
+  <meta name="description" content="Zoek alle 18.480 STIHL onderdeelnummers (Teilenummer) en 4-cijferige serie prefixes op. Verifieer direct bij welke STIHL modellen een onderdeel past.">
   <link rel="canonical" href="${baseUrl}/onderdeelnummer/">
   <meta name="robots" content="index, follow">
   <script type="application/ld+json">
@@ -2180,14 +2430,20 @@ ${JSON.stringify(jsonLd, null, 2)}
         <p class="text-xs text-gray-300">
           STIHL onderdeelnummers (11 cijfers) beginnen met een 4-cijferige serie-prefix die de machinetechnische familie aanduidt. Deze pagina is de ingang van de STIHL onderdelen catalogus: doorzoek de onderdelenlijst per serie, of gebruik de centrale onderdelenzoeker om een STIHL onderdeelnummer op te zoeken en te zien bij welke modellen het past. Een onderdeelnummer is iets anders dan het serienummer van de machine; controleer dat serienummer via de decoder op de homepage.
         </p>
-        <div class="mt-3 p-4 rounded-xl bg-gradient-to-r from-orange-950/40 to-gray-900 border border-orange-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-          <div>
-            <span class="text-white font-bold block">🔍 Direct zoeken in alle 17.082 STIHL onderdelen?</span>
-            <span class="text-gray-400 text-2xs block">Gebruik de Centrale Onderdelenzoeker op trefwoord, component of exact nummer.</span>
+        <div class="mt-3 p-4 rounded-xl bg-gradient-to-r from-orange-950/40 to-gray-900 border border-orange-500/30 space-y-3 text-xs">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-white font-bold block">🔍 Direct zoeken in alle 18.480 canonieke STIHL onderdelen</span>
+              <span class="text-gray-400 text-2xs block">Zoek op 11-cijferig onderdeelnummer (bijv. 0000 400 7000), trefwoord of component.</span>
+            </div>
+            <a href="/onderdelen/" class="px-3.5 py-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-200 font-bold rounded-xl transition text-center shrink-0">
+              Uitgebreid zoeken →
+            </a>
           </div>
-          <a href="/onderdelen/" class="px-4 py-2 bg-orange-600 hover:bg-orange-500 text-white font-bold rounded-xl transition text-center shrink-0">
-            Naar Onderdelenzoeker →
-          </a>
+          <form action="/onderdelen/" method="get" role="search" class="flex flex-col sm:flex-row gap-2">
+            <input type="search" name="q" placeholder="Voer STIHL onderdeelnummer of onderdeelnaam in (bijv. bougie, 1123 120 0605)..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs focus:outline-none focus:ring-2 focus:ring-orange-500/70" autocomplete="off">
+            <button type="submit" class="px-5 py-2.5 bg-orange-600 hover:bg-orange-500 text-white font-bold rounded-xl transition shrink-0">Onderdeel opzoeken →</button>
+          </form>
         </div>
       </div>
 

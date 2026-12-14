@@ -7,6 +7,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { getDatabaseConnection, getDatabaseHealthSnapshot, isPersistentDiskActive } from '../databaseConfig.js';
+import { summarizeCommissionLedger } from '../analytics/PartnerRevenueLedger.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -40,6 +41,7 @@ export const EVENT_TYPES = {
   COMPARISON_VIEWED: 'comparison_viewed',
   INTERNAL_MODEL_SEARCH: 'internal_model_search',
   PART_PAGE_VIEW: 'part_page_view',
+  MODEL_PARTS_PAGE_VIEW: 'model_parts_page_view',
   MACHINE_TO_PART_CLICK: 'machine_to_part_click',
   MODEL_TO_PART_CLICK: 'model_to_part_click',
   PART_TO_MODEL_CLICK: 'part_to_model_click',
@@ -333,39 +335,97 @@ export function summarizeAnalyticsRows(rows = [], options = {}) {
   };
 
   const marketStats = {
-    nl: { model_views: 0, part_views: 0, affiliate_clicks: 0, direct_offer_clicks: 0, search_fallback_clicks: 0 },
-    de: { model_views: 0, part_views: 0, affiliate_clicks: 0, direct_offer_clicks: 0, search_fallback_clicks: 0 }
+    nl: { model_views: 0, model_parts_views: 0, part_views: 0, affiliate_clicks: 0, direct_offer_clicks: 0, search_fallback_clicks: 0 },
+    de: { model_views: 0, model_parts_views: 0, part_views: 0, affiliate_clicks: 0, direct_offer_clicks: 0, search_fallback_clicks: 0 }
   };
   const pageViewsByPath = new Map();
   const pageClicksByPath = new Map();
+  const pageTypeStats = {
+    model: { label: 'Modelpagina', views: 0, clicks: 0 },
+    model_parts: { label: 'Model-onderdelenpagina', views: 0, clicks: 0 },
+    part_detail: { label: 'Onderdeeldetailpagina', views: 0, clicks: 0 },
+    decoder_passport: { label: 'Decoder & Machinepaspoort', views: 0, clicks: 0 }
+  };
+  const modelCtrMap = new Map();
+  const touchModelCtr = (modelKey) => {
+    const clean = String(modelKey || '').trim();
+    if (!clean) return null;
+    const norm = clean.toLowerCase();
+    if (!modelCtrMap.has(norm)) modelCtrMap.set(norm, { model: clean, views: 0, clicks: 0 });
+    return modelCtrMap.get(norm);
+  };
+  const classifyPageTypeFromPath = (pPath = '', eventType = '') => {
+    if (eventType === EVENT_TYPES.MODEL_PARTS_PAGE_VIEW || /\/(onderdelen|ersatzteile)\/?$/i.test(pPath)) return 'model_parts';
+    if (eventType === EVENT_TYPES.PART_PAGE_VIEW || pPath.startsWith('/onderdeelnummer/') || pPath.startsWith('/de/ersatzteilnummer/')) return 'part_detail';
+    if (eventType === EVENT_TYPES.PASSPORT_VIEW || eventType === EVENT_TYPES.DECODER_USED || /paspoort|maschinenpass|seriennummer|^\/$|^\/de\/?$/i.test(pPath)) return 'decoder_passport';
+    return 'model';
+  };
 
   for (const { row: r, meta } of parsedRealEvents) {
     const bucket = isGermanRow(r, meta) ? marketStats.de : marketStats.nl;
     const pPath = String(meta?.page_path || r.page_path || '').trim();
+    const modelName = meta?.model || r.model_slug || null;
     if (r.event_type === EVENT_TYPES.MODEL_PAGE_VIEW) {
       bucket.model_views += 1;
+      pageTypeStats.model.views += 1;
       if (pPath) pageViewsByPath.set(pPath, (pageViewsByPath.get(pPath) || 0) + 1);
+      const mc = touchModelCtr(modelName);
+      if (mc) mc.views += 1;
+    } else if (r.event_type === EVENT_TYPES.MODEL_PARTS_PAGE_VIEW) {
+      bucket.model_parts_views += 1;
+      pageTypeStats.model_parts.views += 1;
+      if (pPath) pageViewsByPath.set(pPath, (pageViewsByPath.get(pPath) || 0) + 1);
+      const mc = touchModelCtr(modelName);
+      if (mc) mc.views += 1;
     } else if (r.event_type === EVENT_TYPES.PART_PAGE_VIEW) {
       bucket.part_views += 1;
+      pageTypeStats.part_detail.views += 1;
       if (pPath) pageViewsByPath.set(pPath, (pageViewsByPath.get(pPath) || 0) + 1);
+    } else if (r.event_type === EVENT_TYPES.PASSPORT_VIEW || r.event_type === EVENT_TYPES.DECODER_USED) {
+      pageTypeStats.decoder_passport.views += 1;
     } else if (r.event_type === EVENT_TYPES.AFFILIATE_CLICK) {
       bucket.affiliate_clicks += 1;
       if (isDirectClickMeta(meta)) bucket.direct_offer_clicks += 1;
       else bucket.search_fallback_clicks += 1;
       if (pPath) pageClicksByPath.set(pPath, (pageClicksByPath.get(pPath) || 0) + 1);
+      const pType = classifyPageTypeFromPath(pPath, r.event_type);
+      if (pageTypeStats[pType]) pageTypeStats[pType].clicks += 1;
+      const mc = touchModelCtr(modelName);
+      if (mc) mc.clicks += 1;
     }
   }
 
   for (const bucket of [marketStats.nl, marketStats.de]) {
-    const views = bucket.model_views + bucket.part_views;
+    const views = bucket.model_views + bucket.model_parts_views + bucket.part_views;
     bucket.total_content_views = views;
     bucket.ctr_pct = views > 0 ? Number(((bucket.affiliate_clicks / views) * 100).toFixed(2)) : null;
   }
+
+  for (const pt of Object.values(pageTypeStats)) {
+    pt.ctr_pct = pt.views > 0 ? Number(((pt.clicks / pt.views) * 100).toFixed(2)) : null;
+  }
+
+  const byModelCtr = [...modelCtrMap.values()]
+    .filter(m => m.clicks > 0 || m.views > 0)
+    .map(m => ({
+      model: m.model,
+      views: m.views,
+      clicks: m.clicks,
+      ctr_pct: m.views > 0 ? Number(((m.clicks / m.views) * 100).toFixed(2)) : null
+    }))
+    .sort((a, b) => b.clicks - a.clicks || b.views - a.views)
+    .slice(0, 20);
 
   const summarizeWindow = (events) => {
     const clicks = events.filter((x) => x.row.event_type === EVENT_TYPES.AFFILIATE_CLICK);
     const directClicks = clicks.filter((x) => isDirectClickMeta(x.meta));
     const searchClicks = clicks.filter((x) => !isDirectClickMeta(x.meta));
+    const modelViews = events.filter((x) => x.row.event_type === EVENT_TYPES.MODEL_PAGE_VIEW).length;
+    const modelPartsViews = events.filter((x) => x.row.event_type === EVENT_TYPES.MODEL_PARTS_PAGE_VIEW).length;
+    const partViews = events.filter((x) => x.row.event_type === EVENT_TYPES.PART_PAGE_VIEW).length;
+    const passportViews = events.filter((x) => x.row.event_type === EVENT_TYPES.PASSPORT_VIEW).length;
+    const decoderUses = events.filter((x) => x.row.event_type === EVENT_TYPES.DECODER_USED).length;
+    const totalPageViews = modelViews + modelPartsViews + partViews + passportViews;
     const byProviderRaw = countMap(clicks, (x) => {
       const p = String(x.meta.provider || '').toLowerCase();
       if (p === 'amazon' || String(x.meta.marketplace || '').includes('amazon')) return 'amazon';
@@ -374,11 +434,17 @@ export function summarizeAnalyticsRows(rows = [], options = {}) {
     });
     return {
       real_events: events.length,
-      real_model_page_views: events.filter((x) => x.row.event_type === EVENT_TYPES.MODEL_PAGE_VIEW).length,
-      real_part_page_views: events.filter((x) => x.row.event_type === EVENT_TYPES.PART_PAGE_VIEW).length,
+      real_model_page_views: modelViews,
+      real_model_parts_page_views: modelPartsViews,
+      real_part_page_views: partViews,
+      real_passport_views: passportViews,
+      real_decoder_uses: decoderUses,
+      total_page_views: totalPageViews,
       real_affiliate_clicks: clicks.length,
       direct_product_clicks: directClicks.length,
       search_fallback_clicks: searchClicks.length,
+      search_link_clicks: searchClicks.length,
+      ctr_pct: totalPageViews > 0 ? Number(((clicks.length / totalPageViews) * 100).toFixed(2)) : null,
       by_provider: {
         amazon: byProviderRaw.amazon || 0,
         ebay: byProviderRaw.ebay || 0,
@@ -398,26 +464,43 @@ export function summarizeAnalyticsRows(rows = [], options = {}) {
   const byTimeWindow = {
     daily_24h: summarizeWindow(inWindow(DAY_MS)),
     weekly_7d: summarizeWindow(inWindow(7 * DAY_MS)),
+    window_28d: summarizeWindow(inWindow(28 * DAY_MS)),
     monthly_30d: summarizeWindow(inWindow(30 * DAY_MS)),
+    window_90d: summarizeWindow(inWindow(90 * DAY_MS)),
     all_time: summarizeWindow(parsedRealEvents)
   };
 
   const siteLanguageStats = {
     nl: {
       site_language: 'nl-NL',
-      views: parsedRealEvents.filter((x) => (x.row.event_type === EVENT_TYPES.MODEL_PAGE_VIEW || x.row.event_type === EVENT_TYPES.PART_PAGE_VIEW) && resolveSiteLanguage(x.row, x.meta) === 'nl').length,
+      views: parsedRealEvents.filter((x) => (
+        x.row.event_type === EVENT_TYPES.MODEL_PAGE_VIEW ||
+        x.row.event_type === EVENT_TYPES.MODEL_PARTS_PAGE_VIEW ||
+        x.row.event_type === EVENT_TYPES.PART_PAGE_VIEW ||
+        x.row.event_type === EVENT_TYPES.PASSPORT_VIEW
+      ) && resolveSiteLanguage(x.row, x.meta) === 'nl').length,
       clicks: byTimeWindow.all_time.by_site_language.nl
     },
     de: {
       site_language: 'de-DE',
-      views: parsedRealEvents.filter((x) => (x.row.event_type === EVENT_TYPES.MODEL_PAGE_VIEW || x.row.event_type === EVENT_TYPES.PART_PAGE_VIEW) && resolveSiteLanguage(x.row, x.meta) === 'de').length,
+      views: parsedRealEvents.filter((x) => (
+        x.row.event_type === EVENT_TYPES.MODEL_PAGE_VIEW ||
+        x.row.event_type === EVENT_TYPES.MODEL_PARTS_PAGE_VIEW ||
+        x.row.event_type === EVENT_TYPES.PART_PAGE_VIEW ||
+        x.row.event_type === EVENT_TYPES.PASSPORT_VIEW
+      ) && resolveSiteLanguage(x.row, x.meta) === 'de').length,
       clicks: byTimeWindow.all_time.by_site_language.de
     }
   };
 
   const visitorCountryClicks = countMap(parsedRealClicks, (x) => resolveVisitorCountry(x.meta));
   const visitorCountryViews = countMap(
-    parsedRealEvents.filter((x) => x.row.event_type === EVENT_TYPES.MODEL_PAGE_VIEW || x.row.event_type === EVENT_TYPES.PART_PAGE_VIEW),
+    parsedRealEvents.filter((x) => (
+      x.row.event_type === EVENT_TYPES.MODEL_PAGE_VIEW ||
+      x.row.event_type === EVENT_TYPES.MODEL_PARTS_PAGE_VIEW ||
+      x.row.event_type === EVENT_TYPES.PART_PAGE_VIEW ||
+      x.row.event_type === EVENT_TYPES.PASSPORT_VIEW
+    )),
     (x) => resolveVisitorCountry(x.meta)
   );
 
@@ -437,17 +520,62 @@ export function summarizeAnalyticsRows(rows = [], options = {}) {
     .sort((a, b) => b.clicks - a.clicks || b.views - a.views)
     .slice(0, 15);
 
-  return {
-    schema_version: 'wave8n-analytics-summary-v2',
+  const ledgerSummary = summarizeCommissionLedger({
+    ledger: options.commissionLedger || null,
+    ledgerPath: options.commissionLedgerPath,
+    visitorsByWindow: {
+      '24h': byTimeWindow.daily_24h.total_page_views,
+      '7d': byTimeWindow.weekly_7d.total_page_views,
+      '28d': byTimeWindow.window_28d.total_page_views,
+      '90d': byTimeWindow.window_90d.total_page_views
+    },
+    now: new Date(nowMs)
+  });
+
+  const passportUsage = {
+    views: countRealType(EVENT_TYPES.PASSPORT_VIEW),
+    started: countRealType(EVENT_TYPES.PASSPORT_STARTED),
+    created: countRealType(EVENT_TYPES.PASSPORT_CREATED),
+    machines_added: countRealType(EVENT_TYPES.MACHINE_ADDED),
+    maintenance_added: countRealType(EVENT_TYPES.MAINTENANCE_ADDED)
+  };
+
+  const hasConfirmedReport = ledgerSummary.reports_imported > 0;
+  const summary = {
+    schema_version: 'wave9a-analytics-summary-v3',
     generatedAt: new Date(nowMs).toISOString(),
     revenue_status: 'OUTBOUND_CLICK_UNCONFIRMED',
-    revenue_note: 'Uitgaande kliks zijn nog niet bevestigde commissies; geen PII opgeslagen.',
+    revenue_note: hasConfirmedReport
+      ? 'Bevestigde verkopen en commissies zijn uitsluitend afkomstig uit gededupliceerde Amazon Associates / eBay EPN CSV-importen; uitgaande klikken gelden nooit als verkoop.'
+      : 'Uitgaande kliks zijn nog niet bevestigde commissies; geen PII opgeslagen.',
+    organic_visitors: {
+      data_status: 'NOT_MEASURED_NO_LIVE_ANALYTICS_SESSIONS',
+      organic_visitors: null,
+      display_value: 'Onbekend (geen live GA4/GSC-sessietelling gekoppeld)',
+      note: 'Eigen telemetrie meet AVG-vrije paginaweergaven per route, geen unieke Google-organische bezoekerssessies.'
+    },
     confirmed_commissions: {
-      available: false,
-      revenue_status: 'OUTBOUND_CLICK_UNCONFIRMED',
-      confirmed_sales: null,
-      confirmed_commission_eur: null,
-      note: 'Werkelijke verkopen en commissies worden alleen gemeld zodra een directe Amazon Associates- of eBay Partner Network-rapportagekoppeling beschikbaar is.'
+      available: ledgerSummary.reports_imported > 0,
+      revenue_status: ledgerSummary.reports_imported > 0 ? 'MEASURED_CONFIRMED_REPORT' : 'OUTBOUND_CLICK_UNCONFIRMED',
+      data_status: ledgerSummary.data_status,
+      currency_status: ledgerSummary.overall?.currency_status || 'EUR',
+      reports_imported: ledgerSummary.reports_imported,
+      total_deduped_entries: ledgerSummary.total_deduped_entries,
+      last_import_at: ledgerSummary.last_import_at,
+      confirmed_sales: ledgerSummary.overall.confirmed_sales,
+      ordered_items: ledgerSummary.overall.ordered_items,
+      pending_items: ledgerSummary.overall.pending_items ?? null,
+      cancelled_or_returned_items: ledgerSummary.overall.cancelled_or_returned_items ?? null,
+      confirmed_commission_eur: ledgerSummary.overall.confirmed_commission_eur,
+      pending_commission_eur: ledgerSummary.overall.pending_commission_eur ?? null,
+      negative_adjustments_eur: ledgerSummary.overall.negative_adjustments_eur ?? null,
+      revenue_per_1000_visitors_eur: ledgerSummary.overall.revenue_per_1000_visitors_eur,
+      display_commission: ledgerSummary.overall.display_commission,
+      display_sales: ledgerSummary.overall.display_sales,
+      display_rpm: ledgerSummary.overall.display_rpm,
+      coverage_by_provider_marketplace: ledgerSummary.coverage_by_provider_marketplace || {},
+      windows: ledgerSummary.windows,
+      note: 'Werkelijke verkopen en commissies worden uitsluitend getoond uit geïmporteerde officiële Amazon Associates- of eBay EPN-rapportages; individuele rapportregels blijven afgeschermd en ontbrekende data toont Onbekend.'
     },
     totals: {
       total_events: rows.length,
@@ -457,8 +585,15 @@ export function summarizeAnalyticsRows(rows = [], options = {}) {
       test_affiliate_clicks: parsedTestClicks.length,
       real_decoder_uses: countRealType(EVENT_TYPES.DECODER_USED),
       real_part_page_views: countRealType(EVENT_TYPES.PART_PAGE_VIEW),
-      real_model_page_views: countRealType(EVENT_TYPES.MODEL_PAGE_VIEW)
+      real_model_parts_page_views: countRealType(EVENT_TYPES.MODEL_PARTS_PAGE_VIEW),
+      real_model_page_views: countRealType(EVENT_TYPES.MODEL_PAGE_VIEW),
+      real_passport_views: countRealType(EVENT_TYPES.PASSPORT_VIEW),
+      search_link_clicks: byTimeWindow.all_time.search_fallback_clicks,
+      direct_product_clicks: byTimeWindow.all_time.direct_product_clicks
     },
+    passport_usage: passportUsage,
+    by_page_type: pageTypeStats,
+    by_model_ctr: byModelCtr,
     by_time_window: byTimeWindow,
     by_market: marketStats,
     by_site_language: siteLanguageStats,
@@ -479,31 +614,35 @@ export function summarizeAnalyticsRows(rows = [], options = {}) {
       top_pages_with_ctr: pageCtrBreakdown
     }
   };
+  if (hasConfirmedReport) {
+    summary.revenue_status = 'MEASURED_CONFIRMED_REPORT';
+  }
+  return summary;
 }
 
 /**
  * Zero-PII aggregated summary of analytics_events separating real production
  * clicks (is_test = 0) from test/automated traffic (is_test = 1).
  */
-export async function getOutboundTelemetrySummary() {
+export async function getOutboundTelemetrySummary(options = {}) {
   const db = getDatabaseConnection();
   const dbHealth = getDatabaseHealthSnapshot();
   if (db && (dbHealth.analyticsSchemaReady || dbHealth.connected) && typeof db.all === 'function') {
     try {
       const rows = await new Promise((resolve) => {
         db.all(
-          `SELECT event_type, model_slug, page_path, metadata_json, is_test, created_at FROM analytics_events ORDER BY id DESC LIMIT 25000`,
+          `SELECT event_type, model_slug, page_path, metadata_json, is_test, created_at FROM analytics_events ORDER BY id DESC LIMIT 100000`,
           [],
           (err, result) => resolve(err || !Array.isArray(result) ? null : result)
         );
       });
       if (Array.isArray(rows)) {
-        return { ...summarizeAnalyticsRows(rows), source: 'sqlite_analytics_events' };
+        return { ...summarizeAnalyticsRows(rows, options), source: 'sqlite_analytics_events' };
       }
     } catch {
       // Fallback safely below
     }
   }
   const jsonRows = readAnalyticsEventsFromJson();
-  return { ...summarizeAnalyticsRows(jsonRows), source: jsonRows.length > 0 ? 'json_fallback' : 'empty' };
+  return { ...summarizeAnalyticsRows(jsonRows, options), source: jsonRows.length > 0 ? 'json_fallback' : 'empty' };
 }

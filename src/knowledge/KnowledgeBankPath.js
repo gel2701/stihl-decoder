@@ -121,14 +121,28 @@ export function resolveKnowledgeBank({
   };
 
   const windowsPath = isWindowsStylePath(configuredPath);
+  const linuxCloudCandidates = (!configured && platform !== 'win32' && !hasWindowsFilesystem)
+    ? [
+        env.RUNNER_TEMP ? path.posix.join(env.RUNNER_TEMP, 'stihl-knowledge-bank') : null,
+        env.HOME ? path.posix.join(env.HOME, '.agents', 'stihl-knowledge-bank') : null,
+        '/var/data/stihl-knowledge-bank'
+      ].filter(Boolean)
+    : [];
   const candidates = windowsPath && !hasWindowsFilesystem
-    ? [wslCandidate(configuredPath)].filter(Boolean)
+    ? [...linuxCloudCandidates, wslCandidate(configuredPath)].filter(Boolean)
     : [configuredPath];
 
   for (const candidate of candidates) {
     const read = readableDirectory(candidate, fsImpl);
     if (read.ok) {
-      return { ...base, status: 'READY', path: candidate, resolved_from: configuredPath, reason: null };
+      return {
+        ...base,
+        source: (!configured && linuxCloudCandidates.includes(candidate)) ? 'LINUX_CLOUD_OR_CACHE' : base.source,
+        status: 'READY',
+        path: candidate,
+        resolved_from: configuredPath,
+        reason: null
+      };
     }
     if (read.code === 'EACCES' || read.code === 'EPERM') {
       return {
@@ -161,11 +175,13 @@ export function resolveKnowledgeBank({
       path: configuredPath,
       reason: 'WINDOWS_PATH_NOT_MOUNTED',
       required_location: WINDOWS_BANK_ROOT,
+      cloud_repository: 'gel2701/stihl-knowledge-bank-derived',
       message:
-        'This runtime has no access to the Windows filesystem. The archives are not missing; they are outside this environment.',
+        'This runtime has no access to the Windows filesystem. The archives are not missing; they are outside this environment or available via the private cloud derived bank.',
       remediation: [
         `On the workstation: node scripts/stihl_knowledge_bank.mjs build --source "${WINDOWS_AGENT_ROOT}"`,
-        `Then expose the bank to agents and set ${KNOWLEDGE_BANK_ENV}=${WINDOWS_BANK_ROOT}`
+        `On GitHub Actions / Linux agents: checkout private repository gel2701/stihl-knowledge-bank-derived using KNOWLEDGE_BANK_DEPLOY_KEY and set ${KNOWLEDGE_BANK_ENV} to the checkout path`,
+        `Or expose the workstation bank and set ${KNOWLEDGE_BANK_ENV}=${WINDOWS_BANK_ROOT}`
       ]
     };
   }

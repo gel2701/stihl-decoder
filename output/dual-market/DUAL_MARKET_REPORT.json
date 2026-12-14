@@ -1,24 +1,24 @@
 {
   "schema_version": "dual-market-expansion-v1",
-  "generated_at": "2026-12-13T14:29:30.230Z",
-  "mode": "LIVE",
+  "generated_at": "2026-12-13T21:40:29.312Z",
+  "mode": "PLAN_AND_AUDIT_ONLY",
   "postcodes": {
     "NL": "1017AB",
     "DE": "10115"
   },
   "ebay_before": {
-    "total": 10828,
+    "total": 10982,
     "NL": {
-      "confirmed": 10398,
+      "confirmed": 10455,
       "needs_evidence": 0,
-      "does_not_ship": 430
+      "does_not_ship": 527
     },
     "DE": {
-      "confirmed": 4007,
-      "needs_evidence": 5075,
-      "does_not_ship": 1746
+      "confirmed": 4263,
+      "needs_evidence": 5074,
+      "does_not_ship": 1645
     },
-    "both": 3577,
+    "both": 3736,
     "none": 0
   },
   "amazon_audit": {
@@ -33,95 +33,33 @@
     "policy_note": "Amazon ASINs are never auto-copied across marketplaces without independent product identity + 10115/1017AB delivery proof."
   },
   "plan_totals": {
-    "active_offers": 10828,
+    "active_offers": 10982,
     "nl_unique_parts": 3949,
-    "de_unique_parts": 2101,
-    "dual_market_sellers": 139,
-    "direct_ebay_de_missing_de_check": 51,
-    "ebay_nl_offers_eligible_for_de_check": 6163,
-    "de_gap_parts": 1734,
-    "nl_gap_parts": 59
+    "de_unique_parts": 2279,
+    "dual_market_sellers": 142,
+    "direct_ebay_de_missing_de_check": 0,
+    "ebay_nl_offers_eligible_for_de_check": 6102,
+    "de_gap_parts": 1578,
+    "nl_gap_parts": 70
   },
   "execution": {
-    "api_calls": 738,
-    "seller_sweeps": 128,
-    "part_queries": 451,
-    "nl_part_queries": 59,
-    "quota_before": {
-      "api": "Browse",
-      "resource": "buy.browse",
-      "count": 3190,
-      "limit": 5000,
-      "remaining": 1810,
-      "reset": "2026-12-14T08:00:00.000Z",
-      "time_window_seconds": 86400
-    },
-    "quota_after": {
-      "api": "Browse",
-      "resource": "buy.browse",
-      "count": 3930,
-      "limit": 5000,
-      "remaining": 1070,
-      "reset": "2026-12-14T08:00:00.000Z",
-      "time_window_seconds": 86400
-    },
+    "api_calls": 0,
+    "seller_sweeps": 0,
+    "part_queries": 0,
+    "nl_part_queries": 0,
+    "quota_before": null,
+    "quota_after": null,
     "rate_limited": false,
-    "ebay_nl_confirmed_to_de_new": 65,
-    "ebay_de_direct_confirmed_to_de_new": 37,
-    "ebay_de_projected_offers_added": 57,
+    "ebay_nl_confirmed_to_de_new": 0,
+    "ebay_de_direct_confirmed_to_de_new": 0,
+    "ebay_de_projected_offers_added": 0,
     "ebay_de_confirmed_to_nl_new": 0,
     "de_gap_seller_first_links_added": 0,
-    "de_gap_direct_first_links_added": 42,
-    "de_gap_enrichments": 100,
-    "first_de_buyable_parts_added": 123,
+    "de_gap_direct_first_links_added": 0,
+    "de_gap_enrichments": 0,
+    "first_de_buyable_parts_added": 0,
     "first_nl_buyable_parts_added": 0,
-    "calls_per_first_de_link": 6,
-    "saved_offers_total": 741,
-    "budget_plan": {
-      "status": "ALLOCATED",
-      "remaining_quota": 1810,
-      "limit": 5000,
-      "safety_reserve": 200,
-      "sibling_deduction": 0,
-      "usable_after_reserve": 1610,
-      "total_budget": 1200,
-      "allocations": {
-        "proven_seller_sweep": 533,
-        "dual_market_shipping_sync": 466,
-        "evidence_recovery": 201
-      },
-      "weights": {
-        "proven_seller_sweep": 0.4444,
-        "dual_market_shipping_sync": 0.3889,
-        "evidence_recovery": 0.1667
-      }
-    },
-    "api_telemetry": {
-      "search_calls": 638,
-      "get_item_calls": 100,
-      "get_items_calls": 0,
-      "oauth_calls": 2,
-      "rate_limit_calls": 2,
-      "cache_hits": 0,
-      "total_http_requests": 742,
-      "browse_quota_calls": 738,
-      "new_buyable_parts_total": 123,
-      "new_buyable_parts_per_call": 0.1667
-    }
-  },
-  "ebay_after": {
-    "total": 10927,
-    "NL": {
-      "confirmed": 10455,
-      "needs_evidence": 0,
-      "does_not_ship": 472
-    },
-    "DE": {
-      "confirmed": 4208,
-      "needs_evidence": 5074,
-      "does_not_ship": 1645
-    },
-    "both": 3736,
-    "none": 0
+    "calls_per_first_de_link": null,
+    "saved_offers_total": 0
   }
 }

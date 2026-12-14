@@ -134,7 +134,8 @@ export function buildStructuredData({
   authoritySlug = null,
   pageTitle = null,
   pageDescription = null,
-  dateModified = null
+  dateModified = null,
+  faqItems = []
 }) {
   const baseUrl = PRIMARY_ORIGIN;
   const canonicalUrl = url || baseUrl;
@@ -237,24 +238,36 @@ export function buildStructuredData({
 
     const knownPeriod = model.production_years || (model.production_start_year ? `${model.production_start_year} - ${model.production_end_year || 'heden'}` : null) || model.year_introduced || model.production_period || null;
     const faqs = [];
-    if (knownPeriod) {
+    const seenFaqQuestions = new Set();
+    const pushFaq = (question, answer) => {
+      const q = String(question || '').trim();
+      const a = String(answer || '').trim();
+      if (!q || !a || seenFaqQuestions.has(q)) return;
+      seenFaqQuestions.add(q);
       faqs.push({
         '@type': 'Question',
-        'name': `Hoe oud is mijn ${modelName}?`,
+        'name': q,
         'acceptedAnswer': {
           '@type': 'Answer',
-          'text': `De ${modelName} heeft een bekende productieperiode (${knownPeriod}). Het exacte bouwjaar van uw machine kan worden afgelezen op het fabriekstypeplaatje of via de gietklok (maand-/jaarstempel) op het carter.`
+          'text': a
         }
       });
-    }
-    faqs.push({
-      '@type': 'Question',
-      'name': `Waar vind ik het serienummer van de ${modelName}?`,
-      'acceptedAnswer': {
-        '@type': 'Answer',
-        'text': getSerialLocationAnswer(categorySlug)
+    };
+    if (Array.isArray(faqItems)) {
+      for (const item of faqItems) {
+        pushFaq(item?.question || item?.name, item?.answer || item?.text);
       }
-    });
+    }
+    if (knownPeriod) {
+      pushFaq(
+        `Hoe oud is mijn ${modelName}?`,
+        `De ${modelName} heeft een bekende productieperiode (${knownPeriod}). Het exacte bouwjaar van uw machine kan worden afgelezen op het fabriekstypeplaatje of via de gietklok (maand-/jaarstempel) op het carter.`
+      );
+    }
+    pushFaq(
+      `Waar vind ik het serienummer van de ${modelName}?`,
+      getSerialLocationAnswer(categorySlug)
+    );
 
     graph.push({
       '@type': 'FAQPage',

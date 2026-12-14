@@ -39,6 +39,8 @@ import { getModelVerificationSummary } from '../../canonicalData.js';
 import { ModelFamilyDriveRegistry } from '../../ModelFamilyDriveRegistry.js';
 import { buildModelVariantIntelligence } from '../../VariantIntelligence.js';
 import { buildRepairToPartsLinks } from '../../RepairToPartsIntelligence.js';
+import { buildRepairSymptomDiagnostics, renderRepairSymptomSectionHtml, getPartOriginBadge } from '../../RepairSymptomIntelligence.js';
+import { getRepairAuthorityEntriesForModel } from '../../repair/RepairAuthorityCatalog.js';
 import { resolveTechnicalFields } from '../../TechnicalFieldResolver.js';
 import { PartCatalogResolver } from '../../parts/PartCatalogResolver.js';
 import { PartNameNormalizer } from '../../parts/PartNameNormalizer.js';
@@ -88,32 +90,81 @@ function trimMeta(text, max = 158) {
   return `${cut.slice(0, lastSpace > 40 ? lastSpace : max).replace(/[.,;:]$/, '')}.`;
 }
 
+const DE_MODEL_ROLE_TAGS = Object.freeze({
+  'ms-200': 'Heckgriff',
+  'ms-200-t': 'Top-Handle',
+  'ms-341': 'Baureihe 1135',
+  'she-71': 'Saughäcksler'
+});
+
+function formatDeDecimal(val) {
+  return String(val).replace('.', ',');
+}
+
+function buildDeConfirmedMetaSpecSnippet(model, resolvedFields) {
+  const slug = getSafeModelSlug(model);
+  const ts = resolvedFields?.technicalSpecs || {};
+  const pf = resolvedFields?.publicEvidenceFields || {};
+  const parts = [];
+  if (ts.displacement_cc != null && pf.displacement_cc?.evidence_status !== 'OFFICIAL_CONFLICTED') {
+    parts.push(`${formatDeDecimal(ts.displacement_cc)} cm³`);
+  }
+  if (ts.power_kw != null && pf.power_kw?.evidence_status !== 'OFFICIAL_CONFLICTED') {
+    const hpPart = ts.power_hp != null && pf.power_hp?.evidence_status !== 'OFFICIAL_CONFLICTED'
+      ? ` (${formatDeDecimal(ts.power_hp)} PS)`
+      : '';
+    parts.push(`${formatDeDecimal(ts.power_kw)} kW${hpPart}`);
+  }
+  if (parts.length < 2 && ts.weight_kg != null && pf.weight_kg?.evidence_status !== 'OFFICIAL_CONFLICTED') {
+    parts.push(`${formatDeDecimal(ts.weight_kg)} kg`);
+  }
+  if (parts.length < 2 && ts.spark_plug && pf.spark_plug?.evidence_status !== 'OFFICIAL_CONFLICTED') {
+    parts.push(`Zündkerze ${ts.spark_plug}`);
+  }
+  if (parts.length === 0 && resolvedFields?.revisionAmbiguity?.options?.length >= 2) {
+    parts.push('mehrere Motorrevisionen belegt');
+  }
+  return { slug, specSummary: parts.slice(0, 3).join(' · ') };
+}
+
 /**
  * Builds the German title and description of one model page.
  *
  * The title names the two things the page really contains (technical data and
  * spare parts) plus the documented series code, so two models never share the
- * same snippet. The description carries the documented counts only; it never
- * promises a value the page cannot show.
+ * same snippet. The description carries documented specs and counts only; it
+ * never promises a value the page cannot show.
  *
  * @param {Object} model
- * @param {{parts?: number, sections?: number}} [counts]
+ * @param {{parts?: number, sections?: number, resolvedFields?: Object}} [counts]
  * @returns {{title: string, description: string}}
  */
-export function buildGermanModelMeta(model, { parts = 0, sections = 0 } = {}) {
+export function buildGermanModelMeta(model, { parts = 0, sections = 0, resolvedFields = null } = {}) {
   const name = `STIHL ${model.model_name}`;
+  const slug = getSafeModelSlug(model);
+  const roleTag = DE_MODEL_ROLE_TAGS[slug] || '';
   const seriesSuffix = model.series_code ? ` (${model.series_code})` : '';
-  const title = `${name}: ${t('model.specs')} & ${t('common.parts')}${seriesSuffix} | STIHLDecoder`;
+  const candidateTitle = roleTag && `${name} (${roleTag}): ${t('model.specs')} & ${t('common.parts')}${seriesSuffix} | STIHLDecoder`.length <= 78
+    ? `${name} (${roleTag}): ${t('model.specs')} & ${t('common.parts')}${seriesSuffix} | STIHLDecoder`
+    : `${name}: ${t('model.specs')} & ${t('common.parts')}${seriesSuffix} | STIHLDecoder`;
+  const title = candidateTitle.length <= 80
+    ? candidateTitle
+    : `${name}: ${t('model.specs')} & ${t('common.parts')}${seriesSuffix}`;
 
+  const { specSummary } = buildDeConfirmedMetaSpecSnippet(model, resolvedFields);
+  const sectionText = sections === 1 ? '1 Baugruppe' : `${sections} Baugruppen`;
   const facts = [];
+  if (specSummary) facts.push(specSummary);
   if (parts > 0) {
     facts.push(sections > 0
-      ? `${parts} Ersatzteilnummern in ${sections} Baugruppen`
+      ? `${parts} Ersatzteilnummern in ${sectionText}`
       : `${parts} Ersatzteilnummern`);
   }
   const lead = `${name}${model.series_code ? ` (Baureihe ${model.series_code})` : ''}: ${facts.length > 0 ? `${facts.join(' · ')}. ` : ''}`;
-  const description = `${lead}Kauflinks mit Lieferstatus für Deutschland. Technische Werte nur mit Quelle.`;
-  return { title, description: trimMeta(description) };
+  const tail = specSummary
+    ? 'Kauflinks mit Lieferstatus DE, Wartung & Reparaturdaten.'
+    : 'Kauflinks mit Lieferstatus DE & Reparaturwerten. Technische Werte nur mit Quelle.';
+  return { title, description: trimMeta(`${lead}${tail}`) };
 }
 
 /**
@@ -122,7 +173,7 @@ export function buildGermanModelMeta(model, { parts = 0, sections = 0 } = {}) {
  * @param {Object} model
  * @param {Object} database
  * @param {number} [limit]
- * @returns {Array<{partNumber: string, partLabel: string, html: string}>}
+ * @returns {Array<{partNumber: string, partLabel: string, html: string, originBadge: Object}>}
  */
 export function collectGermanBuyableParts(model, database = {}, limit = MODEL_BUY_LIMIT, resolveOffers = resolveGermanOffers) {
   const sections = PartCatalogResolver.getSectionsForModel(model, null, null, database);
@@ -147,7 +198,8 @@ export function collectGermanBuyableParts(model, database = {}, limit = MODEL_BU
         resolved
       });
       if (!html) continue;
-      rows.push({ partNumber, partLabel, html });
+      const originBadge = getPartOriginBadge({ part_name: partLabel, available_offers: resolved.direct_offers }, 'de-DE');
+      rows.push({ partNumber, partLabel, html, originBadge });
     }
   }
 
@@ -528,6 +580,7 @@ export function renderGermanHomePage(database = {}) {
       <div class="flex flex-wrap gap-3 pt-2">
         <a href="${DECODER_PATH}" class="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-sm font-bold transition">${escapeHtml(t('home.decoderCta'))}</a>
         <a href="${SEARCH_PATH}" class="px-4 py-2.5 rounded-xl bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-200 text-sm font-semibold transition">${escapeHtml(t('home.searchCta'))}</a>
+        <a href="/de/stoerungen/" class="px-4 py-2.5 rounded-xl bg-gray-900 hover:bg-gray-800 border border-orange-500/40 text-orange-300 text-sm font-bold transition" data-de-home-repair-link="true">🩺 ${escapeHtml(t('home.repairCta'))}</a>
       </div>
     </section>
 
@@ -678,7 +731,10 @@ export function renderGermanModelSearchPage(database = {}, { query = '', categor
               <a href="${escapeHtml(modelPath)}" class="text-white font-bold hover:text-orange-400 hover:underline">STIHL ${escapeHtml(model.model_name)}</a>
               <p class="text-2xs text-gray-400">${escapeHtml(getDeModelCategoryLabel(model) || '')}${model.series_code ? ` · ${escapeHtml(t('model.seriesCode'))} ${escapeHtml(model.series_code)}` : ''}</p>
               ${entry ? `<p class="text-2xs text-gray-500">${escapeHtml(t('model.partsCount', { count: entry.parts, sections: entry.sections }))}</p>` : ''}
-              <a href="${escapeHtml(getDeModelPartsPath(model))}" class="text-2xs text-orange-400 hover:underline inline-block">${escapeHtml(t('model.partsCta'))} →</a>
+              <div class="flex flex-wrap items-center gap-3 pt-0.5">
+                <a href="${escapeHtml(getDeModelPartsPath(model))}" class="text-2xs text-orange-400 hover:underline inline-block">${escapeHtml(t('model.partsCta'))} →</a>
+                <a href="/de/stoerungen/?modell=${escapeHtml(slug)}" class="text-2xs text-gray-300 hover:text-orange-300 hover:underline inline-block">Störungshilfe →</a>
+              </div>
             </li>`;
           }).join('')}
         </ul>
@@ -700,7 +756,10 @@ export function renderGermanModelSearchPage(database = {}, { query = '', categor
       ])}
       <h1 class="text-3xl font-extrabold text-white tracking-tight">${escapeHtml(t('search.title'))}</h1>
       <p class="text-sm text-gray-300 max-w-3xl leading-relaxed">${escapeHtml(t('search.lead'))}</p>
-      <p class="text-2xs text-gray-400">${escapeHtml(t('search.availableCount', { count: published.length }))}</p>
+      <div class="flex flex-wrap items-center gap-3 text-2xs">
+        <span class="text-gray-400">${escapeHtml(t('search.availableCount', { count: published.length }))}</span>
+        <a href="/de/stoerungen/" class="text-orange-300 font-bold hover:underline" data-de-search-repair-link="true">🩺 ${escapeHtml(t('home.repairCta'))} →</a>
+      </div>
       ${normalizedQuery ? `<p class="text-2xs text-gray-500">${escapeHtml(t('search.queryFor', { query }))}</p>` : ''}
     </section>
 
@@ -848,6 +907,15 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
     );
   };
 
+  const symptomDiagnostics = buildRepairSymptomDiagnostics({
+    model,
+    technicalSpecs: resolvedFields?.technicalSpecs,
+    repairIntelligence: repairIntel,
+    repairToParts,
+    locale: 'de-DE'
+  });
+  const hasSymptoms = symptomDiagnostics.symptoms.length > 0;
+
   const variantIntel = buildModelVariantIntelligence(model, getDeVariantsCatalog(), { locale: 'de-DE' });
   const nonBaseVariants = (variantIntel.variants || []).filter(variant => variant.features.length > 0 || variant.suffix);
 
@@ -873,6 +941,15 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
     { name: `STIHL ${model.model_name}`, path }
   ];
 
+  const repairFaqEntry = (hasSymptoms || hasAnyServiceKits || counts.parts > 0)
+    ? {
+        question: `Welche Wartungs- und Ersatzteilinfos liegen für das STIHL ${model.model_name} vor?`,
+        answer: counts.parts > 0
+          ? `Für das STIHL ${model.model_name} sind ${counts.parts} Ersatzteilnummern in ${counts.sections} Baugruppen${hasSymptoms ? ` sowie ${symptomDiagnostics.symptoms.length} symptombezogene Diagnosepfade` : ''} dokumentiert. Vor jeder Bestellung bitte Ausführung und Seriennummer am Typenschild prüfen.`
+          : `Für das STIHL ${model.model_name} stehen belegte Werkstatt- und Wartungsdaten sowie eine modellbezogene Diagnosehilfe bereit. Vor Arbeiten oder Bestellungen stets Typenschild und Herstellerhinweise beachten.`
+      }
+    : null;
+
   const body = `
     <section class="space-y-3">
       ${renderGermanBreadcrumbs(breadcrumbItems)}
@@ -882,6 +959,10 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
       </div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">STIHL ${escapeHtml(model.model_name)}: ${escapeHtml(t('model.specs'))} &amp; ${escapeHtml(t('common.parts'))}</h1>
       <p class="text-sm text-gray-300 max-w-3xl leading-relaxed">${escapeHtml(t('model.lead'))}</p>
+      ${slug === 'ms-200' ? `<p class="text-xs text-amber-200/90 bg-amber-950/25 border border-amber-500/30 rounded-xl p-3 max-w-3xl" data-de-disambiguation="ms-200">Ausführungsunterschied: Diese Seite behandelt die <strong>STIHL MS 200 mit klassischem Heckgriff</strong> (Baureihe 1129). Die Top-Handle-Baumpflegesäge finden Sie separat unter <a href="/de/kettingzagen/ms-200-t/" class="text-orange-300 font-bold underline">STIHL MS 200 T →</a></p>` : ''}
+      ${slug === 'ms-200-t' ? `<p class="text-xs text-amber-200/90 bg-amber-950/25 border border-amber-500/30 rounded-xl p-3 max-w-3xl" data-de-disambiguation="ms-200-t">Ausführungsunterschied: Diese Seite behandelt die <strong>STIHL MS 200 T Top-Handle-Baumpflegesäge</strong> (Baureihe 1129). Die Heckgriff-Ausführung finden Sie unter <a href="/de/kettingzagen/ms-200/" class="text-orange-300 font-bold underline">STIHL MS 200 →</a> und den Nachfolger unter <a href="/de/kettingzagen/ms-201-t/" class="text-orange-300 font-bold underline">MS 201 TC-M →</a></p>` : ''}
+      ${slug === 'ms-341' ? `<p class="text-xs text-amber-200/90 bg-amber-950/25 border border-amber-500/30 rounded-xl p-3 max-w-3xl" data-de-disambiguation="ms-341">Modellabgrenzung Baureihe 1135: Diese Seite führt ausschließlich die <strong>STIHL MS 341</strong> (59 cm³) mit eigenen Daten und Teilen, getrennt von der <a href="/de/kettingzagen/ms-361/" class="text-orange-300 font-bold underline">STIHL MS 361 →</a></p>` : ''}
+      ${slug === 'she-71' ? `<p class="text-xs text-amber-200/90 bg-amber-950/25 border border-amber-500/30 rounded-xl p-3 max-w-3xl" data-de-disambiguation="she-71">Ausführungsunterschied: Der <strong>STIHL SHE 71</strong> ist ein Elektro-Saughäcksler &amp; Laubsauger (1,1 kW · 230 V), separat geführt neben dem reinen Blasgerät <a href="/de/bladblazers/bge-71/" class="text-orange-300 font-bold underline">STIHL BGE 71 →</a></p>` : ''}
     </section>
 
     <section id="technische-daten" class="space-y-3" data-de-model-specs="${specs.length}">
@@ -925,10 +1006,13 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
       <h2 class="text-lg font-bold text-white">${escapeHtml(t('model.buyTitle'))}</h2>
       <p class="text-xs text-gray-300 leading-relaxed">${escapeHtml(t('model.buyLead', { count: buyable.length }))}</p>
       <ul class="space-y-2">
-        ${buyable.map(({ partNumber, partLabel, html }) => `<li class="bg-gray-950/70 border border-gray-800 rounded-xl p-3 space-y-2" data-de-buyable-part="${escapeHtml(partNumber)}">
-          <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <a href="${escapeHtml(getDePartPath(partNumber))}" class="font-mono text-sm font-bold text-white hover:text-orange-400 hover:underline">${escapeHtml(partNumber)}</a>
-            <span class="text-2xs text-gray-400">${escapeHtml(partLabel || '')}</span>
+        ${buyable.map(({ partNumber, partLabel, html, originBadge }) => `<li class="bg-gray-950/70 border border-gray-800 rounded-xl p-3 space-y-2" data-de-buyable-part="${escapeHtml(partNumber)}">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-baseline gap-2">
+              <a href="${escapeHtml(getDePartPath(partNumber))}" class="font-mono text-sm font-bold text-white hover:text-orange-400 hover:underline">${escapeHtml(partNumber)}</a>
+              <span class="text-2xs text-gray-300">${escapeHtml(partLabel || '')}</span>
+            </div>
+            ${originBadge ? `<span class="inline-flex items-center px-2 py-0.5 rounded border text-3xs font-bold ${originBadge.cssClass}">${escapeHtml(originBadge.label)}</span>` : ''}
           </div>
           ${html}
         </li>`).join('')}
@@ -936,19 +1020,34 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
       ${partsPath ? `<a href="${escapeHtml(partsPath)}" class="inline-flex px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold transition" data-de-buyable-all="${counts.parts}">${escapeHtml(t('model.buyAll', { count: counts.parts }))} →</a>` : ''}
     </section>` : ''}
 
-    ${(hasTorquesTable || hasWearLimits || hasSpecialTools || hasTimetables || hasAnyServiceKits || hasMaint || hasTestPressures || hasBearingsSeals || hasValveClearance || validPartsLinks.length > 0) ? `
+    ${(hasTorquesTable || hasWearLimits || hasSpecialTools || hasTimetables || hasAnyServiceKits || hasMaint || hasTestPressures || hasBearingsSeals || hasValveClearance || validPartsLinks.length > 0 || hasSymptoms) ? `
     <section id="reparatur-daten" class="space-y-3" data-repair-intelligence="wave4">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 pb-2">
         <h2 class="text-xl font-bold text-white">${escapeHtml(t('model.repairTitle'))}</h2>
       </div>
-      ${(hasAnyServiceKits || hasPlugLink || hasCarbLink || hasCylinderLink || hasAnyBuyLink) ? `
+      ${(hasSymptoms || hasAnyServiceKits || hasPlugLink || hasCarbLink || hasCylinderLink || hasAnyBuyLink) ? `
       <nav class="flex flex-wrap items-center gap-2 text-2xs" aria-label="Schnellnavigation Reparatur und Teile" data-repair-contextual-ctas="wave6">
+        ${hasSymptoms ? `<a href="#repair-symptom-intelligence" class="px-3 py-1.5 rounded-lg bg-orange-600/20 border border-orange-500/40 text-orange-300 hover:bg-orange-600/30 font-semibold transition">Störungshilfe &amp; Ursachen ↓</a>` : ''}
+        <a href="/de/stoerungen/?modell=${escapeHtml(slug)}" class="px-3 py-1.5 rounded-lg bg-gray-900 border border-orange-500/40 text-orange-300 hover:bg-orange-600/20 font-semibold transition" data-de-model-repair-finder="${escapeHtml(slug)}">Störungssuche (${escapeHtml(model.model_name)}) →</a>
+        ${getRepairAuthorityEntriesForModel(slug).map((entry) => `<a href="${escapeHtml(entry.dePath)}" class="px-3 py-1.5 rounded-lg bg-orange-600/15 border border-orange-500/40 text-orange-300 hover:bg-orange-600/25 font-semibold transition" data-de-model-repair-authority="${escapeHtml(entry.id)}">${escapeHtml(entry.deH1.split(' — ')[0])} →</a>`).join('')}
         ${hasAnyServiceKits ? `<a href="#service-kit-intelligence" class="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-gray-200 hover:border-orange-500/50 font-semibold transition">Wartungsset ansehen ↓</a>` : ''}
         ${hasPlugLink ? `<a href="#reparatie-kop-bougie" class="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-gray-200 hover:border-orange-500/50 font-semibold transition">Passende Zündkerze ↓</a>` : ''}
         ${hasCarbLink ? `<a href="#reparatie-kop-carburateur" class="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-gray-200 hover:border-orange-500/50 font-semibold transition">Vergaserteile ↓</a>` : ''}
         ${hasCylinderLink ? `<a href="#reparatie-kop-cilinder" class="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-gray-200 hover:border-orange-500/50 font-semibold transition">Zylinder &amp; Kolben ↓</a>` : ''}
         ${hasAnyBuyLink ? `<a href="#reparatie-koppelingen" class="px-3 py-1.5 rounded-lg bg-emerald-600/15 border border-emerald-500/35 text-emerald-300 hover:bg-emerald-600/25 font-semibold transition">Kaufoptionen ansehen ↓</a>` : ''}
       </nav>` : ''}
+
+      ${hasSymptoms ? renderRepairSymptomSectionHtml({
+        diagnostics: symptomDiagnostics,
+        locale: 'de-DE',
+        modelName: model.model_name,
+        renderMarketplaceButtons: (offers, ctx) => {
+          const valid = (offers || []).filter(o => o && o.url && validateMarketAffiliateUrl(o.url, 'DE').valid);
+          const direct = sortOffersForMarket(partitionOffersForMarket(valid, 'DE').direct_offers, 'DE');
+          if (!direct.length) return '';
+          return renderMultiMarketplaceButtonsHtml({ direct_offers: direct, search_offers: [] }, ctx);
+        }
+      }) : ''}
 
       ${(hasTorquesTable || hasTestPressures || hasBearingsSeals || hasWearLimits || hasSpecialTools || hasTimetables || hasValveClearance) ? `
       <details open class="bg-gray-900/60 border border-gray-800 rounded-xl p-4 space-y-3 text-xs" data-repair-manual-specs="wave5">
@@ -1208,6 +1307,10 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
         <h2 class="text-base font-bold text-white">${escapeHtml(t('model.faqAgeTitle', { model: model.model_name }))}</h2>
         <p class="text-gray-300 leading-relaxed">${escapeHtml(t('model.faqAgeBody', { model: model.model_name, period: productionPeriod }))}</p>
       </div>` : ''}
+      ${repairFaqEntry ? `<div class="space-y-1">
+        <h2 class="text-base font-bold text-white">${escapeHtml(repairFaqEntry.question)}</h2>
+        <p class="text-gray-300 leading-relaxed">${escapeHtml(repairFaqEntry.answer)}</p>
+      </div>` : ''}
       <div class="space-y-1">
         <h2 class="text-lg font-bold text-white">${escapeHtml(t('model.serialLocation'))}</h2>
         <p class="text-gray-300 leading-relaxed">${escapeHtml(hasMachineSerial(model) ? getDeSerialLocationAnswer(categorySlug) : getDeSerialLocationAnswer(''))}</p>
@@ -1227,34 +1330,44 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
     ${renderAffiliateDisclosureHtml({ locale: 'de-DE' })}
   `;
 
+    const deMeta = buildGermanModelMeta(model, { parts: counts.parts, sections: counts.sections, resolvedFields });
     const jsonLdData = buildGermanJsonLd({
     path,
     name: `STIHL ${model.model_name}`,
-    description: buildGermanModelMeta(model, { parts: counts.parts, sections: counts.sections }).description,
+    description: deMeta.description,
     breadcrumbs: renderGermanBreadcrumbItems(breadcrumbItems)
   });
 
-  // FAQ structured data is added only for the question that is visibly answered
-  // on this page, so the markup never asserts content the visitor cannot read.
+  // FAQ structured data is added only for questions visibly answered on this page.
   if (hasMachineSerial(model) && Array.isArray(jsonLdData['@graph'])) {
-    jsonLdData['@graph'].push({
-      '@type': 'FAQPage',
-      mainEntity: [{
+    const deFaqEntities = [{
+      '@type': 'Question',
+      name: t('model.serialLocation'),
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: getDeSerialLocationAnswer(categorySlug)
+      }
+    }];
+    if (repairFaqEntry) {
+      deFaqEntities.push({
         '@type': 'Question',
-        name: t('model.serialLocation'),
+        name: repairFaqEntry.question,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: getDeSerialLocationAnswer(categorySlug)
+          text: repairFaqEntry.answer
         }
-      }]
+      });
+    }
+    jsonLdData['@graph'].push({
+      '@type': 'FAQPage',
+      mainEntity: deFaqEntities
     });
   }
 
-  const meta = buildGermanModelMeta(model, { parts: counts.parts, sections: counts.sections });
   const indexableModel = isDeIndexableModel(model);
   return renderGermanDocument({
-    title: meta.title,
-    description: meta.description,
+    title: deMeta.title,
+    description: deMeta.description,
     path,
     neutralPath: `/${categorySlug}/${getSafeModelSlug(model)}/`,
     bodyHtml: body,

@@ -68,6 +68,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
+          persist-credentials: false
 
       - name: Checkout sanitized derived knowledge bundle (private repo)
         uses: actions/checkout@v4
@@ -123,6 +124,19 @@ jobs:
             fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n\n');
           "
 
+      - name: Mandatory GitHub App authentication preflight (before any eBay API calls)
+        id: app_token
+        if: inputs.run_live_activation == 'true' && inputs.create_pr
+        env:
+          AUTONOMOUS_APP_ID: ${{ vars.AUTONOMOUS_APP_ID }}
+          AUTONOMOUS_APP_PRIVATE_KEY: ${{ secrets.AUTONOMOUS_APP_PRIVATE_KEY }}
+        run: |
+          if [ -z "${AUTONOMOUS_APP_ID:-}" ] || [ -z "${AUTONOMOUS_APP_PRIVATE_KEY:-}" ]; then
+            echo "::error::Missing AUTONOMOUS_APP_ID or AUTONOMOUS_APP_PRIVATE_KEY — aborting BEFORE spending eBay API quota."
+            exit 1
+          fi
+          node scripts/github_app_token.mjs
+
       - name: Run Wave 8J live eBay evidence recovery & PROVEN_SELLER scaling
         if: inputs.run_live_activation == 'true'
         run: |
@@ -161,7 +175,8 @@ jobs:
       - name: Open PR with cloud-activated eBay offers & evidence recovery (No Codex Review)
         if: inputs.run_live_activation == 'true' && inputs.create_pr && success()
         env:
-          GH_TOKEN: ${{ secrets.AUTONOMOUS_PR_TOKEN || github.token }}
+          APP_TOKEN: ${{ steps.app_token.outputs.token }}
+          GH_TOKEN: ${{ steps.app_token.outputs.token || secrets.AUTONOMOUS_PR_TOKEN || github.token }}
         run: |
           set -Eeuo pipefail
           if git status --porcelain data/affiliate/ | grep -q .; then
@@ -171,6 +186,10 @@ jobs:
             git checkout -b "$BRANCH"
             git add data/affiliate/ output/wave8h/ output/wave8i/
             git commit -m "feat(wave8j): cloud knowledge recovery & PROVEN_SELLER activation (#${GITHUB_RUN_NUMBER})"
+            if [ -n "${APP_TOKEN:-}" ]; then
+              git config --unset-all http.https://github.com/.extraheader || true
+              git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+            fi
             git push -u origin "$BRANCH"
             PR_BODY=$(printf '%s\n' \
               'Geautomatiseerde Wave 8J cloud-uitvoering vanaf Linux (`ubuntu-latest`) met het geschoonde afgeleide kennisbankpakket (`wave8j-knowledge-v2`) en geautoriseerde eBay Browse API (`--live` en `'${{ inputs.strategies }}'`).' \

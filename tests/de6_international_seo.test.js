@@ -39,6 +39,7 @@ const {
   getDeEvidenceStatusLabel
 } = await import('../src/i18n/dePublication.js');
 const { getDeIndexablePartNumbers } = await import('../src/components/de/dePartIndexation.js');
+const { getAllRepairAuthorityEntries } = await import('../src/repair/RepairAuthorityCatalog.js');
 const { renderGermanModelPage, renderGermanModelPartsPage, renderGermanPartPage } = await import('../src/components/de/GermanPages.js');
 const { renderModelPageHtml } = await import('../src/components/ModelPageTemplate.js');
 const { renderModelPartsPageHtml } = await import('../src/components/ModelPartsPageTemplate.js');
@@ -131,11 +132,11 @@ test('the German sitemap holds only German indexable URLs and covers every index
   assert.equal(countMatches(de, /<url>/g), urls.length);
   assert.equal(new Set(urls).size, urls.length, 'the German sitemap contains duplicate URLs');
   assert.ok(urls.every(url => url.startsWith(`${BASE}/de/`)), 'the German sitemap may not contain Dutch URLs');
-  assert.deepEqual(urls.slice(0, 3), [`${BASE}/de/`, `${BASE}/de/impressum/`, `${BASE}/de/datenschutz/`]);
+  assert.deepEqual(urls.slice(0, 4), [`${BASE}/de/`, `${BASE}/de/stoerungen/`, `${BASE}/de/impressum/`, `${BASE}/de/datenschutz/`]);
 
   const indexableModels = getDeIndexableModels(database);
   const indexableParts = getDeIndexablePartNumbers(database);
-  const expected = [`${BASE}/de/`, `${BASE}/de/impressum/`, `${BASE}/de/datenschutz/`];
+  const expected = [`${BASE}/de/`, `${BASE}/de/stoerungen/`, `${BASE}/de/impressum/`, `${BASE}/de/datenschutz/`];
   for (const model of indexableModels) {
     expected.push(`${BASE}${getDeModelPath(model)}`);
     if (PartCatalogResolver.hasPartsForModel(model, database)) {
@@ -144,6 +145,9 @@ test('the German sitemap holds only German indexable URLs and covers every index
   }
   for (const partNumber of indexableParts) {
     expected.push(`${BASE}${getDePartPath(partNumber)}`);
+  }
+  for (const entry of getAllRepairAuthorityEntries()) {
+    expected.push(`${BASE}${entry.dePath}`);
   }
   assert.ok(indexableParts.length >= 1500, `Expected qualified German individual part URLs in sitemap, got ${indexableParts.length}`);
   assert.deepEqual(urls.slice().sort(), expected.slice().sort());

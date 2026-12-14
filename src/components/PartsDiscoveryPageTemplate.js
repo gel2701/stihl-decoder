@@ -197,7 +197,7 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
     <!-- Hero / Search Section -->
     <header class="text-center space-y-4 max-w-3xl mx-auto">
       <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-orange-500/20 text-orange-400 border border-orange-500/30 inline-block">
-        18.373 Canonieke Onderdelen
+        18.480 Canonieke Onderdelen
       </span>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
         STIHL Onderdelen Zoeken
@@ -238,6 +238,7 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
 
       <div class="flex flex-wrap items-center justify-center gap-2 text-2xs text-gray-400 pt-1">
         <span>Voorbeelden:</span>
+        <a href="/storingen/" class="px-2.5 py-1 rounded-lg bg-orange-500/15 border border-orange-500/35 text-orange-300 font-bold hover:bg-orange-500/25 transition">🩺 Zoek op storing →</a>
         <a href="/onderdelen/?q=11231602050" class="text-orange-400 hover:underline font-mono">11231602050</a>
         <span>•</span>
         <a href="/onderdelen/?q=1123+160+2050" class="text-orange-400 hover:underline font-mono">1123 160 2050</a>

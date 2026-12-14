@@ -172,7 +172,7 @@ export function renderDatabaseMonitorHtml(stats, baseUrl = PRIMARY_ORIGIN) {
 <html lang="nl" class="dark">
 <head>
   ${seoMetaHtml}
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preload" href="/css/tailwind.css" as="style">
   <link rel="stylesheet" href="/css/tailwind.css">
   <link rel="stylesheet" href="/css/styles.css">
 </head>
@@ -315,31 +315,155 @@ export function renderDatabaseMonitorHtml(stats, baseUrl = PRIMARY_ORIGIN) {
       </p>
     </section>` : ''}
 
-    ${stats?.telemetrySummary ? `
-    <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-3" data-database-coverage="outbound-telemetry">
-      <h2 class="text-lg font-bold text-white border-b border-gray-800 pb-2">Uitgaande affiliate-kliks &amp; telemetrie (geaggregeerd)</h2>
+    ${stats?.telemetrySummary ? (() => {
+      const ts = stats.telemetrySummary;
+      const cc = ts.confirmed_commissions || {};
+      const windows = [
+        { key: '24h', label: '24 uur', analytics: ts.by_time_window?.daily_24h, comm: cc.windows?.['24h'] },
+        { key: '7d', label: '7 dagen', analytics: ts.by_time_window?.weekly_7d, comm: cc.windows?.['7d'] },
+        { key: '28d', label: '28 dagen', analytics: ts.by_time_window?.window_28d || ts.by_time_window?.monthly_30d, comm: cc.windows?.['28d'] },
+        { key: '90d', label: '90 dagen', analytics: ts.by_time_window?.window_90d || ts.by_time_window?.all_time, comm: cc.windows?.['90d'] }
+      ];
+      const pageTypes = Object.entries(ts.by_page_type || {});
+      const topModelsCtr = (ts.by_model_ctr || []).slice(0, 10);
+      const visitorCountries = Object.entries(ts.by_visitor_country?.views || ts.by_visitor_country?.clicks || {}).slice(0, 8);
+      const commissionStatusLabel = cc.available ? 'MEASURED_CONFIRMED_REPORT' : 'OUTBOUND_CLICK_UNCONFIRMED';
+      const displayCommission = cc.available ? (cc.display_commission || 'Onbekend') : 'Onbekend (geen commissierapportage geïmporteerd)';
+      const displaySales = cc.available ? (cc.display_sales || 'Onbekend') : 'Onbekend';
+      const displayRpm = cc.available ? (cc.display_rpm || 'Onbekend') : 'Onbekend';
+
+      return `
+    <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-5" data-database-coverage="outbound-telemetry" id="revenue-conversion-dashboard">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 pb-2">
+        <h2 class="text-lg font-bold text-white">Revenue &amp; Conversion Dashboard (uitgaande kliks &amp; commissies)</h2>
+        <span class="text-2xs font-mono px-2.5 py-0.5 rounded ${cc.available ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/35' : 'bg-amber-500/15 text-amber-300 border border-amber-500/35'}">${commissionStatusLabel}</span>
+      </div>
+
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
         <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3">
-          <span class="text-2xs text-gray-400 block">Echte uitgaande kliks (is_test=0)</span>
-          <span class="text-lg font-black text-white font-mono">${formatCount(stats.telemetrySummary.totals?.real_affiliate_clicks)}</span>
+          <span class="text-2xs text-gray-400 block">Organische bezoekers (GSC/Analytics)</span>
+          <span class="text-sm font-bold text-amber-300">${ts.organic_visitors?.display_value || 'Onbekend'}</span>
         </div>
         <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3">
-          <span class="text-2xs text-gray-400 block">Test-/bot-events (is_test=1)</span>
-          <span class="text-lg font-black text-gray-300 font-mono">${formatCount(stats.telemetrySummary.totals?.test_or_bot_events)}</span>
+          <span class="text-2xs text-gray-400 block">Echte affiliatekliks (is_test=0)</span>
+          <span class="text-lg font-black text-white font-mono">${formatCount(ts.totals?.real_affiliate_clicks)}</span>
+          <span class="text-3xs text-gray-400 block">Direct: ${formatCount(ts.totals?.direct_product_clicks ?? ts.by_time_window?.all_time?.direct_product_clicks)} · Zoeklink: ${formatCount(ts.totals?.search_link_clicks ?? ts.by_time_window?.all_time?.search_fallback_clicks)}</span>
         </div>
         <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3">
-          <span class="text-2xs text-gray-400 block">Echte decoder-acties</span>
-          <span class="text-lg font-black text-white font-mono">${formatCount(stats.telemetrySummary.totals?.real_decoder_uses)}</span>
+          <span class="text-2xs text-gray-400 block">Bevestigde verkopen &amp; commissie</span>
+          <span class="text-sm font-black ${cc.available ? 'text-emerald-300' : 'text-amber-300'} font-mono">${displayCommission}</span>
+          <span class="text-3xs text-gray-400 block">Bevestigde verkopen: ${displaySales} · Omzet/1.000 weerg.: ${displayRpm}</span>
         </div>
         <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3">
-          <span class="text-2xs text-gray-400 block">Status opbrengstmeting</span>
-          <span class="text-xs font-mono font-bold text-amber-300">OUTBOUND_CLICK_UNCONFIRMED</span>
+          <span class="text-2xs text-gray-400 block">Decoder &amp; Machinepaspoort</span>
+          <span class="text-lg font-black text-white font-mono">${formatCount(ts.totals?.real_decoder_uses)}</span>
+          <span class="text-3xs text-gray-400 block">Paspoortweergaven: ${formatCount(ts.passport_usage?.views)} · Aangemaakt: ${formatCount(ts.passport_usage?.created)}</span>
         </div>
       </div>
+
+      <div class="space-y-2">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-gray-300">Tijdvakken (24 uur, 7 dagen, 28 dagen, 90 dagen)</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left">
+            <thead>
+              <tr class="text-2xs uppercase tracking-wide text-gray-400 border-b border-gray-800">
+                <th class="pb-2 pr-3">Tijdvak</th>
+                <th class="pb-2 pr-3">Modelweergaven</th>
+                <th class="pb-2 pr-3">Model-onderdelen</th>
+                <th class="pb-2 pr-3">Onderdeelweergaven</th>
+                <th class="pb-2 pr-3">Directe kliks</th>
+                <th class="pb-2 pr-3">Zoeklink-kliks</th>
+                <th class="pb-2 pr-3">Amazon vs eBay</th>
+                <th class="pb-2 pr-3">Klikratio (CTR)</th>
+                <th class="pb-2">Commissie / Verkopen</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-800/70">
+              ${windows.map((w) => {
+                const a = w.analytics || {};
+                const cm = w.comm || {};
+                const ctrStr = Number.isFinite(a.ctr_pct) ? `${a.ctr_pct}%` : 'Niet gemeten';
+                const commStr = cm.data_status === 'MEASURED_CONFIRMED_REPORT'
+                  ? `${cm.display_commission} (${cm.display_sales} st.)`
+                  : 'Onbekend';
+                return `
+                  <tr>
+                    <td class="py-2 pr-3 font-semibold text-white">${w.label}</td>
+                    <td class="py-2 pr-3 font-mono text-gray-200">${formatCount(a.real_model_page_views)}</td>
+                    <td class="py-2 pr-3 font-mono text-gray-200">${formatCount(a.real_model_parts_page_views)}</td>
+                    <td class="py-2 pr-3 font-mono text-gray-200">${formatCount(a.real_part_page_views)}</td>
+                    <td class="py-2 pr-3 font-mono text-emerald-300">${formatCount(a.direct_product_clicks)}</td>
+                    <td class="py-2 pr-3 font-mono text-gray-300">${formatCount(a.search_link_clicks ?? a.search_fallback_clicks)}</td>
+                    <td class="py-2 pr-3 font-mono text-gray-300">${formatCount(a.by_provider?.amazon)} / ${formatCount(a.by_provider?.ebay)}</td>
+                    <td class="py-2 pr-3 font-mono text-gray-200">${ctrStr}</td>
+                    <td class="py-2 font-mono ${cm.data_status === 'MEASURED_CONFIRMED_REPORT' ? 'text-emerald-300' : 'text-amber-300'}">${commStr}</td>
+                  </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3.5 space-y-2">
+          <h3 class="font-bold text-white">Nederlandse (NL) vs Duitse (DE) taalversie &amp; bezoekersland</h3>
+          <div class="space-y-1 text-2xs text-gray-300">
+            <div class="flex justify-between">
+              <span>NL (<code class="font-mono">nl-NL</code>) weergaven / kliks:</span>
+              <span class="font-mono text-white">${formatCount(ts.by_site_language?.nl?.views)} / ${formatCount(ts.by_site_language?.nl?.clicks)} (${Number.isFinite(ts.by_market?.nl?.ctr_pct) ? `${ts.by_market.nl.ctr_pct}%` : 'n.b.'})</span>
+            </div>
+            <div class="flex justify-between">
+              <span>DE (<code class="font-mono">de-DE</code>) weergaven / kliks:</span>
+              <span class="font-mono text-white">${formatCount(ts.by_site_language?.de?.views)} / ${formatCount(ts.by_site_language?.de?.clicks)} (${Number.isFinite(ts.by_market?.de?.ctr_pct) ? `${ts.by_market.de.ctr_pct}%` : 'n.b.'})</span>
+            </div>
+            ${visitorCountries.length > 0 ? `<div class="pt-1 border-t border-gray-800 text-gray-400">Gemeten bezoekersland (proxyheader): ${visitorCountries.map(([c, n]) => `${c}: ${n}`).join(' · ')}</div>` : ''}
+          </div>
+        </div>
+
+        <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3.5 space-y-2">
+          <h3 class="font-bold text-white">Klikratio per paginatype</h3>
+          <div class="space-y-1 text-2xs text-gray-300">
+            ${pageTypes.map(([, pt]) => `
+              <div class="flex justify-between">
+                <span>${pt.label}:</span>
+                <span class="font-mono text-white">${formatCount(pt.views)} weerg. · ${formatCount(pt.clicks)} kliks (${Number.isFinite(pt.ctr_pct) ? `${pt.ctr_pct}%` : 'n.b.'})</span>
+              </div>`).join('')}
+          </div>
+        </div>
+      </div>
+
+      ${topModelsCtr.length > 0 ? `
+      <div class="space-y-2">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-gray-300">Klikratio per model (top gemeten modellen)</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left">
+            <thead>
+              <tr class="text-2xs uppercase tracking-wide text-gray-400 border-b border-gray-800">
+                <th class="pb-1.5 pr-3">Model</th>
+                <th class="pb-1.5 pr-3">Weergaven</th>
+                <th class="pb-1.5 pr-3">Affiliatekliks</th>
+                <th class="pb-1.5">CTR</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-800/70">
+              ${topModelsCtr.map((m) => `
+                <tr>
+                  <td class="py-1.5 pr-3 font-semibold text-white">STIHL ${m.model}</td>
+                  <td class="py-1.5 pr-3 font-mono text-gray-300">${formatCount(m.views)}</td>
+                  <td class="py-1.5 pr-3 font-mono text-orange-300">${formatCount(m.clicks)}</td>
+                  <td class="py-1.5 font-mono text-gray-200">${Number.isFinite(m.ctr_pct) ? `${m.ctr_pct}%` : 'Niet gemeten'}</td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>` : ''}
+
       <p class="text-2xs text-gray-400 leading-relaxed">
-        Uitgaande affiliate-kliks meten uitsluitend toestemmingsgebaseerd klikgedrag (<code class="font-mono text-gray-300">is_test = 0</code>) en geen bevestigde commissie of omzet.
+        Uitgaande affiliate-kliks meten uitsluitend toestemmingsgebaseerd klikgedrag (<code class="font-mono text-gray-300">is_test = 0</code>) en zijn nadrukkelijk geen bevestigde verkoop.
+        Officiële Amazon Associates- en eBay EPN-CSV's kunnen gededupliceerd worden geïmporteerd via <code class="font-mono text-gray-300">scripts/import_commission_report.mjs</code>; zonder rapportage blijft omzet op <strong class="text-amber-300">Onbekend</strong> staan (nooit €0).
       </p>
-    </section>` : ''}
+    </section>`;
+    })() : ''}
 
     ${stats?.gscPriorityCoverage ? `
     <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-3" data-database-coverage="gsc-priority-models">

@@ -46,6 +46,16 @@ on:
         required: false
         default: true
         type: boolean
+      recover_run_ids:
+        description: 'Comma-separated run IDs to download dual-market-report artifacts from and deduplicate cleanly before running'
+        required: false
+        default: ''
+        type: string
+      skip_live_api:
+        description: 'Skip live eBay Browse API calls (mandatory GitHub App preflight / artifact-recovery-only runs)'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -92,17 +102,61 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Mandatory GitHub App authentication preflight (before any eBay API calls)
+        id: app_token
+        if: github.event_name == 'schedule' || inputs.create_pr || !inputs.skip_live_api
+        env:
+          AUTONOMOUS_APP_ID: ${{ vars.AUTONOMOUS_APP_ID }}
+          AUTONOMOUS_APP_PRIVATE_KEY: ${{ secrets.AUTONOMOUS_APP_PRIVATE_KEY }}
+        run: |
+          if [ -z "${AUTONOMOUS_APP_ID:-}" ] || [ -z "${AUTONOMOUS_APP_PRIVATE_KEY:-}" ]; then
+            echo "::error::Missing AUTONOMOUS_APP_ID or AUTONOMOUS_APP_PRIVATE_KEY — aborting BEFORE spending eBay API quota."
+            exit 1
+          fi
+          node scripts/github_app_token.mjs
+
+      - name: Recover and deduplicate saved dual-market artifacts
+        if: inputs.recover_run_ids != '' && success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RECOVER_RUN_IDS: ${{ inputs.recover_run_ids }}
+        run: |
+          set -Eeuo pipefail
+          IFS=',' read -ra RUN_IDS <<< "$RECOVER_RUN_IDS"
+          for raw_id in "${RUN_IDS[@]}"; do
+            RUN_ID=$(echo "$raw_id" | tr -d '[:space:]')
+            [ -n "$RUN_ID" ] || continue
+            DEST="${RUNNER_TEMP}/recover_${RUN_ID}"
+            rm -rf "$DEST"
+            gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" -n "dual-market-report-${RUN_ID}" -D "$DEST"
+            INCOMING=$(find "$DEST" -type f -name 'ebay_offers.json' | head -n 1 || true)
+            if [ -z "$INCOMING" ] || [ ! -f "$INCOMING" ]; then
+              echo "::error::Artifact dual-market-report-${RUN_ID} missing ebay_offers.json"
+              exit 1
+            fi
+            echo "Reconciling saved eBay offers from run ${RUN_ID} ($INCOMING)..."
+            node scripts/merge_ebay_offers_lossless.mjs \
+              --base=data/affiliate/ebay_offers.json \
+              --incoming="$INCOMING" \
+              --out=data/affiliate/ebay_offers.json
+          done
+
       - name: Run Dual Market Affiliate Expansion (NL 1017AB + DE 10115)
         run: |
-          node scripts/dual_market_affiliate_expansion.mjs \
-            --live \
-            --auto-budget \
-            --budget=${{ inputs.budget || '1400' }} \
-            --max-sellers=${{ inputs.max_sellers || '80' }} \
-            --max-seller-pages=${{ inputs.max_seller_pages || '10' }} \
-            --max-parts=${{ inputs.max_parts || '350' }} \
-            --max-de-gap-parts=${{ inputs.max_de_gap_parts || '450' }} \
-            --max-enrichments=${{ inputs.max_enrichments || '120' }}
+          if [ "${{ inputs.skip_live_api }}" = "true" ] || [ "${{ inputs.budget || '1400' }}" = "0" ]; then
+            echo "Skipping live eBay Browse API calls (audit/recovery-only mode; quota preserved)."
+            node scripts/dual_market_affiliate_expansion.mjs
+          else
+            node scripts/dual_market_affiliate_expansion.mjs \
+              --live \
+              --auto-budget \
+              --budget=${{ inputs.budget || '1400' }} \
+              --max-sellers=${{ inputs.max_sellers || '80' }} \
+              --max-seller-pages=${{ inputs.max_seller_pages || '10' }} \
+              --max-parts=${{ inputs.max_parts || '350' }} \
+              --max-de-gap-parts=${{ inputs.max_de_gap_parts || '450' }} \
+              --max-enrichments=${{ inputs.max_enrichments || '120' }}
+          fi
 
       - name: Generate Daily Commercial Coverage & Telemetry Report
         if: always()
@@ -121,7 +175,7 @@ jobs:
               '- **New buyable parts per call**: ' + (tel.new_buyable_parts_per_call ?? 'n/a'),
               '- **First DE buyable parts added**: ' + (ex.first_de_buyable_parts_added ?? 0),
               '- **First NL buyable parts added**: ' + (ex.first_nl_buyable_parts_added ?? 0),
-              '- **eBay repo ACTIVE total**: ' + (r.ebay_after?.total ?? 'n/a') + ' (NL confirmed: ' + (r.ebay_after?.NL?.confirmed ?? 'n/a') + ', DE confirmed: ' + (r.ebay_after?.DE?.confirmed ?? 'n/a') + ')'
+              '- **eBay repo ACTIVE total**: ' + (r.ebay_after?.total ?? r.ebay_before?.total ?? 'n/a') + ' (NL confirmed: ' + (r.ebay_after?.NL?.confirmed ?? r.ebay_before?.NL?.confirmed ?? 'n/a') + ', DE confirmed: ' + (r.ebay_after?.DE?.confirmed ?? r.ebay_before?.DE?.confirmed ?? 'n/a') + ')'
             ];
             fs.writeFileSync('output/dual-market/DAILY_COMMERCIAL_REPORT.md', lines.join('\n') + '\n');
             console.log(lines.join('\n'));
@@ -148,22 +202,20 @@ jobs:
             data/affiliate/ebay_offers.json
           retention-days: 14
 
-      - name: Generate GitHub App token if configured (preferred minimal-scope release auth)
-        id: app_token
+      - name: Refresh GitHub App token before release push/merge
+        id: app_token_release
         if: (github.event_name == 'schedule' || inputs.create_pr) && vars.AUTONOMOUS_APP_ID != '' && success()
-        uses: actions/create-github-app-token@v1
-        with:
-          app-id: ${{ vars.AUTONOMOUS_APP_ID }}
-          private-key: ${{ secrets.AUTONOMOUS_APP_PRIVATE_KEY }}
-          owner: ${{ github.repository_owner }}
-          repositories: ${{ github.event.repository.name }}
+        env:
+          AUTONOMOUS_APP_ID: ${{ vars.AUTONOMOUS_APP_ID }}
+          AUTONOMOUS_APP_PRIVATE_KEY: ${{ secrets.AUTONOMOUS_APP_PRIVATE_KEY }}
+        run: node scripts/github_app_token.mjs
 
       - name: Open PR with lossless rebase & optional post-CI autonomous release (No Codex Review)
         if: (github.event_name == 'schedule' || inputs.create_pr) && success()
         env:
-          APP_TOKEN: ${{ steps.app_token.outputs.token }}
+          APP_TOKEN: ${{ steps.app_token_release.outputs.token || steps.app_token.outputs.token }}
           PAT_TOKEN: ${{ secrets.AUTONOMOUS_PR_TOKEN }}
-          GH_TOKEN: ${{ steps.app_token.outputs.token || secrets.AUTONOMOUS_PR_TOKEN || github.token }}
+          GH_TOKEN: ${{ steps.app_token_release.outputs.token || steps.app_token.outputs.token || secrets.AUTONOMOUS_PR_TOKEN || github.token }}
         run: |
           set -Eeuo pipefail
           if git status --porcelain data/affiliate/ | grep -q .; then
@@ -206,12 +258,23 @@ jobs:
               '- Gedeelde quotumcoordinatie met veiligheidsreserve en yieldsgewijze budgettoewijzing.' \
               '- Verliesvrije parallelle samenvoeging van ebay_offers.json zonder verlies van ACTIVE-aanbiedingen of NL/DE-verzendbewijs.' \
               '- Geen Codex Review.')
-            PR_URL=$(gh pr create \
-              --base main \
-              --head "$BRANCH" \
-              --title "feat(dual-market): NL + DE international delivery expansion (#${GITHUB_RUN_NUMBER})" \
-              --body "$PR_BODY")
-            PR_NUMBER=$(echo "$PR_URL" | grep -oE '[0-9]+$' || true)
+            PR_NUMBER=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --state open --json number --jq '.[0].number // empty' || true)
+            if [ -z "$PR_NUMBER" ]; then
+              for attempt in 1 2 3; do
+                if PR_URL=$(gh pr create \
+                  --base main \
+                  --head "$BRANCH" \
+                  --title "feat(dual-market): NL + DE international delivery expansion (#${GITHUB_RUN_NUMBER})" \
+                  --body "$PR_BODY"); then
+                  PR_NUMBER=$(echo "$PR_URL" | grep -oE '[0-9]+$' || true)
+                  break
+                fi
+                sleep 5
+                PR_NUMBER=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --state open --json number --jq '.[0].number // empty' || true)
+                [ -n "$PR_NUMBER" ] && break
+              done
+            fi
+            [ -n "$PR_NUMBER" ] || { echo "::error::Failed to create or resolve open PR for $BRANCH"; exit 1; }
             HEAD_SHA=$(git rev-parse HEAD)
             if [ "$HAS_CUSTOM_TOKEN" != "true" ]; then
               gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH" || true
