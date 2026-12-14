@@ -3559,12 +3559,18 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
       document.getElementById('btn-mp-download')?.addEventListener('click', () => {
         if (!activeModelPassport) return;
         downloadStihlPassportImage(currentModelPassportInput(), { showSerial: false, locale: PASSPORT_LOCALE });
-        if (window.trackStihlEvent) window.trackStihlEvent('passport_exported', { model_slug: activeModelPassport?.identity?.model_slug || null, action_context: 'model_only_png' });
+        if (window.trackStihlEvent) {
+          window.trackStihlEvent('passport_download', { placement: 'model_only_png', serial_masked: true });
+          window.trackStihlEvent('passport_exported', { model_slug: activeModelPassport?.identity?.model_slug || null, action_context: 'model_only_png' });
+        }
       });
       document.getElementById('btn-mp-download-pdf')?.addEventListener('click', () => {
         if (!activeModelPassport) return;
         downloadStihlPassportPdf(currentModelPassportInput(), { showSerial: false, locale: PASSPORT_LOCALE });
-        if (window.trackStihlEvent) window.trackStihlEvent('passport_exported', { model_slug: activeModelPassport?.identity?.model_slug || null, action_context: 'model_only_pdf' });
+        if (window.trackStihlEvent) {
+          window.trackStihlEvent('passport_download', { placement: 'model_only_pdf', serial_masked: true });
+          window.trackStihlEvent('passport_exported', { model_slug: activeModelPassport?.identity?.model_slug || null, action_context: 'model_only_pdf' });
+        }
       });
       document.getElementById('btn-add-generate-passport')?.addEventListener('click', () => {
         try {
@@ -3723,7 +3729,7 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
           renderDossierList();
           if (!editId) {
             window.trackStihlEvent?.('machine_added', { model_slug: modelSlug, action_context: 'passport_hub' });
-            window.trackStihlEvent?.('passport_created', { model_slug: modelSlug, action_context: 'passport_hub' });
+            window.trackStihlEvent?.('passport_created', { placement: 'passport_hub', serial_present: Boolean(serial), model_slug: modelSlug, action_context: 'passport_hub' });
           }
           if (createdDossierId) openPassportModal(createdDossierId);
         } catch (err) {
@@ -4019,6 +4025,7 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
             ? 'downloadStihlPassportImage(activePassportDossier, { showSerial });'
             : 'downloadStihlPassportImage(activePassportDossier, { showSerial, locale: PASSPORT_LOCALE });'}
           if (window.trackStihlEvent) {
+            window.trackStihlEvent('passport_download', { placement: 'passport_hub', serial_masked: !showSerial });
             window.trackStihlEvent('passport_exported', { model_slug: activePassportDossier?.identity?.model_slug || null, action_context: 'passport_hub_png' });
           }
         }
@@ -4029,6 +4036,7 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
           const showSerial = document.getElementById('check-show-serial-export')?.checked === true;
           downloadStihlPassportPdf(activePassportDossier, { showSerial, locale: PASSPORT_LOCALE });
           if (window.trackStihlEvent) {
+            window.trackStihlEvent('passport_download', { placement: 'passport_hub_pdf', serial_masked: !showSerial });
             window.trackStihlEvent('passport_exported', { model_slug: activePassportDossier?.identity?.model_slug || null, action_context: 'passport_hub_pdf' });
           }
         }
