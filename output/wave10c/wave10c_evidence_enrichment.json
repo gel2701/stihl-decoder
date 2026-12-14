@@ -1,0 +1,543 @@
+{
+  "phase": "WAVE10C",
+  "rules_version": "WAVE10C-2026-12-14",
+  "generated_at": "2026-12-14T17:39:01.913Z",
+  "source_status": "READY",
+  "archive_candidates_measured": 9023,
+  "unique_parts": 2158,
+  "statuses": {
+    "NEEDS_EVIDENCE": 8909,
+    "REJECTED": 114
+  },
+  "top_reasons": [
+    [
+      "BRAND_NOT_VERIFIABLE",
+      4911
+    ],
+    [
+      "MISSING_BRAND",
+      1628
+    ],
+    [
+      "TITLE_MISSING_PART_NUMBER_BODY_MENTIONS_PART",
+      639
+    ],
+    [
+      "AMBIGUOUS_MULTIPLE_PART_NUMBERS",
+      580
+    ],
+    [
+      "AMBIGUOUS_KIT_OR_ASSEMBLY",
+      349
+    ],
+    [
+      "NL_DESTINATION_NOT_EVIDENCED",
+      311
+    ],
+    [
+      "INDEPENDENT_ASIN_RELATION_UNSUPPORTED",
+      226
+    ],
+    [
+      "INDEPENDENT_ASIN_CORROBORATION_MISSING",
+      112
+    ],
+    [
+      "PROVEN_MISMATCH_DIFFERENT_PART_NUMBER",
+      60
+    ],
+    [
+      "PRODUCT_TYPE_MISMATCH_COMPLETE_MACHINE",
+      54
+    ],
+    [
+      "NO_DELIVERY_FACT",
+      53
+    ],
+    [
+      "NO_DE_OR_NL_DELIVERY_FACT",
+      43
+    ],
+    [
+      "TITLE_MISSING_PART_NUMBER",
+      33
+    ],
+    [
+      "DESTINATION_NOT_EVIDENCED",
+      24
+    ],
+    [
+      "TITLE_NAMES_41374001300",
+      4
+    ]
+  ],
+  "brand_evidence": {
+    "sources": {
+      "ARCHIVE_BYLINE": 6534,
+      "TITLE_PRODUCT_BRAND_MENTION": 449,
+      "(none)": 1972,
+      "TITLE_AFTERMARKET_BRAND_MENTION": 68
+    },
+    "statuses": {
+      "RECORDED": 7051,
+      "STORE_NAME_ONLY": 937,
+      "MISSING": 1035
+    },
+    "stihl_total": 802,
+    "recovered_from_title": 449,
+    "aftermarket_from_title": 68,
+    "store_name_only": 937
+  },
+  "gtin_evidence": {
+    "(none)": 8789,
+    "ARCHIVE_DESCRIPTION_LABEL_VALIDATED": 2,
+    "ARCHIVE_TECHSPECS_LABEL_VALIDATED": 221,
+    "ARCHIVE_TECHSPECS_VALIDATED": 11
+  },
+  "rejected_recovery": {
+    "proven_mismatch": 60,
+    "reclassified_to_needs_evidence": 672
+  },
+  "owner_release_overlay": [
+    {
+      "release": "113d",
+      "approval_id": "PHASE113D-OWNER-RELEASE-2026-12-14",
+      "offers": 15,
+      "ready": 0,
+      "needs_evidence": 15,
+      "rejected": 0,
+      "results": [
+        {
+          "part_number": "00009302246",
+          "asin": "B007TJKHYE",
+          "marketplace": "amazon.nl",
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "NL_DESTINATION_NOT_EVIDENCED"
+          ],
+          "brand": "Stihl",
+          "brand_source": "ARCHIVE_BYLINE",
+          "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+          "independent_evidence_scope": "PART_ONLY",
+          "decision": "SUSPEND_AS_VERIFIED_BUY_LINK_KEEP_CANDIDATE"
+        },
+        {
+          "part_number": "41197136500",
+          "asin": "B08231R2TG",
+          "marketplace": "amazon.nl",
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "INDEPENDENT_ASIN_RELATION_UNSUPPORTED"
+          ],
+          "brand": "Stihl",
+          "brand_source": "ARCHIVE_BYLINE",
+          "delivery_destination_context": "NL_CONFIRMED",
+          "independent_evidence_scope": "PART_ONLY",
+          "decision": "SUSPEND_AS_VERIFIED_BUY_LINK_KEEP_CANDIDATE"
+        },
+        {
+          "part_number": "11236403200",
+          "asin": "B0CGF1XXF1",
+          "marketplace": "amazon.nl",
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "INDEPENDENT_ASIN_RELATION_UNSUPPORTED"
+          ],
+          "brand": "vhbw",
+          "brand_source": "TITLE_AFTERMARKET_BRAND_MENTION",
+          "delivery_destination_context": "NL_CONFIRMED",
+          "independent_evidence_scope": "PART_ONLY",
+          "decision": "SUSPEND_AS_VERIFIED_BUY_LINK_KEEP_CANDIDATE"
+        },
+        {
+          "part_number": "41266427600",
+          "asin": "B0078DKQ2Y",
+          "marketplace": "amazon.nl",
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "NL_DESTINATION_NOT_EVIDENCED"
+          ],
+          "brand": "Rotary",
+          "brand_source": "ARCHIVE_BYLINE",
+          "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+          "independent_evidence_scope": "PART_ONLY",
+          "decision": "SUSPEND_AS_VERIFIED_BUY_LINK_KEEP_CANDIDATE"
+        },
+        {
+          "part_number": "42287106050",
+          "asin": "B01H5K2UU0",
+          "marketplace": "amazon.nl",
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "INDEPENDENT_ASIN_RELATION_UNSUPPORTED"
+          ],
+          "brand": "Stens",
+          "brand_source": "ARCHIVE_BYLINE",
+          "delivery_destination_context": "NL_CONFIRMED",
+          "independent_evidence_scope": "PART_ONLY",
+          "decision": "SUSPEND_AS_VERIFIED_BUY_LINK_KEEP_CANDIDATE"
+        },
+        {
+          "part_number": "30050003905",
+          "asin": "B003RJPS58",
+          "marketplace": "amazon.nl",
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "INDEPENDENT_ASIN_RELATION_UNSUPPORTED"
+          ],
+          "brand": "Stihl",
+          "brand_source": "TITLE_PRODUCT_BRAND_MENTION",
+          "delivery_destination_context": "NL_CONFIRMED",
+          "independent_evidence_scope": "PART_ONLY",
+          "decision": "SUSPEND_AS_VERIFIED_BUY_LINK_KEEP_CANDIDATE"
+        },
+        {
+          "part_number": "11231950400",
+          "asin": "B012X0LAWG",
+          "marketplace": "amazon.nl",
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "NL_DESTINATION_NOT_EVIDENCED"
+          ],
+          "brand": "Stihl",
+          "brand_source": "ARCHIVE_BYLINE",
+          "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+          "independent_evidence_scope": "PART_ONLY",
+          "decision": "SUSPEND_AS_VERIFIED_BUY_LINK_KEEP_CANDIDATE"
+        },
+        {
+          "part_number": "41801201800",
+          "asin": "B0D22CLS1S",
+          "marketplace": "amazon.nl",
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "NL_DESTINATION_NOT_EVIDENCED"
+          ],
+          "brand": "Adefol",
+          "brand_source": "ARCHIVE_BYLINE",
+          "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+          "independent_evidence_scope": "PART_ONLY",
+          "decision": "SUSPEND_AS_VERIFIED_BUY_LINK_KEEP_CANDIDATE"
+        },
+        {
+          "part_number": "42411201800",
+          "asin": "B07HB6VVN5",
+          "marketplace": "amazon.nl",
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "INDEPENDENT_ASIN_RELATION_UNSUPPORTED"
+          ],
+          "brand": "Stihl",
+          "brand_source": "ARCHIVE_BYLINE",
+          "delivery_destination_context": "NL_CONFIRMED",
+          "independent_evidence_scope": "PART_ONLY",
+          "decision": "SUSPEND_AS_VERIFIED_BUY_LINK_KEEP_CANDIDATE"
+        },
+        {
+          "part_number": "40037102115",
+          "asin": "B0H1HNDP5C",
+          "marketplace": "amazon.nl",
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "INDEPENDENT_ASIN_RELATION_UNSUPPORTED"
+          ],
+          "brand": "Mtanlo",
+          "brand_source": "CANDIDATE_BRAND_FIELD",
+          "delivery_destination_context": "NL_CONFIRMED",
+          "independent_evidence_scope": "PART_ONLY",
+          "decision": "SUSPEND_AS_VERIFIED_BUY_LINK_KEEP_CANDIDATE"
+        },
+        {
+          "part_number": "41377103800",
+          "asin": "B007TK0IEW",
+          "marketplace": "amazon.nl",
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "INDEPENDENT_ASIN_RELATION_UNSUPPORTED"
+          ],
+          "brand": "Stihl",
+          "brand_source": "TITLE_PRODUCT_BRAND_MENTION",
+          "delivery_destination_context": "NL_CONFIRMED",
+          "independent_evidence_scope": "PART_ONLY",
+          "decision": "SUSPEND_AS_VERIFIED_BUY_LINK_KEEP_CANDIDATE"
+        },
+        {
+          "part_number": "00003505802",
+          "asin": "B0FT3JB9BR",
+          "marketplace": "amazon.nl",
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "INDEPENDENT_ASIN_RELATION_UNSUPPORTED"
+          ],
+          "brand": "Mtanlo",
+          "brand_source": "CANDIDATE_BRAND_FIELD",
+          "delivery_destination_context": "NL_CONFIRMED",
+          "independent_evidence_scope": "PART_ONLY",
+          "decision": "SUSPEND_AS_VERIFIED_BUY_LINK_KEEP_CANDIDATE"
+        },
+        {
+          "part_number": "11237909900",
+          "asin": "B005KQXL9Q",
+          "marketplace": "amazon.nl",
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "INDEPENDENT_ASIN_RELATION_UNSUPPORTED"
+          ],
+          "brand": "Rotary",
+          "brand_source": "ARCHIVE_BYLINE",
+          "delivery_destination_context": "NL_CONFIRMED",
+          "independent_evidence_scope": "PART_ONLY",
+          "decision": "SUSPEND_AS_VERIFIED_BUY_LINK_KEEP_CANDIDATE"
+        },
+        {
+          "part_number": "42411953501",
+          "asin": "B083QQ5KCG",
+          "marketplace": "amazon.nl",
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "INDEPENDENT_ASIN_RELATION_UNSUPPORTED"
+          ],
+          "brand": "Stihl",
+          "brand_source": "TITLE_PRODUCT_BRAND_MENTION",
+          "delivery_destination_context": "NL_CONFIRMED",
+          "independent_evidence_scope": "PART_ONLY",
+          "decision": "SUSPEND_AS_VERIFIED_BUY_LINK_KEEP_CANDIDATE"
+        },
+        {
+          "part_number": "41801602000",
+          "asin": "B082T28QD6",
+          "marketplace": "amazon.nl",
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "NL_DESTINATION_NOT_EVIDENCED"
+          ],
+          "brand": "Stihl",
+          "brand_source": "ARCHIVE_BYLINE",
+          "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+          "independent_evidence_scope": "PART_ONLY",
+          "decision": "SUSPEND_AS_VERIFIED_BUY_LINK_KEEP_CANDIDATE"
+        }
+      ]
+    },
+    {
+      "release": "115a",
+      "approval_id": "PHASE115-OWNER-RELEASE-2026-12-14",
+      "offers": 15,
+      "ready": 0,
+      "needs_evidence": 15,
+      "rejected": 0,
+      "results": [
+        {
+          "part_number": "30030006813",
+          "asin": "B003ZULE7K",
+          "marketplace": "amazon.nl",
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "INDEPENDENT_ASIN_RELATION_UNSUPPORTED"
+          ],
+          "brand": "Stihl",
+          "brand_source": "ARCHIVE_BYLINE",
+          "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+          "independent_evidence_scope": "PART_ONLY",
+          "decision": "SUSPEND_AS_VERIFIED_BUY_LINK_KEEP_CANDIDATE"
+        },
+        {
+          "part_number": "00009580923",
+          "asin": "B003RJX3DC",
+          "marketplace": "amazon.de",
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "INDEPENDENT_ASIN_RELATION_UNSUPPORTED"
+          ],
+          "brand": "Stihl",
+          "brand_source": "ARCHIVE_BYLINE",
+          "delivery_destination_context": "NL_CONFIRMED",
+          "independent_evidence_scope": "PART_ONLY",
+          "decision": "SUSPEND_AS_VERIFIED_BUY_LINK_KEEP_CANDIDATE"
+        },
+        {
+          "part_number": "94900007900",
+          "asin": "B01HHOO9US",
+          "marketplace": "amazon.de",
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "INDEPENDENT_ASIN_RELATION_UNSUPPORTED"
+          ],
+          "brand": "Stens",
+          "brand_source": "ARCHIVE_BYLINE",
+          "delivery_destination_context": "NL_CONFIRMED",
+          "independent_evidence_scope": "PART_ONLY",
+          "decision": "SUSPEND_AS_VERIFIED_BUY_LINK_KEEP_CANDIDATE"
+        },
+        {
+          "part_number": "11211201617",
+          "asin": "B00JW5Y2N0",
+          "marketplace": "amazon.de",
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "INDEPENDENT_ASIN_RELATION_UNSUPPORTED"
+          ],
+          "brand": "Stens",
+          "brand_source": "ARCHIVE_BYLINE",
+          "delivery_destination_context": "NL_CONFIRMED",
+          "independent_evidence_scope": "PART_ONLY",
+          "decision": "SUSPEND_AS_VERIFIED_BUY_LINK_KEEP_CANDIDATE"
+        },
+        {
+          "part_number": "00003500520",
+          "asin": "B01A9F2XRS",
+          "marketplace": "amazon.de",
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "INDEPENDENT_ASIN_RELATION_UNSUPPORTED"
+          ],
+          "brand": "Stens",
+          "brand_source": "ARCHIVE_BYLINE",
+          "delivery_destination_context": "NL_CONFIRMED",
+          "independent_evidence_scope": "PART_ONLY",
+          "decision": "SUSPEND_AS_VERIFIED_BUY_LINK_KEEP_CANDIDATE"
+        },
+        {
+          "part_number": "42231901001",
+          "asin": "B007TK1I9Q",
+          "marketplace": "amazon.nl",
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "INDEPENDENT_ASIN_RELATION_UNSUPPORTED"
+          ],
+          "brand": "Stihl",
+          "brand_source": "ARCHIVE_BYLINE",
+          "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+          "independent_evidence_scope": "PART_ONLY",
+          "decision": "SUSPEND_AS_VERIFIED_BUY_LINK_KEEP_CANDIDATE"
+        },
+        {
+          "part_number": "94900007915",
+          "asin": "B001OKDAY8",
+          "marketplace": "amazon.nl",
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "INDEPENDENT_ASIN_RELATION_UNSUPPORTED"
+          ],
+          "brand": "Stens",
+          "brand_source": "ARCHIVE_BYLINE",
+          "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+          "independent_evidence_scope": "PART_ONLY",
+          "decision": "SUSPEND_AS_VERIFIED_BUY_LINK_KEEP_CANDIDATE"
+        },
+        {
+          "part_number": "94900007850",
+          "asin": "B000PCAEF4",
+          "marketplace": "amazon.nl",
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "INDEPENDENT_ASIN_RELATION_UNSUPPORTED"
+          ],
+          "brand": "Stens",
+          "brand_source": "ARCHIVE_BYLINE",
+          "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+          "independent_evidence_scope": "PART_ONLY",
+          "decision": "SUSPEND_AS_VERIFIED_BUY_LINK_KEEP_CANDIDATE"
+        },
+        {
+          "part_number": "30050003905",
+          "asin": "B003RJPS58",
+          "marketplace": "amazon.nl",
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "INDEPENDENT_ASIN_RELATION_UNSUPPORTED"
+          ],
+          "brand": "Stihl",
+          "brand_source": "TITLE_PRODUCT_BRAND_MENTION",
+          "delivery_destination_context": "NL_CONFIRMED",
+          "independent_evidence_scope": "PART_ONLY",
+          "decision": "SUSPEND_AS_VERIFIED_BUY_LINK_KEEP_CANDIDATE"
+        },
+        {
+          "part_number": "07813198410",
+          "asin": "B007TJKHVM",
+          "marketplace": "amazon.nl",
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "INDEPENDENT_ASIN_RELATION_UNSUPPORTED"
+          ],
+          "brand": "Stihl",
+          "brand_source": "TITLE_PRODUCT_BRAND_MENTION",
+          "delivery_destination_context": "NL_CONFIRMED",
+          "independent_evidence_scope": "PART_ONLY",
+          "decision": "SUSPEND_AS_VERIFIED_BUY_LINK_KEEP_CANDIDATE"
+        },
+        {
+          "part_number": "00009302619",
+          "asin": "B00KVFL7L0",
+          "marketplace": "amazon.nl",
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "INDEPENDENT_ASIN_RELATION_UNSUPPORTED"
+          ],
+          "brand": "Stihl",
+          "brand_source": "ARCHIVE_BYLINE",
+          "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+          "independent_evidence_scope": "PART_ONLY",
+          "decision": "SUSPEND_AS_VERIFIED_BUY_LINK_KEEP_CANDIDATE"
+        },
+        {
+          "part_number": "41331241500",
+          "asin": "B014FFPQEA",
+          "marketplace": "amazon.de",
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "INDEPENDENT_ASIN_RELATION_UNSUPPORTED"
+          ],
+          "brand": "Rotary",
+          "brand_source": "ARCHIVE_BYLINE",
+          "delivery_destination_context": "NL_CONFIRMED",
+          "independent_evidence_scope": "PART_ONLY",
+          "decision": "SUSPEND_AS_VERIFIED_BUY_LINK_KEEP_CANDIDATE"
+        },
+        {
+          "part_number": "40037102115",
+          "asin": "B0H1HNDP5C",
+          "marketplace": "amazon.de",
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "BRAND_NOT_VERIFIABLE"
+          ],
+          "brand": "De Mtanlo Store openen",
+          "brand_source": null,
+          "delivery_destination_context": "NL_CONFIRMED",
+          "independent_evidence_scope": "PART_ONLY",
+          "decision": "SUSPEND_AS_VERIFIED_BUY_LINK_KEEP_CANDIDATE"
+        },
+        {
+          "part_number": "11236403200",
+          "asin": "B0CGF1XXF1",
+          "marketplace": "amazon.de",
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "INDEPENDENT_ASIN_RELATION_UNSUPPORTED"
+          ],
+          "brand": "De vhbw Store openen",
+          "brand_source": "TITLE_AFTERMARKET_BRAND_MENTION",
+          "delivery_destination_context": "NL_CONFIRMED",
+          "independent_evidence_scope": "PART_ONLY",
+          "decision": "SUSPEND_AS_VERIFIED_BUY_LINK_KEEP_CANDIDATE"
+        },
+        {
+          "part_number": "11286403206",
+          "asin": "B00NMXNN10",
+          "marketplace": "amazon.de",
+          "status": "NEEDS_EVIDENCE",
+          "reasons": [
+            "INDEPENDENT_ASIN_RELATION_UNSUPPORTED"
+          ],
+          "brand": "Stens",
+          "brand_source": "ARCHIVE_BYLINE",
+          "delivery_destination_context": "NL_CONFIRMED",
+          "independent_evidence_scope": "PART_ONLY",
+          "decision": "SUSPEND_AS_VERIFIED_BUY_LINK_KEEP_CANDIDATE"
+        }
+      ]
+    }
+  ]
+}

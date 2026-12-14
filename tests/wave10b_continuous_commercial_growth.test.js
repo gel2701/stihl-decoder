@@ -321,6 +321,8 @@ test('Wave 10B §8: the engine asks for the missing NL destination and for a fre
     delivery_evidence: 'EUR 4,95 bezorging 23 - 30 december',
     independent_evidence_url: 'https://www.gardenhirespares.co.uk/filter.html',
     independent_evidence_scope: 'ASIN_PART_RELATION',
+    // Wave 10C §7 requires a recorded evidence date on every independent source.
+    independent_evidence_checked_at: '2026-12-01T00:00:00Z',
     checked_at: '2026-12-13T10:00:00Z'
   };
   const generic = evaluateAmazonCandidate({ candidate: base, env: ENV, now: NOW.getTime() });

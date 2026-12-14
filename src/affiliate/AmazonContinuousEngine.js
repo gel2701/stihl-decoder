@@ -45,7 +45,17 @@ import {
   saveAmazonQueue,
   selectNextCandidate
 } from './AmazonContinuousQueue.js';
-import { readAllAmazonSources } from './AmazonContinuousSources.js';
+import { readAllAmazonSources, deriveBrandEvidence, isManufacturerBrandName } from './AmazonContinuousSources.js';
+
+/**
+ * Wave 10C §7 — the version of the evidence rules. Every activation records it,
+ * and an offer whose stored rules version is not the current one is never
+ * activated: it is re-evaluated first.
+ */
+export const EVIDENCE_RULES_VERSION = 'WAVE10C-2026-12-14';
+
+/** Only an explicit ASIN-to-part relation may support an independent identity claim. */
+export const SUPPORTED_INDEPENDENT_EVIDENCE_SCOPE = 'ASIN_PART_RELATION';
 
 const TAG_BY_MARKETPLACE = {
   'amazon.nl': 'AMAZON_ASSOCIATE_TAG_NL',
@@ -164,7 +174,9 @@ export function buildContinuousOffer(input) {
       url: independentUrl,
       title: candidate.independent_evidence_title || 'Independent STIHL parts catalog',
       claim: `Onafhankelijke onderdelencatalogus vermeldt STIHL-onderdeel ${formatted}`,
-      retrieved_at: candidate.independent_evidence_checked_at || new Date(nowMs).toISOString()
+      // Wave 10C §7: an undated document is never presented as fresh evidence.
+      // The evaluation refuses an activation without a recorded evidence date.
+      retrieved_at: candidate.independent_evidence_checked_at || null
     });
   }
 
@@ -182,6 +194,10 @@ export function buildContinuousOffer(input) {
     brand,
     product_title: title,
     manufacturer_part_number: candidate.manufacturer_part_number || (classification === 'GENUINE_STIHL' ? formatted : ''),
+    // The canonical STIHL number is the MPN for a genuine part, but the source
+    // must say so: it is not an observed page value.
+    manufacturer_part_number_source: candidate.manufacturer_part_number_source
+      || (classification === 'GENUINE_STIHL' ? 'CANONICAL_STIHL_PART_NUMBER' : null),
     ean_gtin: candidate.ean_gtin || null,
     package_quantity: candidate.package_quantity || 1,
     oem_brand_classification: classification,
@@ -195,10 +211,17 @@ export function buildContinuousOffer(input) {
       canonical_part_number: candidate.part_number,
       observed_manufacturer_part_number: candidate.manufacturer_part_number || null,
       manufacturer_part_number_source: candidate.manufacturer_part_number_source || null,
+      gtin: candidate.ean_gtin || null,
       gtin_source: candidate.gtin_source || null,
+      brand_source: candidate.brand_source || 'CANDIDATE_BRAND_FIELD',
+      brand_evidence_confidence: candidate.brand_evidence_confidence || null,
+      independent_evidence_url: independentUrl,
       independent_evidence_scope: candidate.independent_evidence_scope || null,
+      independent_evidence_checked_at: candidate.independent_evidence_checked_at || null,
       delivery_destination_context: candidate.delivery_destination_context || null,
-      delivery_evidence_date: candidate.delivery_evidence_date || candidate.checked_at || null
+      delivery_evidence_date: candidate.delivery_evidence_date || candidate.checked_at || null,
+      rules_version: EVIDENCE_RULES_VERSION,
+      rules_evaluated_at: new Date(nowMs).toISOString()
     },
     verifiable_evidence_sources: sources,
     verification_date: today(nowMs),
@@ -300,7 +323,25 @@ export function evaluateAmazonCandidate(input) {
   const title = String(candidate.product_title || '');
   if (!title.trim()) reasons.push('MISSING_PRODUCT_TITLE');
   if (title.trim() && !titleMentionsPart(title, partNumber)) {
-    return { status: AMAZON_QUEUE_STATUSES.REJECTED, reasons: ['EXACT_PART_NUMBER_NOT_IN_TITLE'], offer: null, evidence: {} };
+    // Wave 10C §5 — a missing part number in the title is not proof of a wrong
+    // match. Only a different part number in the title contradicts the match.
+    const otherParts = partNumbersInText(title).filter(part => part !== partNumber);
+    if (otherParts.length > 0) {
+      return {
+        status: AMAZON_QUEUE_STATUSES.REJECTED,
+        reasons: ['PROVEN_MISMATCH_DIFFERENT_PART_NUMBER', `TITLE_NAMES_${otherParts[0]}`],
+        offer: null,
+        evidence: { part_numbers_in_title: otherParts }
+      };
+    }
+    const bodyText = [candidate.description, ...(Array.isArray(candidate.bullets) ? candidate.bullets : [])].filter(Boolean).join(' ');
+    const partInBody = titleMentionsPart(bodyText, partNumber);
+    return {
+      status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
+      reasons: [partInBody ? 'TITLE_MISSING_PART_NUMBER_BODY_MENTIONS_PART' : 'TITLE_MISSING_PART_NUMBER'],
+      offer: null,
+      evidence: { part_number_in_body: partInBody, title }
+    };
   }
   const mentioned = partNumbersInText(title);
   if (mentioned.length > 1) {
@@ -340,10 +381,27 @@ export function evaluateAmazonCandidate(input) {
   }
   if (packaging.is_multipack) reasons.push('MULTIPACK_LISTING_REVIEW');
 
-  const brand = String(candidate.brand || '').trim();
+  // Wave 10C §4 — brand evidence with provenance. A seller name is not a brand;
+  // a recorded product-brand mention in the title is.
+  const brandEvidence = isManufacturerBrandName(candidate.brand)
+    ? { brand: String(candidate.brand).trim(), source: candidate.brand_source || 'CANDIDATE_BRAND_FIELD', status: 'RECORDED' }
+    // A value that is present but is a seller name goes in as the byline, so the
+    // result says STORE_NAME_ONLY instead of MISSING and a product-brand mention
+    // in the title can still supply the brand.
+    : deriveBrandEvidence({ ...candidate, byline: candidate.byline || candidate.brand });
+  const brand = String(brandEvidence.brand || '').trim();
   if (!brand) {
-    return { status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE, reasons: ['MISSING_BRAND'], offer: null, evidence: { missing: ['MISSING_BRAND'] } };
+    const reason = brandEvidence.status === 'STORE_NAME_ONLY' ? 'BRAND_NOT_VERIFIABLE' : 'MISSING_BRAND';
+    return {
+      status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
+      reasons: [reason],
+      offer: null,
+      evidence: { missing: [reason], brand_evidence_status: brandEvidence.status, brand_evidence_source: brandEvidence.source || null }
+    };
   }
+  candidate.brand_source = brandEvidence.source || candidate.brand_source || null;
+  candidate.brand_evidence_status = brandEvidence.status;
+  candidate.brand_evidence_confidence = brandEvidence.confidence || candidate.brand_evidence_confidence || null;
   let classification = 'GENUINE_STIHL';
   if (!/^stihl$/i.test(brand)) {
     if (!AFTERMARKET_BRAND_RE.test(brand)) {
@@ -410,15 +468,25 @@ export function evaluateAmazonCandidate(input) {
       evidence: { title, brand, asin, marketplace }
     };
   }
-  // Wave 10B §8 Problem B: evidence that only names the STIHL part does not
-  // prove that this ASIN is that product. A caller that evaluated the relation
-  // records PART_ONLY explicitly; that candidate needs evidence first.
-  if (String(candidate.independent_evidence_scope || '').toUpperCase() === 'PART_ONLY') {
+  // Wave 10C §7 — fail closed on an unknown scope. Only the explicit
+  // ASIN_PART_RELATION scope supports the identity claim; PART_ONLY, a missing
+  // scope and any other value need evidence first.
+  const evidenceScope = String(candidate.independent_evidence_scope || '').toUpperCase();
+  if (evidenceScope !== SUPPORTED_INDEPENDENT_EVIDENCE_SCOPE) {
     return {
       status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
-      reasons: ['INDEPENDENT_ASIN_RELATION_UNSUPPORTED'],
+      reasons: [evidenceScope === 'PART_ONLY' ? 'INDEPENDENT_ASIN_RELATION_UNSUPPORTED' : 'INDEPENDENT_EVIDENCE_SCOPE_UNKNOWN'],
       offer: null,
-      evidence: { independent_evidence_url: candidate.independent_evidence_url, independent_evidence_scope: 'PART_ONLY' }
+      evidence: { independent_evidence_url: candidate.independent_evidence_url, independent_evidence_scope: evidenceScope || null }
+    };
+  }
+  // Wave 10C §7 — no fallback to today's date: an undated document is not fresh evidence.
+  if (!Number.isFinite(Date.parse(String(candidate.independent_evidence_checked_at || '')))) {
+    return {
+      status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
+      reasons: ['INDEPENDENT_EVIDENCE_UNDATED'],
+      offer: null,
+      evidence: { independent_evidence_url: candidate.independent_evidence_url, independent_evidence_checked_at: candidate.independent_evidence_checked_at || null }
     };
   }
 
@@ -503,6 +571,19 @@ export function activateContinuousOffer(options) {
   const offer = options.offer;
   if (!isActivationAllowed(env)) {
     return { status: AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, reasons: ['ACTIVATION_DISABLED_BY_POLICY'], activation: null };
+  }
+  // Wave 10C §7/§8 — no activation path may activate on older rules, an
+  // unknown evidence scope or an undated document. The offer is re-evaluated
+  // first; this guard is the last line for every caller.
+  const provenance = offer?.evidence_provenance || {};
+  if (provenance.rules_version !== EVIDENCE_RULES_VERSION) {
+    return { status: AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, reasons: ['EVIDENCE_RULES_VERSION_STALE'], activation: null };
+  }
+  if (provenance.independent_evidence_scope !== SUPPORTED_INDEPENDENT_EVIDENCE_SCOPE) {
+    return { status: AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, reasons: ['INDEPENDENT_EVIDENCE_SCOPE_UNKNOWN'], activation: null };
+  }
+  if (!Number.isFinite(Date.parse(String(provenance.independent_evidence_checked_at || '')))) {
+    return { status: AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, reasons: ['INDEPENDENT_EVIDENCE_UNDATED'], activation: null };
   }
   const registry = options.registry || new VerifiedOfferRegistry({
     productionActivationAllowed: true,
@@ -678,6 +759,7 @@ export async function runAmazonContinuousCycle(options = {}) {
 
       const item = selection.item;
       const evaluation = evaluateAmazonCandidate({ candidate: item.source_payload || {}, registry, env, now: stepNowMs });
+      evaluation.rules_version = EVIDENCE_RULES_VERSION;
       let outcome = evaluation;
       if (evaluation.status === AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION) {
         outcome = { ...evaluation, ...activateContinuousOffer({ offer: evaluation.offer, registry, overlayPath, env, now: stepNowMs }) };
@@ -871,6 +953,7 @@ export async function runReleasedActivation(options = {}) {
   const results = [];
   for (const candidate of release.candidates) {
     const evaluation = evaluateAmazonCandidate({ candidate, registry, env, now: nowMs });
+    evaluation.rules_version = EVIDENCE_RULES_VERSION;
     let outcome = evaluation;
     if (!options.dryRun && evaluation.status === AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION) {
       outcome = {
@@ -937,4 +1020,73 @@ export async function runReleasedActivation(options = {}) {
   };
   saveAmazonContinuousStatus(statusPath, status);
   return summary;
+}
+
+/**
+ * Wave 10C §8 — re-run the stored queue statuses through the current evidence
+ * rules.
+ *
+ * A stored READY_FOR_ACTIVATION is a claim from the rule set that produced it.
+ * This function re-evaluates every open candidate with the current rules,
+ * records the rules version and writes the new status. It never activates, never
+ * removes a candidate and never touches an ACTIVE or ALREADY_ACTIVE offer.
+ *
+ * @param {Object} queue loaded queue document
+ * @param {Object} [options]
+ * @param {Object} [options.registry] loaded registry (duplicate check)
+ * @param {Object} [options.env]
+ * @param {number} [options.now]
+ * @param {boolean} [options.apply] write the new status into the queue object
+ * @returns {{ rules_version: string, evaluated: number, changed: number, statuses: Object, results: Array<Object> }}
+ */
+export function reconcileQueueEvaluations(queue, options = {}) {
+  const env = options.env || process.env;
+  const nowMs = Number(options.now) || Date.now();
+  const results = [];
+  const statuses = {};
+  const items = queue && typeof queue.items === 'object' ? queue.items : {};
+  for (const [key, item] of Object.entries(items)) {
+    if (!item || item.status === AMAZON_QUEUE_STATUSES.ACTIVE || item.status === AMAZON_QUEUE_STATUSES.ALREADY_ACTIVE) continue;
+    const evaluation = evaluateAmazonCandidate({ candidate: item.source_payload || {}, registry: options.registry, env, now: nowMs });
+    statuses[evaluation.status] = (statuses[evaluation.status] || 0) + 1;
+    const changed = evaluation.status !== item.status;
+    results.push({
+      key,
+      part_number: item.part_number || null,
+      asin: item.asin || null,
+      marketplace: item.marketplace || null,
+      previous_status: item.status,
+      status: evaluation.status,
+      changed,
+      reasons: (evaluation.reasons || []).slice(0, 8),
+      previous_rules_version: item.evidence_rules_version || null,
+      rules_version: EVIDENCE_RULES_VERSION
+    });
+    if (options.apply) {
+      items[key] = {
+        ...item,
+        status: evaluation.status,
+        last_reasons: (evaluation.reasons || []).slice(0, 20),
+        evidence_rules_version: EVIDENCE_RULES_VERSION,
+        last_evaluated_at: new Date(nowMs).toISOString(),
+        awaiting_new_evidence: evaluation.status === AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
+        // A re-evaluated candidate may run again: the rules changed, not the evidence.
+        attempts: evaluation.status === AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE ? 0 : item.attempts,
+        next_attempt_at: new Date(nowMs).toISOString(),
+        history: [...(item.history || []), {
+          at: new Date(nowMs).toISOString(),
+          status: evaluation.status,
+          reasons: (evaluation.reasons || []).slice(0, 5),
+          by: `reconcile:${EVIDENCE_RULES_VERSION}`
+        }].slice(-25)
+      };
+    }
+  }
+  return {
+    rules_version: EVIDENCE_RULES_VERSION,
+    evaluated: results.length,
+    changed: results.filter(row => row.changed).length,
+    statuses,
+    results
+  };
 }
