@@ -24,7 +24,8 @@ import { buildRepairToPartsLinks } from '../RepairToPartsIntelligence.js';
 import { buildRepairSymptomDiagnostics, renderRepairSymptomSectionHtml } from '../RepairSymptomIntelligence.js';
 import { getPartAffiliateOffers } from '../search/IntelligentPartsSearchEngine.js';
 import { partitionOffersForMarket, sortOffersForMarket, validateMarketAffiliateUrl } from '../affiliate/MarketContext.js';
-import { getSafeCategorySlug, getSafeModelPath, getSafeModelPartsPath, isBatteryModel } from '../publicationRules.js';
+import { getSafeCategorySlug, getSafeModelPath, getSafeModelPartsPath } from '../publicationRules.js';
+import { resolveRepairDriveProfile, REPAIR_DRIVE_PROFILES } from '../driveClassification.js';
 import { getDeModelPath, getDeModelPartsPath, isDePublishedModel } from '../i18n/dePublication.js';
 import { getAllRepairAuthorityEntries, getRepairAuthorityEntriesForModel } from '../repair/RepairAuthorityCatalog.js';
 
@@ -102,6 +103,8 @@ export function renderRepairFinderHtml(database = {}, {
   let selectedSlug = '';
   let selectedModelHref = null;
   let selectedPartsHref = null;
+  let selectedTechnicalSpecs = {};
+  let driveInfo = null;
 
   if (selectedModel) {
     selectedSlug = selectedModel.slug || String(selectedModel.id || '').replace(/_/g, '-');
@@ -118,6 +121,8 @@ export function renderRepairFinderHtml(database = {}, {
       identityStatus: 'MODEL_CONFIRMED',
       category: selectedModel.category
     }, database);
+    selectedTechnicalSpecs = resolvedFields?.technicalSpecs || {};
+    driveInfo = resolveRepairDriveProfile(selectedModel, selectedTechnicalSpecs);
 
     const offerLookup = (partNumber, partName) => {
       const multi = getPartAffiliateOffers(partNumber, partName, { market });
@@ -128,7 +133,7 @@ export function renderRepairFinderHtml(database = {}, {
 
     const repairToParts = buildRepairToPartsLinks({
       slug: selectedSlug,
-      technicalSpecs: resolvedFields?.technicalSpecs,
+      technicalSpecs: selectedTechnicalSpecs,
       database,
       modelSections: selectedSections,
       offerLookup,
@@ -137,7 +142,7 @@ export function renderRepairFinderHtml(database = {}, {
 
     selectedDiagnostics = buildRepairSymptomDiagnostics({
       model: selectedModel,
-      technicalSpecs: resolvedFields?.technicalSpecs,
+      technicalSpecs: selectedTechnicalSpecs,
       repairIntelligence: resolvedFields?.repairIntelligence || {},
       repairToParts,
       locale: isGerman ? 'de-DE' : 'nl-NL'
@@ -218,9 +223,13 @@ export function renderRepairFinderHtml(database = {}, {
     return `<a href="${basePath}?${modelParamKey}=${encodeURIComponent(mSlug)}${selectedSymptomId ? `&${symptomParamKey}=${encodeURIComponent(selectedSymptomId)}` : ''}" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold border transition ${active ? 'bg-orange-600 text-white border-orange-500' : 'bg-gray-950 border-gray-800 text-gray-200 hover:border-orange-500/50 hover:text-orange-300'}">STIHL ${escapeHtml(m.model_name)}</a>`;
   }).join('');
 
-  const batteryMachine = selectedModel ? isBatteryModel(selectedModel) : false;
   const modelAuthorityGuides = selectedSlug ? getRepairAuthorityEntriesForModel(selectedSlug) : [];
   const allAuthorityGuides = getAllRepairAuthorityEntries();
+  const isChainsawLike = Boolean(selectedDiagnostics?.is_chainsaw_like);
+  const driveProfile = driveInfo?.profile || REPAIR_DRIVE_PROFILES.UNKNOWN;
+  const driveBadgeLabel = driveInfo
+    ? (isGerman ? driveInfo.label_de : driveInfo.label_nl)
+    : (isGerman ? 'Unbekannter Antrieb' : 'Onbekende aandrijving');
 
   const guidedTriagePayload = selectedModel && filteredSymptoms.length > 0
     ? filteredSymptoms.map((s) => ({
@@ -239,88 +248,221 @@ export function renderRepairFinderHtml(database = {}, {
       }))
     : [];
 
-  const guidedTriageHtml = selectedModel && guidedTriagePayload.length > 0 ? `
-    <section class="bg-gray-900/80 border border-orange-500/35 rounded-2xl p-5 space-y-4 text-xs" data-guided-triage="wave9c" data-machine-drive="${batteryMachine ? 'battery' : 'petrol'}">
+  function renderDriveTriageFields() {
+    if (!driveInfo || driveInfo.isUnknown) {
+      return `
+        <div class="sm:col-span-2 lg:col-span-3 bg-amber-950/35 border border-amber-700/50 rounded-xl p-3 text-amber-200 leading-relaxed">
+          ${isGerman
+            ? 'Für dieses Modell liegt noch keine eindeutige Antriebsklassifikation vor. Benzin-, Akku-, 230V- oder Kettenschmierungsfragen werden bewusst ausgeblendet.'
+            : 'Voor dit model is de aandrijving nog niet eenduidig vastgesteld. Benzine-, accu-, 230V- en kettingsmeringsvragen worden daarom bewust onderdrukt.'}
+        </div>
+        <label class="space-y-1 block sm:col-span-2">
+          <span class="font-bold text-gray-200 block">${isGerman ? '1. Allgemeine Sichtprüfung & Identifikation?' : '1. Algemene visuele controle & type-identificatie?'}</span>
+          <select name="unknownDriveObservation" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
+            <option value="unknown">${isGerman ? '— Unbekannt —' : '— Onbekend —'}</option>
+            <option value="needs-identification">${isGerman ? 'Antriebsart / Typenschild zuerst prüfen' : 'Controleer eerst typeplaatje / aandrijving'}</option>
+            <option value="visible-damage">${isGerman ? 'Sichtbarer mechanischer Schaden' : 'Zichtbare mechanische schade'}</option>
+          </select>
+        </label>
+      `;
+    }
+
+    if (driveInfo.isManual) {
+      return `
+        <label class="space-y-1 block">
+          <span class="font-bold text-gray-200 block">${isGerman ? '1. Mechanik & Antrieb frei beweglich?' : '1. Mechaniek & aandrijfdelen vrij beweeglijk?'}</span>
+          <select name="mechanicalMovement" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
+            <option value="unknown">${isGerman ? '— Unbekannt —' : '— Onbekend —'}</option>
+            <option value="free">${isGerman ? 'Ja, läuft frei' : 'Ja, loopt vrij'}</option>
+            <option value="jammed">${isGerman ? 'Nein, blockiert oder schwergängig' : 'Nee, klemt of loopt zwaar'}</option>
+          </select>
+        </label>
+        <label class="space-y-1 block">
+          <span class="font-bold text-gray-200 block">${isGerman ? '2. Zustand der Verschleißteile (Bürsten/Schneidwerk)?' : '2. Staat van slijtdelen (borstels/messen)?'}</span>
+          <select name="wearCondition" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
+            <option value="unknown">${isGerman ? '— Unbekannt —' : '— Onbekend —'}</option>
+            <option value="good">${isGerman ? 'Guter Zustand' : 'In goede staat'}</option>
+            <option value="worn">${isGerman ? 'Abgenutzt / beschädigt' : 'Versleten / beschadigd'}</option>
+          </select>
+        </label>
+      `;
+    }
+
+    if (driveInfo.isCordedElectric) {
+      return `
+        <label class="space-y-1 block">
+          <span class="font-bold text-gray-200 block">${isGerman ? '1. 230V-Netzspannung & Verlängerungskabel geprüft?' : '1. 230V-netspanning & verlengsnoer gecontroleerd?'}</span>
+          <select name="powerSupply" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
+            <option value="unknown">${isGerman ? '— Unbekannt —' : '— Onbekend —'}</option>
+            <option value="yes">${isGerman ? 'Ja, 230V-Versorgung sicher vorhanden' : 'Ja, 230V-spanning gecontroleerd'}</option>
+            <option value="no">${isGerman ? 'Nein / Kabel oder Steckdose unsicher' : 'Nee / snoer of stopcontact onzeker'}</option>
+          </select>
+        </label>
+        <label class="space-y-1 block">
+          <span class="font-bold text-gray-200 block">${isGerman ? '2. Netzkabel, Stecker & Sicherheitsschalter?' : '2. Aansluitsnoer, stekker & veiligheidsschakelaar?'}</span>
+          <select name="cordCondition" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
+            <option value="unknown">${isGerman ? '— Unbekannt —' : '— Onbekend —'}</option>
+            <option value="ok">${isGerman ? 'Optisch unbeschädigt' : 'Visueel in orde'}</option>
+            <option value="damaged">${isGerman ? 'Kabelknick / Schalter ohne Funktion' : 'Kabelbreuk of schakelaar weigert'}</option>
+          </select>
+        </label>
+        <label class="space-y-1 block">
+          <span class="font-bold text-gray-200 block">${isGerman ? '3. Motorverhalten & Überlastschutz?' : '3. Motorgedrag & overbelastingsbeveiliging?'}</span>
+          <select name="electricBehavior" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
+            <option value="unknown">${isGerman ? '— Unbekannt —' : '— Onbekend —'}</option>
+            <option value="no-spin">${isGerman ? 'Motor brummt oder läuft nicht an' : 'Motor bromt of start niet'}</option>
+            <option value="overheated">${isGerman ? 'Schaltet unter Last / Hitze ab' : 'Valt uit door overbelasting / hitte'}</option>
+            <option value="low-power">${isGerman ? 'Zu wenig Leistung' : 'Vermogensverlies'}</option>
+            ${isChainsawLike ? `<option value="no-chain-oil">${isGerman ? 'Keine Kettenschmierung' : 'Geen kettingolie'}</option>` : ''}
+          </select>
+        </label>
+      `;
+    }
+
+    if (driveInfo.isIntegratedBattery) {
+      return `
+        <label class="space-y-1 block">
+          <span class="font-bold text-gray-200 block">${isGerman ? '1. Integrierter Akku über Ladekabel aufgeladen?' : '1. Geïntegreerde accu via laadkabel opgeladen?'}</span>
+          <select name="batteryCharge" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
+            <option value="unknown">${isGerman ? '— Unbekannt —' : '— Onbekend —'}</option>
+            <option value="yes">${isGerman ? 'Ja, LED zeigt vollen Ladezustand' : 'Ja, LED geeft volle lading aan'}</option>
+            <option value="no">${isGerman ? 'Nein / lädt nicht oder blinkt rot' : 'Nee / laadt niet of knippert rood'}</option>
+          </select>
+        </label>
+        <label class="space-y-1 block">
+          <span class="font-bold text-gray-200 block">${isGerman ? '2. Aktivierungsschlüssel & Zweihandschalter?' : '2. Activeringssleutel & veiligheidsschakelaar?'}</span>
+          <select name="activationKey" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
+            <option value="unknown">${isGerman ? '— Unbekannt —' : '— Onbekend —'}</option>
+            <option value="ok">${isGerman ? 'Richtig eingesteckt & betätigt' : 'Correct geplaatst & ingedrukt'}</option>
+            <option value="blocked">${isGerman ? 'Fehlt / klemmt / reagiert nicht' : 'Ontbreekt / klemt / reageert niet'}</option>
+          </select>
+        </label>
+        <label class="space-y-1 block">
+          <span class="font-bold text-gray-200 block">${isGerman ? '3. Status-LED / Verhalten?' : '3. Status-LED of gedrag?'}</span>
+          <select name="ledStatus" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
+            <option value="unknown">${isGerman ? '— Unbekannt —' : '— Onbekend —'}</option>
+            <option value="red">${isGerman ? 'Rot / blinkt / überhitzt' : 'Rood / knipperend / thermisch'}</option>
+            <option value="low-power">${isGerman ? 'Leistungsabfall / Schneidwerk klemmt' : 'Vermogensverlies / snijdeel klemt'}</option>
+            ${isChainsawLike ? `<option value="no-chain-oil">${isGerman ? 'Keine Kettenschmierung' : 'Geen kettingolie'}</option>` : ''}
+          </select>
+        </label>
+      `;
+    }
+
+    if (driveInfo.isRemovableBattery) {
+      return `
+        <label class="space-y-1 block">
+          <span class="font-bold text-gray-200 block">${isGerman ? '1. Wechselakku geladen & eingerastet?' : '1. Uitneembare accu geladen & vergrendeld?'}</span>
+          <select name="batteryCharge" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
+            <option value="unknown">${isGerman ? '— Unbekannt —' : '— Onbekend —'}</option>
+            <option value="yes">${isGerman ? 'Ja, voll geladen & bis zur 2. Raste eingerastet' : 'Ja, vol geladen & vergrendeld'}</option>
+            <option value="no">${isGerman ? 'Nein / entladen / unsicher' : 'Nee / leeg of twijfel'}</option>
+          </select>
+        </label>
+        <label class="space-y-1 block">
+          <span class="font-bold text-gray-200 block">${isGerman ? '2. Akkufach-Kontakte sauber & trocken?' : '2. Contactpunten in het accuvak schoon & droog?'}</span>
+          <select name="contacts" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
+            <option value="unknown">${isGerman ? '— Unbekannt —' : '— Onbekend —'}</option>
+            <option value="clean">${isGerman ? 'Ja, sauber & trocken' : 'Ja, schoon & droog'}</option>
+            <option value="dirty">${isGerman ? 'Nein, korrodiert oder feucht' : 'Nee, vuil of vochtig'}</option>
+          </select>
+        </label>
+        <label class="space-y-1 block">
+          <span class="font-bold text-gray-200 block">${isGerman ? '3. Status-LED / Verhalten?' : '3. Status-LED of gedrag?'}</span>
+          <select name="ledStatus" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
+            <option value="unknown">${isGerman ? '— Unbekannt —' : '— Onbekend —'}</option>
+            <option value="red">${isGerman ? 'Rot / blinkt / überhitzt' : 'Rood / knipperend / thermisch'}</option>
+            <option value="low-power">${isGerman ? 'Leistungsabfall unter Last' : 'Vermogensverlies onder belasting'}</option>
+            ${isChainsawLike ? `<option value="no-chain-oil">${isGerman ? 'Keine Kettenschmierung' : 'Geen kettingolie'}</option>` : ''}
+          </select>
+        </label>
+      `;
+    }
+
+    // Petrol (PETROL_2STROKE, PETROL_4MIX, M_TRONIC)
+    return `
+      ${driveInfo.isMTronic ? `
+        <div class="sm:col-span-2 lg:col-span-3 bg-sky-950/35 border border-sky-700/50 rounded-xl p-2.5 text-sky-200 font-medium">
+          ${isGerman
+            ? 'Elektronisches STIHL M-Tronic System erkannt: keine manuellen H/L-Vergaserschrauben verstellen.'
+            : 'Elektronisch STIHL M-Tronic systeem herkend: dit model heeft geen handmatige H/L-stelschroeven.'}
+        </div>
+      ` : ''}
+      ${driveInfo.isFourMix ? `
+        <div class="sm:col-span-2 lg:col-span-3 bg-amber-950/30 border border-amber-700/40 rounded-xl p-2.5 text-amber-200 font-medium">
+          ${isGerman
+            ? 'STIHL 4-MIX Viertaktmotor mit Gemischschmierung (1:50) — bei Leistungsabfall auch Ventilspiel beachten.'
+            : 'STIHL 4-MIX motor met mengselsmering (1:50) — houd bij vermogensverlies ook rekening met klepspeling.'}
+        </div>
+      ` : ''}
+      <label class="space-y-1 block">
+        <span class="font-bold text-gray-200 block">${isGerman ? '1. Dreht der Motor beim Anwerfen durch?' : '1. Draait de motor rond bij aantrekken?'}</span>
+        <select name="cranking" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
+          <option value="unknown">${isGerman ? '— Unbekannt —' : '— Onbekend —'}</option>
+          <option value="yes">${isGerman ? 'Ja, Motor dreht frei durch' : 'Ja, draait vlot rond'}</option>
+          <option value="no">${isGerman ? 'Nein, Seil blockiert / greift nicht' : 'Nee, koord blokkeert / pakt niet'}</option>
+        </select>
+      </label>
+      <label class="space-y-1 block">
+        <span class="font-bold text-gray-200 block">${isGerman ? '2. Frischer Kraftstoff (1:50 / MotoMix)?' : '2. Verse brandstof (1:50 / MotoMix)?'}</span>
+        <select name="fuel" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
+          <option value="unknown">${isGerman ? '— Unbekannt —' : '— Onbekend —'}</option>
+          <option value="yes">${isGerman ? 'Ja, frisch gemischt' : 'Ja, verse mengsmering'}</option>
+          <option value="no">${isGerman ? 'Nein / altes Gemisch möglich' : 'Nee / mogelijk oude benzine'}</option>
+        </select>
+      </label>
+      <label class="space-y-1 block">
+        <span class="font-bold text-gray-200 block">${isGerman ? '3. Zustand der Zündkerze?' : '3. Staat van de bougie?'}</span>
+        <select name="sparkPlug" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
+          <option value="unknown">${isGerman ? '— Noch nicht geprüft —' : '— Nog niet gecontroleerd —'}</option>
+          <option value="wet">${isGerman ? 'Nass / abgesoffen' : 'Nat / verzopen'}</option>
+          <option value="dry">${isGerman ? 'Knochentrocken (kein Kraftstoff)' : 'Kurkdroog (geen brandstof)'}</option>
+          <option value="no-spark">${isGerman ? 'Kein Zündfunke sichtbar' : 'Geen ontstekingsvonk zichtbaar'}</option>
+        </select>
+      </label>
+      <label class="space-y-1 block">
+        <span class="font-bold text-gray-200 block">${isGerman ? '4. Luftfilter-Zustand?' : '4. Luchtfilter toestand?'}</span>
+        <select name="airFilter" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
+          <option value="unknown">${isGerman ? '— Unbekannt —' : '— Onbekend —'}</option>
+          <option value="clean">${isGerman ? 'Sauber / frei' : 'Schoon / open'}</option>
+          <option value="dirty">${isGerman ? 'Verschmutzt / verstopft' : 'Vervuild / verstopt'}</option>
+        </select>
+      </label>
+      <label class="space-y-1 block sm:col-span-2">
+        <span class="font-bold text-gray-200 block">${isGerman ? '5. Weitere beobachtbare Symptome?' : '5. Overige waarneembare symptomen?'}</span>
+        <select name="observation" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
+          <option value="none">${isGerman ? '— Keine weitere Angabe —' : '— Geen overige waarneming —'}</option>
+          <option value="stalls-hot">${isGerman ? 'Geht im Leerlauf oder warm aus' : 'Slaat stationair of warm af'}</option>
+          <option value="low-power">${isGerman ? 'Leistungsverlust unter Last' : 'Vermogensverlies onder belasting'}</option>
+          ${driveInfo.isFourMix ? `<option value="valves">${isGerman ? 'Ventilspiel / 4-MIX Kompression unklar' : 'Klepspeling / 4-MIX loop controleren'}</option>` : ''}
+          ${isChainsawLike ? `<option value="no-chain-oil">${isGerman ? 'Keine oder kaum Kettenschmierung' : 'Geen of weinig kettingolie'}</option>` : ''}
+          <option value="starter-issue">${isGerman ? 'Starterseil klemmt oder rutscht durch' : 'Trekstarter blokkeert of slipt'}</option>
+        </select>
+      </label>
+    `;
+  }
+
+  const driveGroupAttr = driveInfo?.isPetrol
+    ? 'petrol'
+    : (driveInfo?.isBattery
+      ? 'battery'
+      : (driveInfo?.isCordedElectric ? 'corded_electric' : (driveInfo?.isManual ? 'manual' : 'unknown')));
+
+  const guidedTriageHtml = selectedModel ? `
+    <section class="bg-gray-900/80 border border-orange-500/35 rounded-2xl p-5 space-y-4 text-xs" data-guided-triage="wave9c" data-machine-drive="${escapeHtml(driveGroupAttr)}" data-drive-profile="${escapeHtml(driveProfile)}" data-chainsaw-like="${isChainsawLike ? 'true' : 'false'}">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 pb-3">
         <div>
           <span class="text-2xs font-bold uppercase tracking-wide text-orange-400">${isGerman ? 'Geführte Diagnosehilfe (Schritt für Schritt)' : 'Begeleide diagnosehulp (stap voor stap)'}</span>
           <h3 class="text-base font-extrabold text-white">${isGerman ? `Symptome für STIHL ${escapeHtml(selectedModel.model_name)} gezielt eingrenzen` : `Gericht mogelijke oorzaken prioriteren voor STIHL ${escapeHtml(selectedModel.model_name)}`}</h3>
         </div>
-        <span class="px-2.5 py-1 rounded-lg bg-gray-950 border border-gray-800 text-2xs font-semibold text-amber-300">${isGerman ? 'Vorläufig — keine endgültige Diagnose' : 'Voorlopig — geen definitieve diagnose'}</span>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="px-2.5 py-1 rounded-lg bg-gray-950 border border-gray-700 text-2xs font-bold text-sky-300" data-drive-badge="true">${escapeHtml(driveBadgeLabel)}</span>
+          <span class="px-2.5 py-1 rounded-lg bg-gray-950 border border-gray-800 text-2xs font-semibold text-amber-300">${isGerman ? 'Vorläufig — keine endgültige Diagnose' : 'Voorlopig — geen definitieve diagnose'}</span>
+        </div>
       </div>
 
       <form id="guided-triage-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-        ${batteryMachine ? `
-          <label class="space-y-1 block">
-            <span class="font-bold text-gray-200 block">${isGerman ? '1. Akku geladen & eingerastet?' : '1. Accu geladen & goed vergrendeld?'}</span>
-            <select name="batteryCharge" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
-              <option value="unknown">${isGerman ? '— Unbekannt —' : '— Onbekend —'}</option>
-              <option value="yes">${isGerman ? 'Ja, voll geladen & eingerastet' : 'Ja, vol geladen & vergrendeld'}</option>
-              <option value="no">${isGerman ? 'Nein / entladen / unsicher' : 'Nee / leeg of twijfel'}</option>
-            </select>
-          </label>
-          <label class="space-y-1 block">
-            <span class="font-bold text-gray-200 block">${isGerman ? '2. Akkukontakte sauber & trocken?' : '2. Contacten schoon & droog?'}</span>
-            <select name="contacts" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
-              <option value="unknown">${isGerman ? '— Unbekannt —' : '— Onbekend —'}</option>
-              <option value="clean">${isGerman ? 'Ja, sauber & trocken' : 'Ja, schoon & droog'}</option>
-              <option value="dirty">${isGerman ? 'Nein, korrodiert oder feucht' : 'Nee, vuil of vochtig'}</option>
-            </select>
-          </label>
-          <label class="space-y-1 block">
-            <span class="font-bold text-gray-200 block">${isGerman ? '3. Status-LED / Verhalten?' : '3. Status-LED of gedrag?'}</span>
-            <select name="ledStatus" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
-              <option value="unknown">${isGerman ? '— Unbekannt —' : '— Onbekend —'}</option>
-              <option value="red">${isGerman ? 'Rot / blinkt / überhitzt' : 'Rood / knipperend / thermisch'}</option>
-              <option value="low-power">${isGerman ? 'Leistungsabfall unter Last' : 'Vermogensverlies onder belasting'}</option>
-              <option value="no-chain-oil">${isGerman ? 'Keine Kettenschmierung' : 'Geen kettingolie'}</option>
-            </select>
-          </label>
-        ` : `
-          <label class="space-y-1 block">
-            <span class="font-bold text-gray-200 block">${isGerman ? '1. Dreht der Motor beim Anwerfen durch?' : '1. Draait de motor rond bij aantrekken?'}</span>
-            <select name="cranking" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
-              <option value="unknown">${isGerman ? '— Unbekannt —' : '— Onbekend —'}</option>
-              <option value="yes">${isGerman ? 'Ja, Motor dreht frei durch' : 'Ja, draait vlot rond'}</option>
-              <option value="no">${isGerman ? 'Nein, Seil blockiert / greift nicht' : 'Nee, koord blokkeert / pakt niet'}</option>
-            </select>
-          </label>
-          <label class="space-y-1 block">
-            <span class="font-bold text-gray-200 block">${isGerman ? '2. Frischer Kraftstoff (1:50 / MotoMix)?' : '2. Verse brandstof (1:50 / MotoMix)?'}</span>
-            <select name="fuel" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
-              <option value="unknown">${isGerman ? '— Unbekannt —' : '— Onbekend —'}</option>
-              <option value="yes">${isGerman ? 'Ja, frisch gemischt' : 'Ja, verse mengsmering'}</option>
-              <option value="no">${isGerman ? 'Nein / altes Gemisch möglich' : 'Nee / mogelijk oude benzine'}</option>
-            </select>
-          </label>
-          <label class="space-y-1 block">
-            <span class="font-bold text-gray-200 block">${isGerman ? '3. Zustand der Zündkerze?' : '3. Staat van de bougie?'}</span>
-            <select name="sparkPlug" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
-              <option value="unknown">${isGerman ? '— Noch nicht geprüft —' : '— Nog niet gecontroleerd —'}</option>
-              <option value="wet">${isGerman ? 'Nass / abgesoffen' : 'Nat / verzopen'}</option>
-              <option value="dry">${isGerman ? 'Knochentrocken (kein Kraftstoff)' : 'Kurkdroog (geen brandstof)'}</option>
-              <option value="no-spark">${isGerman ? 'Kein Zündfunke sichtbar' : 'Geen ontstekingsvonk zichtbaar'}</option>
-            </select>
-          </label>
-          <label class="space-y-1 block">
-            <span class="font-bold text-gray-200 block">${isGerman ? '4. Luftfilter-Zustand?' : '4. Luchtfilter toestand?'}</span>
-            <select name="airFilter" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
-              <option value="unknown">${isGerman ? '— Unbekannt —' : '— Onbekend —'}</option>
-              <option value="clean">${isGerman ? 'Sauber / frei' : 'Schoon / open'}</option>
-              <option value="dirty">${isGerman ? 'Verschmutzt / verstopft' : 'Vervuild / verstopt'}</option>
-            </select>
-          </label>
-          <label class="space-y-1 block sm:col-span-2">
-            <span class="font-bold text-gray-200 block">${isGerman ? '5. Weitere beobachtbare Symptome?' : '5. Overige waarneembare symptomen?'}</span>
-            <select name="observation" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
-              <option value="none">${isGerman ? '— Keine weitere Angabe —' : '— Geen overige waarneming —'}</option>
-              <option value="stalls-hot">${isGerman ? 'Geht im Leerlauf oder warm aus' : 'Slaat stationair of warm af'}</option>
-              <option value="low-power">${isGerman ? 'Leistungsverlust unter Last' : 'Vermogensverlies onder belasting'}</option>
-              <option value="no-chain-oil">${isGerman ? 'Keine oder kaum Kettenschmierung' : 'Geen of weinig kettingolie'}</option>
-              <option value="starter-issue">${isGerman ? 'Starterseil klemmt oder rutscht durch' : 'Trekstarter blokkeert of slipt'}</option>
-            </select>
-          </label>
-        `}
+        ${renderDriveTriageFields()}
       </form>
 
       <div id="guided-triage-result" class="bg-gray-950/90 border border-gray-800 rounded-xl p-4 space-y-2" data-triage-status="needs-input">
@@ -337,11 +479,29 @@ export function renderRepairFinderHtml(database = {}, {
           var raw = document.getElementById('guided-triage-data');
           if (!form || !out || !raw) return;
           var symptoms = [];
-          try { symptoms = JSON.parse(raw.textContent || '[]'); } catch (e) { return; }
+          try { symptoms = JSON.parse(raw.textContent || '[]'); } catch (e) { symptoms = []; }
           var isDe = ${isGerman ? 'true' : 'false'};
+          var driveProfile = ${JSON.stringify(driveProfile)};
+          var modelSlug = ${JSON.stringify(selectedSlug)};
+          var startedTracked = false;
+          var completedTracked = false;
           var esc = function (s) {
             return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
           };
+
+          document.addEventListener('click', function (ev) {
+            var link = ev.target && ev.target.closest ? ev.target.closest('#repair-symptom-intelligence a, #guided-triage-result a') : null;
+            if (!link) return;
+            var href = link.getAttribute('href') || '';
+            if (href.indexOf('#symptom-') === 0) return;
+            try {
+              window.trackStihlEvent?.('maintenance_part_click', {
+                model_slug: modelSlug,
+                action_context: 'repair_finder_part_click',
+                source_page: window.location.pathname
+              });
+            } catch (e) {}
+          });
 
           function update() {
             var fd = new FormData(form);
@@ -353,6 +513,17 @@ export function renderRepairFinderHtml(database = {}, {
               if (v && v !== 'unknown' && v !== 'none') hasSignal = true;
             });
 
+            if (hasSignal && !startedTracked) {
+              startedTracked = true;
+              try {
+                window.trackStihlEvent?.('repair_lead_started', {
+                  model_slug: modelSlug,
+                  action_context: 'guided_triage_' + driveProfile.toLowerCase(),
+                  source_page: window.location.pathname
+                });
+              } catch (e) {}
+            }
+
             if (!hasSignal) {
               out.setAttribute('data-triage-status', 'needs-input');
               out.innerHTML = '<p class="text-gray-400">' + (isDe
@@ -361,6 +532,14 @@ export function renderRepairFinderHtml(database = {}, {
               document.querySelectorAll('[id^="symptom-"]').forEach(function (el) {
                 el.classList.remove('ring-2', 'ring-orange-500');
               });
+              return;
+            }
+
+            if (driveProfile === 'UNKNOWN' || symptoms.length === 0) {
+              out.setAttribute('data-triage-status', 'insufficient-evidence');
+              out.innerHTML = '<p class="text-amber-200 font-semibold">' + (isDe
+                ? 'Für eine sichere Priorisierung fehlen noch antriebsspezifische Daten oder Modell-Zuordnungen. Bitte prüfen Sie zuerst Modellbezeichnung und Typenschild.'
+                : 'Onvoldoende model- of aandrijfgegevens voor een gerichte prioritering. Controleer eerst het exacte typeplaatje voordat u onderdelen kiest.') + '</p>';
               return;
             }
 
@@ -375,13 +554,14 @@ export function renderRepairFinderHtml(database = {}, {
               if (answers.airFilter === 'dirty' && (id.indexOf('air-filter') !== -1 || id.indexOf('power-loss') !== -1)) score += 9;
               if (answers.observation === 'stalls-hot' && (id.indexOf('stalls-idle') !== -1 || id.indexOf('carb') !== -1)) score += 10;
               if (answers.observation === 'low-power' && (id.indexOf('power-loss') !== -1 || id.indexOf('air-filter') !== -1)) score += 9;
+              if (answers.observation === 'valves' && (id.indexOf('power-loss') !== -1 || id.indexOf('stalls-idle') !== -1)) score += 10;
               if (answers.observation === 'no-chain-oil' && id.indexOf('chain') !== -1) score += 12;
               if (answers.observation === 'starter-issue' && id.indexOf('starter') !== -1) score += 11;
-              if (answers.batteryCharge === 'no' && (id.indexOf('no-start') !== -1 || id.indexOf('maint') !== -1)) score += 8;
-              if (answers.contacts === 'dirty' && (id.indexOf('no-start') !== -1 || id.indexOf('maint') !== -1)) score += 7;
-              if (answers.ledStatus === 'red' && (id.indexOf('no-start') !== -1 || id.indexOf('power') !== -1)) score += 8;
-              if (answers.ledStatus === 'low-power' && id.indexOf('power') !== -1) score += 9;
-              if (answers.ledStatus === 'no-chain-oil' && id.indexOf('chain') !== -1) score += 12;
+              if ((answers.batteryCharge === 'no' || answers.integratedCharge === 'no' || answers.activationKey === 'blocked' || answers.contacts === 'dirty') && (id.indexOf('no-start') !== -1 || id.indexOf('maint') !== -1)) score += 9;
+              if ((answers.powerSupply === 'no' || answers.cordCondition === 'damaged' || answers.electricBehavior === 'no-spin') && id.indexOf('no-start') !== -1) score += 10;
+              if ((answers.electricBehavior === 'overheated' || answers.electricBehavior === 'low-power' || answers.ledStatus === 'red' || answers.ledStatus === 'low-power') && (id.indexOf('no-start') !== -1 || id.indexOf('maint') !== -1 || id.indexOf('power') !== -1)) score += 8;
+              if ((answers.ledStatus === 'no-chain-oil' || answers.electricBehavior === 'no-chain-oil') && id.indexOf('chain') !== -1) score += 12;
+              if ((answers.mechanicalMovement === 'jammed' || answers.wearCondition === 'worn') && id.indexOf('maint') !== -1) score += 9;
               return { sym: sym, score: score };
             }).sort(function (a, b) { return b.score - a.score; });
 
@@ -395,6 +575,16 @@ export function renderRepairFinderHtml(database = {}, {
             }
 
             out.setAttribute('data-triage-status', 'prioritized');
+            if (!completedTracked) {
+              completedTracked = true;
+              try {
+                window.trackStihlEvent?.('repair_lead_completed', {
+                  model_slug: modelSlug,
+                  action_context: 'triage_' + String(top.sym.id || 'top'),
+                  source_page: window.location.pathname
+                });
+              } catch (e) {}
+            }
             var topCards = scored.filter(function (x) { return x.score > 0; }).slice(0, 2);
             document.querySelectorAll('[id^="symptom-"]').forEach(function (el) {
               el.classList.remove('ring-2', 'ring-orange-500');
@@ -472,14 +662,17 @@ export function renderRepairFinderHtml(database = {}, {
           </div>
         `
         : `
-          <div class="bg-amber-950/30 border border-amber-500/30 rounded-2xl p-5 space-y-2 text-xs text-amber-100">
-            <h2 class="text-base font-bold text-amber-300">${isGerman ? `Keine spezifischen Störungsdaten für diesen Filter (${escapeHtml(selectedModel.model_name)})` : `Geen specifieke storingskaart voor dit filter (${escapeHtml(selectedModel.model_name)})`}</h2>
-            <p class="leading-relaxed">${isGerman
-              ? 'Es werden ausschließlich durch Quellen und Katalog-Fitments belegte Diagnosen angezeigt; unbewiesene Vermutungen werden unterdrückt.'
-              : 'Alleen storingen met bewezen onderdelen, onderhoudssets of fabrieks- en afstelwaarden worden getoond. We tonen geen onbewezen gissingen.'}</p>
-            <div class="flex flex-wrap gap-2 pt-1">
-              ${selectedSymptomId ? `<a href="${basePath}?${modelParamKey}=${encodeURIComponent(selectedSlug)}" class="px-3.5 py-2 rounded-xl bg-orange-600 text-white font-bold">${isGerman ? 'Symptomfilter zurücksetzen' : 'Wis klachtfilter'}</a>` : ''}
-              ${selectedPartsHref ? `<a href="${escapeHtml(selectedPartsHref)}" class="px-3.5 py-2 rounded-xl bg-gray-800 text-gray-200 font-bold">${isGerman ? 'Ersatzteilkatalog ansehen' : 'Bekijk onderdelencatalogus'} →</a>` : ''}
+          <div class="space-y-4">
+            ${guidedTriageHtml}
+            <div class="bg-amber-950/30 border border-amber-500/30 rounded-2xl p-5 space-y-2 text-xs text-amber-100">
+              <h2 class="text-base font-bold text-amber-300">${isGerman ? `Keine spezifischen Störungsdaten für diesen Filter (${escapeHtml(selectedModel.model_name)})` : `Geen specifieke storingskaart voor dit filter (${escapeHtml(selectedModel.model_name)})`}</h2>
+              <p class="leading-relaxed">${isGerman
+                ? 'Es werden ausschließlich durch Quellen und Katalog-Fitments belegte Diagnosen angezeigt; unbewiesene Vermutungen werden unterdrückt.'
+                : 'Alleen storingen met bewezen onderdelen, onderhoudssets of fabrieks- en afstelwaarden worden getoond. We tonen geen onbewezen gissingen.'}</p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                ${selectedSymptomId ? `<a href="${basePath}?${modelParamKey}=${encodeURIComponent(selectedSlug)}" class="px-3.5 py-2 rounded-xl bg-orange-600 text-white font-bold">${isGerman ? 'Symptomfilter zurücksetzen' : 'Wis klachtfilter'}</a>` : ''}
+                ${selectedPartsHref ? `<a href="${escapeHtml(selectedPartsHref)}" class="px-3.5 py-2 rounded-xl bg-gray-800 text-gray-200 font-bold">${isGerman ? 'Ersatzteilkatalog ansehen' : 'Bekijk onderdelencatalogus'} →</a>` : ''}
+              </div>
             </div>
           </div>
         `)
@@ -550,7 +743,18 @@ export function renderRepairFinderHtml(database = {}, {
           <span class="text-gray-300 font-bold block">${isGerman ? '2. Symptom / Wartung eingrenzen' : '2. Kies klacht of onderhoud'}</span>
           <select name="${symptomParamKey}" class="w-full px-3 py-2.5 rounded-xl bg-gray-950 border border-gray-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/70">
             <option value="">${isGerman ? 'Alle Störungen anzeigen' : 'Alle beschikbare storingen'}</option>
-            ${COMMON_SYMPTOM_FILTERS.map((s) => `<option value="${escapeHtml(s.id)}"${selectedSymptomId === s.id ? ' selected' : ''}>${escapeHtml(isGerman ? s.de : s.nl)}</option>`).join('')}
+            ${COMMON_SYMPTOM_FILTERS.filter((s) => {
+              if (!selectedModel) return true;
+              if (s.id === 'chain-oil' && !isChainsawLike) return false;
+              if (driveInfo && !driveInfo.isPetrol && (s.id === 'carburetor' || s.id === 'ignition' || s.id === 'starter')) return false;
+              return true;
+            }).map((s) => {
+              let label = isGerman ? s.de : s.nl;
+              if (s.id === 'carburetor' && driveInfo?.isMTronic) {
+                label = isGerman ? 'Kraftstoffsystem & M-Tronic' : 'Brandstoftoevoer & M-Tronic';
+              }
+              return `<option value="${escapeHtml(s.id)}"${selectedSymptomId === s.id ? ' selected' : ''}>${escapeHtml(label)}</option>`;
+            }).join('')}
           </select>
         </label>
 

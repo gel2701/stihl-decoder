@@ -1203,13 +1203,15 @@ ${topHeaderMarkup}
 
       <div class="space-y-2.5">
         <div>
-          <label for="input-proof-file" class="block font-bold text-neutral-300 mb-1">${isGermanLocale ? 'Beleg-Datei wählen (Text/Rechnung, optional)' : 'Kies aankoopbewijs-bestand (tekst/factuur, optioneel)'}</label>
+          <label for="input-proof-file" class="block font-bold text-neutral-300 mb-1">${isGermanLocale ? 'Beleg-Datei wählen (PDF, Foto oder Text — lokal im Browser)' : 'Kies aankoopbewijs (PDF, foto of tekst — lokaal in de browser)'}</label>
           <input type="file" id="input-proof-file" accept=".txt,.csv,.json,.md,.log,.eml,.pdf,image/*" class="w-full bg-neutral-950 border border-neutral-700 rounded-xl px-3 py-2 text-neutral-300 text-xs">
-          <span class="block text-3xs text-neutral-400 mt-1">${isGermanLocale ? 'Bei Bild-/PDF-Dateien ohne Klartext bitte die relevanten Angaben unten einfügen und manuell bestätigen.' : 'Bij PDF- of fotobestanden kunt u de tekst hieronder plakken of gegevens handmatig controleren.'}</span>
+          <span class="block text-3xs text-neutral-400 mt-1">${isGermanLocale ? 'PDF-Dateien und Belegfotos werden ausschließlich lokal in Ihrem Browser ausgelesen (PDF-Text & lokale OCR) und nicht zentral hochgeladen.' : 'PDF-facturen en foto’s van aankoopbewijzen worden uitsluitend lokaal in uw browser uitgelezen (PDF-tekst & lokale OCR) en nooit als bestand geüpload.'}</span>
         </div>
 
+        <div id="proof-extract-status" class="hidden"></div>
+
         <div>
-          <label for="input-proof-raw-text" class="block font-bold text-neutral-300 mb-1">${isGermanLocale ? 'Text aus Rechnung / Kassenbon einfügen' : 'Plak tekst van factuur of kassabon'}</label>
+          <label for="input-proof-raw-text" class="block font-bold text-neutral-300 mb-1">${isGermanLocale ? 'Text aus Rechnung / Kassenbon einfügen oder prüfen' : 'Plak of controleer uitgelezen tekst van factuur/bon'}</label>
           <textarea id="input-proof-raw-text" rows="4" placeholder="${isGermanLocale ? 'z.B. STIHL MS 261 C-M · Seriennr.: 184592301 · Kaufdatum: 14.03.2024' : 'bv. STIHL MS 261 C-M · Serienummer: 184592301 · Aankoopdatum: 14-03-2024'}" class="w-full bg-neutral-950 border border-neutral-700 rounded-xl px-3 py-2 text-white placeholder-neutral-500 font-mono text-xs focus:outline-none focus:border-orange-500"></textarea>
         </div>
 
@@ -1218,6 +1220,8 @@ ${topHeaderMarkup}
             ${isGermanLocale ? '🔍 Daten lokal erkennen & maskieren' : '🔍 Gegevens lokaal herkennen & maskeren'}
           </button>
         </div>
+
+        <div id="proof-detected-specs" class="hidden text-2xs font-semibold text-orange-200 bg-orange-950/30 border border-orange-700/40 rounded-xl px-3 py-2"></div>
 
         <div id="proof-redacted-preview-wrap" class="hidden bg-neutral-950 border border-neutral-800 rounded-xl p-3 space-y-1.5">
           <span class="block text-3xs font-bold uppercase text-neutral-400">${isGermanLocale ? 'Datenschutz-Vorschau (maskiert)' : 'Privacy-voorvertoning (gemaskeerd)'}</span>
@@ -1255,8 +1259,8 @@ ${topHeaderMarkup}
           <input type="checkbox" id="check-proof-central-consent" class="mt-0.5 rounded border-neutral-700 text-orange-600 focus:ring-orange-500 cursor-pointer">
           <span class="text-2xs text-neutral-300 leading-relaxed">
             ${isGermanLocale
-              ? 'Gesonderte Einwilligung (optional): Nur Modell, Bau-/Kaufjahr-Bereich und maskierte Seriennummer-Struktur anonymisiert zur Verbesserung der Datenbank übermitteln (keine Belege, Namen oder Adressen).'
-              : 'Afzonderlijke toestemming (optioneel): deel uitsluitend model en gemaskeerd aankoopjaar geanonimiseerd voor verrijking van de centrale database (geen bon, naam of adres).'}
+              ? 'Gesonderte Einwilligung (optional): Modell, Kaufdatum und vollständige Seriennummer an STIHLDecoder für die kontrollierte Verifikations-Warteschlange übermitteln (nicht anonym; keine Originalbelege, Namen oder Adressen; Kaufjahr gilt nicht als Baujahr).'
+              : 'Afzonderlijke toestemming (optioneel): deel model, aankoopdatum en het volledige serienummer met STIHLDecoder voor opname in de verificatiewerkvoorraad (niet anoniem; nooit originele facturen, namen of adressen; aankoopjaar geldt niet als bouwjaar).'}
           </span>
         </label>
 
@@ -1288,7 +1292,7 @@ ${topHeaderMarkup}
   <script>
     window.__STIHL_PASSPORT_LOCALE__ = '${passportLocale}';
     window.__STIHL_DB__ = {
-      official_serial_anchors: ${JSON.stringify(database?.official_serial_anchors || {})},
+      official_serial_anchors: [],
       factory_codes: ${JSON.stringify(database?.factory_codes || {})}
     };
   </script>
@@ -1340,7 +1344,8 @@ ${topHeaderMarkup}
       generatePassportMaintenancePlanIcs
     } from '/src/passport/PassportMaintenanceIntelligence.js';
     import {
-      parsePurchaseProofText
+      parsePurchaseProofText,
+      extractDocumentTextInBrowser
     } from '/src/passport/PurchaseProofParser.js';
     import {
       renderStihlPassportHtml,
@@ -4216,36 +4221,31 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
       document.getElementById('btn-close-purchase-proof')?.addEventListener('click', closePurchaseProofModal);
       document.getElementById('btn-cancel-purchase-proof')?.addEventListener('click', closePurchaseProofModal);
 
-      document.getElementById('input-proof-file')?.addEventListener('change', (ev) => {
-        const f = ev.target.files?.[0];
-        if (!f) return;
-        const textBox = document.getElementById('input-proof-raw-text');
-        if (/\.(txt|csv|json|md|log|eml)$/i.test(f.name) || (f.type && f.type.startsWith('text/'))) {
-          const reader = new FileReader();
-          reader.onload = () => {
-            if (textBox && typeof reader.result === 'string') {
-              textBox.value = reader.result.slice(0, 6000);
-            }
-          };
-          reader.readAsText(f);
-        }
-      });
-
-      document.getElementById('btn-analyze-purchase-proof')?.addEventListener('click', () => {
-        const rawText = document.getElementById('input-proof-raw-text')?.value || '';
-        const fName = document.getElementById('input-proof-file')?.files?.[0]?.name || '';
-        const parsed = parsePurchaseProofText({
-          rawText,
-          filename: fName,
-          modelOptions: buildProofModelOptions(),
-          locale: PASSPORT_LOCALE
-        });
+      function applyParsedPurchaseProofToModal(parsed, sourceMethod = '') {
         lastParsedPurchaseProof = parsed;
         const prevWrap = document.getElementById('proof-redacted-preview-wrap');
         const prevPre = document.getElementById('proof-redacted-preview');
+        const specsBox = document.getElementById('proof-detected-specs');
         if (prevWrap && prevPre) {
           prevPre.textContent = parsed.redacted_preview || parsed.masked_summary || '';
           prevWrap.classList.remove('hidden');
+        }
+        if (specsBox) {
+          const sp = parsed.extracted_specs || {};
+          const tokens = [
+            parsed.extracted_variant ? ('Variant: ' + parsed.extracted_variant) : '',
+            sp.bar_length_cm ? ((IS_GERMAN_LOCALE ? 'Schwert: ' : 'Zaagblad: ') + sp.bar_length_cm) : '',
+            sp.chain_pitch ? ((IS_GERMAN_LOCALE ? 'Teilung: ' : 'Kettingsteek: ') + sp.chain_pitch) : '',
+            sp.battery_system ? ((IS_GERMAN_LOCALE ? 'Akkusystem: ' : 'Accusysteem: ') + sp.battery_system) : '',
+            sp.engine_technology ? sp.engine_technology : '',
+            sp.displacement_cc ? sp.displacement_cc : ''
+          ].filter(Boolean);
+          if (tokens.length > 0) {
+            specsBox.textContent = (IS_GERMAN_LOCALE ? 'Erkannte Gerätedaten: ' : 'Herkende machinegegevens: ') + tokens.join(' · ');
+            specsBox.classList.remove('hidden');
+          } else {
+            specsBox.classList.add('hidden');
+          }
         }
         if (parsed.extracted_model_slug) {
           const modSel = document.getElementById('select-proof-model');
@@ -4259,6 +4259,86 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
           const dtInput = document.getElementById('input-proof-date');
           if (dtInput) dtInput.value = parsed.extracted_purchase_date;
         }
+        const statusEl = document.getElementById('proof-extract-status');
+        if (statusEl && sourceMethod) {
+          const methodLabels = {
+            TEXT_READER: IS_GERMAN_LOCALE ? 'Lokale Textdatei gelesen' : 'Tekstbestand lokaal uitgelezen',
+            PDF_TEXT: IS_GERMAN_LOCALE ? 'PDF-Text lokal extrahiert' : 'PDF-tekst lokaal geëxtraheerd',
+            PDF_OCR: IS_GERMAN_LOCALE ? 'Gescanntes PDF lokal per OCR erkannt' : 'Gescande PDF lokaal herkend via OCR',
+            IMAGE_OCR: IS_GERMAN_LOCALE ? 'Foto lokal per OCR erkannt' : 'Foto lokaal herkend via OCR'
+          };
+          statusEl.textContent = '✓ ' + (methodLabels[sourceMethod] || sourceMethod);
+          statusEl.className = 'text-2xs font-semibold text-emerald-300 bg-emerald-950/35 border border-emerald-700/40 rounded-lg px-2.5 py-1.5';
+          statusEl.classList.remove('hidden');
+        }
+      }
+
+      document.getElementById('input-proof-file')?.addEventListener('change', async (ev) => {
+        const f = ev.target.files?.[0];
+        if (!f) return;
+        const textBox = document.getElementById('input-proof-raw-text');
+        const statusEl = document.getElementById('proof-extract-status');
+        const errBox = document.getElementById('purchase-proof-error');
+        if (errBox) errBox.classList.add('hidden');
+
+        try {
+          if (statusEl) {
+            statusEl.textContent = IS_GERMAN_LOCALE
+              ? 'Dokument wird lokal im Browser verarbeitet (kein Upload)...'
+              : 'Bestand wordt lokaal in uw browser uitgelezen (geen upload naar server)...';
+            statusEl.className = 'text-2xs font-semibold text-sky-300 bg-sky-950/35 border border-sky-700/40 rounded-lg px-2.5 py-1.5';
+            statusEl.classList.remove('hidden');
+          }
+          const extracted = await extractDocumentTextInBrowser(f, {
+            locale: PASSPORT_LOCALE,
+            onProgress: (info) => {
+              if (statusEl && info?.stage) {
+                const pct = typeof info.progress === 'number' ? (' (' + Math.round(info.progress * 100) + '%)') : '';
+                statusEl.textContent = info.stage + pct;
+              }
+            }
+          });
+          if (textBox && typeof extracted.text === 'string') {
+            textBox.value = extracted.text.slice(0, 12000);
+          }
+          const parsed = parsePurchaseProofText({
+            rawText: extracted.text || '',
+            filename: f.name || '',
+            modelOptions: buildProofModelOptions(),
+            locale: PASSPORT_LOCALE
+          });
+          applyParsedPurchaseProofToModal(parsed, extracted.method);
+        } catch (extractErr) {
+          if (statusEl) statusEl.classList.add('hidden');
+          if (errBox) {
+            errBox.textContent = extractErr?.message || (IS_GERMAN_LOCALE ? 'Datei konnte lokal nicht verarbeitet werden.' : 'Bestand kon lokaal niet worden uitgelezen.');
+            errBox.classList.remove('hidden');
+          }
+        }
+      });
+
+      document.getElementById('btn-analyze-purchase-proof')?.addEventListener('click', async () => {
+        const errBox = document.getElementById('purchase-proof-error');
+        if (errBox) errBox.classList.add('hidden');
+        const fObj = document.getElementById('input-proof-file')?.files?.[0] || null;
+        let rawText = document.getElementById('input-proof-raw-text')?.value || '';
+        let method = '';
+        if (!rawText.trim() && fObj) {
+          try {
+            const extracted = await extractDocumentTextInBrowser(fObj, { locale: PASSPORT_LOCALE });
+            rawText = extracted.text || '';
+            method = extracted.method || '';
+            const textBox = document.getElementById('input-proof-raw-text');
+            if (textBox && rawText) textBox.value = rawText;
+          } catch {}
+        }
+        const parsed = parsePurchaseProofText({
+          rawText,
+          filename: fObj?.name || '',
+          modelOptions: buildProofModelOptions(),
+          locale: PASSPORT_LOCALE
+        });
+        applyParsedPurchaseProofToModal(parsed, method);
       });
 
       document.getElementById('form-confirm-purchase-proof')?.addEventListener('submit', async (ev) => {
@@ -4318,27 +4398,38 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
           window.trackStihlEvent?.('passport_created', { model_slug: modelSlug, action_context: 'purchase_proof_pilot' });
         }
 
+        const effectivePurchaseDate = confirmedDate || parsed.extracted_purchase_date || null;
+        const effectivePurchaseYear = effectivePurchaseDate
+          ? Number(effectivePurchaseDate.slice(0, 4))
+          : (parsed.extracted_purchase_year || null);
+
         const applyRes = applyPurchaseProofToDossier(finalDossierId, {
           extracted_model: modelName,
           extracted_serial_masked: parsed.extracted_serial_masked,
-          extracted_purchase_date: confirmedDate || parsed.extracted_purchase_date,
-          extracted_purchase_year: confirmedDate ? Number(confirmedDate.slice(0, 4)) : parsed.extracted_purchase_year,
+          extracted_purchase_date: effectivePurchaseDate,
+          extracted_purchase_year: effectivePurchaseYear,
           masked_summary: parsed.masked_summary,
           confirmed_serial_number: confirmedSerial,
           central_db_permission: centralConsent,
           official_serial_verified: false
         });
 
+        // P0 Safety Fix: Never pass purchase year as buildYearEstimate.
+        // Require explicit centralConsent === true and full confirmed serial before queuing.
         if (applyRes.success && centralConsent && confirmedSerial) {
           try {
             await fetch('/api/field-observation', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
-                serialNumber: confirmedSerial,
+                consent: true,
+                serial: confirmedSerial,
                 reportedModel: modelName,
+                matchedModelSlug: modelSlug,
                 observationSource: 'PURCHASE_DOCUMENT',
-                buildYearEstimate: confirmedDate ? Number(confirmedDate.slice(0, 4)) : null
+                purchaseDate: effectivePurchaseDate,
+                purchaseYear: effectivePurchaseYear,
+                confirmedSpecs: parsed.extracted_specs || null
               })
             });
           } catch {}
@@ -4355,12 +4446,12 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
         }
       });
 
-      // Enrich Serial Modal Controls
+      // Enrich Serial Modal Controls (Wave 9F: lazy /api/passport/serial-lookup preserves zero inline bloat)
       const closeEnrichSerial = () => document.getElementById('modal-enrich-serial')?.classList.add('hidden');
       document.getElementById('btn-close-enrich-serial')?.addEventListener('click', closeEnrichSerial);
       document.getElementById('btn-cancel-enrich-serial')?.addEventListener('click', closeEnrichSerial);
 
-      document.getElementById('form-enrich-serial')?.addEventListener('submit', (e) => {
+      document.getElementById('form-enrich-serial')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!targetEnrichDossierId) return;
 
@@ -4370,7 +4461,25 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
         if (errDiv) errDiv.classList.add('hidden');
 
         try {
-          const res = enrichDossierWithSerial(targetEnrichDossierId, serialVal, window.__STIHL_DB__ || null);
+          let lookupDb = window.__STIHL_DB__ || null;
+          const cleanCheck = serialVal.replace(/[^a-zA-Z0-9]/g, '');
+          if (cleanCheck.length >= 8 && cleanCheck.length <= 15) {
+            try {
+              const r = await fetch('/api/passport/serial-lookup?serial=' + encodeURIComponent(cleanCheck));
+              if (r.ok) {
+                const fetched = await r.json();
+                lookupDb = fetched;
+                if (Array.isArray(fetched.official_serial_anchors) && fetched.official_serial_anchors.length > 0 && window.__STIHL_DB__) {
+                  const existingAnchors = Array.isArray(window.__STIHL_DB__.official_serial_anchors) ? window.__STIHL_DB__.official_serial_anchors : [];
+                  window.__STIHL_DB__.official_serial_anchors = [
+                    ...existingAnchors.filter((a) => a && a.serial_number !== cleanCheck),
+                    ...fetched.official_serial_anchors
+                  ];
+                }
+              }
+            } catch {}
+          }
+          const res = enrichDossierWithSerial(targetEnrichDossierId, serialVal, lookupDb);
           if (res.status === 'IDENTITY_CONFLICT') {
             closeEnrichSerial();
             activeConflictDossierId = targetEnrichDossierId;

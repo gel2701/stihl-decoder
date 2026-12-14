@@ -88,7 +88,7 @@ const PERSISTENT_DIR = process.env.RENDER_DISK_PATH || '/var/data';
 const PERSISTENT_DB_PATH = path.join(PERSISTENT_DIR, 'stihl_database.db');
 const LOCAL_FALLBACK_DB_PATH = path.join(__dirname, '..', 'data', 'stihl_database.db');
 const TEST_DB_PATH = path.join(__dirname, '..', 'data', 'test_stihl_database.db');
-const DB_SCHEMA_VERSION = 3;
+const DB_SCHEMA_VERSION = 4;
 
 const dbHealthSnapshot = {
   connected: false,
@@ -226,6 +226,51 @@ export function getDatabaseConnection() {
     dbInstance.run(`CREATE INDEX IF NOT EXISTS idx_field_obs_serial_hash ON field_observations(serial_hash);`);
     dbInstance.run(`CREATE INDEX IF NOT EXISTS idx_field_obs_status ON field_observations(verification_status);`);
     dbInstance.run(`CREATE UNIQUE INDEX IF NOT EXISTS idx_field_obs_dedupe ON field_observations(dedupe_key);`);
+
+    dbInstance.all(`PRAGMA table_info(field_observations);`, (obsErr, obsCols = []) => {
+      if (obsErr) return;
+      const colNames = new Set(obsCols.map((row) => row.name));
+      const newCols = [
+        ['purchase_date', 'TEXT'],
+        ['purchase_year', 'INTEGER'],
+        ['build_year_estimate', 'INTEGER'],
+        ['confirmed_specs_json', 'TEXT'],
+        ['pipeline_status', 'TEXT'],
+        ['conflict_reason', 'TEXT'],
+        ['official_source', 'TEXT'],
+        ['updated_at', 'TEXT']
+      ];
+      for (const [colName, colType] of newCols) {
+        if (!colNames.has(colName)) {
+          dbInstance.run(`ALTER TABLE field_observations ADD COLUMN ${colName} ${colType};`, () => {});
+        }
+      }
+      dbInstance.run(`CREATE INDEX IF NOT EXISTS idx_field_obs_pipeline_status ON field_observations(pipeline_status);`, () => {});
+      dbInstance.run(`
+        UPDATE field_observations
+        SET purchase_year = COALESCE(purchase_year, build_year_estimate),
+            build_year_estimate = NULL,
+            review_status_note = COALESCE(review_status_note || ' | ', '') || 'Wave9F_reconciled_purchase_year_decoupled',
+            updated_at = CURRENT_TIMESTAMP
+        WHERE observation_source = 'PURCHASE_DOCUMENT' AND build_year_estimate IS NOT NULL;
+      `, () => {});
+      dbInstance.run(`
+        UPDATE field_observations
+        SET pipeline_status = CASE
+              WHEN observation_source = 'PURCHASE_DOCUMENT' THEN 'PURCHASE_DOCUMENT_REPORTED'
+              ELSE 'NEEDS_VERIFICATION'
+            END,
+            verification_status = CASE
+              WHEN observation_source = 'PURCHASE_DOCUMENT' THEN 'PURCHASE_DOCUMENT_REPORTED'
+              ELSE 'NEEDS_VERIFICATION'
+            END,
+            official_source = NULL,
+            review_status_note = COALESCE(review_status_note || ' | ', '') || 'Wave9F_downgraded_missing_official_source',
+            updated_at = CURRENT_TIMESTAMP
+        WHERE (verification_status IN ('OFFICIAL_STIHL_VERIFIED', 'PROMOTED') OR pipeline_status = 'OFFICIAL_STIHL_VERIFIED')
+          AND COALESCE(official_source, '') NOT IN ('MY_STIHL_OFFICIAL', 'STIHL_DEALER_PORTAL', 'STIHL_OFFICIAL_LOOKUP', 'STIHL_PARTNER_EXPORT', 'OFFICIAL_STIHL_SERIAL_REGISTRY');
+      `, () => {});
+    });
 
     dbInstance.run(`CREATE TABLE IF NOT EXISTS public_passports (
       share_id TEXT PRIMARY KEY,

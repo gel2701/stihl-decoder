@@ -186,6 +186,38 @@ function extractSerialCandidate(text = '') {
   };
 }
 
+function extractMachineSpecsCandidate(text = '') {
+  const src = String(text || '');
+  const specs = {};
+
+  const barMatch = src.match(/(?:zaagblad|bladlengte|schwert(?:länge)?|bar\s*length|snijlengte|schnittlänge)\s*[:=-]?\s*(\d{2,3})\s*cm\b/i)
+    || src.match(/\b(30|35|37|40|45|50|55|60|63|75|90)\s*cm\b/i);
+  if (barMatch && barMatch[1]) {
+    specs.bar_length_cm = `${barMatch[1]} cm`;
+  }
+
+  const pitchMatch = src.match(/\b(\.325|3\/8"?\s*P|3\/8|1\/4"?\s*P|\.404)\b/i);
+  if (pitchMatch && pitchMatch[1]) {
+    specs.chain_pitch = pitchMatch[1].replace(/\s+/g, ' ').trim();
+  }
+
+  const batMatch = src.match(/\b(AK|AP|AS|AI)[-\s]?(?:systeem|system|serie|series|akku|accu)?\b/i);
+  if (batMatch && batMatch[1]) {
+    specs.battery_system = batMatch[1].toUpperCase();
+  }
+
+  if (/\b(?:C-M|M-TRONIC)\b/i.test(src)) {
+    specs.engine_technology = 'M_TRONIC';
+  }
+
+  const ccMatch = src.match(/\b(\d{2,3}(?:[.,]\d)?)\s*(?:cc|cm³|cm3|ccm)\b/i);
+  if (ccMatch && ccMatch[1]) {
+    specs.displacement_cc = `${ccMatch[1].replace(',', '.')} cc`;
+  }
+
+  return specs;
+}
+
 /**
  * Parses uploaded or pasted receipt/invoice text into unverified candidate machine fields
  * for explicit manual user confirmation.
@@ -202,6 +234,7 @@ export function parsePurchaseProofText({
   const serialMatch = extractSerialCandidate(rawText);
   const purchaseDate = extractPurchaseDate(rawText);
   const purchaseYear = purchaseDate ? Number(purchaseDate.slice(0, 4)) : null;
+  const extractedSpecs = extractMachineSpecsCandidate(rawText);
 
   const maskedLines = maskedText.split('\n').filter(Boolean).slice(0, 3).join(' · ').slice(0, 220);
 
@@ -218,10 +251,127 @@ export function parsePurchaseProofText({
     serial_confidence: serialMatch.confidence,
     extracted_purchase_date: purchaseDate,
     extracted_purchase_year: purchaseYear,
+    extracted_specs: extractedSpecs,
     masked_summary: maskedLines || (filename ? `Bestand: ${String(filename).slice(0, 60)}` : null),
     redacted_preview: maskedText,
     notice: isGerman
       ? 'Hinweis: Ein Kaufbeleg ist keine offizielle STIHL-Seriennummernprüfung. Bitte prüfen und bestätigen Sie die erkannten Daten manuell, bevor sie in Ihren persönlichen Maschinenpass übernommen werden.'
       : 'Let op: een aankoopbewijs is geen officiële STIHL-serienummerverificatie. Controleer en bevestig de herkende gegevens handmatig voordat u ze opslaat in uw persoonlijke machinepaspoort.'
   };
+}
+
+async function runLocalBrowserOcr(imageSource, onProgress = null) {
+  const tesseractMod = await import('/vendor/tesseract/tesseract.esm.min.js');
+  const createWorker = tesseractMod.createWorker || tesseractMod.default?.createWorker;
+  if (typeof createWorker !== 'function') {
+    throw new Error('Local OCR worker module unavailable.');
+  }
+  const worker = await createWorker('eng', 1, {
+    workerPath: '/vendor/tesseract/worker.min.js',
+    corePath: '/vendor/tesseract/core',
+    langPath: '/vendor/tesseract/lang',
+    gzip: true,
+    workerBlobURL: false,
+    logger: (msg) => {
+      if (typeof onProgress === 'function' && msg && typeof msg.progress === 'number') {
+        onProgress({ stage: msg.status || 'ocr', progress: msg.progress });
+      }
+    }
+  });
+  try {
+    const res = await worker.recognize(imageSource);
+    return String(res?.data?.text || '');
+  } finally {
+    await worker.terminate();
+  }
+}
+
+/**
+ * Lazy browser-side document text extractor for text invoices, PDFs (pdfjs-dist),
+ * and photos/scans (tesseract.js offline eng data). Never uploads original files centrally.
+ */
+export async function extractDocumentTextInBrowser(file, { locale = 'nl-NL', onProgress = null } = {}) {
+  const isGerman = String(locale || '').toLowerCase().startsWith('de');
+  if (!file) return { text: '', method: 'NONE', pageCount: 0 };
+
+  const name = String(file.name || '').toLowerCase();
+  const type = String(file.type || '').toLowerCase();
+
+  // 1. Plain text / structured invoice text
+  if (/\.(txt|csv|json|md|log|eml)$/i.test(name) || type.startsWith('text/')) {
+    const text = await file.text();
+    return { text: String(text || '').slice(0, 12000), method: 'TEXT_READER', pageCount: 1 };
+  }
+
+  // 2. PDF text extraction (lazy-load pdfjs-dist) with scanned-PDF OCR fallback
+  if (type === 'application/pdf' || name.endsWith('.pdf')) {
+    if (typeof onProgress === 'function') {
+      onProgress({
+        stage: isGerman ? 'PDF wird lokal gelesen…' : 'PDF lokaal uitlezen…',
+        progress: 0.2
+      });
+    }
+    const pdfjsLib = await import('/vendor/pdfjs/pdf.min.mjs');
+    if (pdfjsLib?.GlobalWorkerOptions) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.mjs';
+    }
+    const buffer = await file.arrayBuffer();
+    const doc = await pdfjsLib.getDocument({ data: new Uint8Array(buffer) }).promise;
+    const maxPages = Math.min(doc.numPages || 1, 5);
+    const chunks = [];
+    for (let p = 1; p <= maxPages; p += 1) {
+      const page = await doc.getPage(p);
+      const tc = await page.getTextContent();
+      const pageLine = (tc.items || []).map((it) => it?.str || '').join(' ');
+      if (pageLine.trim()) chunks.push(pageLine.trim());
+    }
+    let text = chunks.join('\n').trim();
+    if (text.length >= 15) {
+      return { text: text.slice(0, 12000), method: 'PDF_TEXT', pageCount: doc.numPages || 1 };
+    }
+
+    // Scanned image-only PDF fallback: render page 1 onto canvas and OCR locally
+    if (typeof document !== 'undefined') {
+      if (typeof onProgress === 'function') {
+        onProgress({
+          stage: isGerman ? 'Gescanntes PDF: lokale Texterkennung (OCR)…' : 'Gescande PDF: lokale tekstherkenning (OCR)…',
+          progress: 0.4
+        });
+      }
+      const page = await doc.getPage(1);
+      const viewport = page.getViewport({ scale: 2.0 });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.ceil(viewport.width);
+      canvas.height = Math.ceil(viewport.height);
+      const ctx = canvas.getContext('2d');
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      text = await runLocalBrowserOcr(canvas, onProgress);
+      return { text: text.slice(0, 12000), method: 'PDF_OCR', pageCount: doc.numPages || 1 };
+    }
+
+    return { text: '', method: 'PDF_EMPTY', pageCount: doc.numPages || 0 };
+  }
+
+  // 3. Photo / scanned receipt image OCR (lazy-load tesseract.js)
+  if (type.startsWith('image/') || /\.(png|jpe?g|webp|bmp|tiff?)$/i.test(name)) {
+    if (typeof onProgress === 'function') {
+      onProgress({
+        stage: isGerman ? 'Foto wird lokal per OCR analysiert…' : 'Foto lokaal analyseren met OCR…',
+        progress: 0.25
+      });
+    }
+    const objectUrl = typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function'
+      ? URL.createObjectURL(file)
+      : file;
+    try {
+      const text = await runLocalBrowserOcr(objectUrl, onProgress);
+      return { text: String(text || '').slice(0, 12000), method: 'IMAGE_OCR', pageCount: 1 };
+    } finally {
+      if (typeof objectUrl === 'string' && typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') {
+        URL.revokeObjectURL(objectUrl);
+      }
+    }
+  }
+
+  throw new Error(isGerman ? 'Dateityp wird lokal nicht unterstützt.' : 'Bestandstype wordt niet ondersteund.');
 }

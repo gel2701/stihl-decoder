@@ -18,8 +18,9 @@
  *   bewezen onderdelen of officiële Service Kits beschikbaar zijn.
  */
 
-import { isBatteryModel, isPetrolModel, getSafeCategorySlug } from './publicationRules.js';
+import { getSafeCategorySlug } from './publicationRules.js';
 import { VERIFIED_TECH_SPECS_REGISTRY } from './data/verifiedTechSpecsRegistry.js';
+import { resolveRepairDriveProfile } from './driveClassification.js';
 
 function isGermanLocale(locale) {
   return String(locale || '').toLowerCase().startsWith('de');
@@ -58,7 +59,7 @@ function pickLinksByGroups(links = [], groups = [], limit = 4) {
  * @param {Object} [params.repairIntelligence] Resolved workshop repair intelligence
  * @param {Object} [params.repairToParts] Output from buildRepairToPartsLinks()
  * @param {string} [params.locale] 'nl-NL' | 'de-DE'
- * @returns {{ model_slug: string, disclaimer: string, symptoms: Array<Object> }}
+ * @returns {{ model_slug: string, drive_profile: string, is_chainsaw_like: boolean, disclaimer: string, symptoms: Array<Object> }}
  */
 export function buildRepairSymptomDiagnostics({
   model,
@@ -69,14 +70,25 @@ export function buildRepairSymptomDiagnostics({
 } = {}) {
   const isGerman = isGermanLocale(locale);
   if (!model || !model.model_name) {
-    return { model_slug: '', disclaimer: '', symptoms: [] };
+    return { model_slug: '', drive_profile: 'UNKNOWN', is_chainsaw_like: false, disclaimer: '', symptoms: [] };
   }
 
   const slug = model.slug || String(model.id || '').replace(/_/g, '-');
   const categorySlug = getSafeCategorySlug(model);
-  const isPetrol = isPetrolModel(model);
-  const isBattery = isBatteryModel(model);
-  const isChainsawLike = categorySlug === 'kettingzagen' || categorySlug === 'accu-kettingzagen' || /hoogsnoeier|hoch-?entaster/i.test(String(model.category || ''));
+  const combinedSpecBag = { ...(VERIFIED_TECH_SPECS_REGISTRY[slug]?.fields || {}), ...(technicalSpecs || {}) };
+  const driveInfo = resolveRepairDriveProfile(model, combinedSpecBag);
+  const isPetrol = driveInfo.isPetrol;
+  const isMtronic = driveInfo.isMTronic;
+  const isFourMix = driveInfo.isFourMix;
+  const isBattery = driveInfo.isBattery;
+  const isIntegratedBattery = driveInfo.isIntegratedBattery;
+  const isCordedElectric = driveInfo.isCordedElectric;
+  const isManual = driveInfo.isManual;
+  const isChainsawLike = (
+    categorySlug === 'kettingzagen' ||
+    categorySlug === 'accu-kettingzagen' ||
+    /kettingzaag|kettensäge|hoogsnoeier|hoch-?entaster/i.test(String(model.category || ''))
+  ) && !/heggenschaar|heckenschere|bladblazer|laubbläser|bosmaaier|freischneider|veegmachine|kehrmaschine/i.test(String(model.category || ''));
 
   const links = Array.isArray(repairToParts?.links) ? repairToParts.links : [];
   const serviceKits = Array.isArray(repairToParts?.service_kit_intelligence) ? repairToParts.service_kit_intelligence : [];
@@ -87,9 +99,9 @@ export function buildRepairSymptomDiagnostics({
   const idleRpm = readSpec(technicalSpecs, slug, 'idle_speed_rpm');
   const maxRpm = readSpec(technicalSpecs, slug, 'max_speed_rpm');
   const carbType = readSpec(technicalSpecs, slug, 'carburetor_type');
-  const carbH = readSpec(technicalSpecs, slug, 'carb_h_setting');
-  const carbL = readSpec(technicalSpecs, slug, 'carb_l_setting');
-  const carbLa = readSpec(technicalSpecs, slug, 'carb_la_setting');
+  const carbH = isMtronic ? null : readSpec(technicalSpecs, slug, 'carb_h_setting');
+  const carbL = isMtronic ? null : readSpec(technicalSpecs, slug, 'carb_l_setting');
+  const carbLa = isMtronic ? null : readSpec(technicalSpecs, slug, 'carb_la_setting');
   const starterRope = readSpec(technicalSpecs, slug, 'starter_rope_spec');
   const oilMix = readSpec(technicalSpecs, slug, 'oil_mix_ratio');
   const oilFeed = readSpec(technicalSpecs, slug, 'oil_pump_feed_rate');
@@ -97,6 +109,7 @@ export function buildRepairSymptomDiagnostics({
   const chainGauge = readSpec(technicalSpecs, slug, 'chain_gauge_mm');
   const batterySystem = readSpec(technicalSpecs, slug, 'battery_system');
   const voltageV = readSpec(technicalSpecs, slug, 'voltage_v');
+  const powerKw = readSpec(technicalSpecs, slug, 'power_kw');
   const testPressures = repairIntelligence?.test_pressures || null;
 
   const plugLinks = pickLinksByGroups(links, ['ONDERHOUD_BOUGIE'], 2);
@@ -132,13 +145,17 @@ export function buildRepairSymptomDiagnostics({
         ? [
             'Verschmutzte oder defekte Zündkerze bzw. falscher Elektrodenabstand.',
             'Verstopfter Kraftstofffilter (Saugkopf) oder gealtertes Kraftstoffgemisch.',
-            'Verhärtete Vergasermembranen oder gestörte Kraftstoffzufuhr.',
+            isMtronic
+              ? 'Gestörte elektronische M-Tronic Kraftstoffsteuerung, Magnetventil oder Kabelbaum.'
+              : 'Verhärtete Vergasermembranen oder gestörte Kraftstoffzufuhr.',
             'Defektes Anwerfseil oder fehlerhafter Luftspalt am Zündmodul.'
           ]
         : [
             'Vervuilde of defecte bougie, of onjuiste elektrodenafstand.',
             'Verstopt brandstoffilter (aanzuigkop) of verouderd brandstofmengsel.',
-            'Uitgedroogde carburateurmembranen of verstoorde brandstoftoevoer.',
+            isMtronic
+              ? 'Storing in het elektronische M-Tronic magneetventiel, bekabeling of vuile brandstofzeef.'
+              : 'Uitgedroogde carburateurmembranen of verstoorde brandstoftoevoer.',
             'Beschadigde trekstarter of afwijkende luchtspleet bij de ontsteking.'
           ],
       checks: isGerman
@@ -160,8 +177,9 @@ export function buildRepairSymptomDiagnostics({
     // 2. Machine slaat stationair af / Motor geht im Leerlauf aus
     const idleSpecs = [];
     if (hasText(idleRpm)) idleSpecs.push({ label: isGerman ? 'Leerlaufdrehzahl' : 'Stationair toerental', value: isGerman ? `${idleRpm} U/min` : `${idleRpm} t/min` });
-    if (hasText(carbL)) idleSpecs.push({ label: isGerman ? 'L-Schraube (Basis)' : 'L-stelschroef (basis)', value: String(carbL) });
-    if (hasText(carbLa)) idleSpecs.push({ label: isGerman ? 'LA-Schraube' : 'LA-stelschroef', value: String(carbLa) });
+    if (!isMtronic && hasText(carbL)) idleSpecs.push({ label: isGerman ? 'L-Schraube (Basis)' : 'L-stelschroef (basis)', value: String(carbL) });
+    if (!isMtronic && hasText(carbLa)) idleSpecs.push({ label: isGerman ? 'LA-Schraube' : 'LA-stelschroef', value: String(carbLa) });
+    if (isMtronic) idleSpecs.push({ label: 'M-Tronic', value: isGerman ? 'Elektronische Regelung (keine manuellen H/L-Schrauben)' : 'Elektronisch geregeld (geen handmatige H/L-schroeven)' });
     if (testPressures?.crankcase_vacuum || testPressures?.crankcase_overpressure) {
       idleSpecs.push({
         label: isGerman ? 'Kurbelgehäuse-Dichtheitsprüfung' : 'Carter druk-/vacuümtest',
@@ -173,24 +191,32 @@ export function buildRepairSymptomDiagnostics({
       title: isGerman ? 'Motor geht im Leerlauf aus' : 'Machine slaat stationair af',
       possible_causes: isGerman
         ? [
-            'Verstellte Leerlaufanschlagschraube (LA) oder L-Schraube am Vergaser.',
+            isMtronic
+              ? 'Verstopfter Luft- oder Kraftstofffilter bzw. Kalibrierungs-/Magnetventilstörung im M-Tronic System.'
+              : 'Verstellte Leerlaufanschlagschraube (LA) oder L-Schraube am Vergaser.',
             'Falschluft durch gealterte Wellendichtringe oder defekte Ansaugstutzen.',
-            'Verstopfter Luft- oder Kraftstofffilter bzw. steife Regelmembran.'
+            ...(isFourMix ? ['Bei 4-MIX Motoren: verstelltes Ventilspiel prüfen lassen.'] : ['Verschmutzte Siebe oder gealterte Membranen im Kraftstoffsystem.'])
           ]
         : [
-            'Ontregelde stationairschroef (LA) of L-mengselschroef van de carburateur.',
+            isMtronic
+              ? 'Vervuild lucht-/brandstoffilter of elektronische kalibratie-/magneetventielstoring bij M-Tronic.'
+              : 'Ontregelde stationairschroef (LA) of L-mengselschroef van de carburateur.',
             'Valse lucht door versleten keerringen of gescheurde aanzuigrubbers.',
-            'Vervuild lucht- of brandstoffilter, of stug geworden regelmembraan.'
+            ...(isFourMix ? ['Bij STIHL 4-MIX motoren: afwijkende klepspeling controleren.'] : ['Vervuild filterzeefje of stug geworden membraan in het brandstofsysteem.'])
           ],
       checks: isGerman
         ? [
             'Luftfilter und Kraftstofffilter kontrollieren und ggf. ersetzen.',
-            'Leerlaufdrehzahl sowie Vergaser-Grundeinstellung (L/LA) gemäß Herstellerangabe prüfen.',
+            isMtronic
+              ? 'M-Tronic Steuergerät und Kabelverbindungen prüfen; keine manuelle Vergasereinstellung erzwingen.'
+              : 'Leerlaufdrehzahl sowie Vergaser-Grundeinstellung (L/LA) gemäß Herstellerangabe prüfen.',
             'Bei anhaltenden Schwankungen Dichtheitsprüfung am Kurbelgehäuse und Wellendichtringen durchführen.'
           ]
         : [
             'Luchtfilter en brandstoffilter controleren op vervuiling.',
-            'Stationair toerental en carburateurbasisafstelling (L/LA) controleren.',
+            isMtronic
+              ? 'M-Tronic wordt elektronisch geregeld — forceer geen handmatige stelschroeven maar laat eventueel uitlezen/kalibreren.'
+              : 'Stationair toerental en carburateurbasisafstelling (L/LA) controleren.',
             'Bij blijvende onregelmatigheid carter en keerringen op lekkage testen.'
           ],
       specs: idleSpecs,
@@ -201,7 +227,7 @@ export function buildRepairSymptomDiagnostics({
     // 3. Verlies van vermogen / Leistungsverlust
     const powerSpecs = [];
     if (hasText(maxRpm)) powerSpecs.push({ label: isGerman ? 'Höchstdrehzahl' : 'Maximaal toerental', value: isGerman ? `${maxRpm} U/min` : `${maxRpm} t/min` });
-    if (hasText(carbH)) powerSpecs.push({ label: isGerman ? 'H-Schraube (Basis)' : 'H-stelschroef (basis)', value: String(carbH) });
+    if (!isMtronic && hasText(carbH)) powerSpecs.push({ label: isGerman ? 'H-Schraube (Basis)' : 'H-stelschroef (basis)', value: String(carbH) });
     pushSymptom({
       id: 'power-loss',
       title: isGerman ? 'Leistungsverlust unter Last' : 'Verlies van vermogen',
@@ -209,57 +235,72 @@ export function buildRepairSymptomDiagnostics({
         ? [
             'Stark zugesetzter Luftfilter oder verstopfter Kraftstofffilter (zu wenig Durchfluss).',
             'Verschlissene Kolbenringe, Riefen am Kolben/Zylinder oder rutschende Kupplung.',
-            'Falsch eingestellte H-Schraube oder zu geringer Kraftstoffdruck im Vergaser.'
+            isMtronic
+              ? 'Elektronische M-Tronic Leistungsbegrenzung oder fehlerhafte Sensordaten.'
+              : (isFourMix ? 'Verstelltes Ventilspiel beim 4-MIX Motor oder falsche Vergaserabstimmung.' : 'Falsch eingestellte H-Schraube oder zu geringer Kraftstoffdruck im Vergaser.')
           ]
         : [
             'Sterk vervuild luchtfilter of verstopt brandstoffilter (onvoldoende toevoer).',
             'Versleten zuigerveren, cilinderslijtage of slippende centrifugaalkoppeling.',
-            'Afwijkende H-afstelling of onvoldoende brandstofopbrengst in de carburateur.'
+            isMtronic
+              ? 'Elektronische M-Tronic regeling grijpt in door filtervervuiling of sensor-/magneetventielstoring.'
+              : (isFourMix ? 'Afwijkende klepspeling bij de 4-MIX motor of verstoorde brandstoftoevoer.' : 'Afwijkende H-afstelling of onvoldoende brandstofopbrengst in de carburateur.')
           ],
       checks: isGerman
         ? [
             'Luftfilter reinigen/ersetzen und Kraftstofffilter (Saugkopf) im Tank kontrollieren.',
             'Kupplung auf Verschleiß und korrekte Höchstdrehzahl unter Beachtung der Vorgaben prüfen.',
-            'Kompression sowie Zylinder und Kolbenringe bei Leistungsabfall inspizieren.'
+            ...(isFourMix ? ['Ventilspiel am 4-MIX Motor gemäß Wartungstabelle prüfen lassen.'] : ['Kompression sowie Zylinder und Kolbenringe bei Leistungsabfall inspizieren.'])
           ]
         : [
             'Luchtfilter reinigen/vervangen en brandstofaanzuigkop in de tank controleren.',
             'Koppeling en maximaal toerental volgens fabrieksopgave controleren.',
-            'Bij blijvend krachtverlies cilinder en zuigerveren laten inspecteren.'
+            ...(isFourMix ? ['Klepspeling van het 4-MIX systeem laten controleren volgens fabrieksinterval.'] : ['Bij blijvend krachtverlies cilinder en zuigerveren laten inspecteren.'])
           ],
       specs: powerSpecs,
       parts: [...filterLinks.slice(0, 2), ...cylLinks.slice(0, 1), ...oilClutchLinks.slice(0, 1)].slice(0, 4),
       service_kits: serviceKits.slice(0, 1)
     });
 
-    // 4. Carburateurproblemen / Vergaserprobleme
+    // 4. Carburateurproblemen / Vergaserprobleme (no manual H/L tuning screws on M-Tronic!)
     const carbSpecs = [];
     if (hasText(carbType)) carbSpecs.push({ label: isGerman ? 'Vergaser' : 'Carburateurtype', value: String(carbType) });
-    if (hasText(carbH)) carbSpecs.push({ label: 'H', value: String(carbH) });
-    if (hasText(carbL)) carbSpecs.push({ label: 'L', value: String(carbL) });
-    if (hasText(carbLa)) carbSpecs.push({ label: 'LA', value: String(carbLa) });
+    if (!isMtronic && hasText(carbH)) carbSpecs.push({ label: 'H', value: String(carbH) });
+    if (!isMtronic && hasText(carbL)) carbSpecs.push({ label: 'L', value: String(carbL) });
+    if (!isMtronic && hasText(carbLa)) carbSpecs.push({ label: 'LA', value: String(carbLa) });
+    if (isMtronic) carbSpecs.push({ label: isGerman ? 'Gemischregelung' : 'Mengselregeling', value: isGerman ? 'M-Tronic (elektronisch)' : 'M-Tronic (elektronisch)' });
     if (testPressures?.carburetor_pressure) carbSpecs.push({ label: isGerman ? 'Abdrückdruck' : 'Afpersdruk', value: String(testPressures.carburetor_pressure) });
     if (carbSpecs.length > 0 || carbLinks.length > 0) {
       pushSymptom({
         id: 'carburetor',
-        title: isGerman ? 'Vergaserprobleme & unruhiger Lauf' : 'Carburateurproblemen & onregelmatig lopen',
+        title: isGerman
+          ? (isMtronic ? 'Kraftstoffzufuhr & M-Tronic System' : 'Vergaserprobleme & unruhiger Lauf')
+          : (isMtronic ? 'Brandstoftoevoer & M-Tronic regeling' : 'Carburateurproblemen & onregelmatig lopen'),
         possible_causes: isGerman
           ? [
               'Verharzte Membranen oder Dichtungssätze durch längere Standzeit mit Kraftstoff.',
-              'Undichtes Nadelventil oder verschmutzte Siebfilter im Vergaser.'
+              isMtronic
+                ? 'Verschmutztes Sieb oder träges Magnetventil im M-Tronic Vergaser.'
+                : 'Undichtes Nadelventil oder verschmutzte Siebfilter im Vergaser.'
             ]
           : [
               'Verharde membranen of pakkingen door verouderde brandstof of stilstand.',
-              'Lekkende vlotter-/regalnaald of vervuild zeefje in de carburateur.'
+              isMtronic
+                ? 'Vervuilde brandstofzeef of haperend elektronisch magneetventiel in de M-Tronic carburateur.'
+                : 'Lekkende vlotter-/regalnaald of vervuild zeefje in de carburateur.'
             ],
         checks: isGerman
           ? [
               'Vergasertyp am Gerät ablesen, bevor ein Reparatursatz oder eine Membran bestellt wird.',
-              'Grundeinstellung (H/L/LA) und Dichtheitsprüfung am Vergaser kontrollieren.'
+              isMtronic
+                ? 'Keine manuellen H/L-Schrauben verstellen; Sieb, Dichtheit und M-Tronic Magnetventil vom Fachhandel prüfen lassen.'
+                : 'Grundeinstellung (H/L/LA) und Dichtheitsprüfung am Vergaser kontrollieren.'
             ]
           : [
               'Exact carburateurtype op het carburateurhuis aflezen voordat u een revisieset bestelt.',
-              'Basisafstelling (H/L/LA) en eventuele afpersdruk van de carburateur controleren.'
+              isMtronic
+                ? 'M-Tronic heeft geen handmatige H/L-stelschroeven; controleer zeefje, afpersdruk en magneetventiel.'
+                : 'Basisafstelling (H/L/LA) en eventuele afpersdruk van de carburateur controleren.'
             ],
         specs: carbSpecs,
         parts: carbLinks,
@@ -395,17 +436,179 @@ export function buildRepairSymptomDiagnostics({
     }
   }
 
-  // 9. Regulier onderhoud / Regelmäßige Wartung (ook voor accu-modellen met snijgarnituur/accu-gegevens)
+  // 8b. Accu (uitneembaar vs geïntegreerd), 230V Elektrisch & Handgereedschap
+  if (isBattery) {
+    const batSpecs = [];
+    if (hasText(batterySystem)) batSpecs.push({ label: isGerman ? 'Akkusystem' : 'Accusysteem', value: String(batterySystem) });
+    if (hasText(voltageV)) batSpecs.push({ label: isGerman ? 'Nennspannung' : 'Nominale spanning', value: `${voltageV} V` });
+    if (batSpecs.length > 0 || cuttingLinks.length > 0 || serviceKits.length > 0) {
+      pushSymptom({
+        id: 'no-start',
+        title: isGerman ? 'Akku-Gerät läuft nicht an' : 'Accumachine start niet',
+        possible_causes: isGerman
+          ? (isIntegratedBattery
+            ? [
+                'Integrierter Akku entladen oder Ladegerät / Ladebuchse ohne Kontakt.',
+                'Aktivierungsschlüssel oder Zweihand-Sicherheitsschalter nicht vollständig betätigt.',
+                'Thermischer Überlastschutz aktiv oder Schwergängigkeit am Schneidwerkzeug.'
+              ]
+            : [
+                'Wechselakku entladen, nicht bis zur zweiten Rastposition eingeschoben oder thermisch abgeschaltet.',
+                'Verschmutzte oder oxidierte Kontakte im Akkufach bzw. am Akku.',
+                'Blockierte Schneidgarnitur oder defekter Sicherheitsschalter.'
+              ])
+          : (isIntegratedBattery
+            ? [
+                'Geïntegreerde accu is leeg of laadkabel/laadindicator maakt geen goed contact.',
+                'Activeringssleutel of tweehands-veiligheidsschakelaar niet volledig ingedrukt.',
+                'Thermische beveiliging actief of zware weerstand bij het snijgarnituur.'
+              ]
+            : [
+                'Uitneembare accu is leeg, niet tot de tweede klik vergrendeld of thermisch beveiligd.',
+                'Vervuilde of geoxideerde contactpunten in het accuvak.',
+                'Geblokkeerd snijgarnituur of defecte veiligheidsschakelaar.'
+              ]),
+        checks: isGerman
+          ? (isIntegratedBattery
+            ? [
+                'Ladezustand über die LED-Anzeige prüfen und das Gerät mit dem passenden STIHL Ladekabel vollständig aufladen.',
+                'Aktivierungsschlüssel korrekt einstecken und beide Schaltelemente prüfen.',
+                'Schneidwerkzeug spannungsfrei auf Blockaden oder Harzablagerungen kontrollieren.'
+              ]
+            : [
+                'Ladezustand des Wechselakkus prüfen und Akku spürbar bis zur Verriegelung einsetzen.',
+                'Kontakte im Akkufach und am Akku trocken und sauber halten.',
+                'Schneidwerkzeug auf Leichtgängigkeit und korrekte Schutzschalter-Funktion prüfen.'
+              ])
+          : (isIntegratedBattery
+            ? [
+                'Controleer de laadstatus via de geïntegreerde LED en laad de vaste accu volledig op met de bijbehorende lader.',
+                'Controleer of de activeringssleutel en veiligheidsschakelaar volledig zijn ingeschakeld.',
+                'Inspecteer het snijgarnituur uitgeschakeld op blokkades of harsaanslag.'
+              ]
+            : [
+                'Controleer de laadstatus van de uitneembare accu en klik deze tot de tweede vergrendeling vast.',
+                'Houd accuvak en contactpunten schoon en droog.',
+                'Controleer het snijgarnituur op blokkades en soepele loop.'
+              ]),
+        specs: batSpecs,
+        parts: [...cuttingLinks.slice(0, 3), ...oilClutchLinks.slice(0, 1)].slice(0, 4),
+        service_kits: serviceKits.slice(0, 1)
+      });
+    }
+  } else if (isCordedElectric) {
+    const elecSpecs = [];
+    if (hasText(voltageV)) elecSpecs.push({ label: isGerman ? 'Nennspannung' : 'Netspanning', value: `${voltageV} V` });
+    if (hasText(powerKw)) elecSpecs.push({ label: isGerman ? 'Leistung' : 'Vermogen', value: `${powerKw} kW` });
+    if (elecSpecs.length > 0 || cuttingLinks.length > 0 || serviceKits.length > 0) {
+      pushSymptom({
+        id: 'no-start',
+        title: isGerman ? 'Elektrogerät (230V) läuft nicht an' : 'Elektrische machine (230V) start niet',
+        possible_causes: isGerman
+          ? [
+              'Keine Netzspannung an Steckdose oder defektes Verlängerungskabel.',
+              'Ausgelöster Überlastschutz oder blockiertes Gebläserad bzw. Schneidwerkzeug.',
+              'Verschlissene Kohlebürsten, defekter Hauptschalter oder beschädigte Anschlussleitung.'
+            ]
+          : [
+              'Geen 230V netspanning op het stopcontact of defect verlengsnoer.',
+              'Thermische overbelastingsbeveiliging geactiveerd of geblokkeerde waaier / zaag-/snijunit.',
+              'Versleten koolborstels, defecte schakelaar of kabelbreuk bij trekontlasting.'
+            ],
+        checks: isGerman
+          ? [
+              'Steckdose, Sicherung und Verlängerungskabel mit einem anderen Verbraucher prüfen.',
+              'Anschlussleitung und Stecker auf äußere Beschädigungen untersuchen (Netzstecker vorher ziehen!).',
+              'Lüftungsschlitze reinigen und Motor nach Abkühlen erneut prüfen.'
+            ]
+          : [
+              'Controleer stopcontact, aardlekschakelaar en verlengsnoer eerst op juiste 230V-voeding.',
+              'Trek eerst de stekker uit het stopcontact en controleer aansluitsnoer en trekontlasting op breuken.',
+              'Reinig koelsleuven en laat de motor bij thermische uitschakeling volledig afkoelen.'
+            ],
+        specs: elecSpecs,
+        parts: [...cuttingLinks.slice(0, 3), ...oilClutchLinks.slice(0, 1)].slice(0, 4),
+        service_kits: serviceKits.slice(0, 1)
+      });
+    }
+  } else if (isManual) {
+    const manSpecs = [];
+    if (hasText(chainPitch) && hasText(chainGauge)) manSpecs.push({ label: isGerman ? 'Sägekette' : 'Zaaggarnituur', value: `${chainPitch} / ${chainGauge} mm` });
+    if (manSpecs.length > 0 || cuttingLinks.length > 0 || serviceKits.length > 0) {
+      pushSymptom({
+        id: 'routine-maintenance',
+        title: isGerman ? 'Mechanik & Verschleißteile prüfen' : 'Mechanische werking & slijtdelen controleren',
+        possible_causes: isGerman
+          ? ['Schwergängige Mechanik oder abgenutzte Bürsten bzw. Schneidkomponenten.']
+          : ['Zwaar lopende mechaniek of versleten borstels, riemen of snijonderdelen.'],
+        checks: isGerman
+          ? ['Bewegliche Teile reinigen und Verschleißteile auf Spiel sowie Abnutzung prüfen.']
+          : ['Reinig bewegende delen en controleer borstels, overbrenging of snijdelen op slijtage.'],
+        specs: manSpecs,
+        parts: cuttingLinks.slice(0, 4),
+        service_kits: serviceKits.slice(0, 1)
+      });
+    }
+  }
+
+  // 9. Regulier onderhoud / Regelmäßige Wartung (strikte aandrijf- en machinecategoriefocus)
   const maintSpecs = [];
   if (isBattery && hasText(batterySystem)) maintSpecs.push({ label: isGerman ? 'Akkusystem' : 'Accusysteem', value: String(batterySystem) });
-  if (isBattery && hasText(voltageV)) maintSpecs.push({ label: isGerman ? 'Nennspannung' : 'Nominale spanning', value: `${voltageV} V` });
+  if ((isBattery || isCordedElectric) && hasText(voltageV)) maintSpecs.push({ label: isGerman ? 'Nennspannung' : 'Nominale spanning', value: `${voltageV} V` });
+  if (isCordedElectric && hasText(powerKw)) maintSpecs.push({ label: isGerman ? 'Leistung' : 'Vermogen', value: `${powerKw} kW` });
   if (hasText(chainPitch) && hasText(chainGauge)) maintSpecs.push({ label: isGerman ? 'Sägekette' : 'Zaaggarnituur', value: `${chainPitch} / ${chainGauge} mm` });
 
   const maintParts = isPetrol
     ? [...plugLinks.slice(0, 1), ...filterLinks.slice(0, 2), ...cuttingLinks.slice(0, 1)].slice(0, 4)
-    : [...cuttingLinks.slice(0, 3), ...oilClutchLinks.slice(0, 1)].slice(0, 4);
+    : [...cuttingLinks.slice(0, 3), ...(isChainsawLike ? oilClutchLinks.slice(0, 1) : [])].slice(0, 4);
 
-  if (serviceKits.length > 0 || maintParts.length > 0 || maintSpecs.length > 0) {
+  if ((isPetrol || isBattery || isCordedElectric) && (serviceKits.length > 0 || maintParts.length > 0 || maintSpecs.length > 0)) {
+    const maintChecksDe = isPetrol
+      ? [
+          isMtronic
+            ? 'Luftfilter, Kraftstofffilter und Zündkerze je nach Einsatzstunden prüfen und wechseln (M-Tronic regelt Gemisch elektronisch).'
+            : 'Luftfilter, Kraftstofffilter und Zündkerze je nach Einsatzstunden prüfen und wechseln.',
+          'Bei passenden STIHL Service Kits Ausführung und Seriennummer vor der Bestellung abgleichen.'
+        ]
+      : isBattery
+        ? [
+            isChainsawLike
+              ? 'Sägekette, Kettenbremse und Kühlöffnungen regelmäßig reinigen und prüfen.'
+              : 'Schneidwerkzeug / Gebläsekanal und Kühlöffnungen regelmäßig reinigen und prüfen.',
+            isIntegratedBattery
+              ? 'Gerät mit integriertem Akku trocken lagern und Ladezustand regelmäßig prüfen.'
+              : 'Bei Geräten mit Wechselakku Kontakte und Akkufach sauber und trocken halten.'
+          ]
+        : [
+            isChainsawLike
+              ? 'Sägekette, Kettenbremse und Kühlöffnungen regelmäßig mit gezogenem Netzstecker prüfen.'
+              : 'Lufteinlässe, Gebläse-/Schneidbereich und Anschlussleitung mit gezogenem Netzstecker prüfen.',
+            'Bei sichtbaren Schäden am Netzkabel Gerät nicht weiterbetreiben.'
+          ];
+
+    const maintChecksNl = isPetrol
+      ? [
+          isMtronic
+            ? 'Controleer en vervang luchtfilter, brandstoffilter en bougie volgens het onderhoudsschema (M-Tronic regelt mengsel elektronisch).'
+            : 'Controleer en vervang luchtfilter, brandstoffilter en bougie volgens het onderhoudsschema.',
+          'Controleer bij officiële STIHL Service Kits altijd de exacte uitvoering en revisie.'
+        ]
+      : isBattery
+        ? [
+            isChainsawLike
+              ? 'Reinig zaaggarnituur, kettingrem en koelsleuven periodiek.'
+              : 'Reinig snijgarnituur / uitblaaskanaal en koelsleuven periodiek.',
+            isIntegratedBattery
+              ? 'Bewaar de machine met geïntegreerde accu droog en laad periodiek bij.'
+              : 'Controleer accuvak en contactpunten van de uitneembare accu op vuil en vocht.'
+          ]
+        : [
+            isChainsawLike
+              ? 'Controleer zaaggarnituur, kettingrem en koelsleuven altijd met de stekker uit het stopcontact.'
+              : 'Controleer koelsleuven, waaier/snijdelen en het 230V-aansluitsnoer met uitgetrokken stekker.',
+            'Gebruik een beschadigd netsnoer nooit verder.'
+          ];
+
     pushSymptom({
       id: 'routine-maintenance',
       title: isGerman ? 'Regelmäßige Wartung & Service Kit' : 'Regulier onderhoud & onderhoudsset',
@@ -416,25 +619,7 @@ export function buildRepairSymptomDiagnostics({
         : [
             'Tijdige vervanging van slijtage- en filteronderdelen voorkomt storingen en vermogensverlies.'
           ],
-      checks: isGerman
-        ? (isPetrol
-          ? [
-              'Luftfilter, Kraftstofffilter und Zündkerze je nach Einsatzstunden prüfen und wechseln.',
-              'Bei passenden STIHL Service Kits Ausführung und Seriennummer vor der Bestellung abgleichen.'
-            ]
-          : [
-              'Schneidgarnitur, Kettenbremse und Kühlöffnungen regelmäßig reinigen und prüfen.',
-              'Bei Akkugeräten Kontakte und Akkufach sauber und trocken halten.'
-            ])
-        : (isPetrol
-          ? [
-              'Controleer en vervang luchtfilter, brandstoffilter en bougie volgens het onderhoudsschema.',
-              'Controleer bij officiële STIHL Service Kits altijd de exacte uitvoering en revisie.'
-            ]
-          : [
-              'Reinig zaag-/snijgarnituur, kettingrem en koelsleuven periodiek.',
-              'Controleer accuvak en contactpunten op vuil en vocht.'
-            ]),
+      checks: isGerman ? maintChecksDe : maintChecksNl,
       specs: maintSpecs,
       parts: maintParts,
       service_kits: serviceKits.slice(0, 2)
@@ -443,6 +628,8 @@ export function buildRepairSymptomDiagnostics({
 
   return {
     model_slug: slug,
+    drive_profile: driveInfo.profile,
+    is_chainsaw_like: isChainsawLike,
     disclaimer: isGerman
       ? 'Hinweis: Genannte Ursachen sind dokumentierte Prüfpunkte und ersetzen keine individuelle Werkstattdiagnose vor Ort. Sicherheits- und Bedienungshinweise des Herstellers beachten.'
       : 'Let op: genoemde punten zijn mogelijke oorzaken ter controle en geen definitieve diagnose voor uw specifieke machine. Raadpleeg bij twijfel altijd de handleiding en veiligheidsvoorschriften.',

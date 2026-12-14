@@ -359,3 +359,101 @@ export function getClassificationContextLabel(classification = {}) {
   if (classification?.evidence === 'FAMILY_RULE_DERIVED') return '≈ Afgeleid van geverifieerde modelfamilie';
   return null;
 }
+
+export const REPAIR_DRIVE_PROFILES = Object.freeze({
+  PETROL_2STROKE: 'PETROL_2STROKE',
+  PETROL_4MIX: 'PETROL_4MIX',
+  M_TRONIC: 'M_TRONIC',
+  BATTERY_REMOVABLE: 'BATTERY_REMOVABLE',
+  BATTERY_INTEGRATED: 'BATTERY_INTEGRATED',
+  CORDED_ELECTRIC: 'CORDED_ELECTRIC',
+  MANUAL: 'MANUAL',
+  UNKNOWN: 'UNKNOWN'
+});
+
+const INTEGRATED_BATTERY_MODEL_REGEX = /\b(?:HSA\s*(?:25|26|30|40|45)|FSA\s*(?:30|45)|BGA\s*(?:30|45))\b/i;
+
+export function resolveRepairDriveProfile(model = null, technicalSpecs = {}) {
+  if (!model || typeof model !== 'object') {
+    return {
+      profile: REPAIR_DRIVE_PROFILES.UNKNOWN,
+      classification: unknownClassification(),
+      label_nl: 'Onbekende aandrijving',
+      label_de: 'Unbekannter Antrieb',
+      isPetrol: false,
+      isMTronic: false,
+      isFourMix: false,
+      isBattery: false,
+      isIntegratedBattery: false,
+      isRemovableBattery: false,
+      isCordedElectric: false,
+      isManual: false,
+      isUnknown: true
+    };
+  }
+
+  const modelName = String(model.model_name || model.slug || '');
+  const classification = resolveMachineClassification({
+    exactModel: model,
+    modelKey: modelName,
+    modelPrefix: getPrefix(modelName),
+    identityStatus: 'EXACT_MODEL_IDENTIFIED'
+  });
+
+  const batterySystem = String(technicalSpecs?.battery_system || model.battery_system || '').trim().toUpperCase();
+  const engineTech = String(
+    technicalSpecs?.engine_technology ||
+    model.engine_technology ||
+    classification.engine_technology ||
+    ''
+  ).trim().toUpperCase();
+
+  let profile = REPAIR_DRIVE_PROFILES.UNKNOWN;
+
+  if (classification.power_source === 'MANUAL' || classification.drive_type === 'MANUAL' || /\bKG\s*\d{3}\b/i.test(modelName)) {
+    profile = REPAIR_DRIVE_PROFILES.MANUAL;
+  } else if (classification.power_source === 'ELECTRIC_CORDED' || classification.drive_type === 'CORDED_ELECTRIC') {
+    profile = REPAIR_DRIVE_PROFILES.CORDED_ELECTRIC;
+  } else if (classification.power_source === 'BATTERY' || classification.drive_type === 'BATTERY_ELECTRIC') {
+    if (batterySystem === 'AI' || INTEGRATED_BATTERY_MODEL_REGEX.test(modelName)) {
+      profile = REPAIR_DRIVE_PROFILES.BATTERY_INTEGRATED;
+    } else {
+      profile = REPAIR_DRIVE_PROFILES.BATTERY_REMOVABLE;
+    }
+  } else if (classification.power_source === 'PETROL') {
+    if (engineTech === 'M_TRONIC' || /\bC-?M\b|\bM-?TRONIC\b/i.test(modelName)) {
+      profile = REPAIR_DRIVE_PROFILES.M_TRONIC;
+    } else if (classification.drive_type === 'PETROL_4MIX' || engineTech === 'STIHL_4_MIX') {
+      profile = REPAIR_DRIVE_PROFILES.PETROL_4MIX;
+    } else {
+      profile = REPAIR_DRIVE_PROFILES.PETROL_2STROKE;
+    }
+  }
+
+  const LABELS = {
+    PETROL_2STROKE: { nl: 'Benzine (2-takt)', de: 'Benzin (2-Takt)' },
+    PETROL_4MIX: { nl: 'Benzine (4-MIX)', de: 'Benzin (4-MIX)' },
+    M_TRONIC: { nl: 'Benzine (M-Tronic)', de: 'Benzin (M-Tronic)' },
+    BATTERY_REMOVABLE: { nl: 'Accu (uitneembaar)', de: 'Akku (Wechselakku)' },
+    BATTERY_INTEGRATED: { nl: 'Accu (geïntegreerd)', de: 'Akku (integrierter Akku)' },
+    CORDED_ELECTRIC: { nl: 'Elektrisch (230V)', de: 'Elektro (230V-Netz)' },
+    MANUAL: { nl: 'Handgereedschap', de: 'Handgerät' },
+    UNKNOWN: { nl: 'Onbekende aandrijving', de: 'Unbekannter Antrieb' }
+  };
+
+  return {
+    profile,
+    classification,
+    label_nl: LABELS[profile].nl,
+    label_de: LABELS[profile].de,
+    isPetrol: profile === REPAIR_DRIVE_PROFILES.PETROL_2STROKE || profile === REPAIR_DRIVE_PROFILES.PETROL_4MIX || profile === REPAIR_DRIVE_PROFILES.M_TRONIC,
+    isMTronic: profile === REPAIR_DRIVE_PROFILES.M_TRONIC,
+    isFourMix: profile === REPAIR_DRIVE_PROFILES.PETROL_4MIX,
+    isBattery: profile === REPAIR_DRIVE_PROFILES.BATTERY_REMOVABLE || profile === REPAIR_DRIVE_PROFILES.BATTERY_INTEGRATED,
+    isIntegratedBattery: profile === REPAIR_DRIVE_PROFILES.BATTERY_INTEGRATED,
+    isRemovableBattery: profile === REPAIR_DRIVE_PROFILES.BATTERY_REMOVABLE,
+    isCordedElectric: profile === REPAIR_DRIVE_PROFILES.CORDED_ELECTRIC,
+    isManual: profile === REPAIR_DRIVE_PROFILES.MANUAL,
+    isUnknown: profile === REPAIR_DRIVE_PROFILES.UNKNOWN
+  };
+}
