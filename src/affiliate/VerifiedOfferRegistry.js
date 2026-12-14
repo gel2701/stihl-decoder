@@ -342,6 +342,23 @@ export class VerifiedOfferRegistry {
       package_quantity: offer.package_quantity || 1,
       oem_brand_classification: offer.oem_brand_classification,
       evidence_classification: offer.evidence_classification || (offer.status === 'AMAZON_LISTING_COMPATIBLE' ? 'AMAZON_LISTING_COMPATIBLE' : null),
+      // Phase 116 — the evidence route, its listing observation and the rule
+      // versions are part of the activation record. A later review can then see
+      // which route and which policy proved this offer.
+      evidence_route: offer.evidence_route || null,
+      evidence_route_label: offer.evidence_route_label || null,
+      matching_policy_version: offer.matching_policy_version || null,
+      listing_url: offer.listing_url || null,
+      listing_observed_at: offer.listing_observed_at || null,
+      listing_observation_source: offer.listing_observation_source || null,
+      listing_observation_reference: offer.listing_observation_reference || null,
+      independent_evidence_url: offer.independent_evidence_url || null,
+      independent_evidence_scope: offer.independent_evidence_scope || null,
+      independent_evidence_checked_at: offer.independent_evidence_checked_at || null,
+      delivery_destination_context: offer.delivery_destination_context || null,
+      evidence_provenance: (offer.evidence_provenance && typeof offer.evidence_provenance === 'object')
+        ? offer.evidence_provenance
+        : null,
       model_compatibility: offer.model_compatibility || null,
       seller_name: offer.seller_name || (mkt === 'amazon.de' && /sägenspezi/i.test(offer.product_title || '') ? 'Sägenspezi' : null),
       seller_id: offer.seller_id || (offer.seller_name === 'Sägenspezi' || /sägenspezi/i.test(offer.product_title || '') ? 'A1GMRJIURBAM28' : null),

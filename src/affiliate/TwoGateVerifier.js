@@ -22,6 +22,7 @@ import {
 } from './AmazonProductionOfferContract.js';
 import { validateGtin } from './GtinValidator.js';
 import { checkHistoricalMismatch } from './HistoricalMismatches.js';
+import { EVIDENCE_ROUTES, isDatedEvidence } from './AmazonMatchingPolicy.js';
 
 export const GATE_STATUSES = {
   PASS: 'PASS',
@@ -317,6 +318,10 @@ export class TwoGateVerifier {
       candidate.status === 'AMAZON_LISTING_COMPATIBLE' ||
       candidate.verification_status === 'AMAZON_LISTING_COMPATIBLE' ||
       candidate.evidence_type === 'AMAZON_LISTING_COMPATIBLE';
+    // Phase 116 — the declared evidence route. Only an offer that names its
+    // route must satisfy that route's own dating and listing conditions here;
+    // legacy records keep their existing separate-source requirement below.
+    const declaredRoute = typeof candidate.evidence_route === 'string' ? candidate.evidence_route : null;
 
     // 0. Public Display Block, Technical Conflict & Unproven Guard
     if (candidate.public_display_blocked === true) {
@@ -419,6 +424,11 @@ export class TwoGateVerifier {
             if (src && src.type === 'AMAZON_PRODUCT_PAGE' && typeof src.url === 'string') {
               if (!src.url.includes('amazon.nl') && !src.url.includes('amazon.de')) {
                 errors.push(`INVALID_AMAZON_EVIDENCE_URL: Source typed AMAZON_PRODUCT_PAGE must point to amazon.nl or amazon.de, found: "${src.url}"`);
+              } else if (declaredRoute === EVIDENCE_ROUTES.AMAZON_LISTING_COMPATIBLE
+                && candidate.marketplace
+                && !src.url.toLowerCase().includes(String(candidate.marketplace).toLowerCase())) {
+                // A listing on another marketplace never proves this offer.
+                errors.push(`LISTING_MARKETPLACE_MISMATCH: Source typed AMAZON_PRODUCT_PAGE points to "${src.url}", not to ${candidate.marketplace}.`);
               }
             }
           }
@@ -432,6 +442,24 @@ export class TwoGateVerifier {
                   errors.push(`ASIN_MISMATCH: Evidence source claims ASIN ${foundAsin}, which contradicts candidate ASIN ${candidate.asin}.`);
                 }
               }
+            }
+          }
+          // Phase 116 — a declared route must carry its own dated proof. A
+          // missing evidence date never becomes today's date.
+          if (declaredRoute === EVIDENCE_ROUTES.INDEPENDENT_ASIN_VERIFIED
+            && !isDatedEvidence(candidate.independent_evidence_checked_at)) {
+            errors.push('INDEPENDENT_EVIDENCE_UNDATED: Route A needs the recorded observation date of the independent ASIN relation.');
+          }
+          if (declaredRoute === EVIDENCE_ROUTES.AMAZON_LISTING_COMPATIBLE) {
+            if (!isDatedEvidence(candidate.listing_observed_at)) {
+              errors.push('LISTING_EVIDENCE_UNDATED: Route B needs the recorded observation date of the Amazon listing.');
+            }
+            const listingUrl = typeof candidate.listing_url === 'string' ? candidate.listing_url.trim() : '';
+            if (!listingUrl) {
+              errors.push(`LISTING_URL_MISSING: Route B needs the checkable Amazon listing URL of ASIN ${candidate.asin}.`);
+            } else if (candidate.marketplace
+              && !listingUrl.toLowerCase().includes(`www.${String(candidate.marketplace).toLowerCase()}/dp/${String(candidate.asin).toLowerCase()}`)) {
+              errors.push(`LISTING_URL_MISMATCH: Listing URL "${listingUrl}" does not point to ASIN ${candidate.asin} on ${candidate.marketplace}.`);
             }
           }
           if (errors.length === 0) {
@@ -589,16 +617,33 @@ export class TwoGateVerifier {
     const nonMarketplaceSourceEntries = sources.filter(s => s && typeof s.url === 'string' && /^https?:\/\//i.test(s.url) && s.claim && !isSelfReferentialMarketplaceUrl(s.url));
     const hasValidIndepUrl = typeof candidate.independent_evidence_url === 'string' && /^https?:\/\//i.test(candidate.independent_evidence_url) && !isSelfReferentialMarketplaceUrl(candidate.independent_evidence_url);
 
+    // Phase 116 — Route B accepts the dated capture of the Amazon listing itself
+    // as ASIN-bound product evidence. A marketplace page alone is still not
+    // enough: the listing must be dated, must name the exact part number and a
+    // physical product type, and every other Gate 2 check must pass. That
+    // requirement lives in the engine and in the route checks above; here the
+    // offer must show the recorded observation.
+    const listingEvidenceDated = isDatedEvidence(
+      (candidate.evidence_provenance && candidate.evidence_provenance.listing_observed_at)
+        || candidate.listing_observed_at
+    );
+    const routeBDeclared = declaredRoute === EVIDENCE_ROUTES.AMAZON_LISTING_COMPATIBLE;
+
     if (hasUntrustedUrl) {
       errors.push('One or more evidence sources point to an untrusted domain.');
-    } else if (nonMarketplaceUrls.length === 0) {
-      errors.push('SELF_CERTIFIED_INDEPENDENT_EVIDENCE_REJECTED: Independent evidence cannot consist solely of Amazon/eBay marketplace URLs.');
     } else if (isAmazonListingCompatible) {
-      if (checks.asin_product_identity_proof && (hasValidIndepUrl || nonMarketplaceSourceEntries.length > 0)) {
+      const independentOk = hasValidIndepUrl || nonMarketplaceSourceEntries.length > 0;
+      if (checks.asin_product_identity_proof && (independentOk || (routeBDeclared && listingEvidenceDated))) {
         checks.independent_sources_corroborated = true;
+      } else if (routeBDeclared) {
+        errors.push('LISTING_EVIDENCE_UNDATED: a Route B offer needs the recorded observation date of its Amazon listing.');
+      } else if (nonMarketplaceUrls.length === 0) {
+        errors.push('SELF_CERTIFIED_INDEPENDENT_EVIDENCE_REJECTED: Independent evidence cannot consist solely of Amazon/eBay marketplace URLs.');
       } else {
         errors.push('Missing verifiable non-marketplace independent evidence URL or claim.');
       }
+    } else if (nonMarketplaceUrls.length === 0) {
+      errors.push('SELF_CERTIFIED_INDEPENDENT_EVIDENCE_REJECTED: Independent evidence cannot consist solely of Amazon/eBay marketplace URLs.');
     } else if (sources.length > 0) {
       const validSources = sources.every(s => s && typeof s.url === 'string' && /^https?:\/\//i.test(s.url) && s.claim);
       if (validSources && (hasValidIndepUrl || nonMarketplaceSourceEntries.length > 0)) {

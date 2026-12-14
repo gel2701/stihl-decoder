@@ -46,16 +46,23 @@ import {
   selectNextCandidate
 } from './AmazonContinuousQueue.js';
 import { readAllAmazonSources, deriveBrandEvidence, isManufacturerBrandName } from './AmazonContinuousSources.js';
+import {
+  EVIDENCE_ROUTES,
+  EVIDENCE_RULES_VERSION,
+  MATCHING_POLICY_VERSION,
+  SUPPORTED_INDEPENDENT_EVIDENCE_SCOPE,
+  classifyEvidenceRoute,
+  isDatedEvidence,
+  routeFieldsForOffer,
+  titleMentionsPart as policyTitleMentionsPart
+} from './AmazonMatchingPolicy.js';
 
 /**
- * Wave 10C §7 — the version of the evidence rules. Every activation records it,
- * and an offer whose stored rules version is not the current one is never
- * activated: it is re-evaluated first.
+ * Phase 116 — the evidence rules and the matching policy live in one module.
+ * Every activation records both, and an offer whose stored rules version is not
+ * the current one is never activated: it is re-evaluated first.
  */
-export const EVIDENCE_RULES_VERSION = 'WAVE10C-2026-12-14';
-
-/** Only an explicit ASIN-to-part relation may support an independent identity claim. */
-export const SUPPORTED_INDEPENDENT_EVIDENCE_SCOPE = 'ASIN_PART_RELATION';
+export { EVIDENCE_RULES_VERSION, MATCHING_POLICY_VERSION, SUPPORTED_INDEPENDENT_EVIDENCE_SCOPE };
 
 const TAG_BY_MARKETPLACE = {
   'amazon.nl': 'AMAZON_ASSOCIATE_TAG_NL',
@@ -92,19 +99,15 @@ export function isActivationAllowed(env = process.env) {
 }
 
 /**
- * True when the title names an exact part number. The word boundary allows the
- * formatted and the unformatted form, and never accepts a partial number.
+ * True when the title names an exact part number. Delegates to the shared
+ * matching policy so the engine and the verifier use one definition.
  *
  * @param {string} text
  * @param {string} partNumber
  * @returns {boolean}
  */
 export function titleMentionsPart(text, partNumber) {
-  const value = typeof text === 'string' ? text : '';
-  const part = PartNormalizer.normalizePartNumber(partNumber);
-  if (!part || part.length !== 11) return false;
-  const pattern = new RegExp(`\\b${part.slice(0, 4)}\\s?-?\\s?${part.slice(4, 7)}\\s?-?\\s?${part.slice(7)}\\b`);
-  return pattern.test(value) || value.replace(/[^0-9]/g, '').includes(part);
+  return policyTitleMentionsPart(text, partNumber);
 }
 
 function partNumbersInText(text) {
@@ -153,6 +156,8 @@ function hasFreshDeDelivery(candidate, nowMs) {
 
 export function buildContinuousOffer(input) {
   const { candidate, brand, classification, partName, tag, now } = input;
+  const routeEvidence = input.routeEvidence || classifyEvidenceRoute(candidate);
+  const routeFields = routeFieldsForOffer(routeEvidence);
   const nowMs = Number(now) || Date.now();
   const formatted = `${candidate.part_number.slice(0, 4)} ${candidate.part_number.slice(4, 7)} ${candidate.part_number.slice(7)}`;
   const title = String(candidate.product_title || '').slice(0, 240);
@@ -161,12 +166,15 @@ export function buildContinuousOffer(input) {
   const independentUrl = candidate.independent_evidence_url || null;
   const shippingUrl = candidate.shipping_evidence_url || amazonUrl;
   const shippingCheckedAt = candidate.shipping_checked_at || candidate.checked_at || today(nowMs);
+  const observedAt = routeFields.listing_observed_at;
   const sources = [{
     type: 'AMAZON_PRODUCT_PAGE',
     url: amazonUrl,
     title: title.slice(0, 180) || `Amazon ${marketplace} listing ${candidate.asin}`,
-    claim: `De ${marketplace}-vermelding ${candidate.asin} noemt het exacte STIHL-onderdeelnummer ${formatted} in titel of omschrijving.`,
-    retrieved_at: candidate.checked_at || new Date(nowMs).toISOString()
+    claim: `De ${marketplace}-vermelding ${candidate.asin} noemt het exacte STIHL-onderdeelnummer ${formatted} in titel of omschrijving${observedAt ? ` (waargenomen ${observedAt})` : ''}.`,
+    // Phase 116 — the observation date of the listing is the recorded capture
+    // date. It is never replaced by today's date.
+    retrieved_at: observedAt
   }];
   if (independentUrl) {
     sources.push({
@@ -202,10 +210,22 @@ export function buildContinuousOffer(input) {
     package_quantity: candidate.package_quantity || 1,
     oem_brand_classification: classification,
     evidence_classification: 'AMAZON_LISTING_COMPATIBLE',
+    evidence_route: routeFields.evidence_route,
+    evidence_route_label: routeFields.evidence_route_label,
+    matching_policy_version: routeFields.matching_policy_version,
+    listing_url: routeFields.listing_url,
+    listing_observed_at: routeFields.listing_observed_at,
+    listing_observation_source: routeFields.listing_observation_source,
+    listing_observation_reference: routeFields.listing_observation_reference,
     model_compatibility: Array.isArray(candidate.model_compatibility) ? candidate.model_compatibility : null,
     compatibility_proof: `${marketplace}-vermelding ${candidate.asin} koppelt "${title.slice(0, 110)}" aan STIHL-onderdeel ${formatted}${partName ? ` (${partName})` : ''}.`,
     asin_product_identity_proof: `De ${marketplace}-productpagina ${candidate.asin} noemt het exacte onderdeelnummer ${formatted} in een controleerbare producttitel of omschrijving.`,
     independent_evidence_url: independentUrl,
+    // Phase 116 — the route's own evidence fields live on the offer as well, so
+    // Two-Gate and the registry can re-check the same facts.
+    independent_evidence_scope: candidate.independent_evidence_scope || null,
+    independent_evidence_checked_at: candidate.independent_evidence_checked_at || null,
+    delivery_destination_context: candidate.delivery_destination_context || null,
     evidence_provenance: {
       searched_part_number: candidate.searched_part_number || null,
       canonical_part_number: candidate.part_number,
@@ -220,6 +240,13 @@ export function buildContinuousOffer(input) {
       independent_evidence_checked_at: candidate.independent_evidence_checked_at || null,
       delivery_destination_context: candidate.delivery_destination_context || null,
       delivery_evidence_date: candidate.delivery_evidence_date || candidate.checked_at || null,
+      evidence_route: routeFields.evidence_route,
+      evidence_route_label: routeFields.evidence_route_label,
+      matching_policy_version: routeFields.matching_policy_version,
+      listing_url: routeFields.listing_url,
+      listing_observed_at: routeFields.listing_observed_at,
+      listing_observation_source: routeFields.listing_observation_source,
+      listing_observation_reference: routeFields.listing_observation_reference,
       rules_version: EVIDENCE_RULES_VERSION,
       rules_evaluated_at: new Date(nowMs).toISOString()
     },
@@ -460,35 +487,30 @@ export function evaluateAmazonCandidate(input) {
     }
   }
 
-  if (!candidate.independent_evidence_url) {
+  // Phase 116 — the practical matching policy. Two routes may prove the
+  // ASIN-bound product:
+  //   A: an independent source names this ASIN for this part (strongest);
+  //   B: the recorded, dated Amazon listing itself names the exact canonical
+  //      part number and a physical product type.
+  // A missing independent ASIN document is no longer a universal blocker; a
+  // missing observation date or an unnamed product type still is.
+  const routeEvidence = classifyEvidenceRoute(candidate);
+  if (routeEvidence.route === EVIDENCE_ROUTES.NEEDS_EVIDENCE) {
     return {
       status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
-      reasons: ['INDEPENDENT_ASIN_CORROBORATION_MISSING'],
+      reasons: [routeEvidence.reason],
       offer: null,
-      evidence: { title, brand, asin, marketplace }
+      evidence: {
+        evidence_route: routeEvidence.route,
+        listing_url: routeEvidence.listing.url,
+        listing_observed_at: routeEvidence.listing.observed_at,
+        independent_evidence_url: routeEvidence.independent.url,
+        independent_evidence_scope: routeEvidence.independent.scope
+      }
     };
   }
-  // Wave 10C §7 — fail closed on an unknown scope. Only the explicit
-  // ASIN_PART_RELATION scope supports the identity claim; PART_ONLY, a missing
-  // scope and any other value need evidence first.
-  const evidenceScope = String(candidate.independent_evidence_scope || '').toUpperCase();
-  if (evidenceScope !== SUPPORTED_INDEPENDENT_EVIDENCE_SCOPE) {
-    return {
-      status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
-      reasons: [evidenceScope === 'PART_ONLY' ? 'INDEPENDENT_ASIN_RELATION_UNSUPPORTED' : 'INDEPENDENT_EVIDENCE_SCOPE_UNKNOWN'],
-      offer: null,
-      evidence: { independent_evidence_url: candidate.independent_evidence_url, independent_evidence_scope: evidenceScope || null }
-    };
-  }
-  // Wave 10C §7 — no fallback to today's date: an undated document is not fresh evidence.
-  if (!Number.isFinite(Date.parse(String(candidate.independent_evidence_checked_at || '')))) {
-    return {
-      status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
-      reasons: ['INDEPENDENT_EVIDENCE_UNDATED'],
-      offer: null,
-      evidence: { independent_evidence_url: candidate.independent_evidence_url, independent_evidence_checked_at: candidate.independent_evidence_checked_at || null }
-    };
-  }
+  candidate.evidence_route = routeEvidence.route;
+  candidate.listing_observed_at = routeEvidence.listing.observed_at;
 
   const partEntry = PartCatalogResolver.resolvePartNumber(partNumber);
   const partName = partEntry?.part_name || partEntry?.name || null;
@@ -498,6 +520,7 @@ export function evaluateAmazonCandidate(input) {
     classification,
     partName,
     tag,
+    routeEvidence,
     now: nowMs
   });
   const gate = TwoGateVerifier.verifyOffer(offer);
@@ -516,7 +539,15 @@ export function evaluateAmazonCandidate(input) {
     status: AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION,
     reasons: [],
     offer,
-    evidence: { part_name: partName, oem_brand_classification: classification, gate1: gate.gate1.checks, gate2: gate.gate2.checks }
+    evidence: {
+      part_name: partName,
+      oem_brand_classification: classification,
+      evidence_route: routeEvidence.route,
+      gateway: routeEvidence.label,
+      listing_observed_at: routeEvidence.listing.observed_at,
+      gate1: gate.gate1.checks,
+      gate2: gate.gate2.checks
+    }
   };
 }
 
@@ -579,11 +610,26 @@ export function activateContinuousOffer(options) {
   if (provenance.rules_version !== EVIDENCE_RULES_VERSION) {
     return { status: AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, reasons: ['EVIDENCE_RULES_VERSION_STALE'], activation: null };
   }
-  if (provenance.independent_evidence_scope !== SUPPORTED_INDEPENDENT_EVIDENCE_SCOPE) {
-    return { status: AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, reasons: ['INDEPENDENT_EVIDENCE_SCOPE_UNKNOWN'], activation: null };
-  }
-  if (!Number.isFinite(Date.parse(String(provenance.independent_evidence_checked_at || '')))) {
-    return { status: AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, reasons: ['INDEPENDENT_EVIDENCE_UNDATED'], activation: null };
+  // Phase 116 — the activation route must be one of the two allowed routes, and
+  // its own dating condition must hold. Route B never needs an independent ASIN
+  // document; Route A always needs a dated ASIN-to-part relation.
+  const route = provenance.evidence_route || offer?.evidence_route || null;
+  if (route === EVIDENCE_ROUTES.INDEPENDENT_ASIN_VERIFIED) {
+    if (provenance.independent_evidence_scope !== SUPPORTED_INDEPENDENT_EVIDENCE_SCOPE) {
+      return { status: AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, reasons: ['INDEPENDENT_EVIDENCE_SCOPE_UNKNOWN'], activation: null };
+    }
+    if (!isDatedEvidence(provenance.independent_evidence_checked_at)) {
+      return { status: AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, reasons: ['INDEPENDENT_EVIDENCE_UNDATED'], activation: null };
+    }
+  } else if (route === EVIDENCE_ROUTES.AMAZON_LISTING_COMPATIBLE) {
+    if (!isDatedEvidence(provenance.listing_observed_at)) {
+      return { status: AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, reasons: ['LISTING_EVIDENCE_UNDATED'], activation: null };
+    }
+    if (!provenance.listing_url) {
+      return { status: AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, reasons: ['LISTING_URL_MISSING'], activation: null };
+    }
+  } else {
+    return { status: AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, reasons: ['EVIDENCE_ROUTE_UNSUPPORTED'], activation: null };
   }
   const registry = options.registry || new VerifiedOfferRegistry({
     productionActivationAllowed: true,

@@ -288,16 +288,35 @@ test('Wave 10B §8 Problem C: amazon.de delivery facts never prove the other cou
   assert.equal(refused.ships_to_nl, false);
 });
 
-test('Wave 10B §8 Problem B: part-level independent evidence does not prove an ASIN relation', () => {
+test('Wave 10B §8 Problem B: part-level evidence is never upgraded to an ASIN relation', () => {
   const fixture = archiveFixture({ withMpn: true, independentAsin: null, deliveryBlock: 'Bezorgen in Nederland' });
   try {
     const candidate = readEvidenceArchiveSource({ root: fixture.root, phases: ['phase999'] }).candidates[0];
     assert.equal(candidate.independent_evidence_scope, 'PART_ONLY');
     const result = evaluateAmazonCandidate({ candidate, env: ENV, now: NOW.getTime() });
-    assert.equal(result.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
-    assert.ok(result.reasons.includes('INDEPENDENT_ASIN_RELATION_UNSUPPORTED'), result.reasons.join('; '));
+    // Phase 116: the candidate is decided by the dated listing capture (Route B).
+    // The stored source scope stays PART_ONLY and is never presented as an ASIN
+    // relation.
+    assert.equal(result.status, AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, result.reasons.join('; '));
+    assert.equal(result.evidence.evidence_route, 'AMAZON_LISTING_COMPATIBLE');
+    assert.equal(result.offer.evidence_provenance.independent_evidence_scope, 'PART_ONLY');
+    assert.equal(result.offer.listing_observed_at, '2026-12-13T10:00:00Z');
   } finally {
     fixture.cleanup();
+  }
+
+  const undated = archiveFixture({ withMpn: true, independentAsin: null, deliveryBlock: 'Bezorgen in Nederland' });
+  try {
+    const file = path.join(undated.root, 'output', 'phase999', 'product_checks_amazon_nl.json');
+    const checks = JSON.parse(fs.readFileSync(file, 'utf8'));
+    delete checks[0].checked_at;
+    fs.writeFileSync(file, JSON.stringify(checks));
+    const candidate = readEvidenceArchiveSource({ root: undated.root, phases: ['phase999'] }).candidates[0];
+    const result = evaluateAmazonCandidate({ candidate, env: ENV, now: NOW.getTime() });
+    assert.equal(result.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
+    assert.ok(result.reasons.includes('LISTING_EVIDENCE_UNDATED'), result.reasons.join('; '));
+  } finally {
+    undated.cleanup();
   }
 
   const bound = archiveFixture({ withMpn: true, independentAsin: 'B0ARCHIVE1' });
