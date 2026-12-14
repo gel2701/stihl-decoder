@@ -578,6 +578,12 @@ test('the owner release activates only the listed candidates and only once', asy
     assert.equal(second.activated, 0);
     assert.equal(second.already_active, 1);
     assert.equal(JSON.parse(fs.readFileSync(workspace.overlayPath, 'utf8')).offers.length, 1);
+
+    // The bookkeeping keeps the offer it proved: it is ACTIVE, not "kept from
+    // the committed baseline".
+    const queue = loadAmazonQueue(workspace.queuePath);
+    const item = Object.values(queue.items).find(entry => entry.asin === ASIN);
+    assert.equal(item.status, AMAZON_QUEUE_STATUSES.ACTIVE);
   } finally {
     workspace.cleanup();
   }

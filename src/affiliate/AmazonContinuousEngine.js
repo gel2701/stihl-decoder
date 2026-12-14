@@ -672,6 +672,8 @@ export async function runReleasedActivation(options = {}) {
   // The explicit release is the authorisation for this bounded batch. The
   // automatic scheduler keeps its own environment gate and stays off.
   const activationEnv = { ...env, AMAZON_CONTINUOUS_ACTIVATION_ENABLED: 'true' };
+  const overlayKey = offer => `${offer.part_number}|${offer.marketplace}|${offer.asin}`;
+  const overlayKeys = new Set(readActiveOverlay(overlayPath).map(overlayKey));
   const results = [];
   for (const candidate of release.candidates) {
     const evaluation = evaluateAmazonCandidate({ candidate, registry, env, now: nowMs });
@@ -695,8 +697,20 @@ export async function runReleasedActivation(options = {}) {
     if (!options.dryRun) {
       const key = candidateKey(candidate);
       if (key && !queue.items[key]) enqueueCandidate(queue, candidate, { source: 'OWNER_RELEASE', now: nowMs });
+      if (key && outcome.status === AMAZON_QUEUE_STATUSES.ACTIVE) overlayKeys.add(key);
       if (key && queue.items[key]) {
-        recordCandidateResult(queue, key, outcome, { now: nowMs, by: `owner_release:${release.approval_id}` });
+        // An offer that this release already proved ACTIVE stays ACTIVE. A
+        // repeated run must not relabel it as ALREADY_ACTIVE, because
+        // ALREADY_ACTIVE means "kept from the committed baseline".
+        if (outcome.status === AMAZON_QUEUE_STATUSES.ALREADY_ACTIVE && overlayKeys.has(key)) {
+          queue.items[key] = {
+            ...queue.items[key],
+            status: AMAZON_QUEUE_STATUSES.ACTIVE,
+            updated_at: new Date(nowMs).toISOString()
+          };
+        } else {
+          recordCandidateResult(queue, key, outcome, { now: nowMs, by: `owner_release:${release.approval_id}` });
+        }
       }
     }
   }
