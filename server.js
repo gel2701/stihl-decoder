@@ -32,7 +32,13 @@ import { PartNormalizer } from './src/parts/PartNormalizer.js';
 import { renderGuidePageHtml } from './src/components/GuidePageTemplate.js';
 import { renderRepairFinderHtml } from './src/components/RepairFinderTemplate.js';
 import { renderRepairAuthorityPageHtml } from './src/components/RepairAuthorityPageTemplate.js';
-import { findRepairAuthorityEntryByNlPath, findRepairAuthorityEntryByDePath } from './src/repair/RepairAuthorityCatalog.js';
+import { findRepairAuthorityEntryByNlPath, findRepairAuthorityEntryByDePath, getRepairAuthorityEntriesForModel } from './src/repair/RepairAuthorityCatalog.js';
+import { resolveTechnicalFields } from './src/TechnicalFieldResolver.js';
+import { buildRepairToPartsLinks } from './src/RepairToPartsIntelligence.js';
+import { buildRepairSymptomDiagnostics } from './src/RepairSymptomIntelligence.js';
+import { SERVICE_KITS_REGISTRY } from './src/data/serviceKitsRegistry.js';
+import { getPartAffiliateOffers } from './src/search/IntelligentPartsSearchEngine.js';
+import { partitionOffersForMarket, sortOffersForMarket, validateMarketAffiliateUrl } from './src/affiliate/MarketContext.js';
 import { generateSitemapXml, generateSitemapIndexXml, generateNlSitemapXml, generateDeSitemapXml, generateRobotsTxt } from './src/components/SitemapGenerator.js';
 import { generateSeoAuditReport } from './src/components/SeoAuditEngine.js';
 import { renderInternalQualityDashboardHtml } from './src/components/InternalQualityDashboardTemplate.js';
@@ -226,6 +232,8 @@ const PUBLIC_EXACT_FILES = new Set([
   '/src/modelRelationships.js',
   '/src/ModelFamilyDriveRegistry.js',
   '/src/ModelMachineEligibilityRegistry.js',
+  '/src/passport/PassportMaintenanceIntelligence.js',
+  '/src/passport/PurchaseProofParser.js',
   '/src/utils/qrCode.js'
 ]);
 
@@ -1517,6 +1525,234 @@ const server = http.createServer(async (req, res) => {
       success: false,
       error: 'REDIRECT_DISABLED',
       message: 'Intermediate affiliate redirecting is disabled for Amazon Associates compliance. Outbound affiliate navigation must use direct links.'
+    }));
+    return;
+  }
+
+  // 5d. REST API: POST /api/telemetry/event (Wave 9D/9E Privacy-Friendly Retention Telemetry — Zero PII)
+  if (pathname === '/api/telemetry/event') {
+    if (req.method === 'OPTIONS') {
+      res.writeHead(204, {
+        'Allow': 'POST, OPTIONS',
+        'Access-Control-Allow-Methods': 'POST, OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type'
+      });
+      res.end();
+      return;
+    }
+
+    if (req.method !== 'POST') {
+      res.writeHead(405, { 'Content-Type': 'application/json', 'Allow': 'POST' });
+      res.end(JSON.stringify({ success: false, error: 'METHOD_NOT_ALLOWED' }));
+      return;
+    }
+
+    if (!isSameOriginRequest(req)) {
+      res.writeHead(403, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: 'FORBIDDEN_ORIGIN' }));
+      return;
+    }
+
+    if (checkAffiliateRateLimit(req)) {
+      res.writeHead(429, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: 'RATE_LIMITED' }));
+      return;
+    }
+
+    let bodyStr = '';
+    req.on('data', chunk => {
+      bodyStr += chunk;
+      if (bodyStr.length > 4096) req.destroy();
+    });
+
+    req.on('end', () => {
+      let data = {};
+      try {
+        if (bodyStr) data = JSON.parse(bodyStr);
+      } catch {}
+
+      if (!hasAffiliateConsentCookie(req)) {
+        res.writeHead(202, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: true, recorded: false }));
+        return;
+      }
+
+      const ALLOWED_CLIENT_RETENTION_EVENTS = new Set([
+        EVENT_TYPES.MACHINE_ADDED,
+        EVENT_TYPES.PASSPORT_VIEW,
+        EVENT_TYPES.PASSPORT_STARTED,
+        EVENT_TYPES.PASSPORT_CREATED,
+        EVENT_TYPES.PASSPORT_EXPORTED,
+        EVENT_TYPES.MAINTENANCE_ADDED,
+        EVENT_TYPES.MAINTENANCE_PLAN_CREATED,
+        EVENT_TYPES.MAINTENANCE_COMPLETED,
+        EVENT_TYPES.REPAIR_HISTORY_SAVED,
+        EVENT_TYPES.MAINTENANCE_PART_CLICK,
+        EVENT_TYPES.RETURNING_VISITOR
+      ]);
+
+      const rawType = String(data.event_type || data.eventType || '').trim().toLowerCase();
+      if (!ALLOWED_CLIENT_RETENTION_EVENTS.has(rawType)) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: 'INVALID_EVENT_TYPE' }));
+        return;
+      }
+
+      const ua = req.headers['user-agent'] || '';
+      const automation = detectAutomatedClient({ userAgent: ua, visibilityState: data.visibility_state || 'visible' });
+      const automationReason = automation.automated ? automation.reasons.join('+') : null;
+      const isTestEvent = automation.automated || (process.env.NODE_ENV === 'test' && data.is_test === 1);
+      const isMobileUa = /mobile|android|iphone|ipad|ipod|blackberry|opera mini|iemobile/i.test(ua);
+      const deviceType = isMobileUa ? 'mobile' : 'desktop';
+      const visitorGeo = extractCoarseVisitorCountry(req);
+      const eventPagePath = typeof data.page_path === 'string' && data.page_path.startsWith('/')
+        ? data.page_path.slice(0, 120)
+        : '/';
+      const eventSiteLang = siteLanguageForPath(eventPagePath);
+      const cleanModelSlug = typeof data.model_slug === 'string' && /^[a-z0-9-]{2,64}$/i.test(data.model_slug.trim())
+        ? data.model_slug.trim().toLowerCase()
+        : null;
+      const cleanPartNum = typeof data.part_number === 'string'
+        ? PartNormalizer.normalizePartNumber(data.part_number)
+        : null;
+
+      // Zero PII: strip serial numbers, freeform notes, receipt text, names, emails.
+      logStihlEvent(rawType, {
+        model_slug: cleanModelSlug,
+        part_number: cleanPartNum,
+        provider: typeof data.provider === 'string' ? data.provider.trim().slice(0, 24).toLowerCase() : null,
+        marketplace: typeof data.marketplace === 'string' ? data.marketplace.trim().slice(0, 32).toLowerCase() : null,
+        page_path: eventPagePath,
+        source_page: typeof data.source_page === 'string' && data.source_page.startsWith('/') ? data.source_page.slice(0, 120) : eventPagePath,
+        section_context: typeof data.section_context === 'string' ? data.section_context.trim().slice(0, 64) : null,
+        action_context: typeof data.action_context === 'string' ? data.action_context.trim().slice(0, 64) : null,
+        has_official_intervals: typeof data.has_official_intervals === 'boolean' ? data.has_official_intervals : undefined,
+        site_language: eventSiteLang,
+        market: eventSiteLang === 'de-DE' ? 'DE' : 'NL',
+        locale: eventSiteLang,
+        visitor_country: visitorGeo.country,
+        visitor_country_source: visitorGeo.source,
+        device_type: deviceType,
+        is_mobile: deviceType === 'mobile',
+        automation_reason: automationReason
+      }, ua, isTestEvent);
+
+      res.writeHead(202, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: true, recorded: true }));
+    });
+    return;
+  }
+
+  // 5e. REST API: GET /api/passport/model-intelligence (Read-only model maintenance, repair & Two-Gate market offers)
+  if (pathname === '/api/passport/model-intelligence' && req.method === 'GET') {
+    const rawSlug = String(urlObj.searchParams.get('slug') || '').trim().toLowerCase();
+    const market = String(urlObj.searchParams.get('market') || 'NL').trim().toUpperCase() === 'DE' ? 'DE' : 'NL';
+    const locale = market === 'DE' ? 'de-DE' : 'nl-NL';
+    const allModels = Array.isArray(database?.models) ? database.models : [];
+    const selectedModel = allModels.find((m) => {
+      const slug = String(m.slug || m.id || '').replace(/_/g, '-').toLowerCase();
+      const nameSlug = String(m.model_name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      return slug === rawSlug || nameSlug === rawSlug;
+    }) || null;
+
+    if (!selectedModel) {
+      res.writeHead(404, { 'Content-Type': 'application/json; charset=UTF-8', 'X-Robots-Tag': 'noindex, nofollow' });
+      res.end(JSON.stringify({ success: false, error: 'MODEL_NOT_FOUND' }));
+      return;
+    }
+
+    const selectedSlug = String(selectedModel.slug || String(selectedModel.id || '').replace(/_/g, '-')).toLowerCase();
+    const resolvedFields = resolveTechnicalFields({
+      exactModelObj: selectedModel,
+      model_slug: selectedSlug,
+      model: selectedModel.model_name,
+      baseModel: selectedModel.model_name,
+      resolvedModel: selectedModel.model_name,
+      identityStatus: 'MODEL_CONFIRMED',
+      category: selectedModel.category
+    }, database);
+
+    const offerLookup = (partNumber, partName) => {
+      const multi = getPartAffiliateOffers(partNumber, partName, { market });
+      const candidates = Array.isArray(multi?.direct_offers) ? multi.direct_offers : [];
+      const valid = candidates.filter((o) => o && o.url && validateMarketAffiliateUrl(o.url, market).valid);
+      return sortOffersForMarket(partitionOffersForMarket(valid, market).direct_offers, market);
+    };
+
+    const selectedSections = PartCatalogResolver.getSectionsForModel(selectedModel, null, null, database);
+    const repairToParts = buildRepairToPartsLinks({
+      slug: selectedSlug,
+      technicalSpecs: resolvedFields?.technicalSpecs,
+      database,
+      modelSections: selectedSections,
+      offerLookup,
+      locale
+    });
+
+    const symptomDiagnostics = buildRepairSymptomDiagnostics({
+      model: selectedModel,
+      technicalSpecs: resolvedFields?.technicalSpecs,
+      repairIntelligence: resolvedFields?.repairIntelligence || {},
+      repairToParts,
+      locale
+    });
+
+    const rawKits = Array.isArray(SERVICE_KITS_REGISTRY?.by_model_slug?.[selectedSlug])
+      ? SERVICE_KITS_REGISTRY.by_model_slug[selectedSlug]
+      : [];
+    const serviceKits = rawKits.map((k) => {
+      const kitOffers = k.part_number ? offerLookup(k.part_number, k.title || '') : [];
+      const looseParts = Array.isArray(k.loose_parts)
+        ? k.loose_parts.slice(0, 6).map((lp) => ({
+            part_number: lp.part_number,
+            part_name: lp.part_name,
+            role: lp.role,
+            available_offers: lp.part_number ? offerLookup(lp.part_number, lp.part_name || '') : []
+          }))
+        : [];
+      return {
+        kit_number: k.kit_number,
+        part_number: k.part_number,
+        part_number_formatted: k.part_number_formatted,
+        title: k.title,
+        contents: Array.isArray(k.contents) ? k.contents : [],
+        revision_restrictions: Array.isArray(k.revision_restrictions) ? k.revision_restrictions : [],
+        official_source_url: k.official_source_url || null,
+        available_offers: kitOffers,
+        loose_parts: looseParts
+      };
+    });
+
+    const authorityGuides = getRepairAuthorityEntriesForModel(selectedSlug).map((entry) => ({
+      id: entry.id,
+      title: market === 'DE' ? entry.deH1 : entry.nlH1,
+      path: market === 'DE' ? entry.dePath : entry.nlPath
+    }));
+
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=UTF-8',
+      'Cache-Control': 'public, max-age=300',
+      'X-Robots-Tag': 'noindex, nofollow'
+    });
+    res.end(JSON.stringify({
+      success: true,
+      market,
+      locale,
+      model_slug: selectedSlug,
+      model_name: selectedModel.model_name,
+      category: selectedModel.category,
+      driveClassification: resolvedFields?.driveClassification || null,
+      technicalSpecs: resolvedFields?.technicalSpecs || {},
+      repairIntelligence: resolvedFields?.repairIntelligence || {},
+      repairLinks: Array.isArray(repairToParts?.links) ? repairToParts.links : [],
+      repairSymptoms: Array.isArray(symptomDiagnostics?.symptoms) ? symptomDiagnostics.symptoms : [],
+      serviceKits,
+      authorityGuides,
+      modelHref: market === 'DE' ? `/de/modell/${selectedSlug}/` : `/stihl/${selectedSlug}/`,
+      partsHref: market === 'DE' ? `/de/ersatzteile/${selectedSlug}/` : `/onderdelen/${selectedSlug}/`,
+      repairFinderHref: market === 'DE'
+        ? `/de/stoerungen/?modell=${encodeURIComponent(selectedSlug)}`
+        : `/storingen/?model=${encodeURIComponent(selectedSlug)}`
     }));
     return;
   }

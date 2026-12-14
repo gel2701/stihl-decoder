@@ -26,11 +26,26 @@ export const MAX_BACKUP_BYTES = 1024 * 1024; // 1 MB
 export const MAX_DOSSIERS = 100;
 export const MAX_EVENTS_PER_DOSSIER = 100;
 export const MAX_REMINDERS_PER_DOSSIER = 50;
+export const MAX_REPAIRS_PER_DOSSIER = 50;
+export const MAX_DOCUMENTS_PER_DOSSIER = 10;
 export const MAX_NICKNAME_LENGTH = 50;
 export const MAX_LABEL_LENGTH = 100;
 export const MAX_NOTE_LENGTH = 500;
 
 export const MIN_CALENDAR_YEAR = 1900;
+
+export const USAGE_INTENSITIES = Object.freeze({
+  HOBBY: 'HOBBY',
+  REGULAR: 'REGULAR',
+  PRO: 'PRO'
+});
+
+export const REPAIR_RECORD_STATUSES = Object.freeze({
+  OPEN: 'OPEN',
+  IN_PROGRESS: 'IN_PROGRESS',
+  RESOLVED: 'RESOLVED',
+  UNRESOLVED: 'UNRESOLVED'
+});
 
 export const BUILD_YEAR_SOURCES = Object.freeze({
   OWNER_DECLARED: 'OWNER_DECLARED',
@@ -90,6 +105,122 @@ export const REMINDER_STATES = Object.freeze({
   VERLOPEN: 'VERLOPEN',
   AFGEROND: 'AFGEROND'
 });
+
+export function normalizeCostEur(value) {
+  if (value === null || value === undefined || String(value).trim() === '') return null;
+  const num = Number(String(value).replace(',', '.'));
+  if (!Number.isFinite(num) || num < 0 || num > 100000) return null;
+  return Number(num.toFixed(2));
+}
+
+export function normalizeOperatingHours(value) {
+  if (value === null || value === undefined || String(value).trim() === '') return null;
+  const num = Number(String(value).replace(',', '.'));
+  if (!Number.isFinite(num) || num < 0 || num > 100000) return null;
+  return Number(num.toFixed(1));
+}
+
+export function normalizeUsageIntensity(value) {
+  const s = String(value || '').trim().toUpperCase();
+  if (s === USAGE_INTENSITIES.HOBBY || s === USAGE_INTENSITIES.REGULAR || s === USAGE_INTENSITIES.PRO) {
+    return s;
+  }
+  return null;
+}
+
+export function sanitizePartsReplacedList(parts) {
+  if (!Array.isArray(parts)) return [];
+  const out = [];
+  for (const item of parts.slice(0, 10)) {
+    if (!item || typeof item !== 'object') continue;
+    const pn = String(item.part_number || item.partNumber || '').trim().slice(0, 24);
+    const name = String(item.part_name || item.partName || '').trim().slice(0, 100);
+    if (!pn && !name) continue;
+    out.push({
+      part_number: pn || null,
+      part_name: name || pn
+    });
+  }
+  return out;
+}
+
+export function sanitizeDocumentsList(docs) {
+  if (!Array.isArray(docs)) return [];
+  const allowedTypes = new Set(['MANUAL', 'PURCHASE_PROOF', 'INVOICE', 'OTHER']);
+  return docs.slice(0, MAX_DOCUMENTS_PER_DOSSIER)
+    .filter((d) => d && typeof d === 'object' && String(d.title || '').trim())
+    .map((d) => ({
+      id: d.id ? String(d.id).slice(0, 48) : ('doc_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 7)),
+      title: String(d.title || '').trim().slice(0, 120),
+      doc_type: allowedTypes.has(String(d.doc_type || '').toUpperCase()) ? String(d.doc_type).toUpperCase() : 'OTHER',
+      date: typeof d.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d.date.trim()) ? d.date.trim() : null,
+      url_or_note: d.url_or_note ? String(d.url_or_note).trim().slice(0, 300) : null,
+      source: d.source ? String(d.source).trim().slice(0, 40) : 'USER_PROVIDED'
+    }));
+}
+
+export function sanitizePurchaseProofRecord(proof) {
+  if (!proof || typeof proof !== 'object') return null;
+  const extractedDate = typeof proof.extracted_purchase_date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(proof.extracted_purchase_date.trim())
+    ? proof.extracted_purchase_date.trim()
+    : null;
+  return {
+    proof_id: proof.proof_id ? String(proof.proof_id).slice(0, 48) : ('proof_' + Date.now().toString(36)),
+    extracted_model: proof.extracted_model ? String(proof.extracted_model).trim().slice(0, 80) : null,
+    extracted_serial_masked: proof.extracted_serial_masked ? String(proof.extracted_serial_masked).trim().slice(0, 30) : null,
+    extracted_purchase_date: extractedDate,
+    extracted_purchase_year: normalizeCalendarYear(proof.extracted_purchase_year ?? (extractedDate ? extractedDate.slice(0, 4) : null)),
+    masked_summary: proof.masked_summary ? String(proof.masked_summary).trim().slice(0, 260) : null,
+    confirmation_status: proof.confirmation_status === 'USER_CONFIRMED' ? 'USER_CONFIRMED' : 'PENDING',
+    central_db_permission: Boolean(proof.central_db_permission),
+    // Aankoopbewijs verhoogt NOOIT de officiële STIHL-serienummerstatus.
+    official_serial_verified: false,
+    recorded_at: proof.recorded_at || new Date().toISOString()
+  };
+}
+
+export function sanitizeRepairRecord(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const statusRaw = String(raw.status || REPAIR_RECORD_STATUSES.OPEN).trim().toUpperCase();
+  const status = REPAIR_RECORD_STATUSES[statusRaw] || REPAIR_RECORD_STATUSES.OPEN;
+  const cleanText = (val, maxLen) => (val ? String(val).trim().slice(0, maxLen) : null);
+  const cleanStrArr = (arr, maxItems = 8, maxLen = 180) =>
+    Array.isArray(arr) ? arr.slice(0, maxItems).map((s) => String(s || '').trim().slice(0, maxLen)).filter(Boolean) : [];
+  const dateStr = (typeof raw.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.date.trim()))
+    ? raw.date.trim()
+    : getLocalTodayString();
+  return {
+    id: raw.id ? String(raw.id).slice(0, 48) : ('rep_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 7)),
+    date: dateStr,
+    status,
+    symptom_id: cleanText(raw.symptom_id || raw.symptomId, 60),
+    symptom_title: cleanText(raw.symptom_title || raw.symptomTitle, 140) || 'Storing / reparatie',
+    checks_performed: cleanStrArr(raw.checks_performed || raw.checksPerformed, 10, 200),
+    // Mogelijke oorzaken blijven expliciet gescheiden van door gebruiker bevestigde oorzaak.
+    possible_causes: cleanStrArr(raw.possible_causes || raw.possibleCauses, 10, 200),
+    confirmed_cause: cleanText(raw.confirmed_cause || raw.confirmedCause, 240),
+    parts_replaced: sanitizePartsReplacedList(raw.parts_replaced || raw.partsReplaced),
+    cost_eur: normalizeCostEur(raw.cost_eur ?? raw.costEur),
+    outcome: cleanText(raw.outcome, 240),
+    updated_at: raw.updated_at || new Date().toISOString()
+  };
+}
+
+export function calculateDossierTotalCostEur(dossier) {
+  if (!dossier || typeof dossier !== 'object') return 0;
+  let total = 0;
+  const events = Array.isArray(dossier?.maintenance?.events) ? dossier.maintenance.events : [];
+  for (const ev of events) {
+    const c = normalizeCostEur(ev?.cost_eur);
+    if (c !== null) total += c;
+  }
+  const repairs = Array.isArray(dossier?.repairs) ? dossier.repairs : [];
+  for (const rep of repairs) {
+    const c = normalizeCostEur(rep?.cost_eur);
+    if (c !== null) total += c;
+  }
+  return Number(total.toFixed(2));
+}
 
 /**
  * Strict calendar date validator. Accepts actual calendar dates in YYYY-MM-DD format.
@@ -390,6 +521,15 @@ export function createDossierObject({
   nickname = null,
   purchaseYear = null,
   purchase_year = null,
+  purchaseDate = null,
+  purchase_date = null,
+  usageIntensity = null,
+  usage_intensity = null,
+  operatingHours = null,
+  operating_hours = null,
+  documents = [],
+  purchaseProof = null,
+  purchase_proof = null,
   lastServiceDate = null,
   last_service_date = null,
   maintenance = null,
@@ -429,6 +569,7 @@ export function createDossierObject({
   notes = [],
   events = [],
   reminders = [],
+  repairs = [],
   createdAt = new Date().toISOString()
 }) {
   const mSlug = modelSlug || model_slug;
@@ -436,7 +577,13 @@ export function createDossierObject({
   const idStatus = identityStatus || identity_status || IDENTITY_STATUSES.MODEL_CONFIRMED;
   const idSource = identitySource || identity_source;
   const sNum = serialNumber != null ? serialNumber : serial_number;
-  const pYear = purchaseYear != null ? purchaseYear : purchase_year;
+  const pDateRaw = purchaseDate != null ? purchaseDate : purchase_date;
+  const cleanPurchaseDate = (pDateRaw && isValidCalendarDate(String(pDateRaw).trim())) ? String(pDateRaw).trim() : null;
+  const pYear = purchaseYear != null ? purchaseYear : (purchase_year != null ? purchase_year : (cleanPurchaseDate ? cleanPurchaseDate.slice(0, 4) : null));
+  const cleanUsageIntensity = normalizeUsageIntensity(usageIntensity != null ? usageIntensity : usage_intensity);
+  const cleanOperatingHours = normalizeOperatingHours(operatingHours != null ? operatingHours : operating_hours);
+  const cleanDocuments = sanitizeDocumentsList(documents);
+  const cleanPurchaseProof = sanitizePurchaseProofRecord(purchaseProof != null ? purchaseProof : purchase_proof);
   const oYear = ownerDeclaredYear != null ? ownerDeclaredYear : owner_declared_year;
   const bYearRaw = buildYear != null ? buildYear : (build_year != null ? build_year : oYear);
   const vBuildRaw = verifiedBuildYear != null ? verifiedBuildYear : verified_build_year;
@@ -509,6 +656,11 @@ export function createDossierObject({
     };
   });
 
+  const cleanRepairs = (Array.isArray(repairs) ? repairs : [])
+    .slice(0, MAX_REPAIRS_PER_DOSSIER)
+    .map(sanitizeRepairRecord)
+    .filter(Boolean);
+
   const dossier = {
     schema_version: DOSSIER_SCHEMA_VERSION_V2,
     dossier_id: newId,
@@ -534,6 +686,11 @@ export function createDossierObject({
       nickname: cleanNickname || null,
       condition: cleanCondition || null,
       purchase_year: cleanYear,
+      purchase_date: cleanPurchaseDate,
+      usage_intensity: cleanUsageIntensity,
+      operating_hours: cleanOperatingHours,
+      documents: cleanDocuments,
+      purchase_proof: cleanPurchaseProof,
       owner_declared_year: cleanOwnerYear,
       build_year_source: cleanOwnerYear ? BUILD_YEAR_SOURCES.OWNER_DECLARED : null,
       verified_build_year: cleanVerifiedBuildYear,
@@ -550,6 +707,7 @@ export function createDossierObject({
       events: Array.isArray(events) ? events.slice(0, MAX_EVENTS_PER_DOSSIER) : [],
       reminders: Array.isArray(reminders) ? reminders.slice(0, MAX_REMINDERS_PER_DOSSIER) : []
     },
+    repairs: cleanRepairs,
     share: share && typeof share === 'object' ? { ...share } : null,
     created_at: createdAt,
     updated_at: createdAt
@@ -563,7 +721,7 @@ export function createDossierObject({
 
 /**
  * Decorates a dossier object with read-time convenience aliases.
- * Source of truth remains strictly nested under identity, machine, maintenance.
+ * Source of truth remains strictly nested under identity, machine, maintenance, repairs.
  */
 function decorateDossierAliases(d) {
   d.id = d.dossier_id;
@@ -587,6 +745,11 @@ function decorateDossierAliases(d) {
   d.condition = d.machine.condition || null;
   ensureMachineYearFields(d.machine);
   d.purchase_year = d.machine.purchase_year;
+  d.purchase_date = d.machine.purchase_date || null;
+  d.usage_intensity = d.machine.usage_intensity || null;
+  d.operating_hours = d.machine.operating_hours ?? null;
+  d.documents = Array.isArray(d.machine.documents) ? d.machine.documents : [];
+  d.purchase_proof = d.machine.purchase_proof || null;
   d.owner_declared_year = d.machine.owner_declared_year || null;
   d.build_year = d.machine.owner_declared_year || null;
   d.build_year_source = d.machine.build_year_source || null;
@@ -604,6 +767,8 @@ function decorateDossierAliases(d) {
   d.notes = d.maintenance.notes;
   d.events = d.maintenance.events;
   d.reminders = d.maintenance.reminders;
+  d.repairs = Array.isArray(d.repairs) ? d.repairs : [];
+  d.total_cost_eur = calculateDossierTotalCostEur(d);
   return d;
 }
 
@@ -783,60 +948,7 @@ export function saveDossier(dossier, customStorage = null) {
     const index = existing.findIndex((d) => d.dossier_id === dossier.dossier_id || d.id === dossier.dossier_id);
 
     // Prepare clean canonical object to save (strip top-level aliases to prevent diverging duplicate truth)
-    const cleanToSave = {
-      schema_version: DOSSIER_SCHEMA_VERSION_V2,
-      dossier_id: dossier.dossier_id,
-      id: dossier.dossier_id,
-      identity: {
-        model_slug: dossier.identity.model_slug,
-        model_name: dossier.identity.model_name,
-        variant: dossier.identity.variant || null,
-        variant_unconfirmed: Boolean(dossier.identity.variant_unconfirmed || dossier.identity.identity_status === IDENTITY_STATUSES.VARIANT_UNCONFIRMED),
-        category: dossier.identity.category,
-        series_code: dossier.identity.series_code,
-        identity_status: dossier.identity.identity_status,
-        identity_source: dossier.identity.identity_source,
-        official_product_name: dossier.identity.official_product_name || null,
-        official_source: dossier.identity.official_source || null,
-        verified_at: dossier.identity.verified_at || null,
-        canonical_model_id: dossier.identity.canonical_model_id || null,
-        conflict: dossier.identity.conflict || null
-      },
-      machine: {
-        serial_number: dossier.machine.serial_number,
-        serial_status: dossier.machine.serial_status || SERIAL_VERIFICATION_STATUSES.SERIAL_UNVERIFIED,
-        nickname: dossier.machine.nickname,
-        condition: dossier.machine.condition || null,
-        purchase_year: normalizeCalendarYear(dossier.machine.purchase_year),
-        owner_declared_year: normalizeCalendarYear(dossier.machine.owner_declared_year),
-        build_year_source: dossier.machine.owner_declared_year
-          ? (dossier.machine.build_year_source || BUILD_YEAR_SOURCES.OWNER_DECLARED)
-          : null,
-        verified_build_year: normalizeCalendarYear(dossier.machine.verified_build_year),
-        estimated_build_year: normalizeCalendarYear(dossier.machine.estimated_build_year),
-        production_period_start: normalizeCalendarYear(dossier.machine.production_period_start),
-        production_period_end: normalizeCalendarYear(dossier.machine.production_period_end),
-        factory_country: dossier.machine.factory_country || null,
-        factory_location: dossier.machine.factory_location || null,
-        photos: Array.isArray(dossier.machine.photos)
-          ? dossier.machine.photos.filter(p => typeof p === 'string' && /^data:image\/(?:jpeg|jpg|png|webp);base64,/i.test(p) && p.length <= 350000).slice(0, 3)
-          : []
-      },
-      maintenance: {
-        last_service_date: dossier.maintenance.last_service_date,
-        notes: Array.isArray(dossier.maintenance.notes) ? dossier.maintenance.notes : [],
-        events: Array.isArray(dossier.maintenance.events) ? dossier.maintenance.events : [],
-        reminders: Array.isArray(dossier.maintenance.reminders) ? dossier.maintenance.reminders : []
-      },
-      share: dossier.share && typeof dossier.share === 'object' ? {
-        share_id: dossier.share.share_id || null,
-        share_url: dossier.share.share_url || null,
-        edit_token: dossier.share.edit_token || null,
-        shared_at: dossier.share.shared_at || null
-      } : null,
-      created_at: dossier.created_at || new Date().toISOString(),
-      updated_at: new Date().toISOString()
-    };
+    const cleanToSave = serializeCanonicalDossier(dossier, new Date().toISOString());
 
     if (index >= 0) {
       existing[index] = cleanToSave;
@@ -863,6 +975,76 @@ export function saveDossier(dossier, customStorage = null) {
   }
 }
 
+function serializeCanonicalDossier(dossier, updatedAtIso = null) {
+  const cleanPurchaseDate = (typeof dossier?.machine?.purchase_date === 'string' && isValidCalendarDate(dossier.machine.purchase_date))
+    ? dossier.machine.purchase_date
+    : null;
+  const cleanRepairs = (Array.isArray(dossier?.repairs) ? dossier.repairs : [])
+    .slice(0, MAX_REPAIRS_PER_DOSSIER)
+    .map(sanitizeRepairRecord)
+    .filter(Boolean);
+  return {
+    schema_version: DOSSIER_SCHEMA_VERSION_V2,
+    dossier_id: dossier.dossier_id,
+    id: dossier.dossier_id,
+    identity: {
+      model_slug: dossier.identity.model_slug,
+      model_name: dossier.identity.model_name,
+      variant: dossier.identity.variant || null,
+      variant_unconfirmed: Boolean(dossier.identity.variant_unconfirmed || dossier.identity.identity_status === IDENTITY_STATUSES.VARIANT_UNCONFIRMED),
+      category: dossier.identity.category,
+      series_code: dossier.identity.series_code,
+      identity_status: dossier.identity.identity_status,
+      identity_source: dossier.identity.identity_source,
+      official_product_name: dossier.identity.official_product_name || null,
+      official_source: dossier.identity.official_source || null,
+      verified_at: dossier.identity.verified_at || null,
+      canonical_model_id: dossier.identity.canonical_model_id || null,
+      conflict: dossier.identity.conflict || null
+    },
+    machine: {
+      serial_number: dossier.machine.serial_number,
+      serial_status: dossier.machine.serial_status || SERIAL_VERIFICATION_STATUSES.SERIAL_UNVERIFIED,
+      nickname: dossier.machine.nickname,
+      condition: dossier.machine.condition || null,
+      purchase_year: normalizeCalendarYear(dossier.machine.purchase_year),
+      purchase_date: cleanPurchaseDate,
+      usage_intensity: normalizeUsageIntensity(dossier.machine.usage_intensity),
+      operating_hours: normalizeOperatingHours(dossier.machine.operating_hours),
+      documents: sanitizeDocumentsList(dossier.machine.documents),
+      purchase_proof: sanitizePurchaseProofRecord(dossier.machine.purchase_proof),
+      owner_declared_year: normalizeCalendarYear(dossier.machine.owner_declared_year),
+      build_year_source: dossier.machine.owner_declared_year
+        ? (dossier.machine.build_year_source || BUILD_YEAR_SOURCES.OWNER_DECLARED)
+        : null,
+      verified_build_year: normalizeCalendarYear(dossier.machine.verified_build_year),
+      estimated_build_year: normalizeCalendarYear(dossier.machine.estimated_build_year),
+      production_period_start: normalizeCalendarYear(dossier.machine.production_period_start),
+      production_period_end: normalizeCalendarYear(dossier.machine.production_period_end),
+      factory_country: dossier.machine.factory_country || null,
+      factory_location: dossier.machine.factory_location || null,
+      photos: Array.isArray(dossier.machine.photos)
+        ? dossier.machine.photos.filter(p => typeof p === 'string' && /^data:image\/(?:jpeg|jpg|png|webp);base64,/i.test(p) && p.length <= 350000).slice(0, 3)
+        : []
+    },
+    maintenance: {
+      last_service_date: dossier.maintenance.last_service_date,
+      notes: Array.isArray(dossier.maintenance.notes) ? dossier.maintenance.notes : [],
+      events: Array.isArray(dossier.maintenance.events) ? dossier.maintenance.events : [],
+      reminders: Array.isArray(dossier.maintenance.reminders) ? dossier.maintenance.reminders : []
+    },
+    repairs: cleanRepairs,
+    share: dossier.share && typeof dossier.share === 'object' ? {
+      share_id: dossier.share.share_id || null,
+      share_url: dossier.share.share_url || null,
+      edit_token: dossier.share.edit_token || null,
+      shared_at: dossier.share.shared_at || null
+    } : null,
+    created_at: dossier.created_at || new Date().toISOString(),
+    updated_at: updatedAtIso || dossier.updated_at || new Date().toISOString()
+  };
+}
+
 /**
  * Deletes a dossier by its unique ID.
  */
@@ -876,16 +1058,7 @@ export function deleteDossier(dossierId, customStorage = null) {
     const existing = loadDossiers(storage);
     const filtered = existing
       .filter((d) => d.dossier_id !== dossierId && d.id !== dossierId)
-      .map((d) => ({
-        schema_version: DOSSIER_SCHEMA_VERSION_V2,
-        dossier_id: d.dossier_id,
-        id: d.dossier_id,
-        identity: d.identity,
-        machine: d.machine,
-        maintenance: d.maintenance,
-        created_at: d.created_at,
-        updated_at: d.updated_at
-      }));
+      .map((d) => serializeCanonicalDossier(d));
 
     storage.setItem(DOSSIER_STORAGE_KEY_V2, JSON.stringify(filtered));
     return { success: true };
@@ -931,6 +1104,24 @@ export function updateDossierUserData(dossierId, updates = {}, customStorage = n
     const check = validateYearInput(yearVal, { label: 'Aankoopjaar' });
     if (!check.valid) return { success: false, error: check.error };
     target.machine.purchase_year = check.year;
+  }
+  const purchaseDateVal = updates.purchase_date !== undefined ? updates.purchase_date : updates.purchaseDate;
+  if (purchaseDateVal !== undefined) {
+    const cleanPDate = purchaseDateVal ? String(purchaseDateVal).trim() : null;
+    target.machine.purchase_date = (cleanPDate && isValidCalendarDate(cleanPDate)) ? cleanPDate : null;
+    if (target.machine.purchase_date && target.machine.purchase_year === null) {
+      target.machine.purchase_year = normalizeCalendarYear(target.machine.purchase_date.slice(0, 4));
+    }
+  }
+  if (updates.usage_intensity !== undefined || updates.usageIntensity !== undefined) {
+    target.machine.usage_intensity = normalizeUsageIntensity(
+      updates.usage_intensity !== undefined ? updates.usage_intensity : updates.usageIntensity
+    );
+  }
+  if (updates.operating_hours !== undefined || updates.operatingHours !== undefined) {
+    target.machine.operating_hours = normalizeOperatingHours(
+      updates.operating_hours !== undefined ? updates.operating_hours : updates.operatingHours
+    );
   }
   const serviceDateVal = updates.last_service_date !== undefined
     ? updates.last_service_date
@@ -982,13 +1173,15 @@ export function addDossierNote(dossierId, noteText, noteDateOrCategory = null, c
  * Adds a structured maintenance event.
  * Never overwrites manual_last_service_date.
  */
-export function addMaintenanceEvent(dossierId, { date, type, label, note }, customStorage = null) {
+export function addMaintenanceEvent(dossierId, { date, type, label, note, cost_eur = null, costEur = null, parts_replaced = [], partsReplaced = [] }, customStorage = null) {
   if (!isValidCalendarDate(date)) {
     return { success: false, error: 'Ongeldige onderhoudsdatum.' };
   }
   const eventType = MAINTENANCE_EVENT_TYPES[type] || MAINTENANCE_EVENT_TYPES.GENERAL_SERVICE;
   const cleanLabel = label ? String(label).trim().substring(0, MAX_LABEL_LENGTH) : 'Onderhoud uitgevoerd';
   const cleanNote = note ? String(note).trim().substring(0, MAX_NOTE_LENGTH) : null;
+  const cleanCost = normalizeCostEur(cost_eur ?? costEur);
+  const cleanParts = sanitizePartsReplacedList(parts_replaced?.length ? parts_replaced : partsReplaced);
 
   const storage = getStorage(customStorage);
   if (!storage) return { success: false, error: 'Opslaan op dit apparaat is niet beschikbaar.' };
@@ -1008,6 +1201,8 @@ export function addMaintenanceEvent(dossierId, { date, type, label, note }, cust
     type: eventType,
     label: cleanLabel,
     note: cleanNote,
+    cost_eur: cleanCost,
+    parts_replaced: cleanParts,
     source: 'USER_PROVIDED'
   };
 
@@ -1045,6 +1240,12 @@ export function updateMaintenanceEvent(dossierId, eventId, updates = {}, customS
   }
   if (updates.note !== undefined) {
     event.note = updates.note ? String(updates.note).trim().substring(0, MAX_NOTE_LENGTH) : null;
+  }
+  if (updates.cost_eur !== undefined || updates.costEur !== undefined) {
+    event.cost_eur = normalizeCostEur(updates.cost_eur ?? updates.costEur);
+  }
+  if (updates.parts_replaced !== undefined || updates.partsReplaced !== undefined) {
+    event.parts_replaced = sanitizePartsReplacedList(updates.parts_replaced ?? updates.partsReplaced);
   }
 
   target.maintenance.events.sort((a, b) => b.date.localeCompare(a.date));
@@ -1166,7 +1367,7 @@ export function deleteReminder(dossierId, reminderId, customStorage = null) {
  * By default, completion does NOT automatically prove maintenance occurred.
  * If createEvent is true, explicitly creates an event with specified eventDate (or local today).
  */
-export function completeReminder(dossierId, reminderId, { createEvent = false, eventDate = null, eventNote = null } = {}, customStorage = null) {
+export function completeReminder(dossierId, reminderId, { createEvent = false, eventDate = null, eventNote = null, costEur = null, cost_eur = null, partsReplaced = null, parts_replaced = null } = {}, customStorage = null) {
   const storage = getStorage(customStorage);
   if (!storage) return { success: false, error: 'Opslaan op dit apparaat is niet beschikbaar.' };
 
@@ -1189,7 +1390,9 @@ export function completeReminder(dossierId, reminderId, { createEvent = false, e
       type: rem.type,
       label: rem.label || 'Onderhoud uitgevoerd',
       note: eventNote !== null && eventNote !== undefined ? String(eventNote).trim().substring(0, MAX_NOTE_LENGTH) : rem.note,
-      source: 'USER_PROVIDED'
+      source: 'USER_PROVIDED',
+      cost_eur: normalizeCostEur(cost_eur ?? costEur),
+      parts_replaced: sanitizePartsReplacedList(parts_replaced ?? partsReplaced)
     };
     if (!Array.isArray(target.maintenance.events)) target.maintenance.events = [];
     target.maintenance.events.push(newEvent);
@@ -1255,47 +1458,13 @@ export function generateReminderIcs({ modelName, dueDate, type, label, uidOverri
 export function exportDossierBackup(customStorage = null, exportedAt = new Date().toISOString()) {
   const dossiers = loadDossiers(customStorage);
 
-  const cleanDossiers = dossiers.map((d) => ({
-    schema_version: DOSSIER_SCHEMA_VERSION_V2,
-    dossier_id: d.dossier_id,
-    id: d.dossier_id,
-    identity: {
-      model_slug: d.identity.model_slug,
-      model_name: d.identity.model_name,
-      category: d.identity.category,
-      series_code: d.identity.series_code,
-      identity_status: d.identity.identity_status,
-      identity_source: d.identity.identity_source,
-      official_product_name: d.identity.official_product_name || null,
-      official_source: d.identity.official_source || null,
-      verified_at: d.identity.verified_at || null,
-      canonical_model_id: d.identity.canonical_model_id || null,
-      conflict: d.identity.conflict || null
-    },
-    machine: {
-      serial_number: d.machine.serial_number,
-      nickname: d.machine.nickname,
-      purchase_year: normalizeCalendarYear(d.machine.purchase_year),
-      owner_declared_year: normalizeCalendarYear(d.machine.owner_declared_year),
-      build_year_source: d.machine.owner_declared_year
-        ? (d.machine.build_year_source || BUILD_YEAR_SOURCES.OWNER_DECLARED)
-        : null,
-      verified_build_year: normalizeCalendarYear(d.machine.verified_build_year),
-      estimated_build_year: normalizeCalendarYear(d.machine.estimated_build_year),
-      production_period_start: normalizeCalendarYear(d.machine.production_period_start),
-      production_period_end: normalizeCalendarYear(d.machine.production_period_end),
-      factory_country: d.machine.factory_country || null,
-      factory_location: d.machine.factory_location || null
-    },
-    maintenance: {
-      last_service_date: d.maintenance.last_service_date,
-      notes: Array.isArray(d.maintenance.notes) ? d.maintenance.notes : [],
-      events: Array.isArray(d.maintenance.events) ? d.maintenance.events : [],
-      reminders: Array.isArray(d.maintenance.reminders) ? d.maintenance.reminders : []
-    },
-    created_at: d.created_at,
-    updated_at: d.updated_at
-  }));
+  const cleanDossiers = dossiers.map((d) => {
+    const serialized = serializeCanonicalDossier(d, d.updated_at);
+    // Keep backup lightweight & PII/photo safe while preserving all maintenance, repair & machine retention fields
+    if (serialized.machine) delete serialized.machine.photos;
+    delete serialized.share;
+    return serialized;
+  });
 
   return {
     format: BACKUP_FORMAT_IDENTIFIER,
@@ -1329,10 +1498,7 @@ export function validateBackupPayload(backupData) {
     return { valid: false, error: `Te veel dossiers in back-up (maximaal ${MAX_DOSSIERS}).` };
   }
 
-  const validStatuses = [
-    IDENTITY_STATUSES.EXACT_MODEL_IDENTIFIED,
-    IDENTITY_STATUSES.USER_CONFIRMED_MODEL
-  ];
+  const validStatuses = DOSSIER_SAVEABLE_IDENTITY_STATUSES;
 
   for (let i = 0; i < backupData.dossiers.length; i++) {
     const d = backupData.dossiers[i];
@@ -1362,6 +1528,9 @@ export function validateBackupPayload(backupData) {
     }
     if (d.maintenance.reminders && (!Array.isArray(d.maintenance.reminders) || d.maintenance.reminders.length > MAX_REMINDERS_PER_DOSSIER)) {
       return { valid: false, error: `Dossier #${i + 1} overschrijdt het maximum aantal herinneringen.` };
+    }
+    if (d.repairs && (!Array.isArray(d.repairs) || d.repairs.length > MAX_REPAIRS_PER_DOSSIER)) {
+      return { valid: false, error: `Dossier #${i + 1} overschrijdt het maximum aantal reparaties.` };
     }
   }
 
@@ -1428,6 +1597,8 @@ export function importDossierBackup(backupInput, customStorage = null) {
       type: MAINTENANCE_EVENT_TYPES[e.type] || MAINTENANCE_EVENT_TYPES.GENERAL_SERVICE,
       label: e.label ? String(e.label).trim().substring(0, MAX_LABEL_LENGTH) : 'Onderhoud uitgevoerd',
       note: e.note ? String(e.note).trim().substring(0, MAX_NOTE_LENGTH) : null,
+      cost_eur: normalizeCostEur(e.cost_eur),
+      parts_replaced: sanitizePartsReplacedList(e.parts_replaced),
       source: 'USER_PROVIDED'
     }));
 
@@ -1449,13 +1620,20 @@ export function importDossierBackup(backupInput, customStorage = null) {
       category: n.category ? String(n.category).trim() : 'NOTE'
     }));
 
-    const cleanDossier = {
+    const cleanRepairs = (Array.isArray(item.repairs) ? item.repairs : [])
+      .slice(0, MAX_REPAIRS_PER_DOSSIER)
+      .map(sanitizeRepairRecord)
+      .filter(Boolean);
+
+    const cleanDossier = serializeCanonicalDossier({
       schema_version: DOSSIER_SCHEMA_VERSION_V2,
       dossier_id: candidateId,
       id: candidateId,
       identity: {
         model_slug: String(item.identity.model_slug).trim().toLowerCase(),
         model_name: String(item.identity.model_name).trim(),
+        variant: item.identity.variant ? String(item.identity.variant).trim().slice(0, 80) : null,
+        variant_unconfirmed: Boolean(item.identity.variant_unconfirmed),
         category: item.identity.category ? String(item.identity.category).trim() : 'Onbekend',
         series_code: item.identity.series_code ? String(item.identity.series_code).trim() : null,
         identity_status: item.identity.identity_status,
@@ -1468,8 +1646,17 @@ export function importDossierBackup(backupInput, customStorage = null) {
       },
       machine: {
         serial_number: item.machine.serial_number ? String(item.machine.serial_number).trim().substring(0, 30) : null,
+        serial_status: item.machine.serial_status === SERIAL_VERIFICATION_STATUSES.SERIAL_OFFICIALLY_VERIFIED
+          ? SERIAL_VERIFICATION_STATUSES.SERIAL_OFFICIALLY_VERIFIED
+          : SERIAL_VERIFICATION_STATUSES.SERIAL_UNVERIFIED,
         nickname: item.machine.nickname ? String(item.machine.nickname).trim().substring(0, MAX_NICKNAME_LENGTH) : null,
+        condition: item.machine.condition ? String(item.machine.condition).trim().slice(0, 40) : null,
         purchase_year: normalizeCalendarYear(item.machine.purchase_year),
+        purchase_date: (typeof item.machine.purchase_date === 'string' && isValidCalendarDate(item.machine.purchase_date)) ? item.machine.purchase_date : null,
+        usage_intensity: normalizeUsageIntensity(item.machine.usage_intensity),
+        operating_hours: normalizeOperatingHours(item.machine.operating_hours),
+        documents: sanitizeDocumentsList(item.machine.documents),
+        purchase_proof: sanitizePurchaseProofRecord(item.machine.purchase_proof),
         owner_declared_year: normalizeCalendarYear(item.machine.owner_declared_year ?? item.machine.build_year),
         build_year_source: normalizeCalendarYear(item.machine.owner_declared_year ?? item.machine.build_year)
           ? BUILD_YEAR_SOURCES.OWNER_DECLARED
@@ -1490,24 +1677,15 @@ export function importDossierBackup(backupInput, customStorage = null) {
         events: cleanEvents,
         reminders: cleanReminders
       },
-      created_at: item.created_at || new Date().toISOString(),
-      updated_at: new Date().toISOString()
-    };
+      repairs: cleanRepairs,
+      created_at: item.created_at || new Date().toISOString()
+    }, new Date().toISOString());
 
     safeImported.push(cleanDossier);
   }
 
   // Combined candidate list
-  const totalCombined = existing.concat(safeImported).map((d) => ({
-    schema_version: DOSSIER_SCHEMA_VERSION_V2,
-    dossier_id: d.dossier_id,
-    id: d.dossier_id,
-    identity: d.identity,
-    machine: d.machine,
-    maintenance: d.maintenance,
-    created_at: d.created_at,
-    updated_at: d.updated_at
-  }));
+  const totalCombined = existing.concat(safeImported).map((d) => serializeCanonicalDossier(d));
 
   if (totalCombined.length > MAX_DOSSIERS) {
     return { success: false, error: `Import zou het maximum van ${MAX_DOSSIERS} machines overschrijden.` };
@@ -1891,6 +2069,31 @@ export function updateDossierFields(dossierId, updates = {}, customStorage = nul
     if (!check.valid) return { success: false, error: check.error };
     target.machine.purchase_year = check.year;
   }
+  if (updates.purchase_date !== undefined) {
+    const pd = updates.purchase_date ? String(updates.purchase_date).trim() : null;
+    if (pd !== null && !isValidCalendarDate(pd)) {
+      return { success: false, error: 'Ongeldige aankoopdatum.' };
+    }
+    target.machine.purchase_date = pd;
+    if (pd && !target.machine.purchase_year && updates.purchase_year === undefined) {
+      target.machine.purchase_year = Number(pd.slice(0, 4));
+    }
+  }
+  if (updates.usage_intensity !== undefined) {
+    target.machine.usage_intensity = normalizeUsageIntensity(updates.usage_intensity);
+  }
+  if (updates.operating_hours !== undefined) {
+    target.machine.operating_hours = normalizeOperatingHours(updates.operating_hours);
+  }
+  if (updates.documents !== undefined) {
+    target.machine.documents = sanitizeDocumentsList(updates.documents);
+  }
+  if (updates.purchase_proof !== undefined) {
+    target.machine.purchase_proof = sanitizePurchaseProofRecord(updates.purchase_proof);
+  }
+  if (Array.isArray(updates.repairs)) {
+    target.repairs = updates.repairs.slice(0, MAX_REPAIRS_PER_DOSSIER).map((r) => sanitizeRepairRecord(r)).filter(Boolean);
+  }
   if (Array.isArray(updates.photos)) {
     target.machine.photos = updates.photos
       .filter((p) => typeof p === 'string' && /^data:image\/(?:jpeg|jpg|png|webp);base64,/i.test(p) && p.length <= 350000)
@@ -1899,6 +2102,166 @@ export function updateDossierFields(dossierId, updates = {}, customStorage = nul
   if (updates.share !== undefined) {
     target.share = updates.share && typeof updates.share === 'object' ? { ...updates.share } : null;
   }
+  target.updated_at = new Date().toISOString();
+  return saveDossier(target, storage);
+}
+
+/**
+ * Adds a structured repair / guided diagnosis record to a machine dossier.
+ */
+export function addRepairRecord(dossierId, payload = {}, customStorage = null) {
+  const storage = getStorage(customStorage);
+  if (!storage) return { success: false, error: 'Opslaan op dit apparaat is niet beschikbaar.' };
+
+  const existing = loadDossiers(storage);
+  const target = existing.find((d) => d.dossier_id === dossierId || d.id === dossierId);
+  if (!target) return { success: false, error: 'Dossier niet gevonden.' };
+
+  if (!Array.isArray(target.repairs)) target.repairs = [];
+  if (target.repairs.length >= MAX_REPAIRS_PER_DOSSIER) {
+    return { success: false, error: `Maximum van ${MAX_REPAIRS_PER_DOSSIER} reparatierecords bereikt.` };
+  }
+
+  const sanitized = sanitizeRepairRecord(payload);
+  if (!sanitized) return { success: false, error: 'Ongeldige reparatiegegevens.' };
+
+  target.repairs.push(sanitized);
+  target.repairs.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  target.updated_at = new Date().toISOString();
+  const saved = saveDossier(target, storage);
+  return saved.success ? { ...saved, repair: sanitized } : saved;
+}
+
+/**
+ * Updates an existing repair / guided diagnosis record (resume/close/edit).
+ */
+export function updateRepairRecord(dossierId, repairId, updates = {}, customStorage = null) {
+  const storage = getStorage(customStorage);
+  if (!storage) return { success: false, error: 'Opslaan op dit apparaat is niet beschikbaar.' };
+
+  const existing = loadDossiers(storage);
+  const target = existing.find((d) => d.dossier_id === dossierId || d.id === dossierId);
+  if (!target || !Array.isArray(target.repairs)) return { success: false, error: 'Dossier niet gevonden.' };
+
+  const idx = target.repairs.findIndex((r) => r.id === repairId);
+  if (idx < 0) return { success: false, error: 'Reparatierecord niet gevonden.' };
+
+  const current = target.repairs[idx];
+  const merged = sanitizeRepairRecord({
+    ...current,
+    ...updates,
+    id: current.id,
+    updated_at: new Date().toISOString()
+  });
+  if (!merged) return { success: false, error: 'Ongeldige reparatiegegevens.' };
+
+  target.repairs[idx] = merged;
+  target.repairs.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  target.updated_at = new Date().toISOString();
+  const saved = saveDossier(target, storage);
+  return saved.success ? { ...saved, repair: merged } : saved;
+}
+
+/**
+ * Deletes a repair record from a dossier.
+ */
+export function deleteRepairRecord(dossierId, repairId, customStorage = null) {
+  const storage = getStorage(customStorage);
+  if (!storage) return { success: false, error: 'Opslaan op dit apparaat is niet beschikbaar.' };
+
+  const existing = loadDossiers(storage);
+  const target = existing.find((d) => d.dossier_id === dossierId || d.id === dossierId);
+  if (!target || !Array.isArray(target.repairs)) return { success: false, error: 'Dossier niet gevonden.' };
+
+  target.repairs = target.repairs.filter((r) => r.id !== repairId);
+  target.updated_at = new Date().toISOString();
+  return saveDossier(target, storage);
+}
+
+/**
+ * Adds a document reference to a dossier (metadata only, no raw uploaded file binary).
+ */
+export function addDossierDocument(dossierId, docPayload = {}, customStorage = null) {
+  const storage = getStorage(customStorage);
+  if (!storage) return { success: false, error: 'Opslaan op dit apparaat is niet beschikbaar.' };
+
+  const existing = loadDossiers(storage);
+  const target = existing.find((d) => d.dossier_id === dossierId || d.id === dossierId);
+  if (!target) return { success: false, error: 'Dossier niet gevonden.' };
+
+  const currentDocs = Array.isArray(target.machine?.documents)
+    ? target.machine.documents
+    : (Array.isArray(target.documents) ? target.documents : []);
+  if (currentDocs.length >= MAX_DOCUMENTS_PER_DOSSIER) {
+    return { success: false, error: `Maximum van ${MAX_DOCUMENTS_PER_DOSSIER} documenten bereikt.` };
+  }
+
+  const nextSanitized = sanitizeDocumentsList([...currentDocs, docPayload]);
+  if (nextSanitized.length === currentDocs.length) {
+    return { success: false, error: 'Documenttitel is verplicht.' };
+  }
+
+  target.machine.documents = nextSanitized;
+  target.updated_at = new Date().toISOString();
+  return saveDossier(target, storage);
+}
+
+/**
+ * Removes a document reference from a dossier.
+ */
+export function deleteDossierDocument(dossierId, docId, customStorage = null) {
+  const storage = getStorage(customStorage);
+  if (!storage) return { success: false, error: 'Opslaan op dit apparaat is niet beschikbaar.' };
+
+  const existing = loadDossiers(storage);
+  const target = existing.find((d) => d.dossier_id === dossierId || d.id === dossierId);
+  if (!target) return { success: false, error: 'Dossier niet gevonden.' };
+
+  const currentDocs = Array.isArray(target.machine?.documents)
+    ? target.machine.documents
+    : (Array.isArray(target.documents) ? target.documents : []);
+  target.machine.documents = currentDocs.filter((d) => d.id !== docId);
+  target.updated_at = new Date().toISOString();
+  return saveDossier(target, storage);
+}
+
+/**
+ * Applies a manually confirmed purchase-proof pilot extraction to an existing dossier.
+ * Guarantees purchase proof NEVER elevates official_serial_verified / serial_status.
+ */
+export function applyPurchaseProofToDossier(dossierId, proofInput = {}, customStorage = null) {
+  const storage = getStorage(customStorage);
+  if (!storage) return { success: false, error: 'Opslaan op dit apparaat is niet beschikbaar.' };
+
+  const existing = loadDossiers(storage);
+  const target = existing.find((d) => d.dossier_id === dossierId || d.id === dossierId);
+  if (!target) return { success: false, error: 'Dossier niet gevonden.' };
+
+  const sanitizedProof = sanitizePurchaseProofRecord({
+    ...proofInput,
+    confirmation_status: 'USER_CONFIRMED',
+    official_serial_verified: false
+  });
+  if (!sanitizedProof) return { success: false, error: 'Ongeldige aankoopbewijsgegevens.' };
+
+  target.machine.purchase_proof = sanitizedProof;
+  if (sanitizedProof.extracted_purchase_date) {
+    target.machine.purchase_date = sanitizedProof.extracted_purchase_date;
+    target.machine.purchase_year = sanitizedProof.extracted_purchase_year;
+  } else if (sanitizedProof.extracted_purchase_year) {
+    target.machine.purchase_year = sanitizedProof.extracted_purchase_year;
+  }
+
+  if (proofInput.confirmed_serial_number) {
+    const cleanSerial = String(proofInput.confirmed_serial_number).trim().slice(0, 30);
+    if (cleanSerial) {
+      target.machine.serial_number = cleanSerial;
+      if (target.machine.serial_status !== SERIAL_VERIFICATION_STATUSES.SERIAL_OFFICIALLY_VERIFIED) {
+        target.machine.serial_status = SERIAL_VERIFICATION_STATUSES.SERIAL_UNVERIFIED;
+      }
+    }
+  }
+
   target.updated_at = new Date().toISOString();
   return saveDossier(target, storage);
 }

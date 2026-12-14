@@ -357,7 +357,8 @@ export function renderDatabaseMonitorHtml(stats, baseUrl = PRIMARY_ORIGIN) {
         <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3">
           <span class="text-2xs text-gray-400 block">Decoder &amp; Machinepaspoort</span>
           <span class="text-lg font-black text-white font-mono">${formatCount(ts.totals?.real_decoder_uses)}</span>
-          <span class="text-3xs text-gray-400 block">Paspoortweergaven: ${formatCount(ts.passport_usage?.views)} · Aangemaakt: ${formatCount(ts.passport_usage?.created)}</span>
+          <span class="text-3xs text-gray-400 block">Paspoortweergaven: ${formatCount(ts.passport_usage?.views)} · Aangemaakt: ${formatCount(ts.passport_usage?.created)} · Exports: ${formatCount(ts.passport_usage?.exported)}</span>
+          <span class="text-3xs text-gray-400 block">Onderhoudsplannen: ${formatCount(ts.passport_usage?.maintenance_plans_created)} · Afgerond: ${formatCount(ts.passport_usage?.maintenance_completed)} · Reparaties: ${formatCount(ts.passport_usage?.repair_histories_saved)} · Terugkerend: ${formatCount(ts.passport_usage?.returning_visitors)}</span>
         </div>
       </div>
 
