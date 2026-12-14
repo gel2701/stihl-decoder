@@ -1,0 +1,163 @@
+name: Wave 10D Knowledge Verification & Evidence Import
+
+# Wave 10D §7 — run the existing authorised knowledge-bank route in verification
+# and import mode, without any eBay API call.
+#
+# What it does:
+#   1. checks out the sanitized derived bundle (private repo) with the existing
+#      KNOWLEDGE_BANK_DEPLOY_KEY;
+#   2. verifies the manifest, the file hashes and the derived artifacts;
+#   3. runs the existing recovery/import script and both knowledge tests;
+#   4. writes a compact, machine-readable summary of the measured counts and
+#      commits only that summary file back to the branch this run started on.
+#
+# It never fetches a marketplace page, never calls the eBay API, never writes an
+# offer and never publishes a knowledge-bank original.
+#
+# Run it on a feature branch, not on `main`: `main` is protected and the summary
+# commit would be rejected.
+
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: 'Why this verification runs (recorded in the summary)'
+        required: false
+        default: 'Wave 10D knowledge verification'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wave10d-knowledge-verification
+  cancel-in-progress: false
+
+jobs:
+  verify-knowledge-bank:
+    name: verify-knowledge-bank
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Refuse to run on main
+        if: github.ref_name == 'main'
+        run: |
+          echo "::error::Dispatch this workflow on a feature branch; main is protected."
+          exit 1
+
+      - name: Checkout stihl-decoder
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          ref: ${{ github.ref_name }}
+
+      - name: Checkout sanitized derived knowledge bundle (private repo)
+        uses: actions/checkout@v4
+        with:
+          repository: gel2701/stihl-knowledge-bank-derived
+          ref: main
+          ssh-key: ${{ secrets.KNOWLEDGE_BANK_DEPLOY_KEY }}
+          path: _cloud_knowledge_bank
+          persist-credentials: false
+
+      - name: Relocate knowledge bundle and configure STIHL_KNOWLEDGE_BANK_PATH
+        run: |
+          rm -rf "$RUNNER_TEMP/stihl-knowledge-bank"
+          mv _cloud_knowledge_bank "$RUNNER_TEMP/stihl-knowledge-bank"
+          rm -rf "$RUNNER_TEMP/stihl-knowledge-bank/.git"
+          echo "STIHL_KNOWLEDGE_BANK_PATH=$RUNNER_TEMP/stihl-knowledge-bank" >> "$GITHUB_ENV"
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify manifest, hashes and derived artifacts
+        run: |
+          node scripts/stihl_knowledge_bank.mjs verify --root "$STIHL_KNOWLEDGE_BANK_PATH"
+          echo "MANIFEST_VERIFY_EXIT=$?" >> "$GITHUB_ENV"
+
+      - name: Run the existing recovery/import script and both knowledge tests
+        run: |
+          node scripts/wave8i_knowledge_recovery.mjs --no-fetch --write
+          node tests/wave8i_shared_knowledge.test.js
+          node tests/wave8j_knowledge_bank.test.js
+
+      - name: Write the compact verification summary
+        run: |
+          node -e "
+            const fs = require('fs');
+            const path = require('path');
+            const file = 'output/wave8i/wave8i_knowledge_recovery.json';
+            if (!fs.existsSync(file)) {
+              console.error('::error::Missing ' + file);
+              process.exit(1);
+            }
+            const r = JSON.parse(fs.readFileSync(file, 'utf8'));
+            const kb = r.knowledge_bank || {};
+            const summary = {
+              schema_version: 'wave10d-knowledge-verification-v1',
+              phase: 'WAVE10D',
+              generated_at: new Date().toISOString(),
+              note: '${{ inputs.note }}',
+              run: {
+                id: '${{ github.run_id }}',
+                branch: '${{ github.ref_name }}',
+                sha: '${{ github.sha }}'
+              },
+              knowledge_bank: {
+                status: kb.status || null,
+                path_kind: kb.path ? 'CLOUD_CHECKOUT' : null,
+                manifest_files: kb.manifest?.files ?? null,
+                manifest_verify: kb.manifest?.integrity ?? null,
+                archives_inventory_only: kb.manifest?.archives_inventory_only ?? null,
+                evidence_records: kb.evidence?.records ?? null,
+                evidence_invalid: kb.evidence?.invalid ?? null,
+                evidence_usable: kb.evidence?.usable ?? null,
+                evidence_unverified: kb.evidence?.unverified ?? null,
+                oem_numbers: kb.evidence?.oem_numbers ?? null,
+                gtins: kb.evidence?.gtins ?? null,
+                models: kb.evidence?.models ?? null
+              },
+              knowledge_import: r.knowledge_import || null,
+              production: r.production || null,
+              candidates: {
+                candidates: r.candidates?.candidates ?? null,
+                unique_parts: r.candidates?.unique_parts ?? null,
+                first_link_potential_parts: r.candidates?.first_link_potential_parts ?? null
+              },
+              ebay_api_calls: 0
+            };
+            const out = path.join('output/wave8i/wave10d_knowledge_verification.json');
+            fs.writeFileSync(out, JSON.stringify(summary, null, 2) + '\n');
+            console.log(JSON.stringify(summary.knowledge_bank));
+            console.log(JSON.stringify(summary.knowledge_import));
+          "
+
+      - name: Commit only the verification summary
+        run: |
+          set -Eeuo pipefail
+          FILE=output/wave8i/wave10d_knowledge_verification.json
+          git add "$FILE"
+          if git diff --cached --quiet; then
+            echo 'Summary unchanged; nothing to commit.'
+            exit 0
+          fi
+          git config user.name 'STIHLDecoder evidence bot'
+          git config user.email 'actions@users.noreply.github.com'
+          git commit -m 'chore(wave10d): cloud knowledge-bank verificatie vastgelegd'
+          git push origin "HEAD:${{ github.ref_name }}"
+
+      - name: Upload verification artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wave10d-knowledge-${{ github.run_id }}
+          path: |
+            output/wave8i/wave8i_knowledge_recovery.json
+            output/wave8i/wave8i_knowledge_recovery.md
+            output/wave8i/wave10d_knowledge_verification.json
+          retention-days: 14

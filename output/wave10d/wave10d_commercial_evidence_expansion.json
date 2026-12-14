@@ -1,0 +1,2665 @@
+{
+  "schema_version": "wave10d-commercial-evidence-expansion-v1",
+  "phase": "WAVE10D",
+  "generated_at": "2026-12-14T22:22:17.047Z",
+  "archive": {
+    "status": "READY",
+    "rows": 9023,
+    "unique_parts": 2158,
+    "unique_asins": 7472
+  },
+  "production": {
+    "available": true,
+    "reason": null,
+    "generated_at": null,
+    "counts": {
+      "unique_parts": 7545,
+      "ebay_active_offers": 13650,
+      "amazon_active_offers": 3475
+    }
+  },
+  "ebay_store": {
+    "active_offers": 11066,
+    "updated_at": "2026-12-14T12:15:31.837Z"
+  },
+  "statuses": {
+    "NEEDS_EVIDENCE": 8909,
+    "REJECTED": 114
+  },
+  "top_reasons": [
+    [
+      "BRAND_NOT_VERIFIABLE",
+      4911
+    ],
+    [
+      "MISSING_BRAND",
+      1628
+    ],
+    [
+      "TITLE_MISSING_PART_NUMBER_BODY_MENTIONS_PART",
+      639
+    ],
+    [
+      "AMBIGUOUS_MULTIPLE_PART_NUMBERS",
+      580
+    ],
+    [
+      "AMBIGUOUS_KIT_OR_ASSEMBLY",
+      349
+    ],
+    [
+      "NL_DESTINATION_NOT_EVIDENCED",
+      311
+    ],
+    [
+      "INDEPENDENT_ASIN_RELATION_UNSUPPORTED",
+      226
+    ],
+    [
+      "INDEPENDENT_ASIN_CORROBORATION_MISSING",
+      112
+    ],
+    [
+      "PROVEN_MISMATCH_DIFFERENT_PART_NUMBER",
+      60
+    ],
+    [
+      "PRODUCT_TYPE_MISMATCH_COMPLETE_MACHINE",
+      54
+    ],
+    [
+      "NO_DELIVERY_FACT",
+      53
+    ],
+    [
+      "NO_DE_OR_NL_DELIVERY_FACT",
+      43
+    ],
+    [
+      "TITLE_MISSING_PART_NUMBER",
+      33
+    ],
+    [
+      "DESTINATION_NOT_EVIDENCED",
+      24
+    ],
+    [
+      "TITLE_NAMES_41374001300",
+      4
+    ]
+  ],
+  "evidence_fields": {
+    "filled": {
+      "BRAND": 7051,
+      "PRODUCT_TITLE": 9023,
+      "INDEPENDENT_EVIDENCE_URL": 4960,
+      "DELIVERY_NL": 4449,
+      "GTIN": 234,
+      "MANUFACTURER_PART_NUMBER": 7
+    },
+    "missing": {
+      "MANUFACTURER_PART_NUMBER": 9016,
+      "GTIN": 8789,
+      "DELIVERY_NL": 4574,
+      "DELIVERY_DE": 9023,
+      "INDEPENDENT_EVIDENCE_URL": 4063,
+      "BRAND": 1972
+    }
+  },
+  "near_candidates": {
+    "asin_relation_only": 338,
+    "parts": 295,
+    "reason_split": {
+      "INDEPENDENT_ASIN_CORROBORATION_MISSING": 112,
+      "INDEPENDENT_ASIN_RELATION_UNSUPPORTED": 226
+    }
+  },
+  "alternative_asins": {
+    "parts_with_multiple_asins": 2033,
+    "parts_with_rejected_and_alternative": 72,
+    "alternative_asins_not_in_owner_releases": 7374,
+    "samples": [
+      {
+        "part_number": "41801201800",
+        "marketplace": "de",
+        "asins": [
+          {
+            "asin": "B00O80OP54",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B08TRKMSCV",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0D22CLS1S",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B075FVP1P2",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0DBQTQR29",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0CNJRP278",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0B8HKT9LB",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0CP566D8N",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B00Z24L4LI",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GS3PJ7QG",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0F7FKQ282",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0DC6N2BHB",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B07DBWG7XC",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HRK73R1N",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B07DB819NF",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B07DB5WFYR",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B07H8VM7FY",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B01FFSP3Y4",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GVSCR8GS",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HRKJXFW1",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HRK6LSS3",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B09YYK3MKY",
+            "status": "NEEDS_EVIDENCE"
+          }
+        ],
+        "rejected_asins": [],
+        "alternative_asins": [
+          "B00O80OP54",
+          "B08TRKMSCV",
+          "B0D22CLS1S",
+          "B075FVP1P2",
+          "B0DBQTQR29",
+          "B0CNJRP278",
+          "B0B8HKT9LB",
+          "B0CP566D8N",
+          "B00Z24L4LI",
+          "B0GS3PJ7QG",
+          "B0F7FKQ282",
+          "B0DC6N2BHB",
+          "B07DBWG7XC",
+          "B0HRK73R1N",
+          "B07DB819NF",
+          "B07DB5WFYR",
+          "B07H8VM7FY",
+          "B01FFSP3Y4",
+          "B0GVSCR8GS",
+          "B0HRKJXFW1",
+          "B0HRK6LSS3",
+          "B09YYK3MKY"
+        ],
+        "unaffected_by_rejection": false
+      },
+      {
+        "part_number": "11251602052",
+        "marketplace": "nl",
+        "asins": [
+          {
+            "asin": "B0DC6PV498",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0C3RR25Q3",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0BW4F1HM5",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HLYYNWKR",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0CNJRMGLL",
+            "status": "REJECTED"
+          },
+          {
+            "asin": "B0BBKMW2RL",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0C614RZDH",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0CB1HB3K2",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0BY8Z5923",
+            "status": "REJECTED"
+          },
+          {
+            "asin": "B0CDWQVLGV",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0D9CR467Q",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0DP4TRD22",
+            "status": "REJECTED"
+          },
+          {
+            "asin": "B0DQ3WWGWY",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GWYRBVLQ",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0D37B21V6",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0CRB4W651",
+            "status": "REJECTED"
+          },
+          {
+            "asin": "B0CMTR3SZ7",
+            "status": "REJECTED"
+          },
+          {
+            "asin": "B0F32FDKXG",
+            "status": "REJECTED"
+          }
+        ],
+        "rejected_asins": [
+          "B0CNJRMGLL",
+          "B0BY8Z5923",
+          "B0DP4TRD22",
+          "B0CRB4W651",
+          "B0CMTR3SZ7",
+          "B0F32FDKXG"
+        ],
+        "alternative_asins": [
+          "B0DC6PV498",
+          "B0C3RR25Q3",
+          "B0BW4F1HM5",
+          "B0HLYYNWKR",
+          "B0BBKMW2RL",
+          "B0C614RZDH",
+          "B0CB1HB3K2",
+          "B0CDWQVLGV",
+          "B0D9CR467Q",
+          "B0DQ3WWGWY",
+          "B0GWYRBVLQ",
+          "B0D37B21V6"
+        ],
+        "unaffected_by_rejection": true
+      },
+      {
+        "part_number": "41341410300",
+        "marketplace": "de",
+        "asins": [
+          {
+            "asin": "B0FGXVHLX3",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0BWRPF2T9",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0CP55B6BZ",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B073NZ8XRN",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0FXN4FFX5",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0BWSX5SC7",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0DRNP1PCT",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B07B8L6K6L",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B07YYX1NCX",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0DG3789TR",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0F9WWPT1N",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0CCS3ZYTG",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0DLKVZKXD",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B086SG4GBM",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B08281V142",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HLFYV9YP",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B09ZV1NW84",
+            "status": "NEEDS_EVIDENCE"
+          }
+        ],
+        "rejected_asins": [],
+        "alternative_asins": [
+          "B0FGXVHLX3",
+          "B0BWRPF2T9",
+          "B0CP55B6BZ",
+          "B073NZ8XRN",
+          "B0FXN4FFX5",
+          "B0BWSX5SC7",
+          "B0DRNP1PCT",
+          "B07B8L6K6L",
+          "B07YYX1NCX",
+          "B0DG3789TR",
+          "B0F9WWPT1N",
+          "B0CCS3ZYTG",
+          "B0DLKVZKXD",
+          "B086SG4GBM",
+          "B08281V142",
+          "B0HLFYV9YP",
+          "B09ZV1NW84"
+        ],
+        "unaffected_by_rejection": false
+      },
+      {
+        "part_number": "41801201800",
+        "marketplace": "nl",
+        "asins": [
+          {
+            "asin": "B0D22CLS1S",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0D5QZPBNG",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0DBQTQR29",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B09YYHSS7F",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0DC6LS5YC",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B08ZD472Z6",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B09MQVSG91",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0CNJRP278",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0DC6N2BHB",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0H1YFMQHR",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0DC6PM4F4",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B00O80OP54",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0148X38YO",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0FJ8CHS5J",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B09YYK3MKY",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0H6Y93FL9",
+            "status": "NEEDS_EVIDENCE"
+          }
+        ],
+        "rejected_asins": [],
+        "alternative_asins": [
+          "B0D22CLS1S",
+          "B0D5QZPBNG",
+          "B0DBQTQR29",
+          "B09YYHSS7F",
+          "B0DC6LS5YC",
+          "B08ZD472Z6",
+          "B09MQVSG91",
+          "B0CNJRP278",
+          "B0DC6N2BHB",
+          "B0H1YFMQHR",
+          "B0DC6PM4F4",
+          "B00O80OP54",
+          "B0148X38YO",
+          "B0FJ8CHS5J",
+          "B09YYK3MKY",
+          "B0H6Y93FL9"
+        ],
+        "unaffected_by_rejection": false
+      },
+      {
+        "part_number": "42821410300",
+        "marketplace": "nl",
+        "asins": [
+          {
+            "asin": "B0GTK68VQB",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0BWSY417K",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GC3RV58T",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0DV92VZG8",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B07449RFXK",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B071ZJPTG7",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B07CHLQSNF",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0CJXWX3DX",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0CP58ML2C",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0F7LM1SMB",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0725ZV1MN",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B014R9LD6Y",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B07177VFKR",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B07C618464",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GVRJSXXH",
+            "status": "REJECTED"
+          },
+          {
+            "asin": "B01M648JHG",
+            "status": "NEEDS_EVIDENCE"
+          }
+        ],
+        "rejected_asins": [
+          "B0GVRJSXXH"
+        ],
+        "alternative_asins": [
+          "B0GTK68VQB",
+          "B0BWSY417K",
+          "B0GC3RV58T",
+          "B0DV92VZG8",
+          "B07449RFXK",
+          "B071ZJPTG7",
+          "B07CHLQSNF",
+          "B0CJXWX3DX",
+          "B0CP58ML2C",
+          "B0F7LM1SMB",
+          "B0725ZV1MN",
+          "B014R9LD6Y",
+          "B07177VFKR",
+          "B07C618464",
+          "B01M648JHG"
+        ],
+        "unaffected_by_rejection": true
+      },
+      {
+        "part_number": "11251490601",
+        "marketplace": "de",
+        "asins": [
+          {
+            "asin": "B0D69GXZGG",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0H4KKH6S1",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0BV69XTB6",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0DZ1K61M7",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0DJ91WC3F",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0C94HC5NY",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0DNCQWZB2",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0D4JV2TJ2",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B08DHYQ2KG",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B09328J6FY",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0FBWHZPT5",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0FYNQ617S",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0G1YKWDHW",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0F29DFD2B",
+            "status": "NEEDS_EVIDENCE"
+          }
+        ],
+        "rejected_asins": [],
+        "alternative_asins": [
+          "B0D69GXZGG",
+          "B0H4KKH6S1",
+          "B0BV69XTB6",
+          "B0DZ1K61M7",
+          "B0DJ91WC3F",
+          "B0C94HC5NY",
+          "B0DNCQWZB2",
+          "B0D4JV2TJ2",
+          "B08DHYQ2KG",
+          "B09328J6FY",
+          "B0FBWHZPT5",
+          "B0FYNQ617S",
+          "B0G1YKWDHW",
+          "B0F29DFD2B"
+        ],
+        "unaffected_by_rejection": false
+      },
+      {
+        "part_number": "00009975515",
+        "marketplace": "nl",
+        "asins": [
+          {
+            "asin": "B073NFGQ74",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0BF52J58N",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0D44TW7S7",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0F3WLJWS9",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0H1V4X4T1",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GHQC5J9P",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0H1VHYJHH",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0DNDJXWSY",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0F7H9PC55",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GQ37HSCJ",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HRP8WXGR",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GQDKY8TC",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0H2TNSC7L",
+            "status": "NEEDS_EVIDENCE"
+          }
+        ],
+        "rejected_asins": [],
+        "alternative_asins": [
+          "B073NFGQ74",
+          "B0BF52J58N",
+          "B0D44TW7S7",
+          "B0F3WLJWS9",
+          "B0H1V4X4T1",
+          "B0GHQC5J9P",
+          "B0H1VHYJHH",
+          "B0DNDJXWSY",
+          "B0F7H9PC55",
+          "B0GQ37HSCJ",
+          "B0HRP8WXGR",
+          "B0GQDKY8TC",
+          "B0H2TNSC7L"
+        ],
+        "unaffected_by_rejection": false
+      },
+      {
+        "part_number": "11301240800",
+        "marketplace": "de",
+        "asins": [
+          {
+            "asin": "B0837W83XQ",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HQJ6THYT",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HH9MLC8G",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B07P17GNRW",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0CJHTYZLF",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GVYZY4F5",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B07KJYFPLM",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0CY4P54MF",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0D21VS9XB",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B083BFBW89",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0FP2M5KDP",
+            "status": "REJECTED"
+          },
+          {
+            "asin": "B003RJM2U2",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0FDVHZC2Z",
+            "status": "NEEDS_EVIDENCE"
+          }
+        ],
+        "rejected_asins": [
+          "B0FP2M5KDP"
+        ],
+        "alternative_asins": [
+          "B0837W83XQ",
+          "B0HQJ6THYT",
+          "B0HH9MLC8G",
+          "B07P17GNRW",
+          "B0CJHTYZLF",
+          "B0GVYZY4F5",
+          "B07KJYFPLM",
+          "B0CY4P54MF",
+          "B0D21VS9XB",
+          "B083BFBW89",
+          "B003RJM2U2",
+          "B0FDVHZC2Z"
+        ],
+        "unaffected_by_rejection": true
+      },
+      {
+        "part_number": "40027102169",
+        "marketplace": "de",
+        "asins": [
+          {
+            "asin": "B09NVJ7J2X",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0D8Q6W8G4",
+            "status": "REJECTED"
+          },
+          {
+            "asin": "B0FYQ3JWRR",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B07T4GN2CM",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0H11B8PQV",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0CF837CDV",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0B5QNQ372",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0DNSMKFR9",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0FDWD99DV",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B06XZZ84JC",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0D7PS4LNV",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0CJHNS1BF",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0FFMVNH4Y",
+            "status": "NEEDS_EVIDENCE"
+          }
+        ],
+        "rejected_asins": [
+          "B0D8Q6W8G4"
+        ],
+        "alternative_asins": [
+          "B09NVJ7J2X",
+          "B0FYQ3JWRR",
+          "B07T4GN2CM",
+          "B0H11B8PQV",
+          "B0CF837CDV",
+          "B0B5QNQ372",
+          "B0DNSMKFR9",
+          "B0FDWD99DV",
+          "B06XZZ84JC",
+          "B0D7PS4LNV",
+          "B0CJHNS1BF",
+          "B0FFMVNH4Y"
+        ],
+        "unaffected_by_rejection": true
+      },
+      {
+        "part_number": "41341410300",
+        "marketplace": "nl",
+        "asins": [
+          {
+            "asin": "B0D3GRT27F",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B005HDPX02",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0BWRPF2T9",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B073NZ8XRN",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0DRNP1PCT",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B088K93BVZ",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B07B8L6K6L",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0FXN4FFX5",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0C42JF3TD",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0DG3789TR",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0CP55B6BZ",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0842TZHRR",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B094QLPCVQ",
+            "status": "NEEDS_EVIDENCE"
+          }
+        ],
+        "rejected_asins": [],
+        "alternative_asins": [
+          "B0D3GRT27F",
+          "B005HDPX02",
+          "B0BWRPF2T9",
+          "B073NZ8XRN",
+          "B0DRNP1PCT",
+          "B088K93BVZ",
+          "B07B8L6K6L",
+          "B0FXN4FFX5",
+          "B0C42JF3TD",
+          "B0DG3789TR",
+          "B0CP55B6BZ",
+          "B0842TZHRR",
+          "B094QLPCVQ"
+        ],
+        "unaffected_by_rejection": false
+      },
+      {
+        "part_number": "42821410300",
+        "marketplace": "de",
+        "asins": [
+          {
+            "asin": "B0BRQ3QCS6",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0DRYB3RNV",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0BWSY417K",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0CJXWX3DX",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0FQP3MK9J",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B07C618464",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GX5DPKRB",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B092YWBPG6",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B01MS0GL0K",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0DNMHCTXP",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B09YYHJN2D",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0D4JFBY14",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HS8DJ4BR",
+            "status": "NEEDS_EVIDENCE"
+          }
+        ],
+        "rejected_asins": [],
+        "alternative_asins": [
+          "B0BRQ3QCS6",
+          "B0DRYB3RNV",
+          "B0BWSY417K",
+          "B0CJXWX3DX",
+          "B0FQP3MK9J",
+          "B07C618464",
+          "B0GX5DPKRB",
+          "B092YWBPG6",
+          "B01MS0GL0K",
+          "B0DNMHCTXP",
+          "B09YYHJN2D",
+          "B0D4JFBY14",
+          "B0HS8DJ4BR"
+        ],
+        "unaffected_by_rejection": false
+      },
+      {
+        "part_number": "00003503502",
+        "marketplace": "de",
+        "asins": [
+          {
+            "asin": "B089VYRGDX",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0834CX3RF",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0F1D31L2Y",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GQ4R8LKH",
+            "status": "REJECTED"
+          },
+          {
+            "asin": "B0GQ4N9B4Z",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B01LWNH2AC",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GPY7HQ7B",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B089W2VFFL",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GQ47964X",
+            "status": "REJECTED"
+          },
+          {
+            "asin": "B000VYKTCE",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0943VPRB6",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0875J87YZ",
+            "status": "NEEDS_EVIDENCE"
+          }
+        ],
+        "rejected_asins": [
+          "B0GQ4R8LKH",
+          "B0GQ47964X"
+        ],
+        "alternative_asins": [
+          "B089VYRGDX",
+          "B0834CX3RF",
+          "B0F1D31L2Y",
+          "B0GQ4N9B4Z",
+          "B01LWNH2AC",
+          "B0GPY7HQ7B",
+          "B089W2VFFL",
+          "B000VYKTCE",
+          "B0943VPRB6",
+          "B0875J87YZ"
+        ],
+        "unaffected_by_rejection": true
+      },
+      {
+        "part_number": "11303500500",
+        "marketplace": "nl",
+        "asins": [
+          {
+            "asin": "B0G414Z5BQ",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0FYDCQ243",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0D7L2ZRXF",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B08GCDNCJG",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B086R4JHQH",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0BRZ234SR",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GTR4678D",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GYLN1CLF",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GGHH3M5Z",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0FJ66RZ3Z",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HQYM5RY9",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0F136CR7G",
+            "status": "NEEDS_EVIDENCE"
+          }
+        ],
+        "rejected_asins": [],
+        "alternative_asins": [
+          "B0G414Z5BQ",
+          "B0FYDCQ243",
+          "B0D7L2ZRXF",
+          "B08GCDNCJG",
+          "B086R4JHQH",
+          "B0BRZ234SR",
+          "B0GTR4678D",
+          "B0GYLN1CLF",
+          "B0GGHH3M5Z",
+          "B0FJ66RZ3Z",
+          "B0HQYM5RY9",
+          "B0F136CR7G"
+        ],
+        "unaffected_by_rejection": false
+      },
+      {
+        "part_number": "41371904000",
+        "marketplace": "nl",
+        "asins": [
+          {
+            "asin": "B07DBQDWFJ",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0FDWQYJV2",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HML73SWJ",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HPKR33GP",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GX1DT32F",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B09C8LQCNR",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0D8VTQPQG",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B07BLTC998",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0CZNZPT2M",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0B38NQLKY",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HRRRXR88",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HR51PJCH",
+            "status": "NEEDS_EVIDENCE"
+          }
+        ],
+        "rejected_asins": [],
+        "alternative_asins": [
+          "B07DBQDWFJ",
+          "B0FDWQYJV2",
+          "B0HML73SWJ",
+          "B0HPKR33GP",
+          "B0GX1DT32F",
+          "B09C8LQCNR",
+          "B0D8VTQPQG",
+          "B07BLTC998",
+          "B0CZNZPT2M",
+          "B0B38NQLKY",
+          "B0HRRRXR88",
+          "B0HR51PJCH"
+        ],
+        "unaffected_by_rejection": false
+      },
+      {
+        "part_number": "41801410300",
+        "marketplace": "nl",
+        "asins": [
+          {
+            "asin": "B0CJXXXVDJ",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0CP57XNZJ",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0C783BRLT",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HNWQRY86",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0FS3NSWJJ",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0FB9KYW4Y",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0CBPKSH32",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0DFPCP5ZD",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0H43YBXZ7",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0FMT93XKL",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HKVXL5DH",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HNWPB5MN",
+            "status": "NEEDS_EVIDENCE"
+          }
+        ],
+        "rejected_asins": [],
+        "alternative_asins": [
+          "B0CJXXXVDJ",
+          "B0CP57XNZJ",
+          "B0C783BRLT",
+          "B0HNWQRY86",
+          "B0FS3NSWJJ",
+          "B0FB9KYW4Y",
+          "B0CBPKSH32",
+          "B0DFPCP5ZD",
+          "B0H43YBXZ7",
+          "B0FMT93XKL",
+          "B0HKVXL5DH",
+          "B0HNWPB5MN"
+        ],
+        "unaffected_by_rejection": false
+      },
+      {
+        "part_number": "42011200611",
+        "marketplace": "de",
+        "asins": [
+          {
+            "asin": "B0HJLQCCCX",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HJL9MCJ8",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GFKR95QK",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GCJQRJ23",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GHB9L2YY",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GHQ952TQ",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GG88DFDP",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0H7J6MPTT",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GHQDHN5Y",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GRYX5BP7",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GJCQSLG5",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GS1BR2GL",
+            "status": "NEEDS_EVIDENCE"
+          }
+        ],
+        "rejected_asins": [],
+        "alternative_asins": [
+          "B0HJLQCCCX",
+          "B0HJL9MCJ8",
+          "B0GFKR95QK",
+          "B0GCJQRJ23",
+          "B0GHB9L2YY",
+          "B0GHQ952TQ",
+          "B0GG88DFDP",
+          "B0H7J6MPTT",
+          "B0GHQDHN5Y",
+          "B0GRYX5BP7",
+          "B0GJCQSLG5",
+          "B0GS1BR2GL"
+        ],
+        "unaffected_by_rejection": false
+      },
+      {
+        "part_number": "42261212700",
+        "marketplace": "nl",
+        "asins": [
+          {
+            "asin": "B0HMCW8NDH",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0D4QP7S39",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0DBHBTRDJ",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HPG8T3LC",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0D14GHT9W",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HMWN463Q",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0CCMN2Z7T",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HNWGVGKL",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GLZ4QZ6V",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HNWGDZQS",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0DK2FTDYG",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B08TR75TY6",
+            "status": "NEEDS_EVIDENCE"
+          }
+        ],
+        "rejected_asins": [],
+        "alternative_asins": [
+          "B0HMCW8NDH",
+          "B0D4QP7S39",
+          "B0DBHBTRDJ",
+          "B0HPG8T3LC",
+          "B0D14GHT9W",
+          "B0HMWN463Q",
+          "B0CCMN2Z7T",
+          "B0HNWGVGKL",
+          "B0GLZ4QZ6V",
+          "B0HNWGDZQS",
+          "B0DK2FTDYG",
+          "B08TR75TY6"
+        ],
+        "unaffected_by_rejection": false
+      },
+      {
+        "part_number": "42831290900",
+        "marketplace": "nl",
+        "asins": [
+          {
+            "asin": "B0HQ7918CQ",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GQLTC17X",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GVSDZM43",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GQHS5KZ6",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GL86M7PW",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0G5XT3YJ9",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0H3K9BXNB",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GKC8C1PN",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0H2ZQPGBT",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HRVMLWH4",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HRR62BQ8",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HQPLDRDK",
+            "status": "NEEDS_EVIDENCE"
+          }
+        ],
+        "rejected_asins": [],
+        "alternative_asins": [
+          "B0HQ7918CQ",
+          "B0GQLTC17X",
+          "B0GVSDZM43",
+          "B0GQHS5KZ6",
+          "B0GL86M7PW",
+          "B0G5XT3YJ9",
+          "B0H3K9BXNB",
+          "B0GKC8C1PN",
+          "B0H2ZQPGBT",
+          "B0HRVMLWH4",
+          "B0HRR62BQ8",
+          "B0HQPLDRDK"
+        ],
+        "unaffected_by_rejection": false
+      },
+      {
+        "part_number": "11271401900",
+        "marketplace": "nl",
+        "asins": [
+          {
+            "asin": "B0GLZGCBXD",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B09N6KPBQV",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0FRY9HTP8",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GGZWP1G7",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GQTGBW65",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0CD5L7428",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0D53XCNBC",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GXFJFG6K",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0FFBMDF96",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0F3WTQXVC",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HRNDXYMZ",
+            "status": "NEEDS_EVIDENCE"
+          }
+        ],
+        "rejected_asins": [],
+        "alternative_asins": [
+          "B0GLZGCBXD",
+          "B09N6KPBQV",
+          "B0FRY9HTP8",
+          "B0GGZWP1G7",
+          "B0GQTGBW65",
+          "B0CD5L7428",
+          "B0D53XCNBC",
+          "B0GXFJFG6K",
+          "B0FFBMDF96",
+          "B0F3WTQXVC",
+          "B0HRNDXYMZ"
+        ],
+        "unaffected_by_rejection": false
+      },
+      {
+        "part_number": "11287909152",
+        "marketplace": "nl",
+        "asins": [
+          {
+            "asin": "B0GD2LDRLX",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0F876S52V",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0F32LY9KC",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0F6WCPH8H",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0F6XL8FV3",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0F32MJ2C9",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HLHGRS5W",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HJRGQRF7",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HLHB845B",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HN669F8Q",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HRDLPV5M",
+            "status": "NEEDS_EVIDENCE"
+          }
+        ],
+        "rejected_asins": [],
+        "alternative_asins": [
+          "B0GD2LDRLX",
+          "B0F876S52V",
+          "B0F32LY9KC",
+          "B0F6WCPH8H",
+          "B0F6XL8FV3",
+          "B0F32MJ2C9",
+          "B0HLHGRS5W",
+          "B0HJRGQRF7",
+          "B0HLHB845B",
+          "B0HN669F8Q",
+          "B0HRDLPV5M"
+        ],
+        "unaffected_by_rejection": false
+      },
+      {
+        "part_number": "41280201201",
+        "marketplace": "nl",
+        "asins": [
+          {
+            "asin": "B0G7F6QYSH",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0FHGYQ8Q4",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0FG7WGVLK",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GV1RBJ83",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0D412DK9J",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0F5PWX9VR",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0FJFS2MHZ",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0F3WX5WMH",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0FHGPW863",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0FP5QPY7Z",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0CZJKD7D6",
+            "status": "NEEDS_EVIDENCE"
+          }
+        ],
+        "rejected_asins": [],
+        "alternative_asins": [
+          "B0G7F6QYSH",
+          "B0FHGYQ8Q4",
+          "B0FG7WGVLK",
+          "B0GV1RBJ83",
+          "B0D412DK9J",
+          "B0F5PWX9VR",
+          "B0FJFS2MHZ",
+          "B0F3WX5WMH",
+          "B0FHGPW863",
+          "B0FP5QPY7Z",
+          "B0CZJKD7D6"
+        ],
+        "unaffected_by_rejection": false
+      },
+      {
+        "part_number": "41401801500",
+        "marketplace": "nl",
+        "asins": [
+          {
+            "asin": "B0D5VGFKQN",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0CYFVB1B9",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B096Z7XTZJ",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B09Q37S4V7",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0F7QXP715",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0F99951J1",
+            "status": "REJECTED"
+          },
+          {
+            "asin": "B0C1X181ZL",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GWCMZ85D",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HRDHLSDZ",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HRCZ9J45",
+            "status": "REJECTED"
+          },
+          {
+            "asin": "B0GSY11CPV",
+            "status": "NEEDS_EVIDENCE"
+          }
+        ],
+        "rejected_asins": [
+          "B0F99951J1",
+          "B0HRCZ9J45"
+        ],
+        "alternative_asins": [
+          "B0D5VGFKQN",
+          "B0CYFVB1B9",
+          "B096Z7XTZJ",
+          "B09Q37S4V7",
+          "B0F7QXP715",
+          "B0C1X181ZL",
+          "B0GWCMZ85D",
+          "B0HRDHLSDZ",
+          "B0GSY11CPV"
+        ],
+        "unaffected_by_rejection": true
+      },
+      {
+        "part_number": "41401904009",
+        "marketplace": "de",
+        "asins": [
+          {
+            "asin": "B09W4QMNFD",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B07BLSL3VM",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B07DVDNHZK",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0B42698ZF",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0DZ6DGRH3",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0F53WZCKY",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0H5BXZDZ6",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0F1FG6933",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HJ8B5BWX",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HF8CTMCR",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0F3HWLZ1H",
+            "status": "NEEDS_EVIDENCE"
+          }
+        ],
+        "rejected_asins": [],
+        "alternative_asins": [
+          "B09W4QMNFD",
+          "B07BLSL3VM",
+          "B07DVDNHZK",
+          "B0B42698ZF",
+          "B0DZ6DGRH3",
+          "B0F53WZCKY",
+          "B0H5BXZDZ6",
+          "B0F1FG6933",
+          "B0HJ8B5BWX",
+          "B0HF8CTMCR",
+          "B0F3HWLZ1H"
+        ],
+        "unaffected_by_rejection": false
+      },
+      {
+        "part_number": "41471410300",
+        "marketplace": "de",
+        "asins": [
+          {
+            "asin": "B0CP57NXL5",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B07QQBLVFX",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B07NY6R8RT",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GH11Z8PL",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B07QQBZQ7Q",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B07NY72BN2",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B09ZV1NW8G",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0F6YG8RF5",
+            "status": "REJECTED"
+          },
+          {
+            "asin": "B07QRGC4D4",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B07P4MQK83",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0FR4766KX",
+            "status": "NEEDS_EVIDENCE"
+          }
+        ],
+        "rejected_asins": [
+          "B0F6YG8RF5"
+        ],
+        "alternative_asins": [
+          "B0CP57NXL5",
+          "B07QQBLVFX",
+          "B07NY6R8RT",
+          "B0GH11Z8PL",
+          "B07QQBZQ7Q",
+          "B07NY72BN2",
+          "B09ZV1NW8G",
+          "B07QRGC4D4",
+          "B07P4MQK83",
+          "B0FR4766KX"
+        ],
+        "unaffected_by_rejection": true
+      },
+      {
+        "part_number": "00009511100",
+        "marketplace": "de",
+        "asins": [
+          {
+            "asin": "B0GKCX5CG1",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0H2HJ1KDR",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0GKD35R1M",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HR56CW1H",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HQWNPVPM",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0H2Z27CVQ",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HRFQCQGB",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HS1629BM",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HRX7ZLZV",
+            "status": "NEEDS_EVIDENCE"
+          },
+          {
+            "asin": "B0HQFX92W1",
+            "status": "NEEDS_EVIDENCE"
+          }
+        ],
+        "rejected_asins": [],
+        "alternative_asins": [
+          "B0GKCX5CG1",
+          "B0H2HJ1KDR",
+          "B0GKD35R1M",
+          "B0HR56CW1H",
+          "B0HQWNPVPM",
+          "B0H2Z27CVQ",
+          "B0HRFQCQGB",
+          "B0HS1629BM",
+          "B0HRX7ZLZV",
+          "B0HQFX92W1"
+        ],
+        "unaffected_by_rejection": false
+      }
+    ],
+    "unlisted_samples": [
+      {
+        "part_number": "41801201800",
+        "marketplace": "de",
+        "asin": "B00O80OP54",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41801201800",
+        "marketplace": "de",
+        "asin": "B08TRKMSCV",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41801201800",
+        "marketplace": "de",
+        "asin": "B075FVP1P2",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41801201800",
+        "marketplace": "de",
+        "asin": "B0DBQTQR29",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41801201800",
+        "marketplace": "de",
+        "asin": "B0CNJRP278",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41801201800",
+        "marketplace": "de",
+        "asin": "B0B8HKT9LB",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41801201800",
+        "marketplace": "de",
+        "asin": "B0CP566D8N",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41801201800",
+        "marketplace": "de",
+        "asin": "B00Z24L4LI",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41801201800",
+        "marketplace": "de",
+        "asin": "B0GS3PJ7QG",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41801201800",
+        "marketplace": "de",
+        "asin": "B0F7FKQ282",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41801201800",
+        "marketplace": "de",
+        "asin": "B0DC6N2BHB",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41801201800",
+        "marketplace": "de",
+        "asin": "B07DBWG7XC",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41801201800",
+        "marketplace": "de",
+        "asin": "B0HRK73R1N",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41801201800",
+        "marketplace": "de",
+        "asin": "B07DB819NF",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41801201800",
+        "marketplace": "de",
+        "asin": "B07DB5WFYR",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41801201800",
+        "marketplace": "de",
+        "asin": "B07H8VM7FY",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41801201800",
+        "marketplace": "de",
+        "asin": "B01FFSP3Y4",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41801201800",
+        "marketplace": "de",
+        "asin": "B0GVSCR8GS",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41801201800",
+        "marketplace": "de",
+        "asin": "B0HRKJXFW1",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41801201800",
+        "marketplace": "de",
+        "asin": "B0HRK6LSS3",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41801201800",
+        "marketplace": "de",
+        "asin": "B09YYK3MKY",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "11251602052",
+        "marketplace": "nl",
+        "asin": "B0DC6PV498",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "11251602052",
+        "marketplace": "nl",
+        "asin": "B0C3RR25Q3",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "11251602052",
+        "marketplace": "nl",
+        "asin": "B0BW4F1HM5",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "11251602052",
+        "marketplace": "nl",
+        "asin": "B0HLYYNWKR",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "11251602052",
+        "marketplace": "nl",
+        "asin": "B0BBKMW2RL",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "11251602052",
+        "marketplace": "nl",
+        "asin": "B0C614RZDH",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "11251602052",
+        "marketplace": "nl",
+        "asin": "B0CB1HB3K2",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "11251602052",
+        "marketplace": "nl",
+        "asin": "B0CDWQVLGV",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "11251602052",
+        "marketplace": "nl",
+        "asin": "B0D9CR467Q",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "11251602052",
+        "marketplace": "nl",
+        "asin": "B0DQ3WWGWY",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "11251602052",
+        "marketplace": "nl",
+        "asin": "B0GWYRBVLQ",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "11251602052",
+        "marketplace": "nl",
+        "asin": "B0D37B21V6",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41341410300",
+        "marketplace": "de",
+        "asin": "B0FGXVHLX3",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41341410300",
+        "marketplace": "de",
+        "asin": "B0BWRPF2T9",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41341410300",
+        "marketplace": "de",
+        "asin": "B0CP55B6BZ",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41341410300",
+        "marketplace": "de",
+        "asin": "B073NZ8XRN",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41341410300",
+        "marketplace": "de",
+        "asin": "B0FXN4FFX5",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41341410300",
+        "marketplace": "de",
+        "asin": "B0BWSX5SC7",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41341410300",
+        "marketplace": "de",
+        "asin": "B0DRNP1PCT",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41341410300",
+        "marketplace": "de",
+        "asin": "B07B8L6K6L",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41341410300",
+        "marketplace": "de",
+        "asin": "B07YYX1NCX",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41341410300",
+        "marketplace": "de",
+        "asin": "B0DG3789TR",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41341410300",
+        "marketplace": "de",
+        "asin": "B0F9WWPT1N",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41341410300",
+        "marketplace": "de",
+        "asin": "B0CCS3ZYTG",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41341410300",
+        "marketplace": "de",
+        "asin": "B0DLKVZKXD",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41341410300",
+        "marketplace": "de",
+        "asin": "B086SG4GBM",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41341410300",
+        "marketplace": "de",
+        "asin": "B08281V142",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41341410300",
+        "marketplace": "de",
+        "asin": "B0HLFYV9YP",
+        "status": "NEEDS_EVIDENCE"
+      },
+      {
+        "part_number": "41341410300",
+        "marketplace": "de",
+        "asin": "B09ZV1NW84",
+        "status": "NEEDS_EVIDENCE"
+      }
+    ]
+  },
+  "gtin": {
+    "gtins": 211,
+    "conflicting_gtins": 0,
+    "conflicts": [],
+    "cross_marketplace_gtins": 23,
+    "rows_with_gtin": 234
+  },
+  "commercial_priorities": {
+    "parts_classified": 2158,
+    "primary_counts": {
+      "4. GSC_PRIORITY_MODEL": 800,
+      "2. EBAY_WITHOUT_AMAZON": 196,
+      "3. NL_WITHOUT_DE": 179,
+      "6. REPAIR_PART": 76,
+      "5. MAINTENANCE_PART": 21,
+      "1. NO_DIRECT_BUY_LINK": 24
+    },
+    "part_samples": {
+      "1": [
+        "41401290904",
+        "11484007100",
+        "49505100301",
+        "48117003401",
+        "42827900301",
+        "41340343003",
+        "41800343002",
+        "41281400601",
+        "95030030510",
+        "11480302015",
+        "40097109600",
+        "11480201205",
+        "11330201200",
+        "00883421006",
+        "94606240600",
+        "11224402201",
+        "00009302247",
+        "42410074100",
+        "42441202300",
+        "11101214800",
+        "48127106059",
+        "41470074102",
+        "36860000056",
+        "61517042130"
+      ],
+      "2": [
+        "41341290900",
+        "94606240400",
+        "00006642413",
+        "00009975816",
+        "11230302016",
+        "42286414900",
+        "11180292306",
+        "11410292302",
+        "41331212700",
+        "11411490600",
+        "00009970628",
+        "11286409100",
+        "41441290900",
+        "11286472400",
+        "42291290901",
+        "41141491205",
+        "95120032330",
+        "11251229001",
+        "41341900600",
+        "41190292300",
+        "42411200632",
+        "92162630700",
+        "92102600700",
+        "90223711050",
+        "11287918401"
+      ],
+      "3": [
+        "11230802115",
+        "41341410500",
+        "42381404401",
+        "11440802102",
+        "41447108117",
+        "41470300403",
+        "41477108108",
+        "42380300400",
+        "11236401704",
+        "41471200608",
+        "41471602000",
+        "42380201209",
+        "11211401915",
+        "11231201650",
+        "42381900302",
+        "11231201651",
+        "11354001308",
+        "11441200610",
+        "41340300403",
+        "41340302010",
+        "41341200653",
+        "40037133001",
+        "00009970911",
+        "40020071000",
+        "42291290901"
+      ],
+      "4": [
+        "11216402004",
+        "11351201600",
+        "11351201601",
+        "42821410300",
+        "11271201621",
+        "00006421207",
+        "11211602051",
+        "11236403201",
+        "11280802104",
+        "11286403206",
+        "11351602050",
+        "41341290900",
+        "41371290900",
+        "41401602005",
+        "41401602909",
+        "00009302802",
+        "11224001314",
+        "11256402004",
+        "11256402005",
+        "11270302007",
+        "11271602051",
+        "11280201221",
+        "41801602900",
+        "41801900400",
+        "42231950600"
+      ],
+      "5": [
+        "11236403201",
+        "41371290900",
+        "41341410300",
+        "41371241500",
+        "42381404401",
+        "90754784159",
+        "11236403200",
+        "11210071043",
+        "11216403203",
+        "41371242800",
+        "00009302803",
+        "00001201653",
+        "42381401800",
+        "42371410300",
+        "41403587702",
+        "00003503502",
+        "41801410300",
+        "41141491205",
+        "41801400603",
+        "46011200600",
+        "11061201602",
+        "11181201611",
+        "90223130680",
+        "00001404407",
+        "41373500410"
+      ],
+      "6": [
+        "11280802104",
+        "41371290900",
+        "41401602005",
+        "11280201221",
+        "41801602900",
+        "41801900400",
+        "11230802115",
+        "11300201208",
+        "11350802102",
+        "41341410300",
+        "41371241500",
+        "41371602900",
+        "11300802100",
+        "41471904003",
+        "00009302211",
+        "08123701000",
+        "11181953500",
+        "11211953400",
+        "90223410980",
+        "90223711020",
+        "90754784115",
+        "90754784159",
+        "00004001306",
+        "00009511100",
+        "11290071062"
+      ]
+    },
+    "gsc_priority_models": [
+      {
+        "model_id": "044",
+        "model_name": "044",
+        "catalog_parts": 343,
+        "covered_by_archive": 135
+      },
+      {
+        "model_id": "ms_230",
+        "model_name": "MS 230",
+        "catalog_parts": 280,
+        "covered_by_archive": 131
+      },
+      {
+        "model_id": "ms_250",
+        "model_name": "MS 250",
+        "catalog_parts": 276,
+        "covered_by_archive": 130
+      },
+      {
+        "model_id": "046",
+        "model_name": "046",
+        "catalog_parts": 308,
+        "covered_by_archive": 125
+      },
+      {
+        "model_id": "ms_440",
+        "model_name": "MS 440",
+        "catalog_parts": 277,
+        "covered_by_archive": 124
+      },
+      {
+        "model_id": "fs_55",
+        "model_name": "FS 55",
+        "catalog_parts": 354,
+        "covered_by_archive": 119
+      },
+      {
+        "model_id": "ms_460",
+        "model_name": "MS 460 / 046 Magnum",
+        "catalog_parts": 270,
+        "covered_by_archive": 118
+      },
+      {
+        "model_id": "ms_260",
+        "model_name": "MS 260",
+        "catalog_parts": 279,
+        "covered_by_archive": 116
+      },
+      {
+        "model_id": "ms_361",
+        "model_name": "MS 361",
+        "catalog_parts": 278,
+        "covered_by_archive": 113
+      },
+      {
+        "model_id": "fs_80",
+        "model_name": "FS 80",
+        "catalog_parts": 424,
+        "covered_by_archive": 112
+      },
+      {
+        "model_id": "ms_310",
+        "model_name": "MS 310",
+        "catalog_parts": 228,
+        "covered_by_archive": 110
+      },
+      {
+        "model_id": "ms_461",
+        "model_name": "MS 461",
+        "catalog_parts": 263,
+        "covered_by_archive": 109
+      },
+      {
+        "model_id": "fs_85",
+        "model_name": "FS 85",
+        "catalog_parts": 389,
+        "covered_by_archive": 108
+      },
+      {
+        "model_id": "ms_180",
+        "model_name": "MS 180",
+        "catalog_parts": 263,
+        "covered_by_archive": 107
+      },
+      {
+        "model_id": "ms_390",
+        "model_name": "MS 390",
+        "catalog_parts": 213,
+        "covered_by_archive": 104
+      },
+      {
+        "model_id": "ms_170",
+        "model_name": "MS 170",
+        "catalog_parts": 248,
+        "covered_by_archive": 100
+      },
+      {
+        "model_id": "ms_362",
+        "model_name": "MS 362",
+        "catalog_parts": 389,
+        "covered_by_archive": 97
+      },
+      {
+        "model_id": "ms_441",
+        "model_name": "MS 441",
+        "catalog_parts": 310,
+        "covered_by_archive": 82
+      },
+      {
+        "model_id": "ms_661",
+        "model_name": "MS 661",
+        "catalog_parts": 271,
+        "covered_by_archive": 81
+      },
+      {
+        "model_id": "fs_100",
+        "model_name": "FS 100",
+        "catalog_parts": 252,
+        "covered_by_archive": 80
+      },
+      {
+        "model_id": "fs_350",
+        "model_name": "FS 350",
+        "catalog_parts": 262,
+        "covered_by_archive": 80
+      },
+      {
+        "model_id": "hs_45",
+        "model_name": "HS 45",
+        "catalog_parts": 205,
+        "covered_by_archive": 71
+      },
+      {
+        "model_id": "ts_420",
+        "model_name": "TS 420",
+        "catalog_parts": 257,
+        "covered_by_archive": 68
+      },
+      {
+        "model_id": "bg_86",
+        "model_name": "BG 86",
+        "catalog_parts": 169,
+        "covered_by_archive": 64
+      },
+      {
+        "model_id": "br_600",
+        "model_name": "BR 600",
+        "catalog_parts": 239,
+        "covered_by_archive": 61
+      }
+    ]
+  },
+  "fitments": {
+    "shards": 8,
+    "lines": 181394
+  },
+  "delivery_package": {
+    "file": "output/wave10d/wave10d_candidate_delivery.json",
+    "candidates": 400,
+    "note": "Delivered evidence only. The central matching policy, TwoGateVerifier and every activation stay with the Fase 116 owner."
+  }
+}
