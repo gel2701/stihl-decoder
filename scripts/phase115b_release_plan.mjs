@@ -221,6 +221,14 @@ const releases = [];
 }
 
 const releaseSummaries = [];
+// The planner owns the `115b*` documents: a document that no longer holds a
+// READY candidate is withdrawn instead of left behind as a dead release.
+const plannedNames = new Set(releases.map((batch, index) => `amazon_owner_release_115b${index + 1}.json`));
+for (const name of fs.readdirSync(RELEASE_DIR)) {
+  if (OWN_RELEASE_RE.test(name) && !plannedNames.has(name)) {
+    fs.rmSync(path.join(RELEASE_DIR, name));
+  }
+}
 releases.forEach((batch, index) => {
   const name = `115b${index + 1}`;
   const approval = `${APPROVAL_PREFIX}-B${index + 1}`;
@@ -315,7 +323,13 @@ const plan = {
     rejected_total: rejected.length,
     needs_evidence_uncovered_parts: blocked.filter(row => row.priority === 'A' || row.priority === 'B').length
   },
-  rows: [...releasable, ...packagingHeld].map(row => ({
+  evidence_policy: {
+    archive_keys_with_independent_evidence: rows.filter(row => row.payload.independent_evidence_url).length,
+    archive_keys_with_asin_scope: rows.filter(row => String(row.payload.independent_evidence_scope || '').toUpperCase() === 'ASIN_PART_RELATION').length,
+    measured_stock_asin_scope: rows.filter(row => row.from_measurement && String(row.payload.independent_evidence_scope || '').toUpperCase() === 'ASIN_PART_RELATION').length,
+    note: 'The engine activates only on ASIN_PART_RELATION scope. The source ledger names no ASIN, so archive reuse cannot reach that scope.'
+  },
+  rows: rows.filter(row => row.from_measurement || row.status === 'READY_FOR_ACTIVATION' || row.packaging_review).map(row => ({
     part_number: row.part_number,
     asin: row.asin,
     marketplace: row.marketplace,
