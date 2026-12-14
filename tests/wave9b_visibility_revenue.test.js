@@ -107,24 +107,44 @@ test('1. PartnerRevenueLedger financial correctness: lifecycle, unshipped orders
   const usdWithFx = summarizeCommissionLedger({ ledgerPath: usdFxLedgerPath });
   assert.equal(usdWithFx.overall.confirmed_commission_eur, 9.0);
 
-  // 1d. Overlapping period aggregates overwrite cleanly instead of double-counting
+  // 1d. Partial overlapping period aggregates MUST be blocked (preserving Nov 1-24!), while full containment replaces cleanly
   const aggLedger = path.join(tmpDir, 'agg_ledger.json');
-  const period1Csv = [
-    'Gecombineerde rapportage van 2026-12-01 tot 2026-12-07',
+  const novCsv = [
+    'Gecombineerde rapportage van 2026-11-01 tot 2026-11-30',
     'Tracking-ID,Klikken,Besteld,Verzonden,Commissie',
     'srihldecoder2-21,50,2,2,"5,00"'
   ].join('\n');
-  const period2Csv = [
-    'Gecombineerde rapportage van 2026-12-05 tot 2026-12-10',
+  const partialOverlapCsv = [
+    'Gecombineerde rapportage van 2026-11-25 tot 2026-12-10',
     'Tracking-ID,Klikken,Besteld,Verzonden,Commissie',
     'srihldecoder2-21,80,3,3,"7,50"'
   ].join('\n');
-  importPartnerCommissionCsv({ provider: 'amazon', csvText: period1Csv, ledgerPath: aggLedger });
-  const aggRes2 = importPartnerCommissionCsv({ provider: 'amazon', csvText: period2Csv, ledgerPath: aggLedger });
-  assert.equal(aggRes2.rows_superseded_overlap, 1);
+  const fullContainCsv = [
+    'Gecombineerde rapportage van 2026-11-01 tot 2026-12-10',
+    'Tracking-ID,Klikken,Besteld,Verzonden,Commissie',
+    'srihldecoder2-21,120,5,5,"12,50"'
+  ].join('\n');
+  importPartnerCommissionCsv({ provider: 'amazon', csvText: novCsv, ledgerPath: aggLedger });
+  const partialPrev = previewPartnerCommissionCsv({ provider: 'amazon', csvText: partialOverlapCsv, ledgerPath: aggLedger });
+  assert.equal(partialPrev.blocked, true, 'Partial period overlap preview must block commit');
+  assert.equal(partialPrev.status, 'PREVIEW_BLOCKED_PARTIAL_OVERLAP');
+  assert.throws(() => importPartnerCommissionCsv({ provider: 'amazon', csvText: partialOverlapCsv, ledgerPath: aggLedger }), /overlap/i);
+  const novPreserved = summarizeCommissionLedger({ ledgerPath: aggLedger, now: new Date('2026-12-14T12:00:00Z') });
+  assert.equal(novPreserved.overall.confirmed_commission_eur, 5.0, 'Original Nov 1-30 data must stay intact when partial overlap is blocked');
+
+  // Spanning 40-day aggregate must NOT be misallocated into 24h/7d/28d short windows!
+  const fullContainRes = importPartnerCommissionCsv({ provider: 'amazon', csvText: fullContainCsv, ledgerPath: aggLedger });
+  assert.equal(fullContainRes.rows_superseded_overlap, 1);
   const aggSum = summarizeCommissionLedger({ ledgerPath: aggLedger, now: new Date('2026-12-14T12:00:00Z') });
   assert.equal(aggSum.total_deduped_entries, 1);
-  assert.equal(aggSum.overall.confirmed_commission_eur, 7.5);
+  assert.equal(aggSum.overall.confirmed_commission_eur, 12.5);
+  assert.equal(aggSum.windows['24h'].confirmed_commission_eur, null);
+  assert.equal(aggSum.windows['24h'].period_coverage_status, 'NO_ROWS_IN_WINDOW');
+  assert.equal(aggSum.windows['7d'].confirmed_commission_eur, null);
+  assert.equal(aggSum.windows['7d'].period_coverage_status, 'UNKNOWN_SPANNING_AGGREGATE');
+  assert.equal(aggSum.windows['28d'].confirmed_commission_eur, null);
+  assert.equal(aggSum.windows['28d'].period_coverage_status, 'UNKNOWN_SPANNING_AGGREGATE');
+  assert.equal(aggSum.windows['90d'].confirmed_commission_eur, 12.5);
 
   // 1e. Public AnalyticsTracker redacts private CSV filenames
   const publicAnalytics = summarizeAnalyticsRows([], { commissionLedgerPath: ledgerPath });

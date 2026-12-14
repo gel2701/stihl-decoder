@@ -31,6 +31,8 @@ import { PartCatalogResolver } from './src/parts/PartCatalogResolver.js';
 import { PartNormalizer } from './src/parts/PartNormalizer.js';
 import { renderGuidePageHtml } from './src/components/GuidePageTemplate.js';
 import { renderRepairFinderHtml } from './src/components/RepairFinderTemplate.js';
+import { renderRepairAuthorityPageHtml } from './src/components/RepairAuthorityPageTemplate.js';
+import { findRepairAuthorityEntryByNlPath, findRepairAuthorityEntryByDePath } from './src/repair/RepairAuthorityCatalog.js';
 import { generateSitemapXml, generateSitemapIndexXml, generateNlSitemapXml, generateDeSitemapXml, generateRobotsTxt } from './src/components/SitemapGenerator.js';
 import { generateSeoAuditReport } from './src/components/SeoAuditEngine.js';
 import { renderInternalQualityDashboardHtml } from './src/components/InternalQualityDashboardTemplate.js';
@@ -566,6 +568,32 @@ const server = http.createServer(async (req, res) => {
         modelQuery: urlObj.searchParams.get('modell') || urlObj.searchParams.get('model') || '',
         symptomQuery: urlObj.searchParams.get('symptom') || ''
       }));
+      return;
+    }
+
+    if (pathname === '/de/reparatur' || pathname === '/de/reparatur/') {
+      res.writeHead(301, { Location: `${PRIMARY_ORIGIN}/de/stoerungen/` });
+      res.end();
+      return;
+    }
+
+    if (pathname.startsWith('/de/reparatur/')) {
+      const deRepairEntry = findRepairAuthorityEntryByDePath(pathname);
+      if (deRepairEntry) {
+        if (pathname !== deRepairEntry.dePath) {
+          res.writeHead(301, { Location: `${PRIMARY_ORIGIN}${deRepairEntry.dePath}` });
+          res.end();
+          return;
+        }
+        sendGermanHtml(renderRepairAuthorityPageHtml({
+          entry: deRepairEntry,
+          database,
+          locale: 'de-DE',
+          origin: PRIMARY_ORIGIN
+        }));
+        return;
+      }
+      sendGermanHtml(renderGermanNotFoundPage({ path: pathname }), 404);
       return;
     }
 
@@ -1247,6 +1275,34 @@ const server = http.createServer(async (req, res) => {
     });
     res.writeHead(200, { 'Content-Type': 'text/html; charset=UTF-8' });
     res.end(html);
+    return;
+  }
+
+  // 5a-quinquies. Curated NL Indexable Repair Authority Pages (/reparatie/<slug>/)
+  if (pathname === '/reparatie' || pathname === '/reparatie/') {
+    res.writeHead(301, { Location: `${PRIMARY_ORIGIN}/storingen/` });
+    res.end();
+    return;
+  }
+  if (pathname.startsWith('/reparatie/')) {
+    const nlRepairEntry = findRepairAuthorityEntryByNlPath(pathname);
+    if (nlRepairEntry) {
+      if (pathname !== nlRepairEntry.nlPath) {
+        res.writeHead(301, { Location: `${PRIMARY_ORIGIN}${nlRepairEntry.nlPath}` });
+        res.end();
+        return;
+      }
+      const html = renderRepairAuthorityPageHtml({
+        entry: nlRepairEntry,
+        database,
+        locale: 'nl-NL',
+        origin: PRIMARY_ORIGIN
+      });
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=UTF-8' });
+      res.end(html);
+      return;
+    }
+    renderNotFound(res);
     return;
   }
 

@@ -23,6 +23,7 @@ import { AUTHORITY_PAGES } from './AuthorityPagesTemplate.js';
 import { DATABASE_MONITOR_PATH } from '../config.js';
 import { isDeIndexApproved, getDeIndexableModels, getDeModelPath, getDeModelPartsPath, getDePartPath, APPROVED_LINKED_INDEXABLE_SLUGS } from '../i18n/dePublication.js';
 import { getDeIndexablePartNumbers } from './de/dePartIndexation.js';
+import { getAllRepairAuthorityEntries } from '../repair/RepairAuthorityCatalog.js';
 
 // AI-crawlers die expliciet bevestigd mogen crawlen. De privéroutes blijven
 // ook voor deze groepen geblokkeerd, zodat een expliciete allow geen
@@ -157,10 +158,16 @@ function buildSitemapEntries(baseUrl = PRIMARY_ORIGIN, database = {}) {
         add({ loc: `${baseUrl}${dePartPath}`, priority: '0.5', changefreq: 'monthly' }, 'de');
       }
     });
+    getAllRepairAuthorityEntries().forEach((entry) => {
+      add({ loc: `${baseUrl}${entry.dePath}`, priority: '0.75', changefreq: 'monthly' }, 'de');
+    });
   }
 
-  // Central NL Repair Symptom Finder (Wave 9B)
+  // Central NL Repair Symptom Finder (Wave 9B) & 15 High-Intent Repair Authority Pages (Wave 9C)
   add({ loc: `${baseUrl}/storingen/`, priority: '0.8', changefreq: 'weekly' });
+  getAllRepairAuthorityEntries().forEach((entry) => {
+    add({ loc: `${baseUrl}${entry.nlPath}`, priority: '0.75', changefreq: 'monthly' });
+  });
 
   // 4. Comparison Pages
   INDEXABLE_COMPARISONS.forEach(comp => {

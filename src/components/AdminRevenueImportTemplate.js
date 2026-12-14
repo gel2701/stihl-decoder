@@ -233,6 +233,34 @@ export function renderAdminRevenueImportHtml({ summary = {}, initialKey = '', st
         </ul>
       ` : ''}
     </section>
+
+    <details open class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-3 text-xs" data-revenue-setup-guide="wave9c">
+      <summary class="cursor-pointer font-bold text-white flex items-center justify-between gap-2 select-none">
+        <span>Beheerdershandleiding: ADMIN_AUDIT_KEY op Render &amp; officiële CSV-export (Amazon / eBay EPN)</span>
+        <span class="text-2xs font-mono text-orange-400">Wave 9C Handleiding</span>
+      </summary>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-gray-800 text-gray-300 leading-relaxed">
+        <div class="bg-gray-950/80 border border-gray-800 rounded-xl p-4 space-y-2">
+          <h3 class="font-bold text-white">1. Eenmalige Render-instelling (ADMIN_AUDIT_KEY)</h3>
+          <ol class="list-decimal pl-5 space-y-1">
+            <li>Open het <strong>Render Dashboard</strong> → selecteer de webservice <code class="text-orange-300">stihl-decoder</code> → tabblad <strong>Environment</strong>.</li>
+            <li>Klik op <strong>Add Environment Variable</strong> met sleutel <code class="text-orange-300 font-bold">ADMIN_AUDIT_KEY</code> en een sterk willekeurig geheim (minimaal 32 tekens, geen spaties).</li>
+            <li>(Optioneel voor interne monitorroutes) voeg tevens <code class="text-orange-300">INTERNAL_DASHBOARD_KEY</code> toe.</li>
+            <li>Klik op <strong>Save Changes</strong>; Render herstart met persistente opslag op <code class="text-gray-200">/var/data</code> (<code>partner_revenue_ledger.json</code> blijft bewaard tussen deploys).</li>
+            <li>Bezoek daarna <code class="text-orange-300">/admin/revenue-import/</code> met beheersleutel via <code class="text-gray-200">x-admin-key</code> header, Bearer-token of het beveiligde sessieformulier. Deel deze pagina of sleutel nooit openbaar.</li>
+          </ol>
+        </div>
+        <div class="bg-gray-950/80 border border-gray-800 rounded-xl p-4 space-y-2">
+          <h3 class="font-bold text-white">2. Officiële CSV-rapportages exporteren &amp; verifiëren</h3>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Amazon Associates</strong> (<code class="text-gray-200">amazon.nl</code> tag <code>srihldecoder2-21</code> / <code class="text-gray-200">amazon.de</code> tag <code>srihldecode00-21</code>): open <em>Associates Central → Reports → Orders / Earnings Report</em> → exporteer als CSV en kies bij import respectievelijk markt <strong>NL</strong> of <strong>DE</strong>.</li>
+            <li><strong>eBay Partner Network (EPN)</strong> (campagnes <code class="text-gray-200">1346-53482-19255-0</code> NL / <code class="text-gray-200">707-53477-19255-0</code> DE): open <em>EPN Portal → Reports → Transaction Detail / Earnings</em> → exporteer als CSV.</li>
+            <li><strong>Veilige workflow</strong>: klik altijd eerst op <em>Preview genereren</em>. Gedeeltelijk overlappende periodeaggregaten (zoals <code>1–30 nov</code> vs <code>25 nov–10 dec</code>) en dubbeltelling met detailregels worden automatisch geblokkeerd zonder dataverlies.</li>
+            <li><strong>CLI-alternatief</strong>: <code class="text-2xs text-gray-200 block mt-1 bg-gray-900 p-2 rounded">node scripts/import_commission_report.mjs --provider=amazon --market=NL --file=rapport.csv --dry-run</code></li>
+          </ul>
+        </div>
+      </div>
+    </details>
   </main>
 
   <script>
@@ -294,14 +322,23 @@ export function renderAdminRevenueImportHtml({ summary = {}, initialKey = '', st
         previewBox.textContent = 'Preview berekenen...';
         try {
           var p = await callEndpoint('/api/admin/revenue-import/preview');
+          var conflicts = Array.isArray(p.overlap_conflicts) ? p.overlap_conflicts : [];
+          var conflictHtml = conflicts.map(function (c) {
+            return '<div class="p-2.5 rounded bg-red-950/60 border border-red-500/40 text-red-200 font-semibold">' + esc((c.code ? c.code + ': ' : '') + (c.message || 'Overlapconflict gedetecteerd')) + '</div>';
+          }).join('');
           var warnHtml = (p.warnings || []).map(function (w) {
             return '<div class="p-2 rounded bg-amber-950/50 border border-amber-500/30 text-amber-200">' + esc(w.message || w.type) + '</div>';
           }).join('');
           var rowsHtml = (p.sample_rows || []).map(function (r) {
             return '<tr><td class="py-1 pr-2 font-mono">' + esc(r.date || '-') + '</td><td class="py-1 pr-2">' + esc(r.marketplace || '-') + '</td><td class="py-1 pr-2 font-mono">' + esc(r.transaction_id || '-') + '</td><td class="py-1 pr-2">' + esc(r.status) + '</td><td class="py-1 pr-2">' + esc(r.confirmed_items) + '/' + esc(r.ordered_items) + '</td><td class="py-1 font-mono">' + esc(r.currency) + ' ' + esc(r.original_commission) + '</td></tr>';
           }).join('');
+          var blockedBanner = p.blocked
+            ? '<div class="p-2.5 rounded bg-red-950/70 border border-red-500/50 text-red-100 font-bold">Import geblokkeerd: voorkom verlies van historische omzet of dubbeltelling. Verwerking uitgeschakeld.</div>'
+            : '';
           previewBox.innerHTML =
-            '<div class="font-bold text-white">Preview gereed (' + esc(p.provider) + ')</div>' +
+            '<div class="font-bold text-white">' + (p.blocked ? 'Preview geblokkeerd (' + esc(p.provider) + ')' : 'Preview gereed (' + esc(p.provider) + ')') + '</div>' +
+            blockedBanner +
+            conflictHtml +
             '<div class="grid grid-cols-2 sm:grid-cols-5 gap-2 font-mono">' +
               '<div class="p-2 rounded bg-gray-900">Totaal: ' + esc(p.rows_total) + '</div>' +
               '<div class="p-2 rounded bg-gray-900 text-emerald-300">Nieuw: ' + esc(p.rows_new) + '</div>' +
@@ -312,7 +349,7 @@ export function renderAdminRevenueImportHtml({ summary = {}, initialKey = '', st
             '<div>Geprojecteerde bevestigde commissie: <strong>' + esc(p.projected_overall?.display_commission || 'Onbekend') + '</strong> (' + esc(p.projected_overall?.display_sales || '0') + ' st.)</div>' +
             warnHtml +
             (rowsHtml ? '<table class="w-full text-2xs"><thead><tr class="text-gray-400 border-b border-gray-800"><th class="text-left pr-2">Datum</th><th class="text-left pr-2">Markt</th><th class="text-left pr-2">ID</th><th class="text-left pr-2">Status</th><th class="text-left pr-2">Bev./Best.</th><th class="text-left">Commissie</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' : '');
-          commitBtn.disabled = false;
+          commitBtn.disabled = Boolean(p.blocked) || Number(p.rows_total || 0) <= 0;
         } catch (err) {
           previewBox.innerHTML = '<span class="text-red-400 font-bold">Preview mislukt: ' + esc(err.message) + '</span>';
           commitBtn.disabled = true;

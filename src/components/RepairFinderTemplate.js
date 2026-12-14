@@ -24,8 +24,9 @@ import { buildRepairToPartsLinks } from '../RepairToPartsIntelligence.js';
 import { buildRepairSymptomDiagnostics, renderRepairSymptomSectionHtml } from '../RepairSymptomIntelligence.js';
 import { getPartAffiliateOffers } from '../search/IntelligentPartsSearchEngine.js';
 import { partitionOffersForMarket, sortOffersForMarket, validateMarketAffiliateUrl } from '../affiliate/MarketContext.js';
-import { getSafeCategorySlug, getSafeModelPath, getSafeModelPartsPath } from '../publicationRules.js';
+import { getSafeCategorySlug, getSafeModelPath, getSafeModelPartsPath, isBatteryModel } from '../publicationRules.js';
 import { getDeModelPath, getDeModelPartsPath, isDePublishedModel } from '../i18n/dePublication.js';
+import { getAllRepairAuthorityEntries, getRepairAuthorityEntriesForModel } from '../repair/RepairAuthorityCatalog.js';
 
 function escapeHtml(value) {
   return String(value ?? '')
@@ -168,8 +169,17 @@ export function renderRepairFinderHtml(database = {}, {
     .filter(Boolean);
 
   const renderFinderMarketplaceButtons = (offers, ctx) => {
-    const valid = (offers || []).filter((o) => o && o.url && validateMarketAffiliateUrl(o.url, market).valid);
-    const direct = sortOffersForMarket(partitionOffersForMarket(valid, market).direct_offers, market);
+    const fresh = ctx?.partNumber
+      ? (() => {
+          const multi = getPartAffiliateOffers(ctx.partNumber, '', { market });
+          const cands = Array.isArray(multi?.direct_offers) ? multi.direct_offers : [];
+          const val = cands.filter((o) => o && o.url && validateMarketAffiliateUrl(o.url, market).valid);
+          return sortOffersForMarket(partitionOffersForMarket(val, market).direct_offers, market);
+        })()
+      : [];
+    const direct = fresh.length > 0
+      ? fresh
+      : sortOffersForMarket((offers || []).filter((o) => o && o.url && o.is_direct && validateMarketAffiliateUrl(o.url, market).valid), market);
     if (!direct.length) return '';
     return renderMultiMarketplaceButtonsHtml({ direct_offers: direct, search_offers: [] }, ctx);
   };
@@ -208,6 +218,216 @@ export function renderRepairFinderHtml(database = {}, {
     return `<a href="${basePath}?${modelParamKey}=${encodeURIComponent(mSlug)}${selectedSymptomId ? `&${symptomParamKey}=${encodeURIComponent(selectedSymptomId)}` : ''}" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold border transition ${active ? 'bg-orange-600 text-white border-orange-500' : 'bg-gray-950 border-gray-800 text-gray-200 hover:border-orange-500/50 hover:text-orange-300'}">STIHL ${escapeHtml(m.model_name)}</a>`;
   }).join('');
 
+  const batteryMachine = selectedModel ? isBatteryModel(selectedModel) : false;
+  const modelAuthorityGuides = selectedSlug ? getRepairAuthorityEntriesForModel(selectedSlug) : [];
+  const allAuthorityGuides = getAllRepairAuthorityEntries();
+
+  const guidedTriagePayload = selectedModel && filteredSymptoms.length > 0
+    ? filteredSymptoms.map((s) => ({
+        id: s.id,
+        title: s.title,
+        causes: Array.isArray(s.possible_causes) ? s.possible_causes.slice(0, 3) : [],
+        checks: Array.isArray(s.checks) ? s.checks.slice(0, 3) : [],
+        parts: Array.isArray(s.parts)
+          ? s.parts.slice(0, 4).map((p) => ({
+              part_number: p.part_number,
+              part_name: p.part_name,
+              part_href: p.part_href || '',
+              has_offer: Array.isArray(p.available_offers) && p.available_offers.some((o) => o && o.is_direct)
+            }))
+          : []
+      }))
+    : [];
+
+  const guidedTriageHtml = selectedModel && guidedTriagePayload.length > 0 ? `
+    <section class="bg-gray-900/80 border border-orange-500/35 rounded-2xl p-5 space-y-4 text-xs" data-guided-triage="wave9c" data-machine-drive="${batteryMachine ? 'battery' : 'petrol'}">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 pb-3">
+        <div>
+          <span class="text-2xs font-bold uppercase tracking-wide text-orange-400">${isGerman ? 'Geführte Diagnosehilfe (Schritt für Schritt)' : 'Begeleide diagnosehulp (stap voor stap)'}</span>
+          <h3 class="text-base font-extrabold text-white">${isGerman ? `Symptome für STIHL ${escapeHtml(selectedModel.model_name)} gezielt eingrenzen` : `Gericht mogelijke oorzaken prioriteren voor STIHL ${escapeHtml(selectedModel.model_name)}`}</h3>
+        </div>
+        <span class="px-2.5 py-1 rounded-lg bg-gray-950 border border-gray-800 text-2xs font-semibold text-amber-300">${isGerman ? 'Vorläufig — keine endgültige Diagnose' : 'Voorlopig — geen definitieve diagnose'}</span>
+      </div>
+
+      <form id="guided-triage-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        ${batteryMachine ? `
+          <label class="space-y-1 block">
+            <span class="font-bold text-gray-200 block">${isGerman ? '1. Akku geladen & eingerastet?' : '1. Accu geladen & goed vergrendeld?'}</span>
+            <select name="batteryCharge" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
+              <option value="unknown">${isGerman ? '— Unbekannt —' : '— Onbekend —'}</option>
+              <option value="yes">${isGerman ? 'Ja, voll geladen & eingerastet' : 'Ja, vol geladen & vergrendeld'}</option>
+              <option value="no">${isGerman ? 'Nein / entladen / unsicher' : 'Nee / leeg of twijfel'}</option>
+            </select>
+          </label>
+          <label class="space-y-1 block">
+            <span class="font-bold text-gray-200 block">${isGerman ? '2. Akkukontakte sauber & trocken?' : '2. Contacten schoon & droog?'}</span>
+            <select name="contacts" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
+              <option value="unknown">${isGerman ? '— Unbekannt —' : '— Onbekend —'}</option>
+              <option value="clean">${isGerman ? 'Ja, sauber & trocken' : 'Ja, schoon & droog'}</option>
+              <option value="dirty">${isGerman ? 'Nein, korrodiert oder feucht' : 'Nee, vuil of vochtig'}</option>
+            </select>
+          </label>
+          <label class="space-y-1 block">
+            <span class="font-bold text-gray-200 block">${isGerman ? '3. Status-LED / Verhalten?' : '3. Status-LED of gedrag?'}</span>
+            <select name="ledStatus" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
+              <option value="unknown">${isGerman ? '— Unbekannt —' : '— Onbekend —'}</option>
+              <option value="red">${isGerman ? 'Rot / blinkt / überhitzt' : 'Rood / knipperend / thermisch'}</option>
+              <option value="low-power">${isGerman ? 'Leistungsabfall unter Last' : 'Vermogensverlies onder belasting'}</option>
+              <option value="no-chain-oil">${isGerman ? 'Keine Kettenschmierung' : 'Geen kettingolie'}</option>
+            </select>
+          </label>
+        ` : `
+          <label class="space-y-1 block">
+            <span class="font-bold text-gray-200 block">${isGerman ? '1. Dreht der Motor beim Anwerfen durch?' : '1. Draait de motor rond bij aantrekken?'}</span>
+            <select name="cranking" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
+              <option value="unknown">${isGerman ? '— Unbekannt —' : '— Onbekend —'}</option>
+              <option value="yes">${isGerman ? 'Ja, Motor dreht frei durch' : 'Ja, draait vlot rond'}</option>
+              <option value="no">${isGerman ? 'Nein, Seil blockiert / greift nicht' : 'Nee, koord blokkeert / pakt niet'}</option>
+            </select>
+          </label>
+          <label class="space-y-1 block">
+            <span class="font-bold text-gray-200 block">${isGerman ? '2. Frischer Kraftstoff (1:50 / MotoMix)?' : '2. Verse brandstof (1:50 / MotoMix)?'}</span>
+            <select name="fuel" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
+              <option value="unknown">${isGerman ? '— Unbekannt —' : '— Onbekend —'}</option>
+              <option value="yes">${isGerman ? 'Ja, frisch gemischt' : 'Ja, verse mengsmering'}</option>
+              <option value="no">${isGerman ? 'Nein / altes Gemisch möglich' : 'Nee / mogelijk oude benzine'}</option>
+            </select>
+          </label>
+          <label class="space-y-1 block">
+            <span class="font-bold text-gray-200 block">${isGerman ? '3. Zustand der Zündkerze?' : '3. Staat van de bougie?'}</span>
+            <select name="sparkPlug" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
+              <option value="unknown">${isGerman ? '— Noch nicht geprüft —' : '— Nog niet gecontroleerd —'}</option>
+              <option value="wet">${isGerman ? 'Nass / abgesoffen' : 'Nat / verzopen'}</option>
+              <option value="dry">${isGerman ? 'Knochentrocken (kein Kraftstoff)' : 'Kurkdroog (geen brandstof)'}</option>
+              <option value="no-spark">${isGerman ? 'Kein Zündfunke sichtbar' : 'Geen ontstekingsvonk zichtbaar'}</option>
+            </select>
+          </label>
+          <label class="space-y-1 block">
+            <span class="font-bold text-gray-200 block">${isGerman ? '4. Luftfilter-Zustand?' : '4. Luchtfilter toestand?'}</span>
+            <select name="airFilter" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
+              <option value="unknown">${isGerman ? '— Unbekannt —' : '— Onbekend —'}</option>
+              <option value="clean">${isGerman ? 'Sauber / frei' : 'Schoon / open'}</option>
+              <option value="dirty">${isGerman ? 'Verschmutzt / verstopft' : 'Vervuild / verstopt'}</option>
+            </select>
+          </label>
+          <label class="space-y-1 block sm:col-span-2">
+            <span class="font-bold text-gray-200 block">${isGerman ? '5. Weitere beobachtbare Symptome?' : '5. Overige waarneembare symptomen?'}</span>
+            <select name="observation" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-gray-950 border border-gray-700 text-white text-xs">
+              <option value="none">${isGerman ? '— Keine weitere Angabe —' : '— Geen overige waarneming —'}</option>
+              <option value="stalls-hot">${isGerman ? 'Geht im Leerlauf oder warm aus' : 'Slaat stationair of warm af'}</option>
+              <option value="low-power">${isGerman ? 'Leistungsverlust unter Last' : 'Vermogensverlies onder belasting'}</option>
+              <option value="no-chain-oil">${isGerman ? 'Keine oder kaum Kettenschmierung' : 'Geen of weinig kettingolie'}</option>
+              <option value="starter-issue">${isGerman ? 'Starterseil klemmt oder rutscht durch' : 'Trekstarter blokkeert of slipt'}</option>
+            </select>
+          </label>
+        `}
+      </form>
+
+      <div id="guided-triage-result" class="bg-gray-950/90 border border-gray-800 rounded-xl p-4 space-y-2" data-triage-status="needs-input">
+        <p class="text-gray-400">${isGerman
+          ? 'Wählen Sie mindestens eine Beobachtung aus, um die dokumentierten Ursachen und Prüfungen sicher zu priorisieren.'
+          : 'Selecteer minimaal één waarneming hierboven om gedocumenteerde oorzaken en veilige controles gericht te prioriteren.'}</p>
+      </div>
+
+      <script type="application/json" id="guided-triage-data">${JSON.stringify(guidedTriagePayload).replace(/</g, '\\u003c')}</script>
+      <script>
+        (function () {
+          var form = document.getElementById('guided-triage-form');
+          var out = document.getElementById('guided-triage-result');
+          var raw = document.getElementById('guided-triage-data');
+          if (!form || !out || !raw) return;
+          var symptoms = [];
+          try { symptoms = JSON.parse(raw.textContent || '[]'); } catch (e) { return; }
+          var isDe = ${isGerman ? 'true' : 'false'};
+          var esc = function (s) {
+            return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+          };
+
+          function update() {
+            var fd = new FormData(form);
+            var answers = {};
+            var hasSignal = false;
+            fd.forEach(function (val, key) {
+              var v = String(val || '');
+              answers[key] = v;
+              if (v && v !== 'unknown' && v !== 'none') hasSignal = true;
+            });
+
+            if (!hasSignal) {
+              out.setAttribute('data-triage-status', 'needs-input');
+              out.innerHTML = '<p class="text-gray-400">' + (isDe
+                ? 'Unzureichende Angaben für eine Priorisierung — prüfen Sie die vollständigen Symptomkarten weiter unten.'
+                : 'Onvoldoende antwoorden voor prioritering — raadpleeg de volledige storingsprofielen hieronder.') + '</p>';
+              document.querySelectorAll('[id^="symptom-"]').forEach(function (el) {
+                el.classList.remove('ring-2', 'ring-orange-500');
+              });
+              return;
+            }
+
+            var scored = symptoms.map(function (sym) {
+              var score = 0;
+              var id = String(sym.id || '').toLowerCase();
+              if (answers.cranking === 'no' && id.indexOf('starter') !== -1) score += 10;
+              if (answers.fuel === 'no' && (id.indexOf('carb') !== -1 || id.indexOf('no-start') !== -1)) score += 7;
+              if (answers.sparkPlug === 'wet' && (id.indexOf('no-start') !== -1 || id.indexOf('carb') !== -1)) score += 8;
+              if (answers.sparkPlug === 'dry' && (id.indexOf('carb') !== -1 || id.indexOf('no-start') !== -1)) score += 9;
+              if (answers.sparkPlug === 'no-spark' && (id.indexOf('ignition') !== -1 || id.indexOf('no-start') !== -1)) score += 11;
+              if (answers.airFilter === 'dirty' && (id.indexOf('air-filter') !== -1 || id.indexOf('power-loss') !== -1)) score += 9;
+              if (answers.observation === 'stalls-hot' && (id.indexOf('stalls-idle') !== -1 || id.indexOf('carb') !== -1)) score += 10;
+              if (answers.observation === 'low-power' && (id.indexOf('power-loss') !== -1 || id.indexOf('air-filter') !== -1)) score += 9;
+              if (answers.observation === 'no-chain-oil' && id.indexOf('chain') !== -1) score += 12;
+              if (answers.observation === 'starter-issue' && id.indexOf('starter') !== -1) score += 11;
+              if (answers.batteryCharge === 'no' && (id.indexOf('no-start') !== -1 || id.indexOf('maint') !== -1)) score += 8;
+              if (answers.contacts === 'dirty' && (id.indexOf('no-start') !== -1 || id.indexOf('maint') !== -1)) score += 7;
+              if (answers.ledStatus === 'red' && (id.indexOf('no-start') !== -1 || id.indexOf('power') !== -1)) score += 8;
+              if (answers.ledStatus === 'low-power' && id.indexOf('power') !== -1) score += 9;
+              if (answers.ledStatus === 'no-chain-oil' && id.indexOf('chain') !== -1) score += 12;
+              return { sym: sym, score: score };
+            }).sort(function (a, b) { return b.score - a.score; });
+
+            var top = scored[0];
+            if (!top || top.score <= 0) {
+              out.setAttribute('data-triage-status', 'insufficient-evidence');
+              out.innerHTML = '<p class="text-amber-200 font-semibold">' + (isDe
+                ? 'Keine eindeutige Zuordnung zu diesen Filterdaten. Nutzen Sie die allgemeinen Sicherheitskontrollen unten und ziehen Sie bei Bedarf den STIHL Fachhandel hinzu.'
+                : 'Geen eenduidige koppeling binnen dit filter. Controleer de algemene veiligheidstips hieronder of raadpleeg bij twijfel een STIHL-vakhandelaar.') + '</p>';
+              return;
+            }
+
+            out.setAttribute('data-triage-status', 'prioritized');
+            var topCards = scored.filter(function (x) { return x.score > 0; }).slice(0, 2);
+            document.querySelectorAll('[id^="symptom-"]').forEach(function (el) {
+              el.classList.remove('ring-2', 'ring-orange-500');
+            });
+            var topEl = document.getElementById('symptom-' + top.sym.id);
+            if (topEl) topEl.classList.add('ring-2', 'ring-orange-500');
+
+            out.innerHTML =
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<span class="font-bold text-orange-300">' + (isDe ? 'Priorisierte Prüfrichtung (vorläufig): ' : 'Meest waarschijnlijke controle (voorlopig): ') + esc(top.sym.title) + '</span>' +
+                '<a href="#symptom-' + esc(top.sym.id) + '" class="px-3 py-1 rounded-lg bg-orange-600 text-white font-bold">' + (isDe ? 'Zu den Prüfschritten ↓' : 'Direct naar controles ↓') + '</a>' +
+              '</div>' +
+              topCards.map(function (item) {
+                var partsLine = (item.sym.parts || []).slice(0, 3).map(function (p) {
+                  return '<span class="px-2 py-0.5 rounded bg-gray-900 border border-gray-800 font-mono text-2xs">' + esc(p.part_number) + ' · ' + esc(p.part_name) + (p.has_offer ? ' ✓' : '') + '</span>';
+                }).join(' ');
+                return '<div class="border-t border-gray-800 pt-2 mt-2 space-y-1">' +
+                  '<div class="font-semibold text-white">' + esc(item.sym.title) + '</div>' +
+                  '<ul class="list-disc pl-4 text-gray-300">' + (item.sym.checks || []).slice(0, 2).map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' +
+                  (partsLine ? '<div class="flex flex-wrap gap-1.5 pt-1">' + partsLine + '</div>' : '') +
+                '</div>';
+              }).join('') +
+              '<p class="text-2xs text-amber-300/90 pt-2 border-t border-gray-800">' + (isDe
+                ? 'Vorläufige Priorisierung anhand Ihrer Angaben — keine endgültige Werkstattdiagnose.'
+                : 'Voorlopige prioritering op basis van uw antwoorden — geen definitieve werkplaatsdiagnose.') + '</p>';
+          }
+
+          form.addEventListener('change', update);
+        })();
+      </script>
+    </section>
+  ` : '';
+
   const diagnosticsBlock = selectedModel
     ? (filteredSymptoms.length > 0
         ? `
@@ -226,6 +446,15 @@ export function renderRepairFinderHtml(database = {}, {
                 <a href="${isGerman ? `/de/maschinenpass/#add=${encodeURIComponent(selectedSlug)}` : `/stihl-paspoort/#add=${encodeURIComponent(selectedSlug)}`}" class="px-3.5 py-2 rounded-xl bg-gray-950 border border-gray-700 hover:border-orange-500/50 text-gray-200 font-bold transition">${isGerman ? 'In Maschinenpass öffnen' : 'Open in Machinepaspoort'}</a>
               </div>
             </div>
+
+            ${modelAuthorityGuides.length > 0 ? `
+              <div class="bg-gray-900/60 border border-gray-800 rounded-xl p-3 flex flex-wrap items-center gap-2 text-2xs" data-model-authority-links="wave9c">
+                <span class="font-bold text-gray-300">${isGerman ? 'Detaillierte Reparatur-Ratgeber:' : 'Verdiepende reparatiegidsen:'}</span>
+                ${modelAuthorityGuides.map((g) => `<a href="${escapeHtml(isGerman ? g.dePath : g.nlPath)}" class="px-2.5 py-1 rounded-lg bg-orange-600/15 border border-orange-500/40 text-orange-300 hover:bg-orange-600/25 font-semibold">${escapeHtml((isGerman ? g.deH1 : g.nlH1).split(' — ')[0])} →</a>`).join('')}
+              </div>
+            ` : ''}
+
+            ${guidedTriageHtml}
 
             ${renderRepairSymptomSectionHtml({
               diagnostics: { ...selectedDiagnostics, symptoms: filteredSymptoms },
@@ -255,22 +484,41 @@ export function renderRepairFinderHtml(database = {}, {
           </div>
         `)
     : `
-      <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-4 text-xs" data-repair-finder-overview="true">
-        <h2 class="text-lg font-bold text-white">${isGerman ? 'Beliebte Modelle direkt prüfen' : 'Veelgezochte modellen direct controleren'}</h2>
-        <p class="text-gray-300 leading-relaxed">${isGerman
-          ? 'Wählen Sie oben ein beliebiges STIHL Modell oder starten Sie direkt mit einer häufig gesuchten Maschine:'
-          : 'Kies hierboven een willekeurig STIHL-model uit de catalogus, of open direct een veelgezochte machine:'}</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          ${featuredModels.slice(0, 6).map((m) => {
-            const mSlug = m.slug || String(m.id || '').replace(/_/g, '-');
-            return `<a href="${basePath}?${modelParamKey}=${encodeURIComponent(mSlug)}" class="bg-gray-950/80 border border-gray-800 hover:border-orange-500/50 rounded-xl p-4 space-y-1 transition block">
-              <div class="text-sm font-bold text-white">STIHL ${escapeHtml(m.model_name)}</div>
-              <div class="text-2xs text-gray-400">${escapeHtml(m.category || (isGerman ? 'Gerät' : 'Machine'))}${m.series_code ? ` · ${isGerman ? 'Baureihe' : 'Serie'} ${escapeHtml(m.series_code)}` : ''}</div>
-              <span class="inline-block text-2xs font-bold text-orange-400 pt-1">${isGerman ? 'Störungen & Teile öffnen →' : 'Open storingen & onderdelen →'}</span>
-            </a>`;
-          }).join('')}
-        </div>
-      </section>
+      <div class="space-y-6">
+        <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-4 text-xs" data-repair-finder-overview="true">
+          <h2 class="text-lg font-bold text-white">${isGerman ? 'Beliebte Modelle direkt prüfen' : 'Veelgezochte modellen direct controleren'}</h2>
+          <p class="text-gray-300 leading-relaxed">${isGerman
+            ? 'Wählen Sie oben ein beliebiges STIHL Modell oder starten Sie direkt mit einer häufig gesuchten Maschine:'
+            : 'Kies hierboven een willekeurig STIHL-model uit de catalogus, of open direct een veelgezochte machine:'}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${featuredModels.slice(0, 6).map((m) => {
+              const mSlug = m.slug || String(m.id || '').replace(/_/g, '-');
+              return `<a href="${basePath}?${modelParamKey}=${encodeURIComponent(mSlug)}" class="bg-gray-950/80 border border-gray-800 hover:border-orange-500/50 rounded-xl p-4 space-y-1 transition block">
+                <div class="text-sm font-bold text-white">STIHL ${escapeHtml(m.model_name)}</div>
+                <div class="text-2xs text-gray-400">${escapeHtml(m.category || (isGerman ? 'Gerät' : 'Machine'))}${m.series_code ? ` · ${isGerman ? 'Baureihe' : 'Serie'} ${escapeHtml(m.series_code)}` : ''}</div>
+                <span class="inline-block text-2xs font-bold text-orange-400 pt-1">${isGerman ? 'Störungen & Teile öffnen →' : 'Open storingen & onderdelen →'}</span>
+              </a>`;
+            }).join('')}
+          </div>
+        </section>
+
+        <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-4 text-xs" data-repair-authority-hub="wave9c">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-lg font-bold text-white">${isGerman ? '15 kuratierte STIHL Reparatur-Ratgeber' : '15 uitgebreide STIHL reparatiegidsen'}</h2>
+            <span class="text-2xs font-mono text-orange-400">${allAuthorityGuides.length} ${isGerman ? 'geprüfte Seiten' : 'bewezen gidsen'}</span>
+          </div>
+          <p class="text-gray-300 leading-relaxed">${isGerman
+            ? 'Jeder eigenständige Reparatur-Ratgeber bündelt modellbezogene Sollwerte, sichere Prüfreihenfolgen und direkt verfügbare Ersatzteile & Service Kits.'
+            : 'Elke zelfstandige reparatiegids combineert modelgebonden fabrieks- en afstelwaarden, een veilige diagnosevolgorde en direct leverbare onderdelen & Service Kits.'}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${allAuthorityGuides.map((g) => `<a href="${escapeHtml(isGerman ? g.dePath : g.nlPath)}" class="bg-gray-950/80 border border-gray-800 hover:border-orange-500/50 rounded-xl p-3.5 space-y-1 transition block">
+              <div class="text-xs font-bold text-white">${escapeHtml((isGerman ? g.deH1 : g.nlH1).split(' — ')[0])}</div>
+              <div class="text-2xs text-gray-400 line-clamp-2">${escapeHtml(isGerman ? g.deDescription : g.nlDescription)}</div>
+              <span class="inline-block text-2xs font-bold text-orange-400 pt-1">${isGerman ? 'Anleitung & Teile öffnen →' : 'Open gids & onderdelen →'}</span>
+            </a>`).join('')}
+          </div>
+        </section>
+      </div>
     `;
 
   const mainBody = `
