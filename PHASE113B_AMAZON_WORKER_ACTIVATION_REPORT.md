@@ -23,7 +23,7 @@ geen nieuwe sleutel of service gemaakt.
 | Onderdeel | Stand |
 | --- | --- |
 | Actuele `main` | `53b3c1afedb2ac2fcf7fcc6c8831047bf3cf35a6` |
-| Actieve productiecommit | `53b3c1afedb2ac2fcf7fcc6c8831047bf3cf35a6` (`/api/version`: `branch: main`, `environment: production`) |
+| Actieve productiecommit | `53b3c1afedb2ac2fcf7fcc6c8831047bf3cf35a6` bij de meting; na de merge van dit rapport `4b9708ca708dc22d5af85244cbb61662d15d17d0` (`/api/version`: `branch: main`, `environment: production`) |
 | Amazon-registry (gecommit) | 3.579 records, 3.446 ACTIVE (1.617 nl / 1.829 de), 2.171 unieke onderdelen |
 | Productiecoverage (`/api/database-monitor/coverage.json`) | 3.446 ACTIVE, 2.171 onderdelen — gelijk aan de historische referentie |
 | Continue wachtrij | Bestaat als persistent bestandspad (`affiliate/amazon_continuous_queue.json`) met checkpoint, retries en daglimiet |
@@ -136,7 +136,7 @@ De engine schrijft nooit in de gecommitte registry. De overlay bleef leeg
 | Meetpunt | Resultaat |
 | --- | --- |
 | Render API-toegang | **Geblokkeerd** — HTTP 401 op service, variabelen en servicelijst |
-| Productiecommit | `53b3c1afedb2ac2fcf7fcc6c8831047bf3cf35a6` |
+| Productiecommit | `53b3c1afedb2ac2fcf7fcc6c8831047bf3cf35a6` gemeten; `4b9708ca708dc22d5af85244cbb61662d15d17d0` na de merge (zelfde aantallen) |
 | Preflight | **Geslaagd in de doelconfiguratie** (10/10); niet uitvoerbaar op Render |
 | Persistente opslag | **Geslaagd in de testomgeving**; op Render niet vast te stellen |
 | Scheduler ingeschakeld | **Nee** in productie |
@@ -176,7 +176,11 @@ De engine schrijft nooit in de gecommitte registry. De overlay bleef leeg
 3. `AMAZON_CONTINUOUS_ENABLED=true` en `AMAZON_CONTINUOUS_INTERVAL_SECONDS=900`
    toevoegen, activatie en kill-switch op `false`.
 4. Daarna lees ik `/api/version`, de beheerroute en twee opeenvolgende
-   schedulercycli uit en vul ik §8 aan met echte productiecijfers.
+   schedulercycli   uit en vul ik §8 aan met echte productiecijfers.
+
+Na de merge van dit rapport meldt `/api/version` commit
+`4b9708ca708dc22d5af85244cbb61662d15d17d0`; de dekking bleef 3.446 ACTIVE over
+2.171 onderdelen en `/intern/amazon-continuous` geeft nog steeds 503.
 
 Zolang die stap openstaat, blijft productie veilig: de engine is inert zonder
 `AMAZON_CONTINUOUS_ENABLED=true` en activeert niets.
