@@ -516,8 +516,11 @@ export function renderDatabaseMonitorHtml(stats, baseUrl = PRIMARY_ORIGIN) {
           <h3 class="font-bold text-white">eBay dagelijkse Dual Market workflow</h3>
           <div class="text-2xs text-gray-300 space-y-1">
             <div>Laatste gemeten run: <span class="font-mono text-white">${eb.last_run_at || 'Niet gemeten'}</span></div>
+            <div>Quotumvenster: <span class="font-mono text-white">${eb.quota_window_start_utc || 'Niet gemeten'}</span> · uitkomst: <span class="font-mono text-white">${eb.window_outcome || 'Niet vastgelegd'}</span></div>
+            <div>Commerciële batch afgerond: <span class="font-mono text-white">${eb.commercial_run_completed ? 'JA' : (eb.publication_pending ? 'PUBLICATIE OPEN' : 'NEE')}</span> · nieuwe ACTIVE laatste run: <span class="font-mono text-white">${formatCount(eb.new_active_offers_last_run)}</span></div>
             <div>Budget / API-quotum resterend: <span class="font-mono text-white">${eb.budget_status || 'Niet gemeten'} · ${formatCount(eb.quota_remaining)} / ${formatCount(eb.quota_limit)}</span></div>
             <div>Eerste kooplinks laatste run: <span class="font-mono text-white">NL +${formatCount(eb.first_nl_buyable_parts_added_last_run)} · DE +${formatCount(eb.first_de_buyable_parts_added_last_run)}</span></div>
+            <div class="text-3xs text-gray-400">Nieuw vandaag telt ook herbevestigingen; alleen de dagrun-uitkomst hierboven telt netto nieuwe aanbiedingen.</div>
           </div>
         </div>
         <div class="bg-gray-950/60 border border-gray-800 rounded-xl p-3.5 space-y-1.5">
@@ -527,6 +530,8 @@ export function renderDatabaseMonitorHtml(stats, baseUrl = PRIMARY_ORIGIN) {
             <div>Laatste cyclus: <span class="font-mono text-white">${am.last_cycle_at || 'Niet gemeten'} (cycli: ${formatCount(am.cycles_total)})</span></div>
             <div>Vandaag verwerkt / limiet: <span class="font-mono text-white">${formatCount(am.processed_today)} / ${formatCount(am.daily_limit)}</span> · Batch: <span class="font-mono text-white">${formatCount(am.last_batch_size)}</span></div>
             <div>Voorraad READY / NEEDS_EVIDENCE: <span class="font-mono text-white">${formatCount(am.ready_for_activation)} / ${formatCount(am.needs_additional_evidence)}</span> (wachtend zonder nieuw bewijs: ${formatCount(am.awaiting_new_evidence)})</div>
+            <div>REJECTED / SOURCE_UNAVAILABLE: <span class="font-mono text-white">${formatCount(am.rejected)} / ${formatCount(am.source_unavailable_candidates)}</span> · bronnen: <span class="font-mono text-white">${(am.active_sources || []).join(', ') || 'geen actieve bron'}</span></div>
+            <div>Overlay zonder NL-bestemmingsbewijs / zonder waargenomen MPN: <span class="font-mono text-white">${formatCount(am.overlay_offers_without_nl_destination_evidence)} / ${formatCount(am.overlay_offers_without_observed_mpn)}</span></div>
           </div>
         </div>
       </div>

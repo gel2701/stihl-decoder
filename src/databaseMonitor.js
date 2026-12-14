@@ -35,6 +35,15 @@ import { loadEbayOfferStore } from './affiliate/EbayOfferStore.js';
 import { selectPublishableEbayOffer } from './affiliate/EbayAffiliateProvider.js';
 import { EbayBrowseApiClient } from './affiliate/EbayBrowseApiClient.js';
 import { COMMITTED_EBAY_CAMPAIGN_ID, evaluateMarketShipping, validateMarketAffiliateUrl } from './affiliate/MarketContext.js';
+import {
+  COMPLETED_COMMERCIAL_OUTCOMES,
+  EBAY_DAILY_RUN_OUTCOMES,
+  PENDING_PUBLICATION_OUTCOMES,
+  findDailyRunOutcome,
+  getDailyRunLedgerPath,
+  loadDailyRunLedger,
+  resolveQuotaWindowStart
+} from './affiliate/DailyRunLedger.js';
 
 export { DATABASE_MONITOR_PATH };
 
@@ -699,6 +708,7 @@ export function collectCommercialHealthSnapshot({
   now = new Date(),
   overlayPath = getAmazonActiveOverlayPath(),
   amazonStatusPath = getAmazonContinuousStatusPath(),
+  ledgerPath = getDailyRunLedgerPath(),
   ebayStoreMtimeMs = null,
   ebayActiveRows = null,
   allActiveAmazonOffers = null,
@@ -706,6 +716,22 @@ export function collectCommercialHealthSnapshot({
   dualMarket = null
 } = {}) {
   const nowMs = now instanceof Date ? now.getTime() : Date.now();
+  const dailyRunLedger = loadDailyRunLedger(ledgerPath);
+  const quotaWindowStartUtc = resolveQuotaWindowStart(new Date(nowMs)).toISOString();
+  const windowRecord = findDailyRunOutcome(dailyRunLedger, quotaWindowStartUtc);
+  const activeEbayCount = Array.isArray(ebayActiveRows) ? ebayActiveRows.length : null;
+  const publicationLanded = Boolean(
+    windowRecord
+    && PENDING_PUBLICATION_OUTCOMES.includes(windowRecord.outcome)
+    && Number.isFinite(Number(windowRecord.active_offers_after))
+    && Number.isFinite(Number(activeEbayCount))
+    && Number(activeEbayCount) >= Number(windowRecord.active_offers_after)
+  );
+  const windowOutcome = publicationLanded
+    ? EBAY_DAILY_RUN_OUTCOMES.COMMERCIAL_RUN_COMPLETED
+    : (windowRecord?.outcome || null);
+  const windowRecords = dailyRunLedger.records.filter(record => record && record.window_start_utc === quotaWindowStartUtc);
+  const countOutcome = outcome => windowRecords.filter(record => record.outcome === outcome).length;
   const dualReport = readJsonFile('output/dual-market/DUAL_MARKET_REPORT.json');
   const amazonStatus = readAbsJsonSafe(amazonStatusPath);
   const resolvedOverlayOffers = Array.isArray(overlayOffers)
@@ -766,6 +792,14 @@ export function collectCommercialHealthSnapshot({
       message: `Amazon Continuous Worker heeft al ${amazonAgeMinutes} minuten geen cyclus gerapporteerd.`
     });
   }
+  if (windowRecord && !publicationLanded && PENDING_PUBLICATION_OUTCOMES.includes(windowRecord.outcome)) {
+    alerts.push({
+      engine: 'ebay_daily',
+      severity: 'warning',
+      code: 'EBAY_PUBLICATION_PENDING',
+      message: `De commerciële eBay-batch van ${windowRecord.recorded_at || quotaWindowStartUtc} wacht nog op publicatie; de volgende run herstelt dit zonder nieuwe API-calls.`
+    });
+  }
   if (schedulerEnabled && !activationEnabled && (amazonStatus?.ready_for_activation || 0) > 0) {
     alerts.push({
       engine: 'amazon_continuous',
@@ -775,11 +809,40 @@ export function collectCommercialHealthSnapshot({
     });
   }
 
+  const overlayRows = Array.isArray(resolvedOverlayOffers) ? resolvedOverlayOffers : [];
+  const overlayWithoutNlDestination = overlayRows.filter(offer => {
+    if (!offer || offer.marketplace !== 'amazon.nl') return false;
+    const context = offer?.evidence_provenance?.delivery_destination_context || offer.delivery_destination_context || null;
+    return context !== 'NL_CONFIRMED';
+  }).length;
+  const overlayWithoutObservedMpn = overlayRows.filter(offer => {
+    const provenance = offer?.evidence_provenance || {};
+    const mpn = provenance.observed_manufacturer_part_number ?? offer.manufacturer_part_number;
+    return !mpn;
+  }).length;
+
   return {
     generated_at: new Date(nowMs).toISOString(),
     ebay: {
       last_run_at: ebayReportAt,
       age_hours: ebayAgeHours,
+      quota_window_start_utc: quotaWindowStartUtc,
+      window_outcome: windowOutcome,
+      window_recorded_at: windowRecord?.recorded_at || null,
+      commercial_run_completed: COMPLETED_COMMERCIAL_OUTCOMES.includes(windowOutcome),
+      publication_pending: Boolean(windowRecord) && !publicationLanded && PENDING_PUBLICATION_OUTCOMES.includes(windowRecord.outcome),
+      publication_landed: publicationLanded,
+      window_outcomes: {
+        commercial_completed: countOutcome(EBAY_DAILY_RUN_OUTCOMES.COMMERCIAL_RUN_COMPLETED),
+        commercial_completed_no_new_offers: countOutcome(EBAY_DAILY_RUN_OUTCOMES.COMMERCIAL_RUN_COMPLETED_NO_NEW_OFFERS),
+        audit_only: countOutcome(EBAY_DAILY_RUN_OUTCOMES.AUDIT_ONLY),
+        recovery_only: countOutcome(EBAY_DAILY_RUN_OUTCOMES.RECOVERY_ONLY),
+        skipped: countOutcome(EBAY_DAILY_RUN_OUTCOMES.SKIPPED),
+        failed: countOutcome(EBAY_DAILY_RUN_OUTCOMES.FAILED),
+        release_pending: countOutcome(EBAY_DAILY_RUN_OUTCOMES.RELEASE_PENDING),
+        publication_failed: countOutcome(EBAY_DAILY_RUN_OUTCOMES.PUBLICATION_FAILED)
+      },
+      new_active_offers_last_run: windowRecord?.new_active_offers ?? null,
       budget_status: dualReport?.execution?.budget_plan?.status || null,
       quota_remaining: dualReport?.execution?.quota_after?.remaining ?? null,
       quota_limit: dualReport?.execution?.quota_after?.limit ?? null,
@@ -808,7 +871,26 @@ export function collectCommercialHealthSnapshot({
       new_active_today: amazonStatus?.new_active_today ?? amazonOverlayStats.today,
       new_active_today_nl: amazonStatus?.new_active_today_nl ?? null,
       new_active_today_de: amazonStatus?.new_active_today_de ?? null,
-      new_active_7d: amazonStatus?.new_active_7d ?? amazonOverlayStats.last_7d
+      new_active_7d: amazonStatus?.new_active_7d ?? amazonOverlayStats.last_7d,
+      statuses: amazonStatus?.statuses || null,
+      rejected: amazonStatus?.statuses?.REJECTED ?? null,
+      source_unavailable_candidates: amazonStatus?.statuses?.SOURCE_UNAVAILABLE ?? null,
+      active_sources: Array.isArray(amazonStatus?.active_sources) ? amazonStatus.active_sources : [],
+      source_errors: Array.isArray(amazonStatus?.source_errors) ? amazonStatus.source_errors : [],
+      overlay_offers_without_nl_destination_evidence: overlayWithoutNlDestination,
+      overlay_offers_without_observed_mpn: overlayWithoutObservedMpn
+    },
+    commercial_outcomes: {
+      new_active_offers_today: amazonStatus?.new_active_today ?? amazonOverlayStats.today,
+      new_unique_buyable_parts_today: amazonStatus?.new_unique_parts_with_buy_link ?? null,
+      activated_candidates_today: amazonStatus?.new_active_today ?? null,
+      processed_candidates_today: amazonStatus?.processed_today ?? null,
+      ready_for_activation: amazonStatus?.ready_for_activation ?? null,
+      needs_evidence: amazonStatus?.needs_additional_evidence ?? null,
+      rejected: amazonStatus?.statuses?.REJECTED ?? null,
+      source_unavailable: amazonStatus?.statuses?.SOURCE_UNAVAILABLE ?? null,
+      monitor_corrections: 0,
+      attribution_note: 'Only offers that were newly activated count as commercial growth. A corrected monitor total is not a new activation.'
     },
     targets: {
       nl_buyable_parts: { current: dualMarket?.nl?.unique_parts ?? null, target_1: 8000, target_2: 10000 },

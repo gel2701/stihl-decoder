@@ -73,16 +73,21 @@ const rows = ready.map(item => {
     product_title: item.product_title,
     delivery_status: item.delivery_status,
     delivery_evidence: item.delivery_evidence,
+    delivery_destination_context: item.delivery_destination_context || null,
+    delivery_evidence_date: item.delivery_evidence_date || item.checked_at || null,
     independent_evidence_url: item.independent_evidence_url,
+    independent_evidence_scope: item.independent_evidence_scope || null,
     archive_phase: item.archive_phase,
     archive_path: item.archive_path
   };
 
   const deliveryText = String(candidate.delivery_evidence || '');
+  // Wave 10B §8 Problem C: on amazon.de only an explicit Dutch destination
+  // proves NL delivery, and it never proves German delivery.
   const hasNlDeliveryOnDe = candidate.marketplace === 'amazon.de'
     && candidate.cannotShipNl !== true
     && candidate.ships_to_nl !== false
-    && (candidate.ships_to_nl === true || /bezorgen\s+in\s+nederland|lieferung\s+nach\s+(?:den\s+)?niederlande|delivery\s+to\s+the\s+netherlands/i.test(deliveryText));
+    && (candidate.ships_to_nl === true || /bezorgen\s+in\s+nederland|levering\s+(?:naar|in)\s+nederland|lieferung\s+nach\s+(?:den\s+)?niederlande|delivery\s+to\s+the\s+netherlands/i.test(deliveryText));
   if (hasNlDeliveryOnDe) {
     candidate.ships_to_nl = true;
     candidate.shipping_evidence_url = `https://www.amazon.de/dp/${candidate.asin}`;

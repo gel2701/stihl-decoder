@@ -190,6 +190,16 @@ export function buildContinuousOffer(input) {
     compatibility_proof: `${marketplace}-vermelding ${candidate.asin} koppelt "${title.slice(0, 110)}" aan STIHL-onderdeel ${formatted}${partName ? ` (${partName})` : ''}.`,
     asin_product_identity_proof: `De ${marketplace}-productpagina ${candidate.asin} noemt het exacte onderdeelnummer ${formatted} in een controleerbare producttitel of omschrijving.`,
     independent_evidence_url: independentUrl,
+    evidence_provenance: {
+      searched_part_number: candidate.searched_part_number || null,
+      canonical_part_number: candidate.part_number,
+      observed_manufacturer_part_number: candidate.manufacturer_part_number || null,
+      manufacturer_part_number_source: candidate.manufacturer_part_number_source || null,
+      gtin_source: candidate.gtin_source || null,
+      independent_evidence_scope: candidate.independent_evidence_scope || null,
+      delivery_destination_context: candidate.delivery_destination_context || null,
+      delivery_evidence_date: candidate.delivery_evidence_date || candidate.checked_at || null
+    },
     verifiable_evidence_sources: sources,
     verification_date: today(nowMs),
     verification_status: 'VERIFIED_EXACT_MATCH',
@@ -357,6 +367,28 @@ export function evaluateAmazonCandidate(input) {
         evidence: { delivery_status: delivery || null, marketplace }
       };
     }
+    // Wave 10B §8 Problem C: a delivery block on amazon.nl only proves Dutch
+    // delivery when the destination is recorded (postcode or country).
+    const nlDestinationProven = candidate.ships_to_nl === true
+      || String(candidate.delivery_destination_context || '').toUpperCase() === 'NL_CONFIRMED'
+      || /(?:bezorg(?:ing|en|d)?|levering|verzonden?|geleverd?)[^.]{0,40}(?:in|naar)\s+nederland|\bnederland\b|\b1017\s?[a-z]{2}\b/i.test(String(candidate.delivery_evidence || ''));
+    if (!nlDestinationProven) {
+      return {
+        status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
+        reasons: ['NL_DESTINATION_NOT_EVIDENCED'],
+        offer: null,
+        evidence: { delivery_status: delivery || null, marketplace, delivery_evidence: candidate.delivery_evidence || null }
+      };
+    }
+    const nlEvidenceAt = Date.parse(String(candidate.delivery_evidence_date || candidate.checked_at || ''));
+    if (Number.isFinite(nlEvidenceAt) && (nowMs - nlEvidenceAt) > 30 * 24 * 60 * 60 * 1000) {
+      return {
+        status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
+        reasons: ['NL_DELIVERY_EVIDENCE_STALE'],
+        offer: null,
+        evidence: { delivery_status: delivery || null, marketplace, delivery_evidence_date: candidate.delivery_evidence_date || candidate.checked_at }
+      };
+    }
   } else if (marketplace === 'amazon.de') {
     const deOk = hasFreshDeDelivery(candidate, nowMs);
     const nlOk = hasConfirmedNlDeliveryOnDe(candidate);
@@ -376,6 +408,17 @@ export function evaluateAmazonCandidate(input) {
       reasons: ['INDEPENDENT_ASIN_CORROBORATION_MISSING'],
       offer: null,
       evidence: { title, brand, asin, marketplace }
+    };
+  }
+  // Wave 10B §8 Problem B: evidence that only names the STIHL part does not
+  // prove that this ASIN is that product. A caller that evaluated the relation
+  // records PART_ONLY explicitly; that candidate needs evidence first.
+  if (String(candidate.independent_evidence_scope || '').toUpperCase() === 'PART_ONLY') {
+    return {
+      status: AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
+      reasons: ['INDEPENDENT_ASIN_RELATION_UNSUPPORTED'],
+      offer: null,
+      evidence: { independent_evidence_url: candidate.independent_evidence_url, independent_evidence_scope: 'PART_ONLY' }
     };
   }
 
