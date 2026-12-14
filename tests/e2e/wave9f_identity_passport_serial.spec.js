@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
+import { attachIntegrityGates } from './e2e-gates.js';
 
 const rootDir = process.cwd();
 const anchorsDoc = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'official_serial_anchors.json'), 'utf8'));
@@ -47,6 +48,7 @@ function buildMinimalPdfBuffer(lines = []) {
 async function createReceiptPngBuffer(browser) {
   const ctx = await browser.newContext({ viewport: { width: 840, height: 320 } });
   const tmpPage = await ctx.newPage();
+  await attachIntegrityGates(tmpPage);
   await tmpPage.setContent(`
     <html>
       <body style="margin:0;padding:32px;background:#ffffff;color:#000000;font-family:monospace;font-size:32px;font-weight:bold;line-height:1.6;">
