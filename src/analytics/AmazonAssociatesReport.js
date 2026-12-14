@@ -146,6 +146,13 @@ export function parseAssociatesCsv(text) {
     return { status: 'MISSING_COLUMNS', columns, missing, rows: [], ignored_headers: ignoredHeaders, delimiter };
   }
 
+  const extraColIndex = (patterns) => normalized.findIndex((header) => patterns.some((rx) => rx.test(header)));
+  const colAsin = extraColIndex([/^asin$/]);
+  const colTitle = extraColIndex([/^naam$/, /^artikelnaam$/, /^title$/, /^product\s*name$/, /^item\s*name$/]);
+  const colReturned = extraColIndex([/^retouren$/, /^returned/, /^zurueckgesendet$/, /^ruecksendungen$/]);
+  const colRevenue = extraColIndex([/^omzet$/, /^revenue$/, /^einnahmen$/, /^verzonden\s*omzet$/, /^shipped\s*revenue$/]);
+  const colCurrency = extraColIndex([/^valuta$/, /^currency$/, /^waehrung$/]);
+
   const rows = [];
   const skipped = [];
   for (let lineIndex = 1; lineIndex < lines.length; lineIndex += 1) {
@@ -159,13 +166,21 @@ export function parseAssociatesCsv(text) {
       skipped.push({ line: lineIndex + 1, reason: 'UNPARSEABLE_NUMBER' });
       continue;
     }
+    const returned = colReturned >= 0 ? (parseMarketplaceNumber(fields[colReturned]) ?? 0) : 0;
+    const revenue = colRevenue >= 0 ? (parseMarketplaceNumber(fields[colRevenue]) ?? 0) : 0;
+    const rawCurrency = colCurrency >= 0 ? String(fields[colCurrency] || '').trim().toUpperCase() : '';
     rows.push({
       date: columns.date_index != null ? fields[columns.date_index] || null : null,
       tracking_id: columns.tracking_id_index != null ? fields[columns.tracking_id_index] || null : null,
+      asin: colAsin >= 0 ? String(fields[colAsin] || '').trim() || null : null,
+      title: colTitle >= 0 ? String(fields[colTitle] || '').trim() || null : null,
       clicks,
       ordered,
       shipped,
-      commission
+      returned,
+      revenue,
+      commission,
+      currency: /^[A-Z]{3}$/.test(rawCurrency) ? rawCurrency : null
     });
   }
 
