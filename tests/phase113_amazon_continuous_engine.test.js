@@ -20,7 +20,9 @@ import {
   buildContinuousOffer,
   evaluateAmazonCandidate,
   isActivationAllowed,
+  loadOwnerRelease,
   runAmazonContinuousCycle,
+  runReleasedActivation,
   titleMentionsPart
 } from '../src/affiliate/AmazonContinuousEngine.js';
 import {
@@ -63,6 +65,19 @@ function fullCandidate(overrides = {}) {
     independent_evidence_url: INDEPENDENT,
     independent_evidence_title: 'Garden Hire Spares STIHL parts catalog',
     independent_evidence_checked_at: '2026-12-12T10:00:00.000Z',
+    ...overrides
+  };
+}
+
+function releaseDocument(candidates, overrides = {}) {
+  return {
+    schema_version: '1.0.0',
+    phase: '113D',
+    approval_id: 'TEST-APPROVAL',
+    released_by: 'owner',
+    released_at: '2026-12-14T00:00:00.000Z',
+    max_candidates: 15,
+    candidates,
     ...overrides
   };
 }
@@ -420,4 +435,194 @@ test('title matching is exact and formatted numbers are accepted', () => {
   assert.equal(titleMentionsPart('Filter 1123-030-2016 voor STIHL', PART), true);
   assert.equal(titleMentionsPart('Filter 11230302016 voor STIHL', PART), true);
   assert.equal(titleMentionsPart('Filter 1123 030 2017 voor STIHL', PART), false);
+});
+
+// --- Phase 113D: the scheduler counter ---------------------------------------
+
+test('every real cycle increments totals.cycles exactly once and the count survives a restart', async () => {
+  const workspace = tempWorkspace();
+  try {
+    const first = await runAmazonContinuousCycle({
+      ...workspace,
+      env,
+      sources: [source([fullCandidate()])],
+      refreshSources: true
+    });
+    assert.equal(first.processed, 1);
+    assert.equal(loadAmazonQueue(workspace.queuePath).totals.cycles, 1, 'one processed candidate is one cycle');
+
+    // A restart reads the same document and continues the sequence.
+    const second = await runAmazonContinuousCycle({
+      ...workspace,
+      env,
+      sources: [source([fullCandidate({ asin: 'B00SECOND1', product_title: 'Rotary 1123 030 2016 replacement filter' })])],
+      refreshSources: true
+    });
+    assert.equal(second.processed, 1);
+    const saved = loadAmazonQueue(workspace.queuePath);
+    assert.equal(saved.totals.cycles, 2);
+    assert.equal(saved.totals.processed, 2, 'the existing counters keep their own meaning');
+
+    // A cycle without a runnable candidate is still a cycle, not a counted candidate.
+    const third = await runAmazonContinuousCycle({ ...workspace, env, sources: false, dailyLimit: 0 });
+    assert.equal(third.processed, 0);
+    assert.equal(loadAmazonQueue(workspace.queuePath).totals.cycles, 3);
+    assert.equal(loadAmazonQueue(workspace.queuePath).totals.processed, 2);
+  } finally {
+    workspace.cleanup();
+  }
+});
+
+test('a rejected lock attempt is not counted as a cycle', async () => {
+  const workspace = tempWorkspace();
+  try {
+    const lock = acquireBatchLock(workspace.lockPath, { batch_id: 'other-worker' });
+    assert.equal(lock.acquired, true);
+    const result = await runAmazonContinuousCycle({
+      ...workspace,
+      env,
+      sources: [source([fullCandidate()])],
+      refreshSources: true
+    });
+    assert.equal(result.reason, 'LOCK_HELD_BY_ACTIVE_WORKER');
+    const queue = loadAmazonQueue(workspace.queuePath);
+    assert.equal(queue.totals.cycles, 0, 'a second worker never adds a cycle');
+    assert.equal(queue.totals.processed, 0);
+  } finally {
+    workspace.cleanup();
+  }
+});
+
+// --- Phase 113D: prioritisation ---------------------------------------------
+
+test('parts without a direct buy link and GSC models go first', () => {
+  const queue = createAmazonQueue();
+  const covered = fullCandidate({ part_number: '11104007005', asin: 'B0068M5NAG', product_title: 'Rotary 1110 400 7005 bougie' });
+  const uncovered = fullCandidate({ part_number: '00009302246', asin: 'B007TJKHYE', product_title: 'Rotary 0000 930 2246 maaidraad' });
+  enqueueCandidate(queue, covered);
+  enqueueCandidate(queue, uncovered);
+  const withoutSnapshot = selectNextCandidate(queue, { now: Date.now() });
+  assert.ok(withoutSnapshot.item, 'without a live snapshot the queue still runs');
+  const withSnapshot = selectNextCandidate(queue, { now: Date.now(), buyableParts: new Set(['11104007005']) });
+  assert.equal(withSnapshot.item.asin, 'B007TJKHYE', 'a part without a direct link is worth more');
+
+  const second = createAmazonQueue();
+  const plain = fullCandidate({ part_number: '42287106050', asin: 'B01H5K2UU0', product_title: 'Rotary 4228 710 6050 filter' });
+  const gsc = fullCandidate({ part_number: '30050003905', asin: 'B003RJPS58', product_title: 'Rotary 3005 000 3905 filter', model_compatibility: ['MS 261'] });
+  enqueueCandidate(second, plain);
+  enqueueCandidate(second, gsc);
+  const priority = selectNextCandidate(second, { now: Date.now() });
+  assert.equal(priority.item.asin, 'B003RJPS58', 'a GSC priority model goes before a candidate without one');
+});
+
+// --- Phase 113D: the explicit owner release ---------------------------------
+
+test('the release document is validated and never accepted half-read', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'phase113-release-'));
+  try {
+    const good = path.join(dir, 'release.json');
+    fs.writeFileSync(good, JSON.stringify(releaseDocument([fullCandidate()])));
+    const loaded = loadOwnerRelease(good);
+    assert.equal(loaded.approval_id, 'TEST-APPROVAL');
+    assert.equal(loaded.candidates.length, 1);
+    assert.equal(loaded.candidates[0].part_number, PART);
+
+    const badPart = path.join(dir, 'bad-part.json');
+    fs.writeFileSync(badPart, JSON.stringify(releaseDocument([fullCandidate({ part_number: '123' })])));
+    assert.equal(loadOwnerRelease(badPart), null);
+
+    const noId = path.join(dir, 'no-id.json');
+    fs.writeFileSync(noId, JSON.stringify(releaseDocument([fullCandidate()], { approval_id: '' })));
+    assert.equal(loadOwnerRelease(noId), null);
+
+    assert.equal(loadOwnerRelease(path.join(dir, 'missing.json')), null);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('the owner release activates only the listed candidates and only once', async () => {
+  const workspace = tempWorkspace();
+  try {
+    const releasePath = path.join(workspace.dir, 'release.json');
+    fs.writeFileSync(releasePath, JSON.stringify(releaseDocument([fullCandidate()])));
+    const activationEnv = { ...env };
+    assert.equal(isActivationAllowed(activationEnv), false, 'the automatic gate stays off');
+
+    const first = await runReleasedActivation({
+      ...workspace,
+      releasePath,
+      approvalId: 'TEST-APPROVAL',
+      env: activationEnv
+    });
+    assert.equal(first.applied, true, first.reason || '');
+    assert.equal(first.activated, 1, JSON.stringify(first.results));
+    assert.equal(first.results.length, 1, 'nothing outside the release document is touched');
+
+    const overlay = JSON.parse(fs.readFileSync(workspace.overlayPath, 'utf8'));
+    assert.equal(overlay.offers.length, 1);
+    assert.equal(overlay.offers[0].status, 'ACTIVE');
+    assert.equal(overlay.offers[0].part_number, PART);
+
+    // The committed baseline is never rewritten by a release.
+    const baseline = JSON.parse(fs.readFileSync(workspace.registryPath, 'utf8'));
+    assert.equal((baseline.offers || []).length, 0);
+
+    // Running the same release again neither duplicates nor demotes.
+    const second = await runReleasedActivation({
+      ...workspace,
+      releasePath,
+      approvalId: 'TEST-APPROVAL',
+      env: activationEnv
+    });
+    assert.equal(second.activated, 0);
+    assert.equal(second.already_active, 1);
+    assert.equal(JSON.parse(fs.readFileSync(workspace.overlayPath, 'utf8')).offers.length, 1);
+  } finally {
+    workspace.cleanup();
+  }
+});
+
+test('the owner release fails closed on a wrong approval id, a kill switch or an oversized batch', async () => {
+  const workspace = tempWorkspace();
+  try {
+    const releasePath = path.join(workspace.dir, 'release.json');
+    fs.writeFileSync(releasePath, JSON.stringify(releaseDocument([fullCandidate()])));
+
+    const wrong = await runReleasedActivation({ ...workspace, releasePath, approvalId: 'OTHER', env });
+    assert.equal(wrong.applied, false);
+    assert.equal(wrong.reason, 'APPROVAL_ID_MISMATCH');
+    assert.equal(fs.existsSync(workspace.overlayPath), false);
+
+    const killed = await runReleasedActivation({
+      ...workspace,
+      releasePath,
+      approvalId: 'TEST-APPROVAL',
+      env: { ...env, AMAZON_CONTINUOUS_KILL_SWITCH: 'true' }
+    });
+    assert.equal(killed.applied, false);
+    assert.equal(killed.reason, 'KILL_SWITCH_ACTIVE');
+    assert.equal(fs.existsSync(workspace.overlayPath), false);
+
+    const tooMany = [];
+    for (let index = 0; index < 16; index += 1) {
+      tooMany.push(fullCandidate({ asin: `B${String(index).padStart(9, '0')}` }));
+    }
+    const oversizedPath = path.join(workspace.dir, 'oversized.json');
+    fs.writeFileSync(oversizedPath, JSON.stringify(releaseDocument(tooMany, { max_candidates: 16 })));
+    const oversized = await runReleasedActivation({ ...workspace, releasePath: oversizedPath, approvalId: 'TEST-APPROVAL', env });
+    assert.equal(oversized.applied, false);
+    assert.equal(oversized.reason, 'RELEASE_EXCEEDS_BATCH_LIMIT');
+
+    const missing = await runReleasedActivation({
+      ...workspace,
+      releasePath: path.join(workspace.dir, 'none.json'),
+      approvalId: 'TEST-APPROVAL',
+      env
+    });
+    assert.equal(missing.applied, false);
+    assert.equal(missing.reason, 'OWNER_RELEASE_MISSING_OR_INVALID');
+  } finally {
+    workspace.cleanup();
+  }
 });
