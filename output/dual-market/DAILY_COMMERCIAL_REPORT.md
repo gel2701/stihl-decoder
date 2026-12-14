@@ -1,8 +1,8 @@
-# Daily Dual Market Commercial Summary (2026-12-13)
+# Daily Dual Market Commercial Summary (2026-12-14)
 
-- **Budget status**: n/a (allocated: n/a, reserve: n/a)
-- **API calls breakdown**: total HTTP=0 (search=n/a, getItem=0, oauth=0, cacheHits=0, remaining=n/a/5000)
-- **New buyable parts per call**: n/a
-- **First DE buyable parts added**: 0
-- **First NL buyable parts added**: 0
-- **eBay repo ACTIVE total**: 10982 (NL confirmed: 10455, DE confirmed: 4263)
+- **Budget status**: ALLOCATED (allocated: 1400, reserve: 400)
+- **API calls breakdown**: total HTTP=658 (search=534, getItem=120, oauth=2, cacheHits=0, remaining=4370/5000)
+- **New buyable parts per call**: 0.133
+- **First DE buyable parts added**: 84
+- **First NL buyable parts added**: 3
+- **eBay repo ACTIVE total**: 11066 (NL confirmed: 10458, DE confirmed: 4347)

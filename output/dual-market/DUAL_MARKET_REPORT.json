@@ -1,7 +1,7 @@
 {
   "schema_version": "dual-market-expansion-v1",
-  "generated_at": "2026-12-13T21:40:29.312Z",
-  "mode": "PLAN_AND_AUDIT_ONLY",
+  "generated_at": "2026-12-14T12:06:19.515Z",
+  "mode": "LIVE",
   "postcodes": {
     "NL": "1017AB",
     "DE": "10115"
@@ -43,23 +43,85 @@
     "nl_gap_parts": 70
   },
   "execution": {
-    "api_calls": 0,
-    "seller_sweeps": 0,
-    "part_queries": 0,
-    "nl_part_queries": 0,
-    "quota_before": null,
-    "quota_after": null,
+    "api_calls": 654,
+    "seller_sweeps": 123,
+    "part_queries": 341,
+    "nl_part_queries": 70,
+    "quota_before": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-15T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "quota_after": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 630,
+      "limit": 5000,
+      "remaining": 4370,
+      "reset": "2026-12-15T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
     "rate_limited": false,
     "ebay_nl_confirmed_to_de_new": 0,
     "ebay_de_direct_confirmed_to_de_new": 0,
     "ebay_de_projected_offers_added": 0,
-    "ebay_de_confirmed_to_nl_new": 0,
+    "ebay_de_confirmed_to_nl_new": 3,
     "de_gap_seller_first_links_added": 0,
-    "de_gap_direct_first_links_added": 0,
-    "de_gap_enrichments": 0,
-    "first_de_buyable_parts_added": 0,
-    "first_nl_buyable_parts_added": 0,
-    "calls_per_first_de_link": null,
-    "saved_offers_total": 0
+    "de_gap_direct_first_links_added": 84,
+    "de_gap_enrichments": 120,
+    "first_de_buyable_parts_added": 84,
+    "first_nl_buyable_parts_added": 3,
+    "calls_per_first_de_link": 7.79,
+    "saved_offers_total": 449,
+    "budget_plan": {
+      "status": "ALLOCATED",
+      "remaining_quota": 5000,
+      "limit": 5000,
+      "safety_reserve": 400,
+      "sibling_deduction": 0,
+      "usable_after_reserve": 4600,
+      "total_budget": 1400,
+      "allocations": {
+        "proven_seller_sweep": 622,
+        "dual_market_shipping_sync": 544,
+        "evidence_recovery": 234
+      },
+      "weights": {
+        "proven_seller_sweep": 0.4444,
+        "dual_market_shipping_sync": 0.3889,
+        "evidence_recovery": 0.1667
+      }
+    },
+    "api_telemetry": {
+      "search_calls": 534,
+      "get_item_calls": 120,
+      "get_items_calls": 0,
+      "oauth_calls": 2,
+      "rate_limit_calls": 2,
+      "cache_hits": 0,
+      "total_http_requests": 658,
+      "browse_quota_calls": 654,
+      "new_buyable_parts_total": 87,
+      "new_buyable_parts_per_call": 0.133
+    }
+  },
+  "ebay_after": {
+    "total": 11066,
+    "NL": {
+      "confirmed": 10458,
+      "needs_evidence": 0,
+      "does_not_ship": 608
+    },
+    "DE": {
+      "confirmed": 4347,
+      "needs_evidence": 5074,
+      "does_not_ship": 1645
+    },
+    "both": 3739,
+    "none": 0
   }
 }
