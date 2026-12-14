@@ -337,7 +337,10 @@ async function main() {
     knowledge_import: knowledgeBank.status === 'READY'
       ? {
           applied: true,
-          part_numbers: knowledgeBank.evidence?.parts || 0,
+          // Wave 10C §9 — the manifest publishes OEM numbers under
+          // `oem_numbers`, not `parts`. Reading the wrong field reported 0
+          // imported part numbers while the bank held 151.
+          part_numbers: knowledgeBank.evidence?.oem_numbers || 0,
           gtins: knowledgeBank.evidence?.gtins || 0,
           models: knowledgeBank.evidence?.models || 0
         }

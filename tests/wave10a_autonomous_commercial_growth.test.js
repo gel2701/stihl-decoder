@@ -105,6 +105,9 @@ test('Wave 10A §4: amazon.de DE-for-DE activates strictly for DE without SHIPS_
       brand: 'vhbw',
       manufacturer_part_number: '11236403200',
       independent_evidence_url: 'https://www.sparepartsworld.co.uk/test/P123',
+      // Wave 10C §7: an independent source must name the ASIN relation and carry a date.
+      independent_evidence_scope: 'ASIN_PART_RELATION',
+      independent_evidence_checked_at: '2026-12-10T10:00:00Z',
       delivery_status: 'SHIPS',
       delivery_evidence: 'GRATIS Lieferung nach 10115 Berlin',
       ships_to_de: true,
@@ -172,7 +175,7 @@ test('Wave 10A §5: priority scoring orders uncovered & READY_FOR_ACTIVATION ahe
     product_title: 'Rotary 1110 400 7005 filter',
     brand: 'Rotary',
     delivery_status: 'SHIPS',
-    delivery_evidence: 'Bezorging morgen'
+    delivery_evidence: 'Bezorging morgen. Bezorgen in Nederland'
   };
   const readyUncovered = {
     part_number: '00009302246',
@@ -181,8 +184,10 @@ test('Wave 10A §5: priority scoring orders uncovered & READY_FOR_ACTIVATION ahe
     product_title: 'Rotary 0000 930 2246 maaidraad',
     brand: 'Rotary',
     delivery_status: 'SHIPS',
-    delivery_evidence: 'Bezorging morgen',
-    independent_evidence_url: 'https://www.sparepartsworld.co.uk/test/P1'
+    delivery_evidence: 'Bezorging morgen. Bezorgen in Nederland',
+    independent_evidence_url: 'https://www.sparepartsworld.co.uk/test/P1',
+    // Wave 10C §7: an independent source must name the ASIN relation.
+    independent_evidence_scope: 'ASIN_PART_RELATION'
   };
   const { key: keyDisc } = enqueueCandidate(queue, discoveredCovered, { now });
   const { key: keyReady } = enqueueCandidate(queue, readyUncovered, { now });
@@ -223,8 +228,11 @@ test('Wave 10A §5: runAmazonContinuousCycle supports bounded batchSize while co
       brand: 'Rotary',
       manufacturer_part_number: '1123 030 2016',
       delivery_status: 'SHIPS',
-      delivery_evidence: 'Bezorging morgen',
-      independent_evidence_url: 'https://www.sparepartsworld.co.uk/test/1'
+      delivery_evidence: 'Bezorging morgen. Bezorgen in Nederland',
+      independent_evidence_url: 'https://www.sparepartsworld.co.uk/test/1',
+      // Wave 10C §7: an independent source must name the ASIN relation and carry a date.
+      independent_evidence_scope: 'ASIN_PART_RELATION',
+      independent_evidence_checked_at: '2026-12-10T10:00:00Z'
     };
     const c2 = { ...c1, asin: 'B0BATCH002' };
     const c3 = { ...c1, asin: 'B0BATCH003' };
@@ -267,7 +275,9 @@ test('Wave 10A §8: databaseMonitor includes runtime overlay offers and reports 
         manufacturer_part_number: '1123 640 3200',
         delivery_status: 'SHIPS',
         delivery_evidence: 'Bezorging morgen',
-        independent_evidence_url: 'https://www.sparepartsworld.co.uk/test/ov1'
+        independent_evidence_url: 'https://www.sparepartsworld.co.uk/test/ov1',
+        // Wave 10C §7: an independent source must name the ASIN relation.
+        independent_evidence_scope: 'ASIN_PART_RELATION'
       },
       brand: 'Rotary',
       classification: 'MANUFACTURER_AFTERMARKET',

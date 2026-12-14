@@ -361,6 +361,10 @@ export function recordCandidateResult(queue, key, result = {}, options = {}) {
     awaiting_new_evidence: awaitingNewEvidence,
     last_error: result.error || null,
     last_reasons: reasonsList,
+    // Wave 10C §8 — the rules version that produced this status. A status from
+    // an older rule set is re-evaluated before it can ever activate.
+    evidence_rules_version: result.rules_version || item.evidence_rules_version || null,
+    last_evaluated_at: now,
     next_attempt_at: [
       AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE,
       AMAZON_QUEUE_STATUSES.DISCOVERED,

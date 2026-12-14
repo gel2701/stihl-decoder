@@ -19,6 +19,13 @@ import {
 import { SHIPPING_STATUS } from './EbayShippingEvidence.js';
 import { MATCH_TYPES } from './OfferEvidenceMatcher.js';
 import { COMMITTED_EBAY_CAMPAIGN_ID } from './MarketContext.js';
+import {
+  COMPLETED_COMMERCIAL_OUTCOMES,
+  EBAY_DAILY_RUN_OUTCOMES,
+  PENDING_PUBLICATION_OUTCOMES,
+  findDailyRunOutcome,
+  resolveQuotaWindowStart
+} from './DailyRunLedger.js';
 
 export const DEFAULT_SAFETY_QUOTA_RESERVE = 400;
 
@@ -232,9 +239,38 @@ export function reconcileEbayOfferArrays(baseOffers = [], incomingOffers = [], o
 }
 
 /**
- * Evaluates whether a scheduled eBay dual-market workflow invocation should run
- * or skip because a successful live run already completed within the current
- * eBay daily quota window (starting at 08:00 UTC).
+ * Classifies one GitHub Actions run of the eBay daily workflow. The class is
+ * the outcome, not the job conclusion: a skipped or audit-only invocation also
+ * finishes with `conclusion: success`.
+ *
+ * @param {Object} run
+ * @returns {string} one of EBAY_DAILY_RUN_OUTCOMES
+ */
+export function classifyWorkflowRun(run) {
+  if (!run || typeof run !== 'object') return EBAY_DAILY_RUN_OUTCOMES.FAILED;
+  const conclusion = String(run.conclusion || '').toLowerCase();
+  if (conclusion === 'skipped' || conclusion === 'cancelled' || conclusion === 'neutral') {
+    return EBAY_DAILY_RUN_OUTCOMES.SKIPPED;
+  }
+  if (run.status && run.status !== 'completed') return EBAY_DAILY_RUN_OUTCOMES.RELEASE_PENDING;
+  if (conclusion !== 'success') return EBAY_DAILY_RUN_OUTCOMES.FAILED;
+  const title = String(run.displayTitle || run.name || '').toLowerCase();
+  if (/\baudit\b|skip_live_api|recovery[- ]only/.test(title)) return EBAY_DAILY_RUN_OUTCOMES.AUDIT_ONLY;
+  // Older run records carry no event; the workflow is schedule-first, so an
+  // unlabelled successful run is treated as a scheduled commercial run.
+  if (String(run.event || 'schedule') === 'schedule') return EBAY_DAILY_RUN_OUTCOMES.COMMERCIAL_RUN_COMPLETED;
+  return EBAY_DAILY_RUN_OUTCOMES.AUDIT_ONLY;
+}
+
+/**
+ * Evaluates whether an eBay dual-market workflow invocation should run, and in
+ * which mode, for the current eBay quota window (starting at 08:00 UTC).
+ *
+ * Wave 10B §7: only a recorded COMMERCIAL_* outcome blocks a second commercial
+ * batch. An audit-only, recovery-only or skipped invocation never blocks a
+ * commercial run, never counts as a completed batch and never authorises extra
+ * API calls. A failed GitHub query fails closed. A batch whose only remaining
+ * step is publication is restored without live API calls.
  *
  * @param {Object} [params]
  * @param {Array<Object>} [params.runs]
@@ -245,7 +281,11 @@ export function reconcileEbayOfferArrays(baseOffers = [], incomingOffers = [], o
  * @param {Date|number|string} [params.now]
  * @param {number} [params.resetHourUtc=8]
  * @param {number|string|null} [params.currentRunId=null]
- * @returns {{ should_run: boolean, reason: string, window_start_utc: string, matching_success_run_ids: Array<string|number> }}
+ * @param {boolean} [params.auditOnly=false]
+ * @param {string|null} [params.queryError=null]
+ * @param {Array<Object>|Object|null} [params.ledger=null]
+ * @param {number|null} [params.storeActiveCount=null]
+ * @returns {Object}
  */
 export function evaluateDailyRunGuard({
   runs = [],
@@ -255,57 +295,136 @@ export function evaluateDailyRunGuard({
   recoverRunIds = '',
   now = new Date(),
   resetHourUtc = 8,
-  currentRunId = null
+  currentRunId = null,
+  auditOnly = false,
+  queryError = null,
+  ledger = null,
+  storeActiveCount = null
 } = {}) {
   const nowDate = now instanceof Date ? now : new Date(now || Date.now());
-  const windowStart = new Date(Date.UTC(
-    nowDate.getUTCFullYear(),
-    nowDate.getUTCMonth(),
-    nowDate.getUTCDate(),
-    resetHourUtc,
-    0,
-    0,
-    0
-  ));
-  if (nowDate.getUTCHours() < resetHourUtc) {
-    windowStart.setUTCDate(windowStart.getUTCDate() - 1);
-  }
+  const windowStart = resolveQuotaWindowStart(nowDate, resetHourUtc);
   const windowStartMs = windowStart.getTime();
   const windowStartIso = windowStart.toISOString();
-
-  if (forceRun || skipLiveApi || String(recoverRunIds || '').trim().length > 0 || eventName !== 'schedule') {
-    return {
-      should_run: true,
-      reason: forceRun ? 'FORCE_RUN_ENABLED' : (eventName !== 'schedule' ? `EVENT_${String(eventName || 'dispatch').toUpperCase()}` : 'RECOVERY_OR_AUDIT_MODE'),
-      window_start_utc: windowStartIso,
-      matching_success_run_ids: []
-    };
-  }
-
   const currentIdStr = currentRunId != null ? String(currentRunId) : null;
-  const completedToday = (Array.isArray(runs) ? runs : []).filter((r) => {
+
+  const ledgerRecords = (Array.isArray(ledger) ? ledger : (Array.isArray(ledger?.records) ? ledger.records : []));
+  const windowRecord = findDailyRunOutcome(ledgerRecords, windowStartIso);
+
+  const runsInWindow = (Array.isArray(runs) ? runs : []).filter((r) => {
     if (!r || typeof r !== 'object') return false;
     const rid = r.databaseId ?? r.id ?? null;
     if (currentIdStr && rid != null && String(rid) === currentIdStr) return false;
-    if (r.status && r.status !== 'completed') return false;
-    if (r.conclusion !== 'success') return false;
     const createdMs = Date.parse(r.createdAt || r.created_at || '');
     return Number.isFinite(createdMs) && createdMs >= windowStartMs;
   });
+  const runOutcomes = runsInWindow.map(run => ({ run, outcome: classifyWorkflowRun(run) }));
+  const completedRunIds = runOutcomes
+    .filter(entry => COMPLETED_COMMERCIAL_OUTCOMES.includes(entry.outcome))
+    .map(entry => entry.run.databaseId ?? entry.run.id)
+    .filter(id => id != null);
 
-  if (completedToday.length > 0) {
+  const base = {
+    window_start_utc: windowStartIso,
+    mode: 'NONE',
+    skip_live_api: false,
+    recover_run_ids: [],
+    window_outcome: windowRecord?.outcome || null,
+    window_record: windowRecord || null,
+    matching_success_run_ids: [],
+    run_outcomes: runOutcomes.map(entry => ({
+      run_id: entry.run.databaseId ?? entry.run.id ?? null,
+      outcome: entry.outcome,
+      event: entry.run.event || null,
+      conclusion: entry.run.conclusion || null
+    }))
+  };
+
+  if (forceRun) {
+    return { ...base, should_run: true, mode: 'COMMERCIAL', reason: 'FORCE_RUN_ENABLED' };
+  }
+
+  // An audit never spends quota, so it is always allowed and never blocks a
+  // later commercial batch.
+  if (skipLiveApi || auditOnly) {
     return {
-      should_run: false,
-      reason: 'DAILY_RUN_ALREADY_COMPLETED_IN_QUOTA_WINDOW',
-      window_start_utc: windowStartIso,
-      matching_success_run_ids: completedToday.map(r => r.databaseId ?? r.id).filter(Boolean)
+      ...base,
+      should_run: true,
+      mode: 'AUDIT',
+      skip_live_api: true,
+      reason: 'AUDIT_ONLY_NO_COMMERCIAL_CREDIT'
     };
   }
 
-  return {
-    should_run: true,
-    reason: 'MISSED_OR_PENDING_DAILY_RUN',
-    window_start_utc: windowStartIso,
-    matching_success_run_ids: []
-  };
+  const explicitRecovery = String(recoverRunIds || '').trim();
+  if (explicitRecovery) {
+    return {
+      ...base,
+      should_run: true,
+      mode: 'RECOVERY',
+      skip_live_api: true,
+      recover_run_ids: explicitRecovery.split(',').map(id => id.trim()).filter(Boolean),
+      reason: 'RECOVERY_ONLY_NO_LIVE_API'
+    };
+  }
+
+  // A batch that finished but did not land yet: restore the publication from
+  // its artifact, never a second live batch.
+  if (windowRecord && PENDING_PUBLICATION_OUTCOMES.includes(windowRecord.outcome)) {
+    const publishedAfter = Number(windowRecord.active_offers_after);
+    const alreadyPublished = Number.isFinite(Number(storeActiveCount))
+      && Number.isFinite(publishedAfter)
+      && Number(storeActiveCount) >= publishedAfter;
+    if (alreadyPublished) {
+      return {
+        ...base,
+        should_run: false,
+        reason: 'COMMERCIAL_RUN_ALREADY_PUBLISHED_IN_QUOTA_WINDOW',
+        matching_success_run_ids: windowRecord.run_id ? [String(windowRecord.run_id)] : []
+      };
+    }
+    return {
+      ...base,
+      should_run: true,
+      mode: 'PUBLICATION_RECOVERY',
+      skip_live_api: true,
+      recover_run_ids: windowRecord.run_id ? [String(windowRecord.run_id)] : [],
+      reason: 'PUBLICATION_RECOVERY_WITHOUT_LIVE_API'
+    };
+  }
+
+  if (windowRecord && COMPLETED_COMMERCIAL_OUTCOMES.includes(windowRecord.outcome)) {
+    return {
+      ...base,
+      should_run: false,
+      reason: 'DAILY_RUN_ALREADY_COMPLETED_IN_QUOTA_WINDOW',
+      matching_success_run_ids: windowRecord.run_id ? [String(windowRecord.run_id)] : []
+    };
+  }
+
+  if (windowRecord && windowRecord.outcome === EBAY_DAILY_RUN_OUTCOMES.SKIPPED) {
+    return { ...base, should_run: true, mode: 'COMMERCIAL', reason: 'MISSED_OR_PENDING_DAILY_RUN' };
+  }
+
+  // Bootstrap: without any durable ledger record the GitHub history is the only
+  // signal. A successful scheduled run then still counts as commercial; a
+  // skipped or audit run never does.
+  if (!windowRecord && completedRunIds.length > 0) {
+    return {
+      ...base,
+      should_run: false,
+      reason: 'DAILY_RUN_ALREADY_COMPLETED_IN_QUOTA_WINDOW',
+      matching_success_run_ids: completedRunIds
+    };
+  }
+
+  if (queryError && !windowRecord) {
+    return {
+      ...base,
+      should_run: false,
+      reason: 'GUARD_QUERY_FAILED_FAIL_CLOSED',
+      query_error: String(queryError)
+    };
+  }
+
+  return { ...base, should_run: true, mode: 'COMMERCIAL', reason: 'MISSED_OR_PENDING_DAILY_RUN' };
 }

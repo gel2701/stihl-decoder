@@ -1,0 +1,273 @@
+{
+  "phase": "WAVE10B",
+  "generated_at": "2026-12-14T15:01:14.822Z",
+  "source_status": "READY",
+  "source_errors": 0,
+  "archive_candidates_measured": 9023,
+  "unique_parts": 2158,
+  "strict": {
+    "statuses": {
+      "NEEDS_EVIDENCE": 8237,
+      "REJECTED": 786
+    },
+    "top_reasons": [
+      [
+        "BRAND_NOT_VERIFIABLE",
+        5649
+      ],
+      [
+        "MISSING_BRAND",
+        1235
+      ],
+      [
+        "EXACT_PART_NUMBER_NOT_IN_TITLE",
+        732
+      ],
+      [
+        "AMBIGUOUS_MULTIPLE_PART_NUMBERS",
+        580
+      ],
+      [
+        "AMBIGUOUS_KIT_OR_ASSEMBLY",
+        349
+      ],
+      [
+        "NL_DESTINATION_NOT_EVIDENCED",
+        304
+      ],
+      [
+        "INDEPENDENT_ASIN_RELATION_UNSUPPORTED",
+        74
+      ],
+      [
+        "PRODUCT_TYPE_MISMATCH_COMPLETE_MACHINE",
+        54
+      ],
+      [
+        "INDEPENDENT_ASIN_CORROBORATION_MISSING",
+        39
+      ],
+      [
+        "DESTINATION_NOT_EVIDENCED",
+        7
+      ]
+    ],
+    "depends_on_removed_evidence_rule": 378,
+    "missing_observed_mpn": 9016,
+    "independent_evidence_part_only": 4960,
+    "nl_destination_not_evidenced": 3683
+  },
+  "simulated_legacy_pipeline": {
+    "statuses": {
+      "NEEDS_EVIDENCE": 7973,
+      "REJECTED": 786,
+      "READY_FOR_ACTIVATION": 264
+    },
+    "note": "Simulation of the pre-Wave-10B import rule (searched part number as MPN, any amazon.nl delivery block as NL proof, part-level independent evidence accepted). This is not a measured production count."
+  },
+  "owner_release_overlay": {
+    "document": "data/affiliate/amazon_owner_release_113d.json",
+    "candidates": 15,
+    "statuses": {
+      "NEEDS_EVIDENCE": 15
+    },
+    "missing_destination_evidence": 0,
+    "candidates_audited": [
+      {
+        "part_number": "00009302246",
+        "asin": "B007TJKHYE",
+        "marketplace": "amazon.nl",
+        "status": "NEEDS_EVIDENCE",
+        "reasons": [
+          "NL_DESTINATION_NOT_EVIDENCED"
+        ],
+        "evidence_provenance": null,
+        "delivery_evidence": "Gratis bezorging door Amazon Stihl 0000 930 2227 maaidraad, 2,7 mm x 215 m, 1,36 kg 4,7 van 5 st",
+        "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+        "independent_evidence_scope": "PART_ONLY"
+      },
+      {
+        "part_number": "41197136500",
+        "asin": "B08231R2TG",
+        "marketplace": "amazon.nl",
+        "status": "NEEDS_EVIDENCE",
+        "reasons": [
+          "NL_DESTINATION_NOT_EVIDENCED"
+        ],
+        "evidence_provenance": null,
+        "delivery_evidence": "€ 15,05 bezorging 26 - 28 november. Gegevens",
+        "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+        "independent_evidence_scope": "PART_ONLY"
+      },
+      {
+        "part_number": "11236403200",
+        "asin": "B0CGF1XXF1",
+        "marketplace": "amazon.nl",
+        "status": "NEEDS_EVIDENCE",
+        "reasons": [
+          "NL_DESTINATION_NOT_EVIDENCED"
+        ],
+        "evidence_provenance": null,
+        "delivery_evidence": "GRATIS bezorging 20 - 24 november. Gegevens | GRATIS bezorging 20 - 24 november. Gegevens | Bezorgen aan NL",
+        "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+        "independent_evidence_scope": "PART_ONLY"
+      },
+      {
+        "part_number": "41266427600",
+        "asin": "B0078DKQ2Y",
+        "marketplace": "amazon.nl",
+        "status": "NEEDS_EVIDENCE",
+        "reasons": [
+          "NL_DESTINATION_NOT_EVIDENCED"
+        ],
+        "evidence_provenance": null,
+        "delivery_evidence": "GRATIS bezorging 23 - 25 november. Gegevens | GRATIS bezorging 23 - 25 november. Gegevens | Bezorgen aan NL",
+        "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+        "independent_evidence_scope": "PART_ONLY"
+      },
+      {
+        "part_number": "42287106050",
+        "asin": "B01H5K2UU0",
+        "marketplace": "amazon.nl",
+        "status": "NEEDS_EVIDENCE",
+        "reasons": [
+          "NL_DESTINATION_NOT_EVIDENCED"
+        ],
+        "evidence_provenance": null,
+        "delivery_evidence": "GRATIS bezorging 23 - 25 november. Gegevens | GRATIS bezorging 23 - 25 november. Gegevens | Bezorgen aan NL",
+        "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+        "independent_evidence_scope": "PART_ONLY"
+      },
+      {
+        "part_number": "30050003905",
+        "asin": "B003RJPS58",
+        "marketplace": "amazon.nl",
+        "status": "NEEDS_EVIDENCE",
+        "reasons": [
+          "NL_DESTINATION_NOT_EVIDENCED"
+        ],
+        "evidence_provenance": null,
+        "delivery_evidence": "Bezorgen aan NL",
+        "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+        "independent_evidence_scope": "PART_ONLY"
+      },
+      {
+        "part_number": "11231950400",
+        "asin": "B012X0LAWG",
+        "marketplace": "amazon.nl",
+        "status": "NEEDS_EVIDENCE",
+        "reasons": [
+          "NL_DESTINATION_NOT_EVIDENCED"
+        ],
+        "evidence_provenance": null,
+        "delivery_evidence": "GRATIS bezorging 23 - 25 november. Gegevens | GRATIS bezorging 23 - 25 november. Gegevens | Bezorgen aan NL",
+        "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+        "independent_evidence_scope": "PART_ONLY"
+      },
+      {
+        "part_number": "41801201800",
+        "asin": "B0D22CLS1S",
+        "marketplace": "amazon.nl",
+        "status": "NEEDS_EVIDENCE",
+        "reasons": [
+          "NL_DESTINATION_NOT_EVIDENCED"
+        ],
+        "evidence_provenance": null,
+        "delivery_evidence": "GRATIS bezorging donderdag, 19 november bij je eerste bestelling Of snelste bezorging morgen, 17 november. Bestel binnen 2 u 32 m | GRATIS bezorging donderdag, 19 november bij je eerste bestelling Of snelste bezorging morgen, 17 november. Bestel binnen 2 u 32 m | Bezorgen aan NL",
+        "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+        "independent_evidence_scope": "PART_ONLY"
+      },
+      {
+        "part_number": "42411201800",
+        "asin": "B07HB6VVN5",
+        "marketplace": "amazon.nl",
+        "status": "NEEDS_EVIDENCE",
+        "reasons": [
+          "NL_DESTINATION_NOT_EVIDENCED"
+        ],
+        "evidence_provenance": null,
+        "delivery_evidence": "GRATIS bezorging donderdag, 19 november bij je eerste bestelling. Bestel binnen 37 m | GRATIS bezorging donderdag, 19 november bij je eerste bestelling. Bestel binnen 37 m | Bezorgen aan NL",
+        "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+        "independent_evidence_scope": "PART_ONLY"
+      },
+      {
+        "part_number": "40037102115",
+        "asin": "B0H1HNDP5C",
+        "marketplace": "amazon.nl",
+        "status": "NEEDS_EVIDENCE",
+        "reasons": [
+          "NL_DESTINATION_NOT_EVIDENCED"
+        ],
+        "evidence_provenance": null,
+        "delivery_evidence": "GRATIS bezorging op je eerste bestelling. | GRATIS bezorging op je eerste bestelling. | Bezorgen aan NL",
+        "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+        "independent_evidence_scope": "PART_ONLY"
+      },
+      {
+        "part_number": "41377103800",
+        "asin": "B007TK0IEW",
+        "marketplace": "amazon.nl",
+        "status": "NEEDS_EVIDENCE",
+        "reasons": [
+          "NL_DESTINATION_NOT_EVIDENCED"
+        ],
+        "evidence_provenance": null,
+        "delivery_evidence": "GRATIS bezorging donderdag, 19 november bij je eerste bestelling Of snelste bezorging op z'n vroegst op donderdag, 19 november, 10:00 - 18:00. Bestel binnen 36 m | GRATIS bezorging donderdag, 19 november bij je eerste bestelling Of snelste bezorging op z'n vroegst op donderdag, 19 november, 10:00 - 18:00. Bestel binnen 36 m | Bezorgen aan NL",
+        "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+        "independent_evidence_scope": "PART_ONLY"
+      },
+      {
+        "part_number": "00003505802",
+        "asin": "B0FT3JB9BR",
+        "marketplace": "amazon.nl",
+        "status": "NEEDS_EVIDENCE",
+        "reasons": [
+          "NL_DESTINATION_NOT_EVIDENCED"
+        ],
+        "evidence_provenance": null,
+        "delivery_evidence": "GRATIS bezorging op je eerste bestelling. | GRATIS bezorging op je eerste bestelling. | Bezorgen aan NL",
+        "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+        "independent_evidence_scope": "PART_ONLY"
+      },
+      {
+        "part_number": "11237909900",
+        "asin": "B005KQXL9Q",
+        "marketplace": "amazon.nl",
+        "status": "NEEDS_EVIDENCE",
+        "reasons": [
+          "NL_DESTINATION_NOT_EVIDENCED"
+        ],
+        "evidence_provenance": null,
+        "delivery_evidence": "GRATIS bezorging 23 - 25 november. Gegevens | GRATIS bezorging 23 - 25 november. Gegevens | Bezorgen aan NL",
+        "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+        "independent_evidence_scope": "PART_ONLY"
+      },
+      {
+        "part_number": "42411953501",
+        "asin": "B083QQ5KCG",
+        "marketplace": "amazon.nl",
+        "status": "NEEDS_EVIDENCE",
+        "reasons": [
+          "NL_DESTINATION_NOT_EVIDENCED"
+        ],
+        "evidence_provenance": null,
+        "delivery_evidence": "GRATIS bezorging donderdag, 19 november bij je eerste bestelling. Bestel binnen 49 m | GRATIS bezorging donderdag, 19 november bij je eerste bestelling. Bestel binnen 49 m | Bezorgen aan NL",
+        "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+        "independent_evidence_scope": "PART_ONLY"
+      },
+      {
+        "part_number": "41801602000",
+        "asin": "B082T28QD6",
+        "marketplace": "amazon.nl",
+        "status": "NEEDS_EVIDENCE",
+        "reasons": [
+          "NL_DESTINATION_NOT_EVIDENCED"
+        ],
+        "evidence_provenance": null,
+        "delivery_evidence": "GRATIS bezorging donderdag, 19 november. Bestel binnen 3 u 49 m | GRATIS bezorging donderdag, 19 november. Bestel binnen 3 u 49 m | Bezorgen aan NL",
+        "delivery_destination_context": "MARKETPLACE_DEFAULT_ONLY",
+        "independent_evidence_scope": "PART_ONLY"
+      }
+    ]
+  }
+}
