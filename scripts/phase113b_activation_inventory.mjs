@@ -46,6 +46,14 @@ const env = {
 };
 const tagFor = marketplace => (marketplace === 'amazon.de' ? env.AMAZON_ASSOCIATE_TAG_DE : env.AMAZON_ASSOCIATE_TAG_NL);
 
+// Two-Gate reports its outcome as a map of named checks per gate, not as a
+// boolean. A gate passes only when every recorded check is true.
+const gatePassed = checks => Boolean(
+  checks && typeof checks === 'object' && !Array.isArray(checks)
+  && Object.keys(checks).length > 0
+  && Object.values(checks).every(value => value === true)
+);
+
 const registry = new VerifiedOfferRegistry({
   productionActivationAllowed: true,
   registryPath: path.join(projectRoot, 'data', 'affiliate', 'verified_amazon_registry.json')
@@ -99,12 +107,12 @@ const rows = ready.map(item => {
     manufacturer_part_number: candidate.manufacturer_part_number,
     ean_gtin: candidate.ean_gtin,
     technical_match: {
-      gate1: evaluation.evidence?.gate1 === true ? 'PASS' : 'FAIL',
-      gate2: evaluation.evidence?.gate2 === true ? 'PASS' : 'FAIL',
+      gate1: gatePassed(evaluation.evidence?.gate1) ? 'PASS' : 'FAIL',
+      gate2: gatePassed(evaluation.evidence?.gate2) ? 'PASS' : 'FAIL',
       engine_status: evaluation.status,
       engine_reasons: evaluation.reasons
     },
-    two_gate: evaluation.evidence?.gate1 === true && evaluation.evidence?.gate2 === true ? 'PASS' : 'FAIL',
+    two_gate: gatePassed(evaluation.evidence?.gate1) && gatePassed(evaluation.evidence?.gate2) ? 'PASS' : 'FAIL',
     affiliate_authorization: {
       tag_present: Boolean(tag),
       link_valid: linkCheck.valid === true,
