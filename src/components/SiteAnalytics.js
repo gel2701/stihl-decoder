@@ -63,10 +63,87 @@
     document.head.appendChild(script);
   }
 
+  var RETENTION_TELEMETRY_EVENTS = {
+    machine_added: true,
+    passport_view: true,
+    passport_started: true,
+    passport_created: true,
+    passport_exported: true,
+    maintenance_added: true,
+    maintenance_plan_created: true,
+    maintenance_completed: true,
+    repair_history_saved: true,
+    maintenance_part_click: true,
+    returning_visitor: true,
+    MACHINE_ADDED: 'machine_added',
+    PASSPORT_CREATED: 'passport_created',
+    PASSPORT_EXPORTED: 'passport_exported',
+    MAINTENANCE_PLAN_CREATED: 'maintenance_plan_created',
+    MAINTENANCE_COMPLETED: 'maintenance_completed',
+    REPAIR_HISTORY_SAVED: 'repair_history_saved',
+    MAINTENANCE_PART_CLICK: 'maintenance_part_click',
+    RETURNING_VISITOR: 'returning_visitor'
+  };
+
+  function dispatchRetentionTelemetry(eventName, params) {
+    try {
+      if (getConsent() !== 'granted') return;
+      var mapped = RETENTION_TELEMETRY_EVENTS[eventName];
+      if (!mapped) return;
+      var canonicalEvent = typeof mapped === 'string' ? mapped : eventName;
+      var safePayload = {
+        event_type: canonicalEvent,
+        model_slug: params && params.model_slug ? String(params.model_slug).slice(0, 64) : null,
+        part_number: params && params.part_number ? String(params.part_number).slice(0, 24) : null,
+        provider: params && params.provider ? String(params.provider).slice(0, 24) : null,
+        marketplace: params && params.marketplace ? String(params.marketplace).slice(0, 32) : null,
+        page_path: (params && params.page_path) || window.location.pathname || '/',
+        source_page: (params && params.source_page) || window.location.pathname || '/',
+        section_context: params && params.section_context ? String(params.section_context).slice(0, 64) : null,
+        action_context: params && params.action_context ? String(params.action_context).slice(0, 64) : null,
+        has_official_intervals: params && params.has_official_intervals !== undefined ? Boolean(params.has_official_intervals) : undefined,
+        visibility_state: document.visibilityState || 'visible'
+      };
+      var serialized = JSON.stringify(safePayload);
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon('/api/telemetry/event', new Blob([serialized], { type: 'application/json' }));
+      } else if (typeof fetch === 'function') {
+        fetch('/api/telemetry/event', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: serialized,
+          keepalive: true
+        }).catch(function() {});
+      }
+    } catch (e) {}
+  }
+
+  function recordReturningVisitorIfEligible() {
+    try {
+      if (getConsent() !== 'granted') return;
+      var d = new Date();
+      var today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      var lastDay = localStorage.getItem('stihl_last_visit_day');
+      if (lastDay && lastDay !== today) {
+        var sentToday = sessionStorage.getItem('stihl_returning_sent_day');
+        if (sentToday !== today) {
+          sessionStorage.setItem('stihl_returning_sent_day', today);
+          dispatchRetentionTelemetry('returning_visitor', {
+            page_path: window.location.pathname || '/',
+            source_page: window.location.pathname || '/',
+            section_context: 'returning_visitor_daily'
+          });
+        }
+      }
+      localStorage.setItem('stihl_last_visit_day', today);
+    } catch (e) {}
+  }
+
   window.initGoogleAnalytics = function initGoogleAnalytics() {
     setConsent('granted');
     updateAnalyticsConsent(true);
     loadClarityWithConsent();
+    recordReturningVisitorIfEligible();
   };
 
   // DE-18: every affiliate click is measurable per country and marketplace.
@@ -106,7 +183,12 @@
         transport_type: 'beacon'
       });
     }
+    dispatchRetentionTelemetry(eventName, params);
   };
+
+  if (getConsent() === 'granted') {
+    recordReturningVisitorIfEligible();
+  }
 
   if (!window.handleAffiliateClick) {
     window.handleAffiliateClick = function handleAffiliateClick(el, ev, data) {

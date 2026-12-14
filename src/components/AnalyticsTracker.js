@@ -23,12 +23,18 @@ export const EVENT_TYPES = {
   PASSPORT_VIEW: 'passport_view',
   PASSPORT_STARTED: 'passport_started',
   PASSPORT_CREATED: 'passport_created',
+  PASSPORT_EXPORTED: 'passport_exported',
   PASSPORT_PRO_VIEW: 'passport_pro_view',
   PASSPORT_PRO_CLICK: 'passport_pro_click',
   MACHINE_ADDED: 'machine_added',
   SERIAL_ADDED_TO_MACHINE: 'serial_added_to_machine',
   IDENTITY_CONFLICT_DETECTED: 'identity_conflict_detected',
   MAINTENANCE_ADDED: 'maintenance_added',
+  MAINTENANCE_PLAN_CREATED: 'maintenance_plan_created',
+  MAINTENANCE_COMPLETED: 'maintenance_completed',
+  REPAIR_HISTORY_SAVED: 'repair_history_saved',
+  MAINTENANCE_PART_CLICK: 'maintenance_part_click',
+  RETURNING_VISITOR: 'returning_visitor',
   RECOMMENDATION_VIEWED: 'recommendation_viewed',
   AFFILIATE_OFFER_IMPRESSION: 'affiliate_offer_impression',
   AFFILIATE_OFFER_CLICK: 'affiliate_offer_click',
@@ -103,7 +109,9 @@ export const WHITELISTED_METADATA_KEYS = [
   'market',
   'locale',
   'visitor_country',
-  'visitor_country_source'
+  'visitor_country_source',
+  'action_context',
+  'has_official_intervals'
 ];
 
 const BOT_USER_AGENTS_REGEX = /googlebot|bingbot|yandexbot|ahrefsbot|semrushbot|baiduspider|playwright|headlesschrome|internal-test|lighthouse/i;
@@ -536,8 +544,14 @@ export function summarizeAnalyticsRows(rows = [], options = {}) {
     views: countRealType(EVENT_TYPES.PASSPORT_VIEW),
     started: countRealType(EVENT_TYPES.PASSPORT_STARTED),
     created: countRealType(EVENT_TYPES.PASSPORT_CREATED),
+    exported: countRealType(EVENT_TYPES.PASSPORT_EXPORTED),
     machines_added: countRealType(EVENT_TYPES.MACHINE_ADDED),
-    maintenance_added: countRealType(EVENT_TYPES.MAINTENANCE_ADDED)
+    maintenance_added: countRealType(EVENT_TYPES.MAINTENANCE_ADDED),
+    maintenance_plans_created: countRealType(EVENT_TYPES.MAINTENANCE_PLAN_CREATED),
+    maintenance_completed: countRealType(EVENT_TYPES.MAINTENANCE_COMPLETED),
+    repair_histories_saved: countRealType(EVENT_TYPES.REPAIR_HISTORY_SAVED),
+    maintenance_part_clicks: countRealType(EVENT_TYPES.MAINTENANCE_PART_CLICK),
+    returning_visitors: countRealType(EVENT_TYPES.RETURNING_VISITOR)
   };
 
   const hasConfirmedReport = ledgerSummary.reports_imported > 0;

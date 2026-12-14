@@ -372,23 +372,31 @@ ${topHeaderMarkup}
       </div>
     </section>
 
-    <!-- Return-Value Indicator Metrics Panel (Section 16) -->
-    <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+    <!-- Return-Value Indicator Metrics Panel (Section 16 + Wave 9D/9E) -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
       <div class="bg-neutral-900 border border-neutral-800 p-3.5 rounded-2xl text-center space-y-1">
-        <span class="text-2xs text-neutral-400 block font-medium">Opgeslagen machines</span>
+        <span class="text-2xs text-neutral-400 block font-medium">${isGermanLocale ? 'Gespeicherte Geräte' : 'Opgeslagen machines'}</span>
         <span id="metric-machines-count" class="text-2xl font-black text-white">0</span>
       </div>
       <div class="bg-neutral-900 border border-neutral-800 p-3.5 rounded-2xl text-center space-y-1">
-        <span class="text-2xs text-neutral-400 block font-medium">Gepland onderhoud</span>
+        <span class="text-2xs text-neutral-400 block font-medium">${isGermanLocale ? 'Geplante Wartung' : 'Gepland onderhoud'}</span>
         <span id="metric-reminders-count" class="text-2xl font-black text-blue-400">0</span>
       </div>
       <div class="bg-neutral-900 border border-neutral-800 p-3.5 rounded-2xl text-center space-y-1">
-        <span class="text-2xs text-neutral-400 block font-medium">Binnenkort (30 dgn)</span>
+        <span class="text-2xs text-neutral-400 block font-medium">${isGermanLocale ? 'Demnächst (30 T.)' : 'Binnenkort (30 dgn)'}</span>
         <span id="metric-soon-count" class="text-2xl font-black text-amber-400">0</span>
       </div>
       <div class="bg-neutral-900 border border-neutral-800 p-3.5 rounded-2xl text-center space-y-1">
-        <span class="text-2xs text-neutral-400 block font-medium">Verlopen onderhoud</span>
+        <span class="text-2xs text-neutral-400 block font-medium">${isGermanLocale ? 'Überfällige Wartung' : 'Verlopen onderhoud'}</span>
         <span id="metric-overdue-count" class="text-2xl font-black text-red-400">0</span>
+      </div>
+      <div class="bg-neutral-900 border border-neutral-800 p-3.5 rounded-2xl text-center space-y-1">
+        <span class="text-2xs text-neutral-400 block font-medium">${isGermanLocale ? 'Offene Reparaturen' : 'Open reparaties'}</span>
+        <span id="metric-open-repairs-count" class="text-2xl font-black text-orange-400">0</span>
+      </div>
+      <div class="bg-neutral-900 border border-neutral-800 p-3.5 rounded-2xl text-center space-y-1">
+        <span class="text-2xs text-neutral-400 block font-medium">${isGermanLocale ? 'Wartungskosten' : 'Totale kosten'}</span>
+        <span id="metric-total-cost-eur" class="text-xl sm:text-2xl font-black text-emerald-400 font-mono">€ 0,00</span>
       </div>
     </section>
 
@@ -398,7 +406,10 @@ ${topHeaderMarkup}
         <span class="font-bold text-neutral-200 block">Back-up & Beheer</span>
         <p class="text-2xs text-neutral-400">Dit bestand bevat de machinegegevens die u zelf heeft opgeslagen.</p>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-open-purchase-proof-top" type="button" class="bg-neutral-800 hover:bg-neutral-700 text-orange-300 font-bold px-3 py-2 rounded-xl border border-orange-500/30 transition cursor-pointer text-2xs flex items-center gap-1">
+          <span>${isGermanLocale ? '🧾 Kaufbeleg (Pilot)' : '🧾 Aankoopbewijs (pilot)'}</span>
+        </button>
         <button id="btn-export-backup" type="button" class="bg-neutral-800 hover:bg-neutral-700 text-neutral-200 font-bold px-3 py-2 rounded-xl border border-neutral-700 transition cursor-pointer text-2xs flex items-center gap-1">
           <span>⬇ Exporteer gegevens</span>
         </button>
@@ -537,10 +548,31 @@ ${topHeaderMarkup}
           <span class="block text-2xs text-neutral-400 mt-1">Het jaar waarin de machine is gebouwd, als u dat weet. Werkt ook zonder serienummer. Blijft een eigen opgave.</span>
         </div>
 
-        <div>
-          <label for="input-purchase-year" class="block font-bold text-neutral-300 mb-1">Aankoopjaar (optioneel)</label>
-          <input type="number" id="input-purchase-year" min="1900" max="2026" inputmode="numeric" placeholder="bv. 2021" class="w-full bg-neutral-950 border border-neutral-700 rounded-xl px-3 py-2.5 text-white font-mono placeholder-neutral-500 focus:outline-none focus:border-orange-500">
-          <span class="block text-2xs text-neutral-400 mt-1">Wordt apart opgeslagen als <em>aankoopjaar</em> (door gebruiker opgegeven), nooit als bouwjaar.</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="input-purchase-year" class="block font-bold text-neutral-300 mb-1">Aankoopjaar (optioneel)</label>
+            <input type="number" id="input-purchase-year" min="1900" max="2026" inputmode="numeric" placeholder="bv. 2021" class="w-full bg-neutral-950 border border-neutral-700 rounded-xl px-3 py-2.5 text-white font-mono placeholder-neutral-500 focus:outline-none focus:border-orange-500">
+            <span class="block text-2xs text-neutral-400 mt-1">Wordt apart opgeslagen als <em>aankoopjaar</em> (door gebruiker opgegeven), nooit als bouwjaar.</span>
+          </div>
+          <div>
+            <label for="input-purchase-date" class="block font-bold text-neutral-300 mb-1">${isGermanLocale ? 'Kaufdatum (optional)' : 'Aankoopdatum (optioneel)'}</label>
+            <input type="date" id="input-purchase-date" class="w-full bg-neutral-950 border border-neutral-700 rounded-xl px-3 py-2.5 text-white font-mono placeholder-neutral-500 focus:outline-none focus:border-orange-500">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="select-usage-intensity" class="block font-bold text-neutral-300 mb-1">${isGermanLocale ? 'Nutzungsintensität' : 'Gebruiksintensiteit'}</label>
+            <select id="select-usage-intensity" class="w-full bg-neutral-950 border border-neutral-700 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-orange-500">
+              <option value="REGULAR">${isGermanLocale ? 'Regelmäßig (Privat / Hof)' : 'Regulier (particulier / erf)'}</option>
+              <option value="HOBBY">${isGermanLocale ? 'Gelegentlich / Hobby' : 'Hobby / licht gebruik'}</option>
+              <option value="PRO">${isGermanLocale ? 'Professionell / Intensiv' : 'Professioneel / intensief'}</option>
+            </select>
+          </div>
+          <div>
+            <label for="input-operating-hours" class="block font-bold text-neutral-300 mb-1">${isGermanLocale ? 'Betriebsstunden (optional)' : 'Bedrijfsuren (optioneel)'}</label>
+            <input type="number" id="input-operating-hours" min="0" max="100000" step="0.5" inputmode="decimal" placeholder="bv. 45" class="w-full bg-neutral-950 border border-neutral-700 rounded-xl px-3 py-2.5 text-white font-mono placeholder-neutral-500 focus:outline-none focus:border-orange-500">
+          </div>
         </div>
 
         <div id="year-input-warning" class="hidden p-2.5 rounded-xl bg-amber-950/40 border border-amber-700/60 text-amber-300 text-2xs font-semibold space-y-1"></div>
@@ -619,7 +651,20 @@ ${topHeaderMarkup}
             <span id="detail-purchase-year-text" class="text-neutral-300 font-semibold"></span>
             <span class="text-3xs text-neutral-500 block">Apart opgeslagen, nooit als bouwjaar</span>
           </div>
-          <div id="detail-year-warning" class="hidden sm:col-span-3 p-2.5 rounded-xl bg-amber-950/40 border border-amber-700/60 text-amber-300 text-2xs font-semibold space-y-1"></div>
+          <div>
+            <span class="text-2xs text-neutral-500 block">${isGermanLocale ? 'Kaufdatum (optional)' : 'Aankoopdatum (optioneel)'}</span>
+            <span id="detail-purchase-date-text" class="text-neutral-300 font-semibold"></span>
+          </div>
+          <div>
+            <span class="text-2xs text-neutral-500 block">${isGermanLocale ? 'Nutzung & Betriebsstunden' : 'Gebruik & bedrijfsuren'}</span>
+            <span id="detail-usage-text" class="text-neutral-300 font-semibold"></span>
+          </div>
+          <div>
+            <span class="text-2xs text-neutral-500 block">${isGermanLocale ? 'Registrierte Gesamtkosten' : 'Geregistreerde totale kosten'}</span>
+            <span id="detail-total-cost-text" class="text-emerald-300 font-mono font-bold">€ 0,00</span>
+            <span id="detail-open-repairs-text" class="text-3xs text-neutral-400 block"></span>
+          </div>
+          <div id="detail-year-warning" class="hidden sm:col-span-2 p-2.5 rounded-xl bg-amber-950/40 border border-amber-700/60 text-amber-300 text-2xs font-semibold space-y-1"></div>
           <div>
             <span class="text-2xs text-neutral-500 block">Laatste onderhoud (handmatig opgegeven)</span>
             <div class="flex items-center gap-2 mt-0.5">
@@ -658,7 +703,20 @@ ${topHeaderMarkup}
         </div>
       </section>
 
-      <!-- Section 4: Gestructureerde Onderhoudshistorie (Phase 38B) -->
+      <!-- Section 3b: Persoonlijk Onderhoudsplan & Agenda-export (Wave 9D/9E) -->
+      <section id="detail-maintenance-plan-section" class="space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-neutral-400">${isGermanLocale ? '3b. Persönlicher Wartungsplan & Kalender-Export' : '3b. Persoonlijk Onderhoudsplan & Agenda-export'}</h4>
+          <button type="button" id="btn-export-plan-ics" class="bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white border border-blue-500/40 font-bold text-3xs px-2.5 py-1 rounded-lg transition cursor-pointer">
+            ${isGermanLocale ? '📅 Wartung in Kalender (.ics)' : '📅 Exporteer onderhoud (.ics)'}
+          </button>
+        </div>
+        <div id="detail-maintenance-plan-container" class="bg-neutral-950 p-3.5 rounded-xl border border-neutral-800 space-y-3 text-xs">
+          <div class="text-neutral-500 py-2 text-center">${isGermanLocale ? 'Wartungsplan wird geladen...' : 'Onderhoudsplan laden...'}</div>
+        </div>
+      </section>
+
+      <!-- Section 4: Gestructureerde Onderhoudshistorie (Phase 38B + Wave 9D) -->
       <section class="space-y-2.5">
         <div class="flex items-center justify-between">
           <h4 class="text-xs font-bold uppercase tracking-wider text-neutral-400">4. Onderhoudshistorie</h4>
@@ -692,6 +750,16 @@ ${topHeaderMarkup}
             <div>
               <label for="input-event-label" class="block text-3xs font-bold text-neutral-400 mb-0.5">Omschrijving *</label>
               <input type="text" id="input-event-label" maxlength="100" placeholder="bv. Bougie vervangen" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-white text-xs placeholder-neutral-500 focus:outline-none focus:border-orange-500" required>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div>
+              <label for="input-event-cost" class="block text-3xs font-bold text-neutral-400 mb-0.5">${isGermanLocale ? 'Kosten (€, optional)' : 'Kosten (€, optioneel)'}</label>
+              <input type="number" id="input-event-cost" min="0" max="100000" step="0.01" inputmode="decimal" placeholder="bv. 18.50" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-white font-mono text-xs focus:outline-none focus:border-orange-500">
+            </div>
+            <div class="sm:col-span-2">
+              <label for="input-event-parts" class="block text-3xs font-bold text-neutral-400 mb-0.5">${isGermanLocale ? 'Ersetzte Teile (optional, OEM-Nr.)' : 'Vervangen onderdelen (optioneel, OEM-nr.)'}</label>
+              <input type="text" id="input-event-parts" maxlength="120" placeholder="bv. 0000 400 7000, 1141 120 1600" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-white font-mono text-xs placeholder-neutral-500 focus:outline-none focus:border-orange-500">
             </div>
           </div>
           <div class="flex flex-col sm:flex-row gap-2 pt-1">
@@ -774,6 +842,123 @@ ${topHeaderMarkup}
         <div id="detail-notes-list" class="space-y-1.5"></div>
       </section>
 
+      <!-- Section 6c: Storingsdiagnose & Reparatiehistorie (Wave 9D/9E) -->
+      <section class="space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-neutral-400">${isGermanLocale ? '6b. Störungsdiagnose & Reparaturhistorie' : '6b. Storingsdiagnose & Reparatiehistorie'}</h4>
+          <a id="link-detail-repair-finder" href="${isGermanLocale ? '/de/stoerungen/' : '/storingen/'}" class="text-2xs text-orange-400 hover:text-orange-300 font-bold underline">
+            ${isGermanLocale ? 'Zentrale Störungssuche öffnen →' : 'Open centrale storingszoeker →'}
+          </a>
+        </div>
+
+        <form id="form-add-repair" class="bg-neutral-950 p-3 rounded-xl border border-neutral-800 space-y-2.5">
+          <input type="hidden" id="input-edit-repair-id" value="">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div>
+              <label for="input-repair-date" class="block text-3xs font-bold text-neutral-400 mb-0.5">${isGermanLocale ? 'Datum *' : 'Datum *'}</label>
+              <input type="date" id="input-repair-date" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2 py-1.5 text-white font-mono text-xs focus:outline-none focus:border-orange-500" required>
+            </div>
+            <div>
+              <label for="select-repair-symptom" class="block text-3xs font-bold text-neutral-400 mb-0.5">${isGermanLocale ? 'Störung / Symptom *' : 'Klacht / symptoom *'}</label>
+              <select id="select-repair-symptom" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2 py-1.5 text-white text-xs focus:outline-none focus:border-orange-500">
+                <option value="custom">${isGermanLocale ? 'Eigene Reparatur / Störung' : 'Eigen reparatie- of storingslogboek'}</option>
+              </select>
+            </div>
+            <div>
+              <label for="select-repair-status" class="block text-3xs font-bold text-neutral-400 mb-0.5">${isGermanLocale ? 'Status' : 'Status'}</label>
+              <select id="select-repair-status" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2 py-1.5 text-white text-xs focus:outline-none focus:border-orange-500">
+                <option value="OPEN">${isGermanLocale ? 'Offen' : 'Open'}</option>
+                <option value="IN_PROGRESS">${isGermanLocale ? 'In Bearbeitung' : 'In behandeling'}</option>
+                <option value="RESOLVED">${isGermanLocale ? 'Gelöst / Abgeschlossen' : 'Opgelost / afgesloten'}</option>
+                <option value="UNRESOLVED">${isGermanLocale ? 'Noch unklar' : 'Nog onopgelost'}</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="repair-symptom-custom-wrap">
+            <label for="input-repair-symptom-title" class="block text-3xs font-bold text-neutral-400 mb-0.5">${isGermanLocale ? 'Kurzbeschreibung der Störung *' : 'Omschrijving klacht / defect *'}</label>
+            <input type="text" id="input-repair-symptom-title" maxlength="140" placeholder="${isGermanLocale ? 'z.B. Motor geht im Leerlauf aus' : 'bv. Machine slaat stationair af'}" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-white text-xs placeholder-neutral-500 focus:outline-none focus:border-orange-500">
+          </div>
+
+          <div id="repair-diagnosis-suggestions" class="hidden bg-neutral-900/70 border border-neutral-800 rounded-lg p-2.5 space-y-2 text-2xs"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label for="input-repair-confirmed-cause" class="block text-3xs font-bold text-neutral-400 mb-0.5">${isGermanLocale ? 'Bestätigte Ursache (falls festgestellt)' : 'Door gebruiker bevestigde oorzaak (optioneel)'}</label>
+              <input type="text" id="input-repair-confirmed-cause" maxlength="240" placeholder="${isGermanLocale ? 'z.B. Impulsschlauch gerissen (kein bloßer Verdacht)' : 'bv. Verstopte benzineleiding vastgesteld'}" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-white text-xs placeholder-neutral-500 focus:outline-none focus:border-orange-500">
+            </div>
+            <div>
+              <label for="input-repair-parts" class="block text-3xs font-bold text-neutral-400 mb-0.5">${isGermanLocale ? 'Ersetzte Teile (OEM-Nr.)' : 'Vervangen onderdelen (OEM-nr.)'}</label>
+              <input type="text" id="input-repair-parts" maxlength="140" placeholder="bv. 1123 640 3800, 0000 400 7000" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-white font-mono text-xs placeholder-neutral-500 focus:outline-none focus:border-orange-500">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div>
+              <label for="input-repair-cost" class="block text-3xs font-bold text-neutral-400 mb-0.5">${isGermanLocale ? 'Reparaturkosten (€)' : 'Reparatiekosten (€)'}</label>
+              <input type="number" id="input-repair-cost" min="0" max="100000" step="0.01" inputmode="decimal" placeholder="bv. 34.90" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-white font-mono text-xs focus:outline-none focus:border-orange-500">
+            </div>
+            <div class="sm:col-span-2">
+              <label for="input-repair-outcome" class="block text-3xs font-bold text-neutral-400 mb-0.5">${isGermanLocale ? 'Ergebnis / Notiz' : 'Resultaat / toelichting'}</label>
+              <input type="text" id="input-repair-outcome" maxlength="240" placeholder="${isGermanLocale ? 'z.B. Läuft wieder sauber im Leerlauf' : 'bv. Start nu direct en loopt stabiel'}" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-white text-xs placeholder-neutral-500 focus:outline-none focus:border-orange-500">
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+            <button type="button" id="btn-cancel-edit-repair" class="hidden px-3 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 font-bold text-xs cursor-pointer">
+              ${isGermanLocale ? 'Abbrechen' : 'Annuleren'}
+            </button>
+            <button type="submit" id="btn-save-repair" class="bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs px-4 py-1.5 rounded-lg transition cursor-pointer">
+              ${isGermanLocale ? 'Diagnose / Reparatur speichern' : 'Diagnose / reparatie opslaan'}
+            </button>
+          </div>
+        </form>
+
+        <div id="detail-repairs-list" class="space-y-1.5"></div>
+      </section>
+
+      <!-- Section 6d: Bijbehorende Documenten & Aankoopbewijs Pilot (Wave 9D/9E) -->
+      <section class="space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-neutral-400">${isGermanLocale ? '6c. Dokumente & Kaufbeleg (Pilot)' : '6c. Documenten & Aankoopbewijs (pilot)'}</h4>
+          <button type="button" id="btn-detail-purchase-proof" class="bg-neutral-800 hover:bg-neutral-700 text-orange-300 border border-orange-500/30 font-bold text-3xs px-2.5 py-1 rounded-lg transition cursor-pointer">
+            ${isGermanLocale ? '🧾 Kaufbeleg verknüpfen (Pilot)' : '🧾 Aankoopbewijs koppelen (pilot)'}
+          </button>
+        </div>
+
+        <div id="detail-purchase-proof-status" class="hidden bg-neutral-950 p-3 rounded-xl border border-neutral-800 text-2xs space-y-1"></div>
+
+        <form id="form-add-document" class="bg-neutral-950 p-3 rounded-xl border border-neutral-800 space-y-2">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div>
+              <label for="input-doc-title" class="block text-3xs font-bold text-neutral-400 mb-0.5">${isGermanLocale ? 'Dokumenttitel *' : 'Documenttitel *'}</label>
+              <input type="text" id="input-doc-title" maxlength="120" placeholder="${isGermanLocale ? 'z.B. Wartungsrechnung Fachhändler' : 'bv. Factuur dealerbeurt 2026'}" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-white text-xs placeholder-neutral-500 focus:outline-none focus:border-orange-500" required>
+            </div>
+            <div>
+              <label for="select-doc-type" class="block text-3xs font-bold text-neutral-400 mb-0.5">${isGermanLocale ? 'Typ' : 'Type'}</label>
+              <select id="select-doc-type" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2 py-1.5 text-white text-xs focus:outline-none focus:border-orange-500">
+                <option value="INVOICE">${isGermanLocale ? 'Rechnung / Werkstattbeleg' : 'Factuur / werkbon'}</option>
+                <option value="PURCHASE_PROOF">${isGermanLocale ? 'Kaufbeleg' : 'Aankoopbewijs'}</option>
+                <option value="MANUAL">${isGermanLocale ? 'Handbuch / Notiz' : 'Handleiding / instructie'}</option>
+                <option value="OTHER">${isGermanLocale ? 'Sonstiges' : 'Overig document'}</option>
+              </select>
+            </div>
+            <div>
+              <label for="input-doc-date" class="block text-3xs font-bold text-neutral-400 mb-0.5">${isGermanLocale ? 'Datum' : 'Datum'}</label>
+              <input type="date" id="input-doc-date" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2 py-1.5 text-white font-mono text-xs focus:outline-none focus:border-orange-500">
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="text" id="input-doc-note" maxlength="300" placeholder="${isGermanLocale ? 'Referenz / Händler / Hinweis (keine Ausweisdaten)' : 'Referentie / dealer / korte notitie (geen persoonsgegevens)'}" class="flex-1 bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-white text-xs placeholder-neutral-500 focus:outline-none focus:border-orange-500">
+            <button type="submit" class="bg-neutral-800 hover:bg-orange-600 text-white font-bold text-xs px-3 py-1.5 rounded-lg transition cursor-pointer whitespace-nowrap">
+              ${isGermanLocale ? 'Dokument speichern' : 'Document opslaan'}
+            </button>
+          </div>
+        </form>
+
+        <div id="detail-documents-list" class="space-y-1.5"></div>
+      </section>
+
       <!-- Section 6b: Onderhoudssets voor deze machine (Wave 8) -->
       <section class="space-y-2.5">
         <div class="flex items-center justify-between">
@@ -821,9 +1006,21 @@ ${topHeaderMarkup}
           </span>
         </label>
 
-        <div id="complete-event-date-wrap" class="hidden space-y-1 pt-1 border-t border-neutral-900">
-          <label for="input-complete-event-date" class="block text-3xs font-bold text-neutral-400">Uitvoerdatum onderhoud</label>
-          <input type="date" id="input-complete-event-date" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2 py-1.5 text-white font-mono text-xs focus:outline-none focus:border-orange-500">
+        <div id="complete-event-date-wrap" class="hidden space-y-2 pt-1 border-t border-neutral-900">
+          <div>
+            <label for="input-complete-event-date" class="block text-3xs font-bold text-neutral-400">Uitvoerdatum onderhoud</label>
+            <input type="date" id="input-complete-event-date" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2 py-1.5 text-white font-mono text-xs focus:outline-none focus:border-orange-500">
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label for="input-complete-event-cost" class="block text-3xs font-bold text-neutral-400">${isGermanLocale ? 'Kosten (€, optional)' : 'Kosten (€, optioneel)'}</label>
+              <input type="number" id="input-complete-event-cost" min="0" max="100000" step="0.01" inputmode="decimal" placeholder="bv. 24.50" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2 py-1.5 text-white font-mono text-xs focus:outline-none focus:border-orange-500">
+            </div>
+            <div>
+              <label for="input-complete-event-parts" class="block text-3xs font-bold text-neutral-400">${isGermanLocale ? 'Teile (optional)' : 'Onderdelen (optioneel)'}</label>
+              <input type="text" id="input-complete-event-parts" maxlength="120" placeholder="bv. 1140 007 4101" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2 py-1.5 text-white font-mono text-xs focus:outline-none focus:border-orange-500">
+            </div>
+          </div>
         </div>
       </div>
 
@@ -988,6 +1185,95 @@ ${topHeaderMarkup}
     </div>
   </div>
 
+  <!-- Wave 9D/9E: Aankoopbewijs Pilot Modal (Beperkt, Privacy-veilig, Handmatige Bevestiging) -->
+  <div id="modal-purchase-proof" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-[96] flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto" style="z-index: 96;">
+    <div class="bg-neutral-900 border border-neutral-800 rounded-2xl max-w-xl w-full p-5 sm:p-6 space-y-4 shadow-2xl relative my-0 sm:my-auto overflow-y-auto text-xs" style="max-height: calc(100dvh - 1.5rem);">
+      <div class="flex items-center justify-between border-b border-neutral-800 pb-3">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <span>${isGermanLocale ? '🧾 Kaufbeleg-Pilot (Datenschutz-konform)' : '🧾 Aankoopbewijs Pilot (privacy-veilig)'}</span>
+        </h3>
+        <button id="btn-close-purchase-proof" type="button" class="text-neutral-400 hover:text-white text-lg font-bold p-1 cursor-pointer">✕</button>
+      </div>
+
+      <div class="bg-amber-950/30 border border-amber-700/50 rounded-xl p-3 text-2xs text-amber-200 leading-relaxed">
+        ${isGermanLocale
+          ? 'Hinweis: Ein Kaufbeleg oder eine Rechnung ist <strong>keine offizielle STIHL-Seriennummernverifikation</strong>. Personenbezogene Daten (Name, Adresse, IBAN, E-Mail, Telefon) werden lokal maskiert.'
+          : 'Let op: een aankoopbewijs of factuur is <strong>géén officiële STIHL-serienummerverificatie</strong>. Irrelevante persoonsgegevens (naam, adres, IBAN, e-mail, telefoon) worden lokaal gemaskeerd.'}
+      </div>
+
+      <div class="space-y-2.5">
+        <div>
+          <label for="input-proof-file" class="block font-bold text-neutral-300 mb-1">${isGermanLocale ? 'Beleg-Datei wählen (Text/Rechnung, optional)' : 'Kies aankoopbewijs-bestand (tekst/factuur, optioneel)'}</label>
+          <input type="file" id="input-proof-file" accept=".txt,.csv,.json,.md,.log,.eml,.pdf,image/*" class="w-full bg-neutral-950 border border-neutral-700 rounded-xl px-3 py-2 text-neutral-300 text-xs">
+          <span class="block text-3xs text-neutral-400 mt-1">${isGermanLocale ? 'Bei Bild-/PDF-Dateien ohne Klartext bitte die relevanten Angaben unten einfügen und manuell bestätigen.' : 'Bij PDF- of fotobestanden kunt u de tekst hieronder plakken of gegevens handmatig controleren.'}</span>
+        </div>
+
+        <div>
+          <label for="input-proof-raw-text" class="block font-bold text-neutral-300 mb-1">${isGermanLocale ? 'Text aus Rechnung / Kassenbon einfügen' : 'Plak tekst van factuur of kassabon'}</label>
+          <textarea id="input-proof-raw-text" rows="4" placeholder="${isGermanLocale ? 'z.B. STIHL MS 261 C-M · Seriennr.: 184592301 · Kaufdatum: 14.03.2024' : 'bv. STIHL MS 261 C-M · Serienummer: 184592301 · Aankoopdatum: 14-03-2024'}" class="w-full bg-neutral-950 border border-neutral-700 rounded-xl px-3 py-2 text-white placeholder-neutral-500 font-mono text-xs focus:outline-none focus:border-orange-500"></textarea>
+        </div>
+
+        <div class="flex justify-end">
+          <button type="button" id="btn-analyze-purchase-proof" class="bg-neutral-800 hover:bg-neutral-700 text-orange-300 border border-orange-500/40 font-bold px-3.5 py-2 rounded-xl transition cursor-pointer">
+            ${isGermanLocale ? '🔍 Daten lokal erkennen & maskieren' : '🔍 Gegevens lokaal herkennen & maskeren'}
+          </button>
+        </div>
+
+        <div id="proof-redacted-preview-wrap" class="hidden bg-neutral-950 border border-neutral-800 rounded-xl p-3 space-y-1.5">
+          <span class="block text-3xs font-bold uppercase text-neutral-400">${isGermanLocale ? 'Datenschutz-Vorschau (maskiert)' : 'Privacy-voorvertoning (gemaskeerd)'}</span>
+          <pre id="proof-redacted-preview" class="text-2xs text-neutral-300 font-mono whitespace-pre-wrap break-words max-h-28 overflow-y-auto"></pre>
+        </div>
+      </div>
+
+      <form id="form-confirm-purchase-proof" class="space-y-3 pt-2 border-t border-neutral-800">
+        <div>
+          <label for="select-proof-target-dossier" class="block font-bold text-neutral-300 mb-1">${isGermanLocale ? 'Ziel im Maschinenpass *' : 'Doel in Machinepaspoort *'}</label>
+          <select id="select-proof-target-dossier" class="w-full bg-neutral-950 border border-neutral-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-orange-500">
+            <option value="__new__">${isGermanLocale ? '+ Neues Gerät anlegen' : '+ Nieuw machinepaspoort aanmaken'}</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <div>
+            <label for="select-proof-model" class="block font-bold text-neutral-300 mb-1">${isGermanLocale ? 'Modell bestätigen *' : 'Model bevestigen *'}</label>
+            <select id="select-proof-model" class="w-full bg-neutral-950 border border-neutral-700 rounded-xl px-2 py-2 text-white text-xs focus:outline-none focus:border-orange-500" required>
+              <option value="">-- ${isGermanLocale ? 'Wählen' : 'Kies model'} --</option>
+              ${modelOptions.map((m) => `<option value="${m.slug}" data-name="${m.name}" data-category="${m.category}" data-series="${m.series || ''}">STIHL ${m.name}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label for="input-proof-serial" class="block font-bold text-neutral-300 mb-1">${isGermanLocale ? 'Seriennummer (optional)' : 'Serienummer (optioneel)'}</label>
+            <input type="text" id="input-proof-serial" maxlength="30" placeholder="bv. 184592301" class="w-full bg-neutral-950 border border-neutral-700 rounded-xl px-2.5 py-2 text-white font-mono text-xs focus:outline-none focus:border-orange-500">
+          </div>
+          <div>
+            <label for="input-proof-date" class="block font-bold text-neutral-300 mb-1">${isGermanLocale ? 'Kaufdatum (optional)' : 'Aankoopdatum (optioneel)'}</label>
+            <input type="date" id="input-proof-date" class="w-full bg-neutral-950 border border-neutral-700 rounded-xl px-2 py-2 text-white font-mono text-xs focus:outline-none focus:border-orange-500">
+          </div>
+        </div>
+
+        <label for="check-proof-central-consent" class="flex items-start gap-2 bg-neutral-950 p-2.5 rounded-xl border border-neutral-800 cursor-pointer">
+          <input type="checkbox" id="check-proof-central-consent" class="mt-0.5 rounded border-neutral-700 text-orange-600 focus:ring-orange-500 cursor-pointer">
+          <span class="text-2xs text-neutral-300 leading-relaxed">
+            ${isGermanLocale
+              ? 'Gesonderte Einwilligung (optional): Nur Modell, Bau-/Kaufjahr-Bereich und maskierte Seriennummer-Struktur anonymisiert zur Verbesserung der Datenbank übermitteln (keine Belege, Namen oder Adressen).'
+              : 'Afzonderlijke toestemming (optioneel): deel uitsluitend model en gemaskeerd aankoopjaar geanonimiseerd voor verrijking van de centrale database (geen bon, naam of adres).'}
+          </span>
+        </label>
+
+        <div id="purchase-proof-error" class="hidden p-2.5 rounded-xl bg-red-950/50 border border-red-800/80 text-red-300 text-2xs font-semibold"></div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-neutral-800">
+          <button type="button" id="btn-cancel-purchase-proof" class="px-4 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-300 font-bold cursor-pointer">
+            ${isGermanLocale ? 'Abbrechen' : 'Annuleren'}
+          </button>
+          <button type="submit" id="btn-confirm-purchase-proof" class="px-5 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold cursor-pointer shadow-md">
+            ${isGermanLocale ? '✅ Bestätigen & speichern' : '✅ Bevestigen & opslaan in paspoort'}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   ${footerHtml || `<!-- Footer with Legal Disclaimer -->
   <footer class="border-t border-gray-800 bg-gray-950 py-8 text-center text-xs text-gray-500 mt-12">
     <div class="max-w-6xl mx-auto px-4 space-y-3">
@@ -1030,17 +1316,32 @@ ${topHeaderMarkup}
       evaluateReminderState,
       isWithinSoonWindow,
       calculateEffectiveLastServiceDate,
+      calculateDossierTotalCostEur,
       getLocalTodayString,
       setSafeText,
       IDENTITY_STATUSES,
       IDENTITY_SOURCES,
       REMINDER_STATES,
+      REPAIR_RECORD_STATUSES,
       hydrateDossierEvidence,
       enrichDossierWithSerial,
       resolveDossierConflict,
       updateDossierFields,
+      addRepairRecord,
+      updateRepairRecord,
+      deleteRepairRecord,
+      addDossierDocument,
+      deleteDossierDocument,
+      applyPurchaseProofToDossier,
       getBuildYearWarnings
     } from '/src/components/MachineDossierManager.js';
+    import {
+      buildPersonalMaintenancePlan,
+      generatePassportMaintenancePlanIcs
+    } from '/src/passport/PassportMaintenanceIntelligence.js';
+    import {
+      parsePurchaseProofText
+    } from '/src/passport/PurchaseProofParser.js';
     import {
       renderStihlPassportHtml,
       downloadStihlPassportImage,
@@ -1051,6 +1352,664 @@ ${topHeaderMarkup}
 
     const PASSPORT_LOCALE = '${passportLocale}';
     const IS_GERMAN_LOCALE = ${isGermanLocale ? 'true' : 'false'};
+    const ACTIVE_MARKET = IS_GERMAN_LOCALE ? 'DE' : 'NL';
+
+    const RETENTION_TXT = IS_GERMAN_LOCALE ? {
+      notSpecified: 'Nicht angegeben',
+      noneYet: 'Noch keine',
+      hobby: 'Gelegentlich / Hobby',
+      regular: 'Regelmäßig',
+      pro: 'Professionell / Intensiv',
+      hoursUnit: 'Std.',
+      openRepairsPrefix: 'Offene Reparaturen: ',
+      statusOverdue: 'Wartung überfällig',
+      statusSoon: 'Wartung demnächst',
+      statusPlanned: 'Plan aktiv',
+      statusUnplanned: 'Kein Termin geplant',
+      nextPrefix: 'Nächste Wartung: ',
+      costPrefix: 'Kosten: ',
+      noOfficialNoticeTitle: 'Dokumentationshinweis',
+      officialSectionTitle: 'Offizielle STIHL-Wartungsintervalle (dokumentiert)',
+      generalSectionTitle: 'Allgemeine Wartungshinweise (keine Herstellerintervalle)',
+      planningCheckTitle: 'Nächster empfohlener Check',
+      matchingKitsTitle: 'Passende Service Kits',
+      directOffersLabel: 'Geprüfte Angebote:',
+      possibleCausesLabel: 'Mögliche Ursachen (unbestätigte Hinweise):',
+      checksLabel: 'Sichere Prüfschritte (abhaken):',
+      recommendedPartsLabel: 'Relevante Ersatzteile & Angebote:',
+      confirmedCausePrefix: 'Bestätigte Ursache: ',
+      outcomePrefix: 'Ergebnis: ',
+      partsLabel: 'Ersetzte Teile: ',
+      resumeEditBtn: 'Fortsetzen / Bearbeiten',
+      noRepairsYet: 'Noch keine Störungen oder Reparaturen gespeichert.',
+      noDocsYet: 'Noch keine Dokumente gespeichert.',
+      purchaseProofUnverified: 'Kaufbeleg verknüpft (NICHT offiziell STIHL-verifiziert)',
+      statusLabels: { OPEN: 'Offen', IN_PROGRESS: 'In Bearbeitung', RESOLVED: 'Gelöst', UNRESOLVED: 'Unklar' },
+      docTypeLabels: { INVOICE: 'Rechnung', PURCHASE_PROOF: 'Kaufbeleg', MANUAL: 'Handbuch', OTHER: 'Dokument' },
+      partsBtn: '🔧 Ersatzteile',
+      dossierBtn: 'Akte →',
+      maintBtn: '🛠️ Wartung',
+      passportBtn: '📄 Pass ansehen',
+      addSerialBtn: '➕ Seriennummer hinzufügen',
+      copySnBtn: 'SN kopieren',
+      copiedSnBtn: 'SN kopiert ✓',
+      driveLabel: 'Antrieb: ',
+      serialDeclaredSuffix: ' (angegeben)',
+      serialMissing: 'Noch nicht hinzugefügt',
+      lastServicePrefix: 'Letzte Wartung: ',
+      plannedMaintPrefix: 'Geplante Wartung: ',
+      emptyFilterTitle: 'Keine Geräte in diesem Filter',
+      emptyFilterDesc: 'Derzeit erfüllen keine gespeicherten Geräte das ausgewählte Wartungsfilter.',
+      emptyDefaultTitle: 'Noch keine Geräte gespeichert',
+      emptyDefaultDesc: 'Wählen Sie Ihr Modell und erstellen Sie sofort einen kostenlosen Maschinenpass. Eine Seriennummer ist optional.'
+    } : {
+      notSpecified: 'Niet opgegeven',
+      noneYet: 'Nog geen',
+      hobby: 'Hobby / licht gebruik',
+      regular: 'Regulier gebruik',
+      pro: 'Professioneel / intensief',
+      hoursUnit: 'uur',
+      openRepairsPrefix: 'Open reparaties: ',
+      statusOverdue: 'Onderhoud verlopen',
+      statusSoon: 'Binnenkort onderhoud',
+      statusPlanned: 'Op schema',
+      statusUnplanned: 'Geen planning',
+      nextPrefix: 'Volgend onderhoud: ',
+      costPrefix: 'Kosten: ',
+      noOfficialNoticeTitle: 'Documentatiestatus',
+      officialSectionTitle: 'Officiële STIHL-onderhoudsvoorschriften (gedocumenteerd)',
+      generalSectionTitle: 'Algemene onderhoudsrichtlijnen (geen fabrieksvoorschrift)',
+      planningCheckTitle: 'Eerstvolgende richtmoment',
+      matchingKitsTitle: 'Passende Service Kits',
+      directOffersLabel: 'Geverifieerde koopopties:',
+      possibleCausesLabel: 'Mogelijke oorzaken (onbevestigde suggesties):',
+      checksLabel: 'Veilige controles (aanvinken):',
+      recommendedPartsLabel: 'Relevante onderdelen & koopopties:',
+      confirmedCausePrefix: 'Bevestigde oorzaak: ',
+      outcomePrefix: 'Resultaat: ',
+      partsLabel: 'Vervangen onderdelen: ',
+      resumeEditBtn: 'Hervatten / bewerken',
+      noRepairsYet: 'Nog geen storingen of reparaties opgeslagen.',
+      noDocsYet: 'Nog geen documenten toegevoegd.',
+      purchaseProofUnverified: 'Aankoopbewijs gekoppeld (NIET officieel geverifieerd via STIHL)',
+      statusLabels: { OPEN: 'Open', IN_PROGRESS: 'In behandeling', RESOLVED: 'Opgelost', UNRESOLVED: 'Onopgelost' },
+      docTypeLabels: { INVOICE: 'Factuur', PURCHASE_PROOF: 'Aankoopbewijs', MANUAL: 'Handleiding', OTHER: 'Document' },
+      partsBtn: '🔧 Onderdelen',
+      dossierBtn: 'Dossier →',
+      maintBtn: '🛠️ Onderhoud',
+      passportBtn: '📄 Paspoort bekijken',
+      addSerialBtn: '➕ Serienummer toevoegen',
+      copySnBtn: 'Kopieer SN',
+      copiedSnBtn: 'SN gekopieerd ✓',
+      driveLabel: 'Aandrijving: ',
+      serialDeclaredSuffix: ' (opgegeven)',
+      serialMissing: 'Nog niet toegevoegd',
+      lastServicePrefix: 'Laatste onderhoud: ',
+      plannedMaintPrefix: 'Gepland onderhoud: ',
+      emptyFilterTitle: 'Geen machines in dit filter',
+      emptyFilterDesc: 'Er zijn momenteel geen machines die voldoen aan het geselecteerde onderhoudsfilter.',
+      emptyDefaultTitle: 'Nog geen machines opgeslagen',
+      emptyDefaultDesc: 'Kies je model en maak direct een gratis machinepaspoort. Een serienummer is niet verplicht en je gegevens blijven op dit apparaat.'
+    };
+
+    const modelIntelligenceCache = new Map();
+    const activeMaintenancePlanByDossier = new Map();
+
+    function formatEuro(val) {
+      const n = Number(val || 0);
+      const safe = Number.isFinite(n) && n >= 0 ? n : 0;
+      return '€ ' + safe.toFixed(2).replace('.', ',');
+    }
+
+    function formatUsageLabel(intensity, hours) {
+      const iKey = String(intensity || '').toUpperCase();
+      const iLabel = iKey === 'HOBBY' ? RETENTION_TXT.hobby : (iKey === 'PRO' ? RETENTION_TXT.pro : (iKey === 'REGULAR' ? RETENTION_TXT.regular : RETENTION_TXT.notSpecified));
+      if (hours !== null && hours !== undefined && hours !== '') {
+        return iLabel + ' · ' + hours + ' ' + RETENTION_TXT.hoursUnit;
+      }
+      return iLabel;
+    }
+
+    function parsePartsInputString(raw) {
+      if (!raw || !String(raw).trim()) return [];
+      return String(raw)
+        .split(/[,;]+/)
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .slice(0, 10)
+        .map((item) => {
+          const compact = item.replace(/\s+/g, '');
+          return { part_number: compact.slice(0, 24), part_name: item.slice(0, 100) };
+        });
+    }
+
+    function buildCategorySvgIcon(category = '') {
+      const cat = String(category || '').toLowerCase();
+      let glyph = '⚙️';
+      if (/kettingzaag|säge|motorsäge|saw/i.test(cat)) glyph = '🪚';
+      else if (/bosmaaier|freesense|trimmer|grastrimmer/i.test(cat)) glyph = '🌿';
+      else if (/bladblazer|bläser|zuiger|sauger/i.test(cat)) glyph = '💨';
+      else if (/heggenschaar|heckenschere/i.test(cat)) glyph = '✂️';
+      const wrap = document.createElement('div');
+      wrap.className = 'w-11 h-11 rounded-xl bg-neutral-950 border border-neutral-800 flex items-center justify-center text-xl shrink-0';
+      wrap.setAttribute('aria-hidden', 'true');
+      wrap.textContent = glyph;
+      return wrap;
+    }
+
+    function createOfferButtonElement(offer, partNumber, modelSlug, contextLabel) {
+      const a = document.createElement('a');
+      a.href = offer.url;
+      a.target = '_blank';
+      a.rel = 'sponsored noopener noreferrer';
+      const isAmz = String(offer.provider || '').toLowerCase().includes('amazon') || String(offer.marketplace || '').includes('amazon');
+      a.className = isAmz
+        ? 'inline-flex items-center gap-1 px-2 py-1 rounded bg-orange-600/20 hover:bg-orange-600 text-orange-300 hover:text-white border border-orange-500/40 text-3xs font-bold transition no-underline'
+        : 'inline-flex items-center gap-1 px-2 py-1 rounded bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white border border-blue-500/40 text-3xs font-bold transition no-underline';
+      const mp = offer.marketplace || (isAmz ? (IS_GERMAN_LOCALE ? 'amazon.de' : 'amazon.nl') : (IS_GERMAN_LOCALE ? 'ebay.de' : 'ebay.nl'));
+      a.textContent = (isAmz ? 'Amazon' : 'eBay') + ' (' + mp + ') ↗';
+      a.dataset.marketplace = mp;
+      a.addEventListener('click', (ev) => {
+        const clickData = {
+          provider: isAmz ? 'amazon' : 'ebay',
+          marketplace: mp,
+          part_number: partNumber || null,
+          model: modelSlug || null,
+          offer_type: offer.offer_type || 'DIRECT_OFFER',
+          link_type: 'DIRECT_OFFER',
+          product_verified: true,
+          section_context: contextLabel || 'passport_maintenance_plan'
+        };
+        if (window.handleAffiliateClick) window.handleAffiliateClick(a, ev, clickData);
+        if (window.trackStihlEvent) {
+          window.trackStihlEvent('maintenance_part_click', {
+            model_slug: modelSlug || null,
+            part_number: partNumber || null,
+            provider: clickData.provider,
+            marketplace: mp,
+            section_context: contextLabel || 'passport_maintenance_plan'
+          });
+        }
+      });
+      return a;
+    }
+
+    async function fetchModelIntelligence(modelSlug) {
+      const key = String(modelSlug || '').toLowerCase();
+      if (!key) return null;
+      if (modelIntelligenceCache.has(key)) return modelIntelligenceCache.get(key);
+      try {
+        const resp = await fetch('/api/passport/model-intelligence?slug=' + encodeURIComponent(key) + '&market=' + ACTIVE_MARKET);
+        if (!resp.ok) return null;
+        const json = await resp.json();
+        if (json && json.success) {
+          modelIntelligenceCache.set(key, json);
+          return json;
+        }
+      } catch {}
+      return null;
+    }
+
+    function refreshDossierSummaryCounts(dossier) {
+      if (!dossier) return;
+      const totalEur = calculateDossierTotalCostEur(dossier);
+      const totalEl = document.getElementById('detail-total-cost-text');
+      if (totalEl) totalEl.textContent = formatEuro(totalEur);
+      const openRep = Array.isArray(dossier.repairs)
+        ? dossier.repairs.filter((r) => r.status === 'OPEN' || r.status === 'IN_PROGRESS' || r.status === 'UNRESOLVED').length
+        : 0;
+      const openEl = document.getElementById('detail-open-repairs-text');
+      if (openEl) openEl.textContent = RETENTION_TXT.openRepairsPrefix + openRep;
+      const pdEl = document.getElementById('detail-purchase-date-text');
+      if (pdEl) pdEl.textContent = dossier.machine?.purchase_date || RETENTION_TXT.notSpecified;
+      const usageEl = document.getElementById('detail-usage-text');
+      if (usageEl) usageEl.textContent = formatUsageLabel(dossier.machine?.usage_intensity, dossier.machine?.operating_hours);
+    }
+
+    function renderMaintenancePlanForDossier(dossier, intel) {
+      const container = document.getElementById('detail-maintenance-plan-container');
+      if (!container) return;
+      container.replaceChildren();
+
+      const plan = buildPersonalMaintenancePlan({
+        modelSlug: dossier.identity?.model_slug,
+        modelName: dossier.identity?.model_name,
+        category: dossier.identity?.category,
+        driveClassification: intel?.driveClassification || resolveMachineClassification({
+          identityStatus: dossier.identity?.identity_status || 'USER_CONFIRMED_MODEL',
+          resolvedModel: dossier.identity?.model_name,
+          modelKey: dossier.identity?.variant || dossier.identity?.model_name,
+          category: dossier.identity?.category
+        }),
+        technicalSpecs: intel?.technicalSpecs || {},
+        repairIntelligence: intel?.repairIntelligence || {},
+        dossier,
+        serviceKits: intel?.serviceKits || [],
+        repairLinks: intel?.repairLinks || [],
+        locale: PASSPORT_LOCALE,
+        todayStr: getLocalTodayString()
+      });
+
+      activeMaintenancePlanByDossier.set(dossier.dossier_id, plan);
+
+      // Next check summary box
+      const checkBox = document.createElement('div');
+      checkBox.className = 'p-2.5 rounded-lg bg-neutral-900 border border-neutral-800 flex flex-wrap items-center justify-between gap-2';
+      const checkLeft = document.createElement('div');
+      const checkTitle = document.createElement('span');
+      checkTitle.className = 'text-2xs font-bold text-orange-300 block';
+      checkTitle.textContent = RETENTION_TXT.planningCheckTitle + ': ' + (plan.suggested_planning_check?.label || '');
+      const checkDisc = document.createElement('span');
+      checkDisc.className = 'text-3xs text-neutral-400 block';
+      checkDisc.textContent = plan.disclaimer || '';
+      checkLeft.appendChild(checkTitle);
+      checkLeft.appendChild(checkDisc);
+      checkBox.appendChild(checkLeft);
+      container.appendChild(checkBox);
+
+      // Official intervals section (if any documented) vs explicit absence notice
+      const offTitle = document.createElement('h5');
+      offTitle.className = 'text-3xs font-bold uppercase tracking-wider text-emerald-400 pt-1';
+      offTitle.textContent = RETENTION_TXT.officialSectionTitle;
+      container.appendChild(offTitle);
+
+      if (plan.has_official_intervals && plan.official_intervals.length > 0) {
+        const offList = document.createElement('div');
+        offList.className = 'space-y-1.5';
+        for (const item of plan.official_intervals) {
+          const row = document.createElement('div');
+          row.className = 'p-2 rounded-lg bg-emerald-950/20 border border-emerald-800/40 space-y-1';
+          const hdr = document.createElement('div');
+          hdr.className = 'flex flex-wrap items-center justify-between gap-1 text-2xs';
+          const intvSpan = document.createElement('span');
+          intvSpan.className = 'font-bold text-emerald-300';
+          intvSpan.textContent = item.interval;
+          const badge = document.createElement('span');
+          badge.className = 'text-3xs font-mono px-1.5 py-0.5 rounded bg-emerald-900/60 text-emerald-200';
+          badge.textContent = item.evidence_label || item.evidence_type || 'OFFICIAL_STIHL_DOCUMENTED';
+          hdr.appendChild(intvSpan);
+          hdr.appendChild(badge);
+          const taskP = document.createElement('p');
+          taskP.className = 'text-2xs text-neutral-200';
+          taskP.textContent = item.task;
+          row.appendChild(hdr);
+          row.appendChild(taskP);
+
+          if (Array.isArray(item.recommended_parts) && item.recommended_parts.length > 0) {
+            const pRow = document.createElement('div');
+            pRow.className = 'flex flex-wrap items-center gap-1.5 pt-1';
+            for (const mp of item.recommended_parts) {
+              const pnSpan = document.createElement('span');
+              pnSpan.className = 'text-3xs font-mono text-neutral-300 bg-neutral-900 px-1.5 py-0.5 rounded border border-neutral-800';
+              pnSpan.textContent = (mp.part_number_display || mp.part_number) + ' · ' + (mp.part_name || '').slice(0, 32);
+              pRow.appendChild(pnSpan);
+              for (const off of (mp.available_offers || []).slice(0, 2)) {
+                pRow.appendChild(createOfferButtonElement(off, mp.part_number, dossier.identity?.model_slug, 'passport_official_interval'));
+              }
+            }
+            row.appendChild(pRow);
+          }
+          offList.appendChild(row);
+        }
+        container.appendChild(offList);
+      } else if (plan.no_official_intervals_notice) {
+        const noticeP = document.createElement('p');
+        noticeP.className = 'text-2xs text-amber-300 bg-amber-950/30 border border-amber-700/50 rounded-lg p-2.5';
+        noticeP.textContent = plan.no_official_intervals_notice;
+        container.appendChild(noticeP);
+      }
+
+      // General guidance section (always strictly separated)
+      if (Array.isArray(plan.general_guidance) && plan.general_guidance.length > 0) {
+        const genTitle = document.createElement('h5');
+        genTitle.className = 'text-3xs font-bold uppercase tracking-wider text-neutral-400 pt-1';
+        genTitle.textContent = RETENTION_TXT.generalSectionTitle;
+        container.appendChild(genTitle);
+
+        const genList = document.createElement('div');
+        genList.className = 'space-y-1.5';
+        for (const g of plan.general_guidance) {
+          const row = document.createElement('div');
+          row.className = 'p-2 rounded-lg bg-neutral-900/70 border border-neutral-800 space-y-1';
+          const hdr = document.createElement('div');
+          hdr.className = 'flex items-center justify-between gap-2 text-2xs';
+          const cSpan = document.createElement('span');
+          cSpan.className = 'font-bold text-neutral-200';
+          cSpan.textContent = g.interval || '';
+          const bSpan = document.createElement('span');
+          bSpan.className = 'text-3xs font-mono px-1.5 py-0.5 rounded bg-neutral-800 text-neutral-400';
+          bSpan.textContent = g.evidence_label || g.evidence_type || 'GENERAL_GUIDANCE';
+          hdr.appendChild(cSpan);
+          hdr.appendChild(bSpan);
+          const tP = document.createElement('p');
+          tP.className = 'text-2xs text-neutral-300';
+          tP.textContent = g.task;
+          row.appendChild(hdr);
+          row.appendChild(tP);
+          if (Array.isArray(g.recommended_parts) && g.recommended_parts.length > 0) {
+            const pRow = document.createElement('div');
+            pRow.className = 'flex flex-wrap items-center gap-1.5 pt-1';
+            for (const mp of g.recommended_parts) {
+              const pnSpan = document.createElement('span');
+              pnSpan.className = 'text-3xs font-mono text-neutral-300 bg-neutral-950 px-1.5 py-0.5 rounded border border-neutral-800';
+              pnSpan.textContent = (mp.part_number_display || mp.part_number) + ' · ' + (mp.part_name || '').slice(0, 32);
+              pRow.appendChild(pnSpan);
+              for (const off of (mp.available_offers || []).slice(0, 2)) {
+                pRow.appendChild(createOfferButtonElement(off, mp.part_number, dossier.identity?.model_slug, 'passport_general_guidance'));
+              }
+            }
+            row.appendChild(pRow);
+          }
+          genList.appendChild(row);
+        }
+        container.appendChild(genList);
+      }
+
+      // Direct Service Kits commercial section inside Maintenance Plan
+      if (Array.isArray(plan.service_kits) && plan.service_kits.length > 0) {
+        const kitTitle = document.createElement('h5');
+        kitTitle.className = 'text-3xs font-bold uppercase tracking-wider text-orange-400 pt-1';
+        kitTitle.textContent = RETENTION_TXT.matchingKitsTitle;
+        container.appendChild(kitTitle);
+        for (const kit of plan.service_kits) {
+          const kDiv = document.createElement('div');
+          kDiv.className = 'p-2 rounded-lg bg-neutral-900 border border-orange-500/30 flex flex-wrap items-center justify-between gap-2';
+          const kTxt = document.createElement('span');
+          kTxt.className = 'text-2xs text-white font-bold';
+          kTxt.textContent = 'Service Kit ' + (kit.kit_number || '') + (kit.part_number_formatted ? ' (' + kit.part_number_formatted + ')' : '');
+          kDiv.appendChild(kTxt);
+          const kBtns = document.createElement('div');
+          kBtns.className = 'flex flex-wrap items-center gap-1.5';
+          for (const off of (kit.available_offers || []).slice(0, 2)) {
+            kBtns.appendChild(createOfferButtonElement(off, kit.part_number, dossier.identity?.model_slug, 'passport_plan_service_kit'));
+          }
+          kDiv.appendChild(kBtns);
+          container.appendChild(kDiv);
+        }
+      }
+    }
+
+    function renderRepairSuggestionsForSymptom(symptomId, intel, preCheckedList = []) {
+      const box = document.getElementById('repair-diagnosis-suggestions');
+      if (!box) return;
+      box.replaceChildren();
+      const syms = Array.isArray(intel?.repairSymptoms) ? intel.repairSymptoms : [];
+      const found = syms.find((s) => s.id === symptomId) || null;
+      if (!found) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+
+      const causesTitle = document.createElement('span');
+      causesTitle.className = 'block font-bold text-amber-300';
+      causesTitle.textContent = RETENTION_TXT.possibleCausesLabel;
+      box.appendChild(causesTitle);
+
+      const causeUl = document.createElement('ul');
+      causeUl.className = 'list-disc list-inside text-neutral-300 space-y-0.5';
+      for (const c of (found.possible_causes || [])) {
+        const li = document.createElement('li');
+        li.textContent = c;
+        causeUl.appendChild(li);
+      }
+      box.appendChild(causeUl);
+
+      if (Array.isArray(found.checks) && found.checks.length > 0) {
+        const chkTitle = document.createElement('span');
+        chkTitle.className = 'block font-bold text-neutral-200 pt-1';
+        chkTitle.textContent = RETENTION_TXT.checksLabel;
+        box.appendChild(chkTitle);
+
+        const preSet = new Set(preCheckedList || []);
+        for (const chk of found.checks) {
+          const lbl = document.createElement('label');
+          lbl.className = 'flex items-start gap-2 text-neutral-300 cursor-pointer';
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.name = 'repair-check-item';
+          cb.value = chk;
+          cb.checked = preSet.has(chk);
+          cb.className = 'mt-0.5 rounded border-neutral-700 text-orange-600 focus:ring-orange-500';
+          const sp = document.createElement('span');
+          sp.textContent = chk;
+          lbl.appendChild(cb);
+          lbl.appendChild(sp);
+          box.appendChild(lbl);
+        }
+      }
+
+      const relParts = Array.isArray(found.related_parts) ? found.related_parts : [];
+      if (relParts.length > 0) {
+        const pTitle = document.createElement('span');
+        pTitle.className = 'block font-bold text-orange-300 pt-1';
+        pTitle.textContent = RETENTION_TXT.recommendedPartsLabel;
+        box.appendChild(pTitle);
+
+        const pWrap = document.createElement('div');
+        pWrap.className = 'flex flex-wrap gap-1.5';
+        for (const rp of relParts.slice(0, 4)) {
+          const chip = document.createElement('div');
+          chip.className = 'flex flex-wrap items-center gap-1 bg-neutral-950 border border-neutral-800 px-2 py-1 rounded';
+          const txt = document.createElement('span');
+          txt.className = 'font-mono text-neutral-200';
+          txt.textContent = (rp.part_number_display || rp.part_number || '') + ' · ' + (rp.part_name || '').slice(0, 28);
+          chip.appendChild(txt);
+          for (const off of (rp.available_offers || []).slice(0, 2)) {
+            chip.appendChild(createOfferButtonElement(off, rp.part_number, intel?.model_slug, 'passport_repair_diagnosis'));
+          }
+          pWrap.appendChild(chip);
+        }
+        box.appendChild(pWrap);
+      }
+    }
+
+    function renderRepairsList(dossier) {
+      const list = document.getElementById('detail-repairs-list');
+      if (!list) return;
+      list.replaceChildren();
+      const repairs = Array.isArray(dossier.repairs) ? dossier.repairs : [];
+      if (repairs.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'text-neutral-500 text-2xs py-2 italic text-center';
+        empty.textContent = RETENTION_TXT.noRepairsYet;
+        list.appendChild(empty);
+        return;
+      }
+
+      for (const rep of repairs) {
+        const item = document.createElement('div');
+        item.className = 'bg-neutral-950 p-3 rounded-lg border border-neutral-800 space-y-1.5';
+
+        const topRow = document.createElement('div');
+        topRow.className = 'flex flex-wrap items-center justify-between gap-2';
+
+        const badges = document.createElement('div');
+        badges.className = 'flex flex-wrap items-center gap-1.5 text-3xs';
+
+        const dSpan = document.createElement('span');
+        dSpan.className = 'font-mono text-neutral-400 font-bold';
+        dSpan.textContent = rep.date;
+
+        const statusBadge = document.createElement('span');
+        const st = rep.status || 'OPEN';
+        statusBadge.className = st === 'RESOLVED'
+          ? 'px-1.5 py-0.5 rounded bg-emerald-950/60 text-emerald-300 border border-emerald-700/50 font-bold'
+          : (st === 'IN_PROGRESS'
+            ? 'px-1.5 py-0.5 rounded bg-blue-950/60 text-blue-300 border border-blue-700/50 font-bold'
+            : 'px-1.5 py-0.5 rounded bg-amber-950/60 text-amber-300 border border-amber-700/50 font-bold');
+        statusBadge.textContent = RETENTION_TXT.statusLabels[st] || st;
+
+        badges.appendChild(dSpan);
+        badges.appendChild(statusBadge);
+        if (rep.cost_eur !== null && rep.cost_eur !== undefined) {
+          const cBadge = document.createElement('span');
+          cBadge.className = 'px-1.5 py-0.5 rounded bg-emerald-950/40 text-emerald-300 font-mono font-bold';
+          cBadge.textContent = formatEuro(rep.cost_eur);
+          badges.appendChild(cBadge);
+        }
+
+        const btnGroup = document.createElement('div');
+        btnGroup.className = 'flex items-center gap-1.5';
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'text-3xs px-2 py-0.5 rounded bg-neutral-800 hover:bg-neutral-700 text-orange-300 font-bold cursor-pointer';
+        editBtn.textContent = RETENTION_TXT.resumeEditBtn;
+        editBtn.onclick = async () => {
+          document.getElementById('input-edit-repair-id').value = rep.id;
+          document.getElementById('input-repair-date').value = rep.date || getLocalTodayString();
+          document.getElementById('select-repair-status').value = rep.status || 'OPEN';
+          document.getElementById('input-repair-symptom-title').value = rep.symptom_title || '';
+          document.getElementById('input-repair-confirmed-cause').value = rep.confirmed_cause || '';
+          document.getElementById('input-repair-parts').value = Array.isArray(rep.parts_replaced)
+            ? rep.parts_replaced.map((p) => p.part_number || p.part_name).filter(Boolean).join(', ')
+            : '';
+          document.getElementById('input-repair-cost').value = rep.cost_eur !== null && rep.cost_eur !== undefined ? String(rep.cost_eur) : '';
+          document.getElementById('input-repair-outcome').value = rep.outcome || '';
+          const symSel = document.getElementById('select-repair-symptom');
+          if (symSel) {
+            symSel.value = rep.symptom_id && Array.from(symSel.options).some((o) => o.value === rep.symptom_id) ? rep.symptom_id : 'custom';
+          }
+          document.getElementById('btn-cancel-edit-repair')?.classList.remove('hidden');
+          const intel = await fetchModelIntelligence(dossier.identity?.model_slug);
+          if (rep.symptom_id) renderRepairSuggestionsForSymptom(rep.symptom_id, intel, rep.checks_performed || []);
+          document.getElementById('form-add-repair')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        };
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'text-neutral-500 hover:text-red-400 text-xs p-0.5 cursor-pointer';
+        delBtn.textContent = '🗑️';
+        delBtn.onclick = () => {
+          deleteRepairRecord(dossier.dossier_id, rep.id);
+          const updated = loadDossiers().find((x) => x.dossier_id === dossier.dossier_id);
+          if (updated) {
+            renderRepairsList(updated);
+            refreshDossierSummaryCounts(updated);
+            renderDossierList();
+          }
+        };
+
+        btnGroup.appendChild(editBtn);
+        btnGroup.appendChild(delBtn);
+        topRow.appendChild(badges);
+        topRow.appendChild(btnGroup);
+        item.appendChild(topRow);
+
+        const titleP = document.createElement('p');
+        titleP.className = 'text-xs font-bold text-white';
+        setSafeText(titleP, rep.symptom_title);
+        item.appendChild(titleP);
+
+        if (Array.isArray(rep.possible_causes) && rep.possible_causes.length > 0 && !rep.confirmed_cause) {
+          const possP = document.createElement('p');
+          possP.className = 'text-2xs text-neutral-400';
+          setSafeText(possP, RETENTION_TXT.possibleCausesLabel + ' ' + rep.possible_causes.slice(0, 3).join('; '));
+          item.appendChild(possP);
+        }
+        if (rep.confirmed_cause) {
+          const confP = document.createElement('p');
+          confP.className = 'text-2xs text-emerald-300 font-semibold';
+          setSafeText(confP, RETENTION_TXT.confirmedCausePrefix + rep.confirmed_cause);
+          item.appendChild(confP);
+        }
+        if (Array.isArray(rep.parts_replaced) && rep.parts_replaced.length > 0) {
+          const pP = document.createElement('p');
+          pP.className = 'text-2xs text-orange-300 font-mono';
+          setSafeText(pP, RETENTION_TXT.partsLabel + rep.parts_replaced.map((p) => p.part_number || p.part_name).join(', '));
+          item.appendChild(pP);
+        }
+        if (rep.outcome) {
+          const oP = document.createElement('p');
+          oP.className = 'text-2xs text-neutral-300';
+          setSafeText(oP, RETENTION_TXT.outcomePrefix + rep.outcome);
+          item.appendChild(oP);
+        }
+
+        list.appendChild(item);
+      }
+    }
+
+    function renderPurchaseProofStatus(dossier) {
+      const box = document.getElementById('detail-purchase-proof-status');
+      if (!box) return;
+      box.replaceChildren();
+      const proof = dossier.purchase_proof;
+      if (!proof) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+      const titleP = document.createElement('p');
+      titleP.className = 'font-bold text-amber-300';
+      titleP.textContent = RETENTION_TXT.purchaseProofUnverified;
+      const metaP = document.createElement('p');
+      metaP.className = 'text-neutral-300 font-mono';
+      const bits = [];
+      if (proof.extracted_model) bits.push('Model: ' + proof.extracted_model);
+      if (proof.extracted_serial_masked) bits.push('SN: ' + proof.extracted_serial_masked);
+      if (proof.extracted_purchase_date) bits.push('Datum: ' + proof.extracted_purchase_date);
+      metaP.textContent = bits.join(' · ') || proof.masked_summary || '';
+      box.appendChild(titleP);
+      box.appendChild(metaP);
+    }
+
+    function renderDocumentsList(dossier) {
+      const list = document.getElementById('detail-documents-list');
+      if (!list) return;
+      list.replaceChildren();
+      const docs = Array.isArray(dossier.documents) ? dossier.documents : [];
+      if (docs.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'text-neutral-500 text-2xs py-2 italic text-center';
+        empty.textContent = RETENTION_TXT.noDocsYet;
+        list.appendChild(empty);
+        return;
+      }
+      for (const doc of docs) {
+        const row = document.createElement('div');
+        row.className = 'bg-neutral-950 p-2.5 rounded-lg border border-neutral-800 flex items-start justify-between gap-2';
+        const left = document.createElement('div');
+        left.className = 'space-y-0.5 flex-1';
+        const top = document.createElement('div');
+        top.className = 'flex items-center gap-1.5 text-3xs';
+        const tBadge = document.createElement('span');
+        tBadge.className = 'px-1.5 py-0.5 rounded bg-neutral-800 text-neutral-300 font-mono';
+        tBadge.textContent = RETENTION_TXT.docTypeLabels[doc.doc_type] || doc.doc_type;
+        top.appendChild(tBadge);
+        if (doc.date) {
+          const dSp = document.createElement('span');
+          dSp.className = 'font-mono text-neutral-400';
+          dSp.textContent = doc.date;
+          top.appendChild(dSp);
+        }
+        const tit = document.createElement('p');
+        tit.className = 'text-xs font-bold text-white';
+        setSafeText(tit, doc.title);
+        left.appendChild(top);
+        left.appendChild(tit);
+        if (doc.url_or_note) {
+          const nP = document.createElement('p');
+          nP.className = 'text-2xs text-neutral-400';
+          setSafeText(nP, doc.url_or_note);
+          left.appendChild(nP);
+        }
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'text-neutral-500 hover:text-red-400 text-xs p-0.5 cursor-pointer';
+        del.textContent = '🗑️';
+        del.onclick = () => {
+          deleteDossierDocument(dossier.dossier_id, doc.id);
+          const updated = loadDossiers().find((x) => x.dossier_id === dossier.dossier_id);
+          if (updated) renderDocumentsList(updated);
+        };
+        row.appendChild(left);
+        row.appendChild(del);
+        list.appendChild(row);
+      }
+    }
+
     const maxCalendarYear = new Date().getFullYear();
     const formBuildYearInput = document.getElementById('input-build-year');
     const formPurchaseYearInput = document.getElementById('input-purchase-year');
@@ -1216,8 +2175,17 @@ ${!isGermanLocale ? `    function bindPassportModalStopHeling(container, dossier
       let totalReminders = 0;
       let soonCount = 0;
       let overdueCount = 0;
+      let openRepairsCount = 0;
+      let totalCostEur = 0;
 
       for (const d of dossiers) {
+        totalCostEur += calculateDossierTotalCostEur(d);
+        const repairs = Array.isArray(d.repairs) ? d.repairs : [];
+        for (const rep of repairs) {
+          if (rep.status === 'OPEN' || rep.status === 'IN_PROGRESS' || rep.status === 'UNRESOLVED') {
+            openRepairsCount++;
+          }
+        }
         const reminders = (d.maintenance && Array.isArray(d.maintenance.reminders)) ? d.maintenance.reminders : [];
         for (const rem of reminders) {
           if (!rem.completed) {
@@ -1236,7 +2204,9 @@ ${!isGermanLocale ? `    function bindPassportModalStopHeling(container, dossier
         machineCount: dossiers.length,
         totalReminders,
         soonCount,
-        overdueCount
+        overdueCount,
+        openRepairsCount,
+        totalCostEur: Number(totalCostEur.toFixed(2))
       };
     }
 
@@ -1253,6 +2223,10 @@ ${!isGermanLocale ? `    function bindPassportModalStopHeling(container, dossier
       document.getElementById('metric-reminders-count').textContent = String(metrics.totalReminders);
       document.getElementById('metric-soon-count').textContent = String(metrics.soonCount);
       document.getElementById('metric-overdue-count').textContent = String(metrics.overdueCount);
+      const openRepMetric = document.getElementById('metric-open-repairs-count');
+      if (openRepMetric) openRepMetric.textContent = String(metrics.openRepairsCount);
+      const totalCostMetric = document.getElementById('metric-total-cost-eur');
+      if (totalCostMetric) totalCostMetric.textContent = formatEuro(metrics.totalCostEur);
 
       document.getElementById('filter-count-all').textContent = String(metrics.machineCount);
       document.getElementById('filter-count-soon').textContent = String(metrics.soonCount);
@@ -1279,11 +2253,11 @@ ${!isGermanLocale ? `    function bindPassportModalStopHeling(container, dossier
         grid.classList.add('hidden');
         empty.classList.remove('hidden');
         if (dossiers.length > 0) {
-          document.getElementById('empty-title').textContent = 'Geen machines in dit filter';
-          document.getElementById('empty-desc').textContent = 'Er zijn momenteel geen machines die voldoen aan het geselecteerde onderhoudsfilter.';
+          document.getElementById('empty-title').textContent = RETENTION_TXT.emptyFilterTitle;
+          document.getElementById('empty-desc').textContent = RETENTION_TXT.emptyFilterDesc;
         } else {
-          document.getElementById('empty-title').textContent = 'Nog geen machines opgeslagen';
-          document.getElementById('empty-desc').textContent = 'Kies je model en maak direct een gratis machinepaspoort. Een serienummer is niet verplicht en je gegevens blijven op dit apparaat.';
+          document.getElementById('empty-title').textContent = RETENTION_TXT.emptyDefaultTitle;
+          document.getElementById('empty-desc').textContent = RETENTION_TXT.emptyDefaultDesc;
         }
         return;
       }
@@ -1296,35 +2270,65 @@ ${!isGermanLocale ? `    function bindPassportModalStopHeling(container, dossier
         card.className = 'bg-neutral-900 border border-neutral-800 hover:border-orange-500/50 p-4 sm:p-5 rounded-2xl space-y-3 transition shadow-lg flex flex-col justify-between';
 
         const topDiv = document.createElement('div');
-        topDiv.className = 'space-y-1.5';
+        topDiv.className = 'space-y-2';
 
         const tagRow = document.createElement('div');
-        tagRow.className = 'flex items-center justify-between text-2xs';
+        tagRow.className = 'flex flex-wrap items-center justify-between gap-1.5 text-2xs';
 
         const catSpan = document.createElement('span');
         catSpan.className = 'font-mono uppercase font-bold text-neutral-400 bg-neutral-950 px-2 py-0.5 rounded';
         setSafeText(catSpan, d.identity.category);
 
-        const statusSpan = document.createElement('span');
-        statusSpan.className = 'font-bold text-orange-400';
-        statusSpan.textContent = d.identity.identity_status === IDENTITY_STATUSES.EXACT_MODEL_IDENTIFIED
-          ? '✓ Exact model'
-          : (d.identity.identity_status === IDENTITY_STATUSES.MODEL_CONFIRMED
-            ? 'Model geselecteerd'
-            : '✓ Door gebruiker bevestigd');
+        const activeReminders = (d.maintenance && Array.isArray(d.maintenance.reminders))
+          ? d.maintenance.reminders.filter((r) => !r.completed).sort((a, b) => a.due_date.localeCompare(b.due_date))
+          : [];
+        const hasOverdue = activeReminders.some((r) => evaluateReminderState(r, todayStr) === REMINDER_STATES.VERLOPEN);
+        const hasSoon = activeReminders.some((r) => isWithinSoonWindow(r.due_date, todayStr));
+
+        const statusBadge = document.createElement('span');
+        if (hasOverdue) {
+          statusBadge.className = 'px-2 py-0.5 rounded font-bold bg-red-950/60 text-red-300 border border-red-700/50';
+          statusBadge.textContent = RETENTION_TXT.statusOverdue;
+        } else if (hasSoon) {
+          statusBadge.className = 'px-2 py-0.5 rounded font-bold bg-amber-950/60 text-amber-300 border border-amber-700/50';
+          statusBadge.textContent = RETENTION_TXT.statusSoon;
+        } else if (activeReminders.length > 0) {
+          statusBadge.className = 'px-2 py-0.5 rounded font-bold bg-emerald-950/50 text-emerald-300 border border-emerald-700/40';
+          statusBadge.textContent = RETENTION_TXT.statusPlanned;
+        } else {
+          statusBadge.className = 'px-2 py-0.5 rounded font-bold text-orange-400 bg-orange-500/10 border border-orange-500/20';
+          statusBadge.textContent = RETENTION_TXT.statusUnplanned;
+        }
 
         tagRow.appendChild(catSpan);
-        tagRow.appendChild(statusSpan);
+        tagRow.appendChild(statusBadge);
 
-        const title = document.createElement('h3');
-        title.className = 'text-xl font-black text-white tracking-tight';
-        title.textContent = 'STIHL ' + d.identity.model_name;
-
-        const nicknameP = document.createElement('p');
-        nicknameP.className = 'text-xs text-orange-300 font-bold';
-        if (d.machine && d.machine.nickname) {
-          setSafeText(nicknameP, '„' + d.machine.nickname + '”');
+        const headerFlex = document.createElement('div');
+        headerFlex.className = 'flex items-center gap-3';
+        if (Array.isArray(d.machine?.photos) && d.machine.photos.length > 0) {
+          const thumb = document.createElement('img');
+          thumb.src = d.machine.photos[0];
+          thumb.alt = 'STIHL ' + (d.identity?.model_name || '');
+          thumb.className = 'w-11 h-11 rounded-xl object-cover border border-neutral-700 shrink-0';
+          headerFlex.appendChild(thumb);
+        } else {
+          headerFlex.appendChild(buildCategorySvgIcon(d.identity?.category));
         }
+
+        const headingWrap = document.createElement('div');
+        headingWrap.className = 'min-w-0 flex-1';
+        const title = document.createElement('h3');
+        title.className = 'text-xl font-black text-white tracking-tight truncate';
+        title.textContent = 'STIHL ' + d.identity.model_name;
+        headingWrap.appendChild(title);
+
+        if (d.machine && d.machine.nickname) {
+          const nicknameP = document.createElement('p');
+          nicknameP.className = 'text-xs text-orange-300 font-bold truncate';
+          setSafeText(nicknameP, '„' + d.machine.nickname + '”');
+          headingWrap.appendChild(nicknameP);
+        }
+        headerFlex.appendChild(headingWrap);
 
         const metaDiv = document.createElement('div');
         metaDiv.className = 'text-2xs text-neutral-400 space-y-0.5 pt-1';
@@ -1332,9 +2336,9 @@ ${!isGermanLocale ? `    function bindPassportModalStopHeling(container, dossier
         const serialP = document.createElement('p');
         serialP.className = 'font-mono';
         if (d.machine && d.machine.serial_number) {
-          serialP.textContent = 'Serienummer: ' + d.machine.serial_number + ' (opgegeven)';
+          serialP.textContent = (IS_GERMAN_LOCALE ? 'Seriennummer: ' : 'Serienummer: ') + d.machine.serial_number + RETENTION_TXT.serialDeclaredSuffix;
         } else {
-          serialP.textContent = 'Serienummer: Nog niet toegevoegd';
+          serialP.textContent = (IS_GERMAN_LOCALE ? 'Seriennummer: ' : 'Serienummer: ') + RETENTION_TXT.serialMissing;
         }
 
         const driveP = document.createElement('p');
@@ -1344,26 +2348,34 @@ ${!isGermanLocale ? `    function bindPassportModalStopHeling(container, dossier
           modelKey: d.identity.variant || d.identity.model_name,
           category: d.identity.category
         });
-        driveP.textContent = 'Aandrijving: ' + (listDrive?.display_label || 'Niet vastgesteld');
+        driveP.textContent = RETENTION_TXT.driveLabel + (listDrive?.display_label || RETENTION_TXT.notSpecified);
 
         const effectiveDate = calculateEffectiveLastServiceDate(d);
         const serviceP = document.createElement('p');
-        serviceP.textContent = 'Laatste onderhoud: ' + (effectiveDate || 'Nog geen');
+        serviceP.textContent = RETENTION_TXT.lastServicePrefix + (effectiveDate || RETENTION_TXT.noneYet);
 
-        const activeReminders = (d.maintenance && Array.isArray(d.maintenance.reminders))
-          ? d.maintenance.reminders.filter((r) => !r.completed)
-          : [];
+        const nextRem = activeReminders[0] || null;
         const remP = document.createElement('p');
-        remP.textContent = 'Gepland onderhoud: ' + activeReminders.length;
+        remP.textContent = nextRem
+          ? (RETENTION_TXT.nextPrefix + nextRem.due_date + ' (' + nextRem.label + ')')
+          : (RETENTION_TXT.plannedMaintPrefix + activeReminders.length);
+
+        const openRepairsCount = Array.isArray(d.repairs)
+          ? d.repairs.filter((r) => r.status === 'OPEN' || r.status === 'IN_PROGRESS' || r.status === 'UNRESOLVED').length
+          : 0;
+        const costTotal = calculateDossierTotalCostEur(d);
+        const retentionRowP = document.createElement('p');
+        retentionRowP.className = 'font-mono text-neutral-300';
+        retentionRowP.textContent = RETENTION_TXT.openRepairsPrefix + openRepairsCount + ' · ' + RETENTION_TXT.costPrefix + formatEuro(costTotal);
 
         metaDiv.appendChild(driveP);
         metaDiv.appendChild(serialP);
         metaDiv.appendChild(serviceP);
         metaDiv.appendChild(remP);
+        metaDiv.appendChild(retentionRowP);
 
         topDiv.appendChild(tagRow);
-        topDiv.appendChild(title);
-        if (d.machine && d.machine.nickname) topDiv.appendChild(nicknameP);
+        topDiv.appendChild(headerFlex);
         topDiv.appendChild(metaDiv);
 
         const actionsDiv = document.createElement('div');
@@ -1372,7 +2384,7 @@ ${!isGermanLocale ? `    function bindPassportModalStopHeling(container, dossier
         const passportBtn = document.createElement('button');
         passportBtn.type = 'button';
         passportBtn.className = 'flex-none bg-orange-600/20 hover:bg-orange-600 text-orange-400 hover:text-white border border-orange-500/30 text-2xs font-bold py-2 px-2.5 rounded-xl transition cursor-pointer text-center whitespace-nowrap';
-        passportBtn.textContent = '📄 Paspoort bekijken';
+        passportBtn.textContent = RETENTION_TXT.passportBtn;
         passportBtn.onclick = () => openPassportModal(d.dossier_id);
         actionsDiv.appendChild(passportBtn);
 
@@ -1380,7 +2392,7 @@ ${!isGermanLocale ? `    function bindPassportModalStopHeling(container, dossier
           const enrichBtn = document.createElement('button');
           enrichBtn.type = 'button';
           enrichBtn.className = 'bg-neutral-800 hover:bg-neutral-700 text-neutral-200 border border-neutral-700 text-2xs font-bold py-2 px-2.5 rounded-xl transition cursor-pointer text-center whitespace-nowrap';
-          enrichBtn.textContent = '➕ Serienummer toevoegen';
+          enrichBtn.textContent = RETENTION_TXT.addSerialBtn;
           enrichBtn.onclick = () => openEnrichSerialModal(d.dossier_id);
           actionsDiv.appendChild(enrichBtn);
         }
@@ -1388,11 +2400,11 @@ ${!isGermanLocale ? `    function bindPassportModalStopHeling(container, dossier
         const maintBtn = document.createElement('button');
         maintBtn.type = 'button';
         maintBtn.className = 'bg-neutral-800 hover:bg-neutral-700 text-neutral-200 border border-neutral-700 text-2xs font-bold py-2 px-2.5 rounded-xl transition cursor-pointer text-center whitespace-nowrap';
-        maintBtn.textContent = '🛠️ Onderhoud';
+        maintBtn.textContent = RETENTION_TXT.maintBtn;
         maintBtn.onclick = () => {
           openDossierDetail(d.dossier_id);
           setTimeout(() => {
-            document.getElementById('form-add-event')?.scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('detail-maintenance-plan-section')?.scrollIntoView({ behavior: 'smooth' });
           }, 100);
         };
         actionsDiv.appendChild(maintBtn);
@@ -1402,7 +2414,7 @@ ${!isGermanLocale ? `    function bindPassportModalStopHeling(container, dossier
           const partsLink = document.createElement('a');
           partsLink.href = partsHref;
           partsLink.className = 'bg-neutral-800 hover:bg-neutral-700 text-orange-300 border border-orange-500/30 text-2xs font-bold py-2 px-2.5 rounded-xl transition text-center whitespace-nowrap no-underline';
-          partsLink.textContent = '🔧 Onderdelen';
+          partsLink.textContent = RETENTION_TXT.partsBtn;
           actionsDiv.appendChild(partsLink);
         }
 
@@ -1426,15 +2438,15 @@ ${!isGermanLocale ? `        if (!IS_GERMAN_LOCALE) {
           const copySnBtn = document.createElement('button');
           copySnBtn.type = 'button';
           copySnBtn.className = 'bg-neutral-800 hover:bg-neutral-700 text-neutral-300 border border-neutral-700 text-2xs font-bold py-2 px-2.5 rounded-xl transition cursor-pointer whitespace-nowrap';
-          copySnBtn.textContent = 'Kopieer SN';
+          copySnBtn.textContent = RETENTION_TXT.copySnBtn;
           copySnBtn.onclick = async () => {
             const cleanSn = String(d.machine.serial_number).replace(/[^A-Z0-9]/gi, '');
             try {
               if (navigator.clipboard && navigator.clipboard.writeText) {
                 await navigator.clipboard.writeText(cleanSn);
               }
-              copySnBtn.textContent = 'SN gekopieerd ✓';
-              setTimeout(() => { copySnBtn.textContent = 'Kopieer SN'; }, 1800);
+              copySnBtn.textContent = RETENTION_TXT.copiedSnBtn;
+              setTimeout(() => { copySnBtn.textContent = RETENTION_TXT.copySnBtn; }, 1800);
             } catch {}
           };
           actionsDiv.appendChild(copySnBtn);
@@ -1443,7 +2455,7 @@ ${!isGermanLocale ? `        if (!IS_GERMAN_LOCALE) {
         const viewBtn = document.createElement('button');
         viewBtn.type = 'button';
         viewBtn.className = 'text-neutral-400 hover:text-white text-2xs font-medium py-2 px-2 transition cursor-pointer';
-        viewBtn.textContent = 'Dossier →';
+        viewBtn.textContent = RETENTION_TXT.dossierBtn;
         viewBtn.onclick = () => openDossierDetail(d.dossier_id);
         actionsDiv.appendChild(viewBtn);
 
@@ -1461,7 +2473,7 @@ ${!isGermanLocale ? `        if (!IS_GERMAN_LOCALE) {
       if (events.length === 0) {
         const empty = document.createElement('p');
         empty.className = 'text-neutral-500 text-2xs py-2 italic text-center';
-        empty.textContent = 'Nog geen onderhoud vastgelegd.';
+        empty.textContent = RETENTION_TXT.noneYet;
         list.appendChild(empty);
         return;
       }
@@ -1474,7 +2486,7 @@ ${!isGermanLocale ? `        if (!IS_GERMAN_LOCALE) {
         textDiv.className = 'space-y-0.5 flex-1';
 
         const metaRow = document.createElement('div');
-        metaRow.className = 'flex items-center gap-2 text-3xs';
+        metaRow.className = 'flex flex-wrap items-center gap-2 text-3xs';
 
         const dSpan = document.createElement('span');
         dSpan.className = 'font-mono text-neutral-400 font-bold';
@@ -1487,12 +2499,26 @@ ${!isGermanLocale ? `        if (!IS_GERMAN_LOCALE) {
         metaRow.appendChild(dSpan);
         metaRow.appendChild(typeBadge);
 
+        if (ev.cost_eur !== null && ev.cost_eur !== undefined) {
+          const costBadge = document.createElement('span');
+          costBadge.className = 'px-1.5 py-0.2 rounded bg-emerald-950/50 text-emerald-300 font-mono font-bold';
+          costBadge.textContent = formatEuro(ev.cost_eur);
+          metaRow.appendChild(costBadge);
+        }
+
         const labelP = document.createElement('p');
         labelP.className = 'text-xs text-white font-bold';
         setSafeText(labelP, ev.label);
 
         textDiv.appendChild(metaRow);
         textDiv.appendChild(labelP);
+
+        if (Array.isArray(ev.parts_replaced) && ev.parts_replaced.length > 0) {
+          const pP = document.createElement('p');
+          pP.className = 'text-2xs text-orange-300 font-mono';
+          setSafeText(pP, RETENTION_TXT.partsLabel + ev.parts_replaced.map((p) => p.part_number || p.part_name).join(', '));
+          textDiv.appendChild(pP);
+        }
 
         if (ev.note) {
           const noteP = document.createElement('p');
@@ -1510,7 +2536,8 @@ ${!isGermanLocale ? `        if (!IS_GERMAN_LOCALE) {
           const updated = loadDossiers().find((item) => item.dossier_id === dossier.dossier_id);
           if (updated) {
             renderEventsList(updated);
-            setSafeText(document.getElementById('detail-effective-service-text'), calculateEffectiveLastServiceDate(updated) || 'Nog geen');
+            refreshDossierSummaryCounts(updated);
+            setSafeText(document.getElementById('detail-effective-service-text'), calculateEffectiveLastServiceDate(updated) || RETENTION_TXT.noneYet);
             renderDossierList();
           }
         };
@@ -2220,6 +3247,12 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
           const buildYearEl = document.getElementById('input-build-year');
           if (buildYearEl) buildYearEl.value = d.machine.owner_declared_year || '';
           document.getElementById('input-purchase-year').value = d.machine.purchase_year || '';
+          const pDateEl = document.getElementById('input-purchase-date');
+          if (pDateEl) pDateEl.value = d.machine.purchase_date || '';
+          const usageSel = document.getElementById('select-usage-intensity');
+          if (usageSel) usageSel.value = d.machine.usage_intensity || 'REGULAR';
+          const hoursEl = document.getElementById('input-operating-hours');
+          if (hoursEl) hoursEl.value = d.machine.operating_hours !== null && d.machine.operating_hours !== undefined ? String(d.machine.operating_hours) : '';
           const lastEl = document.getElementById('input-last-service');
           if (lastEl) lastEl.value = d.maintenance?.last_service_date || '';
           document.getElementById('check-confirm-model').checked = true;
@@ -2230,7 +3263,7 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
       }
 
       const detailBuildYear = d.machine.owner_declared_year || d.machine.verified_build_year || null;
-      setSafeText(document.getElementById('detail-year-text'), detailBuildYear ? String(detailBuildYear) : 'Niet opgegeven');
+      setSafeText(document.getElementById('detail-year-text'), detailBuildYear ? String(detailBuildYear) : RETENTION_TXT.notSpecified);
       const detailBuildSource = d.machine.owner_declared_year
         ? 'Bron: Door eigenaar opgegeven'
         : (d.machine.verified_build_year ? 'Bron: Officieel geverifieerd' : '');
@@ -2239,10 +3272,11 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
       } else {
         setSafeText(document.getElementById('detail-year-source'), detailBuildSource || 'Geen bouwjaar bekend');
       }
-      setSafeText(document.getElementById('detail-purchase-year-text'), d.machine.purchase_year ? String(d.machine.purchase_year) : 'Niet opgegeven');
+      setSafeText(document.getElementById('detail-purchase-year-text'), d.machine.purchase_year ? String(d.machine.purchase_year) : RETENTION_TXT.notSpecified);
+      refreshDossierSummaryCounts(d);
       renderYearWarnings(d);
-      setSafeText(document.getElementById('detail-last-service-text'), (d.maintenance && d.maintenance.last_service_date) ? d.maintenance.last_service_date : 'Nog geen');
-      setSafeText(document.getElementById('detail-effective-service-text'), calculateEffectiveLastServiceDate(d) || 'Nog geen');
+      setSafeText(document.getElementById('detail-last-service-text'), (d.maintenance && d.maintenance.last_service_date) ? d.maintenance.last_service_date : RETENTION_TXT.noneYet);
+      setSafeText(document.getElementById('detail-effective-service-text'), calculateEffectiveLastServiceDate(d) || RETENTION_TXT.noneYet);
       document.getElementById('edit-last-service-box')?.classList.add('hidden');
 
       // Set default date inputs to today
@@ -2250,11 +3284,51 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
       document.getElementById('input-event-date').value = todayStr;
       document.getElementById('input-rem-date').value = todayStr;
       document.getElementById('input-note-date').value = todayStr;
+      const repDateEl = document.getElementById('input-repair-date');
+      if (repDateEl) repDateEl.value = todayStr;
+      const docDateEl = document.getElementById('input-doc-date');
+      if (docDateEl) docDateEl.value = todayStr;
+      const editRepIdEl = document.getElementById('input-edit-repair-id');
+      if (editRepIdEl) editRepIdEl.value = '';
+      document.getElementById('btn-cancel-edit-repair')?.classList.add('hidden');
+
+      const rfLink = document.getElementById('link-detail-repair-finder');
+      if (rfLink && d.identity?.model_slug) {
+        rfLink.href = IS_GERMAN_LOCALE
+          ? ('/de/stoerungen/?modell=' + encodeURIComponent(d.identity.model_slug))
+          : ('/storingen/?model=' + encodeURIComponent(d.identity.model_slug));
+      }
 
       renderEventsList(d);
       renderRemindersList(d);
       renderNotesList(d);
+      renderRepairsList(d);
+      renderPurchaseProofStatus(d);
+      renderDocumentsList(d);
       renderServiceKits(d);
+
+      // Hydrate model intelligence (maintenance intervals, guided repair symptoms, parts & Service Kit offers)
+      renderMaintenancePlanForDossier(d, null);
+      fetchModelIntelligence(d.identity?.model_slug).then((intel) => {
+        if (activeDossierId !== d.dossier_id || !intel) return;
+        renderMaintenancePlanForDossier(d, intel);
+        const symSel = document.getElementById('select-repair-symptom');
+        if (symSel) {
+          const customLabel = IS_GERMAN_LOCALE ? 'Eigene Reparatur / Störung' : 'Eigen reparatie- of storingslogboek';
+          symSel.replaceChildren();
+          const customOpt = document.createElement('option');
+          customOpt.value = 'custom';
+          customOpt.textContent = customLabel;
+          symSel.appendChild(customOpt);
+          for (const sym of (intel.repairSymptoms || [])) {
+            const opt = document.createElement('option');
+            opt.value = sym.id;
+            opt.textContent = sym.title;
+            symSel.appendChild(opt);
+          }
+          renderRepairSuggestionsForSymptom(symSel.value, intel);
+        }
+      });
 
       // Hydrate official specs dynamically
       const specsContainer = document.getElementById('detail-specs-container');
@@ -2485,12 +3559,12 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
       document.getElementById('btn-mp-download')?.addEventListener('click', () => {
         if (!activeModelPassport) return;
         downloadStihlPassportImage(currentModelPassportInput(), { showSerial: false, locale: PASSPORT_LOCALE });
-        if (window.trackStihlEvent) window.trackStihlEvent('passport_download', { placement: 'model_only_png', serial_masked: true });
+        if (window.trackStihlEvent) window.trackStihlEvent('passport_exported', { model_slug: activeModelPassport?.identity?.model_slug || null, action_context: 'model_only_png' });
       });
       document.getElementById('btn-mp-download-pdf')?.addEventListener('click', () => {
         if (!activeModelPassport) return;
         downloadStihlPassportPdf(currentModelPassportInput(), { showSerial: false, locale: PASSPORT_LOCALE });
-        if (window.trackStihlEvent) window.trackStihlEvent('passport_download', { placement: 'model_only_pdf', serial_masked: true });
+        if (window.trackStihlEvent) window.trackStihlEvent('passport_exported', { model_slug: activeModelPassport?.identity?.model_slug || null, action_context: 'model_only_pdf' });
       });
       document.getElementById('btn-add-generate-passport')?.addEventListener('click', () => {
         try {
@@ -2582,6 +3656,9 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
         const serial = document.getElementById('input-serial').value;
         const buildYear = document.getElementById('input-build-year')?.value || '';
         const purchaseYear = document.getElementById('input-purchase-year').value;
+        const purchaseDate = document.getElementById('input-purchase-date')?.value || null;
+        const usageIntensity = document.getElementById('select-usage-intensity')?.value || null;
+        const operatingHours = document.getElementById('input-operating-hours')?.value || '';
         const lastService = document.getElementById('input-last-service')?.value || null;
 
         try {
@@ -2593,6 +3670,9 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
               condition,
               owner_declared_year: buildYear,
               purchase_year: purchaseYear,
+              purchase_date: purchaseDate,
+              usage_intensity: usageIntensity,
+              operating_hours: operatingHours === '' ? null : operatingHours,
               photos: pendingUploadedPhotos
             });
             if (lastService) {
@@ -2617,6 +3697,9 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
               nickname,
               condition,
               purchaseYear: purchaseYear,
+              purchaseDate: purchaseDate,
+              usageIntensity: usageIntensity,
+              operatingHours: operatingHours === '' ? null : operatingHours,
               ownerDeclaredYear: buildYear,
               lastServiceDate: lastService,
               photos: pendingUploadedPhotos
@@ -2638,7 +3721,10 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
           renderPhotoStrip();
           document.getElementById('form-add-machine').reset();
           renderDossierList();
-          window.trackStihlEvent?.('passport_created', { placement: 'passport_hub', serial_present: Boolean(serial) });
+          if (!editId) {
+            window.trackStihlEvent?.('machine_added', { model_slug: modelSlug, action_context: 'passport_hub' });
+            window.trackStihlEvent?.('passport_created', { model_slug: modelSlug, action_context: 'passport_hub' });
+          }
           if (createdDossierId) openPassportModal(createdDossierId);
         } catch (err) {
           const errDiv = document.getElementById('add-error');
@@ -2656,14 +3742,32 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
         const type = document.getElementById('select-event-type').value;
         const label = document.getElementById('input-event-label').value;
         const note = document.getElementById('input-event-note').value;
+        const costRaw = document.getElementById('input-event-cost')?.value || '';
+        const partsRaw = document.getElementById('input-event-parts')?.value || '';
 
-        const res = addMaintenanceEvent(activeDossierId, { date, type, label, note });
+        const res = addMaintenanceEvent(activeDossierId, {
+          date,
+          type,
+          label,
+          note,
+          cost_eur: costRaw === '' ? null : costRaw,
+          parts_replaced: parsePartsInputString(partsRaw)
+        });
         if (res.success && res.dossier) {
           document.getElementById('input-event-label').value = '';
           document.getElementById('input-event-note').value = '';
+          const costEl = document.getElementById('input-event-cost');
+          if (costEl) costEl.value = '';
+          const partsEl = document.getElementById('input-event-parts');
+          if (partsEl) partsEl.value = '';
           renderEventsList(res.dossier);
-          setSafeText(document.getElementById('detail-effective-service-text'), calculateEffectiveLastServiceDate(res.dossier) || 'Nog geen');
+          refreshDossierSummaryCounts(res.dossier);
+          setSafeText(document.getElementById('detail-effective-service-text'), calculateEffectiveLastServiceDate(res.dossier) || RETENTION_TXT.noneYet);
           renderDossierList();
+          window.trackStihlEvent?.('maintenance_completed', {
+            model_slug: res.dossier.identity?.model_slug || null,
+            action_context: 'maintenance_event_added'
+          });
         }
       });
 
@@ -2683,6 +3787,10 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
           document.getElementById('input-rem-note').value = '';
           renderRemindersList(res.dossier);
           renderDossierList();
+          window.trackStihlEvent?.('maintenance_plan_created', {
+            model_slug: res.dossier.identity?.model_slug || null,
+            action_context: 'reminder_scheduled'
+          });
         }
       });
 
@@ -2698,21 +3806,34 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
         if (!activeDossierId || !pendingCompleteReminderId) return;
         const createEvent = document.getElementById('check-create-service-event').checked;
         const eventDate = document.getElementById('input-complete-event-date').value;
+        const costRaw = document.getElementById('input-complete-event-cost')?.value || '';
+        const partsRaw = document.getElementById('input-complete-event-parts')?.value || '';
 
         const res = completeReminder(activeDossierId, pendingCompleteReminderId, {
           createEvent,
-          eventDate
+          eventDate,
+          cost_eur: costRaw === '' ? null : costRaw,
+          parts_replaced: parsePartsInputString(partsRaw)
         });
 
         if (res.success && res.dossier) {
           document.getElementById('modal-complete-rem').classList.add('hidden');
           pendingCompleteReminderId = null;
+          const cCostEl = document.getElementById('input-complete-event-cost');
+          if (cCostEl) cCostEl.value = '';
+          const cPartsEl = document.getElementById('input-complete-event-parts');
+          if (cPartsEl) cPartsEl.value = '';
           renderRemindersList(res.dossier);
           if (createEvent) {
             renderEventsList(res.dossier);
-            setSafeText(document.getElementById('detail-effective-service-text'), calculateEffectiveLastServiceDate(res.dossier) || 'Nog geen');
+            setSafeText(document.getElementById('detail-effective-service-text'), calculateEffectiveLastServiceDate(res.dossier) || RETENTION_TXT.noneYet);
           }
+          refreshDossierSummaryCounts(res.dossier);
           renderDossierList();
+          window.trackStihlEvent?.('maintenance_completed', {
+            model_slug: res.dossier.identity?.model_slug || null,
+            action_context: 'reminder_completed'
+          });
         }
       });
 
@@ -2898,7 +4019,7 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
             ? 'downloadStihlPassportImage(activePassportDossier, { showSerial });'
             : 'downloadStihlPassportImage(activePassportDossier, { showSerial, locale: PASSPORT_LOCALE });'}
           if (window.trackStihlEvent) {
-            window.trackStihlEvent('passport_download', { placement: 'passport_hub', serial_masked: !showSerial });
+            window.trackStihlEvent('passport_exported', { model_slug: activePassportDossier?.identity?.model_slug || null, action_context: 'passport_hub_png' });
           }
         }
       });
@@ -2908,7 +4029,320 @@ ${!isGermanLocale ? `      const detailStopHelingLink = document.getElementById(
           const showSerial = document.getElementById('check-show-serial-export')?.checked === true;
           downloadStihlPassportPdf(activePassportDossier, { showSerial, locale: PASSPORT_LOCALE });
           if (window.trackStihlEvent) {
-            window.trackStihlEvent('passport_download', { placement: 'passport_hub_pdf', serial_masked: !showSerial });
+            window.trackStihlEvent('passport_exported', { model_slug: activePassportDossier?.identity?.model_slug || null, action_context: 'passport_hub_pdf' });
+          }
+        }
+      });
+
+      // Personal Maintenance Plan ICS export (Account-Free)
+      document.getElementById('btn-export-plan-ics')?.addEventListener('click', () => {
+        if (!activeDossierId) return;
+        const d = loadDossiers().find((item) => item.dossier_id === activeDossierId);
+        if (!d) return;
+        const plan = activeMaintenancePlanByDossier.get(d.dossier_id) || buildPersonalMaintenancePlan({
+          modelSlug: d.identity?.model_slug,
+          modelName: d.identity?.model_name,
+          category: d.identity?.category,
+          dossier: d,
+          locale: PASSPORT_LOCALE
+        });
+        const dueDate = plan.next_scheduled_reminder?.due_date || plan.suggested_planning_check?.suggested_date || getLocalTodayString();
+        const taskTitle = plan.next_scheduled_reminder?.label || plan.suggested_planning_check?.label || 'STIHL Service';
+        const icsText = generatePassportMaintenancePlanIcs({
+          modelName: d.identity?.model_name || 'STIHL',
+          dueDate,
+          taskTitle,
+          locale: PASSPORT_LOCALE
+        });
+        downloadTextFile(icsText, 'stihl-' + (d.identity?.model_slug || 'machine') + '-onderhoud.ics', 'text/calendar;charset=utf-8');
+        window.trackStihlEvent?.('maintenance_plan_created', {
+          model_slug: d.identity?.model_slug || null,
+          has_official_intervals: Boolean(plan.has_official_intervals),
+          action_context: 'ics_plan_export'
+        });
+      });
+
+      // Guided Repair Symptom Selection & CRUD
+      document.getElementById('select-repair-symptom')?.addEventListener('change', async (ev) => {
+        const val = ev.target.value;
+        const titleInput = document.getElementById('input-repair-symptom-title');
+        if (!activeDossierId) return;
+        const d = loadDossiers().find((item) => item.dossier_id === activeDossierId);
+        const intel = d ? await fetchModelIntelligence(d.identity?.model_slug) : null;
+        if (val !== 'custom' && intel) {
+          const sym = (intel.repairSymptoms || []).find((s) => s.id === val);
+          if (sym && titleInput && !document.getElementById('input-edit-repair-id')?.value) {
+            titleInput.value = sym.title;
+          }
+          renderRepairSuggestionsForSymptom(val, intel);
+        } else {
+          renderRepairSuggestionsForSymptom(null, null);
+        }
+      });
+
+      const resetRepairForm = () => {
+        document.getElementById('input-edit-repair-id').value = '';
+        document.getElementById('input-repair-symptom-title').value = '';
+        document.getElementById('input-repair-confirmed-cause').value = '';
+        document.getElementById('input-repair-parts').value = '';
+        document.getElementById('input-repair-cost').value = '';
+        document.getElementById('input-repair-outcome').value = '';
+        document.getElementById('select-repair-status').value = 'OPEN';
+        document.getElementById('select-repair-symptom').value = 'custom';
+        document.getElementById('btn-cancel-edit-repair')?.classList.add('hidden');
+        renderRepairSuggestionsForSymptom(null, null);
+      };
+
+      document.getElementById('btn-cancel-edit-repair')?.addEventListener('click', resetRepairForm);
+
+      document.getElementById('form-add-repair')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!activeDossierId) return;
+        const d = loadDossiers().find((item) => item.dossier_id === activeDossierId);
+        if (!d) return;
+
+        const editRepairId = document.getElementById('input-edit-repair-id')?.value || '';
+        const symIdRaw = document.getElementById('select-repair-symptom')?.value || 'custom';
+        const symId = symIdRaw !== 'custom' ? symIdRaw : null;
+        const customTitle = document.getElementById('input-repair-symptom-title')?.value?.trim() || '';
+        const intel = await fetchModelIntelligence(d.identity?.model_slug);
+        const matchedSym = symId && intel ? (intel.repairSymptoms || []).find((s) => s.id === symId) : null;
+        const symptomTitle = customTitle || matchedSym?.title || (IS_GERMAN_LOCALE ? 'Störung / Reparatur' : 'Storing / reparatie');
+        const possibleCauses = matchedSym?.possible_causes || [];
+        const checksPerformed = Array.from(document.querySelectorAll('input[name="repair-check-item"]:checked'))
+          .map((cb) => cb.value);
+
+        const payload = {
+          date: document.getElementById('input-repair-date')?.value || getLocalTodayString(),
+          status: document.getElementById('select-repair-status')?.value || 'OPEN',
+          symptom_id: symId,
+          symptom_title: symptomTitle,
+          checks_performed: checksPerformed,
+          possible_causes: possibleCauses,
+          confirmed_cause: document.getElementById('input-repair-confirmed-cause')?.value?.trim() || null,
+          parts_replaced: parsePartsInputString(document.getElementById('input-repair-parts')?.value || ''),
+          cost_eur: document.getElementById('input-repair-cost')?.value || null,
+          outcome: document.getElementById('input-repair-outcome')?.value?.trim() || null
+        };
+
+        const res = editRepairId
+          ? updateRepairRecord(activeDossierId, editRepairId, payload)
+          : addRepairRecord(activeDossierId, payload);
+
+        if (res.success && res.dossier) {
+          resetRepairForm();
+          renderRepairsList(res.dossier);
+          refreshDossierSummaryCounts(res.dossier);
+          renderDossierList();
+          window.trackStihlEvent?.('repair_history_saved', {
+            model_slug: res.dossier.identity?.model_slug || null,
+            action_context: editRepairId ? 'repair_updated' : 'repair_created'
+          });
+        }
+      });
+
+      // Document attachment CRUD
+      document.getElementById('form-add-document')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!activeDossierId) return;
+        const title = document.getElementById('input-doc-title')?.value?.trim() || '';
+        if (!title) return;
+        const res = addDossierDocument(activeDossierId, {
+          title,
+          doc_type: document.getElementById('select-doc-type')?.value || 'OTHER',
+          date: document.getElementById('input-doc-date')?.value || null,
+          url_or_note: document.getElementById('input-doc-note')?.value?.trim() || null
+        });
+        if (res.success && res.dossier) {
+          document.getElementById('input-doc-title').value = '';
+          document.getElementById('input-doc-note').value = '';
+          renderDocumentsList(res.dossier);
+        }
+      });
+
+      // Wave 9D/9E: Purchase Proof Pilot Modal
+      const buildProofModelOptions = () => Array.from(document.getElementById('select-proof-model')?.options || [])
+        .filter((o) => o.value)
+        .map((o) => ({ slug: o.value, name: o.getAttribute('data-name') || o.value }));
+
+      let lastParsedPurchaseProof = null;
+
+      const openPurchaseProofModal = (preferredDossierId = null) => {
+        const modal = document.getElementById('modal-purchase-proof');
+        const targetSel = document.getElementById('select-proof-target-dossier');
+        const errBox = document.getElementById('purchase-proof-error');
+        if (errBox) errBox.classList.add('hidden');
+        document.getElementById('proof-redacted-preview-wrap')?.classList.add('hidden');
+        lastParsedPurchaseProof = null;
+
+        const dossiers = loadDossiers();
+        if (targetSel) {
+          targetSel.replaceChildren();
+          const newOpt = document.createElement('option');
+          newOpt.value = '__new__';
+          newOpt.textContent = IS_GERMAN_LOCALE ? '+ Neues Gerät anlegen' : '+ Nieuw machinepaspoort aanmaken';
+          targetSel.appendChild(newOpt);
+          for (const item of dossiers) {
+            const opt = document.createElement('option');
+            opt.value = item.dossier_id;
+            opt.textContent = 'STIHL ' + (item.identity?.model_name || '') + (item.machine?.nickname ? ' (' + item.machine.nickname + ')' : '');
+            targetSel.appendChild(opt);
+          }
+          if (preferredDossierId && dossiers.some((d) => d.dossier_id === preferredDossierId)) {
+            targetSel.value = preferredDossierId;
+            const matchD = dossiers.find((d) => d.dossier_id === preferredDossierId);
+            if (matchD) {
+              const modSel = document.getElementById('select-proof-model');
+              if (modSel) modSel.value = matchD.identity?.model_slug || '';
+            }
+          } else {
+            targetSel.value = '__new__';
+          }
+        }
+        modal?.classList.remove('hidden');
+      };
+
+      const closePurchaseProofModal = () => document.getElementById('modal-purchase-proof')?.classList.add('hidden');
+      document.getElementById('btn-open-purchase-proof-top')?.addEventListener('click', () => openPurchaseProofModal(null));
+      document.getElementById('btn-detail-purchase-proof')?.addEventListener('click', () => openPurchaseProofModal(activeDossierId));
+      document.getElementById('btn-close-purchase-proof')?.addEventListener('click', closePurchaseProofModal);
+      document.getElementById('btn-cancel-purchase-proof')?.addEventListener('click', closePurchaseProofModal);
+
+      document.getElementById('input-proof-file')?.addEventListener('change', (ev) => {
+        const f = ev.target.files?.[0];
+        if (!f) return;
+        const textBox = document.getElementById('input-proof-raw-text');
+        if (/\.(txt|csv|json|md|log|eml)$/i.test(f.name) || (f.type && f.type.startsWith('text/'))) {
+          const reader = new FileReader();
+          reader.onload = () => {
+            if (textBox && typeof reader.result === 'string') {
+              textBox.value = reader.result.slice(0, 6000);
+            }
+          };
+          reader.readAsText(f);
+        }
+      });
+
+      document.getElementById('btn-analyze-purchase-proof')?.addEventListener('click', () => {
+        const rawText = document.getElementById('input-proof-raw-text')?.value || '';
+        const fName = document.getElementById('input-proof-file')?.files?.[0]?.name || '';
+        const parsed = parsePurchaseProofText({
+          rawText,
+          filename: fName,
+          modelOptions: buildProofModelOptions(),
+          locale: PASSPORT_LOCALE
+        });
+        lastParsedPurchaseProof = parsed;
+        const prevWrap = document.getElementById('proof-redacted-preview-wrap');
+        const prevPre = document.getElementById('proof-redacted-preview');
+        if (prevWrap && prevPre) {
+          prevPre.textContent = parsed.redacted_preview || parsed.masked_summary || '';
+          prevWrap.classList.remove('hidden');
+        }
+        if (parsed.extracted_model_slug) {
+          const modSel = document.getElementById('select-proof-model');
+          if (modSel) modSel.value = parsed.extracted_model_slug;
+        }
+        if (parsed.extracted_serial_number) {
+          const snInput = document.getElementById('input-proof-serial');
+          if (snInput) snInput.value = parsed.extracted_serial_number;
+        }
+        if (parsed.extracted_purchase_date) {
+          const dtInput = document.getElementById('input-proof-date');
+          if (dtInput) dtInput.value = parsed.extracted_purchase_date;
+        }
+      });
+
+      document.getElementById('form-confirm-purchase-proof')?.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const errBox = document.getElementById('purchase-proof-error');
+        if (errBox) errBox.classList.add('hidden');
+
+        const targetId = document.getElementById('select-proof-target-dossier')?.value || '__new__';
+        const modSel = document.getElementById('select-proof-model');
+        const modelSlug = modSel?.value || '';
+        const modelOpt = modSel?.options?.[modSel.selectedIndex];
+        const modelName = modelOpt?.getAttribute('data-name') || modelSlug;
+        const category = modelOpt?.getAttribute('data-category') || 'Kettingzaag';
+        const seriesCode = modelOpt?.getAttribute('data-series') || null;
+        const confirmedSerial = document.getElementById('input-proof-serial')?.value?.trim() || null;
+        const confirmedDate = document.getElementById('input-proof-date')?.value || null;
+        const centralConsent = document.getElementById('check-proof-central-consent')?.checked === true;
+
+        if (!modelSlug) {
+          if (errBox) {
+            errBox.textContent = IS_GERMAN_LOCALE ? 'Bitte bestätigen Sie zuerst das Modell.' : 'Bevestig eerst het machinemodel.';
+            errBox.classList.remove('hidden');
+          }
+          return;
+        }
+
+        const rawText = document.getElementById('input-proof-raw-text')?.value || '';
+        const parsed = lastParsedPurchaseProof || parsePurchaseProofText({
+          rawText,
+          modelOptions: buildProofModelOptions(),
+          locale: PASSPORT_LOCALE
+        });
+
+        let finalDossierId = targetId;
+        if (targetId === '__new__') {
+          const created = createDossierObject({
+            modelSlug,
+            modelName,
+            category,
+            seriesCode,
+            identityStatus: IDENTITY_STATUSES.USER_CONFIRMED_MODEL,
+            identitySource: IDENTITY_SOURCES.MANUAL_ENTRY,
+            serialNumber: confirmedSerial,
+            purchaseDate: confirmedDate,
+            purchaseYear: confirmedDate ? Number(confirmedDate.slice(0, 4)) : null
+          });
+          const saveRes = saveDossier(created);
+          if (!saveRes.success) {
+            if (errBox) {
+              errBox.textContent = saveRes.error || 'Opslaan mislukt.';
+              errBox.classList.remove('hidden');
+            }
+            return;
+          }
+          finalDossierId = created.dossier_id;
+          window.trackStihlEvent?.('machine_added', { model_slug: modelSlug, action_context: 'purchase_proof_pilot' });
+          window.trackStihlEvent?.('passport_created', { model_slug: modelSlug, action_context: 'purchase_proof_pilot' });
+        }
+
+        const applyRes = applyPurchaseProofToDossier(finalDossierId, {
+          extracted_model: modelName,
+          extracted_serial_masked: parsed.extracted_serial_masked,
+          extracted_purchase_date: confirmedDate || parsed.extracted_purchase_date,
+          extracted_purchase_year: confirmedDate ? Number(confirmedDate.slice(0, 4)) : parsed.extracted_purchase_year,
+          masked_summary: parsed.masked_summary,
+          confirmed_serial_number: confirmedSerial,
+          central_db_permission: centralConsent,
+          official_serial_verified: false
+        });
+
+        if (applyRes.success && centralConsent && confirmedSerial) {
+          try {
+            await fetch('/api/field-observation', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                serialNumber: confirmedSerial,
+                reportedModel: modelName,
+                observationSource: 'PURCHASE_DOCUMENT',
+                buildYearEstimate: confirmedDate ? Number(confirmedDate.slice(0, 4)) : null
+              })
+            });
+          } catch {}
+        }
+
+        closePurchaseProofModal();
+        renderDossierList();
+        if (activeDossierId && activeDossierId === finalDossierId) {
+          const refreshed = loadDossiers().find((x) => x.dossier_id === activeDossierId);
+          if (refreshed) {
+            renderPurchaseProofStatus(refreshed);
+            refreshDossierSummaryCounts(refreshed);
           }
         }
       });
