@@ -100,6 +100,18 @@ Rejection policy: only a proven wrong part number or a complete machine stays
 quantity contradiction return to `NEEDS_EVIDENCE` with a reason. They never
 activate without new evidence.
 
+## Activation inventory (phase 113B)
+
+```bash
+node scripts/phase113b_activation_inventory.mjs
+```
+
+This reads the READY list of phase 113A and re-checks only the production
+conditions that can change: the committed registry, Two-Gate on the current
+state, the affiliate tag and the built link, the stored delivery status and the
+remaining blockers. It writes `output/phase113b/` and never touches the queue,
+the registry or the overlay. Automatic activation stays off.
+
 ## Limits
 
 - One candidate per cycle and one worker at a time.
