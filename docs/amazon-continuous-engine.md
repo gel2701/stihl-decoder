@@ -78,6 +78,40 @@ its checkpoint:
 The older counters keep their meaning: `processed` counts evaluated candidates
 and `daily.processed` counts the same per UTC day.
 
+## Public coverage includes the overlay (phase 114)
+
+`/api/database-monitor/coverage.json`, `/api/database-monitor/buyable-parts.json`
+and the growth view use one shared function: `collectAmazonActiveOfferSet()` in
+`src/affiliate/AmazonActiveOfferSet.js`. It merges the committed registry with
+the persistent overlay, deduplicates on `(part_number, marketplace, asin)`, and
+re-checks every overlay record with Two-Gate before it can count as ACTIVE. A
+record that fails is reported as `overlay_rejected`, never as ACTIVE.
+
+## SiteStripe batch import (phase 114)
+
+```bash
+curl -s -X POST \
+  -H "x-admin-key: $ADMIN_AUDIT_KEY" -H 'Content-Type: application/json' \
+  -d '{"links":[{"part_number":"11230302016","url":"https://www.amazon.nl/dp/B001OK9XF8?tag=srihldecoder2-21"}]}' \
+  'https://www.stihldecoder.nl/intern/amazon-continuous?action=import-sitestripe'
+```
+
+Rules: at most 500 rows per batch, admin key required, marketplace and PartnerNet
+tag checked, ASIN extracted from `/dp/` or `/gp/product/`, duplicates against the
+ACTIVE set and the pending store skipped, and every accepted row stored as
+`ASIN_IDENTITY_UNVERIFIED` / `NEEDS_EVIDENCE`. A link never verifies an ASIN by
+itself. Accepted rows are written to the persistent store
+`amazon_sitestripe_candidates.json` (source A) and added to the continuous queue
+immediately.
+
+## Growth view (phase 114)
+
+`GET /intern/amazon-continuous` returns a `growth` block: ACTIVE per marketplace,
+total ACTIVE, unique parts with a direct link, new ACTIVE today and over seven
+days, new ASIN intake, new technical matches, `NEEDS_EVIDENCE` count, source
+availability, the last successful discovery, the last automatic cycle, and the
+deviation between the files, the runtime gate and the public endpoints.
+
 ## Owner-released activation batch (phase 113D)
 
 Automatic activation stays behind `AMAZON_CONTINUOUS_ACTIVATION_ENABLED`. Besides

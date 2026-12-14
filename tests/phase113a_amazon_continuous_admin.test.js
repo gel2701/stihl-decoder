@@ -28,6 +28,8 @@ process.env.INTERNAL_DASHBOARD_KEY = adminKey;
 process.env.AFFILIATE_DATA_DIR = dataDir;
 process.env.AMAZON_CONTINUOUS_ENABLED = 'false';
 process.env.AMAZON_CONTINUOUS_ACTIVATION_ENABLED = 'false';
+process.env.AMAZON_ASSOCIATE_TAG_NL = 'srihldecoder2-21';
+process.env.AMAZON_ASSOCIATE_TAG_DE = 'srihldecode00-21';
 delete process.env.AMAZON_DIRECT_ASIN_ENABLED;
 
 const { server } = await import('../server.js');
@@ -115,6 +117,78 @@ test('pause, kill switch and run-once stay on the persistent path', async () => 
   const queue = JSON.parse(fs.readFileSync(queuePath, 'utf8'));
   assert.equal(queue.control.paused, false);
   assert.equal(queue.control.killed, false);
+});
+
+test('the SiteStripe batch import is authenticated, bounded and persistent', async () => {
+  const body = JSON.stringify({
+    links: [{ part_number: '11230302016', url: 'https://www.amazon.nl/dp/B001OK9XF8?tag=srihldecoder2-21' }]
+  });
+  const withoutKey = await request('/intern/amazon-continuous?action=import-sitestripe', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body
+  });
+  assert.equal(withoutKey.status, 401, 'the import is never public');
+
+  const accepted = await request('/intern/amazon-continuous?action=import-sitestripe', {
+    method: 'POST',
+    headers: { 'x-admin-key': adminKey, 'Content-Type': 'application/json' },
+    body
+  });
+  assert.equal(accepted.status, 200);
+  assert.equal(accepted.json.action, 'import-sitestripe');
+  assert.equal(accepted.json.added, 1);
+  assert.equal(accepted.json.queued, 1);
+  assert.equal(accepted.json.results[0].status, 'ACCEPTED_NEEDS_EVIDENCE');
+
+  const storePath = path.join(dataDir, 'affiliate', 'amazon_sitestripe_candidates.json');
+  assert.equal(fs.existsSync(storePath), true, 'the batch lands on the persistent affiliate directory');
+
+  const again = await request('/intern/amazon-continuous?action=import-sitestripe', {
+    method: 'POST',
+    headers: { 'x-admin-key': adminKey, 'Content-Type': 'application/json' },
+    body
+  });
+  assert.equal(again.status, 200);
+  assert.equal(again.json.added, 0);
+  assert.equal(again.json.duplicates, 1);
+
+  const wrongTag = await request('/intern/amazon-continuous?action=import-sitestripe', {
+    method: 'POST',
+    headers: { 'x-admin-key': adminKey, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ links: [{ part_number: '11104007005', url: 'https://www.amazon.nl/dp/B0068M5NAG?tag=wrong-tag' }] })
+  });
+  assert.equal(wrongTag.status, 200);
+  assert.equal(wrongTag.json.rejected, 1);
+  assert.equal(wrongTag.json.results[0].reason, 'AFFILIATE_TAG_MISMATCH');
+});
+
+test('the public coverage endpoints report the runtime ACTIVE set', async () => {
+  const coverage = await request('/api/database-monitor/coverage.json');
+  assert.equal(coverage.status, 200);
+  assert.ok(Number.isFinite(coverage.json.amazon.active_offers), 'ACTIVE offers are measured');
+  assert.ok(coverage.json.amazon.active_offers > 3000, 'the committed baseline is still counted');
+  assert.ok(Number.isFinite(coverage.json.amazon.overlay_offers), 'the overlay is reported separately');
+  assert.ok(Number.isFinite(coverage.json.amazon.registry_offers));
+
+  const buyable = await request('/api/database-monitor/buyable-parts.json');
+  assert.equal(buyable.status, 200);
+  assert.ok(Number.isFinite(buyable.json.amazon_active_offers_count));
+  assert.equal(buyable.json.amazon_active_offers_count, coverage.json.amazon.active_offers);
+  assert.ok(Number.isFinite(buyable.json.amazon_overlay_offers_count));
+});
+
+test('the overview carries the daily growth view', async () => {
+  const response = await request('/intern/amazon-continuous', { headers: { 'x-admin-key': adminKey } });
+  assert.equal(response.status, 200);
+  const growth = response.json.growth;
+  assert.ok(growth && typeof growth === 'object');
+  assert.ok(Number.isFinite(growth.active.total));
+  assert.ok(Number.isFinite(growth.active.amazon_nl));
+  assert.ok(Number.isFinite(growth.active.unique_parts_with_direct_link));
+  assert.ok(Array.isArray(growth.sources));
+  assert.equal(typeof growth.deviations.public_endpoints_use_same_function, 'boolean');
+  assert.ok(!response.body.includes(adminKey));
 });
 
 test('the overview fails closed when no admin key is configured', async () => {

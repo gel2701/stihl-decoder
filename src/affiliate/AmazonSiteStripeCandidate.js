@@ -14,23 +14,24 @@ import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
 import { checkHistoricalMismatch } from './HistoricalMismatches.js';
 
 const TAGS = {
-  'amazon.nl': () => process.env.AMAZON_ASSOCIATE_TAG_NL,
-  'amazon.de': () => process.env.AMAZON_ASSOCIATE_TAG_DE
+  'amazon.nl': env => env.AMAZON_ASSOCIATE_TAG_NL,
+  'amazon.de': env => env.AMAZON_ASSOCIATE_TAG_DE
 };
 
 /**
  * @param {Object} item `{part_number, url}`
+ * @param {Object} [env]
  * @returns {Object} candidate
  * @throws {Error} with a machine-readable code
  */
-export function parseSiteStripe(item) {
+export function parseSiteStripe(item, env = process.env) {
   const part = PartNormalizer.normalizePartNumber(item?.part_number);
   if (!part || !PartCatalogResolver.resolvePartNumber(part)) throw new Error('INVALID_CANONICAL_PART');
   let url;
   try { url = new URL(item.url); } catch { throw new Error('INVALID_URL'); }
   if (url.protocol !== 'https:' || !['www.amazon.nl', 'www.amazon.de'].includes(url.hostname) || url.username || url.password || url.port || url.hash) throw new Error('INVALID_MARKETPLACE_URL');
   const market = url.hostname.slice(4);
-  const tag = TAGS[market]();
+  const tag = TAGS[market](env);
   if (!tag || url.searchParams.get('tag') !== tag) throw new Error('AFFILIATE_TAG_MISMATCH');
   const asin = url.pathname.match(/^\/(?:dp|gp\/product)\/([A-Z0-9]{10})\/?$/)?.[1];
   if (!asin || [...url.searchParams.keys()].some(key => key !== 'tag')) throw new Error('INVALID_ASIN_URL');
