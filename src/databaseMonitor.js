@@ -25,8 +25,8 @@ import { getAllIndexablePartsList } from './seo/PartIndexationRegistry.js';
 import { getPublishedCategories } from './publicationRules.js';
 import { loadKeywordBaseline, normalizePartNumber, parseModelName } from './seo/KeywordIntelligence.js';
 import { VerifiedOfferRegistry } from './affiliate/VerifiedOfferRegistry.js';
+import { collectAmazonActiveOfferSet } from './affiliate/AmazonActiveOfferSet.js';
 import {
-  getAffiliateDataDir,
   getAmazonActiveOverlayPath,
   getAmazonContinuousStatusPath,
   getEbayOfferStorePath
@@ -165,19 +165,6 @@ function unionMarketAmazonOffers(nlOffers = [], deOffers = []) {
     if (!map.has(key)) map.set(key, offer);
   }
   return [...map.values()];
-}
-
-function readAuthoritativeAmazonRegistry() {
-  const persistentPath = path.join(getAffiliateDataDir(), 'verified_amazon_registry.json');
-  const repoPath = path.join(ROOT_DIR, 'data', 'affiliate', 'verified_amazon_registry.json');
-  if (fs.existsSync(persistentPath)) {
-    try {
-      return JSON.parse(fs.readFileSync(persistentPath, 'utf8'));
-    } catch {
-      return null;
-    }
-  }
-  return repoPath !== persistentPath ? readJsonFile('data/affiliate/verified_amazon_registry.json') : null;
 }
 
 export function selectPublishableMarketEbayRows(ebayActiveRows, marketCode, options = {}) {
@@ -451,17 +438,23 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
 
   // Amazon: geverifieerde records en de werkelijk actieve aanbiedingen zijn
   // verschillende grootheden en worden apart geteld. "Actief" betekent hier
-  // hetzelfde als op de site: status ACTIVE (inclusief runtime-overlay) én de
-  // runtime-poort (kill-switch, Two-Gate, marketplacecaps, NL/DE-verzending).
-  const verifiedRegistry = readAuthoritativeAmazonRegistry();
-  const overlayDoc = readAbsJsonSafe(overlayPath);
-  const overlayOffers = Array.isArray(overlayDoc?.offers) ? overlayDoc.offers : [];
-  const amazonOffers = verifiedRegistry && Array.isArray(verifiedRegistry.offers) ? verifiedRegistry.offers : null;
-  const verifiedAmazonOfferCount = amazonOffers ? (amazonOffers.length + overlayOffers.length) : null;
+  // hetzelfde als op de site: status ACTIVE én de runtime-poort (kill-switch,
+  // Two-Gate, marketplacecaps, NL/DE-verzending, eventuele whitelist).
+  // Een opgeslagen `pilot_active`-vlag is invoer, geen bewijs van weergave.
+  // Phase 114: the ACTIVE set is the committed registry plus the persistent
+  // runtime overlay, deduplicated on (part, marketplace, ASIN) and re-checked by
+  // Two-Gate. Without this the monitor reported fewer offers than the site serves.
+  const amazonActiveSet = collectAmazonActiveOfferSet();
+  const amazonBaselineOffers = amazonActiveSet.available ? amazonActiveSet.baseline_offers : null;
+  const amazonOffers = amazonActiveSet.available ? amazonActiveSet.merged_offers : null;
+  const verifiedAmazonOfferCount = amazonBaselineOffers ? amazonBaselineOffers.length : null;
   if (verifiedAmazonOfferCount === null) unavailable.push('Geverifieerde Amazon-records');
 
-  const activeAmazonOffers = amazonOffers ? resolveRuntimeActiveAmazonOffers(amazonOffers, 'NL', { overlayPath }) : null;
-  const activeAmazonOffersDe = amazonOffers ? resolveRuntimeActiveAmazonOffers(amazonOffers, 'DE', { overlayPath }) : null;
+  // The overlay is already merged and validated above, so the runtime gate must
+  // not import it a second time.
+  const keepOverlayOut = { includeOverlay: false };
+  const activeAmazonOffers = amazonOffers ? resolveRuntimeActiveAmazonOffers(amazonOffers, 'NL', keepOverlayOut) : null;
+  const activeAmazonOffersDe = amazonOffers ? resolveRuntimeActiveAmazonOffers(amazonOffers, 'DE', keepOverlayOut) : null;
   const allActiveAmazonOffers = (activeAmazonOffers && activeAmazonOffersDe)
     ? unionMarketAmazonOffers(activeAmazonOffers, activeAmazonOffersDe)
     : (activeAmazonOffers || activeAmazonOffersDe || null);
@@ -469,11 +462,11 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
   const amazonMarketplaceCounts = allActiveAmazonOffers
     ? countByMarketplace(allActiveAmazonOffers, (offer) => offer.marketplace || null)
     : null;
-  const suspendedAmazonCount = amazonOffers
-    ? amazonOffers.filter((offer) => offer.status === 'SUSPENDED').length
+  const suspendedAmazonCount = amazonBaselineOffers
+    ? amazonBaselineOffers.filter((offer) => offer.status === 'SUSPENDED').length
     : null;
-  const researchRequiredAmazonCount = amazonOffers
-    ? amazonOffers.filter((offer) => offer.status === 'RESEARCH_REQUIRED').length
+  const researchRequiredAmazonCount = amazonBaselineOffers
+    ? amazonBaselineOffers.filter((offer) => offer.status === 'RESEARCH_REQUIRED').length
     : null;
   const amazonActiveUniqueParts = allActiveAmazonOffers
     ? new Set(allActiveAmazonOffers.map((offer) => normalizePartKey(offer.part_number)))
@@ -629,7 +622,7 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
     ebayStoreMtimeMs: currentEbayMtimeMs,
     ebayActiveRows,
     allActiveAmazonOffers,
-    overlayOffers,
+    overlayOffers: amazonActiveSet.available ? amazonActiveSet.overlay_offers : null,
     dualMarket
   });
 
@@ -651,6 +644,10 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
     amazonActiveUniquePartCount: amazonActiveUniqueParts ? amazonActiveUniqueParts.size : null,
     suspendedAmazonCount,
     researchRequiredAmazonCount,
+    amazonOverlayOfferCount: amazonActiveSet.available ? amazonActiveSet.overlay_accepted : null,
+    amazonOverlayRecords: amazonActiveSet.available ? amazonActiveSet.overlay_records : null,
+    amazonOverlayRejected: amazonActiveSet.available ? amazonActiveSet.overlay_rejected : null,
+    amazonOverlayDuplicates: amazonActiveSet.available ? amazonActiveSet.duplicate_keys : null,
     ebayTotalOffers,
     ebayActiveOffers: ebayActiveOffers ?? null,
     ebayMarketplaceCounts,
@@ -830,11 +827,11 @@ export function collectCommercialHealthSnapshot({
  */
 export function collectBuyablePartsSnapshot() {
   const ebayStorePath = getEbayOfferStorePath();
-  const overlayPath = getAmazonActiveOverlayPath();
-  const verifiedRegistry = readAuthoritativeAmazonRegistry();
-  const amazonOffers = verifiedRegistry && Array.isArray(verifiedRegistry.offers) ? verifiedRegistry.offers : [];
-  const activeAmazonOffers = resolveRuntimeActiveAmazonOffers(amazonOffers, 'NL', { overlayPath });
-  const activeAmazonOffersDe = resolveRuntimeActiveAmazonOffers(amazonOffers, 'DE', { overlayPath });
+  const amazonActiveSet = collectAmazonActiveOfferSet();
+  const amazonOffers = amazonActiveSet.available ? amazonActiveSet.merged_offers : [];
+  const keepOverlayOut = { includeOverlay: false };
+  const activeAmazonOffers = resolveRuntimeActiveAmazonOffers(amazonOffers, 'NL', keepOverlayOut);
+  const activeAmazonOffersDe = resolveRuntimeActiveAmazonOffers(amazonOffers, 'DE', keepOverlayOut);
   const allActiveAmazonOffers = unionMarketAmazonOffers(activeAmazonOffers, activeAmazonOffersDe);
 
   const ebayOffers = fs.existsSync(ebayStorePath)
@@ -894,6 +891,9 @@ export function collectBuyablePartsSnapshot() {
     de_only_parts_count: dualMarket.overlap.de_only_unique_parts,
     market_breakdown: dualMarket,
     amazon_active_parts_count: amazonParts.size,
+    amazon_registry_offers_count: amazonActiveSet.available ? amazonActiveSet.baseline_offers.length : null,
+    amazon_overlay_offers_count: amazonActiveSet.available ? amazonActiveSet.overlay_accepted : null,
+    amazon_overlay_rejected_count: amazonActiveSet.available ? amazonActiveSet.overlay_rejected : null,
     ebay_active_parts_count: ebayParts.size,
     active_offers_total: allActiveAmazonOffers.length + ebayActiveRows.length,
     amazon_active_offers_count: allActiveAmazonOffers.length,

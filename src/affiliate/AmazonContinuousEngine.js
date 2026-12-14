@@ -487,6 +487,32 @@ export function activateContinuousOffer(options) {
   };
 }
 
+let priorityPartsCache = null;
+
+/**
+ * Phase 114 — reuse the Phase 112 zero-link work queue as the discovery stock.
+ * Only the confirmed part numbers are read; nothing is generated.
+ *
+ * @param {Object} [options]
+ * @returns {Set<string>}
+ */
+export function readDiscoveryPriorityParts(options = {}) {
+  if (priorityPartsCache && !options.force) return priorityPartsCache;
+  const file = options.file || path.join(projectRoot, 'output', 'phase112_wave6', 'GSC_COMMERCIAL_WORKQUEUE.json');
+  const parts = new Set();
+  try {
+    const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
+    for (const row of (Array.isArray(doc?.priority_zero_link_top500) ? doc.priority_zero_link_top500 : [])) {
+      const part = PartNormalizer.normalizePartNumber(row?.part_number);
+      if (part && part.length === 11) parts.add(part);
+    }
+  } catch {
+    return parts;
+  }
+  priorityPartsCache = parts;
+  return parts;
+}
+
 function shouldRefreshSources(queue, options, nowMs) {
   if (options.refreshSources === true) return true;
   if (options.sources === false) return false;
@@ -599,6 +625,7 @@ export async function runAmazonContinuousCycle(options = {}) {
         now: stepNowMs,
         dailyLimit: options.dailyLimit,
         buyableParts: options.buyableParts,
+        priorityParts: options.priorityParts || readDiscoveryPriorityParts(),
         killSwitch
       });
       if (!selection.item) {

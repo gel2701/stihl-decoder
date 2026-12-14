@@ -236,7 +236,10 @@ export function enqueueCandidate(queue, candidate, options = {}) {
 function asPriorityBasis(queue, item, context) {
   const buyableParts = context.buyableParts instanceof Set ? context.buyableParts : null;
   const covered = buyableParts ? buyableParts.has(item.part_number) : null;
+  const priorityParts = context.priorityParts instanceof Set ? context.priorityParts : null;
   let score = 0;
+  // 0. Parts from the existing Phase 112 discovery work queue (zero-link stock).
+  if (priorityParts && priorityParts.has(item.part_number)) score += 300;
   // 1. Parts without any direct buy link first (only when the live snapshot is known).
   if (covered === false) score += 2000;
   // 2. Strict status readiness priority: READY_FOR_ACTIVATION > TECHNICAL_MATCH_ACCEPTED > DISCOVERED > NEEDS_EVIDENCE.
@@ -266,6 +269,7 @@ function asPriorityBasis(queue, item, context) {
  * @param {Object} [options]
  * @param {number} [options.now]
  * @param {Set<string>} [options.buyableParts] live production snapshot; omit when unknown
+ * @param {Set<string>} [options.priorityParts] Phase 112 discovery work queue
  * @param {number} [options.dailyLimit]
  * @param {boolean} [options.killSwitch]
  * @returns {{ item: Object|null, reason: string|null }}

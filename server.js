@@ -1197,7 +1197,13 @@ const server = http.createServer(async (req, res) => {
       amazon: {
         active_offers: coverage.activeAmazonOfferCount,
         unique_parts: coverage.amazonActiveUniquePartCount,
-        marketplaces: coverage.amazonMarketplaceCounts
+        marketplaces: coverage.amazonMarketplaceCounts,
+        // Phase 114: the ACTIVE set is the committed registry plus the runtime
+        // overlay, deduplicated on (part, marketplace, ASIN).
+        registry_offers: coverage.verifiedAmazonOfferCount,
+        overlay_offers: coverage.amazonOverlayOfferCount,
+        overlay_rejected: coverage.amazonOverlayRejected,
+        overlay_duplicates: coverage.amazonOverlayDuplicates
       },
       ebay: {
         store_active_offers: coverage.ebayActiveOffers,
@@ -2044,9 +2050,9 @@ const server = http.createServer(async (req, res) => {
     const statusPath = getAmazonContinuousStatusPath();
     if (req.method === 'POST') {
       const action = String(urlObj.searchParams.get('action') || '').toLowerCase();
-      if (!['pause', 'resume', 'kill-on', 'kill-off', 'run-once', 'activate-released'].includes(action)) {
+      if (!['pause', 'resume', 'kill-on', 'kill-off', 'run-once', 'activate-released', 'import-sitestripe'].includes(action)) {
         res.writeHead(400, noStore);
-        res.end(JSON.stringify({ error: 'Onbekende actie. Gebruik pause, resume, kill-on, kill-off, run-once of activate-released.' }));
+        res.end(JSON.stringify({ error: 'Onbekende actie. Gebruik pause, resume, kill-on, kill-off, run-once, activate-released of import-sitestripe.' }));
         return;
       }
       try {
@@ -2058,6 +2064,25 @@ const server = http.createServer(async (req, res) => {
           res.end(JSON.stringify({ action, processed: result.processed, reason: result.reason || null, status: result.status }, null, 2));
           return;
         }
+        // Phase 114 — SiteStripe batch import. A SiteStripe link proves only the
+        // ASIN and the tag, never the part. Rows land in the persistent intake
+        // store and in the continuous queue as NEEDS_EVIDENCE.
+        if (action === 'import-sitestripe') {
+          const body = await readJsonBody(req, res, 512 * 1024);
+          if (body === null) return;
+          const rows = Array.isArray(body) ? body : (Array.isArray(body?.links) ? body.links : (Array.isArray(body?.items) ? body.items : null));
+          if (!rows) {
+            res.writeHead(400, noStore);
+            res.end(JSON.stringify({ error: 'Ongeldige batch. Stuur { links: [{ part_number, url }] } of een array.' }));
+            return;
+          }
+          const { importSiteStripeBatch } = await import('./src/affiliate/AmazonSiteStripeIntake.js');
+          const result = importSiteStripeBatch(rows, { queuePath, env: process.env });
+          res.writeHead(result.applied === false ? 400 : 200, noStore);
+          res.end(JSON.stringify({ action, ...result }, null, 2));
+          return;
+        }
+
         // Phase 113D — explicit owner release. The candidate list, the batch
         // bound and the approval id live in a committed release document. The
         // automatic scheduler keeps its own environment gate and stays off.
@@ -2112,8 +2137,17 @@ const server = http.createServer(async (req, res) => {
     } catch {
       overlayTotal = 0;
     }
+    // Phase 114 — daily growth view, measured from the persistent queue and the
+    // merged ACTIVE set (committed registry + runtime overlay).
+    let growth = null;
+    try {
+      const { buildAmazonGrowthReport } = await import('./src/affiliate/AmazonGrowthReport.js');
+      growth = buildAmazonGrowthReport();
+    } catch (error) {
+      growth = { error: String(error.message || error) };
+    }
     res.writeHead(200, noStore);
-    res.end(JSON.stringify({ ...statusDoc, runtime_activated_offers: overlayTotal }, null, 2));
+    res.end(JSON.stringify({ ...statusDoc, runtime_activated_offers: overlayTotal, growth }, null, 2));
     return;
   }
 
