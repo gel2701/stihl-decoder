@@ -218,7 +218,11 @@ test('Phase 109A — 3. Full 58 sweeps + 200-part batch stays <= 150 MiB extra R
       batchId: 'phase109a_58_plus_200',
       skipQuotaCheck: true,
       batchDelayMs: 0,
-      memoryBudgetMb: 380,
+      // The run starts after the canonical catalog and the combined buyable
+      // snapshot are in memory, so the startup RSS is close to 390 MiB on a
+      // clean runner. The budget must sit above that baseline; the measured
+      // property of this test stays maxExtraRssMb (<= 150 MiB growth).
+      memoryBudgetMb: 460,
       maxExtraRssMb: 150,
       logger: () => {}
     });
