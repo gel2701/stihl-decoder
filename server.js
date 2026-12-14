@@ -2090,6 +2090,10 @@ const server = http.createServer(async (req, res) => {
           const { runReleasedActivation } = await import('./src/affiliate/AmazonContinuousEngine.js');
           const result = await runReleasedActivation({
             approvalId: String(urlObj.searchParams.get('approval') || ''),
+            // Optional whitelisted selector for a later release document, e.g.
+            // release=115a reads amazon_owner_release_115a.json. The approval id
+            // must match that document, so this selector grants nothing extra.
+            releaseName: String(urlObj.searchParams.get('release') || ''),
             queuePath,
             statusPath,
             dryRun: urlObj.searchParams.get('dry_run') === 'true'

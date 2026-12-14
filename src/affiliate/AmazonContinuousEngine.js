@@ -748,12 +748,22 @@ const RELEASE_PATH_DEFAULT = path.join(projectRoot, 'data', 'affiliate', 'amazon
  * Path of the owner release document. The file records the owner's explicit
  * release of a fixed, small list of candidates; it is not a discovery source.
  *
+ * Phase 115 — a later release lives in its own committed document, so the
+ * operator names it with a strict, whitelisted selector (`release=115a` reads
+ * `data/affiliate/amazon_owner_release_115a.json`). Anything outside the
+ * pattern returns an empty path, which makes the release fail closed.
+ *
  * @param {Object} [env]
+ * @param {string} [releaseName]
  * @returns {string}
  */
-export function resolveOwnerReleasePath(env = process.env) {
+export function resolveOwnerReleasePath(env = process.env, releaseName = '') {
   const configured = typeof env.AMAZON_OWNER_RELEASE_PATH === 'string' ? env.AMAZON_OWNER_RELEASE_PATH.trim() : '';
-  return configured || RELEASE_PATH_DEFAULT;
+  if (configured) return configured;
+  const name = typeof releaseName === 'string' ? releaseName.trim() : '';
+  if (!name) return RELEASE_PATH_DEFAULT;
+  if (!/^[a-z0-9][a-z0-9_-]{0,30}$/.test(name)) return '';
+  return path.join(projectRoot, 'data', 'affiliate', `amazon_owner_release_${name}.json`);
 }
 
 /**
@@ -821,7 +831,7 @@ export function loadOwnerRelease(releasePath) {
 export async function runReleasedActivation(options = {}) {
   const env = options.env || process.env;
   const nowMs = Number(options.now) || Date.now();
-  const releasePath = options.releasePath || resolveOwnerReleasePath(env);
+  const releasePath = options.releasePath || resolveOwnerReleasePath(env, options.releaseName);
   const queuePath = options.queuePath || getAmazonContinuousQueuePath(env);
   const statusPath = options.statusPath || getAmazonContinuousStatusPath(env);
   const overlayPath = options.overlayPath || getAmazonActiveOverlayPath(env);

@@ -136,11 +136,18 @@ export function readIndependentEvidenceMap(options = {}) {
   return map;
 }
 
-const ARCHIVE_PHASES = [
+/**
+ * Source B archive phases. Phase 115 added `phase112_wave6` and
+ * `phase113_wave7`: both archives were on disk but the reader skipped them, so
+ * the newest measured product checks never reached the engine. A test keeps
+ * this list in step with the archives that exist in `output/`.
+ */
+export const ARCHIVE_PHASES = Object.freeze([
   'phase87', 'phase87_1', 'phase87_2', 'phase87_3', 'phase88', 'phase89', 'phase90', 'phase92', 'phase93',
   'phase94', 'phase95', 'phase100_amazon', 'phase101_amazon', 'phase102_amazon', 'phase103_amazon',
-  'phase104_amazon', 'phase105_bulk', 'phase106_bulk', 'phase108', 'phase110_amazon', 'phase111_wave5'
-];
+  'phase104_amazon', 'phase105_bulk', 'phase106_bulk', 'phase108', 'phase110_amazon', 'phase111_wave5',
+  'phase112_wave6', 'phase113_wave7'
+]);
 
 function brandFromCheck(check) {
   const byline = clean(check.byline).replace(/^(?:merk|marke|marca|brand)\s*:\s*/i, '').trim();
@@ -346,7 +353,7 @@ export function deliveryFromCheck(marketplace, check, options = {}) {
  */
 export function readEvidenceArchiveSource(options = {}) {
   const root = options.root || AMAZON_CONTINUOUS_ROOT;
-  const phases = Array.isArray(options.phases) && options.phases.length > 0 ? options.phases : ARCHIVE_PHASES;
+  const phases = Array.isArray(options.phases) && options.phases.length > 0 ? options.phases : [...ARCHIVE_PHASES];
   const maxCandidates = Number.isSafeInteger(options.maxCandidates) && options.maxCandidates > 0 ? options.maxCandidates : 10000;
   const candidates = [];
   const errors = [];

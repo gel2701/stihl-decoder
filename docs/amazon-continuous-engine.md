@@ -193,3 +193,56 @@ the registry or the overlay. Automatic activation stays off.
 - Retries back off 15 min → 30 min → 1 h → 2 h, capped at 24 h.
 - After 5 attempts without new evidence a candidate is parked until its
   evidence fingerprint changes.
+
+## Archive completeness (phase 115)
+
+Source B reads the archive phases in `ARCHIVE_PHASES`
+(`src/affiliate/AmazonContinuousSources.js`). Phase 115 added `phase112_wave6`
+and `phase113_wave7`: both files were on disk but no cycle ever read them.
+`tests/phase114_amazon_discovery_feed.test.js` now fails when an archive in
+`output/` is not registered, so a new archive cannot be skipped silently.
+
+Measured effect on the current data: those two archives contain 413 product
+checks but no candidate that passes the "exactly one canonical part number"
+rule, so the engine reads them and adds nothing. The fix removes the blind spot;
+it does not invent candidates.
+
+## Acquisition measurement (phase 115)
+
+```bash
+# Optional: give the probe the live buyable snapshot so first-link candidates are marked.
+curl -s https://www.stihldecoder.nl/api/database-monitor/buyable-parts.json -o /tmp/buyable.json
+
+PHASE115_BUYABLE_SNAPSHOT=/tmp/buyable.json node scripts/phase115_acquisition_report.mjs
+```
+
+The probe reads every source reader, evaluates every archive candidate that is
+not already an ACTIVE offer against the current registry and gates, and writes
+`output/phase115/phase115_acquisition.json`. It never writes the queue, the
+registry or the overlay and makes no network call. `--release-out=<file>`
+writes the bounded owner release described below.
+
+## Owner release 115A (phase 115)
+
+`data/affiliate/amazon_owner_release_115a.json` holds 15 measured archive
+combinations that pass every current gate but are not ACTIVE. The selection
+rule is fixed in the probe script: the candidate that gives its part the first
+buy option anywhere, the candidate that gives its part the first direct Amazon
+link, then one candidate per part ordered by the fewest existing ACTIVE offers
+(DE before NL). A title that names a quantity or a set is skipped, because the
+buyer would not receive the single part.
+
+```bash
+curl -s -X POST \
+  -H "x-admin-key: $ADMIN_AUDIT_KEY" \
+  'https://www.stihldecoder.nl/intern/amazon-continuous?action=activate-released&release=115a&approval=PHASE115-OWNER-RELEASE-2026-12-14'
+```
+
+`release=<name>` selects `data/affiliate/amazon_owner_release_<name>.json`. The
+name must match `[a-z0-9][a-z0-9_-]{0,30}`; without it the 113D document stays
+the default. The selector grants nothing by itself: the approval id in the
+request must still equal the id inside the selected document, and
+`AMAZON_OWNER_RELEASE_PATH` still overrides both.
+
+Same rules as phase 113D: every candidate is re-evaluated, the batch is capped
+at 15, the kill switch stops it, and only the runtime overlay is written.
