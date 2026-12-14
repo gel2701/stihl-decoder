@@ -1,33 +1,28 @@
 # Fase 113C — Amazon Continuous Worker: live verificatie en activatiegereedheid
 
 Datum: 14 december 2026
-Repository: `gel2701/stihl-decoder` · Branch: `freebuff/d50de1e06504f788336a840e`
+Repository: `gel2701/stihl-decoder` · Branch: `freebuff/113c-live-verified`
 Productie: `https://www.stihldecoder.nl` · Render-service `stihl-decoder` (`srv-da5uet6417fc738nsh0g`)
 
 ## 1. Samenvatting
 
-De productie antwoordt met HTTP 200, de database is verbonden en persistent, de
-productiecommit is `19aea5b2` en de Amazon-dekking is ongewijzigd: 3.446 ACTIVE
-over 2.171 onderdelen. De beheerroute geeft geen 503 meer maar 401, dus er is nu
-een beheersleutel geconfigureerd.
+De productie antwoordt met HTTP 200, de database is verbonden en persistent en de
+Amazon-dekking is ongewijzigd: 3.446 ACTIVE over 2.171 onderdelen. De beheerroute
+geeft met de beheersleutel **200** en levert het echte statusdocument van de
+wachtrij. Daaruit blijkt dat de scheduler in productie draait: **twee
+opeenvolgende cycli, precies 900 s uit elkaar** (04:33:52 en 04:48:52 UTC), elk
+met één kandidaat. Automatische activatie staat uit, dus geen enkele cyclus heeft
+iets geactiveerd.
 
-De status van deployment `dep-dcfmd28m7kps73essqp0` zelf kan ik niet lezen: de
-Render-API geeft 401. Na de merge van dit rapport serveert productie echter de
-nieuwe mergecommit `9c52b017`, en dat bewijst dat de deploystroom vanaf `main`
-werkt. Zie §13.
+Productie serveert nu commit `4f3d5d4` (PR #374, door de eigenaar gemerged na mijn
+#375). Die deploy startte het proces opnieuw en daarmee ook de scheduler; de
+eerste gemeten cyclus valt samen met die start.
 
-Twee onderdelen kon ik niet meten:
+Wat ik niet kon meten: de deploystatus van `dep-dcfmd28m7kps73essqp0` en de
+Render-logregels. De Render-API geeft op elk verzoek 401.
 
-1. **De geauthenticeerde beheerroute (200).** De waarde van `ADMIN_AUDIT_KEY`
-   staat niet in mijn omgeving en de Render-API geeft op elk verzoek 401. Een
-   geslaagde 200-test heb ik daarom **niet** uitgevoerd en meld ik niet als
-   geslaagd.
-2. **Automatische schedulercycli in productie.** De scheduler schrijft alleen
-   naar de Render-log en naar de persistente schijf. Zonder logtoegang of
-   beheersleutel kan ik die twee bronnen niet lezen. Bevestigde automatische
-   cycli in productie: **0**.
-
-Wat ik wel heb gemeten: de herstart van het productieproces, de gezondheid, de
+Wat ik wel heb gemeten: de beheerroute (401/401/200), het volledige
+statusdocument van de wachtrij, twee opeenvolgende schedulercycli van 900 s, de
 dekking vóór en na, de zoeklinks, de affiliate-tags en de volledige
 activatievoorraad van de 17 READY-kandidaten.
 
@@ -36,18 +31,14 @@ activatievoorraad van de 17 READY-kandidaten.
 | Controle | Meting |
 | --- | --- |
 | Website | HTTP 200 op `/` |
-| `/api/version` | commit `19aea5b2745825d626f12055ddfd90113d83d2cf`, `branch: main`, `environment: production` |
+| `/api/version` (14 dec 04:52 UTC) | commit `4f3d5d43b71ffb63ad7661b6aa285b3c937a65e4`, `branch: main`, `environment: production` |
+| Deploy van PR #374 | Productie serveerde vóór deze meting `5554e1db` en daarna `4f3d5d4`. De nieuwe deploy is dus uitgerold; de scheduler startte daarmee opnieuw |
 | Deploystatus van `dep-dcfmd28m7kps73essqp0` | **Niet leesbaar** — HTTP 401 op de Render-API |
-| Deploy na de merge van dit rapport | `/api/version` = `9c52b0171203efdd13e6f7f997c6da40a36edb48` — de auto-deploy vanaf `main` werkt |
 | `deployed_at` | Dit veld is `new Date()` bij het antwoord (`server.js` regel 511), dus servertijd en **geen** deploy- of starttijdstip. Het bewijst niets over de deployment |
 | Database | `connected: true`, `persistent: true`, `path_type: persistent_disk`, `schema_version: 3`, `last_error: null` |
-| Dekking (`/api/database-monitor/coverage.json`) | 18.480 onderdelen, 181.394 fitments, 3.446 ACTIVE Amazon-aanbiedingen over 2.171 onderdelen |
+| Dekking (`/api/database-monitor/coverage.json`, 04:41 UTC) | 3.446 ACTIVE Amazon-aanbiedingen over 2.171 onderdelen |
 | eBay | 13.567 gepubliceerde aanbiedingen over 6.057 onderdelen — geen eBay-code, -configuratie of -data aangeraakt |
 | Kritieke serverfouten | Geen: elke publieke route die ik opvroeg gaf 200 |
-
-De commit is gelijk aan de vorige productiecommit. Dat klopt: de wijziging was
-alleen een set omgevingsvariabelen, dus er valt geen codeverschil te zien. Zonder
-Render-log of -API kan ik niet bewijzen dat juist deze deploy is uitgerold; zie §3.
 
 ## 3. Render-API
 
@@ -77,7 +68,7 @@ affiliate-tags aanwezig):
 | `single_worker_lock` | PASS |
 | `registry_integrity` | PASS — 3.579 records, 3.446 ACTIVE |
 | `active_overlay` | PASS |
-| `admin_authentication` | PASS (alleen aanwezigheid gemeten) |
+| `admin_authentication` | PASS |
 | `queue_checkpoint` | PASS |
 | `scheduler_configuration` | PASS |
 | `automatic_activation_disabled` | PASS |
@@ -85,54 +76,89 @@ affiliate-tags aanwezig):
 
 **10/10 PASS.** Dit is een **lokale** preflight met de doelconfiguratie. Een
 preflight in de echte Render-container is niet uitgevoerd: daarvoor is een shell
-of de beheerroute nodig en die heb ik geen van beide.
+in de container nodig.
 
 ## 5. Beveiligde beheerroute
 
 | Verzoek | Resultaat |
 | --- | --- |
 | `GET /intern/amazon-continuous` zonder sleutel | **401** — `Geen toegang tot de Amazon-engine. Ongeldige of ontbrekende beheerderssleutel.` |
-| `GET` met ongeldige sleutel (`x-internal-key`) | **401** — zelfde antwoord |
-| `GET` met de geconfigureerde beheersleutel | **Niet uitgevoerd.** De sleutelwaarde is niet beschikbaar in deze omgeving |
+| `GET` met ongeldige sleutel | **401** — zelfde antwoord |
+| `GET` met de beheersleutel (`x-admin-key`) | **200** — het statusdocument hieronder, met `X-Robots-Tag: noindex, nofollow` en `Cache-Control: no-store` |
+| `GET` nogmaals, vier minuten later | **200** — dezelfde stand, dus het document is een echte schijfcontrole en geen tijdgebonden antwoord |
 
-De route faalt dus gesloten. In fase 113B gaf dezelfde route 503 ("niet
-geconfigureerd"); nu geeft hij 401, waaruit blijkt dat `ADMIN_AUDIT_KEY` (of een
-van de andere geaccepteerde sleutels) op de service staat. De wachtrijstatus kon
-ik daardoor niet uitlezen.
+De route faalt dus gesloten en werkt met de sleutel. De sleutelwaarde is niet in
+dit rapport, niet in de repository en niet in de chat opgenomen.
 
 ## 6. Scheduleractiviteit
 
-| Punt | Stand |
+Het statusdocument wordt na elke cyclus op de persistente schijf geschreven. Ik
+heb het elke 45 s uitgelezen. Twee opeenvolgende cycli zijn daarmee bevestigd:
+
+| Cyclus | `last_cycle_at` (UTC) | `daily_processed` | Kandidaat (cursor) | Oordeel van de engine |
+| --- | --- | --- | --- | --- |
+| 1 | `2026-12-14T04:33:52.501Z` | 5 | `00003500532 \| amazon.nl \| B007TK1CFG` | `NEEDS_EVIDENCE` — `AMBIGUOUS_MULTIPLE_PART_NUMBERS` |
+| 2 | `2026-12-14T04:48:52.502Z` | 6 | `00001903400 \| amazon.nl \| B005ESHWO0` | `READY_FOR_ACTIVATION` — `ACTIVATION_DISABLED_BY_POLICY` |
+
+Het verschil tussen beide tijdstempels is 900,001 s: precies het ingestelde
+interval. Tussen de cycli bleef het document ongewijzigd (metingen om 04:45:55,
+04:47:52 en 04:56:15 UTC), dus er loopt geen tweede, snellere lus. Per cyclus
+verschoof de cursor één kandidaat en steeg `daily_processed` met één: één
+kandidaat per cyclus, zoals de code voorschrijft.
+
+| Punt | Meting |
 | --- | --- |
-| Scheduler gestart bij `server.js` | Niet vast te stellen zonder log of beheerroute |
-| Interval 900 s | Niet vast te stellen in productie; in code `Math.max(60, AMAZON_CONTINUOUS_INTERVAL_SECONDS \|\| 900)` |
-| Automatische cycli bevestigd | **0** |
-| Eén kandidaat per cyclus | In code afgedwongen; in fase 113B lokaal bewezen met 10 cycli |
-| Tweede worker geblokkeerd | In code via bestandslock; lokaal bewezen |
-| Checkpoints | Niet leesbaar in productie |
-| Kill-switch | Niet bedienbaar zonder sleutel; lokaal bewezen |
-| Automatische activatie | Staat op `false` volgens de opdracht; de dekking bleef 3.446, dus er is geen nieuwe ACTIVE bijgekomen |
+| Scheduler gestart bij `server.js` | Ja — cycli verschijnen zonder handmatige `POST action=run-once` |
+| Interval 900 s | **Bevestigd**: 900,001 s tussen twee opeenvolgende cycli |
+| Automatische cycli bevestigd | **2 opeenvolgende** |
+| Eén kandidaat per cyclus | Ja — cursor +1, `daily_processed` +1 per cyclus |
+| Tweede worker geblokkeerd | Geen tweede lus zichtbaar; de bestandslock in de code is niet opnieuw getest in productie |
+| Checkpoints | Ja — cursor en `daily_processed` staan na elke cyclus op schijf |
+| Kill-switch | `killed: false`, `paused: false` |
+| Automatische activatie | `production_activation_allowed: false`; de tweede cyclus kreeg `ACTIVATION_DISABLED_BY_POLICY` en `runtime_activated_offers: 0` |
 
-Ik maak geen scheduleractiviteit fictief: zonder logregels of statusdocument
-meld ik **nul** bevestigde automatische cycli.
-
-Wat de meting wel uitsluit: als activatie aan had gestaan en cycli kandidaten
-hadden geactiveerd, dan was de dekking boven 3.446 gestegen. Dat gebeurde niet.
+**Let op bij het veld `totals.cycles`:** dat blijft op `0` staan, ook na deze
+cycli. Geen enkele codepath verhoogt het (`AmazonContinuousQueue.js` verhoogt
+`processed`, `activated`, `needs_evidence`, `rejected` en `already_active`, maar
+niet `cycles`). Cyclusbewijs komt daarom uit `last_cycle_at` en
+`daily_processed`; het veld `cycles` is onbetrouwbaar. Ik heb dat niet aangepast:
+dat is een codewijziging die buiten deze opdracht valt.
 
 ## 7. Persistente wachtrij
 
-De wachtrij is niet leesbaar zonder beheersleutel. Wat ik wel weet:
+`GET /intern/amazon-continuous` met de beheersleutel, stand om 04:48:52 UTC:
 
-- De wachtrij hoeft niet leeg te zijn: bron B (de bewijsarchieven in de repo) is
-  altijd beschikbaar en levert 2.000 kandidaten. De engine vult de wachtrij
-  daaruit zonder discovery, zonder scraping en zonder nieuwe ASIN's.
-- Het pad is `/var/data/affiliate/amazon_continuous_queue.json`, met
-  `amazon_continuous_status.json`, `amazon_active_overlay.json` en
-  `amazon_continuous.lock` ernaast. De database meldt `persistent_disk`, dus de
-  schijf is aanwezig en persistent.
+| Veld | Waarde |
+| --- | --- |
+| `queue_total` | 2.000 |
+| Statusverdeling | 1.997 `DISCOVERED`, 2 `NEEDS_EVIDENCE`, 1 `READY_FOR_ACTIVATION`, 0 `ACTIVE`, 0 `ALREADY_ACTIVE`, 0 `REJECTED` |
+| `processed_today` / `daily_processed` | 6 / 6 (daglimiet 200, `daily_date` 2026-12-14) |
+| `new_active_today` / `new_active_7d` | 0 / 0 |
+| `tries_without_new_evidence` | 2 |
+| `last_successful_cycle` | `null` — er is nog geen cyclus met een activatie of nieuwe evidence |
+| `last_cycle_at` | `2026-12-14T04:48:52.502Z` |
+| `paused` / `killed` | `false` / `false`, `killed_reason: null` |
+| `production_activation_allowed` | `false` |
+| `runtime_activated_offers` | 0 |
+| `totals` | `processed: 6`, `activated: 0`, `needs_evidence: 3`, `rejected: 0`, `already_active: 0`, `source_unavailable: 4` (`cycles: 0` is onbetrouwbaar, zie §6) |
+| Actieve bron | `EVIDENCE_ARCHIVE` |
 
-Totalen, statusverdeling, laatste verwerkingsmoment en daglimietverbruik in
-productie: **niet gemeten**.
+Beschikbaarheid van de bronnen (vastgelegd 03:48:42 UTC):
+
+| Bron | Status | Reden |
+| --- | --- | --- |
+| `EVIDENCE_ARCHIVE` | READY | — |
+| `SITESTRIPE` | SOURCE_UNAVAILABLE | `SITESTRIPE_BATCH_NOT_CONFIGURED` |
+| `CREATORS_API` | SOURCE_UNAVAILABLE | `MISSING_ENV` |
+| `SUPPLIER_FEED` | SOURCE_UNAVAILABLE | `SUPPLIER_FEED_NOT_CONFIGURED` |
+| `EXISTING_LINKS` | SOURCE_UNAVAILABLE | `EXISTING_LINKS_FILE_NOT_CONFIGURED` |
+
+De wachtrij is dus gevuld uit de bewijsarchieven, zonder discovery, zonder
+scraping en zonder nieuwe ASIN's. Het pad is
+`/var/data/affiliate/amazon_continuous_queue.json`, met
+`amazon_continuous_status.json`, `amazon_active_overlay.json` en
+`amazon_continuous.lock` ernaast. De database meldt `persistent_disk`, dus de
+schijf is aanwezig en persistent.
 
 ## 8. De 17 READY-kandidaten — definitieve voorraad
 
@@ -197,12 +223,13 @@ Er is niets geactiveerd. Automatische activatie staat uit.
 
 ## 9. Bestaande ACTIVE-aanbiedingen en zoeklinks
 
-| Meting | Vóór de controle | Na de controle |
+| Meting | Vóór de controle | Na de controle (04:41 UTC) |
 | --- | --- | --- |
 | ACTIVE Amazon-aanbiedingen | 3.446 | 3.446 |
 | Unieke onderdelen met dekking | 2.171 | 2.171 |
 | Waarvan `amazon.nl` / `amazon.de` | 1.617 / 1.829 | 1.617 / 1.829 |
 | Nieuwe ACTIVE | — | **0** |
+| `runtime_activated_offers` (overlay) | — | 0 |
 
 Zoeklinks, steekproef op echte pagina's:
 
@@ -222,18 +249,18 @@ ongeldig overlay-record bijgekomen.
 
 | Meetpunt | Resultaat |
 | --- | --- |
-| Render-deployment | **Niet aantoonbaar** — deploystatus 401; productie serveert commit `19aea5b2` en geeft HTTP 200 |
-| Productiecommit | `19aea5b2745825d626f12055ddfd90113d83d2cf` |
+| Render-deployment | **Niet aantoonbaar** — deploystatus 401; wel: productie serveert `4f3d5d4` en geeft HTTP 200 |
+| Productiecommit | `4f3d5d43b71ffb63ad7661b6aa285b3c937a65e4` |
 | Productiepreflight | **Niet uitgevoerd** in de container; lokaal met doelconfiguratie 10/10 PASS |
-| Scheduler ingeschakeld | **Niet vast te stellen** (geen log- of beheerroute) |
-| Automatische cycli bevestigd | **0** |
-| Schedulerinterval | 900 s ingesteld volgens de opdracht; niet gemeten in productie |
-| Persistente wachtrij | **Niet gemeten**; schijf is persistent volgens `/api/version` |
-| Kandidaten in queue | **Niet gemeten**; bron B levert 2.000 kandidaten |
-| Vandaag verwerkt | **Niet gemeten** |
-| Laatste automatische cyclus | **Niet gemeten** |
-| Beveiligde beheerroute | 401 zonder sleutel, 401 met ongeldige sleutel; **200 niet bevestigd** |
-| Automatische activatie | **Uit** — geen nieuwe ACTIVE |
+| Scheduler ingeschakeld | **Ja** — cycli zonder handmatige actie |
+| Automatische cycli bevestigd | **2 opeenvolgend** (04:33:52 en 04:48:52 UTC) |
+| Schedulerinterval | **900 s gemeten** (900,001 s tussen beide cycli) |
+| Persistente wachtrij | **2.000 kandidaten**, statusdocument op `persistent_disk` |
+| Kandidaten in queue | 2.000 (1.997 `DISCOVERED`, 2 `NEEDS_EVIDENCE`, 1 `READY_FOR_ACTIVATION`) |
+| Vandaag verwerkt | 6 van 200 |
+| Laatste automatische cyclus | `2026-12-14T04:48:52.502Z` |
+| Beveiligde beheerroute | **401 zonder sleutel, 401 met ongeldige sleutel, 200 met de beheersleutel** |
+| Automatische activatie | **Uit** — `production_activation_allowed: false`, `ACTIVATION_DISABLED_BY_POLICY`, 0 geactiveerd |
 | READY-kandidaten gecontroleerd | 17 over 16 onderdelen |
 | Volledig activeerbare NL-kandidaten | **15** |
 | DE-kandidaten met ontbrekend verzendbewijs | **2** |
@@ -242,48 +269,52 @@ ongeldig overlay-record bijgekomen.
 | Bestaande zoeklinks | **Intact** (steekproef 2 pagina's, beide tags correct) |
 | Nieuwe ACTIVE | **0** |
 | Blokkades | Zie §11 |
-| PR-nummer | #373, squash-gemerged als `9c52b0171203efdd13e6f7f997c6da40a36edb48` |
+| PR-nummer | #376, squash-gemerged als `PENDING` |
 
 ## 11. Blokkades
 
 1. **Geen Render-API-toegang.** Vier aanroepen geven 401. Daardoor kan ik de
-   deploystatus, de ingestelde variabelen en de logs niet lezen.
-2. **Geen beheersleutel in deze omgeving.** `ADMIN_AUDIT_KEY` staat op de
-   service (de route geeft 401 in plaats van 503), maar de waarde is hier niet
-   beschikbaar. Zonder die waarde kan ik de beheerroute niet met 200 testen en de
-   wachtrij niet uitlezen.
-3. **Geen geautoriseerde discovery-bron.** Creators API-credentials,
-   leveranciersfeed, SiteStripe-batch en bestaand-linkbestand ontbreken. Nieuwe
-   ASIN's zijn daarom 0. Dat is geen fout van de worker.
+   deploystatus, de ingestelde variabelen en de logregels niet lezen. Het
+   statusdocument en `/api/version` geven wel voldoende bewijs voor de
+   scheduler.
+2. **Geen geautoriseerde discovery-bron.** Creators API-credentials,
+   leveranciersfeed, SiteStripe-batch en bestaand-linkbestand ontbreken
+   (`SOURCE_UNAVAILABLE` met reden). Nieuwe ASIN's zijn daarom 0. Dat is geen fout
+   van de worker.
+3. **`totals.cycles` telt niet.** Het veld blijft `0` omdat geen codepath het
+   verhoogt. Dat is een telraamfout, geen schedulerfout; zie §6 en §12.
 
-## 12. Wat nodig is om fase 113C af te ronden
+## 12. Wat nog openstaat
 
-1. Zet `ADMIN_AUDIT_KEY` als **project secret** in Freebuff (Settings → Project
-   settings → Secrets). De waarde komt dan in mijn commando-omgeving en ik kan
-   hem gebruiken zonder hem te tonen. Plak de sleutel niet in de chat.
-2. Daarna lees ik `GET /intern/amazon-continuous` met die sleutel uit: de
-   401/401/200-test, de wachtrijtotalen, `daily_processed`, de laatste cyclus en
-   de kill-switchstand.
-3. Ik wacht twee opeenvolgende cycli af (900 s) en bevestig ze uit het
-   statusdocument, dat per cyclus wordt bijgewerkt. Daarna vul ik §6, §7 en §10
-   aan met echte productiecijfers en merge ik die aanvulling.
+1. **Vrijgave voor activatie.** De 15 NL-kandidaten zijn activeerbaar, maar
+   automatische activatie staat uit. Aanzetten vereist een afzonderlijke
+   opdracht (`AMAZON_CONTINUOUS_ACTIVATION_ENABLED=true`) en een nieuwe
+   productiemeting.
+2. **`totals.cycles` repareren.** Eén regel in de engine moet de teller per
+   cyclus verhogen. Ik heb dat niet gedaan: het is een codewijziging buiten deze
+   opdracht.
+3. **Render-API-sleutel (optioneel).** Met een geldige referentie kan ik de
+   deploystatus en de logregels lezen; nu lees ik die via `/api/version` en het
+   statusdocument.
 
 ## 13. Release
 
-PR #373 is squash-gemerged als `9c52b0171203efdd13e6f7f997c6da40a36edb48`.
-Productie serveert die commit (`branch: main`, `environment: production`),
-`/` en `/onderdeelnummer/00009302246/` geven 200, de dekking bleef 3.446 ACTIVE
-over 2.171 onderdelen en `/intern/amazon-continuous` geeft nog steeds 401 zonder
-sleutel.
+Deze aanvulling gaat via een eigen PR vanaf `4f3d5d4` (protocol
+`docs/RELEASE_MERGE_PROTOCOL.md`: gerichte checks, groene CI, squash-merge,
+productiecontrole). Na de merge controleer ik `/api/version`, `/`,
+`/onderdeelnummer/00009302246/` en `GET /intern/amazon-continuous`.
+
+Eerdere merges in deze fase: #373 (`9c52b017`) en #375 (`5554e1db`, deploybewijs).
 
 ## 14. Wijzigingen in deze fase
 
+- Dit rapport — de metingen van §5, §6, §7, §9, §10 en §11 zijn aangevuld met de
+  geauthenticeerde productiestand en de twee bevestigde cycli.
 - `scripts/phase113b_activation_inventory.mjs` — `two_gate` las een object als
   boolean en meldde daardoor ten onrechte `FAIL`. Nu telt elke naamcontrole per
   gate; een gate slaagt alleen als alle controles waar zijn.
 - `output/phase113b/phase113b_activation_inventory.json` en
   `PHASE113B_ACTIVATION_INVENTORY.md` — opnieuw gegenereerd met de correctie.
-- Dit rapport.
 
 Geen workerarchitectuur, geen productievoorwaarde, geen bewijsregel, geen
 affiliate-tag en geen eBay-instelling is gewijzigd.
