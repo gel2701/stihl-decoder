@@ -27,7 +27,7 @@ test.describe('Wave 9C — Repair Search Authority Pages & Guided Interactive Tr
     expect(overflow).toBe(false);
 
     await expect(page.locator('[data-guided-triage="wave9c"]')).toHaveAttribute('data-machine-drive', 'battery');
-    await page.locator('#guided-triage-form select[name="contacts"]').selectOption('dirty');
+    await page.locator('#guided-triage-form select[name="batteryCharge"]').selectOption('no');
     await expect(page.locator('#guided-triage-result')).toHaveAttribute('data-triage-status', 'prioritized');
     await expect(page.locator('#guided-triage-result')).toContainText('Vorläufige Priorisierung');
   });

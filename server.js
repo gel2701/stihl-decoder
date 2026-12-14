@@ -52,6 +52,12 @@ import { reconcileEbayStoreFromArchive, reconcileNeedsEvidenceLedgerFromArchive 
 import { getEbayOfferStorePath, getNeedsEvidenceLedgerPath, getPhase109OutputDir, resolveStorageRoot, getAmazonContinuousQueuePath, getAmazonContinuousStatusPath, getAmazonActiveOverlayPath, getCommissionLedgerPath, isPersistentStorageConfigured } from './src/affiliate/AffiliateStoragePaths.js';
 import { previewPartnerCommissionCsv, importPartnerCommissionCsv, summarizeCommissionLedger } from './src/analytics/PartnerRevenueLedger.js';
 import { renderAdminRevenueImportAuthGateHtml, renderAdminRevenueImportHtml } from './src/components/AdminRevenueImportTemplate.js';
+import {
+  ensureAndReconcileFieldObservations,
+  enqueueFieldObservation,
+  listSerialVerificationQueue,
+  verifySerialObservationOfficially
+} from './src/serial/SerialVerificationPipeline.js';
 
 // Phase 96: proven eBay offers are committed to data/affiliate/ebay_offers.json,
 // while the site reads the persistent store. Add the committed ACTIVE offers to
@@ -184,11 +190,16 @@ try {
   console.error('⚠️ Could not load verified_technical_specifications_registry.json:', err.message);
 }
 
+ensureAndReconcileFieldObservations(getDatabaseConnection(), database?.official_serial_anchors || null).catch(() => {});
+
 const MIME_TYPES = {
   '.html': 'text/html; charset=UTF-8',
   '.css': 'text/css',
-  '.js': 'text/javascript',
+  '.js': 'text/javascript; charset=UTF-8',
+  '.mjs': 'text/javascript; charset=UTF-8',
   '.json': 'application/json',
+  '.wasm': 'application/wasm',
+  '.gz': 'application/gzip',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.svg': 'image/svg+xml',
@@ -235,6 +246,26 @@ const PUBLIC_EXACT_FILES = new Set([
   '/src/passport/PassportMaintenanceIntelligence.js',
   '/src/passport/PurchaseProofParser.js',
   '/src/utils/qrCode.js'
+]);
+
+const PUBLIC_VENDOR_FILE_MAP = new Map([
+  ['/vendor/pdfjs/pdf.min.mjs', path.join(__dirname, 'node_modules/pdfjs-dist/build/pdf.min.mjs')],
+  ['/vendor/pdfjs/pdf.worker.min.mjs', path.join(__dirname, 'node_modules/pdfjs-dist/build/pdf.worker.min.mjs')],
+  ['/vendor/tesseract/tesseract.esm.min.js', path.join(__dirname, 'node_modules/tesseract.js/dist/tesseract.esm.min.js')],
+  ['/vendor/tesseract/worker.min.js', path.join(__dirname, 'node_modules/tesseract.js/dist/worker.min.js')],
+  ['/vendor/tesseract/core/tesseract-core.wasm.js', path.join(__dirname, 'node_modules/tesseract.js-core/tesseract-core.wasm.js')],
+  ['/vendor/tesseract/core/tesseract-core.wasm', path.join(__dirname, 'node_modules/tesseract.js-core/tesseract-core.wasm')],
+  ['/vendor/tesseract/core/tesseract-core-lstm.wasm.js', path.join(__dirname, 'node_modules/tesseract.js-core/tesseract-core-lstm.wasm.js')],
+  ['/vendor/tesseract/core/tesseract-core-lstm.wasm', path.join(__dirname, 'node_modules/tesseract.js-core/tesseract-core-lstm.wasm')],
+  ['/vendor/tesseract/core/tesseract-core-simd.wasm.js', path.join(__dirname, 'node_modules/tesseract.js-core/tesseract-core-simd.wasm.js')],
+  ['/vendor/tesseract/core/tesseract-core-simd.wasm', path.join(__dirname, 'node_modules/tesseract.js-core/tesseract-core-simd.wasm')],
+  ['/vendor/tesseract/core/tesseract-core-simd-lstm.wasm.js', path.join(__dirname, 'node_modules/tesseract.js-core/tesseract-core-simd-lstm.wasm.js')],
+  ['/vendor/tesseract/core/tesseract-core-simd-lstm.wasm', path.join(__dirname, 'node_modules/tesseract.js-core/tesseract-core-simd-lstm.wasm')],
+  ['/vendor/tesseract/core/tesseract-core-relaxedsimd.wasm.js', path.join(__dirname, 'node_modules/tesseract.js-core/tesseract-core-relaxedsimd.wasm.js')],
+  ['/vendor/tesseract/core/tesseract-core-relaxedsimd.wasm', path.join(__dirname, 'node_modules/tesseract.js-core/tesseract-core-relaxedsimd.wasm')],
+  ['/vendor/tesseract/core/tesseract-core-relaxedsimd-lstm.wasm.js', path.join(__dirname, 'node_modules/tesseract.js-core/tesseract-core-relaxedsimd-lstm.wasm.js')],
+  ['/vendor/tesseract/core/tesseract-core-relaxedsimd-lstm.wasm', path.join(__dirname, 'node_modules/tesseract.js-core/tesseract-core-relaxedsimd-lstm.wasm')],
+  ['/vendor/tesseract/lang/eng.traineddata.gz', path.join(__dirname, 'node_modules/@tesseract.js-data/eng/4.0.0/eng.traineddata.gz')]
 ]);
 
 const rateLimitMap = new Map();
@@ -869,7 +900,39 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // 5b. REST API: POST /api/field-observation (Phase 38C)
+  // 5a-extra. Lazy Serial Anchor Lookup API for NL/DE Machine Passport Performance (Wave 9F)
+  if (pathname === '/api/passport/serial-lookup' && req.method === 'GET') {
+    const rawSerial = urlObj.searchParams.get('serial') || '';
+    const cleanSerial = String(rawSerial).trim().replace(/[^a-zA-Z0-9]/g, '');
+    if (!cleanSerial || cleanSerial.length < 8 || cleanSerial.length > 15) {
+      res.writeHead(400, {
+        'Content-Type': 'application/json; charset=UTF-8',
+        'X-Robots-Tag': 'noindex, nofollow'
+      });
+      res.end(JSON.stringify({ success: false, error: 'INVALID_SERIAL' }));
+      return;
+    }
+
+    const anchors = Array.isArray(database?.official_serial_anchors) ? database.official_serial_anchors : [];
+    const matchedAnchor = anchors.find((a) => a && String(a.serial_number || '').replace(/[^a-zA-Z0-9]/g, '') === cleanSerial) || null;
+    const decodeResult = decodeStihlCode(cleanSerial, database);
+
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=UTF-8',
+      'Cache-Control': 'public, max-age=300, stale-while-revalidate=3600',
+      'X-Robots-Tag': 'noindex, nofollow'
+    });
+    res.end(JSON.stringify({
+      ...decodeResult,
+      success: true,
+      cleaned: cleanSerial,
+      official_serial_anchors: matchedAnchor ? [matchedAnchor] : [],
+      factory_codes: database?.factory_codes || {}
+    }));
+    return;
+  }
+
+  // 5b. REST API: POST /api/field-observation (Phase 38C + Wave 9F Pipeline)
   if (pathname === '/api/field-observation') {
     if (req.method !== 'POST') {
       res.writeHead(405, { 'Content-Type': 'application/json' });
@@ -892,112 +955,31 @@ const server = http.createServer(async (req, res) => {
     const bodyObj = await readJsonBody(req, res);
     if (bodyObj === null) return;
 
-    if (bodyObj.consent !== true) {
-      res.writeHead(400, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ success: false, error: 'CONSENT_REQUIRED' }));
-      return;
-    }
-
-    const rawSerial = typeof bodyObj.serial === 'string' ? bodyObj.serial.trim() : '';
-    const cleanSerial = rawSerial.replace(/[^a-zA-Z0-9]/g, '');
-    if (!cleanSerial || cleanSerial.length < 8 || cleanSerial.length > 15) {
-      res.writeHead(400, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ success: false, error: 'INVALID_SERIAL' }));
-      return;
-    }
-
-    const rawReportedModel = typeof bodyObj.reportedModel === 'string' ? bodyObj.reportedModel.trim() : '';
-    if (!rawReportedModel || rawReportedModel.length > 80) {
-      res.writeHead(400, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ success: false, error: 'INVALID_MODEL_INPUT' }));
-      return;
-    }
-
-    const VALID_SOURCES = new Set(['TYPEPLATE', 'MODEL_STICKER', 'OWNER_MANUAL', 'PURCHASE_DOCUMENT', 'OWNER_KNOWLEDGE', 'OTHER']);
-    const observationSource = typeof bodyObj.observationSource === 'string' ? bodyObj.observationSource.trim().toUpperCase() : '';
-    if (!VALID_SOURCES.has(observationSource)) {
-      res.writeHead(400, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ success: false, error: 'INVALID_SOURCE' }));
-      return;
-    }
-
-    const rawMatchedSlug = typeof bodyObj.matchedModelSlug === 'string' ? bodyObj.matchedModelSlug.trim().toLowerCase() : '';
-    let matchedModelSlug = null;
-    let matchedModelName = null;
-    if (rawMatchedSlug) {
-      const allIdentities = buildSearchableIdentities(database);
-      const found = allIdentities.find((id) => id.slug === rawMatchedSlug || id.slug.replace(/^stihl-/, '') === rawMatchedSlug);
-      if (found) {
-        matchedModelSlug = found.slug;
-        matchedModelName = found.model_name;
-      }
-    }
-
-    const userReportedModelNormalized = normalizeSearchQuery(rawReportedModel);
-
-    // Server-side recomputation (Point 21)
-    const decodeResult = decodeStihlCode(cleanSerial, database);
-    const decoderIdentityStatus = decodeResult.modelIdentityStatus || 'UNKNOWN';
-    const decoderPredictedSeries = decodeResult.probableModelSeries || decodeResult.model || null;
-    const decoderCandidateSlugsJson = JSON.stringify(decodeResult.modelAssist?.candidates?.map((c) => c.slug) || []);
-
-    const serialHash = crypto.createHash('sha256').update(cleanSerial).digest('hex');
-    const dedupeTarget = matchedModelSlug || userReportedModelNormalized;
-    const dedupeKey = crypto.createHash('sha256').update(`${serialHash}:${dedupeTarget}`).digest('hex');
-    const observationId = crypto.randomUUID ? crypto.randomUUID() : crypto.randomBytes(16).toString('hex');
-
     try {
       const db = getDatabaseConnection();
-      if (!db) {
-        res.writeHead(500, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ success: false, error: 'SERVICE_UNAVAILABLE' }));
+      const result = await enqueueFieldObservation({ db, database, payload: bodyObj });
+      if (!result.ok) {
+        res.writeHead(result.statusCode || 400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+          success: false,
+          error: result.error,
+          ...(result.message ? { message: result.message } : {})
+        }));
         return;
       }
 
-      const stmt = `INSERT INTO field_observations (
-        observation_id, dedupe_key, serial_normalized, serial_hash,
-        decoder_identity_status, decoder_predicted_series, decoder_candidate_slugs_json,
-        user_reported_model_raw, user_reported_model_normalized,
-        matched_model_slug, matched_model_name, observation_source,
-        verification_status, consent_version
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'PENDING', 'v1');`;
-
-      db.run(stmt, [
-        observationId,
-        dedupeKey,
-        cleanSerial,
-        serialHash,
-        decoderIdentityStatus,
-        decoderPredictedSeries,
-        decoderCandidateSlugsJson,
-        rawReportedModel,
-        userReportedModelNormalized,
-        matchedModelSlug,
-        matchedModelName,
-        observationSource
-      ], function(err) {
-        if (err) {
-          if (err.message && (err.message.includes('UNIQUE constraint failed') || err.message.includes('dedupe_key'))) {
-            res.writeHead(200, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({
-              success: true,
-              status: 'PENDING',
-              already_received: true
-            }));
-            return;
-          }
-          res.writeHead(500, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ success: false, error: 'SERVICE_UNAVAILABLE' }));
-          return;
-        }
-
-        res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({
-          success: true,
-          status: 'PENDING',
-          already_received: false
-        }));
-      });
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({
+        success: true,
+        status: result.pipelineStatus,
+        pipelineStatus: result.pipelineStatus,
+        observationId: result.observationId,
+        officialSerialVerified: result.officialSerialVerified,
+        conflictDetected: Boolean(result.conflictDetected),
+        already_received: Boolean(result.duplicate),
+        duplicate: Boolean(result.duplicate),
+        purchaseYearSeparateFromBuildYear: true
+      }));
     } catch (dbErr) {
       res.writeHead(500, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ success: false, error: 'SERVICE_UNAVAILABLE' }));
@@ -2237,6 +2219,66 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // 9f. Protected Admin Serial Verification Workqueue (Wave 9F)
+  if (
+    normalizedInternalPath === '/api/admin/serial-queue' ||
+    normalizedInternalPath === '/api/admin/serial-queue/verify'
+  ) {
+    const expectedKey = process.env.INTERNAL_DASHBOARD_KEY || process.env.ADMIN_AUDIT_KEY || process.env.ADMIN_KEY || '';
+    const authHeader = req.headers['authorization'] || '';
+    const bearerKey = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : null;
+    const headerKey = req.headers['x-admin-key'] || req.headers['x-dashboard-key'] || null;
+    const providedKey = headerKey || bearerKey || '';
+    const noStoreHeaders = {
+      'Content-Type': 'application/json; charset=UTF-8',
+      'X-Robots-Tag': 'noindex, nofollow',
+      'Cache-Control': 'no-store, no-cache, must-revalidate'
+    };
+
+    if (!expectedKey) {
+      res.writeHead(503, noStoreHeaders);
+      res.end(JSON.stringify({ error: 'Beheerderstoegang tot serienummer-werkvoorraad is niet geconfigureerd op deze server.' }));
+      return;
+    }
+
+    if (!providedKey || !timingSafeEqual(providedKey, expectedKey)) {
+      res.writeHead(401, noStoreHeaders);
+      res.end(JSON.stringify({ error: 'Geen toegang tot serienummer-werkvoorraad.' }));
+      return;
+    }
+
+    const db = getDatabaseConnection();
+    if (normalizedInternalPath === '/api/admin/serial-queue' && req.method === 'GET') {
+      const statusFilter = urlObj.searchParams.get('status') || null;
+      const limit = Number(urlObj.searchParams.get('limit') || 100);
+      const queue = await listSerialVerificationQueue(db, { status: statusFilter, limit });
+      res.writeHead(200, noStoreHeaders);
+      res.end(JSON.stringify({ ok: true, ...queue }));
+      return;
+    }
+
+    if (normalizedInternalPath === '/api/admin/serial-queue/verify' && req.method === 'POST') {
+      const bodyObj = await readJsonBody(req, res);
+      if (bodyObj === null) return;
+      const outcome = await verifySerialObservationOfficially({
+        db,
+        observationId: bodyObj.observationId,
+        officialSource: bodyObj.officialSource,
+        promotedReference: bodyObj.promotedReference,
+        officialModelSlug: bodyObj.officialModelSlug || null,
+        verifiedBuildYear: bodyObj.verifiedBuildYear ?? null,
+        note: bodyObj.note || null
+      });
+      res.writeHead(outcome.statusCode || (outcome.ok ? 200 : 400), noStoreHeaders);
+      res.end(JSON.stringify(outcome));
+      return;
+    }
+
+    res.writeHead(405, noStoreHeaders);
+    res.end(JSON.stringify({ error: 'Methode niet toegestaan.' }));
+    return;
+  }
+
   // 10. 301 Permanent Redirect for Legacy Routes (/modellen/* -> /:category/:slug/)
   if (pathname.startsWith('/modellen')) {
     const parts = pathname.split('/').filter(Boolean);
@@ -3000,6 +3042,10 @@ function resolveStaticFilePath(pathname) {
 
   if (PUBLIC_EXACT_FILES.has(pathname)) {
     return path.resolve(path.join(__dirname, `.${pathname}`));
+  }
+
+  if (PUBLIC_VENDOR_FILE_MAP.has(pathname)) {
+    return PUBLIC_VENDOR_FILE_MAP.get(pathname);
   }
 
   const normalizedPath = pathname.replace(/^\//, '');
