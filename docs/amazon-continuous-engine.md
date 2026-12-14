@@ -246,3 +246,46 @@ request must still equal the id inside the selected document, and
 
 Same rules as phase 113D: every candidate is re-evaluated, the batch is capped
 at 15, the kill switch stops it, and only the runtime overlay is written.
+
+## Owner releases 115B (phase 115B)
+
+`scripts/phase115b_release_plan.mjs` turns the rest of the measured stock into
+bounded owner releases of at most 15 candidates, each with its own approval id
+(`PHASE115B-OWNER-RELEASE-2026-12-14-B1` …). The documents are written only for
+candidates that pass every current gate. The planner withdraws a `115b*`
+document that no longer holds a passing candidate, so no dead release stays in
+the repository.
+
+It reads the Phase 115 measurement, every committed release document, the
+evidence archive and a snapshot of the live buyable parts. Priority comes from
+that snapshot: `A` = the part has no buy option at all, `B` = eBay only,
+`C1` = the part has an Amazon link on the other marketplace only, `C2` = the
+part already has this marketplace. OEM before aftermarket, NL before DE.
+
+For a part-ASIN-marketplace key the planner uses the recorded archive check with
+the most complete delivery and brand proof.
+
+**Measured outcome on 14 December 2026: no document was written.** Wave 10C
+merged the same day and activates only on `independent_evidence_scope =
+ASIN_PART_RELATION`. The source ledger (`data/sources/ghs_stihl_source_ledger.json`,
+16,522 records) names no ASIN, so every archive candidate gets `PART_ONLY`. All
+79 remaining combinations therefore fail closed with
+`INDEPENDENT_EVIDENCE_SCOPE_UNKNOWN` or an earlier missing fact. The planner now
+reports the scope counts in `output/phase115b/phase115b_plan.json` under
+`evidence_policy`, so the wall is visible instead of appearing as a silent empty
+release. New ASIN-level evidence is the only way through; nothing in the release
+path was loosened.
+
+```bash
+curl -s https://www.stihldecoder.nl/api/database-monitor/buyable-parts.json -o output/phase115b/production_buyable_parts.json
+node scripts/phase115b_release_plan.mjs
+node scripts/phase115b_evidence_gaps.mjs
+
+# Per release: dry run first, then the real activation.
+curl -s -X POST -H "x-admin-key: $ADMIN_AUDIT_KEY" \
+  'https://www.stihldecoder.nl/intern/amazon-continuous?action=activate-released&release=115b1&approval=PHASE115B-OWNER-RELEASE-2026-12-14-B1&dry_run=true'
+```
+
+`scripts/phase115b_evidence_gaps.mjs` measures how many keys hold a later check
+with a delivery or brand fact, and how many of those turn a blocked combination
+into a ready one. Both scripts read only.

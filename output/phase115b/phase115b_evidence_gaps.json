@@ -1,0 +1,1259 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "115b",
+  "generated_at": "2026-12-14T18:05:32.238Z",
+  "policies": {
+    "reads_only": true,
+    "network_calls": 0,
+    "invented_evidence": false
+  },
+  "production_snapshot": "output/phase115b/production_buyable_parts.json",
+  "archive_keys": 9023,
+  "keys_with_multiple_checks": 1063,
+  "keys_with_recoverable_delivery_fact": 690,
+  "keys_that_flip_to_ready": 29,
+  "uncovered_parts_that_flip": 0,
+  "recoverable_sample": [
+    {
+      "key": "11410071002|amazon.de|B00Q32NAJW",
+      "part_number": "11410071002",
+      "marketplace": "amazon.de",
+      "asin": "B00Q32NAJW",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_2",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bez",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": [
+        "MISSING_BRAND"
+      ]
+    },
+    {
+      "key": "11226480403|amazon.de|B08TRMP9DS",
+      "part_number": "11226480403",
+      "marketplace": "amazon.de",
+      "asin": "B08TRMP9DS",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_2",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bez",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": [
+        "MISSING_BRAND"
+      ]
+    },
+    {
+      "key": "41341900601|amazon.nl|B092RDNBV1",
+      "part_number": "41341900601",
+      "marketplace": "amazon.nl",
+      "asin": "B092RDNBV1",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "€ 9,20 bezorging 28 november - 3 december. Gegevens | € 9,20 bezorging 28 november - 3 december. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": [
+        "BRAND_NOT_VERIFIABLE"
+      ]
+    },
+    {
+      "key": "41344001200|amazon.nl|B07RKNKBQL",
+      "part_number": "41344001200",
+      "marketplace": "amazon.nl",
+      "asin": "B07RKNKBQL",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "€ 12,82 bezorging 30 november - 4 december. Gegevens | € 12,82 bezorging 30 november - 4 december. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": [
+        "BRAND_NOT_VERIFIABLE"
+      ]
+    },
+    {
+      "key": "41344001200|amazon.nl|B082F7WPQ7",
+      "part_number": "41344001200",
+      "marketplace": "amazon.nl",
+      "asin": "B082F7WPQ7",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "€ 3,58 bezorging 3 - 8 december. Gegevens | € 3,58 bezorging 3 - 8 december. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": [
+        "BRAND_NOT_VERIFIABLE"
+      ]
+    },
+    {
+      "key": "41341900601|amazon.nl|B0C72FC94G",
+      "part_number": "41341900601",
+      "marketplace": "amazon.nl",
+      "asin": "B0C72FC94G",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "GRATIS bezorging 3 - 8 december. Gegevens | GRATIS bezorging 3 - 8 december. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": [
+        "BRAND_NOT_VERIFIABLE"
+      ]
+    },
+    {
+      "key": "41341400652|amazon.nl|B0GLFVNLLP",
+      "part_number": "41341400652",
+      "marketplace": "amazon.nl",
+      "asin": "B0GLFVNLLP",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "€ 7,46 bezorging 7 - 11 december. Gegevens | € 7,46 bezorging 7 - 11 december. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": [
+        "BRAND_NOT_VERIFIABLE"
+      ]
+    },
+    {
+      "key": "41347903200|amazon.nl|B0HMLB2F3B",
+      "part_number": "41347903200",
+      "marketplace": "amazon.nl",
+      "asin": "B0HMLB2F3B",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "€ 7,99 bezorging 30 november - 4 december. Gegevens | € 7,99 bezorging 30 november - 4 december. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": [
+        "BRAND_NOT_VERIFIABLE"
+      ]
+    },
+    {
+      "key": "41370343000|amazon.nl|B079D5C89X",
+      "part_number": "41370343000",
+      "marketplace": "amazon.nl",
+      "asin": "B079D5C89X",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "€ 12,48 bezorging 4 - 9 december. Gegevens | € 12,48 bezorging 4 - 9 december. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": [
+        "BRAND_NOT_VERIFIABLE"
+      ]
+    },
+    {
+      "key": "41370343000|amazon.nl|B079DBYWX8",
+      "part_number": "41370343000",
+      "marketplace": "amazon.nl",
+      "asin": "B079DBYWX8",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "€ 12,25 bezorging 4 - 9 december. Gegevens | € 12,25 bezorging 4 - 9 december. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": [
+        "BRAND_NOT_VERIFIABLE"
+      ]
+    },
+    {
+      "key": "41371901100|amazon.nl|B007TK0O9Q",
+      "part_number": "41371901100",
+      "marketplace": "amazon.nl",
+      "asin": "B007TK0O9Q",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "€ 15,14 bezorging 26 - 28 november. Gegevens | € 15,14 bezorging 26 - 28 november. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "41400300401|amazon.nl|B0G7DTXKDJ",
+      "part_number": "41400300401",
+      "marketplace": "amazon.nl",
+      "asin": "B0G7DTXKDJ",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "€ 0,38 bezorging 5 - 10 december. Gegevens | € 0,38 bezorging 5 - 10 december. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": [
+        "BRAND_NOT_VERIFIABLE"
+      ]
+    },
+    {
+      "key": "41441602904|amazon.nl|B07RCF2D2C",
+      "part_number": "41441602904",
+      "marketplace": "amazon.nl",
+      "asin": "B07RCF2D2C",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "€ 9,33 bezorging 28 november - 3 december. Gegevens | € 9,33 bezorging 28 november - 3 december. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "AMBIGUOUS_MULTIPLE_PART_NUMBERS"
+      ],
+      "reasons_with": [
+        "AMBIGUOUS_MULTIPLE_PART_NUMBERS"
+      ]
+    },
+    {
+      "key": "41440292301|amazon.nl|B0HLDVJRTR",
+      "part_number": "41440292301",
+      "marketplace": "amazon.nl",
+      "asin": "B0HLDVJRTR",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "€ 7,99 bezorging 30 november - 4 december. Gegevens | € 7,99 bezorging 30 november - 4 december. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": [
+        "BRAND_NOT_VERIFIABLE"
+      ]
+    },
+    {
+      "key": "42241900600|amazon.nl|B09BQFKCH4",
+      "part_number": "42241900600",
+      "marketplace": "amazon.nl",
+      "asin": "B09BQFKCH4",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "€ 3,07 bezorging 7 - 11 december. Gegevens | € 3,07 bezorging 7 - 11 december. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": [
+        "BRAND_NOT_VERIFIABLE"
+      ]
+    },
+    {
+      "key": "42281200601|amazon.nl|B0HQBV2DZF",
+      "part_number": "42281200601",
+      "marketplace": "amazon.nl",
+      "asin": "B0HQBV2DZF",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "€3 bezorging 7 - 11 december. Gegevens | €3 bezorging 7 - 11 december. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": [
+        "BRAND_NOT_VERIFIABLE"
+      ]
+    },
+    {
+      "key": "42281200601|amazon.nl|B0HKV2Z967",
+      "part_number": "42281200601",
+      "marketplace": "amazon.nl",
+      "asin": "B0HKV2Z967",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "€3 bezorging 7 - 11 december. Gegevens | €3 bezorging 7 - 11 december. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": [
+        "BRAND_NOT_VERIFIABLE"
+      ]
+    },
+    {
+      "key": "42281900600|amazon.nl|B0DC6JMYZ7",
+      "part_number": "42281900600",
+      "marketplace": "amazon.nl",
+      "asin": "B0DC6JMYZ7",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "GRATIS bezorging donderdag, 19 november bij je eerste bestelling. Bestel binnen 1 u 15 m | GRATIS bezorging donderdag, 19 november bij je eerste bestelling. Bestel binnen 1 u 15 m | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": [
+        "BRAND_NOT_VERIFIABLE"
+      ]
+    },
+    {
+      "key": "42287910101|amazon.nl|B007TK0XEM",
+      "part_number": "42287910101",
+      "marketplace": "amazon.nl",
+      "asin": "B007TK0XEM",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "€18 bezorging 24 - 26 november. Gegevens | €18 bezorging 24 - 26 november. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "42287106050|amazon.nl|B007TK0XGK",
+      "part_number": "42287106050",
+      "marketplace": "amazon.nl",
+      "asin": "B007TK0XGK",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "€ 17,29 bezorging 27 - 30 november. Gegevens | € 17,29 bezorging 27 - 30 november. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": [
+        "PACKAGE_QUANTITY_MISMATCH: Product description indicates a multi-pack, but candidate package_quantity is 1."
+      ]
+    },
+    {
+      "key": "42371900600|amazon.nl|B0D2HDCTML",
+      "part_number": "42371900600",
+      "marketplace": "amazon.nl",
+      "asin": "B0D2HDCTML",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "GRATIS bezorging donderdag, 19 november bij je eerste bestelling. Bestel binnen 1 u 15 m | GRATIS bezorging donderdag, 19 november bij je eerste bestelling. Bestel binnen 1 u 15 m | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": [
+        "BRAND_NOT_VERIFIABLE"
+      ]
+    },
+    {
+      "key": "42371900600|amazon.nl|B0FHB96PX3",
+      "part_number": "42371900600",
+      "marketplace": "amazon.nl",
+      "asin": "B0FHB96PX3",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "GRATIS bezorging zondag, 22 november bij je eerste bestelling. Bestel binnen 1 u 15 m | GRATIS bezorging zondag, 22 november bij je eerste bestelling. Bestel binnen 1 u 15 m | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "42384001307|amazon.nl|B0F3HW4X7Q",
+      "part_number": "42384001307",
+      "marketplace": "amazon.nl",
+      "asin": "B0F3HW4X7Q",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "GRATIS bezorging donderdag, 26 november bij je eerste bestelling Of snelste bezorging woensdag, 25 november. Bestel binnen 14 u 47 m | GRATIS bezorging donderdag, 26 november bij je eerste bestelling ",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "AMBIGUOUS_MULTIPLE_PART_NUMBERS"
+      ],
+      "reasons_with": [
+        "AMBIGUOUS_MULTIPLE_PART_NUMBERS"
+      ]
+    },
+    {
+      "key": "42411200606|amazon.nl|B0F4YFQJJR",
+      "part_number": "42411200606",
+      "marketplace": "amazon.nl",
+      "asin": "B0F4YFQJJR",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "GRATIS bezorging donderdag, 19 november. Bestel binnen 1 u 15 m | GRATIS bezorging donderdag, 19 november. Bestel binnen 1 u 15 m | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": [
+        "BRAND_NOT_VERIFIABLE"
+      ]
+    },
+    {
+      "key": "42411404404|amazon.nl|B0HLBCD3W6",
+      "part_number": "42411404404",
+      "marketplace": "amazon.nl",
+      "asin": "B0HLBCD3W6",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "€ 11,20 bezorging 30 november - 4 december. Gegevens | € 11,20 bezorging 30 november - 4 december. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": [
+        "BRAND_NOT_VERIFIABLE"
+      ]
+    },
+    {
+      "key": "42820300404|amazon.nl|B0H3ZW37T3",
+      "part_number": "42820300404",
+      "marketplace": "amazon.nl",
+      "asin": "B0H3ZW37T3",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "€ 4,88 bezorging 3 - 8 december. Gegevens | € 4,88 bezorging 3 - 8 december. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "AMBIGUOUS_KIT_OR_ASSEMBLY:REPAIR_KIT"
+      ],
+      "reasons_with": [
+        "AMBIGUOUS_KIT_OR_ASSEMBLY:REPAIR_KIT"
+      ]
+    },
+    {
+      "key": "42821900600|amazon.nl|B0C5786MG2",
+      "part_number": "42821900600",
+      "marketplace": "amazon.nl",
+      "asin": "B0C5786MG2",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "GRATIS bezorging 3 - 8 december. Gegevens | GRATIS bezorging 3 - 8 december. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": [
+        "BRAND_NOT_VERIFIABLE"
+      ]
+    },
+    {
+      "key": "42821200611|amazon.nl|B0DFQGTCXC",
+      "part_number": "42821200611",
+      "marketplace": "amazon.nl",
+      "asin": "B0DFQGTCXC",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase90",
+      "recovered_evidence": "GRATIS bezorging 4 - 9 december. Gegevens | GRATIS bezorging 4 - 9 december. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "AMBIGUOUS_MULTIPLE_PART_NUMBERS"
+      ],
+      "reasons_with": [
+        "AMBIGUOUS_MULTIPLE_PART_NUMBERS"
+      ]
+    },
+    {
+      "key": "42821900600|amazon.nl|B01HGPHT6Y",
+      "part_number": "42821900600",
+      "marketplace": "amazon.nl",
+      "asin": "B01HGPHT6Y",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "GRATIS bezorging 23 - 25 november. Gegevens | GRATIS bezorging 23 - 25 november. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "42830071700|amazon.nl|B0DSHC3VS1",
+      "part_number": "42830071700",
+      "marketplace": "amazon.nl",
+      "asin": "B0DSHC3VS1",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "GRATIS bezorging vrijdag, 20 november bij je eerste bestelling. Bestel binnen 1 u 15 m Of snelste bezorging op z'n vroegst op vrijdag, 20 november, 10:00 - 18:00 | GRATIS bezorging vrijdag, 20 novembe",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": [
+        "BRAND_NOT_VERIFIABLE"
+      ]
+    },
+    {
+      "key": "42830071700|amazon.nl|B0DJSHSW8Q",
+      "part_number": "42830071700",
+      "marketplace": "amazon.nl",
+      "asin": "B0DJSHSW8Q",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "€ 13,31 bezorging 30 november - 4 december. Gegevens | € 13,31 bezorging 30 november - 4 december. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "AMBIGUOUS_KIT_OR_ASSEMBLY:REPAIR_KIT"
+      ],
+      "reasons_with": [
+        "AMBIGUOUS_KIT_OR_ASSEMBLY:REPAIR_KIT"
+      ]
+    },
+    {
+      "key": "95129332380|amazon.nl|B0F32BV546",
+      "part_number": "95129332380",
+      "marketplace": "amazon.nl",
+      "asin": "B0F32BV546",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "€5 bezorging woensdag, 2 december. Gegevens | €5 bezorging woensdag, 2 december. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": [
+        "BRAND_NOT_VERIFIABLE"
+      ]
+    },
+    {
+      "key": "42281602901|amazon.nl|B007TK0WEI",
+      "part_number": "42281602901",
+      "marketplace": "amazon.nl",
+      "asin": "B007TK0WEI",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "56050071029|amazon.nl|B002YT2UUS",
+      "part_number": "56050071029",
+      "marketplace": "amazon.nl",
+      "asin": "B002YT2UUS",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "56050071028|amazon.nl|B002YSZ2WW",
+      "part_number": "56050071028",
+      "marketplace": "amazon.nl",
+      "asin": "B002YSZ2WW",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "42824001200|amazon.nl|B0GW5Y5L8B",
+      "part_number": "42824001200",
+      "marketplace": "amazon.nl",
+      "asin": "B0GW5Y5L8B",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "€ 0,20 bezorging 9 - 14 december. Gegevens | € 0,20 bezorging 9 - 14 december. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": [
+        "BRAND_NOT_VERIFIABLE"
+      ]
+    },
+    {
+      "key": "11280802104|amazon.nl|B08KGPJM57",
+      "part_number": "11280802104",
+      "marketplace": "amazon.nl",
+      "asin": "B08KGPJM57",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase92",
+      "recovered_evidence": "€6 bezorging 25 - 26 november. Gegevens | €6 bezorging 25 - 26 november. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": [
+        "BRAND_NOT_VERIFIABLE"
+      ]
+    },
+    {
+      "key": "41404001308|amazon.nl|B0B17TW28R",
+      "part_number": "41404001308",
+      "marketplace": "amazon.nl",
+      "asin": "B0B17TW28R",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase90",
+      "recovered_evidence": "GRATIS bezorging vrijdag, 20 november bij je eerste bestelling Of snelste bezorging morgen, 18 november. Bestel binnen 6 m | GRATIS bezorging vrijdag, 20 november bij je eerste bestelling Of snelste b",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": [
+        "BRAND_NOT_VERIFIABLE"
+      ]
+    },
+    {
+      "key": "11284001211|amazon.nl|B0GWJYBJQ6",
+      "part_number": "11284001211",
+      "marketplace": "amazon.nl",
+      "asin": "B0GWJYBJQ6",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "GRATIS bezorging 2 - 7 december. Gegevens | GRATIS bezorging 2 - 7 december. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": [
+        "BRAND_NOT_VERIFIABLE"
+      ]
+    },
+    {
+      "key": "42280300407|amazon.nl|B0GKQ222MX",
+      "part_number": "42280300407",
+      "marketplace": "amazon.nl",
+      "asin": "B0GKQ222MX",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "€ 0,20 bezorging 9 - 14 december. Gegevens | € 0,20 bezorging 9 - 14 december. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "NEEDS_EVIDENCE",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": [
+        "BRAND_NOT_VERIFIABLE"
+      ]
+    }
+  ],
+  "flips": [
+    {
+      "key": "41371901100|amazon.nl|B007TK0O9Q",
+      "part_number": "41371901100",
+      "marketplace": "amazon.nl",
+      "asin": "B007TK0O9Q",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "€ 15,14 bezorging 26 - 28 november. Gegevens | € 15,14 bezorging 26 - 28 november. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "42287910101|amazon.nl|B007TK0XEM",
+      "part_number": "42287910101",
+      "marketplace": "amazon.nl",
+      "asin": "B007TK0XEM",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "€18 bezorging 24 - 26 november. Gegevens | €18 bezorging 24 - 26 november. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "42371900600|amazon.nl|B0FHB96PX3",
+      "part_number": "42371900600",
+      "marketplace": "amazon.nl",
+      "asin": "B0FHB96PX3",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "GRATIS bezorging zondag, 22 november bij je eerste bestelling. Bestel binnen 1 u 15 m | GRATIS bezorging zondag, 22 november bij je eerste bestelling. Bestel binnen 1 u 15 m | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "42821900600|amazon.nl|B01HGPHT6Y",
+      "part_number": "42821900600",
+      "marketplace": "amazon.nl",
+      "asin": "B01HGPHT6Y",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "GRATIS bezorging 23 - 25 november. Gegevens | GRATIS bezorging 23 - 25 november. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "42281602901|amazon.nl|B007TK0WEI",
+      "part_number": "42281602901",
+      "marketplace": "amazon.nl",
+      "asin": "B007TK0WEI",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "56050071029|amazon.nl|B002YT2UUS",
+      "part_number": "56050071029",
+      "marketplace": "amazon.nl",
+      "asin": "B002YT2UUS",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "56050071028|amazon.nl|B002YSZ2WW",
+      "part_number": "56050071028",
+      "marketplace": "amazon.nl",
+      "asin": "B002YSZ2WW",
+      "part_has_buy_option": true,
+      "kept_phase": "phase87_3",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "07811201117|amazon.nl|B001PH42LA",
+      "part_number": "07811201117",
+      "marketplace": "amazon.nl",
+      "asin": "B001PH42LA",
+      "part_has_buy_option": true,
+      "kept_phase": "phase88",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "GRATIS bezorging vrijdag, 20 november bij je eerste bestelling. Bestel binnen 9 u 57 m | GRATIS bezorging vrijdag, 20 november bij je eerste bestelling. Bestel binnen 9 u 57 m | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "41331957201|amazon.nl|B08TRK99SP",
+      "part_number": "41331957201",
+      "marketplace": "amazon.nl",
+      "asin": "B08TRK99SP",
+      "part_has_buy_option": true,
+      "kept_phase": "phase88",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "€7 bezorging 28 november - 3 december. Gegevens | €7 bezorging 28 november - 3 december. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "41197109001|amazon.nl|B08TRK9KC9",
+      "part_number": "41197109001",
+      "marketplace": "amazon.nl",
+      "asin": "B08TRK9KC9",
+      "part_has_buy_option": true,
+      "kept_phase": "phase88",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "GRATIS bezorging donderdag, 19 november. Bestel binnen 1 u 13 m | GRATIS bezorging donderdag, 19 november. Bestel binnen 1 u 13 m | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "42821801100|amazon.nl|B005FC6XM2",
+      "part_number": "42821801100",
+      "marketplace": "amazon.nl",
+      "asin": "B005FC6XM2",
+      "part_has_buy_option": true,
+      "kept_phase": "phase88",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "GRATIS bezorging 23 - 25 november. Gegevens | GRATIS bezorging 23 - 25 november. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "40067102126|amazon.nl|B0H1HJVZZ1",
+      "part_number": "40067102126",
+      "marketplace": "amazon.nl",
+      "asin": "B0H1HJVZZ1",
+      "part_has_buy_option": true,
+      "kept_phase": "phase88",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "GRATIS bezorging vrijdag, 20 november bij je eerste bestelling Of snelste bezorging op z'n vroegst op vrijdag, 20 november, 10:00 - 18:00. Bestel binnen 5 u 15 m | GRATIS bezorging vrijdag, 20 novembe",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "42827109101|amazon.nl|B071LJHFPR",
+      "part_number": "42827109101",
+      "marketplace": "amazon.nl",
+      "asin": "B071LJHFPR",
+      "part_has_buy_option": true,
+      "kept_phase": "phase88",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "€ 12,10 bezorging 24 - 26 november. Gegevens | € 12,10 bezorging 24 - 26 november. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "11304001302|amazon.nl|B08J7YLLFG",
+      "part_number": "11304001302",
+      "marketplace": "amazon.nl",
+      "asin": "B08J7YLLFG",
+      "part_has_buy_option": true,
+      "kept_phase": "phase88",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase100_amazon",
+      "recovered_evidence": "GRATIS bezorging donderdag, 17 december bij je eerste bestelling Wordt bezorgd na Pakjesavond (5 december). Heb je een cadeau eerder nodig? Stuur vandaag nog een Amazon-cadeaubon via e-mail. | GRATIS ",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "41800071005|amazon.nl|B08TRJQBLF",
+      "part_number": "41800071005",
+      "marketplace": "amazon.nl",
+      "asin": "B08TRJQBLF",
+      "part_has_buy_option": true,
+      "kept_phase": "phase88",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "GRATIS bezorging vrijdag, 20 november bij je eerste bestelling Of snelste bezorging morgen, 18 november. Bestel binnen 1 u 52 m | GRATIS bezorging vrijdag, 20 november bij je eerste bestelling Of snel",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "00006421234|amazon.de|B0GVDJKLFH",
+      "part_number": "00006421234",
+      "marketplace": "amazon.de",
+      "asin": "B0GVDJKLFH",
+      "part_has_buy_option": true,
+      "kept_phase": "phase88",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "€ 6,99 bezorging vrijdag, 20 november Of snelste bezorging donderdag, 19 november. Bestel binnen 12 m | € 6,99 bezorging vrijdag, 20 november Of snelste bezorging donderdag, 19 november. Bestel binnen",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "11271201620|amazon.de|B0863MQ863",
+      "part_number": "11271201620",
+      "marketplace": "amazon.de",
+      "asin": "B0863MQ863",
+      "part_has_buy_option": true,
+      "kept_phase": "phase88",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "€3 bezorging 23 - 25 november. Bestel binnen 13 u 12 m. Gegevens | €3 bezorging 23 - 25 november. Bestel binnen 13 u 12 m. Gegevens | Bezorgen in Nederland",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "11351201601|amazon.de|B0GRH3XC7T",
+      "part_number": "11351201601",
+      "marketplace": "amazon.de",
+      "asin": "B0GRH3XC7T",
+      "part_has_buy_option": true,
+      "kept_phase": "phase88",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase89",
+      "recovered_evidence": "€3 bezorging 23 - 25 november. Bestel binnen 13 u 9 m. Gegevens | €3 bezorging 23 - 25 november. Bestel binnen 13 u 9 m. Gegevens | Bezorgen in Nederland",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "41803500418|amazon.nl|B08TRM6B3N",
+      "part_number": "41803500418",
+      "marketplace": "amazon.nl",
+      "asin": "B08TRM6B3N",
+      "part_has_buy_option": true,
+      "kept_phase": "phase89",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase100_amazon",
+      "recovered_evidence": "€ 12,13 bezorging 14 - 16 december. Gegevens Wordt bezorgd na Pakjesavond (5 december). Heb je een cadeau eerder nodig? Stuur vandaag nog een Amazon-cadeaubon via e-mail. | € 12,13 bezorging 14 - 16 d",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "36520000060|amazon.nl|B0093JR1EW",
+      "part_number": "36520000060",
+      "marketplace": "amazon.nl",
+      "asin": "B0093JR1EW",
+      "part_has_buy_option": true,
+      "kept_phase": "phase89",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase90",
+      "recovered_evidence": "GRATIS bezorging zaterdag, 21 november. Bestel binnen 2 u 59 m Of snelste bezorging op z'n vroegst op vrijdag, 20 november, 18:00 - 22:00 | GRATIS bezorging zaterdag, 21 november. Bestel binnen 2 u 59",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "11211201625|amazon.nl|B08H8N925D",
+      "part_number": "11211201625",
+      "marketplace": "amazon.nl",
+      "asin": "B08H8N925D",
+      "part_has_buy_option": true,
+      "kept_phase": "phase89",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase90",
+      "recovered_evidence": "GRATIS bezorging vrijdag, 20 november bij je eerste bestelling Of snelste bezorging morgen, 18 november. Bestel binnen 5 u 12 m | GRATIS bezorging vrijdag, 20 november bij je eerste bestelling Of snel",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "11276409200|amazon.nl|B0HDSVF2MH",
+      "part_number": "11276409200",
+      "marketplace": "amazon.nl",
+      "asin": "B0HDSVF2MH",
+      "part_has_buy_option": true,
+      "kept_phase": "phase89",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase90",
+      "recovered_evidence": "GRATIS bezorging vrijdag, 20 november bij je eerste bestelling Of snelste bezorging morgen, 18 november. Bestel binnen 5 u 17 m | GRATIS bezorging vrijdag, 20 november bij je eerste bestelling Of snel",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "11334001350|amazon.nl|B0CHJ8K7KN",
+      "part_number": "11334001350",
+      "marketplace": "amazon.nl",
+      "asin": "B0CHJ8K7KN",
+      "part_has_buy_option": true,
+      "kept_phase": "phase89",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase90",
+      "recovered_evidence": "GRATIS bezorging zondag, 22 november. Bestel binnen 5 u 36 m | GRATIS bezorging zondag, 22 november. Bestel binnen 5 u 36 m | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "41801904000|amazon.de|B004HSFE5C",
+      "part_number": "41801904000",
+      "marketplace": "amazon.de",
+      "asin": "B004HSFE5C",
+      "part_has_buy_option": true,
+      "kept_phase": "phase89",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase90",
+      "recovered_evidence": "€ 6,99 bezorging zaterdag, 21 november. Bestel binnen 5 u 30 m | € 6,99 bezorging zaterdag, 21 november. Bestel binnen 5 u 30 m | Bezorgen in Nederland",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "96459513076|amazon.de|B0BYK3ZXD7",
+      "part_number": "96459513076",
+      "marketplace": "amazon.de",
+      "asin": "B0BYK3ZXD7",
+      "part_has_buy_option": true,
+      "kept_phase": "phase89",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase92",
+      "recovered_evidence": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 5 u 9 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 5 u ",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "00003500520|amazon.nl|B01A9F2XRS",
+      "part_number": "00003500520",
+      "marketplace": "amazon.nl",
+      "asin": "B01A9F2XRS",
+      "part_has_buy_option": true,
+      "kept_phase": "phase92",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase100_amazon",
+      "recovered_evidence": "GRATIS bezorging 8 - 10 december. Gegevens Wordt bezorgd na Pakjesavond (5 december). Heb je een cadeau eerder nodig? Stuur vandaag nog een Amazon-cadeaubon via e-mail. | GRATIS bezorging 8 - 10 decem",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "42307105900|amazon.nl|B007TK0VKI",
+      "part_number": "42307105900",
+      "marketplace": "amazon.nl",
+      "asin": "B007TK0VKI",
+      "part_has_buy_option": true,
+      "kept_phase": "phase94",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase95",
+      "recovered_evidence": "€ 12,70 bezorging 4 - 7 december. Gegevens | € 12,70 bezorging 4 - 7 december. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "42031410310|amazon.nl|B00AZ0SJT4",
+      "part_number": "42031410310",
+      "marketplace": "amazon.nl",
+      "asin": "B00AZ0SJT4",
+      "part_has_buy_option": true,
+      "kept_phase": "phase94",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase95",
+      "recovered_evidence": "GRATIS bezorging 28 november - 1 december. Gegevens | GRATIS bezorging 28 november - 1 december. Gegevens | Bezorgen aan NL",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    },
+    {
+      "key": "42031410310|amazon.de|B00AZ0SJT4",
+      "part_number": "42031410310",
+      "marketplace": "amazon.de",
+      "asin": "B00AZ0SJT4",
+      "part_has_buy_option": true,
+      "kept_phase": "phase94",
+      "kept_status": "UNKNOWN",
+      "recovered_phase": "phase100_amazon",
+      "recovered_evidence": "Bezorgen in Nederland",
+      "status_without_recovery": "NEEDS_EVIDENCE",
+      "status_with_recovery": "READY_FOR_ACTIVATION",
+      "reasons_without": [
+        "MISSING_BRAND"
+      ],
+      "reasons_with": []
+    }
+  ]
+}
