@@ -311,6 +311,11 @@ matchingbeleid van Fase 116 en op de bestaande eigenaarrelease (max. 15), en de 
 is nooit door zijn cron gestart. Wave 10D heeft daar niets aan verzonnen en niets
 tegenover elkaar weggezet.
 
+**Nagemeten om 23:12Z, na de merge van Fase 116 (PR #397 en #400):** Amazon staat op
+**3.574** ACTIVE (was 3.475) en de overlay op **128** aanbiedingen. Die +99 zijn activaties
+van de Fase 116-agent, niet van Wave 10D; ze staan hier alleen zodat de nulstand van deze
+wave niet met de latere stand wordt verward. NL (7.545) en DE (3.755) zijn gelijk gebleven.
+
 ---
 
 ## 12. Resterende blokkades
