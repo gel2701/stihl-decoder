@@ -23,10 +23,14 @@ It incorporates core principles from modern software engineering methodologies (
    - Formulation must always be `Bevestigde compatibiliteit`, never `Gegarandeerd passend op`.
 3. **Minimal, Targeted Changes**: Prefer surgical, focused edits over wide-ranging refactors or file rewrites. Do not change line endings or reformat unrelated code.
 4. **Reuse Existing Infrastructure**: Never construct parallel verification engines or duplicate validation logic. Extend `TwoGateVerifier.js`, `GtinValidator.js`, and `HistoricalMismatches.js`.
-5. **Real Evidence for All Factual Claims**:
+5. **Real Evidence for All Factual Claims (Route A / Route B / Route C)**:
    - A STIHL manual or IPL proves model fitment (Gate 1). It **never** proves a third-party Amazon ASIN identity (Gate 2).
-   - An ASIN identity claim requires independent external merchant or manufacturer catalog corroboration linking that specific ASIN to the MPN/GTIN.
-   - Self-certifying descriptive strings (e.g. `"ASIN X matches MPN Y"`) without external sources must be rejected.
+   - **Route A — `INDEPENDENT_ASIN_VERIFIED`**: an independent external merchant or manufacturer catalog links that specific ASIN to the MPN/GTIN and the physical product. Strongest route; needs `independent_evidence_scope: "ASIN_PART_RELATION"` and a recorded observation date.
+   - **Route B — `AMAZON_LISTING_COMPATIBLE`**: **An independent document that names the ASIN is not always required.** A trustworthy, controlled Amazon product listing may supply sufficient ASIN-bound product evidence when every other mandatory product and compatibility check passes: the ASIN comes from a checkable listing, the stored product text belongs to that ASIN, the exact canonical STIHL part number is named, the physical product type is correct, brand/OEM class is resolved, kits and multipacks are recognised, the source and observation date are recorded, and no known contradiction exists. A part-level catalogue may support the technical identity without naming the ASIN.
+   - **Route C — `NEEDS_EVIDENCE`**: missing or undated evidence, unknown product type, unreadable title, generic model mention only, unclear kit or multipack, unverifiable brand, underivable ASIN identity, missing shipping proof or contradictory evidence. Missing evidence is not a proven product error.
+   - `REJECTED` is reserved for provable errors only (different incompatible part, wrong product type, contradictory specifications, proven unsuitability, historical conflict).
+   - Self-certifying descriptive strings (e.g. `"ASIN X matches MPN Y"`) without external sources must be rejected. A marketplace page never proves itself by existing: it must be a dated, recorded capture that names the exact part number and the product type.
+   - One implementation only: `src/affiliate/AmazonMatchingPolicy.js`, used by `evaluateAmazonCandidate()`, `TwoGateVerifier`, `VerifiedOfferRegistry` and `AmazonOverlayEvidencePolicy`. The evidence route, the listing observation and the rule versions are stored on every activation; a missing date never becomes today's date.
 6. **Check Historical Mismatches First**: Consult `src/affiliate/HistoricalMismatches.js` on every cross-reference. Known mismatches must fail closed immediately.
 7. **Run Targeted Tests First**: Execute fast, targeted unit tests (`tests/affiliate_quality_gate.test.js`) before running full production suites.
 8. **Reject Unsupported Success Claims**: Never declare "100% verified" or "all candidates pass" if any candidate lacks verifiable external ASIN identity proof. Mark uncorroborated candidates `ASIN_IDENTITY_UNVERIFIED`.
@@ -114,4 +118,4 @@ An affiliate candidate must pass both gates in `TwoGateVerifier.js`:
    - `CONFLICTING_EVIDENCE` (incompatible claims across sources)
    - `INCORRECT_MATCH_CONFIRMED` (rejected/blocked mismatch)
 
-If external ASIN identity is missing, the offer must remain `status: "ASIN_IDENTITY_UNVERIFIED"` with Amazon search fallback enabled. It must never be promoted to `ACTIVE` in production.
+If neither Route A nor Route B proves the ASIN-bound product, the offer must remain `status: "ASIN_IDENTITY_UNVERIFIED"` with Amazon search fallback enabled. It must never be promoted to `ACTIVE` in production. A Route B offer is proven only by its own dated listing capture; it is never promoted on a model name, a generic title or an assumed match.

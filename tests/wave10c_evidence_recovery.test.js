@@ -46,14 +46,23 @@ function candidate(overrides = {}) {
   };
 }
 
-test('Wave 10C §7: a missing or unknown independent evidence scope fails closed', () => {
-  const unknown = evaluateAmazonCandidate({ candidate: candidate({ independent_evidence_scope: null }), env: ENV, now: NOW });
+test('Wave 10C §7: an undated or unbound independent source never reaches Route A', () => {
+  // Phase 116: a PART_ONLY source is no longer a universal blocker. Without a
+  // dated listing capture it still is: no route can then prove the ASIN-bound
+  // product.
+  const unknown = evaluateAmazonCandidate({ candidate: candidate({ independent_evidence_scope: null, checked_at: null }), env: ENV, now: NOW });
   assert.equal(unknown.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
-  assert.ok(unknown.reasons.includes('INDEPENDENT_EVIDENCE_SCOPE_UNKNOWN'), unknown.reasons.join('; '));
+  assert.ok(unknown.reasons.includes('LISTING_EVIDENCE_UNDATED'), unknown.reasons.join('; '));
 
-  const partOnly = evaluateAmazonCandidate({ candidate: candidate({ independent_evidence_scope: 'PART_ONLY' }), env: ENV, now: NOW });
+  const partOnly = evaluateAmazonCandidate({ candidate: candidate({ independent_evidence_scope: 'PART_ONLY', checked_at: null }), env: ENV, now: NOW });
   assert.equal(partOnly.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE);
-  assert.ok(partOnly.reasons.includes('INDEPENDENT_ASIN_RELATION_UNSUPPORTED'));
+  assert.ok(partOnly.reasons.includes('LISTING_EVIDENCE_UNDATED'));
+
+  // The same PART_ONLY source no longer blocks a dated listing capture.
+  const listingRoute = evaluateAmazonCandidate({ candidate: candidate({ independent_evidence_scope: 'PART_ONLY' }), env: ENV, now: NOW });
+  assert.equal(listingRoute.status, AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, listingRoute.reasons.join('; '));
+  assert.equal(listingRoute.evidence.evidence_route, 'AMAZON_LISTING_COMPATIBLE');
+  assert.equal(listingRoute.offer.evidence_provenance.independent_evidence_scope, 'PART_ONLY', 'the source scope is never upgraded');
 
   const bound = evaluateAmazonCandidate({ candidate: candidate(), env: ENV, now: NOW });
   assert.equal(bound.status, AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION, bound.reasons.join('; '));
@@ -62,15 +71,18 @@ test('Wave 10C §7: a missing or unknown independent evidence scope fails closed
   assert.equal(bound.offer.evidence_provenance.independent_evidence_checked_at, '2026-12-01T00:00:00Z');
 });
 
-test('Wave 10C §7: an undated independent document is never presented as fresh evidence', () => {
+test('Wave 10C §7: an undated document is never presented as fresh evidence', () => {
+  // Phase 116: the route decides which date must exist. Without any recorded
+  // date the candidate stays in NEEDS_EVIDENCE; today's date is never used.
   for (const value of [null, '', 'not-a-date']) {
     const result = evaluateAmazonCandidate({
-      candidate: candidate({ independent_evidence_checked_at: value }),
+      candidate: candidate({ independent_evidence_checked_at: value, checked_at: null, listing_observed_at: null }),
       env: ENV,
       now: NOW
     });
     assert.equal(result.status, AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE, `value ${String(value)}`);
-    assert.ok(result.reasons.includes('INDEPENDENT_EVIDENCE_UNDATED'), result.reasons.join('; '));
+    assert.ok(result.reasons.includes('LISTING_EVIDENCE_UNDATED'), result.reasons.join('; '));
+    assert.equal(result.offer, null);
   }
 });
 
@@ -155,7 +167,12 @@ test('Wave 10C §7: no activation path accepts an offer from an older rule set',
     part_number: '11230302016',
     asin: 'B0NL000001',
     marketplace: 'amazon.nl',
-    evidence_provenance: { independent_evidence_scope: 'ASIN_PART_RELATION', independent_evidence_checked_at: '2026-12-01T00:00:00Z' }
+    evidence_route: 'INDEPENDENT_ASIN_VERIFIED',
+    evidence_provenance: {
+      evidence_route: 'INDEPENDENT_ASIN_VERIFIED',
+      independent_evidence_scope: 'ASIN_PART_RELATION',
+      independent_evidence_checked_at: '2026-12-01T00:00:00Z'
+    }
   };
   const stale = activateContinuousOffer({ offer, env: ENV, now: NOW });
   assert.equal(stale.status, AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION);
@@ -174,6 +191,31 @@ test('Wave 10C §7: no activation path accepts an offer from an older rule set',
     now: NOW
   });
   assert.deepEqual(undated.reasons, ['INDEPENDENT_EVIDENCE_UNDATED']);
+
+  // Phase 116: Route B needs its own dated listing evidence at activation time.
+  const routeB = {
+    part_number: '11230302016',
+    asin: 'B0NL000001',
+    marketplace: 'amazon.nl',
+    evidence_route: 'AMAZON_LISTING_COMPATIBLE',
+    evidence_provenance: {
+      evidence_route: 'AMAZON_LISTING_COMPATIBLE',
+      listing_url: 'https://www.amazon.nl/dp/B0NL000001',
+      listing_observed_at: null,
+      rules_version: EVIDENCE_RULES_VERSION
+    }
+  };
+  assert.deepEqual(activateContinuousOffer({ offer: routeB, env: ENV, now: NOW }).reasons, ['LISTING_EVIDENCE_UNDATED']);
+  const datedRouteB = activateContinuousOffer({
+    offer: { ...routeB, evidence_provenance: { ...routeB.evidence_provenance, listing_observed_at: '2026-12-13T10:00:00Z' } },
+    env: ENV,
+    now: NOW
+  });
+  assert.equal(
+    (datedRouteB.reasons || []).includes('LISTING_EVIDENCE_UNDATED'),
+    false,
+    'a dated Route B offer passes the route guard and is decided by the remaining gates'
+  );
 });
 
 test('Wave 10C §8: a stale READY status is re-evaluated and an ACTIVE offer is never touched', () => {
@@ -186,7 +228,7 @@ test('Wave 10C §8: a stale READY status is re-evaluated and an ACTIVE offer is 
         marketplace: 'amazon.nl',
         status: AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION,
         attempts: 0,
-        source_payload: candidate({ independent_evidence_scope: null })
+        source_payload: candidate({ independent_evidence_scope: null, checked_at: null })
       },
       'b|amazon.nl|B0NL000002': {
         key: 'b|amazon.nl|B0NL000002',
@@ -219,7 +261,9 @@ test('Wave 10C §6: the overlay evidence review flags a gap and suspends only wh
     delivery_destination_context: 'NL_CONFIRMED'
   });
   assert.equal(gap.outcome, OVERLAY_EVIDENCE_OUTCOMES.SUSPEND_AS_VERIFIED_BUY_LINK);
-  assert.equal(gap.reason, 'INDEPENDENT_ASIN_RELATION_UNSUPPORTED');
+  // Phase 116: a PART_ONLY source no longer blocks on its own; the missing
+  // dated listing capture is the gap.
+  assert.equal(gap.reason, 'LISTING_EVIDENCE_UNDATED');
 
   const noDestination = reviewOverlayOfferEvidence({
     part_number: '11230302016',

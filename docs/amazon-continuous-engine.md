@@ -289,3 +289,71 @@ curl -s -X POST -H "x-admin-key: $ADMIN_AUDIT_KEY" \
 `scripts/phase115b_evidence_gaps.mjs` measures how many keys hold a later check
 with a delivery or brand fact, and how many of those turn a blocked combination
 into a ready one. Both scripts read only.
+
+## Practical matching policy: Route A, Route B, Route C (phase 116)
+
+Phase 116 restored the owner-approved practical matching policy. The Wave 10C
+rule — an activation required an independent source with
+`independent_evidence_scope = ASIN_PART_RELATION` — made an independent ASIN
+document a universal condition. No source in the repository names an ASIN, so
+that rule blocked every archive candidate, including the 184 that Wave 10C
+measured as otherwise complete and the 79 remaining Phase 115B combinations.
+
+`src/affiliate/AmazonMatchingPolicy.js` is now the single definition of the
+policy. `evaluateAmazonCandidate()`, `TwoGateVerifier`,
+`VerifiedOfferRegistry` and `AmazonOverlayEvidencePolicy` all use it. There is
+no second engine.
+
+| Route | Classification | What proves the ASIN-bound product |
+| --- | --- | --- |
+| A | `INDEPENDENT_ASIN_VERIFIED` | A dated independent source names this ASIN, the brand/manufacturer and the MPN or equivalent part number for the physical product. |
+| B | `AMAZON_LISTING_COMPATIBLE` | The dated capture of the Amazon listing itself names the exact canonical part number and a physical product type. No external ASIN document is required. |
+| C | `NEEDS_EVIDENCE` | Missing or undated evidence, unknown product type, unreadable title, generic model mention only, unclear kit or multipack, unverifiable brand, underivable ASIN identity, missing shipping proof or contradictory evidence. |
+
+`REJECTED` stays reserved for provable errors: a different part number in the
+listing, a complete machine, a technical or historical conflict.
+
+Route B is not a relaxation of the product checks. It requires all of:
+
+1. the ASIN comes from a checkable `https://www.amazon.nl/dp/<ASIN>` or
+   `https://www.amazon.de/dp/<ASIN>` listing;
+2. the stored product text belongs to that ASIN and the observation date is
+   recorded (`listing_observed_at`, from the archive `checked_at`);
+3. the exact canonical STIHL part number is named;
+4. the physical product type is named (a brand, a model code and a part number
+   alone do not count);
+5. brand and manufacturer are classified;
+6. OEM and aftermarket stay distinct;
+7. no known contradiction exists (`HistoricalMismatches`, a second part number,
+   conflicting GTIN, bore conflict);
+8. a kit, multipack or assembly is recognised as such and is not activated as a
+   single part;
+9. the source and the observation date are stored on the offer;
+10. the marketplace, delivery and affiliate-tag conditions still hold.
+
+Everything from before stays in force: Gate 1, Gate 2, the canonical catalogue,
+delivery evidence per country, the per-marketplace tag, the kill switches, the
+15-candidate release cap and the runtime overlay. Every activation stores
+`evidence_route`, `evidence_route_label`, `listing_url`, `listing_observed_at`,
+`matching_policy_version` and `rules_version` in `evidence_provenance`. A missing
+date is never replaced by today's date, and an offer from an older rules version
+is re-evaluated before it can activate.
+
+### Phase 116 measurement
+
+```bash
+curl -s https://www.stihldecoder.nl/api/database-monitor/coverage.json -o output/phase116/coverage_before.json
+curl -s https://www.stihldecoder.nl/api/database-monitor/buyable-parts.json -o output/phase116/buyable_parts_before.json
+node scripts/phase116_practical_matching_measurement.mjs   # read only
+node scripts/phase116_release_plan.mjs --write             # writes 116a1..116aN
+```
+
+Measured on 14 December 2026 over the 9.023 archive combinations: 275 became
+`READY_FOR_ACTIVATION`, all through Route B (0 through Route A, because no
+source names an ASIN), including exactly the 184 that Wave 10C measured as
+waiting only on the ASIN relation. `REJECTED` stayed at 114.
+
+The overlay review now accepts a Route B offer: the recorded listing capture and
+the recorded Dutch destination replace the missing external ASIN document. The
+`AMAZON_OVERLAY_EVIDENCE_ENFORCEMENT` switch still defaults to off, so a deploy
+never removes a live link by itself.
