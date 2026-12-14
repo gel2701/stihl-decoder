@@ -1,0 +1,63 @@
+{
+  "schema_version": "wave10d-knowledge-verification-v1",
+  "phase": "WAVE10D",
+  "generated_at": "2026-12-14T22:30:35.707Z",
+  "note": "Wave 10D §7 knowledge verification",
+  "run": {
+    "id": "49409200743",
+    "branch": "freebuff/3bf727302c64121fb383f69f",
+    "sha": "59dd8038a229e488af5af13863e13886610623b9"
+  },
+  "knowledge_bank": {
+    "status": "READY",
+    "path_kind": "CLOUD_CHECKOUT",
+    "manifest_files": 16,
+    "manifest_verify": {
+      "checked": 16,
+      "match": 0,
+      "drift": 0,
+      "absent": 0,
+      "unreadable": 0,
+      "source_manifest_only": 16,
+      "archives_not_parsed": 0
+    },
+    "archives_inventory_only": 0,
+    "evidence_records": 4749,
+    "evidence_invalid": 0,
+    "evidence_usable": 1720,
+    "evidence_unverified": 3029,
+    "oem_numbers": 151,
+    "gtins": 0,
+    "models": 302
+  },
+  "knowledge_import": {
+    "applied": true,
+    "part_numbers": 151,
+    "gtins": 0,
+    "models": 302
+  },
+  "production": {
+    "available": false,
+    "error": "NOT_FETCHED",
+    "generated_at": null,
+    "source": "PRODUCTION_SNAPSHOT",
+    "unique_parts": 0,
+    "ebay_active_offers": 0,
+    "amazon_active_offers": 0,
+    "ebay_unique_parts": 0,
+    "amazon_unique_parts": 0,
+    "store_path_type": null,
+    "marketplaces": {
+      "EBAY_NL": 0,
+      "EBAY_DE": 0,
+      "AMAZON_NL": 0,
+      "AMAZON_DE": 0
+    }
+  },
+  "candidates": {
+    "candidates": 1600,
+    "unique_parts": 1132,
+    "first_link_potential_parts": 1132
+  },
+  "ebay_api_calls": 0
+}
