@@ -94,6 +94,7 @@ const enrichedByKey = new Map();
 const statusCounts = {};
 const reasons = {};
 const recovered = { brand: 0, delivery: 0, title: 0, gtin: 0 };
+const candidateRows = [];
 let conflicts = 0;
 
 for (const candidate of source.candidates) {
@@ -111,6 +112,16 @@ for (const candidate of source.candidates) {
 
   const evaluation = evaluateAmazonCandidate({ candidate: { ...enriched }, registry, env, now: nowMs });
   statusCounts[evaluation.status] = (statusCounts[evaluation.status] || 0) + 1;
+  candidateRows.push({
+    part_number: enriched.part_number,
+    asin: enriched.asin,
+    marketplace: enriched.marketplace,
+    status: evaluation.status,
+    evidence_route: evaluation.evidence.evidence_route || null,
+    reasons: (evaluation.reasons || []).slice(0, 4),
+    recovered_fields: enrichment.recovery.provenance.map(entry => entry.field),
+    observation_date: enrichment.recovery.observation?.checked_at || null
+  });
   for (const reason of evaluation.reasons || []) {
     const code = String(reason).split(':')[0];
     reasons[code] = (reasons[code] || 0) + 1;
@@ -182,7 +193,8 @@ const measurement = {
   }, {}),
   top_reasons: Object.entries(reasons).sort((a, b) => b[1] - a[1]).slice(0, 15),
   asins_with_two_parts: multiPartAsins.length,
-  ready_rows: rows.map(({ key, ...rest }) => rest)
+  ready_rows: rows.map(({ key, ...rest }) => rest),
+  candidates: candidateRows.sort((a, b) => a.part_number.localeCompare(b.part_number) || a.marketplace.localeCompare(b.marketplace) || String(a.asin).localeCompare(String(b.asin)))
 };
 
 fs.writeFileSync(path.join(outDir, 'phase117_evidence_recovery.json'), JSON.stringify(measurement, null, 2) + '\n', 'utf8');

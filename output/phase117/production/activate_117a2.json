@@ -8,14 +8,10 @@
     "action": "activate-released",
     "applied": true,
     "approval_id": "PHASE117-OWNER-RELEASE-2026-12-15-A2",
-<<<<<<< HEAD
-    "released_at": "2026-12-15T00:56:59.159Z",
-=======
-    "released_at": "2026-12-15T00:31:00.106Z",
->>>>>>> 9b5c2df161063e79efb4bd5b522303b5e95bbfb9
+    "released_at": "2026-12-15T01:12:33.972Z",
     "batch_limit": 15,
     "evaluated": 15,
-    "activated": 0,
+    "activated": 2,
     "already_active": 13,
     "needs_evidence": 0,
     "rejected": 0,
@@ -34,11 +30,16 @@
         "part_number": "00006421240",
         "asin": "B07MSGTCFY",
         "marketplace": "amazon.de",
-        "status": "READY_FOR_ACTIVATION",
-        "reasons": [
-          "Cannot register German offer as SHIPS_TO_NL_CONFIRMED without verifiable shipping evidence (shipping_evidence_url, shipping_evidence_description, and shipping_checked_at are required)."
-        ],
-        "activation": null
+        "status": "ACTIVE",
+        "reasons": [],
+        "activation": {
+          "at": "2026-12-15T01:40:15.724Z",
+          "marketplace": "amazon.de",
+          "part_number": "00006421240",
+          "asin": "B07MSGTCFY",
+          "kill_switch_id": "KILL_AMAZON_DE_00006421240",
+          "overlay_total": 145
+        }
       },
       {
         "part_number": "00007025000",
@@ -114,11 +115,16 @@
         "part_number": "00009302340",
         "asin": "B0784GH8Z8",
         "marketplace": "amazon.de",
-        "status": "READY_FOR_ACTIVATION",
-        "reasons": [
-          "Cannot register German offer as SHIPS_TO_NL_CONFIRMED without verifiable shipping evidence (shipping_evidence_url, shipping_evidence_description, and shipping_checked_at are required)."
-        ],
-        "activation": null
+        "status": "ACTIVE",
+        "reasons": [],
+        "activation": {
+          "at": "2026-12-15T01:40:15.724Z",
+          "marketplace": "amazon.de",
+          "part_number": "00009302340",
+          "asin": "B0784GH8Z8",
+          "kill_switch_id": "KILL_AMAZON_DE_00009302340",
+          "overlay_total": 146
+        }
       },
       {
         "part_number": "00009302340",
