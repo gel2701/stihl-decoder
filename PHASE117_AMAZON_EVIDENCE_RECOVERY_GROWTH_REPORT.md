@@ -40,7 +40,7 @@ Uitkomst:
 | Nieuwe GSC-modeldekking | MS 201: 0 · MS 261: +1 Amazon-aanbieding (`00006421240`) · MS 880: 0 · FS 90: 0 · MS 200: 0 · nieuwe koopbare onderdelen per model: 0 |
 | Scheduler operationeel | Ja — laatste geslaagde cyclus 2026-12-15T01:40:25Z, niet gepauzeerd, geen kill-switch; 149 runtime-geactiveerde overlay-aanbiedingen |
 | CI-status | Groen: `node-contract-tests`, `trust-audit`, `browser-e2e` op `05c59ab` |
-| PR-nummer | #404 (meting, herstelmodule, releases), #405 (leveringsbron), #406 (registervelden bij bestaande NL-levering); rapport in eigen PR |
+| PR-nummer | #404 (meting, herstelmodule, releases), #405 (leveringsbron), #406 (registervelden bij bestaande NL-levering); #408 (dit rapport) |
 | Productiecommit | `87283e0370ed0f0904f968b9e2fa38a1d95d81c2` |
 
 ## 3. Bewijsherstel (Route A/B/C)
