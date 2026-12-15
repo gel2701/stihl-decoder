@@ -176,12 +176,24 @@ export function recoverCandidateEvidence(candidate = {}, index, options = {}) {
     const delivery = scored.delivery;
     const changes = [];
     if (delivery.ships_to_nl === true && candidate.ships_to_nl !== true) {
+      const recordedLocation = clean(check.glowLoc || check.deliveryLocation || check.delivery_location);
+      const description = delivery.evidence
+        || candidate.delivery_evidence
+        // A recorded delivery location is a fact of the capture, not an
+        // invented delivery promise. The wording stays neutral.
+        || (recordedLocation ? `Waargenomen bezorglocatie: ${recordedLocation}` : null);
       recovered.ships_to_nl = true;
       recovered.delivery_status = 'SHIPS';
       recovered.delivery_destination_context = delivery.destination_context || null;
-      recovered.delivery_evidence = delivery.evidence || candidate.delivery_evidence || null;
+      recovered.delivery_evidence = description;
       recovered.delivery_evidence_date = delivery.evidence_date || check.checked_at || null;
       recovered.delivery_reason = null;
+      // The registry requires a checkable shipping source, a description and a
+      // check date before a German offer may register as NL-confirmed.
+      recovered.shipping_evidence_description = candidate.shipping_evidence_description || description;
+      recovered.shipping_checked_at = candidate.shipping_checked_at || delivery.evidence_date || check.checked_at || null;
+      recovered.shipping_evidence_url = candidate.shipping_evidence_url
+        || `https://www.${entry.marketplace}/dp/${candidate.asin}`;
       changes.push('ships_to_nl');
     }
     if (delivery.ships_to_de === true && candidate.ships_to_de !== true) {
