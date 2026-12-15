@@ -3078,6 +3078,31 @@ function startAmazonContinuousScheduler() {
 
 startAmazonContinuousScheduler();
 
+// Wave 10E §2 — Render-side dispatch of the daily eBay commercial run.
+// GitHub's cron does not start on time in this repository (measured delays of
+// many hours on other workflows, no scheduled run at all for the eBay daily),
+// so the same tested decision runs here, inside the existing web service. It
+// stays off until the owner sets EBAY_DAILY_DISPATCH_ENABLED=true and supplies
+// EBAY_DAILY_DISPATCH_TOKEN; a missing token never spends quota.
+function startEbayDailyDispatchScheduler() {
+  if (process.env.EBAY_DAILY_DISPATCH_ENABLED !== 'true') {
+    console.log('[ebay-daily-dispatch] scheduler disabled (EBAY_DAILY_DISPATCH_ENABLED is not true)');
+    return null;
+  }
+  import('./src/affiliate/EbayDailyDispatcher.js')
+    .then(({ startEbayDailyDispatchScheduler: start }) => {
+      start({
+        env: process.env,
+        fetchImpl: globalThis.fetch,
+        log: message => console.log(message)
+      });
+    })
+    .catch(error => console.error('[ebay-daily-dispatch] scheduler start failed:', error.message));
+  return null;
+}
+
+startEbayDailyDispatchScheduler();
+
 export { server, renderPartNumberHubHtml, renderPartNumberSeriesHtml };
 
 function findModelBySlug(modelSlug, database) {
