@@ -261,7 +261,7 @@ De kennisbankrelaties worden dus gebruikt waar ze al in de keten zitten (`Produc
 | Lokale checks | `node --check` (6 bestanden), 19 nieuwe tests, `npm run test:gate`, `git diff --check` |
 | Eerste release | PR #403, squash `57a65ed37a973dbd7ee42de5ea14e0c112354a01` (watchdog, meting, levering, sortering) |
 | Productie na de eerste release | 15-12 00:40Z: `/api/version` = `57a65ed`, Amazon 3.574, eBay 13.650, NL 7.545, DE 3.755, overlay 128 met 0 afgekeurd, `/database-monitor/` HTTP 200 |
-| Tweede release | PR #404: Render-dispatcher en dit rapport |
+| Tweede release | PR #407: Render-dispatcher en dit rapport |
 | CI | volgt bij de merge (§13) |
 | Merge-methode | squash, geen bypass, geen Codex Review |
 
@@ -271,4 +271,4 @@ De kennisbankrelaties worden dus gebruikt waar ze al in de keten zitten (`Produc
 
 De eerste release (PR #403) is na de deploy gevalideerd: `/api/version` meldde om **00:40Z** commit `57a65ed`, `/api/database-monitor/coverage.json` gaf Amazon **3.574**, eBay **13.650**, NL **7.545**, DE **3.755** en overlay **128** met `overlay_rejected: 0`, en `/database-monitor/` gaf **HTTP 200**. Dat is gelijk aan de meting vóór de release, zoals verwacht: deze wave publiceert en verwijdert geen aanbieding.
 
-De productiecontrole van de tweede release (PR #404) staat in de eerstvolgende registratie in `docs/AGENT_COORDINATION.md`.
+De productiecontrole van de tweede release (PR #407) staat in de eerstvolgende registratie in `docs/AGENT_COORDINATION.md`.

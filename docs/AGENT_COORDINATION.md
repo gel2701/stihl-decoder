@@ -53,7 +53,7 @@ Peildatum: **2026-12-15 01:55Z**, `main` = `87283e0370ed0f0904f968b9e2fa38a1d95d
 | Agent 2 | idem | #401 (dit coördinatiebestand) | `50b9cbb7dab01974a33052007db172a4af5d8ee3` | gemerged, CI groen, productie gevalideerd |
 | Agent 2 | idem | #402 (registratie van de merge) | `a767b8c25133e3ea5048add3c7a382393f1575b6` | gemerged; hier geregistreerd zonder extra registratie-PR |
 | Agent 2 | idem | #403 (watchdog, groeimeting, bewijslevering) | `57a65ed37a973dbd7ee42de5ea14e0c112354a01` | gemerged, productie gevalideerd |
-| Agent 2 | idem | Render-dispatcher en rapport | volgt na de merge | in release |
+| Agent 2 | idem | #407 (Render-dispatcher en rapport) | volgt na de merge | in release |
 
 Er staat geen open PR van Agent 1 of Agent 2 open. Automatiseringsbranches
 (`automation/dual-market-*`, `automation/de-evidence-refresh`, `automation/affiliate-growth`)
@@ -218,7 +218,7 @@ Kennisbank (run `49409200743`, 0 eBay-calls): `READY`, 16 manifestbestanden, 4.7
 
 | Datum (UTC) | Agent | Wijziging | Bewijs |
 |---|---|---|---|
-| 2026-12-15 01:55 | Agent 2 (Wave 10E) | Gemeten dat GitHub's cron in deze repository uren uitloopt (`gsc-weekly` 05:00Z → 16:43Z/22:04Z, `de-evidence-refresh` 04:20Z → 19:15Z/21:09Z) en dat een nieuwe cron evenmin start (watchdog 01:00Z/01:30Z leeg). Render-dispatcher toegevoegd die dezelfde geteste beslissing elk half uur in de bestaande webservice draait; uit tot de eigenaar twee variabelen zet. Watchdog-beslissing bewezen in run `49434936230` (`WINDOW_ALREADY_HAS_RUN`, geen dispatch) | PR #404, `WAVE10E_AUTONOMOUS_EBAY_GROWTH_REPORT.md` |
+| 2026-12-15 01:55 | Agent 2 (Wave 10E) | Gemeten dat GitHub's cron in deze repository uren uitloopt (`gsc-weekly` 05:00Z → 16:43Z/22:04Z, `de-evidence-refresh` 04:20Z → 19:15Z/21:09Z) en dat een nieuwe cron evenmin start (watchdog 01:00Z/01:30Z leeg). Render-dispatcher toegevoegd die dezelfde geteste beslissing elk half uur in de bestaande webservice draait; uit tot de eigenaar twee variabelen zet. Watchdog-beslissing bewezen in run `49434936230` (`WINDOW_ALREADY_HAS_RUN`, geen dispatch) | PR #407, `WAVE10E_AUTONOMOUS_EBAY_GROWTH_REPORT.md` |
 | 2026-12-15 00:58 | Agent 2 (Wave 10E) | eBay-dagrun weer autonoom: dispatch-watchdog met eigen cron, B8 herzien, 10.935 onderdelen zonder kooplink gemeten, querylijst + 267 bewijsrijen geleverd, sortering van de DE-gap-query op de gemeten eerste-koopvolgorde | Wave 10E-release, `WAVE10E_AUTONOMOUS_EBAY_GROWTH_REPORT.md` |
 | 2026-12-15 00:45 | Agent 1 (Fase 117) | Bewijsherstel uit bestaande ASIN-waarnemingen toegevoegd (`AmazonEvidenceRecovery`); 9.023 kandidaten opnieuw gemeten: 318 `READY` (44 nieuw), 702 kandidaten met tegenstrijdig onderdeelnummer blijven geblokkeerd; alle 99 Fase 116-kooplinks live gecontroleerd; 22 releases van max. 15 klaar | meting `output/phase117/phase117_evidence_recovery.json`, `output/phase117/link_verification.json` |
 | 2026-12-14 23:29 | Agent 2 (Wave 10D) | Coördinatiebestand en richtlijn 14 in `AGENTS.md` gemerged; productiecommit `50b9cbb`; productiestand ongewijzigd (3.574 / 13.650 / 7.545 / 3.755, overlay 128, 0 afgekeurd) | PR #401, deploy 23:28Z |
