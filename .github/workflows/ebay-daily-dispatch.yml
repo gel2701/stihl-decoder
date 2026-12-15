@@ -1,0 +1,49 @@
+name: eBay Daily Dispatch Watchdog
+
+# Wave 10E §2 — autonomous scheduler for `.github/workflows/dual-market-expansion.yml`.
+#
+# Why this workflow exists: the cron triggers of the daily eBay workflow never
+# produced a single `event: schedule` run since the schedule reached `main` on
+# 2026-12-13 11:55Z (blocker B8 in docs/AGENT_COORDINATION.md), while other
+# scheduled workflows in this repository fire on time. This watchdog is a
+# separate, simpler workflow with its own registration. Every 30 minutes it
+# checks whether the current eBay quota window already has a run. It dispatches
+# the daily workflow only when the window is past its primary 08:30Z slot and
+# has no run at all, so a working cron and the watchdog can never start two
+# commercial batches in one window.
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: ebay-daily-dispatch-watchdog
+  cancel-in-progress: false
+
+jobs:
+  dispatch-watchdog:
+    name: ebay-daily-dispatch-watchdog
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+      WATCHDOG_EVENT_NAME: ${{ github.event_name }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Decide and dispatch the daily eBay run
+        run: node scripts/ebay_daily_dispatch_watchdog.mjs
