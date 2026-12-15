@@ -1,8 +1,8 @@
 # Phase 117 — live buy-link verification
 
-Checked: 2026-12-15T00:34:42.652Z · 99 offers (0 NL, 99 DE)
+Checked: 2026-12-15T01:41:08.821Z · 99 offers (0 NL, 99 DE)
 Correct: **99** · problems: **0**
-Visible as the page's own direct link: **45** · same part shows another Amazon offer: **54** · no direct link at all: **0**
+Visible as the page's own direct link: **44** · same part shows another Amazon offer: **55** · no direct link at all: **0**
 
 | Part | ASIN | Market | HTTP | Direct link | Tag | Status |
 | --- | --- | --- | ---: | --- | --- | --- |
@@ -100,7 +100,7 @@ Visible as the page's own direct link: **45** · same part shows another Amazon 
 | 30050004809 | B001J4W2HU | amazon.de | 200 | yes | srihldecode00-21 | OK |
 | 30050004813 | B003RJTEL2 | amazon.de | 200 | yes | srihldecode00-21 | OK |
 | 36100000044 | B07JGS38M1 | amazon.de | 200 | yes | srihldecode00-21 | OK |
-| 36100000050 | B0754GXQZJ | amazon.de | 200 | yes | srihldecode00-21 | OK |
+| 36100000050 | B0754GXQZJ | amazon.de | 200 | yes |  | OK |
 | 36100000055 | B01AK9C1KW | amazon.de | 200 | yes |  | OK |
 | 36360000044 | B07H2FBZ73 | amazon.de | 200 | yes |  | OK |
 | 36390000062 | B007TJKIXO | amazon.de | 200 | yes |  | OK |
