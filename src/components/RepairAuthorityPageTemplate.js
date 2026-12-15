@@ -166,11 +166,12 @@ export function renderRepairAuthorityPageHtml({ entry, database = {}, locale = '
     const consolidated = consolidateOffersForDisplay(
       { direct_offers: direct, search_offers: [] },
       { locale: isGerman ? 'de-DE' : 'nl-NL' }
-    ).direct_offers;
-    const toUse = consolidated.length > 0 ? consolidated : direct;
-    if (!toUse.length) return '';
+    );
+    if (consolidated.direct_offers.length === 0) return '';
+    // Pass the full direct list so renderMultiMarketplaceButtonsHtml can keep
+    // the extra verified offers as compact alternatives (Phase 118).
     return renderMultiMarketplaceButtonsHtml(
-      { direct_offers: toUse, search_offers: [] },
+      { direct_offers: direct, search_offers: [] },
       { locale: isGerman ? 'de-DE' : 'nl-NL', partNumber, compact: true, sectionContext, modelContext: model.model_name }
     );
   };

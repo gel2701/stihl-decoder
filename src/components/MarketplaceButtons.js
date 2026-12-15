@@ -105,9 +105,11 @@ function renderSingleButton(offer, ctx, tier = 'primary', offerPosition = 1) {
 
   // Touch target: every buy/search button is at least 44 px high, so the parts
   // pages stay usable on a phone without shrinking the button text.
-  const sizeClass = compact
-    ? (tier === 'primary' ? 'px-3 py-2 text-xs min-h-[44px]' : 'px-2.5 py-1.5 text-2xs min-h-[44px]')
-    : (tier === 'primary' ? 'px-3.5 py-2 text-xs min-h-[44px]' : 'px-2.5 py-1.5 text-2xs min-h-[44px]');
+  const sizeClass = tier === 'alternative'
+    ? 'px-2.5 py-1.5 text-2xs min-h-[44px]'
+    : (compact
+      ? (tier === 'primary' ? 'px-3 py-2 text-xs min-h-[44px]' : 'px-2.5 py-1.5 text-2xs min-h-[44px]')
+      : (tier === 'primary' ? 'px-3.5 py-2 text-xs min-h-[44px]' : 'px-2.5 py-1.5 text-2xs min-h-[44px]'));
 
   let colorClass;
   if (isDirect && tier === 'primary') {
@@ -116,6 +118,8 @@ function renderSingleButton(offer, ctx, tier = 'primary', offerPosition = 1) {
     colorClass = 'bg-gray-900 hover:bg-gray-800 text-gray-100 border border-gray-700';
   } else if (tier === 'search-primary') {
     colorClass = 'bg-gray-900 hover:bg-gray-800 text-gray-200 border border-gray-700';
+  } else if (tier === 'alternative') {
+    colorClass = 'bg-gray-900/80 hover:bg-gray-800 text-gray-200 border border-gray-700';
   } else {
     colorClass = 'bg-gray-950 hover:bg-gray-800/80 text-gray-400 hover:text-gray-200 border border-gray-800';
   }
@@ -141,8 +145,9 @@ export function renderMultiMarketplaceButtonsHtml(multiOffer, ctx = {}) {
   if (!multiOffer) return '';
   const consolidated = consolidateOffersForDisplay(multiOffer, { locale: ctx.locale });
   const directOffers = consolidated.direct_offers;
+  const alternativeOffers = consolidated.alternative_offers || [];
   const searchOffers = consolidated.search_offers;
-  if (directOffers.length === 0 && searchOffers.length === 0) return '';
+  if (directOffers.length === 0 && alternativeOffers.length === 0 && searchOffers.length === 0) return '';
 
   const alignEnd = ctx.align === 'end';
   const alignClass = alignEnd ? 'justify-end' : 'justify-start';
@@ -166,5 +171,18 @@ export function renderMultiMarketplaceButtonsHtml(multiOffer, ctx = {}) {
     secondaryHtml = extraSearchHtml;
   }
 
-  return `<div class="flex flex-col ${itemsAlignClass} gap-1.5" data-multi-marketplace-buttons="true">${primaryHtml}${secondaryHtml}</div>`;
+  // Phase 118: extra verified buy options stay reachable as compact links.
+  let alternativesHtml = '';
+  if (alternativeOffers.length > 0) {
+    const maxShown = 3;
+    const shown = alternativeOffers.slice(0, maxShown);
+    const rest = alternativeOffers.length - shown.length;
+    const base = directOffers.length;
+    const moreCopy = ctx.locale === 'de-DE'
+      ? `+${rest} weitere Kaufoption${rest === 1 ? '' : 'en'}`
+      : `+${rest} meer koopoptie${rest === 1 ? '' : 's'}`;
+    alternativesHtml = `<div class="flex flex-wrap items-center ${alignClass} gap-1.5" data-offer-group="alternatives">${shown.map((o, idx) => renderSingleButton({ ...o, cta_label: o.alternative_label || o.cta_label }, ctx, 'alternative', base + idx + 1)).join('')}${rest > 0 ? `<a href="#waar-te-koop-heading" class="inline-flex items-center px-1.5 text-2xs text-orange-300 underline font-semibold min-h-[44px]">${escapeAttr(moreCopy)}</a>` : ''}</div>`;
+  }
+
+  return `<div class="flex flex-col ${itemsAlignClass} gap-1.5" data-multi-marketplace-buttons="true">${primaryHtml}${alternativesHtml}${secondaryHtml}</div>`;
 }

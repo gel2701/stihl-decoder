@@ -144,6 +144,27 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
       });
   const consolidatedOffersResult = consolidateOffersForDisplay(rawOffers, { locale: 'nl-NL' });
   const offers = consolidatedOffersResult.all_offers.length > 0 ? consolidatedOffersResult.all_offers : rawOffers;
+  // Phase 118: primary direct buttons keep their place; every other verified
+  // direct offer becomes a compact extra option in the quick-buy row and a
+  // full card in the offers section. Search links stay untouched.
+  const alternativeOffers = consolidatedOffersResult.alternative_offers || [];
+  const primaryOffers = consolidatedOffersResult.all_offers.length > 0
+    ? [...consolidatedOffersResult.direct_offers, ...consolidatedOffersResult.search_offers]
+    : rawOffers;
+  const alternativeBuyOptionsHtml = alternativeOffers.length > 0 ? (() => {
+    const shown = alternativeOffers.slice(0, 3);
+    const rest = alternativeOffers.length - shown.length;
+    const basePosition = primaryOffers.filter(o => o && o.offer_type !== 'SEARCH_LINK' && (o.is_verified || o.match_type === 'MANUAL_ASIN' || o.is_direct === true)).length;
+    return `<div class="mt-2 flex flex-wrap items-center gap-1.5" data-offer-group="alternatives" aria-label="Extra geverifieerde koopopties">
+      ${shown.map((o, i) => {
+        const prov = String(o.provider || 'amazon').toLowerCase();
+        const mkt = o.marketplace || (prov === 'ebay' ? 'ebay.nl' : 'amazon.nl');
+        const pos = basePosition + i + 1;
+        return `<a href="${o.url}" target="_blank" rel="sponsored nofollow noopener" data-part-number="${resolved.part_number}" data-provider="${prov}" data-marketplace="${mkt}" data-offer-type="ALTERNATIVE_DIRECT" data-offer-position="${pos}" class="inline-flex items-center gap-1 min-h-[44px] px-2.5 py-1.5 rounded-lg bg-gray-900 hover:bg-gray-800 text-gray-200 border border-gray-700 text-2xs font-semibold" onclick="window.handleAffiliateClick?.(this,event,{provider:'${prov}',marketplace:'${mkt}',part_number:'${resolved.part_number}',offer_type:'ALTERNATIVE_DIRECT',link_type:'DIRECT_OFFER',offer_position:${pos},is_genuine_oem:${Boolean(o.is_genuine_oem)},package_class:'${o.package_class || 'SINGLE_UNIT'}',asin_if_known:'${o.asin || ''}',product_verified:true,placement:'part_detail_alternative',section_context:'quick_buy',page_path:window.location.pathname});">${o.alternative_label || o.cta_label} ↗</a>`;
+      }).join('')}
+      ${rest > 0 ? `<a href="#waar-te-koop-heading" class="inline-flex items-center min-h-[44px] px-2 text-2xs text-orange-300 underline font-semibold">+${rest} meer koopoptie${rest === 1 ? '' : 's'}</a>` : ''}
+    </div>`;
+  })() : '';
   const amazonSearchLinks = (process.env.AMAZON_AFFILIATE_ENABLED === 'true' || process.env.AMAZON_AFFILIATE_ENABLED === '1') && process.env.AFFILIATE_ENABLED !== 'false' && process.env.AFFILIATE_ENABLED !== '0' ? ['amazon.nl', 'amazon.de'].map(marketplace => ({
     marketplace,
     url: buildCanonicalPartSearchUrl(resolved.part_number, marketplace)
@@ -375,7 +396,7 @@ ${JSON.stringify({
         </div>
       </div>
       <div class="flex flex-col sm:flex-row flex-wrap gap-2">
-        ${offers.map((offer, offerIdx) => {
+        ${primaryOffers.map((offer, offerIdx) => {
           // The quick-buy nav renders every provider, so label, marketplace and
           // click tracking must come from the offer itself. Using Amazon defaults
           // here labelled eBay links as "Bekijk op Amazon.nl" and attributed the
@@ -398,6 +419,7 @@ ${JSON.stringify({
             ${label} ↗</a>`;
         }).join('')}
       </div>
+      ${alternativeBuyOptionsHtml}
       <p class="text-2xs text-gray-400 mt-2">Affiliatelinks. Controleer de uitvoering en compatibiliteit vóór bestellen.</p>
     </nav>` : ''}
     ${amazonSearchLinks.length ? `<nav aria-label="Zoek dit onderdeel op Amazon" class="rounded-xl border border-gray-800 bg-gray-900 p-3 sm:p-4">

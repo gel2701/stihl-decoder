@@ -899,10 +899,12 @@ export function renderGermanModelPage(model, database = {}, options = {}) {
 
   const renderDeRepairButtons = (offers = [], partNumber, sectionContext) => {
     if (!Array.isArray(offers) || offers.length === 0) return '';
-    const consolidated = consolidateOffersForDisplay(offers, { locale: 'de-DE' }).direct_offers;
-    const directOffers = consolidated.length > 0 ? consolidated : offers;
+    const consolidated = consolidateOffersForDisplay(offers, { locale: 'de-DE' });
+    if (consolidated.direct_offers.length === 0) return '';
+    // Pass the full direct list so renderMultiMarketplaceButtonsHtml can keep
+    // the extra verified offers as compact alternatives (Phase 118).
     return renderMultiMarketplaceButtonsHtml(
-      { direct_offers: directOffers, search_offers: [] },
+      { direct_offers: offers, search_offers: [] },
       { locale: 'de-DE', partNumber, compact: true, sectionContext, modelContext: model.model_name }
     );
   };
