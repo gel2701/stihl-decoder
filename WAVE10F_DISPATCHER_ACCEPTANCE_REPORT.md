@@ -14,7 +14,7 @@
 2. **De dispatcher is betrouwbaarder geworden.** Elke dispatchpoging wordt vóór de POST vastgelegd op de persistente schijf, gelijktijdige ticks kunnen niet dubbel dispatchen, een tweede scheduler-start wordt geweigerd, en timeouts, 401, 403, 429, 5xx, netwerkfouten en ongeldige responses falen dicht met een foutcategorie in plaats van een dispatch.
 3. **De Database Monitor toont de dispatcher.** Ingeschakeld of uitgeschakeld met reden, laatste dispatchpoging, laatste succesvolle commerciële batch, volgende geplande controle, actueel quotumvenster, herstelstatus, nieuwe ACTIVE-aanbiedingen en nieuwe unieke koopbare onderdelen NL en DE. Alleen whitelisted velden; geen token, geen ruwe fouttekst, geen URL's.
 4. **Commercieel is de meting vernieuwd** met de actuele gezamenlijke dekking: 10.934 catalogusonderdelen zonder enige kooplink, 2.888 koopbare onderdelen zonder Duitse kooplink, 1.452 GSC-gatonderdelen, 168 onderhoudsonderdelen, 538 reparatieonderdelen, 0 servicekits. De querylijst `output/wave10f/wave10f_first_buy_part_queue.json` staat klaar en de dagrun gebruikt die lijst als eerste DE-gapvolgorde.
-5. **Productieactivering is niet bewezen in deze wave.** De eigenaar moet op Render `EBAY_DAILY_DISPATCH_ENABLED=true` en `EBAY_DAILY_DISPATCH_TOKEN` zetten. De productieconfiguratie is na de deploy via de monitor gecontroleerd; de uitkomst staat in §5. Zolang die variabelen ontbreken, is er geen autonome dispatch en is er ook geen nieuwe eBay-aanbieding of kooplink bijgekomen.
+5. **De productieconfiguratie ontbreekt.** Na de deploy (03:19Z, commit `21ac072`) meldt `/api/database-monitor/coverage.json`: `dispatcher.enabled: false`, `disabled_reason: DISPATCHER_DISABLED`. `EBAY_DAILY_DISPATCH_ENABLED` staat dus niet op `true` op Render; zolang de vlag uit staat, is de tokenstand niet zichtbaar. De eigenaar moet beide variabelen zetten. Er is daarom geen autonome dispatch bewezen en er is geen nieuwe eBay-aanbieding of kooplink bijgekomen.
 
 ---
 
@@ -81,12 +81,17 @@ Aanvullend in `.github/workflows/dual-market-expansion.yml`: een mislukking vó�
 
 ## 5. Productieacceptatie (§3)
 
-| Instelling op Render | Nodig | Stand |
+Gecontroleerd in productie op **2026-12-15 03:19Z** op commit `21ac0725b87d7cea2e47e86e767f9e8b7fedd36d` via `/api/database-monitor/coverage.json` (`commercial_engines.dispatcher`) en `/database-monitor/` (HTTP 200, blok `data-ebay-dispatcher` aanwezig).
+
+| Instelling op Render | Nodig | Stand in productie |
 |---|---|---|
-| `EBAY_DAILY_DISPATCH_ENABLED` | `true` | zie de productiecontrole na de deploy in `docs/AGENT_COORDINATION.md` §7/§12 en §8 hieronder |
-| `EBAY_DAILY_DISPATCH_TOKEN` | GitHub-token met `actions: write` op deze repository | idem; de monitor toont alleen `token_status`, nooit de waarde |
+| `EBAY_DAILY_DISPATCH_ENABLED` | `true` | **ontbreekt / niet `true`**: `enabled: false`, `disabled_reason: DISPATCHER_DISABLED` |
+| `EBAY_DAILY_DISPATCH_TOKEN` | GitHub-token met `actions: write` op deze repository | **niet zichtbaar zolang de vlag uit staat** (`token_status: null`); beide variabelen zijn nodig |
 | `EBAY_DAILY_DISPATCH_INTERVAL_MINUTES` | optioneel, standaard 30 | niet nodig |
 | `EBAY_DAILY_RUN_LEDGER_PATH` | optioneel, standaard de ledger in de repository | niet nodig |
+| `EBAY_DAILY_DISPATCH_TIMEOUT_MS` | optioneel, standaard 15000 | niet nodig |
+
+De monitor toont `commercial_engines.dispatcher` in `/api/database-monitor/coverage.json` en de dispatcherregels in `/database-monitor/`. De eigenaar kan daarmee zelf zien of de dispatcher aan staat, wat de laatste controle was en wanneer de volgende is. De productiestatus om 03:19Z: laatste controle `null`, volgende controle `null`, laatste poging `null`, commerciële batches in het venster `0`, herstelstatus `NOT_REQUIRED`. Dat is precies het verwachte gedrag bij een uitgeschakelde dispatcher.
 
 De monitor toont `commercial_engines.dispatcher` in `/api/database-monitor/coverage.json`. De eigenaar kan daarmee zelf zien of de dispatcher aan staat, wat de laatste controle was en wanneer de volgende is.
 
@@ -168,8 +173,8 @@ Een repositoryresultaat telt pas als nieuwe koopmogelijkheid wanneer het na publ
 | Branch | `freebuff/3bf727302c64121fb383f69f` |
 | Gewijzigde bestanden | `src/affiliate/EbayDispatchWatchdog.js`, `src/affiliate/EbayDailyDispatcher.js`, `src/affiliate/AffiliateStoragePaths.js`, `src/databaseMonitor.js`, `src/components/DatabaseMonitorTemplate.js`, `.github/workflows/dual-market-expansion.yml`, `scripts/dual_market_affiliate_expansion.mjs`, `scripts/wave10e_growth_priority_delivery.mjs`, `tests/wave10e_ebay_dispatch_watchdog.test.js`, `tests/wave10e_ebay_daily_dispatcher.test.js`, `docs/AGENT_COORDINATION.md` |
 | Nieuwe bestanden | `tests/wave10f_dispatcher_acceptance.test.js`, `output/wave10f/*`, dit rapport |
-| Release | PR-volgende; squash-merge, geen bypass, geen Codex Review |
-| Productie | zie `docs/AGENT_COORDINATION.md` §4 en §12 na de merge |
+| Release | PR #411, head `fd3c27d5c593aa9cc62736aa8b9c8b3070a99cab`, squash-merge `21ac0725b87d7cea2e47e86e767f9e8b7fedd36d`; CI groen (10 checks); geen bypass, geen Codex Review |
+| Productie | 15-12 03:19Z: `/api/version` = `21ac072`, `/database-monitor/` HTTP 200 met het dispatcherblok, `/api/database-monitor/coverage.json` met `commercial_engines.dispatcher` |
 
 ---
 
@@ -185,10 +190,12 @@ Een repositoryresultaat telt pas als nieuwe koopmogelijkheid wanneer het na publ
 
 ## 10. Nieuwe ACTIVE-aanbiedingen en unieke koopbare onderdelen
 
-| Meetpunt | 00:22Z (Wave 10E) | 02:19Z (Wave 10F) | Verschil | Door wie |
+| Meetpunt | 00:22Z (Wave 10E) | 03:19Z na deploy (Wave 10F) | Verschil | Door wie |
 |---|---:|---:|---:|---|
 | eBay ACTIVE-aanbiedingen | 13.650 | 13.650 | 0 | geen dagrun gelopen |
-| Amazon ACTIVE-aanbiedingen | 3.574 | 3.595 | **+21** | Agent 1, Fase 117 |
+| Amazon ACTIVE-aanbiedingen | 3.574 | 3.596 | **+22** | Agent 1: +21 Fase 117, +1 Fase 118 |
+| waarvan `amazon.nl` / `amazon.de` | 1.638 / 1.936 | 1.638 / 1.958 | 0 / +22 | Agent 1 |
+| Runtime-overlay | 128 | 150, 0 afgekeurd | +22 | Agent 1 |
 | Unieke koopbare onderdelen NL | 7.545 | 7.546 | **+1** | Agent 1, Fase 117 |
 | Unieke koopbare onderdelen DE | 3.755 | 3.755 | 0 | — |
 | Nieuwe unieke koopbare onderdelen door Agent 2 | — | — | **0** | geen eBay-publicatie in deze wave |
@@ -197,7 +204,7 @@ Een repositoryresultaat telt pas als nieuwe koopmogelijkheid wanneer het na publ
 
 ## 11. Resterende blokkades
 
-1. **Productieactivering van de Render-dispatcher.** De eigenaar moet op Render `EBAY_DAILY_DISPATCH_ENABLED=true` en `EBAY_DAILY_DISPATCH_TOKEN` zetten. Daarna toont de monitor `ENABLED` en volgt de eerste controle binnen 30 minuten. Zonder die variabelen is er geen autonome dispatch.
+1. **Productieactivering van de Render-dispatcher ontbreekt (bevestigd).** Productie 03:19Z: `enabled: false`, `disabled_reason: DISPATCHER_DISABLED`. De eigenaar moet op Render `EBAY_DAILY_DISPATCH_ENABLED=true` en `EBAY_DAILY_DISPATCH_TOKEN` zetten. Daarna toont de monitor `ENABLED` en volgt de eerste controle binnen 30 minuten. Zonder die variabelen is er geen autonome dispatch.
 2. **Autonome keten nog niet waargenomen.** De eerstvolgende 08:30Z-run moet aantonen dat de Render-dispatcher dispatcht, de preflight slaagt, de dagrun publiceert, CI groen wordt en de automatische merge (die in PR #382 strandde) nu wel doorkomt. Geen handmatige run als bewijs.
 3. **Geen beheerstoegang tot Render (B4).** De productieconfiguratie is alleen indirect te zien (monitorstatus); instellen kan alleen de eigenaar.
 4. **10.934 catalogusonderdelen zonder kooplink en 2.888 zonder DE-kooplink**: de eBay-zoekopdracht per onderdeel blijft de enige route zonder nieuwe bron.
