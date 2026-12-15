@@ -29,8 +29,13 @@ import { collectAmazonActiveOfferSet } from './affiliate/AmazonActiveOfferSet.js
 import {
   getAmazonActiveOverlayPath,
   getAmazonContinuousStatusPath,
+  getEbayDailyDispatcherStatePath,
   getEbayOfferStorePath
 } from './affiliate/AffiliateStoragePaths.js';
+import {
+  loadDispatcherState,
+  readPublicDispatcherStatus
+} from './affiliate/EbayDailyDispatcher.js';
 import { loadEbayOfferStore } from './affiliate/EbayOfferStore.js';
 import { selectPublishableEbayOffer } from './affiliate/EbayAffiliateProvider.js';
 import { EbayBrowseApiClient } from './affiliate/EbayBrowseApiClient.js';
@@ -410,9 +415,11 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
   const ebayStorePath = getEbayOfferStorePath();
   const overlayPath = getAmazonActiveOverlayPath();
   const amazonStatusPath = getAmazonContinuousStatusPath();
+  const dispatcherStatePath = getEbayDailyDispatcherStatePath();
   const currentEbayMtimeMs = readMtimeMs(ebayStorePath);
   const currentOverlayMtimeMs = readMtimeMs(overlayPath);
   const currentAmazonStatusMtimeMs = readMtimeMs(amazonStatusPath);
+  const currentDispatcherStateMtimeMs = readMtimeMs(dispatcherStatePath);
 
   if (useCache
     && monitorCache
@@ -421,6 +428,8 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
     && monitorCache.overlayPath === overlayPath
     && monitorCache.overlayMtimeMs === currentOverlayMtimeMs
     && monitorCache.amazonStatusMtimeMs === currentAmazonStatusMtimeMs
+    && monitorCache.dispatcherStatePath === dispatcherStatePath
+    && monitorCache.dispatcherStateMtimeMs === currentDispatcherStateMtimeMs
     && now.getTime() - monitorCache.computedAt < MONITOR_CACHE_TTL_MS) {
     return monitorCache.stats;
   }
@@ -628,6 +637,7 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
     now,
     overlayPath,
     amazonStatusPath,
+    dispatcherStatePath,
     ebayStoreMtimeMs: currentEbayMtimeMs,
     ebayActiveRows,
     allActiveAmazonOffers,
@@ -681,6 +691,8 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
     overlayPath,
     overlayMtimeMs: currentOverlayMtimeMs,
     amazonStatusMtimeMs: currentAmazonStatusMtimeMs,
+    dispatcherStatePath,
+    dispatcherStateMtimeMs: currentDispatcherStateMtimeMs,
     stats
   };
   return stats;
@@ -708,6 +720,7 @@ export function collectCommercialHealthSnapshot({
   now = new Date(),
   overlayPath = getAmazonActiveOverlayPath(),
   amazonStatusPath = getAmazonContinuousStatusPath(),
+  dispatcherStatePath = getEbayDailyDispatcherStatePath(),
   ledgerPath = getDailyRunLedgerPath(),
   ebayStoreMtimeMs = null,
   ebayActiveRows = null,
@@ -718,6 +731,12 @@ export function collectCommercialHealthSnapshot({
 } = {}) {
   const nowMs = now instanceof Date ? now.getTime() : Date.now();
   const dailyRunLedger = loadDailyRunLedger(ledgerPath);
+  const dispatcher = readPublicDispatcherStatus({
+    env: process.env,
+    state: loadDispatcherState(dispatcherStatePath),
+    ledger: dailyRunLedger,
+    now: new Date(nowMs)
+  });
   const quotaWindowStartUtc = resolveQuotaWindowStart(new Date(nowMs)).toISOString();
   const windowRecord = findDailyRunOutcome(dailyRunLedger, quotaWindowStartUtc);
   // The ledger counts come from the repository offer file of the workflow run,
@@ -813,6 +832,29 @@ export function collectCommercialHealthSnapshot({
       message: `De commerciële eBay-batch van ${windowRecord.recorded_at || quotaWindowStartUtc} wacht nog op publicatie; de volgende run herstelt dit zonder nieuwe API-calls.`
     });
   }
+  if (!dispatcher.enabled) {
+    alerts.push({
+      engine: 'ebay_dispatcher',
+      severity: 'info',
+      code: 'EBAY_DISPATCHER_DISABLED',
+      message: `Render-dispatcher voor de eBay-dagrun staat uit (${dispatcher.disabled_reason || 'onbekende reden'}).`
+    });
+  } else if (dispatcher.last_check_status === 'ERROR') {
+    alerts.push({
+      engine: 'ebay_dispatcher',
+      severity: 'warning',
+      code: 'EBAY_DISPATCHER_CHECK_FAILED',
+      message: `Laatste dispatchcontrole mislukt (${dispatcher.last_error_category || 'onbekende fout'}); er is niets gedispatcht.`
+    });
+  }
+  if (dispatcher.enabled && ['RECOVERY_LIMIT_REACHED', 'PUBLICATION_RECOVERY_BLOCKED_NO_RUN_ID'].includes(dispatcher.recovery_status)) {
+    alerts.push({
+      engine: 'ebay_dispatcher',
+      severity: 'warning',
+      code: 'EBAY_PUBLICATION_RECOVERY_BLOCKED',
+      message: `Automatisch herstel van de publicatie staat stil (${dispatcher.recovery_status}); nieuwe API-calls zijn niet toegestaan.`
+    });
+  }
   if (schedulerEnabled && !activationEnabled && (amazonStatus?.ready_for_activation || 0) > 0) {
     alerts.push({
       engine: 'amazon_continuous',
@@ -836,6 +878,7 @@ export function collectCommercialHealthSnapshot({
 
   return {
     generated_at: new Date(nowMs).toISOString(),
+    dispatcher,
     ebay: {
       last_run_at: ebayReportAt,
       age_hours: ebayAgeHours,

@@ -31,7 +31,11 @@ import {
 } from '../src/affiliate/GrowthPriority.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const OUT_DIR = path.join(ROOT, 'output', 'wave10e');
+const outDirArg = process.argv.find(arg => arg.startsWith('--out-dir='));
+const OUT_DIR = outDirArg ? path.resolve(ROOT, outDirArg.slice('--out-dir='.length)) : path.join(ROOT, 'output', 'wave10e');
+const OUT_SLUG = path.basename(OUT_DIR);
+const PHASE = (process.argv.find(arg => arg.startsWith('--phase='))?.slice('--phase='.length)) || OUT_SLUG.toUpperCase();
+const previousMeasurement = OUT_SLUG === 'wave10e' ? null : readJson('output/wave10e/wave10e_growth_priorities.json', null);
 const COVERAGE_URL = 'https://www.stihldecoder.nl/api/database-monitor/coverage.json';
 const BUYABLE_URL = 'https://www.stihldecoder.nl/api/database-monitor/buyable-parts.json';
 const MAX_DELIVERY_ROWS = 400;
@@ -200,8 +204,8 @@ const outsideCatalogParts = Array.isArray(knowledgeSupplemental.outside_catalog_
   : Number(knowledgeSupplemental.outside_catalog_documentary_count ?? 0);
 
 const measurement = {
-  schema_version: 'wave10e-growth-priority-v1',
-  phase: 'WAVE10E',
+  schema_version: `${OUT_SLUG}-growth-priority-v1`,
+  phase: PHASE,
   generated_at: new Date().toISOString(),
   measured_not_activated: true,
   note: 'Coverage measurement and evidence delivery only. No matching rule, TwoGateVerifier, activation or offer was changed.',
@@ -242,11 +246,11 @@ const measurement = {
     top_gaps: gscGap.slice(0, 10)
   },
   delivery: {
-    file: 'output/wave10e/wave10e_candidate_delivery.json',
+    file: `output/${OUT_SLUG}/${OUT_SLUG}_candidate_delivery.json`,
     ...ranked.summary
   },
   first_buy_queue: {
-    file: 'output/wave10e/wave10e_first_buy_part_queue.json',
+    file: `output/${OUT_SLUG}/${OUT_SLUG}_first_buy_part_queue.json`,
     ...firstBuyQueue.summary,
     catalog_parts_with_fitment_sections: partMeta.size,
     note: 'Query order for the next eBay run. Every part listed has no direct buy link or no German buy link.'
@@ -271,14 +275,53 @@ const measurement = {
     extracted_again: false,
     ebay_api_calls: 0
   },
-  yield: efficiency
+  yield: {
+    ...efficiency,
+    level: 'REPOSITORY_REPORT',
+    note: 'Eerste kooplinks en calls zoals de dagrun ze in de repository rapporteert. Dit is niet hetzelfde als nieuw zichtbaar in productie.'
+  },
+  result_levels: {
+    repository_report: {
+      source: 'output/dual-market/DUAL_MARKET_REPORT.json',
+      generated_at: dailyReport?.generated_at ?? null,
+      api_calls: dailyReport?.execution?.api_calls ?? null,
+      first_de_buyable_parts_added: dailyReport?.execution?.first_de_buyable_parts_added ?? null,
+      first_nl_buyable_parts_added: dailyReport?.execution?.first_nl_buyable_parts_added ?? null,
+      new_active_offers: dailyReport?.ebay_before?.total != null && dailyReport?.ebay_after?.total != null
+        ? Math.max(0, Number(dailyReport.ebay_after.total) - Number(dailyReport.ebay_before.total))
+        : null,
+      note: 'Repositoryresultaat van de laatste dagrun; telt pas als nieuwe koopmogelijkheid nadat de publicatie live staat.'
+    },
+    live_production: {
+      measured_at: coverage?.generated_at ?? null,
+      unique_buyable_parts: buyableParts || null,
+      nl_unique_parts: Number(coverage?.markets?.nl?.unique_parts ?? 0) || null,
+      de_unique_parts: Number(coverage?.markets?.de?.unique_parts ?? 0) || null,
+      ebay_active_offers: Number(coverage?.ebay?.store_active_offers ?? 0) || null,
+      amazon_active_offers: Number(coverage?.amazon?.active_offers ?? 0) || null,
+      previous_measurement_at: previousMeasurement?.generated_at ?? null,
+      previous_unique_buyable_parts: previousMeasurement?.production?.unique_buyable_parts ?? null,
+      previous_nl_unique_parts: previousMeasurement?.production?.nl_unique_parts ?? null,
+      previous_de_unique_parts: previousMeasurement?.production?.de_unique_parts ?? null,
+      delta_unique_buyable_parts: previousMeasurement?.production?.unique_buyable_parts != null && buyableParts
+        ? buyableParts - Number(previousMeasurement.production.unique_buyable_parts)
+        : null,
+      delta_nl_unique_parts: previousMeasurement?.production?.nl_unique_parts != null && Number(coverage?.markets?.nl?.unique_parts ?? 0)
+        ? Number(coverage.markets.nl.unique_parts) - Number(previousMeasurement.production.nl_unique_parts)
+        : null,
+      delta_de_unique_parts: previousMeasurement?.production?.de_unique_parts != null && Number(coverage?.markets?.de?.unique_parts ?? 0)
+        ? Number(coverage.markets.de.unique_parts) - Number(previousMeasurement.production.de_unique_parts)
+        : null,
+      note: 'Werkelijk live: alleen unieke onderdelen die de productie-API nu als koopbaar meldt. Een daling of stijging kan ook van een andere engine (bijvoorbeeld Amazon) komen.'
+    }
+  }
 };
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
-fs.writeFileSync(path.join(OUT_DIR, 'wave10e_growth_priorities.json'), `${JSON.stringify(measurement, null, 2)}\n`, 'utf8');
-fs.writeFileSync(path.join(OUT_DIR, 'wave10e_candidate_delivery.json'), `${JSON.stringify({
+fs.writeFileSync(path.join(OUT_DIR, `${OUT_SLUG}_growth_priorities.json`), `${JSON.stringify(measurement, null, 2)}\n`, 'utf8');
+fs.writeFileSync(path.join(OUT_DIR, `${OUT_SLUG}_candidate_delivery.json`), `${JSON.stringify({
   schema_version: 'amazon-candidate-evidence-package-v2',
-  phase: 'WAVE10E',
+  phase: PHASE,
   generated_at: measurement.generated_at,
   measured_not_activated: true,
   note: 'Same evidence rows as Wave 10D, ranked by the combined Amazon + eBay coverage. Evidence was not re-extracted and nothing is activated.',
@@ -288,9 +331,9 @@ fs.writeFileSync(path.join(OUT_DIR, 'wave10e_candidate_delivery.json'), `${JSON.
   candidates: ranked.rows
 }, null, 2)}\n`, 'utf8');
 
-fs.writeFileSync(path.join(OUT_DIR, 'wave10e_first_buy_part_queue.json'), `${JSON.stringify({
-  schema_version: 'wave10e-first-buy-queue-v1',
-  phase: 'WAVE10E',
+fs.writeFileSync(path.join(OUT_DIR, `${OUT_SLUG}_first_buy_part_queue.json`), `${JSON.stringify({
+  schema_version: `${OUT_SLUG}-first-buy-queue-v1`,
+  phase: PHASE,
   generated_at: measurement.generated_at,
   note: 'Ordered query list for the next eBay run. Measured, not activated.',
   summary: firstBuyQueue.summary,
@@ -298,7 +341,7 @@ fs.writeFileSync(path.join(OUT_DIR, 'wave10e_first_buy_part_queue.json'), `${JSO
 }, null, 2)}\n`, 'utf8');
 
 const md = [
-  '# Wave 10E — eerste koopmogelijkheden en bewijslevering',
+  `# ${PHASE} — eerste koopmogelijkheden en bewijslevering`,
   '',
   `Gemeten: ${measurement.generated_at}`,
   '',
@@ -331,6 +374,13 @@ const md = [
   `- API-calls: **${efficiency.api_calls}**`,
   `- Calls per eerste kooplink: **${efficiency.calls_per_first_buy_link ?? 'n/a'}**`,
   `- Eerste kooplinks per 1.000 calls: **${efficiency.first_buy_links_per_1000_calls ?? 'n/a'}**`,
+  '- Niveau: repositoryrapport van de dagrun, niet hetzelfde als nieuw zichtbaar in productie.',
+  '',
+  '## Repositoryresultaat naast werkelijk live',
+  '',
+  `- Repositoryresultaat (dagrunrapport, ${dailyReport?.generated_at ?? 'n/a'}): **${efficiency.first_buy_links}** eerste kooplinks bij **${efficiency.api_calls}** calls`,
+  `- Werkelijk live (productie-API, ${coverage?.generated_at ?? 'n/a'}): **${buyableParts || 'n/a'}** unieke koopbare onderdelen; NL **${measurement.result_levels.live_production.nl_unique_parts ?? 'n/a'}**, DE **${measurement.result_levels.live_production.de_unique_parts ?? 'n/a'}**`,
+  `- Verschil sinds de vorige meting (${previousMeasurement?.generated_at ?? 'n/a'}): uniek ${measurement.result_levels.live_production.delta_unique_buyable_parts ?? 'n/a'}, NL ${measurement.result_levels.live_production.delta_nl_unique_parts ?? 'n/a'}, DE ${measurement.result_levels.live_production.delta_de_unique_parts ?? 'n/a'}`,
   '',
   '## Eerstvolgende querylijst voor eBay',
   '',
@@ -361,7 +411,7 @@ const md = [
   '- Geen nieuwe extractie en geen eBay-calls in deze meting.',
   ''
 ].join('\n');
-fs.writeFileSync(path.join(OUT_DIR, 'wave10e_growth_priorities.md'), md, 'utf8');
+fs.writeFileSync(path.join(OUT_DIR, `${OUT_SLUG}_growth_priorities.md`), md, 'utf8');
 
 console.log(JSON.stringify({
   first_buy_gaps: measurement.first_buy_gaps,

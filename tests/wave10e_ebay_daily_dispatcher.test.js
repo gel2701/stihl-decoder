@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 
 import {
   readDispatcherConfig,
@@ -26,6 +29,11 @@ const ENABLED_ENV = {
   GITHUB_REPOSITORY: 'gel2701/stihl-decoder'
 };
 
+function tempStatePath() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wave10e-dispatcher-'));
+  return path.join(dir, 'state.json');
+}
+
 test('Wave 10E §2: the dispatcher stays off without the owner switch', () => {
   const config = readDispatcherConfig({});
   assert.equal(config.enabled, false);
@@ -40,7 +48,8 @@ test('Wave 10E §2: a window without a run is dispatched from Render', async () 
   const report = await runDispatcherTick({
     fetchImpl,
     config: readDispatcherConfig(ENABLED_ENV),
-    now: new Date('2026-12-15T08:35:00.000Z')
+    now: new Date('2026-12-15T08:35:00.000Z'),
+    statePath: tempStatePath()
   });
   assert.equal(report.should_dispatch, true);
   assert.equal(report.reason, 'NO_RUN_IN_WINDOW');
@@ -49,12 +58,13 @@ test('Wave 10E §2: a window without a run is dispatched from Render', async () 
   assert.match(fetchImpl.calls.at(-1).url, /dispatches$/);
 });
 
-test('Wave 10E §2: an existing run in the window is never dispatched twice', async () => {
-  const fetchImpl = fakeFetch({ runs: [{ databaseId: 2, status: 'completed', conclusion: 'failure', createdAt: '2026-12-15T08:31:00.000Z' }] });
+test('Wave 10E §2: an existing completed run in the window is never dispatched twice', async () => {
+  const fetchImpl = fakeFetch({ runs: [{ databaseId: 2, status: 'completed', conclusion: 'success', createdAt: '2026-12-15T08:31:00.000Z' }] });
   const report = await runDispatcherTick({
     fetchImpl,
     config: readDispatcherConfig(ENABLED_ENV),
-    now: new Date('2026-12-15T09:05:00.000Z')
+    now: new Date('2026-12-15T09:05:00.000Z'),
+    statePath: tempStatePath()
   });
   assert.equal(report.should_dispatch, false);
   assert.equal(report.reason, 'WINDOW_ALREADY_HAS_RUN');
@@ -67,7 +77,8 @@ test('Wave 10E §2: before the primary slot nothing is dispatched', async () => 
   const report = await runDispatcherTick({
     fetchImpl,
     config: readDispatcherConfig(ENABLED_ENV),
-    now: new Date('2026-12-15T08:05:00.000Z')
+    now: new Date('2026-12-15T08:05:00.000Z'),
+    statePath: tempStatePath()
   });
   assert.equal(report.should_dispatch, false);
   assert.equal(report.reason, 'BEFORE_PRIMARY_SLOT');
@@ -79,10 +90,12 @@ test('Wave 10E §2: a GitHub error is reported and never crashes the service', a
   const report = await runDispatcherTick({
     fetchImpl: failingFetch,
     config: readDispatcherConfig(ENABLED_ENV),
-    now: new Date('2026-12-15T09:05:00.000Z')
+    now: new Date('2026-12-15T09:05:00.000Z'),
+    statePath: tempStatePath()
   });
   assert.equal(report.dispatched, false);
   assert.match(report.error, /502/);
+  assert.equal(report.error_category, 'SERVER_ERROR');
 });
 
 test('Wave 10E §2: the scheduler refuses to start when disabled', () => {

@@ -666,11 +666,16 @@ async function main() {
   let firstBuyRank = new Map();
   let firstBuyQueueMatched = 0;
   try {
-    const firstBuyQueuePath = path.resolve('output/wave10e/wave10e_first_buy_part_queue.json');
-    if (fs.existsSync(firstBuyQueuePath)) {
+    const queueCandidates = [
+      path.resolve('output/wave10f/wave10f_first_buy_part_queue.json'),
+      path.resolve('output/wave10e/wave10e_first_buy_part_queue.json')
+    ];
+    const firstBuyQueuePath = queueCandidates.find(candidate => fs.existsSync(candidate));
+    if (firstBuyQueuePath) {
       const firstBuyQueueDoc = JSON.parse(fs.readFileSync(firstBuyQueuePath, 'utf8'));
       firstBuyRank = buildQueueRankMap(firstBuyQueueDoc.queue || []);
       firstBuyQueueMatched = [...deGapSet].filter(pn => firstBuyRank.has(pn)).length;
+      report.execution.first_buy_queue_file = path.relative(path.resolve('.'), firstBuyQueuePath);
     }
   } catch {
     firstBuyRank = new Map();

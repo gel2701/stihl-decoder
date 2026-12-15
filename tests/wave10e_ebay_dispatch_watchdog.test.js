@@ -31,14 +31,23 @@ test('Wave 10E §2: a window without any run is dispatched once', () => {
   assert.equal(decision.runs_in_window, 0);
 });
 
-test('Wave 10E §2: a working cron or a failed run blocks a second batch', () => {
-  for (const conclusion of ['success', 'failure', 'cancelled']) {
+test('Wave 10E §2: a successful run without ledger record still blocks a second batch (bootstrap)', () => {
+  const decision = evaluateDispatchWatchdog({
+    now: NOW,
+    runs: [{ databaseId: 2, event: 'schedule', status: 'completed', conclusion: 'success', createdAt: '2026-12-15T08:30:04.000Z' }]
+  });
+  assert.equal(decision.should_dispatch, false);
+  assert.equal(decision.reason, DISPATCH_REASONS.WINDOW_ALREADY_HAS_RUN);
+});
+
+test('Wave 10E §2 / Wave 10F: a failed or cancelled run without ledger record fails closed', () => {
+  for (const [conclusion, reason] of [['failure', DISPATCH_REASONS.RUN_FAILED_WITHOUT_LEDGER], ['cancelled', DISPATCH_REASONS.RUN_CANCELLED_WITHOUT_LEDGER]]) {
     const decision = evaluateDispatchWatchdog({
       now: NOW,
       runs: [{ databaseId: 2, event: 'schedule', status: 'completed', conclusion, createdAt: '2026-12-15T08:30:04.000Z' }]
     });
     assert.equal(decision.should_dispatch, false, conclusion);
-    assert.equal(decision.reason, DISPATCH_REASONS.WINDOW_ALREADY_HAS_RUN);
+    assert.equal(decision.reason, reason);
   }
 });
 
@@ -56,6 +65,7 @@ test('Wave 10E §2: the dispatch keeps the 400-call reserve and the bounded batc
   const inputs = buildDispatchInputs();
   assert.equal(inputs.force_run, 'false');
   assert.equal(inputs.budget, '1400');
+  assert.ok(Number(inputs.budget) <= 5000 - 400);
   assert.equal(inputs.create_pr, 'true');
   assert.ok(Object.values(inputs).every(value => typeof value === 'string'));
 });
