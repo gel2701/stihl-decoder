@@ -1,10 +1,6 @@
 # Phase 117 — evidence recovery (measured, read only)
 
-<<<<<<< HEAD
-Measured: 2026-12-15T00:50:55.976Z
-=======
-Measured: 2026-12-15T00:31:00.106Z
->>>>>>> aaacf2af49dc9f3e8f8e816ccf3925e6ac00e1ab
+Measured: 2026-12-15T00:56:59.159Z
 Archive phases read: 22 · observations: 18971
 Candidates measured: 9023
 
