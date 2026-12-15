@@ -1,0 +1,203 @@
+{
+  "phase": "113",
+  "generated_at": "2026-12-15T02:49:15.077Z",
+  "queue_total": 9023,
+  "statuses": {
+    "DISCOVERED": 8614,
+    "TECHNICAL_MATCH_ACCEPTED": 0,
+    "NEEDS_EVIDENCE": 40,
+    "READY_FOR_ACTIVATION": 14,
+    "ACTIVE": 150,
+    "ALREADY_ACTIVE": 198,
+    "REJECTED": 7,
+    "SOURCE_UNAVAILABLE": 0
+  },
+  "processed_today": 344,
+  "new_active_today": 22,
+  "new_active_today_nl": 0,
+  "new_active_today_de": 22,
+  "new_active_7d": 150,
+  "new_unique_parts_with_buy_link": 132,
+  "needs_additional_evidence": 40,
+  "awaiting_new_evidence": 36,
+  "top_blocked_reasons": [
+    {
+      "reason": "BRAND_NOT_VERIFIABLE",
+      "count": 15
+    },
+    {
+      "reason": "ACTIVATION_DISABLED_BY_POLICY",
+      "count": 14
+    },
+    {
+      "reason": "MISSING_BRAND",
+      "count": 9
+    },
+    {
+      "reason": "AMBIGUOUS_MULTIPLE_PART_NUMBERS",
+      "count": 7
+    },
+    {
+      "reason": "TITLE_MISSING_PART_NUMBER_BODY_MENTIONS_PART",
+      "count": 6
+    },
+    {
+      "reason": "EXACT_PART_NUMBER_NOT_IN_TITLE",
+      "count": 5
+    },
+    {
+      "reason": "AMBIGUOUS_KIT_OR_ASSEMBLY:REPAIR_KIT",
+      "count": 3
+    },
+    {
+      "reason": "PRODUCT_TYPE_MISMATCH_COMPLETE_MACHINE",
+      "count": 2
+    }
+  ],
+  "ready_for_activation": 14,
+  "active_sources": [
+    "EVIDENCE_ARCHIVE"
+  ],
+  "source_errors": [
+    {
+      "source": "SITESTRIPE",
+      "status": "SOURCE_UNAVAILABLE",
+      "reason": "SITESTRIPE_BATCH_NOT_CONFIGURED",
+      "checked_at": "2026-12-14T22:23:43.822Z"
+    },
+    {
+      "source": "CREATORS_API",
+      "status": "SOURCE_UNAVAILABLE",
+      "reason": "MISSING_ENV",
+      "checked_at": "2026-12-14T22:23:43.822Z"
+    },
+    {
+      "source": "SUPPLIER_FEED",
+      "status": "SOURCE_UNAVAILABLE",
+      "reason": "SUPPLIER_FEED_NOT_CONFIGURED",
+      "checked_at": "2026-12-14T22:23:43.822Z"
+    },
+    {
+      "source": "EXISTING_LINKS",
+      "status": "SOURCE_UNAVAILABLE",
+      "reason": "EXISTING_LINKS_FILE_NOT_CONFIGURED",
+      "checked_at": "2026-12-14T22:23:43.822Z"
+    }
+  ],
+  "last_successful_cycle": "2026-12-15T02:38:59.375Z",
+  "last_cycle_at": "2026-12-15T02:49:15.077Z",
+  "paused": false,
+  "killed": false,
+  "killed_reason": null,
+  "daily_limit": 200,
+  "daily_processed": 344,
+  "daily_date": "2026-12-15",
+  "tries_without_new_evidence": 40,
+  "totals": {
+    "cycles": 78,
+    "processed": 818,
+    "activated": 150,
+    "needs_evidence": 92,
+    "rejected": 12,
+    "already_active": 469,
+    "source_unavailable": 16
+  },
+  "cursor": {
+    "last_key": "30030005217|amazon.de|B00977L5N8",
+    "last_selected_at": "2026-12-15T02:38:59.375Z"
+  },
+  "production_activation_allowed": false,
+  "last_cycle_reason": "DAILY_LIMIT_REACHED",
+  "last_batch_size": 0,
+  "source_refresh": null,
+  "runtime_activated_offers": 150,
+  "growth": {
+    "generated_at": "2026-12-15T02:50:01.406Z",
+    "active": {
+      "amazon_nl": 1638,
+      "amazon_de": 1958,
+      "total": 3596,
+      "unique_parts_with_direct_link": 2180,
+      "unique_parts": 2180,
+      "marketplaces": {
+        "amazon.nl": 1638,
+        "amazon.de": 1958
+      }
+    },
+    "growth": {
+      "new_active_today": 22,
+      "new_active_today_nl": 0,
+      "new_active_today_de": 22,
+      "new_active_7d": 150,
+      "new_asins_discovered_today": 0,
+      "new_asins_discovered_total": 0,
+      "new_technical_matches_today": 0,
+      "new_candidates_today": 0,
+      "needs_evidence": 40,
+      "ready_for_activation": 14
+    },
+    "statuses": {
+      "DISCOVERED": 8614,
+      "TECHNICAL_MATCH_ACCEPTED": 0,
+      "NEEDS_EVIDENCE": 40,
+      "READY_FOR_ACTIVATION": 14,
+      "ACTIVE": 150,
+      "ALREADY_ACTIVE": 198,
+      "REJECTED": 7,
+      "SOURCE_UNAVAILABLE": 0
+    },
+    "sources": [
+      {
+        "source": "SITESTRIPE",
+        "status": "SOURCE_UNAVAILABLE",
+        "reason": "SITESTRIPE_BATCH_NOT_CONFIGURED",
+        "checked_at": "2026-12-14T22:23:43.822Z",
+        "last_success_at": null
+      },
+      {
+        "source": "EVIDENCE_ARCHIVE",
+        "status": "READY",
+        "reason": null,
+        "checked_at": "2026-12-14T22:23:43.822Z",
+        "last_success_at": "2026-12-14T22:23:43.822Z"
+      },
+      {
+        "source": "CREATORS_API",
+        "status": "SOURCE_UNAVAILABLE",
+        "reason": "MISSING_ENV",
+        "checked_at": "2026-12-14T22:23:43.822Z",
+        "last_success_at": null
+      },
+      {
+        "source": "SUPPLIER_FEED",
+        "status": "SOURCE_UNAVAILABLE",
+        "reason": "SUPPLIER_FEED_NOT_CONFIGURED",
+        "checked_at": "2026-12-14T22:23:43.822Z",
+        "last_success_at": null
+      },
+      {
+        "source": "EXISTING_LINKS",
+        "status": "SOURCE_UNAVAILABLE",
+        "reason": "EXISTING_LINKS_FILE_NOT_CONFIGURED",
+        "checked_at": "2026-12-14T22:23:43.822Z",
+        "last_success_at": null
+      }
+    ],
+    "last_successful_discovery": null,
+    "last_automatic_cycle_at": "2026-12-15T02:49:15.077Z",
+    "automatic_cycles": 78,
+    "deviations": {
+      "registry_active": 3446,
+      "overlay_records_on_disk": 150,
+      "overlay_accepted": 150,
+      "overlay_rejected": 0,
+      "overlay_rejected_reasons": [],
+      "overlay_duplicate_keys": 0,
+      "overlay_offers_in_runtime": 150,
+      "file_active_total": 3596,
+      "runtime_active_total": 3596,
+      "suppressed_by_runtime_gate": 0,
+      "public_endpoints_use_same_function": true
+    }
+  }
+}
