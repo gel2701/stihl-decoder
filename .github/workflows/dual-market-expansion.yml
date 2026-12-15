@@ -164,6 +164,7 @@ jobs:
           done
 
       - name: Run Dual Market Affiliate Expansion (NL 1017AB + DE 10115)
+        id: expansion
         if: steps.daily_guard.outputs.should_run == 'true' && steps.daily_guard.outputs.mode != 'RECOVERY' && steps.daily_guard.outputs.mode != 'PUBLICATION_RECOVERY'
         run: |
           if [ "${{ steps.daily_guard.outputs.skip_live_api }}" = "true" ] || [ "${{ inputs.budget || '1400' }}" = "0" ]; then
@@ -228,6 +229,23 @@ jobs:
             --outcome="$OUTCOME" \
             --mode="$MODE" \
             --reason="${{ steps.daily_guard.outputs.reason }}"
+
+      # Wave 10F: a failure before publication is recorded as FAILED so the
+      # dispatcher can tell 'failed before API use' (safe bounded retry) from
+      # 'failed after API use' (no new batch). When the expansion step never
+      # ran, zero API calls were spent. A failure after the outcome step above
+      # already ran (for example a test failure) keeps that recorded outcome.
+      - name: Record failed daily run outcome before publication
+        if: failure() && steps.daily_guard.outputs.should_run == 'true' && steps.daily_guard.outputs.mode == 'COMMERCIAL' && steps.outcome.outcome != 'success'
+        run: |
+          set -Eeuo pipefail
+          CALLS_ARG=""
+          if [ "${{ steps.expansion.outcome }}" = "skipped" ]; then CALLS_ARG="--live-api-calls=0"; fi
+          node scripts/record_ebay_daily_run_outcome.mjs \
+            --outcome="FAILED" \
+            --mode="COMMERCIAL" \
+            --reason="FAILED_BEFORE_PUBLICATION" \
+            $CALLS_ARG
 
       - name: Validate affiliate consistency, DE contracts & dual-market gates
         if: steps.daily_guard.outputs.should_run == 'true'

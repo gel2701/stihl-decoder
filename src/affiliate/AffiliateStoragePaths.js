@@ -187,6 +187,21 @@ export function getCommissionLedgerPath(env = process.env, exists = fs.existsSyn
 }
 
 /**
+ * Wave 10E/10F — Persistent dispatcher state (dispatch attempts, last tick,
+ * recovery status). Lives on the persistent disk on Render so a restart keeps
+ * the attempt counters and the cooldown.
+ *
+ * @param {Object} [env]
+ * @param {(p: string) => boolean} [exists]
+ * @returns {string}
+ */
+export function getEbayDailyDispatcherStatePath(env = process.env, exists = fs.existsSync) {
+  const override = typeof env.EBAY_DAILY_DISPATCHER_STATE_PATH === 'string' ? env.EBAY_DAILY_DISPATCHER_STATE_PATH.trim() : '';
+  if (override) return path.resolve(override);
+  return path.join(getAffiliateDataDir(env, exists), 'ebay_daily_dispatcher_state.json');
+}
+
+/**
  * True when findings survive a deploy (persistent disk configured).
  *
  * @param {Object} [env]

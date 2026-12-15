@@ -471,6 +471,8 @@ export function renderDatabaseMonitorHtml(stats, baseUrl = PRIMARY_ORIGIN) {
       const eb = ce.ebay || {};
       const am = ce.amazon || {};
       const tg = ce.targets || {};
+      const disp = ce.dispatcher || null;
+      const lastBatch = disp?.last_successful_commercial_batch || null;
       const alerts = Array.isArray(ce.alerts) ? ce.alerts : [];
       const topBlocked = Array.isArray(am.top_blocked_reasons) ? am.top_blocked_reasons.slice(0, 6) : [];
       return `
@@ -520,6 +522,16 @@ export function renderDatabaseMonitorHtml(stats, baseUrl = PRIMARY_ORIGIN) {
             <div>Commerciële batch afgerond: <span class="font-mono text-white">${eb.commercial_run_completed ? 'JA' : (eb.publication_pending ? 'PUBLICATIE OPEN' : 'NEE')}</span> · nieuwe ACTIVE laatste run: <span class="font-mono text-white">${formatCount(eb.new_active_offers_last_run)}</span></div>
             <div>Budget / API-quotum resterend: <span class="font-mono text-white">${eb.budget_status || 'Niet gemeten'} · ${formatCount(eb.quota_remaining)} / ${formatCount(eb.quota_limit)}</span></div>
             <div>Eerste kooplinks laatste run: <span class="font-mono text-white">NL +${formatCount(eb.first_nl_buyable_parts_added_last_run)} · DE +${formatCount(eb.first_de_buyable_parts_added_last_run)}</span></div>
+            ${disp ? `
+            <div class="border-t border-gray-800 pt-1.5 mt-1.5 space-y-1" data-ebay-dispatcher>
+              <div>Render-dispatcher: <span class="font-mono text-white">${disp.enabled ? 'ENABLED' : 'DISABLED'}</span>${disp.disabled_reason ? ` <span class="text-3xs text-gray-400">(${disp.disabled_reason})</span>` : ''}${disp.enabled && disp.token_status ? ` · token: <span class="font-mono text-white">${disp.token_status}</span>` : ''}</div>
+              <div>Laatste dispatchpoging: <span class="font-mono text-white">${disp.last_attempt_at || 'geen'}</span>${disp.last_attempt_kind ? ` · ${disp.last_attempt_kind} · ${disp.last_attempt_status || 'onbekend'}` : ''}</div>
+              <div>Laatste succesvolle commerciële batch: <span class="font-mono text-white">${lastBatch?.recorded_at || 'niet vastgelegd'}${lastBatch?.outcome ? ` · ${lastBatch.outcome}` : ''}</span></div>
+              <div>Volgende geplande controle: <span class="font-mono text-white">${disp.enabled ? (disp.next_check_at || 'nog niet gepland') : 'niet actief'}</span> · quotumvenster: <span class="font-mono text-white">${disp.quota_window_start_utc || 'onbekend'}</span></div>
+              <div>Herstelstatus: <span class="font-mono text-white">${disp.recovery_status || 'NOT_REQUIRED'}</span> · dispatchpogingen dit venster: <span class="font-mono text-white">${formatCount(disp.commercial_dispatches_this_window)} commercieel / ${formatCount(disp.recovery_dispatches_this_window)} herstel</span></div>
+              <div>Laatste commerciële batch: nieuwe ACTIVE-aanbiedingen <span class="font-mono text-white">${formatCount(lastBatch?.new_active_offers)}</span> · nieuwe unieke koopbare onderdelen NL <span class="font-mono text-white">+${formatCount(lastBatch?.first_nl_buyable_parts_added)}</span> · DE <span class="font-mono text-white">+${formatCount(lastBatch?.first_de_buyable_parts_added)}</span></div>
+              <div class="text-3xs text-gray-400">De dispatcher leest het dagrun-ledger als leidende bron. Een audit-, overgeslagen of herstelrun blokkeert geen commerciële batch; een voltooide batch, een lopende run of een run zonder betrouwbare API-gegevens wel.</div>
+            </div>` : ''}
             <div class="text-3xs text-gray-400">Nieuw vandaag telt ook herbevestigingen; alleen de dagrun-uitkomst hierboven telt netto nieuwe aanbiedingen.</div>
           </div>
         </div>
