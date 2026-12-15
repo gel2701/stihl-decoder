@@ -447,8 +447,11 @@ test('12. Affiliate clicktracking en responsieve kaartmarkup in templates', () =
     assert.ok(cardHtml.includes('data-provider="amazon"'));
     assert.ok(cardHtml.includes('data-provider="ebay"'));
     assert.ok(cardHtml.includes('data-marketplace="amazon.nl"'));
-    // Equivalent Amazon.de offer is consolidated behind Amazon.nl on nl-NL display, while raw res preserves both
-    assert.ok(!cardHtml.includes('data-marketplace="amazon.de"'), 'Duplicate equivalent Amazon.de button must be consolidated on nl-NL');
+    // Phase 118: the verified Amazon.de offer stays reachable as a compact
+    // alternative under the Amazon.nl primary button, never as a duplicate primary.
+    assert.ok(cardHtml.includes('data-offer-group="alternatives"'), 'Extra verified buy options render in a compact alternatives row');
+    assert.ok(cardHtml.includes('data-marketplace="amazon.de"'), 'Verified Amazon.de offer stays reachable as alternative');
+    assert.ok(cardHtml.includes('Ook aftermarket op Amazon.de'), 'Alternative label states origin and marketplace');
     assert.ok(res.direct_offers.some(o => o.marketplace === 'amazon.de'), 'Underlying Amazon.de offer stays intact in direct_offers');
     assert.ok(cardHtml.includes('data-marketplace="ebay.nl"'));
     assert.ok(cardHtml.includes('handleAffiliateClick'));

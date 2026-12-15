@@ -206,16 +206,22 @@ test('Wave 6C — 4. Marketplace consolidation, Service Kits (49) & preserved mo
     ]
   };
   const nlCons = consolidateOffersForDisplay(sampleOffers, { locale: 'nl-NL' });
-  // Keeps DE OEM + NL Aftermarket, collapses DE Aftermarket behind NL Aftermarket, drops Amazon search because Amazon direct exists, keeps 1 eBay search
+  // Keeps DE OEM + NL Aftermarket as primaries, moves DE Aftermarket to the compact
+  // alternatives row (Phase 118), drops Amazon search because Amazon direct exists, keeps 1 eBay search
   assert.equal(nlCons.direct_offers.length, 2);
   assert.ok(nlCons.direct_offers.some(o => o.asin === 'B0DEORIG' && o.cta_label === 'Bekijk origineel product op Amazon'));
   assert.ok(nlCons.direct_offers.some(o => o.asin === 'B0NLAFT' && o.cta_label === 'Bekijk passend alternatief op Amazon'));
   assert.ok(!nlCons.direct_offers.some(o => o.asin === 'B0DEAFT'));
+  assert.equal(nlCons.alternative_offers.length, 1);
+  assert.equal(nlCons.alternative_offers[0].asin, 'B0DEAFT');
+  assert.equal(nlCons.alternative_offers[0].alternative_label, 'Ook aftermarket op Amazon.de');
   assert.equal(nlCons.search_offers.length, 1);
   assert.equal(nlCons.search_offers[0].cta_label, 'Bekijk aanbiedingen op eBay');
 
   const btnHtml = renderMultiMarketplaceButtonsHtml(sampleOffers, { partNumber: '11231201613' });
-  assert.ok(!btnHtml.includes('B0DEAFT'));
+  assert.ok(btnHtml.includes('data-offer-group="alternatives"'));
+  assert.ok(btnHtml.includes('B0DEAFT'));
+  assert.ok(btnHtml.includes('Ook aftermarket op Amazon.de'));
   assert.ok(btnHtml.includes('B0DEORIG') && btnHtml.includes('B0NLAFT'));
 
   // 49 STIHL Service Kits loaded & MS 260 integrates Repair-to-Parts + Service Kit intelligence

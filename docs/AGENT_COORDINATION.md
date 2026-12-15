@@ -225,5 +225,6 @@ Kennisbank (run `49409200743`, 0 eBay-calls): `READY`, 16 manifestbestanden, 4.7
 | 2026-12-14 23:20 | Agent 2 (Wave 10D) | Bestand aangemaakt; Agent 1 en Agent 2, fasen, branches, bestandseigendom, beleid, resultaten, blokkades en afhankelijkheden vastgelegd | `main` = `d13063d`, PR #396/#398/#399 |
 | 2026-12-14 22:52 | Agent 1 (Fase 116) | Route A/B/C hersteld, 275 `READY`, 99 geactiveerd, 19 releases | PR #397 `fdeecec`, PR #400 `3f25d7d` |
 
+| 2026-12-15 02:22 | Agent 1 (Fase 118) | Koopknopuitbreiding: alle distinct ACTIVE Amazon-aanbiedingen per marktplaats bereiken de pagina; `consolidateOffersForDisplay` splitst primaire knoppen en compacte alternatieven (`alternative_offers`, `alternative_label`, `suppressed_duplicate_offers`); alternatieven in quick-buy (max. 3 + anker) en als kaart; identieke kopieën/ASIN-duplicaten onderdrukt | branch `freebuff/phase118`, `tests/phase118_amazon_buy_options.test.js` |
 Een nieuwe regel wordt **onderaan** toegevoegd. Bestaande regels worden niet herschreven, ook
 niet als ze verouderd zijn; een correctie is een nieuwe regel met datum.

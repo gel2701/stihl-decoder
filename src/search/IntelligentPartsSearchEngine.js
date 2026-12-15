@@ -459,7 +459,11 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
       if (seenAsin.has(dedupeKey)) continue;
       seenAsin.add(dedupeKey);
 
-      if (!directByMarketplace.has(marketplace)) {
+      // Phase 118: keep every distinct ACTIVE offer of a marketplace so a
+      // second verified buy option stays reachable. consolidateOffersForDisplay
+      // splits the list into one primary per slot and compact alternatives.
+      {
+        const marketplaceOffers = directByMarketplace.get(marketplace) || [];
         const tag = offer.affiliate_tag || getAmazonTagForMarketplace(marketplace);
         const displayMkt = marketplace === 'amazon.de' ? 'Amazon.de' : 'Amazon.nl';
         const isGenuineOem = offer.oem_brand_classification === 'GENUINE_STIHL' || /^stihl$/i.test(String(offer.brand || '').trim());
@@ -476,7 +480,7 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
         const consolidatedLabel = pkgClass === 'SERVICE_KIT'
           ? 'Bekijk onderhoudsset op Amazon'
           : (isGenuineOem ? 'Bekijk origineel product op Amazon' : 'Bekijk passend alternatief op Amazon');
-        directByMarketplace.set(marketplace, {
+        marketplaceOffers.push({
           type: 'DIRECT_ASIN',
           provider: 'amazon',
           marketplace,
@@ -508,6 +512,7 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
           is_verified: true,
           offer_type: 'DIRECT_ASIN'
         });
+        directByMarketplace.set(marketplace, marketplaceOffers);
       }
     }
   }
@@ -565,7 +570,7 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
       const consolidatedLabel = ebayPkgClass === 'SERVICE_KIT'
         ? 'Bekijk onderhoudsset op eBay'
         : (isEbayOem ? 'Bekijk origineel product op eBay' : 'Bekijk passend alternatief op eBay');
-      directByMarketplace.set(marketplace, {
+      directByMarketplace.set(marketplace, [{
         type: 'DIRECT_EBAY_ITEM',
         provider: 'ebay',
         marketplace,
@@ -605,7 +610,7 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
         is_direct: true,
         is_verified: true,
         offer_type: 'DIRECT_EBAY_ITEM'
-      });
+      }]);
     }
   }
 
@@ -615,7 +620,7 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
   const direct_offers = orderOffersByMarketplace(
     orderedMkts
       .filter(mkt => directByMarketplace.has(mkt))
-      .map(mkt => directByMarketplace.get(mkt)),
+      .flatMap(mkt => directByMarketplace.get(mkt) || []),
     offerMarket
   );
 
@@ -750,20 +755,112 @@ export function consolidateOffersForDisplay(multiOfferOrArray, options = {}) {
     return prefA - prefB;
   });
 
-  const seenSlots = new Set();
-  const directOffers = [];
-  const directProviders = new Set();
-  for (const o of sortedDirect) {
+  // The observed listing title distinguishes two real variants (for example a
+  // full-chisel and a semi-chisel chain) that share one generic display title.
+  const normalizeTitle = (o) => String(o.raw_product_title || o.title || o.display_title_nl || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const slotParts = (o) => {
     const prov = String(o.provider || 'amazon').toLowerCase();
     const oemTier = (o.is_genuine_oem || o.oem_brand_classification === 'GENUINE_STIHL') ? 'OEM' : 'AFTERMARKET';
     const pkgKey = o.package_class || (Number(o.package_quantity) > 1 ? `MULTI_${o.package_quantity}` : 'SINGLE');
-    const slotKey = `${prov}::${oemTier}::${pkgKey}`;
+    const mkt = String(o.marketplace || '').toLowerCase();
+    const asin = String(o.asin || '').trim().toUpperCase();
+    return { prov, oemTier, pkgKey, mkt, asin, slotKey: `${prov}::${oemTier}::${pkgKey}` };
+  };
+
+  const marketplaceName = (o) => {
+    const prov = String(o.provider || 'amazon').toLowerCase() === 'ebay' ? 'eBay' : 'Amazon';
+    const mkt = String(o.marketplace || '').toLowerCase();
+    if (prov === 'eBay') {
+      if (mkt === 'ebay.de') return 'eBay.de';
+      if (mkt === 'ebay.nl') return 'eBay.nl';
+      return 'eBay';
+    }
+    if (isGerman) return mkt === 'amazon.de' ? 'Amazon.de' : 'Amazon.nl';
+    return mkt === 'amazon.nl' ? 'Amazon.nl' : 'Amazon.de';
+  };
+
+  // Phase 118: a compact, factual label for an extra verified buy option. It
+  // names origin, package form and marketplace; it never states a price,
+  // stock or delivery time.
+  const alternativeLabelFor = (o) => {
+    const mktLabel = marketplaceName(o);
+    const { pkgKey, prov } = slotParts(o);
+    const isGenuine = Boolean(o.is_genuine_oem || o.oem_brand_classification === 'GENUINE_STIHL' || /^stihl$/i.test(String(o.brand || '').trim()));
+    const qty = Number(o.package_quantity) > 1 ? Number(o.package_quantity) : 1;
+    const pkgClass = String(o.package_class || pkgKey || '').toUpperCase();
+    if (isGerman) {
+      if (pkgClass === 'SERVICE_KIT') return `Weitere Option: Wartungsset bei ${mktLabel}`;
+      if (qty > 1) return `Weitere Option: Multipack (${qty} Stück) bei ${mktLabel}`;
+      return isGenuine ? `Weitere Option: Originalprodukt bei ${mktLabel}` : `Weitere Option: Passende Alternative bei ${mktLabel}`;
+    }
+    if (pkgClass === 'SERVICE_KIT') return `Ook onderhoudsset op ${mktLabel}`;
+    if (qty > 1) return `Ook multipack (${qty} stuks) op ${mktLabel}`;
+    if (prov === 'ebay') return isGenuine ? `Ook origineel STIHL op ${mktLabel}` : `Ook alternatief op ${mktLabel}`;
+    return isGenuine ? `Ook origineel STIHL op ${mktLabel}` : `Ook aftermarket op ${mktLabel}`;
+  };
+
+  const seenSlots = new Set();
+  const directOffers = [];
+  const directOfferObjects = new Set();
+  const directProviders = new Set();
+  for (const o of sortedDirect) {
+    const { prov, slotKey } = slotParts(o);
     if (seenSlots.has(slotKey)) continue;
     seenSlots.add(slotKey);
     directProviders.add(prov);
+    directOfferObjects.add(o);
     directOffers.push({
       ...o,
       cta_label: labelFor(o, true)
+    });
+  }
+
+  // Additional verified direct offers that stay reachable next to the primary
+  // button. Identical copies (same ASIN, or the same listing repeated) are
+  // suppressed; a different marketplace, brand, package form or variant stays
+  // visible as a compact alternative.
+  const shownIdentities = new Set();
+  const shownAsins = new Set();
+  const shownSlotTitles = new Map();
+  const identityOf = (o) => {
+    const { prov, mkt, asin } = slotParts(o);
+    return `${prov}|${mkt}|${asin || o.item_id || o.url || ''}`;
+  };
+  const registerShown = (o) => {
+    const { prov, mkt, asin, oemTier, pkgKey } = slotParts(o);
+    shownIdentities.add(identityOf(o));
+    if (asin) shownAsins.add(`${prov}|${asin}`);
+    const slotMktKey = `${prov}|${mkt}|${oemTier}|${pkgKey}`;
+    if (!shownSlotTitles.has(slotMktKey)) shownSlotTitles.set(slotMktKey, new Set());
+    shownSlotTitles.get(slotMktKey).add(normalizeTitle(o));
+  };
+  for (const o of directOffers) registerShown(o);
+
+  const alternativeOffers = [];
+  let suppressedDuplicates = 0;
+  for (const o of sortedDirect) {
+    if (directOfferObjects.has(o)) continue;
+    const { prov, mkt, asin, oemTier, pkgKey } = slotParts(o);
+    if (shownIdentities.has(identityOf(o))) {
+      suppressedDuplicates += 1;
+      continue;
+    }
+    // The same ASIN on a second marketplace is the same physical offer copy.
+    if (asin && shownAsins.has(`${prov}|${asin}`)) {
+      suppressedDuplicates += 1;
+      continue;
+    }
+    const slotMktKey = `${prov}|${mkt}|${oemTier}|${pkgKey}`;
+    const title = normalizeTitle(o);
+    if (shownSlotTitles.has(slotMktKey) && shownSlotTitles.get(slotMktKey).has(title)) {
+      suppressedDuplicates += 1;
+      continue;
+    }
+    registerShown(o);
+    alternativeOffers.push({
+      ...o,
+      cta_label: labelFor(o, true),
+      alternative_label: alternativeLabelFor(o)
     });
   }
 
@@ -789,8 +886,10 @@ export function consolidateOffersForDisplay(multiOfferOrArray, options = {}) {
 
   return {
     direct_offers: directOffers,
+    alternative_offers: alternativeOffers,
     search_offers: searchOffers,
-    all_offers: [...directOffers, ...searchOffers]
+    all_offers: [...directOffers, ...alternativeOffers, ...searchOffers],
+    suppressed_duplicate_offers: suppressedDuplicates
   };
 }
 
