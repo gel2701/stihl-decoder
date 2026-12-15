@@ -1,0 +1,363 @@
+# Phase 117 — evidence recovery (measured, read only)
+
+Measured: 2026-12-15T00:31:00.106Z
+Archive phases read: 22 · observations: 18971
+Candidates measured: 9023
+
+| Measurement | Value |
+| --- | ---: |
+| READY after recovery | 318 |
+| Route A | 0 |
+| Route B | 318 |
+| Brand recovered | 1014 |
+| Delivery recovered | 269 |
+| Title recovered | 1758 |
+| GTIN recovered | 162 |
+| Candidates with conflicting part evidence | 702 |
+| Tier A (first buy option) | 1 |
+| Tier B (first Amazon link) | 4 |
+| Tier C (GSC priority) | 0 |
+| Tier D (new amazon.de coverage) | 3 |
+| Tier E (extra offer) | 310 |
+| NEEDS_EVIDENCE | 8593 |
+| REJECTED | 112 |
+
+## Top reasons after recovery
+
+- `BRAND_NOT_VERIFIABLE`: 5740
+- `MISSING_BRAND`: 780
+- `TITLE_MISSING_PART_NUMBER_BODY_MENTIONS_PART`: 616
+- `AMBIGUOUS_MULTIPLE_PART_NUMBERS`: 580
+- `AMBIGUOUS_KIT_OR_ASSEMBLY`: 343
+- `NL_DESTINATION_NOT_EVIDENCED`: 316
+- `Missing manufacturer MPN / stock number proof.`: 82
+- `LISTING_EVIDENCE_UNDATED`: 82
+- `PROVEN_MISMATCH_DIFFERENT_PART_NUMBER`: 60
+- `NO_DELIVERY_FACT`: 57
+- `PRODUCT_TYPE_MISMATCH_COMPLETE_MACHINE`: 52
+- `TITLE_MISSING_PART_NUMBER`: 33
+- `PACKAGE_QUANTITY_MISMATCH`: 28
+- `DESTINATION_NOT_EVIDENCED`: 20
+- `NO_DE_OR_NL_DELIVERY_FACT`: 8
+
+## Ready candidates by tier
+
+- **A** 00009302247 · B00BD38190 · amazon.de · route B · recovered: none
+- **B** 00009302267 · B08TRLT7FP · amazon.de · route B · recovered: none
+- **B** 40027406900 · B0F39M7CH6 · amazon.de · route B · recovered: none
+- **B** 41800071030 · B074KN4M39 · amazon.de · route B · recovered: none
+- **B** 41807903405 · B08TRKSV68 · amazon.de · route B · recovered: product_title, ships_to_nl
+- **D** 07813198055 · B007TJKGOU · amazon.de · route B · recovered: product_title, ean_gtin
+- **D** 11407924902 · B08TRN7H69 · amazon.de · route B · recovered: product_title, ships_to_nl
+- **D** 11441404402 · B08TRPLMFX · amazon.de · route B · recovered: product_title, ships_to_nl
+- **E** 00003500520 · B007TK1E3Q · amazon.de · route B · recovered: none
+- **E** 00003500520 · B003RJMB6M · amazon.de · route B · recovered: none
+- **E** 00003500536 · B07NF68RGH · amazon.de · route B · recovered: none
+- **E** 00003505800 · B00O80F0VC · amazon.de · route B · recovered: none
+- **E** 00003505807 · B082T3XQWS · amazon.de · route B · recovered: none
+- **E** 00004001300 · B007TK1BIE · amazon.de · route B · recovered: none
+- **E** 00006421223 · B076FWKPGH · amazon.de · route B · recovered: none
+- **E** 00006421236 · B003RJMBNU · amazon.de · route B · recovered: none
+- **E** 00006421240 · B07MSGTCFY · amazon.de · route B · recovered: none
+- **E** 00007025000 · B086K285K9 · amazon.de · route B · recovered: none
+- **E** 00008902300 · B00C9Y326E · amazon.de · route B · recovered: none
+- **E** 00009302227 · B007TK01Z8 · amazon.de · route B · recovered: none
+- **E** 00009302287 · B007TJKHV2 · amazon.de · route B · recovered: product_title, ships_to_nl
+- **E** 00009302289 · B007TJKJ3I · amazon.de · route B · recovered: none
+- **E** 00009302336 · B00RW6J2UY · amazon.de · route B · recovered: none
+- **E** 00009302339 · B01IBY4EEO · amazon.de · route B · recovered: ean_gtin
+- **E** 00009302340 · B0784GH8Z8 · amazon.de · route B · recovered: product_title
+- **E** 00009302340 · B00RW6FAQO · amazon.de · route B · recovered: none
+- **E** 00009302342 · B01FUVVPJ8 · amazon.de · route B · recovered: none
+- **E** 00009302343 · B00OK5V5TQ · amazon.de · route B · recovered: none
+- **E** 00009302344 · B00UAO434A · amazon.de · route B · recovered: none
+- **E** 00009302535 · B00E4PZO1W · amazon.de · route B · recovered: product_title, ships_to_nl
+- **E** 00009302542 · B007TJKGOK · amazon.de · route B · recovered: ean_gtin
+- **E** 00009302613 · B007DE8PCG · amazon.de · route B · recovered: none
+- **E** 00009302616 · B007TJKHT4 · amazon.de · route B · recovered: ean_gtin
+- **E** 00009302617 · B007TJKJB0 · amazon.de · route B · recovered: none
+- **E** 00009302620 · B007TJKHXU · amazon.de · route B · recovered: ean_gtin
+- **E** 00009302640 · B01BBV4MN2 · amazon.de · route B · recovered: none
+- **E** 00009302643 · B01BBV4QME · amazon.de · route B · recovered: none
+- **E** 00009302644 · B01ID9GY7W · amazon.de · route B · recovered: none
+- **E** 00009303505 · B00KO1R3OQ · amazon.de · route B · recovered: none
+- **E** 00009304303 · B06XWD8DXS · amazon.de · route B · recovered: product_title, ships_to_nl, ean_gtin
+- **E** 00009304304 · B01BBV3R2Y · amazon.de · route B · recovered: ean_gtin
+- **E** 00009304305 · B01BBV3VG6 · amazon.de · route B · recovered: ean_gtin
+- **E** 00009580923 · B003RJX3DC · amazon.de · route B · recovered: none
+- **E** 00009615116 · B00C9XT57K · amazon.de · route B · recovered: none
+- **E** 00009970909 · B015S461HI · amazon.de · route B · recovered: none
+- **E** 07129238004 · B0GKC844WM · amazon.de · route B · recovered: none
+- **E** 07811201117 · B007TK0TU0 · amazon.de · route B · recovered: ean_gtin
+- **E** 07811201117 · B001PH42LA · amazon.de · route B · recovered: none
+- **E** 07813198053 · B007TJKJ42 · amazon.de · route B · recovered: none
+- **E** 07813198054 · B01HQ5NZ3U · amazon.de · route B · recovered: none
+- **E** 07813198061 · B007TJKGMW · amazon.de · route B · recovered: product_title, ships_to_nl, ean_gtin
+- **E** 07813198410 · B001PH42NS · amazon.de · route B · recovered: none
+- **E** 07813198410 · B007TJKHVM · amazon.de · route B · recovered: none
+- **E** 07815162002 · B007TJKJ5G · amazon.de · route B · recovered: none
+- **E** 07838302000 · B007TK13BY · amazon.de · route B · recovered: none
+- **E** 08114907860 · B01N2NR62D · amazon.de · route B · recovered: none
+- **E** 11108934000 · B007TK15N0 · amazon.de · route B · recovered: none
+- **E** 11117909905 · B01DFLGOAU · amazon.de · route B · recovered: none
+- **E** 11171900601 · B007TK1EY0 · amazon.de · route B · recovered: none
+- **E** 11213587705 · B00TS12A3W · amazon.de · route B · recovered: none
+- **E** 11216402004 · B007TK1CE2 · amazon.de · route B · recovered: none
+- **E** 11220801816 · B08TRLPM3L · amazon.de · route B · recovered: none
+- **E** 11221903400 · B007TK1EXQ · amazon.de · route B · recovered: none
+- **E** 11226480403 · B08TRMP9DS · amazon.de · route B · recovered: ships_to_nl
+- **E** 11230071008 · B08TRN9DM6 · amazon.de · route B · recovered: product_title, ships_to_nl
+- **E** 11231900600 · B007TK16FC · amazon.de · route B · recovered: product_title, ships_to_nl
+- **E** 11236401705 · B007TK15NA · amazon.de · route B · recovered: none
+- **E** 11236401900 · B08TRPM6V3 · amazon.de · route B · recovered: none
+- **E** 11236402003 · B003RJNSQ4 · amazon.de · route B · recovered: none
+- **E** 11236402073 · B006WVO0QQ · amazon.de · route B · recovered: none
+- **E** 11236603001 · B07HY8T9L5 · amazon.de · route B · recovered: none
+- **E** 11250071002 · B00RW7K6N0 · amazon.de · route B · recovered: none
+- **E** 11251201626 · B09ZV1NYDP · amazon.de · route B · recovered: none
+- **E** 11251201626 · B09ZV18STW · amazon.de · route B · recovered: none
+- **E** 11251214700 · B082FNTHTF · amazon.de · route B · recovered: none
+- **E** 11251605400 · B007TK1DBE · amazon.de · route B · recovered: none
+- **E** 11256401701 · B007TK1BK2 · amazon.de · route B · recovered: none
+- **E** 11271241501 · B08TRL79GF · amazon.de · route B · recovered: ean_gtin
+- **E** 11271401903 · B08TRPJL77 · amazon.de · route B · recovered: none
+- **E** 11280201250 · B0FMT2FHD6 · amazon.de · route B · recovered: product_title, brand
+- **E** 11280801635 · B08TRN68GN · amazon.de · route B · recovered: product_title, ships_to_nl
+- **E** 11281953500 · B012X1RP2Y · amazon.de · route B · recovered: none
+- **E** 11290071062 · B007TK16ES · amazon.de · route B · recovered: none
+- **E** 11291602000 · B08TRNJ7PD · amazon.de · route B · recovered: none
+- **E** 11291900601 · B007TK13CI · amazon.de · route B · recovered: none
+- **E** 11296401702 · B007TK180U · amazon.de · route B · recovered: none
+- **E** 11296402000 · B007TK181O · amazon.de · route B · recovered: none
+- **E** 11300802100 · B0110UF5V2 · amazon.de · route B · recovered: product_title, brand
+- **E** 11300802100 · B07Y5BYQBP · amazon.de · route B · recovered: none
+- **E** 11303587701 · B019G63N98 · amazon.de · route B · recovered: none
+- **E** 11306479400 · B003RJNX0K · amazon.de · route B · recovered: none
+- **E** 11356401703 · B08TRNPCZ3 · amazon.de · route B · recovered: none
+- **E** 11371400606 · B08TRN5ZRS · amazon.de · route B · recovered: none
+- **E** 11371401902 · B08TRMZSH9 · amazon.de · route B · recovered: none
+- **E** 11376402005 · B06XHJS6F5 · amazon.de · route B · recovered: none
+- **E** 11396474000 · B08TRN8S6G · amazon.de · route B · recovered: none
+- **E** 11406401703 · B08TRNZCHH · amazon.de · route B · recovered: product_title, ships_to_nl
+- **E** 11410071002 · B00Q32NAJW · amazon.de · route B · recovered: ships_to_nl
+- **E** 11416403203 · B083XXCPGD · amazon.de · route B · recovered: none
+- **E** 11436401701 · B08TRMN68F · amazon.de · route B · recovered: none
+- **E** 11446401700 · B08TRQCR6X · amazon.de · route B · recovered: product_title, ships_to_nl
+- **E** 11450802100 · B08TRPXHWJ · amazon.de · route B · recovered: none
+- **E** 11451401904 · B07YQ7TNTJ · amazon.de · route B · recovered: none
+- **E** 11454001303 · B0DQJS5V8C · amazon.de · route B · recovered: none
+- **E** 11464001303 · B0GC5JWNTZ · amazon.de · route B · recovered: product_title, brand
+- **E** 11466402006 · B0117B3YDA · amazon.de · route B · recovered: none
+- **E** 11481200661 · B0H3WLVV7T · amazon.de · route B · recovered: product_title, ean_gtin
+- **E** 12086407550 · B0822N9T19 · amazon.de · route B · recovered: none
+- **E** 12096421200 · B08TRNC6TD · amazon.de · route B · recovered: product_title, ean_gtin
+- **E** 30020008041 · B00IF6Z2J0 · amazon.de · route B · recovered: none
+- **E** 30020009753 · B00KO1RTSG · amazon.de · route B · recovered: none
+- **E** 30030002021 · B01BBVA7WW · amazon.de · route B · recovered: none
+- **E** 30030002031 · B01BBVA9T8 · amazon.de · route B · recovered: none
+- **E** 30030005213 · B001J5240O · amazon.de · route B · recovered: none
+- **E** 30030005217 · B007TJKGQ8 · amazon.de · route B · recovered: none
+- **E** 30030006817 · B07M6Y35WX · amazon.de · route B · recovered: none
+- **E** 30030009421 · B00C3J24YG · amazon.de · route B · recovered: none
+- **E** 30030009431 · B00IF6ZLQE · amazon.de · route B · recovered: none
+- **E** 30030086817 · B005CV6E7A · amazon.de · route B · recovered: ean_gtin
+- **E** 30050003905 · B003RJPS58 · amazon.de · route B · recovered: none
+- **E** 30050003909 · B003WJRCXE · amazon.de · route B · recovered: none
+- **E** 30050004709 · B00E6RW7Y0 · amazon.de · route B · recovered: none
+- **E** 30050004709 · B005CV6E7K · amazon.de · route B · recovered: none
+- **E** 30050004805 · B001J4W2HK · amazon.de · route B · recovered: none
+- **E** 30050004809 · B001J4W2HU · amazon.de · route B · recovered: none
+- **E** 30050004813 · B003RJTEL2 · amazon.de · route B · recovered: none
+- **E** 30050007405 · B005DBZNGM · amazon.de · route B · recovered: ean_gtin
+- **E** 30050007409 · B005DBZNXA · amazon.de · route B · recovered: ean_gtin
+- **E** 30050007605 · B00IF6ZTGG · amazon.de · route B · recovered: ean_gtin
+- **E** 30050083403 · B00C3J85B2 · amazon.de · route B · recovered: none
+- **E** 30050083405 · B00IF6ZNJ4 · amazon.de · route B · recovered: product_title, ships_to_nl
+- **E** 30050083409 · B00IF6ZO16 · amazon.de · route B · recovered: none
+- **E** 30050083409 · B00G2CEX0I · amazon.de · route B · recovered: none
+- **E** 30050083909 · B00Q531RNU · amazon.de · route B · recovered: ean_gtin
+- **E** 30070030101 · B08598Y8D2 · amazon.de · route B · recovered: none
+- **E** 31320000060 · B0B3MNDKKP · amazon.de · route B · recovered: ean_gtin
+- **E** 36100000044 · B0096PDC3M · amazon.de · route B · recovered: ships_to_nl, ean_gtin
+- **E** 36100000044 · B07JGS38M1 · amazon.de · route B · recovered: none
+- **E** 36100000050 · B004U7B80K · amazon.de · route B · recovered: product_title, ships_to_nl
+- **E** 36100000050 · B01AK9C4NQ · amazon.de · route B · recovered: product_title, ships_to_nl
+- **E** 36100000050 · B0754GXQZJ · amazon.de · route B · recovered: none
+- **E** 36100000055 · B01AK9C1KW · amazon.de · route B · recovered: none
+- **E** 36160000050 · B007QJL16A · amazon.de · route B · recovered: ean_gtin
+- **E** 36210000056 · B001J502OO · amazon.de · route B · recovered: ean_gtin
+- **E** 36210000056 · B009414QSI · amazon.de · route B · recovered: none
+- **E** 36360000044 · B07H2FBZ73 · amazon.de · route B · recovered: none
+- **E** 36360000056 · B004NJXS30 · amazon.de · route B · recovered: ean_gtin
+- **E** 36390000062 · B007TJKIXO · amazon.de · route B · recovered: none
+- **E** 36390000062 · B01AT2GDEA · amazon.de · route B · recovered: ean_gtin
+- **E** 36390001840 · B003RQDX4Y · amazon.de · route B · recovered: ean_gtin
+- **E** 36520000060 · B0093JR1EW · amazon.de · route B · recovered: none
+- **E** 36520000060 · B00AMYYX48 · amazon.de · route B · recovered: ean_gtin
+- **E** 36520000066 · B00BTMZRTM · amazon.de · route B · recovered: ean_gtin
+- **E** 36520000066 · B005EBBCBG · amazon.de · route B · recovered: none
+- **E** 36520000084 · B00D7BOCRG · amazon.de · route B · recovered: ean_gtin
+- **E** 36700000028 · B083JHHF8M · amazon.de · route B · recovered: ships_to_nl, ean_gtin
+- **E** 36700000056 · B00D79KCIG · amazon.de · route B · recovered: ean_gtin
+- **E** 36700000064 · B00D79H6QM · amazon.de · route B · recovered: ean_gtin
+- **E** 36700000065 · B0845QBJ62 · amazon.de · route B · recovered: none
+- **E** 36860000068 · B07KWY1TB6 · amazon.de · route B · recovered: ean_gtin
+- **E** 36900000067 · B08445V4TJ · amazon.de · route B · recovered: ean_gtin
+- **E** 40017133801 · B00G486FRE · amazon.de · route B · recovered: none
+- **E** 40017133801 · B08TRK5B62 · amazon.de · route B · recovered: none
+- **E** 40017133801 · B007TJKIPW · amazon.de · route B · recovered: none
+- **E** 40017133805 · B007TK13BE · amazon.de · route B · recovered: none
+- **E** 40017133805 · B008A04JQI · amazon.de · route B · recovered: none
+- **E** 40017133812 · B01BBV47Q4 · amazon.de · route B · recovered: none
+- **E** 40027102169 · B07T4GN2CM · amazon.de · route B · recovered: none
+- **E** 40027102169 · B06XZZ84JC · amazon.de · route B · recovered: none
+- **E** 40027102170 · B08TRJYLM5 · amazon.de · route B · recovered: none
+- **E** 40027102182 · B07V7T4JZQ · amazon.de · route B · recovered: none
+- **E** 40027102182 · B08TRLDD6B · amazon.de · route B · recovered: none
+- **E** 40028202302 · B0HL47RPRD · amazon.de · route B · recovered: none
+- **E** 40028202320 · B0FR558CV6 · amazon.de · route B · recovered: none
+- **E** 40037102115 · B01BBVB4HY · amazon.de · route B · recovered: ean_gtin
+- **E** 40037133011 · B007TK07KC · amazon.de · route B · recovered: none
+- **E** 40057102107 · B01BBVB6AY · amazon.de · route B · recovered: none
+- **E** 40067102121 · B00H2RXNNK · amazon.de · route B · recovered: none
+- **E** 40067102126 · B072JGRWM4 · amazon.de · route B · recovered: none
+- **E** 40067104003 · B079H2R56N · amazon.de · route B · recovered: none
+- **E** 40068201500 · B079GYP28H · amazon.de · route B · recovered: none
+- **E** 40080071000 · B073YXYQWZ · amazon.de · route B · recovered: none
+- **E** 40087102100 · B00H3GGRCY · amazon.de · route B · recovered: none
+- **E** 40087103600 · B08TRLD3SW · amazon.de · route B · recovered: none
+- **E** 40087104300 · B01BBV5MZ4 · amazon.de · route B · recovered: none
+- **E** 40087104301 · B08TRK2D4G · amazon.de · route B · recovered: none
+- **E** 40087137000 · B07H6LZCRL · amazon.de · route B · recovered: none
+- **E** 40097102104 · B086DW4ZJT · amazon.de · route B · recovered: ean_gtin
+- **E** 41041623100 · B08TRK5HMT · amazon.de · route B · recovered: none
+- **E** 41121951600 · B012X1CS94 · amazon.de · route B · recovered: product_title, brand, ships_to_nl
+- **E** 41190071027 · B07FM26MPC · amazon.de · route B · recovered: none
+- **E** 41190071027 · B082XDV1H8 · amazon.de · route B · recovered: none
+- **E** 41197109001 · B08TRK9KC9 · amazon.de · route B · recovered: none
+- **E** 41197133100 · B007TK0HFW · amazon.de · route B · recovered: none
+- **E** 41197136500 · B08TRMF51Z · amazon.de · route B · recovered: none
+- **E** 41197136500 · B08231R2TG · amazon.de · route B · recovered: none
+- **E** 41261200600 · B098BG5PJG · amazon.de · route B · recovered: none
+- **E** 41267133100 · B007TK0TUK · amazon.de · route B · recovered: none
+- **E** 41281602001 · B007TK0JE6 · amazon.de · route B · recovered: product_title, ships_to_nl
+- **E** 41281801102 · B007TK0HFM · amazon.de · route B · recovered: none
+- **E** 41287113300 · B007TK0GG2 · amazon.de · route B · recovered: product_title, ships_to_nl
+- **E** 41307109000 · B007TK0GFS · amazon.de · route B · recovered: ean_gtin
+- **E** 41307901300 · B08TRDTH4J · amazon.de · route B · recovered: product_title
+- **E** 41330071007 · B07FMCTBL1 · amazon.de · route B · recovered: product_title, ships_to_nl
+- **E** 41331957201 · B08TRK99SP · amazon.de · route B · recovered: none
+- **E** 41341900601 · B007TK0JEQ · amazon.de · route B · recovered: none
+- **E** 41371801103 · B007TK0Q94 · amazon.de · route B · recovered: none
+- **E** 41371801107 · B08TRLGC9M · amazon.de · route B · recovered: none
+- **E** 41371821001 · B082T3KPJP · amazon.de · route B · recovered: product_title, ships_to_nl
+- **E** 41371901100 · B007TK0O9Q · amazon.de · route B · recovered: product_title, ships_to_nl
+- **E** 41376400100 · B007TK0IE2 · amazon.de · route B · recovered: product_title, ships_to_nl
+- **E** 41377103800 · B08TRJBQRY · amazon.de · route B · recovered: none
+- **E** 41377103800 · B007TK0IEW · amazon.de · route B · recovered: none
+- **E** 41377901307 · B08TRJW6YY · amazon.de · route B · recovered: product_title, ships_to_nl
+- **E** 41400201202 · B007TK0K9K · amazon.de · route B · recovered: none
+- **E** 41401801100 · B08TRL3DLM · amazon.de · route B · recovered: none
+- **E** 41401801109 · B007TK0M6G · amazon.de · route B · recovered: none
+- **E** 41401900601 · B08TRJRV2S · amazon.de · route B · recovered: none
+- **E** 41401900601 · B007TK0KA4 · amazon.de · route B · recovered: none
+- **E** 41403587702 · B007TK0HHU · amazon.de · route B · recovered: none
+- **E** 41404001308 · B007TK0L6W · amazon.de · route B · recovered: product_title, ships_to_nl
+- **E** 41407403501 · B08TRK9Q8P · amazon.de · route B · recovered: none
+- **E** 41407907501 · B08TRK1B4C · amazon.de · route B · recovered: none
+- **E** 41441202301 · B08TRK2NCM · amazon.de · route B · recovered: none
+- **E** 41441801101 · B08TRHK1QS · amazon.de · route B · recovered: none
+- **E** 41441900400 · B08TRJR843 · amazon.de · route B · recovered: none
+- **E** 41441900407 · B08TRL4ZDR · amazon.de · route B · recovered: none
+- **E** 41441904014 · B08TRKRFFJ · amazon.de · route B · recovered: none
+- **E** 41443580800 · B08TRJRB22 · amazon.de · route B · recovered: product_title, ships_to_nl
+- **E** 41444001309 · B08TRMGQ28 · amazon.de · route B · recovered: none
+- **E** 41471410300 · B0CP57NXL5 · amazon.de · route B · recovered: brand, ean_gtin
+- **E** 41471602903 · B08TRKH8T3 · amazon.de · route B · recovered: none
+- **E** 41474001313 · B08TRLV7V5 · amazon.de · route B · recovered: none
+- **E** 41477109002 · B00555A23K · amazon.de · route B · recovered: none
+- **E** 41477109003 · B00IG26OQS · amazon.de · route B · recovered: ean_gtin
+- **E** 41477109014 · B00FUKBHQQ · amazon.de · route B · recovered: none
+- **E** 41490801801 · B08TRLNJGL · amazon.de · route B · recovered: none
+- **E** 41491200600 · B08TRKHXWY · amazon.de · route B · recovered: none
+- **E** 41491602000 · B08TRKZV1Z · amazon.de · route B · recovered: none
+- **E** 41491904000 · B08TRL4W8S · amazon.de · route B · recovered: none
+- **E** 41800071005 · B08TRJQBLF · amazon.de · route B · recovered: none
+- **E** 41800071035 · B08TRJL5FN · amazon.de · route B · recovered: none
+- **E** 41800301800 · B084MKMJ57 · amazon.de · route B · recovered: none
+- **E** 41800800401 · B08TRHRBJK · amazon.de · route B · recovered: none
+- **E** 41800801606 · B08TRHNCXX · amazon.de · route B · recovered: none
+- **E** 41800801809 · B08TRJN3LW · amazon.de · route B · recovered: product_title, ships_to_nl
+- **E** 41801201800 · B08TRKMSCV · amazon.de · route B · recovered: none
+- **E** 41801801150 · B082S57F2Z · amazon.de · route B · recovered: none
+- **E** 41801801150 · B08TRJWQR7 · amazon.de · route B · recovered: none
+- **E** 41801809500 · B082S4SF3C · amazon.de · route B · recovered: ean_gtin
+- **E** 41801904002 · B08TRMFV44 · amazon.de · route B · recovered: none
+- **E** 41803500418 · B08TRM6B3N · amazon.de · route B · recovered: none
+- **E** 41807919403 · B08TRHK2H1 · amazon.de · route B · recovered: none
+- **E** 41808903400 · B0821N54DR · amazon.de · route B · recovered: product_title, ships_to_nl
+- **E** 42011410300 · B002TW6DVM · amazon.de · route B · recovered: product_title, brand
+- **E** 42031410301 · B007TK0FOA · amazon.de · route B · recovered: product_title
+- **E** 42037109000 · B007TK0ESM · amazon.de · route B · recovered: ean_gtin
+- **E** 42211410310 · B01DFLHT0Y · amazon.de · route B · recovered: none
+- **E** 42211410310 · B00TS10RWS · amazon.de · route B · recovered: none
+- **E** 42231410300 · B007TK1GKC · amazon.de · route B · recovered: none
+- **E** 42261200604 · B098BFYBV3 · amazon.de · route B · recovered: none
+- **E** 42261212700 · B08TR75TY6 · amazon.de · route B · recovered: none
+- **E** 42261904006 · B007TK0Z9U · amazon.de · route B · recovered: product_title, ships_to_nl
+- **E** 42267106061 · B007TK10UI · amazon.de · route B · recovered: none
+- **E** 42281402850 · B007TK0WGG · amazon.de · route B · recovered: none
+- **E** 42281602901 · B007TK0WEI · amazon.de · route B · recovered: product_title, ships_to_nl
+- **E** 42287910101 · B007TK0XEM · amazon.de · route B · recovered: product_title, ships_to_nl
+- **E** 42291410501 · B083PTQ6KL · amazon.de · route B · recovered: none
+- **E** 42297086301 · B007TK0DJC · amazon.de · route B · recovered: none
+- **E** 42297089702 · B007TK0C84 · amazon.de · route B · recovered: none
+- **E** 42297680300 · B079BWKPZ7 · amazon.de · route B · recovered: none
+- **E** 42306406800 · B007TK0URW · amazon.de · route B · recovered: none
+- **E** 42307105900 · B007TK0VKI · amazon.de · route B · recovered: none
+- **E** 42371200615 · B0GC6C5VD4 · amazon.de · route B · recovered: none
+- **E** 42371201800 · B00YOUNPR2 · amazon.de · route B · recovered: product_title
+- **E** 42371410300 · B09YYJD36D · amazon.de · route B · recovered: none
+- **E** 42377106054 · B007TK0ZA4 · amazon.de · route B · recovered: product_title
+- **E** 42381900302 · B0CMD84NX4 · amazon.de · route B · recovered: none
+- **E** 42410071003 · B007TK0C8O · amazon.de · route B · recovered: ean_gtin
+- **E** 42411201800 · B07HB6VVN5 · amazon.de · route B · recovered: none
+- **E** 42411401000 · B083P6BFKD · amazon.de · route B · recovered: none
+- **E** 42411953501 · B083QQ5KCG · amazon.de · route B · recovered: none
+- **E** 42414308900 · B082T4RHCY · amazon.de · route B · recovered: none
+- **E** 42417002200 · B00C3IUYQM · amazon.de · route B · recovered: none
+- **E** 42417086302 · B007TK0C7U · amazon.de · route B · recovered: none
+- **E** 42417086302 · B00JWQ32CQ · amazon.de · route B · recovered: none
+- **E** 42550194912 · B01N79EOVP · amazon.de · route B · recovered: product_title
+- **E** 42555002101 · B01BBV8SQE · amazon.de · route B · recovered: none
+- **E** 42555005800 · B01BBV8UMQ · amazon.de · route B · recovered: none
+- **E** 42821801100 · B01AWKPKB6 · amazon.de · route B · recovered: none
+- **E** 42821900600 · B01HGPHT6Y · amazon.de · route B · recovered: none
+- **E** 42831200601 · B0HLBVG4DH · amazon.de · route B · recovered: none
+- **E** 42834001301 · B0HLBQHJ66 · amazon.de · route B · recovered: product_title, brand
+- **E** 44046823101 · B004U75LNA · amazon.de · route B · recovered: none
+- **E** 45114057400 · B07V1XPQ46 · amazon.de · route B · recovered: none
+- **E** 45114057400 · B08TRLTNBC · amazon.de · route B · recovered: none
+- **E** 45206020900 · B08TRMXSVQ · amazon.de · route B · recovered: none
+- **E** 47584300500 · B0BYK4386H · amazon.de · route B · recovered: product_title, ships_to_nl, ean_gtin
+- **E** 48097108100 · B082XDZVPL · amazon.de · route B · recovered: none
+- **E** 48667018301 · B07Z9H5Q56 · amazon.de · route B · recovered: none
+- **E** 49015009007 · B01AAEP3RK · amazon.de · route B · recovered: ean_gtin
+- **E** 49105005400 · B081VRQXTB · amazon.de · route B · recovered: none
+- **E** 49105009600 · B081VT4SQ7 · amazon.de · route B · recovered: none
+- **E** 56050071000 · B01BBVAX1W · amazon.de · route B · recovered: none
+- **E** 56050071027 · B002YQ4SG0 · amazon.de · route B · recovered: none
+- **E** 56050071027 · B0CLZT13D9 · amazon.de · route B · recovered: none
+- **E** 56050071028 · B002YSZ2WW · amazon.de · route B · recovered: product_title, ean_gtin
+- **E** 56050071029 · B002YT2UUS · amazon.de · route B · recovered: none
+- **E** 62357104305 · B007TK0SZ6 · amazon.de · route B · recovered: none
+- **E** 63017020101 · B01LNEAUO2 · amazon.de · route B · recovered: none
+- **E** 63607007510 · B08KZZGV5P · amazon.de · route B · recovered: none
+- **E** 64217104300 · B007TK0SYW · amazon.de · route B · recovered: none
+- **E** 64217104300 · B00CIRONZQ · amazon.de · route B · recovered: none
+- **E** 90754784155 · B08TRK2SPW · amazon.de · route B · recovered: none
+- **E** 92202601100 · B003RJPW22 · amazon.de · route B · recovered: ean_gtin
+- **E** 95030030450 · B076KY6ST5 · amazon.de · route B · recovered: none
+- **E** 95120032030 · B076KZ76YC · amazon.de · route B · recovered: none
+- **E** 97710210921 · B01HQOFFF2 · amazon.de · route B · recovered: ean_gtin
+

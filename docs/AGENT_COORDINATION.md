@@ -23,7 +23,7 @@ Een agent leest dit bestand **vóór** hij begint en werkt het **bij** bij elke 
 
 | Agent | Fase | Verantwoordelijkheid | Mag niet |
 |---|---|---|---|
-| **Agent 1** | Fase 116 | Amazon-matchingbeleid (`AmazonMatchingPolicy`), `TwoGateVerifier`, herstel van geblokkeerde kandidaten, Amazon-productieactivatie via eigenaarreleases | eBay-engine, kennisbankimport, Wave 10D-bewijspakketten herschrijven |
+| **Agent 1** | Fase 117 | Amazon-bewijsherstel (`AmazonEvidenceRecovery`), merken leveringsbewijs uit bestaande archieven, controle van alle nieuwe kooplinks, Amazon-productieactivatie via eigenaarreleases | eBay-engine, kennisbankimport, Wave 10D-bewijspakketten herschrijven |
 | **Agent 2** | Wave 10D | Nieuwe productkandidaten, bewijsverrijking, private kennisbankverificatie, autonome eBay-engine en de dagruncontrole | Centrale Amazon-matchingregels, `TwoGateVerifier`, eigenaarrelease-autorisaties, collectieve overlay-opschorting |
 | **Toekomstige agents** | nader te bepalen | Registreren zich hieronder in §3 en §5 vóór de eerste commit | Werk van een andere agent overschrijven |
 
@@ -36,7 +36,7 @@ wijzigt niet de regels van de ander.
 |---|---|---|---|
 | **Fase 116** — Practical Matching Policy Restoration & Activation Recovery | Agent 1 | **afgerond en gemerged** | Route A/B/C hersteld, 275 Route B-kandidaten `READY`, 184 heropend, 99 geactiveerd, 19 begrensde eigenaarreleases |
 | **Wave 10D** — Commercial Evidence Expansion | Agent 2 | **afgerond en gemerged** | 2.033 onderdelen met een tweede ASIN, 338 rijen wachten alleen op de ASIN-relatie, 211 GTIN's zonder conflict, kennisbank geverifieerd, eBay-crondefect gemeten |
-| **Fase 117** | nog niet toegewezen | niet gestart | — |
+| **Fase 117** — Amazon Evidence Recovery & First Buy-Link Expansion | Agent 1 | **bezig** | 9.023 kandidaten opnieuw gemeten met bewijsaanvulling uit dezelfde ASIN: 318 `READY` (waarvan 44 nieuw, 1 strenger afgekeurd), 1.014 merken en 269 leveringsfeiten aangevuld, 22 begrensde releases klaar |
 
 ## 4. Actuele branches en PR's
 
@@ -71,6 +71,9 @@ wijzigt hij alleen met een aantekening in §12.
 | `data/affiliate/amazon_owner_release_116a*.json` | `output/wave8i/wave10d_knowledge_verification.json` | `src/affiliate/AmazonContinuousSources.js` |
 | `scripts/phase116_*.mjs` | `scripts/wave10d_*.mjs` | `src/affiliate/AmazonActiveOfferSet.js` |
 | `tests/phase116_amazon_practical_matching.test.js` | `WAVE10D_COMMERCIAL_EVIDENCE_EXPANSION_REPORT.md` | `render.yaml`, `server.js`, routes |
+| `src/affiliate/AmazonEvidenceRecovery.js` (117) | | |
+| `scripts/phase117_*.mjs`, `tests/phase117_evidence_recovery.test.js` (117) | | |
+| `data/affiliate/amazon_owner_release_117a*.json` (117) | | |
 
 ## 6. Goedgekeurde beleidsbesluiten (eigenaar)
 
@@ -208,6 +211,7 @@ Kennisbank (run `49409200743`, 0 eBay-calls): `READY`, 16 manifestbestanden, 4.7
 
 | Datum (UTC) | Agent | Wijziging | Bewijs |
 |---|---|---|---|
+| 2026-12-15 00:45 | Agent 1 (Fase 117) | Bewijsherstel uit bestaande ASIN-waarnemingen toegevoegd (`AmazonEvidenceRecovery`); 9.023 kandidaten opnieuw gemeten: 318 `READY` (44 nieuw), 702 kandidaten met tegenstrijdig onderdeelnummer blijven geblokkeerd; 22 releases van max. 15 klaar | meting `output/phase117/phase117_evidence_recovery.json` |
 | 2026-12-14 23:29 | Agent 2 (Wave 10D) | Coördinatiebestand en richtlijn 14 in `AGENTS.md` gemerged; productiecommit `50b9cbb`; productiestand ongewijzigd (3.574 / 13.650 / 7.545 / 3.755, overlay 128, 0 afgekeurd) | PR #401, deploy 23:28Z |
 | 2026-12-14 23:20 | Agent 2 (Wave 10D) | Bestand aangemaakt; Agent 1 en Agent 2, fasen, branches, bestandseigendom, beleid, resultaten, blokkades en afhankelijkheden vastgelegd | `main` = `d13063d`, PR #396/#398/#399 |
 | 2026-12-14 22:52 | Agent 1 (Fase 116) | Route A/B/C hersteld, 275 `READY`, 99 geactiveerd, 19 releases | PR #397 `fdeecec`, PR #400 `3f25d7d` |
