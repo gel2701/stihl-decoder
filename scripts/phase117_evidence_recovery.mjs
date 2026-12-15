@@ -263,6 +263,7 @@ if (write) {
           last_shipping_verified_de: enriched.last_shipping_verified_de || null,
           shipping_evidence_de: enriched.shipping_evidence_de || null,
           shipping_evidence_url: enriched.shipping_evidence_url || null,
+          shipping_evidence_description: enriched.shipping_evidence_description || null,
           shipping_checked_at: enriched.shipping_checked_at || null,
           independent_evidence_url: enriched.independent_evidence_url || null,
           independent_evidence_scope: enriched.independent_evidence_scope || null,

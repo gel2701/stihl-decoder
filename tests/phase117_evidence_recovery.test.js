@@ -111,6 +111,11 @@ test('a delivery destination is reused from a dated capture of the same ASIN', (
   assert.equal(recovery.recovered.ships_to_nl, true);
   assert.equal(recovery.recovered.delivery_destination_context, 'NL_CONFIRMED');
   assert.equal(recovery.recovered.delivery_evidence_date, '2026-11-18T17:05:54.388Z');
+  // The registry refuses a German offer as NL-confirmed without a checkable
+  // source, a description and a check date, so the recovery supplies all three.
+  assert.ok(recovery.recovered.shipping_evidence_url, 'a shipping evidence URL is required');
+  assert.ok(recovery.recovered.shipping_evidence_description, 'a shipping description is required');
+  assert.equal(recovery.recovered.shipping_checked_at, '2026-11-18T17:05:54.388Z');
   const provenance = recovery.provenance.find(entry => entry.field === 'ships_to_nl');
   assert.ok(provenance, 'the recovered delivery must record its provenance');
   assert.equal(provenance.archive, archiveFileFor(phase, 'amazon.nl'));
