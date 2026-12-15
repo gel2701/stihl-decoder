@@ -49,20 +49,42 @@ De opdracht vraagt de oorzaak, niet een omweg. Daarom is elk denkbaar onderdeel 
 | Dagrun-guard en ledger | werken; de guard beslist per venster en de ledger is gevuld | `scripts/check_daily_ebay_run_guard.mjs`, `src/affiliate/DailyRunLedger.js` |
 | Quotumcoördinatie | quotum na de run 630/5.000, reserve 400 gerespecteerd | `output/dual-market/DUAL_MARKET_REPORT.json` |
 
-**Conclusie.** De scheduler van GitHub werkt in deze repository; de registratie van déze ene workflow levert geen scheduled run op. Er is geen aanwijzing voor een quotum-, App-, concurrency- of ledgerprobleem: de App-preflight slaagde in dezelfde workflow, en de guard/ledger zijn pas relevant nadat een run bestaat. Wat er precies in GitHub's scheduler misgaat is van buiten niet in te zien; daarom is het niet "opgelost" door te wachten, maar door de planning los te koppelen van die ene registratie.
+**Conclusie 1 — het is geen fout in de workflow.** Geen quotum-, App-, concurrency- of ledgerprobleem: de App-preflight slaagde in dezelfde workflow, en de guard en het ledger zijn pas relevant nadat een run bestaat.
 
-De 08:30Z-run van **15-12** was op het moment van dit rapport nog niet verstreken (00:2xZ). Deze wave wacht daar niet op en claimt die run dus ook niet als bewijs.
+**Conclusie 2 — GitHub's cron loopt in deze repository uren uit of valt weg.** Dat is meetbaar bij de andere geplande workflows:
+
+| Workflow | Cron | Werkelijk gestart (event: schedule) |
+|---|---|---|
+| `gsc-weekly.yml` | `0 5 * * 1` | 07-12 **16:43Z**, 14-12 **22:04Z** |
+| `de-evidence-refresh.yml` | `20 4 * * *` | 13-12 **19:15Z**, 14-12 **21:09Z** |
+| `dual-market-expansion.yml` | `30 8`, `42 11`, `47 14` | **nooit** |
+
+**Conclusie 3 — een nieuwe cron lost het niet op.** De nieuwe watchdog-workflow kwam om 00:38Z op `main`. De momenten **01:00Z en 01:30Z** leverden geen scheduled run op, terwijl een handmatige dispatch om 01:04Z wél direct liep. Ook een nieuwe cronregistratie is in deze repository dus niet betrouwbaar. Daarom is de definitieve oplossing een trigger buiten GitHub (§4).
+
+De 08:30Z-run van **15-12** was op het moment van dit rapport nog niet verstreken. Deze wave claimt die run dus niet als bewijs.
 
 ---
 
-## 4. Werkelijke oplossing: dispatch-watchdog
+## 4. Werkelijke oplossing: dispatch buiten de GitHub-cron
 
-| Onderdeel | Bestand |
-|---|---|
-| Workflow met eigen cron `*/30 * * * *` | `.github/workflows/ebay-daily-dispatch.yml` |
-| Beslislogica (puur, getest) | `src/affiliate/EbayDispatchWatchdog.js` |
-| Uitvoering (leest runs, dispatcht) | `scripts/ebay_daily_dispatch_watchdog.mjs` |
-| Tests | `tests/wave10e_ebay_dispatch_watchdog.test.js` (6) |
+Er zijn twee triggers die dezelfde geteste beslissing gebruiken. De eerste werkt altijd maar is niet autonoom; de tweede is autonoom en werkt binnen de bestaande Render-service, zonder nieuwe betaalde infrastructuur.
+
+| Onderdeel | Bestand | Rol |
+|---|---|---|
+| Beslislogica (puur, getest) | `src/affiliate/EbayDispatchWatchdog.js` | één beslissing voor beide triggers |
+| GitHub-watchdog (cron `*/30 * * * *`) | `.github/workflows/ebay-daily-dispatch.yml` + `scripts/ebay_daily_dispatch_watchdog.mjs` | eerste trigger, afhankelijk van GitHub's cron |
+| **Render-dispatcher (interval in de bestaande webservice)** | `src/affiliate/EbayDailyDispatcher.js`, gestart in `server.js` | **tweede trigger, onafhankelijk van GitHub's cron** |
+| Tests | `tests/wave10e_ebay_dispatch_watchdog.test.js` (6), `tests/wave10e_ebay_daily_dispatcher.test.js` (6) | — |
+
+De Render-dispatcher draait elke 30 minuten in het proces dat nu al de Amazon-scheduler draait, leest de laatste 20 runs van de dagrun en dispatcht hoogstens één keer per quotumvenster. Hij staat **uit** tot de eigenaar twee variabelen zet:
+
+| Variabele | Waarde | Verplicht |
+|---|---|---|
+| `EBAY_DAILY_DISPATCH_ENABLED` | `true` | ja, anders blijft de dispatcher uit |
+| `EBAY_DAILY_DISPATCH_TOKEN` | GitHub-token met `actions: write` op deze repository | ja; zonder token start hij niet |
+| `EBAY_DAILY_DISPATCH_INTERVAL_MINUTES` | standaard `30` | nee |
+
+Zonder die variabelen verandert er niets in productie; met die variabelen is de dagrun niet meer afhankelijk van GitHub's cron. Een ontbrekend token of een GitHub-fout wordt gelogd en kraakt de webservice niet.
 
 De watchdog beslist streng:
 
@@ -79,16 +101,17 @@ De drie bestaande cronregels blijven staan. De `concurrency`-groep van de dagrun
 
 Wat **vastgesteld** is:
 
-- De watchdog-workflow is een nieuwe, aparte workflow met een eigen cronregistratie; de elf bestaande runs van de dagrun zijn niet meer de enige bron van planning.
-- De beslislogica is met 6 tests vastgelegd, inclusief de drie gevallen waarin **niet** gedispatcht mag worden.
-- De eerste geplande momenten van de watchdog zijn elk half uur (`:00` en `:30`), dus de eerstvolgende observatie volgt binnen 30 minuten na de merge.
+- De beslissing werkt in een echte GitHub-run. Run **`49434936230`** (watchdog, 01:04Z) las 11 runs, vond één run in het venster van 14-12 en besloot `WINDOW_ALREADY_HAS_RUN`: `should_dispatch: false`, `dispatched: false`. Een **mislukte** run in het venster leidde dus niet tot een tweede batch en er is geen quotum gebruikt.
+- Dezelfde beslissing is met 6 tests vastgelegd, inclusief alle gevallen waarin **niet** gedispatcht mag worden.
+- De Render-dispatcher is met 6 eigen tests vastgelegd, waaronder: geen token = uit, geen run in het venster = één POST naar de dispatch-API, bestaande run = geen POST, GitHub-fout = gemeld en geen crash.
 
-Wat **niet** vastgesteld is op het moment van schrijven, en daarom ook niet als geslaagd gerapporteerd:
+Wat **niet** vastgesteld is, en daarom ook niet als geslaagd gerapporteerd:
 
-- een daadwerkelijk uitgevoerde `event: schedule`-run van de watchdog;
-- de dispatch van 15-12 08:30Z en de publicatie daarvan.
+- een `event: schedule`-run van de GitHub-watchdog: de momenten 01:00Z en 01:30Z bleven leeg (§3, conclusie 3);
+- een dispatch door de Render-dispatcher, want die staat uit tot de eigenaar de twee variabelen zet;
+- de run van 15-12 08:30Z en de publicatie daarvan.
 
-Deze wave meldt die twee pas als ze in de runlijst staan. Een handmatige inhaalrun is geen bewijs van autonome planning en is hier ook niet als bewijs gebruikt.
+Een handmatige inhaalrun is geen bewijs van autonome planning en is hier ook niet als bewijs gebruikt.
 
 ---
 
@@ -218,7 +241,7 @@ De kennisbankrelaties worden dus gebruikt waar ze al in de keten zitten (`Produc
 
 ## 11. Resterende blokkades
 
-1. **De eerste geplande watchdog-run moet nog worden waargenomen.** De oplossing staat klaar en is getest; het bewijs volgt uit de runlijst.
+1. **De autonome trigger is gebouwd maar nog niet actief.** GitHub's cron is in deze repository niet betrouwbaar (§3). De Render-dispatcher werkt pas nadat de eigenaar `EBAY_DAILY_DISPATCH_ENABLED=true` en `EBAY_DAILY_DISPATCH_TOKEN` zet. Tot die tijd is de dagrun afhankelijk van de GitHub-crons, die aantoonbaar uren uitlopen of wegvallen.
 2. **Auto-publicatie van een dagrun is één keer gestopt** op `node-contract-tests` (PR #382, 14-12 12:20Z). Die run is daarna handmatig gemerged. De volgende dagrun moet aantonen dat de auto-merge nu wel doorkomt; dat is niet opnieuw getest in deze wave.
 3. **10.935 catalogusonderdelen zonder kooplink**: de eBay-zoekopdracht per onderdeel is de enige route zonder nieuwe bron.
 4. **Geen Creators API, SiteStripe-bestand of leveranciersfeed** (B1–B3): geen nieuwe ASIN's, GTIN's of MPN's.
@@ -233,9 +256,12 @@ De kennisbankrelaties worden dus gebruikt waar ze al in de keten zitten (`Produc
 | Onderdeel | Waarde |
 |---|---|
 | Branch | `freebuff/3bf727302c64121fb383f69f` |
-| Nieuwe bestanden | `src/affiliate/EbayDispatchWatchdog.js`, `src/affiliate/GrowthPriority.js`, `scripts/ebay_daily_dispatch_watchdog.mjs`, `scripts/wave10e_growth_priority_delivery.mjs`, `.github/workflows/ebay-daily-dispatch.yml`, 2 testbestanden, `output/wave10e/*` |
-| Gewijzigd bestand | `scripts/dual_market_affiliate_expansion.mjs` (alleen de sortering van de DE-gap-query) |
-| Lokale checks | `node --check` (4 bestanden), 13 nieuwe tests, `npm run test:gate`, `git diff --check` |
+| Nieuwe bestanden | `src/affiliate/EbayDispatchWatchdog.js`, `src/affiliate/EbayDailyDispatcher.js`, `src/affiliate/GrowthPriority.js`, `scripts/ebay_daily_dispatch_watchdog.mjs`, `scripts/wave10e_growth_priority_delivery.mjs`, `.github/workflows/ebay-daily-dispatch.yml`, 3 testbestanden, `output/wave10e/*` |
+| Gewijzigde bestanden | `scripts/dual_market_affiliate_expansion.mjs` (alleen de sortering van de DE-gap-query), `server.js` (start van de Render-dispatcher achter een uit-stand-flag) |
+| Lokale checks | `node --check` (6 bestanden), 19 nieuwe tests, `npm run test:gate`, `git diff --check` |
+| Eerste release | PR #403, squash `57a65ed37a973dbd7ee42de5ea14e0c112354a01` (watchdog, meting, levering, sortering) |
+| Productie na de eerste release | 15-12 00:40Z: `/api/version` = `57a65ed`, Amazon 3.574, eBay 13.650, NL 7.545, DE 3.755, overlay 128 met 0 afgekeurd, `/database-monitor/` HTTP 200 |
+| Tweede release | PR #404: Render-dispatcher en dit rapport |
 | CI | volgt bij de merge (§13) |
 | Merge-methode | squash, geen bypass, geen Codex Review |
 
@@ -243,4 +269,6 @@ De kennisbankrelaties worden dus gebruikt waar ze al in de keten zitten (`Produc
 
 ## 13. Productievalidatie
 
-Wordt na de deploy ingevuld met de echte meting: `/api/version`, `/api/database-monitor/coverage.json` en een HTTP-controle van `/database-monitor/`. Deze wave publiceert of verwijdert geen aanbieding, dus de verwachting is dat Amazon, eBay, NL en DE gelijk blijven.
+De eerste release (PR #403) is na de deploy gevalideerd: `/api/version` meldde om **00:40Z** commit `57a65ed`, `/api/database-monitor/coverage.json` gaf Amazon **3.574**, eBay **13.650**, NL **7.545**, DE **3.755** en overlay **128** met `overlay_rejected: 0`, en `/database-monitor/` gaf **HTTP 200**. Dat is gelijk aan de meting vóór de release, zoals verwacht: deze wave publiceert en verwijdert geen aanbieding.
+
+De productiecontrole van de tweede release (PR #404) staat in de eerstvolgende registratie in `docs/AGENT_COORDINATION.md`.
