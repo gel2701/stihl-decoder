@@ -3,7 +3,7 @@
   "release": "117a12",
   "approval_id": "PHASE117-OWNER-RELEASE-2026-12-15-A12",
   "released_by": "project_owner",
-  "released_at": "2026-12-15T00:56:59.159Z",
+  "released_at": "2026-12-15T01:12:33.972Z",
   "max_candidates": 15,
   "instruction": "Activate every recovered candidate in this bounded batch through the existing activate-released route. The server re-runs the same evidence evaluation, Two-Gate, duplicate and registry rules for every candidate.",
   "candidates": [
@@ -37,7 +37,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B008A04JQI",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T00:09:32.395Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-fs-d-cutting-tools-deflector-18-2017.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -45,7 +45,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase89",
       "archive_path": "output/phase89/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T00:09:32.395Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T00:09:32.395Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -78,7 +94,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B01BBV47Q4",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 2 u 45 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 2 u 45 m | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T20:14:39.491Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -86,7 +102,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase90",
       "archive_path": "output/phase90/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T20:14:39.491Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T20:14:39.491Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 2 u 45 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 2 u 45 m | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -125,7 +157,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B07T4GN2CM",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging dinsdag, 1 december | € 6,99 bezorging dinsdag, 1 december | € 6,99 bezorging dinsdag, 1 december | € 6,99 bezorging dinsdag, 1 december | Bezorgen in Nederland | € 6,99 bezorging zaterdag, 21 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 4 u 57 m | € 6,99 bezorging zater",
       "shipping_checked_at": "2026-11-17T18:02:35.450Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -133,7 +165,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase90",
       "archive_path": "output/phase90/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:02:35.450Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:02:35.450Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging dinsdag, 1 december | € 6,99 bezorging dinsdag, 1 december | € 6,99 bezorging dinsdag, 1 december | € 6,99 bezorging dinsdag, 1 december | Bezorgen in Nederland | € 6,99 bezorging zaterdag, 21 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 4 u 57 m | € 6,99 bezorging zater"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -170,7 +218,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B06XZZ84JC",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-18T17:46:02.337Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -178,7 +226,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase92",
       "archive_path": "output/phase92/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:46:02.337Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:46:02.337Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -215,7 +279,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B08TRJYLM5",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T21:10:06.569Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -223,7 +287,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase90",
       "archive_path": "output/phase90/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T21:10:06.569Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T21:10:06.569Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -262,7 +342,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B07V7T4JZQ",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 2 u 57 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 2 u 57 m | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T20:02:52.982Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -270,7 +350,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase90",
       "archive_path": "output/phase90/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T20:02:52.982Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T20:02:52.982Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 2 u 57 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 2 u 57 m | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -306,7 +402,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B08TRLDD6B",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T20:02:53.106Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -314,7 +410,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase90",
       "archive_path": "output/phase90/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T20:02:53.106Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T20:02:53.106Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -351,7 +463,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B0HL47RPRD",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging vrijdag, 20 november Of snelste bezorging morgen, 17 november. Bestel binnen 2 u 16 m | € 6,99 bezorging vrijdag, 20 november Of snelste bezorging morgen, 17 november. Bestel binnen 2 u 16 m | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-16T17:53:38.685Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -359,7 +471,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase88",
       "archive_path": "output/phase88/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T17:53:38.685Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T17:53:38.685Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging vrijdag, 20 november Of snelste bezorging morgen, 17 november. Bestel binnen 2 u 16 m | € 6,99 bezorging vrijdag, 20 november Of snelste bezorging morgen, 17 november. Bestel binnen 2 u 16 m | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -399,7 +527,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B0FR558CV6",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T20:44:38.753Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -407,7 +535,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase90",
       "archive_path": "output/phase90/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T20:44:38.753Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T20:44:38.753Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -446,7 +590,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B01BBVB4HY",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging zondag, 22 november. Bestel binnen 2 u 13 m | € 6,99 bezorging zondag, 22 november. Bestel binnen 2 u 13 m | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-16T17:47:35.957Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/4577-genuine-stihl-autocut-46-2-bump-feed-head.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -461,6 +605,14 @@
           "checked_at": "2026-11-18T20:01:37.893Z"
         },
         "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T20:01:37.893Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zondag, 22 november. Bestel binnen 2 u 13 m | € 6,99 bezorging zondag, 22 november. Bestel binnen 2 u 13 m | Bezorgen in Nederland"
+          },
           {
             "field": "ean_gtin",
             "source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
@@ -508,7 +660,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B007TK07KC",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T20:03:03.864Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -516,7 +668,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase90",
       "archive_path": "output/phase90/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T20:03:03.864Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T20:03:03.864Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -555,7 +723,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B01BBVB6AY",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november. Bestel binnen 6 u 32 m | € 6,99 bezorging zaterdag, 21 november. Bestel binnen 6 u 32 m | € 6,99 bezorging zaterdag, 21 november. Bestel binnen 6 u 32 m | € 6,99 bezorging zaterdag, 21 november. Bestel binnen 6 u 32 m | Bezorgen in Nederland | € 6,99 bezorging vrijdag, 20 november | € 6,99 bezorging vrijdag,",
       "shipping_checked_at": "2026-11-16T16:27:35.848Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -563,7 +731,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase88",
       "archive_path": "output/phase88/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T16:27:35.848Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T16:27:35.848Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november. Bestel binnen 6 u 32 m | € 6,99 bezorging zaterdag, 21 november. Bestel binnen 6 u 32 m | € 6,99 bezorging zaterdag, 21 november. Bestel binnen 6 u 32 m | € 6,99 bezorging zaterdag, 21 november. Bestel binnen 6 u 32 m | Bezorgen in Nederland | € 6,99 bezorging vrijdag, 20 november | € 6,99 bezorging vrijdag,"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -598,7 +782,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B00H2RXNNK",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T17:49:21.334Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -606,7 +790,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase90",
       "archive_path": "output/phase90/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:49:21.334Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:49:21.334Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -639,7 +839,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B072JGRWM4",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Waargenomen bezorglocatie: Nederland",
       "shipping_checked_at": "2026-11-18T17:04:09.263Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/5894-genuine-stihl-stop-rod-pin-for-brushcutters.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -647,7 +847,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase92",
       "archive_path": "output/phase92/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:04:09.263Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:04:09.263Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": null
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -682,7 +898,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B079H2R56N",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 3 u 13 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 3 u 13 m | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T19:46:17.107Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -690,7 +906,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase90",
       "archive_path": "output/phase90/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T19:46:17.107Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T19:46:17.107Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 3 u 13 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 3 u 13 m | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"

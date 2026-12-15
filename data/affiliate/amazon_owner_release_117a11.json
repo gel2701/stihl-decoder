@@ -3,7 +3,7 @@
   "release": "117a11",
   "approval_id": "PHASE117-OWNER-RELEASE-2026-12-15-A11",
   "released_by": "project_owner",
-  "released_at": "2026-12-15T00:56:59.159Z",
+  "released_at": "2026-12-15T01:12:33.972Z",
   "max_candidates": 15,
   "instruction": "Activate every recovered candidate in this bounded batch through the existing activate-released route. The server re-runs the same evidence evaluation, Two-Gate, duplicate and registry rules for every candidate.",
   "candidates": [
@@ -37,7 +37,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B0093JR1EW",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 10 u 59 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 10 u 59 m | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T12:00:02.381Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/forestry-chainsaw-parts-accessories/chainsaw-chain/pre-cut-chain-loops/pre-cut-chain-loops-stihl/stihl-3-8-pitch-chains/stihl-3-8-063-chains.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -45,7 +45,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase89",
       "archive_path": "output/phase89/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:00:02.381Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:00:02.381Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 10 u 59 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 10 u 59 m | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -78,7 +94,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B00AMYYX48",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,95 bezorging 25 november - 1 december. Gegevens | € 6,95 bezorging 25 november - 1 december. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-18T17:13:22.185Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/forestry-chainsaw-parts-accessories/chainsaw-chain/pre-cut-chain-loops/pre-cut-chain-loops-stihl/stihl-3-8-pitch-chains/stihl-3-8-063-chains.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -93,6 +109,14 @@
           "checked_at": "2026-11-18T19:59:46.716Z"
         },
         "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T19:59:46.716Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,95 bezorging 25 november - 1 december. Gegevens | € 6,95 bezorging 25 november - 1 december. Gegevens | Bezorgen in Nederland"
+          },
           {
             "field": "ean_gtin",
             "source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
@@ -136,7 +160,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B00BTMZRTM",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 10 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 10 m | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T00:42:25.937Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/forestry-chainsaw-parts-accessories/chainsaw-chain/pre-cut-chain-loops/pre-cut-chain-loops-stihl/stihl-3-8-pitch-chains/stihl-3-8-063-chains.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -151,6 +175,14 @@
           "checked_at": "2026-11-18T19:59:27.671Z"
         },
         "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T19:59:27.671Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 10 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 10 m | Bezorgen in Nederland"
+          },
           {
             "field": "ean_gtin",
             "source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
@@ -196,7 +228,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B005EBBCBG",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 3 u 37 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 3 u 37 m | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T19:22:15.084Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/forestry-chainsaw-parts-accessories/chainsaw-chain/pre-cut-chain-loops/pre-cut-chain-loops-stihl/stihl-3-8-pitch-chains/stihl-3-8-063-chains.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -204,7 +236,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase90",
       "archive_path": "output/phase90/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T19:22:15.084Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T19:22:15.084Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 3 u 37 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 3 u 37 m | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -239,7 +287,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B00D7BOCRG",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 16,43 bezorging 26 - 28 november. Bestel binnen 9 u 59 m. Gegevens | € 16,43 bezorging 26 - 28 november. Bestel binnen 9 u 59 m. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T12:35:56.453Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/3652-000-0084-genuine-stihl-chain-loop-rm-3-8-063.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -254,6 +302,14 @@
           "checked_at": "2026-11-18T20:00:45.939Z"
         },
         "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T20:00:45.939Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 16,43 bezorging 26 - 28 november. Bestel binnen 9 u 59 m. Gegevens | € 16,43 bezorging 26 - 28 november. Bestel binnen 9 u 59 m. Gegevens | Bezorgen in Nederland"
+          },
           {
             "field": "ean_gtin",
             "source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
@@ -369,7 +425,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B00D79KCIG",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 3 u | € 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 3 u | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-16T23:17:37.291Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/5022-genuine-stihl-12-30cm-chainsaw-guide-bar-3-8-lp-043-1-1mm-bar-mount-a074-017-ms171.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -384,6 +440,14 @@
           "checked_at": "2026-11-18T19:59:28.263Z"
         },
         "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T19:59:28.263Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 3 u | € 6,99 bezorging zondag, 22 november Of snelste bezorging zaterdag, 21 november. Bestel binnen 3 u | Bezorgen in Nederland"
+          },
           {
             "field": "ean_gtin",
             "source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
@@ -429,7 +493,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B00D79H6QM",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 2 u 14 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 2 u 14 m | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-16T17:57:26.196Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/forestry-chainsaw-parts-accessories/chainsaw-chain/pre-cut-chain-loops/pre-cut-chain-loops-stihl/stihl-1-4-pitch-chains/stihl-1-4-043-chains.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -444,6 +508,14 @@
           "checked_at": "2026-11-18T20:00:20.505Z"
         },
         "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T20:00:20.505Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 2 u 14 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 2 u 14 m | Bezorgen in Nederland"
+          },
           {
             "field": "ean_gtin",
             "source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
@@ -491,7 +563,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B0845QBJ62",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T20:56:50.468Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/forestry-chainsaw-parts-accessories/chainsaw-chain/pre-cut-chain-loops/pre-cut-chain-loops-stihl/stihl-1-4-pitch-chains/stihl-1-4-043-chains.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -499,7 +571,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase90",
       "archive_path": "output/phase90/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T20:56:50.468Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T20:56:50.468Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -534,7 +622,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B07KWY1TB6",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 18 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 18 m | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T20:56:58.113Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/forestry-chainsaw-parts-accessories/chainsaw-chain/pre-cut-chain-loops/pre-cut-chain-loops-stihl/stihl-325-pitch-chains/stihl-325-063-chains.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -549,6 +637,14 @@
           "checked_at": "2026-11-18T20:01:00.349Z"
         },
         "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T20:01:00.349Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 18 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 18 m | Bezorgen in Nederland"
+          },
           {
             "field": "ean_gtin",
             "source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
@@ -595,7 +691,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B08445V4TJ",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 19 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 19 m | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T20:02:22.224Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/forestry-chainsaw-parts-accessories/chainsaw-chain/pre-cut-chain-loops/pre-cut-chain-loops-stihl/stihl-325-pitch-chains/stihl-325-050-chains.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -610,6 +706,14 @@
           "checked_at": "2026-11-18T20:00:06.049Z"
         },
         "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T20:00:06.049Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 19 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 19 m | Bezorgen in Nederland"
+          },
           {
             "field": "ean_gtin",
             "source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
@@ -651,7 +755,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B00G486FRE",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T18:21:26.172Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -659,7 +763,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase90",
       "archive_path": "output/phase90/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:21:26.172Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:21:26.172Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -695,7 +815,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B08TRK5B62",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T20:15:22.767Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -703,7 +823,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase90",
       "archive_path": "output/phase90/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T20:15:22.767Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T20:15:22.767Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -742,7 +878,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B007TJKIPW",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 2 u 44 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 2 u 44 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 2 u 44 m | € 6,99 bezorging zaterdag, 21 no",
       "shipping_checked_at": "2026-11-17T20:15:22.926Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -750,7 +886,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase90",
       "archive_path": "output/phase90/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T20:15:22.926Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T20:15:22.926Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 2 u 44 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 2 u 44 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 2 u 44 m | € 6,99 bezorging zaterdag, 21 no"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -788,7 +940,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B007TK13BE",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T00:09:32.244Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-fs-d-cutting-tools-deflector-18-2017.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -796,7 +948,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase89",
       "archive_path": "output/phase89/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T00:09:32.244Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T00:09:32.244Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"

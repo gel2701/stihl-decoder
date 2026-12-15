@@ -3,7 +3,7 @@
   "release": "117a3",
   "approval_id": "PHASE117-OWNER-RELEASE-2026-12-15-A3",
   "released_by": "project_owner",
-  "released_at": "2026-12-15T00:56:59.159Z",
+  "released_at": "2026-12-15T01:12:33.972Z",
   "max_candidates": 15,
   "instruction": "Activate every recovered candidate in this bounded batch through the existing activate-released route. The server re-runs the same evidence evaluation, Two-Gate, duplicate and registry rules for every candidate.",
   "candidates": [
@@ -41,7 +41,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B007TJKGOK",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging zondag, 22 november. Bestel binnen 3 u | € 6,99 bezorging zondag, 22 november. Bestel binnen 3 u | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-16T17:45:13.052Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -56,6 +56,14 @@
           "checked_at": "2026-11-18T19:59:37.175Z"
         },
         "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T19:59:37.175Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zondag, 22 november. Bestel binnen 3 u | € 6,99 bezorging zondag, 22 november. Bestel binnen 3 u | Bezorgen in Nederland"
+          },
           {
             "field": "ean_gtin",
             "source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
@@ -103,7 +111,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B007DE8PCG",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 3 u 26 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 3 u 26 m | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T19:33:34.650Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/7368-genuine-stihl-2-4mm-x-434m-strimmer-line-square.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -111,7 +119,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase90",
       "archive_path": "output/phase90/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T19:33:34.650Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T19:33:34.650Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 3 u 26 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 3 u 26 m | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -150,7 +174,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B007TJKHT4",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T12:35:04.989Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/lawn-garden-parts/grass-trimmer-brushcutter-parts/strimmer-brushcutter-accessories/strimmer-line/premium-nylon-line/stihl-nylon-line.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -165,6 +189,14 @@
           "checked_at": "2026-11-20T20:37:41.256Z"
         },
         "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:37:41.256Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          },
           {
             "field": "ean_gtin",
             "source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
@@ -212,7 +244,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B007TJKJB0",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 18,97 bezorging 24 - 26 november. Bestel binnen 13 u 32 m. Gegevens | € 18,97 bezorging 24 - 26 november. Bestel binnen 13 u 32 m. Gegevens | € 18,97 bezorging 24 - 26 november. Bestel binnen 13 u 32 m. Gegevens | € 18,97 bezorging 24 - 26 november. Bestel binnen 13 u 32 m. Gegevens | Bezorgen in Nederland | € 6,99 bezorging vrijdag, 20 november",
       "shipping_checked_at": "2026-11-16T16:27:16.299Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/6809-genuine-stihl-2-7mm-x-358m-strimmer-line-square.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -220,7 +252,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase88",
       "archive_path": "output/phase88/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T16:27:16.299Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T16:27:16.299Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 18,97 bezorging 24 - 26 november. Bestel binnen 13 u 32 m. Gegevens | € 18,97 bezorging 24 - 26 november. Bestel binnen 13 u 32 m. Gegevens | € 18,97 bezorging 24 - 26 november. Bestel binnen 13 u 32 m. Gegevens | € 18,97 bezorging 24 - 26 november. Bestel binnen 13 u 32 m. Gegevens | Bezorgen in Nederland | € 6,99 bezorging vrijdag, 20 november"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -259,7 +307,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B007TJKHXU",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 19 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 19 m | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-16T17:49:07.724Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -274,6 +322,14 @@
           "checked_at": "2026-11-18T20:00:08.057Z"
         },
         "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T20:00:08.057Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 19 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 19 m | Bezorgen in Nederland"
+          },
           {
             "field": "ean_gtin",
             "source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
@@ -320,7 +376,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B01BBV4MN2",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november. Bestel binnen 3 u 27 m | € 6,99 bezorging zaterdag, 21 november. Bestel binnen 3 u 27 m | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-16T19:32:57.593Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/6404-genuine-stihl-2-4mm-x-43m-strimmer-line-square.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -328,7 +384,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase88",
       "archive_path": "output/phase88/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T19:32:57.593Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T19:32:57.593Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november. Bestel binnen 3 u 27 m | € 6,99 bezorging zaterdag, 21 november. Bestel binnen 3 u 27 m | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -367,7 +439,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B01BBV4QME",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november. Bestel binnen 5 u 10 m | € 6,99 bezorging zaterdag, 21 november. Bestel binnen 5 u 10 m | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-16T17:49:29.427Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/6810-genuine-stihl-2-7mm-x-68m-strimmer-line-square.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -375,7 +447,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase88",
       "archive_path": "output/phase88/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T17:49:29.427Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T17:49:29.427Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november. Bestel binnen 5 u 10 m | € 6,99 bezorging zaterdag, 21 november. Bestel binnen 5 u 10 m | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -414,7 +502,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B01ID9GY7W",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging zondag, 22 november. Bestel binnen 3 u 26 m | € 6,99 bezorging zondag, 22 november. Bestel binnen 3 u 26 m | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T19:33:37.981Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/6406-genuine-stihl-3-0mm-x-55m-strimmer-line-square.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -422,7 +510,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase90",
       "archive_path": "output/phase90/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T19:33:37.981Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T19:33:37.981Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zondag, 22 november. Bestel binnen 3 u 26 m | € 6,99 bezorging zondag, 22 november. Bestel binnen 3 u 26 m | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -461,7 +565,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B00KO1R3OQ",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 7,99 bezorging 23 - 25 november. Gegevens | € 7,99 bezorging 23 - 25 november. Gegevens | € 7,99 bezorging 23 - 25 november. Gegevens | € 7,99 bezorging 23 - 25 november. Gegevens | Bezorgen in Nederland | € 7,99 bezorging 23 - 25 november | € 7,99 bezorging 23 - 25 november. Gegevens",
       "shipping_checked_at": "2026-11-17T20:02:41.805Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -469,7 +573,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase90",
       "archive_path": "output/phase90/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T20:02:41.805Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T20:02:41.805Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,99 bezorging 23 - 25 november. Gegevens | € 7,99 bezorging 23 - 25 november. Gegevens | € 7,99 bezorging 23 - 25 november. Gegevens | € 7,99 bezorging 23 - 25 november. Gegevens | Bezorgen in Nederland | € 7,99 bezorging 23 - 25 november | € 7,99 bezorging 23 - 25 november. Gegevens"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -579,7 +699,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B01BBV3R2Y",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 5,90 bezorging 27 - 28 november. Bestel binnen 10 u. Gegevens | € 5,90 bezorging 27 - 28 november. Bestel binnen 10 u. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-18T17:19:04.089Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/0000-930-4304-genuine-stihl-strimmer-line-2-7mm-x-55mtr.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -594,6 +714,14 @@
           "checked_at": "2026-11-18T19:59:48.929Z"
         },
         "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T19:59:48.929Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 5,90 bezorging 27 - 28 november. Bestel binnen 10 u. Gegevens | € 5,90 bezorging 27 - 28 november. Bestel binnen 10 u. Gegevens | Bezorgen in Nederland"
+          },
           {
             "field": "ean_gtin",
             "source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
@@ -641,7 +769,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B01BBV3VG6",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging zondag, 22 november. Bestel binnen 1 u 24 m | € 6,99 bezorging zondag, 22 november. Bestel binnen 1 u 24 m | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-16T17:57:22.917Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -656,6 +784,14 @@
           "checked_at": "2026-11-18T20:00:16.958Z"
         },
         "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T20:00:16.958Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zondag, 22 november. Bestel binnen 1 u 24 m | € 6,99 bezorging zondag, 22 november. Bestel binnen 1 u 24 m | Bezorgen in Nederland"
+          },
           {
             "field": "ean_gtin",
             "source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
@@ -697,7 +833,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B003RJX3DC",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-16T21:50:28.075Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/shop-by-product/two-stroke-engine-parts/two-stroke-recoil-starters-parts/two-stroke-recoil-pawls-fixings/two-stroke-stihl-recoil-pawls.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -705,7 +841,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase89",
       "archive_path": "output/phase89/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T21:50:28.075Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T21:50:28.075Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -743,7 +895,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B00C9XT57K",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-18T18:31:37.741Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -751,7 +903,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase95",
       "archive_path": "output/phase95/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase95",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-20T20:24:30.098Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:24:30.098Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -786,7 +954,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B015S461HI",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 15,93 bezorging 28 november - 2 december. Bestel binnen 11 u 3 m. Gegevens | € 15,93 bezorging 28 november - 2 december. Bestel binnen 11 u 3 m. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-16T18:56:17.286Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-ms310-c-oil-pump-clutch.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -794,7 +962,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase88",
       "archive_path": "output/phase88/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T18:56:17.286Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T18:56:17.286Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 15,93 bezorging 28 november - 2 december. Bestel binnen 11 u 3 m. Gegevens | € 15,93 bezorging 28 november - 2 december. Bestel binnen 11 u 3 m. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
