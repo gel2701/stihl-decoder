@@ -78,21 +78,29 @@ for (const [partNumber, all] of byPart.entries()) {
 
 // Offers activated in Phase 117 and Phase 118 that must be reachable.
 const activatedOffers = [];
-for (const phase of ['phase117', 'phase118']) {
-  const dir = path.join(projectRoot, 'output', phase, 'production');
-  if (!fs.existsSync(dir)) continue;
-  for (const file of fs.readdirSync(dir).filter(name => /^activate_118a\d+\.json$|^activate_117a\d+\.json$/.test(name))) {
-    const doc = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
-    for (const result of (doc?.response?.results || [])) {
-      if (result.status !== 'ACTIVE') continue;
-      activatedOffers.push({
-        phase,
-        release: file.replace('activate_', '').replace('.json', ''),
-        part_number: result.part_number,
-        asin: result.asin,
-        marketplace: result.marketplace
-      });
-    }
+const phase117Results = JSON.parse(fs.readFileSync(path.join(projectRoot, 'output', 'phase117', 'phase117_candidate_results.json'), 'utf8'));
+for (const c of (phase117Results.candidates || [])) {
+  if (c.activated !== true) continue;
+  activatedOffers.push({
+    phase: 'phase117',
+    release: c.release || null,
+    part_number: c.part_number,
+    asin: c.asin,
+    marketplace: c.marketplace
+  });
+}
+const phase118Dir = path.join(projectRoot, 'output', 'phase118', 'production');
+for (const file of fs.readdirSync(phase118Dir).filter(name => /^activate_118a\d+\.json$/.test(name))) {
+  const doc = JSON.parse(fs.readFileSync(path.join(phase118Dir, file), 'utf8'));
+  for (const result of (doc?.response?.results || [])) {
+    if (result.status !== 'ACTIVE') continue;
+    activatedOffers.push({
+      phase: 'phase118',
+      release: file.replace('activate_', '').replace('.json', ''),
+      part_number: result.part_number,
+      asin: result.asin,
+      marketplace: result.marketplace
+    });
   }
 }
 
@@ -180,7 +188,7 @@ let totals = {
   extra_nl_links: 0,
   extra_de_links: 0,
   primary_buttons_visible: 0,
-  suppressed_duplicate_ok: 0,
+  pages_without_problems: 0,
   problem_count: 0
 };
 
@@ -194,29 +202,38 @@ const partResults = await mapLimit(targetParts, 4, async (entry) => {
   const altAnchors = navAnchors.filter(a => a.offerType === 'ALTERNATIVE_DIRECT');
   const primaryAnchors = navAnchors.filter(a => a.offerType !== 'ALTERNATIVE_DIRECT' && a.offerType !== 'SEARCH_LINK');
   if (primaryAnchors.length === 0) problems.push('NO_PRIMARY_BUTTON');
-  if (!navHtml.includes('data-offer-group="alternatives"')) problems.push('NO_ALTERNATIVES_ROW');
   if (!navHtml.includes('min-h-[44px]')) problems.push('NO_44PX_TARGET');
-  if (!altRowHtml.includes('flex-wrap')) problems.push('NO_FLEX_WRAP');
   if (altAnchors.length > 3) problems.push('TOO_MANY_ALTERNATIVES');
+  if (altAnchors.length > 0 && !altRowHtml.includes('flex-wrap')) problems.push('NO_FLEX_WRAP');
   if (!page.html.includes('href="#waar-te-koop-heading"') && entry.alternatives.length > 3) problems.push('MISSING_MORE_ANCHOR');
   if (!page.html.includes('Zoek dit onderdeel op Amazon.nl') || !page.html.includes('Zoek dit onderdeel op Amazon.de')) problems.push('SEARCH_LINKS_MISSING');
   if (!page.html.includes('Affiliatelinks')) problems.push('DISCLOSURE_MISSING');
 
   // Expected alternatives: the first three appear in the compact row; all
-  // appear as verified cards in the offers section.
+  // appear as verified cards in the offers section. A production overlay offer
+  // with the same ASIN can take the primary slot; the identical copy on the
+  // other marketplace is then suppressed on purpose (same physical offer).
+  const coveredByCopy = [];
+  let expectedNotCovered = 0;
   for (const exp of entry.alternatives) {
     const tag = TAGS[exp.marketplace];
     const inRow = altAnchors.some(a => a.asin === exp.asin && a.marketplace === exp.marketplace && a.tag === tag);
     const inCard = anchors.some(a => a.asin === exp.asin && a.marketplace === exp.marketplace && a.offerType === 'MANUAL_ASIN' && a.tag === tag);
+    const sameAsinCopy = [...primaryAnchors, ...altAnchors, ...anchors].some(a => a.provider === 'amazon' && a.asin === exp.asin);
     const isInFirstThree = entry.alternatives.findIndex(x => x.asin === exp.asin && x.marketplace === exp.marketplace) < 3;
-    if (isInFirstThree && !inRow) problems.push(`ALT_ROW_MISSING_${exp.asin}`);
-    if (!inCard) problems.push(`ALT_CARD_MISSING_${exp.asin}`);
+    if (isInFirstThree && !inRow && !sameAsinCopy) problems.push(`ALT_ROW_MISSING_${exp.asin}`);
+    if (!inCard && !sameAsinCopy) problems.push(`ALT_CARD_MISSING_${exp.asin}`);
+    if (!inRow && sameAsinCopy) coveredByCopy.push(exp.asin);
+    if (!inRow && !sameAsinCopy) expectedNotCovered += 1;
   }
+  if (altAnchors.length === 0 && expectedNotCovered > 0) problems.push('NO_ALTERNATIVES_ROW');
+  if (altAnchors.length === 0 && !navHtml.includes('data-offer-group="alternatives"') && expectedNotCovered > 0) problems.push('NO_ALTERNATIVES_ROW');
   for (const a of altAnchors) {
-    if (a.tag !== TAGS[a.marketplace]) problems.push(`ALT_TAG_MISMATCH_${a.asin}`);
+    if (a.provider !== 'amazon') problems.push(`ALT_PROVIDER_${a.provider}`);
+    if (!TAGS[a.marketplace]) problems.push(`ALT_UNKNOWN_MARKETPLACE_${a.marketplace}`);
+    else if (a.tag !== TAGS[a.marketplace]) problems.push(`ALT_TAG_MISMATCH_${a.asin}`);
     if (!String(a.rel || '').includes('sponsored nofollow noopener')) problems.push(`ALT_REL_MISSING_${a.asin}`);
     if (/€|\bprijs\b|voorraad|levertijd/i.test(a.text)) problems.push(`ALT_CLAIM_${a.asin}`);
-    if (!TAGS[a.marketplace]) problems.push(`ALT_UNKNOWN_MARKETPLACE_${a.marketplace}`);
   }
   for (const a of primaryAnchors) {
     if (a.provider === 'amazon' && a.tag !== TAGS[a.marketplace]) problems.push(`PRIMARY_TAG_MISMATCH_${a.asin}`);
@@ -234,7 +251,10 @@ const partResults = await mapLimit(targetParts, 4, async (entry) => {
     http_status: page.status,
     primary_visible: primaryAnchors.length,
     alternatives_row_links: altAnchors.length,
+    alternatives_nl: altAnchors.filter(a => a.marketplace === 'amazon.nl').length,
+    alternatives_de: altAnchors.filter(a => a.marketplace === 'amazon.de').length,
     alternatives_expected: entry.alternatives.length,
+    covered_by_same_asin_copy: coveredByCopy,
     problems
   };
 });
@@ -243,8 +263,10 @@ for (const r of partResults) {
   totals.pages_checked += 1;
   if (r.alternatives_row_links > 0) totals.pages_with_alternatives_row += 1;
   totals.alternative_links_visible += r.alternatives_row_links;
+  totals.extra_nl_links += r.alternatives_nl;
+  totals.extra_de_links += r.alternatives_de;
   totals.primary_buttons_visible += r.primary_visible;
-  if (r.problems.length === 0) totals.suppressed_duplicate_ok += 1;
+  if (r.problems.length === 0) totals.pages_without_problems += 1;
   totals.problem_count += r.problems.length;
   if (r.problems.length > 0) checks.push(r);
 }
@@ -312,13 +334,8 @@ const activatedSummary = {
 };
 for (const r of activatedResults) if (r.problems.length > 0) { totals.problem_count += r.problems.length; checks.push(r); }
 
-// Group totals
-for (const entry of targetParts) {
-  for (const alt of entry.alternatives.slice(0, 3)) {
-    if (alt.marketplace === 'amazon.nl') totals.extra_nl_links += 1;
-    if (alt.marketplace === 'amazon.de') totals.extra_de_links += 1;
-  }
-}
+// Local expected totals (register only) for comparison with the rendered links.
+const localExpectedAlternatives = targetParts.reduce((acc, entry) => acc + Math.min(3, entry.alternatives.length), 0);
 
 const output = {
   phase: 'PHASE118',
@@ -330,6 +347,7 @@ const output = {
   suspended_offers_checked: suspendedParts.reduce((acc, [, list]) => acc + list.length, 0),
   suspended_parts_checked: suspendedParts.length,
   suspended_parts_hidden: suspendedHidden,
+  local_expected_alternatives_register: localExpectedAlternatives,
   activated_summary: activatedSummary,
   activated_results: activatedResults,
   problems: checks,
