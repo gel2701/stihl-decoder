@@ -841,6 +841,9 @@ export function consolidateOffersForDisplay(multiOfferOrArray, options = {}) {
   for (const o of sortedDirect) {
     if (directOfferObjects.has(o)) continue;
     const { prov, mkt, asin, oemTier, pkgKey } = slotParts(o);
+    // Phase 118 scope is Amazon: the existing eBay comparison display stays
+    // exactly as it was (one primary per eBay slot, no extra eBay alternatives).
+    if (prov !== 'amazon') continue;
     if (shownIdentities.has(identityOf(o))) {
       suppressedDuplicates += 1;
       continue;

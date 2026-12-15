@@ -225,6 +225,23 @@ test('118.3 identical duplicates are suppressed; distinct variants and marketpla
   assert.equal(cons.all_offers.filter(o => o.asin).length, 1 + cons.alternative_offers.length);
 });
 
+test('118.3b eBay display rules stay unchanged: no extra eBay alternatives are introduced', () => {
+  const offers = {
+    direct_offers: [
+      makeOffer({ marketplace: 'ebay.nl', provider: 'ebay', asin: '119', rawTitle: 'eBay NL listing' }),
+      makeOffer({ marketplace: 'ebay.de', provider: 'ebay', asin: '120', rawTitle: 'eBay DE listing' }),
+      makeOffer({ marketplace: 'amazon.nl', asin: 'B0NLAFT001', rawTitle: 'Amazon listing' })
+    ],
+    search_offers: []
+  };
+  const cons = consolidateOffersForDisplay(offers, { locale: 'nl-NL' });
+  const altProviders = cons.alternative_offers.map(o => o.provider);
+  assert.ok(!altProviders.includes('ebay'), 'eBay offers never become Amazon-style alternatives');
+  assert.equal(cons.alternative_offers.length, 0);
+  assert.ok(cons.direct_offers.some(o => o.provider === 'ebay'), 'eBay primary stays');
+  assert.ok(cons.direct_offers.some(o => o.provider === 'amazon'), 'Amazon primary stays');
+});
+
 test('118.4 alt labels distinguish OEM, aftermarket, multipack and service kit in NL and DE', () => {
   const mk = (offers, locale) => consolidateOffersForDisplay({ direct_offers: offers, search_offers: [] }, { locale });
 
