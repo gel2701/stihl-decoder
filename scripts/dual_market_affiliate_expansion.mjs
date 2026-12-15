@@ -38,6 +38,7 @@ import {
   saveEbayOfferStore
 } from '../src/affiliate/EbayOfferStore.js';
 import { getEbayOfferStorePath } from '../src/affiliate/AffiliateStoragePaths.js';
+import { buildQueueRankMap, sortByFirstBuyRank } from '../src/affiliate/GrowthPriority.js';
 import {
   buildDeBrowseDeliveryEvidence,
   evaluateDeActivation,
@@ -660,15 +661,27 @@ async function main() {
       deGapSet.add(pn);
     }
   }
-  const deGapQueue = [...deGapSet].sort((a, b) => {
-    const pA = priorityParts.has(a) ? 0 : 1;
-    const pB = priorityParts.has(b) ? 0 : 1;
-    if (pA !== pB) return pA - pB;
-    const mA = modelsByPart.get(a)?.size || 0;
-    const mB = modelsByPart.get(b)?.size || 0;
-    if (mB !== mA) return mB - mA;
-    return a.localeCompare(b);
+  // Wave 10E §3: ask the measured first-buy queue first. The queue only
+  // reorders this list; it never adds a part and never relaxes a gate.
+  let firstBuyRank = new Map();
+  let firstBuyQueueMatched = 0;
+  try {
+    const firstBuyQueuePath = path.resolve('output/wave10e/wave10e_first_buy_part_queue.json');
+    if (fs.existsSync(firstBuyQueuePath)) {
+      const firstBuyQueueDoc = JSON.parse(fs.readFileSync(firstBuyQueuePath, 'utf8'));
+      firstBuyRank = buildQueueRankMap(firstBuyQueueDoc.queue || []);
+      firstBuyQueueMatched = [...deGapSet].filter(pn => firstBuyRank.has(pn)).length;
+    }
+  } catch {
+    firstBuyRank = new Map();
+  }
+  const deGapQueue = sortByFirstBuyRank(deGapSet, {
+    rankMap: firstBuyRank,
+    priorityParts,
+    modelCounts: modelsByPart
   });
+  report.execution.first_buy_queue_parts_matched = firstBuyQueueMatched;
+  report.execution.first_buy_queue_ranked_parts = firstBuyRank.size;
 
   let enrichmentsUsed = 0;
   for (const pn of deGapQueue.slice(0, maxDeGapParts)) {

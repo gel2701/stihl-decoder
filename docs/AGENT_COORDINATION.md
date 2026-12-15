@@ -24,7 +24,7 @@ Een agent leest dit bestand **vóór** hij begint en werkt het **bij** bij elke 
 | Agent | Fase | Verantwoordelijkheid | Mag niet |
 |---|---|---|---|
 | **Agent 1** | Fase 116 | Amazon-matchingbeleid (`AmazonMatchingPolicy`), `TwoGateVerifier`, herstel van geblokkeerde kandidaten, Amazon-productieactivatie via eigenaarreleases | eBay-engine, kennisbankimport, Wave 10D-bewijspakketten herschrijven |
-| **Agent 2** | Wave 10D | Nieuwe productkandidaten, bewijsverrijking, private kennisbankverificatie, autonome eBay-engine en de dagruncontrole | Centrale Amazon-matchingregels, `TwoGateVerifier`, eigenaarrelease-autorisaties, collectieve overlay-opschorting |
+| **Agent 2** | Wave 10D, Wave 10E | Nieuwe productkandidaten, bewijsverrijking, private kennisbankverificatie, autonome eBay-engine, de dagruncontrole en de dispatch-watchdog | Centrale Amazon-matchingregels, `TwoGateVerifier`, eigenaarrelease-autorisaties, collectieve overlay-opschorting |
 | **Toekomstige agents** | nader te bepalen | Registreren zich hieronder in §3 en §5 vóór de eerste commit | Werk van een andere agent overschrijven |
 
 Een agent die werk van een ander nodig heeft, levert **data** aan (in het bestaande formaat) en
@@ -36,6 +36,7 @@ wijzigt niet de regels van de ander.
 |---|---|---|---|
 | **Fase 116** — Practical Matching Policy Restoration & Activation Recovery | Agent 1 | **afgerond en gemerged** | Route A/B/C hersteld, 275 Route B-kandidaten `READY`, 184 heropend, 99 geactiveerd, 19 begrensde eigenaarreleases |
 | **Wave 10D** — Commercial Evidence Expansion | Agent 2 | **afgerond en gemerged** | 2.033 onderdelen met een tweede ASIN, 338 rijen wachten alleen op de ASIN-relatie, 211 GTIN's zonder conflict, kennisbank geverifieerd, eBay-crondefect gemeten |
+| **Wave 10E** — Autonomous eBay Recovery & First Buy-Link Growth | Agent 2 | **afgerond, in release** | Dispatch-watchdog voor de dagrun (B8), 10.935 onderdelen zonder kooplink gemeten, querylijst van 13.824 onderdelen, 267 bewijsrijen aan Agent 1, 7,52 calls per eerste kooplink gemeten |
 | **Fase 117** | nog niet toegewezen | niet gestart | — |
 
 ## 4. Actuele branches en PR's
@@ -50,6 +51,8 @@ Peildatum: **2026-12-14 23:29Z**, `main` = `50b9cbb7dab01974a33052007db172a4af5d
 | Agent 2 | idem | #398 (rapport) | `634a97cae3099bfb52b1bee30ba4eb502775a635` | gemerged |
 | Agent 2 | idem | #399 (releasegegevens) | `d13063d42a4db97d1b29adb6a65b79671672c87a` | gemerged |
 | Agent 2 | idem | #401 (dit coördinatiebestand) | `50b9cbb7dab01974a33052007db172a4af5d8ee3` | gemerged, CI groen, productie gevalideerd |
+| Agent 2 | idem | #402 (registratie van de merge) | `a767b8c25133e3ea5048add3c7a382393f1575b6` | gemerged; hier geregistreerd zonder extra registratie-PR |
+| Agent 2 | idem | Wave 10E (watchdog, groeimeting, bewijslevering) | volgt na de merge | in release |
 
 Er staat geen open PR van Agent 1 of Agent 2 open. Automatiseringsbranches
 (`automation/dual-market-*`, `automation/de-evidence-refresh`, `automation/affiliate-growth`)
@@ -166,7 +169,7 @@ Kennisbank (run `49409200743`, 0 eBay-calls): `READY`, 16 manifestbestanden, 4.7
 | B5 | Waargenomen fabrikantnummer in 7 van 9.023 rijen | tweede bewijsgat na de ASIN-relatie | Agent 2, met B3 |
 | B6 | Geen GTIN in enige onafhankelijke bron of in de kennisbank | GTIN-keten blijft gesloten | Agent 2, met B1/B3 |
 | B7 | 4.911 `BRAND_NOT_VERIFIABLE` + 1.628 `MISSING_BRAND` | grootste restblokkade in de werkvoorraad | Agent 2 (merkbewijs), Agent 1 (route) |
-| B8 | eBay-cron start nooit: 0 runs met `event: schedule`, 11 handmatige runs | geen reguliere dagrun, geen ledger-, quotum- of mergebewijs | eigenaar of Agent 2 (workflowdiagnose) |
+| B8 | eBay-cron start nooit: 0 runs met `event: schedule`, 11 handmatige runs. Oorzaak: de registratie van déze ene workflow, niet GitHub (GSC en DE refresh startten wel), niet de App-preflight, niet concurrency en niet het quotum | geen reguliere dagrun | **Agent 2: opgelost met een eigen dispatch-watchdog** (`.github/workflows/ebay-daily-dispatch.yml`); bewijs volgt uit de eerste geplande watchdog-run |
 | B9 | 6 kandidaten met verlopen DE-leveringsbewijs | blijven kandidaat, activeren niet | Agent 1 (verse waarneming) |
 
 ## 9. Afhankelijkheden tussen werkzaamheden
@@ -184,7 +187,9 @@ Kennisbank (run `49409200743`, 0 eBay-calls): `READY`, 16 manifestbestanden, 4.7
 
 | Wanneer | Wat | Agent |
 |---|---|---|
-| **15-12-2026 08:30Z** | cron van `dual-market-expansion.yml` controleren: `event: schedule`, dagrun-ledger, API-verbruik < 5.000, PR, CI, merge | Agent 2 |
+| **15-12-2026 08:30Z** | cron én watchdog controleren: `event: schedule` in de runlijst, dagrun-ledger, API-verbruik < 5.000, automatische PR, CI, auto-merge | Agent 2 |
+| 15-12-2026 | eerste geplande dispatch-watchdog-run waarnemen en registreren | Agent 2 |
+| 15-12-2026 | querylijst `output/wave10e/wave10e_first_buy_part_queue.json` als eerste DE-gap-order in de dagrun bevestigen | Agent 2 |
 | 15-12-2026 | 338 ASIN-relation-rijen herbeoordelen met Route B; daarna eigenaarrelease van max. 15 | Agent 1 |
 | 15-12-2026 | 6 kandidaten met verlopen leveringsbewijs opnieuw waarnemen | Agent 1 |
 | deze week | Creators API/SiteStripe/leveranciersfeed aanleveren (B1–B3) | eigenaar |
@@ -208,6 +213,7 @@ Kennisbank (run `49409200743`, 0 eBay-calls): `READY`, 16 manifestbestanden, 4.7
 
 | Datum (UTC) | Agent | Wijziging | Bewijs |
 |---|---|---|---|
+| 2026-12-15 00:5x | Agent 2 (Wave 10E) | eBay-dagrun weer autonoom: dispatch-watchdog met eigen cron, B8 herzien, 10.935 onderdelen zonder kooplink gemeten, querylijst + 267 bewijsrijen geleverd, sortering van de DE-gap-query op de gemeten eerste-koopvolgorde | Wave 10E-release, `WAVE10E_AUTONOMOUS_EBAY_GROWTH_REPORT.md` |
 | 2026-12-14 23:29 | Agent 2 (Wave 10D) | Coördinatiebestand en richtlijn 14 in `AGENTS.md` gemerged; productiecommit `50b9cbb`; productiestand ongewijzigd (3.574 / 13.650 / 7.545 / 3.755, overlay 128, 0 afgekeurd) | PR #401, deploy 23:28Z |
 | 2026-12-14 23:20 | Agent 2 (Wave 10D) | Bestand aangemaakt; Agent 1 en Agent 2, fasen, branches, bestandseigendom, beleid, resultaten, blokkades en afhankelijkheden vastgelegd | `main` = `d13063d`, PR #396/#398/#399 |
 | 2026-12-14 22:52 | Agent 1 (Fase 116) | Route A/B/C hersteld, 275 `READY`, 99 geactiveerd, 19 releases | PR #397 `fdeecec`, PR #400 `3f25d7d` |

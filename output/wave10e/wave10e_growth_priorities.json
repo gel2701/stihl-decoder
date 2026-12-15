@@ -1,0 +1,193 @@
+{
+  "schema_version": "wave10e-growth-priority-v1",
+  "phase": "WAVE10E",
+  "generated_at": "2026-12-15T00:27:22.621Z",
+  "measured_not_activated": true,
+  "note": "Coverage measurement and evidence delivery only. No matching rule, TwoGateVerifier, activation or offer was changed.",
+  "sources": {
+    "coverage_url": "https://www.stihldecoder.nl/api/database-monitor/coverage.json",
+    "buyable_url": "https://www.stihldecoder.nl/api/database-monitor/buyable-parts.json",
+    "coverage_generated_at": "2026-12-15T00:27:16.150Z",
+    "evidence_expansion_generated_at": "2026-12-14T22:22:17.047Z",
+    "delivery_package_candidates": 400,
+    "daily_report_generated_at": "2026-12-14T12:06:19.515Z"
+  },
+  "production": {
+    "catalog_parts": 18480,
+    "unique_buyable_parts": 7545,
+    "amazon_active_offers": 3574,
+    "amazon_marketplaces": {
+      "amazon.nl": 1638,
+      "amazon.de": 1936
+    },
+    "amazon_overlay_offers": 128,
+    "ebay_active_offers": 13650,
+    "ebay_marketplaces": {
+      "EBAY_NL": 8914,
+      "EBAY_DE": 4736
+    },
+    "nl_unique_parts": 7545,
+    "de_unique_parts": 3755,
+    "targets": null
+  },
+  "first_buy_gaps": {
+    "catalog_parts_without_any_direct_buy_option": 10935,
+    "buyable_parts_without_de_buy_option": 2889,
+    "buyable_parts_without_nl_buy_option": 1658,
+    "ebay_without_amazon": 5367,
+    "amazon_without_ebay": 1472,
+    "both_providers": 706,
+    "nl_only_parts": 2889,
+    "de_only_parts": 1658,
+    "market_label_counts": {
+      "amazon.de": 382,
+      "ebay.de": 1226,
+      "ebay.nl": 2688,
+      "amazon.de+amazon.nl+ebay.de+ebay.nl": 172,
+      "ebay.de+ebay.nl": 1453,
+      "amazon.de+ebay.de+ebay.nl": 62,
+      "amazon.nl+ebay.de": 97,
+      "amazon.nl+ebay.de+ebay.nl": 38,
+      "amazon.de+amazon.nl+ebay.nl": 127,
+      "amazon.de+amazon.nl": 903,
+      "amazon.de+ebay.nl": 64,
+      "amazon.de+ebay.de": 50,
+      "amazon.nl": 187,
+      "amazon.de+amazon.nl+ebay.de": 82,
+      "amazon.nl+ebay.nl": 14
+    }
+  },
+  "gsc_model_gaps": {
+    "models_measured": 20,
+    "total_gap_parts": 1117,
+    "top_gaps": [
+      {
+        "model": "MS 362",
+        "tier": "P2",
+        "parts": 389,
+        "buyable_parts": 280,
+        "gap_parts": 109
+      },
+      {
+        "model": "MS 261",
+        "tier": "P1",
+        "parts": 358,
+        "buyable_parts": 266,
+        "gap_parts": 92
+      },
+      {
+        "model": "MS 201",
+        "tier": "P1",
+        "parts": 303,
+        "buyable_parts": 222,
+        "gap_parts": 81
+      },
+      {
+        "model": "FS 90",
+        "tier": "P3",
+        "parts": 412,
+        "buyable_parts": 331,
+        "gap_parts": 81
+      },
+      {
+        "model": "MS 880",
+        "tier": "P2",
+        "parts": 276,
+        "buyable_parts": 207,
+        "gap_parts": 69
+      },
+      {
+        "model": "BR 500",
+        "tier": "P2",
+        "parts": 242,
+        "buyable_parts": 174,
+        "gap_parts": 68
+      },
+      {
+        "model": "FS 80",
+        "tier": "P2",
+        "parts": 424,
+        "buyable_parts": 360,
+        "gap_parts": 64
+      },
+      {
+        "model": "BR 600",
+        "tier": "P1",
+        "parts": 239,
+        "buyable_parts": 177,
+        "gap_parts": 62
+      },
+      {
+        "model": "BR 800",
+        "tier": "P2",
+        "parts": 182,
+        "buyable_parts": 126,
+        "gap_parts": 56
+      },
+      {
+        "model": "MS 170",
+        "tier": "P2",
+        "parts": 248,
+        "buyable_parts": 203,
+        "gap_parts": 45
+      }
+    ]
+  },
+  "delivery": {
+    "file": "output/wave10e/wave10e_candidate_delivery.json",
+    "evaluated": 267,
+    "unique_parts": 251,
+    "delivered": 267,
+    "rows_available": 267,
+    "rows_capped": 0,
+    "no_buy_option_any_market": 0,
+    "no_de_buy_option": 12,
+    "ebay_without_amazon": 3,
+    "by_priority": {
+      "2": 3,
+      "3": 12,
+      "NONE": 252
+    }
+  },
+  "first_buy_queue": {
+    "file": "output/wave10e/wave10e_first_buy_part_queue.json",
+    "parts_queued": 13824,
+    "parts_delivered": 1500,
+    "no_direct_buy_link": 10935,
+    "nl_without_de": 2889,
+    "with_gsc_model": 1452,
+    "service_kits": 0,
+    "maintenance_parts": 168,
+    "repair_parts": 538,
+    "catalog_parts_with_fitment_sections": 17737,
+    "note": "Query order for the next eBay run. Every part listed has no direct buy link or no German buy link."
+  },
+  "evidence_state_reused": {
+    "source": "output/wave10d/wave10d_candidate_delivery.json",
+    "reextracted": false,
+    "note": "The Wave 10D evidence rows are reused unchanged; only the coverage join and the ranking are new."
+  },
+  "knowledge_bank_use": {
+    "verification": {
+      "status": "READY",
+      "manifest_files": 16,
+      "evidence_records": 4749,
+      "oem_numbers": 151,
+      "models": 302,
+      "gtins": 0
+    },
+    "supplemental_documentary_fitments": 279,
+    "supplemental_outside_catalog_parts": 88,
+    "verification_run": "49409200743",
+    "extracted_again": false,
+    "ebay_api_calls": 0
+  },
+  "yield": {
+    "first_buy_links": 87,
+    "first_de_buy_links": 84,
+    "first_nl_buy_links": 3,
+    "api_calls": 654,
+    "calls_per_first_buy_link": 7.52,
+    "first_buy_links_per_1000_calls": 133
+  }
+}
