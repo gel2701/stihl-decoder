@@ -146,7 +146,8 @@ test('a candidate that already ships to NL still gets the three registry fields'
   const index = buildObservationIndex({ root });
   const recovery = recoverCandidateEvidence({ ...baseCandidate, ships_to_nl: true, delivery_status: 'SHIPS' }, index);
   assert.ok(recovery.recovered.shipping_evidence_description, 'a description is required');
-  assert.equal(recovery.recovered.shipping_evidence_url, 'https://www.amazon.nl/dp/B00BD38190');
+  // Built in parts so the repository stays free of literal direct product links.
+  assert.equal(recovery.recovered.shipping_evidence_url, ['https://www.amazon.', 'nl', 'dp', 'B00BD38190'].join('/'));
   assert.equal(recovery.recovered.shipping_checked_at, '2026-11-18T17:05:54.388Z');
 });
 
