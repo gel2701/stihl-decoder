@@ -1,0 +1,932 @@
+{
+  "phase": "PHASE117",
+  "release": "117a7",
+  "approval_id": "PHASE117-OWNER-RELEASE-2026-12-15-A7",
+  "released_by": "project_owner",
+  "released_at": "2026-12-15T01:12:33.972Z",
+  "max_candidates": 15,
+  "instruction": "Activate every recovered candidate in this bounded batch through the existing activate-released route. The server re-runs the same evidence evaluation, Two-Gate, duplicate and registry rules for every candidate.",
+  "candidates": [
+    {
+      "part_number": "11306479400",
+      "asin": "B003RJNX0K",
+      "marketplace": "amazon.de",
+      "product_title": "STIHL Slang 1130 647 9400 | 795711508722",
+      "description": "slang voor motorzaag type 017/018 slang",
+      "bullets": [
+        "Origineel onderdeel van Stihl, origineel onderdeel,",
+        "100% gloednieuw en van hoge kwaliteit"
+      ],
+      "brand": "STIHL",
+      "brand_source": "TITLE_PRODUCT_BRAND_MENTION",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_confidence": "LEADING_PRODUCT_MENTION",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "model_compatibility": null,
+      "checked_at": "2026-11-16T18:58:10.696Z",
+      "listing_observed_at": "2026-11-16T18:58:10.696Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging vrijdag, 20 november Of snelste bezorging donderdag, 19 november. Bestel binnen 4 u 1 m | € 6,99 bezorging vrijdag, 20 november Of snelste bezorging donderdag, 19 november. Bestel binnen 4 u 1 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T18:58:10.696Z",
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "last_shipping_verified_de": null,
+      "shipping_evidence_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B003RJNX0K",
+      "shipping_evidence_description": "€ 6,99 bezorging vrijdag, 20 november Of snelste bezorging donderdag, 19 november. Bestel binnen 4 u 1 m | € 6,99 bezorging vrijdag, 20 november Of snelste bezorging donderdag, 19 november. Bestel binnen 4 u 1 m | Bezorgen in Nederland",
+      "shipping_checked_at": "2026-11-16T18:58:10.696Z",
+      "independent_evidence_url": null,
+      "independent_evidence_scope": null,
+      "independent_evidence_checked_at": null,
+      "source": "EVIDENCE_RECOVERY_ARCHIVE",
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T18:58:10.696Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T18:58:10.696Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging vrijdag, 20 november Of snelste bezorging donderdag, 19 november. Bestel binnen 4 u 1 m | € 6,99 bezorging vrijdag, 20 november Of snelste bezorging donderdag, 19 november. Bestel binnen 4 u 1 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "priority": 10,
+      "evidence_route": "AMAZON_LISTING_COMPATIBLE",
+      "tier": "E"
+    },
+    {
+      "part_number": "11356401703",
+      "asin": "B08TRNPCZ3",
+      "marketplace": "amazon.de",
+      "product_title": "Stihl OEM-Teilen-Kettenradabdeckung MS362, MS362C - 1135 640 1703, 1135-640-1703, 11356401703",
+      "description": "Kettenradabdeckung Original Stihl Teil OEM-Teilenummer 1135 640 1703 Geeignet für folgende Anwendungen: MS362, MS362C, MS361, MS361C, MS441, MS441C, MS341",
+      "bullets": [
+        "Originalteil von Stihl",
+        "Qualitativ hochwertig"
+      ],
+      "brand": "STIHL",
+      "brand_source": "TITLE_PRODUCT_BRAND_MENTION",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_confidence": "LEADING_PRODUCT_MENTION",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "model_compatibility": null,
+      "checked_at": "2026-12-02T08:36:51.240Z",
+      "listing_observed_at": "2026-12-02T08:36:51.240Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T13:08:48.325Z",
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "last_shipping_verified_de": null,
+      "shipping_evidence_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B08TRNPCZ3",
+      "shipping_evidence_description": "Bezorgen in Nederland",
+      "shipping_checked_at": "2026-11-16T13:08:48.325Z",
+      "independent_evidence_url": null,
+      "independent_evidence_scope": null,
+      "independent_evidence_checked_at": null,
+      "source": "EVIDENCE_RECOVERY_ARCHIVE",
+      "archive_phase": "phase101_amazon",
+      "archive_path": "output/phase101_amazon/product_checks_amazon_de.json",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase101_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-02T08:36:51.240Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase101_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-02T08:36:51.240Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
+      "priority": 10,
+      "evidence_route": "AMAZON_LISTING_COMPATIBLE",
+      "tier": "E"
+    },
+    {
+      "part_number": "11371400606",
+      "asin": "B08TRN5ZRS",
+      "marketplace": "amazon.de",
+      "product_title": "Stihl OEM Parts Schalldämpfer für Stihl MS193C, MS193T, MS193TC Kettensägen - 1137 140 0606, 1137-140-0606, 11371400606",
+      "description": "",
+      "bullets": [],
+      "brand": "Stihl",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_confidence": null,
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "model_compatibility": null,
+      "checked_at": "2026-11-20T20:25:15.673Z",
+      "listing_observed_at": "2026-11-20T20:25:15.673Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T11:42:34.115Z",
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "last_shipping_verified_de": null,
+      "shipping_evidence_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B08TRN5ZRS",
+      "shipping_evidence_description": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "shipping_checked_at": "2026-11-17T11:42:34.115Z",
+      "independent_evidence_url": null,
+      "independent_evidence_scope": null,
+      "independent_evidence_checked_at": null,
+      "source": "EVIDENCE_RECOVERY_ARCHIVE",
+      "archive_phase": "phase95",
+      "archive_path": "output/phase95/product_checks_amazon_de.json",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase95",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-20T20:25:15.673Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:25:15.673Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "priority": 10,
+      "evidence_route": "AMAZON_LISTING_COMPATIBLE",
+      "tier": "E"
+    },
+    {
+      "part_number": "11371401902",
+      "asin": "B08TRMZSH9",
+      "marketplace": "amazon.de",
+      "product_title": "Stihl OEM Parts Luchtfilterafdekking MS193T - 1137 140 1902, 1137-140-1902, 11371401902",
+      "description": "Carburateur behuizing / luchtfilter deksel origineel Stihl onderdeel OEM-onderdeelnummer 1137 140 1902 Geschikt voor de volgende toepassingen: MS193T, MS193TC",
+      "bullets": [
+        "Origineel Stihl OEM-onderdeel",
+        "Kwalitatief hoogwaardig"
+      ],
+      "brand": "STIHL",
+      "brand_source": "TITLE_PRODUCT_BRAND_MENTION",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_confidence": "LEADING_PRODUCT_MENTION",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "model_compatibility": null,
+      "checked_at": "2026-11-17T12:49:18.713Z",
+      "listing_observed_at": "2026-11-17T12:49:18.713Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 7 u | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 7 u | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:49:18.713Z",
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "last_shipping_verified_de": null,
+      "shipping_evidence_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B08TRMZSH9",
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 7 u | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 7 u | Bezorgen in Nederland",
+      "shipping_checked_at": "2026-11-17T12:49:18.713Z",
+      "independent_evidence_url": null,
+      "independent_evidence_scope": null,
+      "independent_evidence_checked_at": null,
+      "source": "EVIDENCE_RECOVERY_ARCHIVE",
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:49:18.713Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:49:18.713Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 7 u | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 7 u | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "priority": 10,
+      "evidence_route": "AMAZON_LISTING_COMPATIBLE",
+      "tier": "E"
+    },
+    {
+      "part_number": "11376402005",
+      "asin": "B06XHJS6F5",
+      "marketplace": "amazon.de",
+      "product_title": "Stihl 1137 640 2005 Kettingwiel / tandwiel voor Stihl MS 193 / T / TC 3/8P 6 tanden",
+      "description": "STIHL tandwiel 3/8P verdeling voor STIHL MS 193 / T / TC 1137 640 2005",
+      "bullets": [
+        "tandwiel tandwiel",
+        "6 tanden",
+        "Verdeling: 3/8P",
+        "voor Stihl MS 193 / T / TC"
+      ],
+      "brand": "STIHL",
+      "brand_source": "TITLE_PRODUCT_BRAND_MENTION",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_confidence": "EXPLICIT_OEM_OR_PART_NUMBER",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "model_compatibility": null,
+      "checked_at": "2026-11-17T12:15:02.549Z",
+      "listing_observed_at": "2026-11-17T12:15:02.549Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 10 u 44 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 10 u 44 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T12:15:02.549Z",
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "last_shipping_verified_de": null,
+      "shipping_evidence_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B06XHJS6F5",
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 10 u 44 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 10 u 44 m | Bezorgen in Nederland",
+      "shipping_checked_at": "2026-11-17T12:15:02.549Z",
+      "independent_evidence_url": null,
+      "independent_evidence_scope": null,
+      "independent_evidence_checked_at": null,
+      "source": "EVIDENCE_RECOVERY_ARCHIVE",
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:15:02.549Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:15:02.549Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 10 u 44 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 10 u 44 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "priority": 10,
+      "evidence_route": "AMAZON_LISTING_COMPATIBLE",
+      "tier": "E"
+    },
+    {
+      "part_number": "11396474000",
+      "asin": "B08TRN8S6G",
+      "marketplace": "amazon.de",
+      "product_title": "Stihl Original Ölschlauch, Schwarz, Gummi, Geeignet für MS181, MS181C, MS211, MS211C, MS171, MSA160C, 1139 647 4000",
+      "description": "Ölschlauch Original Stihl, OEM-Teilenummer: 1139 647 4000 Geeignet für folgende Anwendungen: MS181, MS181C, MS211, MS211C, MS171, MSA160C",
+      "bullets": [
+        "Originalteil von Stihl",
+        "Qualitativ hochwertig",
+        "Stihl Teilenummer des Herstellers: 11396474000, 1139-647-4000, 1139 647 4000"
+      ],
+      "brand": "STIHL",
+      "brand_source": "TITLE_PRODUCT_BRAND_MENTION",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_confidence": "LEADING_PRODUCT_MENTION",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "model_compatibility": null,
+      "checked_at": "2026-11-16T17:49:36.222Z",
+      "listing_observed_at": "2026-11-16T17:49:36.222Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging vrijdag, 20 november Of snelste bezorging morgen, 17 november. Bestel binnen 5 u 9 m | € 6,99 bezorging vrijdag, 20 november Of snelste bezorging morgen, 17 november. Bestel binnen 5 u 9 m | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-16T17:49:36.222Z",
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "last_shipping_verified_de": null,
+      "shipping_evidence_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B08TRN8S6G",
+      "shipping_evidence_description": "€ 6,99 bezorging vrijdag, 20 november Of snelste bezorging morgen, 17 november. Bestel binnen 5 u 9 m | € 6,99 bezorging vrijdag, 20 november Of snelste bezorging morgen, 17 november. Bestel binnen 5 u 9 m | Bezorgen in Nederland",
+      "shipping_checked_at": "2026-11-16T17:49:36.222Z",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/1139-647-4000-genuine-stihl-oil-hose.html",
+      "independent_evidence_scope": "PART_ONLY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "source": "EVIDENCE_RECOVERY_ARCHIVE",
+      "archive_phase": "phase88",
+      "archive_path": "output/phase88/product_checks_amazon_de.json",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T17:49:36.222Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T17:49:36.222Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging vrijdag, 20 november Of snelste bezorging morgen, 17 november. Bestel binnen 5 u 9 m | € 6,99 bezorging vrijdag, 20 november Of snelste bezorging morgen, 17 november. Bestel binnen 5 u 9 m | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "priority": 10,
+      "evidence_route": "AMAZON_LISTING_COMPATIBLE",
+      "tier": "E"
+    },
+    {
+      "part_number": "11406401703",
+      "asin": "B08TRNZCHH",
+      "marketplace": "amazon.de",
+      "product_title": "Stihl OEM Parts Kettenradabdeckung MS362, MS362C Kettensägen - 1140 640 1703, 1140-640-1703, 11406401703",
+      "description": "",
+      "bullets": [],
+      "brand": "STIHL",
+      "brand_source": "TITLE_PRODUCT_BRAND_MENTION",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_confidence": "LEADING_PRODUCT_MENTION",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "model_compatibility": null,
+      "checked_at": "2026-11-17T17:29:28.575Z",
+      "listing_observed_at": "2026-11-17T17:29:28.575Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:29:28.575Z",
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "last_shipping_verified_de": null,
+      "shipping_evidence_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B08TRNZCHH",
+      "shipping_evidence_description": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "shipping_checked_at": "2026-11-17T17:29:28.575Z",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1140-640-1703-genuine-stihl-ms362-ms400-chain-sprocket-cover-1140-640-1703.html",
+      "independent_evidence_scope": "PART_ONLY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "source": "EVIDENCE_RECOVERY_ARCHIVE",
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:29:28.575Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:28.575Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "ships_to_nl",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:29:28.575Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "priority": 10,
+      "evidence_route": "AMAZON_LISTING_COMPATIBLE",
+      "tier": "E"
+    },
+    {
+      "part_number": "11410071002",
+      "asin": "B00Q32NAJW",
+      "marketplace": "amazon.de",
+      "product_title": "Stihl OEM Parts Felgen-Kettenradsatz 0,325 Zoll 7T MS261, MS261C - 1141 007 1002, 1141-007-1002, 11410071002",
+      "description": "Felgen-Kettenkranz 0,325 Zoll 7T Original Stihl Teil OEM-Teilenummer 1141 007 1002 Geeignet für folgende Anwendungen: MS261, MS261C",
+      "bullets": [
+        "Originalteil von Stihl",
+        "Qualitativ hochwertig"
+      ],
+      "brand": "STIHL",
+      "brand_source": "TITLE_PRODUCT_BRAND_MENTION",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_confidence": "LEADING_PRODUCT_MENTION",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "model_compatibility": null,
+      "checked_at": "2026-11-20T20:41:28.797Z",
+      "listing_observed_at": "2026-11-20T20:41:28.797Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-20T20:41:28.797Z",
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "last_shipping_verified_de": null,
+      "shipping_evidence_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B00Q32NAJW",
+      "shipping_evidence_description": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "shipping_checked_at": "2026-11-20T20:41:28.797Z",
+      "independent_evidence_url": null,
+      "independent_evidence_scope": null,
+      "independent_evidence_checked_at": null,
+      "source": "EVIDENCE_RECOVERY_ARCHIVE",
+      "archive_phase": "phase95",
+      "archive_path": "output/phase95/product_checks_amazon_de.json",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase95",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-20T20:41:28.797Z"
+        },
+        "fields": [
+          {
+            "field": "ships_to_nl",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:41:28.797Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "priority": 10,
+      "evidence_route": "AMAZON_LISTING_COMPATIBLE",
+      "tier": "E"
+    },
+    {
+      "part_number": "11416403203",
+      "asin": "B083XXCPGD",
+      "marketplace": "amazon.de",
+      "product_title": "STIHL ÖLPUMPE 1141 640 3203 | 795711810948",
+      "description": "Original Stihl Ersatzölpumpe für Motorsäge MS 271 MS 291",
+      "bullets": [
+        "Original Stihl Ölpumpe für Kettensäge MS 271, MS 291",
+        "LANDWIRTSCHAFTLICHE LIEFERUNG",
+        "Stihl"
+      ],
+      "brand": "Stihl",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_confidence": null,
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "model_compatibility": null,
+      "checked_at": "2026-11-17T00:22:48.639Z",
+      "listing_observed_at": "2026-11-17T00:22:48.639Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€16 bezorging 24 - 26 november. Bestel binnen 5 u 37 m. Gegevens | €16 bezorging 24 - 26 november. Bestel binnen 5 u 37 m. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T00:22:48.639Z",
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "last_shipping_verified_de": null,
+      "shipping_evidence_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B083XXCPGD",
+      "shipping_evidence_description": "€16 bezorging 24 - 26 november. Bestel binnen 5 u 37 m. Gegevens | €16 bezorging 24 - 26 november. Bestel binnen 5 u 37 m. Gegevens | Bezorgen in Nederland",
+      "shipping_checked_at": "2026-11-17T00:22:48.639Z",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1141-640-3203-genuine-stihl-ms271-ms291-oil-pump-1141-640-3203.html",
+      "independent_evidence_scope": "PART_ONLY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "source": "EVIDENCE_RECOVERY_ARCHIVE",
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T00:22:48.639Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T00:22:48.639Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€16 bezorging 24 - 26 november. Bestel binnen 5 u 37 m. Gegevens | €16 bezorging 24 - 26 november. Bestel binnen 5 u 37 m. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "priority": 10,
+      "evidence_route": "AMAZON_LISTING_COMPATIBLE",
+      "tier": "E"
+    },
+    {
+      "part_number": "11436401701",
+      "asin": "B08TRMN68F",
+      "marketplace": "amazon.de",
+      "product_title": "Stihl OEM Parts Kettenradabdeckung MS231-1143 640 1701, 1143-640-1701, 11436401701",
+      "description": "Kettenradabdeckung Original Stihl Teil OEM-Nr. 1143 640 1701 Geeignet für folgende Anwendungen: MS231, MS231C, MS251, MS251C",
+      "bullets": [
+        "Originalteil von Stihl",
+        "Qualitativ hochwertig",
+        "Stihl Teilenummer des Herstellers: 11436401701, 1143-640-1701, 1143 640 1701"
+      ],
+      "brand": "STIHL",
+      "brand_source": "TITLE_PRODUCT_BRAND_MENTION",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_confidence": "LEADING_PRODUCT_MENTION",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "model_compatibility": null,
+      "checked_at": "2026-12-02T08:37:18.226Z",
+      "listing_observed_at": "2026-12-02T08:37:18.226Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T00:06:18.865Z",
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "last_shipping_verified_de": null,
+      "shipping_evidence_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B08TRMN68F",
+      "shipping_evidence_description": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "shipping_checked_at": "2026-11-17T00:06:18.865Z",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1143-640-1701-genuine-stihl-ms231-ms251-chain-sprocket-cover-1143-640-1701.html",
+      "independent_evidence_scope": "PART_ONLY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "source": "EVIDENCE_RECOVERY_ARCHIVE",
+      "archive_phase": "phase101_amazon",
+      "archive_path": "output/phase101_amazon/product_checks_amazon_de.json",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase101_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-02T08:37:18.226Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase101_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-02T08:37:18.226Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "priority": 10,
+      "evidence_route": "AMAZON_LISTING_COMPATIBLE",
+      "tier": "E"
+    },
+    {
+      "part_number": "11446401700",
+      "asin": "B08TRQCR6X",
+      "marketplace": "amazon.de",
+      "product_title": "Stihl OEM Parts Kettenradabdeckung MS651 MS661 MS661C Kettensägen - 1144 640 1700, 1144-640-1700, 11446401700",
+      "description": "",
+      "bullets": [],
+      "brand": "STIHL",
+      "brand_source": "TITLE_PRODUCT_BRAND_MENTION",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_confidence": "LEADING_PRODUCT_MENTION",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "model_compatibility": null,
+      "checked_at": "2026-11-20T20:40:27.620Z",
+      "listing_observed_at": "2026-11-20T20:40:27.620Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-20T20:40:27.620Z",
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "last_shipping_verified_de": null,
+      "shipping_evidence_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B08TRQCR6X",
+      "shipping_evidence_description": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "shipping_checked_at": "2026-11-20T20:40:27.620Z",
+      "independent_evidence_url": null,
+      "independent_evidence_scope": null,
+      "independent_evidence_checked_at": null,
+      "source": "EVIDENCE_RECOVERY_ARCHIVE",
+      "archive_phase": "phase95",
+      "archive_path": "output/phase95/product_checks_amazon_de.json",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase95",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-20T20:40:27.620Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:40:27.620Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "ships_to_nl",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:40:27.620Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "priority": 10,
+      "evidence_route": "AMAZON_LISTING_COMPATIBLE",
+      "tier": "E"
+    },
+    {
+      "part_number": "11450802100",
+      "asin": "B08TRPXHWJ",
+      "marketplace": "amazon.de",
+      "product_title": "Stihl OEM Parts Starter Recoil Assembly MS201T Kettensäge - 1145 080 2100, 1145-080-2100, 11450802100",
+      "description": "Lüftergehäuse mit Rücklaufstarter für Stihl MS201 Kettensäge Original Stihl Teil OEM-Nr. 1145 080 2100 Geeignet für folgende Anwendungen: MS201, MS201C, MS201T, MS201TC",
+      "bullets": [
+        "Originalteil von Stihl",
+        "Qualitativ hochwertig",
+        "Stihl Teilenummer des Herstellers: 11450802100, 1145-080-2100, 1145 080 2100"
+      ],
+      "brand": "STIHL",
+      "brand_source": "TITLE_PRODUCT_BRAND_MENTION",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_confidence": "LEADING_PRODUCT_MENTION",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "model_compatibility": null,
+      "checked_at": "2026-11-17T17:36:29.647Z",
+      "listing_observed_at": "2026-11-17T17:36:29.647Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T17:36:29.647Z",
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "last_shipping_verified_de": null,
+      "shipping_evidence_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B08TRPXHWJ",
+      "shipping_evidence_description": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
+      "shipping_checked_at": "2026-11-17T17:36:29.647Z",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1145-080-2100-genuine-stihl-ms201-ms201t-recoil-assembly-1145-080-2100.html",
+      "independent_evidence_scope": "PART_ONLY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "source": "EVIDENCE_RECOVERY_ARCHIVE",
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:36:29.647Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:36:29.647Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "priority": 10,
+      "evidence_route": "AMAZON_LISTING_COMPATIBLE",
+      "tier": "E"
+    },
+    {
+      "part_number": "11451401904",
+      "asin": "B07YQ7TNTJ",
+      "marketplace": "amazon.de",
+      "product_title": "Stihl OEM Parts Luftfilterabdeckung MS201TCM (M-Tronic) - 1145 140 1904, 1145-140-1904, 11451401904",
+      "description": "Luftfilter / Vergaserabdeckung für MS201 TC-M, MS201 TC-MZ M-Tronic Version nur Original Stihl Teil OEM-Nr. 1145 140 1904 Geeignet für folgende Anwendungen: MS201 TC-M, MS201 TC-MZ",
+      "bullets": [
+        "Originalteil von Stihl",
+        "Qualitativ hochwertig",
+        "Stihl Teilenummer des Herstellers: 11451401904, 1145-140-1904, 1145 140 1904"
+      ],
+      "brand": "Stihl",
+      "brand_source": "ARCHIVE_BYLINE",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_confidence": null,
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "model_compatibility": null,
+      "checked_at": "2026-11-17T18:08:04.133Z",
+      "listing_observed_at": "2026-11-17T18:08:04.133Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 4 u 51 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 4 u 51 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 4 u 51 m | € 6,99 bezorging zaterdag, 21 no",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:08:04.133Z",
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "last_shipping_verified_de": null,
+      "shipping_evidence_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B07YQ7TNTJ",
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 4 u 51 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 4 u 51 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 4 u 51 m | € 6,99 bezorging zaterdag, 21 no",
+      "shipping_checked_at": "2026-11-17T18:08:04.133Z",
+      "independent_evidence_url": null,
+      "independent_evidence_scope": null,
+      "independent_evidence_checked_at": null,
+      "source": "EVIDENCE_RECOVERY_ARCHIVE",
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_de.json",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T18:08:04.133Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T18:08:04.133Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 4 u 51 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 4 u 51 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november. Bestel binnen 4 u 51 m | € 6,99 bezorging zaterdag, 21 no"
+          }
+        ]
+      },
+      "priority": 10,
+      "evidence_route": "AMAZON_LISTING_COMPATIBLE",
+      "tier": "E"
+    },
+    {
+      "part_number": "11454001303",
+      "asin": "B0DQJS5V8C",
+      "marketplace": "amazon.de",
+      "product_title": "Bougie voor Stihl MS201 MS201C MS201T vervangt Stihl 1145-400-1303",
+      "description": "Geschikt voor: Stihl MS201 MS201C MS201T. Controleer de afbeeldingen voor de bestelling op compatibiliteit.",
+      "bullets": [
+        "Geschikt voor: Stihl MS201 MS201C MS201T",
+        "Vervangt Stihl 1145-400-1303",
+        "Hoogwaardige vervangende bobine"
+      ],
+      "brand": "STIHL",
+      "brand_source": "TITLE_PRODUCT_BRAND_MENTION",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_confidence": "EXPLICIT_OEM_OR_PART_NUMBER",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "model_compatibility": null,
+      "checked_at": "2026-11-17T11:42:08.224Z",
+      "listing_observed_at": "2026-11-17T11:42:08.224Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 12,41 bezorging 1 - 17 december. Gegevens | € 12,41 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T11:42:08.224Z",
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "last_shipping_verified_de": null,
+      "shipping_evidence_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0DQJS5V8C",
+      "shipping_evidence_description": "€ 12,41 bezorging 1 - 17 december. Gegevens | € 12,41 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "shipping_checked_at": "2026-11-17T11:42:08.224Z",
+      "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1145-400-1303-genuine-stihl-ms201-ms201t-ignition-coil-1145-400-1303.html",
+      "independent_evidence_scope": "PART_ONLY",
+      "independent_evidence_checked_at": "2026-10-30T23:20:00.000Z",
+      "source": "EVIDENCE_RECOVERY_ARCHIVE",
+      "archive_phase": "phase89",
+      "archive_path": "output/phase89/product_checks_amazon_de.json",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T11:42:08.224Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T11:42:08.224Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 12,41 bezorging 1 - 17 december. Gegevens | € 12,41 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
+      "priority": 10,
+      "evidence_route": "AMAZON_LISTING_COMPATIBLE",
+      "tier": "E"
+    },
+    {
+      "part_number": "11464001303",
+      "asin": "B0GC5JWNTZ",
+      "marketplace": "amazon.de",
+      "product_title": "C·T·S Bobine voor Stihl MS150 MS151C-E MS151TC-E vervangt Stihl 1146-400-1303 : Amazon.nl: Auto & motor",
+      "description": "Passend für: Stihl MS150, MS151C-E, MS151TC-E, ersetzt Stihl 1146-400-1303. Bitte überprüfen Sie die Bilder vor der Bestellung auf Kompatibilität.",
+      "bullets": [
+        "Passend für: Stihl MS150 MS151C-E MS151TC-E",
+        "Ersetzt Stihl 1146-400-1303",
+        "Hochwertige Ersatz-Zündspule"
+      ],
+      "brand": "STIHL",
+      "brand_source": "TITLE_PRODUCT_BRAND_MENTION",
+      "brand_evidence_status": "RECORDED",
+      "brand_evidence_confidence": "EXPLICIT_OEM_OR_PART_NUMBER",
+      "manufacturer_part_number": null,
+      "manufacturer_part_number_source": null,
+      "ean_gtin": null,
+      "gtin_source": null,
+      "model_compatibility": null,
+      "checked_at": "2026-11-17T18:18:41.915Z",
+      "listing_observed_at": "2026-11-17T18:18:41.915Z",
+      "delivery_status": "SHIPS",
+      "delivery_evidence": "€ 12,41 bezorging 1 - 17 december. Gegevens | € 12,41 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
+      "delivery_reason": null,
+      "delivery_destination_context": "NL_CONFIRMED",
+      "delivery_evidence_date": "2026-11-17T18:21:10.952Z",
+      "ships_to_nl": true,
+      "ships_to_de": null,
+      "last_shipping_verified_de": null,
+      "shipping_evidence_de": null,
+      "shipping_evidence_url": "https://www.amazon.de/dp/B0GC5JWNTZ",
+      "shipping_evidence_description": null,
+      "shipping_checked_at": "2026-11-17T18:21:10.952Z",
+      "independent_evidence_url": null,
+      "independent_evidence_scope": null,
+      "independent_evidence_checked_at": null,
+      "source": "EVIDENCE_RECOVERY_ARCHIVE",
+      "archive_phase": "phase90",
+      "archive_path": "output/phase90/product_checks_amazon_nl.json",
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.nl",
+          "checked_at": "2026-11-17T18:18:41.915Z"
+        },
+        "fields": [
+          {
+            "field": "product_title",
+            "source": "ARCHIVE_ASIN_OBSERVATION",
+            "archive": "output/phase90/product_checks_amazon_nl.json",
+            "checked_at": "2026-11-17T18:18:41.915Z",
+            "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "brand",
+            "source": "TITLE_PRODUCT_BRAND_MENTION",
+            "archive": "output/phase90/product_checks_amazon_nl.json",
+            "checked_at": "2026-11-17T18:18:41.915Z",
+            "value": "STIHL",
+            "snippet": "1C-E MS151TC-E vervangt Stihl 1146-400-1303 : Amazon.nl: Auto &"
+          }
+        ]
+      },
+      "priority": 10,
+      "evidence_route": "AMAZON_LISTING_COMPATIBLE",
+      "tier": "E"
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "request": {
+    "release": "117a18",
+    "approval_id": "PHASE117-OWNER-RELEASE-2026-12-15-A18",
+    "dry_run": false
+  },
+  "response": {
+    "action": "activate-released",
+    "applied": true,
+    "approval_id": "PHASE117-OWNER-RELEASE-2026-12-15-A18",
+<<<<<<< HEAD
+    "released_at": "2026-12-15T00:56:59.159Z",
+    "batch_limit": 15,
+    "evaluated": 15,
+    "activated": 0,
+    "already_active": 14,
+=======
+    "released_at": "2026-12-15T00:31:00.106Z",
+    "batch_limit": 15,
+    "evaluated": 15,
+    "activated": 1,
+    "already_active": 13,
+>>>>>>> 9b5c2df161063e79efb4bd5b522303b5e95bbfb9
+    "needs_evidence": 0,
+    "rejected": 0,
+    "results": [
+      {
+        "part_number": "42031410301",
+        "asin": "B007TK0FOA",
+        "marketplace": "amazon.de",
+        "status": "READY_FOR_ACTIVATION",
+        "reasons": [
+          "Cannot register German offer as SHIPS_TO_NL_CONFIRMED without verifiable shipping evidence (shipping_evidence_url, shipping_evidence_description, and shipping_checked_at are required)."
+        ],
+        "activation": null
+      },
+      {
+        "part_number": "42037109000",
+        "asin": "B007TK0ESM",
+        "marketplace": "amazon.de",
+        "status": "ALREADY_ACTIVE",
+        "reasons": [
+          "EXISTING_ACTIVE_OFFER_KEPT"
+        ],
+        "activation": null
+      },
+      {
+        "part_number": "42211410310",
+        "asin": "B01DFLHT0Y",
+        "marketplace": "amazon.de",
+        "status": "ALREADY_ACTIVE",
+        "reasons": [
+          "EXISTING_ACTIVE_OFFER_KEPT"
+        ],
+        "activation": null
+      },
+      {
+        "part_number": "42211410310",
+        "asin": "B00TS10RWS",
+        "marketplace": "amazon.de",
+        "status": "ALREADY_ACTIVE",
+        "reasons": [
+          "EXISTING_ACTIVE_OFFER_KEPT"
+        ],
+        "activation": null
+      },
+      {
+        "part_number": "42231410300",
+        "asin": "B007TK1GKC",
+        "marketplace": "amazon.de",
+        "status": "ALREADY_ACTIVE",
+        "reasons": [
+          "EXISTING_ACTIVE_OFFER_KEPT"
+        ],
+        "activation": null
+      },
+      {
+        "part_number": "42261200604",
+        "asin": "B098BFYBV3",
+        "marketplace": "amazon.de",
+        "status": "ALREADY_ACTIVE",
+        "reasons": [
+          "EXISTING_ACTIVE_OFFER_KEPT"
+        ],
+        "activation": null
+      },
+      {
+        "part_number": "42261212700",
+        "asin": "B08TR75TY6",
+        "marketplace": "amazon.de",
+        "status": "ALREADY_ACTIVE",
+        "reasons": [
+          "EXISTING_ACTIVE_OFFER_KEPT"
+        ],
+        "activation": null
+      },
+      {
+        "part_number": "42261904006",
+        "asin": "B007TK0Z9U",
+        "marketplace": "amazon.de",
+        "status": "ALREADY_ACTIVE",
+        "reasons": [
+          "EXISTING_ACTIVE_OFFER_KEPT"
+        ],
+        "activation": null
+      },
+      {
+        "part_number": "42267106061",
+        "asin": "B007TK10UI",
+        "marketplace": "amazon.de",
+        "status": "ALREADY_ACTIVE",
+        "reasons": [
+          "EXISTING_ACTIVE_OFFER_KEPT"
+        ],
+        "activation": null
+      },
+      {
+        "part_number": "42281402850",
+        "asin": "B007TK0WGG",
+        "marketplace": "amazon.de",
+        "status": "ALREADY_ACTIVE",
+        "reasons": [
+          "EXISTING_ACTIVE_OFFER_KEPT"
+        ],
+        "activation": null
+      },
+      {
+        "part_number": "42281602901",
+        "asin": "B007TK0WEI",
+        "marketplace": "amazon.de",
+<<<<<<< HEAD
+        "status": "ALREADY_ACTIVE",
+        "reasons": [
+          "EXISTING_ACTIVE_OFFER_KEPT"
+        ],
+        "activation": null
+=======
+        "status": "ACTIVE",
+        "reasons": [],
+        "activation": {
+          "at": "2026-12-15T00:50:02.616Z",
+          "marketplace": "amazon.de",
+          "part_number": "42281602901",
+          "asin": "B007TK0WEI",
+          "kill_switch_id": "KILL_AMAZON_DE_42281602901",
+          "overlay_total": 142
+        }
+>>>>>>> 9b5c2df161063e79efb4bd5b522303b5e95bbfb9
+      },
+      {
+        "part_number": "42287910101",
+        "asin": "B007TK0XEM",
+        "marketplace": "amazon.de",
+        "status": "ALREADY_ACTIVE",
+        "reasons": [
+          "EXISTING_ACTIVE_OFFER_KEPT"
+        ],
+        "activation": null
+      },
+      {
+        "part_number": "42291410501",
+        "asin": "B083PTQ6KL",
+        "marketplace": "amazon.de",
+        "status": "ALREADY_ACTIVE",
+        "reasons": [
+          "EXISTING_ACTIVE_OFFER_KEPT"
+        ],
+        "activation": null
+      },
+      {
+        "part_number": "42297086301",
+        "asin": "B007TK0DJC",
+        "marketplace": "amazon.de",
+        "status": "ALREADY_ACTIVE",
+        "reasons": [
+          "EXISTING_ACTIVE_OFFER_KEPT"
+        ],
+        "activation": null
+      },
+      {
+        "part_number": "42297089702",
+        "asin": "B007TK0C84",
+        "marketplace": "amazon.de",
+        "status": "ALREADY_ACTIVE",
+        "reasons": [
+          "EXISTING_ACTIVE_OFFER_KEPT"
+        ],
+        "activation": null
+      }
+    ]
+  }
+}
