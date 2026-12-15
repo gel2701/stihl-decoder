@@ -3,7 +3,7 @@
   "release": "117a22",
   "approval_id": "PHASE117-OWNER-RELEASE-2026-12-15-A22",
   "released_by": "project_owner",
-  "released_at": "2026-12-15T00:56:59.159Z",
+  "released_at": "2026-12-15T01:06:45.092Z",
   "max_candidates": 15,
   "instruction": "Activate every recovered candidate in this bounded batch through the existing activate-released route. The server re-runs the same evidence evaluation, Two-Gate, duplicate and registry rules for every candidate.",
   "candidates": [
@@ -37,7 +37,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B076KY6ST5",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 15,93 bezorging 30 november - 3 december. Bestel binnen 10 u 14 m. Gegevens | € 15,93 bezorging 30 november - 3 december. Bestel binnen 10 u 14 m. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T19:45:54.140Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -45,7 +45,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase90",
       "archive_path": "output/phase90/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T19:45:54.140Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T19:45:54.140Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 15,93 bezorging 30 november - 3 december. Bestel binnen 10 u 14 m. Gegevens | € 15,93 bezorging 30 november - 3 december. Bestel binnen 10 u 14 m. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -80,7 +96,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B076KZ76YC",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 15,93 bezorging 15 - 18 december. Bestel binnen 8 u 50 m. Gegevens | € 15,93 bezorging 15 - 18 december. Bestel binnen 8 u 50 m. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-12-02T21:09:36.081Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/st9512-003-2030-genuine-stihl-ms200-ms200t-small-end-bearing-9512-003-2030.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -88,7 +104,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase102_amazon",
       "archive_path": "output/phase102_amazon/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase102_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-02T21:09:36.081Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase102_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-02T21:09:36.081Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 15,93 bezorging 15 - 18 december. Bestel binnen 8 u 50 m. Gegevens | € 15,93 bezorging 15 - 18 december. Bestel binnen 8 u 50 m. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -121,7 +153,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B01HQOFFF2",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T20:57:18.574Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -136,6 +168,14 @@
           "checked_at": "2026-11-20T20:23:02.411Z"
         },
         "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:23:02.411Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          },
           {
             "field": "ean_gtin",
             "source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",

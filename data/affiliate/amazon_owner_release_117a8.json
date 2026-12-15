@@ -3,7 +3,7 @@
   "release": "117a8",
   "approval_id": "PHASE117-OWNER-RELEASE-2026-12-15-A8",
   "released_by": "project_owner",
-  "released_at": "2026-12-15T00:56:59.159Z",
+  "released_at": "2026-12-15T01:06:45.092Z",
   "max_candidates": 15,
   "instruction": "Activate every recovered candidate in this bounded batch through the existing activate-released route. The server re-runs the same evidence evaluation, Two-Gate, duplicate and registry rules for every candidate.",
   "candidates": [
@@ -38,7 +38,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B0117B3YDA",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 16,05 bezorging 24 - 26 november. Bestel binnen 5 u 36 m. Gegevens | € 16,05 bezorging 24 - 26 november. Bestel binnen 5 u 36 m. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T00:23:36.561Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1146-640-2006-genuine-stihl-ms150-ms151t-sprocket-3-8-picco-6-tooth-spur-1146-640-2006.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -46,7 +46,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase89",
       "archive_path": "output/phase89/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T00:23:36.561Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T00:23:36.561Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 16,05 bezorging 24 - 26 november. Bestel binnen 5 u 36 m. Gegevens | € 16,05 bezorging 24 - 26 november. Bestel binnen 5 u 36 m. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -79,7 +95,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B0H3WLVV7T",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 12,30 bezorging 11 - 30 december. Gegevens | € 12,30 bezorging 11 - 30 december. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T18:50:17.156Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -100,6 +116,14 @@
             "archive": "output/phase100_amazon/product_checks_amazon_de.json",
             "checked_at": "2026-12-01T01:34:09.456Z",
             "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:34:09.456Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 12,30 bezorging 11 - 30 december. Gegevens | € 12,30 bezorging 11 - 30 december. Gegevens | Bezorgen in Nederland"
           },
           {
             "field": "ean_gtin",
@@ -146,7 +170,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B0822N9T19",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 2 u 58 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 2 u 58 m | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T18:36:13.768Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -154,7 +178,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase93",
       "archive_path": "output/phase93/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase93",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T20:00:55.926Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T20:00:55.926Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 2 u 58 m | € 6,99 bezorging zondag, 22 november Of snelste bezorging morgen, 19 november. Bestel binnen 2 u 58 m | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -187,7 +227,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B08TRNC6TD",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T20:30:35.728Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -208,6 +248,14 @@
             "archive": "output/phase100_amazon/product_checks_amazon_de.json",
             "checked_at": "2026-12-01T01:34:46.071Z",
             "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T01:34:46.071Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
           },
           {
             "field": "ean_gtin",
@@ -252,7 +300,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B00IF6Z2J0",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-18T17:52:35.467Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/forestry-chainsaw-parts-accessories/forestry-chinese-chainsaw-acc-chainsaw-accessories/forestry-chinese-chainsaw-chainsaw-guide-bars/chainsaw-guide-bars-search-by-brand/forestry-stihl-guide-bars-stihl-guide-bars/stihl-30-guide-bars.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -260,7 +308,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase92",
       "archive_path": "output/phase92/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:52:35.467Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:52:35.467Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -295,7 +359,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B00KO1RTSG",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 13,95 bezorging 23 - 25 november. Bestel binnen 9 u 58 m. Gegevens | € 13,95 bezorging 23 - 25 november. Bestel binnen 9 u 58 m. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-18T17:29:31.370Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/3002-000-9753-genuine-stihl-rollomatic-guide-bar-36.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -303,7 +367,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase93",
       "archive_path": "output/phase93/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase93",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T20:01:14.322Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T20:01:14.322Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 13,95 bezorging 23 - 25 november. Bestel binnen 9 u 58 m. Gegevens | € 13,95 bezorging 23 - 25 november. Bestel binnen 9 u 58 m. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -342,7 +422,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B01BBVA7WW",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 13,94 bezorging 24 - 27 november. Gegevens | € 13,94 bezorging 24 - 27 november. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-16T17:59:48.911Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/forestry-chainsaw-parts-accessories/forestry-chinese-chainsaw-acc-chainsaw-accessories/forestry-chinese-chainsaw-chainsaw-guide-bars/chainsaw-guide-bars-search-by-brand/forestry-stihl-guide-bars-stihl-guide-bars/stihl-20-guide-bars.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -350,7 +430,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase88",
       "archive_path": "output/phase88/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T17:59:48.911Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T17:59:48.911Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 13,94 bezorging 24 - 27 november. Gegevens | € 13,94 bezorging 24 - 27 november. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -385,7 +481,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B01BBVA9T8",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-16T17:58:04.220Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/forestry-chainsaw-parts-accessories/forestry-chinese-chainsaw-acc-chainsaw-accessories/forestry-chinese-chainsaw-chainsaw-guide-bars/chainsaw-guide-bars-search-by-brand/forestry-stihl-guide-bars-stihl-guide-bars/stihl-25-guide-bars.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -393,7 +489,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase88",
       "archive_path": "output/phase88/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T17:58:04.220Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T17:58:04.220Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -431,7 +543,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B001J5240O",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-18T17:10:33.152Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/forestry-chainsaw-parts-accessories/forestry-chinese-chainsaw-acc-chainsaw-accessories/forestry-chinese-chainsaw-chainsaw-guide-bars/chainsaw-guide-bars-search-by-brand/forestry-stihl-guide-bars-stihl-guide-bars/stihl-16-guide-bars.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -439,7 +551,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase92",
       "archive_path": "output/phase92/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:10:33.152Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:10:33.152Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -477,7 +605,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B007TJKGQ8",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging zondag, 22 november. Bestel binnen 2 u 38 m | € 6,99 bezorging zondag, 22 november. Bestel binnen 2 u 38 m | € 6,99 bezorging zondag, 22 november. Bestel binnen 2 u 38 m | € 6,99 bezorging zondag, 22 november. Bestel binnen 2 u 38 m | Bezorgen in Nederland | € 6,99 bezorging zondag, 22 november | € 6,99 bezorging zondag, 22 novembe",
       "shipping_checked_at": "2026-11-17T19:21:38.019Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/forestry-chainsaw-parts-accessories/forestry-chinese-chainsaw-acc-chainsaw-accessories/forestry-chinese-chainsaw-chainsaw-guide-bars/chainsaw-guide-bars-search-by-brand/forestry-stihl-guide-bars-stihl-guide-bars/stihl-18-guide-bars.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -485,7 +613,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase90",
       "archive_path": "output/phase90/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T19:21:38.019Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T19:21:38.019Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zondag, 22 november. Bestel binnen 2 u 38 m | € 6,99 bezorging zondag, 22 november. Bestel binnen 2 u 38 m | € 6,99 bezorging zondag, 22 november. Bestel binnen 2 u 38 m | € 6,99 bezorging zondag, 22 november. Bestel binnen 2 u 38 m | Bezorgen in Nederland | € 6,99 bezorging zondag, 22 november | € 6,99 bezorging zondag, 22 novembe"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -518,7 +662,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B07M6Y35WX",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€16 bezorging 24 - 26 november. Bestel binnen 5 u 20 m. Gegevens | €16 bezorging 24 - 26 november. Bestel binnen 5 u 20 m. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T00:39:52.811Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/5033-genuine-stihl-18-45cm-325-063-1-6mm-fits-024-026-ms260-d025.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -526,7 +670,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase89",
       "archive_path": "output/phase89/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T00:39:52.811Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T00:39:52.811Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€16 bezorging 24 - 26 november. Bestel binnen 5 u 20 m. Gegevens | €16 bezorging 24 - 26 november. Bestel binnen 5 u 20 m. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -561,7 +721,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B00C3J24YG",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Bezorgen in Nederland",
       "shipping_checked_at": "2026-12-03T01:53:35.050Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/3003-002-9421-genuine-stihl-guide-bar.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -569,7 +729,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase103_amazon",
       "archive_path": "output/phase103_amazon/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase103_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-03T01:53:35.050Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase103_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-03T01:53:35.050Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -604,7 +780,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B00IF6ZLQE",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T19:34:19.169Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/3003-000-9431-genuine-stihl-guide-bar-s-63cm-25-1-6mm-0-063-3-8.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -612,7 +788,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase90",
       "archive_path": "output/phase90/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T19:34:19.169Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T19:34:19.169Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -651,7 +843,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B005CV6E7A",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 14,99 bezorging 23 - 24 november. Gegevens | € 14,99 bezorging 23 - 24 november. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-18T16:39:34.476Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/forestry-chainsaw-parts-accessories/forestry-chinese-chainsaw-acc-chainsaw-accessories/forestry-chinese-chainsaw-chainsaw-guide-bars/chainsaw-guide-bars-search-by-brand/forestry-stihl-guide-bars-stihl-guide-bars/stihl-18-guide-bars.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -666,6 +858,14 @@
           "checked_at": "2026-11-18T20:01:03.841Z"
         },
         "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T20:01:03.841Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 14,99 bezorging 23 - 24 november. Gegevens | € 14,99 bezorging 23 - 24 november. Gegevens | Bezorgen in Nederland"
+          },
           {
             "field": "ean_gtin",
             "source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
@@ -711,7 +911,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B003RJPS58",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-16T16:27:44.507Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/5022-genuine-stihl-12-30cm-chainsaw-guide-bar-3-8-lp-043-1-1mm-bar-mount-a074-017-ms171.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -719,7 +919,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase88",
       "archive_path": "output/phase88/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T16:27:44.507Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T16:27:44.507Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"

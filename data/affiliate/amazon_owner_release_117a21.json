@@ -3,7 +3,7 @@
   "release": "117a21",
   "approval_id": "PHASE117-OWNER-RELEASE-2026-12-15-A21",
   "released_by": "project_owner",
-  "released_at": "2026-12-15T00:56:59.159Z",
+  "released_at": "2026-12-15T01:06:45.092Z",
   "max_candidates": 15,
   "instruction": "Activate every recovered candidate in this bounded batch through the existing activate-released route. The server re-runs the same evidence evaluation, Two-Gate, duplicate and registry rules for every candidate.",
   "candidates": [
@@ -38,7 +38,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B01AAEP3RK",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€16 bezorging 26 - 28 november. Bestel binnen 9 u 58 m. Gegevens | €16 bezorging 26 - 28 november. Bestel binnen 9 u 58 m. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-18T17:46:11.283Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-se122-d-container-tools.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -53,6 +53,14 @@
           "checked_at": "2026-11-18T20:01:17.346Z"
         },
         "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T20:01:17.346Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€16 bezorging 26 - 28 november. Bestel binnen 9 u 58 m. Gegevens | €16 bezorging 26 - 28 november. Bestel binnen 9 u 58 m. Gegevens | Bezorgen in Nederland"
+          },
           {
             "field": "ean_gtin",
             "source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
@@ -94,7 +102,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B081VRQXTB",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T20:44:28.120Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -102,7 +110,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase95",
       "archive_path": "output/phase95/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase95",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-20T20:25:18.699Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:25:18.699Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -139,7 +163,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B081VT4SQ7",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€4 bezorging 25 - 30 november. Gegevens | €4 bezorging 25 - 30 november. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-18T20:51:37.299Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -147,7 +171,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase93",
       "archive_path": "output/phase93/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase93",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T20:51:37.299Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T20:51:37.299Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€4 bezorging 25 - 30 november. Gegevens | €4 bezorging 25 - 30 november. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -184,7 +224,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B01BBVAX1W",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-18T21:10:59.322Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/7115-genuine-stihl-27-32-3-2mm-chainsaw-chain-sharpening-kit-ht101-ms150-msa120.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -192,7 +232,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase95",
       "archive_path": "output/phase95/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase95",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-20T20:40:36.930Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:40:36.930Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -229,7 +285,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B002YQ4SG0",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 7,92 bezorging 24 - 30 november. Bestel binnen 12 u 41 m. Gegevens | € 7,92 bezorging 24 - 30 november. Bestel binnen 12 u 41 m. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-16T23:18:01.348Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/5605-007-1027-genuine-stihl-filing-kit-for-3-8-picco.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -237,7 +293,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase89",
       "archive_path": "output/phase89/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:18:01.348Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:18:01.348Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 7,92 bezorging 24 - 30 november. Bestel binnen 12 u 41 m. Gegevens | € 7,92 bezorging 24 - 30 november. Bestel binnen 12 u 41 m. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -270,7 +342,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B0CLZT13D9",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 13,55 bezorging 25 - 28 november. Gegevens | € 13,55 bezorging 25 - 28 november. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-16T23:18:07.485Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/5605-007-1027-genuine-stihl-filing-kit-for-3-8-picco.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -278,7 +350,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase89",
       "archive_path": "output/phase89/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:18:07.485Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:18:07.485Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 13,55 bezorging 25 - 28 november. Gegevens | € 13,55 bezorging 25 - 28 november. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -311,7 +399,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B002YSZ2WW",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€10 bezorging 23 - 25 november. Bestel binnen 9 u 59 m. Gegevens | €10 bezorging 23 - 25 november. Bestel binnen 9 u 59 m. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-16T23:32:58.130Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/7117-genuine-stihl-3-16-4-8mm-chainsaw-chain-sharpening-kit-024-ms240-ms261.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -332,6 +420,14 @@
             "archive": "output/phase93/product_checks_amazon_de.json",
             "checked_at": "2026-11-18T20:00:36.933Z",
             "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T20:00:36.933Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€10 bezorging 23 - 25 november. Bestel binnen 9 u 59 m. Gegevens | €10 bezorging 23 - 25 november. Bestel binnen 9 u 59 m. Gegevens | Bezorgen in Nederland"
           },
           {
             "field": "ean_gtin",
@@ -379,7 +475,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B002YT2UUS",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging vrijdag, 20 november Of snelste bezorging morgen, 17 november. Bestel binnen 1 u 50 m | € 6,99 bezorging vrijdag, 20 november Of snelste bezorging morgen, 17 november. Bestel binnen 1 u 50 m | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-16T17:49:52.362Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/7118-genuine-stihl-13-64-5-2mm-chainsaw-chain-sharpening-kit-036-ms311-ms362.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -387,7 +483,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase88",
       "archive_path": "output/phase88/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T17:49:52.362Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T17:49:52.362Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging vrijdag, 20 november Of snelste bezorging morgen, 17 november. Bestel binnen 1 u 50 m | € 6,99 bezorging vrijdag, 20 november Of snelste bezorging morgen, 17 november. Bestel binnen 1 u 50 m | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -424,7 +536,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B007TK0SZ6",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-18T20:15:13.027Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/st6235-710-4305-genuine-stihl-fse41-autocut-spool-line-6235-710-4305.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -432,7 +544,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase101_amazon",
       "archive_path": "output/phase101_amazon/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase101_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-02T08:37:35.674Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase101_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-02T08:37:35.674Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -471,7 +599,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B01LNEAUO2",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 10 u 56 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 10 u 56 m | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T00:08:21.176Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -479,7 +607,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase89",
       "archive_path": "output/phase89/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T00:08:21.176Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T00:08:21.176Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 10 u 56 m | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging vrijdag, 20 november. Bestel binnen 10 u 56 m | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -514,7 +658,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B08KZZGV5P",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 13,40 bezorging 26 - 30 november. Gegevens | € 13,40 bezorging 26 - 30 november. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T20:56:56.563Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/st6360-700-7510-genuine-stihl-viking-mb650-mb655-clutch-cable-6360-700-7510.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -522,7 +666,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase93",
       "archive_path": "output/phase93/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase93",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T20:00:57.782Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T20:00:57.782Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 13,40 bezorging 26 - 30 november. Gegevens | € 13,40 bezorging 26 - 30 november. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -561,7 +721,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B007TK0SYW",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-18T20:08:42.161Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/st6421-710-4300-genuine-stihl-fse31-fse52-spool-line-6421-710-4300.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -569,7 +729,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase101_amazon",
       "archive_path": "output/phase101_amazon/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase101_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-02T08:37:31.973Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase101_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-02T08:37:31.973Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -607,7 +783,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B00CIRONZQ",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Bezorgen in Nederland",
       "shipping_checked_at": "2026-12-02T21:43:03.507Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/st6421-710-4300-genuine-stihl-fse31-fse52-spool-line-6421-710-4300.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -615,7 +791,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase102_amazon",
       "archive_path": "output/phase102_amazon/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase102_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-02T21:43:03.507Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase102_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-02T21:43:03.507Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -652,7 +844,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B08TRK2SPW",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november. Bestel binnen 5 u 1 m | € 6,99 bezorging zaterdag, 21 november. Bestel binnen 5 u 1 m | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-16T17:58:21.380Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-mm55-c-e-z-e-engine-housing-drive-tube-assembly.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -660,7 +852,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase88",
       "archive_path": "output/phase88/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T17:58:21.380Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T17:58:21.380Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november. Bestel binnen 5 u 1 m | € 6,99 bezorging zaterdag, 21 november. Bestel binnen 5 u 1 m | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -695,7 +903,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B003RJPW22",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-18T17:23:35.596Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -710,6 +918,14 @@
           "checked_at": "2026-11-20T20:22:30.464Z"
         },
         "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase95/product_checks_amazon_de.json",
+            "checked_at": "2026-11-20T20:22:30.464Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          },
           {
             "field": "ean_gtin",
             "source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",

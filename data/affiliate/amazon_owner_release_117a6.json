@@ -3,7 +3,7 @@
   "release": "117a6",
   "approval_id": "PHASE117-OWNER-RELEASE-2026-12-15-A6",
   "released_by": "project_owner",
-  "released_at": "2026-12-15T00:56:59.159Z",
+  "released_at": "2026-12-15T01:06:45.092Z",
   "max_candidates": 15,
   "instruction": "Activate every recovered candidate in this bounded batch through the existing activate-released route. The server re-runs the same evidence evaluation, Two-Gate, duplicate and registry rules for every candidate.",
   "candidates": [
@@ -41,7 +41,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B007TK1DBE",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 16,02 bezorging 24 - 26 november. Bestel binnen 11 u 59 m. Gegevens | € 16,02 bezorging 24 - 26 november. Bestel binnen 11 u 59 m. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-16T18:00:05.478Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-ms310-d-chain-brake-muffler.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -49,7 +49,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase88",
       "archive_path": "output/phase88/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T18:00:05.478Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T18:00:05.478Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 16,02 bezorging 24 - 26 november. Bestel binnen 11 u 59 m. Gegevens | € 16,02 bezorging 24 - 26 november. Bestel binnen 11 u 59 m. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -88,7 +104,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B007TK1BK2",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 16,89 bezorging 24 - 26 november. Gegevens | € 16,89 bezorging 24 - 26 november. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-16T13:15:50.489Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/st1125-640-1701-genuine-stihl-ms240-ms260-ms440-chain-sprocket-cover-1125-640-1701.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -96,7 +112,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase87_3",
       "archive_path": "output/phase87_3/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase87_3",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T13:15:50.489Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase87_3/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T13:15:50.489Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 16,89 bezorging 24 - 26 november. Gegevens | € 16,89 bezorging 24 - 26 november. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -132,7 +164,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B08TRL79GF",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging dinsdag, 24 november. Bestel binnen 2 u 59 m | € 6,99 bezorging dinsdag, 24 november. Bestel binnen 2 u 59 m | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T17:51:59.030Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/1127-124-1501-genuine-stihl-prefilter.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -147,6 +179,14 @@
           "checked_at": "2026-11-18T20:00:50.118Z"
         },
         "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T20:00:50.118Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging dinsdag, 24 november. Bestel binnen 2 u 59 m | € 6,99 bezorging dinsdag, 24 november. Bestel binnen 2 u 59 m | Bezorgen in Nederland"
+          },
           {
             "field": "ean_gtin",
             "source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
@@ -192,7 +232,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B08TRPJL77",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-16T18:00:29.184Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-ms310-h-carburetor-box-cover-air-filter.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -200,7 +240,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase89",
       "archive_path": "output/phase89/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T22:46:18.011Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T22:46:18.011Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -368,7 +424,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B012X1RP2Y",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 15,93 bezorging 28 november - 2 december. Gegevens | € 15,93 bezorging 28 november - 2 december. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T17:24:39.847Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-ms310-f-fan-housing-with-rewind-starter.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -376,7 +432,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase90",
       "archive_path": "output/phase90/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:24:39.847Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:24:39.847Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 15,93 bezorging 28 november - 2 december. Gegevens | € 15,93 bezorging 28 november - 2 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -415,7 +487,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B007TK16ES",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 13,40 bezorging 24 - 27 november. Gegevens | € 13,40 bezorging 24 - 27 november. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-16T13:13:17.046Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km85-l-carburetor-c1q-s63-15-2003.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -423,7 +495,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase87_3",
       "archive_path": "output/phase87_3/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase87_3",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T13:13:17.046Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase87_3/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T13:13:17.046Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 13,40 bezorging 24 - 27 november. Gegevens | € 13,40 bezorging 24 - 27 november. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -459,7 +547,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B08TRNJ7PD",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T12:14:48.540Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -467,7 +555,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase89",
       "archive_path": "output/phase89/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T12:14:48.540Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T12:14:48.540Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Dit item kan niet worden verzonden naar jouw geselecteerde bezorglocatie. Kies een andere bezorglocatie. | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -506,7 +610,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B007TK13CI",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€14 bezorging 25 - 28 november. Bestel binnen 12 u 13 m. Gegevens | €14 bezorging 25 - 28 november. Bestel binnen 12 u 13 m. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-16T17:46:39.627Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-ms310-f-fan-housing-with-rewind-starter.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -514,7 +618,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase88",
       "archive_path": "output/phase88/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T17:46:39.627Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T17:46:39.627Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€14 bezorging 25 - 28 november. Bestel binnen 12 u 13 m. Gegevens | €14 bezorging 25 - 28 november. Bestel binnen 12 u 13 m. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -553,7 +673,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B007TK180U",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T17:37:33.777Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -561,7 +681,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase90",
       "archive_path": "output/phase90/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:37:33.777Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:37:33.777Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -600,7 +736,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B007TK181O",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€15 bezorging 9 - 28 december. Gegevens | €15 bezorging 9 - 28 december. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-16T23:15:03.067Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/forestry-chainsaw-parts-accessories/forestry-chinese-chainsaw-acc-chainsaw-accessories/forestry-stihl-sprocket-bearings-chainsaw-sprockets-bearings/forestry-stihl-sprocket-bearings-search-by-brand/stihl-chainsaw-sprockets/stihl-3-8-lp-chain-sprockets.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -608,7 +744,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase89",
       "archive_path": "output/phase89/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:15:03.067Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:15:03.067Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€15 bezorging 9 - 28 december. Gegevens | €15 bezorging 9 - 28 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -708,7 +860,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B07Y5BYQBP",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-16T23:14:19.869Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -716,7 +868,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase89",
       "archive_path": "output/phase89/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:14:19.869Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:14:19.869Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | € 6,99 bezorging zaterdag, 21 november Of snelste bezorging morgen, 18 november | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -752,7 +920,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B019G63N98",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 13,42 bezorging 24 - 27 november. Gegevens | € 13,42 bezorging 24 - 27 november. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-16T18:58:04.564Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/shop-by-product/two-stroke-engine-parts/two-stroke-carburettors-fuel-parts/two-stroke-fuel-pipe/two-stroke-search-by-brand/two-stroke-stihl-fuel-pipes.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -760,7 +928,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase88",
       "archive_path": "output/phase88/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T18:58:04.564Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T18:58:04.564Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 13,42 bezorging 24 - 27 november. Gegevens | € 13,42 bezorging 24 - 27 november. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"

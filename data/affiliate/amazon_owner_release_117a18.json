@@ -3,7 +3,7 @@
   "release": "117a18",
   "approval_id": "PHASE117-OWNER-RELEASE-2026-12-15-A18",
   "released_by": "project_owner",
-  "released_at": "2026-12-15T00:56:59.159Z",
+  "released_at": "2026-12-15T01:06:45.092Z",
   "max_candidates": 15,
   "instruction": "Activate every recovered candidate in this bounded batch through the existing activate-released route. The server re-runs the same evidence evaluation, Two-Gate, duplicate and registry rules for every candidate.",
   "candidates": [
@@ -35,7 +35,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B007TK0FOA",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 16,06 bezorging 26 - 28 november. Bestel binnen 13 u 11 m. Gegevens | € 16,06 bezorging 26 - 28 november. Bestel binnen 13 u 11 m. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-16T23:35:22.119Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/4203-141-0301-genuine-stihl-air-filter.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -56,6 +56,14 @@
             "archive": "output/phase92/product_checks_amazon_de.json",
             "checked_at": "2026-11-18T16:48:58.930Z",
             "reason": "SAME_ASIN_TITLE_NAMES_EXACT_PART_NUMBER"
+          },
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T16:48:58.930Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 16,06 bezorging 26 - 28 november. Bestel binnen 13 u 11 m. Gegevens | € 16,06 bezorging 26 - 28 november. Bestel binnen 13 u 11 m. Gegevens | Bezorgen in Nederland"
           }
         ]
       },
@@ -97,7 +105,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B007TK0ESM",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 13,52 bezorging 26 - 30 november. Gegevens | € 13,52 bezorging 26 - 30 november. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-16T19:32:12.553Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -112,6 +120,14 @@
           "checked_at": "2026-11-18T20:00:11.796Z"
         },
         "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase93/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T20:00:11.796Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 13,52 bezorging 26 - 30 november. Gegevens | € 13,52 bezorging 26 - 30 november. Gegevens | Bezorgen in Nederland"
+          },
           {
             "field": "ean_gtin",
             "source": "ARCHIVE_TECHSPECS_LABEL_VALIDATED",
@@ -155,7 +171,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B01DFLHT0Y",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 15,93 bezorging 12 - 16 februari. Gegevens | € 15,93 bezorging 12 - 16 februari. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-12-03T10:09:46.929Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/5242-stihl-ts460-ts510-ts760-hatz-1b20-1b27-pre-filter.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -163,7 +179,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase104_amazon",
       "archive_path": "output/phase104_amazon/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase104_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-03T10:09:46.929Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase104_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-03T10:09:46.929Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 15,93 bezorging 12 - 16 februari. Gegevens | € 15,93 bezorging 12 - 16 februari. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -198,7 +230,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B00TS10RWS",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 15,93 bezorging 12 - 16 februari. Gegevens | € 15,93 bezorging 12 - 16 februari. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-12-03T10:09:49.975Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/5242-stihl-ts460-ts510-ts760-hatz-1b20-1b27-pre-filter.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -206,7 +238,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase104_amazon",
       "archive_path": "output/phase104_amazon/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase104_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-03T10:09:49.975Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase104_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-03T10:09:49.975Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 15,93 bezorging 12 - 16 februari. Gegevens | € 15,93 bezorging 12 - 16 februari. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -245,7 +293,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B007TK1GKC",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€15 bezorging 9 - 28 december. Gegevens | €15 bezorging 9 - 28 december. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T00:07:41.032Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/2159-stihl-ts400-air-filter-foam.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -253,7 +301,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase89",
       "archive_path": "output/phase89/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T00:07:41.032Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T00:07:41.032Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€15 bezorging 9 - 28 december. Gegevens | €15 bezorging 9 - 28 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -290,7 +354,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B098BFYBV3",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 12,08 bezorging 1 - 17 december. Gegevens | € 12,08 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T00:07:43.249Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/4226-120-0604-genuine-stihl-carburettor-c1q-s42c.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -298,7 +362,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase89",
       "archive_path": "output/phase89/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T00:07:43.249Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T00:07:43.249Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 12,08 bezorging 1 - 17 december. Gegevens | € 12,08 bezorging 1 - 17 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -334,7 +414,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B08TR75TY6",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging zaterdag, 5 december Of snelste bezorging vrijdag, 4 december | € 6,99 bezorging zaterdag, 5 december Of snelste bezorging vrijdag, 4 december | Bezorgen in Nederland",
       "shipping_checked_at": "2026-12-01T00:52:45.470Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/genuine-stihl-km100-h-carburetor-c1q-s110.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -342,7 +422,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase100_amazon",
       "archive_path": "output/phase100_amazon/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase100_amazon",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-12-01T00:52:45.470Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase100_amazon/product_checks_amazon_de.json",
+            "checked_at": "2026-12-01T00:52:45.470Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging zaterdag, 5 december Of snelste bezorging vrijdag, 4 december | € 6,99 bezorging zaterdag, 5 december Of snelste bezorging vrijdag, 4 december | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -445,7 +541,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B007TK10UI",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "GRATIS bezorging 9 - 28 december. Gegevens | GRATIS bezorging 9 - 28 december. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-16T23:51:17.250Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/1324-stihl-hs75-hs80-30-hedgetrimmer-blades.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -453,7 +549,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase89",
       "archive_path": "output/phase89/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T23:51:17.250Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T23:51:17.250Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "GRATIS bezorging 9 - 28 december. Gegevens | GRATIS bezorging 9 - 28 december. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -486,7 +598,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B007TK0WGG",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 16,08 bezorging 25 - 27 november. Bestel binnen 12 u 10 m. Gegevens | € 16,08 bezorging 25 - 27 november. Bestel binnen 12 u 10 m. Gegevens | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T17:49:08.778Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4228-140-2850-genuine-stihl-hs45-hs52-filter-housing-new-type-4228-140-2850.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -494,7 +606,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase90",
       "archive_path": "output/phase90/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase90",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T17:49:08.778Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase90/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T17:49:08.778Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 16,08 bezorging 25 - 27 november. Bestel binnen 12 u 10 m. Gegevens | € 16,08 bezorging 25 - 27 november. Bestel binnen 12 u 10 m. Gegevens | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -658,7 +786,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B083PTQ6KL",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-17T00:25:18.729Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -666,7 +794,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase89",
       "archive_path": "output/phase89/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase89",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-17T00:25:18.729Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase89/product_checks_amazon_de.json",
+            "checked_at": "2026-11-17T00:25:18.729Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -705,7 +849,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B007TK0DJC",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-18T17:13:39.044Z",
       "independent_evidence_url": null,
       "independent_evidence_scope": null,
@@ -713,7 +857,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase92",
       "archive_path": "output/phase92/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase92",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-18T17:13:39.044Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase92/product_checks_amazon_de.json",
+            "checked_at": "2026-11-18T17:13:39.044Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"
@@ -746,7 +906,7 @@
       "last_shipping_verified_de": null,
       "shipping_evidence_de": null,
       "shipping_evidence_url": "https://www.amazon.de/dp/B007TK0C84",
-      "shipping_evidence_description": null,
+      "shipping_evidence_description": "€ 6,99 bezorging maandag, 23 november | € 6,99 bezorging maandag, 23 november | Bezorgen in Nederland",
       "shipping_checked_at": "2026-11-16T18:58:56.953Z",
       "independent_evidence_url": "https://www.gardenhirespares.co.uk/st4229-708-9702-genuine-stihl-sh55-sh56-sh85-sh86-collection-bag-4229-708-9702.html",
       "independent_evidence_scope": "PART_ONLY",
@@ -754,7 +914,23 @@
       "source": "EVIDENCE_RECOVERY_ARCHIVE",
       "archive_phase": "phase88",
       "archive_path": "output/phase88/product_checks_amazon_de.json",
-      "evidence_recovery": null,
+      "evidence_recovery": {
+        "recovered_from": {
+          "phase": "phase88",
+          "marketplace": "amazon.de",
+          "checked_at": "2026-11-16T18:58:56.953Z"
+        },
+        "fields": [
+          {
+            "field": "shipping_evidence_description",
+            "source": "ARCHIVE_PRODUCT_PAGE_DELIVERY_CHECK",
+            "archive": "output/phase88/product_checks_amazon_de.json",
+            "checked_at": "2026-11-16T18:58:56.953Z",
+            "destination_context": "NL_CONFIRMED",
+            "delivery_text": "€ 6,99 bezorging maandag, 23 november | € 6,99 bezorging maandag, 23 november | Bezorgen in Nederland"
+          }
+        ]
+      },
       "priority": 10,
       "evidence_route": "AMAZON_LISTING_COMPATIBLE",
       "tier": "E"

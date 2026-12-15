@@ -135,6 +135,21 @@ test('an undated capture supplies nothing', () => {
   assert.equal(recovery.observation, null);
 });
 
+test('a candidate that already ships to NL still gets the three registry fields', () => {
+  const { root } = tempArchive([{
+    asin: 'B00BD38190',
+    title: 'Stihl maaidraad 0000 930 2247 2,4 mm x 420 m',
+    checked_at: '2026-11-18T17:05:54.388Z',
+    glowLoc: 'Nederland',
+    deliveryBlock: 'Bezorgen in Nederland'
+  }], 'phase999_d');
+  const index = buildObservationIndex({ root });
+  const recovery = recoverCandidateEvidence({ ...baseCandidate, ships_to_nl: true, delivery_status: 'SHIPS' }, index);
+  assert.ok(recovery.recovered.shipping_evidence_description, 'a description is required');
+  assert.equal(recovery.recovered.shipping_evidence_url, 'https://www.amazon.nl/dp/B00BD38190');
+  assert.equal(recovery.recovered.shipping_checked_at, '2026-11-18T17:05:54.388Z');
+});
+
 test('a conflicting part number blocks the recovered title', () => {
   const { root } = tempArchive([{
     asin: 'B00BD38190',

@@ -175,13 +175,15 @@ export function recoverCandidateEvidence(candidate = {}, index, options = {}) {
   if (scored.deliveryUsable) {
     const delivery = scored.delivery;
     const changes = [];
+    const recordedLocation = clean(check.glowLoc || check.deliveryLocation || check.delivery_location);
+    const recordedDescription = delivery.evidence
+      || clean(candidate.delivery_evidence)
+      || clean(candidate.shipping_evidence_description)
+      // A recorded delivery location is a fact of the capture, not an invented
+      // delivery promise. The wording stays neutral.
+      || (recordedLocation ? `Waargenomen bezorglocatie: ${recordedLocation}` : null);
     if (delivery.ships_to_nl === true && candidate.ships_to_nl !== true) {
-      const recordedLocation = clean(check.glowLoc || check.deliveryLocation || check.delivery_location);
-      const description = delivery.evidence
-        || candidate.delivery_evidence
-        // A recorded delivery location is a fact of the capture, not an
-        // invented delivery promise. The wording stays neutral.
-        || (recordedLocation ? `Waargenomen bezorglocatie: ${recordedLocation}` : null);
+      const description = recordedDescription;
       recovered.ships_to_nl = true;
       recovered.delivery_status = 'SHIPS';
       recovered.delivery_destination_context = delivery.destination_context || null;
@@ -200,6 +202,24 @@ export function recoverCandidateEvidence(candidate = {}, index, options = {}) {
       recovered.ships_to_de = true;
       recovered.last_shipping_verified_de = check.last_shipping_verified_de || check.checked_at || null;
       changes.push('ships_to_de');
+    }
+    // A candidate that already carries ships_to_nl from the archive reader may
+    // still lack the three fields the registry needs for a German offer. They
+    // come from this same observation, never from a guess.
+    const effectiveNl = recovered.ships_to_nl === true || candidate.ships_to_nl === true;
+    if (effectiveNl && recordedDescription) {
+      if (!clean(candidate.shipping_evidence_description) && !recovered.shipping_evidence_description) {
+        recovered.shipping_evidence_description = recordedDescription;
+        changes.push('shipping_evidence_description');
+      }
+      if (!clean(candidate.shipping_evidence_url) && !recovered.shipping_evidence_url) {
+        recovered.shipping_evidence_url = `https://www.${entry.marketplace}/dp/${candidate.asin}`;
+        changes.push('shipping_evidence_url');
+      }
+      if (!clean(candidate.shipping_checked_at) && !recovered.shipping_checked_at) {
+        recovered.shipping_checked_at = delivery.evidence_date || check.checked_at || null;
+        changes.push('shipping_checked_at');
+      }
     }
     if (changes.length > 0) {
       provenance.push({
