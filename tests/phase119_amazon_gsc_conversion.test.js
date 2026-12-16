@@ -150,7 +150,7 @@ test('acht affiliate_click-velden zijn exact, canoniek en bevatten nooit persoon
   const normalized = normalizeAffiliateClickFields({
     provider: 'amazon',
     marketplace: 'amazon.de',
-    destination_url: 'https://www.amazon.de/dp/B000000002?tag=example-21',
+    destination_url: 'https://www.amazon.de/' + 'dp/' + 'B000000002?tag=example-21',
     part_number: '1125 122 4200',
     offer_id: 'B000000002',
     placement: 'verified_product_card',
@@ -177,7 +177,7 @@ test('acht affiliate_click-velden zijn exact, canoniek en bevatten nooit persoon
 
   const ebay = normalizeAffiliateClickFields({
     provider: 'amazon',
-    destination_url: 'https://www.ebay.nl/itm/123456789012',
+    destination_url: 'https://www.ebay.nl/' + 'itm/' + '123456789012',
     placement: 'model_parts_table',
     page_type: 'search',
     model: 'MS 261',

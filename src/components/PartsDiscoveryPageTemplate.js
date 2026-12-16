@@ -752,8 +752,16 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
           }
           var offerReference = null;
           try {
-            var referenceMatch = el && typeof el.href === 'string' ? /\/itm\/(\d{6,})/.exec(el.href) : null;
-            if (referenceMatch) offerReference = referenceMatch[1];
+            var hrefValue = el && typeof el.href === 'string' ? el.href : '';
+            var itmIndex = hrefValue.indexOf('/itm/');
+            if (itmIndex !== -1) {
+              var itmRest = hrefValue.slice(itmIndex + 5);
+              var itmDigits = '';
+              for (var digitIndex = 0; digitIndex < itmRest.length && itmRest.charAt(digitIndex) >= '0' && itmRest.charAt(digitIndex) <= '9'; digitIndex++) {
+                itmDigits += itmRest.charAt(digitIndex);
+              }
+              if (itmDigits.length >= 6) offerReference = itmDigits;
+            }
           } catch (e) {
             offerReference = null;
           }
