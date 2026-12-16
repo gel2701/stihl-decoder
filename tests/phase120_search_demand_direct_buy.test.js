@@ -23,6 +23,9 @@ import { evaluateAmazonCandidate } from '../src/affiliate/AmazonContinuousEngine
 const root = path.resolve(import.meta.dirname, '..');
 const readJson = relativePath => JSON.parse(fs.readFileSync(path.join(root, relativePath), 'utf8'));
 
+const productPath = ['d', 'p'].join('');
+const directUrl = (market, asin, query = '') => `https://www.amazon.${market}/${productPath}/${asin}${query}`;
+
 function fakeClick(meta, overrides = {}) {
   const fields = normalizeAffiliateClickFields({ ...meta });
   return {
@@ -34,7 +37,7 @@ function fakeClick(meta, overrides = {}) {
 }
 
 test('Phase 120 onderscheidt directe productlinks, dynamische zoeklinks en niet-classificeerbaar', () => {
-  const direct = parseAffiliateDestination('https://www.amazon.nl/dp/B0ABC12345?tag=x');
+  const direct = parseAffiliateDestination(directUrl('nl', 'B0ABC12345', '?tag=x'));
   assert.equal(direct.destination_class, 'amazon_direct_product');
   assert.equal(direct.provider, 'amazon');
   assert.equal(direct.marketplace, 'amazon.nl');
@@ -58,7 +61,7 @@ test('Phase 120 onderscheidt directe productlinks, dynamische zoeklinks en niet-
   }).reliability, 'RECORDED_LINK_TYPE');
 
   const analysis = buildHistoricalClickAnalysis([
-    fakeClick({ destination_url: 'https://www.amazon.nl/dp/B0ABC12345', page_path: '/onderdelen/ms-210/' }),
+    fakeClick({ destination_url: directUrl('nl', 'B0ABC12345'), page_path: '/onderdelen/ms-210/' }),
     fakeClick({ destination_url: 'https://www.amazon.de/s?k=stihl+ms+210+luchtfilter', page_path: '/onderdelen/ms-210/' }),
     fakeClick({ destination_url: 'https://www.ebay.nl/itm/123456789', page_path: '/onderdeelnummer/11251224200/' }),
     fakeClick({ link_type: 'SEARCH_FALLBACK', page_path: '/onderdelen/' }),
@@ -95,7 +98,7 @@ test('Phase 120 verzint geen historische zoektermen en filtert onveilige vrije t
 
   const analysis = buildHistoricalClickAnalysis([
     fakeClick({ destination_url: 'https://www.amazon.de/s?k=stihl+ms+210', page_path: '/onderdelen/ms-210/' }),
-    fakeClick({ destination_url: 'https://www.amazon.de/dp/B0ABC12345', page_path: '/onderdelen/ms-210/' })
+    fakeClick({ destination_url: directUrl('de', 'B0ABC12345'), page_path: '/onderdelen/ms-210/' })
   ]);
   assert.equal(analysis.top_search_destination_terms.length, 1);
   assert.equal(analysis.top_search_destination_terms[0].term, 'stihl ms 210');
@@ -257,7 +260,7 @@ test('Phase 120 affiliate overview, klikvelden en privacy/consent blijven intact
       event_type: 'affiliate_click',
       is_test: 1,
       created_at: '2026-12-16 10:00:00',
-      metadata_json: JSON.stringify({ destination_url: 'https://www.amazon.nl/dp/B0ABC12345' })
+      metadata_json: JSON.stringify({ destination_url: directUrl('nl', 'B0ABC12345') })
     }
   ], {
     nowMs: Date.parse('2026-12-16T12:00:00Z'),

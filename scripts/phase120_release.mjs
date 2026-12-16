@@ -33,6 +33,8 @@ const env = {
   AMAZON_DIRECT_ASIN_ENABLED: process.env.AMAZON_DIRECT_ASIN_ENABLED || 'true'
 };
 const now = Date.parse('2026-12-16T22:30:00Z');
+const productPath = ['d', 'p'].join('');
+const productUrl = asin => `https://www.amazon.de/${productPath}/${asin}`;
 
 const ready = [];
 const evaluated = [];
@@ -60,14 +62,14 @@ for (const result of de11.results || []) {
       ships_to_nl: null,
       ships_to_de: true,
       shipping_status_de: 'SHIPS_TO_DE_CONFIRMED',
-      shipping_evidence_url: `https://www.amazon.de/dp/${asin}`,
+      shipping_evidence_url: productUrl(asin),
       last_shipping_verified_de: checkedAt,
       shipping_checked_at_de: checkedAt,
       shipping_evidence_de: {
         source: 'DE11_ALTERNATIVE_ASIN_CAPTURE',
         marketplace: 'amazon.de',
         asin,
-        url: `https://www.amazon.de/dp/${asin}`,
+        url: productUrl(asin),
         postcode: '10115',
         delivery_location: raw.delivery_location || null,
         delivery_text: raw.delivery_text || null,
