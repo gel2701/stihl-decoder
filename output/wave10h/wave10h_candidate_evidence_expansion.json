@@ -1,0 +1,174 @@
+{
+  "schema_version": "wave10h-candidate-evidence-expansion-v1",
+  "phase": "WAVE10H",
+  "generated_at": "2026-12-16T22:29:09.313Z",
+  "measured_not_activated": true,
+  "note": "New Amazon candidate rows and evidence enrichments for Agent 1. No Amazon API call, no Creators API, no matching-rule change and no activation.",
+  "policy": {
+    "amazon_creators_api_used": false,
+    "matching_policy_changed": false,
+    "two_gate_unchanged": true,
+    "missing_independent_asin_is_not_rejection": true,
+    "route_a_b_c_unchanged": true,
+    "amazon_nl_and_de_checked_separately": true,
+    "alternative_asins_preserved": true
+  },
+  "archive": {
+    "source_status": "READY",
+    "rows_read": 9023,
+    "observations_indexed": 18971,
+    "phases_indexed": 22,
+    "unique_parts": 2158,
+    "statuses": {
+      "NEEDS_EVIDENCE": 8593,
+      "REJECTED": 112,
+      "READY_FOR_ACTIVATION": 318
+    }
+  },
+  "previous_delivery": {
+    "source": "output/wave10g/wave10g_candidate_delivery.json",
+    "rows": 267,
+    "keys": 267,
+    "keys_present_in_archive": 267,
+    "replayed_alone": false,
+    "new_rows_excluding_previous": 8756
+  },
+  "new_candidates": {
+    "non_rejected_available": 8644,
+    "rejected_excluded": 112,
+    "statuses": {
+      "NEEDS_EVIDENCE": 8445,
+      "READY_FOR_ACTIVATION": 199
+    },
+    "top_reasons": [
+      [
+        "BRAND_NOT_VERIFIABLE",
+        5653
+      ],
+      [
+        "MISSING_BRAND",
+        779
+      ],
+      [
+        "TITLE_MISSING_PART_NUMBER_BODY_MENTIONS_PART",
+        616
+      ],
+      [
+        "AMBIGUOUS_MULTIPLE_PART_NUMBERS",
+        575
+      ],
+      [
+        "AMBIGUOUS_KIT_OR_ASSEMBLY",
+        340
+      ],
+      [
+        "NL_DESTINATION_NOT_EVIDENCED",
+        304
+      ],
+      [
+        "NO_DELIVERY_FACT",
+        57
+      ],
+      [
+        "Missing manufacturer MPN / stock number proof.",
+        50
+      ],
+      [
+        "LISTING_EVIDENCE_UNDATED",
+        50
+      ],
+      [
+        "TITLE_MISSING_PART_NUMBER",
+        33
+      ],
+      [
+        "DESTINATION_NOT_EVIDENCED",
+        20
+      ],
+      [
+        "PACKAGE_QUANTITY_MISMATCH",
+        13
+      ],
+      [
+        "NO_DE_OR_NL_DELIVERY_FACT",
+        8
+      ],
+      [
+        "LISTING_PRODUCT_TYPE_NOT_NAMED",
+        2
+      ]
+    ],
+    "marketplaces": {
+      "amazon.nl": 3974,
+      "amazon.de": 4670
+    },
+    "parts_observed_in_both_amazon_markets": 1379
+  },
+  "production_coverage": {
+    "available": true,
+    "generated_at": "2026-12-16T22:29:20.991Z",
+    "error": null,
+    "counts": {
+      "unique_parts": 7546,
+      "amazon_active_offers": 3596,
+      "ebay_active_offers": 13654
+    }
+  },
+  "evidence_sources": {
+    "knowledge_bank_access": {
+      "status": "ACCESS_UNAVAILABLE",
+      "reason": "WINDOWS_PATH_NOT_MOUNTED",
+      "required_location": "C:\\Users\\GelliusSnippe\\.agents\\stihl-knowledge-bank",
+      "cloud_repository": "gel2701/stihl-knowledge-bank-derived",
+      "prior_verified_run": {
+        "run_id": "49409200743",
+        "status": "READY",
+        "evidence_records": 4749,
+        "oem_numbers": 151,
+        "models": 302,
+        "gtins": 0
+      },
+      "supplemental_file": "data/knowledge_bank_supplemental.json",
+      "supplemental_import_version": "wave8j-knowledge-v2",
+      "supplemental_documentary_fitments": 279
+    },
+    "newly_measured_on_new_candidates": {
+      "documentary_fitment_parts": 29,
+      "documentary_fitment_rows": 186,
+      "official_document_parts": 53,
+      "supersession_parts": 58,
+      "supersession_links": 58,
+      "fitment_model_parts": 8422,
+      "fitment_evidence_parts": 8422,
+      "fitment_evidence_observations": 200663,
+      "same_asin_recovered_rows": 5570,
+      "rows_with_any_enrichment": 8600,
+      "rows_with_part_identity_evidence": 8427
+    },
+    "source_counts": {
+      "fitment_shard_rows": 181394,
+      "fitment_observation_rows": 218639,
+      "documentary_fitment_rows": 60,
+      "official_document_parts": 21,
+      "supersession_parts": 48
+    },
+    "official_document_parts_available": 21,
+    "fitment_evidence_rows_read": 218639,
+    "fitment_shard_rows_read": 181394
+  },
+  "delivery": {
+    "file": "output/wave10h/wave10h_candidate_delivery.json",
+    "rows_available": 8644,
+    "rows_delivered": 500,
+    "rows_capped": true,
+    "same_267_only": false,
+    "statuses": {
+      "NEEDS_EVIDENCE": 301,
+      "READY_FOR_ACTIVATION": 199
+    },
+    "marketplaces": {
+      "amazon.de": 402,
+      "amazon.nl": 98
+    }
+  }
+}
