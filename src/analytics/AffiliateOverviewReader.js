@@ -48,9 +48,30 @@ export async function readAffiliateClickEvents(limit = 100000) {
   }
 }
 
+export async function readOnSiteSearchEvents(limit = 100000) {
+  const db = getDatabaseConnection();
+  const dbHealth = getDatabaseHealthSnapshot();
+  if (!db || (!dbHealth.analyticsSchemaReady && !dbHealth.connected) || typeof db.all !== 'function') {
+    return [];
+  }
+  try {
+    const rows = await new Promise(resolve => {
+      db.all(
+        `SELECT event_type, model_slug, page_path, metadata_json, is_test, created_at FROM analytics_events WHERE event_type IN ('parts_search_results', 'parts_search_no_results', 'part_search') ORDER BY id DESC LIMIT ${Math.max(1, Math.min(100000, Number(limit) || 100000))}`,
+        [],
+        (err, result) => resolve(err || !Array.isArray(result) ? null : result)
+      );
+    });
+    return Array.isArray(rows) ? rows : [];
+  } catch {
+    return [];
+  }
+}
+
 export async function getAffiliateOverview(options = {}) {
   const nowMs = Number.isFinite(Number(options.nowMs)) ? Number(options.nowMs) : Date.now();
   const rows = Array.isArray(options.rows) ? options.rows : await readAffiliateClickEvents();
+  const searchRows = Array.isArray(options.searchRows) ? options.searchRows : await readOnSiteSearchEvents();
   const commissionSummary = options.commissionSummary || summarizeCommissionLedger({
     ledgerPath: options.commissionLedgerPath || getCommissionLedgerPath(),
     visitorsByWindow: {},
@@ -63,6 +84,7 @@ export async function getAffiliateOverview(options = {}) {
     ...options,
     nowMs,
     commissionSummary,
-    gscPriority
+    gscPriority,
+    searchRows
   });
 }

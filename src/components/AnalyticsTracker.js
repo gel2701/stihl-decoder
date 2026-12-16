@@ -90,6 +90,8 @@ export const WHITELISTED_METADATA_KEYS = [
   'has_model_filter',
   'search_query_normalized',
   'matched_model',
+  'matched_part_numbers',
+  'direct_buy_available',
   'section_context',
   'wave_identifier',
   'placement',
