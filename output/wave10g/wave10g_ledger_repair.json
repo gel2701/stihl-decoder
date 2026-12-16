@@ -1,0 +1,95 @@
+{
+  "schema_version": "wave10g-ledger-repair-v1",
+  "generated_at": "2026-12-16T20:10:00.000Z",
+  "root_cause": "scripts/record_ebay_daily_run_outcome.mjs used Number(null) === 0 in numeric(); DailyRunLedger did the same. Missing live-api-calls/offers-before/offers-after became 0, and stale report files were not rejected by run id.",
+  "repairs": [
+    {
+      "run_id": "49471812522",
+      "window_start_utc": "2026-12-14T08:00:00.000Z",
+      "old": {
+        "outcome": "RELEASE_PENDING",
+        "live_api_calls": 0,
+        "active_offers_before": 0,
+        "active_offers_after": 0,
+        "new_active_offers": 0,
+        "pr_number": null
+      },
+      "new": {
+        "outcome": "COMMERCIAL_RUN_COMPLETED",
+        "live_api_calls": 206,
+        "active_offers_before": 11066,
+        "active_offers_after": 11070,
+        "new_active_offers": 4,
+        "first_nl_buyable_parts_added": 6,
+        "first_de_buyable_parts_added": 0,
+        "shipping_proof_improvements": 11,
+        "publication_status": "PUBLISHED",
+        "pr_number": 415
+      },
+      "evidence": [
+        "Run 49471812522 report: execution.api_calls=206, ebay_before.total=11066, ebay_after.total=11070, first_nl=6, first_de=0",
+        "Report shipping: ebay_nl_confirmed_to_de_new=5, ebay_de_direct_confirmed_to_de_new=0, ebay_de_confirmed_to_nl_new=6",
+        "PR #415 merged into main before commit 0717d74",
+        "first_any_buyable_parts_added left null: the run report does not state unique new buyable parts"
+      ]
+    },
+    {
+      "run_id": "49531941434",
+      "window_start_utc": "2026-12-15T08:00:00.000Z",
+      "old": {
+        "outcome": "COMMERCIAL_RUN_COMPLETED_NO_NEW_OFFERS",
+        "live_api_calls": 0,
+        "active_offers_before": 0,
+        "active_offers_after": 0,
+        "pr_number": null
+      },
+      "new": {
+        "outcome": "COMMERCIAL_RUN_COMPLETED_NO_NEW_OFFERS",
+        "live_api_calls": 200,
+        "active_offers_before": 11070,
+        "active_offers_after": 11070,
+        "new_active_offers": 0,
+        "first_nl_buyable_parts_added": 0,
+        "first_de_buyable_parts_added": 0,
+        "shipping_proof_improvements": 0,
+        "publication_status": "PUBLISHED",
+        "pr_number": 416
+      },
+      "evidence": [
+        "Run 49531941434 report: execution.api_calls=200, ebay_before.total=11070, ebay_after.total=11070, first_nl=0, first_de=0",
+        "PR #416 merged into main before commit 0717d74"
+      ]
+    },
+    {
+      "run_id": "49762441046",
+      "window_start_utc": "2026-12-16T08:00:00.000Z",
+      "old": {
+        "outcome": "COMMERCIAL_RUN_COMPLETED_NO_NEW_OFFERS",
+        "live_api_calls": 0,
+        "active_offers_before": 0,
+        "active_offers_after": 0,
+        "pr_number": null
+      },
+      "new": {
+        "outcome": "COMMERCIAL_RUN_COMPLETED_NO_NEW_OFFERS",
+        "live_api_calls": 200,
+        "active_offers_before": 11070,
+        "active_offers_after": 11070,
+        "new_active_offers": 0,
+        "first_nl_buyable_parts_added": 0,
+        "first_de_buyable_parts_added": 0,
+        "shipping_proof_improvements": 0,
+        "publication_status": "PUBLISHED",
+        "pr_number": 417,
+        "event_name": "workflow_dispatch",
+        "actual_trigger": "GITHUB_WATCHDOG",
+        "trigger_evidence": "Watchdog run 49762369209 (event schedule, 2026-12-16T09:18:30Z) logged reason NO_RUN_IN_WINDOW and dispatched=true; daily run started 09:18:54Z with triggering_actor github-actions[bot]. Render dispatcher was disabled (DISPATCHER_DISABLED)."
+      },
+      "evidence": [
+        "Run 49762441046 report: execution.api_calls=200, ebay_before.total=11070, ebay_after.total=11070, first_buy_queue_ranked_parts=1500, matched=0",
+        "PR #417 squash-merged as commit 0717d74; Render deployed 0717d74",
+        "Production eBay store active total was 13654 at 2026-12-16T19:32Z; repo ebay_offers.json active total is 11070"
+      ]
+    }
+  ]
+}

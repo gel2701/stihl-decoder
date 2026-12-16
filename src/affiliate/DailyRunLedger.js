@@ -116,6 +116,19 @@ export function loadDailyRunLedger(filePath = getDailyRunLedgerPath()) {
   }
 }
 
+/**
+ * Wave 10G: null-safe numeric conversion. Missing, empty or non-numeric values
+ * stay `null`; they are never converted to 0. `Number(null) === 0` was the
+ * root cause of the ledger storing `live_api_calls: 0` while a run used 200
+ * API calls.
+ */
+export function toNullableNumber(value) {
+  if (value === null || value === undefined || typeof value === 'boolean') return null;
+  if (typeof value === 'string' && value.trim() === '') return null;
+  const numeric = Number(value);
+  return Number.isFinite(numeric) ? numeric : null;
+}
+
 function normaliseLedger(input) {
   if (Array.isArray(input)) return input;
   if (input && Array.isArray(input.records)) return input.records;
@@ -134,7 +147,22 @@ export function findDailyRunOutcome(ledger, windowStartUtc) {
   if (!window) return null;
   const matches = normaliseLedger(ledger).filter(record => record && record.window_start_utc === window);
   if (matches.length === 0) return null;
-  return matches.slice().sort((a, b) => Date.parse(b.recorded_at || '') - Date.parse(a.recorded_at || ''))[0];
+  // A later audit/recovery-only invocation must never hide an already recorded
+  // commercial completion or pending publication in the same window.
+  const priority = (outcome) => {
+    if (outcome === EBAY_DAILY_RUN_OUTCOMES.COMMERCIAL_RUN_COMPLETED
+      || outcome === EBAY_DAILY_RUN_OUTCOMES.COMMERCIAL_RUN_COMPLETED_NO_NEW_OFFERS) return 5;
+    if (outcome === EBAY_DAILY_RUN_OUTCOMES.RELEASE_PENDING
+      || outcome === EBAY_DAILY_RUN_OUTCOMES.PUBLICATION_FAILED) return 4;
+    if (outcome === EBAY_DAILY_RUN_OUTCOMES.FAILED) return 3;
+    if (outcome === EBAY_DAILY_RUN_OUTCOMES.RECOVERY_ONLY) return 2;
+    return 1;
+  };
+  return matches.slice().sort((a, b) => {
+    const diff = priority(b.outcome) - priority(a.outcome);
+    if (diff !== 0) return diff;
+    return Date.parse(b.recorded_at || '') - Date.parse(a.recorded_at || '');
+  })[0];
 }
 
 /**
@@ -166,22 +194,43 @@ export function recordDailyRunOutcome({
   const ledger = loadDailyRunLedger(filePath);
   const runKey = runId != null && String(runId).trim() !== '' ? String(runId).trim() : null;
 
+  const previous = ledger.records.find(entry => entry
+    && entry.window_start_utc === windowStart
+    && runKey != null
+    && String(entry.run_id ?? '') === runKey) || null;
+  const numberField = (key) => {
+    const current = toNullableNumber(details[key]);
+    return current !== null ? current : toNullableNumber(previous?.[key]);
+  };
+  const stringField = (key) => {
+    if (details[key] != null && String(details[key]).trim() !== '') return String(details[key]);
+    if (previous?.[key] != null && String(previous[key]).trim() !== '') return String(previous[key]);
+    return null;
+  };
+
   const record = {
     window_start_utc: windowStart,
     run_id: runKey,
     outcome,
-    recorded_at: nowDate.toISOString(),
-    live_api_calls: Number.isFinite(Number(details.live_api_calls)) ? Number(details.live_api_calls) : null,
-    active_offers_before: Number.isFinite(Number(details.active_offers_before)) ? Number(details.active_offers_before) : null,
-    active_offers_after: Number.isFinite(Number(details.active_offers_after)) ? Number(details.active_offers_after) : null,
-    new_active_offers: Number.isFinite(Number(details.new_active_offers)) ? Number(details.new_active_offers) : null,
-    first_nl_buyable_parts_added: Number.isFinite(Number(details.first_nl_buyable_parts_added)) ? Number(details.first_nl_buyable_parts_added) : null,
-    first_de_buyable_parts_added: Number.isFinite(Number(details.first_de_buyable_parts_added)) ? Number(details.first_de_buyable_parts_added) : null,
-    mode: details.mode || null,
-    reason: details.reason || null,
-    branch: details.branch || null,
-    pr_number: details.pr_number || null,
-    event_name: details.event_name || null
+    recorded_at: previous?.recorded_at || nowDate.toISOString(),
+    updated_at: nowDate.toISOString(),
+    live_api_calls: numberField('live_api_calls'),
+    active_offers_before: numberField('active_offers_before'),
+    active_offers_after: numberField('active_offers_after'),
+    new_active_offers: numberField('new_active_offers'),
+    first_nl_buyable_parts_added: numberField('first_nl_buyable_parts_added'),
+    first_de_buyable_parts_added: numberField('first_de_buyable_parts_added'),
+    first_any_buyable_parts_added: numberField('first_any_buyable_parts_added'),
+    shipping_proof_improvements: numberField('shipping_proof_improvements'),
+    shipping_confirmations_nl_to_de: numberField('shipping_confirmations_nl_to_de'),
+    shipping_confirmations_de_to_nl: numberField('shipping_confirmations_de_to_nl'),
+    discovery_status: stringField('discovery_status'),
+    publication_status: stringField('publication_status'),
+    mode: details.mode != null && String(details.mode).trim() !== '' ? String(details.mode) : (previous?.mode || null),
+    reason: details.reason != null && String(details.reason).trim() !== '' ? String(details.reason) : (previous?.reason || null),
+    branch: details.branch != null && String(details.branch).trim() !== '' ? String(details.branch) : (previous?.branch || null),
+    pr_number: details.pr_number != null && String(details.pr_number).trim() !== '' ? details.pr_number : (previous?.pr_number ?? null),
+    event_name: details.event_name != null && String(details.event_name).trim() !== '' ? String(details.event_name) : (previous?.event_name || null)
   };
 
   const records = ledger.records.filter(entry => {

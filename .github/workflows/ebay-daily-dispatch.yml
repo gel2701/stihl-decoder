@@ -33,6 +33,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GITHUB_REPOSITORY: ${{ github.repository }}
       WATCHDOG_EVENT_NAME: ${{ github.event_name }}
+      EBAY_DAILY_DISPATCH_STATE_PATH: ${{ github.workspace }}/.dispatch-state/ebay_daily_dispatcher_state.json
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -44,6 +45,14 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+
+      - name: Restore persistent dispatch state
+        uses: actions/cache@v4
+        with:
+          path: .dispatch-state
+          key: ebay-daily-dispatch-state-${{ github.run_id }}
+          restore-keys: |
+            ebay-daily-dispatch-state-
 
       - name: Decide and dispatch the daily eBay run
         run: node scripts/ebay_daily_dispatch_watchdog.mjs
