@@ -329,6 +329,8 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
                 partNumber: exactMatchResult.part_number,
                 sectionContext: exactMatchResult.diagram_section || '',
                 trackingMode: 'handleAffiliateClick',
+                pageType: 'search',
+                placementMode: 'listing',
                 compact: false,
                 align: 'start'
               }
@@ -495,6 +497,8 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
                     partNumber: p.part_number,
                     sectionContext: safeSec || '',
                     trackingMode: 'handleAffiliateClick',
+                    pageType: 'search',
+                    placementMode: 'listing',
                     compact: false,
                     align: 'start'
                   }
@@ -557,6 +561,8 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
                           partNumber: p.part_number,
                           sectionContext: p.diagram_section || '',
                           trackingMode: 'handleAffiliateClick',
+                          pageType: 'search',
+                          placementMode: 'listing',
                           compact: true,
                           align: 'end'
                         }
@@ -744,11 +750,21 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
             el.dataset.clickedRecently = '1';
             setTimeout(function() { el.dataset.clickedRecently = '0'; }, 1200);
           }
+          var offerReference = null;
+          try {
+            var referenceMatch = el && typeof el.href === 'string' ? /\/itm\/(\d{6,})/.exec(el.href) : null;
+            if (referenceMatch) offerReference = referenceMatch[1];
+          } catch (e) {
+            offerReference = null;
+          }
           var isTest = window.location.search.indexOf('test=1') !== -1 || Boolean(data && data.is_test);
           var offerPosition = (data && data.offer_position != null) ? Number(data.offer_position) : null;
           var linkType = (data && data.link_type) || ((data && data.offer_type === 'SEARCH_LINK') ? ('SEARCH_' + 'FALLBACK') : 'DIRECT_OFFER');
           var isGenuineOem = (data && typeof data.is_genuine_oem === 'boolean') ? data.is_genuine_oem : (data && data.condition === 'ORIGINAL' ? true : null);
           var packageClass = (data && data.package_class) || null;
+          var offerId = (data && (data.offer_id || data.asin_if_known)) || offerReference || null;
+          var productClass = (data && data.product_class) || null;
+          var pageType = (data && data.page_type) || 'search';
           var eventId = 'aff_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
           var payload = JSON.stringify({
             event_id: eventId,
@@ -769,6 +785,10 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
             section_context: data.section_context || null,
             model: data.model || null,
             page_path: window.location.pathname,
+            offer_id: offerId,
+            placement: (data && data.placement) || 'listing',
+            product_class: productClass,
+            page_type: pageType,
             is_test: isTest ? 1 : 0
           });
           if (window.__stihlTestMode !== true && typeof window.gtag === 'function') {
