@@ -181,28 +181,28 @@ De nieuwe toewijzing is een berekend repositoryresultaat; de eerstvolgende echte
 |---|---|
 | Branch | `freebuff/3bf727302c64121fb383f69f` |
 | Gewijzigde bestanden | `src/affiliate/CommercialSearchQueues.js` (nieuw), `src/affiliate/DailyRunLedger.js`, `src/affiliate/EbayDispatchWatchdog.js`, `src/affiliate/EbayDailyDispatcher.js`, `src/affiliate/WorkflowCoordinator.js`, `scripts/dual_market_affiliate_expansion.mjs`, `scripts/record_ebay_daily_run_outcome.mjs`, `scripts/ebay_daily_dispatch_watchdog.mjs`, `.github/workflows/dual-market-expansion.yml`, `.github/workflows/ebay-daily-dispatch.yml`, `tests/wave10g_commercial_growth.test.js` (nieuw), `tests/wave10e_ebay_daily_dispatcher.test.js`, `tests/wave10f_dispatcher_acceptance.test.js`, `data/affiliate/ebay_daily_run_ledger.json`, `output/dual-market/EBAY_DAILY_RUN_OUTCOME.json`, `output/dual-market/COMMERCIAL_SEARCH_QUEUES.json` (nieuw), `output/wave10g/*` (nieuw), `docs/AGENT_COORDINATION.md`, dit rapport |
-| Release | PR-nummer en squash-SHA worden na merge geregistreerd |
-| Productie | Na merge gecontroleerd en bijgewerkt in de registratie |
+| Release | PR #419, head `170c0faf7147a859e74ca06629ef95de33296aec`; squash-merge `2c51911adc8a8520a6956955abc9ce16d1ea320b`; CI groen (10 checks: `quality-gate`, 6/6 `node-contract-shards`, `node-contract-tests`, `trust-audit`, `browser-e2e`); geen bypass |
+| Productie | 2026-12-16 20:51Z: `/api/version` = `2c51911adc8a8520a6956955abc9ce16d1ea320b`; `/database-monitor/` HTTP 200 met dispatcherblok; monitor toont herstelde ledger `live_api_calls: 200` |
 
 ### 8.3 Productiestand vóór en na deployment
 
 Baseline vóór deployment: **2026-12-16 20:02Z**, productiecommit `0717d74cfd382f5e4b8be063a6b2993b7b8c1f5f`.
 
-| Meetpunt | Vóór (20:02Z, `0717d74`) | Na deployment | Verschil | Toelichting |
+| Meetpunt | Vóór (20:02Z, `0717d74`) | Na deployment (20:51Z, `2c51911`) | Verschil | Toelichting |
 |---|---:|---:|---:|---|
-| eBay ACTIVE-aanbiedingen (productiestore) | 13.654 | nog te meten | — | productiestore bevat meer dan de repositorystore (11.070) |
-| eBay ACTIVE-aanbiedingen (repository) | 11.070 | nog te meten | — | geen nieuwe dagrun in dit venster |
-| Amazon ACTIVE-aanbiedingen | 3.596 (NL 1.638 / DE 1.958) | nog te meten | — | geen Agent 1-release in deze wave |
-| Unieke koopbare onderdelen NL | 7.546 | nog te meten | — | productie |
-| Unieke koopbare onderdelen DE | 3.755 | nog te meten | — | productie |
-| Unieke koopbare onderdelen gecombineerd | 7.546 (NL-only 3.791, DE-only 0) | nog te meten | — | productie |
+| eBay ACTIVE-aanbiedingen (productiestore) | 13.654 | 13.654 | 0 | geen nieuwe dagrun in dit venster |
+| eBay ACTIVE-aanbiedingen (repository) | 11.070 | 11.070 | 0 | geen nieuwe dagrun in dit venster |
+| Amazon ACTIVE-aanbiedingen | 3.596 (NL 1.638 / DE 1.958) | 3.596 (NL 1.638 / DE 1.958) | 0 | geen Agent 1-activatie in deze periode |
+| Unieke koopbare onderdelen NL | 7.546 | 7.546 | 0 | productie |
+| Unieke koopbare onderdelen DE | 3.755 | 3.755 | 0 | productie |
+| Unieke koopbare onderdelen gecombineerd | 7.546 (NL-only 3.791, DE-only 0) | 7.546 (NL-only 3.791, DE-only 0) | 0 | productie |
 | Nieuwe eerste kooplinks NL / DE door Agent 2 | 0 / 0 | 0 / 0 (geen run) | 0 | geen extra batch in verwerkt venster |
 | Nieuwe unieke koopbare onderdelen door Agent 2 | 0 | 0 | 0 | niet claimen zonder live run |
-| GSC-prioriteitsonderdelen zonder kooplink (productie) | 765 (364 P1; 79 onderhoud/reparatie) | nog te meten | — | berekend uit productie-buyable en repository-fitments |
-| Activiteit laatste venster in monitor | `COMMERCIAL_RUN_COMPLETED_NO_NEW_OFFERS`, `live_api_calls: 0` | verwacht `live_api_calls: 200` | monitorcorrectie | ledgerreparatie; na deploy verifiëren |
-| Render-dispatcher | `disabled` (`DISPATCHER_DISABLED`) | nog te meten | — | eigenaarconfiguratie ontbreekt |
+| GSC-prioriteitsonderdelen zonder kooplink (productie) | 765 (364 P1; 79 onderhoud/reparatie) | 765 (364 P1; 79 onderhoud/reparatie) | 0 | berekend uit productie-buyable en repository-fitments |
+| Activiteit laatste venster in monitor | `COMMERCIAL_RUN_COMPLETED_NO_NEW_OFFERS`, `live_api_calls: 0` | `live_api_calls: 200` | **monitorcorrectie bevestigd** | herstelde ledger zichtbaar in productie |
+| Render-dispatcher | `disabled` (`DISPATCHER_DISABLED`) | `disabled` (`DISPATCHER_DISABLED`) | 0 | eigenaarconfiguratie ontbreekt nog |
 
-Na deployment wordt gecontroleerd: `/api/version` (nieuwe commit), `/api/database-monitor/coverage.json` (monitor met gecorrigeerde ledger `live_api_calls: 200`, ongewijzigde dekking, dispatcherstatus), `/api/database-monitor/buyable-parts.json` en `/database-monitor/` (HTTP 200). De definitieve nameting en releasegegevens worden in de follow-up registratie in `docs/AGENT_COORDINATION.md` vastgelegd.
+Na deployment gecontroleerd op 2026-12-16 20:51-20:53Z: `/api/version` = `2c51911adc8a8520a6956955abc9ce16d1ea320b` (deployed_at `2026-12-16T20:51:30.300Z`), `/api/database-monitor/coverage.json` met de gecorrigeerde ledger (`last_successful_commercial_batch.live_api_calls: 200`, `outcome: COMMERCIAL_RUN_COMPLETED_NO_NEW_OFFERS`, ongewijzigde dekking), `/api/database-monitor/buyable-parts.json` (7.546 uniek; 13.654 eBay / 3.596 Amazon ACTIVE), `/database-monitor/` HTTP 200 met `data-ebay-dispatcher`, en de onderdeelpagina's `/onderdeelnummer/00009302247/` en `/de/ersatzteil/00009302247/` beide HTTP 200 met Amazon- en eBay-kooplinks. Tijdens de CI van Wave 10G heeft Agent 1 Fase 119 gemerged (#418 productiecommit `9676523`, #420 rapport); het rapport meldt 0 nieuwe ASIN's, 0 nieuwe ACTIVE-aanbiedingen en 0 nieuwe eerste koopmogelijkheden, dus de commerciële nulmeting blijft gelijk. Wave 10G is op `main` squashed als `2c51911` en gedekt door de groene CI van 10 checks.
 
 ---
 
