@@ -1,6 +1,6 @@
 {
   "schema_version": "dual-market-expansion-v1",
-  "generated_at": "2026-12-16T22:34:20.311Z",
+  "generated_at": "2026-12-16T22:46:39.279Z",
   "mode": "PLAN_AND_AUDIT_ONLY",
   "postcodes": {
     "NL": "1017AB",
@@ -71,42 +71,40 @@
     "candidate_evidence_enrichments": 0,
     "search_phase_budgets": {},
     "commercial_search_queues": {
-      "generated_at": "2026-12-16T22:34:20.311Z",
+      "generated_at": "2026-12-16T22:46:39.279Z",
       "cooldown_days": 3,
       "queue_totals": {
         "NO_BUY_LINK": 10934,
-        "NO_NL_LINK": 626,
-        "NO_DE_LINK": 2671,
+        "NO_NL_LINK": 0,
+        "NO_DE_LINK": 3534,
         "CANDIDATE_MISSING_EVIDENCE": 1132,
-        "EXTRA_OFFER": 4032
+        "EXTRA_OFFER": 3755
       },
       "skipped_recently_covered": {
         "NO_BUY_LINK": 0,
         "NO_NL_LINK": 0,
-        "NO_DE_LINK": 217,
+        "NO_DE_LINK": 257,
         "CANDIDATE_MISSING_EVIDENCE": 0,
         "EXTRA_OFFER": 0
       },
       "production_coverage": {
         "reliable": true,
-        "nl_parts": 5887,
-        "de_parts": 4658,
+        "nl_parts": 7546,
+        "de_parts": 3755,
         "unique_parts": 7546,
         "market_counts": {
-          "amazon.de": 1847,
-          "ebay.de": 3180,
-          "ebay.nl": 4618,
-          "amazon.nl": 1620
+          "nl": 7546,
+          "de": 3755
         }
       },
       "coverage_counts": {
-        "nl_buyable_parts": 6920,
-        "de_buyable_parts": 4658,
+        "nl_buyable_parts": 7546,
+        "de_buyable_parts": 3755,
         "repo_offer_nl_parts": 5510,
         "repo_offer_de_parts": 3755,
         "production_coverage_reliable": true,
-        "production_nl_parts": 5887,
-        "production_de_parts": 4658,
+        "production_nl_parts": 7546,
+        "production_de_parts": 3755,
         "no_buy_link_parts": 10934,
         "amazon_nl_parts": 3446,
         "candidate_parts": 1132
@@ -148,51 +146,26 @@
           ]
         },
         "NO_NL_LINK": {
-          "queued": 626,
-          "included": 626,
+          "queued": 0,
+          "included": 0,
           "skipped_recently_covered": 0,
-          "gsc_priority_parts": 35,
-          "maintenance_parts": 9,
-          "repair_parts": 21,
-          "top_parts": [
-            "00008946301",
-            "11296407105",
-            "11410071004",
-            "11410202910",
-            "11410211102",
-            "11411459002",
-            "11414300620",
-            "11417901700",
-            "11419671502",
-            "11454301000",
-            "11454403003",
-            "11457901027",
-            "11457901050",
-            "11457908303",
-            "11457909101",
-            "11457909901",
-            "11457909902",
-            "11416641002",
-            "11411605502",
-            "42820071600",
-            "42827088701",
-            "11297916101",
-            "42827016300",
-            "42827086340",
-            "42827086370"
-          ]
+          "gsc_priority_parts": 0,
+          "maintenance_parts": 0,
+          "repair_parts": 0,
+          "top_parts": []
         },
         "NO_DE_LINK": {
-          "queued": 2671,
-          "included": 2671,
-          "skipped_recently_covered": 217,
-          "gsc_priority_parts": 627,
-          "maintenance_parts": 39,
-          "repair_parts": 162,
+          "queued": 3534,
+          "included": 3534,
+          "skipped_recently_covered": 257,
+          "gsc_priority_parts": 701,
+          "maintenance_parts": 56,
+          "repair_parts": 202,
           "top_parts": [
             "41341237500",
             "11293500853",
             "11230802115",
+            "11237901022",
             "42820200203",
             "42820212503",
             "11230212500",
@@ -202,6 +175,7 @@
             "41801214800",
             "41801290901",
             "41801290903",
+            "11211623201",
             "41800380801",
             "11211623000",
             "42821229000",
@@ -212,9 +186,7 @@
             "42291214700",
             "41801226200",
             "11231210800",
-            "42291290901",
-            "41321226600",
-            "41371218600"
+            "42291290901"
           ]
         },
         "CANDIDATE_MISSING_EVIDENCE": {
@@ -253,12 +225,12 @@
           ]
         },
         "EXTRA_OFFER": {
-          "queued": 4032,
-          "included": 4032,
+          "queued": 3755,
+          "included": 3755,
           "skipped_recently_covered": 0,
-          "gsc_priority_parts": 1609,
-          "maintenance_parts": 117,
-          "repair_parts": 311,
+          "gsc_priority_parts": 1565,
+          "maintenance_parts": 108,
+          "repair_parts": 291,
           "top_parts": [
             "11400074101",
             "11296401702",
@@ -274,7 +246,6 @@
             "41141491205",
             "00003500900",
             "90223130680",
-            "90754784159",
             "07838302000",
             "00003503502",
             "92162610700",
@@ -284,7 +255,8 @@
             "11453500811",
             "11290802105",
             "11297901015",
-            "11297901018"
+            "11297901018",
+            "11230203033"
           ]
         }
       }
@@ -296,7 +268,7 @@
       "available": true,
       "reliable": true,
       "source": "PRODUCTION_SNAPSHOT",
-      "generated_at": "2026-12-16T22:34:25.335Z",
+      "generated_at": "2026-12-16T22:46:44.161Z",
       "age_hours": 0,
       "reasons": [],
       "counts": {
@@ -310,15 +282,15 @@
       "error": null,
       "production_coverage": {
         "unique_parts": 7546,
-        "nl_parts": 5887,
-        "de_parts": 4658,
+        "nl_parts": 7546,
+        "de_parts": 3755,
         "by_marketplace": {
           "amazon.de": 1847,
           "ebay.de": 3180,
           "ebay.nl": 4618,
           "amazon.nl": 1620
         },
-        "delivery_market_aware": false,
+        "delivery_market_aware": true,
         "ebay_parts": 6073,
         "amazon_parts": 2180
       }

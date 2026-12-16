@@ -41,21 +41,21 @@ De productiebuyablesnapshot (`/api/database-monitor/buyable-parts.json`, opgebou
 - `buildCommercialSearchQueues()` gebruikt het leveringsveld (of de fallback) om `NO_BUY_LINK`, `NO_NL_LINK`, `NO_DE_LINK`, `CANDIDATE_MISSING_EVIDENCE` en `EXTRA_OFFER` opnieuw in te delen. Reeds koopbare onderdelen worden naar `EXTRA_OFFER` verplaatst; voor reeds gedekte markten worden geen zoekopdrachten uitgevoerd.
 - `classifyProductionClaim()` beoordeelt eerste NL- en DE-claims apart op basis van de leveringsdekking. Bij ontbrekende of onbetrouwbare snapshot (`available !== true`, verlopen, leeg of tegenstrijdig) worden geen eerste-koopclaims bewezen en blijven de bijbehorende tellers `null`.
 
-### 3.3 Gemeten dekking vóór deployment
+### 3.3 Gemeten dekking na deployment
 
-Productiebuyablesnapshot op 2026-12-16 22:31 UTC (productiecommit `e07ed76`, dus nog zonder het nieuwe leveringsveld): 7.546 unieke koopbare onderdelen, 13.654 eBay- en 3.596 Amazon-aanbiedingen. De providerkaart noemt 5.887 `nl`- en 4.658 `de`-onderdelen; de productie-totalen uit `market_breakdown` zijn 7.546 NL en 3.755 DE (inclusief cross-border). Juist dat verschil maakte het nieuwe leveringsveld nodig.
+Productiebuyablesnapshot na deployment van Wave 10H op 2026-12-16 22:46 UTC (productiecommit `2db8fb5a2353f581477346fb6727567d640b6c9e`, Render-deployment 22:46:20Z): 7.546 unieke koopbare onderdelen, 13.654 eBay- en 3.596 Amazon-aanbiedingen. Het nieuwe veld `delivery_markets_by_part` bevat 7.546 onderdelen met `nl` en 3.755 met `de`, exact gelijk aan `nl_unique_parts_count` en `de_unique_parts_count` (inclusief cross-border). De providerkaart noemt 5.887 `nl`- en 4.658 `de`-onderdelen; juist dat verschil maakte het leveringsveld nodig.
 
-De niet-live wachtrijrun vóór deployment (tegen de oude snapshot zonder leveringsveld) laat zien dat de productie-first classificatie werkt, maar nog op de providerkaart terugvalt:
+De niet-live wachtrijrun ná deployment (tegen de nieuwe productiesnapshot, `generatedAt` 22:46:44Z, `reliable: true`, `delivery_market_aware: true`) levert:
 
-| Wachtrij | Vóór deployment (fallback providerkaart) | Verwachte indeling na deployment (leveringskaart) |
+| Wachtrij | Vóór deployment (fallback providerkaart) | Na deployment (leveringskaart, gemeten) |
 |---|---:|---:|
 | `NO_BUY_LINK` | 10.934 | 10.934 |
 | `NO_NL_LINK` | 626 | 0 (productie-DE-only is 0) |
-| `NO_DE_LINK` | 2.671 (217 recent overgeslagen) | 3.791 |
+| `NO_DE_LINK` | 2.671 (217 recent overgeslagen) | 3.534 (257 recent overgeslagen; totaal DE-gat 3.791) |
 | `CANDIDATE_MISSING_EVIDENCE` | 1.132 | 1.132 |
 | `EXTRA_OFFER` | 4.032 | 3.755 |
 
-De leveringskaart is lokaal gecontroleerd: de lokale snapshot leverde `delivery_markets_by_part` met 5.512 NL- en 3.755 DE-onderdelen, gelijk aan `nl_unique_parts_count`/`de_unique_parts_count`. Na de Render-deployment wordt de niet-live wachtrijrun opnieuw uitgevoerd en worden de werkelijke productiecijfers bijgewerkt.
+De leveringskaart is lokaal gecontroleerd (5.512 NL / 3.755 DE) en in productie bevestigd (7.546 NL / 3.755 DE). De productie-first classificatie gebruikt nu de werkelijke leveringsdekking; `NO_DE_LINK` bevat alleen de 3.534 onderdelen die nog niet recent zijn onderzocht.
 
 ---
 
@@ -156,16 +156,16 @@ Bewezen live groei in deze wave is op dit moment **0**; er zijn geen theoretisch
 | Onderdeel | Waarde |
 |---|---|
 | Branch | `freebuff/3bf727302c64121fb383f69f` |
-| Release-PR | nog aan te melden |
-| Squash-merge op `main` | nog niet gemerged |
-| CI | nog te draaien |
-| Productiecontrole | volgt na deployment |
+| Release-PR | #422, head `52cae64b04ef90f937ca72978248ce13fb8a9721` |
+| Squash-merge op `main` | `2db8fb5a2353f581477346fb6727567d640b6c9e` |
+| CI | groen (10 checks: `quality-gate`, 6/6 `node-contract-shard`, `node-contract-tests`, `trust-audit`, `browser-e2e`); GraphQL `mergeStateStatus=CLEAN` |
+| Productiecontrole | 2026-12-16 22:46Z: `/api/version` = `2db8fb5a2353f581477346fb6727567d640b6c9e`, deployed_at 22:46:20Z; buyable-snapshot 200 met `delivery_markets_by_part` (7.546 NL / 3.755 DE); `/database-monitor/` en `/onderdeelnummer/00009302247/` HTTP 200 |
 
 Gewijzigde bestanden: `src/affiliate/CommercialSearchQueues.js`, `src/affiliate/ProductionAdmission.js`, `src/affiliate/WorkflowCoordinator.js`, `src/databaseMonitor.js`, `scripts/dual_market_affiliate_expansion.mjs`, nieuw `scripts/wave10h_candidate_evidence_expansion.mjs`, nieuw `tests/wave10h_live_commercial_acceleration.test.js`, `output/wave10h/wave10h_candidate_delivery.json`, `output/wave10h/wave10h_candidate_evidence_expansion.json`, `output/wave10h/wave10h_candidate_evidence_expansion.md`, `output/dual-market/COMMERCIAL_SEARCH_QUEUES.json`, `output/dual-market/DUAL_MARKET_REPORT.json`, `WAVE10H_LIVE_COMMERCIAL_ACCELERATION_REPORT.md`, `docs/AGENT_COORDINATION.md`.
 
 ### 8.3 Productiestand als nulmeting
 
-Baseline: 2026-12-16 22:31 UTC, productiecommit `e07ed76` (buyable-snapshot).
+Baseline en na deployment: 2026-12-16 22:31-22:46 UTC, productiecommit `e07ed76` → `2db8fb5` (buyable-snapshot; dekking ongewijzigd).
 
 | Meetpunt | Waarde |
 |---|---:|
@@ -175,7 +175,7 @@ Baseline: 2026-12-16 22:31 UTC, productiecommit `e07ed76` (buyable-snapshot).
 | Catalogusonderdelen zonder enige kooplink | 10.934 |
 | Render-dispatcher | `DISABLED (DISPATCHER_DISABLED)` |
 
-Na de deployment wordt gecontroleerd: `/api/version`, `/api/database-monitor/buyable-parts.json` (inclusief `delivery_markets_by_part`), `/database-monitor/` en onderdeelpagina's, plus de geregistreerde productiecommit in `docs/AGENT_COORDINATION.md`.
+Na de deployment gecontroleerd op 2026-12-16 22:46Z: `/api/version` = `2db8fb5a2353f581477346fb6727567d640b6c9e` (deployed_at `2026-12-16T22:46:20.329Z`), `/api/database-monitor/buyable-parts.json` HTTP 200 met `delivery_markets_by_part` (7.546 NL / 3.755 DE; 13.654 eBay / 3.596 Amazon ACTIVE), `/database-monitor/` HTTP 200 en onderdeelpagina `/onderdeelnummer/00009302247/` HTTP 200. De niet-live wachtrijrun op de nieuwe productiesnapshot gaf de gemeten indeling uit §3.3. De dagrun van 17-12 08:30 UTC en de productiecontrole van de kooplinks na die run staan nog open.
 
 ---
 
