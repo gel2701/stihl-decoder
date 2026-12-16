@@ -46,6 +46,7 @@ import { measureCatalogCoverage } from './scripts/measure_catalog_coverage.mjs';
 import { logStihlEvent, EVENT_TYPES, getOutboundTelemetrySummary, isBotUserAgent } from './src/components/AnalyticsTracker.js';
 import { detectAutomatedClient } from './src/analytics/AffiliateClickIntegrity.js';
 import { normalizeAffiliateClickFields } from './src/analytics/AffiliateClickFields.js';
+import { normalizeSearchIntentTelemetry } from './src/analytics/SearchIntentNormalizer.js';
 import { getAffiliateOverview } from './src/analytics/AffiliateOverviewReader.js';
 import { renderBreadcrumbsHtml } from './src/components/Breadcrumbs.js';
 import { AffiliateOfferResolver } from './src/affiliate/AffiliateOfferResolver.js';
@@ -883,17 +884,18 @@ const server = http.createServer(async (req, res) => {
     const searchResults = searchIntelligentParts(q, searchFilters, { database, page, limit });
 
     if (q && q.length >= 2) {
-      if (searchResults.total_matches > 0) {
-        logStihlEvent(EVENT_TYPES.PARTS_SEARCH_RESULTS, {
-          query: q,
-          total_matches: searchResults.total_matches,
-          page,
-          is_exact_part_lookup: searchResults.is_exact_part_lookup
-        }, req.headers['user-agent']);
-      } else {
-        logStihlEvent(EVENT_TYPES.PARTS_SEARCH_NO_RESULTS, {
-          query: q
-        }, req.headers['user-agent']);
+      const safeIntent = normalizeSearchIntentTelemetry({
+        query: q,
+        results: searchResults.results || [],
+        totalMatches: searchResults.total_matches,
+        isExactPartLookup: searchResults.is_exact_part_lookup === true
+      });
+      if (safeIntent) {
+        logStihlEvent(
+          searchResults.total_matches > 0 ? EVENT_TYPES.PARTS_SEARCH_RESULTS : EVENT_TYPES.PARTS_SEARCH_NO_RESULTS,
+          { ...safeIntent, page_path: '/api/parts-search' },
+          req.headers['user-agent']
+        );
       }
     }
 
@@ -1811,18 +1813,22 @@ const server = http.createServer(async (req, res) => {
           const normNo = PartNormalizer.normalizePartNumber(q);
           const resolvedPart = normNo ? PartCatalogResolver.resolvePartNumber(normNo, database) : null;
           const searchRes = resolvedPart ? [resolvedPart] : (normNo ? [] : PartCatalogResolver.searchParts(q, 1));
-          if (searchRes.length > 0) {
-            logStihlEvent(EVENT_TYPES.PARTS_SEARCH_RESULTS, {
-              query_type: normNo ? 'part_number' : 'text_search',
-              result_count: searchRes.length
-            }, req.headers['user-agent']);
-          } else {
-            logStihlEvent(EVENT_TYPES.PARTS_SEARCH_NO_RESULTS, {
-              query_type: normNo ? 'part_number' : 'text_search'
-            }, req.headers['user-agent']);
+          const safeIntent = normalizeSearchIntentTelemetry({
+            query: q,
+            results: searchRes,
+            totalMatches: searchRes.length,
+            isExactPartLookup: Boolean(normNo),
+            resolvedPart: resolvedPart || null
+          });
+          if (safeIntent) {
+            logStihlEvent(
+              searchRes.length > 0 ? EVENT_TYPES.PARTS_SEARCH_RESULTS : EVENT_TYPES.PARTS_SEARCH_NO_RESULTS,
+              { ...safeIntent, page_path: '/onderdelen/' },
+              req.headers['user-agent']
+            );
           }
         } else {
-          logStihlEvent(EVENT_TYPES.PART_SEARCH, { query: q }, req.headers['user-agent']);
+          logStihlEvent(EVENT_TYPES.PART_SEARCH, { page_path: '/onderdelen/' }, req.headers['user-agent']);
         }
       }
       res.writeHead(200, { 'Content-Type': 'text/html; charset=UTF-8' });

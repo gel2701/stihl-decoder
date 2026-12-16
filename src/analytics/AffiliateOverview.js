@@ -11,6 +11,11 @@
  */
 
 import { normalizeAffiliateClickFields } from './AffiliateClickFields.js';
+import {
+  buildHistoricalClickAnalysis,
+  buildOnSiteSearchSummary,
+  classifyAffiliateClickDestination
+} from './AffiliateDestinationAnalysis.js';
 
 export const AFFILIATE_OVERVIEW_SCHEMA = 'phase119-affiliate-overview-v1';
 
@@ -89,6 +94,7 @@ function normalizeStoredClick(row, nowUtcDay) {
     timestamp,
     utcDay: Number.isFinite(timestamp) ? new Date(timestamp).toISOString().slice(0, 10) : null,
     fields,
+    meta,
     fieldsDerivedFromLegacy,
     isTest: row?.is_test === true || Number(row?.is_test) === 1,
     automated: Boolean(meta.automation_reason) || Boolean(meta.automated_client),
@@ -214,6 +220,7 @@ export function buildAffiliateOverview(rows = [], options = {}) {
   const pageTypeCounts = new Map();
   const partCounts = new Map();
   const modelCounts = new Map();
+  const partSignalMap = new Map();
 
   const sevenDaysAgo = nowMs - (7 * 86400000);
   const thirtyDaysAgo = nowMs - (30 * 86400000);
@@ -230,6 +237,49 @@ export function buildAffiliateOverview(rows = [], options = {}) {
     bump(pageTypeCounts, click.fields.page_type);
     if (click.fields.part_number) bump(partCounts, click.fields.part_number);
     if (click.fields.model) bump(modelCounts, click.fields.model);
+    if (click.fields.part_number) {
+      const classified = classifyAffiliateClickDestination(click);
+      const destinationClass = classified.destination_class;
+      if (!partSignalMap.has(click.fields.part_number)) {
+        partSignalMap.set(click.fields.part_number, {
+          part_number: click.fields.part_number,
+          clicks: 0,
+          direct_product_clicks: 0,
+          amazon_direct_product_clicks: 0,
+          ebay_direct_product_clicks: 0,
+          search_link_clicks: 0,
+          amazon_search_link_clicks: 0,
+          ebay_search_link_clicks: 0,
+          ebay_clicks: 0,
+          other_clicks: 0,
+          last_click_at: null
+        });
+      }
+      const signal = partSignalMap.get(click.fields.part_number);
+      signal.clicks += 1;
+      if (destinationClass === 'amazon_direct_product') {
+        signal.direct_product_clicks += 1;
+        signal.amazon_direct_product_clicks += 1;
+      } else if (destinationClass === 'ebay_direct_product') {
+        signal.direct_product_clicks += 1;
+        signal.ebay_direct_product_clicks += 1;
+      } else if (destinationClass === 'amazon_search_link') {
+        signal.search_link_clicks += 1;
+        signal.amazon_search_link_clicks += 1;
+      } else if (destinationClass === 'ebay_search_link') {
+        signal.search_link_clicks += 1;
+        signal.ebay_search_link_clicks += 1;
+      } else {
+        signal.other_clicks += 1;
+      }
+      if (destinationClass === 'amazon_direct_product' || destinationClass === 'amazon_search_link' || destinationClass === 'ebay_direct_product' || destinationClass === 'ebay_search_link') {
+        signal.ebay_clicks = signal.ebay_direct_product_clicks + signal.ebay_search_link_clicks;
+      }
+      if (Number.isFinite(click.timestamp)) {
+        const iso = new Date(click.timestamp).toISOString();
+        if (!signal.last_click_at || iso > signal.last_click_at) signal.last_click_at = iso;
+      }
+    }
   }
 
   const timestamps = clicks.map(click => click.timestamp).filter(Number.isFinite).sort((a, b) => a - b);
@@ -324,6 +374,11 @@ export function buildAffiliateOverview(rows = [], options = {}) {
     click_rate_per_100_organic_visits: buildOrganicClickRatio(clickCounts, options),
     revenue,
     organic_opportunities: buildOrganicOpportunities(options.gscPriority, Math.min(topLimit, 10)),
+    destination_analysis: buildHistoricalClickAnalysis(clicks),
+    on_site_search: buildOnSiteSearchSummary(options.searchRows || []),
+    part_signals: [...partSignalMap.values()]
+      .sort((a, b) => (b.clicks - a.clicks) || a.part_number.localeCompare(b.part_number))
+      .map(signal => ({ ...signal, source: 'FIRST_PARTY_AFFILIATE_CLICK' })),
     disclaimer: 'Een affiliateklik is een uitgaande klik, geen verkoop. Verkopen en commissies worden alleen getoond uit geïmporteerde officiële rapportages.'
   };
 }
