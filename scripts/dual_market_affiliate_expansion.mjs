@@ -43,9 +43,13 @@ import { buildQueueRankMap, sortByFirstBuyRank } from '../src/affiliate/GrowthPr
 import {
   COMMERCIAL_QUEUE_NAMES,
   COMMERCIAL_QUEUE_WEIGHTS,
+  DEFAULT_COVERAGE_COOLDOWN_DAYS,
+  accumulateRoutePerformance,
   buildCommercialSearchQueues,
+  computeMeasuredRouteWeights,
   nextPhaseAllowance,
   normalizeQueueSummaryForReport,
+  orderRoutesByMeasuredYield,
   settlePhaseBudget,
   modelKey
 } from '../src/affiliate/CommercialSearchQueues.js';
@@ -83,8 +87,10 @@ import { buildKnowledgeEvidenceIndex, loadDerivedEvidence } from '../src/knowled
 import { allocateDailyWorkflowBudget, DEFAULT_SAFETY_QUOTA_RESERVE } from '../src/affiliate/WorkflowCoordinator.js';
 import {
   CLAIM_TYPE,
+  assessProductionSnapshot,
   buildProductionSnapshot,
-  classifyProductionClaim
+  classifyProductionClaim,
+  summarizeProductionSnapshot
 } from '../src/affiliate/ProductionAdmission.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -103,6 +109,7 @@ const QUEUES_PATH = path.join(REPORT_DIR, 'COMMERCIAL_SEARCH_QUEUES.json');
 const NEEDS_EVIDENCE_PATH = process.env.NEEDS_EVIDENCE_LEDGER_PATH || getNeedsEvidenceLedgerPath();
 const GSC_BASELINE_PATH = path.join(ROOT_DIR, 'data/gsc/phase104_keyword_baseline.json');
 const PRODUCTION_BUYABLE_URL = process.env.PRODUCTION_BUYABLE_URL || 'https://www.stihldecoder.nl/api/database-monitor/buyable-parts.json';
+const MAX_BATCH_BUDGET_CALLS = 1400;
 
 async function fetchProductionSnapshot() {
   try {
@@ -256,7 +263,8 @@ function auditAmazonDualCoverage(amazonPath = AMAZON_PATH) {
 async function main() {
   const dryRun = hasFlag('--dry-run');
   const live = hasFlag('--live');
-  const budgetCap = readNumArg('--budget', 1400);
+  const requestedBudgetCap = readNumArg('--budget', MAX_BATCH_BUDGET_CALLS);
+  const budgetCap = Math.min(requestedBudgetCap, MAX_BATCH_BUDGET_CALLS);
   const maxSellers = readNumArg('--max-sellers', 80);
   const maxSellerPages = readNumArg('--max-seller-pages', 8);
   const maxParts = readNumArg('--max-parts', 350);
@@ -369,6 +377,32 @@ async function main() {
   const amazonAudit = auditAmazonDualCoverage();
   const plan = planDualMarketEbayExpansion(offers, { now, priorityParts });
 
+  // Wave 10H: load and validate the live production snapshot BEFORE queues are
+  // built. The snapshot includes runtime offers from Amazon (overlay) and the
+  // persistent eBay store on Render, so it is the starting point for coverage.
+  const productionSnapshot = await fetchProductionSnapshot();
+  const productionAssessment = assessProductionSnapshot(productionSnapshot, { now });
+  const productionAvailable = productionSnapshot.available === true && productionAssessment.reliable === true;
+  const productionSummary = productionAvailable ? summarizeProductionSnapshot(productionSnapshot) : null;
+  // Prefer the delivery-market map (NL/DE, including cross-border shipping
+  // proof) from production; older snapshots fall back to provider markets.
+  const queueProductionMarkets = productionAvailable
+    ? (productionSnapshot.delivery_parts instanceof Map ? productionSnapshot.delivery_parts : productionSnapshot.parts)
+    : null;
+  const productionNlParts = new Set();
+  const productionDeParts = new Set();
+  if (queueProductionMarkets) {
+    for (const [rawPn, markets] of queueProductionMarkets.entries()) {
+      const pn = PartNormalizer.normalizePartNumber(rawPn) || String(rawPn || '');
+      if (!pn) continue;
+      for (const rawMarket of (markets instanceof Set ? markets : [])) {
+        const market = String(rawMarket || '').toLowerCase();
+        if (market.endsWith('.nl') || market === 'nl') productionNlParts.add(pn);
+        if (market.endsWith('.de') || market === 'de') productionDeParts.add(pn);
+      }
+    }
+  }
+
   const report = {
     schema_version: 'dual-market-expansion-v1',
     generated_at: new Date(now).toISOString(),
@@ -385,6 +419,8 @@ async function main() {
       nl_part_queries: 0,
       quota_before: null,
       quota_after: null,
+      requested_budget_cap: requestedBudgetCap,
+      enforced_batch_budget_cap: MAX_BATCH_BUDGET_CALLS,
       rate_limited: false,
       ebay_nl_confirmed_to_de_new: 0,
       ebay_de_direct_confirmed_to_de_new: 0,
@@ -410,6 +446,17 @@ async function main() {
     }
   };
 
+  report.execution.production_admission = {
+    available: productionSnapshot.available === true,
+    reliable: productionAvailable,
+    source: productionSnapshot.source,
+    generated_at: productionSnapshot.generated_at || null,
+    age_hours: productionAssessment.age_hours,
+    reasons: productionAssessment.reasons,
+    counts: productionSnapshot.counts || null,
+    error: productionSnapshot.error || null,
+    production_coverage: productionSummary
+  };
   const commercialQueues = buildCommercialSearchQueues({
     catalogPartNumbers: catalogParts.keys(),
     ebayOffers: offers
@@ -433,6 +480,8 @@ async function main() {
     candidateRecords: openCandidateRecords,
     partMeta,
     coverage,
+    productionMarketsByPart: queueProductionMarkets,
+    productionCoverageReliable: productionAvailable,
     now
   });
   report.execution.commercial_search_queues = normalizeQueueSummaryForReport(commercialQueues);
@@ -476,15 +525,6 @@ async function main() {
     process.exit(2);
   }
 
-  const productionSnapshot = await fetchProductionSnapshot();
-  const productionAvailable = productionSnapshot.available === true;
-  report.execution.production_admission = {
-    available: productionAvailable,
-    source: productionSnapshot.source,
-    generated_at: productionSnapshot.generated_at || null,
-    counts: productionSnapshot.counts || null,
-    error: productionSnapshot.error || null
-  };
   if (!productionAvailable) {
     report.execution.first_de_buyable_parts_added = null;
     report.execution.first_nl_buyable_parts_added = null;
@@ -530,18 +570,58 @@ async function main() {
       .filter(Boolean)
   );
 
+  const telemetryTotals = () => {
+    const telDe = typeof clientDe.getTelemetrySnapshot === 'function' ? clientDe.getTelemetrySnapshot() : {};
+    const telNl = typeof clientNl.getTelemetrySnapshot === 'function' ? clientNl.getTelemetrySnapshot() : {};
+    const search = (telDe.search_calls || 0) + (telNl.search_calls || 0);
+    const getItem = (telDe.get_item_calls || 0) + (telNl.get_item_calls || 0);
+    const getItems = (telDe.get_items_calls || 0) + (telNl.get_items_calls || 0);
+    return {
+      telDe,
+      telNl,
+      search_calls: search,
+      get_item_calls: getItem,
+      get_items_calls: getItems,
+      oauth_calls: (telDe.oauth_calls || 0) + (telNl.oauth_calls || 0),
+      rate_limit_calls: (telDe.rate_limit_calls || 0) + (telNl.rate_limit_calls || 0),
+      cache_hits: (telDe.total_cache_hits || 0) + (telNl.total_cache_hits || 0),
+      total_http_requests: (telDe.total_http_requests || 0) + (telNl.total_http_requests || 0),
+      browse_quota_calls: search + getItem + getItems
+    };
+  };
+  const quotaCallsUsed = () => telemetryTotals().browse_quota_calls;
+  // Wave 10H: actual Browse usage (search + getItem + getItems) is the budget
+  // guard. Local counters remain useful for progress but can never authorize a
+  // call past the batch or phase allowance when telemetry already spent it.
+  const currentSpend = () => Math.max(calls, quotaCallsUsed());
+  const canSpend = (phaseEnd) => !rateLimited && currentSpend() < Math.min(effectiveBudget, phaseEnd);
+
   const autoBudget = hasFlag('--auto-budget');
   const quotaBefore = await clientDe.getRateLimitQuota();
   report.execution.quota_before = quotaBefore.search_quota || null;
-  const remaining = quotaBefore.search_quota?.remaining ?? null;
+  const remainingRaw = quotaBefore?.search_quota?.remaining;
+  const remainingKnown = remainingRaw !== null && remainingRaw !== undefined && remainingRaw !== ''
+    && typeof remainingRaw !== 'boolean' && Number.isFinite(Number(remainingRaw));
   const budgetPlan = allocateDailyWorkflowBudget({
-    remainingQuota: remaining == null ? budgetCap : remaining,
-    limit: quotaBefore.search_quota?.limit ?? 5000,
+    remainingQuota: remainingKnown ? remainingRaw : null,
+    limit: quotaBefore?.search_quota?.limit ?? 5000,
     safetyReserve: quotaReserve,
-    requestedCap: autoBudget ? budgetCap : budgetCap
+    requestedCap: budgetCap
   });
-  report.execution.budget_plan = budgetPlan;
-  const effectiveBudget = remaining == null ? budgetCap : budgetPlan.total_budget;
+  report.execution.budget_plan = {
+    ...budgetPlan,
+    remaining_quota_known: remainingKnown,
+    requested_cap: budgetCap,
+    max_batch_cap: MAX_BATCH_BUDGET_CALLS,
+    quota_unknown_fallback_used: false
+  };
+  const effectiveBudget = remainingKnown ? budgetPlan.total_budget : 0;
+  report.execution.effective_budget_calls = effectiveBudget;
+  if (!remainingKnown) {
+    report.execution.budget_blocked_reason = 'QUOTA_UNKNOWN';
+  } else if (effectiveBudget <= 0) {
+    report.execution.budget_blocked_reason = budgetPlan.status;
+  }
 
   const dePartsBefore = new Set(
     offers
@@ -558,9 +638,51 @@ async function main() {
 
   const amazonAnyParts = new Set([...amazonNlConfirmedParts, ...amazonDeConfirmedParts]);
   const anyPartsBefore = new Set([...nlPartsBefore, ...dePartsBefore, ...amazonAnyParts]);
-  const phaseWeights = COMMERCIAL_QUEUE_WEIGHTS;
+  // Wave 10H: baseline weights are only the prior. Measured route performance
+  // from earlier runs shifts the budget toward routes that actually create new
+  // NL/DE buy links, with a floor so every route stays explorable.
+  const routeWeightPlan = computeMeasuredRouteWeights({
+    baselineWeights: COMMERCIAL_QUEUE_WEIGHTS,
+    routePerformance: coverage.route_performance || {}
+  });
+  const phaseWeights = routeWeightPlan.weights;
+  report.execution.route_weights = routeWeightPlan;
   let carryBudget = 0;
   let phaseCallStart = 0;
+
+  // Wave 10H: keep durable per-route, per-part search history. Failed queries
+  // are recorded too, so the same part is not retried every run; after the
+  // cooldown the part returns and lower-ranked parts get their turn.
+  const searchHistoryFresh = (queueName, pn) => {
+    const history = coverage.search_history?.[queueName]?.[pn];
+    if (!history) return false;
+    const nextEligible = Date.parse(history.next_eligible_at || '');
+    if (Number.isFinite(nextEligible) && nextEligible > Date.now()) return true;
+    return isCoverageFresh(history.last_attempt_at, { now: Date.now() });
+  };
+  const recordSearchHistory = (queueName, pn, { market = 'ANY', success = false, activated = false } = {}) => {
+    if (!queueName || !pn) return;
+    coverage.search_history = coverage.search_history || {};
+    coverage.search_history[queueName] = coverage.search_history[queueName] || {};
+    const at = new Date();
+    const previous = coverage.search_history[queueName][pn] || {};
+    const nextEligible = new Date(at.getTime() + DEFAULT_COVERAGE_COOLDOWN_DAYS * 24 * 60 * 60 * 1000).toISOString();
+    const attemptsByMarket = { ...(previous.attempts_by_market || {}) };
+    attemptsByMarket[market] = (Number(attemptsByMarket[market]) || 0) + 1;
+    coverage.search_history[queueName][pn] = {
+      attempts: (Number(previous.attempts) || 0) + 1,
+      calls_spent: (Number(previous.calls_spent) || 0) + 1,
+      attempts_by_market: attemptsByMarket,
+      consecutive_failures: success ? 0 : (Number(previous.consecutive_failures) || 0) + 1,
+      activations: (Number(previous.activations) || 0) + (activated ? 1 : 0),
+      first_attempt_at: previous.first_attempt_at || at.toISOString(),
+      last_attempt_at: at.toISOString(),
+      last_success_at: success ? at.toISOString() : (previous.last_success_at || null),
+      next_eligible_at: nextEligible,
+      last_market: market,
+      last_outcome: success ? (activated ? 'ACTIVATED' : 'NO_ACTIVATION') : 'SEARCH_FAILED'
+    };
+  };
 
   const modified = new Map();
   let calls = 0;
@@ -684,23 +806,31 @@ async function main() {
     return { activated: true, wasFirstNl, wasFirstAny, decision: 'ACCEPT' };
   };
 
+  const linkCountSnapshot = () => ({
+    nl: report.execution.first_nl_buyable_parts_added,
+    de: report.execution.first_de_buyable_parts_added,
+    any: report.execution.first_any_buyable_parts_added
+  });
+  const linkDelta = (after, before) => (after == null || before == null ? 0 : Math.max(0, Number(after) - Number(before)));
+
   // Phase 2A: Bulk seller sweeps on EBAY_DE (deliveryCountry:DE, zip 10115) for sellers
   // already having proven NL offers in store. Zero identity re-check required.
-  phaseCallStart = calls;
+  const sellerLinkBefore = linkCountSnapshot();
+  phaseCallStart = currentSpend();
   const sellerBudget = nextPhaseAllowance({
     totalBudget: effectiveBudget,
     weight: phaseWeights.seller_sweeps,
-    spent: calls,
+    spent: currentSpend(),
     carryBudget
   });
   report.execution.search_phase_budgets.seller_sweeps = { ...sellerBudget, weight: phaseWeights.seller_sweeps };
   const sellerPhaseEnd = sellerBudget.phase_end_call_index;
   const targetSellers = plan.prioritized_nl_sellers_for_de.slice(0, maxSellers);
   for (const sellerGroup of targetSellers) {
-    if (calls >= sellerPhaseEnd || rateLimited) break;
+    if (!canSpend(sellerPhaseEnd)) break;
     const seller = sellerGroup.seller;
     for (let page = 0; page < maxSellerPages; page += 1) {
-      if (calls >= sellerPhaseEnd || rateLimited) break;
+      if (!canSpend(sellerPhaseEnd)) break;
       const offset = page * 200;
       const res = await clientDe.searchPartSummariesForDelivery({
         query: 'STIHL',
@@ -740,7 +870,7 @@ async function main() {
           ].filter(n => /^\d{11}$/.test(n)));
           if (numbers.size !== 1) continue;
           const pn = [...numbers][0];
-          if (dePartsBefore.has(pn) || amazonDeConfirmedParts.has(pn)) continue;
+          if (dePartsBefore.has(pn) || amazonDeConfirmedParts.has(pn) || productionDeParts.has(pn)) continue;
           const act = evaluateAndActivateDeCandidate(item, pn, baseEvidence, verifiedAt, 'DUAL_MARKET_SELLER_DE_GAP');
           if (act.activated && act.wasFirstDe) report.execution.de_gap_seller_first_links_added += 1;
           continue;
@@ -797,7 +927,15 @@ async function main() {
     if (modified.size >= 150) flushChanges();
   }
   flushChanges();
-  carryBudget = settlePhaseBudget({ plannedCalls: sellerBudget.planned_calls, carryBudget: sellerBudget.carry_in, usedCalls: calls - phaseCallStart });
+  const sellerPhaseMetrics = {
+    calls: currentSpend() - phaseCallStart,
+    parts_attempted: report.execution.seller_sweeps,
+    activated_offers: report.execution.ebay_nl_confirmed_to_de_new + report.execution.de_gap_seller_first_links_added,
+    first_nl_links: linkDelta(report.execution.first_nl_buyable_parts_added, sellerLinkBefore.nl),
+    first_de_links: linkDelta(report.execution.first_de_buyable_parts_added, sellerLinkBefore.de),
+    first_any_links: linkDelta(report.execution.first_any_buyable_parts_added, sellerLinkBefore.any)
+  };
+  carryBudget = settlePhaseBudget({ plannedCalls: sellerBudget.planned_calls, carryBudget: sellerBudget.carry_in, usedCalls: currentSpend() - phaseCallStart });
 
   // Phase 2B: Verify remaining EBAY_DE offers that still lack DE confirmation (1 call / part)
   const deDirectByPart = new Map();
@@ -805,18 +943,21 @@ async function main() {
     if (!deDirectByPart.has(item.part_number)) deDirectByPart.set(item.part_number, []);
     deDirectByPart.get(item.part_number).push(item.offer);
   }
-  phaseCallStart = calls;
+  const directLinkBefore = linkCountSnapshot();
+  const directQueriesBefore = report.execution.part_queries;
+  phaseCallStart = currentSpend();
   const directBudget = nextPhaseAllowance({
     totalBudget: effectiveBudget,
     weight: phaseWeights.direct_de_verification,
-    spent: calls,
+    spent: currentSpend(),
     carryBudget
   });
   report.execution.search_phase_budgets.direct_de_verification = { ...directBudget, weight: phaseWeights.direct_de_verification };
   const directPhaseEnd = directBudget.phase_end_call_index;
   const directPartsList = [...deDirectByPart.entries()].slice(0, maxParts);
   for (const [partNumber, partOffers] of directPartsList) {
-    if (calls >= directPhaseEnd || rateLimited) break;
+    if (!canSpend(directPhaseEnd)) break;
+    if (productionDeParts.has(partNumber)) continue;
     const pendingOffers = partOffers.filter(o => {
       const k = ebayOfferKey(o.item_id, o.marketplace, o.part_number);
       const latest = offerByKey.get(k) || o;
@@ -895,7 +1036,15 @@ async function main() {
     if (modified.size >= 150) flushChanges();
   }
   flushChanges();
-  carryBudget = settlePhaseBudget({ plannedCalls: directBudget.planned_calls, carryBudget: directBudget.carry_in, usedCalls: calls - phaseCallStart });
+  const directPhaseMetrics = {
+    calls: currentSpend() - phaseCallStart,
+    parts_attempted: Math.max(0, report.execution.part_queries - directQueriesBefore),
+    activated_offers: report.execution.ebay_de_direct_confirmed_to_de_new,
+    first_nl_links: linkDelta(report.execution.first_nl_buyable_parts_added, directLinkBefore.nl),
+    first_de_links: linkDelta(report.execution.first_de_buyable_parts_added, directLinkBefore.de),
+    first_any_links: linkDelta(report.execution.first_any_buyable_parts_added, directLinkBefore.any)
+  };
+  carryBudget = settlePhaseBudget({ plannedCalls: directBudget.planned_calls, carryBudget: directBudget.carry_in, usedCalls: currentSpend() - phaseCallStart });
 
   const runDeQueuePhase = async (queueName, {
     allowanceCalls,
@@ -906,17 +1055,17 @@ async function main() {
   } = {}) => {
     const metrics = queueMetrics[queueName];
     const queue = commercialQueues.queues[queueName] || [];
-    if (allowanceCalls <= 0 || rateLimited) return;
-    const phaseEnd = Math.min(effectiveBudget, calls + allowanceCalls);
+    if (allowanceCalls <= 0 || rateLimited || effectiveBudget <= 0) return;
+    const phaseEnd = Math.min(effectiveBudget, currentSpend() + allowanceCalls);
     let enrichmentsUsed = 0;
     let cursor = queueCursors[queueName] || 0;
-    while (cursor < queue.length && calls < phaseEnd && !rateLimited) {
+    while (cursor < queue.length && canSpend(phaseEnd)) {
       const entry = queue[cursor];
       const pn = entry.part_number;
       cursor += 1;
       queueCursors[queueName] = cursor;
-      if (skipIfDeConfirmed && (dePartsBefore.has(pn) || amazonDeConfirmedParts.has(pn))) continue;
-      if (isCoverageFresh(coverage[cooldownKey]?.[pn], { now })) continue;
+      if (skipIfDeConfirmed && (dePartsBefore.has(pn) || amazonDeConfirmedParts.has(pn) || productionDeParts.has(pn))) continue;
+      if (isCoverageFresh(coverage[cooldownKey]?.[pn], { now }) || searchHistoryFresh(queueName, pn)) continue;
       const res = await clientDe.searchPartSummariesForDelivery({
         partNumber: pn,
         country: 'DE',
@@ -931,6 +1080,7 @@ async function main() {
       metrics.calls += 1;
       metrics.parts_attempted += 1;
       if (!res.success) {
+        recordSearchHistory(queueName, pn, { market: 'DE', success: false });
         if (res.rate_limited) rateLimited = true;
         continue;
       }
@@ -962,7 +1112,7 @@ async function main() {
         }
         if (!activatedForPart
           && enrichmentsUsed < maxEnrichments
-          && calls < phaseEnd
+          && canSpend(phaseEnd)
           && act.decision === 'REVIEW'
           && (act.verdict?.evidence_gaps || []).includes('LISTING_MPN')) {
           enrichmentsUsed += 1;
@@ -997,6 +1147,7 @@ async function main() {
           }
         }
       }
+      recordSearchHistory(queueName, pn, { market: 'DE', success: true, activated: activatedForPart });
       if (modified.size >= 150) flushChanges();
     }
     queueCursors[queueName] = cursor;
@@ -1012,27 +1163,29 @@ async function main() {
   } = {}) => {
     const metrics = queueMetrics[queueName];
     const queue = commercialQueues.queues[queueName] || [];
-    if (allowanceCalls <= 0 || rateLimited) return;
-    const phaseEnd = Math.min(effectiveBudget, calls + allowanceCalls);
+    if (allowanceCalls <= 0 || rateLimited || effectiveBudget <= 0) return;
+    const phaseEnd = Math.min(effectiveBudget, currentSpend() + allowanceCalls);
     let enrichmentsUsed = 0;
     let cursor = queueCursors[queueName] || 0;
-    while (cursor < queue.length && calls < phaseEnd && !rateLimited) {
+    while (cursor < queue.length && canSpend(phaseEnd)) {
       const entry = queue[cursor];
       const pn = entry.part_number;
       cursor += 1;
       queueCursors[queueName] = cursor;
-      let needNl = !(nlPartsBefore.has(pn) || amazonNlConfirmedParts.has(pn));
-      let needDe = searchBothMarkets && !(dePartsBefore.has(pn) || amazonDeConfirmedParts.has(pn));
-      if (needNl && isCoverageFresh(coverage[cooldownKey]?.[pn], { now })) needNl = false;
-      if (needDe && isCoverageFresh(coverage.covered_de_parts?.[pn], { now })) needDe = false;
+      let needNl = !(nlPartsBefore.has(pn) || amazonNlConfirmedParts.has(pn) || productionNlParts.has(pn));
+      let needDe = searchBothMarkets && !(dePartsBefore.has(pn) || amazonDeConfirmedParts.has(pn) || productionDeParts.has(pn));
+      if (needNl && (isCoverageFresh(coverage[cooldownKey]?.[pn], { now }) || searchHistoryFresh(queueName, pn))) needNl = false;
+      if (needDe && (isCoverageFresh(coverage.covered_de_parts?.[pn], { now }) || searchHistoryFresh(queueName, pn))) needDe = false;
       if (!needNl && !needDe) continue;
       let attemptedPart = false;
       let nlSearched = false;
       let nlSuccess = false;
       let nlVerifiedAt = null;
+      let nlActivatedForPart = false;
       let deSearched = false;
       let deSuccess = false;
-      if (needNl && calls < phaseEnd) {
+      let deActivatedForPart = false;
+      if (needNl && canSpend(phaseEnd)) {
       nlSearched = true;
       const res = await clientNl.searchPartSummariesForDelivery({
         partNumber: pn,
@@ -1065,7 +1218,6 @@ async function main() {
         queries: [res.query],
         endUserContext: res.end_user_context
       });
-      let activatedForPart = false;
       for (const item of res.items) {
         // An existing DE offer of the same listing that lacks NL proof is
         // updated in place (shipping-proof improvement) before considering a
@@ -1101,22 +1253,22 @@ async function main() {
             if (wasFirstAny) metrics.first_any_links += 1;
             nlPartsBefore.add(pn);
             anyPartsBefore.add(pn);
-            activatedForPart = true;
+            nlActivatedForPart = true;
             break;
           }
         }
         const act = evaluateAndActivateNlCandidate(item, pn, nlEvidence, verifiedAt, sourceTag);
         if (act.activated) {
-          activatedForPart = true;
+          nlActivatedForPart = true;
           metrics.activated_offers += 1;
           report.execution.commercial_queue_activated_offers += 1;
           if (act.wasFirstNl) metrics.first_nl_links += 1;
           if (act.wasFirstAny) metrics.first_any_links += 1;
           break;
         }
-        if (!activatedForPart
+        if (!nlActivatedForPart
           && enrichmentsUsed < maxEnrichments
-          && calls < phaseEnd
+          && canSpend(phaseEnd)
           && act.decision === 'REVIEW'
           && (act.verdict?.evidence_gaps || []).includes('LISTING_MPN')) {
           enrichmentsUsed += 1;
@@ -1137,7 +1289,7 @@ async function main() {
               `${sourceTag}_ENRICHED`
             );
             if (actEnriched.activated) {
-              activatedForPart = true;
+              nlActivatedForPart = true;
               metrics.activated_offers += 1;
               report.execution.commercial_queue_activated_offers += 1;
               if (actEnriched.wasFirstNl) metrics.first_nl_links += 1;
@@ -1149,7 +1301,8 @@ async function main() {
       }
       }
       }
-      if (needDe && calls < phaseEnd && !rateLimited) {
+      if (nlSearched) recordSearchHistory(queueName, pn, { market: 'NL', success: nlSuccess, activated: nlActivatedForPart });
+      if (needDe && canSpend(phaseEnd)) {
         deSearched = true;
         const resDe = await clientDe.searchPartSummariesForDelivery({
           partNumber: pn,
@@ -1183,11 +1336,10 @@ async function main() {
             query: resDe.query,
             endUserContext: resDe.end_user_context
           });
-          let activatedDeForPart = false;
           for (const item of resDe.items) {
             const act = evaluateAndActivateDeCandidate(item, pn, baseEvidenceDe, verifiedAtDe, sourceTag);
             if (act.activated) {
-              activatedDeForPart = true;
+              deActivatedForPart = true;
               metrics.activated_offers += 1;
               report.execution.commercial_queue_activated_offers += 1;
               if (act.wasFirstDe) {
@@ -1197,9 +1349,9 @@ async function main() {
               if (act.wasFirstAny) metrics.first_any_links += 1;
               break;
             }
-            if (!activatedDeForPart
+            if (!deActivatedForPart
               && enrichmentsUsed < maxEnrichments
-              && calls < phaseEnd
+              && canSpend(phaseEnd)
               && act.decision === 'REVIEW'
               && (act.verdict?.evidence_gaps || []).includes('LISTING_MPN')) {
               enrichmentsUsed += 1;
@@ -1220,7 +1372,7 @@ async function main() {
                   `${sourceTag}_ENRICHED`
                 );
                 if (actEnriched.activated) {
-                  activatedDeForPart = true;
+                  deActivatedForPart = true;
                   metrics.activated_offers += 1;
                   report.execution.commercial_queue_activated_offers += 1;
                   if (actEnriched.wasFirstDe) {
@@ -1235,6 +1387,7 @@ async function main() {
           }
         }
       }
+      if (deSearched) recordSearchHistory(queueName, pn, { market: 'DE', success: deSuccess, activated: deActivatedForPart });
       if (nlSearched && nlSuccess && (!searchBothMarkets || !needDe || deSuccess)) {
         coverage[cooldownKey] = coverage[cooldownKey] || {};
         coverage[cooldownKey][pn] = nlVerifiedAt || new Date().toISOString();
@@ -1248,25 +1401,26 @@ async function main() {
   const runCandidateEvidencePhase = async (queueName, { allowanceCalls } = {}) => {
     const metrics = queueMetrics[queueName];
     const queue = commercialQueues.queues[queueName] || [];
-    if (allowanceCalls <= 0 || rateLimited) return;
-    const phaseEnd = Math.min(effectiveBudget, calls + allowanceCalls);
+    if (allowanceCalls <= 0 || rateLimited || effectiveBudget <= 0) return;
+    const phaseEnd = Math.min(effectiveBudget, currentSpend() + allowanceCalls);
     let cursor = queueCursors[queueName] || 0;
-    while (cursor < queue.length && calls < phaseEnd && !rateLimited) {
+    while (cursor < queue.length && canSpend(phaseEnd)) {
       const entry = queue[cursor];
       const pn = entry.part_number;
       cursor += 1;
       queueCursors[queueName] = cursor;
-      if (isCoverageFresh(coverage.covered_candidate_parts?.[pn], { now })) continue;
+      if (isCoverageFresh(coverage.covered_candidate_parts?.[pn], { now }) || searchHistoryFresh(queueName, pn)) continue;
       const candidates = openCandidatesByPart.get(pn) || [];
       let attemptedForPart = false;
+      let candidateActivated = false;
       let lastVerifiedAt = null;
       for (const record of candidates) {
-        if (calls >= phaseEnd || rateLimited) break;
+        if (!canSpend(phaseEnd)) break;
         const mkt = String(record.marketplace || '').toUpperCase();
         if (mkt !== 'EBAY_DE' && mkt !== 'EBAY_NL') continue;
         const country = mkt === 'EBAY_DE' ? 'DE' : 'NL';
-        if (mkt === 'EBAY_DE' && (dePartsBefore.has(pn) || amazonDeConfirmedParts.has(pn))) continue;
-        if (mkt === 'EBAY_NL' && (nlPartsBefore.has(pn) || amazonNlConfirmedParts.has(pn))) continue;
+        if (mkt === 'EBAY_DE' && (dePartsBefore.has(pn) || amazonDeConfirmedParts.has(pn) || productionDeParts.has(pn))) continue;
+        if (mkt === 'EBAY_NL' && (nlPartsBefore.has(pn) || amazonNlConfirmedParts.has(pn) || productionNlParts.has(pn))) continue;
         const itemId = record.raw_item?.item_id || record.listing_id;
         if (!itemId) continue;
         calls += 1;
@@ -1321,6 +1475,7 @@ async function main() {
           act = evaluateAndActivateNlCandidate(merged, pn, priorNl, verifiedAt, 'DUAL_MARKET_CANDIDATE_EVIDENCE');
         }
         if (act?.activated) {
+          candidateActivated = true;
           metrics.activated_offers += 1;
           report.execution.commercial_queue_activated_offers += 1;
           report.execution.candidate_evidence_activated += 1;
@@ -1337,6 +1492,7 @@ async function main() {
         coverage.covered_candidate_parts = coverage.covered_candidate_parts || {};
         coverage.covered_candidate_parts[pn] = lastVerifiedAt;
       }
+      recordSearchHistory(queueName, pn, { market: 'ANY', success: attemptedForPart, activated: candidateActivated });
       if (modified.size >= 150) flushChanges();
     }
     queueCursors[queueName] = cursor;
@@ -1346,7 +1502,7 @@ async function main() {
   // Legacy NL/DE gap loops are superseded by the dynamic commercial queues.
   // Phase 2C: Reverse check — any DE-only part missing NL confirmation (`deliveryCountry:NL`, zip 1017AB)
   for (const gap of []) {
-    if (calls >= effectiveBudget || rateLimited) break;
+    if (currentSpend() >= effectiveBudget || rateLimited) break;
     const res = await clientNl.searchPartSummariesForDelivery({
       partNumber: gap.part_number,
       country: 'NL',
@@ -1441,8 +1597,8 @@ async function main() {
 
   let enrichmentsUsed = 0;
   for (const pn of []) {
-    if (calls >= effectiveBudget || rateLimited) break;
-    if (dePartsBefore.has(pn) || amazonDeConfirmedParts.has(pn)) continue;
+    if (currentSpend() >= effectiveBudget || rateLimited) break;
+    if (dePartsBefore.has(pn) || amazonDeConfirmedParts.has(pn) || productionDeParts.has(pn)) continue;
     const res = await clientDe.searchPartSummariesForDelivery({
       partNumber: pn,
       country: 'DE',
@@ -1480,7 +1636,7 @@ async function main() {
         && act.decision === 'REVIEW'
         && (act.verdict?.evidence_gaps || []).includes('LISTING_MPN')
         && enrichmentsUsed < maxEnrichments
-        && calls < effectiveBudget) {
+        && currentSpend() < effectiveBudget) {
         enrichmentsUsed += 1;
         calls += 1;
         report.execution.api_calls += 1;
@@ -1510,9 +1666,11 @@ async function main() {
   }
   flushChanges();
 
-  // Wave 10G — run separate dynamic queues in proven-yield order, with
-  // automatic redistribution of unused phase budget.
-  const queuePhaseOrder = ['NO_DE_LINK', 'NO_BUY_LINK', 'CANDIDATE_MISSING_EVIDENCE', 'NO_NL_LINK', 'EXTRA_OFFER'];
+  // Wave 10H — priority order: first direct buy link, first NL/DE link, then
+  // candidate evidence and extra offers. Within each phase the measured route
+  // weight and priority rank decide the order; unused budget goes to the
+  // highest measured-yield non-empty route first.
+  const queuePhaseOrder = ['NO_BUY_LINK', 'NO_DE_LINK', 'NO_NL_LINK', 'CANDIDATE_MISSING_EVIDENCE', 'EXTRA_OFFER'];
   const runQueuePhase = async (queueName, allowanceCalls, sourceSuffix = '') => {
     const tag = `DUAL_MARKET_${queueName}_QUERY${sourceSuffix}`;
     if (queueName === 'NO_DE_LINK') {
@@ -1532,23 +1690,25 @@ async function main() {
     const allowance = nextPhaseAllowance({
       totalBudget: effectiveBudget,
       weight: phaseWeights[queueName],
-      spent: calls,
+      spent: currentSpend(),
       carryBudget
     });
     report.execution.search_phase_budgets[queueName] = { ...allowance, weight: phaseWeights[queueName] };
-    const beforeCalls = calls;
+    const beforeCalls = currentSpend();
     await runQueuePhase(queueName, allowance.allowance_calls);
     carryBudget = settlePhaseBudget({
       plannedCalls: allowance.planned_calls,
       carryBudget: allowance.carry_in,
-      usedCalls: calls - beforeCalls
+      usedCalls: currentSpend() - beforeCalls
     });
   }
 
-  // Redistribute any remaining budget to the highest-yield non-empty queue.
-  for (const queueName of queuePhaseOrder) {
-    if (calls >= effectiveBudget || rateLimited) break;
-    const remaining = effectiveBudget - calls;
+  // Redistribute any remaining budget to the highest measured-yield non-empty route.
+  const topupOrder = orderRoutesByMeasuredYield(queuePhaseOrder, phaseWeights, queuePhaseOrder);
+  report.execution.topup_order = topupOrder;
+  for (const queueName of topupOrder) {
+    if (currentSpend() >= effectiveBudget || rateLimited) break;
+    const remaining = effectiveBudget - currentSpend();
     const queue = commercialQueues.queues[queueName] || [];
     if (remaining <= 0 || (queueCursors[queueName] || 0) >= queue.length) continue;
     report.execution.search_phase_budgets[`${queueName}_topup`] = {
@@ -1562,6 +1722,31 @@ async function main() {
   }
   flushChanges();
 
+  // Wave 10H: persist measured route performance and search history. The next
+  // run uses these measured yields instead of fixed percentages only.
+  const routesPerformanceInput = {
+    seller_sweeps: sellerPhaseMetrics,
+    direct_de_verification: directPhaseMetrics,
+    ...queueMetrics
+  };
+  coverage.route_performance = accumulateRoutePerformance({
+    previous: coverage.route_performance || {},
+    runMetrics: routesPerformanceInput,
+    now: Date.now()
+  });
+  report.execution.route_performance = coverage.route_performance;
+  report.execution.route_weights_next = computeMeasuredRouteWeights({
+    baselineWeights: COMMERCIAL_QUEUE_WEIGHTS,
+    routePerformance: coverage.route_performance
+  });
+  report.execution.search_history = {
+    queues: Object.keys(coverage.search_history || {}).length,
+    parts: Object.values(coverage.search_history || {}).reduce((sum, entries) => sum + Object.keys(entries || {}).length, 0),
+    failed_attempts_recorded: Object.values(coverage.search_history || {}).reduce(
+      (sum, entries) => sum + Object.values(entries || {}).filter(entry => Number(entry?.consecutive_failures) > 0).length,
+      0
+    )
+  };
   report.execution.rate_limited = rateLimited;
   report.execution.commercial_search_queue_metrics = queueMetrics;
   report.execution.first_buy_queue_file = 'output/dual-market/COMMERCIAL_SEARCH_QUEUES.json';
@@ -1583,16 +1768,15 @@ async function main() {
   const afterStore = loadEbayOfferStore(STORE_PATH);
   report.ebay_after = auditOffersByMarket(afterStore.offers.filter(o => o.status === 'ACTIVE'));
 
-  const telDe = typeof clientDe.getTelemetrySnapshot === 'function' ? clientDe.getTelemetrySnapshot() : {};
-  const telNl = typeof clientNl.getTelemetrySnapshot === 'function' ? clientNl.getTelemetrySnapshot() : {};
-  const searchCalls = (telDe.search_calls || 0) + (telNl.search_calls || 0);
-  const getItemCalls = (telDe.get_item_calls || 0) + (telNl.get_item_calls || 0);
-  const getItemsCalls = (telDe.get_items_calls || 0) + (telNl.get_items_calls || 0);
-  const oauthCalls = (telDe.oauth_calls || 0) + (telNl.oauth_calls || 0);
-  const rateLimitCalls = (telDe.rate_limit_calls || 0) + (telNl.rate_limit_calls || 0);
-  const cacheHits = (telDe.total_cache_hits || 0) + (telNl.total_cache_hits || 0);
-  const totalHttpRequests = (telDe.total_http_requests || 0) + (telNl.total_http_requests || 0);
-  const browseQuotaCalls = searchCalls + getItemCalls + getItemsCalls;
+  const telemetry = telemetryTotals();
+  const searchCalls = telemetry.search_calls;
+  const getItemCalls = telemetry.get_item_calls;
+  const getItemsCalls = telemetry.get_items_calls;
+  const oauthCalls = telemetry.oauth_calls;
+  const rateLimitCalls = telemetry.rate_limit_calls;
+  const cacheHits = telemetry.cache_hits;
+  const totalHttpRequests = telemetry.total_http_requests;
+  const browseQuotaCalls = telemetry.browse_quota_calls;
   const firstDeCalls = report.execution.first_de_buyable_parts_added;
   const firstNlCalls = report.execution.first_nl_buyable_parts_added;
   const firstAnyCalls = report.execution.first_any_buyable_parts_added;
@@ -1601,6 +1785,21 @@ async function main() {
   report.execution.api_calls = browseQuotaCalls;
   report.execution.api_calls_source = 'api_telemetry.browse_quota_calls';
   report.execution.unused_budget_calls = Math.max(0, effectiveBudget - browseQuotaCalls);
+  report.execution.quota_accounting = {
+    daily_limit: quotaBefore?.search_quota?.limit ?? 5000,
+    safety_reserve: quotaReserve,
+    batch_budget_cap: MAX_BATCH_BUDGET_CALLS,
+    quota_before_remaining: remainingKnown ? Number(remainingRaw) : null,
+    quota_after_remaining: quotaAfter?.search_quota?.remaining ?? null,
+    effective_budget_calls: effectiveBudget,
+    browse_quota_calls_used: browseQuotaCalls,
+    search_calls_used: searchCalls,
+    get_item_calls_used: getItemCalls,
+    get_items_calls_used: getItemsCalls,
+    budget_guard_source: 'api_telemetry',
+    budget_exceeded: effectiveBudget > 0 ? browseQuotaCalls > effectiveBudget : false,
+    budget_blocked_reason: report.execution.budget_blocked_reason || null
+  };
   report.execution.calls_per_first_de_link = Number.isFinite(firstDeCalls) && firstDeCalls > 0
     ? Number((browseQuotaCalls / firstDeCalls).toFixed(2))
     : null;
