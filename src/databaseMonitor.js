@@ -1012,6 +1012,27 @@ export function collectBuyablePartsSnapshot() {
     serializedMarketplaces[pn] = [...marketplaceByPart.get(pn)].sort();
   }
 
+  // Wave 10H: actual delivery-market coverage per part (NL/DE separately),
+  // including cross-border eBay shipping proof and runtime Amazon offers.
+  // `marketplace_by_part` keeps the provider-market labels used by Agent 1.
+  const nlEbayRows = selectPublishableMarketEbayRows(ebayActiveRows, 'NL');
+  const deEbayRows = selectPublishableMarketEbayRows(ebayActiveRows, 'DE');
+  const deliveryNlParts = new Set([
+    ...activeAmazonOffers.map(o => normalizePartKey(o.part_number)).filter(Boolean),
+    ...((nlEbayRows || []).map(o => normalizePartKey(o.part_number)).filter(Boolean))
+  ]);
+  const deliveryDeParts = new Set([
+    ...activeAmazonOffersDe.map(o => normalizePartKey(o.part_number)).filter(Boolean),
+    ...((deEbayRows || []).map(o => normalizePartKey(o.part_number)).filter(Boolean))
+  ]);
+  const deliveryMarketsByPart = {};
+  for (const pn of [...new Set([...deliveryNlParts, ...deliveryDeParts])].sort()) {
+    const markets = [];
+    if (deliveryNlParts.has(pn)) markets.push('nl');
+    if (deliveryDeParts.has(pn)) markets.push('de');
+    deliveryMarketsByPart[pn] = markets;
+  }
+
   const dualMarket = buildDualMarketMetrics({
     nlAmazonOffers: activeAmazonOffers,
     deAmazonOffers: activeAmazonOffersDe,
@@ -1040,7 +1061,8 @@ export function collectBuyablePartsSnapshot() {
       ? 'PERSISTENT_STORE'
       : 'REPO_STORE',
     buyable_part_numbers: buyableParts,
-    marketplace_by_part: serializedMarketplaces
+    marketplace_by_part: serializedMarketplaces,
+    delivery_markets_by_part: deliveryMarketsByPart
   };
 }
 

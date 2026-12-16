@@ -28,10 +28,10 @@ export const COMMERCIAL_QUEUE_NAMES = Object.freeze([
 export const COMMERCIAL_QUEUE_WEIGHTS = Object.freeze({
   seller_sweeps: 0.10,
   direct_de_verification: 0.05,
-  NO_DE_LINK: 0.35,
-  NO_BUY_LINK: 0.25,
-  CANDIDATE_MISSING_EVIDENCE: 0.10,
+  NO_BUY_LINK: 0.40,
+  NO_DE_LINK: 0.25,
   NO_NL_LINK: 0.05,
+  CANDIDATE_MISSING_EVIDENCE: 0.10,
   EXTRA_OFFER: 0.05
 });
 
@@ -90,6 +90,7 @@ function compareRank(a, b) {
     || (a.rank.gsc_tier - b.rank.gsc_tier)
     || (a.rank.section - b.rank.section)
     || (a.rank.models - b.rank.models)
+    || ((a.search_attempts || 0) - (b.search_attempts || 0))
     || a.rank.part_number.localeCompare(b.rank.part_number);
 }
 
@@ -115,6 +116,8 @@ function infoForPart(pn, partMeta) {
  * @param {Array<Object>} [input.candidateRecords] OPEN needs-evidence records
  * @param {Map<string,Object>|Object} [input.partMeta]
  * @param {Object} [input.coverage]
+ * @param {Map<string,Iterable<string>>|Object<string,Iterable<string>>} [input.productionMarketsByPart]
+ * @param {boolean} [input.productionCoverageReliable]
  * @param {number} [input.now]
  * @param {number} [input.cooldownDays]
  * @param {number} [input.limitPerQueue]
@@ -126,6 +129,8 @@ export function buildCommercialSearchQueues({
   candidateRecords = [],
   partMeta = new Map(),
   coverage = {},
+  productionMarketsByPart = null,
+  productionCoverageReliable = null,
   now = Date.now(),
   cooldownDays = DEFAULT_COVERAGE_COOLDOWN_DAYS,
   limitPerQueue = 5000
@@ -137,9 +142,14 @@ export function buildCommercialSearchQueues({
     EXTRA_OFFER: coverage?.covered_extra_parts || {},
     CANDIDATE_MISSING_EVIDENCE: coverage?.covered_candidate_parts || {}
   };
+  const searchHistory = coverage?.search_history || {};
 
   const normalizePart = (value) => String(value || '').replace(/[^0-9A-Za-z]/g, '');
 
+  const offerNlParts = new Set();
+  const offerDeParts = new Set();
+  const productionNlParts = new Set();
+  const productionDeParts = new Set();
   const nlParts = new Set();
   const deParts = new Set();
   const activeOfferCountByPart = new Map();
@@ -156,12 +166,42 @@ export function buildCommercialSearchQueues({
     const deOk = amazon
       ? (mkt === 'AMAZON.DE' && (offer.ships_to_de === true || offer.ships_to_de_confirmed === true || String(offer.shipping_status_de || '').toUpperCase().includes('CONFIRMED')))
       : (offer.ships_to_de === true || offer.shipping_status_de === 'SHIPS_TO_DE_CONFIRMED' || String(offer.shipping_status_de || '').toUpperCase().includes('CONFIRMED'));
-    if (nlOk) nlParts.add(pn);
-    if (deOk) deParts.add(pn);
+    if (nlOk) offerNlParts.add(pn);
+    if (deOk) offerDeParts.add(pn);
   };
 
   for (const offer of (Array.isArray(ebayOffers) ? ebayOffers : [])) collectOffer(offer);
   for (const offer of (Array.isArray(amazonOffers) ? amazonOffers : [])) collectOffer(offer, { amazon: true });
+
+  // Wave 10H: production coverage (including runtime offers from both affiliate
+  // providers) is authoritative for queue classification. A part that already
+  // has a live NL/DE buy link is reclassified and never queried again as a gap.
+  const suppliedProduction = productionMarketsByPart instanceof Map
+    ? productionMarketsByPart
+    : (productionMarketsByPart && typeof productionMarketsByPart === 'object'
+        ? new Map(Object.entries(productionMarketsByPart))
+        : new Map());
+  const productionReliable = productionCoverageReliable === true
+    || (productionCoverageReliable == null && suppliedProduction.size > 0);
+  const productionMarketCounts = {};
+  if (productionReliable) {
+    for (const [rawPart, rawMarkets] of suppliedProduction.entries()) {
+      const pn = normalizePart(rawPart);
+      if (!pn) continue;
+      const markets = Array.isArray(rawMarkets) || rawMarkets instanceof Set ? [...rawMarkets] : [];
+      for (const rawMarket of markets) {
+        const market = String(rawMarket || '').toLowerCase();
+        if (!market) continue;
+        productionMarketCounts[market] = (productionMarketCounts[market] || 0) + 1;
+        if (market.endsWith('.nl') || market === 'nl') productionNlParts.add(pn);
+        if (market.endsWith('.de') || market === 'de') productionDeParts.add(pn);
+      }
+    }
+  }
+  for (const pn of offerNlParts) nlParts.add(pn);
+  for (const pn of offerDeParts) deParts.add(pn);
+  for (const pn of productionNlParts) nlParts.add(pn);
+  for (const pn of productionDeParts) deParts.add(pn);
 
   const candidateByPart = new Map();
   for (const record of (Array.isArray(candidateRecords) ? candidateRecords : [])) {
@@ -179,6 +219,8 @@ export function buildCommercialSearchQueues({
   }
   for (const pn of nlParts) catalog.add(pn);
   for (const pn of deParts) catalog.add(pn);
+  for (const pn of productionNlParts) catalog.add(pn);
+  for (const pn of productionDeParts) catalog.add(pn);
   for (const pn of candidateByPart.keys()) catalog.add(pn);
 
   const queues = Object.fromEntries(COMMERCIAL_QUEUE_NAMES.map(name => [name, []]));
@@ -187,6 +229,7 @@ export function buildCommercialSearchQueues({
 
   const push = (queueName, pn) => {
     const meta = infoForPart(pn, partMeta);
+    const history = searchHistory?.[queueName]?.[pn] || null;
     const entry = {
       part_number: pn,
       rank: commercialPartRank(pn, meta),
@@ -196,13 +239,25 @@ export function buildCommercialSearchQueues({
       sections: meta.sections,
       maintenance: meta.maintenance,
       repair: meta.repair,
-      active_offers: activeOfferCountByPart.get(pn) || 0
+      active_offers: activeOfferCountByPart.get(pn) || 0,
+      search_attempts: Number(history?.attempts) || 0,
+      last_attempt_at: history?.last_attempt_at || null,
+      last_success_at: history?.last_success_at || null
     };
     totals[queueName] += 1;
     queues[queueName].push(entry);
   };
 
-  const recentlyCovered = (queueName, pn) => isCoverageFresh(cooldown[queueName]?.[pn], { now, cooldownDays });
+  const recentlyCovered = (queueName, pn) => {
+    const history = searchHistory?.[queueName]?.[pn] || null;
+    const nextEligible = timestampMs(history?.next_eligible_at);
+    if (nextEligible !== null && nextEligible > now) return true;
+    const historyAt = timestampMs(history?.last_attempt_at || history?.last_success_at || history?.last_searched_at);
+    const legacyAt = timestampMs(cooldown[queueName]?.[pn]);
+    const latest = Math.max(historyAt ?? -Infinity, legacyAt ?? -Infinity);
+    if (latest === -Infinity) return false;
+    return isCoverageFresh(latest, { now, cooldownDays });
+  };
 
   for (const pn of catalog) {
     const hasNl = nlParts.has(pn);
@@ -233,6 +288,7 @@ export function buildCommercialSearchQueues({
       continue;
     }
     const meta = infoForPart(pn, partMeta);
+    const history = searchHistory?.CANDIDATE_MISSING_EVIDENCE?.[pn] || null;
     const entry = {
       part_number: pn,
       rank: commercialPartRank(pn, meta),
@@ -243,6 +299,9 @@ export function buildCommercialSearchQueues({
       maintenance: meta.maintenance,
       repair: meta.repair,
       active_offers: activeOfferCountByPart.get(pn) || 0,
+      search_attempts: Number(history?.attempts) || 0,
+      last_attempt_at: history?.last_attempt_at || null,
+      last_success_at: history?.last_success_at || null,
       candidate_count: records.length,
       candidates: records.slice(0, 5).map(record => ({
         key: record.key || null,
@@ -270,9 +329,21 @@ export function buildCommercialSearchQueues({
     cooldown_days: cooldownDays,
     queue_totals: totals,
     skipped_recently_covered: skippedByCooldown,
+    production_coverage: {
+      reliable: productionReliable,
+      nl_parts: productionNlParts.size,
+      de_parts: productionDeParts.size,
+      unique_parts: new Set([...productionNlParts, ...productionDeParts]).size,
+      market_counts: productionMarketCounts
+    },
     coverage_counts: {
       nl_buyable_parts: nlParts.size,
       de_buyable_parts: deParts.size,
+      repo_offer_nl_parts: offerNlParts.size,
+      repo_offer_de_parts: offerDeParts.size,
+      production_coverage_reliable: productionReliable,
+      production_nl_parts: productionNlParts.size,
+      production_de_parts: productionDeParts.size,
       no_buy_link_parts: totals.NO_BUY_LINK + skippedByCooldown.NO_BUY_LINK,
       amazon_nl_parts: amazonOffers.filter(o => o?.status === 'ACTIVE' && (o.ships_to_nl === true || String(o.marketplace || '').toLowerCase() === 'amazon.nl')).length,
       candidate_parts: candidateByPart.size
@@ -333,6 +404,132 @@ export function settlePhaseBudget({ plannedCalls = 0, carryBudget = 0, usedCalls
   return Math.max(0, carry + planned - used);
 }
 
+/**
+ * Wave 10H — yield-based route weights. Baseline weights are the prior; measured
+ * route performance (new NL/DE buy links per Browse call) shifts budget toward
+ * routes that actually render. A floor keeps every route explorable.
+ */
+export function computeMeasuredRouteWeights({
+  baselineWeights = COMMERCIAL_QUEUE_WEIGHTS,
+  routePerformance = {},
+  priorCalls = 200,
+  priorYield = 0.03,
+  floor = 0.02
+} = {}) {
+  const names = Object.keys(baselineWeights || {});
+  const baselineSum = names.reduce((sum, name) => sum + Math.max(0, Number(baselineWeights[name]) || 0), 0);
+  const normalizedBaseline = Object.fromEntries(names.map(name => [
+    name,
+    baselineSum > 0 ? Math.max(0, Number(baselineWeights[name]) || 0) / baselineSum : 1 / Math.max(1, names.length)
+  ]));
+  const prior = Math.max(1, Number(priorCalls) || 200);
+  const baselineYield = Math.max(0.001, Number(priorYield) || 0.03);
+  const minShare = Math.max(0, Math.min(0.5, Number(floor) || 0));
+  const rawScores = {};
+  const routeMetrics = {};
+  let measuredRoutes = 0;
+  for (const name of names) {
+    const base = normalizedBaseline[name];
+    const record = routePerformance?.[name] || {};
+    const calls = Math.max(0, Number(record.calls) || 0);
+    const firstNl = Math.max(0, Number(record.first_nl_links) || 0);
+    const firstDe = Math.max(0, Number(record.first_de_links) || 0);
+    const newLinks = firstNl + firstDe;
+    if (calls > 0) measuredRoutes += 1;
+    const smoothedYield = (newLinks + baselineYield * prior) / (calls + prior);
+    const relativeYield = smoothedYield / baselineYield;
+    // A route with equal smoothed yield keeps its baseline share; measured
+    // outperformance scales the share up and underperformance scales it down.
+    rawScores[name] = base * relativeYield;
+    routeMetrics[name] = {
+      calls,
+      first_nl_links: firstNl,
+      first_de_links: firstDe,
+      new_buy_links: newLinks,
+      measured_yield: calls > 0 ? Number((newLinks / calls).toFixed(4)) : null,
+      smoothed_yield: Number(smoothedYield.toFixed(6)),
+      relative_yield_vs_prior: Number(relativeYield.toFixed(4)),
+      baseline_weight: Number(base.toFixed(4))
+    };
+  }
+  const rawSum = Object.values(rawScores).reduce((sum, value) => sum + value, 0);
+  let weights = {};
+  for (const name of names) weights[name] = rawSum > 0 ? rawScores[name] / rawSum : normalizedBaseline[name];
+  if (minShare > 0 && names.length * minShare < 1) {
+    let flooredSum = 0;
+    const floored = {};
+    for (const name of names) {
+      floored[name] = Math.max(minShare, weights[name]);
+      flooredSum += floored[name];
+    }
+    weights = Object.fromEntries(names.map(name => [name, flooredSum > 0 ? floored[name] / flooredSum : 1 / names.length]));
+  }
+  weights = Object.fromEntries(names.map(name => [name, Number(weights[name].toFixed(6))]));
+  const roundedSum = Object.values(weights).reduce((sum, value) => sum + value, 0);
+  if (names.length > 0 && Math.abs(roundedSum - 1) > 1e-6) {
+    weights[names[0]] = Number((weights[names[0]] + (1 - roundedSum)).toFixed(6));
+  }
+  return {
+    source: measuredRoutes > 0 ? 'MEASURED_WITH_PRIOR' : 'BASELINE_PRIOR',
+    measured_routes: measuredRoutes,
+    prior_calls: prior,
+    prior_yield: baselineYield,
+    floor: minShare,
+    baseline_weights: normalizedBaseline,
+    weights,
+    route_metrics: routeMetrics
+  };
+}
+
+export function orderRoutesByMeasuredYield(routes = [], weights = {}, baselineOrder = []) {
+  const orderIndex = new Map((Array.isArray(baselineOrder) ? baselineOrder : routes).map((name, index) => [name, index]));
+  return [...routes].sort((a, b) => {
+    const diff = (Number(weights?.[b]) || 0) - (Number(weights?.[a]) || 0);
+    if (diff !== 0) return diff;
+    return (orderIndex.get(a) ?? 999) - (orderIndex.get(b) ?? 999);
+  });
+}
+
+export function accumulateRoutePerformance({
+  previous = {},
+  runMetrics = {},
+  now = Date.now()
+} = {}) {
+  const next = { ...(previous || {}) };
+  const at = new Date(now).toISOString();
+  for (const [name, raw] of Object.entries(runMetrics || {})) {
+    if (!raw || typeof raw !== 'object') continue;
+    const prev = previous?.[name] || {};
+    const calls = Math.max(0, Number(raw.calls) || 0);
+    const firstNl = Math.max(0, Number(raw.first_nl_links) || 0);
+    const firstDe = Math.max(0, Number(raw.first_de_links) || 0);
+    const totalCalls = Math.max(0, Number(prev.calls) || 0) + calls;
+    const totalNl = Math.max(0, Number(prev.first_nl_links) || 0) + firstNl;
+    const totalDe = Math.max(0, Number(prev.first_de_links) || 0) + firstDe;
+    const newLinks = totalNl + totalDe;
+    next[name] = {
+      runs: Math.max(0, Number(prev.runs) || 0) + 1,
+      calls: totalCalls,
+      parts_attempted: Math.max(0, Number(prev.parts_attempted) || 0) + Math.max(0, Number(raw.parts_attempted) || 0),
+      activated_offers: Math.max(0, Number(prev.activated_offers) || 0) + Math.max(0, Number(raw.activated_offers) || 0),
+      first_nl_links: totalNl,
+      first_de_links: totalDe,
+      first_any_links: Math.max(0, Number(prev.first_any_links) || 0) + Math.max(0, Number(raw.first_any_links) || 0),
+      measured_yield: totalCalls > 0 ? Number((newLinks / totalCalls).toFixed(4)) : null,
+      last_run_at: at,
+      last_run: {
+        calls,
+        parts_attempted: Math.max(0, Number(raw.parts_attempted) || 0),
+        activated_offers: Math.max(0, Number(raw.activated_offers) || 0),
+        first_nl_links: firstNl,
+        first_de_links: firstDe,
+        first_any_links: Math.max(0, Number(raw.first_any_links) || 0)
+      }
+    };
+  }
+  return next;
+}
+
 export function validateWorkflowDispatchRun(run, { windowStartUtc, auditPattern } = {}) {
   if (!run || typeof run !== 'object') return false;
   if (run.event !== 'workflow_dispatch') return false;
@@ -351,6 +548,7 @@ export function normalizeQueueSummaryForReport(queueDoc) {
     cooldown_days: queueDoc?.cooldown_days ?? DEFAULT_COVERAGE_COOLDOWN_DAYS,
     queue_totals: queueDoc?.queue_totals || {},
     skipped_recently_covered: queueDoc?.skipped_recently_covered || {},
+    production_coverage: queueDoc?.production_coverage || { reliable: false },
     coverage_counts: queueDoc?.coverage_counts || {},
     queues: summarizeQueues(queueDoc)
   };

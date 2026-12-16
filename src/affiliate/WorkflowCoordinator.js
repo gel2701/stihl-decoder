@@ -51,10 +51,36 @@ export function allocateDailyWorkflowBudget({
   recentSiblingCallsUsed = 0,
   historicalYield = null
 } = {}) {
-  const safeRemaining = Number.isFinite(Number(remainingQuota)) ? Math.max(0, Math.floor(Number(remainingQuota))) : 0;
-  const safeLimit = Number.isFinite(Number(limit)) ? Math.max(0, Math.floor(Number(limit))) : 5000;
+  // Wave 10H: unknown remaining quota is not available quota. Never fall back
+  // to the full batch budget when the API quota state is missing or invalid.
+  const remainingRaw = remainingQuota;
+  const remainingKnown = remainingRaw !== null && remainingRaw !== undefined && remainingRaw !== ''
+    && typeof remainingRaw !== 'boolean' && Number.isFinite(Number(remainingRaw));
+  const safeRemaining = remainingKnown ? Math.max(0, Math.floor(Number(remainingRaw))) : 0;
+  const safeLimit = Number.isFinite(Number(limit)) && limit !== null && limit !== '' ? Math.max(0, Math.floor(Number(limit))) : 5000;
   const reserve = Math.max(0, Math.floor(Number(safetyReserve) || 0));
   const siblingDeduction = Math.max(0, Math.floor(Number(recentSiblingCallsUsed) || 0));
+  if (!remainingKnown) {
+    return {
+      status: 'QUOTA_UNKNOWN',
+      remaining_quota: null,
+      limit: safeLimit,
+      safety_reserve: reserve,
+      sibling_deduction: siblingDeduction,
+      usable_after_reserve: 0,
+      total_budget: 0,
+      allocations: {
+        proven_seller_sweep: 0,
+        dual_market_shipping_sync: 0,
+        evidence_recovery: 0
+      },
+      weights: {
+        proven_seller_sweep: 0,
+        dual_market_shipping_sync: 0,
+        evidence_recovery: 0
+      }
+    };
+  }
 
   const usableAfterReserve = Math.max(0, safeRemaining - reserve - siblingDeduction);
   const hardCap = Number.isFinite(Number(requestedCap)) && Number(requestedCap) >= 0
