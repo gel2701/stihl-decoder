@@ -258,7 +258,10 @@ export function classifyWorkflowRun(run) {
   if (/\baudit\b|skip_live_api|recovery[- ]only/.test(title)) return EBAY_DAILY_RUN_OUTCOMES.AUDIT_ONLY;
   // Older run records carry no event; the workflow is schedule-first, so an
   // unlabelled successful run is treated as a scheduled commercial run.
-  if (String(run.event || 'schedule') === 'schedule') return EBAY_DAILY_RUN_OUTCOMES.COMMERCIAL_RUN_COMPLETED;
+  const event = String(run.event || 'schedule');
+  // Wave 10G: non-audit workflow_dispatch runs are commercial dispatches from
+  // the watchdog/Render and must count as a completed commercial run.
+  if (event === 'schedule' || event === 'workflow_dispatch') return EBAY_DAILY_RUN_OUTCOMES.COMMERCIAL_RUN_COMPLETED;
   return EBAY_DAILY_RUN_OUTCOMES.AUDIT_ONLY;
 }
 
@@ -401,6 +404,26 @@ export function evaluateDailyRunGuard({
     };
   }
 
+  if (queryError) {
+    return {
+      ...base,
+      should_run: false,
+      reason: 'GUARD_QUERY_FAILED_FAIL_CLOSED',
+      query_error: String(queryError)
+    };
+  }
+
+  // Without a durable ledger record, a failed run may already have consumed
+  // API quota. Fail closed so a queued second dispatch never starts another
+  // commercial batch in the same window.
+  if (!windowRecord && runOutcomes.some(entry => entry.outcome === EBAY_DAILY_RUN_OUTCOMES.FAILED)) {
+    return {
+      ...base,
+      should_run: false,
+      reason: 'GUARD_RUN_FAILED_WITHOUT_LEDGER'
+    };
+  }
+
   if (windowRecord && windowRecord.outcome === EBAY_DAILY_RUN_OUTCOMES.SKIPPED) {
     return { ...base, should_run: true, mode: 'COMMERCIAL', reason: 'MISSED_OR_PENDING_DAILY_RUN' };
   }
@@ -414,15 +437,6 @@ export function evaluateDailyRunGuard({
       should_run: false,
       reason: 'DAILY_RUN_ALREADY_COMPLETED_IN_QUOTA_WINDOW',
       matching_success_run_ids: completedRunIds
-    };
-  }
-
-  if (queryError && !windowRecord) {
-    return {
-      ...base,
-      should_run: false,
-      reason: 'GUARD_QUERY_FAILED_FAIL_CLOSED',
-      query_error: String(queryError)
     };
   }
 

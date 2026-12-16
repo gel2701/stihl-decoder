@@ -78,6 +78,8 @@ export const DISPATCH_REASONS = Object.freeze({
   RECOVERY_ONLY_RETRY: 'RECOVERY_ONLY_RETRY',
   DISPATCH_LIMIT_REACHED: 'DISPATCH_LIMIT_REACHED',
   DISPATCH_COOLDOWN: 'DISPATCH_COOLDOWN',
+  RUN_LIST_QUERY_FAILED: 'RUN_LIST_QUERY_FAILED',
+  STATE_PERSIST_FAILED: 'STATE_PERSIST_FAILED',
   INVALID_INPUT: 'INVALID_INPUT'
 });
 
@@ -174,10 +176,20 @@ function recordTime(record) {
 function readCounters(dispatchState, windowStartUtc) {
   const state = dispatchState && typeof dispatchState === 'object' ? dispatchState : {};
   const sameWindow = state.window_start_utc === windowStartUtc;
+  const commercialDispatches = sameWindow ? Math.max(0, Math.trunc(Number(state.commercial_dispatches) || 0)) : 0;
+  const recoveryDispatches = sameWindow ? Math.max(0, Math.trunc(Number(state.recovery_dispatches) || 0)) : 0;
+  const commercialAttempts = sameWindow
+    ? Math.max(commercialDispatches, Math.trunc(Number(state.commercial_attempts) || 0))
+    : 0;
+  const recoveryAttempts = sameWindow
+    ? Math.max(recoveryDispatches, Math.trunc(Number(state.recovery_attempts) || 0))
+    : 0;
   return {
-    commercial_dispatches: sameWindow ? Math.max(0, Math.trunc(Number(state.commercial_dispatches) || 0)) : 0,
-    recovery_dispatches: sameWindow ? Math.max(0, Math.trunc(Number(state.recovery_dispatches) || 0)) : 0,
-    last_attempt_at: toDate(state.last_attempt_at)
+    commercial_dispatches: commercialDispatches,
+    recovery_dispatches: recoveryDispatches,
+    commercial_attempts: commercialAttempts,
+    recovery_attempts: recoveryAttempts,
+    last_attempt_at: sameWindow ? toDate(state.last_attempt_at) : null
   };
 }
 
@@ -205,7 +217,11 @@ function classifyRunWithoutLedger(run) {
   if (conclusion !== 'success') return 'UNKNOWN';
   const title = String(run?.displayTitle || '').toLowerCase();
   if (/\baudit\b|skip_live_api|recovery[- ]only/.test(title)) return 'AUDIT_ONLY';
-  if (String(run?.event || 'schedule') === 'schedule') return 'COMMERCIAL';
+  const event = String(run?.event || 'schedule');
+  // Wave 10G: a workflow_dispatch that is not an audit/recovery is the
+  // Render/watchdog commercial dispatch. Treating it as AUDIT_ONLY could allow
+  // a second commercial batch in the same quota window.
+  if (event === 'schedule' || event === 'workflow_dispatch') return 'COMMERCIAL';
   return 'AUDIT_ONLY';
 }
 
@@ -236,13 +252,38 @@ function classifyRunWithoutLedger(run) {
  * @param {number} [input.primarySlotMinuteUtc]
  * @returns {Object} decision
  */
+/**
+ * Find a workflow_dispatch run created after a persisted IN_FLIGHT or UNCERTAIN
+ * dispatch attempt. Used by the GitHub watchdog and Render dispatcher to
+ * reconcile a timeout/unknown POST before any new attempt.
+ */
+export function findReconciledDispatchRun({
+  runs = [],
+  attemptAt = null,
+  windowStartUtc = null
+} = {}) {
+  const attemptMs = toDate(attemptAt)?.getTime();
+  if (!Number.isFinite(attemptMs)) return null;
+  const windowMs = toDate(windowStartUtc)?.getTime();
+  const threshold = Math.max(attemptMs - 60 * 1000, Number.isFinite(windowMs) ? windowMs : attemptMs - 60 * 1000);
+  const candidates = normaliseWorkflowRuns(runs)
+    .filter(run => {
+      if (run.event !== 'workflow_dispatch') return false;
+      const created = toDate(run.createdAt)?.getTime();
+      return Number.isFinite(created) && created >= threshold;
+    })
+    .sort((a, b) => (toDate(a.createdAt)?.getTime() || 0) - (toDate(b.createdAt)?.getTime() || 0));
+  return candidates[0] || null;
+}
+
 export function evaluateDispatchWatchdog({
   runs = [],
   ledger = null,
   dispatchState = null,
   now = new Date(),
   resetHourUtc = DEFAULT_RESET_HOUR_UTC,
-  primarySlotMinuteUtc = DEFAULT_PRIMARY_SLOT_MINUTE_UTC
+  primarySlotMinuteUtc = DEFAULT_PRIMARY_SLOT_MINUTE_UTC,
+  queryError = null
 } = {}) {
   const nowDate = toDate(now);
   if (!nowDate) {
@@ -289,10 +330,21 @@ export function evaluateDispatchWatchdog({
     ledger_outcome: null,
     ledger_recorded_at: null,
     dispatch_attempts: {
-      commercial: counters.commercial_dispatches,
-      recovery: counters.recovery_dispatches
+      commercial: counters.commercial_attempts,
+      recovery: counters.recovery_attempts,
+      commercial_successes: counters.commercial_dispatches,
+      recovery_successes: counters.recovery_dispatches
     }
   };
+
+  if (queryError) {
+    // Never treat a failed run-list query as an empty run list. Fail closed.
+    return {
+      ...base,
+      window_state: 'RUN_LIST_QUERY_FAILED',
+      reason: DISPATCH_REASONS.RUN_LIST_QUERY_FAILED
+    };
+  }
 
   if (nowDate.getTime() < primarySlot.getTime()) {
     return { ...base, reason: DISPATCH_REASONS.BEFORE_PRIMARY_SLOT };
@@ -309,7 +361,7 @@ export function evaluateDispatchWatchdog({
   }
 
   const commercialDispatch = (extra) => {
-    if (counters.commercial_dispatches >= MAX_COMMERCIAL_DISPATCHES_PER_WINDOW) {
+    if (counters.commercial_attempts >= MAX_COMMERCIAL_DISPATCHES_PER_WINDOW) {
       return { ...base, ...extra, should_dispatch: false, dispatch_kind: null, reason: DISPATCH_REASONS.DISPATCH_LIMIT_REACHED };
     }
     if (cooldownActive(counters, nowDate)) {
@@ -348,7 +400,7 @@ export function evaluateDispatchWatchdog({
     if (!runId) {
       return { ...pendingBase, reason: DISPATCH_REASONS.RECOVERY_NO_RUN_ID, recovery_status: 'PUBLICATION_RECOVERY_BLOCKED_NO_RUN_ID' };
     }
-    if (counters.recovery_dispatches >= MAX_RECOVERY_DISPATCHES_PER_WINDOW) {
+    if (counters.recovery_attempts >= MAX_RECOVERY_DISPATCHES_PER_WINDOW) {
       return { ...pendingBase, reason: DISPATCH_REASONS.RECOVERY_LIMIT_REACHED, recovery_status: 'RECOVERY_LIMIT_REACHED' };
     }
     if (cooldownActive(counters, nowDate)) {
@@ -360,7 +412,7 @@ export function evaluateDispatchWatchdog({
       dispatch_kind: 'RECOVERY',
       recover_run_ids: [runId],
       reason: DISPATCH_REASONS.PUBLICATION_RECOVERY_WITHOUT_LIVE_API,
-      recovery_status: counters.recovery_dispatches > 0 ? 'RECOVERY_RETRY' : 'RECOVERY_NEEDED'
+      recovery_status: counters.recovery_attempts > 0 ? 'RECOVERY_RETRY' : 'RECOVERY_NEEDED'
     };
   }
 

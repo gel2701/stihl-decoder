@@ -30,6 +30,7 @@ import {
   MIN_MINUTES_BETWEEN_DISPATCHES,
   buildDispatchInputs,
   evaluateDispatchWatchdog,
+  findReconciledDispatchRun,
   resolveDispatchWindowStart
 } from './EbayDispatchWatchdog.js';
 import {
@@ -85,7 +86,17 @@ export function loadDispatcherState(filePath) {
     updated_at: null,
     window_start_utc: null,
     commercial_dispatches: 0,
-    recovery_dispatches: 0
+    recovery_dispatches: 0,
+    commercial_attempts: 0,
+    recovery_attempts: 0,
+    failed_dispatch_attempts: 0,
+    uncertain_dispatch_attempts: 0,
+    last_attempt_at: null,
+    last_attempt_kind: null,
+    last_attempt_reason: null,
+    last_attempt_status: null,
+    last_dispatch_at: null,
+    reconciled_run_id: null
   };
   try {
     if (!filePath || !fs.existsSync(filePath)) return empty;
@@ -238,6 +249,7 @@ export async function runDispatcherTick({
     primary_slot_utc: null,
     window_state: null,
     recovery_status: null,
+    reconciled_run_id: null,
     error: null,
     error_category: null,
     http_status: null
@@ -253,7 +265,7 @@ export async function runDispatcherTick({
   const windowStartUtc = resolveDispatchWindowStart(nowDate);
   const persist = (next) => {
     state = next;
-    saveDispatcherState(resolvedStatePath, state);
+    return saveDispatcherState(resolvedStatePath, state);
   };
 
   try {
@@ -321,6 +333,37 @@ export async function runDispatcherTick({
     const runs = payload.workflow_runs;
     report.runs_checked = runs.length;
 
+    // Wave 10G: before any retry, reconcile a persisted IN_FLIGHT or UNCERTAIN
+    // POST against the run list. A timeout can mean GitHub accepted it.
+    const sameWindowBefore = state.window_start_utc === windowStartUtc;
+    const unresolvedAttempt = sameWindowBefore
+      && ['IN_FLIGHT', 'UNCERTAIN'].includes(String(state.last_attempt_status || ''))
+      && state.last_attempt_at;
+    if (unresolvedAttempt) {
+      const reconciledRun = findReconciledDispatchRun({
+        runs,
+        attemptAt: state.last_attempt_at,
+        windowStartUtc
+      });
+      if (reconciledRun) {
+        state = {
+          ...state,
+          last_attempt_status: 'DISPATCHED_RECONCILED',
+          last_dispatch_at: reconciledRun.createdAt || nowIso,
+          reconciled_run_id: reconciledRun.databaseId ?? null,
+          reconciled_at: nowIso,
+          updated_at: nowIso,
+          commercial_dispatches: state.last_attempt_kind === 'COMMERCIAL'
+            ? Math.max(Number(state.commercial_dispatches) || 0, Number(state.commercial_attempts) || 0)
+            : Math.max(0, Number(state.commercial_dispatches) || 0),
+          recovery_dispatches: state.last_attempt_kind === 'RECOVERY'
+            ? Math.max(Number(state.recovery_dispatches) || 0, Number(state.recovery_attempts) || 0)
+            : Math.max(0, Number(state.recovery_dispatches) || 0)
+        };
+        report.reconciled_run_id = reconciledRun.databaseId ?? null;
+      }
+    }
+
     const ledgerDoc = ledger !== undefined ? ledger : loadDailyRunLedger(config.ledgerPath || getDailyRunLedgerPath());
     const decision = evaluateDispatchWatchdog({
       runs,
@@ -338,6 +381,16 @@ export async function runDispatcherTick({
     report.recovery_status = decision.recovery_status;
 
     const sameWindow = state.window_start_utc === decision.window_start_utc;
+    const sameWindowAttempts = {
+      commercial_attempts: sameWindow
+        ? Math.max(Number(state.commercial_attempts) || 0, Number(state.commercial_dispatches) || 0)
+        : 0,
+      recovery_attempts: sameWindow
+        ? Math.max(Number(state.recovery_attempts) || 0, Number(state.recovery_dispatches) || 0)
+        : 0,
+      failed_dispatch_attempts: sameWindow ? Math.max(0, Number(state.failed_dispatch_attempts) || 0) : 0,
+      uncertain_dispatch_attempts: sameWindow ? Math.max(0, Number(state.uncertain_dispatch_attempts) || 0) : 0
+    };
     const nextState = {
       ...state,
       schema_version: DISPATCHER_STATE_SCHEMA_VERSION,
@@ -355,7 +408,14 @@ export async function runDispatcherTick({
       last_error_category: null,
       last_error_http_status: null,
       commercial_dispatches: sameWindow ? Math.max(0, Number(state.commercial_dispatches) || 0) : 0,
-      recovery_dispatches: sameWindow ? Math.max(0, Number(state.recovery_dispatches) || 0) : 0
+      recovery_dispatches: sameWindow ? Math.max(0, Number(state.recovery_dispatches) || 0) : 0,
+      ...sameWindowAttempts,
+      last_attempt_at: sameWindow ? (state.last_attempt_at || null) : null,
+      last_attempt_kind: sameWindow ? (state.last_attempt_kind || null) : null,
+      last_attempt_reason: sameWindow ? (state.last_attempt_reason || null) : null,
+      last_attempt_status: sameWindow ? (state.last_attempt_status || null) : null,
+      last_dispatch_at: sameWindow ? (state.last_dispatch_at || null) : null,
+      reconciled_run_id: sameWindow ? (state.reconciled_run_id || null) : null
     };
 
     if (decision.should_dispatch && (decision.dispatch_kind === 'COMMERCIAL' || decision.dispatch_kind === 'RECOVERY')) {
@@ -365,11 +425,19 @@ export async function runDispatcherTick({
         last_attempt_at: nowIso,
         last_attempt_kind: decision.dispatch_kind,
         last_attempt_reason: decision.reason,
-        last_attempt_status: 'IN_FLIGHT'
+        last_attempt_status: 'IN_FLIGHT',
+        commercial_attempts: nextState.commercial_attempts + (decision.dispatch_kind === 'COMMERCIAL' ? 1 : 0),
+        recovery_attempts: nextState.recovery_attempts + (decision.dispatch_kind === 'RECOVERY' ? 1 : 0)
       };
       // Persist the intent BEFORE the POST: a crash or restart can never make
-      // the same attempt invisible.
-      persist(intentState);
+      // the same attempt invisible. Wave 10G: an unwritable state store must
+      // also block the commercial dispatch itself.
+      if (!persist(intentState)) {
+        report.error = 'DISPATCHER_STATE_NOT_PERSISTED';
+        report.error_category = 'STATE_PERSIST_FAILED';
+        log('[ebay-daily-dispatch] state is not writable; dispatch blocked');
+        return report;
+      }
 
       const dispatchUrl = `https://api.github.com/repos/${config.repo}/actions/workflows/${config.workflowFile}/dispatches`;
       const inputs = buildDispatchInputs({
@@ -385,7 +453,7 @@ export async function runDispatcherTick({
 
       if (dispatchResponse.ok) {
         report.dispatched = true;
-        persist({
+        const persisted = persist({
           ...intentState,
           updated_at: nowIso,
           last_attempt_status: 'DISPATCHED',
@@ -393,14 +461,20 @@ export async function runDispatcherTick({
           commercial_dispatches: intentState.commercial_dispatches + (decision.dispatch_kind === 'COMMERCIAL' ? 1 : 0),
           recovery_dispatches: intentState.recovery_dispatches + (decision.dispatch_kind === 'RECOVERY' ? 1 : 0)
         });
+        if (!persisted) {
+          log('[ebay-daily-dispatch] warning: dispatch succeeded but state could not be persisted');
+        }
       } else {
+        const uncertain = dispatchResponse.category === 'TIMEOUT' || dispatchResponse.category === 'NETWORK_ERROR';
         report.error = `GitHub dispatch failed (${dispatchResponse.status || 'no status'})`;
         report.error_category = dispatchResponse.category;
         report.http_status = dispatchResponse.status;
         persist({
           ...intentState,
           updated_at: nowIso,
-          last_attempt_status: 'FAILED',
+          last_attempt_status: uncertain ? 'UNCERTAIN' : 'FAILED',
+          failed_dispatch_attempts: intentState.failed_dispatch_attempts + (uncertain ? 0 : 1),
+          uncertain_dispatch_attempts: intentState.uncertain_dispatch_attempts + (uncertain ? 1 : 0),
           last_error_category: dispatchResponse.category,
           last_error_http_status: dispatchResponse.status || null,
           last_error_at: nowIso,
@@ -480,6 +554,7 @@ export function readPublicDispatcherStatus({
     last_attempt_status: persisted.last_attempt_status || null,
     last_attempt_reason: persisted.last_attempt_reason || null,
     last_dispatch_at: persisted.last_dispatch_at || null,
+    reconciled_run_id: sameWindow ? (persisted.reconciled_run_id || null) : null,
     quota_window_start_utc: windowStartUtc,
     window_outcome: latestWindowRecord?.outcome || null,
     window_state: sameWindow ? (persisted.window_state || null) : null,
@@ -487,6 +562,14 @@ export function readPublicDispatcherStatus({
     recovery_status: sameWindow ? (persisted.recovery_status || 'NOT_REQUIRED') : 'NOT_REQUIRED',
     commercial_dispatches_this_window: sameWindow ? Math.max(0, Number(persisted.commercial_dispatches) || 0) : 0,
     recovery_dispatches_this_window: sameWindow ? Math.max(0, Number(persisted.recovery_dispatches) || 0) : 0,
+    commercial_attempts_this_window: sameWindow
+      ? Math.max(Number(persisted.commercial_attempts) || 0, Number(persisted.commercial_dispatches) || 0)
+      : 0,
+    recovery_attempts_this_window: sameWindow
+      ? Math.max(Number(persisted.recovery_attempts) || 0, Number(persisted.recovery_dispatches) || 0)
+      : 0,
+    failed_dispatch_attempts_this_window: sameWindow ? Math.max(0, Number(persisted.failed_dispatch_attempts) || 0) : 0,
+    uncertain_dispatch_attempts_this_window: sameWindow ? Math.max(0, Number(persisted.uncertain_dispatch_attempts) || 0) : 0,
     cooldown_minutes: MIN_MINUTES_BETWEEN_DISPATCHES,
     last_successful_commercial_batch: lastCommercial
       ? {

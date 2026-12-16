@@ -25,10 +25,12 @@ const NOW = new Date('2026-12-15T09:05:00.000Z');
 const WINDOW = '2026-12-15T08:00:00.000Z';
 const SECRET_TOKEN = 'ghp_Wave10FSuperSecretTokenValue1234567890';
 
+const NO_LEDGER_PATH = path.join(tempDir(), 'no-ledger.json');
 const ENABLED_ENV = {
   EBAY_DAILY_DISPATCH_ENABLED: 'true',
   EBAY_DAILY_DISPATCH_TOKEN: SECRET_TOKEN,
-  GITHUB_REPOSITORY: 'gel2701/stihl-decoder'
+  GITHUB_REPOSITORY: 'gel2701/stihl-decoder',
+  EBAY_DAILY_RUN_LEDGER_PATH: NO_LEDGER_PATH
 };
 
 function tempDir() {
@@ -583,7 +585,7 @@ test('Wave 10F §2C: the scheduler starts once and refuses a second start', asyn
   assert.equal(fetchImpl.posts().length, 0);
 });
 
-test('Wave 10F §2C: a write-protected state location does not crash the tick', async () => {
+test('Wave 10F / 10G §2C: a write-protected state location blocks commercial dispatch', async () => {
   const dir = tempDir();
   const readOnlyDir = path.join(dir, 'readonly');
   fs.mkdirSync(readOnlyDir);
@@ -597,6 +599,7 @@ test('Wave 10F §2C: a write-protected state location does not crash the tick', 
     statePath
   });
   assert.equal(report.enabled, true);
-  assert.equal(report.dispatched, true);
-  assert.equal(fetchImpl.posts().length, 1);
+  assert.equal(report.dispatched, false);
+  assert.equal(report.error_category, 'STATE_PERSIST_FAILED');
+  assert.equal(fetchImpl.posts().length, 0);
 });

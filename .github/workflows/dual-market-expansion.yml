@@ -111,6 +111,16 @@ jobs:
           RECOVER_RUN_IDS: ${{ inputs.recover_run_ids }}
         run: node scripts/check_daily_ebay_run_guard.mjs
 
+      - name: Reset run-scoped report outputs
+        if: steps.daily_guard.outputs.should_run == 'true'
+        run: |
+          set -Eeuo pipefail
+          rm -f output/dual-market/DUAL_MARKET_REPORT.json \
+            output/dual-market/DAILY_COMMERCIAL_REPORT.md \
+            output/dual-market/EBAY_DAILY_RUN_OUTCOME.json \
+            output/dual-market/AUTONOMOUS_RELEASE_REPORT.json \
+            output/dual-market/COMMERCIAL_SEARCH_QUEUES.json
+
       - name: Restore seeded SQLite database cache
         if: steps.daily_guard.outputs.should_run == 'true'
         uses: actions/cache@v4
@@ -214,21 +224,28 @@ jobs:
         run: |
           set -Eeuo pipefail
           MODE="${{ steps.daily_guard.outputs.mode }}"
+          EXTRA_ARGS=""
           if [ "$MODE" = "RECOVERY" ] || [ "$MODE" = "PUBLICATION_RECOVERY" ]; then
             OUTCOME="RECOVERY_ONLY"
+            EXTRA_ARGS="--live-api-calls=0 --discovery-status=NOT_RUN --publication-status=PENDING"
           elif [ "$MODE" = "AUDIT" ]; then
             OUTCOME="AUDIT_ONLY"
+            EXTRA_ARGS="--live-api-calls=0 --discovery-status=AUDIT_ONLY --publication-status=NOT_APPLICABLE"
           else
             NEW_OFFERS=0
             if [ -f output/dual-market/DUAL_MARKET_REPORT.json ]; then
-              NEW_OFFERS=$(node -e "const r=require('./output/dual-market/DUAL_MARKET_REPORT.json');const b=r.ebay_before?.total??0;const a=r.ebay_after?.total??b;console.log(Math.max(0,a-b))")
+              NEW_OFFERS=$(node -e "const r=require('./output/dual-market/DUAL_MARKET_REPORT.json');const b=r.ebay_before?.total;const a=r.ebay_after?.total;process.stdout.write(String(Number.isFinite(b)&&Number.isFinite(a)?Math.max(0,a-b):0))")
             fi
-            if [ "${NEW_OFFERS:-0}" -gt 0 ]; then OUTCOME="RELEASE_PENDING"; else OUTCOME="COMMERCIAL_RUN_COMPLETED_NO_NEW_OFFERS"; fi
+            OFFERS_CHANGED="false"
+            if [ -n "$(git status --porcelain -- data/affiliate/ebay_offers.json 2>/dev/null || true)" ]; then OFFERS_CHANGED="true"; fi
+            if [ "${NEW_OFFERS:-0}" -gt 0 ] || [ "$OFFERS_CHANGED" = "true" ]; then OUTCOME="RELEASE_PENDING"; else OUTCOME="COMMERCIAL_RUN_COMPLETED_NO_NEW_OFFERS"; fi
+            EXTRA_ARGS="--discovery-status=COMPLETED --publication-status=PENDING"
           fi
           node scripts/record_ebay_daily_run_outcome.mjs \
             --outcome="$OUTCOME" \
             --mode="$MODE" \
-            --reason="${{ steps.daily_guard.outputs.reason }}"
+            --reason="${{ steps.daily_guard.outputs.reason }}" \
+            $EXTRA_ARGS
 
       # Wave 10F: a failure before publication is recorded as FAILED so the
       # dispatcher can tell 'failed before API use' (safe bounded retry) from
@@ -263,6 +280,8 @@ jobs:
           path: |
             output/dual-market/DUAL_MARKET_REPORT.json
             output/dual-market/DAILY_COMMERCIAL_REPORT.md
+            output/dual-market/COMMERCIAL_SEARCH_QUEUES.json
+            output/dual-market/coverage.json
             data/affiliate/ebay_offers.json
           retention-days: 14
 
@@ -374,6 +393,53 @@ jobs:
             fi
           else
             echo "No changes to affiliate stores."
+          fi
+
+      # Wave 10G: separate discovery from successful publication. Only a merged
+      # PR marks the originating run as PUBLISHED; a pending/failed release
+      # keeps its pending outcome for safe zero-API recovery.
+      - name: Record successful publication outcome
+        if: steps.daily_guard.outputs.should_run == 'true' && steps.daily_guard.outputs.mode != 'AUDIT' && (github.event_name == 'schedule' || inputs.create_pr) && success()
+        env:
+          GUARD_MODE: ${{ steps.daily_guard.outputs.mode }}
+          RECOVER_RUN_IDS: ${{ steps.daily_guard.outputs.recover_run_ids }}
+        run: |
+          set -Eeuo pipefail
+          STATUS=""
+          PR_NUMBER=""
+          if [ -f output/dual-market/AUTONOMOUS_RELEASE_REPORT.json ]; then
+            STATUS=$(node -e "try{const r=require('./output/dual-market/AUTONOMOUS_RELEASE_REPORT.json');process.stdout.write(String(r.merge_status||''))}catch(e){}")
+            PR_NUMBER=$(node -e "try{const r=require('./output/dual-market/AUTONOMOUS_RELEASE_REPORT.json');process.stdout.write(String(r.pr_number||''))}catch(e){}")
+          fi
+          if [ "$STATUS" = "MERGED_SQUASH" ]; then
+            if [ "$GUARD_MODE" = "RECOVERY" ] || [ "$GUARD_MODE" = "PUBLICATION_RECOVERY" ]; then
+              ORIGIN_RUN_ID=$(printf '%s' "$RECOVER_RUN_IDS" | cut -d',' -f1 | tr -d '[:space:]')
+            else
+              ORIGIN_RUN_ID="${GITHUB_RUN_ID}"
+            fi
+            NEW_OFFERS="UNKNOWN"
+            if [ "$GUARD_MODE" = "COMMERCIAL" ] && [ -f output/dual-market/DUAL_MARKET_REPORT.json ]; then
+              NEW_OFFERS=$(node -e "const r=require('./output/dual-market/DUAL_MARKET_REPORT.json');const b=r.ebay_before?.total;const a=r.ebay_after?.total;if(!Number.isFinite(b)||!Number.isFinite(a)){process.stdout.write('UNKNOWN');}else{process.stdout.write(String(Math.max(0,a-b)));}")
+            elif [ -n "${ORIGIN_RUN_ID:-}" ]; then
+              NEW_OFFERS=$(ORIGIN_RUN_ID="$ORIGIN_RUN_ID" node --input-type=module -e "import {loadDailyRunLedger,getDailyRunLedgerPath} from './src/affiliate/DailyRunLedger.js';const l=loadDailyRunLedger(getDailyRunLedgerPath(process.env));const rec=l.records.find(r=>String(r.run_id)===String(process.env.ORIGIN_RUN_ID));const v=rec?.new_active_offers;const n=(v===null||v===undefined||v==='')?NaN:Number(v);process.stdout.write(Number.isFinite(n)?String(n):'UNKNOWN');")
+            fi
+            PR_ARG=""
+            if [ -n "$PR_NUMBER" ]; then PR_ARG="--pr=$PR_NUMBER"; fi
+            if [ -n "${ORIGIN_RUN_ID:-}" ] && [ "$NEW_OFFERS" != "UNKNOWN" ] && [ -n "$NEW_OFFERS" ]; then
+              if [ "$NEW_OFFERS" -gt 0 ]; then OUTCOME="COMMERCIAL_RUN_COMPLETED"; else OUTCOME="COMMERCIAL_RUN_COMPLETED_NO_NEW_OFFERS"; fi
+              node scripts/record_ebay_daily_run_outcome.mjs \
+                --outcome="$OUTCOME" \
+                --run-id="$ORIGIN_RUN_ID" \
+                --mode=COMMERCIAL \
+                --reason="PUBLISHED" \
+                --publication-status=PUBLISHED \
+                --discovery-status=COMPLETED \
+                $PR_ARG
+            else
+              echo "New offer count unknown; publication outcome left pending for safe review."
+            fi
+          else
+            echo "No merged publication report; outcome remains pending."
           fi
 
       - name: Upload autonomous release report artifact

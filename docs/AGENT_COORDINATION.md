@@ -24,7 +24,7 @@ Een agent leest dit bestand **vóór** hij begint en werkt het **bij** bij elke 
 | Agent | Fase | Verantwoordelijkheid | Mag niet |
 |---|---|---|---|
 | **Agent 1** | Fase 116, Fase 117 | Amazon-matchingbeleid (`AmazonMatchingPolicy`), bewijsherstel uit bestaande ASIN-waarnemingen (`AmazonEvidenceRecovery`), controle van nieuwe kooplinks, Amazon-productieactivatie via eigenaarreleases | eBay-engine, kennisbankimport, Wave 10D/10E-bewijspakketten herschrijven |
-| **Agent 2** | Wave 10D, Wave 10E, Wave 10F | Nieuwe productkandidaten, bewijsverrijking, private kennisbankverificatie, autonome eBay-engine, de dagruncontrole, de dispatch-watchdog en de Render-dispatcher | Centrale Amazon-matchingregels, `TwoGateVerifier`, eigenaarrelease-autorisaties, collectieve overlay-opschorting |
+| **Agent 2** | Wave 10D, Wave 10E, Wave 10F, Wave 10G | Nieuwe productkandidaten, bewijsverrijking, private kennisbankverificatie, autonome eBay-engine, de dagruncontrole, de dispatch-watchdog, de Render-dispatcher en dynamische commerciële zoekwachtrijen | Centrale Amazon-matchingregels, `TwoGateVerifier`, eigenaarrelease-autorisaties, collectieve overlay-opschorting |
 | **Toekomstige agents** | nader te bepalen | Registreren zich hieronder in §3 en §5 vóór de eerste commit | Werk van een andere agent overschrijven |
 
 Een agent die werk van een ander nodig heeft, levert **data** aan (in het bestaande formaat) en
@@ -39,10 +39,11 @@ wijzigt niet de regels van de ander.
 | **Wave 10E** — Autonomous eBay Recovery & First Buy-Link Growth | Agent 2 | **afgerond en gemerged** | Dispatch-watchdog voor de dagrun (B8), 10.935 onderdelen zonder kooplink gemeten, querylijst van 13.824 onderdelen, 267 bewijsrijen aan Agent 1, 7,52 calls per eerste kooplink gemeten; releases PR #403 en #407 |
 | **Wave 10F** — Production Dispatcher Acceptance & Commercial Growth | Agent 2 | **afgerond en gemerged; productieactivering open** | Dispatcher normaliseert REST- en CLI-runs, gebruikt het dagrun-ledger als leidende bron met begrensde herstelpogingen zonder API-calls, legt elke dispatchpoging vóór de POST vast, faalt dicht bij timeouts en 401/403/429/5xx/ongeldige respons; Database Monitor toont de dispatcher; groeimeting vernieuwd; productie toont `DISABLED (DISPATCHER_DISABLED)` |
 | **Fase 117** — Amazon Evidence Recovery & First Buy-Link Expansion | Agent 1 | **bezig** | 9.023 kandidaten opnieuw gemeten met bewijsaanvulling uit dezelfde ASIN: 318 `READY` (waarvan 44 nieuw, 1 strenger afgekeurd), 1.014 merken en 269 leveringsfeiten aangevuld, alle 99 Fase 116-kooplinks live gecontroleerd (99 in orde), 22 begrensde releases klaar |
+| **Wave 10G** — Autonome commerciële groei en optimale quotumbenutting | Agent 2 | **release voorbereid** | Ledger gerepareerd (206/200/200 calls i.p.v. 0); trigger run `49762441046` bewezen als GitHub-watchdog; watchdog/dispatcher falen dicht en reconciliëren vóór herkansing; 5 dynamische wachtrijen (12.970 / 0 / 1.498 / 1.132 / 3.755) met GSC/onderhoud/reparatieprioriteit; begrotingsherverdeling naar 1.400 calls; 267 kandidaten aan Agent 1; geen nieuwe live batch in verwerkt venster |
 
 ## 4. Actuele branches en PR's
 
-Peildatum: **2026-12-15 03:20Z**, `main` = `21ac0725b87d7cea2e47e86e767f9e8b7fedd36d`. Agent 1 heeft na Wave 10E-release #403 Fase 117 (#405, #406, #408) en Fase 118 (#409, #410, #412, #413) gemerged; de rijen van Agent 1 hieronder blijven ongewijzigd en zijn in de wijzigingslog van §12 terug te vinden.
+Peildatum: **2026-12-16 20:35Z**, `main` = `0717d74cfd382f5e4b8be063a6b2993b7b8c1f5f`. De dagruns #415, #416 en #417 zijn achtereenvolgens gemerged; PR #417 leverde productiecommit `0717d74` (Render deployment 20:02Z). Agent 1 heeft Fase 117 (#405, #406, #408) en Fase 118 (#409, #410, #412, #413) gemerged; de rijen van Agent 1 hieronder blijven ongewijzigd en zijn in de wijzigingslog van §12 terug te vinden.
 
 | Agent | Branch | PR | Squash-merge op `main` | Status |
 |---|---|---|---|---|
@@ -56,6 +57,10 @@ Peildatum: **2026-12-15 03:20Z**, `main` = `21ac0725b87d7cea2e47e86e767f9e8b7fed
 | Agent 2 | idem | #403 (watchdog, groeimeting, bewijslevering) | `57a65ed37a973dbd7ee42de5ea14e0c112354a01` | gemerged, productie gevalideerd |
 | Agent 2 | idem | #407 (Render-dispatcher en rapport) | `66ef27ed8e1570a9acc20311f45b1e6a4ee2af21` | gemerged, productie gevalideerd |
 | Agent 2 | idem | #411 (Wave 10F: dispatcheracceptatie, ledger, monitoring, groeimeting) | `21ac0725b87d7cea2e47e86e767f9e8b7fedd36d` | gemerged, CI groen (10 checks), productie gevalideerd |
+| Agent 2 | idem | #415 (dagrun 2026-12-14) | `0a1107f` | gemerged, productie gevalideerd |
+| Agent 2 | idem | #416 (dagrun 2026-12-15) | `3f17a40` | gemerged, productie gevalideerd |
+| Agent 2 | idem | #417 (dagrun 2026-12-16) | `0717d74cfd382f5e4b8be063a6b2993b7b8c1f5f` | gemerged, productie gevalideerd |
+| Agent 2 | idem | Wave 10G (ledger, watchdog/dispatcher, wachtrijen, quotum) | nog niet gemerged | in voorbereiding; CI en release volgen |
 
 Er staat geen open PR van Agent 1 of Agent 2 open. Automatiseringsbranches
 (`automation/dual-market-*`, `automation/de-evidence-refresh`, `automation/affiliate-growth`)
@@ -80,6 +85,11 @@ wijzigt hij alleen met een aantekening in §12.
 | `src/affiliate/AmazonEvidenceRecovery.js` (117) | | |
 | `scripts/phase117_*.mjs`, `tests/phase117_evidence_recovery.test.js` (117) | | |
 | `data/affiliate/amazon_owner_release_117a*.json` (117) | | |
+| | `src/affiliate/CommercialSearchQueues.js` (10G) | |
+| | `src/affiliate/DailyRunLedger.js`, `EbayDispatchWatchdog.js`, `EbayDailyDispatcher.js`, `WorkflowCoordinator.js` (10G) | |
+| | `scripts/dual_market_affiliate_expansion.mjs`, `scripts/record_ebay_daily_run_outcome.mjs`, `scripts/ebay_daily_dispatch_watchdog.mjs` (10G) | |
+| | `.github/workflows/dual-market-expansion.yml`, `.github/workflows/ebay-daily-dispatch.yml` (10G) | |
+| | `tests/wave10g_commercial_growth.test.js`, `output/wave10g/**`, `output/dual-market/COMMERCIAL_SEARCH_QUEUES.json`, `WAVE10G_COMMERCIAL_GROWTH_REPORT.md` (10G) | |
 
 ## 6. Goedgekeurde beleidsbesluiten (eigenaar)
 
@@ -142,18 +152,22 @@ productielimieten en de scheiding tussen NL- en DE-leveringsbewijs.
 
 ## 7. Laatste commerciële resultaten
 
-Live gemeten via `/api/database-monitor/coverage.json`, **2026-12-15 03:19Z**, productiecommit `21ac072`.
+Live gemeten via `/api/database-monitor/coverage.json`, **2026-12-16 20:02Z**, productiecommit `0717d74cfd382f5e4b8be063a6b2993b7b8c1f5f`.
 
 | Meetpunt | Waarde | Toe te schrijven aan |
 |---|---:|---|
-| Amazon ACTIVE | **3.596** | 3.574 na Wave 10E; **+22 door Agent 1** (+21 Fase 117, +1 Fase 118; alle `amazon.de`) |
-| waarvan `amazon.nl` / `amazon.de` | 1.638 / 1.958 | Agent 1: +0 NL, +22 DE |
-| Runtime-overlay | 150 aanbiedingen, 0 afgekeurd | Agent 1: 22 geactiveerd via eigenaarreleases |
-| eBay ACTIVE | **13.650** | geen nieuwe publicatie; geen reguliere dagrun |
-| Unieke koopbare onderdelen NL | **7.546** | Agent 1: +1 (Fase 117) |
-| Unieke koopbare onderdelen DE | **3.755** | ongewijzigd |
-| Nieuwe publicaties door Agent 2 | **0** | Wave 10F activeert niet; levert de dispatcher en de meting |
+| Amazon ACTIVE | **3.596** | 3.574 na Wave 10E; +22 door Agent 1 (Fase 117/118) |
+| waarvan `amazon.nl` / `amazon.de` | 1.638 / 1.958 | Agent 1 |
+| Runtime-overlay | 150 aanbiedingen, 0 afgekeurd | Agent 1 |
+| eBay ACTIVE (productiestore) | **13.654** | dagruns #415/#416/#417; repositorystore 11.070 |
+| Unieke koopbare onderdelen NL | **7.546** | productie; repositorywachtrij noemt 5.510 NL koopbaar |
+| Unieke koopbare onderdelen DE | **3.755** | productie; NL-only 3.791, DE-only 0 |
+| Catalogusonderdelen zonder enige kooplink | **10.934** | productie; repositorywachtrij 12.970 |
+| GSC-prioriteitsonderdelen zonder kooplink | **765** (364 P1; 79 onderhoud/reparatie) | productie-buyable + repository-fitments; repositoryqueue 1.452 |
+| Nieuwe publicaties door Agent 2 in Wave 10G | **0** | geen extra batch in verwerkt venster; wachtrijen en budget staan klaar voor de volgende run |
 | Render-dispatcher | **DISABLED** (`DISPATCHER_DISABLED`) | `EBAY_DAILY_DISPATCH_ENABLED` staat niet op `true` op Render; tokenstand niet zichtbaar zolang de vlag uit staat |
+
+Dagrun-ledger hersteld op 2026-12-16: run `49471812522` = 206 calls, 11.066→11.070, +4 ACTIVE, 6 eerste NL-links, 11 verzendbewijsverbeteringen, PR #415; run `49531941434` = 200 calls, PR #416; run `49762441046` = 200 calls, PR #417, gestart door GitHub-watchdogrun `49762369209` (niet door Render). Productie toonde vóór deze release nog `live_api_calls: 0` door de oude fout; na deployment van Wave 10G wordt `live_api_calls: 200` verwacht.
 
 Bewijsstand die Agent 2 heeft gemeten (archief, 9.023 rijen): 2.033 onderdelen met meer dan één
 ASIN, 72 met een afgewezen én een alternatief ASIN, 338 rijen die alleen op de ASIN-relatie
@@ -161,7 +175,9 @@ wachten, 211 GTIN's met 0 conflicten en 23 NL/DE-verbindingen, en een waargenome
 fabrikantnummer in slechts 7 rijen.
 
 Kennisbank (run `49409200743`, 0 eBay-calls): `READY`, 16 manifestbestanden, 4.749 records,
-**151 OEM-nummers**, **302 modelrelaties**, **0 GTIN's**.
+**151 OEM-nummers**, **302 modelrelaties**, **0 GTIN's**. Wave 10G levert 267 bestaande
+kandidaten opnieuw aan Agent 1 in `output/wave10g/wave10g_candidate_delivery.json`, met
+behoud van alternatieve ASIN's en zonder wijziging van de matchingregels.
 
 ## 8. Openstaande blokkades
 
@@ -174,8 +190,8 @@ Kennisbank (run `49409200743`, 0 eBay-calls): `READY`, 16 manifestbestanden, 4.7
 | B5 | Waargenomen fabrikantnummer in 7 van 9.023 rijen | tweede bewijsgat na de ASIN-relatie | Agent 2, met B3 |
 | B6 | Geen GTIN in enige onafhankelijke bron of in de kennisbank | GTIN-keten blijft gesloten | Agent 2, met B1/B3 |
 | B7 | 4.911 `BRAND_NOT_VERIFIABLE` + 1.628 `MISSING_BRAND` | grootste restblokkade in de werkvoorraad | Agent 2 (merkbewijs), Agent 1 (route) |
-| B8 | eBay-cron start nooit: 0 runs met `event: schedule`, 11 handmatige runs. Gemeten oorzaak: GitHub's cron loopt in deze repository uren uit (`gsc-weekly` cron 05:00Z startte 16:43Z en 22:04Z; `de-evidence-refresh` cron 04:20Z startte 19:15Z en 21:09Z) en leverde voor de dagrun niets op. Een nieuwe cron (watchdog, 01:00Z en 01:30Z) bleef ook leeg. Wave 10F heeft de dispatcher gecorrigeerd (REST/CLI-normalisatie, ledger leidend, herstel zonder API-calls, foutafhandeling) | geen reguliere dagrun tot de productieactivering | **Agent 2: dispatch-watchdog + Render-dispatcher** (`.github/workflows/ebay-daily-dispatch.yml`, `src/affiliate/EbayDailyDispatcher.js`). De Render-dispatcher is actief zodra de eigenaar `EBAY_DAILY_DISPATCH_ENABLED=true` en `EBAY_DAILY_DISPATCH_TOKEN` zet; de monitor toont de stand |
-| B10 | Productieactivering van de Render-dispatcher ontbreekt: productie 03:19Z meldt `enabled: false`, `disabled_reason: DISPATCHER_DISABLED` | zonder `EBAY_DAILY_DISPATCH_ENABLED=true` en `EBAY_DAILY_DISPATCH_TOKEN` start er geen autonome dispatch; de monitor toont DISABLED en de reden | eigenaar (Render-env), daarna Agent 2 (bewijs van de keten) |
+| B8 | eBay-cron/trigger: de GitHub-watchdog startte op 16-12 wél de dagrun (`49762369209` → `49762441046`, `event: schedule`, 09:18:30Z); automatische CI, squash-merge (#417) en Render-deploy (`0717d74`) werkten. Wave 10G repareert de ledger, laat watchdog/dispatcher het ledger lezen, faalt dicht op queryfouten/timeouts/niet-schrijfbare state en bouwt de vijf dynamische zoekwachtrijen. De Render-dispatcher staat nog uit | zonder extra Render-activering draait alleen de GitHub-watchdog; het venster van 16-12 is verwerkt | **Agent 2** (watchdog/dispatcher/ledger/wachtrijen); eigenaar voor B10 |
+| B10 | Productieactivering van de Render-dispatcher ontbreekt: productie 20:02Z meldt `enabled: false`, `disabled_reason: DISPATCHER_DISABLED`, `token_status: null` | zonder `EBAY_DAILY_DISPATCH_ENABLED=true` en `EBAY_DAILY_DISPATCH_TOKEN` (GitHub-token met `actions: write`) start er geen autonome Render-dispatch; de monitor toont DISABLED en de reden | eigenaar (Render-env), daarna Agent 2 (bewijs van de keten) |
 | B9 | 6 kandidaten met verlopen DE-leveringsbewijs | blijven kandidaat, activeren niet | Agent 1 (verse waarneming) |
 
 ## 9. Afhankelijkheden tussen werkzaamheden
@@ -193,15 +209,13 @@ Kennisbank (run `49409200743`, 0 eBay-calls): `READY`, 16 manifestbestanden, 4.7
 
 | Wanneer | Wat | Agent |
 |---|---|---|
-| **15-12-2026 08:30Z** | eerste controle van de Render-dispatcher in productie: monitorstand, dispatch, preflight, API-verbruik < 5.000, automatische PR, CI, auto-merge, live kooplinks | Agent 2 |
-| **15-12-2026, eigenaar** | `EBAY_DAILY_DISPATCH_ENABLED=true` en `EBAY_DAILY_DISPATCH_TOKEN` (GitHub-token met `actions: write`) zetten op Render; productie 03:19Z toont nog `DISABLED (DISPATCHER_DISABLED)`. Daarna toont de monitor ENABLED en start de dagrun zonder GitHub's cron | eigenaar |
-| 15-12-2026 | eerste geplande dispatch-watchdog-run waarnemen en registreren | Agent 2 |
-| 15-12-2026 | querylijst `output/wave10e/wave10e_first_buy_part_queue.json` als eerste DE-gap-order in de dagrun bevestigen | Agent 2 |
-| 15-12-2026 | 338 ASIN-relation-rijen herbeoordelen met Route B; daarna eigenaarrelease van max. 15 | Agent 1 |
-| 15-12-2026 | 6 kandidaten met verlopen leveringsbewijs opnieuw waarnemen | Agent 1 |
+| **16-12-2026, nu** | Wave 10G-release voltooien via releaseprotocol: CI groen, squash-merge, Render-deploy en productiecontrole (`/api/version`, monitor met gerepareerde ledger `live_api_calls: 200`, buyable-parts, `/database-monitor/`) | Agent 2 |
+| **17-12-2026 08:00Z** | eerste dagrun met de nieuwe wachtrijen en budgetherverdeling in het 08:00Z-venster waarnemen: `first_buy_queue_parts_matched > 0`, calls richting 1.400, nieuwe eerste kooplinks NL/DE; geen extra batch in het venster van 16-12 | Agent 2 |
+| **16-12-2026, eigenaar** | `EBAY_DAILY_DISPATCH_ENABLED=true` en `EBAY_DAILY_DISPATCH_TOKEN` (GitHub-token met `actions: write`) zetten op Render; productie 20:02Z toont nog `DISABLED (DISPATCHER_DISABLED)`. Daarna toont de monitor ENABLED en start de Render-dispatcher de dagrun | eigenaar |
+| 17-12-2026 | 338 ASIN-relation-rijen herbeoordelen met Route B; daarna eigenaarrelease van max. 15 | Agent 1 |
+| 17-12-2026 | 6 kandidaten met verlopen leveringsbewijs opnieuw waarnemen | Agent 1 |
 | deze week | Creators API/SiteStripe/leveranciersfeed aanleveren (B1–B3) | eigenaar |
 | deze week | MPN- en merkgat verkleinen binnen de bestaande bronnen (B5, B7) | Agent 2 |
-| na B8 | oorzaak van de niet-startende eBay-cron vaststellen en de dagrun werkend krijgen | eigenaar of Agent 2 |
 
 ## 11. Procedure voor iedere agent
 
@@ -231,5 +245,6 @@ Kennisbank (run `49409200743`, 0 eBay-calls): `READY`, 16 manifestbestanden, 4.7
 
 | 2026-12-15 02:22 | Agent 1 (Fase 118) | Koopknopuitbreiding: alle distinct ACTIVE Amazon-aanbiedingen per marktplaats bereiken de pagina; `consolidateOffersForDisplay` splitst primaire knoppen en compacte alternatieven (`alternative_offers`, `alternative_label`, `suppressed_duplicate_offers`); alternatieven in quick-buy (max. 3 + anker) en als kaart; identieke kopieën/ASIN-duplicaten onderdrukt | branch `freebuff/phase118`, `tests/phase118_amazon_buy_options.test.js` |
 | 2026-12-15 03:05 | Agent 1 (Fase 118) | Koopknopuitbreiding live: 689 alternatieve links op 678 pagina's gemeten (3 NL / 686 DE) + 2 overlay-only = 691 extra directe kooplinks; 678/678 pagina's zonder problemen; 34/34 opgeschorte registeroffers verborgen; 5 opgeschorte overlayaanbiedingen 0 heropend; archiefhertoetsing 9.023 kandidaten -> 16 met nieuw bewijs, 1 nieuw READY (`30030005217`/`B00977L5N8`/DE) -> release `118a1` geactiveerd; ACTIVE 3.596 (NL 1.638 / DE 1.958), unieke koopbare onderdelen 7.546, geen nieuwe eerste koopmogelijkheden | PR #412 (`203ace4`), PR #413 (rapport), `PHASE118_AMAZON_BUY_OPTIONS_COVERAGE_REPORT.md`, `output/phase118/phase118_results.json` |
+| 2026-12-16 20:35 | Agent 2 (Wave 10G) | Wave 10G geïmplementeerd en gemeten; gedeeld bestand `docs/AGENT_COORDINATION.md` bijgewerkt met registratie. Dagruns geanalyseerd: `49471812522` (206 calls, +4 ACTIVE, 6 NL-links, PR #415), `49531941434` (200 calls, PR #416), `49762441046` (200 calls, PR #417, trigger GitHub-watchdog `49762369209`, niet Render). Ledger historisch gerepareerd; `Number(null)`-fout vervangen door `toNullableNumber`; watchdog/dispatcher lezen ledger, falen dicht op queryfout/timeout/niet-schrijfbare state en reconciliëren vóór herkansing. Vijf dynamische wachtrijen: `NO_BUY_LINK` 12.970, `NO_NL_LINK` 0, `NO_DE_LINK` 1.498 (257 recent overgeslagen), `CANDIDATE_MISSING_EVIDENCE` 1.132, `EXTRA_OFFER` 3.755; GSC/onderhoud/reparatie eerst; fitments uit 8 `.jsonl.gz`-shards. Budget blijft 1.400/5.000/400; ongebruikt budget draagt over naar volgende fase en top-up vult tot 1.400 calls. 267 kandidaten opnieuw aan Agent 1 geleverd met behoud van alternatieve ASIN's; Amazon-matchingregels ongewijzigd. Lokale checks: 59/59 gerichte tests, `npm run test:gate` 7/7, `node --check`, `git diff --check` groen. Geen nieuwe live batch in het verwerkte venster van 16-12; live groei in deze wave 0. Productie vóór deploy 20:02Z (`0717d74`): Amazon 3.596, eBay 13.654, NL 7.546, DE 3.755, 10.934 zonder kooplink, 765 GSC-gaten (productie), dispatcher `DISABLED (DISPATCHER_DISABLED)`; benodigde Render-variabelen: `EBAY_DAILY_DISPATCH_ENABLED=true` en `EBAY_DAILY_DISPATCH_TOKEN` | `WAVE10G_COMMERCIAL_GROWTH_REPORT.md`, `output/wave10g/wave10g_ledger_repair.json`, `output/wave10g/wave10g_growth_priorities.json`, `output/wave10g/wave10g_candidate_delivery.json`, `output/dual-market/COMMERCIAL_SEARCH_QUEUES.json`, `data/affiliate/ebay_daily_run_ledger.json` |
 Een nieuwe regel wordt **onderaan** toegevoegd. Bestaande regels worden niet herschreven, ook
 niet als ze verouderd zijn; een correctie is een nieuwe regel met datum.

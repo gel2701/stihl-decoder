@@ -23,10 +23,12 @@ function fakeFetch({ runs = [], dispatchStatus = 204 } = {}) {
   return impl;
 }
 
+const NO_LEDGER_PATH = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'wave10e-ledger-')), 'ledger.json');
 const ENABLED_ENV = {
   EBAY_DAILY_DISPATCH_ENABLED: 'true',
   EBAY_DAILY_DISPATCH_TOKEN: 'test-token',
-  GITHUB_REPOSITORY: 'gel2701/stihl-decoder'
+  GITHUB_REPOSITORY: 'gel2701/stihl-decoder',
+  EBAY_DAILY_RUN_LEDGER_PATH: NO_LEDGER_PATH
 };
 
 function tempStatePath() {
