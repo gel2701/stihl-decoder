@@ -1,9 +1,9 @@
 {
   "schema_version": "phase120-results-v1",
   "phase": "120",
-  "generated_at": "2026-12-16T22:42:48.164Z",
-  "overview_loaded": false,
-  "overview_generated_at": null,
+  "generated_at": "2026-12-16T23:11:01.328Z",
+  "overview_loaded": true,
+  "overview_generated_at": "2026-12-16T23:07:23.795Z",
   "gsc": {
     "data_available": true,
     "source": "GSC_EXPORT",
@@ -886,7 +886,7 @@
       "B": 0,
       "C": 248
     },
-    "parts_with_first_party_signal": 0,
+    "parts_with_first_party_signal": 248,
     "gsc_category_parts_without_buy_link": {
       "A": 2,
       "B": 0,
@@ -897,8 +897,132 @@
       "clicks": 0
     }
   },
-  "affiliate_click_analysis": null,
-  "on_site_search": null,
+  "affiliate_click_analysis": {
+    "total_real_clicks": 2878,
+    "by_destination": {
+      "amazon_direct_product": 62,
+      "amazon_search_link": 2790,
+      "ebay_direct_product": 20,
+      "ebay_search_link": 6,
+      "other_affiliate": 0,
+      "not_classifiable": 0
+    },
+    "by_destination_reliability": {
+      "DESTINATION_URL": 2878,
+      "RECORDED_LINK_TYPE": 0,
+      "UNCLASSIFIABLE": 0
+    },
+    "summary": {
+      "direct_product_clicks": 82,
+      "amazon_direct_product_clicks": 62,
+      "ebay_direct_product_clicks": 20,
+      "dynamic_search_link_clicks": 2796,
+      "amazon_search_link_clicks": 2790,
+      "ebay_search_link_clicks": 6,
+      "other_affiliate_clicks": 0,
+      "not_classifiable_clicks": 0,
+      "search_result_page_clicks": 2843,
+      "search_result_page_direct_product_clicks": 69,
+      "search_result_page_dynamic_search_clicks": 2774,
+      "part_detail_page_clicks": 35,
+      "part_detail_page_direct_product_clicks": 13,
+      "part_detail_page_dynamic_search_clicks": 22
+    },
+    "missing_data": {
+      "destination_url_missing": 0,
+      "search_term_missing_on_search_link_clicks": 0,
+      "search_term_rejected_as_unsafe": 0,
+      "part_number_missing": 0,
+      "model_missing": 259,
+      "not_classifiable": 0
+    },
+    "field_availability": {
+      "click_date": 2878,
+      "destination_url": 2878,
+      "recorded_link_type_or_offer_type": 2878,
+      "provider": 2878,
+      "marketplace": 2878,
+      "page_path_or_page_type": 2878,
+      "part_number": 2878,
+      "model": 2619,
+      "placement_new_field": 0,
+      "page_type_new_field": 0,
+      "offer_id_stored": 82,
+      "search_term_from_destination_url": 2796
+    }
+  },
+  "on_site_search": {
+    "data_status": "MEASURED_FIRST_PARTY_SEARCH_EVENTS",
+    "event_types": {
+      "part_search": 49156,
+      "parts_search_results": 50549,
+      "parts_search_no_results": 295
+    },
+    "real_events": 100000,
+    "excluded_test_or_automated": 0,
+    "events_with_normalized_intent": 81,
+    "legacy_events_without_normalized_intent": 99919,
+    "by_query_type": {
+      "text_search": 50626,
+      "UNKNOWN": 49158,
+      "part_number": 135,
+      "model_part": 56,
+      "model": 25
+    },
+    "top_normalized_intents": [
+      {
+        "search_query_normalized": "MODEL:MS 210|TYPE:bougie",
+        "query_type": "model_part",
+        "matched_model": "MS 210",
+        "matched_part_numbers": [
+          "00004007000"
+        ],
+        "result_count": 1,
+        "direct_buy_available": null,
+        "events": 31
+      },
+      {
+        "search_query_normalized": "MODEL:MS 201",
+        "query_type": "model",
+        "matched_model": "MS 201",
+        "matched_part_numbers": [
+          "00003506201"
+        ],
+        "result_count": 1,
+        "direct_buy_available": null,
+        "events": 25
+      },
+      {
+        "search_query_normalized": "MODEL:MS 210|TYPE:carburateur",
+        "query_type": "model_part",
+        "matched_model": "MS 210",
+        "matched_part_numbers": [
+          "11231200605"
+        ],
+        "result_count": 1,
+        "direct_buy_available": null,
+        "events": 17
+      },
+      {
+        "search_query_normalized": "MODEL:MS 201|TYPE:zaagketting",
+        "query_type": "model_part",
+        "matched_model": "MS 201",
+        "matched_part_numbers": [
+          "42447178101"
+        ],
+        "result_count": 1,
+        "direct_buy_available": null,
+        "events": 8
+      }
+    ],
+    "notes": [
+      "Historische zoekevents bevatten meestal geen opgeslagen vrije zoekterm; die is niet gereconstrueerd.",
+      "Nieuwe zoekevents slaan alleen genormaliseerde onderdeel-, model- en categoriecodes of een niet-omkeerbare hash op."
+    ],
+    "query_limit": 100000,
+    "limit_reached": true,
+    "note": "De leesquery is begrensd op de laatste 100.000 zoekevents; 10 events bevatten al een genormaliseerde intent (8 model+type, 2 model). Historische vrije zoekteksten zijn niet opgeslagen en niet gereconstrueerd."
+  },
   "baseline_production": {
     "coverage": {
       "generated_at": "2026-12-16T22:25:53.545Z",
@@ -987,5 +1111,1842 @@
     "existing_links": "NOT_CONFIGURED",
     "knowledge_base": "ACCESS_UNAVAILABLE_WINDOWS_PATH_NOT_MOUNTED",
     "ebay_information_source": "data/affiliate/ebay_offers.json (identity support only; not Amazon ASIN proof)"
-  }
+  },
+  "production_url": "https://www.stihldecoder.nl",
+  "pr_number": 423,
+  "merge_commit": "1aac247fcbd719dabc16bd97a90a40ebde07ed34",
+  "production_commit": "1aac247fcbd719dabc16bd97a90a40ebde07ed34",
+  "production_deployed_at": "2026-12-16T23:07:14.169Z",
+  "ci_status": "success",
+  "ci_checks": {
+    "quality_gate": "success",
+    "node_contract_shards": "6/6 success",
+    "node_contract_tests": "success",
+    "trust_audit": "success",
+    "browser_e2e": "success"
+  },
+  "historical_click_analysis": {
+    "clicks_analysed": 2878,
+    "direct_product_clicks": 82,
+    "amazon_direct_product_clicks": 62,
+    "ebay_direct_product_clicks": 20,
+    "dynamic_search_link_clicks": 2796,
+    "amazon_search_link_clicks": 2790,
+    "ebay_search_link_clicks": 6,
+    "other_affiliate_clicks": 0,
+    "not_classifiable": 0,
+    "search_result_page_clicks": 2843,
+    "search_result_page_direct_product_clicks": 69,
+    "search_result_page_dynamic_search_clicks": 2774,
+    "part_detail_page_clicks": 35,
+    "part_detail_page_direct_product_clicks": 13,
+    "part_detail_page_dynamic_search_clicks": 22,
+    "missing_data": {
+      "destination_url_missing": 0,
+      "search_term_missing_on_search_link_clicks": 0,
+      "search_term_rejected_as_unsafe": 0,
+      "part_number_missing": 0,
+      "model_missing": 259,
+      "not_classifiable": 0
+    },
+    "field_availability": {
+      "click_date": 2878,
+      "destination_url": 2878,
+      "recorded_link_type_or_offer_type": 2878,
+      "provider": 2878,
+      "marketplace": 2878,
+      "page_path_or_page_type": 2878,
+      "part_number": 2878,
+      "model": 2619,
+      "placement_new_field": 0,
+      "page_type_new_field": 0,
+      "offer_id_stored": 82,
+      "search_term_from_destination_url": 2796
+    },
+    "by_destination": {
+      "amazon_direct_product": 62,
+      "amazon_search_link": 2790,
+      "ebay_direct_product": 20,
+      "ebay_search_link": 6,
+      "other_affiliate": 0,
+      "not_classifiable": 0
+    },
+    "by_page_type_and_destination": {
+      "search": {
+        "amazon_direct_product": 55,
+        "amazon_search_link": 2768,
+        "ebay_direct_product": 14,
+        "ebay_search_link": 6,
+        "other_affiliate": 0,
+        "not_classifiable": 0
+      },
+      "part_detail": {
+        "amazon_direct_product": 7,
+        "amazon_search_link": 22,
+        "ebay_direct_product": 6,
+        "ebay_search_link": 0,
+        "other_affiliate": 0,
+        "not_classifiable": 0
+      },
+      "repair": {
+        "amazon_direct_product": 0,
+        "amazon_search_link": 0,
+        "ebay_direct_product": 0,
+        "ebay_search_link": 0,
+        "other_affiliate": 0,
+        "not_classifiable": 0
+      }
+    },
+    "top_search_destination_terms": [
+      {
+        "term": "stihl 00003503504",
+        "clicks": 4,
+        "part_numbers": [
+          "00003503504"
+        ],
+        "marketplaces": {
+          "amazon.nl": 4
+        },
+        "providers": {
+          "amazon": 4
+        },
+        "page_types": {
+          "part_detail": 3,
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 1141 120 1602 luchtfilter",
+        "clicks": 4,
+        "part_numbers": [
+          "11411201602"
+        ],
+        "marketplaces": {
+          "amazon.nl": 4
+        },
+        "providers": {
+          "amazon": 4
+        },
+        "page_types": {
+          "search": 4
+        }
+      },
+      {
+        "term": "stihl 00009302802",
+        "clicks": 3,
+        "part_numbers": [
+          "00009302802"
+        ],
+        "marketplaces": {
+          "amazon.nl": 3
+        },
+        "providers": {
+          "amazon": 3
+        },
+        "page_types": {
+          "part_detail": 2,
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 4282 120 0611",
+        "clicks": 3,
+        "part_numbers": [
+          "42821200611"
+        ],
+        "marketplaces": {
+          "amazon.nl": 3
+        },
+        "providers": {
+          "amazon": 3
+        },
+        "page_types": {
+          "part_detail": 2,
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 997 5515",
+        "clicks": 2,
+        "part_numbers": [
+          "00009975515"
+        ],
+        "marketplaces": {
+          "amazon.nl": 2
+        },
+        "providers": {
+          "amazon": 2
+        },
+        "page_types": {
+          "part_detail": 1,
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 00003503500",
+        "clicks": 2,
+        "part_numbers": [
+          "00003503500"
+        ],
+        "marketplaces": {
+          "amazon.nl": 2
+        },
+        "providers": {
+          "amazon": 2
+        },
+        "page_types": {
+          "part_detail": 1,
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 11231602050",
+        "clicks": 2,
+        "part_numbers": [
+          "11231602050"
+        ],
+        "marketplaces": {
+          "amazon.nl": 2
+        },
+        "providers": {
+          "amazon": 2
+        },
+        "page_types": {
+          "search": 2
+        }
+      },
+      {
+        "term": "stihl 1125 140 0607",
+        "clicks": 2,
+        "part_numbers": [
+          "11251400607"
+        ],
+        "marketplaces": {
+          "amazon.nl": 2
+        },
+        "providers": {
+          "amazon": 2
+        },
+        "page_types": {
+          "part_detail": 1,
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 11251290500",
+        "clicks": 2,
+        "part_numbers": [
+          "11251290500"
+        ],
+        "marketplaces": {
+          "amazon.nl": 2
+        },
+        "providers": {
+          "amazon": 2
+        },
+        "page_types": {
+          "search": 2
+        }
+      },
+      {
+        "term": "stihl 1140 007 4101 onderhoudsset hd2",
+        "clicks": 2,
+        "part_numbers": [
+          "11400074101"
+        ],
+        "marketplaces": {
+          "ebay.nl": 2
+        },
+        "providers": {
+          "ebay": 2
+        },
+        "page_types": {
+          "search": 2
+        }
+      },
+      {
+        "term": "stihl 41801200619",
+        "clicks": 2,
+        "part_numbers": [
+          "41801200619"
+        ],
+        "marketplaces": {
+          "amazon.nl": 2
+        },
+        "providers": {
+          "amazon": 2
+        },
+        "page_types": {
+          "search": 2
+        }
+      },
+      {
+        "term": "stihl 42411214702",
+        "clicks": 2,
+        "part_numbers": [
+          "42411214702"
+        ],
+        "marketplaces": {
+          "amazon.nl": 2
+        },
+        "providers": {
+          "amazon": 2
+        },
+        "page_types": {
+          "search": 2
+        }
+      },
+      {
+        "term": "stihl 42417004118",
+        "clicks": 2,
+        "part_numbers": [
+          "42417004118"
+        ],
+        "marketplaces": {
+          "amazon.nl": 2
+        },
+        "providers": {
+          "amazon": 2
+        },
+        "page_types": {
+          "search": 2
+        }
+      },
+      {
+        "term": "stihl 4282 007 1010",
+        "clicks": 2,
+        "part_numbers": [
+          "42820071010"
+        ],
+        "marketplaces": {
+          "amazon.nl": 2
+        },
+        "providers": {
+          "amazon": 2
+        },
+        "page_types": {
+          "part_detail": 1,
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 4282 020 0203",
+        "clicks": 2,
+        "part_numbers": [
+          "42820200203"
+        ],
+        "marketplaces": {
+          "amazon.nl": 2
+        },
+        "providers": {
+          "amazon": 2
+        },
+        "page_types": {
+          "part_detail": 1,
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 4282 120 0613",
+        "clicks": 2,
+        "part_numbers": [
+          "42821200613"
+        ],
+        "marketplaces": {
+          "amazon.nl": 2
+        },
+        "providers": {
+          "amazon": 2
+        },
+        "page_types": {
+          "part_detail": 1,
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 42821900303",
+        "clicks": 2,
+        "part_numbers": [
+          "42821900303"
+        ],
+        "marketplaces": {
+          "amazon.nl": 2
+        },
+        "providers": {
+          "amazon": 2
+        },
+        "page_types": {
+          "part_detail": 1,
+          "search": 1
+        }
+      },
+      {
+        "term": "1130 967 1500",
+        "clicks": 1,
+        "part_numbers": [
+          "11309671500"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "part_detail": 1
+        }
+      },
+      {
+        "term": "stihl 0000 007 1300",
+        "clicks": 1,
+        "part_numbers": [
+          "00000071300"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 121 2704",
+        "clicks": 1,
+        "part_numbers": [
+          "00001212704"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 121 4700",
+        "clicks": 1,
+        "part_numbers": [
+          "00001214700"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 124 0800",
+        "clicks": 1,
+        "part_numbers": [
+          "00001240800"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 141 0300",
+        "clicks": 1,
+        "part_numbers": [
+          "00001410300"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 141 0601",
+        "clicks": 1,
+        "part_numbers": [
+          "00001410601"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 190 3400",
+        "clicks": 1,
+        "part_numbers": [
+          "00001903400"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 190 3404",
+        "clicks": 1,
+        "part_numbers": [
+          "00001903404"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 195 8200",
+        "clicks": 1,
+        "part_numbers": [
+          "00001958200"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 350 0520",
+        "clicks": 1,
+        "part_numbers": [
+          "00003500520"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 350 0533",
+        "clicks": 1,
+        "part_numbers": [
+          "00003500533"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 350 0542",
+        "clicks": 1,
+        "part_numbers": [
+          "00003500542"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 350 0546",
+        "clicks": 1,
+        "part_numbers": [
+          "00003500546"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 350 0564",
+        "clicks": 1,
+        "part_numbers": [
+          "00003500564"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 350 0900",
+        "clicks": 1,
+        "part_numbers": [
+          "00003500900"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 350 3518",
+        "clicks": 1,
+        "part_numbers": [
+          "00003503518"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 350 5800",
+        "clicks": 1,
+        "part_numbers": [
+          "00003505800"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 351 3201",
+        "clicks": 1,
+        "part_numbers": [
+          "00003513201"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 353 0600",
+        "clicks": 1,
+        "part_numbers": [
+          "00003530600"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 353 0800",
+        "clicks": 1,
+        "part_numbers": [
+          "00003530800"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 359 1203",
+        "clicks": 1,
+        "part_numbers": [
+          "00003591203"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 359 1207",
+        "clicks": 1,
+        "part_numbers": [
+          "00003591207"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 400 7000",
+        "clicks": 1,
+        "part_numbers": [
+          "00004007000"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 400 7011",
+        "clicks": 1,
+        "part_numbers": [
+          "00004007011"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 400 7026",
+        "clicks": 1,
+        "part_numbers": [
+          "00004007026"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 405 1007",
+        "clicks": 1,
+        "part_numbers": [
+          "00004051007"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 430 9900",
+        "clicks": 1,
+        "part_numbers": [
+          "00004309900"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 491 0100",
+        "clicks": 1,
+        "part_numbers": [
+          "00004910100"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 642 1239",
+        "clicks": 1,
+        "part_numbers": [
+          "00006421239"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 642 1240",
+        "clicks": 1,
+        "part_numbers": [
+          "00006421240"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 656 7700",
+        "clicks": 1,
+        "part_numbers": [
+          "00006567700"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      },
+      {
+        "term": "stihl 0000 660 0850",
+        "clicks": 1,
+        "part_numbers": [
+          "00006600850"
+        ],
+        "marketplaces": {
+          "amazon.nl": 1
+        },
+        "providers": {
+          "amazon": 1
+        },
+        "page_types": {
+          "search": 1
+        }
+      }
+    ]
+  },
+  "gsc_category_counts": {
+    "A_parts_in_catalog": 14,
+    "A_parts_without_buy_link": 2,
+    "A_exact_queries_not_in_catalog": [
+      "11206403001",
+      "11400071012"
+    ],
+    "B_queries": 4,
+    "B_matched_parts_total": 3,
+    "B_parts_without_buy_link": 0,
+    "C_query_rows": 235,
+    "C_model_families": 63,
+    "C_parts_without_buy_link_family_context_only": 1687,
+    "unlinked_queries": 61
+  },
+  "acquisition": {
+    "candidates_evaluated": 6,
+    "candidates_with_supplemented_or_reused_evidence": 6,
+    "ready_evaluated_total": 6,
+    "new_ready_candidates": 4,
+    "already_active_kept": 2,
+    "already_active_pairs": [
+      {
+        "part_number": "07811201117",
+        "asin": "B001PH42LA",
+        "marketplace": "amazon.de"
+      },
+      {
+        "part_number": "11221903400",
+        "asin": "B007TK1EXQ",
+        "marketplace": "amazon.de"
+      }
+    ],
+    "new_active_total": 4,
+    "new_active_amazon_nl": 0,
+    "new_active_amazon_de": 4,
+    "new_unique_asins": 4,
+    "new_part_asin_links": 4,
+    "new_unique_amazon_parts": 0,
+    "new_first_buy_options": 0,
+    "activated_pairs": [
+      {
+        "part_number": "11231950400",
+        "asin": "B007TK13C8",
+        "marketplace": "amazon.de",
+        "activated_at": "2026-12-16T23:09:04.781Z",
+        "kill_switch_id": "KILL_AMAZON_DE_11231950400"
+      },
+      {
+        "part_number": "11251957200",
+        "asin": "B003RJTC00",
+        "marketplace": "amazon.de",
+        "activated_at": "2026-12-16T23:09:04.781Z",
+        "kill_switch_id": "KILL_AMAZON_DE_11251957200"
+      },
+      {
+        "part_number": "41370801604",
+        "asin": "B007TK0P8Q",
+        "marketplace": "amazon.de",
+        "activated_at": "2026-12-16T23:09:04.781Z",
+        "kill_switch_id": "KILL_AMAZON_DE_41370801604"
+      },
+      {
+        "part_number": "41801801151",
+        "asin": "B08TRKPCSP",
+        "marketplace": "amazon.de",
+        "activated_at": "2026-12-16T23:09:04.781Z",
+        "kill_switch_id": "KILL_AMAZON_DE_41801801151"
+      }
+    ],
+    "release": {
+      "name": "120a1",
+      "approval_id": "PHASE120-OWNER-RELEASE-2026-12-16-A1",
+      "max_candidates": 15,
+      "candidates": 6,
+      "dry_run_matched_apply": true
+    },
+    "production_authorization": {
+      "production_activation_allowed": false,
+      "paused": false,
+      "killed": false,
+      "active_sources": [
+        "EVIDENCE_ARCHIVE"
+      ],
+      "note": "Alleen de bestaande expliciete owner-release-route is gebruikt; de automatische scheduler blijft uit."
+    }
+  },
+  "coverage_before": {
+    "generated_at": "2026-12-16T22:25:53.545Z",
+    "amazon": {
+      "active_offers": 3596,
+      "unique_parts": 2180,
+      "marketplaces": {
+        "amazon.nl": 1638,
+        "amazon.de": 1958
+      },
+      "registry_offers": 3579,
+      "overlay_offers": 150,
+      "overlay_rejected": 0,
+      "overlay_duplicates": 0
+    },
+    "ebay": {
+      "store_active_offers": 13654,
+      "store_unique_parts": 6073,
+      "published_direct_offers": 13654,
+      "published_unique_parts": 6073,
+      "marketplaces": {
+        "EBAY_NL": 8914,
+        "EBAY_DE": 4740
+      }
+    },
+    "combined": {
+      "store_unique_parts_with_buy_option": 7546,
+      "published_unique_parts_with_buy_option": 7546,
+      "country_union_unique_parts": 7546,
+      "discrepancy_parts": 0
+    }
+  },
+  "coverage_after": {
+    "generated_at": "2026-12-16T23:09:18.609Z",
+    "amazon": {
+      "active_offers": 3600,
+      "unique_parts": 2180,
+      "marketplaces": {
+        "amazon.nl": 1638,
+        "amazon.de": 1962
+      },
+      "registry_offers": 3579,
+      "overlay_offers": 154,
+      "overlay_rejected": 0,
+      "overlay_duplicates": 0
+    },
+    "ebay": {
+      "store_active_offers": 13654,
+      "store_unique_parts": 6073,
+      "published_direct_offers": 13654,
+      "published_unique_parts": 6073,
+      "marketplaces": {
+        "EBAY_NL": 8914,
+        "EBAY_DE": 4740
+      }
+    },
+    "combined": {
+      "store_unique_parts_with_buy_option": 7546,
+      "published_unique_parts_with_buy_option": 7546,
+      "country_union_unique_parts": 7546,
+      "discrepancy_parts": 0
+    },
+    "buyable_unique_parts": 7546,
+    "amazon_active_offers": 3600,
+    "amazon_active_parts": 2180,
+    "amazon_overlay_offers": 154,
+    "ebay_active_offers": 13654
+  },
+  "continuous_before": {
+    "generated_at": "2026-12-16T22:20:59.104Z",
+    "queue_total": 9023,
+    "statuses": {
+      "DISCOVERED": 8428,
+      "TECHNICAL_MATCH_ACCEPTED": 0,
+      "NEEDS_EVIDENCE": 237,
+      "READY_FOR_ACTIVATION": 0,
+      "ACTIVE": 150,
+      "ALREADY_ACTIVE": 198,
+      "REJECTED": 10,
+      "SOURCE_UNAVAILABLE": 0
+    },
+    "production_activation_allowed": false,
+    "active_sources": [
+      "EVIDENCE_ARCHIVE"
+    ]
+  },
+  "continuous_after": {
+    "generated_at": "2026-12-16T23:09:04.781Z",
+    "queue_total": 9027,
+    "statuses": {
+      "DISCOVERED": 8428,
+      "TECHNICAL_MATCH_ACCEPTED": 0,
+      "NEEDS_EVIDENCE": 237,
+      "READY_FOR_ACTIVATION": 0,
+      "ACTIVE": 154,
+      "ALREADY_ACTIVE": 198,
+      "REJECTED": 10,
+      "SOURCE_UNAVAILABLE": 0
+    },
+    "runtime_activated_offers": 154,
+    "owner_release": {
+      "approval_id": "PHASE120-OWNER-RELEASE-2026-12-16-A1",
+      "at": "2026-12-16T23:09:04.781Z",
+      "evaluated": 6,
+      "activated": 4,
+      "already_active": 2,
+      "needs_evidence": 0,
+      "rejected": 0
+    },
+    "production_activation_allowed": false,
+    "paused": false,
+    "killed": false,
+    "active_sources": [
+      "EVIDENCE_ARCHIVE"
+    ],
+    "source_errors": [
+      {
+        "source": "SITESTRIPE",
+        "status": "SOURCE_UNAVAILABLE",
+        "reason": "SITESTRIPE_BATCH_NOT_CONFIGURED",
+        "checked_at": "2026-12-16T23:08:03.322Z"
+      },
+      {
+        "source": "CREATORS_API",
+        "status": "SOURCE_UNAVAILABLE",
+        "reason": "MISSING_ENV",
+        "checked_at": "2026-12-16T23:08:03.322Z"
+      },
+      {
+        "source": "SUPPLIER_FEED",
+        "status": "SOURCE_UNAVAILABLE",
+        "reason": "SUPPLIER_FEED_NOT_CONFIGURED",
+        "checked_at": "2026-12-16T23:08:03.322Z"
+      },
+      {
+        "source": "EXISTING_LINKS",
+        "status": "SOURCE_UNAVAILABLE",
+        "reason": "EXISTING_LINKS_FILE_NOT_CONFIGURED",
+        "checked_at": "2026-12-16T23:08:03.322Z"
+      }
+    ]
+  },
+  "gsc_model_coverage": {
+    "measured_families": 63,
+    "families_with_fitments": 58,
+    "extra_gsc_model_coverage": 0,
+    "note": "Geen nieuwe modellen of modelpagina’s toegevoegd; de bestaande 63 gemeten families (58 met fitments) zijn opnieuw gescheiden in A/B/C. Hieronder per model de gemeten stand en het aantal werkvoorraadonderdelen.",
+    "by_model": [
+      {
+        "model_family": "MS 210",
+        "queries": 13,
+        "impressions": 126,
+        "clicks": 1,
+        "parts_without_buy_link_in_family_phase119": 42,
+        "phase120_workstock_parts_in_family": 18,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "MS 440",
+        "queries": 10,
+        "impressions": 111,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 39,
+        "phase120_workstock_parts_in_family": 34,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "BR 600",
+        "queries": 14,
+        "impressions": 89,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 62,
+        "phase120_workstock_parts_in_family": 47,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "MS 200",
+        "queries": 16,
+        "impressions": 75,
+        "clicks": 1,
+        "parts_without_buy_link_in_family_phase119": 44,
+        "phase120_workstock_parts_in_family": 6,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "MS 261",
+        "queries": 19,
+        "impressions": 62,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 92,
+        "phase120_workstock_parts_in_family": 13,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "BG 86",
+        "queries": 12,
+        "impressions": 58,
+        "clicks": 1,
+        "parts_without_buy_link_in_family_phase119": 37,
+        "phase120_workstock_parts_in_family": 19,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "MS 201",
+        "queries": 22,
+        "impressions": 58,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 81,
+        "phase120_workstock_parts_in_family": 7,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "MS 362",
+        "queries": 8,
+        "impressions": 47,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 109,
+        "phase120_workstock_parts_in_family": 12,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "MS 880",
+        "queries": 10,
+        "impressions": 35,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 69,
+        "phase120_workstock_parts_in_family": 16,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "BR 500",
+        "queries": 4,
+        "impressions": 31,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 68,
+        "phase120_workstock_parts_in_family": 48,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "MS 461",
+        "queries": 4,
+        "impressions": 27,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 44,
+        "phase120_workstock_parts_in_family": 28,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "MS 170",
+        "queries": 10,
+        "impressions": 22,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 45,
+        "phase120_workstock_parts_in_family": 17,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "FS 80",
+        "queries": 7,
+        "impressions": 18,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 64,
+        "phase120_workstock_parts_in_family": 41,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "MS 390",
+        "queries": 3,
+        "impressions": 12,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 20,
+        "phase120_workstock_parts_in_family": 13,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "BR 800",
+        "queries": 5,
+        "impressions": 11,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 56,
+        "phase120_workstock_parts_in_family": 24,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "FS 100",
+        "queries": 4,
+        "impressions": 11,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 43,
+        "phase120_workstock_parts_in_family": 27,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "FS 90",
+        "queries": 5,
+        "impressions": 9,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 81,
+        "phase120_workstock_parts_in_family": 29,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "MS 181",
+        "queries": 6,
+        "impressions": 9,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 45,
+        "phase120_workstock_parts_in_family": 9,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "MS 250",
+        "queries": 5,
+        "impressions": 9,
+        "clicks": 1,
+        "parts_without_buy_link_in_family_phase119": 38,
+        "phase120_workstock_parts_in_family": 17,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "MS 361",
+        "queries": 2,
+        "impressions": 6,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 38,
+        "phase120_workstock_parts_in_family": 9,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "MSA 120",
+        "queries": 4,
+        "impressions": 6,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 16,
+        "phase120_workstock_parts_in_family": 0,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "SR 420",
+        "queries": 3,
+        "impressions": 6,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 69,
+        "phase120_workstock_parts_in_family": 13,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "FS 300",
+        "queries": 3,
+        "impressions": 5,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 59,
+        "phase120_workstock_parts_in_family": 20,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "BG 72",
+        "queries": 3,
+        "impressions": 4,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 18,
+        "phase120_workstock_parts_in_family": 3,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "HS 202",
+        "queries": 2,
+        "impressions": 3,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 3,
+        "phase120_workstock_parts_in_family": 0,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "HSE 81",
+        "queries": 2,
+        "impressions": 3,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 61,
+        "phase120_workstock_parts_in_family": 2,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "HT 75",
+        "queries": 1,
+        "impressions": 3,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 77,
+        "phase120_workstock_parts_in_family": 22,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "MS 150",
+        "queries": 3,
+        "impressions": 3,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 66,
+        "phase120_workstock_parts_in_family": 4,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "017",
+        "queries": 2,
+        "impressions": 2,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 27,
+        "phase120_workstock_parts_in_family": 16,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "051",
+        "queries": 1,
+        "impressions": 2,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 31,
+        "phase120_workstock_parts_in_family": 2,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "BT 45",
+        "queries": 2,
+        "impressions": 2,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 59,
+        "phase120_workstock_parts_in_family": 4,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "FS 106",
+        "queries": 2,
+        "impressions": 2,
+        "clicks": 1,
+        "parts_without_buy_link_in_family_phase119": 37,
+        "phase120_workstock_parts_in_family": 14,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "FS 66",
+        "queries": 1,
+        "impressions": 2,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 16,
+        "phase120_workstock_parts_in_family": 8,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "MS 172",
+        "queries": 1,
+        "impressions": 2,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 50,
+        "phase120_workstock_parts_in_family": 15,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "MS 230",
+        "queries": 1,
+        "impressions": 2,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 37,
+        "phase120_workstock_parts_in_family": 17,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "MS 340",
+        "queries": 2,
+        "impressions": 2,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 24,
+        "phase120_workstock_parts_in_family": 11,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "SH 86",
+        "queries": 1,
+        "impressions": 2,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 32,
+        "phase120_workstock_parts_in_family": 17,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "021",
+        "queries": 1,
+        "impressions": 1,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 21,
+        "phase120_workstock_parts_in_family": 13,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "026",
+        "queries": 1,
+        "impressions": 1,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 31,
+        "phase120_workstock_parts_in_family": 12,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "070",
+        "queries": 1,
+        "impressions": 1,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 85,
+        "phase120_workstock_parts_in_family": 6,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "BG 58",
+        "queries": 1,
+        "impressions": 1,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 0,
+        "phase120_workstock_parts_in_family": 0,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "BR 550",
+        "queries": 1,
+        "impressions": 1,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 50,
+        "phase120_workstock_parts_in_family": 39,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "BR 900",
+        "queries": 1,
+        "impressions": 1,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 0,
+        "phase120_workstock_parts_in_family": 0,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "BT 130",
+        "queries": 1,
+        "impressions": 1,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 72,
+        "phase120_workstock_parts_in_family": 19,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "FS 25",
+        "queries": 1,
+        "impressions": 1,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 40,
+        "phase120_workstock_parts_in_family": 12,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "FS 36",
+        "queries": 1,
+        "impressions": 1,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 20,
+        "phase120_workstock_parts_in_family": 11,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "FS 460",
+        "queries": 1,
+        "impressions": 1,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 116,
+        "phase120_workstock_parts_in_family": 14,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "FS 72",
+        "queries": 1,
+        "impressions": 1,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 26,
+        "phase120_workstock_parts_in_family": 12,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "HL 45",
+        "queries": 1,
+        "impressions": 1,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 49,
+        "phase120_workstock_parts_in_family": 19,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "HS 452",
+        "queries": 1,
+        "impressions": 1,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 1,
+        "phase120_workstock_parts_in_family": 1,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "HS 80",
+        "queries": 1,
+        "impressions": 1,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 51,
+        "phase120_workstock_parts_in_family": 11,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "HS 81",
+        "queries": 1,
+        "impressions": 1,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 69,
+        "phase120_workstock_parts_in_family": 10,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "HSA 85",
+        "queries": 1,
+        "impressions": 1,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 3,
+        "phase120_workstock_parts_in_family": 0,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "KM 111",
+        "queries": 1,
+        "impressions": 1,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 56,
+        "phase120_workstock_parts_in_family": 31,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "MS 120",
+        "queries": 1,
+        "impressions": 1,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 0,
+        "phase120_workstock_parts_in_family": 0,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "MS 180",
+        "queries": 1,
+        "impressions": 1,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 50,
+        "phase120_workstock_parts_in_family": 19,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "MS 211",
+        "queries": 1,
+        "impressions": 1,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 48,
+        "phase120_workstock_parts_in_family": 13,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "MS 260",
+        "queries": 1,
+        "impressions": 1,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 39,
+        "phase120_workstock_parts_in_family": 13,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "MS 290",
+        "queries": 1,
+        "impressions": 1,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 24,
+        "phase120_workstock_parts_in_family": 16,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "MS 460",
+        "queries": 1,
+        "impressions": 1,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 36,
+        "phase120_workstock_parts_in_family": 23,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "SP 200",
+        "queries": 1,
+        "impressions": 1,
+        "clicks": 1,
+        "parts_without_buy_link_in_family_phase119": 0,
+        "phase120_workstock_parts_in_family": 0,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "SP 471",
+        "queries": 1,
+        "impressions": 1,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 0,
+        "phase120_workstock_parts_in_family": 0,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      },
+      {
+        "model_family": "TSA 230",
+        "queries": 1,
+        "impressions": 1,
+        "clicks": 0,
+        "parts_without_buy_link_in_family_phase119": 39,
+        "phase120_workstock_parts_in_family": 0,
+        "extra_gsc_model_coverage": 0,
+        "reason": "ALREADY_MEASURED_IN_PHASE119_NO_NEW_MODEL_PAGES_OR_NEW_GSC_DEMAND_ADDED"
+      }
+    ]
+  },
+  "live_page_checks": {
+    "checked_at": "2026-12-16T23:11:01.329Z",
+    "new_de_direct_pages": [
+      {
+        "part_number": "11231950400",
+        "asin": "B007TK13C8",
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/11231950400/",
+        "http_status": 200,
+        "direct_asin_present": true
+      },
+      {
+        "part_number": "11251957200",
+        "asin": "B003RJTC00",
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/11251957200/",
+        "http_status": 200,
+        "direct_asin_present": true
+      },
+      {
+        "part_number": "41370801604",
+        "asin": "B007TK0P8Q",
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41370801604/",
+        "http_status": 200,
+        "direct_asin_present": true
+      },
+      {
+        "part_number": "41801801151",
+        "asin": "B08TRKPCSP",
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41801801151/",
+        "http_status": 200,
+        "direct_asin_present": true
+      }
+    ],
+    "top_priority_without_buy_link": [
+      {
+        "part_number": "42290071700",
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/42290071700/",
+        "http_status": 200,
+        "search_fallback_present": true
+      },
+      {
+        "part_number": "00008901701",
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/00008901701/",
+        "http_status": 200,
+        "search_fallback_present": true
+      }
+    ],
+    "already_active_kept": [
+      {
+        "part_number": "07811201117",
+        "asin": "B001PH42LA",
+        "marketplace": "amazon.de",
+        "status": "ALREADY_ACTIVE",
+        "note": "Bestaande ACTIVE-aanbieding behouden; niet opnieuw geactiveerd."
+      },
+      {
+        "part_number": "11221903400",
+        "asin": "B007TK1EXQ",
+        "marketplace": "amazon.de",
+        "status": "ALREADY_ACTIVE",
+        "note": "Bestaande ACTIVE-aanbieding behouden; niet opnieuw geactiveerd."
+      }
+    ]
+  },
+  "external_blockers": [
+    "Live GSC API niet geautoriseerd (alleen export 2026-11-02 t/m 2026-11-29).",
+    "Amazon Creators API niet geconfigureerd (MISSING_ENV).",
+    "SiteStripe-batch niet geconfigureerd.",
+    "Leveranciersfeed niet geconfigureerd.",
+    "EXISTING_LINKS-bestand niet geconfigureerd.",
+    "STIHL-kennisbank niet gemount in de cloud (ACCESS_UNAVAILABLE WINDOWS_PATH_NOT_MOUNTED).",
+    "Geen officiële verkoop-/commissierapportage geïmporteerd; omzet/conversies niet meetbaar.",
+    "Voor de 1.689 ongedekte GSC-onderdelen is geen toegestane bron met geldige, verse Amazon-ASIN + listingbewijs gevonden; eerste koopmogelijkheden blijven daardoor 0 in deze fase."
+  ]
 }
