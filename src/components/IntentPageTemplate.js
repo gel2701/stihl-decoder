@@ -1514,6 +1514,13 @@ ${topHeaderMarkup}
       const mp = offer.marketplace || (isAmz ? (IS_GERMAN_LOCALE ? 'amazon.de' : 'amazon.nl') : (IS_GERMAN_LOCALE ? 'ebay.de' : 'ebay.nl'));
       a.textContent = (isAmz ? 'Amazon' : 'eBay') + ' (' + mp + ') ↗';
       a.dataset.marketplace = mp;
+      a.dataset.provider = isAmz ? 'amazon' : 'ebay';
+      a.dataset.offerId = offer.asin || offer.item_id || offer.listing_id || offer.offer_id || '';
+      a.dataset.placement = 'primary';
+      a.dataset.pageType = 'repair';
+      const pkgClass = String(offer.package_class || '').toUpperCase();
+      const productClass = (pkgClass === 'SERVICE_KIT' || pkgClass.includes('KIT')) ? 'kit' : ((offer.is_genuine_oem === true || offer.oem_brand_classification === 'GENUINE_STIHL') ? 'OEM' : 'aftermarket');
+      a.dataset.productClass = productClass;
       a.addEventListener('click', (ev) => {
         const clickData = {
           provider: isAmz ? 'amazon' : 'ebay',
@@ -1522,6 +1529,10 @@ ${topHeaderMarkup}
           model: modelSlug || null,
           offer_type: offer.offer_type || 'DIRECT_OFFER',
           link_type: 'DIRECT_OFFER',
+          offer_id: offer.asin || offer.item_id || offer.listing_id || offer.offer_id || null,
+          placement: 'primary',
+          product_class: productClass,
+          page_type: 'repair',
           product_verified: true,
           section_context: contextLabel || 'passport_maintenance_plan'
         };
@@ -2686,6 +2697,10 @@ ${!isGermanLocale ? `        if (!IS_GERMAN_LOCALE) {
         link.dataset.offerPosition = String(idx + 1);
         link.dataset.sectionContext = sectionContext;
         link.dataset.linkType = 'DIRECT_OFFER';
+        link.dataset.offerId = offer.asin || offer.item_id || offer.listing_id || offer.offer_id || '';
+        link.dataset.placement = idx === 0 ? 'primary' : 'alternative';
+        link.dataset.productClass = 'kit';
+        link.dataset.pageType = 'repair';
         link.addEventListener('click', (event) => {
           if (typeof window.handleAffiliateClick === 'function') {
             window.handleAffiliateClick(link, event, {
@@ -2699,6 +2714,10 @@ ${!isGermanLocale ? `        if (!IS_GERMAN_LOCALE) {
               link_type: 'DIRECT_OFFER',
               is_genuine_oem: Boolean(offer.is_genuine_oem),
               package_class: 'SERVICE_KIT',
+              offer_id: offer.asin || offer.item_id || offer.listing_id || offer.offer_id || null,
+              placement: idx === 0 ? 'primary' : 'alternative',
+              product_class: 'kit',
+              page_type: 'repair',
               offer_position: idx + 1,
               section_context: sectionContext,
               wave_identifier: 'wave8',

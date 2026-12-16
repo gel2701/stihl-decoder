@@ -237,6 +237,8 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
             sectionContext: formatPublicSectionName(p.section_name),
             modelContext: model.slug || model.model_name || '',
             trackingMode: 'handleAffiliateClick',
+            pageType: 'search',
+            placementMode: 'listing',
             compact: true,
             align: 'start'
           });
@@ -329,6 +331,7 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
                       partNumber: p.part_number,
                       sectionContext: displaySection,
                       trackingMode: 'model_table',
+                      pageType: 'search',
                       compact: true,
                       align: 'end'
                     });
@@ -596,9 +599,14 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
       window.trackModelPartClick = function(partNumber, section, commercialTier, seoTier, wave) {
         window.trackStihlEvent?.('model_to_part_click', {model: '${(model.slug || model.id || '').replace(/'/g, "\\'")}', part_number: partNumber, section_context: section, commercial_tier: commercialTier, seo_tier: seoTier, wave_identifier: wave, page_path: window.location.pathname});
       };
-      window.trackModelAffiliateClick = function(el, ev, partNumber, section, marketplace, offerType, asin, verified, provider, offerPosition) {
+      window.trackModelAffiliateClick = function(el, ev, partNumber, section, marketplace, offerType, asin, verified, provider, offerPosition, placementParam) {
         var resolvedProvider = provider || (String(marketplace || '').indexOf('ebay') !== -1 ? 'ebay' : 'amazon');
-        window.handleAffiliateClick?.(el, ev, {provider: resolvedProvider, marketplace, part_number: partNumber, offer_type: offerType, offer_position: offerPosition || null, asin_if_known: asin, product_verified: verified, placement: 'model_parts_table', page_path: window.location.pathname, model: '${(model.slug || model.id || '').replace(/'/g, "\\'")}', section_context: section});
+        var resolvedPlacement = placementParam || (el && el.dataset && el.dataset.placement) || 'model_parts_table';
+        var offerId = (el && el.dataset && el.dataset.offerId) || asin || null;
+        var productClass = (el && el.dataset && el.dataset.productClass) || null;
+        var clickData = {provider: resolvedProvider, marketplace, part_number: partNumber, offer_type: offerType, offer_position: offerPosition || null, asin_if_known: asin, product_verified: verified, placement: 'model_parts_table', page_path: window.location.pathname, model: '${(model.slug || model.id || '').replace(/'/g, "\\'")}', section_context: section, offer_id: offerId, product_class: productClass, page_type: 'search'};
+        if (resolvedPlacement && resolvedPlacement !== 'model_parts_table') clickData.placement = resolvedPlacement;
+        window.handleAffiliateClick?.(el, ev, clickData);
       };
       window.handleAffiliateClick = function(el, ev, data) {
         try {
@@ -650,6 +658,9 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
           var linkType = (data && data.link_type) || ((data && data.offer_type === 'SEARCH_LINK') ? ('SEARCH_' + 'FALLBACK') : 'DIRECT_OFFER');
           var isGenuineOem = (data && typeof data.is_genuine_oem === 'boolean') ? data.is_genuine_oem : (data && data.condition === 'ORIGINAL' ? true : null);
           var packageClass = (data && data.package_class) || null;
+          var offerId = (data && (data.offer_id || data.asin_if_known)) || offerReference || null;
+          var productClass = (data && data.product_class) || null;
+          var pageType = (data && data.page_type) || 'search';
           var eventId = 'aff_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
           var payload = JSON.stringify({
             event_id: eventId,
@@ -670,6 +681,10 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
             section_context: data.section_context || null,
             model: data.model || null,
             page_path: window.location.pathname,
+            offer_id: offerId,
+            placement: (data && data.placement) || 'model_parts_table',
+            product_class: productClass,
+            page_type: pageType,
             offer_reference: offerReference,
             visibility_state: visibilityState,
             automation_reason: automationReason,

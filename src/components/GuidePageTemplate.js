@@ -166,11 +166,14 @@ export function renderGuidePageHtml(guide, database, baseUrl = PRIMARY_ORIGIN) {
       var link = event.target.closest('a[data-placement="guide_content"]');
       if (!link || !window.handleAffiliateClick) return;
       window.handleAffiliateClick(link, event, {
-        provider: 'amazon',
+        provider: link.dataset.provider || 'amazon',
         marketplace: link.dataset.marketplace,
         part_number: link.dataset.partNumber,
         offer_type: link.dataset.offerType,
         asin_if_known: link.dataset.asin || null,
+        offer_id: link.dataset.offerId || link.dataset.asin || null,
+        product_class: link.dataset.productClass || null,
+        page_type: 'repair',
         product_verified: link.dataset.offerType === 'MANUAL_ASIN',
         placement: 'guide_content',
         page_path: window.location.pathname
@@ -880,8 +883,11 @@ function renderStructuredGuideBody(guide) {
                      data-part-number="${escapeOffer(offer.part_number)}"
                      data-offer-type="${offer.link_type === 'DIRECT_ASIN' ? 'MANUAL_ASIN' : 'SEARCH_LINK'}"
                      data-asin="${escapeOffer(offer.asin || '')}"
+                     data-offer-id="${escapeOffer(offer.asin || offer.item_id || '')}"
+                     data-product-class="${offer.link_type === 'DIRECT_ASIN' ? (offer.is_genuine_oem === true ? 'OEM' : (offer.is_genuine_oem === false ? 'aftermarket' : '')) : ''}"
                      data-marketplace="${escapeOffer(offer.marketplace)}"
                      data-placement="guide_content"
+                     data-page-type="repair"
                    >
                      <span>${escapeOffer(offer.label)}</span>
                      <span aria-hidden="true">↗</span>

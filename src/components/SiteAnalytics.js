@@ -163,16 +163,80 @@
     return (path === '/de' || path.indexOf('/de/') === 0) ? 'de-DE' : 'nl-NL';
   }
 
+  // Phase 119 — normalise the eight non-personal affiliate_click fields for
+  // both the first-party beacon and GA4. The server repeats these rules so a
+  // cached/legacy payload still lands in the same canonical shape.
+  window.stihlAffiliateClickFields = function stihlAffiliateClickFields(data, el) {
+    var info = data || {};
+    var dataset = (el && el.dataset) || {};
+    var href = '';
+    try { href = el && typeof el.href === 'string' ? el.href : ''; } catch (e) { href = ''; }
+    var host = '';
+    try { host = href ? new URL(href).hostname.toLowerCase().replace(/^www\./, '') : ''; } catch (e) { host = ''; }
+    var hostMarketplace = /^(amazon|ebay)\.(nl|de|com)$/.test(host) ? host : '';
+    var rawProvider = String(info.provider || dataset.provider || '').toLowerCase();
+    var rawMarketplace = String(info.marketplace || dataset.marketplace || '').toLowerCase();
+    var provider = hostMarketplace
+      ? (hostMarketplace.indexOf('ebay') === 0 ? 'ebay' : 'amazon')
+      : (rawProvider === 'ebay' || rawProvider === 'amazon' ? rawProvider : ((rawMarketplace.indexOf('ebay') !== -1 || host.indexOf('ebay') !== -1) ? 'ebay' : 'amazon'));
+    var marketplace = hostMarketplace || (/^(amazon|ebay)(\.[a-z]{2,6})?$/.test(rawMarketplace) ? rawMarketplace : (provider === 'ebay' ? 'ebay.nl' : 'amazon.nl'));
+    var rawPlacement = String(info.placement || dataset.placement || '').toLowerCase();
+    var placement = rawPlacement;
+    if (rawPlacement !== 'primary' && rawPlacement !== 'alternative' && rawPlacement !== 'listing') {
+      if (rawPlacement.indexOf('alternative') !== -1) placement = 'alternative';
+      else if (rawPlacement === 'model_parts_table' || rawPlacement === 'model_table' || rawPlacement === 'guide_content' || rawPlacement === 'search_results' || rawPlacement.indexOf('listing') !== -1) placement = 'listing';
+      else placement = 'primary';
+    }
+    var rawProductClass = String(info.product_class || dataset.productClass || '').toLowerCase();
+    var packageClass = String(info.package_class || '').toUpperCase();
+    var productClass = rawProductClass === 'kit' ? 'kit' : (rawProductClass === 'oem' ? 'OEM' : (rawProductClass === 'aftermarket' ? 'aftermarket' : null));
+    if (!productClass && (packageClass === 'SERVICE_KIT' || packageClass.indexOf('KIT') !== -1)) productClass = 'kit';
+    if (!productClass && (info.is_genuine_oem === true || info.condition === 'ORIGINAL')) productClass = 'OEM';
+    if (!productClass && info.is_genuine_oem === false && (info.product_verified === true || info.offer_type !== 'SEARCH_LINK')) productClass = 'aftermarket';
+    var rawPageType = String(info.page_type || dataset.pageType || '').toLowerCase();
+    var pageType = rawPageType;
+    if (pageType !== 'part_detail' && pageType !== 'repair' && pageType !== 'search') {
+      var path = String(window.location.pathname || '');
+      if (path.indexOf('/onderdeelnummer/') === 0 || path.indexOf('/de/ersatzteilnummer/') === 0) pageType = 'part_detail';
+      else if (path.indexOf('/reparatie/') === 0 || path.indexOf('/reparatur/') === 0 || path.indexOf('/storingen/') === 0 || path.indexOf('/gids/') === 0 || path.indexOf('/de/ratgeber/') === 0) pageType = 'repair';
+      else pageType = 'search';
+    }
+    var offerId = info.offer_id || dataset.offerId || info.asin_if_known || '';
+    if (!offerId && href) {
+      var asinMatch = /\/(?:dp|gp\/product)\/([A-Z0-9]{10})(?:[/?]|$)/i.exec(href);
+      var itemMatch = /\/itm\/(\d{6,})/i.exec(href);
+      if (asinMatch) offerId = asinMatch[1].toUpperCase();
+      else if (itemMatch) offerId = itemMatch[1];
+    }
+    return {
+      provider: provider,
+      marketplace: marketplace,
+      offer_id: offerId ? String(offerId).slice(0, 64) : null,
+      placement: placement,
+      product_class: productClass,
+      page_type: pageType,
+      model: info.model || dataset.model || ''
+    };
+  };
+
   // The parts templates carry their own inline click handler, so they cannot use
-  // the closure above. They read the three market fields from this one helper
-  // instead of each holding a copy of the derivation.
+  // the closure above. They read the market fields and Phase 119 click fields
+  // from this one helper instead of each holding a copy of the derivation.
   window.stihlAffiliateEventParams = function stihlAffiliateEventParams(data, el) {
     var marketplace = (data && data.marketplace) || (el && el.dataset && el.dataset.marketplace) || 'amazon.nl';
     var linkType = (data && data.link_type) || ((data && data.offer_type === 'SEARCH_LINK') ? 'SEARCH_FALLBACK' : 'DIRECT_OFFER');
+    var fields = window.stihlAffiliateClickFields ? window.stihlAffiliateClickFields(data, el) : {};
     return {
       market: marketForClick(marketplace, el),
       locale: localeForPage(),
-      button_type: linkType === 'DIRECT_OFFER' ? 'BUY_DIRECT' : 'SEARCH_FALLBACK'
+      button_type: linkType === 'DIRECT_OFFER' ? 'BUY_DIRECT' : 'SEARCH_FALLBACK',
+      provider: fields.provider || 'amazon',
+      marketplace: fields.marketplace || marketplace,
+      offer_id: fields.offer_id || '',
+      placement: fields.placement || 'primary',
+      product_class: fields.product_class || '',
+      page_type: fields.page_type || 'search',
+      model: fields.model || (data && data.model) || ''
     };
   };
 
@@ -215,12 +279,23 @@
         var partNumber = (data && data.part_number) || '';
         var isGenuineOem = (data && typeof data.is_genuine_oem === 'boolean') ? data.is_genuine_oem : (data && data.condition === 'ORIGINAL' ? true : null);
         var packageClass = (data && data.package_class) || null;
-        var payload = JSON.stringify({
-          event_id: eventId,
+        var clickFields = window.stihlAffiliateClickFields ? window.stihlAffiliateClickFields(data || {}, el) : {
           provider: (data && data.provider) || 'amazon',
           marketplace: marketplace,
+          offer_id: (data && (data.offer_id || data.asin_if_known)) || null,
+          placement: placement,
+          product_class: null,
+          page_type: 'search',
+          model: modelName || ''
+        };
+        marketplace = clickFields.marketplace || marketplace;
+        market = marketForClick(marketplace, el);
+        var payload = JSON.stringify({
+          event_id: eventId,
+          provider: clickFields.provider || (data && data.provider) || 'amazon',
+          marketplace: marketplace,
           part_number: partNumber,
-          model: modelName,
+          model: clickFields.model || modelName,
           model_slug: (data && data.model_slug) || null,
           section_context: sectionContext,
           wave_identifier: (data && data.wave_identifier) || null,
@@ -235,7 +310,10 @@
           product_verified: Boolean(data && data.product_verified),
           destination_url: el ? el.href : null,
           page_path: window.location.pathname,
-          placement: placement,
+          offer_id: clickFields.offer_id,
+          placement: clickFields.placement,
+          product_class: clickFields.product_class,
+          page_type: clickFields.page_type,
           device_type: deviceType,
           is_mobile: isMobile,
           is_test: isTest ? 1 : 0
@@ -243,7 +321,12 @@
         if (!testMode && typeof window.gtag === 'function') {
           window.gtag('event', 'affiliate_click', {
             event_category: 'commercial_outbound',
-            model: modelName || '',
+            provider: clickFields.provider || (data && data.provider) || 'amazon',
+            offer_id: clickFields.offer_id || '',
+            placement: clickFields.placement,
+            product_class: clickFields.product_class || '',
+            page_type: clickFields.page_type,
+            model: clickFields.model || modelName || '',
             part_number: partNumber,
             marketplace: marketplace,
             market: market,
