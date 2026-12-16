@@ -45,6 +45,8 @@ import { renderInternalQualityDashboardHtml } from './src/components/InternalQua
 import { measureCatalogCoverage } from './scripts/measure_catalog_coverage.mjs';
 import { logStihlEvent, EVENT_TYPES, getOutboundTelemetrySummary, isBotUserAgent } from './src/components/AnalyticsTracker.js';
 import { detectAutomatedClient } from './src/analytics/AffiliateClickIntegrity.js';
+import { normalizeAffiliateClickFields } from './src/analytics/AffiliateClickFields.js';
+import { getAffiliateOverview } from './src/analytics/AffiliateOverviewReader.js';
 import { renderBreadcrumbsHtml } from './src/components/Breadcrumbs.js';
 import { AffiliateOfferResolver } from './src/affiliate/AffiliateOfferResolver.js';
 import { defaultVerifiedOfferRegistry } from './src/affiliate/VerifiedOfferRegistry.js';
@@ -1397,7 +1399,6 @@ const server = http.createServer(async (req, res) => {
       // eBay destinations were previously all recorded as amazon.nl, which
       // inflated the Amazon click count and hid the eBay share of outbound
       // clicks. Fall back to the claimed marketplace when the URL is unusable.
-      const isEbayClick = String(data.provider || '').toLowerCase() === 'ebay' || destinationHost.includes('ebay');
       if (destinationHost === 'amazon.nl' && typeof data.marketplace === 'string' && /^ebay\.(nl|de|com)$/i.test(data.marketplace.trim())) {
         destinationHost = data.marketplace.trim().toLowerCase();
       }
@@ -1419,16 +1420,39 @@ const server = http.createServer(async (req, res) => {
       const isMobileUa = /mobile|android|iphone|ipad|ipod|blackberry|opera mini|iemobile/i.test(ua);
       const deviceType = data.device_type || (isMobileUa ? 'mobile' : 'desktop');
       const placement = data.placement || (isProductVerified ? 'verified_product_card' : 'search_fallback');
-      const visitorGeo = extractCoarseVisitorCountry(req);
       const clickPagePath = data.page_path || '/';
+      const normalizedClick = normalizeAffiliateClickFields({
+        provider: data.provider,
+        marketplace: data.marketplace,
+        destination_url: data.destination_url,
+        part_number: normPart,
+        offer_id: data.offer_id,
+        asin_if_known: data.asin_if_known,
+        offer_reference: data.offer_reference,
+        placement: data.placement,
+        product_class: data.product_class,
+        package_class: data.package_class,
+        is_genuine_oem: (typeof data.is_genuine_oem === 'boolean' ? data.is_genuine_oem : (data.condition === 'ORIGINAL' ? true : undefined)),
+        oem_brand_classification: data.oem_brand_classification,
+        brand: data.brand,
+        condition: data.condition,
+        product_verified: isProductVerified,
+        link_type: linkType,
+        offer_position: offerPosition,
+        page_path: clickPagePath,
+        page_type: data.page_type,
+        model: data.model
+      });
+      const isEbayClick = normalizedClick.provider === 'ebay';
+      const visitorGeo = extractCoarseVisitorCountry(req);
       const clickSiteLanguage = siteLanguageForPath(clickPagePath);
-      const clickMarket = (typeof data.marketplace === 'string' && /\.de$/i.test(data.marketplace.trim())) || destinationHost.endsWith('.de')
+      const clickMarket = normalizedClick.marketplace.endsWith('.de')
         ? 'DE'
         : 'NL';
 
-      logStihlEvent(EVENT_TYPES.AFFILIATE_CLICK, {
-        provider: data.provider || 'amazon',
-        marketplace: data.marketplace || destinationHost,
+      const clickLogFields = {
+        provider: normalizedClick.provider,
+        marketplace: normalizedClick.marketplace,
         market: clickMarket,
         site_language: clickSiteLanguage,
         locale: clickSiteLanguage,
@@ -1442,21 +1466,28 @@ const server = http.createServer(async (req, res) => {
         asin_if_known: data.asin_if_known || null,
         product_verified: isProductVerified,
         destination_url: data.destination_url || null,
-        part_number: normPart,
-        model: data.model || null,
+        part_number: normalizedClick.part_number,
+        model: normalizedClick.model,
+        offer_id: normalizedClick.offer_id,
+        placement: normalizedClick.placement,
+        product_class: normalizedClick.product_class,
+        page_type: normalizedClick.page_type,
         query_variant: data.query_variant || null,
         section_context: data.section_context || null,
         wave_identifier: data.wave_identifier || null,
         page_path: clickPagePath,
         source_page: clickPagePath,
-        placement: placement,
         device_type: deviceType,
         is_mobile: deviceType === 'mobile',
         seo_tier: data.seo_tier || null,
         commercial_tier: data.commercial_tier || null,
         offer_reference: data.offer_reference || null,
         condition: data.condition || null,
-        automation_reason: automationReason,
+        automation_reason: automationReason
+      };
+
+      logStihlEvent(EVENT_TYPES.AFFILIATE_CLICK, {
+        ...clickLogFields,
         event_id: data.event_id || null
       }, req.headers['user-agent'], isTestClick);
 
@@ -1465,36 +1496,7 @@ const server = http.createServer(async (req, res) => {
         : (isProductVerified ? EVENT_TYPES.AMAZON_VERIFIED_PRODUCT_CLICK : EVENT_TYPES.AMAZON_SEARCH_FALLBACK_CLICK);
 
       logStihlEvent(specificEventType, {
-        provider: data.provider || 'amazon',
-        marketplace: data.marketplace || destinationHost,
-        market: clickMarket,
-        site_language: clickSiteLanguage,
-        locale: clickSiteLanguage,
-        visitor_country: visitorGeo.country,
-        visitor_country_source: visitorGeo.source,
-        revenue_status: 'OUTBOUND_CLICK_UNCONFIRMED',
-        offer_type: offerType,
-        match_type: data.match_type || offerType,
-        link_type: linkType,
-        offer_position: offerPosition,
-        asin_if_known: data.asin_if_known || null,
-        product_verified: isProductVerified,
-        destination_url: data.destination_url || null,
-        part_number: normPart,
-        model: data.model || null,
-        query_variant: data.query_variant || null,
-        section_context: data.section_context || null,
-        wave_identifier: data.wave_identifier || null,
-        page_path: clickPagePath,
-        source_page: clickPagePath,
-        placement: placement,
-        device_type: deviceType,
-        is_mobile: deviceType === 'mobile',
-        seo_tier: data.seo_tier || null,
-        commercial_tier: data.commercial_tier || null,
-        offer_reference: data.offer_reference || null,
-        condition: data.condition || null,
-        automation_reason: automationReason,
+        ...clickLogFields,
         event_id: data.event_id ? `${data.event_id}_spec` : null
       }, req.headers['user-agent'], isTestClick);
 
@@ -1959,7 +1961,13 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    const html = renderInternalQualityDashboardHtml(reportData, PRIMARY_ORIGIN);
+    let affiliateOverview = null;
+    try {
+      affiliateOverview = await getAffiliateOverview();
+    } catch (error) {
+      affiliateOverview = { error: String(error.message || error) };
+    }
+    const html = renderInternalQualityDashboardHtml(reportData, PRIMARY_ORIGIN, { affiliateOverview });
     res.writeHead(200, {
       'Content-Type': 'text/html; charset=UTF-8',
       'X-Robots-Tag': 'noindex, nofollow',
@@ -2150,8 +2158,16 @@ const server = http.createServer(async (req, res) => {
     } catch (error) {
       growth = { error: String(error.message || error) };
     }
+    // Phase 119 — compact affiliate overview with clicks, placements, organic
+    // GSC opportunities and explicit click-vs-sale separation.
+    let affiliateOverview = null;
+    try {
+      affiliateOverview = await getAffiliateOverview();
+    } catch (error) {
+      affiliateOverview = { error: String(error.message || error) };
+    }
     res.writeHead(200, noStore);
-    res.end(JSON.stringify({ ...statusDoc, runtime_activated_offers: overlayTotal, growth }, null, 2));
+    res.end(JSON.stringify({ ...statusDoc, runtime_activated_offers: overlayTotal, growth, affiliate_overview: affiliateOverview }, null, 2));
     return;
   }
 

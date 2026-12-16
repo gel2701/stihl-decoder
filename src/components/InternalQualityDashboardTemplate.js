@@ -7,12 +7,149 @@
  * and data improvement priorities.
  */
 
-export function renderInternalQualityDashboardHtml(report, baseUrl = 'https://www.stihldecoder.nl') {
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
+}
+
+function formatDateTime(value) {
+  if (!value) return 'Onbekend';
+  const ms = Date.parse(value);
+  if (!Number.isFinite(ms)) return 'Onbekend';
+  return new Date(ms).toLocaleString('nl-NL', { timeZone: 'Europe/Amsterdam', dateStyle: 'medium', timeStyle: 'short' });
+}
+
+function renderAffiliateOverviewSection(overview) {
+  if (!overview) return '';
+  if (overview.error) {
+    return `
+    <!-- Phase 119 Affiliate-overzicht -->
+    <section class="bg-gray-900/60 p-5 rounded-2xl border border-gray-800/80 space-y-2" data-affiliate-overview="error">
+      <h2 class="text-lg font-bold text-white">Affiliate-overzicht</h2>
+      <p class="text-xs text-amber-300">Het affiliate-overzicht kon tijdelijk niet worden geladen: ${escapeHtml(overview.error)}.</p>
+    </section>
+    `;
+  }
+  const clicks = overview.clicks || {};
+  const provider = overview.by_provider || {};
+  const market = overview.by_marketplace_group || {};
+  const placement = overview.by_placement || {};
+  const productClass = overview.by_product_class || {};
+  const pageType = overview.by_page_type || {};
+  const traffic = overview.traffic_vs_clicks_vs_sales || {};
+  const revenue = overview.revenue || {};
+  const ratio = overview.click_rate_per_100_organic_visits || {};
+  const organic = overview.organic_opportunities || {};
+  const topParts = Array.isArray(overview.top_parts) ? overview.top_parts.slice(0, 5) : [];
+  const topModels = Array.isArray(overview.top_models) ? overview.top_models.slice(0, 5) : [];
+  const organicParts = Array.isArray(organic.top_unlinked_parts) ? organic.top_unlinked_parts.slice(0, 5) : [];
+  const noClicks = Number(clicks.all_time || 0) === 0;
+  const salesDisplay = revenue.available
+    ? `${escapeHtml(revenue.display_sales ?? 'Onbekend')} (${escapeHtml(revenue.confirmed_sales ?? 'Onbekend')})`
+    : 'Onbekend (geen officiële verkooprapportage geïmporteerd)';
+  const commissionDisplay = revenue.available
+    ? `${escapeHtml(revenue.display_commission ?? 'Onbekend')} (${escapeHtml(revenue.confirmed_commission_eur ?? 'Onbekend')})`
+    : 'Onbekend (geen officiële commissierapportage geïmporteerd)';
+
+  return `
+    <!-- Phase 119 Affiliate-overzicht (compact, beveiligd dashboard) -->
+    <section class="bg-gray-900/60 p-5 rounded-2xl border border-gray-800/80 space-y-4" data-affiliate-overview="phase119">
+      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold text-white">Affiliate-overzicht</h2>
+          <p class="text-xs text-gray-400 mt-0.5">Gemeten eerste-partij <code class="font-mono text-orange-300">affiliate_click</code>-events (zonder test- en automatiseringsverkeer). Een klik is geen verkoop.</p>
+        </div>
+        <span class="text-3xs font-mono text-gray-400 bg-gray-950 px-2 py-0.5 rounded border border-gray-800">${escapeHtml(overview.data_status || 'ONBEKEND')}</span>
+      </div>
+
+      ${noClicks ? `<p class="text-xs text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-lg px-3 py-2">Nog geen echte affiliateklikken gemeten. De meting start bij de eerste daadwerkelijke klik met toestemming.</p>` : ''}
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="bg-gray-950/80 p-3 rounded-lg border border-gray-800">
+          <span class="text-3xs text-gray-400 block">Klikken vandaag</span>
+          <span class="text-xl font-mono font-bold text-orange-400" data-kpi="clicks_today">${Number(clicks.today || 0)}</span>
+        </div>
+        <div class="bg-gray-950/80 p-3 rounded-lg border border-gray-800">
+          <span class="text-3xs text-gray-400 block">Klikken laatste 7 dagen</span>
+          <span class="text-xl font-mono font-bold text-white" data-kpi="clicks_7d">${Number(clicks.last_7d || 0)}</span>
+        </div>
+        <div class="bg-gray-950/80 p-3 rounded-lg border border-gray-800">
+          <span class="text-3xs text-gray-400 block">Klikken laatste 30 dagen</span>
+          <span class="text-xl font-mono font-bold text-white" data-kpi="clicks_30d">${Number(clicks.last_30d || 0)}</span>
+        </div>
+        <div class="bg-gray-950/80 p-3 rounded-lg border border-gray-800">
+          <span class="text-3xs text-gray-400 block">Totaal gemeten</span>
+          <span class="text-xl font-mono font-bold text-white" data-kpi="clicks_all">${Number(clicks.all_time || 0)}</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="bg-gray-950/70 p-3 rounded-lg border border-gray-800 space-y-1">
+          <span class="text-3xs font-mono uppercase text-gray-400 block">Aanbieder &amp; marketplace</span>
+          <div class="flex justify-between"><span>Amazon</span><strong class="font-mono text-white">${Number(provider.amazon || 0)}</strong></div>
+          <div class="flex justify-between"><span>eBay</span><strong class="font-mono text-white">${Number(provider.ebay || 0)}</strong></div>
+          <div class="flex justify-between text-gray-400"><span>Amazon.nl</span><strong class="font-mono">${Number(market.amazon_nl || 0)}</strong></div>
+          <div class="flex justify-between text-gray-400"><span>Amazon.de</span><strong class="font-mono">${Number(market.amazon_de || 0)}</strong></div>
+        </div>
+        <div class="bg-gray-950/70 p-3 rounded-lg border border-gray-800 space-y-1">
+          <span class="text-3xs font-mono uppercase text-gray-400 block">Plaatsing &amp; producttype</span>
+          <div class="flex justify-between"><span>Primair</span><strong class="font-mono text-white">${Number(placement.primary || 0)}</strong></div>
+          <div class="flex justify-between"><span>Alternatief</span><strong class="font-mono text-white">${Number(placement.alternative || 0)}</strong></div>
+          <div class="flex justify-between"><span>Listing</span><strong class="font-mono text-white">${Number(placement.listing || 0)}</strong></div>
+          <div class="text-gray-400 pt-1">OEM ${Number(productClass.OEM || 0)} · aftermarket ${Number(productClass.aftermarket || 0)} · kit ${Number(productClass.kit || 0)} · onbekend ${Number(productClass.unknown || 0)}</div>
+        </div>
+        <div class="bg-gray-950/70 p-3 rounded-lg border border-gray-800 space-y-1">
+          <span class="text-3xs font-mono uppercase text-gray-400 block">Paginatype</span>
+          <div class="flex justify-between"><span>Onderdeeldetail</span><strong class="font-mono text-white">${Number(pageType.part_detail || 0)}</strong></div>
+          <div class="flex justify-between"><span>Reparatie</span><strong class="font-mono text-white">${Number(pageType.repair || 0)}</strong></div>
+          <div class="flex justify-between"><span>Zoeken / listing</span><strong class="font-mono text-white">${Number(pageType.search || 0)}</strong></div>
+          <div class="text-gray-400 pt-1">Bezoeken (organisch): Onbekend — geen GA4/GSC-sessietelling.</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 text-xs">
+        <div class="bg-gray-950/70 p-3 rounded-lg border border-gray-800">
+          <span class="text-3xs font-mono uppercase text-gray-400 block mb-1.5">Meest aangeklikte onderdelen</span>
+          ${topParts.length > 0 ? topParts.map(item => `<div class="flex justify-between gap-2 py-0.5"><span class="font-mono text-orange-300">${escapeHtml(item.part_number)}</span><strong class="font-mono text-white">${Number(item.clicks || 0)}</strong></div>`).join('') : '<span class="text-gray-500">Nog geen onderdeelklikken gemeten.</span>'}
+        </div>
+        <div class="bg-gray-950/70 p-3 rounded-lg border border-gray-800">
+          <span class="text-3xs font-mono uppercase text-gray-400 block mb-1.5">Meest aangeklikte STIHL-modellen</span>
+          ${topModels.length > 0 ? topModels.map(item => `<div class="flex justify-between gap-2 py-0.5"><span class="font-mono text-orange-300">${escapeHtml(item.model)}</span><strong class="font-mono text-white">${Number(item.clicks || 0)}</strong></div>`).join('') : '<span class="text-gray-500">Nog geen modelklikken gemeten.</span>'}
+        </div>
+        <div class="bg-gray-950/70 p-3 rounded-lg border border-gray-800">
+          <span class="text-3xs font-mono uppercase text-gray-400 block mb-1.5">Kliks per 100 organische bezoeken</span>
+          ${ratio.measurable ? `<strong class="font-mono text-lg text-emerald-400">${Number(ratio.value_per_100_organic_visits)}</strong><span class="text-gray-400 block mt-1">${escapeHtml(ratio.basis || '')}</span>` : `<strong class="font-mono text-gray-300">Niet berekenbaar</strong><span class="text-2xs text-gray-500 block mt-1">${escapeHtml(ratio.reason || 'Geen vergelijkbare organische bezoekcijfers beschikbaar.')}</span>`}
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs">
+        <div class="bg-gray-950/70 p-3 rounded-lg border border-gray-800 space-y-1.5">
+          <span class="text-3xs font-mono uppercase text-gray-400 block">Onderdelen met GSC-zoekvraag maar zonder directe kooplink</span>
+          <p class="text-2xs text-gray-500">${escapeHtml(organic.note || 'Geen GSC-prioriteitsdata beschikbaar.')}</p>
+          ${organicParts.length > 0 ? organicParts.map(item => `<div class="flex flex-col sm:flex-row sm:justify-between gap-1 py-0.5 border-t border-gray-800/60 pt-1"><span><span class="font-mono text-orange-300">${escapeHtml(item.part_number)}</span> · ${escapeHtml(item.part_name || 'Onbekende naam')}</span><span class="text-2xs text-gray-400 font-mono">${Number(item.impressions || 0)} vert. · ${Number(item.clicks || 0)} klik · score ${Number(item.score || 0)}</span></div>`).join('') : '<span class="text-gray-500">Geen gemeten GSC-kandidaten beschikbaar.</span>'}
+          ${organic.period ? `<span class="text-3xs text-gray-500 block">GSC-periode: ${escapeHtml(organic.period.start || '?')} t/m ${escapeHtml(organic.period.end || '?')} (${escapeHtml(organic.data_status || '')})</span>` : ''}
+        </div>
+        <div class="bg-gray-950/70 p-3 rounded-lg border border-gray-800 space-y-1.5">
+          <span class="text-3xs font-mono uppercase text-gray-400 block">Bezoeken, klikken, verkopen en commissie</span>
+          <div class="flex justify-between gap-2"><span>Organische bezoeken</span><strong class="text-gray-400">Onbekend (niet gemeten)</strong></div>
+          <div class="flex justify-between gap-2"><span>Affiliateklikken</span><strong class="font-mono text-white">${Number(traffic.affiliate_clicks ?? clicks.all_time ?? 0)}</strong></div>
+          <div class="flex justify-between gap-2"><span>Werkelijke verkopen</span><strong class="text-gray-300">${salesDisplay}</strong></div>
+          <div class="flex justify-between gap-2"><span>Affiliatecommissie</span><strong class="text-gray-300">${commissionDisplay}</strong></div>
+          <p class="text-2xs text-gray-500 pt-1">${escapeHtml(revenue.note || overview.disclaimer || 'Een klik is geen verkoop.')}</p>
+          <span class="text-3xs text-gray-500 block">Eerste gemeten klik: ${escapeHtml(formatDateTime(overview.measurement?.first_click_at))} · Laatste: ${escapeHtml(formatDateTime(overview.measurement?.last_click_at))}</span>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+export function renderInternalQualityDashboardHtml(report, baseUrl = 'https://www.stihldecoder.nl', options = {}) {
   const generatedDate = new Date(report.generated_at).toLocaleString('nl-NL', {
     timeZone: 'Europe/Amsterdam',
     dateStyle: 'medium',
     timeStyle: 'short'
   });
+
+  const affiliateOverviewHtml = renderAffiliateOverviewSection(options.affiliateOverview);
 
   const priorityRows = report.priority_models_summary.map(pm => {
     const isMissingDb = !pm.in_stihl_database;
@@ -142,6 +279,8 @@ export function renderInternalQualityDashboardHtml(report, baseUrl = 'https://ww
         </p>
       </div>
     </div>
+
+    ${affiliateOverviewHtml}
 
     <!-- Prioriteitsmodellen Tabel -->
     <div class="space-y-4">

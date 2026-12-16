@@ -19,6 +19,24 @@ function escapeJsStr(str) {
   return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 }
 
+function productClassForOffer(offer = {}) {
+  const packageClass = String(offer.package_class || '').toUpperCase();
+  if (packageClass === 'SERVICE_KIT' || packageClass.includes('KIT')) return 'kit';
+  if (
+    offer.is_genuine_oem === true ||
+    offer.oem_brand_classification === 'GENUINE_STIHL' ||
+    /^stihl$/i.test(String(offer.brand || '').trim())
+  ) {
+    return 'OEM';
+  }
+  if (offer.oem_brand_classification || offer.is_genuine_oem === false || offer.brand) return 'aftermarket';
+  return null;
+}
+
+function offerIdForOffer(offer = {}) {
+  return String(offer.asin || offer.item_id || offer.listing_id || offer.offer_id || '').trim();
+}
+
 /**
  * Interface copy per locale. Dutch stays the default so every existing page is
  * byte-identical; German pages pass ctx.locale = 'de-DE'.
@@ -64,6 +82,12 @@ function renderSingleButton(offer, ctx, tier = 'primary', offerPosition = 1) {
   const modelContext = ctx.modelContext || '';
   const compact = Boolean(ctx.compact);
   const posNum = Number.isInteger(Number(offerPosition)) && Number(offerPosition) > 0 ? Number(offerPosition) : 1;
+  const offerId = offerIdForOffer(offer);
+  const productClass = productClassForOffer(offer);
+  const pageType = ctx.pageType || null;
+  const placement = tier === 'alternative' || tier === 'search-secondary'
+    ? 'alternative'
+    : ((ctx.trackingMode === 'model_table' || ctx.placementMode === 'listing' || ctx.placement === 'listing') ? 'listing' : 'primary');
 
   const isGerman = ctx.locale === 'de-DE';
   const localeText = getLocaleText(ctx.locale);
@@ -96,11 +120,15 @@ function renderSingleButton(offer, ctx, tier = 'primary', offerPosition = 1) {
 
   let onclickAttr = '';
   if (ctx.trackingMode === 'model_table') {
-    onclickAttr = `window.trackModelAffiliateClick?.(this,event,'${escapeJsStr(partNumber)}','${escapeJsStr(sectionContext)}','${escapeJsStr(marketplace)}','${escapeJsStr(offerType)}','${escapeJsStr(offer.asin || '')}',${isDirect},'${escapeJsStr(provider)}',${posNum})`;
+    onclickAttr = `window.trackModelAffiliateClick?.(this,event,'${escapeJsStr(partNumber)}','${escapeJsStr(sectionContext)}','${escapeJsStr(marketplace)}','${escapeJsStr(offerType)}','${escapeJsStr(offer.asin || '')}',${isDirect},'${escapeJsStr(provider)}',${posNum},'${escapeJsStr(placement)}')`;
   } else {
     const modelProp = modelContext ? `, model: '${escapeJsStr(modelContext)}'` : '';
     const oemProp = `, is_genuine_oem: ${Boolean(offer.is_genuine_oem || offer.oem_brand_classification === 'GENUINE_STIHL')}, package_class: '${escapeJsStr(offer.package_class || 'SINGLE_UNIT')}'`;
-    onclickAttr = `if(window.handleAffiliateClick){window.handleAffiliateClick(this, event, {provider: '${escapeJsStr(provider)}', marketplace: '${escapeJsStr(marketplace)}', part_number: '${escapeJsStr(partNumber)}', offer_type: '${escapeJsStr(offerType)}', link_type: '${isDirect ? 'DIRECT_OFFER' : 'SEARCH_FALLBACK'}', offer_position: ${posNum}, asin_if_known: '${escapeJsStr(offer.asin || '')}', product_verified: ${isDirect}, page_path: window.location.pathname, section_context: '${escapeJsStr(sectionContext)}'${modelProp}${oemProp}});} `;
+    const offerIdProp = `, offer_id: '${escapeJsStr(offerId)}'`;
+    const placementProp = `, placement: '${escapeJsStr(placement)}'`;
+    const productClassProp = `, product_class: ${productClass ? `'${escapeJsStr(productClass)}'` : 'null'}`;
+    const pageTypeProp = `, page_type: ${pageType ? `'${escapeJsStr(pageType)}'` : 'null'}`;
+    onclickAttr = `if(window.handleAffiliateClick){window.handleAffiliateClick(this, event, {provider: '${escapeJsStr(provider)}', marketplace: '${escapeJsStr(marketplace)}', part_number: '${escapeJsStr(partNumber)}', offer_type: '${escapeJsStr(offerType)}', link_type: '${isDirect ? 'DIRECT_OFFER' : 'SEARCH_FALLBACK'}', offer_position: ${posNum}, asin_if_known: '${escapeJsStr(offer.asin || '')}', product_verified: ${isDirect}, page_path: window.location.pathname, section_context: '${escapeJsStr(sectionContext)}'${modelProp}${oemProp}${offerIdProp}${placementProp}${productClassProp}${pageTypeProp}});} `;
   }
 
   // Touch target: every buy/search button is at least 44 px high, so the parts
@@ -126,7 +154,7 @@ function renderSingleButton(offer, ctx, tier = 'primary', offerPosition = 1) {
 
   const icon = isDirect ? '🛒' : '🔍';
 
-  return `<a href="${escapeAttr(offer.url)}" target="_blank" rel="sponsored nofollow noopener" data-part-number="${escapeAttr(partNumber)}" data-provider="${escapeAttr(provider)}" data-marketplace="${escapeAttr(marketplace)}" data-offer-type="${escapeAttr(offerType)}" data-offer-position="${posNum}" class="${sizeClass} ${colorClass} rounded-lg font-semibold transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-orange-500/70" onclick="${escapeAttr(onclickAttr)}" title="${escapeAttr(title)}"><span>${icon} ${escapeAttr(label)}</span><span class="opacity-65 text-3xs" aria-hidden="true">↗</span></a>`;
+  return `<a href="${escapeAttr(offer.url)}" target="_blank" rel="sponsored nofollow noopener" data-part-number="${escapeAttr(partNumber)}" data-provider="${escapeAttr(provider)}" data-marketplace="${escapeAttr(marketplace)}" data-offer-type="${escapeAttr(offerType)}" data-offer-position="${posNum}" data-offer-id="${escapeAttr(offerId)}" data-placement="${escapeAttr(placement)}" data-product-class="${escapeAttr(productClass || '')}"${pageType ? ` data-page-type="${escapeAttr(pageType)}"` : ''}${modelContext ? ` data-model="${escapeAttr(modelContext)}"` : ''} class="${sizeClass} ${colorClass} rounded-lg font-semibold transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-orange-500/70" onclick="${escapeAttr(onclickAttr)}" title="${escapeAttr(title)}"><span>${icon} ${escapeAttr(label)}</span><span class="opacity-65 text-3xs" aria-hidden="true">↗</span></a>`;
 }
 
 /**

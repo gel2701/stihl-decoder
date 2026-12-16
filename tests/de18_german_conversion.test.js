@@ -203,7 +203,7 @@ test('an affiliate click does not fire site_click a second time', () => {
 
 test('the analytics script cache version moves with the change', () => {
   const injector = fs.readFileSync(path.join(rootDir, 'src', 'components', 'SiteAnalyticsInjector.js'), 'utf8');
-  assert.match(injector, /SiteAnalytics\.js\?v=de18-2/);
+  assert.match(injector, /SiteAnalytics\.js\?v=phase119-1/);
   assert.match(injector, /G-P2V0J69LDX/, 'the GA4 measurement id must stay the same');
 });
 
