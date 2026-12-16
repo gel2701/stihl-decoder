@@ -90,6 +90,20 @@ test('Wave 10G queues: five separate dynamic queues with GSC/maintenance/repair 
   assert.equal(summary.NO_BUY_LINK.queued, 2);
   assert.equal(summary.NO_BUY_LINK.gsc_priority_parts, 2);
 
+  // The size limit is applied after ranking: a priority part at the end of a
+  // large catalog must still be selected.
+  const largeCatalog = Array.from({ length: 5000 }, (_, i) => `X${String(i).padStart(5, '0')}`);
+  largeCatalog.push('PRIORITY');
+  const limited = buildCommercialSearchQueues({
+    catalogPartNumbers: largeCatalog,
+    partMeta: new Map([['PRIORITY', { gsc_tier: 1, gsc_models: ['MS 261'], maintenance: true, repair: false, models: ['MS 261'], sections: ['Maintenance'] }]]),
+    limitPerQueue: 1,
+    now
+  });
+  assert.equal(limited.queue_totals.NO_BUY_LINK, 5001);
+  assert.deepEqual(limited.queues.NO_BUY_LINK.map(e => e.part_number), ['PRIORITY']);
+  assert.equal(summarizeQueues(limited).NO_BUY_LINK.included, 1);
+
   // Coverage expires after the cooldown, so P5 becomes searchable again.
   const later = buildCommercialSearchQueues({
     catalogPartNumbers: ['P5'],

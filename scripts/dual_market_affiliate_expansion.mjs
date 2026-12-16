@@ -81,6 +81,11 @@ import { buildProductIdentityIndex, lookupIdentity, verifiedReplacementRows } fr
 import { resolveKnowledgeBank } from '../src/knowledge/KnowledgeBankPath.js';
 import { buildKnowledgeEvidenceIndex, loadDerivedEvidence } from '../src/knowledge/SharedKnowledgeBank.js';
 import { allocateDailyWorkflowBudget, DEFAULT_SAFETY_QUOTA_RESERVE } from '../src/affiliate/WorkflowCoordinator.js';
+import {
+  CLAIM_TYPE,
+  buildProductionSnapshot,
+  classifyProductionClaim
+} from '../src/affiliate/ProductionAdmission.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -97,6 +102,19 @@ const COVERAGE_PATH = path.join(REPORT_DIR, 'coverage.json');
 const QUEUES_PATH = path.join(REPORT_DIR, 'COMMERCIAL_SEARCH_QUEUES.json');
 const NEEDS_EVIDENCE_PATH = process.env.NEEDS_EVIDENCE_LEDGER_PATH || getNeedsEvidenceLedgerPath();
 const GSC_BASELINE_PATH = path.join(ROOT_DIR, 'data/gsc/phase104_keyword_baseline.json');
+const PRODUCTION_BUYABLE_URL = process.env.PRODUCTION_BUYABLE_URL || 'https://www.stihldecoder.nl/api/database-monitor/buyable-parts.json';
+
+async function fetchProductionSnapshot() {
+  try {
+    const response = await fetch(PRODUCTION_BUYABLE_URL, {
+      signal: typeof AbortSignal?.timeout === 'function' ? AbortSignal.timeout(15000) : undefined
+    });
+    if (!response.ok) return buildProductionSnapshot(null);
+    return buildProductionSnapshot(await response.json());
+  } catch {
+    return buildProductionSnapshot(null);
+  }
+}
 
 function hasFlag(flag) {
   return process.argv.slice(2).includes(flag);
@@ -458,6 +476,45 @@ async function main() {
     process.exit(2);
   }
 
+  const productionSnapshot = await fetchProductionSnapshot();
+  const productionAvailable = productionSnapshot.available === true;
+  report.execution.production_admission = {
+    available: productionAvailable,
+    source: productionSnapshot.source,
+    generated_at: productionSnapshot.generated_at || null,
+    counts: productionSnapshot.counts || null,
+    error: productionSnapshot.error || null
+  };
+  if (!productionAvailable) {
+    report.execution.first_de_buyable_parts_added = null;
+    report.execution.first_nl_buyable_parts_added = null;
+    report.execution.first_any_buyable_parts_added = null;
+  }
+  const claimedFirstAnyParts = new Set();
+  const claimedFirstDeParts = new Set();
+  const claimedFirstNlParts = new Set();
+  const claimFirstFlags = (pn, marketplace) => {
+    if (!productionAvailable) return { wasFirstDe: false, wasFirstNl: false, wasFirstAny: false };
+    const claim = classifyProductionClaim({ partNumber: pn, marketplace, production: productionSnapshot });
+    if (!claim.admissible) return { wasFirstDe: false, wasFirstNl: false, wasFirstAny: false };
+    const firstAny = claim.firsts.includes(CLAIM_TYPE.FIRST_DIRECT_LINK) && !claimedFirstAnyParts.has(pn);
+    const firstDe = claim.firsts.includes(CLAIM_TYPE.FIRST_DE_OPPORTUNITY) && !claimedFirstDeParts.has(pn);
+    const firstNl = claim.firsts.includes(CLAIM_TYPE.FIRST_NL_OPPORTUNITY) && !claimedFirstNlParts.has(pn);
+    if (firstAny) {
+      claimedFirstAnyParts.add(pn);
+      if (report.execution.first_any_buyable_parts_added != null) report.execution.first_any_buyable_parts_added += 1;
+    }
+    if (firstDe) {
+      claimedFirstDeParts.add(pn);
+      if (report.execution.first_de_buyable_parts_added != null) report.execution.first_de_buyable_parts_added += 1;
+    }
+    if (firstNl) {
+      claimedFirstNlParts.add(pn);
+      if (report.execution.first_nl_buyable_parts_added != null) report.execution.first_nl_buyable_parts_added += 1;
+    }
+    return { wasFirstDe: firstDe, wasFirstNl: firstNl, wasFirstAny: firstAny };
+  };
+
   const engineDe = new EbayHighVolumeEngine({ apiClient: clientDe });
   const engineNl = new EbayHighVolumeEngine({ apiClient: clientNl });
   const amazonNlConfirmedParts = new Set(
@@ -569,12 +626,9 @@ async function main() {
     };
     modified.set(deKey, record);
     offerByKey.set(deKey, record);
-    const wasFirstDe = !dePartsBefore.has(pn) && !amazonDeConfirmedParts.has(pn);
-    const wasFirstAny = !anyPartsBefore.has(pn);
     dePartsBefore.add(pn);
     anyPartsBefore.add(pn);
-    if (wasFirstDe) report.execution.first_de_buyable_parts_added += 1;
-    if (wasFirstAny) report.execution.first_any_buyable_parts_added += 1;
+    const { wasFirstDe, wasFirstAny } = claimFirstFlags(pn, 'EBAY_DE');
     return { activated: true, wasFirstDe, wasFirstAny, decision: 'ACCEPT' };
   };
 
@@ -624,12 +678,9 @@ async function main() {
     };
     modified.set(nlKey, record);
     offerByKey.set(nlKey, record);
-    const wasFirstNl = !nlPartsBefore.has(pn) && !amazonNlConfirmedParts.has(pn);
-    const wasFirstAny = !anyPartsBefore.has(pn);
     nlPartsBefore.add(pn);
     anyPartsBefore.add(pn);
-    if (wasFirstNl) report.execution.first_nl_buyable_parts_added += 1;
-    if (wasFirstAny) report.execution.first_any_buyable_parts_added += 1;
+    const { wasFirstNl, wasFirstAny } = claimFirstFlags(pn, 'EBAY_NL');
     return { activated: true, wasFirstNl, wasFirstAny, decision: 'ACCEPT' };
   };
 
@@ -733,10 +784,8 @@ async function main() {
               const pn = PartNormalizer.normalizePartNumber(projected.part_number);
               if (pn && !dePartsBefore.has(pn)) {
                 dePartsBefore.add(pn);
-                const wasFirstAny = !anyPartsBefore.has(pn);
                 anyPartsBefore.add(pn);
-                report.execution.first_de_buyable_parts_added += 1;
-                if (wasFirstAny) report.execution.first_any_buyable_parts_added += 1;
+                claimFirstFlags(pn, 'EBAY_DE');
               }
             }
           }
@@ -824,10 +873,8 @@ async function main() {
         report.execution.ebay_de_direct_confirmed_to_de_new += 1;
         if (!dePartsBefore.has(partNumber)) {
           dePartsBefore.add(partNumber);
-          const wasFirstAny = !anyPartsBefore.has(partNumber);
           anyPartsBefore.add(partNumber);
-          report.execution.first_de_buyable_parts_added += 1;
-          if (wasFirstAny) report.execution.first_any_buyable_parts_added += 1;
+          claimFirstFlags(partNumber, 'EBAY_DE');
         }
       } else {
         const stamped = {
@@ -960,7 +1007,8 @@ async function main() {
     allowanceCalls,
     sourceTag,
     cooldownKey,
-    limitPerPart = 25
+    limitPerPart = 25,
+    searchBothMarkets = false
   } = {}) => {
     const metrics = queueMetrics[queueName];
     const queue = commercialQueues.queues[queueName] || [];
@@ -973,8 +1021,19 @@ async function main() {
       const pn = entry.part_number;
       cursor += 1;
       queueCursors[queueName] = cursor;
-      if (nlPartsBefore.has(pn) || amazonNlConfirmedParts.has(pn)) continue;
-      if (isCoverageFresh(coverage[cooldownKey]?.[pn], { now })) continue;
+      let needNl = !(nlPartsBefore.has(pn) || amazonNlConfirmedParts.has(pn));
+      let needDe = searchBothMarkets && !(dePartsBefore.has(pn) || amazonDeConfirmedParts.has(pn));
+      if (needNl && isCoverageFresh(coverage[cooldownKey]?.[pn], { now })) needNl = false;
+      if (needDe && isCoverageFresh(coverage.covered_de_parts?.[pn], { now })) needDe = false;
+      if (!needNl && !needDe) continue;
+      let attemptedPart = false;
+      let nlSearched = false;
+      let nlSuccess = false;
+      let nlVerifiedAt = null;
+      let deSearched = false;
+      let deSuccess = false;
+      if (needNl && calls < phaseEnd) {
+      nlSearched = true;
       const res = await clientNl.searchPartSummariesForDelivery({
         partNumber: pn,
         country: 'NL',
@@ -987,14 +1046,16 @@ async function main() {
       report.execution.nl_part_queries += 1;
       report.execution.commercial_queue_phase_calls += 1;
       metrics.calls += 1;
-      metrics.parts_attempted += 1;
+      if (!attemptedPart) {
+        metrics.parts_attempted += 1;
+        attemptedPart = true;
+      }
       if (!res.success) {
         if (res.rate_limited) rateLimited = true;
-        continue;
-      }
+      } else {
+      nlSuccess = true;
       const verifiedAt = new Date().toISOString();
-      coverage[cooldownKey] = coverage[cooldownKey] || {};
-      coverage[cooldownKey][pn] = verifiedAt;
+      nlVerifiedAt = verifiedAt;
       const nlEvidence = buildBrowseDeliveryEvidence({
         marketplaceId: 'EBAY_NL',
         filter: res.filter,
@@ -1035,19 +1096,11 @@ async function main() {
             report.execution.ebay_de_confirmed_to_nl_new += 1;
             metrics.activated_offers += 1;
             report.execution.commercial_queue_activated_offers += 1;
-            if (!nlPartsBefore.has(pn) && !amazonNlConfirmedParts.has(pn)) {
-              metrics.first_nl_links += 1;
-              report.execution.first_nl_buyable_parts_added += 1;
-            }
-            if (!nlPartsBefore.has(pn)) {
-              const wasFirstAny = !anyPartsBefore.has(pn);
-              nlPartsBefore.add(pn);
-              anyPartsBefore.add(pn);
-              if (wasFirstAny) {
-                report.execution.first_any_buyable_parts_added += 1;
-                metrics.first_any_links += 1;
-              }
-            }
+            const { wasFirstNl, wasFirstAny } = claimFirstFlags(pn, 'EBAY_NL');
+            if (wasFirstNl) metrics.first_nl_links += 1;
+            if (wasFirstAny) metrics.first_any_links += 1;
+            nlPartsBefore.add(pn);
+            anyPartsBefore.add(pn);
             activatedForPart = true;
             break;
           }
@@ -1093,6 +1146,98 @@ async function main() {
             }
           }
         }
+      }
+      }
+      }
+      if (needDe && calls < phaseEnd && !rateLimited) {
+        deSearched = true;
+        const resDe = await clientDe.searchPartSummariesForDelivery({
+          partNumber: pn,
+          country: 'DE',
+          marketplace: 'EBAY_DE',
+          seller: 'ALL',
+          limit: limitPerPart
+        });
+        calls += 1;
+        report.execution.api_calls += 1;
+        report.execution.part_queries += 1;
+        report.execution.commercial_queue_phase_calls += 1;
+        metrics.calls += 1;
+        if (!attemptedPart) {
+          metrics.parts_attempted += 1;
+          attemptedPart = true;
+        }
+        if (!resDe.success) {
+          if (resDe.rate_limited) rateLimited = true;
+        } else {
+          deSuccess = true;
+          const verifiedAtDe = new Date().toISOString();
+          coverage.covered_de_parts = coverage.covered_de_parts || {};
+          coverage.covered_de_parts[pn] = verifiedAtDe;
+          const baseEvidenceDe = buildDeBrowseDeliveryEvidence({
+            marketplace: 'EBAY_DE',
+            filter: resDe.filter,
+            httpStatus: resDe.http_status,
+            applied: true,
+            itemCount: resDe.total,
+            query: resDe.query,
+            endUserContext: resDe.end_user_context
+          });
+          let activatedDeForPart = false;
+          for (const item of resDe.items) {
+            const act = evaluateAndActivateDeCandidate(item, pn, baseEvidenceDe, verifiedAtDe, sourceTag);
+            if (act.activated) {
+              activatedDeForPart = true;
+              metrics.activated_offers += 1;
+              report.execution.commercial_queue_activated_offers += 1;
+              if (act.wasFirstDe) {
+                metrics.first_de_links += 1;
+                report.execution.de_gap_direct_first_links_added += 1;
+              }
+              if (act.wasFirstAny) metrics.first_any_links += 1;
+              break;
+            }
+            if (!activatedDeForPart
+              && enrichmentsUsed < maxEnrichments
+              && calls < phaseEnd
+              && act.decision === 'REVIEW'
+              && (act.verdict?.evidence_gaps || []).includes('LISTING_MPN')) {
+              enrichmentsUsed += 1;
+              calls += 1;
+              report.execution.api_calls += 1;
+              metrics.enrichments += 1;
+              const detail = await clientDe.getItem(item.item_id, {
+                marketplace: 'EBAY_DE',
+                deliveryCountry: 'DE',
+                fieldgroupsProduct: true
+              });
+              if (detail.success && detail.item) {
+                const actEnriched = evaluateAndActivateDeCandidate(
+                  { ...item, item_detail: detail.item },
+                  pn,
+                  baseEvidenceDe,
+                  verifiedAtDe,
+                  `${sourceTag}_ENRICHED`
+                );
+                if (actEnriched.activated) {
+                  activatedDeForPart = true;
+                  metrics.activated_offers += 1;
+                  report.execution.commercial_queue_activated_offers += 1;
+                  if (actEnriched.wasFirstDe) {
+                    metrics.first_de_links += 1;
+                    report.execution.de_gap_direct_first_links_added += 1;
+                  }
+                  if (actEnriched.wasFirstAny) metrics.first_any_links += 1;
+                  break;
+                }
+              }
+            }
+          }
+        }
+      }
+      if (nlSearched && nlSuccess && (!searchBothMarkets || !needDe || deSuccess)) {
+        coverage[cooldownKey] = coverage[cooldownKey] || {};
+        coverage[cooldownKey][pn] = nlVerifiedAt || new Date().toISOString();
       }
       if (modified.size >= 150) flushChanges();
     }
@@ -1373,7 +1518,7 @@ async function main() {
     if (queueName === 'NO_DE_LINK') {
       await runDeQueuePhase(queueName, { allowanceCalls, sourceTag: tag, cooldownKey: 'covered_de_parts' });
     } else if (queueName === 'NO_BUY_LINK') {
-      await runNlQueuePhase(queueName, { allowanceCalls, sourceTag: tag, cooldownKey: 'covered_nl_parts' });
+      await runNlQueuePhase(queueName, { allowanceCalls, sourceTag: tag, cooldownKey: 'covered_nl_parts', searchBothMarkets: true });
     } else if (queueName === 'CANDIDATE_MISSING_EVIDENCE') {
       await runCandidateEvidencePhase(queueName, { allowanceCalls });
     } else if (queueName === 'NO_NL_LINK') {
@@ -1448,15 +1593,18 @@ async function main() {
   const cacheHits = (telDe.total_cache_hits || 0) + (telNl.total_cache_hits || 0);
   const totalHttpRequests = (telDe.total_http_requests || 0) + (telNl.total_http_requests || 0);
   const browseQuotaCalls = searchCalls + getItemCalls + getItemsCalls;
-  const totalNewFirstLinks = (report.execution.first_de_buyable_parts_added || 0) + (report.execution.first_nl_buyable_parts_added || 0);
-  const newUniqueBuyableParts = report.execution.first_any_buyable_parts_added || 0;
+  const firstDeCalls = report.execution.first_de_buyable_parts_added;
+  const firstNlCalls = report.execution.first_nl_buyable_parts_added;
+  const firstAnyCalls = report.execution.first_any_buyable_parts_added;
+  const totalNewFirstLinks = (firstDeCalls == null || firstNlCalls == null) ? null : firstDeCalls + firstNlCalls;
+  const newUniqueBuyableParts = firstAnyCalls == null ? null : firstAnyCalls;
   report.execution.api_calls = browseQuotaCalls;
   report.execution.api_calls_source = 'api_telemetry.browse_quota_calls';
   report.execution.unused_budget_calls = Math.max(0, effectiveBudget - browseQuotaCalls);
-  report.execution.calls_per_first_de_link = (report.execution.first_de_buyable_parts_added || 0) > 0
-    ? Number((browseQuotaCalls / report.execution.first_de_buyable_parts_added).toFixed(2))
+  report.execution.calls_per_first_de_link = Number.isFinite(firstDeCalls) && firstDeCalls > 0
+    ? Number((browseQuotaCalls / firstDeCalls).toFixed(2))
     : null;
-  report.execution.calls_per_new_buyable_part = newUniqueBuyableParts > 0
+  report.execution.calls_per_new_buyable_part = Number.isFinite(newUniqueBuyableParts) && newUniqueBuyableParts > 0
     ? Number((browseQuotaCalls / newUniqueBuyableParts).toFixed(2))
     : null;
   report.execution.api_telemetry = {
@@ -1470,7 +1618,7 @@ async function main() {
     browse_quota_calls: browseQuotaCalls,
     new_buyable_parts_total: totalNewFirstLinks,
     new_unique_buyable_parts: newUniqueBuyableParts,
-    new_buyable_parts_per_call: browseQuotaCalls > 0
+    new_buyable_parts_per_call: Number.isFinite(newUniqueBuyableParts) && browseQuotaCalls > 0
       ? Number((newUniqueBuyableParts / browseQuotaCalls).toFixed(4))
       : null
   };

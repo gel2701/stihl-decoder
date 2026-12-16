@@ -199,7 +199,6 @@ export function buildCommercialSearchQueues({
       active_offers: activeOfferCountByPart.get(pn) || 0
     };
     totals[queueName] += 1;
-    if (queues[queueName].length >= limitPerQueue) return;
     queues[queueName].push(entry);
   };
 
@@ -256,13 +255,13 @@ export function buildCommercialSearchQueues({
       }))
     };
     totals.CANDIDATE_MISSING_EVIDENCE += 1;
-    if (queues.CANDIDATE_MISSING_EVIDENCE.length < limitPerQueue) {
-      queues.CANDIDATE_MISSING_EVIDENCE.push(entry);
-    }
+    queues.CANDIDATE_MISSING_EVIDENCE.push(entry);
   }
 
+  const queueLimit = Number.isFinite(Number(limitPerQueue)) ? Math.max(0, Math.floor(Number(limitPerQueue))) : null;
   for (const name of COMMERCIAL_QUEUE_NAMES) {
     queues[name].sort(compareRank);
+    if (queueLimit !== null) queues[name] = queues[name].slice(0, queueLimit);
   }
 
   return {

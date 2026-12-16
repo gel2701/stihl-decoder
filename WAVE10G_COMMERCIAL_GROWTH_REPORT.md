@@ -67,7 +67,7 @@ Bron: `output/wave10g/wave10g_ledger_repair.json` en `data/affiliate/ebay_daily_
 
 ### 3.3 Scheiding van verbruik, ontdekking en publicatie
 
-De workflow `.github/workflows/dual-market-expansion.yml` reset het rapport vóór de run, legt `discovery_status` en `publication_status` apart vast, houdt een openstaande publicatie als `RELEASE_PENDING`/`PUBLICATION_FAILED` en werkt na merge het record van de oorspronkelijke run bij. Een herstelrun (`skip_live_api`, `budget=0`) blijft als `RECOVERY_ONLY` geregistreerd en overschrijft de commerciële uitkomst niet.
+De workflow `.github/workflows/dual-market-expansion.yml` reset het rapport vóór de run, legt `discovery_status` en `publication_status` apart vast, houdt een openstaande publicatie als `RELEASE_PENDING`/`PUBLICATION_FAILED` en werkt in de workflowuitvoer na merge het record van de oorspronkelijke run en het geüploade uitkomstbestand bij (onbekende nieuwe-aanbiedingstellingen blijven daar `UNKNOWN` en worden niet 0). Een herstelrun (`skip_live_api`, `budget=0`) blijft als `RECOVERY_ONLY` geregistreerd en overschrijft de commerciële uitkomst niet.
 
 ---
 
@@ -109,9 +109,10 @@ Bron: `output/wave10g/wave10g_growth_priorities.json` en `output/dual-market/COM
 | `CANDIDATE_MISSING_EVIDENCE` — open bewijsrij | 1.132 | 1.132 | 0 | 211 | 24 | 61 |
 | `EXTRA_OFFER` — al koopbaar, extra aanbieding | 3.755 | 3.755 | 0 | 1.565 | 108 | 291 |
 
-- **Prioriteit:** GSC-modellen eerst (P1 vóór P2/P3), daarna onderhoudsonderdelen, daarna reparatieonderdelen, daarna onderdelen met de meeste modelkoppelingen en minder bestaande aanbiedingen.
+- **Prioriteit:** GSC-modellen eerst (P1 vóór P2/P3), daarna onderhoudsonderdelen, daarna reparatieonderdelen, daarna onderdelen met de meeste modelkoppelingen en minder bestaande aanbiedingen. De volledige wachtrij wordt eerst gesorteerd en pas daarna op 5.000 ingekort, zodat een prioriteitsonderdeel achteraan de catalogus niet verdwijnt.
 - **Cooldown:** standaard 3 dagen in plaats van 14, zodat recente NL/DE-dekking de DE-wachtrij niet wekenlang leegmaakt. De 257 recent overgeslagen DE-onderdelen zijn de enige uitzondering; de rest staat klaar.
-- **Daadwerkelijk zoeken:** `NO_BUY_LINK`, `NO_NL_LINK` en `NO_DE_LINK` doorlopen de eBay-zoekfase en verhogen `parts_attempted` bij een echte zoekpoging; `first_buy_queue_parts_matched` telt die pogingen (niet alleen hersorteren). `CANDIDATE_MISSING_EVIDENCE` controleert bestaande kandidaten via de bestaande poorten zonder ze te activeren; `EXTRA_OFFER` zoekt extra aanbiedingen voor al koopbare onderdelen.
+- **Daadwerkelijk zoeken in beide markten:** `NO_BUY_LINK` doorzoekt per onderdeel zowel `EBAY_NL` als `EBAY_DE` (onafhankelijk, ook als NL geen treffer geeft), `NO_DE_LINK` doorzoekt `EBAY_DE` en `NO_NL_LINK` doorzoekt `EBAY_NL`. `parts_attempted` telt een echte zoekpoging per onderdeel; `first_buy_queue_parts_matched` telt die pogingen (niet alleen hersorteren). `CANDIDATE_MISSING_EVIDENCE` controleert bestaande kandidaten via de bestaande poorten zonder ze te activeren; `EXTRA_OFFER` zoekt extra aanbiedingen voor al koopbare onderdelen.
+- **Productie-first admission:** vóór de live run wordt `/api/database-monitor/buyable-parts.json` geladen en gebruikt via `ProductionAdmission.js`. Alleen onderdelen die in de live productiesnapshot nog geen kooplink in die markt hebben, kunnen als eerste NL/DE-kooplink of eerste unieke koopmogelijkheid tellen; zonder beschikbare snapshot blijven die tellers `null` en wordt geen eerste-koopclaim vastgelegd.
 - **Bewijslevering Amazon:** `output/wave10g/wave10g_candidate_delivery.json` bevat 267 rijen (205 `EXTRA_OFFER`, 28 `NO_DE_LINK`, 34 `CANDIDATE_MISSING_EVIDENCE`), met behoud van alternatieve ASIN's. Er is niets opnieuw geëxtraheerd en er zijn geen Amazon-regels gewijzigd.
 
 ### 5.1 Productie versus repository
