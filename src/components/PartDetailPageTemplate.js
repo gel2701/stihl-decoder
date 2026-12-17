@@ -162,13 +162,23 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
     ? `Bekijk op welke STIHL machines onderdeel ${formattedPartNo} (${displayPartName.toLowerCase()}) voorkomt (${compatibleModels.length} modellen${primarySectionContext ? `, sectie ${primarySectionContext}` : ''}), met bekende uitvoeringen, montageposities en compatibiliteitsinformatie.`
     : `STIHL onderdeelnummer ${formattedPartNo} (${displayPartName}). Bekijk geschikte modellen, montagelocatie en diagramposities.`;
 
-  const rawOffers = (rawPartNumberOrResolved && typeof rawPartNumberOrResolved === 'object' && Array.isArray(rawPartNumberOrResolved.offers))
+  const suppliedOffers = (rawPartNumberOrResolved && typeof rawPartNumberOrResolved === 'object' && Array.isArray(rawPartNumberOrResolved.offers))
     ? rawPartNumberOrResolved.offers
-    : AffiliateOfferResolver.resolveOffers({
-        partNumber: resolved.part_number,
-        partName: displayPartName,
-        model: compatibleModels[0]?.model_id || null
-      });
+    : null;
+  const rawOffers = (suppliedOffers || AffiliateOfferResolver.resolveOffers({
+    partNumber: resolved.part_number,
+    partName: displayPartName,
+    model: compatibleModels[0]?.model_id || null,
+    market: 'NL'
+  })).filter(offer => {
+    // Guard direct offers prepared by callers: an eBay offer whose explicit NL
+    // shipping fact is false may not render as a direct buy option on the NL page.
+    const provider = String(offer?.provider || '').toLowerCase();
+    const isEbay = provider === 'ebay' || /^ebay\./i.test(String(offer?.marketplace || ''));
+    if (!isEbay) return true;
+    if (offer.offer_type === 'SEARCH_LINK' || offer.match_type === 'SEARCH_LINK') return true;
+    return offer.ships_to_nl !== false;
+  });
   const consolidatedOffersResult = consolidateOffersForDisplay(rawOffers, { locale: 'nl-NL' });
   const offers = consolidatedOffersResult.all_offers.length > 0 ? consolidatedOffersResult.all_offers : rawOffers;
   // Phase 118: primary direct buttons keep their place; every other verified
@@ -197,7 +207,18 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
     url: buildCanonicalPartSearchUrl(resolved.part_number, marketplace)
   })).filter(link => link.url) : [];
   const partOriginBadge = getPartOriginBadge({ part_name: displayPartName, available_offers: offers }, 'nl-NL');
-  const hasNlShippingQuick = offers.some(o => o && (o.is_verified || o.match_type === 'MANUAL_ASIN' || o.is_direct !== false) && o.offer_type !== 'SEARCH_LINK' && (o.ships_to_nl === true || o.shipping_verified_nl === true || o.country_shipping_status?.NL?.status === 'CONFIRMED_NL' || o.marketplace === 'amazon.nl' || o.marketplace === 'ebay.nl'));
+  const hasNlShippingQuick = offers.some(o => o
+    && (o.is_verified || o.match_type === 'MANUAL_ASIN' || o.is_direct !== false)
+    && o.offer_type !== 'SEARCH_LINK'
+    && o.match_type !== 'SEARCH_LINK'
+    && (
+      o.ships_to_nl === true
+      || o.shipping_verified_nl === true
+      || o.country_shipping_status?.NL?.status === 'CONFIRMED_NL'
+      || (((String(o.provider || '').toLowerCase() === 'amazon') || (String(o.provider || '').toLowerCase() === 'ebay'))
+        && (o.marketplace === 'amazon.nl' || o.marketplace === 'ebay.nl')
+        && o.ships_to_nl !== false)
+    ));
   const partFaqs = isIndexable ? [
     {
       question: `Op welke STIHL machines past onderdeel ${formattedPartNo}?`,

@@ -35,6 +35,7 @@ const coverageAfter = readJson(path.join(outDir, 'coverage_after.json'));
 const quotaBefore = readJson(path.join(outDir, 'quota_before.json'));
 const quotaAfter = readJson(path.join(outDir, 'quota_after.json'));
 const runStore = readJson(path.join(outDir, 'run_store.json'), { offers: [] });
+const recoveryNl = readJson(path.join(outDir, 'recovery_nl_00001903421.json'), null);
 const workstockByPart = new Map((workstock.candidates || []).map(row => [row.part_number, row]));
 
 const baselineDelivery = beforeSnapshot?.delivery_markets_by_part || {};
@@ -206,12 +207,12 @@ for (const row of partResultsByPart.values()) {
           status: REGISTERED.has(offer.match_type) ? 'PROVEN' : 'NEEDS_EVIDENCE',
           product_evidence: offer.evidence?.product || null
         },
-        shipping_nl_decision: offer.shipping_nl_decision || archiveRecord?.shipping_nl_decision
-          || (archiveRecord ? (archiveRecord.ships_to_nl === true ? 'SHIPS_TO_NL_CONFIRMED' : (archiveRecord.shipping_status || 'SHIPPING_UNKNOWN')) : null),
-        shipping_de_decision: offer.shipping_de_decision || archiveRecord?.shipping_de_decision
-          || (archiveRecord ? (archiveRecord.ships_to_de === true ? 'SHIPS_TO_DE_CONFIRMED' : (archiveRecord.shipping_status_de || 'SHIPPING_UNKNOWN')) : null),
-        shipping_nl_evidence: offer.shipping_nl_evidence || archiveRecord?.shipping_evidence || null,
-        shipping_de_evidence: offer.shipping_de_evidence || archiveRecord?.shipping_evidence_de || null,
+        shipping_nl_decision: archiveRecord?.shipping_nl_decision
+          || (archiveRecord ? (archiveRecord.ships_to_nl === true ? 'SHIPS_TO_NL_CONFIRMED' : (archiveRecord.shipping_status || 'SHIPPING_UNKNOWN')) : (offer.shipping_nl_decision || null)),
+        shipping_de_decision: archiveRecord?.shipping_de_decision
+          || (archiveRecord ? (archiveRecord.ships_to_de === true ? 'SHIPS_TO_DE_CONFIRMED' : (archiveRecord.shipping_status_de || 'SHIPPING_UNKNOWN')) : (offer.shipping_de_decision || null)),
+        shipping_nl_evidence: archiveRecord?.shipping_evidence || offer.shipping_nl_evidence || null,
+        shipping_de_evidence: archiveRecord?.shipping_evidence_de || offer.shipping_de_evidence || null,
         active_status: activeStatus,
         first_nl_buy_opportunity: firstNl,
         first_de_buy_opportunity: firstDe,
@@ -313,7 +314,15 @@ let finalCoverage = coverageAfter?.strict_measured || null;
 if (!finalCoverage) {
   const nlAfter = new Set(baselineNl);
   const deAfter = new Set(baselineDe);
-  for (const offer of (receipt.imported || [])) {
+  const phaseImportedRows = [
+    ...(receipt.imported || []),
+    ...((recoveryNl?.active || []).map(row => ({
+      part_number: row.part_number,
+      marketplace: 'EBAY_DE',
+      item_id: row.item_id
+    })))
+  ];
+  for (const offer of phaseImportedRows) {
     const key = `${norm(offer.part_number)}|${String(offer.marketplace).toUpperCase()}|${offer.item_id}`;
     const record = archiveRecordFor(offer.part_number, offer.marketplace, offer.item_id);
     if (!record || String(record.status || '').toUpperCase() !== 'ACTIVE') continue;
@@ -478,7 +487,18 @@ const summary = {
   } : null,
   snapshot_after: snapshotAfterMetrics,
   model_coverage: modelCoverage,
-  active_status_counts: activeStatusCounts
+  active_status_counts: activeStatusCounts,
+  recovery_nl: recoveryNl ? {
+    part_number: recoveryNl.part_number,
+    item_id: recoveryNl.active?.[0]?.item_id ?? null,
+    decision: recoveryNl.decision,
+    network_calls: 1,
+    quota_before_remaining: recoveryNl.quota_before_remaining,
+    quota_after_remaining: recoveryNl.quota_after_remaining,
+    ships_to_nl: recoveryNl.active?.[0]?.ships_to_nl === true,
+    ships_to_de: recoveryNl.active?.[0]?.ships_to_de === true,
+    note: 'One EBAY_DE deliveryCountry=NL search; product detail reused from evidence registry; both market proofs kept separate.'
+  } : null
 };
 
 const parts = researchedParts.map(part => {
