@@ -1,0 +1,1070 @@
+{
+  "schema_version": "phase121-ebay-batch-v1",
+  "phase": "121",
+  "batch_id": "batch_10",
+  "batch_number": 10,
+  "batch_size": 25,
+  "generated_at": "2026-12-16T23:56:47.104Z",
+  "parts_requested": 25,
+  "parts_processed": 25,
+  "api_calls_this_run": 150,
+  "api_http_requests": {
+    "total": 167,
+    "search": 150,
+    "get_item": 14,
+    "get_items": 0,
+    "oauth": 1,
+    "rate_limit": 2
+  },
+  "quota_before": {
+    "measured_at": "2026-12-16T23:54:13.811Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 1770,
+        "limit": 5000,
+        "remaining": 3230,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 1770,
+      "limit": 5000,
+      "remaining": 3230,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-17T08:00:00.000Z",
+    "error": null
+  },
+  "quota_after": {
+    "measured_at": "2026-12-16T23:56:46.755Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 1930,
+        "limit": 5000,
+        "remaining": 3070,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 1930,
+      "limit": 5000,
+      "remaining": 3070,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-17T08:00:00.000Z",
+    "error": null
+  },
+  "quota_remaining_before": 3230,
+  "quota_remaining_after": 3070,
+  "reused_existing_candidates": 3,
+  "reused_existing_active": 0,
+  "active_offers_this_batch": 2,
+  "active_parts_this_batch": 2,
+  "run_store": {
+    "path": "output/phase121/run_store.json",
+    "active_offers": 18,
+    "active_parts": 17,
+    "write": {
+      "written": 2,
+      "added": 2,
+      "updated": 0,
+      "preserved": 16,
+      "rejected": 0,
+      "conflicts": 0,
+      "metrics": {
+        "total": 18,
+        "active": 18
+      }
+    }
+  },
+  "part_results": [
+    {
+      "part_number": "37246606600",
+      "rank": 226,
+      "gsc_category": "C",
+      "part_description": "Kettingverbindingsplaat voorgezet 3/8\" R",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "90643411860",
+      "rank": 227,
+      "gsc_category": "C",
+      "part_description": "Verzonken schroef DIN 7991-M8x30-10.9",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "90990211760",
+      "rank": 228,
+      "gsc_category": "C",
+      "part_description": "Zelftappende schroef DIN 7971-2.9x9.5",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 7,
+      "active": 0,
+      "review": 3,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|128034923999|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Screw. Part 9099 021 1760. See pic.",
+          "mpn": "",
+          "seller_name": "60acres-of-oaks",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|317758094724|0",
+          "marketplace": "EBAY_NL",
+          "title": "Genuine Stihl 9099 021 1760 Screw, OEM Stihl, Free Shipping",
+          "mpn": "",
+          "seller_name": "heacut87",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|235435437918|0",
+          "marketplace": "EBAY_NL",
+          "title": "NEW OEM STIHL SELF TAPPING SCREW 9099-021-1760 020T 024 026 028 038 MS200T —B59",
+          "mpn": "",
+          "seller_name": "robzgarage",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "95706011880",
+      "rank": 229,
+      "gsc_category": "C",
+      "part_description": "Sterknopschroef M8x35",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41801227100",
+      "rank": 230,
+      "gsc_category": "C",
+      "part_description": "Schroef",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 12,
+      "active": 0,
+      "review": 4,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|156558199120|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl HL90 Carb Bottom Screw Oem Original 4180 122 7100",
+          "mpn": "",
+          "seller_name": "originaloutdoorparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|155826606690|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Fs110 Fs90 S174 Carb Lower Cover Screw OEM Genuine 4180 122 7100",
+          "mpn": "",
+          "seller_name": "originaloutdoorparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|166368835252|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Trimmer Fs100 C10 Carburetor Plate￼ Screw OEM Original 4180 122 7100",
+          "mpn": "",
+          "seller_name": "originaloutdoorparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|166368835928|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Trimmer Fs100 C10 Carburetor Plate￼ Screw OEM Original 4180 122 7100",
+          "mpn": "",
+          "seller_name": "originaloutdoorparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42381219400",
+      "rank": 231,
+      "gsc_category": "C",
+      "part_description": "Ring",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 3,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42411824201",
+      "rank": 232,
+      "gsc_category": "C",
+      "part_description": "Vergrendelveer",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 3,
+      "active": 0,
+      "review": 1,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|397625291026|0",
+          "marketplace": "EBAY_NL",
+          "title": "OEM NOS STIHL Detent Spring 4241-182-4201",
+          "mpn": "",
+          "seller_name": "ope_source",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42821207100",
+      "rank": 233,
+      "gsc_category": "C",
+      "part_description": "Gasklepas met hevel",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 4,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42821213300",
+      "rank": 234,
+      "gsc_category": "C",
+      "part_description": "Gasklep",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 1,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42821213500",
+      "rank": 235,
+      "gsc_category": "C",
+      "part_description": "Gashevel",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42821223005",
+      "rank": 236,
+      "gsc_category": "C",
+      "part_description": "Veer",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42821225000",
+      "rank": 237,
+      "gsc_category": "C",
+      "part_description": "Afstandshuls",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 1,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42821226707",
+      "rank": 238,
+      "gsc_category": "C",
+      "part_description": "H-stelschroef (volgas)",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42821226800",
+      "rank": 239,
+      "gsc_category": "C",
+      "part_description": "L-stelschroef (stationair)",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 6,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 1,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|203816389775|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Genuine Low Speed Adjustment Screw BR500, BR550 Blowers. 42821226800 'A356",
+          "mpn": "",
+          "seller_name": "southcoasttoolsales",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|203816389775|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl Original Low Speed Einstellschraube BR500, BR550 Gebläse. 42821226800 'A356",
+          "mpn": "",
+          "seller_name": "southcoasttoolsales",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|203816389775|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl Original Low Speed Einstellschraube BR500, BR550 Gebläse. 42821226800 'A356",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42821412900",
+      "rank": 240,
+      "gsc_category": "C",
+      "part_description": "Kap",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 9,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|396231022874|0",
+          "marketplace": "EBAY_NL",
+          "title": "New Stihl OEM Cover 4282 141 2900",
+          "mpn": "",
+          "seller_name": "allpurposepartstx",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|277439816377|0",
+          "marketplace": "EBAY_NL",
+          "title": "Genuine Oem Used Stihl Cover 4282 141 2900 HH-3-4",
+          "mpn": "",
+          "seller_name": "waynwrigh1",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42821458100",
+      "rank": 241,
+      "gsc_category": "C",
+      "part_description": "Uitlaatkeerplaat",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 18,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42821827801",
+      "rank": 242,
+      "gsc_category": "C",
+      "part_description": "Huls",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 4,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 1,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|224372568467|0",
+          "marketplace": "EBAY_NL",
+          "title": "OEM Sleeve Stihl BR500, BR550, BR600, BR700 - 4282 182 7801",
+          "mpn": "",
+          "seller_name": "lute1207",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        },
+        {
+          "item_id": "v1|295668292494|0",
+          "marketplace": "EBAY_NL",
+          "title": "OEM STIHL 4282 182 7801 SLEEVE",
+          "mpn": "",
+          "seller_name": "waynechevy350",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|224372568467|0",
+          "marketplace": "EBAY_NL",
+          "title": "OEM Sleeve Stihl BR500, BR550, BR600, BR700 - 4282 182 7801",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": true,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42821827802",
+      "rank": 243,
+      "gsc_category": "C",
+      "part_description": "Huls",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 3,
+      "active": 0,
+      "review": 1,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|224400074273|0",
+          "marketplace": "EBAY_NL",
+          "title": "OEM Sleeve  Stihl BR350 Leaf Blowers - 4282 182 7802",
+          "mpn": "",
+          "seller_name": "lute1207",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|224400074273|0",
+          "marketplace": "EBAY_NL",
+          "title": "OEM Sleeve  Stihl BR350 Leaf Blowers - 4282 182 7802",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42823500406",
+      "rank": 244,
+      "gsc_category": "C",
+      "part_description": "Brandstoftank",
+      "status": "ACCEPT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 5,
+      "active": 1,
+      "review": 1,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "42823500406",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|286918341707|0",
+          "title": "Stihl OEm BR600 Fuel Tank 4282-350-0406 BR 600 BR 550 BR 500",
+          "mpn": "",
+          "brand": "STIHL",
+          "seller_name": "sales_169",
+          "item_price": 24.73,
+          "currency": "EUR",
+          "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+          "affiliate_url": "https://www.ebay.nl/itm/286918341707?_skw=4282+350+0406&hash=item42cdaa744b%3Ag%3ACIwAAeSwZUho%7EAfs&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiIEnnIzv2JXUPFjXvbfYjM3MXxmzvbLLWHvjYMgGAJ6a9yvDRJsYIIB4gRa6yXqnEWZkcydj0EpVwPHObwEwOC5E%2F5lGAQawiAcZUa67H4Ax08Z%2FzeWY%2Bpx2ngfYq4mt2CKkRDO465y1m%2BqA7cL8EDyPGtCA1923uKGj%2BTXmVrF77UxS66ABwgpygleZM5%2F7xziTSRy%2Bi%2BK46bBOIIBhlSqfKjtDYngWVd%2BL276lWq%2BuBDdfLFLxzLLR1wHmymEskr93%2FSzGJYo1v1hYMXGHsizSuDteQu2ZFPXQkc8%2BApaMQ%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+          "ships_to_nl": true,
+          "source": "PHASE121_EBAY_SEARCH"
+        }
+      ],
+      "review_candidates": [
+        {
+          "item_id": "v1|316977144197|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Fuel Tank 4282-350-0406 BR 600 BR 550 BR 500 OEM",
+          "mpn": "",
+          "seller_name": "sal2624",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42824312101",
+      "rank": 245,
+      "gsc_category": "C",
+      "part_description": "Stekkerlip 6,3 mm",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 5,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42827001200",
+      "rank": 246,
+      "gsc_category": "C",
+      "part_description": "Connector",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 22,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42827019304",
+      "rank": 247,
+      "gsc_category": "C",
+      "part_description": "Cling Strip",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 7,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42827109300",
+      "rank": 248,
+      "gsc_category": "C",
+      "part_description": "Vleugelschroef",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 3,
+      "active": 0,
+      "review": 1,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|178258116418|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Wing Screw 4282-710-9300",
+          "mpn": "",
+          "seller_name": "chinomowerparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42827407104",
+      "rank": 249,
+      "gsc_category": "C",
+      "part_description": "Antistatische draad",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42827608101",
+      "rank": 250,
+      "gsc_category": "C",
+      "part_description": "Beschermzeef",
+      "status": "ACCEPT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 9,
+      "active": 1,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "42827608101",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|277953591079|0",
+          "title": "Stihl Backpack Blower BR600 Frame Protective Screen 42827608101",
+          "mpn": "42827608101",
+          "brand": "STIHL",
+          "seller_name": "bronze70",
+          "item_price": 26.95,
+          "currency": "EUR",
+          "match_type": "EXACT_MPN",
+          "affiliate_url": "https://www.ebay.nl/itm/277953591079?_skw=42827608101&hash=item40b7533727%3Ag%3AO58AAeSwwplp949C&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+          "ships_to_nl": true,
+          "source": "PHASE121_EBAY_SEARCH"
+        }
+      ],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    }
+  ]
+}
