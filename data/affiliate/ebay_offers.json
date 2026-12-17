@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-17T02:01:34.205Z",
+  "updated_at": "2026-12-17T02:30:48.171Z",
   "campaign_id": "5339245312",
   "policy": {
     "activatable_match_types": [
@@ -923460,24 +923460,71 @@
       "gtin": "Nicht zutreffend",
       "seller_name": "msg-parts",
       "item_price": 20.95,
-      "shipping_cost_nl": 6.25,
+      "shipping_cost_nl": 0,
       "currency": "EUR",
-      "ships_to_nl": false,
-      "shipping_status": "SHIPPING_UNKNOWN",
+      "ships_to_nl": true,
+      "shipping_status": "SHIPS_TO_NL_CONFIRMED",
       "shipping_evidence": {
-        "checked_at": "2026-12-17T01:56:34.977Z",
+        "checked_at": "2026-12-17T02:30:48.167Z",
         "delivery_country": "NL",
-        "confirmed": false,
-        "delivered": false,
-        "confirmed_at": null,
+        "confirmed": true,
+        "delivered": true,
+        "confirmed_at": "2026-12-17T02:26:11.673Z",
         "destinations": [],
         "explicit_destinations": [],
         "excluded_destinations": [],
-        "browse_delivery": null,
-        "sources": [],
-        "status_source": null
+        "browse_delivery": {
+          "checked_at": "2026-12-17T02:26:11.678Z",
+          "delivery_country": "NL",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-17T02:26:11.673Z",
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "NL",
+            "filter": "deliveryCountry:NL",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T02:26:11.673Z",
+            "item_count": 3,
+            "queries": [
+              "0000 190 3421"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "NL",
+              "filter": "deliveryCountry:NL",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T02:26:11.673Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "sources": [
+          {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "NL",
+            "filter": "deliveryCountry:NL",
+            "marketplace": null,
+            "api_status": null,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T02:26:11.673Z",
+            "reused": true
+          }
+        ],
+        "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
       },
-      "last_shipping_verified_nl": null,
+      "last_shipping_verified_nl": "2026-12-17T02:26:11.673Z",
       "shipping_destinations_nl": [],
       "affiliate_url_nl": null,
       "product_evidence": {
@@ -923496,7 +923543,7 @@
       "ships_to_de": true,
       "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
       "shipping_evidence_de": {
-        "checked_at": "2026-12-17T01:56:34.977Z",
+        "checked_at": "2026-12-17T02:30:48.167Z",
         "delivery_country": "DE",
         "confirmed": true,
         "delivered": true,
@@ -923505,26 +923552,72 @@
         "explicit_destinations": [],
         "excluded_destinations": [],
         "browse_delivery": {
-          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "checked_at": "2026-12-17T02:27:35.119Z",
           "delivery_country": "DE",
-          "filter": "deliveryCountry:DE",
-          "marketplace": "EBAY_DE",
-          "api_status": 200,
           "confirmed": true,
+          "delivered": true,
           "confirmed_at": "2026-12-17T01:56:34.612Z",
-          "item_count": 3,
-          "queries": [
-            "0000 190 3421"
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "checked_at": "2026-12-17T01:56:34.977Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-17T01:56:34.612Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T01:56:34.612Z",
+              "item_count": 3,
+              "queries": [
+                "0000 190 3421"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-17T01:56:34.612Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": null,
+              "api_status": null,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T01:56:34.612Z",
+              "reused": true
+            }
           ],
-          "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
         },
         "sources": [
           {
             "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
             "delivery_country": "DE",
             "filter": "deliveryCountry:DE",
-            "marketplace": "EBAY_DE",
-            "api_status": 200,
+            "marketplace": null,
+            "api_status": null,
             "confirmed": true,
             "confirmed_at": "2026-12-17T01:56:34.612Z",
             "reused": true
@@ -923533,7 +923626,7 @@
         "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
       },
       "last_shipping_verified_de": "2026-12-17T01:56:34.612Z",
-      "shipping_cost_de": 6.25,
+      "shipping_cost_de": 0,
       "shipping_destinations_de": [],
       "affiliate_url_de": "https://www.ebay.de/itm/306099451117?_skw=0000+190+3421&hash=item4744f2f4ed%3Ag%3AyyUAAeSwbshq9YlN&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
       "de_activation": null,
@@ -923543,9 +923636,88 @@
       "itemAffiliateWebUrl": "https://www.ebay.de/itm/306099451117?_skw=0000+190+3421&hash=item4744f2f4ed%3Ag%3AyyUAAeSwbshq9YlN&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
       "campaign_id": "5339245312",
       "condition": "Neu",
-      "checked_at": "2026-12-17T01:56:34.977Z",
-      "updated_at": "2026-12-17T02:01:34.205Z",
-      "first_seen_at": "2026-12-17T01:56:34.977Z"
+      "checked_at": "2026-12-17T02:30:48.168Z",
+      "updated_at": "2026-12-17T02:30:48.171Z",
+      "first_seen_at": "2026-12-17T01:56:34.977Z",
+      "evidence_conflicts": [
+        {
+          "field": "shipping_evidence",
+          "stored": {
+            "checked_at": "2026-12-17T01:56:34.977Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "incoming": {
+            "checked_at": "2026-12-17T02:27:35.119Z",
+            "delivery_country": "NL",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-17T02:26:11.673Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "checked_at": "2026-12-17T02:26:11.678Z",
+              "delivery_country": "NL",
+              "confirmed": true,
+              "delivered": true,
+              "confirmed_at": "2026-12-17T02:26:11.673Z",
+              "destinations": [],
+              "explicit_destinations": [],
+              "excluded_destinations": [],
+              "browse_delivery": {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "NL",
+                "filter": "deliveryCountry:NL",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-17T02:26:11.673Z",
+                "item_count": 3,
+                "queries": [
+                  "0000 190 3421"
+                ],
+                "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+              },
+              "sources": [
+                {
+                  "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                  "delivery_country": "NL",
+                  "filter": "deliveryCountry:NL",
+                  "marketplace": "EBAY_DE",
+                  "api_status": 200,
+                  "confirmed": true,
+                  "confirmed_at": "2026-12-17T02:26:11.673Z",
+                  "reused": true
+                }
+              ],
+              "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "NL",
+                "filter": "deliveryCountry:NL",
+                "marketplace": null,
+                "api_status": null,
+                "confirmed": true,
+                "confirmed_at": "2026-12-17T02:26:11.673Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "at": "2026-12-17T02:27:35.124Z"
+        }
+      ]
     },
     {
       "part_number": "00003503521",

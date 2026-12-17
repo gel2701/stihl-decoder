@@ -31,6 +31,8 @@ import {
   importMeasuredOffers,
   IMPORT_CLASSIFICATIONS
 } from '../src/affiliate/MeasuredOfferImporter.js';
+import { selectPublishableEbayOffer } from '../src/affiliate/EbayAffiliateProvider.js';
+import { renderPartDetailPageHtml } from '../src/components/PartDetailPageTemplate.js';
 
 const root = path.resolve(import.meta.dirname, '..');
 const readJson = relativePath => JSON.parse(fs.readFileSync(path.join(root, relativePath), 'utf8'));
@@ -318,4 +320,50 @@ test('Phase 123 — 8. import is add-only, preserves existing ACTIVE and reports
   assert.ok(active.every(row => row.product_identity_proof?.match_type && row.shipping_nl_decision && row.shipping_de_decision));
   assert.equal(active.filter(row => row.first_de_buy_opportunity).length, 16);
   assert.equal(new Set(active.filter(row => row.first_combined_buy_opportunity).map(row => row.part_number)).size, 13);
+});
+
+test('Phase 123 — 9. a DE-only ACTIVE offer is never published as a direct NL buy link or NL shipping badge', () => {
+  const deOnlyStored = {
+    part_number: PART,
+    item_id: 'v1|223000000001|0',
+    marketplace: 'EBAY_DE',
+    marketplace_id: 'EBAY_DE',
+    status: 'ACTIVE',
+    decision: 'ACCEPT',
+    match_type: 'EXACT_MPN',
+    title: `STIHL ${PART} Luftfilter`,
+    ships_to_nl: false,
+    shipping_status: 'SHIPPING_UNKNOWN',
+    shipping_evidence: { delivery_country: 'NL', confirmed: false },
+    ships_to_de: true,
+    shipping_status_de: DE_SHIPPING_STATUS.CONFIRMED,
+    shipping_evidence_de: { delivery_country: 'DE', confirmed: true },
+    affiliate_url: deUrl(),
+    affiliate_url_de: deUrl()
+  };
+  assert.equal(selectPublishableEbayOffer(deOnlyStored, PART), null);
+  assert.equal(selectPublishableEbayOffer(deOnlyStored, PART, { market: 'NL' }), null);
+  const deOffer = selectPublishableEbayOffer(deOnlyStored, PART, { market: 'DE' });
+  assert.ok(deOffer);
+  assert.equal(deOffer.marketplace, 'ebay.de');
+  assert.equal(deOffer.ships_to_de, true);
+  assert.equal(deOffer.ships_to_nl, false);
+
+  const html = renderPartDetailPageHtml({
+    part_number: PART,
+    part_name: 'Luchtfilter',
+    fitment_count: 1,
+    fitments: [],
+    offers: [
+      deOffer,
+      {
+        provider: 'amazon',
+        marketplace: 'amazon.nl',
+        url: `https://www.amazon.nl/s?k=${PART}`,
+        match_type: 'SEARCH_LINK'
+      }
+    ]
+  }, null, 'https://www.stihldecoder.nl');
+  assert.equal(html.includes('223000000001'), false, 'DE-only item must not appear on the NL page');
+  assert.equal(html.includes('Verzending NL bevestigd'), false, 'search fallback must not set the NL shipping badge');
 });

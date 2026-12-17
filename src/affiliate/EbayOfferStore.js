@@ -281,6 +281,14 @@ export function mergeEbayOfferRecord(previous, incoming, now = new Date().toISOS
       continue;
     }
     if (EVIDENCE_FIELDS.includes(field) && field.endsWith('_evidence') && !isEmptyValue(stored) && !isSameEvidence(stored, value)) {
+      const storedConfirmed = Boolean(stored && typeof stored === 'object' && stored.confirmed === true);
+      const incomingConfirmed = Boolean(value && typeof value === 'object' && value.confirmed === true);
+      if (incomingConfirmed && !storedConfirmed) {
+        // A confirmed proof for the same market is a strict upgrade over an
+        // earlier unconfirmed/negative observation; never keep the weaker proof.
+        record[field] = value;
+        continue;
+      }
       // Different, both non-empty evidence objects: keep the stored proof and log it.
       conflicts.push({ field, stored, incoming: value, at: now });
       continue;

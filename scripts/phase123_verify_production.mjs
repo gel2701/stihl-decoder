@@ -61,62 +61,104 @@ const buyable = new Set((snapshot.buyable_part_numbers || []).map(norm));
 const marketplacesByPart = snapshot.marketplace_by_part || {};
 const deliveryMarketsByPart = snapshot.delivery_markets_by_part || {};
 
+const directEbayLinks = (html) => {
+  const links = [];
+  for (const match of html.matchAll(/<a\b[^>]*>/g)) {
+    const tag = match[0];
+    if (!/data-provider="ebay"/i.test(tag)) continue;
+    if (/data-offer-type="SEARCH_LINK"/i.test(tag)) continue;
+    const href = (tag.match(/href="([^"]+)"/i) || [])[1] || '';
+    const offerType = (tag.match(/data-offer-type="([^"]+)"/i) || [])[1] || '';
+    const offerId = (tag.match(/data-offer-id="([^"]*)"/i) || [])[1] || '';
+    if (!/https:\/\/www\.ebay\.(?:nl|de)\/itm\/\d+/i.test(href)) continue;
+    if (!href.includes(`campid=${CAMPAIGN}`)) continue;
+    links.push({ href, offer_type: offerType, offer_id: offerId });
+  }
+  return links;
+};
+const baseline = readJson(path.join(outDir, 'coverage_baseline.json'));
+const beforeSnapshot = readJson(path.join(outDir, 'buyable_before.json'));
+const baselineDelivery = beforeSnapshot.delivery_markets_by_part || {};
+const baselineParts = (country) => new Set(Object.entries(baselineDelivery)
+  .filter(([, markets]) => (Array.isArray(markets) ? markets : []).map(value => String(value).toLowerCase()).includes(country))
+  .map(([part]) => norm(part)));
+const baselineNl = baselineParts('nl');
+const baselineDe = baselineParts('de');
+
 const checks = [];
 for (const row of imported) {
   const part = row.part_number;
   const itemId = String(row.item_id || '');
-  const numericId = itemId.split('|')[1] || itemId;
   const marketplace = row.marketplace;
-  const domain = marketplace === 'EBAY_DE' ? 'www.ebay.de' : 'www.ebay.nl';
-  const itemPattern = new RegExp(`${domain.replace('.', '\\.')}/itm/${numericId}`);
   const nlUrl = `${BASE}/onderdeelnummer/${part}/`;
   const deUrl = `${BASE}/de/ersatzteil/${part}/`;
   const nl = await fetchText(nlUrl);
   const de = await fetchText(deUrl);
-
-  const nlDirectLinkVisible = itemPattern.test(nl.text) && nl.text.includes(`campid=${CAMPAIGN}`);
-  const deDirectLinkVisible = itemPattern.test(de.text) && de.text.includes(`campid=${CAMPAIGN}`);
+  const nlLinks = directEbayLinks(nl.text);
+  const deLinks = directEbayLinks(de.text);
+  const nlSelfVisible = nlLinks.some(link => link.offer_id === itemId);
+  const deSelfVisible = deLinks.some(link => link.offer_id === itemId);
+  const nlAnyDirect = nlLinks.length > 0;
+  const deAnyDirect = deLinks.length > 0;
+  const nlBadge = nl.text.includes('Verzending NL bevestigd');
+  const deBadge = de.text.includes('Lieferstatus DE geprüft');
+  const firstNl = row.ships_to_nl === true && !baselineNl.has(part);
+  const firstDe = row.ships_to_de === true && !baselineDe.has(part);
+  const deliveryCountries = (deliveryMarketsByPart[part] || []).map(value => String(value).toLowerCase());
+  const nlExpected = row.ships_to_nl === true;
+  const deExpected = row.ships_to_de === true;
+  // A country page may only show this specific listing when that country's
+  // delivery proof is present. A first buy link for the country must be the
+  // exact imported listing. An extra offer on an already-buyable part may keep
+  // the existing primary offer, but the page must show at least one valid
+  // direct eBay buy link for the country.
+  const nlVisibleRule = nlExpected
+    ? (nlAnyDirect && (!firstNl || nlSelfVisible))
+    : (!nlSelfVisible && (deliveryCountries.includes('nl') || !nlBadge));
+  const deVisibleRule = deExpected
+    ? (deAnyDirect && (!firstDe || deSelfVisible))
+    : !deSelfVisible;
   const nlCheck = {
     url: nlUrl,
     http_status: nl.status,
     part_number_present: nl.text.includes(part),
-    item_id_present: nl.text.includes(numericId),
+    item_id_present: nl.text.includes(itemId.split('|')[1] || itemId),
+    imported_offer_visible: nlSelfVisible,
+    any_direct_ebay_offer_visible: nlAnyDirect,
+    direct_ebay_offer_count: nlLinks.length,
+    shipping_badge_visible: nlBadge,
     campaign_present: nl.text.includes(`campid=${CAMPAIGN}`),
-    direct_buy_link_visible: nlDirectLinkVisible,
-    expected_direct_buy_link: row.ships_to_nl === true,
+    expected_direct_buy_link: nlExpected,
+    expected_self_visible: firstNl,
     error: nl.error || null
   };
   const deCheck = {
     url: deUrl,
     http_status: de.status,
     part_number_present: de.text.includes(part),
-    item_id_present: de.text.includes(numericId),
+    item_id_present: de.text.includes(itemId.split('|')[1] || itemId),
+    imported_offer_visible: deSelfVisible,
+    any_direct_ebay_offer_visible: deAnyDirect,
+    direct_ebay_offer_count: deLinks.length,
+    shipping_badge_visible: deBadge,
     campaign_present: de.text.includes(`campid=${CAMPAIGN}`),
-    direct_buy_link_visible: deDirectLinkVisible,
-    expected_direct_buy_link: row.ships_to_de === true,
+    expected_direct_buy_link: deExpected,
+    expected_self_visible: firstDe,
     error: de.error || null
   };
-  const visibleRule = (check, expected) => (expected
-    ? check.direct_buy_link_visible === true && check.item_id_present === true && check.campaign_present === true
-    : check.direct_buy_link_visible === false);
-  const nlPass = nlCheck.http_status === 200
-    && nlCheck.part_number_present === true
-    && visibleRule(nlCheck, row.ships_to_nl === true);
-  const dePass = deCheck.http_status === 200
-    && deCheck.part_number_present === true
-    && visibleRule(deCheck, row.ships_to_de === true);
+  const nlPass = nlCheck.http_status === 200 && nlCheck.part_number_present && nlVisibleRule;
+  const dePass = deCheck.http_status === 200 && deCheck.part_number_present && deVisibleRule;
 
-  const deliveryCountries = (deliveryMarketsByPart[part] || []).map(value => String(value).toLowerCase());
   const snapshotMarkets = (marketplacesByPart[part] || []).map(value => String(value).toLowerCase());
   const expectedDisplayMarket = marketplace === 'EBAY_DE' ? 'ebay.de' : 'ebay.nl';
   const snapshotCheck = {
     part_buyable: buyable.has(part),
     delivery_countries: deliveryCountries,
     marketplace_present: snapshotMarkets.includes(expectedDisplayMarket),
-    expected_nl: row.ships_to_nl === true,
-    expected_de: row.ships_to_de === true,
-    nl_delivery_confirmed_in_snapshot: row.ships_to_nl ? deliveryCountries.includes('nl') : true,
-    de_delivery_confirmed_in_snapshot: row.ships_to_de ? deliveryCountries.includes('de') : true
+    expected_nl: nlExpected,
+    expected_de: deExpected,
+    nl_delivery_confirmed_in_snapshot: nlExpected ? deliveryCountries.includes('nl') : true,
+    de_delivery_confirmed_in_snapshot: deExpected ? deliveryCountries.includes('de') : true
   };
   const snapshotPass = snapshotCheck.part_buyable
     && snapshotCheck.marketplace_present
@@ -129,6 +171,8 @@ for (const row of imported) {
     item_id: itemId,
     ships_to_nl: row.ships_to_nl,
     ships_to_de: row.ships_to_de,
+    first_nl: firstNl,
+    first_de: firstDe,
     new_part: row.new_part === true,
     nl: nlCheck,
     de: deCheck,
@@ -136,7 +180,7 @@ for (const row of imported) {
     status: passed ? 'PASS' : 'FAIL',
     checked_at: new Date().toISOString()
   });
-  console.log(`[phase123-verify] ${part} ${marketplace} ${passed ? 'PASS' : 'FAIL'} nl=${nl.status} nl_direct=${nlDirectLinkVisible}/${row.ships_to_nl} de=${de.status} de_direct=${deDirectLinkVisible}/${row.ships_to_de}`);
+  console.log(`[phase123-verify] ${part} ${marketplace} ${passed ? 'PASS' : 'FAIL'} nl=${nl.status} nl_self=${nlSelfVisible} nl_any=${nlAnyDirect} badge=${nlBadge} de=${de.status} de_self=${deSelfVisible} de_any=${deAnyDirect}`);
 }
 
 const passedCount = checks.filter(row => row.status === 'PASS').length;
@@ -144,7 +188,6 @@ const uniqueBuyable = snapshot.buyable_part_numbers || [];
 const nlCoverage = [];
 const deCoverage = [];
 let neither = 0;
-const baseline = readJson(path.join(outDir, 'coverage_baseline.json'));
 const catalogPartCount = baseline.canonical_parts || 18480;
 for (const part of uniqueBuyable.map(norm)) {
   const countries = (deliveryMarketsByPart[part] || []).map(value => String(value).toLowerCase());
