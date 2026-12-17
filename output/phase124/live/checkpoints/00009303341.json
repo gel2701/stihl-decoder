@@ -1,0 +1,135 @@
+{
+  "part_number": "00009303341",
+  "phase123_group": "P1",
+  "phase124_group": "P1",
+  "phase123_rank": 567,
+  "phase123_status": "NOT_STARTED",
+  "planned_at": "2026-12-17T03:49:28.567Z",
+  "plan": [
+    "0000 930 3341"
+  ],
+  "marketplaces": {
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 930 3341",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T09:06:58.555Z",
+          "completed_at": "2026-12-17T09:06:59.085Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 930 3341"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T09:06:58.555Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 930 3341",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T09:06:59.085Z",
+          "completed_at": "2026-12-17T09:07:00.137Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 930 3341"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T09:06:59.085Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "00009303341",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|125625432165|0",
+        "title": "PETROL OIL AIR FILTER KIT + C1 5W30 OIL FOR VOLVO S80 4.4 315 BHP 2006-12",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009303341",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|157439635923|0",
+        "title": "KEILRIPPENRIEMEN 10PK1590 FÜR MERCEDES-BENZ OM906.931/961/960/930 6.4L 6cyl",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009303341",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|157439635923|0",
+        "title": "KEILRIPPENRIEMEN 10PK1590 FÜR MERCEDES-BENZ OM906.931/961/960/930 6.4L 6cyl",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "status": "COMPLETED_LIVE",
+  "quota_remaining_at_plan": 70,
+  "quota_reset": "2026-12-17T08:00:00.000Z",
+  "note": "Resume checkpoint before any live call; quota is below the safety reserve. Existing Phase 123 complete checkpoints were not touched.",
+  "updated_at": "2026-12-17T09:07:00.138Z",
+  "phase124_batch_id": "batch_19",
+  "phase124_live_updated_at": "2026-12-17T09:07:00.138Z",
+  "live_resume": {
+    "batch_id": "batch_19",
+    "processed_at": "2026-12-17T09:07:00.138Z",
+    "source_checkpoint": "output/phase124/checkpoints/00009303341.json",
+    "source_status": "PENDING_QUOTA",
+    "api_calls_this_attempt": 2,
+    "search_calls_this_attempt": 2,
+    "get_item_calls_this_attempt": 0,
+    "total_calls_this_attempt": 2
+  }
+}

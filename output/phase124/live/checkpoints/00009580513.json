@@ -1,0 +1,744 @@
+{
+  "part_number": "00009580513",
+  "phase123_group": "P0",
+  "phase124_group": "P0",
+  "phase123_rank": 181,
+  "phase123_status": "NOT_STARTED",
+  "planned_at": "2026-12-17T03:49:28.496Z",
+  "plan": [
+    "0000 958 0513"
+  ],
+  "marketplaces": {
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "0000 958 0513",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:45:02.929Z",
+          "completed_at": "2026-12-17T08:45:03.335Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 958 0513"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 10,
+      "client_passed": 10,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:45:02.929Z"
+    },
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 958 0513",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:45:03.335Z",
+          "completed_at": "2026-12-17T08:45:04.392Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 958 0513"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 10,
+      "client_passed": 10,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:45:03.335Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 958 0513",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:45:04.392Z",
+          "completed_at": "2026-12-17T08:45:05.454Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 958 0513"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 10,
+      "client_passed": 10,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:45:04.392Z"
+    },
+    "EBAY_DE:NL": {
+      "planned_queries": [
+        {
+          "query": "0000 958 0513",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:45:05.454Z",
+          "completed_at": "2026-12-17T08:45:06.457Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 958 0513"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 10,
+      "client_passed": 10,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:45:05.454Z"
+    }
+  },
+  "candidates": {
+    "active": [
+      {
+        "part_number": "00009580513",
+        "marketplace": "EBAY_DE",
+        "marketplaceId": "EBAY_DE",
+        "vendor": "ALL",
+        "decision": "ACCEPT",
+        "status": "ACTIVE",
+        "match_type": "EXACT_MPN",
+        "match_basis": "MPN_EXACT",
+        "item_id": "v1|155435982783|0",
+        "title": "Stihl Ersatzteil Scheibe 0000-958-0513",
+        "mpn": "0000-958-0513",
+        "brand": "Stihl",
+        "manufacturer": "",
+        "gtin": "795711590819",
+        "seller_name": "hamohg",
+        "price": 12.95,
+        "item_price": 12.95,
+        "currency": "EUR",
+        "shipping_cost": 0,
+        "shipping_cost_nl": null,
+        "shipping_cost_de": 0,
+        "ships_to_nl": false,
+        "ships_to_de": true,
+        "shipping_status": "SHIPPING_UNKNOWN",
+        "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+        "shipping_destinations_de": [],
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T08:45:06.762Z",
+          "delivery_country": "NL",
+          "confirmed": false,
+          "delivered": false,
+          "confirmed_at": null,
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [],
+          "status_source": null
+        },
+        "shipping_evidence_de": {
+          "checked_at": "2026-12-17T08:45:06.762Z",
+          "delivery_country": "DE",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-17T08:45:05.454Z",
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T08:45:05.454Z",
+            "item_count": 10,
+            "queries": [
+              "0000 958 0513"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T08:45:05.454Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "last_shipping_verified_de": "2026-12-17T08:45:05.454Z",
+        "shipping_nl_decision": "SHIPPING_UNKNOWN",
+        "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+        "shipping_nl_evidence": {
+          "checked_at": "2026-12-17T08:45:06.762Z",
+          "delivery_country": "NL",
+          "confirmed": false,
+          "delivered": false,
+          "confirmed_at": null,
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [],
+          "status_source": null
+        },
+        "shipping_de_evidence": {
+          "checked_at": "2026-12-17T08:45:06.762Z",
+          "delivery_country": "DE",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-17T08:45:05.454Z",
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T08:45:05.454Z",
+            "item_count": 10,
+            "queries": [
+              "0000 958 0513"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T08:45:05.454Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "shipping_destinations_nl": [],
+        "shipping_nl_publishable": false,
+        "shipping_de_publishable": true,
+        "condition": "Neu",
+        "item_url": "https://www.ebay.de/itm/155435982783?_skw=0000+958+0513&hash=item2430b4dfbf%3Ag%3AnpAAAOSwIc1kAZCw&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/155435982783?_skw=0000+958+0513&hash=item2430b4dfbf%3Ag%3AnpAAAOSwIc1kAZCw&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url_de": "https://www.ebay.de/itm/155435982783?_skw=0000+958+0513&hash=item2430b4dfbf%3Ag%3AnpAAAOSwIc1kAZCw&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.de/itm/155435982783?_skw=0000+958+0513&hash=item2430b4dfbf%3Ag%3AnpAAAOSwIc1kAZCw&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "EXACT_MPN",
+            "corroboration": [
+              {
+                "source": "LISTING_MPN",
+                "detail": "0000-958-0513",
+                "matched": [
+                  "00009580513"
+                ]
+              }
+            ],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T08:45:06.762Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_de": {
+            "checked_at": "2026-12-17T08:45:06.762Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-17T08:45:05.454Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T08:45:05.454Z",
+              "item_count": 10,
+              "queries": [
+                "0000 958 0513"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-17T08:45:05.454Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [
+          "SHIPPING_TO_NL"
+        ],
+        "checked_at": "2026-12-17T08:45:06.762Z",
+        "validation_confidence": 0.98,
+        "enrichment": "GET_ITEM"
+      }
+    ],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "00009580513",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|234691931233|0",
+        "title": "2 Pack Stihl OEM Washer / Spacer MS 441 880 780 084 0000-958-0513 #GL-R1F2",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "BUNDLE_OR_KIT",
+        "reason_codes": [
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009580513",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|154679338833|0",
+        "title": "GATES T36455 Deflection/Guide Pulley, V-ribbed belt for AUDI,VW",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009580513",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|157351305727|0",
+        "title": "GATES T36455 Umlenk-/Führungsrolle, Keilrippenriemen für AUDI,VW",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009580513",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|880129335907|0",
+        "title": "532 0513 10 V-RIBBED BELT GUIDE PULLEY UPPER LEFT INA FOR AUDI (FAW) A6L,A4L",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009580513",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|820464814566|0",
+        "title": "UMLENKROLLE KEILRIPPENRIEMEN INA 532 0513 10 P FÜR PORSCHE CAYENNE,PANAMERA 3L",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009580513",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|287633331289|0",
+        "title": "GATES Umlenk-/Führungsrolle Keilrippenriemen DriveAlign™ T36455 für A6 A8 8F7 A5",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009580513",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|267869405176|0",
+        "title": "Umlenk-/Führungsrolle Keilrippenriemen DriveAlign™ GATES T36455 für A6 A7 A8 8F7",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009580513",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|820261447534|0",
+        "title": "UMLENKROLLE KEILRIPPENRIEMEN INA 532 0513 10 A FÜR PORSCHE CAYENNE,PANAMERA 3L",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009580513",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|354628285516|0",
+        "title": "GATES T36455 Deflection/Guide Pulley, V-ribbed belt for AUDI VW",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009580513",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|267836059034|0",
+        "title": "532 0513 10 UMLENKROLLE KEILRIPPENRIEMEN INA FÜR PORSCHE CAYENNE,PANAMERA 3L",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009580513",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|206451945050|0",
+        "title": "Für CAFFARO 500007 Deflection/Guide Pulley,",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009580513",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|820411374181|0",
+        "title": "MAXGEAR Umlenk-/Führungsrolle Keilrippenriemen 54-0763 für A6 4F2 PORSCHE AUDI",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009580513",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|336926359166|0",
+        "title": "Gates T36455 Umlenk-/Führungsrolle, Keilrippenriemen für AUDI",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009580513",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|387748779004|0",
+        "title": "GATES T36455 Umlenk-/Führungsrolle, Keilrippenriemen für AUDI,VW",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009580513",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|287633331289|0",
+        "title": "GATES Umlenk-/Führungsrolle Keilrippenriemen DriveAlign™ T36455 für A6 A8 8F7 A5",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009580513",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|387751999942|0",
+        "title": "NTY RNK-AU-034 Umlenk-/Führungsrolle, Keilriemen für AUDI,PORSCHE",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009580513",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|820464814566|0",
+        "title": "UMLENKROLLE KEILRIPPENRIEMEN INA 532 0513 10 P FÜR PORSCHE CAYENNE,PANAMERA 3L",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009580513",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|267869405176|0",
+        "title": "Umlenk-/Führungsrolle Keilrippenriemen DriveAlign™ GATES T36455 für A6 A7 A8 8F7",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009580513",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|287446438416|0",
+        "title": "Riemenrichtungsrolle RNK-AU-034 NTY für AUDI PORSCHE",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009580513",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|116875845940|0",
+        "title": "GATES Umlenk Führungsrolle Keilrippenriemen für Audi A6 2.4 3.2 FSI quattro",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009580513",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|287784955600|0",
+        "title": "SKF Umlenk-/Führungsrolle, Keilrippenriemen VKM 31307 für AUDI",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009580513",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|820334691823|0",
+        "title": "Gates Umlenk-/Führungsrolle, Keilrippenriemen T36455 für AUDI",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009580513",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|154679338833|0",
+        "title": "GATES T36455 Deflection/Guide Pulley, V-ribbed belt for AUDI,VW",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009580513",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|157351305727|0",
+        "title": "GATES T36455 Umlenk-/Führungsrolle, Keilrippenriemen für AUDI,VW",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009580513",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|267836059034|0",
+        "title": "532 0513 10 UMLENKROLLE KEILRIPPENRIEMEN INA FÜR PORSCHE CAYENNE,PANAMERA 3L",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009580513",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|157298256887|0",
+        "title": "UMLENKFÜHRUNGSROLLE KEILRIPPENRIEMEN 500007 FÜR AUDI A8/D4/D3 A5/Sportback A6  ",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "ACCEPT",
+  "mode": "exact",
+  "status": "COMPLETED_LIVE",
+  "quota_remaining_at_plan": 70,
+  "quota_reset": "2026-12-17T08:00:00.000Z",
+  "note": "Resume checkpoint before any live call; quota is below the safety reserve. Existing Phase 123 complete checkpoints were not touched.",
+  "updated_at": "2026-12-17T08:45:06.763Z",
+  "phase124_batch_id": "batch_05",
+  "phase124_live_updated_at": "2026-12-17T08:45:06.763Z",
+  "live_resume": {
+    "batch_id": "batch_05",
+    "processed_at": "2026-12-17T08:45:06.763Z",
+    "source_checkpoint": "output/phase124/checkpoints/00009580513.json",
+    "source_status": "PENDING_QUOTA",
+    "api_calls_this_attempt": 4,
+    "search_calls_this_attempt": 4,
+    "get_item_calls_this_attempt": 1,
+    "total_calls_this_attempt": 5
+  }
+}

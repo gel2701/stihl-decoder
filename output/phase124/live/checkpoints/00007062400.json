@@ -1,0 +1,171 @@
+{
+  "part_number": "00007062400",
+  "phase123_group": "P0",
+  "phase124_group": "P0",
+  "phase123_rank": 69,
+  "phase123_status": "DEFERRED_QUOTA",
+  "planned_at": "2026-12-17T03:49:28.471Z",
+  "plan": [
+    "0000 706 2400"
+  ],
+  "marketplaces": {
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "0000 706 2400",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:37:32.181Z",
+          "completed_at": "2026-12-17T08:37:32.856Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 706 2400"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:37:32.181Z"
+    },
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 706 2400",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:37:32.856Z",
+          "completed_at": "2026-12-17T08:37:33.804Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 706 2400"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:37:32.856Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 706 2400",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:37:33.804Z",
+          "completed_at": "2026-12-17T08:37:34.885Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 706 2400"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:37:33.804Z"
+    },
+    "EBAY_DE:NL": {
+      "planned_queries": [
+        {
+          "query": "0000 706 2400",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:37:34.885Z",
+          "completed_at": "2026-12-17T08:37:35.909Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 706 2400"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:37:34.885Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "00007062400",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|116725038403|0",
+        "title": "DISCS AND PADS KIT FRONT APEC BLUE FOR KIA CARENS 1.7 L 2013-2016",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007062400",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|146759462036|0",
+        "title": "DISCS AND PADS KIT FRONT APEC BLUE FOR KIA CARENS 1.7 L 2015-2016",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "status": "COMPLETED_LIVE",
+  "quota_remaining_at_plan": 70,
+  "quota_reset": "2026-12-17T08:00:00.000Z",
+  "note": "Resume checkpoint before any live call; quota is below the safety reserve. Existing Phase 123 complete checkpoints were not touched.",
+  "updated_at": "2026-12-17T08:37:35.910Z",
+  "phase124_batch_id": "batch_01",
+  "phase124_live_updated_at": "2026-12-17T08:37:35.910Z",
+  "live_resume": {
+    "batch_id": "batch_01",
+    "processed_at": "2026-12-17T08:37:35.910Z",
+    "source_checkpoint": "output/phase124/checkpoints/00007062400.json",
+    "source_status": "PENDING_QUOTA",
+    "api_calls_this_attempt": 4,
+    "search_calls_this_attempt": 4,
+    "get_item_calls_this_attempt": 0,
+    "total_calls_this_attempt": 4
+  }
+}

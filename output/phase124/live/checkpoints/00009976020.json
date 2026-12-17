@@ -1,0 +1,774 @@
+{
+  "part_number": "00009976020",
+  "phase123_group": "P0",
+  "phase124_group": "P0",
+  "phase123_rank": 297,
+  "phase123_status": "NOT_STARTED",
+  "planned_at": "2026-12-17T03:49:28.516Z",
+  "plan": [
+    "0000 997 6020"
+  ],
+  "marketplaces": {
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "0000 997 6020",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:52:49.282Z",
+          "completed_at": "2026-12-17T08:52:49.930Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 997 6020"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 10,
+      "client_passed": 10,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:52:49.282Z"
+    },
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 997 6020",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:52:49.930Z",
+          "completed_at": "2026-12-17T08:52:51.004Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 997 6020"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 10,
+      "client_passed": 10,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:52:49.930Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 997 6020",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:52:51.004Z",
+          "completed_at": "2026-12-17T08:52:52.020Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 997 6020"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 10,
+      "client_passed": 10,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:52:51.004Z"
+    },
+    "EBAY_DE:NL": {
+      "planned_queries": [
+        {
+          "query": "0000 997 6020",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:52:52.020Z",
+          "completed_at": "2026-12-17T08:52:53.076Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 997 6020"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 10,
+      "client_passed": 10,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:52:52.020Z"
+    }
+  },
+  "candidates": {
+    "active": [
+      {
+        "part_number": "00009976020",
+        "marketplace": "EBAY_DE",
+        "marketplaceId": "EBAY_DE",
+        "vendor": "ALL",
+        "decision": "ACCEPT",
+        "status": "ACTIVE",
+        "match_type": "EXACT_MPN",
+        "match_basis": "MPN_EXACT",
+        "item_id": "v1|155409584141|0",
+        "title": "Stihl Ersatzteil Zugfeder 0000-997-6020",
+        "mpn": "0000-997-6020",
+        "brand": "Stihl",
+        "manufacturer": "",
+        "gtin": "nichtzutreffend",
+        "seller_name": "hamohg",
+        "price": 12.95,
+        "item_price": 12.95,
+        "currency": "EUR",
+        "shipping_cost": 0,
+        "shipping_cost_nl": null,
+        "shipping_cost_de": 0,
+        "ships_to_nl": false,
+        "ships_to_de": true,
+        "shipping_status": "SHIPPING_UNKNOWN",
+        "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+        "shipping_destinations_de": [],
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T08:52:53.566Z",
+          "delivery_country": "NL",
+          "confirmed": false,
+          "delivered": false,
+          "confirmed_at": null,
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [],
+          "status_source": null
+        },
+        "shipping_evidence_de": {
+          "checked_at": "2026-12-17T08:52:53.566Z",
+          "delivery_country": "DE",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-17T08:52:52.020Z",
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T08:52:52.020Z",
+            "item_count": 10,
+            "queries": [
+              "0000 997 6020"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T08:52:52.020Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "last_shipping_verified_de": "2026-12-17T08:52:52.020Z",
+        "shipping_nl_decision": "SHIPPING_UNKNOWN",
+        "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+        "shipping_nl_evidence": {
+          "checked_at": "2026-12-17T08:52:53.566Z",
+          "delivery_country": "NL",
+          "confirmed": false,
+          "delivered": false,
+          "confirmed_at": null,
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [],
+          "status_source": null
+        },
+        "shipping_de_evidence": {
+          "checked_at": "2026-12-17T08:52:53.566Z",
+          "delivery_country": "DE",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-17T08:52:52.020Z",
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T08:52:52.020Z",
+            "item_count": 10,
+            "queries": [
+              "0000 997 6020"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T08:52:52.020Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "shipping_destinations_nl": [],
+        "shipping_nl_publishable": false,
+        "shipping_de_publishable": true,
+        "condition": "Neu",
+        "item_url": "https://www.ebay.de/itm/155409584141?_skw=0000+997+6020&hash=item242f22100d%3Ag%3AsKgAAOSw3qJj7Hp8&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/155409584141?_skw=0000+997+6020&hash=item242f22100d%3Ag%3AsKgAAOSw3qJj7Hp8&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url_de": "https://www.ebay.de/itm/155409584141?_skw=0000+997+6020&hash=item242f22100d%3Ag%3AsKgAAOSw3qJj7Hp8&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.de/itm/155409584141?_skw=0000+997+6020&hash=item242f22100d%3Ag%3AsKgAAOSw3qJj7Hp8&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "EXACT_MPN",
+            "corroboration": [
+              {
+                "source": "LISTING_MPN",
+                "detail": "0000-997-6020",
+                "matched": [
+                  "00009976020"
+                ]
+              }
+            ],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T08:52:53.566Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_de": {
+            "checked_at": "2026-12-17T08:52:53.566Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-17T08:52:52.020Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T08:52:52.020Z",
+              "item_count": 10,
+              "queries": [
+                "0000 997 6020"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-17T08:52:52.020Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [
+          "SHIPPING_TO_NL"
+        ],
+        "checked_at": "2026-12-17T08:52:53.566Z",
+        "validation_confidence": 0.98,
+        "enrichment": "GET_ITEM"
+      }
+    ],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "00009976020",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|327470881070|0",
+        "title": "Kraftstofffilter Filtereinsatz 72 mm BOSCH für u.a. MERCEDES-BENZ S-KLASSE",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009976020",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|336572406256|0",
+        "title": "BOSCH F 026 402 397 Kraftstofffilter",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009976020",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|167402254880|0",
+        "title": "Bremsscheibe hinten für BMW E60/E65",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009976020",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|860183986342|0",
+        "title": "09737710 BREMSSCHEIBEN SATZ HINTEN BREMBO 2PCS NEU OE QUALITÄT",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009976020",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|206166187406|0",
+        "title": "1x Kraftstofffilter BOSCH F 026 402 397 passend für MERCEDES-BENZ",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009976020",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|167966056211|0",
+        "title": "KraftstoffFilter BOSCH F 026 402 397",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009976020",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|206589077797|0",
+        "title": "Für BOSCH FILTRY F 026 402 397 FUEL FILTER",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009976020",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|147285433435|0",
+        "title": "BLUE PRINT 2x Bremsscheibe vorne Ø270 mm Innenbelüftet für Mercedes-Benz Vaneo",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009976020",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|820272213204|0",
+        "title": "BREMSSCHEIBEN SATZ PAAR VORNE TRW DF6149S 2PCS A FÜR AUDI A5,A6,A4,A7,Q5,4GC",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009976020",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|146264140598|0",
+        "title": "2x Bremsscheiben vorne Ø277 mm belüftet geölt für Subaru Forester Legacy IV SH ",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009976020",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|940159518093|0",
+        "title": "BREMSSCHEIBEN SATZ PAAR BREMBO 09737710 2PCS P FÜR OPEL FRONTERA A,FRONTERA B",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009976020",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|860099888470|0",
+        "title": "BREMSSCHEIBEN SATZ PAAR VORNE TRW DF6149S 2PCS P NEU OE QUALITÄT",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009976020",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|800913590281|0",
+        "title": "VAICO FILTERPAKET INSPEKTIONSKIT passend für VOLVO S80 I (184) V70 II (285)",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009976020",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|800390444273|0",
+        "title": "BOSCH F 026 402 397 Kraftstofffilter für MERCEDES-BENZ",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009976020",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|800882348525|0",
+        "title": "BOSCH F 026 402 397 Kraftstofffilter",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009976020",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|358264673524|0",
+        "title": "KRAFTSTOFFFILTER FÜR MERCEDES-BENZ - BOSCH F 026 402 397",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009976020",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|167966056211|0",
+        "title": "KraftstoffFilter BOSCH F 026 402 397",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009976020",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|286991170168|0",
+        "title": "Bosch Kraftstofffilter F 026 402 397 für MERCEDES-BENZ",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009976020",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|318042678966|0",
+        "title": "Bosch F 026 402 397 Kraftstofffilter für MERCEDES-BENZ",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009976020",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|206166187406|0",
+        "title": "1x Kraftstofffilter BOSCH F 026 402 397 passend für MERCEDES-BENZ",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009976020",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|336572406256|0",
+        "title": "BOSCH F 026 402 397 Kraftstofffilter",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009976020",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|237125806444|0",
+        "title": "BOSCH Kraftstofffilter F 026 402 397 für MERCEDES-BENZ",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009976020",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|327470881070|0",
+        "title": "Kraftstofffilter Filtereinsatz 72 mm BOSCH für u.a. MERCEDES-BENZ S-KLASSE",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009976020",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|800913590281|0",
+        "title": "VAICO FILTERPAKET INSPEKTIONSKIT passend für VOLVO S80 I (184) V70 II (285)",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009976020",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|177661008641|0",
+        "title": "Kraftstofffilter für MERCEDES-BENZ",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009976020",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|206589077797|0",
+        "title": "Für BOSCH FILTRY F 026 402 397 FUEL FILTER",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009976020",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|206658230751|0",
+        "title": "Für BOSCH F 026 402 397 FUEL FILTER ELEMENT",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009976020",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|940159518093|0",
+        "title": "BREMSSCHEIBEN SATZ PAAR BREMBO 09737710 2PCS P FÜR OPEL FRONTERA A,FRONTERA B",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "ACCEPT",
+  "mode": "exact",
+  "status": "COMPLETED_LIVE",
+  "quota_remaining_at_plan": 70,
+  "quota_reset": "2026-12-17T08:00:00.000Z",
+  "note": "Resume checkpoint before any live call; quota is below the safety reserve. Existing Phase 123 complete checkpoints were not touched.",
+  "updated_at": "2026-12-17T08:52:53.567Z",
+  "phase124_batch_id": "batch_10",
+  "phase124_live_updated_at": "2026-12-17T08:52:53.567Z",
+  "live_resume": {
+    "batch_id": "batch_10",
+    "processed_at": "2026-12-17T08:52:53.567Z",
+    "source_checkpoint": "output/phase124/checkpoints/00009976020.json",
+    "source_status": "PENDING_QUOTA",
+    "api_calls_this_attempt": 4,
+    "search_calls_this_attempt": 4,
+    "get_item_calls_this_attempt": 1,
+    "total_calls_this_attempt": 5
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "part_number": "00009890804",
+  "phase123_group": "P0",
+  "phase124_group": "P0",
+  "phase123_rank": 275,
+  "phase123_status": "NOT_STARTED",
+  "planned_at": "2026-12-17T03:49:28.512Z",
+  "plan": [
+    "0000 989 0804"
+  ],
+  "marketplaces": {
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "0000 989 0804",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:51:20.289Z",
+          "completed_at": "2026-12-17T08:51:21.136Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 989 0804"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:51:20.289Z"
+    },
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 989 0804",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:51:21.136Z",
+          "completed_at": "2026-12-17T08:51:22.125Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 989 0804"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:51:21.136Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 989 0804",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:51:22.125Z",
+          "completed_at": "2026-12-17T08:51:23.347Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 989 0804"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:51:22.125Z"
+    },
+    "EBAY_DE:NL": {
+      "planned_queries": [
+        {
+          "query": "0000 989 0804",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:51:23.347Z",
+          "completed_at": "2026-12-17T08:51:24.322Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 989 0804"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:51:23.347Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "00009890804",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|264337113560|0",
+        "title": "GENUINE STIHL 031 AV Ignition Wire Grommet 0000 989 0808, 0804 - NEW OEM —B59",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_TITLE_PART_NUMBER",
+        "reason_codes": [
+          "CONFLICTING_TITLE_PART_NUMBER",
+          "CONTRADICTORY_MATCH",
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009890804",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|407411654362|0",
+        "title": "ÖLFILTER ANSCHRAUBFILTER passend für MAZDA 323 MITSUBISHI COLT I-III OUTLANDER",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00009890804",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|318438726161|0",
+        "title": "ÖLFILTER ANSCHRAUBFILTER passend für KIA VENGA SPORTAGE HYUNDAI ACCENT COUPE",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "status": "COMPLETED_LIVE",
+  "quota_remaining_at_plan": 70,
+  "quota_reset": "2026-12-17T08:00:00.000Z",
+  "note": "Resume checkpoint before any live call; quota is below the safety reserve. Existing Phase 123 complete checkpoints were not touched.",
+  "updated_at": "2026-12-17T08:51:24.323Z",
+  "phase124_batch_id": "batch_09",
+  "phase124_live_updated_at": "2026-12-17T08:51:24.323Z",
+  "live_resume": {
+    "batch_id": "batch_09",
+    "processed_at": "2026-12-17T08:51:24.323Z",
+    "source_checkpoint": "output/phase124/checkpoints/00009890804.json",
+    "source_status": "PENDING_QUOTA",
+    "api_calls_this_attempt": 4,
+    "search_calls_this_attempt": 4,
+    "get_item_calls_this_attempt": 0,
+    "total_calls_this_attempt": 4
+  }
+}

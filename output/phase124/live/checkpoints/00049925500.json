@@ -1,0 +1,170 @@
+{
+  "part_number": "00049925500",
+  "phase123_group": "P0",
+  "phase124_group": "P0",
+  "phase123_rank": 322,
+  "phase123_status": "NOT_STARTED",
+  "planned_at": "2026-12-17T03:49:28.533Z",
+  "plan": [
+    "0004 992 5500"
+  ],
+  "marketplaces": {
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "0004 992 5500",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:54:29.458Z",
+          "completed_at": "2026-12-17T08:54:30.425Z"
+        }
+      ],
+      "answered_queries": [
+        "0004 992 5500"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:54:29.458Z"
+    },
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "0004 992 5500",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:54:30.425Z",
+          "completed_at": "2026-12-17T08:54:31.432Z"
+        }
+      ],
+      "answered_queries": [
+        "0004 992 5500"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:54:30.425Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "0004 992 5500",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:54:31.432Z",
+          "completed_at": "2026-12-17T08:54:32.488Z"
+        }
+      ],
+      "answered_queries": [
+        "0004 992 5500"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:54:31.432Z"
+    },
+    "EBAY_DE:NL": {
+      "planned_queries": [
+        {
+          "query": "0004 992 5500",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:54:32.488Z",
+          "completed_at": "2026-12-17T08:54:33.526Z"
+        }
+      ],
+      "answered_queries": [
+        "0004 992 5500"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:54:32.488Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "00049925500",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|326972109230|0",
+        "title": "V-Belt/Set DAYCO 10A0875C for ALFA ROMEO AUDI AUSTIN BMW FIAT",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00049925500",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|277491083627|0",
+        "title": "10A0875C DAYCO V-BELT FOR ALFA ROMEO AUDI AUSTIN BMW FIAT HONDA HYUNDAI NISSAN O",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "status": "COMPLETED_LIVE",
+  "quota_remaining_at_plan": 70,
+  "quota_reset": "2026-12-17T08:00:00.000Z",
+  "note": "Resume checkpoint before any live call; quota is below the safety reserve. Existing Phase 123 complete checkpoints were not touched.",
+  "updated_at": "2026-12-17T08:54:33.527Z",
+  "phase124_batch_id": "batch_11",
+  "phase124_live_updated_at": "2026-12-17T08:54:33.527Z",
+  "live_resume": {
+    "batch_id": "batch_11",
+    "processed_at": "2026-12-17T08:54:33.527Z",
+    "source_checkpoint": "output/phase124/checkpoints/00049925500.json",
+    "source_status": "PENDING_QUOTA",
+    "api_calls_this_attempt": 4,
+    "search_calls_this_attempt": 4,
+    "get_item_calls_this_attempt": 0,
+    "total_calls_this_attempt": 4
+  }
+}
