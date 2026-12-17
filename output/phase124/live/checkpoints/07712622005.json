@@ -1,0 +1,169 @@
+{
+  "part_number": "07712622005",
+  "phase123_group": "P0",
+  "phase124_group": "P0",
+  "phase123_rank": 448,
+  "phase123_status": "NOT_STARTED",
+  "planned_at": "2026-12-17T03:49:28.560Z",
+  "plan": [
+    "0771 262 2005"
+  ],
+  "marketplaces": {
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "0771 262 2005",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T09:02:55.470Z",
+          "completed_at": "2026-12-17T09:02:56.437Z"
+        }
+      ],
+      "answered_queries": [
+        "0771 262 2005"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T09:02:55.470Z"
+    },
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "0771 262 2005",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T09:02:56.437Z",
+          "completed_at": "2026-12-17T09:02:57.435Z"
+        }
+      ],
+      "answered_queries": [
+        "0771 262 2005"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T09:02:56.437Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "0771 262 2005",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T09:02:57.435Z",
+          "completed_at": "2026-12-17T09:02:58.561Z"
+        }
+      ],
+      "answered_queries": [
+        "0771 262 2005"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T09:02:57.435Z"
+    },
+    "EBAY_DE:NL": {
+      "planned_queries": [
+        {
+          "query": "0771 262 2005",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T09:02:58.561Z",
+          "completed_at": "2026-12-17T09:02:59.576Z"
+        }
+      ],
+      "answered_queries": [
+        "0771 262 2005"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T09:02:58.561Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "07712622005",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|157865458388|0",
+        "title": "SPURSTANGENKOPF ADG087134 FÜR KIA PREGIO/GRAND/Bus/Van BESTA J2 2.7L 4cyl",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "07712622005",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|157865458388|0",
+        "title": "SPURSTANGENKOPF ADG087134 FÜR KIA PREGIO/GRAND/Bus/Van BESTA J2 2.7L 4cyl",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "status": "COMPLETED_LIVE",
+  "quota_remaining_at_plan": 70,
+  "quota_reset": "2026-12-17T08:00:00.000Z",
+  "note": "Resume checkpoint before any live call; quota is below the safety reserve. Existing Phase 123 complete checkpoints were not touched.",
+  "updated_at": "2026-12-17T09:02:59.576Z",
+  "phase124_batch_id": "batch_16",
+  "phase124_live_updated_at": "2026-12-17T09:02:59.576Z",
+  "live_resume": {
+    "batch_id": "batch_16",
+    "processed_at": "2026-12-17T09:02:59.576Z",
+    "source_checkpoint": "output/phase124/checkpoints/07712622005.json",
+    "source_status": "PENDING_QUOTA",
+    "api_calls_this_attempt": 4,
+    "search_calls_this_attempt": 4,
+    "get_item_calls_this_attempt": 0,
+    "total_calls_this_attempt": 4
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "part_number": "00883351204",
+  "phase123_group": "P0",
+  "phase124_group": "P0",
+  "phase123_rank": 367,
+  "phase123_status": "NOT_STARTED",
+  "planned_at": "2026-12-17T03:49:28.545Z",
+  "plan": [
+    "0088 335 1204"
+  ],
+  "marketplaces": {
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "0088 335 1204",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:57:30.490Z",
+          "completed_at": "2026-12-17T08:57:31.059Z"
+        }
+      ],
+      "answered_queries": [
+        "0088 335 1204"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:57:30.490Z"
+    },
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "0088 335 1204",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:57:31.059Z",
+          "completed_at": "2026-12-17T08:57:32.033Z"
+        }
+      ],
+      "answered_queries": [
+        "0088 335 1204"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:57:31.059Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "0088 335 1204",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:57:32.033Z",
+          "completed_at": "2026-12-17T08:57:33.277Z"
+        }
+      ],
+      "answered_queries": [
+        "0088 335 1204"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:57:32.033Z"
+    },
+    "EBAY_DE:NL": {
+      "planned_queries": [
+        {
+          "query": "0088 335 1204",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:57:33.277Z",
+          "completed_at": "2026-12-17T08:57:34.118Z"
+        }
+      ],
+      "answered_queries": [
+        "0088 335 1204"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:57:33.277Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "00883351204",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|336824340603|0",
+        "title": "Pressure Converter Valve fits BMW 335 3.0 06 to 12 N55B30A 11747584628 Febi New",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_TITLE_PART_NUMBER",
+        "reason_codes": [
+          "CONFLICTING_TITLE_PART_NUMBER",
+          "CONTRADICTORY_MATCH",
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00883351204",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|117465123071|0",
+        "title": "FEBI Inspection Set 7L ADDINOL GIGA LIGHT MV 0530 LL Pour KIA Sorento I JC 3.3",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "status": "COMPLETED_LIVE",
+  "quota_remaining_at_plan": 70,
+  "quota_reset": "2026-12-17T08:00:00.000Z",
+  "note": "Resume checkpoint before any live call; quota is below the safety reserve. Existing Phase 123 complete checkpoints were not touched.",
+  "updated_at": "2026-12-17T08:57:34.119Z",
+  "phase124_batch_id": "batch_13",
+  "phase124_live_updated_at": "2026-12-17T08:57:34.119Z",
+  "live_resume": {
+    "batch_id": "batch_13",
+    "processed_at": "2026-12-17T08:57:34.119Z",
+    "source_checkpoint": "output/phase124/checkpoints/00883351204.json",
+    "source_status": "PENDING_QUOTA",
+    "api_calls_this_attempt": 4,
+    "search_calls_this_attempt": 4,
+    "get_item_calls_this_attempt": 0,
+    "total_calls_this_attempt": 4
+  }
+}

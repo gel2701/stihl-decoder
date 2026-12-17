@@ -1,0 +1,169 @@
+{
+  "part_number": "00883350904",
+  "phase123_group": "P0",
+  "phase124_group": "P0",
+  "phase123_rank": 351,
+  "phase123_status": "NOT_STARTED",
+  "planned_at": "2026-12-17T03:49:28.539Z",
+  "plan": [
+    "0088 335 0904"
+  ],
+  "marketplaces": {
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "0088 335 0904",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:56:25.698Z",
+          "completed_at": "2026-12-17T08:56:26.644Z"
+        }
+      ],
+      "answered_queries": [
+        "0088 335 0904"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:56:25.698Z"
+    },
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "0088 335 0904",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:56:26.644Z",
+          "completed_at": "2026-12-17T08:56:27.641Z"
+        }
+      ],
+      "answered_queries": [
+        "0088 335 0904"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:56:26.644Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "0088 335 0904",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:56:27.641Z",
+          "completed_at": "2026-12-17T08:56:28.781Z"
+        }
+      ],
+      "answered_queries": [
+        "0088 335 0904"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:56:27.641Z"
+    },
+    "EBAY_DE:NL": {
+      "planned_queries": [
+        {
+          "query": "0088 335 0904",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T08:56:28.781Z",
+          "completed_at": "2026-12-17T08:56:29.693Z"
+        }
+      ],
+      "answered_queries": [
+        "0088 335 0904"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T08:56:28.781Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "00883350904",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|318914878202|0",
+        "title": "NTY AGR-MODUL ABGASRÜCKFÜHRUNG passend für BMW 1 2 3 4 5 6 7 X1 X3 X4 X5 X6",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00883350904",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|318914878202|0",
+        "title": "NTY AGR-MODUL ABGASRÜCKFÜHRUNG passend für BMW 1 2 3 4 5 6 7 X1 X3 X4 X5 X6",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "status": "COMPLETED_LIVE",
+  "quota_remaining_at_plan": 70,
+  "quota_reset": "2026-12-17T08:00:00.000Z",
+  "note": "Resume checkpoint before any live call; quota is below the safety reserve. Existing Phase 123 complete checkpoints were not touched.",
+  "updated_at": "2026-12-17T08:56:29.693Z",
+  "phase124_batch_id": "batch_12",
+  "phase124_live_updated_at": "2026-12-17T08:56:29.693Z",
+  "live_resume": {
+    "batch_id": "batch_12",
+    "processed_at": "2026-12-17T08:56:29.693Z",
+    "source_checkpoint": "output/phase124/checkpoints/00883350904.json",
+    "source_status": "PENDING_QUOTA",
+    "api_calls_this_attempt": 4,
+    "search_calls_this_attempt": 4,
+    "get_item_calls_this_attempt": 0,
+    "total_calls_this_attempt": 4
+  }
+}

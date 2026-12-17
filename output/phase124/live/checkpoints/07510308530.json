@@ -1,0 +1,154 @@
+{
+  "part_number": "07510308530",
+  "phase123_group": "P0",
+  "phase124_group": "P0",
+  "phase123_rank": 443,
+  "phase123_status": "NOT_STARTED",
+  "planned_at": "2026-12-17T03:49:28.559Z",
+  "plan": [
+    "0751 030 8530"
+  ],
+  "marketplaces": {
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "0751 030 8530",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T09:02:35.425Z",
+          "completed_at": "2026-12-17T09:02:36.455Z"
+        }
+      ],
+      "answered_queries": [
+        "0751 030 8530"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T09:02:35.425Z"
+    },
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "0751 030 8530",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T09:02:36.455Z",
+          "completed_at": "2026-12-17T09:02:37.398Z"
+        }
+      ],
+      "answered_queries": [
+        "0751 030 8530"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T09:02:36.455Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "0751 030 8530",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T09:02:37.398Z",
+          "completed_at": "2026-12-17T09:02:38.511Z"
+        }
+      ],
+      "answered_queries": [
+        "0751 030 8530"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T09:02:37.398Z"
+    },
+    "EBAY_DE:NL": {
+      "planned_queries": [
+        {
+          "query": "0751 030 8530",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T09:02:38.511Z",
+          "completed_at": "2026-12-17T09:02:39.444Z"
+        }
+      ],
+      "answered_queries": [
+        "0751 030 8530"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T09:02:38.511Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "07510308530",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|860180699407|0",
+        "title": "NK RADLAGER VORDERACHSE INNEN AUßEN HINTERACHSE PASSEND FÜR HYUNDAI GALLOPER",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "status": "COMPLETED_LIVE",
+  "quota_remaining_at_plan": 70,
+  "quota_reset": "2026-12-17T08:00:00.000Z",
+  "note": "Resume checkpoint before any live call; quota is below the safety reserve. Existing Phase 123 complete checkpoints were not touched.",
+  "updated_at": "2026-12-17T09:02:39.444Z",
+  "phase124_batch_id": "batch_16",
+  "phase124_live_updated_at": "2026-12-17T09:02:39.444Z",
+  "live_resume": {
+    "batch_id": "batch_16",
+    "processed_at": "2026-12-17T09:02:39.444Z",
+    "source_checkpoint": "output/phase124/checkpoints/07510308530.json",
+    "source_status": "PENDING_QUOTA",
+    "api_calls_this_attempt": 4,
+    "search_calls_this_attempt": 4,
+    "get_item_calls_this_attempt": 0,
+    "total_calls_this_attempt": 4
+  }
+}
