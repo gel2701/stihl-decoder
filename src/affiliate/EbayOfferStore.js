@@ -276,6 +276,14 @@ export function mergeEbayOfferRecord(previous, incoming, now = new Date().toISOS
     if ((field === 'ships_to_nl' || field === 'ships_to_de') && stored === true && value === false) {
       continue;
     }
+    // A confirmed country shipping status is never downgraded by an unproven
+    // or empty status from a later batch; each country is protected separately.
+    if (field === 'shipping_status' && stored === SHIPPING_STATUS.CONFIRMED && value !== SHIPPING_STATUS.CONFIRMED) {
+      continue;
+    }
+    if (field === 'shipping_status_de' && stored === DE_SHIPPING_STATUS.CONFIRMED && value !== DE_SHIPPING_STATUS.CONFIRMED) {
+      continue;
+    }
     if (CONFLICT_FIELDS.has(field) && !isEmptyValue(stored) && String(stored) !== String(value)) {
       conflicts.push({ field, stored, incoming: value, at: now });
       continue;

@@ -1,0 +1,30 @@
+{
+  "schema_version": "phase124-quota-gate-v1",
+  "phase": "124",
+  "measured_at": "2026-12-17T03:49:27.652Z",
+  "browse_search": {
+    "limit": 5000,
+    "count": 4930,
+    "remaining": 70,
+    "reset": "2026-12-17T08:00:00.000Z"
+  },
+  "browse_item_bulk": {
+    "limit": 5000,
+    "count": 0,
+    "remaining": 5000,
+    "reset": "2026-12-17T08:00:00.000Z",
+    "used": false,
+    "reason": "BULK_RETURNS_SHIPPING_GTIN_AFFILIATE_ONLY_AND_FIXED_NL_CONTEXT_NO_PRODUCT_IDENTITY_GAIN"
+  },
+  "safety_reserve_calls": 120,
+  "usable_search_budget": 0,
+  "live_search_allowed": false,
+  "decision": "NO_LIVE_SEARCH_QUOTA_BELOW_RESERVE",
+  "http_429_observed": false,
+  "blocked": false,
+  "marketplaces": [
+    "EBAY_NL",
+    "EBAY_DE"
+  ],
+  "campaign_id": "5339245312"
+}
