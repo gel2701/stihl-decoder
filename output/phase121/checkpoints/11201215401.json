@@ -1,0 +1,137 @@
+{
+  "part_number": "11201215401",
+  "planned_at": "2026-12-16T23:47:00.752Z",
+  "plan": [
+    "1120 121 5401",
+    "11201215401",
+    "STIHL 11201215401"
+  ],
+  "marketplaces": {
+    "EBAY_NL": {
+      "planned_queries": [
+        {
+          "query": "1120 121 5401",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-16T23:47:00.752Z",
+          "completed_at": "2026-12-16T23:47:01.640Z"
+        },
+        {
+          "query": "11201215401",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-16T23:47:01.640Z",
+          "completed_at": "2026-12-16T23:47:02.592Z"
+        },
+        {
+          "query": "STIHL 11201215401",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-16T23:47:02.592Z",
+          "completed_at": "2026-12-16T23:47:03.663Z"
+        }
+      ],
+      "answered_queries": [
+        "1120 121 5401",
+        "11201215401",
+        "STIHL 11201215401"
+      ],
+      "open_queries": 0,
+      "api_calls": 3,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-16T23:47:02.592Z"
+    },
+    "EBAY_DE": {
+      "planned_queries": [
+        {
+          "query": "1120 121 5401",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-16T23:47:03.663Z",
+          "completed_at": "2026-12-16T23:47:04.746Z"
+        },
+        {
+          "query": "11201215401",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-16T23:47:04.746Z",
+          "completed_at": "2026-12-16T23:47:05.756Z"
+        },
+        {
+          "query": "STIHL 11201215401",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-16T23:47:05.756Z",
+          "completed_at": "2026-12-16T23:47:06.809Z"
+        }
+      ],
+      "answered_queries": [
+        "1120 121 5401",
+        "11201215401",
+        "STIHL 11201215401"
+      ],
+      "open_queries": 0,
+      "api_calls": 3,
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 2
+      },
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-16T23:47:05.756Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "11201215401",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|236513767448|0",
+        "title": "GENUINE OEM STIHL VALVE JET 1120 121 5401 009 010 011 012 070 090 B19",
+        "mpn": "1115 121 5401, 11151215401",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_MPN",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11201215401",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|276842050009|0",
+        "title": "Stihl 1120 121 5401 Valve jet BOX3",
+        "mpn": "1115 121 5401",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_MPN",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-16T23:47:07.632Z"
+}

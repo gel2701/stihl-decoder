@@ -1,0 +1,1125 @@
+{
+  "schema_version": "phase121-ebay-batch-v1",
+  "phase": "121",
+  "batch_id": "batch_07",
+  "batch_number": 7,
+  "batch_size": 25,
+  "generated_at": "2026-12-16T23:48:31.502Z",
+  "parts_requested": 25,
+  "parts_processed": 25,
+  "api_calls_this_run": 150,
+  "api_http_requests": {
+    "total": 163,
+    "search": 150,
+    "get_item": 10,
+    "get_items": 0,
+    "oauth": 1,
+    "rate_limit": 2
+  },
+  "quota_before": {
+    "measured_at": "2026-12-16T23:45:58.680Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 1300,
+        "limit": 5000,
+        "remaining": 3700,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 1300,
+      "limit": 5000,
+      "remaining": 3700,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-17T08:00:00.000Z",
+    "error": null
+  },
+  "quota_after": {
+    "measured_at": "2026-12-16T23:48:31.155Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 1460,
+        "limit": 5000,
+        "remaining": 3540,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 1460,
+      "limit": 5000,
+      "remaining": 3540,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-17T08:00:00.000Z",
+    "error": null
+  },
+  "quota_remaining_before": 3700,
+  "quota_remaining_after": 3540,
+  "reused_existing_candidates": 1,
+  "reused_existing_active": 0,
+  "active_offers_this_batch": 2,
+  "active_parts_this_batch": 2,
+  "run_store": {
+    "path": "output/phase121/run_store.json",
+    "active_offers": 16,
+    "active_parts": 15,
+    "write": {
+      "written": 2,
+      "added": 2,
+      "updated": 0,
+      "preserved": 14,
+      "rejected": 0,
+      "conflicts": 0,
+      "metrics": {
+        "total": 16,
+        "active": 16
+      }
+    }
+  },
+  "part_results": [
+    {
+      "part_number": "42037901105",
+      "rank": 151,
+      "gsc_category": "C",
+      "part_description": "Handgreep-schaaldeel (binnen) 67 mm / 2 5/8\"",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42037901304",
+      "rank": 152,
+      "gsc_category": "C",
+      "part_description": "Bedieningshandgreep Ø 67 mm",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 4,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|168405499315|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Control Handle  New Original 4203 790 1304 OEM NEW",
+          "mpn": "",
+          "seller_name": "jaxsurplus",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|168528236818|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL - Spare Parts - 4203-790-1304 - CONTROL HANDLE W/CABLE ASSY",
+          "mpn": "",
+          "seller_name": "jaxsurplus",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42037908001",
+      "rank": 153,
+      "gsc_category": "C",
+      "part_description": "Rugkussen",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 14,
+      "active": 0,
+      "review": 13,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|336763499234|0",
+          "marketplace": "EBAY_NL",
+          "title": "2pcs for Black Backrest for BRSR 320 340 380 420 Series and Model 4203 790 8001",
+          "mpn": "",
+          "seller_name": "finebetter",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|407170636133|0",
+          "marketplace": "EBAY_NL",
+          "title": "2 pièces dossier noir pour BRSR 320 340 380 420 série et modèle 4203 790 8001",
+          "mpn": "",
+          "seller_name": "hpbaumarktde",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|900097927951|0",
+          "marketplace": "EBAY_NL",
+          "title": "Comfortable 2pcs Backrest for BRSR 320 340 380 420 Models 4203 790 8001",
+          "mpn": "",
+          "seller_name": "xunxistrong",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|206707180879|0",
+          "marketplace": "EBAY_NL",
+          "title": "Comfortable 2pcs Backrest for BRSR 320 340 380 420 Models 4203 790 8001",
+          "mpn": "",
+          "seller_name": "visionable2023",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|307148250513|0",
+          "marketplace": "EBAY_NL",
+          "title": "2pc Backrest for BRSR 320 340 380 420 4203 790 8001 Black Dimensions 20x15x10cm",
+          "mpn": "",
+          "seller_name": "withyoushopping",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|287547501297|0",
+          "marketplace": "EBAY_NL",
+          "title": "2pc Backrest for BRSR 320 340 380 420 4203 790 8001 Black Dimensions 20x15x10cm",
+          "mpn": "",
+          "seller_name": "justhere4you66",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|940098717120|0",
+          "marketplace": "EBAY_NL",
+          "title": "Comfortable 2pcs Backrest for BRSR 320 340 380 420 Models 4203 790 8001",
+          "mpn": "",
+          "seller_name": "rockydaykroushop",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|278417106331|0",
+          "marketplace": "EBAY_NL",
+          "title": "2 Dossiers pour BRSR 320 340 380 420 4203 790 8001 Dimensions 20x15x10cm",
+          "mpn": "",
+          "seller_name": "onecityhunter",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|800751799798|0",
+          "marketplace": "EBAY_NL",
+          "title": "2 Stück Rückenlehne für BRSR 320 340 380 420 4203 790 8001 schwarz Maße 20x1",
+          "mpn": "",
+          "seller_name": "sportslife87",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|298620277229|0",
+          "marketplace": "EBAY_NL",
+          "title": "2pcs Backrest for BRSR 320 340 380 420 Models 4203 790 8001 Black 20x15x10cm",
+          "mpn": "",
+          "seller_name": "enjoylifehere",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|298620277229|0",
+          "marketplace": "EBAY_DE",
+          "title": "2 Stück Rückenlehne für BRSR 320 340 380 420 Modelle 4203 790 8001 schwarz 20x15x10cm",
+          "mpn": "",
+          "seller_name": "enjoylifehere",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|800751799798|0",
+          "marketplace": "EBAY_DE",
+          "title": "2 Stück Rückenlehne für BRSR 320 340 380 420 4203 790 8001 schwarz Maße 20x1",
+          "mpn": "",
+          "seller_name": "sportslife87",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|298639483340|0",
+          "marketplace": "EBAY_DE",
+          "title": "2 Rückenlehnen schwarz für BRSR 320 340 380 420 4203 790 8001 Maße 20x15x10cm",
+          "mpn": "",
+          "seller_name": "enjoylifehere",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "91040038736",
+      "rank": 154,
+      "gsc_category": "C",
+      "part_description": "Zelftappende schroef IS-P4x16",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11250801620",
+      "rank": 155,
+      "gsc_category": "C",
+      "part_description": "Beschermkap",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 22,
+      "active": 0,
+      "review": 6,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|287656289769|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl  MS 034 - 036 Zylinderhaube1125 080 1620     # 3300",
+          "mpn": "",
+          "seller_name": "stihl-hobby24",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|178509787579|0",
+          "marketplace": "EBAY_NL",
+          "title": "Verkleidung Haube Original Stihl 034, 036, MS340, MS360 1125-080-1620 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|287301226100|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl  MS 034 - 036 Zylinderhaube 1125 080 1620    # 1175",
+          "mpn": "",
+          "seller_name": "stihl-hobby24",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|178509787579|0",
+          "marketplace": "EBAY_DE",
+          "title": "Verkleidung Haube Original Stihl 034, 036, MS340, MS360 1125-080-1620 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|287656289769|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl  MS 034 - 036 Zylinderhaube1125 080 1620     # 3300",
+          "mpn": "",
+          "seller_name": "stihl-hobby24",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|287301226100|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl  MS 034 - 036 Zylinderhaube 1125 080 1620    # 1175",
+          "mpn": "",
+          "seller_name": "stihl-hobby24",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|178509787579|0",
+          "marketplace": "EBAY_NL",
+          "title": "Verkleidung Haube Original Stihl 034, 036, MS340, MS360 1125-080-1620 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11251227402",
+      "rank": 156,
+      "gsc_category": "C",
+      "part_description": "Rondkopschroef",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 4,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42419671522",
+      "rank": 157,
+      "gsc_category": "C",
+      "part_description": "Typeplaatje Sh 86",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 3,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "90744772966",
+      "rank": 158,
+      "gsc_category": "C",
+      "part_description": "Zelftappende bolkopschroef Is P4x8",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 3,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "93950210760",
+      "rank": 159,
+      "gsc_category": "C",
+      "part_description": "Splitpen DIN 94-1,6x8",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 1,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11097902200",
+      "rank": 160,
+      "gsc_category": "C",
+      "part_description": "Handgreep",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 8,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11201215401",
+      "rank": 161,
+      "gsc_category": "C",
+      "part_description": "Ventielsproeier",
+      "status": "REJECT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 4,
+      "active": 0,
+      "review": 0,
+      "rejected": 2,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [
+        {
+          "item_id": "v1|236513767448|0",
+          "marketplace": "EBAY_NL",
+          "title": "GENUINE OEM STIHL VALVE JET 1120 121 5401 009 010 011 012 070 090 B19",
+          "mpn": "1115 121 5401, 11151215401",
+          "primary_reason": "CONFLICTING_MPN",
+          "reason_codes": [
+            "CONFLICTING_MPN",
+            "CONTRADICTORY_MATCH"
+          ]
+        },
+        {
+          "item_id": "v1|276842050009|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl 1120 121 5401 Valve jet BOX3",
+          "mpn": "1115 121 5401",
+          "primary_reason": "CONFLICTING_MPN",
+          "reason_codes": [
+            "CONFLICTING_MPN",
+            "CONTRADICTORY_MATCH"
+          ]
+        }
+      ],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11211210810",
+      "rank": 162,
+      "gsc_category": "C",
+      "part_description": "Einddeksel",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11211401907",
+      "rank": 163,
+      "gsc_category": "C",
+      "part_description": "Carburateurdeksel",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 5,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41307912000",
+      "rank": 164,
+      "gsc_category": "C",
+      "part_description": "Handgreepslang",
+      "status": "ACCEPT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 7,
+      "active": 1,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "41307912000",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|198682802676|0",
+          "title": "NOS Stihl Rubber Handle Grip Hose - 4130 791 2000",
+          "mpn": "",
+          "brand": "STIHL",
+          "seller_name": "stihl_usa",
+          "item_price": 11.23,
+          "currency": "EUR",
+          "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+          "affiliate_url": "https://www.ebay.nl/itm/198682802676?_skw=4130+791+2000&hash=item2e426af9f4%3Ag%3AZTwAAOSw%7ESFnEsA1&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiIacFhIHxQEoSHzugsvJc2%2F1i0MFf2mLee4xCXpgZFVg8xCRPDZjYkG9fUTs1%2Ft4VrM%2BaIG%2FhNs3Fzk2e7ax7Gp440EK6oKyS1gifDSi%2FGPxVj5aPMyT0j7mZJAZNg0eYBDeozRH9JRCp5yQckTXJBqwGxPNjUjYMITq9v7qZkciVpUJpTCqBLINwtOIGxLlPHi6KobATH8Zm1VrcSu7WA--pCQDc16AYDRmTVYlM3SW%2BLUuDm7Sf3eUn2oElAH%2Bmg1wT5BlsClfIvi173imYfj9XAPrqPCFSDkKeeMHskhxw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+          "ships_to_nl": true,
+          "source": "PHASE121_EBAY_SEARCH"
+        }
+      ],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41401223000",
+      "rank": 165,
+      "gsc_category": "C",
+      "part_description": "Veer",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41471822801",
+      "rank": 166,
+      "gsc_category": "C",
+      "part_description": "Hendel",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 19,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42820071017",
+      "rank": 167,
+      "gsc_category": "C",
+      "part_description": "Blaaspijpset Br 550",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 5,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42829671502",
+      "rank": 168,
+      "gsc_category": "C",
+      "part_description": "Typeplaatje Br 550",
+      "status": "ACCEPT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 5,
+      "active": 1,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "42829671502",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|352638681756|0",
+          "title": "NAME TAG FOR STIHL BR550 BLOWER # 4282 967 1502   --- UP 251",
+          "mpn": "4282 967 1502",
+          "brand": "STIHL",
+          "seller_name": "customchainsawparts",
+          "item_price": 11.19,
+          "currency": "EUR",
+          "match_type": "EXACT_MPN",
+          "affiliate_url": "https://www.ebay.nl/itm/352638681756?_skw=4282+967+1502&hash=item521ae7429c%3Ag%3A6vgAAOSwfY9crM4U&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+          "ships_to_nl": true,
+          "source": "PHASE121_EBAY_SEARCH"
+        }
+      ],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11221215604",
+      "rank": 169,
+      "gsc_category": "C",
+      "part_description": "Vaste sproeier 0.64",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 1,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11281215602",
+      "rank": 170,
+      "gsc_category": "C",
+      "part_description": "Vaste sproeier 0.70",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41341290905",
+      "rank": 171,
+      "gsc_category": "C",
+      "part_description": "Pakking",
+      "status": "NO_LISTING_FOUND",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 0,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42820071021",
+      "rank": 172,
+      "gsc_category": "C",
+      "part_description": "Filterhuisset",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 11,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42820300411",
+      "rank": 173,
+      "gsc_category": "C",
+      "part_description": "Krukas",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 1,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42821209701",
+      "rank": 174,
+      "gsc_category": "C",
+      "part_description": "Pompzuigerset",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42831209700",
+      "rank": 175,
+      "gsc_category": "C",
+      "part_description": "Pompzuigerset",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    }
+  ]
+}
