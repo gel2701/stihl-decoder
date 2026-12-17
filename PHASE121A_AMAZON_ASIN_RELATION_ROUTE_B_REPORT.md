@@ -112,3 +112,10 @@ Wat nu nodig is:
 2. **Merken titelbewijs voor de overgebleven 6.520 rijen (Agent 2 / bron):** de merk- en titelgaten zijn de grootste resterende blokkade; dit is geen releasekwestie.
 3. **Dagrun 17-12-2026 08:30Z (Agent 2):** de eerste run met Wave 10H staat nog open; die kan via de eBay-kant nieuwe eerste kooplinks opleveren en de nieuwe 500 kandidaatrijen aan Agent 1 leveren.
 4. **Render-dispatcher (eigenaar):** `EBAY_DAILY_DISPATCH_ENABLED=true` en `EBAY_DAILY_DISPATCH_TOKEN` blijven nodig voor autonome dispatch (B10).
+
+## 9. Release en productiecontrole na merge
+
+- PR: <https://github.com/gel2701/stihl-decoder/pull/427>; head `3898dfec16d23ee7e8efb1219d7ee532afa27274`; CI groen (10 checks: `quality-gate`, 6/6 `node-contract-shard`, `node-contract-tests`, `trust-audit`, `browser-e2e`, run `49939147498`).
+- Squash-merge op `main`: `0fa70a53be5ff83ed04ac83b6a9fece058fc6a74` (2026-12-17T00:17:44Z).
+- Render-deploy gecontroleerd: `/api/version` meldt `commit: 0fa70a53be5ff83ed04ac83b6a9fece058fc6a74`, `environment: production`, `deployed_at: 2026-12-17T00:19:41.438Z`.
+- Productie na deploy: Amazon ACTIVE 3.600 (NL 1.638 / DE 1.962), register 3.579, overlay 154, 0 afgekeurd; unieke koopbare onderdelen 7.563 (de 17 nieuwe eerste eBay-kooplinks komen van de parallelle Fase 121 van Agent 2, PR #426, squash `d15b0d4`; Amazon bleef 3.600); onderdeelpagina `/onderdeelnummer/11356401703/` HTTP 200.
