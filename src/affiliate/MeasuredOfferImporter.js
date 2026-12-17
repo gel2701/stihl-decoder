@@ -118,6 +118,26 @@ export function loadProductionMarketplaces(snapshot) {
 }
 
 /**
+ * Phase 123: per part, the delivery countries production can currently serve.
+ * A new offer for a missing country adds real visibility even when the part
+ * already has a buy link for the other country.
+ *
+ * @param {string|Object} snapshot
+ * @returns {Map<string, Set<'nl'|'de'>>}
+ */
+export function loadProductionDeliveryMarkets(snapshot) {
+  const doc = typeof snapshot === 'string' ? JSON.parse(fs.readFileSync(snapshot, 'utf8')) : snapshot;
+  const byPart = doc?.delivery_markets_by_part || {};
+  const map = new Map();
+  for (const [part, markets] of Object.entries(byPart)) {
+    const key = norm(part);
+    if (!key) continue;
+    map.set(key, new Set((Array.isArray(markets) ? markets : []).map((m) => String(m).toLowerCase())));
+  }
+  return map;
+}
+
+/**
  * Streams the committed archive once and keeps, per part, the best offer tier
  * per marketplace plus every ACTIVE offer key.
  *
@@ -250,6 +270,7 @@ export function classifyMeasuredOffer({
   productionParts,
   archiveIndex = { activeKeys: new Set(), tierByPartMarketplace: new Map() },
   productionMarketplaces = new Map(),
+  deliveryMarketplaces = new Map(),
   campaignId
 }) {
   const part = norm(measured?.part_number);
@@ -284,6 +305,18 @@ export function classifyMeasuredOffer({
     return { ...base, classification: IMPORT_CLASSIFICATIONS.NEEDS_EVIDENCE, reason: 'EXISTING_GATE_NOT_PASSED' };
   }
   if (productionParts.has(part)) {
+    // Phase 123: NL and DE are separate destination markets. An offer that
+    // proves delivery to a country production cannot serve yet is a new
+    // country-level buy link, not a duplicate of the other country's button.
+    const servedCountries = deliveryMarketplaces instanceof Map ? deliveryMarketplaces.get(part) : null;
+    if (servedCountries instanceof Set) {
+      if (canonical.ships_to_de === true && !servedCountries.has('de')) {
+        return { ...base, classification: IMPORT_CLASSIFICATIONS.PART_ALREADY_BUYABLE, reason: 'NEW_DELIVERY_MARKET_DE' };
+      }
+      if (canonical.ships_to_nl === true && !servedCountries.has('nl')) {
+        return { ...base, classification: IMPORT_CLASSIFICATIONS.PART_ALREADY_BUYABLE, reason: 'NEW_DELIVERY_MARKET_NL' };
+      }
+    }
     const slot = measureDisplaySlot({ part, offer: canonical, archiveIndex, productionMarketplaces });
     return { ...base, classification: IMPORT_CLASSIFICATIONS.PART_ALREADY_BUYABLE, reason: slot.reason };
   }
@@ -307,6 +340,7 @@ export function importMeasuredOffers(options = {}) {
   const measured = Array.isArray(options.measured) ? options.measured : [];
   const productionParts = loadProductionBuyableParts(options.productionSnapshot);
   const productionMarketplaces = loadProductionMarketplaces(options.productionSnapshot);
+  const deliveryMarketplaces = loadProductionDeliveryMarkets(options.productionSnapshot);
   const archiveIndex = buildArchiveDisplayIndex(options.archivePath);
   const archiveSummaryBefore = loadEbayStoreSummary(options.archivePath, { includeRows: false });
   const sourceRecords = collectSourceRecords(options.sourceStorePath, measured);
@@ -320,6 +354,7 @@ export function importMeasuredOffers(options = {}) {
       productionParts,
       archiveIndex,
       productionMarketplaces,
+      deliveryMarketplaces,
       campaignId
     });
   });

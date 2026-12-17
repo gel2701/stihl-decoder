@@ -1,0 +1,449 @@
+{
+  "part_number": "00000847000",
+  "phase123_group": "P1",
+  "planned_at": "2026-12-17T01:56:16.855Z",
+  "plan": [
+    "0000 084 7000"
+  ],
+  "marketplaces": {
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 084 7000",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T01:56:16.855Z",
+          "completed_at": "2026-12-17T01:56:17.437Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 084 7000"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 7,
+      "client_passed": 7,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T01:56:16.855Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 084 7000",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T01:56:17.437Z",
+          "completed_at": "2026-12-17T01:56:18.528Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 084 7000"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T01:56:17.437Z"
+    }
+  },
+  "candidates": {
+    "active": [
+      {
+        "part_number": "00000847000",
+        "marketplace": "EBAY_NL",
+        "marketplaceId": "EBAY_NL",
+        "vendor": "ALL",
+        "decision": "ACCEPT",
+        "status": "ACTIVE",
+        "match_type": "EXACT_MPN",
+        "match_basis": "MPN_EXACT",
+        "item_id": "v1|187754393047|0",
+        "title": "STIHL Slotted Nut MS661 MS661R MS661C-M MS661C-MR 0000-084-7000 Genuine OEM",
+        "mpn": "0000-084-7000 00000847000 0000 084 7000",
+        "brand": "STIHL",
+        "manufacturer": "",
+        "gtin": null,
+        "seller_name": "qualitytools4sale",
+        "price": 6.58,
+        "item_price": 6.58,
+        "currency": "EUR",
+        "shipping_cost": 23.73,
+        "shipping_cost_nl": 23.73,
+        "shipping_cost_de": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T01:56:18.890Z",
+          "delivery_country": "NL",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-17T01:56:18.890Z",
+          "destinations": [
+            "NL"
+          ],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-17T01:56:18.890Z"
+            }
+          ],
+          "status_source": "ITEM_SHIPPING_OPTIONS"
+        },
+        "shipping_evidence_de": {
+          "checked_at": "2026-12-17T01:56:18.890Z",
+          "delivery_country": "DE",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-17T01:56:17.437Z",
+          "destinations": [
+            "NL"
+          ],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_NL",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T01:56:17.437Z",
+            "item_count": 7,
+            "queries": [
+              "0000 084 7000"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T01:56:17.437Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "last_shipping_verified_de": null,
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+        "shipping_nl_evidence": {
+          "checked_at": "2026-12-17T01:56:18.890Z",
+          "delivery_country": "NL",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-17T01:56:18.890Z",
+          "destinations": [
+            "NL"
+          ],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-17T01:56:18.890Z"
+            }
+          ],
+          "status_source": "ITEM_SHIPPING_OPTIONS"
+        },
+        "shipping_de_evidence": {
+          "checked_at": "2026-12-17T01:56:18.890Z",
+          "delivery_country": "DE",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-17T01:56:17.437Z",
+          "destinations": [
+            "NL"
+          ],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_NL",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T01:56:17.437Z",
+            "item_count": 7,
+            "queries": [
+              "0000 084 7000"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T01:56:17.437Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "shipping_destinations_nl": [
+          "NL"
+        ],
+        "shipping_nl_publishable": true,
+        "shipping_de_publishable": false,
+        "condition": "New",
+        "item_url": "https://www.ebay.nl/itm/187754393047?_skw=0000+084+7000&hash=item2bb708add7%3Ag%3AEnMAAeSwShZpHOmB&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLNOfyjUv6d16knfc%2FOTclz%2BdZgI%2FByH%2FpTVgGKAorWIqZYYWplWEYhVlav65QFTyO5hdemVdzkeyY2wp9YjJjgCFUO66WlRHLvI5ej1Ew6BDnrOb8x7Rd0m%2F9XW4N%2F0ys0vxck9Vwk7W2t48JkLJ1KWqs48YwXNozoMXln0lGY1DLnZ9iecWyDX6EgavCBckI2q6bH1QSlojzKd2oJr7LOwVlY%2FaoRZO5BscAZJrG75rFjI3Tg9QiFiMvndlbz1As%2FZtOnnxn7yDufu3cCCjHhdvglHbfmtC3rqW%2Burbyxcw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.nl/itm/187754393047?_skw=0000+084+7000&hash=item2bb708add7%3Ag%3AEnMAAeSwShZpHOmB&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLNOfyjUv6d16knfc%2FOTclz%2BdZgI%2FByH%2FpTVgGKAorWIqZYYWplWEYhVlav65QFTyO5hdemVdzkeyY2wp9YjJjgCFUO66WlRHLvI5ej1Ew6BDnrOb8x7Rd0m%2F9XW4N%2F0ys0vxck9Vwk7W2t48JkLJ1KWqs48YwXNozoMXln0lGY1DLnZ9iecWyDX6EgavCBckI2q6bH1QSlojzKd2oJr7LOwVlY%2FaoRZO5BscAZJrG75rFjI3Tg9QiFiMvndlbz1As%2FZtOnnxn7yDufu3cCCjHhdvglHbfmtC3rqW%2Burbyxcw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.nl/itm/187754393047?_skw=0000+084+7000&hash=item2bb708add7%3Ag%3AEnMAAeSwShZpHOmB&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLNOfyjUv6d16knfc%2FOTclz%2BdZgI%2FByH%2FpTVgGKAorWIqZYYWplWEYhVlav65QFTyO5hdemVdzkeyY2wp9YjJjgCFUO66WlRHLvI5ej1Ew6BDnrOb8x7Rd0m%2F9XW4N%2F0ys0vxck9Vwk7W2t48JkLJ1KWqs48YwXNozoMXln0lGY1DLnZ9iecWyDX6EgavCBckI2q6bH1QSlojzKd2oJr7LOwVlY%2FaoRZO5BscAZJrG75rFjI3Tg9QiFiMvndlbz1As%2FZtOnnxn7yDufu3cCCjHhdvglHbfmtC3rqW%2Burbyxcw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "EXACT_MPN",
+            "corroboration": [
+              {
+                "source": "LISTING_MPN",
+                "detail": "0000-084-7000 00000847000 0000 084 7000",
+                "matched": [
+                  "00000847000"
+                ]
+              }
+            ],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T01:56:18.890Z",
+            "delivery_country": "NL",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-17T01:56:18.890Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-17T01:56:18.890Z"
+              }
+            ],
+            "status_source": "ITEM_SHIPPING_OPTIONS"
+          },
+          "shipping_de": {
+            "checked_at": "2026-12-17T01:56:18.890Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-17T01:56:17.437Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T01:56:17.437Z",
+              "item_count": 7,
+              "queries": [
+                "0000 084 7000"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_NL",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-17T01:56:17.437Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [],
+        "checked_at": "2026-12-17T01:56:18.890Z",
+        "validation_confidence": 0.98,
+        "enrichment": "GET_ITEM"
+      }
+    ],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "00000847000",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|171325331663|475597077058",
+        "title": "NGK Spark Plug for STIHL 08S up to MS340 Chainsaw Models [#00004007000]",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_TITLE_PART_NUMBER",
+        "reason_codes": [
+          "CONFLICTING_TITLE_PART_NUMBER",
+          "CONTRADICTORY_MATCH",
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00000847000",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|206735103285|0",
+        "title": "FEBI BREMSSCHEIBEN + BELÄGE passend für HYUNDAI i30 GD Limo Kombi VORNE + HINTEN",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00000847000",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|406595366370|0",
+        "title": "ZIMMERMANN BREMSSCHEIBEN+BELÄGE VORNE+HINTEN passend für HYUNDAI i30 GD",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00000847000",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|127844702635|0",
+        "title": "OEM STIHL MS211 Chainsaw Clutch Parts",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00000847000",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|405822898682|0",
+        "title": "ZIMMERMANN BREMSSCHEIBEN + BELÄGE VORNE + HINTEN passend für KIA PRO / CEED JD",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00000847000",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|317448748805|0",
+        "title": "FEBI BREMSSCHEIBEN + BELÄGE VORNE + HINTEN passend für HYUNDAI i30 GD Limo Kombi",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00000847000",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|177411150819|477074701932",
+        "title": "Zündkerze NGK für STIHL 08S bis MS340 Motorsägenmodelle [#00004007000]",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_TITLE_PART_NUMBER",
+        "reason_codes": [
+          "CONFLICTING_TITLE_PART_NUMBER",
+          "CONTRADICTORY_MATCH",
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00000847000",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|405822898682|0",
+        "title": "ZIMMERMANN BREMSSCHEIBEN + BELÄGE VORNE + HINTEN passend für KIA PRO / CEED JD",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "ACCEPT",
+  "mode": "exact",
+  "updated_at": "2026-12-17T01:56:18.891Z"
+}

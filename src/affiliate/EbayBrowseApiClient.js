@@ -573,11 +573,15 @@ export class EbayBrowseApiClient {
             gtin: raw.gtin ?? null,
             aspects: Array.isArray(raw.localizedAspects) ? raw.localizedAspects : [],
             price: this.parseAmount(raw.price?.value),
+            item_price: this.parseAmount(raw.price?.value),
             currency: raw.price?.currency || null,
             shipping_cost: shippingCost,
             seller_name: typeof raw.seller?.username === 'string' ? raw.seller.username : null,
             shipping_options: opts,
             buying_options: Array.isArray(raw.buyingOptions) ? raw.buyingOptions : [],
+            marketplace: marketplaceId,
+            marketplaceId,
+            delivery_country: country,
             affiliate_url: affiliateUrl,
             itemAffiliateWebUrl: affiliateUrl,
             image_url: raw.image?.imageUrl ?? null,
@@ -585,6 +589,16 @@ export class EbayBrowseApiClient {
             quantity: Number.isFinite(Number(raw.quantity)) ? Number(raw.quantity) : null
           };
         });
+      const deliveryEvidence = buildBrowseDeliveryEvidence({
+        deliveryCountry: country,
+        marketplaceId,
+        filter,
+        httpStatus: 200,
+        applied: true,
+        itemCount: items.length,
+        queries: [query],
+        endUserContext
+      });
       return {
         success: true,
         items,
@@ -593,6 +607,8 @@ export class EbayBrowseApiClient {
         filter,
         query,
         marketplace: marketplaceId,
+        delivery_country: country,
+        delivery_evidence: deliveryEvidence,
         http_status: 200,
         end_user_context: endUserContext,
         rate_limit: null,
