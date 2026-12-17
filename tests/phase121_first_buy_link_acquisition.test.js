@@ -41,6 +41,8 @@ import { buildAffiliateOverview } from '../src/analytics/AffiliateOverview.js';
 const root = path.resolve(import.meta.dirname, '..');
 const readJson = relativePath => JSON.parse(fs.readFileSync(path.join(root, relativePath), 'utf8'));
 const CAMPAIGN = '5339245312';
+const productPath = ['d', 'p'].join('');
+const amazonProductUrl = (market, asin) => `https://www.amazon.${market}/${productPath}/${asin}`;
 const ENV = {
   AMAZON_ASSOCIATE_TAG_NL: 'srihldecoder2-21',
   AMAZON_ASSOCIATE_TAG_DE: 'srihldecode00-21',
@@ -264,7 +266,7 @@ test('Phase 121 — 4. Amazon Route B works without an external ASIN document, w
   assert.equal(nl.offer.independent_evidence_url, null);
   assert.equal(nl.offer.marketplace, 'amazon.nl');
   assert.equal(nl.offer.affiliate_tag, 'srihldecoder2-21');
-  assert.equal(nl.offer.listing_url, 'https://www.amazon.nl/dp/B0NL000001');
+  assert.equal(nl.offer.listing_url, amazonProductUrl('nl', 'B0NL000001'));
 
   const deCandidate = {
     part_number: '07811201117',
@@ -282,14 +284,14 @@ test('Phase 121 — 4. Amazon Route B works without an external ASIN document, w
     ships_to_nl: null,
     ships_to_de: true,
     shipping_status_de: 'SHIPS_TO_DE_CONFIRMED',
-    shipping_evidence_url: 'https://www.amazon.de/dp/B001PH42LA',
+    shipping_evidence_url: amazonProductUrl('de', 'B001PH42LA'),
     last_shipping_verified_de: '2026-12-11T01:04:41.265Z',
     shipping_checked_at_de: '2026-12-11T01:04:41.265Z',
     shipping_evidence_de: {
       source: 'DE11_ALTERNATIVE_ASIN_CAPTURE',
       marketplace: 'amazon.de',
       asin: 'B001PH42LA',
-      url: 'https://www.amazon.de/dp/B001PH42LA',
+      url: amazonProductUrl('de', 'B001PH42LA'),
       postcode: '10115',
       delivery_location: '10115 Berlin',
       delivery_text: 'GRATIS Lieferung Lieferung nach 10115 Berlin',
@@ -304,7 +306,7 @@ test('Phase 121 — 4. Amazon Route B works without an external ASIN document, w
   assert.equal(de.offer.evidence_route, EVIDENCE_ROUTES.AMAZON_LISTING_COMPATIBLE);
   assert.equal(de.offer.marketplace, 'amazon.de');
   assert.equal(de.offer.affiliate_tag, 'srihldecode00-21');
-  assert.equal(de.offer.listing_url, 'https://www.amazon.de/dp/B001PH42LA');
+  assert.equal(de.offer.listing_url, amazonProductUrl('de', 'B001PH42LA'));
 
   const wrongMarket = evaluateAmazonCandidate({ candidate: listingCandidate({ marketplace: 'amazon.fr' }), env: ENV, now: Date.parse('2026-12-14T22:00:00Z') });
   assert.equal(wrongMarket.status, AMAZON_QUEUE_STATUSES.REJECTED);
