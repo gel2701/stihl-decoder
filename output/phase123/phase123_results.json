@@ -1,7 +1,7 @@
 {
   "schema_version": "phase123-ebay-nl-de-wave3-v1",
   "phase": "123",
-  "generated_at": "2026-12-17T02:30:50.465Z",
+  "generated_at": "2026-12-17T02:40:02.730Z",
   "baseline": {
     "production_commit": "9c17893b6fb48a637de4295b24630a724fc5e9e1",
     "snapshot_generated_at": "2026-12-17T01:47:04.440Z",
@@ -292,8 +292,8 @@
       "de_only_count": 13,
       "neither_count": 10863
     },
-    "coverage_after_source": "projected_from_archive",
-    "amazon_unchanged": null,
+    "coverage_after_source": "production_snapshot",
+    "amazon_unchanged": true,
     "archive": {
       "active_before": 11128,
       "active_after": 11166,
@@ -307,8 +307,29 @@
       "applied": false,
       "reason": "NO_ACTIVE_UPGRADES"
     },
-    "production_verification": null,
-    "snapshot_after": null,
+    "production_verification": {
+      "checked": 38,
+      "passed": 38,
+      "failed": 0,
+      "nl_pages_checked": 38,
+      "de_pages_checked": 38,
+      "nl_expected_visible": 23,
+      "de_expected_visible": 16
+    },
+    "snapshot_after": {
+      "generated_at": "2026-12-17T02:39:41.520Z",
+      "unique_parts_count": 7617,
+      "nl_unique_parts_count": 7604,
+      "de_unique_parts_count": 3772,
+      "both_markets_parts_count": 3759,
+      "nl_only_parts_count": 3845,
+      "de_only_parts_count": 13,
+      "ebay_active_offers_count": 13734,
+      "ebay_active_parts_count": 6145,
+      "amazon_active_offers_count": 3600,
+      "amazon_active_parts_count": 2180,
+      "active_offers_total": 17334
+    },
     "model_coverage": {
       "new_parts": [
         "00000071043",
@@ -681,7 +702,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": true,
       "first_combined_buy_opportunity": true,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00000071043",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|155252758883|0",
+        "ships_to_nl": false,
+        "ships_to_de": true,
+        "first_nl": false,
+        "first_de": true,
+        "new_part": true,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00000071043/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": false,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00000071043/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 1,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": true,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "de"
+          ],
+          "marketplace_present": true,
+          "expected_nl": false,
+          "expected_de": true,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:44.933Z"
+      },
       "commercial_priority": {
         "group": "P0",
         "label": "P0 — In geen van beide landen koopbaar",
@@ -865,7 +936,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": true,
       "first_combined_buy_opportunity": true,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00000071044",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|375691859493|0",
+        "ships_to_nl": false,
+        "ships_to_de": true,
+        "first_nl": false,
+        "first_de": true,
+        "new_part": true,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00000071044/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": false,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00000071044/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 1,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": true,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "de"
+          ],
+          "marketplace_present": true,
+          "expected_nl": false,
+          "expected_de": true,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:45.249Z"
+      },
       "commercial_priority": {
         "group": "P0",
         "label": "P0 — In geen van beide landen koopbaar",
@@ -1063,7 +1184,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": false,
       "first_combined_buy_opportunity": false,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00000073600",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|177799363275|0",
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "first_nl": false,
+        "first_de": false,
+        "new_part": false,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00000073600/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 2,
+          "shipping_badge_visible": true,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00000073600/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "nl"
+          ],
+          "marketplace_present": true,
+          "expected_nl": true,
+          "expected_de": false,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:48.258Z"
+      },
       "commercial_priority": {
         "group": "P1",
         "label": "P1 — Wel NL, niet DE",
@@ -1158,7 +1329,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": true,
       "first_combined_buy_opportunity": true,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00000820413",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|165584231719|0",
+        "ships_to_nl": false,
+        "ships_to_de": true,
+        "first_nl": false,
+        "first_de": true,
+        "new_part": true,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00000820413/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": false,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00000820413/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 1,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": true,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "de"
+          ],
+          "marketplace_present": true,
+          "expected_nl": false,
+          "expected_de": true,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:45.476Z"
+      },
       "commercial_priority": {
         "group": "P0",
         "label": "P0 — In geen van beide landen koopbaar",
@@ -1584,7 +1805,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": false,
       "first_combined_buy_opportunity": false,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00001205104",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|187764091122|0",
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "first_nl": false,
+        "first_de": false,
+        "new_part": false,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00001205104/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 2,
+          "shipping_badge_visible": true,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00001205104/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "nl"
+          ],
+          "marketplace_present": true,
+          "expected_nl": true,
+          "expected_de": false,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:48.476Z"
+      },
       "commercial_priority": {
         "group": "P1",
         "label": "P1 — Wel NL, niet DE",
@@ -1857,7 +2128,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": true,
       "first_combined_buy_opportunity": true,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00001212300",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|165856304370|0",
+        "ships_to_nl": false,
+        "ships_to_de": true,
+        "first_nl": false,
+        "first_de": true,
+        "new_part": true,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00001212300/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": false,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00001212300/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 1,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": true,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "de"
+          ],
+          "marketplace_present": true,
+          "expected_nl": false,
+          "expected_de": true,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:45.708Z"
+      },
       "commercial_priority": {
         "group": "P0",
         "label": "P0 — In geen van beide landen koopbaar",
@@ -2165,7 +2486,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": false,
       "first_combined_buy_opportunity": false,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00001212702",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|389345331969|0",
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "first_nl": false,
+        "first_de": false,
+        "new_part": false,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00001212702/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 2,
+          "shipping_badge_visible": true,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00001212702/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "nl"
+          ],
+          "marketplace_present": true,
+          "expected_nl": true,
+          "expected_de": false,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:48.678Z"
+      },
       "commercial_priority": {
         "group": "P1",
         "label": "P1 — Wel NL, niet DE",
@@ -2628,7 +2999,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": false,
       "first_combined_buy_opportunity": false,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00001303307",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|275946273132|0",
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "first_nl": false,
+        "first_de": false,
+        "new_part": false,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00001303307/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 2,
+          "shipping_badge_visible": true,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00001303307/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "nl"
+          ],
+          "marketplace_present": true,
+          "expected_nl": true,
+          "expected_de": false,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:48.924Z"
+      },
       "commercial_priority": {
         "group": "P1",
         "label": "P1 — Wel NL, niet DE",
@@ -2723,7 +3144,58 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": true,
       "first_combined_buy_opportunity": false,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00001414900",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|376025541576|0",
+        "ships_to_nl": false,
+        "ships_to_de": true,
+        "first_nl": false,
+        "first_de": true,
+        "new_part": false,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00001414900/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 2,
+          "shipping_badge_visible": true,
+          "campaign_present": true,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00001414900/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 1,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": true,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "nl",
+            "de"
+          ],
+          "marketplace_present": true,
+          "expected_nl": false,
+          "expected_de": true,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:49.112Z"
+      },
       "commercial_priority": {
         "group": "P1",
         "label": "P1 — Wel NL, niet DE",
@@ -3956,7 +4428,58 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": true,
       "first_combined_buy_opportunity": false,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00001903421",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|306099451117|0",
+        "ships_to_nl": true,
+        "ships_to_de": true,
+        "first_nl": false,
+        "first_de": true,
+        "new_part": false,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00001903421/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 2,
+          "shipping_badge_visible": true,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00001903421/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 1,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": true,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "nl",
+            "de"
+          ],
+          "marketplace_present": true,
+          "expected_nl": true,
+          "expected_de": true,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:49.343Z"
+      },
       "commercial_priority": {
         "group": "P1",
         "label": "P1 — Wel NL, niet DE",
@@ -4053,7 +4576,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": true,
       "first_combined_buy_opportunity": true,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00001903501",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|376025542442|0",
+        "ships_to_nl": false,
+        "ships_to_de": true,
+        "first_nl": false,
+        "first_de": true,
+        "new_part": true,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00001903501/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": false,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00001903501/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 1,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": true,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "de"
+          ],
+          "marketplace_present": true,
+          "expected_nl": false,
+          "expected_de": true,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:46.158Z"
+      },
       "commercial_priority": {
         "group": "P0",
         "label": "P0 — In geen van beide landen koopbaar",
@@ -5879,7 +6452,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": false,
       "first_combined_buy_opportunity": false,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00003503521",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|185505048088|0",
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "first_nl": false,
+        "first_de": false,
+        "new_part": false,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00003503521/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 2,
+          "shipping_badge_visible": true,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00003503521/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "nl"
+          ],
+          "marketplace_present": true,
+          "expected_nl": true,
+          "expected_de": false,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:49.608Z"
+      },
       "commercial_priority": {
         "group": "P1",
         "label": "P1 — Wel NL, niet DE",
@@ -6781,7 +7404,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": false,
       "first_combined_buy_opportunity": false,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00003503522",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|185783914804|0",
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "first_nl": false,
+        "first_de": false,
+        "new_part": false,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00003503522/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 2,
+          "shipping_badge_visible": true,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00003503522/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "nl"
+          ],
+          "marketplace_present": true,
+          "expected_nl": true,
+          "expected_de": false,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:49.852Z"
+      },
       "commercial_priority": {
         "group": "P1",
         "label": "P1 — Wel NL, niet DE",
@@ -7068,7 +7741,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": false,
       "first_combined_buy_opportunity": false,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00003503523",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|227504797073|0",
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "first_nl": false,
+        "first_de": false,
+        "new_part": false,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00003503523/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 2,
+          "shipping_badge_visible": true,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00003503523/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "nl"
+          ],
+          "marketplace_present": true,
+          "expected_nl": true,
+          "expected_de": false,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:50.050Z"
+      },
       "commercial_priority": {
         "group": "P1",
         "label": "P1 — Wel NL, niet DE",
@@ -7255,7 +7978,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": false,
       "first_combined_buy_opportunity": false,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00003505812",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|117493530704|0",
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "first_nl": false,
+        "first_de": false,
+        "new_part": false,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00003505812/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 2,
+          "shipping_badge_visible": true,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00003505812/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "nl"
+          ],
+          "marketplace_present": true,
+          "expected_nl": true,
+          "expected_de": false,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:50.289Z"
+      },
       "commercial_priority": {
         "group": "P1",
         "label": "P1 — Wel NL, niet DE",
@@ -8064,7 +8837,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": true,
       "first_combined_buy_opportunity": true,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00003581808",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|356117206925|0",
+        "ships_to_nl": false,
+        "ships_to_de": true,
+        "first_nl": false,
+        "first_de": true,
+        "new_part": true,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00003581808/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": false,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00003581808/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 1,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": true,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "de"
+          ],
+          "marketplace_present": true,
+          "expected_nl": false,
+          "expected_de": true,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:46.401Z"
+      },
       "commercial_priority": {
         "group": "P0",
         "label": "P0 — In geen van beide landen koopbaar",
@@ -8264,7 +9087,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": false,
       "first_combined_buy_opportunity": false,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00003591201",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|236520566407|0",
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "first_nl": false,
+        "first_de": false,
+        "new_part": false,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00003591201/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 2,
+          "shipping_badge_visible": true,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00003591201/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "nl"
+          ],
+          "marketplace_present": true,
+          "expected_nl": true,
+          "expected_de": false,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:50.514Z"
+      },
       "commercial_priority": {
         "group": "P1",
         "label": "P1 — Wel NL, niet DE",
@@ -8725,7 +9598,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": false,
       "first_combined_buy_opportunity": false,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00003591210",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|186787684185|0",
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "first_nl": false,
+        "first_de": false,
+        "new_part": false,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00003591210/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 2,
+          "shipping_badge_visible": true,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00003591210/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "nl"
+          ],
+          "marketplace_present": true,
+          "expected_nl": true,
+          "expected_de": false,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:50.709Z"
+      },
       "commercial_priority": {
         "group": "P1",
         "label": "P1 — Wel NL, niet DE",
@@ -9269,7 +10192,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": true,
       "first_combined_buy_opportunity": true,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00004308101",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|375691861955|0",
+        "ships_to_nl": false,
+        "ships_to_de": true,
+        "first_nl": false,
+        "first_de": true,
+        "new_part": true,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00004308101/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": false,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00004308101/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 1,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": true,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "de"
+          ],
+          "marketplace_present": true,
+          "expected_nl": false,
+          "expected_de": true,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:46.675Z"
+      },
       "commercial_priority": {
         "group": "P0",
         "label": "P0 — In geen van beide landen koopbaar",
@@ -9366,7 +10339,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": true,
       "first_combined_buy_opportunity": true,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00006051015",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|375691862216|0",
+        "ships_to_nl": false,
+        "ships_to_de": true,
+        "first_nl": false,
+        "first_de": true,
+        "new_part": true,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00006051015/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": false,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00006051015/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 1,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": true,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "de"
+          ],
+          "marketplace_present": true,
+          "expected_nl": false,
+          "expected_de": true,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:46.882Z"
+      },
       "commercial_priority": {
         "group": "P0",
         "label": "P0 — In geen van beide landen koopbaar",
@@ -9463,7 +10486,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": true,
       "first_combined_buy_opportunity": true,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00006300500",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|376025543917|0",
+        "ships_to_nl": false,
+        "ships_to_de": true,
+        "first_nl": false,
+        "first_de": true,
+        "new_part": true,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00006300500/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": false,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00006300500/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 1,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": true,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "de"
+          ],
+          "marketplace_present": true,
+          "expected_nl": false,
+          "expected_de": true,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:47.125Z"
+      },
       "commercial_priority": {
         "group": "P0",
         "label": "P0 — In geen van beide landen koopbaar",
@@ -11360,7 +12433,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": false,
       "first_combined_buy_opportunity": false,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00006421152",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|276197730425|0",
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "first_nl": false,
+        "first_de": false,
+        "new_part": false,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00006421152/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 2,
+          "shipping_badge_visible": true,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00006421152/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "nl"
+          ],
+          "marketplace_present": true,
+          "expected_nl": true,
+          "expected_de": false,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:50.901Z"
+      },
       "commercial_priority": {
         "group": "P1",
         "label": "P1 — Wel NL, niet DE",
@@ -11997,7 +13120,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": false,
       "first_combined_buy_opportunity": false,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00006421206",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|227031891922|0",
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "first_nl": false,
+        "first_de": false,
+        "new_part": false,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00006421206/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 2,
+          "shipping_badge_visible": true,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00006421206/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "nl"
+          ],
+          "marketplace_present": true,
+          "expected_nl": true,
+          "expected_de": false,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:51.133Z"
+      },
       "commercial_priority": {
         "group": "P1",
         "label": "P1 — Wel NL, niet DE",
@@ -13357,7 +14530,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": false,
       "first_combined_buy_opportunity": false,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00006642402",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|313046406175|0",
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "first_nl": false,
+        "first_de": false,
+        "new_part": false,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00006642402/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 2,
+          "shipping_badge_visible": true,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00006642402/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "nl"
+          ],
+          "marketplace_present": true,
+          "expected_nl": true,
+          "expected_de": false,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:51.328Z"
+      },
       "commercial_priority": {
         "group": "P1",
         "label": "P1 — Wel NL, niet DE",
@@ -13729,7 +14952,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": false,
       "first_combined_buy_opportunity": false,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00006642404",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|227480151410|0",
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "first_nl": false,
+        "first_de": false,
+        "new_part": false,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00006642404/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 2,
+          "shipping_badge_visible": true,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00006642404/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "nl"
+          ],
+          "marketplace_present": true,
+          "expected_nl": true,
+          "expected_de": false,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:51.532Z"
+      },
       "commercial_priority": {
         "group": "P1",
         "label": "P1 — Wel NL, niet DE",
@@ -15718,7 +16991,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": true,
       "first_combined_buy_opportunity": true,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00006701700",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|356737534671|0",
+        "ships_to_nl": false,
+        "ships_to_de": true,
+        "first_nl": false,
+        "first_de": true,
+        "new_part": true,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00006701700/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": false,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00006701700/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 1,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": true,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "de"
+          ],
+          "marketplace_present": true,
+          "expected_nl": false,
+          "expected_de": true,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:47.331Z"
+      },
       "commercial_priority": {
         "group": "P0",
         "label": "P0 — In geen van beide landen koopbaar",
@@ -16602,7 +17925,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": false,
       "first_combined_buy_opportunity": false,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00006792000",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|227449497369|0",
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "first_nl": false,
+        "first_de": false,
+        "new_part": false,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00006792000/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 2,
+          "shipping_badge_visible": true,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00006792000/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "nl"
+          ],
+          "marketplace_present": true,
+          "expected_nl": true,
+          "expected_de": false,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:51.721Z"
+      },
       "commercial_priority": {
         "group": "P1",
         "label": "P1 — Wel NL, niet DE",
@@ -16789,7 +18162,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": false,
       "first_combined_buy_opportunity": false,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00007000415",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|136504362626|0",
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "first_nl": false,
+        "first_de": false,
+        "new_part": false,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00007000415/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 2,
+          "shipping_badge_visible": true,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00007000415/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "nl"
+          ],
+          "marketplace_present": true,
+          "expected_nl": true,
+          "expected_de": false,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:52.332Z"
+      },
       "commercial_priority": {
         "group": "P1",
         "label": "P1 — Wel NL, niet DE",
@@ -17080,7 +18503,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": true,
       "first_combined_buy_opportunity": true,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00007000425",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|357648104676|0",
+        "ships_to_nl": false,
+        "ships_to_de": true,
+        "first_nl": false,
+        "first_de": true,
+        "new_part": true,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00007000425/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": false,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00007000425/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 1,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": true,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "de"
+          ],
+          "marketplace_present": true,
+          "expected_nl": false,
+          "expected_de": true,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:47.599Z"
+      },
       "commercial_priority": {
         "group": "P0",
         "label": "P0 — In geen van beide landen koopbaar",
@@ -17177,7 +18650,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": true,
       "first_combined_buy_opportunity": true,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00007013600",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|375691863262|0",
+        "ships_to_nl": false,
+        "ships_to_de": true,
+        "first_nl": false,
+        "first_de": true,
+        "new_part": true,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00007013600/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": false,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00007013600/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 1,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": true,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "de"
+          ],
+          "marketplace_present": true,
+          "expected_nl": false,
+          "expected_de": true,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:47.812Z"
+      },
       "commercial_priority": {
         "group": "P0",
         "label": "P0 — In geen van beide landen koopbaar",
@@ -17274,7 +18797,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": true,
       "first_combined_buy_opportunity": true,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00007033101",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|375691863324|0",
+        "ships_to_nl": false,
+        "ships_to_de": true,
+        "first_nl": false,
+        "first_de": true,
+        "new_part": true,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00007033101/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": false,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00007033101/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 1,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": true,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "de"
+          ],
+          "marketplace_present": true,
+          "expected_nl": false,
+          "expected_de": true,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:48.026Z"
+      },
       "commercial_priority": {
         "group": "P0",
         "label": "P0 — In geen van beide landen koopbaar",
@@ -17830,7 +19403,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": false,
       "first_combined_buy_opportunity": false,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00007107102",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|276159971219|0",
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "first_nl": false,
+        "first_de": false,
+        "new_part": false,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00007107102/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 2,
+          "shipping_badge_visible": true,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00007107102/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "nl"
+          ],
+          "marketplace_present": true,
+          "expected_nl": true,
+          "expected_de": false,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:52.535Z"
+      },
       "commercial_priority": {
         "group": "P1",
         "label": "P1 — Wel NL, niet DE",
@@ -18028,7 +19651,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": false,
       "first_combined_buy_opportunity": false,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00007112502",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|227480152361|0",
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "first_nl": false,
+        "first_de": false,
+        "new_part": false,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00007112502/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 2,
+          "shipping_badge_visible": true,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00007112502/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "nl"
+          ],
+          "marketplace_present": true,
+          "expected_nl": true,
+          "expected_de": false,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:52.756Z"
+      },
       "commercial_priority": {
         "group": "P1",
         "label": "P1 — Wel NL, niet DE",
@@ -18669,7 +20342,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": false,
       "first_combined_buy_opportunity": false,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00007603811",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|117493530776|0",
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "first_nl": false,
+        "first_de": false,
+        "new_part": false,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00007603811/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 2,
+          "shipping_badge_visible": true,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00007603811/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "nl"
+          ],
+          "marketplace_present": true,
+          "expected_nl": true,
+          "expected_de": false,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:52.938Z"
+      },
       "commercial_priority": {
         "group": "P1",
         "label": "P1 — Wel NL, niet DE",
@@ -19040,7 +20763,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": false,
       "first_combined_buy_opportunity": false,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00007908600",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|186966288980|0",
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "first_nl": false,
+        "first_de": false,
+        "new_part": false,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00007908600/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 2,
+          "shipping_badge_visible": true,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00007908600/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "nl"
+          ],
+          "marketplace_present": true,
+          "expected_nl": true,
+          "expected_de": false,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:53.133Z"
+      },
       "commercial_priority": {
         "group": "P1",
         "label": "P1 — Wel NL, niet DE",
@@ -21311,7 +23084,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": false,
       "first_combined_buy_opportunity": false,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00007926600",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|960251197012|0",
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "first_nl": false,
+        "first_de": false,
+        "new_part": false,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00007926600/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 2,
+          "shipping_badge_visible": true,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00007926600/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "nl"
+          ],
+          "marketplace_present": true,
+          "expected_nl": true,
+          "expected_de": false,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:53.323Z"
+      },
       "commercial_priority": {
         "group": "P1",
         "label": "P1 — Wel NL, niet DE",
@@ -21681,7 +23504,57 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": false,
       "first_combined_buy_opportunity": false,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00007929600",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|820058817122|0",
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "first_nl": false,
+        "first_de": false,
+        "new_part": false,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00007929600/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 2,
+          "shipping_badge_visible": true,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00007929600/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": false,
+          "direct_ebay_offer_count": 0,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "nl"
+          ],
+          "marketplace_present": true,
+          "expected_nl": true,
+          "expected_de": false,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:53.517Z"
+      },
       "commercial_priority": {
         "group": "P1",
         "label": "P1 — Wel NL, niet DE",
@@ -21776,7 +23649,58 @@
       "first_nl_buy_opportunity": false,
       "first_de_buy_opportunity": true,
       "first_combined_buy_opportunity": false,
-      "production_check": null,
+      "production_check": {
+        "part_number": "00007929601",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|375691852219|0",
+        "ships_to_nl": false,
+        "ships_to_de": true,
+        "first_nl": false,
+        "first_de": true,
+        "new_part": false,
+        "nl": {
+          "url": "https://www.stihldecoder.nl/onderdeelnummer/00007929601/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": false,
+          "imported_offer_visible": false,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 2,
+          "shipping_badge_visible": true,
+          "campaign_present": true,
+          "expected_direct_buy_link": false,
+          "expected_self_visible": false,
+          "error": null
+        },
+        "de": {
+          "url": "https://www.stihldecoder.nl/de/ersatzteil/00007929601/",
+          "http_status": 200,
+          "part_number_present": true,
+          "item_id_present": true,
+          "imported_offer_visible": true,
+          "any_direct_ebay_offer_visible": true,
+          "direct_ebay_offer_count": 1,
+          "shipping_badge_visible": false,
+          "campaign_present": true,
+          "expected_direct_buy_link": true,
+          "expected_self_visible": true,
+          "error": null
+        },
+        "snapshot": {
+          "part_buyable": true,
+          "delivery_countries": [
+            "nl",
+            "de"
+          ],
+          "marketplace_present": true,
+          "expected_nl": false,
+          "expected_de": true,
+          "nl_delivery_confirmed_in_snapshot": true,
+          "de_delivery_confirmed_in_snapshot": true
+        },
+        "status": "PASS",
+        "checked_at": "2026-12-17T02:39:53.703Z"
+      },
       "commercial_priority": {
         "group": "P1",
         "label": "P1 — Wel NL, niet DE",
@@ -91674,7 +93598,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": true,
           "first_combined_buy_opportunity": true,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00000071043",
+            "marketplace": "EBAY_DE",
+            "item_id": "v1|155252758883|0",
+            "ships_to_nl": false,
+            "ships_to_de": true,
+            "first_nl": false,
+            "first_de": true,
+            "new_part": true,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00000071043/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": false,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00000071043/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 1,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": true,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "de"
+              ],
+              "marketplace_present": true,
+              "expected_nl": false,
+              "expected_de": true,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:44.933Z"
+          },
           "commercial_priority": {
             "group": "P0",
             "label": "P0 — In geen van beide landen koopbaar",
@@ -91801,7 +93775,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": true,
           "first_combined_buy_opportunity": true,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00000071044",
+            "marketplace": "EBAY_DE",
+            "item_id": "v1|375691859493|0",
+            "ships_to_nl": false,
+            "ships_to_de": true,
+            "first_nl": false,
+            "first_de": true,
+            "new_part": true,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00000071044/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": false,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00000071044/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 1,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": true,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "de"
+              ],
+              "marketplace_present": true,
+              "expected_nl": false,
+              "expected_de": true,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:45.249Z"
+          },
           "commercial_priority": {
             "group": "P0",
             "label": "P0 — In geen van beide landen koopbaar",
@@ -91957,7 +93981,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": true,
           "first_combined_buy_opportunity": true,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00000820413",
+            "marketplace": "EBAY_DE",
+            "item_id": "v1|165584231719|0",
+            "ships_to_nl": false,
+            "ships_to_de": true,
+            "first_nl": false,
+            "first_de": true,
+            "new_part": true,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00000820413/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": false,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00000820413/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 1,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": true,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "de"
+              ],
+              "marketplace_present": true,
+              "expected_nl": false,
+              "expected_de": true,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:45.476Z"
+          },
           "commercial_priority": {
             "group": "P0",
             "label": "P0 — In geen van beide landen koopbaar",
@@ -92258,7 +94332,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": true,
           "first_combined_buy_opportunity": true,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00001212300",
+            "marketplace": "EBAY_DE",
+            "item_id": "v1|165856304370|0",
+            "ships_to_nl": false,
+            "ships_to_de": true,
+            "first_nl": false,
+            "first_de": true,
+            "new_part": true,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00001212300/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": false,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00001212300/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 1,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": true,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "de"
+              ],
+              "marketplace_present": true,
+              "expected_nl": false,
+              "expected_de": true,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:45.708Z"
+          },
           "commercial_priority": {
             "group": "P0",
             "label": "P0 — In geen van beide landen koopbaar",
@@ -92672,7 +94796,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": true,
           "first_combined_buy_opportunity": true,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00001903501",
+            "marketplace": "EBAY_DE",
+            "item_id": "v1|376025542442|0",
+            "ships_to_nl": false,
+            "ships_to_de": true,
+            "first_nl": false,
+            "first_de": true,
+            "new_part": true,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00001903501/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": false,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00001903501/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 1,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": true,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "de"
+              ],
+              "marketplace_present": true,
+              "expected_nl": false,
+              "expected_de": true,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:46.158Z"
+          },
           "commercial_priority": {
             "group": "P0",
             "label": "P0 — In geen van beide landen koopbaar",
@@ -93002,7 +95176,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": true,
           "first_combined_buy_opportunity": true,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00003581808",
+            "marketplace": "EBAY_DE",
+            "item_id": "v1|356117206925|0",
+            "ships_to_nl": false,
+            "ships_to_de": true,
+            "first_nl": false,
+            "first_de": true,
+            "new_part": true,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00003581808/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": false,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00003581808/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 1,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": true,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "de"
+              ],
+              "marketplace_present": true,
+              "expected_nl": false,
+              "expected_de": true,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:46.401Z"
+          },
           "commercial_priority": {
             "group": "P0",
             "label": "P0 — In geen van beide landen koopbaar",
@@ -93274,7 +95498,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": true,
           "first_combined_buy_opportunity": true,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00004308101",
+            "marketplace": "EBAY_DE",
+            "item_id": "v1|375691861955|0",
+            "ships_to_nl": false,
+            "ships_to_de": true,
+            "first_nl": false,
+            "first_de": true,
+            "new_part": true,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00004308101/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": false,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00004308101/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 1,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": true,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "de"
+              ],
+              "marketplace_present": true,
+              "expected_nl": false,
+              "expected_de": true,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:46.675Z"
+          },
           "commercial_priority": {
             "group": "P0",
             "label": "P0 — In geen van beide landen koopbaar",
@@ -93691,7 +95965,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": true,
           "first_combined_buy_opportunity": true,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00006051015",
+            "marketplace": "EBAY_DE",
+            "item_id": "v1|375691862216|0",
+            "ships_to_nl": false,
+            "ships_to_de": true,
+            "first_nl": false,
+            "first_de": true,
+            "new_part": true,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00006051015/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": false,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00006051015/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 1,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": true,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "de"
+              ],
+              "marketplace_present": true,
+              "expected_nl": false,
+              "expected_de": true,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:46.882Z"
+          },
           "commercial_priority": {
             "group": "P0",
             "label": "P0 — In geen van beide landen koopbaar",
@@ -93876,7 +96200,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": true,
           "first_combined_buy_opportunity": true,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00006300500",
+            "marketplace": "EBAY_DE",
+            "item_id": "v1|376025543917|0",
+            "ships_to_nl": false,
+            "ships_to_de": true,
+            "first_nl": false,
+            "first_de": true,
+            "new_part": true,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00006300500/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": false,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00006300500/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 1,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": true,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "de"
+              ],
+              "marketplace_present": true,
+              "expected_nl": false,
+              "expected_de": true,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:47.125Z"
+          },
           "commercial_priority": {
             "group": "P0",
             "label": "P0 — In geen van beide landen koopbaar",
@@ -94061,7 +96435,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": true,
           "first_combined_buy_opportunity": true,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00006701700",
+            "marketplace": "EBAY_DE",
+            "item_id": "v1|356737534671|0",
+            "ships_to_nl": false,
+            "ships_to_de": true,
+            "first_nl": false,
+            "first_de": true,
+            "new_part": true,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00006701700/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": false,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00006701700/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 1,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": true,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "de"
+              ],
+              "marketplace_present": true,
+              "expected_nl": false,
+              "expected_de": true,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:47.331Z"
+          },
           "commercial_priority": {
             "group": "P0",
             "label": "P0 — In geen van beide landen koopbaar",
@@ -94583,7 +97007,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": true,
           "first_combined_buy_opportunity": true,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00007000425",
+            "marketplace": "EBAY_DE",
+            "item_id": "v1|357648104676|0",
+            "ships_to_nl": false,
+            "ships_to_de": true,
+            "first_nl": false,
+            "first_de": true,
+            "new_part": true,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00007000425/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": false,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00007000425/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 1,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": true,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "de"
+              ],
+              "marketplace_present": true,
+              "expected_nl": false,
+              "expected_de": true,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:47.599Z"
+          },
           "commercial_priority": {
             "group": "P0",
             "label": "P0 — In geen van beide landen koopbaar",
@@ -94739,7 +97213,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": true,
           "first_combined_buy_opportunity": true,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00007013600",
+            "marketplace": "EBAY_DE",
+            "item_id": "v1|375691863262|0",
+            "ships_to_nl": false,
+            "ships_to_de": true,
+            "first_nl": false,
+            "first_de": true,
+            "new_part": true,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00007013600/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": false,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00007013600/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 1,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": true,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "de"
+              ],
+              "marketplace_present": true,
+              "expected_nl": false,
+              "expected_de": true,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:47.812Z"
+          },
           "commercial_priority": {
             "group": "P0",
             "label": "P0 — In geen van beide landen koopbaar",
@@ -94924,7 +97448,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": true,
           "first_combined_buy_opportunity": true,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00007033101",
+            "marketplace": "EBAY_DE",
+            "item_id": "v1|375691863324|0",
+            "ships_to_nl": false,
+            "ships_to_de": true,
+            "first_nl": false,
+            "first_de": true,
+            "new_part": true,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00007033101/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": false,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00007033101/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 1,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": true,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "de"
+              ],
+              "marketplace_present": true,
+              "expected_nl": false,
+              "expected_de": true,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:48.026Z"
+          },
           "commercial_priority": {
             "group": "P0",
             "label": "P0 — In geen van beide landen koopbaar",
@@ -95092,7 +97666,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": false,
           "first_combined_buy_opportunity": false,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00000073600",
+            "marketplace": "EBAY_NL",
+            "item_id": "v1|177799363275|0",
+            "ships_to_nl": true,
+            "ships_to_de": false,
+            "first_nl": false,
+            "first_de": false,
+            "new_part": false,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00000073600/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 2,
+              "shipping_badge_visible": true,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00000073600/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "nl"
+              ],
+              "marketplace_present": true,
+              "expected_nl": true,
+              "expected_de": false,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:48.258Z"
+          },
           "commercial_priority": {
             "group": "P1",
             "label": "P1 — Wel NL, niet DE",
@@ -95283,7 +97907,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": false,
           "first_combined_buy_opportunity": false,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00001205104",
+            "marketplace": "EBAY_NL",
+            "item_id": "v1|187764091122|0",
+            "ships_to_nl": true,
+            "ships_to_de": false,
+            "first_nl": false,
+            "first_de": false,
+            "new_part": false,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00001205104/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 2,
+              "shipping_badge_visible": true,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00001205104/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "nl"
+              ],
+              "marketplace_present": true,
+              "expected_nl": true,
+              "expected_de": false,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:48.476Z"
+          },
           "commercial_priority": {
             "group": "P1",
             "label": "P1 — Wel NL, niet DE",
@@ -95620,7 +98294,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": false,
           "first_combined_buy_opportunity": false,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00001212702",
+            "marketplace": "EBAY_NL",
+            "item_id": "v1|389345331969|0",
+            "ships_to_nl": true,
+            "ships_to_de": false,
+            "first_nl": false,
+            "first_de": false,
+            "new_part": false,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00001212702/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 2,
+              "shipping_badge_visible": true,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00001212702/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "nl"
+              ],
+              "marketplace_present": true,
+              "expected_nl": true,
+              "expected_de": false,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:48.678Z"
+          },
           "commercial_priority": {
             "group": "P1",
             "label": "P1 — Wel NL, niet DE",
@@ -96142,7 +98866,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": false,
           "first_combined_buy_opportunity": false,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00001303307",
+            "marketplace": "EBAY_NL",
+            "item_id": "v1|275946273132|0",
+            "ships_to_nl": true,
+            "ships_to_de": false,
+            "first_nl": false,
+            "first_de": false,
+            "new_part": false,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00001303307/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 2,
+              "shipping_badge_visible": true,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00001303307/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "nl"
+              ],
+              "marketplace_present": true,
+              "expected_nl": true,
+              "expected_de": false,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:48.924Z"
+          },
           "commercial_priority": {
             "group": "P1",
             "label": "P1 — Wel NL, niet DE",
@@ -96265,7 +99039,58 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": true,
           "first_combined_buy_opportunity": false,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00001414900",
+            "marketplace": "EBAY_DE",
+            "item_id": "v1|376025541576|0",
+            "ships_to_nl": false,
+            "ships_to_de": true,
+            "first_nl": false,
+            "first_de": true,
+            "new_part": false,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00001414900/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 2,
+              "shipping_badge_visible": true,
+              "campaign_present": true,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00001414900/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 1,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": true,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "nl",
+                "de"
+              ],
+              "marketplace_present": true,
+              "expected_nl": false,
+              "expected_de": true,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:49.112Z"
+          },
           "commercial_priority": {
             "group": "P1",
             "label": "P1 — Wel NL, niet DE",
@@ -96907,7 +99732,58 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": true,
           "first_combined_buy_opportunity": false,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00001903421",
+            "marketplace": "EBAY_DE",
+            "item_id": "v1|306099451117|0",
+            "ships_to_nl": true,
+            "ships_to_de": true,
+            "first_nl": false,
+            "first_de": true,
+            "new_part": false,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00001903421/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 2,
+              "shipping_badge_visible": true,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00001903421/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 1,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": true,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "nl",
+                "de"
+              ],
+              "marketplace_present": true,
+              "expected_nl": true,
+              "expected_de": true,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:49.343Z"
+          },
           "commercial_priority": {
             "group": "P1",
             "label": "P1 — Wel NL, niet DE",
@@ -98059,7 +100935,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": false,
           "first_combined_buy_opportunity": false,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00003503521",
+            "marketplace": "EBAY_NL",
+            "item_id": "v1|185505048088|0",
+            "ships_to_nl": true,
+            "ships_to_de": false,
+            "first_nl": false,
+            "first_de": false,
+            "new_part": false,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00003503521/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 2,
+              "shipping_badge_visible": true,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00003503521/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "nl"
+              ],
+              "marketplace_present": true,
+              "expected_nl": true,
+              "expected_de": false,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:49.608Z"
+          },
           "commercial_priority": {
             "group": "P1",
             "label": "P1 — Wel NL, niet DE",
@@ -98553,7 +101479,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": false,
           "first_combined_buy_opportunity": false,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00003503522",
+            "marketplace": "EBAY_NL",
+            "item_id": "v1|185783914804|0",
+            "ships_to_nl": true,
+            "ships_to_de": false,
+            "first_nl": false,
+            "first_de": false,
+            "new_part": false,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00003503522/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 2,
+              "shipping_badge_visible": true,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00003503522/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "nl"
+              ],
+              "marketplace_present": true,
+              "expected_nl": true,
+              "expected_de": false,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:49.852Z"
+          },
           "commercial_priority": {
             "group": "P1",
             "label": "P1 — Wel NL, niet DE",
@@ -99047,7 +102023,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": false,
           "first_combined_buy_opportunity": false,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00003503523",
+            "marketplace": "EBAY_NL",
+            "item_id": "v1|227504797073|0",
+            "ships_to_nl": true,
+            "ships_to_de": false,
+            "first_nl": false,
+            "first_de": false,
+            "new_part": false,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00003503523/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 2,
+              "shipping_badge_visible": true,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00003503523/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "nl"
+              ],
+              "marketplace_present": true,
+              "expected_nl": true,
+              "expected_de": false,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:50.050Z"
+          },
           "commercial_priority": {
             "group": "P1",
             "label": "P1 — Wel NL, niet DE",
@@ -99167,7 +102193,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": false,
           "first_combined_buy_opportunity": false,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00003505812",
+            "marketplace": "EBAY_NL",
+            "item_id": "v1|117493530704|0",
+            "ships_to_nl": true,
+            "ships_to_de": false,
+            "first_nl": false,
+            "first_de": false,
+            "new_part": false,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00003505812/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 2,
+              "shipping_badge_visible": true,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00003505812/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "nl"
+              ],
+              "marketplace_present": true,
+              "expected_nl": true,
+              "expected_de": false,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:50.289Z"
+          },
           "commercial_priority": {
             "group": "P1",
             "label": "P1 — Wel NL, niet DE",
@@ -99611,7 +102687,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": false,
           "first_combined_buy_opportunity": false,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00003591201",
+            "marketplace": "EBAY_NL",
+            "item_id": "v1|236520566407|0",
+            "ships_to_nl": true,
+            "ships_to_de": false,
+            "first_nl": false,
+            "first_de": false,
+            "new_part": false,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00003591201/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 2,
+              "shipping_badge_visible": true,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00003591201/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "nl"
+              ],
+              "marketplace_present": true,
+              "expected_nl": true,
+              "expected_de": false,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:50.514Z"
+          },
           "commercial_priority": {
             "group": "P1",
             "label": "P1 — Wel NL, niet DE",
@@ -99927,7 +103053,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": false,
           "first_combined_buy_opportunity": false,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00003591210",
+            "marketplace": "EBAY_NL",
+            "item_id": "v1|186787684185|0",
+            "ships_to_nl": true,
+            "ships_to_de": false,
+            "first_nl": false,
+            "first_de": false,
+            "new_part": false,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00003591210/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 2,
+              "shipping_badge_visible": true,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00003591210/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "nl"
+              ],
+              "marketplace_present": true,
+              "expected_nl": true,
+              "expected_de": false,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:50.709Z"
+          },
           "commercial_priority": {
             "group": "P1",
             "label": "P1 — Wel NL, niet DE",
@@ -101242,7 +104418,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": false,
           "first_combined_buy_opportunity": false,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00006421152",
+            "marketplace": "EBAY_NL",
+            "item_id": "v1|276197730425|0",
+            "ships_to_nl": true,
+            "ships_to_de": false,
+            "first_nl": false,
+            "first_de": false,
+            "new_part": false,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00006421152/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 2,
+              "shipping_badge_visible": true,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00006421152/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "nl"
+              ],
+              "marketplace_present": true,
+              "expected_nl": true,
+              "expected_de": false,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:50.901Z"
+          },
           "commercial_priority": {
             "group": "P1",
             "label": "P1 — Wel NL, niet DE",
@@ -101736,7 +104962,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": false,
           "first_combined_buy_opportunity": false,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00006421206",
+            "marketplace": "EBAY_NL",
+            "item_id": "v1|227031891922|0",
+            "ships_to_nl": true,
+            "ships_to_de": false,
+            "first_nl": false,
+            "first_de": false,
+            "new_part": false,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00006421206/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 2,
+              "shipping_badge_visible": true,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00006421206/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "nl"
+              ],
+              "marketplace_present": true,
+              "expected_nl": true,
+              "expected_de": false,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:51.133Z"
+          },
           "commercial_priority": {
             "group": "P1",
             "label": "P1 — Wel NL, niet DE",
@@ -102627,7 +105903,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": false,
           "first_combined_buy_opportunity": false,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00006642402",
+            "marketplace": "EBAY_NL",
+            "item_id": "v1|313046406175|0",
+            "ships_to_nl": true,
+            "ships_to_de": false,
+            "first_nl": false,
+            "first_de": false,
+            "new_part": false,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00006642402/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 2,
+              "shipping_badge_visible": true,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00006642402/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "nl"
+              ],
+              "marketplace_present": true,
+              "expected_nl": true,
+              "expected_de": false,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:51.328Z"
+          },
           "commercial_priority": {
             "group": "P1",
             "label": "P1 — Wel NL, niet DE",
@@ -103121,7 +106447,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": false,
           "first_combined_buy_opportunity": false,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00006642404",
+            "marketplace": "EBAY_NL",
+            "item_id": "v1|227480151410|0",
+            "ships_to_nl": true,
+            "ships_to_de": false,
+            "first_nl": false,
+            "first_de": false,
+            "new_part": false,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00006642404/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 2,
+              "shipping_badge_visible": true,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00006642404/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "nl"
+              ],
+              "marketplace_present": true,
+              "expected_nl": true,
+              "expected_de": false,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:51.532Z"
+          },
           "commercial_priority": {
             "group": "P1",
             "label": "P1 — Wel NL, niet DE",
@@ -104717,7 +108093,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": false,
           "first_combined_buy_opportunity": false,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00006792000",
+            "marketplace": "EBAY_NL",
+            "item_id": "v1|227449497369|0",
+            "ships_to_nl": true,
+            "ships_to_de": false,
+            "first_nl": false,
+            "first_de": false,
+            "new_part": false,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00006792000/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 2,
+              "shipping_badge_visible": true,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00006792000/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "nl"
+              ],
+              "marketplace_present": true,
+              "expected_nl": true,
+              "expected_de": false,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:51.721Z"
+          },
           "commercial_priority": {
             "group": "P1",
             "label": "P1 — Wel NL, niet DE",
@@ -104927,7 +108353,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": false,
           "first_combined_buy_opportunity": false,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00007000415",
+            "marketplace": "EBAY_NL",
+            "item_id": "v1|136504362626|0",
+            "ships_to_nl": true,
+            "ships_to_de": false,
+            "first_nl": false,
+            "first_de": false,
+            "new_part": false,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00007000415/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 2,
+              "shipping_badge_visible": true,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00007000415/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "nl"
+              ],
+              "marketplace_present": true,
+              "expected_nl": true,
+              "expected_de": false,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:52.332Z"
+          },
           "commercial_priority": {
             "group": "P1",
             "label": "P1 — Wel NL, niet DE",
@@ -105063,7 +108539,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": false,
           "first_combined_buy_opportunity": false,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00007107102",
+            "marketplace": "EBAY_NL",
+            "item_id": "v1|276159971219|0",
+            "ships_to_nl": true,
+            "ships_to_de": false,
+            "first_nl": false,
+            "first_de": false,
+            "new_part": false,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00007107102/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 2,
+              "shipping_badge_visible": true,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00007107102/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "nl"
+              ],
+              "marketplace_present": true,
+              "expected_nl": true,
+              "expected_de": false,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:52.535Z"
+          },
           "commercial_priority": {
             "group": "P1",
             "label": "P1 — Wel NL, niet DE",
@@ -105468,7 +108994,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": false,
           "first_combined_buy_opportunity": false,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00007112502",
+            "marketplace": "EBAY_NL",
+            "item_id": "v1|227480152361|0",
+            "ships_to_nl": true,
+            "ships_to_de": false,
+            "first_nl": false,
+            "first_de": false,
+            "new_part": false,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00007112502/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 2,
+              "shipping_badge_visible": true,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00007112502/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "nl"
+              ],
+              "marketplace_present": true,
+              "expected_nl": true,
+              "expected_de": false,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:52.756Z"
+          },
           "commercial_priority": {
             "group": "P1",
             "label": "P1 — Wel NL, niet DE",
@@ -105924,7 +109500,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": false,
           "first_combined_buy_opportunity": false,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00007603811",
+            "marketplace": "EBAY_NL",
+            "item_id": "v1|117493530776|0",
+            "ships_to_nl": true,
+            "ships_to_de": false,
+            "first_nl": false,
+            "first_de": false,
+            "new_part": false,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00007603811/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 2,
+              "shipping_badge_visible": true,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00007603811/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "nl"
+              ],
+              "marketplace_present": true,
+              "expected_nl": true,
+              "expected_de": false,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:52.938Z"
+          },
           "commercial_priority": {
             "group": "P1",
             "label": "P1 — Wel NL, niet DE",
@@ -106060,7 +109686,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": false,
           "first_combined_buy_opportunity": false,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00007908600",
+            "marketplace": "EBAY_NL",
+            "item_id": "v1|186966288980|0",
+            "ships_to_nl": true,
+            "ships_to_de": false,
+            "first_nl": false,
+            "first_de": false,
+            "new_part": false,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00007908600/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 2,
+              "shipping_badge_visible": true,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00007908600/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "nl"
+              ],
+              "marketplace_present": true,
+              "expected_nl": true,
+              "expected_de": false,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:53.133Z"
+          },
           "commercial_priority": {
             "group": "P1",
             "label": "P1 — Wel NL, niet DE",
@@ -107553,7 +111229,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": false,
           "first_combined_buy_opportunity": false,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00007926600",
+            "marketplace": "EBAY_NL",
+            "item_id": "v1|960251197012|0",
+            "ships_to_nl": true,
+            "ships_to_de": false,
+            "first_nl": false,
+            "first_de": false,
+            "new_part": false,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00007926600/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 2,
+              "shipping_badge_visible": true,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00007926600/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "nl"
+              ],
+              "marketplace_present": true,
+              "expected_nl": true,
+              "expected_de": false,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:53.323Z"
+          },
           "commercial_priority": {
             "group": "P1",
             "label": "P1 — Wel NL, niet DE",
@@ -107690,7 +111416,57 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": false,
           "first_combined_buy_opportunity": false,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00007929600",
+            "marketplace": "EBAY_NL",
+            "item_id": "v1|820058817122|0",
+            "ships_to_nl": true,
+            "ships_to_de": false,
+            "first_nl": false,
+            "first_de": false,
+            "new_part": false,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00007929600/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 2,
+              "shipping_badge_visible": true,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00007929600/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": false,
+              "direct_ebay_offer_count": 0,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "nl"
+              ],
+              "marketplace_present": true,
+              "expected_nl": true,
+              "expected_de": false,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:53.517Z"
+          },
           "commercial_priority": {
             "group": "P1",
             "label": "P1 — Wel NL, niet DE",
@@ -107813,7 +111589,58 @@
           "first_nl_buy_opportunity": false,
           "first_de_buy_opportunity": true,
           "first_combined_buy_opportunity": false,
-          "production_check": null,
+          "production_check": {
+            "part_number": "00007929601",
+            "marketplace": "EBAY_DE",
+            "item_id": "v1|375691852219|0",
+            "ships_to_nl": false,
+            "ships_to_de": true,
+            "first_nl": false,
+            "first_de": true,
+            "new_part": false,
+            "nl": {
+              "url": "https://www.stihldecoder.nl/onderdeelnummer/00007929601/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": false,
+              "imported_offer_visible": false,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 2,
+              "shipping_badge_visible": true,
+              "campaign_present": true,
+              "expected_direct_buy_link": false,
+              "expected_self_visible": false,
+              "error": null
+            },
+            "de": {
+              "url": "https://www.stihldecoder.nl/de/ersatzteil/00007929601/",
+              "http_status": 200,
+              "part_number_present": true,
+              "item_id_present": true,
+              "imported_offer_visible": true,
+              "any_direct_ebay_offer_visible": true,
+              "direct_ebay_offer_count": 1,
+              "shipping_badge_visible": false,
+              "campaign_present": true,
+              "expected_direct_buy_link": true,
+              "expected_self_visible": true,
+              "error": null
+            },
+            "snapshot": {
+              "part_buyable": true,
+              "delivery_countries": [
+                "nl",
+                "de"
+              ],
+              "marketplace_present": true,
+              "expected_nl": false,
+              "expected_de": true,
+              "nl_delivery_confirmed_in_snapshot": true,
+              "de_delivery_confirmed_in_snapshot": true
+            },
+            "status": "PASS",
+            "checked_at": "2026-12-17T02:39:53.703Z"
+          },
           "commercial_priority": {
             "group": "P1",
             "label": "P1 — Wel NL, niet DE",
