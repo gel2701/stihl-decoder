@@ -115,7 +115,7 @@ Wat nu nodig is:
 
 ## 9. Release en productiecontrole na merge
 
-- PR: <https://github.com/gel2701/stihl-decoder/pull/427>; head ; CI groen (10 checks: , 6/6 , , , , run ).
-- Squash-merge op :  (2026-12-17T00:17:44Z).
-- Render-deploy gecontroleerd:  meldt , , .
-- Productie na deploy: Amazon ACTIVE 3.600 (NL 1.638 / DE 1.962), register 3.579, overlay 154, 0 afgekeurd; unieke koopbare onderdelen 7.563 (de 17 nieuwe eerste eBay-kooplinks komen van de parallelle Fase 121 van Agent 2, PR #426, squash ; Amazon bleef 3.600); onderdeelpagina  HTTP 200.
+- PR: <https://github.com/gel2701/stihl-decoder/pull/427>; head `3898dfec16d23ee7e8efb1219d7ee532afa27274`; CI groen (10 checks: `quality-gate`, 6/6 `node-contract-shard`, `node-contract-tests`, `trust-audit`, `browser-e2e`, run `49939147498`).
+- Squash-merge op `main`: `0fa70a53be5ff83ed04ac83b6a9fece058fc6a74` (2026-12-17T00:17:44Z).
+- Render-deploy gecontroleerd: `/api/version` meldt `commit: 0fa70a53be5ff83ed04ac83b6a9fece058fc6a74`, `environment: production`, `deployed_at: 2026-12-17T00:19:41.438Z`.
+- Productie na deploy: Amazon ACTIVE 3.600 (NL 1.638 / DE 1.962), register 3.579, overlay 154, 0 afgekeurd; unieke koopbare onderdelen 7.563 (de 17 nieuwe eerste eBay-kooplinks komen van de parallelle Fase 121 van Agent 2, PR #426, squash `d15b0d4`; Amazon bleef 3.600); onderdeelpagina `/onderdeelnummer/11356401703/` HTTP 200.
