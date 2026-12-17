@@ -74,9 +74,14 @@ for (const doc of batchDocs) {
       const shipsToDe = record.ships_to_de === true
         && record.shipping_evidence_de?.confirmed === true
         && Boolean(record.affiliate_url_de);
-      const firstNl = shipsToNl && !baselineNl.has(part);
-      const firstDe = shipsToDe && !baselineDe.has(part);
-      const firstCombined = !baselineNl.has(part) && !baselineDe.has(part) && (firstNl || firstDe);
+      const imported = (receipt.imported || []).some(row => (
+        norm(row.part_number) === part
+        && String(row.marketplace || '').toUpperCase() === marketplace
+        && row.item_id === offer.item_id
+      ));
+      const firstNl = imported && shipsToNl && !baselineNl.has(part);
+      const firstDe = imported && shipsToDe && !baselineDe.has(part);
+      const firstCombined = imported && !baselineNl.has(part) && !baselineDe.has(part) && (firstNl || firstDe);
       candidates.push({
         part_number: part,
         phase124_group: partResult.phase124_group || null,
@@ -97,11 +102,7 @@ for (const doc of batchDocs) {
         affiliate_url_de: record.affiliate_url_de || null,
         brand: record.brand || offer.brand || null,
         seller_name: record.seller_name || offer.seller_name || null,
-        imported_into_archive: (receipt.imported || []).some(row => (
-          norm(row.part_number) === part
-          && String(row.marketplace || '').toUpperCase() === marketplace
-          && row.item_id === offer.item_id
-        )),
+        imported_into_archive: imported,
         first_nl_buy_opportunity: firstNl,
         first_de_buy_opportunity: firstDe,
         first_combined_buy_opportunity: firstCombined,
@@ -149,6 +150,13 @@ const upgradeRows = (receipt.phase124_live_active_country_upgrades?.upgrades || 
 const firstNlParts = [...new Set(candidates.filter(row => row.first_nl_buy_opportunity).map(row => row.part_number))];
 const firstDeParts = [...new Set(candidates.filter(row => row.first_de_buy_opportunity).map(row => row.part_number))];
 const firstCombinedParts = [...new Set(candidates.filter(row => row.first_combined_buy_opportunity).map(row => row.part_number))];
+const precompletedRows = batchDocs.flatMap(doc => (doc.part_results || [])
+  .filter(row => row.skipped === 'CHECKPOINT_ALREADY_COMPLETE'));
+const precompletedParts = precompletedRows.map(row => norm(row.part_number));
+const precompletedCalls = precompletedParts.reduce((sum, part) => {
+  const checkpoint = readJson(path.join(liveDir, 'checkpoints', `${part}.json`));
+  return sum + Number(checkpoint?.live_resume?.total_calls_this_attempt || 0);
+}, 0);
 const upgradeFirstNl = upgradeRows.filter(row => row.adds_nl && !baselineNl.has(row.part_number)).map(row => row.part_number);
 const upgradeFirstDe = upgradeRows.filter(row => row.adds_de && !baselineDe.has(row.part_number)).map(row => row.part_number);
 for (const part of upgradeFirstNl) if (!firstNlParts.includes(part)) firstNlParts.push(part);
@@ -202,6 +210,12 @@ const summary = {
   reserve_calls: acquisition?.reserve_calls ?? 120,
   calls_this_run: acquisition?.calls_this_run || {},
   total_calls_this_run: acquisition?.total_calls_this_run ?? 0,
+  precompleted_before_full_run: {
+    parts: precompletedParts.length,
+    part_numbers: precompletedParts,
+    calls: precompletedCalls
+  },
+  total_live_api_calls_all_541_parts: (acquisition?.total_calls_this_run ?? 0) + precompletedCalls,
   batches_completed: batchDocs.length,
   batch_size_max: acquisition?.batch_size_max ?? 25,
   parts_pending_at_start: acquisition?.parts_pending_at_start ?? 541,

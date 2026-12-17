@@ -139,12 +139,17 @@ for (const row of targetRows) {
   const deliveryCountries = (deliveryMarketsByPart[part] || []).map(value => String(value).toLowerCase());
   const nlExpected = row.ships_to_nl === true;
   const deExpected = row.ships_to_de === true;
-  const nlVisibleRule = nlExpected
+  // A first buy link for a country must be this exact listing (self visible)
+  // with the campaign URL. An extra offer on a part that already has a direct
+  // buy link for that country only has to keep a valid direct link present.
+  // An offer without that country's proof may never become that country's
+  // direct link on a part that was not buyable there before.
+  const nlVisibleRule = row.ships_to_nl === true
     ? (nlAnyDirect && (!firstNl || nlSelfVisible))
-    : (!nlSelfVisible && (deliveryCountries.includes('nl') || !nlBadge));
-  const deVisibleRule = deExpected
+    : (baselineNl.has(part) ? nlAnyDirect : !nlSelfVisible);
+  const deVisibleRule = row.ships_to_de === true
     ? (deAnyDirect && (!firstDe || deSelfVisible))
-    : !deSelfVisible;
+    : (baselineDe.has(part) ? deAnyDirect : !deSelfVisible);
   const nlBadgeRule = nlExpected
     ? (!nlBadge || nlAnyDirect)
     : (!nlBadge || deliveryCountries.includes('nl'));
@@ -184,11 +189,12 @@ for (const row of targetRows) {
   };
   const nlPass = nlCheck.http_status === 200
     && nlCheck.part_number_present
-    && (!nlExpected || (nlCheck.item_id_present && nlCheck.campaign_present))
+    && (!firstNl || (nlCheck.item_id_present && nlCheck.campaign_present))
     && nlVisibleRule
     && nlBadgeRule;
   const dePass = deCheck.http_status === 200
     && deCheck.part_number_present
+    && (!firstDe || (deCheck.item_id_present && deCheck.campaign_present))
     && deVisibleRule
     && deBadgeRule;
 
