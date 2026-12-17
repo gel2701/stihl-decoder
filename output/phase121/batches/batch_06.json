@@ -1,0 +1,1170 @@
+{
+  "schema_version": "phase121-ebay-batch-v1",
+  "phase": "121",
+  "batch_id": "batch_06",
+  "batch_number": 6,
+  "batch_size": 25,
+  "generated_at": "2026-12-16T23:45:28.964Z",
+  "parts_requested": 25,
+  "parts_processed": 25,
+  "api_calls_this_run": 150,
+  "api_http_requests": {
+    "total": 164,
+    "search": 150,
+    "get_item": 11,
+    "get_items": 0,
+    "oauth": 1,
+    "rate_limit": 2
+  },
+  "quota_before": {
+    "measured_at": "2026-12-16T23:42:57.906Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 1140,
+        "limit": 5000,
+        "remaining": 3860,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 1140,
+      "limit": 5000,
+      "remaining": 3860,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-17T08:00:00.000Z",
+    "error": null
+  },
+  "quota_after": {
+    "measured_at": "2026-12-16T23:45:28.627Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 1290,
+        "limit": 5000,
+        "remaining": 3710,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 1290,
+      "limit": 5000,
+      "remaining": 3710,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-17T08:00:00.000Z",
+    "error": null
+  },
+  "quota_remaining_before": 3860,
+  "quota_remaining_after": 3710,
+  "reused_existing_candidates": 8,
+  "reused_existing_active": 0,
+  "active_offers_this_batch": 1,
+  "active_parts_this_batch": 1,
+  "run_store": {
+    "path": "output/phase121/run_store.json",
+    "active_offers": 14,
+    "active_parts": 13,
+    "write": {
+      "written": 1,
+      "added": 1,
+      "updated": 0,
+      "preserved": 13,
+      "rejected": 0,
+      "conflicts": 0,
+      "metrics": {
+        "total": 14,
+        "active": 14
+      }
+    }
+  },
+  "part_results": [
+    {
+      "part_number": "41161223000",
+      "rank": 126,
+      "gsc_category": "C",
+      "part_description": "Veer",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 6,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42241227801",
+      "rank": 127,
+      "gsc_category": "C",
+      "part_description": "Lenskopschroef",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11181459000",
+      "rank": 128,
+      "gsc_category": "C",
+      "part_description": "Afsluitstop",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 3,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 1,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|178509854346|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stopfen Original Stihl 028, 038, 048, 088, MS380, MS880 1118-145-9000 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|178509854346|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stopfen Original Stihl 028, 038, 048, 088, MS380, MS880 1118-145-9000 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|178509854346|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stopfen Original Stihl 028, 038, 048, 088, MS380, MS880 1118-145-9000 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|178509854346|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stopfen Original Stihl 028, 038, 048, 088, MS380, MS880 1118-145-9000 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11240071051",
+      "rank": 129,
+      "gsc_category": "C",
+      "part_description": "Pakkingset 088",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 16,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|406453722100|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl 088, MS880 Dichtungssatz - 1124 007 1051",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": true,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11240202116",
+      "rank": 130,
+      "gsc_category": "C",
+      "part_description": "Motorcarter",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 9,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 1,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|358779979779|0",
+          "marketplace": "EBAY_NL",
+          "title": "crank case stihl ms 088 1124 020 2116",
+          "mpn": "",
+          "seller_name": "loren-52",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|358779979779|0",
+          "marketplace": "EBAY_DE",
+          "title": "kurbelgehäuse stihl ms 088 1124 020 2116",
+          "mpn": "",
+          "seller_name": "loren-52",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11240211120",
+      "rank": 131,
+      "gsc_category": "C",
+      "part_description": "Kap",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 15,
+      "active": 0,
+      "review": 6,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 1,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|147700519157|0",
+          "marketplace": "EBAY_NL",
+          "title": "Neuer Deckel Für Stihl MS 880 / 088 Referenz: 1124-021-1120",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|276018558473|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Genuine 088 MS780 MS880 MS881 Chain Brake Cover (CBC)  #1124 021 1120",
+          "mpn": "",
+          "seller_name": "outbushman",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        },
+        {
+          "item_id": "v1|146569941588|0",
+          "marketplace": "EBAY_NL",
+          "title": "Couvercle Neuf Tronçonneuse Stihl MS 880 / 088 Réf: 1124-021-1120",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147695158798|0",
+          "marketplace": "EBAY_NL",
+          "title": "New Cover Chainsaw Stihl MS 880 / 088 Ref: 1124-021-1120",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147697988209|0",
+          "marketplace": "EBAY_NL",
+          "title": "Neuer Deckel Für Stihl MS 880 / 088 Referenz: 1124-021-1120",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147700519157|0",
+          "marketplace": "EBAY_DE",
+          "title": "Neuer Deckel Für Stihl MS 880 / 088 Referenz: 1124-021-1120",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|147700519157|0",
+          "marketplace": "EBAY_DE",
+          "title": "Neuer Deckel Für Stihl MS 880 / 088 Referenz: 1124-021-1120",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|276018558473|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Genuine 088 MS780 MS880 MS881 Chain Brake Cover (CBC)  #1124 021 1120",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": true,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11241451905",
+      "rank": 132,
+      "gsc_category": "C",
+      "part_description": "Tension Wedge",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 6,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11241605000",
+      "rank": 133,
+      "gsc_category": "C",
+      "part_description": "Hendel",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 14,
+      "active": 0,
+      "review": 1,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 1,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|286107775549|0",
+          "marketplace": "EBAY_NL",
+          "title": "Chain Brake Lever fits Stihl MS880 088 1124 160 5000",
+          "mpn": "",
+          "seller_name": "wagners_chainsaw",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|286107775549|0",
+          "marketplace": "EBAY_NL",
+          "title": "Chain Brake Lever fits Stihl MS880 088 1124 160 5000",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": true,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11241623000",
+      "rank": 134,
+      "gsc_category": "C",
+      "part_description": "Houder",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 6,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11241804050",
+      "rank": 135,
+      "gsc_category": "C",
+      "part_description": "Dubbele hendel",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 10,
+      "active": 0,
+      "review": 1,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|276859986741|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL 084 088 MS880 MS881 Double Lever + Trigger Link Arm  # 1124 180 4050",
+          "mpn": "",
+          "seller_name": "outbushman",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|276859986741|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL 084 088 MS880 MS881 Double Lever + Trigger Link Arm  # 1124 180 4050",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11246477810",
+      "rank": 136,
+      "gsc_category": "C",
+      "part_description": "Sluitring",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11246642210",
+      "rank": 137,
+      "gsc_category": "C",
+      "part_description": "Afdekplaat",
+      "status": "NO_LISTING_FOUND",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 0,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11251628002",
+      "rank": 138,
+      "gsc_category": "C",
+      "part_description": "Slang 20 mm / 13/16\"",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 12,
+      "active": 0,
+      "review": 1,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|286107971416|0",
+          "marketplace": "EBAY_NL",
+          "title": "Brake Tension Spring Hose Fits Stihl MS390 MS310 MS290 039 029 1125 162 8002",
+          "mpn": "",
+          "seller_name": "wagners_chainsaw",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|286107971416|0",
+          "marketplace": "EBAY_NL",
+          "title": "Brake Tension Spring Hose Fits Stihl MS390 MS310 MS290 039 029 1125 162 8002",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42820071012",
+      "rank": 139,
+      "gsc_category": "C",
+      "part_description": "Blaaspijpset",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 8,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42827063221",
+      "rank": 140,
+      "gsc_category": "C",
+      "part_description": "Geluidsisolatie",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 3,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 1,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|256995609200|0",
+          "marketplace": "EBAY_NL",
+          "title": "Genuine Stihl Sound Proof Liner Air Filter 4282-706-3221 Backpack Blower",
+          "mpn": "",
+          "seller_name": "edwood_wood",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|256995609200|0",
+          "marketplace": "EBAY_DE",
+          "title": "Original Stihl Sound Proof Liner Luftfilter 4282-706-3221 Rucksackgebläse",
+          "mpn": "",
+          "seller_name": "edwood_wood",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42827063240",
+      "rank": 141,
+      "gsc_category": "C",
+      "part_description": "Geluidsisolatie",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42827808200",
+      "rank": 142,
+      "gsc_category": "C",
+      "part_description": "Blaaspijpdemper",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 4,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "91040038733",
+      "rank": 143,
+      "gsc_category": "C",
+      "part_description": "Zelftappende schroef IS-P4x16-10.9",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 8,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41281824201",
+      "rank": 144,
+      "gsc_category": "C",
+      "part_description": "Vergrendelveer",
+      "status": "ACCEPT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 3,
+      "active": 1,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "41281824201",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|166531215215|0",
+          "title": "Stihl Hs85 Switch Plate Oem Original 4128 182 4201",
+          "mpn": "",
+          "brand": "STIHL",
+          "seller_name": "originaloutdoorparts",
+          "item_price": 4.5,
+          "currency": "EUR",
+          "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+          "affiliate_url": "https://www.ebay.nl/itm/166531215215?_skw=4128+182+4201&hash=item26c608af6f%3Ag%3Am-oAAOSwBxtllBfD&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+          "ships_to_nl": true,
+          "source": "PHASE121_EBAY_SEARCH"
+        }
+      ],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41287900300",
+      "rank": 145,
+      "gsc_category": "C",
+      "part_description": "Handgreep (rechts)",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 20,
+      "active": 0,
+      "review": 3,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|820477471079|0",
+          "marketplace": "EBAY_NL",
+          "title": "Genuine STIHL 4128 790 0300 Right Handle FS120 FS200 FS250 FS300 FS350 FS450 OEM",
+          "mpn": "",
+          "seller_name": "diler_4641",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|156499752708|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Fs85 Bike Handle Moldings OEM Original  4128 790 0300",
+          "mpn": "",
+          "seller_name": "originaloutdoorparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|820477471079|0",
+          "marketplace": "EBAY_DE",
+          "title": "Genuine STIHL 4128 790 0300 Right Handle FS120 FS200 FS250 FS300 FS350 FS450 OEM",
+          "mpn": "",
+          "seller_name": "diler_4641",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41377107100",
+      "rank": 146,
+      "gsc_category": "C",
+      "part_description": "Aandrijfbuis (compleet) 25.4 mm / 1\"",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41377904900",
+      "rank": 147,
+      "gsc_category": "C",
+      "part_description": "Bedieningshandgreep met gaskabel",
+      "status": "NO_LISTING_FOUND",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 0,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11251623201",
+      "rank": 148,
+      "gsc_category": "C",
+      "part_description": "Drager",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 13,
+      "active": 0,
+      "review": 1,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|226938337264|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl 1125 162 3201 Clutch Carrier 029 039",
+          "mpn": "",
+          "seller_name": "brand-stcla",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42037010701",
+      "rank": 149,
+      "gsc_category": "C",
+      "part_description": "Ventilatorhuis (buitenzijde)",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 12,
+      "active": 0,
+      "review": 1,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|327152837909|0",
+          "marketplace": "EBAY_NL",
+          "title": "Genuine Stihl 4203-701-0701, 4203 701 0701  Housing, OEM Stihl, Free Shipping",
+          "mpn": "",
+          "seller_name": "7728cutty",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42037016200",
+      "rank": 150,
+      "gsc_category": "C",
+      "part_description": "Bellows",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    }
+  ]
+}

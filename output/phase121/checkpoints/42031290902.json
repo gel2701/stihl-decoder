@@ -1,0 +1,121 @@
+{
+  "part_number": "42031290902",
+  "planned_at": "2026-12-16T23:49:43.121Z",
+  "plan": [
+    "4203 129 0902",
+    "42031290902",
+    "STIHL 42031290902"
+  ],
+  "marketplaces": {
+    "EBAY_NL": {
+      "planned_queries": [
+        {
+          "query": "4203 129 0902",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-16T23:49:43.121Z",
+          "completed_at": "2026-12-16T23:49:43.900Z"
+        },
+        {
+          "query": "42031290902",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-16T23:49:43.900Z",
+          "completed_at": "2026-12-16T23:49:44.777Z"
+        },
+        {
+          "query": "STIHL 42031290902",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-16T23:49:44.777Z",
+          "completed_at": "2026-12-16T23:49:45.965Z"
+        }
+      ],
+      "answered_queries": [
+        "4203 129 0902",
+        "42031290902",
+        "STIHL 42031290902"
+      ],
+      "open_queries": 0,
+      "api_calls": 3,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-16T23:49:44.777Z"
+    },
+    "EBAY_DE": {
+      "planned_queries": [
+        {
+          "query": "4203 129 0902",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-16T23:49:45.965Z",
+          "completed_at": "2026-12-16T23:49:46.930Z"
+        },
+        {
+          "query": "42031290902",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-16T23:49:46.930Z",
+          "completed_at": "2026-12-16T23:49:47.911Z"
+        },
+        {
+          "query": "STIHL 42031290902",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-16T23:49:47.911Z",
+          "completed_at": "2026-12-16T23:49:49.074Z"
+        }
+      ],
+      "answered_queries": [
+        "4203 129 0902",
+        "42031290902",
+        "STIHL 42031290902"
+      ],
+      "open_queries": 0,
+      "api_calls": 3,
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "client_rejection_reasons": {
+        "CONFLICTING_TITLE_PART_NUMBER": 2
+      },
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-16T23:49:47.911Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "42031290902",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|393998575503|0",
+        "title": "ONE NEW Genuine STIHL 4203 129 0902 Gasket for Backpack Blowers OEM ",
+        "mpn": "4203 129 0901, 42031290901, 4203-129-0901",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_MPN",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-16T23:49:49.562Z"
+}

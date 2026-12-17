@@ -1,0 +1,1245 @@
+{
+  "schema_version": "phase121-ebay-batch-v1",
+  "phase": "121",
+  "batch_id": "batch_02",
+  "batch_number": 2,
+  "batch_size": 25,
+  "generated_at": "2026-12-16T23:34:46.104Z",
+  "parts_requested": 25,
+  "parts_processed": 25,
+  "api_calls_this_run": 150,
+  "api_http_requests": {
+    "total": 167,
+    "search": 150,
+    "get_item": 14,
+    "get_items": 0,
+    "oauth": 1,
+    "rate_limit": 2
+  },
+  "quota_before": {
+    "measured_at": "2026-12-16T23:32:11.635Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 520,
+        "limit": 5000,
+        "remaining": 4480,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 520,
+      "limit": 5000,
+      "remaining": 4480,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-17T08:00:00.000Z",
+    "error": null
+  },
+  "quota_after": {
+    "measured_at": "2026-12-16T23:34:45.867Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 670,
+        "limit": 5000,
+        "remaining": 4330,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 670,
+      "limit": 5000,
+      "remaining": 4330,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-17T08:00:00.000Z",
+    "error": null
+  },
+  "quota_remaining_before": 4480,
+  "quota_remaining_after": 4330,
+  "reused_existing_candidates": 5,
+  "reused_existing_active": 0,
+  "active_offers_this_batch": 2,
+  "active_parts_this_batch": 2,
+  "run_store": {
+    "path": "output/phase121/run_store.json",
+    "active_offers": 4,
+    "active_parts": 4,
+    "write": {
+      "written": 2,
+      "added": 2,
+      "updated": 0,
+      "preserved": 2,
+      "rejected": 0,
+      "conflicts": 0,
+      "metrics": {
+        "total": 4,
+        "active": 4
+      }
+    }
+  },
+  "part_results": [
+    {
+      "part_number": "42291215603",
+      "rank": 26,
+      "gsc_category": "C",
+      "part_description": "Vaste sproeier 0.37",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 5,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11201226600",
+      "rank": 27,
+      "gsc_category": "C",
+      "part_description": "Kraagschroef",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 3,
+      "active": 0,
+      "review": 3,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|167131274684|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl 011 Avt Carb Collar Screw OEM Genuine 1120 122 6600",
+          "mpn": "",
+          "seller_name": "originaloutdoorparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|166359538175|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Ms180 C Zama C1Q collar Screw Oem Genuine 1120 122 6600",
+          "mpn": "",
+          "seller_name": "originaloutdoorparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|155814517485|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Fs110 Fs90 S174 Carb Needle Shaft Screw OEM Genuine 1120 122 6600",
+          "mpn": "",
+          "seller_name": "originaloutdoorparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11251224200",
+      "rank": 28,
+      "gsc_category": "C",
+      "part_description": "Kogel",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 6,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "92910210121",
+      "rank": 29,
+      "gsc_category": "C",
+      "part_description": "Sluitring DIN 125-A5,3",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "00009741200",
+      "rank": 30,
+      "gsc_category": "C",
+      "part_description": "Keepspen 2,6x8",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 11,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|236575343192|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl OEM Crankcase Pin Notched 2.6x8 0000-974-1200 MS 400 500i 661 360 #GM-R4C2",
+          "mpn": "",
+          "seller_name": "hatch4045",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|307129689926|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl OEM Crankcase Pin Notched 2.6x8 0000-974-1200 MS 400 500i 661 360 H69",
+          "mpn": "",
+          "seller_name": "grocer_3749",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|236575343192|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl OEM Crankcase Pin Notched 2.6x8 0000-974-1200 MS 400 500i 661 360 #GM-R4C2",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|307129689926|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl OEM Crankcase Pin Notched 2.6x8 0000-974-1200 MS 400 500i 661 360 H69",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "90223990950",
+      "rank": 31,
+      "gsc_category": "C",
+      "part_description": "Torx-schroef IS-M5x10",
+      "status": "NO_LISTING_FOUND",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 0,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "93080210180",
+      "rank": 32,
+      "gsc_category": "C",
+      "part_description": "Sluitring DIN 9021-A8.4",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 7,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "93090210110",
+      "rank": 33,
+      "gsc_category": "C",
+      "part_description": "Sluitring DIN 7349-5.3",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41801202600",
+      "rank": 34,
+      "gsc_category": "C",
+      "part_description": "Pompdeksel",
+      "status": "ACCEPT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 16,
+      "active": 1,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "41801202600",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|336945216608|0",
+          "title": "GENUINE OEM STIHL 4180 120 2600 FS110 FS130 BR600 CARBURETOR PUMP COVER B88",
+          "mpn": "41801202600, 4180 120 2600",
+          "brand": "STIHL",
+          "seller_name": "robzgarage",
+          "item_price": 14.56,
+          "currency": "EUR",
+          "match_type": "EXACT_MPN",
+          "affiliate_url": "https://www.ebay.nl/itm/336945216608?_skw=4180+120+2600&hash=item4e737ffc60%3Ag%3Agr0AAeSwSaBrIvEt&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+          "ships_to_nl": true,
+          "source": "PHASE121_EBAY_SEARCH"
+        }
+      ],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41801202601",
+      "rank": 35,
+      "gsc_category": "C",
+      "part_description": "Pompdeksel",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 22,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41801210803",
+      "rank": 36,
+      "gsc_category": "C",
+      "part_description": "Einddeksel",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 4,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|156495827977|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL FS111 Carb Lower Plate OEM GENUINE 4180 121 0803",
+          "mpn": "",
+          "seller_name": "originaloutdoorparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|154767313995|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Trimmer Fs91R C1Q 100345H Carburetor Plate  OEM Original 4180 121 0803",
+          "mpn": "",
+          "seller_name": "originaloutdoorparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41801214802",
+      "rank": 37,
+      "gsc_category": "C",
+      "part_description": "Pompmembraan",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 10,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41801218600",
+      "rank": 38,
+      "gsc_category": "C",
+      "part_description": "Sluitring",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41801218601",
+      "rank": 39,
+      "gsc_category": "C",
+      "part_description": "Sluitring",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41801218602",
+      "rank": 40,
+      "gsc_category": "C",
+      "part_description": "Sluitring",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41801223001",
+      "rank": 41,
+      "gsc_category": "C",
+      "part_description": "Veer",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 4,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 1,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|178492325621|0",
+          "marketplace": "EBAY_NL",
+          "title": "Feder Original Stihl BR500, FS100, FS130, HL100, KM100 4180-122-3001 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|178492325621|0",
+          "marketplace": "EBAY_DE",
+          "title": "Feder Original Stihl BR500, FS100, FS130, HL100, KM100 4180-122-3001 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|178492325621|0",
+          "marketplace": "EBAY_NL",
+          "title": "Feder Original Stihl BR500, FS100, FS130, HL100, KM100 4180-122-3001 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|178492325621|0",
+          "marketplace": "EBAY_DE",
+          "title": "Feder Original Stihl BR500, FS100, FS130, HL100, KM100 4180-122-3001 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41801223006",
+      "rank": 42,
+      "gsc_category": "C",
+      "part_description": "Veer",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 9,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41801223601",
+      "rank": 43,
+      "gsc_category": "C",
+      "part_description": "Afdichtring",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41801227101",
+      "rank": 44,
+      "gsc_category": "C",
+      "part_description": "Schroef",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42421227100",
+      "rank": 45,
+      "gsc_category": "C",
+      "part_description": "Schroef",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 3,
+      "active": 0,
+      "review": 1,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|156495829376|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL FS111 Carb Lower Plate Screw OEM GENUINE 4242 122 7100",
+          "mpn": "",
+          "seller_name": "originaloutdoorparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42821226801",
+      "rank": 46,
+      "gsc_category": "C",
+      "part_description": "L-stelschroef (stationair)",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 1,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "90223461070",
+      "rank": 47,
+      "gsc_category": "C",
+      "part_description": "Torx-schroef IS-M5x30x22",
+      "status": "ACCEPT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 14,
+      "active": 1,
+      "review": 7,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "90223461070",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|155796668893|0",
+          "title": "STIHL Fs110 Fs90 Fs100 Gear Cam Cover Screw Genuine Oem 9022 346 1070",
+          "mpn": "",
+          "brand": "STIHL",
+          "seller_name": "originaloutdoorparts",
+          "item_price": 4.49,
+          "currency": "EUR",
+          "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+          "affiliate_url": "https://www.ebay.nl/itm/155796668893?_skw=9022+346+1070&hash=item24463481dd%3Ag%3ACYQAAOSwF7hh89iE&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+          "ships_to_nl": true,
+          "source": "PHASE121_EBAY_SEARCH"
+        }
+      ],
+      "review_candidates": [
+        {
+          "item_id": "v1|334530805845|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL OEM 9022 346 1070 Valve Cover Screw Blower and Trimmer",
+          "mpn": "",
+          "seller_name": "nunormtech",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|166357906509|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Fs110 Fs90 Valve Cover Screw￼ OEM Genuine 9022 346 1070",
+          "mpn": "",
+          "seller_name": "originaloutdoorparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|155796668914|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Fs110 Fs90 Fs100 Valve Cover Screw Genuine Oem 9022 346 1070",
+          "mpn": "",
+          "seller_name": "originaloutdoorparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|155797120578|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Fs90 Fs100 Valve Cover Screw OEM Genuine 9022 346 1070",
+          "mpn": "",
+          "seller_name": "originaloutdoorparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|155814517451|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Fs110 Fs90 Valve Cover Screw OEM Genuine 9022 346 1070",
+          "mpn": "",
+          "seller_name": "originaloutdoorparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|155792195491|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl BR600 Z Valve Cover Screw Oem Original 9022 346 1070",
+          "mpn": "",
+          "seller_name": "originaloutdoorparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|166492008201|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Trimmer Fs100 Valve Cover Screw ￼OEM Original 9022 346 1070",
+          "mpn": "",
+          "seller_name": "originaloutdoorparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "90223710710",
+      "rank": 48,
+      "gsc_category": "C",
+      "part_description": "Torx-schroef IS-M4x20 MS200 / MS200T TS460",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 15,
+      "active": 0,
+      "review": 8,
+      "rejected": 0,
+      "evidence_enriched": 2,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|277089584843|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Genuine M4 x 20 Spline Screws (2) for fixing of Coils  # 9022 371 0710",
+          "mpn": "",
+          "seller_name": "outbushman",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|317630491094|0",
+          "marketplace": "EBAY_NL",
+          "title": "Genuine STIHL Spline screw IS-M4x20 9022-371-0710 Models In Description Box 3-1",
+          "mpn": "",
+          "seller_name": "oxsoslow",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|156072866026|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Hs85 Ignition Coil Screw Oem Original 9022 371 0710",
+          "mpn": "",
+          "seller_name": "originaloutdoorparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|156499700425|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Fs85 Ignition Coil Screw OEM Original 9022 371 0710",
+          "mpn": "",
+          "seller_name": "originaloutdoorparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|166331100371|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl FS75 hl65 Trimmer ignition coil screw OEM Genuine 9022 371 0710",
+          "mpn": "",
+          "seller_name": "originaloutdoorparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|166531367980|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Hs85 Ignition Coil Screw Oem Original 9022 371 0710",
+          "mpn": "",
+          "seller_name": "originaloutdoorparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|166332925608|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Km85r Ignition Coil Screw OEM Original 9022 371 0710",
+          "mpn": "",
+          "seller_name": "originaloutdoorparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|317630491094|0",
+          "marketplace": "EBAY_DE",
+          "title": "Genuine STIHL Spline screw IS-M4x20 9022-371-0710 Models In Description Box 3-1",
+          "mpn": "",
+          "seller_name": "oxsoslow",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|277089584843|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Genuine M4 x 20 Spline Screws (2) for fixing of Coils  # 9022 371 0710",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "00001227101",
+      "rank": 49,
+      "gsc_category": "C",
+      "part_description": "Schroef",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 11,
+      "active": 0,
+      "review": 1,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|156636754432|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Km56 C1M Carb Screw OEM Genuine 0000 122 7101",
+          "mpn": "",
+          "seller_name": "originaloutdoorparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "90744782967",
+      "rank": 50,
+      "gsc_category": "C",
+      "part_description": "Zelftappende bolkopschroef Is P4x10",
+      "status": "LISTINGS_FILTERED_OUT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 6,
+      "raw_results": 2,
+      "active": 0,
+      "review": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [],
+      "errors": [],
+      "quota": {}
+    }
+  ]
+}
