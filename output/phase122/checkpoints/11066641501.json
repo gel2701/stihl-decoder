@@ -1,0 +1,796 @@
+{
+  "part_number": "11066641501",
+  "planned_at": "2026-12-17T00:53:53.506Z",
+  "plan": [
+    "1106 664 1501",
+    "11066641501"
+  ],
+  "marketplaces": {
+    "EBAY_NL": {
+      "planned_queries": [
+        {
+          "query": "1106 664 1501",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:53:53.506Z",
+          "completed_at": "2026-12-17T00:53:54.542Z"
+        },
+        {
+          "query": "11066641501",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:53:56.012Z",
+          "completed_at": "2026-12-17T00:53:56.474Z"
+        }
+      ],
+      "answered_queries": [
+        "1106 664 1501",
+        "11066641501"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 20,
+      "client_passed": 7,
+      "client_rejected": 13,
+      "client_rejection_reasons": {
+        "CONFLICTING_TITLE_PART_NUMBER": 3,
+        "PART_NUMBER_MISMATCH": 10
+      },
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T00:53:56.012Z"
+    },
+    "EBAY_DE": {
+      "planned_queries": [
+        {
+          "query": "1106 664 1501",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:53:54.542Z",
+          "completed_at": "2026-12-17T00:53:55.538Z"
+        },
+        {
+          "query": "11066641501",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:53:56.474Z",
+          "completed_at": "2026-12-17T00:53:57.556Z"
+        }
+      ],
+      "answered_queries": [
+        "1106 664 1501",
+        "11066641501"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 3,
+      "client_passed": 1,
+      "client_rejected": 2,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 2
+      },
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T00:53:56.474Z"
+    }
+  },
+  "candidates": {
+    "active": [
+      {
+        "part_number": "11066641501",
+        "marketplace": "EBAY_DE",
+        "marketplaceId": "EBAY_DE",
+        "vendor": "ALL",
+        "decision": "ACCEPT",
+        "status": "ACTIVE",
+        "match_type": "EXACT_MPN",
+        "match_basis": "MPN_EXACT",
+        "item_id": "v1|136203152414|0",
+        "title": "Dado tendicatena 11066641501",
+        "mpn": "11066641501",
+        "brand": "Stihl",
+        "manufacturer": "",
+        "gtin": "795711483999",
+        "seller_name": "soluzi56",
+        "price": 1.5,
+        "item_price": 1.5,
+        "currency": "EUR",
+        "shipping_cost": 15,
+        "shipping_cost_nl": 15,
+        "shipping_cost_de": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T00:53:57.931Z",
+          "destinations": [
+            "NL"
+          ],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "NL",
+            "filter": "deliveryCountry:NL",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T00:53:57.556Z",
+            "item_count": 1,
+            "queries": [
+              "11066641501"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+          },
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-17T00:53:57.931Z"
+            }
+          ]
+        },
+        "shipping_evidence_de": null,
+        "last_shipping_verified_de": null,
+        "condition": "Nuovo",
+        "item_url": "https://www.ebay.de/itm/136203152414?_skw=11066641501&hash=item1fb6572c1e%3Ag%3AzX0AAeSwefZogKz2&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/136203152414?_skw=11066641501&hash=item1fb6572c1e%3Ag%3AzX0AAeSwefZogKz2&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.de/itm/136203152414?_skw=11066641501&hash=item1fb6572c1e%3Ag%3AzX0AAeSwefZogKz2&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "EXACT_MPN",
+            "corroboration": [
+              {
+                "source": "LISTING_MPN",
+                "detail": "11066641501",
+                "matched": [
+                  "11066641501"
+                ]
+              }
+            ],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T00:53:57.931Z",
+            "destinations": [
+              "NL"
+            ],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "NL",
+              "filter": "deliveryCountry:NL",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T00:53:57.556Z",
+              "item_count": 1,
+              "queries": [
+                "11066641501"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+            },
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-17T00:53:57.931Z"
+              }
+            ]
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [],
+        "checked_at": "2026-12-17T00:53:57.931Z",
+        "validation_confidence": 0.98,
+        "enrichment": "GET_ITEM"
+      }
+    ],
+    "review": [
+      {
+        "part_number": "11066641501",
+        "marketplace": "EBAY_NL",
+        "marketplaceId": "EBAY_NL",
+        "vendor": "ALL",
+        "decision": "REVIEW",
+        "status": "NEEDS_EVIDENCE",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "match_basis": "TITLE_ONLY",
+        "item_id": "v1|227446322489|0",
+        "title": "Stihl 075 076 Chainsaw Chain Tensioner Adjusting Nut 1106 664 1501 OEM",
+        "mpn": "",
+        "brand": "STIHL",
+        "manufacturer": "",
+        "gtin": null,
+        "seller_name": "sawpartsbybechtold",
+        "price": 17.98,
+        "item_price": 17.98,
+        "currency": "EUR",
+        "shipping_cost": 14.6,
+        "shipping_cost_nl": 14.6,
+        "shipping_cost_de": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T00:53:56.011Z",
+          "destinations": [
+            "NL"
+          ],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "NL",
+            "filter": "deliveryCountry:NL",
+            "marketplace": "EBAY_NL",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T00:53:54.542Z",
+            "item_count": 10,
+            "queries": [
+              "1106 664 1501"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+          },
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-17T00:53:56.011Z"
+            }
+          ]
+        },
+        "shipping_evidence_de": null,
+        "last_shipping_verified_de": null,
+        "condition": "Open box",
+        "item_url": "https://www.ebay.nl/itm/227446322489?_skw=1106+664+1501&hash=item34f4db7539%3Ag%3AeTkAAeSwSwhqY7K7&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLaJut4KV02qCWXu0AftM%2FlC3FlCPJURDyJ6F%2BJ3I%2BKqc6P%2Fs%2B7x%2BE9rIxAr%2BHvfZgMEr8nlWEug20Aadztw1i79JW2ePkgI8Kur%2FPpKdEmTRw6M6NTL4xSvmKT8Sc8E6oskYq8BFYK2DxC%2FI55BlDogzQpPaJY2wimJlX7oUH2BR1%2F4TBxTJINUik3NE9NX3m%2BRQU23HWqsL7V7Oe%2FqL%2BRMlOnyVApAYCeXmQ1BYsvQHQbf%2FQoQDAstuOYJfTON%2BnzCMLAs2JiMYxDa1h0O0Xek56Bp1FjOG%2Bbmq1NZ3urZQ%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.nl/itm/227446322489?_skw=1106+664+1501&hash=item34f4db7539%3Ag%3AeTkAAeSwSwhqY7K7&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLaJut4KV02qCWXu0AftM%2FlC3FlCPJURDyJ6F%2BJ3I%2BKqc6P%2Fs%2B7x%2BE9rIxAr%2BHvfZgMEr8nlWEug20Aadztw1i79JW2ePkgI8Kur%2FPpKdEmTRw6M6NTL4xSvmKT8Sc8E6oskYq8BFYK2DxC%2FI55BlDogzQpPaJY2wimJlX7oUH2BR1%2F4TBxTJINUik3NE9NX3m%2BRQU23HWqsL7V7Oe%2FqL%2BRMlOnyVApAYCeXmQ1BYsvQHQbf%2FQoQDAstuOYJfTON%2BnzCMLAs2JiMYxDa1h0O0Xek56Bp1FjOG%2Bbmq1NZ3urZQ%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.nl/itm/227446322489?_skw=1106+664+1501&hash=item34f4db7539%3Ag%3AeTkAAeSwSwhqY7K7&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLaJut4KV02qCWXu0AftM%2FlC3FlCPJURDyJ6F%2BJ3I%2BKqc6P%2Fs%2B7x%2BE9rIxAr%2BHvfZgMEr8nlWEug20Aadztw1i79JW2ePkgI8Kur%2FPpKdEmTRw6M6NTL4xSvmKT8Sc8E6oskYq8BFYK2DxC%2FI55BlDogzQpPaJY2wimJlX7oUH2BR1%2F4TBxTJINUik3NE9NX3m%2BRQU23HWqsL7V7Oe%2FqL%2BRMlOnyVApAYCeXmQ1BYsvQHQbf%2FQoQDAstuOYJfTON%2BnzCMLAs2JiMYxDa1h0O0Xek56Bp1FjOG%2Bbmq1NZ3urZQ%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+            "corroboration": [],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T00:53:56.011Z",
+            "destinations": [
+              "NL"
+            ],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "NL",
+              "filter": "deliveryCountry:NL",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T00:53:54.542Z",
+              "item_count": 10,
+              "queries": [
+                "1106 664 1501"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+            },
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-17T00:53:56.011Z"
+              }
+            ]
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ],
+        "checked_at": "2026-12-17T00:53:56.011Z",
+        "validation_confidence": 0.85,
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "enrichment": {
+          "attempted": true,
+          "source": "GET_ITEM"
+        }
+      },
+      {
+        "part_number": "11066641501",
+        "marketplace": "EBAY_NL",
+        "marketplaceId": "EBAY_NL",
+        "vendor": "ALL",
+        "decision": "REVIEW",
+        "status": "NEEDS_EVIDENCE",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "match_basis": "TITLE_ONLY",
+        "item_id": "v1|284171053413|0",
+        "title": "For Stihl 070 090 Chainsaw Chain Adjuster Tensioner 1106 664 1501, 0000 95",
+        "mpn": "",
+        "brand": "",
+        "manufacturer": "",
+        "gtin": null,
+        "seller_name": "wagners_chainsaw",
+        "price": 11.19,
+        "item_price": 11.19,
+        "currency": "EUR",
+        "shipping_cost": null,
+        "shipping_cost_nl": null,
+        "shipping_cost_de": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T00:53:56.011Z",
+          "destinations": [
+            "NL"
+          ],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "NL",
+            "filter": "deliveryCountry:NL",
+            "marketplace": "EBAY_NL",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T00:53:54.542Z",
+            "item_count": 10,
+            "queries": [
+              "1106 664 1501"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+          },
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-17T00:53:56.011Z"
+            }
+          ]
+        },
+        "shipping_evidence_de": null,
+        "last_shipping_verified_de": null,
+        "condition": "New",
+        "item_url": "https://www.ebay.nl/itm/284171053413?_skw=1106+664+1501&hash=item4229ea2965%3Ag%3AlhEAAOSwzM5gGnSZ&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLvezpKaBNULcZ7wQdpxJKs2gfEEDJYQMgyoKKdnUsXfkKmZTAlafQEjkERddv0hN9wp3xO77AcugG9knTUjhAzUUeh8WY7V2sjqruxIaFMM32pQPF9C3t4VS8Nsauf6tbMme5P7S6uUEg8uIarq1I4eiyK0fVvfuHCnrzjNjINOY5i2gjWd%2FKZzX5J%2FdTow0JgglxNBrkWqaYRPJFZuq5602nPABi2anxoXC44Os6WXNFRT8YAn8U3r4cZCPTyD%2F5w55rxA8bx12S0hi9%2FKfZt9IjYpJJr0KopdjSPJl0Aiw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.nl/itm/284171053413?_skw=1106+664+1501&hash=item4229ea2965%3Ag%3AlhEAAOSwzM5gGnSZ&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLvezpKaBNULcZ7wQdpxJKs2gfEEDJYQMgyoKKdnUsXfkKmZTAlafQEjkERddv0hN9wp3xO77AcugG9knTUjhAzUUeh8WY7V2sjqruxIaFMM32pQPF9C3t4VS8Nsauf6tbMme5P7S6uUEg8uIarq1I4eiyK0fVvfuHCnrzjNjINOY5i2gjWd%2FKZzX5J%2FdTow0JgglxNBrkWqaYRPJFZuq5602nPABi2anxoXC44Os6WXNFRT8YAn8U3r4cZCPTyD%2F5w55rxA8bx12S0hi9%2FKfZt9IjYpJJr0KopdjSPJl0Aiw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.nl/itm/284171053413?_skw=1106+664+1501&hash=item4229ea2965%3Ag%3AlhEAAOSwzM5gGnSZ&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLvezpKaBNULcZ7wQdpxJKs2gfEEDJYQMgyoKKdnUsXfkKmZTAlafQEjkERddv0hN9wp3xO77AcugG9knTUjhAzUUeh8WY7V2sjqruxIaFMM32pQPF9C3t4VS8Nsauf6tbMme5P7S6uUEg8uIarq1I4eiyK0fVvfuHCnrzjNjINOY5i2gjWd%2FKZzX5J%2FdTow0JgglxNBrkWqaYRPJFZuq5602nPABi2anxoXC44Os6WXNFRT8YAn8U3r4cZCPTyD%2F5w55rxA8bx12S0hi9%2FKfZt9IjYpJJr0KopdjSPJl0Aiw%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+            "corroboration": [],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T00:53:56.011Z",
+            "destinations": [
+              "NL"
+            ],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "NL",
+              "filter": "deliveryCountry:NL",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T00:53:54.542Z",
+              "item_count": 10,
+              "queries": [
+                "1106 664 1501"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+            },
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-17T00:53:56.011Z"
+              }
+            ]
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ],
+        "checked_at": "2026-12-17T00:53:56.011Z",
+        "validation_confidence": 0.85,
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "enrichment": {
+          "attempted": false
+        }
+      },
+      {
+        "part_number": "11066641501",
+        "marketplace": "EBAY_NL",
+        "marketplaceId": "EBAY_NL",
+        "vendor": "ALL",
+        "decision": "REVIEW",
+        "status": "NEEDS_EVIDENCE",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "match_basis": "TITLE_ONLY",
+        "item_id": "v1|198532304084|0",
+        "title": "5pcs chain adjuster tensioner for stihl 050 051 070 075 076 090 # 1106 664 1501",
+        "mpn": "",
+        "brand": "",
+        "manufacturer": "",
+        "gtin": null,
+        "seller_name": "devonoshion",
+        "price": 14.51,
+        "item_price": 14.51,
+        "currency": "EUR",
+        "shipping_cost": null,
+        "shipping_cost_nl": null,
+        "shipping_cost_de": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T00:53:56.011Z",
+          "destinations": [
+            "NL"
+          ],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "NL",
+            "filter": "deliveryCountry:NL",
+            "marketplace": "EBAY_NL",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T00:53:54.542Z",
+            "item_count": 10,
+            "queries": [
+              "1106 664 1501"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+          },
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-17T00:53:56.011Z"
+            }
+          ]
+        },
+        "shipping_evidence_de": null,
+        "last_shipping_verified_de": null,
+        "condition": "New",
+        "item_url": "https://www.ebay.nl/itm/198532304084?_skw=1106+664+1501&hash=item2e39728cd4%3Ag%3A0xQAAOSwlmJjaLvX&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.nl/itm/198532304084?_skw=1106+664+1501&hash=item2e39728cd4%3Ag%3A0xQAAOSwlmJjaLvX&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.nl/itm/198532304084?_skw=1106+664+1501&hash=item2e39728cd4%3Ag%3A0xQAAOSwlmJjaLvX&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+            "corroboration": [],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T00:53:56.011Z",
+            "destinations": [
+              "NL"
+            ],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "NL",
+              "filter": "deliveryCountry:NL",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T00:53:54.542Z",
+              "item_count": 10,
+              "queries": [
+                "1106 664 1501"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+            },
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-17T00:53:56.011Z"
+              }
+            ]
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ],
+        "checked_at": "2026-12-17T00:53:56.011Z",
+        "validation_confidence": 0.85,
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "enrichment": {
+          "attempted": false
+        }
+      },
+      {
+        "part_number": "11066641501",
+        "marketplace": "EBAY_NL",
+        "marketplaceId": "EBAY_NL",
+        "vendor": "ALL",
+        "decision": "REVIEW",
+        "status": "NEEDS_EVIDENCE",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "match_basis": "TITLE_ONLY",
+        "item_id": "v1|262988962705|0",
+        "title": "CHAIN TENSION ADJUSTER FITS STIHL 1106 664 1501 11066641501 DR35",
+        "mpn": "",
+        "brand": "",
+        "manufacturer": "",
+        "gtin": null,
+        "seller_name": "pugsley336",
+        "price": 3.36,
+        "item_price": 3.36,
+        "currency": "EUR",
+        "shipping_cost": null,
+        "shipping_cost_nl": null,
+        "shipping_cost_de": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T00:53:56.011Z",
+          "destinations": [
+            "NL"
+          ],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "NL",
+            "filter": "deliveryCountry:NL",
+            "marketplace": "EBAY_NL",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T00:53:54.542Z",
+            "item_count": 10,
+            "queries": [
+              "1106 664 1501"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+          },
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-17T00:53:56.011Z"
+            }
+          ]
+        },
+        "shipping_evidence_de": null,
+        "last_shipping_verified_de": null,
+        "condition": "New",
+        "item_url": "https://www.ebay.nl/itm/262988962705?_skw=1106+664+1501&hash=item3d3b5d1b91%3Ag%3AiRsAAOSwhvFZG2RC&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.nl/itm/262988962705?_skw=1106+664+1501&hash=item3d3b5d1b91%3Ag%3AiRsAAOSwhvFZG2RC&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.nl/itm/262988962705?_skw=1106+664+1501&hash=item3d3b5d1b91%3Ag%3AiRsAAOSwhvFZG2RC&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+            "corroboration": [],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T00:53:56.011Z",
+            "destinations": [
+              "NL"
+            ],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "NL",
+              "filter": "deliveryCountry:NL",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T00:53:54.542Z",
+              "item_count": 10,
+              "queries": [
+                "1106 664 1501"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+            },
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-17T00:53:56.011Z"
+              }
+            ]
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ],
+        "checked_at": "2026-12-17T00:53:56.011Z",
+        "validation_confidence": 0.85,
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "enrichment": {
+          "attempted": false
+        }
+      },
+      {
+        "part_number": "11066641501",
+        "marketplace": "EBAY_NL",
+        "marketplaceId": "EBAY_NL",
+        "vendor": "ALL",
+        "decision": "REVIEW",
+        "status": "NEEDS_EVIDENCE",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "match_basis": "TITLE_ONLY",
+        "item_id": "v1|366860566844|0",
+        "title": "Stihl Parts STIHL NUT 1106 664 1501 Handheld Equipment STL-11066641501",
+        "mpn": "",
+        "brand": "",
+        "manufacturer": "",
+        "gtin": null,
+        "seller_name": "small-engine-deals",
+        "price": 11.79,
+        "item_price": 11.79,
+        "currency": "EUR",
+        "shipping_cost": null,
+        "shipping_cost_nl": null,
+        "shipping_cost_de": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T00:53:56.011Z",
+          "destinations": [
+            "NL"
+          ],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "NL",
+            "filter": "deliveryCountry:NL",
+            "marketplace": "EBAY_NL",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T00:53:54.542Z",
+            "item_count": 10,
+            "queries": [
+              "1106 664 1501"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+          },
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-17T00:53:56.011Z"
+            }
+          ]
+        },
+        "shipping_evidence_de": null,
+        "last_shipping_verified_de": null,
+        "condition": "New",
+        "item_url": "https://www.ebay.nl/itm/366860566844?_skw=1106+664+1501&hash=item556a98013c%3Ag%3A-lgAAeSwJeFo2r%7EG&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.nl/itm/366860566844?_skw=1106+664+1501&hash=item556a98013c%3Ag%3A-lgAAeSwJeFo2r%7EG&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.nl/itm/366860566844?_skw=1106+664+1501&hash=item556a98013c%3Ag%3A-lgAAeSwJeFo2r%7EG&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+            "corroboration": [],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T00:53:56.011Z",
+            "destinations": [
+              "NL"
+            ],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "NL",
+              "filter": "deliveryCountry:NL",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T00:53:54.542Z",
+              "item_count": 10,
+              "queries": [
+                "1106 664 1501"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+            },
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-17T00:53:56.011Z"
+              }
+            ]
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ],
+        "checked_at": "2026-12-17T00:53:56.011Z",
+        "validation_confidence": 0.85,
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "enrichment": {
+          "attempted": false
+        }
+      }
+    ],
+    "rejected": []
+  },
+  "complete": true,
+  "decision": "ACCEPT",
+  "mode": "exact",
+  "updated_at": "2026-12-17T00:53:57.931Z"
+}

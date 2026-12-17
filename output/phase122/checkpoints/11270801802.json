@@ -1,0 +1,660 @@
+{
+  "part_number": "11270801802",
+  "planned_at": "2026-12-17T00:57:30.984Z",
+  "plan": [
+    "1127 080 1802"
+  ],
+  "marketplaces": {
+    "EBAY_NL": {
+      "planned_queries": [
+        {
+          "query": "1127 080 1802",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:57:30.984Z",
+          "completed_at": "2026-12-17T00:57:32.029Z"
+        }
+      ],
+      "answered_queries": [
+        "1127 080 1802"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 10,
+      "client_passed": 4,
+      "client_rejected": 6,
+      "client_rejection_reasons": {
+        "CONFLICTING_TITLE_PART_NUMBER": 6
+      },
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T00:57:30.984Z"
+    },
+    "EBAY_DE": {
+      "planned_queries": [
+        {
+          "query": "1127 080 1802",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:57:32.029Z",
+          "completed_at": "2026-12-17T00:57:33.351Z"
+        }
+      ],
+      "answered_queries": [
+        "1127 080 1802"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 8,
+      "client_passed": 1,
+      "client_rejected": 7,
+      "client_rejection_reasons": {
+        "CONFLICTING_TITLE_PART_NUMBER": 7
+      },
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T00:57:32.029Z"
+    }
+  },
+  "candidates": {
+    "active": [
+      {
+        "part_number": "11270801802",
+        "marketplace": "EBAY_NL",
+        "marketplaceId": "EBAY_NL",
+        "vendor": "ALL",
+        "decision": "ACCEPT",
+        "status": "ACTIVE",
+        "match_type": "EXACT_MPN",
+        "match_basis": "MPN_EXACT",
+        "item_id": "v1|135301794950|0",
+        "title": "1127-080-1802 - Carter de ventilateur pour Tronçonneuse STIHL (55)",
+        "mpn": "1127-080-1802",
+        "brand": "STHIL",
+        "manufacturer": "",
+        "gtin": "0795711503536",
+        "seller_name": "wrapanddetailmotoculture",
+        "price": 57,
+        "item_price": 57,
+        "currency": "EUR",
+        "shipping_cost": 5,
+        "shipping_cost_nl": 5,
+        "shipping_cost_de": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T00:57:33.702Z",
+          "destinations": [
+            "NL"
+          ],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "NL",
+            "filter": "deliveryCountry:NL",
+            "marketplace": "EBAY_NL",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T00:57:32.028Z",
+            "item_count": 10,
+            "queries": [
+              "1127 080 1802"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+          },
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-17T00:57:33.702Z"
+            }
+          ]
+        },
+        "shipping_evidence_de": null,
+        "last_shipping_verified_de": null,
+        "condition": "Neuf",
+        "item_url": "https://www.ebay.nl/itm/135301794950?_skw=1127+080+1802&hash=item1f809d8c86%3Ag%3AX2wAAOSwNoNnDiR0&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.nl/itm/135301794950?_skw=1127+080+1802&hash=item1f809d8c86%3Ag%3AX2wAAOSwNoNnDiR0&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.nl/itm/135301794950?_skw=1127+080+1802&hash=item1f809d8c86%3Ag%3AX2wAAOSwNoNnDiR0&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "EXACT_MPN",
+            "corroboration": [
+              {
+                "source": "LISTING_MPN",
+                "detail": "1127-080-1802",
+                "matched": [
+                  "11270801802"
+                ]
+              }
+            ],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T00:57:33.702Z",
+            "destinations": [
+              "NL"
+            ],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "NL",
+              "filter": "deliveryCountry:NL",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T00:57:32.028Z",
+              "item_count": 10,
+              "queries": [
+                "1127 080 1802"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+            },
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-17T00:57:33.702Z"
+              }
+            ]
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [],
+        "checked_at": "2026-12-17T00:57:33.702Z",
+        "validation_confidence": 0.98,
+        "enrichment": "GET_ITEM"
+      }
+    ],
+    "review": [
+      {
+        "part_number": "11270801802",
+        "marketplace": "EBAY_NL",
+        "marketplaceId": "EBAY_NL",
+        "vendor": "ALL",
+        "decision": "REVIEW",
+        "status": "NEEDS_EVIDENCE",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "match_basis": "TITLE_ONLY",
+        "item_id": "v1|402633194654|0",
+        "title": "1127 080 1802 - STIHL FAN HOUSING & REWIND STARTER - USED FITS MS 290/310/390",
+        "mpn": "",
+        "brand": "",
+        "manufacturer": "",
+        "gtin": null,
+        "seller_name": "opepartsbarn",
+        "price": 34.85,
+        "item_price": 34.85,
+        "currency": "EUR",
+        "shipping_cost": null,
+        "shipping_cost_nl": null,
+        "shipping_cost_de": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T00:57:33.702Z",
+          "destinations": [
+            "NL"
+          ],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "NL",
+            "filter": "deliveryCountry:NL",
+            "marketplace": "EBAY_NL",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T00:57:32.028Z",
+            "item_count": 10,
+            "queries": [
+              "1127 080 1802"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+          },
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-17T00:57:33.702Z"
+            }
+          ]
+        },
+        "shipping_evidence_de": null,
+        "last_shipping_verified_de": null,
+        "condition": "Used",
+        "item_url": "https://www.ebay.nl/itm/402633194654?_skw=1127+080+1802&hash=item5dbecefc9e%3Ag%3AanAAAOSwMmVf801E&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.nl/itm/402633194654?_skw=1127+080+1802&hash=item5dbecefc9e%3Ag%3AanAAAOSwMmVf801E&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.nl/itm/402633194654?_skw=1127+080+1802&hash=item5dbecefc9e%3Ag%3AanAAAOSwMmVf801E&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+            "corroboration": [],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T00:57:33.702Z",
+            "destinations": [
+              "NL"
+            ],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "NL",
+              "filter": "deliveryCountry:NL",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T00:57:32.028Z",
+              "item_count": 10,
+              "queries": [
+                "1127 080 1802"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+            },
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-17T00:57:33.702Z"
+              }
+            ]
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ],
+        "checked_at": "2026-12-17T00:57:33.702Z",
+        "validation_confidence": 0.85,
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "enrichment": {
+          "attempted": false
+        }
+      },
+      {
+        "part_number": "11270801802",
+        "marketplace": "EBAY_NL",
+        "marketplaceId": "EBAY_NL",
+        "vendor": "ALL",
+        "decision": "REVIEW",
+        "status": "NEEDS_EVIDENCE",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "match_basis": "TITLE_ONLY",
+        "item_id": "v1|198231542771|0",
+        "title": "STIHL Fan Housing 1127 080 1802 OEM",
+        "mpn": "",
+        "brand": "",
+        "manufacturer": "",
+        "gtin": null,
+        "seller_name": "acetoolman",
+        "price": 52.83,
+        "item_price": 52.83,
+        "currency": "EUR",
+        "shipping_cost": null,
+        "shipping_cost_nl": null,
+        "shipping_cost_de": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T00:57:33.702Z",
+          "destinations": [
+            "NL"
+          ],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "NL",
+            "filter": "deliveryCountry:NL",
+            "marketplace": "EBAY_NL",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T00:57:32.028Z",
+            "item_count": 10,
+            "queries": [
+              "1127 080 1802"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+          },
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-17T00:57:33.702Z"
+            }
+          ]
+        },
+        "shipping_evidence_de": null,
+        "last_shipping_verified_de": null,
+        "condition": "Open box",
+        "item_url": "https://www.ebay.nl/itm/198231542771?_skw=1127+080+1802&hash=item2e27854bf3%3Ag%3A4o0AAeSwLydpxtGS&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.nl/itm/198231542771?_skw=1127+080+1802&hash=item2e27854bf3%3Ag%3A4o0AAeSwLydpxtGS&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.nl/itm/198231542771?_skw=1127+080+1802&hash=item2e27854bf3%3Ag%3A4o0AAeSwLydpxtGS&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+            "corroboration": [],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T00:57:33.702Z",
+            "destinations": [
+              "NL"
+            ],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "NL",
+              "filter": "deliveryCountry:NL",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T00:57:32.028Z",
+              "item_count": 10,
+              "queries": [
+                "1127 080 1802"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+            },
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-17T00:57:33.702Z"
+              }
+            ]
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ],
+        "checked_at": "2026-12-17T00:57:33.702Z",
+        "validation_confidence": 0.85,
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "enrichment": {
+          "attempted": false
+        }
+      },
+      {
+        "part_number": "11270801802",
+        "marketplace": "EBAY_NL",
+        "marketplaceId": "EBAY_NL",
+        "vendor": "ALL",
+        "decision": "REVIEW",
+        "status": "NEEDS_EVIDENCE",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "match_basis": "TITLE_ONLY",
+        "item_id": "v1|396121153622|0",
+        "title": "OEM NOS Genuine Stihl Fan Housing 1127-080-1802",
+        "mpn": "",
+        "brand": "",
+        "manufacturer": "",
+        "gtin": null,
+        "seller_name": "ope_source",
+        "price": 56.21,
+        "item_price": 56.21,
+        "currency": "EUR",
+        "shipping_cost": null,
+        "shipping_cost_nl": null,
+        "shipping_cost_de": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T00:57:33.702Z",
+          "destinations": [
+            "NL"
+          ],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "NL",
+            "filter": "deliveryCountry:NL",
+            "marketplace": "EBAY_NL",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T00:57:32.028Z",
+            "item_count": 10,
+            "queries": [
+              "1127 080 1802"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+          },
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-17T00:57:33.702Z"
+            }
+          ]
+        },
+        "shipping_evidence_de": null,
+        "last_shipping_verified_de": null,
+        "condition": "New",
+        "item_url": "https://www.ebay.nl/itm/396121153622?_skw=1127+080+1802&hash=item5c3aa92056%3Ag%3AmvwAAOSwCyRneDcx&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.nl/itm/396121153622?_skw=1127+080+1802&hash=item5c3aa92056%3Ag%3AmvwAAOSwCyRneDcx&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.nl/itm/396121153622?_skw=1127+080+1802&hash=item5c3aa92056%3Ag%3AmvwAAOSwCyRneDcx&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+            "corroboration": [],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T00:57:33.702Z",
+            "destinations": [
+              "NL"
+            ],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "NL",
+              "filter": "deliveryCountry:NL",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T00:57:32.028Z",
+              "item_count": 10,
+              "queries": [
+                "1127 080 1802"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+            },
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-17T00:57:33.702Z"
+              }
+            ]
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ],
+        "checked_at": "2026-12-17T00:57:33.702Z",
+        "validation_confidence": 0.85,
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "enrichment": {
+          "attempted": false
+        }
+      },
+      {
+        "part_number": "11270801802",
+        "marketplace": "EBAY_DE",
+        "marketplaceId": "EBAY_DE",
+        "vendor": "ALL",
+        "decision": "REVIEW",
+        "status": "NEEDS_EVIDENCE",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "match_basis": "TITLE_ONLY",
+        "item_id": "v1|135301794950|0",
+        "title": "1127-080-1802 - Lüftergehäuse für Stihl Motorsäge (55)",
+        "mpn": "",
+        "brand": "",
+        "manufacturer": "",
+        "gtin": null,
+        "seller_name": "wrapanddetailmotoculture",
+        "price": 57,
+        "item_price": 57,
+        "currency": "EUR",
+        "shipping_cost": null,
+        "shipping_cost_nl": null,
+        "shipping_cost_de": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPPING_UNKNOWN",
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T00:57:33.702Z",
+          "destinations": [
+            "NL"
+          ],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "NL",
+            "filter": "deliveryCountry:NL",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T00:57:33.351Z",
+            "item_count": 8,
+            "queries": [
+              "1127 080 1802"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+          },
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-17T00:57:33.702Z"
+            }
+          ]
+        },
+        "shipping_evidence_de": null,
+        "last_shipping_verified_de": null,
+        "condition": "Neuf",
+        "item_url": "https://www.ebay.de/itm/135301794950?_skw=1127+080+1802&hash=item1f809d8c86%3Ag%3AX2wAAOSwNoNnDiR0&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/135301794950?_skw=1127+080+1802&hash=item1f809d8c86%3Ag%3AX2wAAOSwNoNnDiR0&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.de/itm/135301794950?_skw=1127+080+1802&hash=item1f809d8c86%3Ag%3AX2wAAOSwNoNnDiR0&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+            "corroboration": [],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T00:57:33.702Z",
+            "destinations": [
+              "NL"
+            ],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "NL",
+              "filter": "deliveryCountry:NL",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T00:57:33.351Z",
+              "item_count": 8,
+              "queries": [
+                "1127 080 1802"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DNL%2Czip%3D1017AB"
+            },
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-17T00:57:33.702Z"
+              }
+            ]
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ],
+        "checked_at": "2026-12-17T00:57:33.702Z",
+        "validation_confidence": 0.85,
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "enrichment": {
+          "attempted": false
+        }
+      }
+    ],
+    "rejected": []
+  },
+  "complete": true,
+  "decision": "ACCEPT",
+  "mode": "exact",
+  "updated_at": "2026-12-17T00:57:33.703Z"
+}

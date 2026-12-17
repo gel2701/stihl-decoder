@@ -1,0 +1,2732 @@
+{
+  "schema_version": "phase122-ebay-batch-v1",
+  "phase": "122",
+  "batch_id": "batch_13",
+  "batch_number": 13,
+  "batch_size": 25,
+  "generated_at": "2026-12-17T00:56:56.892Z",
+  "parts_requested": 25,
+  "parts_processed": 25,
+  "api_calls_this_run": 50,
+  "api_http_requests": {
+    "total": 128,
+    "search": 98,
+    "get_item": 27,
+    "get_items": 0,
+    "oauth": 1,
+    "rate_limit": 2
+  },
+  "used_calls_this_run": 125,
+  "max_new_calls": 1250,
+  "reserve_calls": 400,
+  "stopped_reason": null,
+  "quota_before": {
+    "measured_at": "2026-12-17T00:55:16.619Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 3350,
+        "limit": 5000,
+        "remaining": 1650,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 3350,
+      "limit": 5000,
+      "remaining": 1650,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-17T08:00:00.000Z",
+    "error": null
+  },
+  "quota_after": {
+    "measured_at": "2026-12-17T00:56:56.610Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 3810,
+        "limit": 5000,
+        "remaining": 1190,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 3810,
+      "limit": 5000,
+      "remaining": 1190,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-17T08:00:00.000Z",
+    "error": null
+  },
+  "quota_remaining_before": 1650,
+  "quota_remaining_after": 1190,
+  "reused_existing_candidates": 50,
+  "reused_existing_active": 0,
+  "active_offers_this_batch": 3,
+  "active_parts_this_batch": 3,
+  "run_store": {
+    "path": "output/phase122/parallel/run_store_13.json",
+    "active_offers": 3,
+    "active_parts": 3,
+    "write": {
+      "written": 3,
+      "added": 3,
+      "updated": 0,
+      "preserved": 0,
+      "rejected": 0,
+      "conflicts": 0,
+      "metrics": {
+        "total": 3,
+        "active": 3
+      }
+    }
+  },
+  "part_results": [
+    {
+      "part_number": "11246472400",
+      "rank": 301,
+      "phase122_category": "D",
+      "part_description": "Veer",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 8,
+      "active": 0,
+      "review": 7,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|233453681702|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Worm Spring 084 088 880 NOS OEM 1124-647-2400 #TM-5H1",
+          "mpn": "",
+          "seller_name": "hatch4045",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|277427088367|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Genuine 084 088 MS880 Oil Pump Drive Spring  # 1124 647 2400",
+          "mpn": "",
+          "seller_name": "outbushman",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|264647512531|0",
+          "marketplace": "EBAY_NL",
+          "title": "1124 647 2400 Brand New 100% GENUINE STIHL OEM Part. SPRING.",
+          "mpn": "",
+          "seller_name": "parts-for-everyone",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|295240625226|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL SPRING  # 1124-647-2400",
+          "mpn": "",
+          "seller_name": "tractor-pros",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|287396998823|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl 11246472400 Ressort",
+          "mpn": "",
+          "seller_name": "reo_fr1",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|292318868401|0",
+          "marketplace": "EBAY_DE",
+          "title": "HB-1962 Feder 11246472400 Stihl",
+          "mpn": "",
+          "seller_name": "hengesbach-de",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|287396998823|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl 11246472400 Feder",
+          "mpn": "",
+          "seller_name": "reo_fr1",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|277427088367|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Genuine 084 088 MS880 Oil Pump Drive Spring  # 1124 647 2400",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|233453681702|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Worm Spring 084 088 880 NOS OEM 1124-647-2400 #TM-5H1",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41341237502",
+      "rank": 302,
+      "phase122_category": "D",
+      "part_description": "Doorvoertule",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 4,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|178509925902|0",
+          "marketplace": "EBAY_NL",
+          "title": "Tuelle Original Stihl BT120C, FR350, FS120, FS250, FS380 4134-123-7502 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|178509925902|0",
+          "marketplace": "EBAY_DE",
+          "title": "Tuelle Original Stihl BT120C, FR350, FS120, FS250, FS380 4134-123-7502 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|178509925902|0",
+          "marketplace": "EBAY_NL",
+          "title": "Tuelle Original Stihl BT120C, FR350, FS120, FS250, FS380 4134-123-7502 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|178509925902|0",
+          "marketplace": "EBAY_DE",
+          "title": "Tuelle Original Stihl BT120C, FR350, FS120, FS250, FS380 4134-123-7502 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41344329300",
+      "rank": 303,
+      "phase122_category": "D",
+      "part_description": "Doorvoertule",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 2,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|178509875806|0",
+          "marketplace": "EBAY_NL",
+          "title": "Tuelle Original Stihl BT121, FR350, FR480, FS120, FS250 4134-432-9300 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|178509875806|0",
+          "marketplace": "EBAY_DE",
+          "title": "Tuelle Original Stihl BT121, FR350, FR480, FS120, FS250 4134-432-9300 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|178509875806|0",
+          "marketplace": "EBAY_NL",
+          "title": "Tuelle Original Stihl BT121, FR350, FR480, FS120, FS250 4134-432-9300 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|178509875806|0",
+          "marketplace": "EBAY_DE",
+          "title": "Tuelle Original Stihl BT121, FR350, FR480, FS120, FS250 4134-432-9300 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41344401101",
+      "rank": 304,
+      "phase122_category": "D",
+      "part_description": "Kortsluitkabel",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 10,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|178445496713|0",
+          "marketplace": "EBAY_NL",
+          "title": "Kurzschlussleitung Original Stihl FS120, FS200, FS250 4134-440-1101 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|178445496713|0",
+          "marketplace": "EBAY_DE",
+          "title": "Kurzschlussleitung Original Stihl FS120, FS200, FS250 4134-440-1101 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|178445496713|0",
+          "marketplace": "EBAY_NL",
+          "title": "Kurzschlussleitung Original Stihl FS120, FS200, FS250 4134-440-1101 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|178445496713|0",
+          "marketplace": "EBAY_DE",
+          "title": "Kurzschlussleitung Original Stihl FS120, FS200, FS250 4134-440-1101 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "48597480400",
+      "rank": 305,
+      "phase122_category": "D",
+      "part_description": "Borgveer",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 2,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|880003694725|0",
+          "marketplace": "EBAY_NL",
+          "title": "2x Klammer Original Stihl HLA65, HLA85, HSE51, HSE70 4859-748-0400 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|880003694725|0",
+          "marketplace": "EBAY_DE",
+          "title": "2x Klammer Original Stihl HLA65, HLA85, HSE51, HSE70 4859-748-0400 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|880003694725|0",
+          "marketplace": "EBAY_NL",
+          "title": "2x Klammer Original Stihl HLA65, HLA85, HSE51, HSE70 4859-748-0400 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|880003694725|0",
+          "marketplace": "EBAY_DE",
+          "title": "2x Klammer Original Stihl HLA65, HLA85, HSE51, HSE70 4859-748-0400 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41401226300",
+      "rank": 306,
+      "phase122_category": "D",
+      "part_description": "LA-stelschroef (stationairaanslag)",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 2,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|880016721057|0",
+          "marketplace": "EBAY_NL",
+          "title": "Leerlaufstellschraube Original Stihl FC55, FS45, FS55 4140-122-6300 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|880016721057|0",
+          "marketplace": "EBAY_DE",
+          "title": "Leerlaufstellschraube Original Stihl FC55, FS45, FS55 4140-122-6300 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|880016721057|0",
+          "marketplace": "EBAY_NL",
+          "title": "Leerlaufstellschraube Original Stihl FC55, FS45, FS55 4140-122-6300 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|880016721057|0",
+          "marketplace": "EBAY_DE",
+          "title": "Leerlaufstellschraube Original Stihl FC55, FS45, FS55 4140-122-6300 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11200071007",
+      "rank": 307,
+      "phase122_category": "D",
+      "part_description": "Startrolset",
+      "status": "ACCEPT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 20,
+      "active": 1,
+      "review": 1,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "11200071007",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|253286730549|0",
+          "title": "Poulie De Démarrage MOTOSEGA Pour STIHL 010 - 011 - 012 11200071007",
+          "mpn": "1120-007-1007",
+          "brand": "Newgardenstore",
+          "seller_name": "newgardenstore",
+          "item_price": 7.23,
+          "currency": "EUR",
+          "match_type": "EXACT_MPN",
+          "affiliate_url": "https://www.ebay.nl/itm/253286730549?_skw=1120+007+1007&hash=item3af910cb35%3Ag%3AS4wAAeSwuhVp54MX&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiJACC8AmGrzEQZobSRqJyLErTH%2Bu6xHUmj9%2BSR7rs2CJ52ZKDI5ekZdLh%2F18CRPhQe146hVEXFfuXhDdjzl5vOmCBaTpLJJsTHi5wM%2B4ANQUePlzXvVW7HYXj7BH6RinfIWZ9OHJ5%2FGGjOJhchSYdGRyOxBCxyfnRmB5t4XbrjQgfaMSKnDHNIAUIzZyFhd8igehbyll8fvmuYf7q4zQPb5baBA%2F%2BYq%2F4LW%2Bvc7vRI7TSCZpsVtgL%2B736sH0EYjJysZccfcR0cy8poGgOTh5u3hIWoPc4HYNFAk9P6OIi%2FbZg%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+          "ships_to_nl": true,
+          "source": "PHASE122_EBAY_SEARCH"
+        }
+      ],
+      "review_candidates": [
+        {
+          "item_id": "v1|267693068669|0",
+          "marketplace": "EBAY_DE",
+          "title": "Starter Riemenscheibe Für STIHL 11200071007",
+          "mpn": "",
+          "seller_name": "newgardenstore",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|267693068669|0",
+          "marketplace": "EBAY_DE",
+          "title": "Starter Riemenscheibe Für STIHL 11200071007",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|278066427517|0",
+          "marketplace": "EBAY_DE",
+          "title": "Anlaufscheibe Motorsäge Für STIHL 010 - 011 - 012 11200071007",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42380202613",
+      "rank": 308,
+      "phase122_category": "D",
+      "part_description": "Carter (ventilatorzijde)",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 2,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|397360820054|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl TS410, TS420 Crankcase Half (Fan Side) - 4238 020 2613",
+          "mpn": "6907",
+          "seller_name": "garden-hire-spares",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|397360820054|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl TS410, TS420 Crankcase Half (Fan Side) - 4238 020 2613",
+          "mpn": "",
+          "seller_name": "garden-hire-spares",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|397360820054|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl TS410, TS420 Kurbelgehäusehälfte (Lüfterseite) - 4238 020 2613",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|397360820054|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl TS410, TS420 Crankcase Half (Fan Side) - 4238 020 2613",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11200290502",
+      "rank": 309,
+      "phase122_category": "D",
+      "part_description": "Pakking",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 11,
+      "active": 0,
+      "review": 4,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|385396817752|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl OEM Gasket Crankcase  1120-029-0502 #GM-N3D3",
+          "mpn": "",
+          "seller_name": "hatch4045",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|236411886764|0",
+          "marketplace": "EBAY_NL",
+          "title": "CRANKCASE GASKET FOR STIHL CHAINSAW 1120 029 0502  -- BOX 2488 A",
+          "mpn": "",
+          "seller_name": "customchainsawparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|287517703115|0",
+          "marketplace": "EBAY_NL",
+          "title": "Genuine Stihl Gasket Crankcase 1120-029-0502 - 009 010 011 012 Chainsaws",
+          "mpn": "",
+          "seller_name": "xresalekingx",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|357714835313|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Oem Crankcase Gasket Part #1120 029 0502 NOS Genuine Stihl",
+          "mpn": "",
+          "seller_name": "chlinge_34",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|385396817752|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl OEM Gasket Crankcase  1120-029-0502 #GM-N3D3",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|236411886764|0",
+          "marketplace": "EBAY_NL",
+          "title": "CRANKCASE GASKET FOR STIHL CHAINSAW 1120 029 0502  -- BOX 2488 A",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11437908104",
+      "rank": 310,
+      "phase122_category": "D",
+      "part_description": "Houder",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 7,
+      "active": 0,
+      "review": 5,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|178436598534|0",
+          "marketplace": "EBAY_NL",
+          "title": "Sicherung Original Stihl MS231, MS241, MS251 1143-790-8104 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|178436598534|0",
+          "marketplace": "EBAY_DE",
+          "title": "Sicherung Original Stihl MS231, MS241, MS251 1143-790-8104 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|165050480431|0",
+          "marketplace": "EBAY_NL",
+          "title": "5xOriginal Stihl Sicherung 11437908104",
+          "mpn": "",
+          "seller_name": "fei-ma3",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|165050480431|0",
+          "marketplace": "EBAY_DE",
+          "title": "5xOriginal Stihl Sicherung 11437908104",
+          "mpn": "",
+          "seller_name": "fei-ma3",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|136203551387|0",
+          "marketplace": "EBAY_DE",
+          "title": "Protezione 11437908104",
+          "mpn": "",
+          "seller_name": "soluzi56",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|178436598534|0",
+          "marketplace": "EBAY_DE",
+          "title": "Sicherung Original Stihl MS231, MS241, MS251 1143-790-8104 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|178436598534|0",
+          "marketplace": "EBAY_NL",
+          "title": "Sicherung Original Stihl MS231, MS241, MS251 1143-790-8104 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41474421600",
+      "rank": 311,
+      "phase122_category": "D",
+      "part_description": "Contactveer",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 2,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|203816404009|0",
+          "marketplace": "EBAY_NL",
+          "title": "Genuine STIHL . Contact Spring for Stihl FS240C, FS240RC - 4147 442 1600 . 'A357",
+          "mpn": "",
+          "seller_name": "southcoasttoolsales",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|203816404009|0",
+          "marketplace": "EBAY_DE",
+          "title": "Original STIHL . Kontaktfeder für Stihl FS240C, FS240RC - 4147 442 1600 . 'A357",
+          "mpn": "",
+          "seller_name": "southcoasttoolsales",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|203816404009|0",
+          "marketplace": "EBAY_NL",
+          "title": "Genuine STIHL . Contact Spring for Stihl FS240C, FS240RC - 4147 442 1600 . 'A357",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|203816404009|0",
+          "marketplace": "EBAY_DE",
+          "title": "Original STIHL . Kontaktfeder für Stihl FS240C, FS240RC - 4147 442 1600 . 'A357",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11241237502",
+      "rank": 312,
+      "phase122_category": "D",
+      "part_description": "Doorvoertule",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 12,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|286108520055|0",
+          "marketplace": "EBAY_NL",
+          "title": "Grommet For Stihl MS880 088 1124 123 7502",
+          "mpn": "",
+          "seller_name": "wagners_chainsaw",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|276791502193|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Genuine 088 MS880 MS881 Tuning Grommet  # 1124 123 7502",
+          "mpn": "",
+          "seller_name": "outbushman",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|286108520055|0",
+          "marketplace": "EBAY_NL",
+          "title": "Grommet For Stihl MS880 088 1124 123 7502",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|276791502193|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Genuine 088 MS880 MS881 Tuning Grommet  # 1124 123 7502",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11391209700",
+      "rank": 313,
+      "phase122_category": "D",
+      "part_description": "Pompzuigerset",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 4,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|178433546671|0",
+          "marketplace": "EBAY_NL",
+          "title": "Satz Pumpenkolben Original Stihl MS171, MS181, MS211 1139-120-9700 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        },
+        {
+          "item_id": "v1|178433546671|0",
+          "marketplace": "EBAY_DE",
+          "title": "Satz Pumpenkolben Original Stihl MS171, MS181, MS211 1139-120-9700 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|178433546671|0",
+          "marketplace": "EBAY_NL",
+          "title": "Satz Pumpenkolben Original Stihl MS171, MS181, MS211 1139-120-9700 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": true,
+          "offer": null
+        },
+        {
+          "item_id": "v1|178433546671|0",
+          "marketplace": "EBAY_DE",
+          "title": "Satz Pumpenkolben Original Stihl MS171, MS181, MS211 1139-120-9700 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": true,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11351209700",
+      "rank": 314,
+      "phase122_category": "D",
+      "part_description": "Pompzuigerset",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 6,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|178509729569|0",
+          "marketplace": "EBAY_NL",
+          "title": "Satz Pumpenkolben Original Stihl MS341, MS361, MS361C 1135-120-9700 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|178509729569|0",
+          "marketplace": "EBAY_DE",
+          "title": "Satz Pumpenkolben Original Stihl MS341, MS361, MS361C 1135-120-9700 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|178509729569|0",
+          "marketplace": "EBAY_NL",
+          "title": "Satz Pumpenkolben Original Stihl MS341, MS361, MS361C 1135-120-9700 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|178509729569|0",
+          "marketplace": "EBAY_DE",
+          "title": "Satz Pumpenkolben Original Stihl MS341, MS361, MS361C 1135-120-9700 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41287907650",
+      "rank": 315,
+      "phase122_category": "D",
+      "part_description": "Steun",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 2,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|880016683204|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stuetze Original Stihl FS300, FS350, FS380, FS450, FS480 4128-790-7650 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|880016683204|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stuetze Original Stihl FS300, FS350, FS380, FS450, FS480 4128-790-7650 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|880016683204|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stuetze Original Stihl FS300, FS350, FS380, FS450, FS480 4128-790-7650 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|880016683204|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stuetze Original Stihl FS300, FS350, FS380, FS450, FS480 4128-790-7650 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11460847800",
+      "rank": 316,
+      "phase122_category": "D",
+      "part_description": "Segment",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 6,
+      "active": 0,
+      "review": 6,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|147701466758|0",
+          "marketplace": "EBAY_NL",
+          "title": "Sägekette Stihl MS 150 TC / 151 TC Ref: 1146 084 7800",
+          "mpn": "1146",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|146949967394|0",
+          "marketplace": "EBAY_NL",
+          "title": "Segment Tronçonneuse Stihl MS 150 TC / 151 TC ReF : 1146 084 7800",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147703299473|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl MS 150 TC / 151 TC Chainsaw Segment Ref: 1146 084 7800",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147707335464|0",
+          "marketplace": "EBAY_NL",
+          "title": "Sägekette Stihl MS 150 TC / 151 TC Ref: 1146 084 7800",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|146946800069|0",
+          "marketplace": "EBAY_DE",
+          "title": "Segment Motorsäge Stihl MS 150 TC / 151 TC ReF: 1146 084 7800",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147701466758|0",
+          "marketplace": "EBAY_DE",
+          "title": "Sägekette Stihl MS 150 TC / 151 TC Ref: 1146 084 7800",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|147701466758|0",
+          "marketplace": "EBAY_DE",
+          "title": "Sägekette Stihl MS 150 TC / 151 TC Ref: 1146 084 7800",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|146946800069|0",
+          "marketplace": "EBAY_DE",
+          "title": "Segment Motorsäge Stihl MS 150 TC / 151 TC ReF: 1146 084 7800",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11461401200",
+      "rank": 317,
+      "phase122_category": "D",
+      "part_description": "Luchtfiltervoet",
+      "status": "ACCEPT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 13,
+      "active": 1,
+      "review": 5,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "11461401200",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|136203555101|0",
+          "title": "Base filtro 11461401200",
+          "mpn": "11461401200",
+          "brand": "Stihl",
+          "seller_name": "soluzi56",
+          "item_price": 7,
+          "currency": "EUR",
+          "match_type": "EXACT_MPN",
+          "affiliate_url": "https://www.ebay.de/itm/136203555101?_skw=11461401200&hash=item1fb65d511d%3Ag%3AfwMAAeSwbKZogMwo&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+          "ships_to_nl": true,
+          "source": "PHASE122_EBAY_SEARCH"
+        }
+      ],
+      "review_candidates": [
+        {
+          "item_id": "v1|147703299562|0",
+          "marketplace": "EBAY_NL",
+          "title": "Marmorsockel Du Filter Kettensäge Stihl Ms 150 TC/151 TC Ref: 1146 140 1200",
+          "mpn": "1146",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|146941232035|0",
+          "marketplace": "EBAY_NL",
+          "title": "Socle Du Filtre Tronçonneuse Stihl MS 150 TC / 151 TC ReF : 1146 140 1200",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147707335494|0",
+          "marketplace": "EBAY_NL",
+          "title": "Marmorsockel Du Filter Kettensäge Stihl Ms 150 TC/151 TC Ref: 1146 140 1200",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|146939983078|0",
+          "marketplace": "EBAY_DE",
+          "title": "Filtersockel Motorsäge Stihl MS 150 TC / 151 TC ReF: 1146 140 1200",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147703299562|0",
+          "marketplace": "EBAY_DE",
+          "title": "Marmorsockel Du Filter Kettensäge Stihl Ms 150 TC/151 TC Ref: 1146 140 1200",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|146939983078|0",
+          "marketplace": "EBAY_DE",
+          "title": "Filtersockel Motorsäge Stihl MS 150 TC / 151 TC ReF: 1146 140 1200",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|147703299562|0",
+          "marketplace": "EBAY_DE",
+          "title": "Marmorsockel Du Filter Kettensäge Stihl Ms 150 TC/151 TC Ref: 1146 140 1200",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11461418600",
+      "rank": 318,
+      "phase122_category": "D",
+      "part_description": "Slang",
+      "status": "ACCEPT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 26,
+      "active": 1,
+      "review": 9,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "11461418600",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|267480162392|0",
+          "title": "Tuyau Flexible STIHL 11461418600 ORIGINALE STIHL - 1146-141-8600",
+          "mpn": "1146-141-8600",
+          "brand": "Stihl",
+          "seller_name": "newgardenstore",
+          "item_price": 5.16,
+          "currency": "EUR",
+          "match_type": "EXACT_MPN",
+          "affiliate_url": "https://www.ebay.nl/itm/267480162392?_skw=11461418600&hash=item3e470f6058%3Ag%3AijwAAeSw2OdrGUgS&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+          "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+          "ships_to_nl": true,
+          "source": "PHASE122_EBAY_SEARCH"
+        }
+      ],
+      "review_candidates": [
+        {
+          "item_id": "v1|147695159202|0",
+          "marketplace": "EBAY_NL",
+          "title": "Impulsrohr Kettensäge Stihl MS 150 TC / 151 TC ReF : 1146 141 8600",
+          "mpn": "1146",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|277516269554|0",
+          "marketplace": "EBAY_NL",
+          "title": "Tubo Flessibile Stihl 11461418600 ORIGINALE STIHL - 1146-141-8600",
+          "mpn": "",
+          "seller_name": "newgardenstore",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|257215953801|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Original Schlauch 1146-141-8600 11461418600",
+          "mpn": "",
+          "seller_name": "newgardenstore",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|267693065503|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Original Schlauch 1146-141-8600 11461418600",
+          "mpn": "",
+          "seller_name": "newgardenstore",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|277516421123|0",
+          "marketplace": "EBAY_NL",
+          "title": "Tuyau Flexible STIHL 11461418600 ORIGINALE STIHL - 1146-141-8600",
+          "mpn": "",
+          "seller_name": "newgardenstore",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|267693065503|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl Original Schlauch 1146-141-8600 11461418600",
+          "mpn": "",
+          "seller_name": "newgardenstore",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147695159202|0",
+          "marketplace": "EBAY_DE",
+          "title": "Impulsrohr Kettensäge Stihl MS 150 TC / 151 TC ReF : 1146 141 8600",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|277516269554|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl Schlauch 11461418600 ORIGINAL STIHL - 1146-141-8600",
+          "mpn": "",
+          "seller_name": "newgardenstore",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|136203555050|0",
+          "marketplace": "EBAY_DE",
+          "title": "Tubo flessibile 11461418600",
+          "mpn": "",
+          "seller_name": "soluzi56",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|147695159202|0",
+          "marketplace": "EBAY_DE",
+          "title": "Impulsrohr Kettensäge Stihl MS 150 TC / 151 TC ReF : 1146 141 8600",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|267693065503|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl Original Schlauch 1146-141-8600 11461418600",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11463532700",
+      "rank": 319,
+      "phase122_category": "D",
+      "part_description": "Verbindingsstuk",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 6,
+      "active": 0,
+      "review": 5,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|147697988173|0",
+          "marketplace": "EBAY_NL",
+          "title": "Teil Anschlusskabel Kettensäge Stihl Ms 150 TC/151 TC Ref: 1146 353 2700",
+          "mpn": "1146",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|146941232248|0",
+          "marketplace": "EBAY_NL",
+          "title": "Pièce De Raccordement Tronçonneuse Stihl MS 150 TC / 151 TC ReF : 1146 353 2700",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147704585926|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl MS 150 TC / 151 TC Connection Part ReF: 1146 353 2700",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147714646354|0",
+          "marketplace": "EBAY_NL",
+          "title": "Teil Anschlusskabel Kettensäge Stihl Ms 150 TC/151 TC Ref: 1146 353 2700",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147697988173|0",
+          "marketplace": "EBAY_DE",
+          "title": "Teil Anschlusskabel Kettensäge Stihl Ms 150 TC/151 TC Ref: 1146 353 2700",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|147714646354|0",
+          "marketplace": "EBAY_NL",
+          "title": "Teil Anschlusskabel Kettensäge Stihl Ms 150 TC/151 TC Ref: 1146 353 2700",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|147697988173|0",
+          "marketplace": "EBAY_DE",
+          "title": "Teil Anschlusskabel Kettensäge Stihl Ms 150 TC/151 TC Ref: 1146 353 2700",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "43141400600",
+      "rank": 320,
+      "phase122_category": "D",
+      "part_description": "Uitlaat",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 8,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|155800958444|0",
+          "marketplace": "EBAY_NL",
+          "title": "NEW OEM Stihl BT45 muffler 4314 140 0600",
+          "mpn": "",
+          "seller_name": "cdntbone303",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|155800958444|0",
+          "marketplace": "EBAY_DE",
+          "title": "NEW OEM Stihl BT45 muffler 4314 140 0600",
+          "mpn": "",
+          "seller_name": "cdntbone303",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|155800958444|0",
+          "marketplace": "EBAY_NL",
+          "title": "NEW OEM Stihl BT45 muffler 4314 140 0600",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|155800958444|0",
+          "marketplace": "EBAY_DE",
+          "title": "NEW OEM Stihl BT45 muffler 4314 140 0600",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41191418302",
+      "rank": 321,
+      "phase122_category": "D",
+      "part_description": "Gleufmoer",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 2,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|178328490159|0",
+          "marketplace": "EBAY_NL",
+          "title": "Slotted Nut Original Stihl FS160, FS180, FS220 4119-141-8302 NEU",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|178328490159|0",
+          "marketplace": "EBAY_DE",
+          "title": "Slotted Nut Original Stihl FS160, FS180, FS220 4119-141-8302 NEU",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|178328490159|0",
+          "marketplace": "EBAY_NL",
+          "title": "Slotted Nut Original Stihl FS160, FS180, FS220 4119-141-8302 NEU",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|178328490159|0",
+          "marketplace": "EBAY_DE",
+          "title": "Slotted Nut Original Stihl FS160, FS180, FS220 4119-141-8302 NEU",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41261402800",
+      "rank": 322,
+      "phase122_category": "D",
+      "part_description": "Filterhuis",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 10,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|175894453675|0",
+          "marketplace": "EBAY_NL",
+          "title": "Genuine Stihl FS81 FS86 Air Case OEM #4126 140 2800 (New)/ Location Bin 028",
+          "mpn": "",
+          "seller_name": "mari19892010",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "REGISTRY"
+          }
+        },
+        {
+          "item_id": "v1|206342907025|0",
+          "marketplace": "EBAY_NL",
+          "title": "Genuine Stihl FS81 FS86 Air Case OEM #4126 140 2800 (New) T12",
+          "mpn": "",
+          "seller_name": "suicyco01",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|206342907025|0",
+          "marketplace": "EBAY_NL",
+          "title": "Genuine Stihl FS81 FS86 Air Case OEM #4126 140 2800 (New) T12",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|175894453675|0",
+          "marketplace": "EBAY_NL",
+          "title": "Genuine Stihl FS81 FS86 Air Case OEM #4126 140 2800 (New)/ Location Bin 028",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": true,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "43146823102",
+      "rank": 323,
+      "phase122_category": "D",
+      "part_description": "Mes",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 2,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|178313602479|0",
+          "marketplace": "EBAY_NL",
+          "title": "Messer 120 5\" Original Stihl BT45 4314-682-3102 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|178313602479|0",
+          "marketplace": "EBAY_DE",
+          "title": "Messer 120 5\" Original Stihl BT45 4314-682-3102 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|178313602479|0",
+          "marketplace": "EBAY_NL",
+          "title": "Messer 120 5\" Original Stihl BT45 4314-682-3102 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|178313602479|0",
+          "marketplace": "EBAY_DE",
+          "title": "Messer 120 5\" Original Stihl BT45 4314-682-3102 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "11211401916",
+      "rank": 324,
+      "phase122_category": "D",
+      "part_description": "Carburateurdeksel",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 12,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|287743802611|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl  MS 024 - 240 - 026 - 260 Vergaserkastendeckel  1121 140 1916 # 3464",
+          "mpn": "",
+          "seller_name": "stihl-hobby24",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|287743802611|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl  MS 024 - 240 - 026 - 260 Vergaserkastendeckel  1121 140 1916 # 3464",
+          "mpn": "",
+          "seller_name": "stihl-hobby24",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|287743802611|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl  MS 024 - 240 - 026 - 260 Vergaserkastendeckel  1121 140 1916 # 3464",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|287743802611|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl  MS 024 - 240 - 026 - 260 Vergaserkastendeckel  1121 140 1916 # 3464",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "41306401405",
+      "rank": 325,
+      "phase122_category": "D",
+      "part_description": "Lagerhuis",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 4,
+      "active": 0,
+      "review": 3,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|326268073061|0",
+          "marketplace": "EBAY_NL",
+          "title": "Carter Neuf Pièce Stihl D’origine Ref 4130 640 1405 Pour FS72 FS75",
+          "mpn": "",
+          "seller_name": "mehari504",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|395704476875|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL Bearing Housing 4130 640 1405",
+          "mpn": "",
+          "seller_name": "richlandcreekholdingsllc",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|326268073061|0",
+          "marketplace": "EBAY_DE",
+          "title": "Kurbelgehäuse Neu Stihl Originalteil Ref 4130 640 1405 für FS72 FS75",
+          "mpn": "",
+          "seller_name": "mehari504",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|326268073061|0",
+          "marketplace": "EBAY_NL",
+          "title": "Carter Neuf Pièce Stihl D’origine Ref 4130 640 1405 Pour FS72 FS75",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|326268073061|0",
+          "marketplace": "EBAY_DE",
+          "title": "Kurbelgehäuse Neu Stihl Originalteil Ref 4130 640 1405 für FS72 FS75",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    }
+  ]
+}

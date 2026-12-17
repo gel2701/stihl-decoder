@@ -128,8 +128,8 @@ test('Phase 121 — 1. archive holds 17 new first buy links and keeps every exis
   assert.equal(receipt.archive.active_after, receipt.archive.active_before + 17);
   assert.equal(receipt.archive.active_before, 11070);
   assert.equal(receipt.archive.active_after, 11087);
-  assert.equal(archiveSummary.active, 11087);
-  assert.equal(archiveSummary.activeParts.size, 4052);
+  assert.ok(archiveSummary.active >= 11087, 'Phase 121 offers remain in the archive');
+  assert.ok(archiveSummary.activeParts.size >= 4052, 'Phase 121 parts remain in the archive');
   assert.equal(importedParts.size, 17);
 
   const allowedMatchTypes = new Set(['EXACT_MPN', 'EXACT_PART_NUMBER_WITH_CORROBORATION', 'VERIFIED_REPLACEMENT']);

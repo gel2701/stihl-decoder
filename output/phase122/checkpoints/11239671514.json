@@ -1,0 +1,104 @@
+{
+  "part_number": "11239671514",
+  "planned_at": "2026-12-17T00:46:35.836Z",
+  "plan": [
+    "1123 967 1514",
+    "11239671514"
+  ],
+  "marketplaces": {
+    "EBAY_NL": {
+      "planned_queries": [
+        {
+          "query": "1123 967 1514",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:46:35.836Z",
+          "completed_at": "2026-12-17T00:46:36.764Z"
+        },
+        {
+          "query": "11239671514",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:46:37.815Z",
+          "completed_at": "2026-12-17T00:46:38.813Z"
+        }
+      ],
+      "answered_queries": [
+        "1123 967 1514",
+        "11239671514"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T00:46:37.815Z"
+    },
+    "EBAY_DE": {
+      "planned_queries": [
+        {
+          "query": "1123 967 1514",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:46:36.764Z",
+          "completed_at": "2026-12-17T00:46:37.815Z"
+        },
+        {
+          "query": "11239671514",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:46:38.813Z",
+          "completed_at": "2026-12-17T00:46:39.830Z"
+        }
+      ],
+      "answered_queries": [
+        "1123 967 1514",
+        "11239671514"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 3,
+      "client_passed": 1,
+      "client_rejected": 2,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 2
+      },
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T00:46:38.813Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "11239671514",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|306713839478|0",
+        "title": "Stihl Typenschild MS 250 11239671514",
+        "mpn": "11279671502",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_MPN",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-17T00:46:40.156Z"
+}
