@@ -42,6 +42,16 @@ const partResults = new Map();
 for (const batch of batches) {
   for (const row of batch.part_results) partResults.set(norm(row.part_number), { ...row, batch_id: batch.batch_id });
 }
+const reusedActiveKeys = new Set();
+for (const batch of batches) {
+  for (const row of batch.part_results || []) {
+    for (const candidate of row.active_candidates || []) {
+      if (candidate.source === 'PHASE122_REUSED_NEEDS_EVIDENCE') {
+        reusedActiveKeys.add(`${norm(row.part_number)}|${candidate.marketplace}|${candidate.item_id}`);
+      }
+    }
+  }
+}
 
 const reviewByPart = new Map();
 const addReview = (part, bucket, candidate) => {
@@ -284,7 +294,9 @@ const parts = workstock.candidates
       first_buy_link: firstBuyLink,
       marketplace: imported?.marketplace || null,
       item_id: imported?.item_id || null,
-      source: imported ? (review.accepted.some(c => c.item_id === imported.item_id) ? 'PHASE122_REVIEW_RECOVERY' : 'PHASE122_EBAY_SEARCH') : null,
+      source: imported ? (review.accepted.some(c => c.item_id === imported.item_id)
+        ? 'PHASE122_REVIEW_RECOVERY'
+        : (reusedActiveKeys.has(`${part}|${imported.marketplace}|${imported.item_id}`) ? 'PHASE122_REUSED_NEEDS_EVIDENCE' : 'PHASE122_EBAY_SEARCH')) : null,
       evidence_status: firstBuyLink ? 'ACCEPT' : (status === 'REVIEW' ? 'NEEDS_EVIDENCE' : (status === 'REJECT' ? 'REJECTED' : 'NO_ACCEPTED_CANDIDATE')),
       activation_status: firstBuyLink ? 'ACTIVE_IN_ARCHIVE' : (status === 'REVIEW' ? 'REVIEW' : (status === 'REJECT' ? 'REJECTED' : 'NOT_ACTIVATED')),
       blocking_reason: blockingReason,
@@ -545,7 +557,7 @@ const results = {
     item_id: row.item_id,
     source: reviewRecovery.accepted.some(c => c.part_number === row.part_number && c.item_id === row.item_id)
       ? 'PHASE122_REVIEW_RECOVERY'
-      : 'PHASE122_EBAY_SEARCH',
+      : (reusedActiveKeys.has(`${norm(row.part_number)}|${row.marketplace}|${row.item_id}`) ? 'PHASE122_REUSED_NEEDS_EVIDENCE' : 'PHASE122_EBAY_SEARCH'),
     evidence_status: 'ACCEPT',
     activation_status: 'ACTIVE_IN_ARCHIVE',
     blocking_reason: null,

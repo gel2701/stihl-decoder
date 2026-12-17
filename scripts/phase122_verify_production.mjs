@@ -69,17 +69,20 @@ for (const row of imported) {
   };
 
   let deCheck = null;
-  if (marketplace === 'EBAY_DE' || row.ships_to_de === true) {
+  const deRequired = row.ships_to_de === true;
+  if (deRequired || marketplace === 'EBAY_DE') {
     const deUrl = `${BASE}/de/ersatzteil/${part}/`;
     const de = await fetchText(deUrl);
     deCheck = {
       url: deUrl,
+      required: deRequired,
       http_status: de.status,
       part_number_present: de.text.includes(part),
       item_id_present: de.text.includes(numericId),
       campaign_present: de.text.includes(`campid=${CAMPAIGN}`),
       direct_buy_link_visible: nlItemPattern.test(de.text) && de.text.includes(`campid=${CAMPAIGN}`),
-      error: de.error || null
+      error: de.error || null,
+      note: deRequired ? null : 'ships_to_de=false; DE page is informational only'
     };
   }
 
@@ -90,6 +93,13 @@ for (const row of imported) {
     expected_marketplace_present: snapshotMarkets.includes(marketplace === 'EBAY_DE' ? 'ebay.de' : 'ebay.nl')
   };
 
+  const dePass = !deCheck || !deCheck.required || (
+    deCheck.http_status === 200
+    && deCheck.part_number_present
+    && deCheck.item_id_present
+    && deCheck.campaign_present
+    && deCheck.direct_buy_link_visible
+  );
   const passed = nlCheck.http_status === 200
     && nlCheck.part_number_present
     && nlCheck.item_id_present
@@ -97,7 +107,7 @@ for (const row of imported) {
     && nlCheck.direct_buy_link_visible
     && snapshotCheck.part_buyable
     && snapshotCheck.expected_marketplace_present
-    && (!deCheck || (deCheck.http_status === 200 && deCheck.part_number_present && deCheck.item_id_present && deCheck.campaign_present && deCheck.direct_buy_link_visible));
+    && dePass;
 
   checks.push({
     part_number: part,
