@@ -1,0 +1,2555 @@
+{
+  "schema_version": "phase122-ebay-batch-v1",
+  "phase": "122",
+  "batch_id": "batch_17",
+  "batch_number": 17,
+  "batch_size": 25,
+  "generated_at": "2026-12-17T00:58:39.472Z",
+  "parts_requested": 25,
+  "parts_processed": 25,
+  "api_calls_this_run": 50,
+  "api_http_requests": {
+    "total": 131,
+    "search": 100,
+    "get_item": 28,
+    "get_items": 0,
+    "oauth": 1,
+    "rate_limit": 2
+  },
+  "used_calls_this_run": 128,
+  "max_new_calls": 790,
+  "reserve_calls": 400,
+  "stopped_reason": null,
+  "quota_before": {
+    "measured_at": "2026-12-17T00:56:58.704Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 3810,
+        "limit": 5000,
+        "remaining": 1190,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 3810,
+      "limit": 5000,
+      "remaining": 1190,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-17T08:00:00.000Z",
+    "error": null
+  },
+  "quota_after": {
+    "measured_at": "2026-12-17T00:58:39.115Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 4280,
+        "limit": 5000,
+        "remaining": 720,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-17T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 4280,
+      "limit": 5000,
+      "remaining": 720,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-17T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-17T08:00:00.000Z",
+    "error": null
+  },
+  "quota_remaining_before": 1190,
+  "quota_remaining_after": 720,
+  "reused_existing_candidates": 50,
+  "reused_existing_active": 0,
+  "active_offers_this_batch": 2,
+  "active_parts_this_batch": 2,
+  "run_store": {
+    "path": "output/phase122/parallel/run_store_17.json",
+    "active_offers": 2,
+    "active_parts": 2,
+    "write": {
+      "written": 2,
+      "added": 2,
+      "updated": 0,
+      "preserved": 0,
+      "rejected": 0,
+      "conflicts": 0,
+      "metrics": {
+        "total": 2,
+        "active": 2
+      }
+    }
+  },
+  "part_results": [
+    {
+      "part_number": "42216644200",
+      "rank": 401,
+      "phase122_category": "D",
+      "part_description": "Kap",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 8,
+      "active": 0,
+      "review": 3,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|197027132924|0",
+          "marketplace": "EBAY_NL",
+          "title": "Belt Tensioner Cover Genuine Stihl TS400 - 4221 664 4200 - 42216644200",
+          "mpn": "",
+          "seller_name": "betterondeals",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|197027132924|0",
+          "marketplace": "EBAY_DE",
+          "title": "Riemenspanner Abdeckung Original Stihl TS400 - 4221 664 4200 - 42216644200",
+          "mpn": "",
+          "seller_name": "betterondeals",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|137986747488|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl TS460 TS 460 Cut-Off Concrete Chop Saw PLASTIC Guard P/N 42216644200 LOOK",
+          "mpn": "TS-460",
+          "seller_name": "mickmeymouse",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|197027132924|0",
+          "marketplace": "EBAY_NL",
+          "title": "Belt Tensioner Cover Genuine Stihl TS400 - 4221 664 4200 - 42216644200",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|197027132924|0",
+          "marketplace": "EBAY_DE",
+          "title": "Riemenspanner Abdeckung Original Stihl TS400 - 4221 664 4200 - 42216644200",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42234356000",
+      "rank": 402,
+      "phase122_category": "D",
+      "part_description": "Klem",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 4,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|265743721875|0",
+          "marketplace": "EBAY_NL",
+          "title": "Shroud Spring Holder Fits Stihl TS400 Replaces 4223-435-6000",
+          "mpn": "M5598",
+          "seller_name": "greenredspares",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|265743721875|0",
+          "marketplace": "EBAY_DE",
+          "title": "Wantenfederhalter passend für Stihl TS400 ersetzt 4223-435-6000",
+          "mpn": "",
+          "seller_name": "greenredspares",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|265743721875|0",
+          "marketplace": "EBAY_NL",
+          "title": "Shroud Spring Holder Fits Stihl TS400 Replaces 4223-435-6000",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|265743721875|0",
+          "marketplace": "EBAY_DE",
+          "title": "Wantenfederhalter passend für Stihl TS400 ersetzt 4223-435-6000",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42247911703",
+      "rank": 403,
+      "phase122_category": "D",
+      "part_description": "Beugelhandgreep",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 5,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|366661106052|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL TS 700 800 HANDLE 4224 791 1703",
+          "mpn": "",
+          "seller_name": "sunshinemotorcycleparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|198590589391|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL TS 700 800 HANDLE 4224 791 1703",
+          "mpn": "",
+          "seller_name": "ahhr_llc",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|366661106052|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL TS 700 800 HANDLE 4224 791 1703",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|198590589391|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL TS 700 800 HANDLE 4224 791 1703",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42297900608",
+      "rank": 404,
+      "phase122_category": "D",
+      "part_description": "Handgreep-schaaldeel",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 4,
+      "active": 0,
+      "review": 3,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|287301214781|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl BG- SG  45, 46, 55, 65, 85 Griffschale 4229 790 0608  # 2638",
+          "mpn": "",
+          "seller_name": "stihl-hobby24",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|177713270141|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL BG 55 LEAF BLOWER HANDLE COVER 4229 790 0608",
+          "mpn": "",
+          "seller_name": "preferredequipmentllc",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|287301214781|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl BG- SG  45, 46, 55, 65, 85 Griffschale 4229 790 0608  # 2638",
+          "mpn": "",
+          "seller_name": "stihl-hobby24",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|287301214781|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl BG- SG  45, 46, 55, 65, 85 Griffschale 4229 790 0608  # 2638",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|287301214781|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl BG- SG  45, 46, 55, 65, 85 Griffschale 4229 790 0608  # 2638",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42306417400",
+      "rank": 405,
+      "phase122_category": "D",
+      "part_description": "Dop",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 14,
+      "active": 0,
+      "review": 8,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|236394052012|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL 4230-641-7400 CAP HL ADJ GENUINE OEM FITS HL75 HL90 HL100 HL-KM FH-KM B70",
+          "mpn": "",
+          "seller_name": "robzgarage",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|256963431539|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Originale Ersatzteil Abdeckung 4230-641-7400",
+          "mpn": "",
+          "seller_name": "newgardenstore",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|277172681375|0",
+          "marketplace": "EBAY_NL",
+          "title": "Cappuccio Stihl 42306417400 ORIGINALE STIHL - 4230-641-7400",
+          "mpn": "",
+          "seller_name": "newgardenstore",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|277173972852|0",
+          "marketplace": "EBAY_NL",
+          "title": "Capuchon Stihl 42306417400 ORIGINALE STIHL - 4230-641-7400",
+          "mpn": "",
+          "seller_name": "newgardenstore",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|256963431369|0",
+          "marketplace": "EBAY_NL",
+          "title": "Capuchon Stihl 42306417400 ORIGINALE STIHL - 4230-641-7400",
+          "mpn": "",
+          "seller_name": "newgardenstore",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|267693069742|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Originale Ersatzteil Abdeckung 4230-641-7400",
+          "mpn": "",
+          "seller_name": "newgardenstore",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|277172681375|0",
+          "marketplace": "EBAY_DE",
+          "title": "Cappuccio Stihl 42306417400 ORIGINALE STIHL - 4230-641-7400",
+          "mpn": "",
+          "seller_name": "newgardenstore",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|267693069742|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl Originale Ersatzteil Abdeckung 4230-641-7400",
+          "mpn": "",
+          "seller_name": "newgardenstore",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|236394052012|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL 4230-641-7400 CAP HL ADJ GENUINE OEM FITS HL75 HL90 HL100 HL-KM FH-KM B70",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|267693069742|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl Originale Ersatzteil Abdeckung 4230-641-7400",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42306424600",
+      "rank": 406,
+      "phase122_category": "D",
+      "part_description": "Geperforeerde strip",
+      "status": "ACCEPT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 3,
+      "active": 1,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "42306424600",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|136203555518|0",
+          "title": "Stoppspeck 42306424600",
+          "mpn": "42306424600",
+          "brand": "Stihl",
+          "seller_name": "soluzi56",
+          "item_price": 5.4,
+          "currency": "EUR",
+          "match_type": "EXACT_MPN",
+          "affiliate_url": "https://www.ebay.de/itm/136203555518?_skw=42306424600&hash=item1fb65d52be%3Ag%3AhH0AAeSwsg5ogMuv&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+          "ships_to_nl": true,
+          "source": "PHASE122_EBAY_SEARCH"
+        }
+      ],
+      "review_candidates": [
+        {
+          "item_id": "v1|227609328835|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Hl_km 135 Gearbox Selection Strip 4230 642 4600 Used",
+          "mpn": "",
+          "seller_name": "nigelsmowerparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|227609328835|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl Hl_km 135 Getriebe Auswahlleiste 4230 642 4600 gebraucht",
+          "mpn": "",
+          "seller_name": "nigelsmowerparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|227609328835|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Hl_km 135 Gearbox Selection Strip 4230 642 4600 Used",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|227609328835|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl Hl_km 135 Getriebe Auswahlleiste 4230 642 4600 gebraucht",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42306433502",
+      "rank": 407,
+      "phase122_category": "D",
+      "part_description": "Verstelhendel",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 4,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|900101326013|0",
+          "marketplace": "EBAY_NL",
+          "title": "Genuine Stihl Lever For HL-KM135   4230 643 3502",
+          "mpn": "",
+          "seller_name": "weston*mill*mowers",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|900101326013|0",
+          "marketplace": "EBAY_DE",
+          "title": "Original Stihl Hebel für HL-KM135 4230 643 3502",
+          "mpn": "",
+          "seller_name": "weston*mill*mowers",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|900101326013|0",
+          "marketplace": "EBAY_NL",
+          "title": "Genuine Stihl Lever For HL-KM135   4230 643 3502",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|900101326013|0",
+          "marketplace": "EBAY_DE",
+          "title": "Original Stihl Hebel für HL-KM135 4230 643 3502",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42444301400",
+      "rank": 408,
+      "phase122_category": "D",
+      "part_description": "Elektronische module",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 2,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|287718543540|0",
+          "marketplace": "EBAY_NL",
+          "title": "Electronic module for Stihl BR350 BR430 BR450 Leaf Blowers - 4244 430 1400",
+          "mpn": "",
+          "seller_name": "rmarblack85ek",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|287718543540|0",
+          "marketplace": "EBAY_DE",
+          "title": "Elektronikmodul für Stihl BR350 BR430 BR450 Laubbläser - 4244 430 1400",
+          "mpn": "",
+          "seller_name": "rmarblack85ek",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|287718543540|0",
+          "marketplace": "EBAY_NL",
+          "title": "Electronic module for Stihl BR350 BR430 BR450 Leaf Blowers - 4244 430 1400",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|287718543540|0",
+          "marketplace": "EBAY_DE",
+          "title": "Elektronikmodul für Stihl BR350 BR430 BR450 Laubbläser - 4244 430 1400",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42447068003",
+      "rank": 409,
+      "phase122_category": "D",
+      "part_description": "Ventilatorrooster",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 5,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|358460027450|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl BR350 Br430 Br450 Screen Mesh Protector Surround 4244 706 8003",
+          "mpn": "",
+          "seller_name": "cosmo_engineering",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|358460027450|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl BR350 Br430 Br450 Displayschutzgitter Schutz Einfassung 4244 706 8003",
+          "mpn": "",
+          "seller_name": "cosmo_engineering",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|358460027450|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl BR350 Br430 Br450 Screen Mesh Protector Surround 4244 706 8003",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|358460027450|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl BR350 Br430 Br450 Displayschutzgitter Schutz Einfassung 4244 706 8003",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42501303311",
+      "rank": 410,
+      "phase122_category": "D",
+      "part_description": "Injectieklep",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 3,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|168535264200|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Fuel Injection Valve OEM for Stihl TS480i/TS500i  42501303311",
+          "mpn": "",
+          "seller_name": "builders-equipment-ltd",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|168535264200|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl Einspritzventil OEM für Stihl TS480i / TS500i 42501303311",
+          "mpn": "",
+          "seller_name": "builders-equipment-ltd",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|168535264200|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl Fuel Injection Valve OEM for Stihl TS480i/TS500i  42501303311",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|168535264200|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl Einspritzventil OEM für Stihl TS480i / TS500i 42501303311",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42501821000",
+      "rank": 411,
+      "phase122_category": "D",
+      "part_description": "Gashendel",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 10,
+      "active": 0,
+      "review": 5,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|115639826047|0",
+          "marketplace": "EBAY_NL",
+          "title": "Throttle Trigger replaces Stihl 4250 182 1000",
+          "mpn": "630-333",
+          "seller_name": "cutters.choice",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|287501186650|0",
+          "marketplace": "EBAY_NL",
+          "title": "Throttle Trigger  Stihl 4250 182 1000",
+          "mpn": "",
+          "seller_name": "joeyonick",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|397360820035|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl TS480i & TS500i Throttle Trigger - 4250 182 1000",
+          "mpn": "",
+          "seller_name": "garden-hire-spares",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|296835304168|0",
+          "marketplace": "EBAY_NL",
+          "title": "STENS 630-333 THROTTLE TRIGGER FITS STIHL 4250 182 1000",
+          "mpn": "",
+          "seller_name": "waynechevy350",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|397360820035|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl TS480i & TS500i Throttle Trigger - 4250 182 1000",
+          "mpn": "",
+          "seller_name": "garden-hire-spares",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|397360820035|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl TS480i & TS500i Gashebel - 4250 182 1000",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|397360820035|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl TS480i & TS500i Throttle Trigger - 4250 182 1000",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42503502702",
+      "rank": 412,
+      "phase122_category": "D",
+      "part_description": "Brandstofslang",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 3,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|397958173895|0",
+          "marketplace": "EBAY_NL",
+          "title": "Original Stihl TS480i TS500i Schlauch Kraftstoffschlauch 4250 350 2702 TS 500",
+          "mpn": "",
+          "seller_name": "robert--873",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|397958173895|0",
+          "marketplace": "EBAY_DE",
+          "title": "Original Stihl TS480i TS500i Schlauch Kraftstoffschlauch 4250 350 2702 TS 500",
+          "mpn": "",
+          "seller_name": "robert--873",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|397958173895|0",
+          "marketplace": "EBAY_NL",
+          "title": "Original Stihl TS480i TS500i Schlauch Kraftstoffschlauch 4250 350 2702 TS 500",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|397958173895|0",
+          "marketplace": "EBAY_DE",
+          "title": "Original Stihl TS480i TS500i Schlauch Kraftstoffschlauch 4250 350 2702 TS 500",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42507910600",
+      "rank": 413,
+      "phase122_category": "D",
+      "part_description": "Handgreep-schaaldeel",
+      "status": "ACCEPT",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 7,
+      "active": 1,
+      "review": 4,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [
+        {
+          "part_number": "42507910600",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|900165503850|0",
+          "title": "NEU Original Stihl TS 480i TS 500i Griffschale  42507910600",
+          "mpn": "4250 791 0600  42507910600  4250-791-0600",
+          "brand": "Stihl",
+          "seller_name": "msg-parts",
+          "item_price": 11.65,
+          "currency": "EUR",
+          "match_type": "EXACT_MPN",
+          "affiliate_url": "https://www.ebay.de/itm/900165503850?_skw=42507910600&hash=itemd1960b8b6a%3Ag%3ADnAAAeSwpsxrHVzj&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+          "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+          "ships_to_nl": true,
+          "source": "PHASE122_EBAY_SEARCH"
+        }
+      ],
+      "review_candidates": [
+        {
+          "item_id": "v1|326412918243|0",
+          "marketplace": "EBAY_NL",
+          "title": "STENS 635-384 HANDLE MOLDING FITS STIHL 4250 791 0600",
+          "mpn": "",
+          "seller_name": "waynechevy350",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|326620416035|0",
+          "marketplace": "EBAY_NL",
+          "title": "OEM STIHL 4250 791 0600 HANDLE GRIP MOLDING",
+          "mpn": "",
+          "seller_name": "waynechevy350",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|115811990164|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stens 635-384 Handle Molding Stihl 4250 791 0600 TS480i and TS500i cutt off saws",
+          "mpn": "",
+          "seller_name": "usedpowerequipmentparts",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|307075557048|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stens 635-384 Handle Molding Stihl 4250 791 0600 TS480i and TS500i cutt off saws",
+          "mpn": "",
+          "seller_name": "alekkat_43",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|115811990164|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stens 635-384 Handle Molding Stihl 4250 791 0600 TS480i and TS500i cutt off saws",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|307075557048|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stens 635-384 Handle Molding Stihl 4250 791 0600 TS480i and TS500i cutt off saws",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42555021700",
+      "rank": 414,
+      "phase122_category": "D",
+      "part_description": "Vlakstraalsproeier 80-04, 2,0 bar voor SG 31, SG 51, SG 71, SGA 30 en SGA 85 spuiten",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 4,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|168410393978|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl 42555021700 Full Cone Brass Nozzle for Backpack Sprayer Fit SG31 SG51 SG71",
+          "mpn": "",
+          "seller_name": "builders-equipment-ltd",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|168410393978|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl 42555021700 Vollkegel Messingdüse für Rucksackspritze passend SG31 SG51 SG71",
+          "mpn": "",
+          "seller_name": "builders-equipment-ltd",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|168410393978|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl 42555021700 Full Cone Brass Nozzle for Backpack Sprayer Fit SG31 SG51 SG71",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|168410393978|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl 42555021700 Vollkegel Messingdüse für Rucksackspritze passend SG31 SG51 SG71",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "42827010702",
+      "rank": 415,
+      "phase122_category": "D",
+      "part_description": "Ventilatorhuis (buitenzijde)",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 7,
+      "active": 0,
+      "review": 3,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|287301211447|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl  BR 500-550-600-700 Carter 4282 701  0702 # 1662",
+          "mpn": "",
+          "seller_name": "stihl-hobby24",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|177700846279|0",
+          "marketplace": "EBAY_NL",
+          "title": "OEM Stihl Outer Fan Housing 4282 701 0702 BR700",
+          "mpn": "",
+          "seller_name": "senoski.small.engine",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|287301211447|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl  BR 500-550-600-700 Carter 4282 701  0702 # 1662",
+          "mpn": "",
+          "seller_name": "stihl-hobby24",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|287301211447|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl  BR 500-550-600-700 Carter 4282 701  0702 # 1662",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|287301211447|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl  BR 500-550-600-700 Carter 4282 701  0702 # 1662",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "47377642350",
+      "rank": 416,
+      "phase122_category": "D",
+      "part_description": "Naaldlager",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 6,
+      "active": 0,
+      "review": 5,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|147703299249|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL 4737 764 2350 Lagersatz Lager Nadellager Reiniger HP Re 270K",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|147700513286|0",
+          "marketplace": "EBAY_NL",
+          "title": "STIHL 4737 764 2350 Lagersatz Lager Nadellager Reiniger HP Re 270K",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|146569939473|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl 4737 764 2350 Jeu De Roulements À Aiguilles Nettoyeur HP RE 270K",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|145213465479|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl 4737 764 2350 Nadellagersatz Reiniger HP RE 270K",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        },
+        {
+          "item_id": "v1|147703299249|0",
+          "marketplace": "EBAY_DE",
+          "title": "STIHL 4737 764 2350 Lagersatz Lager Nadellager Reiniger HP Re 270K",
+          "mpn": "",
+          "seller_name": "occazmotoculture76210",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|147703299249|0",
+          "marketplace": "EBAY_DE",
+          "title": "STIHL 4737 764 2350 Lagersatz Lager Nadellager Reiniger HP Re 270K",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|145213465479|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl 4737 764 2350 Nadellagersatz Reiniger HP RE 270K",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "47437007301",
+      "rank": 417,
+      "phase122_category": "D",
+      "part_description": "Slangkoppeling",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 2,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|178342706174|0",
+          "marketplace": "EBAY_NL",
+          "title": "Schlauchtuelle Stihl RE142, RE162, RE143, RE142 Plus 4743-700-7301 6528615",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|178342706174|0",
+          "marketplace": "EBAY_DE",
+          "title": "Schlauchtuelle Stihl RE142, RE162, RE143, RE142 Plus 4743-700-7301 6528615",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|178342706174|0",
+          "marketplace": "EBAY_NL",
+          "title": "Schlauchtuelle Stihl RE142, RE162, RE143, RE142 Plus 4743-700-7301 6528615",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|178342706174|0",
+          "marketplace": "EBAY_DE",
+          "title": "Schlauchtuelle Stihl RE142, RE162, RE143, RE142 Plus 4743-700-7301 6528615",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "47687608900",
+      "rank": 418,
+      "phase122_category": "D",
+      "part_description": "Versteller",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 2,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|287176595745|0",
+          "marketplace": "EBAY_NL",
+          "title": "Genuine Stihl RE 143 RE 163 PLUS Jet Wash Power Washer Adjuster 4768 760 8900",
+          "mpn": "",
+          "seller_name": "jfp99",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|287176595745|0",
+          "marketplace": "EBAY_DE",
+          "title": "Genuine Stihl RE 143 RE 163 PLUS Jet Wash Power Washer Adjuster 4768 760 8900",
+          "mpn": "",
+          "seller_name": "jfp99",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|287176595745|0",
+          "marketplace": "EBAY_NL",
+          "title": "Genuine Stihl RE 143 RE 163 PLUS Jet Wash Power Washer Adjuster 4768 760 8900",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|287176595745|0",
+          "marketplace": "EBAY_DE",
+          "title": "Original Stihl RE 143 RE 163 PLUS Jet Wash Power Washer Einsteller 4768 760 8900",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "48517901203",
+      "rank": 419,
+      "phase122_category": "D",
+      "part_description": "Beugelgreep",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 2,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|287301214775|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl   HSA 86 Bügelgriff   4851 790 1203   # 2160",
+          "mpn": "",
+          "seller_name": "stihl-hobby24",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|287301214775|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl   HSA 86 Bügelgriff   4851 790 1203   # 2160",
+          "mpn": "",
+          "seller_name": "stihl-hobby24",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|287301214775|0",
+          "marketplace": "EBAY_NL",
+          "title": "Stihl   HSA 86 Bügelgriff   4851 790 1203   # 2160",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|287301214775|0",
+          "marketplace": "EBAY_DE",
+          "title": "Stihl   HSA 86 Bügelgriff   4851 790 1203   # 2160",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "48524300500",
+      "rank": 420,
+      "phase122_category": "D",
+      "part_description": "Schakelaar",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 2,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|880003761976|0",
+          "marketplace": "EBAY_NL",
+          "title": "Schalter Original Stihl BGA85, FSA65, FSA85, HLA65 4852-430-0500 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|880003761976|0",
+          "marketplace": "EBAY_DE",
+          "title": "Schalter Original Stihl BGA85, FSA65, FSA85, HLA65 4852-430-0500 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|880003761976|0",
+          "marketplace": "EBAY_NL",
+          "title": "Schalter Original Stihl BGA85, FSA65, FSA85, HLA65 4852-430-0500 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|880003761976|0",
+          "marketplace": "EBAY_DE",
+          "title": "Schalter Original Stihl BGA85, FSA65, FSA85, HLA65 4852-430-0500 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "48664301401",
+      "rank": 421,
+      "phase122_category": "D",
+      "part_description": "Elektronische module",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 2,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|940146786854|0",
+          "marketplace": "EBAY_NL",
+          "title": "Original-Ersatzteil STIHL Elektronikmodul 4866 430 1401, passend für BGA 100",
+          "mpn": "",
+          "seller_name": "panormus",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|940146786854|0",
+          "marketplace": "EBAY_DE",
+          "title": "Original-Ersatzteil STIHL Elektronikmodul 4866 430 1401, passend für BGA 100",
+          "mpn": "",
+          "seller_name": "panormus",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|940146786854|0",
+          "marketplace": "EBAY_NL",
+          "title": "Original-Ersatzteil STIHL Elektronikmodul 4866 430 1401, passend für BGA 100",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|940146786854|0",
+          "marketplace": "EBAY_DE",
+          "title": "Original-Ersatzteil STIHL Elektronikmodul 4866 430 1401, passend für BGA 100",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "48667609801",
+      "rank": 422,
+      "phase122_category": "D",
+      "part_description": "Intake Port",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 2,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|880010688863|0",
+          "marketplace": "EBAY_NL",
+          "title": "Ansaugkanal Original Stihl BGA100 4866-760-9801 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|880010688863|0",
+          "marketplace": "EBAY_DE",
+          "title": "Ansaugkanal Original Stihl BGA100 4866-760-9801 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|880010688863|0",
+          "marketplace": "EBAY_NL",
+          "title": "Ansaugkanal Original Stihl BGA100 4866-760-9801 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|880010688863|0",
+          "marketplace": "EBAY_DE",
+          "title": "Ansaugkanal Original Stihl BGA100 4866-760-9801 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "48674003401",
+      "rank": 423,
+      "phase122_category": "D",
+      "part_description": "Kabelboom",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 2,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|178018819780|0",
+          "marketplace": "EBAY_NL",
+          "title": "stihl 4867-400-3401 Wiring Harness Bushing for Stihl FSA130, FSA130R",
+          "mpn": "",
+          "seller_name": "xox-lozzy",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|178018819780|0",
+          "marketplace": "EBAY_DE",
+          "title": "stihl 4867-400-3401 Wiring Harness Bushing for Stihl FSA130, FSA130R",
+          "mpn": "",
+          "seller_name": "xox-lozzy",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|178018819780|0",
+          "marketplace": "EBAY_NL",
+          "title": "stihl 4867-400-3401 Wiring Harness Bushing for Stihl FSA130, FSA130R",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|178018819780|0",
+          "marketplace": "EBAY_DE",
+          "title": "stihl 4867-400-3401 Kabelbaum Buchse für Stihl FSA130, FSA130R",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "48674352420",
+      "rank": 424,
+      "phase122_category": "D",
+      "part_description": "Schakelhendel",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 2,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|880010696348|0",
+          "marketplace": "EBAY_NL",
+          "title": "Schalthebel Original Stihl FSA130, FSA130R, KMA130R 4867-435-2420 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|880010696348|0",
+          "marketplace": "EBAY_DE",
+          "title": "Schalthebel Original Stihl FSA130, FSA130R, KMA130R 4867-435-2420 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|880010696348|0",
+          "marketplace": "EBAY_NL",
+          "title": "Schalthebel Original Stihl FSA130, FSA130R, KMA130R 4867-435-2420 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|880010696348|0",
+          "marketplace": "EBAY_DE",
+          "title": "Schalthebel Original Stihl FSA130, FSA130R, KMA130R 4867-435-2420 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "SHIPPING_NOT_CONFIRMED",
+          "reason_codes": [
+            "SHIPPING_NOT_CONFIRMED"
+          ],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    },
+    {
+      "part_number": "61606428500",
+      "rank": 425,
+      "phase122_category": "D",
+      "part_description": "Afstandshuls",
+      "status": "REVIEW",
+      "unfinished": false,
+      "resumed_from_checkpoint": false,
+      "api_calls": 2,
+      "raw_results": 2,
+      "active": 0,
+      "review": 2,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "item_id": "v1|178557470013|0",
+          "marketplace": "EBAY_NL",
+          "title": "Distanzhuelse Original Stihl MT 5097.0, MT 5097.1 C, 6160-642-8500 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": true,
+            "source": "GET_ITEM"
+          }
+        },
+        {
+          "item_id": "v1|178557470013|0",
+          "marketplace": "EBAY_DE",
+          "title": "Distanzhuelse Original Stihl MT 5097.0, MT 5097.1 C, 6160-642-8500 NEU OVP",
+          "mpn": "",
+          "seller_name": "classic_parts_ireland",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "enrichment": {
+            "attempted": false
+          }
+        }
+      ],
+      "rejected_candidates": [],
+      "reused_existing_candidates": [
+        {
+          "item_id": "v1|178557470013|0",
+          "marketplace": "EBAY_NL",
+          "title": "Distanzhuelse Original Stihl MT 5097.0, MT 5097.1 C, 6160-642-8500 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        },
+        {
+          "item_id": "v1|178557470013|0",
+          "marketplace": "EBAY_DE",
+          "title": "Distanzhuelse Original Stihl MT 5097.0, MT 5097.1 C, 6160-642-8500 NEU OVP",
+          "decision": "REVIEW",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "evidence_reused_from_registry": false,
+          "offer": null
+        }
+      ],
+      "errors": [],
+      "quota": {}
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "part_number": "41171213300",
+  "planned_at": "2026-12-17T00:52:03.842Z",
+  "plan": [
+    "4117 121 3300",
+    "41171213300"
+  ],
+  "marketplaces": {
+    "EBAY_NL": {
+      "planned_queries": [
+        {
+          "query": "4117 121 3300",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:52:03.842Z",
+          "completed_at": "2026-12-17T00:52:04.891Z"
+        },
+        {
+          "query": "41171213300",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:52:06.672Z",
+          "completed_at": "2026-12-17T00:52:07.229Z"
+        }
+      ],
+      "answered_queries": [
+        "4117 121 3300",
+        "41171213300"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 2,
+      "client_passed": 1,
+      "client_rejected": 1,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 1
+      },
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T00:52:06.672Z"
+    },
+    "EBAY_DE": {
+      "planned_queries": [
+        {
+          "query": "4117 121 3300",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:52:04.891Z",
+          "completed_at": "2026-12-17T00:52:06.221Z"
+        },
+        {
+          "query": "41171213300",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:52:07.229Z",
+          "completed_at": "2026-12-17T00:52:08.086Z"
+        }
+      ],
+      "answered_queries": [
+        "4117 121 3300",
+        "41171213300"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T00:52:07.229Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "41171213300",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|336330291046|0",
+        "title": "NEW STIHL TRIMMER CARBURETOR FLANGE PUMP COVER FS90 FS 90 AV 4117 121 3300 B18",
+        "mpn": "4117 121 0800, 41171210800",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_MPN",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-17T00:52:08.086Z"
+}

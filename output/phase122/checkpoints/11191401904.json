@@ -1,0 +1,121 @@
+{
+  "part_number": "11191401904",
+  "planned_at": "2026-12-17T00:55:51.723Z",
+  "plan": [
+    "1119 140 1904",
+    "11191401904"
+  ],
+  "marketplaces": {
+    "EBAY_NL": {
+      "planned_queries": [
+        {
+          "query": "1119 140 1904",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:55:51.723Z",
+          "completed_at": "2026-12-17T00:55:52.843Z"
+        },
+        {
+          "query": "11191401904",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:55:54.122Z",
+          "completed_at": "2026-12-17T00:55:54.675Z"
+        }
+      ],
+      "answered_queries": [
+        "1119 140 1904",
+        "11191401904"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 10,
+      "client_passed": 3,
+      "client_rejected": 7,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 6,
+        "CONFLICTING_TITLE_PART_NUMBER": 1
+      },
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T00:55:54.122Z"
+    },
+    "EBAY_DE": {
+      "planned_queries": [
+        {
+          "query": "1119 140 1904",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:55:52.843Z",
+          "completed_at": "2026-12-17T00:55:54.122Z"
+        },
+        {
+          "query": "11191401904",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T00:55:54.675Z",
+          "completed_at": "2026-12-17T00:55:56.073Z"
+        }
+      ],
+      "answered_queries": [
+        "1119 140 1904",
+        "11191401904"
+      ],
+      "open_queries": 0,
+      "api_calls": 2,
+      "raw_results": 2,
+      "client_passed": 0,
+      "client_rejected": 2,
+      "client_rejection_reasons": {
+        "PART_NUMBER_MISMATCH": 2
+      },
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T00:55:54.675Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "11191401904",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|278049137789|0",
+        "title": "STIHL Genuine NLA 038, 038 Magnum Air Filter Cover Assy # 1119 140 1904",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PRODUCT_TYPE_CONFLICT",
+        "reason_codes": [
+          "PRODUCT_TYPE_CONFLICT"
+        ],
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11191401904",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|336394263332|0",
+        "title": "OEM Stihl Air Filter / Carburetor Box Cover for 038 Chainsaws (1119 140 1904)",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PRODUCT_TYPE_CONFLICT",
+        "reason_codes": [
+          "PRODUCT_TYPE_CONFLICT"
+        ],
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-17T00:55:56.073Z"
+}
