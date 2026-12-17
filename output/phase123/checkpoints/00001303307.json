@@ -1,0 +1,505 @@
+{
+  "part_number": "00001303307",
+  "phase123_group": "P1",
+  "planned_at": "2026-12-17T01:56:24.523Z",
+  "plan": [
+    "0000 130 3307"
+  ],
+  "marketplaces": {
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 130 3307",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T01:56:24.523Z",
+          "completed_at": "2026-12-17T01:56:25.438Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 130 3307"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 10,
+      "client_passed": 10,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T01:56:24.523Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 130 3307",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T01:56:25.438Z",
+          "completed_at": "2026-12-17T01:56:26.541Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 130 3307"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 3,
+      "client_passed": 3,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T01:56:25.438Z"
+    }
+  },
+  "candidates": {
+    "active": [
+      {
+        "part_number": "00001303307",
+        "marketplace": "EBAY_NL",
+        "marketplaceId": "EBAY_NL",
+        "vendor": "ALL",
+        "decision": "ACCEPT",
+        "status": "ACTIVE",
+        "match_type": "EXACT_MPN",
+        "match_basis": "MPN_EXACT",
+        "item_id": "v1|275946273132|0",
+        "title": "Injecteur De Tronçonneuse Modèles MS500i ORIGINALE STIHL 00001303307",
+        "mpn": "0000-130-3307",
+        "brand": "Stihl",
+        "manufacturer": "",
+        "gtin": "Non applicable",
+        "seller_name": "newgardenstore",
+        "price": 210.69,
+        "item_price": 210.69,
+        "currency": "EUR",
+        "shipping_cost": 15.75,
+        "shipping_cost_nl": 15.75,
+        "shipping_cost_de": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T01:56:26.890Z",
+          "delivery_country": "NL",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-17T01:56:26.890Z",
+          "destinations": [
+            "NL"
+          ],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-17T01:56:26.890Z"
+            }
+          ],
+          "status_source": "ITEM_SHIPPING_OPTIONS"
+        },
+        "shipping_evidence_de": {
+          "checked_at": "2026-12-17T01:56:26.891Z",
+          "delivery_country": "DE",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-17T01:56:25.438Z",
+          "destinations": [
+            "NL"
+          ],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_NL",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T01:56:25.438Z",
+            "item_count": 10,
+            "queries": [
+              "0000 130 3307"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T01:56:25.438Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "last_shipping_verified_de": null,
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+        "shipping_nl_evidence": {
+          "checked_at": "2026-12-17T01:56:26.890Z",
+          "delivery_country": "NL",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-17T01:56:26.890Z",
+          "destinations": [
+            "NL"
+          ],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-17T01:56:26.890Z"
+            }
+          ],
+          "status_source": "ITEM_SHIPPING_OPTIONS"
+        },
+        "shipping_de_evidence": {
+          "checked_at": "2026-12-17T01:56:26.891Z",
+          "delivery_country": "DE",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-17T01:56:25.438Z",
+          "destinations": [
+            "NL"
+          ],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_NL",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T01:56:25.438Z",
+            "item_count": 10,
+            "queries": [
+              "0000 130 3307"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T01:56:25.438Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "shipping_destinations_nl": [
+          "NL"
+        ],
+        "shipping_nl_publishable": true,
+        "shipping_de_publishable": false,
+        "condition": "Neuf",
+        "item_url": "https://www.ebay.nl/itm/275946273132?_skw=0000+130+3307&hash=item403fadf96c%3Ag%3A%7EGwAAeSw9PBrGWbS&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiIcuQAPhNzgI6pXSnb7A0RUFRlWpfTxhNMcNDIc0wDS3A2jb%2FtyNAjEU1DlQZ7zlGxYzricpEIrHT%2B2Y0c1KBvTt22baxwb60PMQQljRyicQ3cvuANbt%2BwBlModMXT1hHI16waEWyu%2B5B16Ihg%2Fdnp5qhSy02KKqnphbjUph2rW0x9ttQPJ%2FdQ1W0qwZeEeIV4Rc8Kaj3u33XpT3GHQdZ6e6NJv7F2LclfBQLteEQ1fBU6HTTH7RbCG28Y%2Fn%2BYsp3SndoTO32QdDYa6EnHTdVUn9jLrgqvKYSfU0sfe7Mwf2A%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.nl/itm/275946273132?_skw=0000+130+3307&hash=item403fadf96c%3Ag%3A%7EGwAAeSw9PBrGWbS&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiIcuQAPhNzgI6pXSnb7A0RUFRlWpfTxhNMcNDIc0wDS3A2jb%2FtyNAjEU1DlQZ7zlGxYzricpEIrHT%2B2Y0c1KBvTt22baxwb60PMQQljRyicQ3cvuANbt%2BwBlModMXT1hHI16waEWyu%2B5B16Ihg%2Fdnp5qhSy02KKqnphbjUph2rW0x9ttQPJ%2FdQ1W0qwZeEeIV4Rc8Kaj3u33XpT3GHQdZ6e6NJv7F2LclfBQLteEQ1fBU6HTTH7RbCG28Y%2Fn%2BYsp3SndoTO32QdDYa6EnHTdVUn9jLrgqvKYSfU0sfe7Mwf2A%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.nl/itm/275946273132?_skw=0000+130+3307&hash=item403fadf96c%3Ag%3A%7EGwAAeSw9PBrGWbS&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiIcuQAPhNzgI6pXSnb7A0RUFRlWpfTxhNMcNDIc0wDS3A2jb%2FtyNAjEU1DlQZ7zlGxYzricpEIrHT%2B2Y0c1KBvTt22baxwb60PMQQljRyicQ3cvuANbt%2BwBlModMXT1hHI16waEWyu%2B5B16Ihg%2Fdnp5qhSy02KKqnphbjUph2rW0x9ttQPJ%2FdQ1W0qwZeEeIV4Rc8Kaj3u33XpT3GHQdZ6e6NJv7F2LclfBQLteEQ1fBU6HTTH7RbCG28Y%2Fn%2BYsp3SndoTO32QdDYa6EnHTdVUn9jLrgqvKYSfU0sfe7Mwf2A%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "EXACT_MPN",
+            "corroboration": [
+              {
+                "source": "LISTING_MPN",
+                "detail": "0000-130-3307",
+                "matched": [
+                  "00001303307"
+                ]
+              }
+            ],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T01:56:26.890Z",
+            "delivery_country": "NL",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-17T01:56:26.890Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-17T01:56:26.890Z"
+              }
+            ],
+            "status_source": "ITEM_SHIPPING_OPTIONS"
+          },
+          "shipping_de": {
+            "checked_at": "2026-12-17T01:56:26.891Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-17T01:56:25.438Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T01:56:25.438Z",
+              "item_count": 10,
+              "queries": [
+                "0000 130 3307"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_NL",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-17T01:56:25.438Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [],
+        "checked_at": "2026-12-17T01:56:26.891Z",
+        "validation_confidence": 0.98,
+        "enrichment": "GET_ITEM"
+      }
+    ],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "00001303307",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|287101072707|0",
+        "title": "Luftfilter BOSCH 1457433070",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00001303307",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|326665895488|0",
+        "title": "Air filter BOSCH 1 457 433 070 for FORD",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00001303307",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|326974082794|0",
+        "title": "Air filter FEBI BILSTEIN 31151 for FORD NISSAN",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00001303307",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|117159707694|0",
+        "title": "TOPRAN Radnabe Radlager vorne passend für Citroën C5 II Break RE RC DC ",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00001303307",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|276408779511|0",
+        "title": "FEBI BILSTEIN 31151 Luftfilter für TRANSIT V363 NAVARA NP300 PATHFINDER",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00001303307",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|287774696623|0",
+        "title": "MEAT & DORIA Luftfilter 16101 Filtereinsatz für FORD TRANSIT Bus V363 FCD FDD 3",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00001303307",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|267861303589|0",
+        "title": "Luftfilter MEAT & DORIA 16101 Filtereinsatz für FORD TRANSIT Bus V363 FCD FDD 3",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00001303307",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|287302305030|0",
+        "title": "Luftfilter BOSCH fur furD TRANSIT Autobuss (FD_ _, FB_ _, FS_ _, FZ_ _, FC_ _) 2",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00001303307",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|298141422931|0",
+        "title": "Luftfilter HENGST FILTER E470L",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00001303307",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|189060151692|0",
+        "title": "Luftfilter für FORD TRANSIT Kasten Pritsche/Fahrgestell Bus V363 TOURNEO",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00001303307",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|204896386223|0",
+        "title": "BOSCH Luftfiltereinsatz 1 457 433 070 1457433070 S3070",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00001303307",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|387750485222|0",
+        "title": "TOPRAN 720 385 Radnabe für CITROËN",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "ACCEPT",
+  "mode": "exact",
+  "updated_at": "2026-12-17T01:56:26.893Z"
+}

@@ -1,0 +1,1010 @@
+{
+  "part_number": "00003505812",
+  "phase123_group": "P1",
+  "planned_at": "2026-12-17T01:56:48.935Z",
+  "plan": [
+    "0000 350 5812"
+  ],
+  "marketplaces": {
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 350 5812",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T01:56:48.935Z",
+          "completed_at": "2026-12-17T01:56:49.434Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 350 5812"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 3,
+      "client_passed": 3,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T01:56:48.935Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 350 5812",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T01:56:49.434Z",
+          "completed_at": "2026-12-17T01:56:50.582Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 350 5812"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 4,
+      "client_passed": 4,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T01:56:49.434Z"
+    }
+  },
+  "candidates": {
+    "active": [
+      {
+        "part_number": "00003505812",
+        "marketplace": "EBAY_NL",
+        "marketplaceId": "EBAY_NL",
+        "vendor": "ALL",
+        "decision": "ACCEPT",
+        "status": "ACTIVE",
+        "match_type": "EXACT_MPN",
+        "match_basis": "MPN_EXACT",
+        "item_id": "v1|117493530704|0",
+        "title": "Stihl Tank Vent 0000 350 5812 00003505812",
+        "mpn": "00003505812",
+        "brand": "Stihl",
+        "manufacturer": "",
+        "gtin": "886661557639",
+        "seller_name": "daltonsatvs",
+        "price": 44.62,
+        "item_price": 44.62,
+        "currency": "EUR",
+        "shipping_cost": 10.82,
+        "shipping_cost_nl": 10.82,
+        "shipping_cost_de": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "shipping_status": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T01:56:50.947Z",
+          "delivery_country": "NL",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-17T01:56:50.947Z",
+          "destinations": [
+            "NL"
+          ],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-17T01:56:50.947Z"
+            }
+          ],
+          "status_source": "ITEM_SHIPPING_OPTIONS"
+        },
+        "shipping_evidence_de": {
+          "checked_at": "2026-12-17T01:56:50.947Z",
+          "delivery_country": "DE",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-17T01:56:49.434Z",
+          "destinations": [
+            "NL"
+          ],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_NL",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T01:56:49.434Z",
+            "item_count": 3,
+            "queries": [
+              "0000 350 5812"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T01:56:49.434Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "last_shipping_verified_de": null,
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+        "shipping_nl_evidence": {
+          "checked_at": "2026-12-17T01:56:50.947Z",
+          "delivery_country": "NL",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-17T01:56:50.947Z",
+          "destinations": [
+            "NL"
+          ],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-17T01:56:50.947Z"
+            }
+          ],
+          "status_source": "ITEM_SHIPPING_OPTIONS"
+        },
+        "shipping_de_evidence": {
+          "checked_at": "2026-12-17T01:56:50.947Z",
+          "delivery_country": "DE",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-17T01:56:49.434Z",
+          "destinations": [
+            "NL"
+          ],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_NL",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T01:56:49.434Z",
+            "item_count": 3,
+            "queries": [
+              "0000 350 5812"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T01:56:49.434Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "shipping_destinations_nl": [
+          "NL"
+        ],
+        "shipping_nl_publishable": true,
+        "shipping_de_publishable": false,
+        "condition": "New",
+        "item_url": "https://www.ebay.nl/itm/117493530704?_skw=0000+350+5812&hash=item1b5b290050%3Ag%3AjcsAAeSwx5Jq49gC&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLvkHuunzYaqVyA68ZxiNMZiOMrdsxITBbqB%2BNG0mk24Sh8WAA0gclYYmP0TH%2FB2MGqSclcQigOBEPgtnMUyerGj6CGTXHpvVSnJsqs3LsdZEP9H0S5VDrey5j7JP5a2WtTBOq1BNe4qfI%2Fu9hyUuaiDErKCR5pzIFdLtThtJETCWhI7rJ3rA1GL8j9lsQahO0IEwNmeNifAGOHTlphT8oPmdWrIgA%2Fs0yuG52CN%2FMW%2FBr7nK4TZ3%2FubpCVPwaTptCTMqd5M179VBMuow6LGoMf3NzKKdlqCR6EtnTCm477LA%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.nl/itm/117493530704?_skw=0000+350+5812&hash=item1b5b290050%3Ag%3AjcsAAeSwx5Jq49gC&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLvkHuunzYaqVyA68ZxiNMZiOMrdsxITBbqB%2BNG0mk24Sh8WAA0gclYYmP0TH%2FB2MGqSclcQigOBEPgtnMUyerGj6CGTXHpvVSnJsqs3LsdZEP9H0S5VDrey5j7JP5a2WtTBOq1BNe4qfI%2Fu9hyUuaiDErKCR5pzIFdLtThtJETCWhI7rJ3rA1GL8j9lsQahO0IEwNmeNifAGOHTlphT8oPmdWrIgA%2Fs0yuG52CN%2FMW%2FBr7nK4TZ3%2FubpCVPwaTptCTMqd5M179VBMuow6LGoMf3NzKKdlqCR6EtnTCm477LA%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.nl/itm/117493530704?_skw=0000+350+5812&hash=item1b5b290050%3Ag%3AjcsAAeSwx5Jq49gC&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLvkHuunzYaqVyA68ZxiNMZiOMrdsxITBbqB%2BNG0mk24Sh8WAA0gclYYmP0TH%2FB2MGqSclcQigOBEPgtnMUyerGj6CGTXHpvVSnJsqs3LsdZEP9H0S5VDrey5j7JP5a2WtTBOq1BNe4qfI%2Fu9hyUuaiDErKCR5pzIFdLtThtJETCWhI7rJ3rA1GL8j9lsQahO0IEwNmeNifAGOHTlphT8oPmdWrIgA%2Fs0yuG52CN%2FMW%2FBr7nK4TZ3%2FubpCVPwaTptCTMqd5M179VBMuow6LGoMf3NzKKdlqCR6EtnTCm477LA%3D%3D&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "EXACT_MPN",
+            "corroboration": [
+              {
+                "source": "LISTING_MPN",
+                "detail": "00003505812",
+                "matched": [
+                  "00003505812"
+                ]
+              }
+            ],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T01:56:50.947Z",
+            "delivery_country": "NL",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-17T01:56:50.947Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [
+              {
+                "source": "ITEM_SHIPPING_OPTIONS",
+                "delivery_country": "NL",
+                "destinations": [
+                  "NL"
+                ],
+                "confirmed": true,
+                "checked_at": "2026-12-17T01:56:50.947Z"
+              }
+            ],
+            "status_source": "ITEM_SHIPPING_OPTIONS"
+          },
+          "shipping_de": {
+            "checked_at": "2026-12-17T01:56:50.947Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-17T01:56:49.434Z",
+            "destinations": [
+              "NL"
+            ],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T01:56:49.434Z",
+              "item_count": 3,
+              "queries": [
+                "0000 350 5812"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_NL",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-17T01:56:49.434Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [],
+        "checked_at": "2026-12-17T01:56:50.947Z",
+        "validation_confidence": 0.98,
+        "enrichment": "GET_ITEM"
+      }
+    ],
+    "review": [
+      {
+        "part_number": "00003505812",
+        "marketplace": "EBAY_DE",
+        "marketplaceId": "EBAY_DE",
+        "vendor": "ALL",
+        "decision": "REVIEW",
+        "status": "NEEDS_EVIDENCE",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "match_basis": "TITLE_ONLY",
+        "item_id": "v1|257582545037|0",
+        "title": "Stihl 00003505812 0000-350-5812 Tanklüftung NOS NEU genuine xn25110 no.36",
+        "mpn": "",
+        "brand": "",
+        "manufacturer": "",
+        "gtin": null,
+        "seller_name": "rehburgs-shop",
+        "price": 12.99,
+        "item_price": 12.99,
+        "currency": "EUR",
+        "shipping_cost": 2.9,
+        "shipping_cost_nl": null,
+        "shipping_cost_de": 2.9,
+        "ships_to_nl": false,
+        "ships_to_de": true,
+        "shipping_status": "SHIPPING_UNKNOWN",
+        "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+        "shipping_destinations_de": [],
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T01:56:50.948Z",
+          "delivery_country": "NL",
+          "confirmed": false,
+          "delivered": false,
+          "confirmed_at": null,
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [],
+          "status_source": null
+        },
+        "shipping_evidence_de": {
+          "checked_at": "2026-12-17T01:56:50.948Z",
+          "delivery_country": "DE",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-17T01:56:50.582Z",
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T01:56:50.582Z",
+            "item_count": 4,
+            "queries": [
+              "0000 350 5812"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T01:56:50.582Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "last_shipping_verified_de": "2026-12-17T01:56:50.582Z",
+        "shipping_nl_decision": "SHIPPING_UNKNOWN",
+        "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+        "shipping_nl_evidence": {
+          "checked_at": "2026-12-17T01:56:50.948Z",
+          "delivery_country": "NL",
+          "confirmed": false,
+          "delivered": false,
+          "confirmed_at": null,
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [],
+          "status_source": null
+        },
+        "shipping_de_evidence": {
+          "checked_at": "2026-12-17T01:56:50.948Z",
+          "delivery_country": "DE",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-17T01:56:50.582Z",
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T01:56:50.582Z",
+            "item_count": 4,
+            "queries": [
+              "0000 350 5812"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T01:56:50.582Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "shipping_destinations_nl": [],
+        "shipping_nl_publishable": false,
+        "shipping_de_publishable": true,
+        "condition": "Neu",
+        "item_url": "https://www.ebay.de/itm/257582545037?_skw=0000+350+5812&hash=item3bf91db88d%3Ag%3AQ78AAeSwXMpqOnGv&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/257582545037?_skw=0000+350+5812&hash=item3bf91db88d%3Ag%3AQ78AAeSwXMpqOnGv&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url_de": "https://www.ebay.de/itm/257582545037?_skw=0000+350+5812&hash=item3bf91db88d%3Ag%3AQ78AAeSwXMpqOnGv&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.de/itm/257582545037?_skw=0000+350+5812&hash=item3bf91db88d%3Ag%3AQ78AAeSwXMpqOnGv&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+            "corroboration": [],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T01:56:50.948Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_de": {
+            "checked_at": "2026-12-17T01:56:50.948Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-17T01:56:50.582Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T01:56:50.582Z",
+              "item_count": 4,
+              "queries": [
+                "0000 350 5812"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-17T01:56:50.582Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_NL"
+        ],
+        "checked_at": "2026-12-17T01:56:50.948Z",
+        "validation_confidence": 0.85,
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "enrichment": {
+          "attempted": false
+        }
+      },
+      {
+        "part_number": "00003505812",
+        "marketplace": "EBAY_DE",
+        "marketplaceId": "EBAY_DE",
+        "vendor": "ALL",
+        "decision": "REVIEW",
+        "status": "NEEDS_EVIDENCE",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "match_basis": "TITLE_ONLY",
+        "item_id": "v1|117493530704|0",
+        "title": "Stihl Tankentlüfter 0000 350 5812 00003505812",
+        "mpn": "",
+        "brand": "",
+        "manufacturer": "",
+        "gtin": null,
+        "seller_name": "daltonsatvs",
+        "price": 44.62,
+        "item_price": 44.62,
+        "currency": "EUR",
+        "shipping_cost": 10.82,
+        "shipping_cost_nl": null,
+        "shipping_cost_de": 10.82,
+        "ships_to_nl": false,
+        "ships_to_de": true,
+        "shipping_status": "SHIPPING_UNKNOWN",
+        "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+        "shipping_destinations_de": [],
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T01:56:50.948Z",
+          "delivery_country": "NL",
+          "confirmed": false,
+          "delivered": false,
+          "confirmed_at": null,
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [],
+          "status_source": null
+        },
+        "shipping_evidence_de": {
+          "checked_at": "2026-12-17T01:56:50.948Z",
+          "delivery_country": "DE",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-17T01:56:50.582Z",
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T01:56:50.582Z",
+            "item_count": 4,
+            "queries": [
+              "0000 350 5812"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T01:56:50.582Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "last_shipping_verified_de": "2026-12-17T01:56:50.582Z",
+        "shipping_nl_decision": "SHIPPING_UNKNOWN",
+        "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+        "shipping_nl_evidence": {
+          "checked_at": "2026-12-17T01:56:50.948Z",
+          "delivery_country": "NL",
+          "confirmed": false,
+          "delivered": false,
+          "confirmed_at": null,
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [],
+          "status_source": null
+        },
+        "shipping_de_evidence": {
+          "checked_at": "2026-12-17T01:56:50.948Z",
+          "delivery_country": "DE",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-17T01:56:50.582Z",
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T01:56:50.582Z",
+            "item_count": 4,
+            "queries": [
+              "0000 350 5812"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T01:56:50.582Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "shipping_destinations_nl": [],
+        "shipping_nl_publishable": false,
+        "shipping_de_publishable": true,
+        "condition": "New",
+        "item_url": "https://www.ebay.de/itm/117493530704?_skw=0000+350+5812&hash=item1b5b290050%3Ag%3AjcsAAeSwx5Jq49gC&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLvkHuunzYaqVyA68ZxiNMZiOMrdsxITBbqB%2BNG0mk24Sh8WAA0gclYYmP0TH%2FB2MGqSclcQigOBEPgtnMUyerGj6CGTXHpvVSnJsqs3LsdZEP9H0S5VDrey5j7JP5a2WtpbNDQtWs3%2FQHdYHN%2Bhuj5MFRCVCPf6Ioroa9gPwX6ZSaELx7PIUg7H1Q2w4WNgDs1cYuwGuXi6PW2qHgbpiamxdeqK9jhv9R3MkJ%2B%2BI33XWdztEbsXkyrDpP2R%2B0%2F9R%2F9aIO2J%2FRsX58qQrh8C95SFOQQi78iLrU%2FH6ZYqeEeOA%3D%3D&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/117493530704?_skw=0000+350+5812&hash=item1b5b290050%3Ag%3AjcsAAeSwx5Jq49gC&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLvkHuunzYaqVyA68ZxiNMZiOMrdsxITBbqB%2BNG0mk24Sh8WAA0gclYYmP0TH%2FB2MGqSclcQigOBEPgtnMUyerGj6CGTXHpvVSnJsqs3LsdZEP9H0S5VDrey5j7JP5a2WtpbNDQtWs3%2FQHdYHN%2Bhuj5MFRCVCPf6Ioroa9gPwX6ZSaELx7PIUg7H1Q2w4WNgDs1cYuwGuXi6PW2qHgbpiamxdeqK9jhv9R3MkJ%2B%2BI33XWdztEbsXkyrDpP2R%2B0%2F9R%2F9aIO2J%2FRsX58qQrh8C95SFOQQi78iLrU%2FH6ZYqeEeOA%3D%3D&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url_de": "https://www.ebay.de/itm/117493530704?_skw=0000+350+5812&hash=item1b5b290050%3Ag%3AjcsAAeSwx5Jq49gC&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLvkHuunzYaqVyA68ZxiNMZiOMrdsxITBbqB%2BNG0mk24Sh8WAA0gclYYmP0TH%2FB2MGqSclcQigOBEPgtnMUyerGj6CGTXHpvVSnJsqs3LsdZEP9H0S5VDrey5j7JP5a2WtpbNDQtWs3%2FQHdYHN%2Bhuj5MFRCVCPf6Ioroa9gPwX6ZSaELx7PIUg7H1Q2w4WNgDs1cYuwGuXi6PW2qHgbpiamxdeqK9jhv9R3MkJ%2B%2BI33XWdztEbsXkyrDpP2R%2B0%2F9R%2F9aIO2J%2FRsX58qQrh8C95SFOQQi78iLrU%2FH6ZYqeEeOA%3D%3D&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.de/itm/117493530704?_skw=0000+350+5812&hash=item1b5b290050%3Ag%3AjcsAAeSwx5Jq49gC&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLvkHuunzYaqVyA68ZxiNMZiOMrdsxITBbqB%2BNG0mk24Sh8WAA0gclYYmP0TH%2FB2MGqSclcQigOBEPgtnMUyerGj6CGTXHpvVSnJsqs3LsdZEP9H0S5VDrey5j7JP5a2WtpbNDQtWs3%2FQHdYHN%2Bhuj5MFRCVCPf6Ioroa9gPwX6ZSaELx7PIUg7H1Q2w4WNgDs1cYuwGuXi6PW2qHgbpiamxdeqK9jhv9R3MkJ%2B%2BI33XWdztEbsXkyrDpP2R%2B0%2F9R%2F9aIO2J%2FRsX58qQrh8C95SFOQQi78iLrU%2FH6ZYqeEeOA%3D%3D&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+            "corroboration": [],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T01:56:50.948Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_de": {
+            "checked_at": "2026-12-17T01:56:50.948Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-17T01:56:50.582Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T01:56:50.582Z",
+              "item_count": 4,
+              "queries": [
+                "0000 350 5812"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-17T01:56:50.582Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_NL"
+        ],
+        "checked_at": "2026-12-17T01:56:50.948Z",
+        "validation_confidence": 0.85,
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "enrichment": {
+          "attempted": false
+        }
+      },
+      {
+        "part_number": "00003505812",
+        "marketplace": "EBAY_DE",
+        "marketplaceId": "EBAY_DE",
+        "vendor": "ALL",
+        "decision": "REVIEW",
+        "status": "NEEDS_EVIDENCE",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "match_basis": "TITLE_ONLY",
+        "item_id": "v1|356117206225|0",
+        "title": "STIHL TANKLUEFTUNG 0000 350 5812 | 886661557639",
+        "mpn": "",
+        "brand": "",
+        "manufacturer": "",
+        "gtin": null,
+        "seller_name": "kubtec-performance*",
+        "price": 11.88,
+        "item_price": 11.88,
+        "currency": "EUR",
+        "shipping_cost": 6.9,
+        "shipping_cost_nl": null,
+        "shipping_cost_de": 6.9,
+        "ships_to_nl": false,
+        "ships_to_de": true,
+        "shipping_status": "SHIPPING_UNKNOWN",
+        "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+        "shipping_destinations_de": [],
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T01:56:50.948Z",
+          "delivery_country": "NL",
+          "confirmed": false,
+          "delivered": false,
+          "confirmed_at": null,
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [],
+          "status_source": null
+        },
+        "shipping_evidence_de": {
+          "checked_at": "2026-12-17T01:56:50.948Z",
+          "delivery_country": "DE",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-17T01:56:50.582Z",
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T01:56:50.582Z",
+            "item_count": 4,
+            "queries": [
+              "0000 350 5812"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T01:56:50.582Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "last_shipping_verified_de": "2026-12-17T01:56:50.582Z",
+        "shipping_nl_decision": "SHIPPING_UNKNOWN",
+        "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+        "shipping_nl_evidence": {
+          "checked_at": "2026-12-17T01:56:50.948Z",
+          "delivery_country": "NL",
+          "confirmed": false,
+          "delivered": false,
+          "confirmed_at": null,
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [],
+          "status_source": null
+        },
+        "shipping_de_evidence": {
+          "checked_at": "2026-12-17T01:56:50.948Z",
+          "delivery_country": "DE",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-17T01:56:50.582Z",
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T01:56:50.582Z",
+            "item_count": 4,
+            "queries": [
+              "0000 350 5812"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T01:56:50.582Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "shipping_destinations_nl": [],
+        "shipping_nl_publishable": false,
+        "shipping_de_publishable": true,
+        "condition": "Neu",
+        "item_url": "https://www.ebay.de/itm/356117206225?_skw=0000+350+5812&hash=item52ea3d54d1%3Ag%3AaEAAAeSwHN1oJbgD&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/356117206225?_skw=0000+350+5812&hash=item52ea3d54d1%3Ag%3AaEAAAeSwHN1oJbgD&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url_de": "https://www.ebay.de/itm/356117206225?_skw=0000+350+5812&hash=item52ea3d54d1%3Ag%3AaEAAAeSwHN1oJbgD&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.de/itm/356117206225?_skw=0000+350+5812&hash=item52ea3d54d1%3Ag%3AaEAAAeSwHN1oJbgD&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+            "corroboration": [],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T01:56:50.948Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_de": {
+            "checked_at": "2026-12-17T01:56:50.948Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-17T01:56:50.582Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T01:56:50.582Z",
+              "item_count": 4,
+              "queries": [
+                "0000 350 5812"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-17T01:56:50.582Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_NL"
+        ],
+        "checked_at": "2026-12-17T01:56:50.948Z",
+        "validation_confidence": 0.85,
+        "reason_codes": [],
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "enrichment": {
+          "attempted": false
+        }
+      }
+    ],
+    "rejected": [
+      {
+        "part_number": "00003505812",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|186447512099|0",
+        "title": "STIHL Tank Vent Kit FS240 FS260 FS360 FS361 FS561 0000-350-5812 Genuine OEM",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "BUNDLE_OR_KIT",
+        "reason_codes": [
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00003505812",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|186485711683|0",
+        "title": "STIHL Tank Vent Kit FS240 FS260 FS360 FS361 FS561 0000-350-5812 Genuine OEM",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "BUNDLE_OR_KIT",
+        "reason_codes": [
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00003505812",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|840020104907|0",
+        "title": "0000 350 3503 Kraftstofffilter Ersatz für HS45 HS72 HS74 HS76 (5er Set)",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_TITLE_PART_NUMBER",
+        "reason_codes": [
+          "CONFLICTING_TITLE_PART_NUMBER",
+          "CONTRADICTORY_MATCH",
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "ACCEPT",
+  "mode": "exact",
+  "updated_at": "2026-12-17T01:56:50.948Z"
+}

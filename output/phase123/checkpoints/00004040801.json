@@ -1,0 +1,150 @@
+{
+  "part_number": "00004040801",
+  "phase123_group": "P0",
+  "planned_at": "2026-12-17T01:57:49.721Z",
+  "plan": [
+    "0000 404 0801"
+  ],
+  "marketplaces": {
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "0000 404 0801",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T01:57:49.721Z",
+          "completed_at": "2026-12-17T01:57:50.659Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 404 0801"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T01:57:49.721Z"
+    },
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 404 0801",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T01:57:50.659Z",
+          "completed_at": "2026-12-17T01:57:51.673Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 404 0801"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T01:57:50.659Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 404 0801",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T01:57:51.673Z",
+          "completed_at": "2026-12-17T01:57:52.708Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 404 0801"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T01:57:51.673Z"
+    },
+    "EBAY_DE:NL": {
+      "planned_queries": [
+        {
+          "query": "0000 404 0801",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T01:57:52.708Z",
+          "completed_at": "2026-12-17T01:57:53.698Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 404 0801"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T01:57:52.708Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "00004040801",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|388768827013|0",
+        "title": "BOSCH FILTERSET+ZÜNDKERZEN passend für AUDI A3 8P Q3 8U TT VW GOLF 6 PASSAT B6",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00004040801",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|389377173333|0",
+        "title": "BOSCH FILTERSET INSPEKTIONSPAKET passend für Q3 8U TIGUAN 5N  PASSAT B6/7 GOLF 6",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-17T01:57:53.698Z"
+}

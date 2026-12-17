@@ -1,0 +1,650 @@
+{
+  "part_number": "00007033101",
+  "phase123_group": "P0",
+  "planned_at": "2026-12-17T02:01:05.374Z",
+  "plan": [
+    "0000 703 3101"
+  ],
+  "marketplaces": {
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "0000 703 3101",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T02:01:05.374Z",
+          "completed_at": "2026-12-17T02:01:06.380Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 703 3101"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 10,
+      "client_passed": 10,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T02:01:05.374Z"
+    },
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 703 3101",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T02:01:06.380Z",
+          "completed_at": "2026-12-17T02:01:07.266Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 703 3101"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T02:01:06.380Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 703 3101",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T02:01:07.266Z",
+          "completed_at": "2026-12-17T02:01:08.399Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 703 3101"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 10,
+      "client_passed": 10,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T02:01:07.266Z"
+    },
+    "EBAY_DE:NL": {
+      "planned_queries": [
+        {
+          "query": "0000 703 3101",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T02:01:08.399Z",
+          "completed_at": "2026-12-17T02:01:09.350Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 703 3101"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 10,
+      "client_passed": 10,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T02:01:08.399Z"
+    }
+  },
+  "candidates": {
+    "active": [
+      {
+        "part_number": "00007033101",
+        "marketplace": "EBAY_DE",
+        "marketplaceId": "EBAY_DE",
+        "vendor": "ALL",
+        "decision": "ACCEPT",
+        "status": "ACTIVE",
+        "match_type": "EXACT_MPN",
+        "match_basis": "MPN_EXACT",
+        "item_id": "v1|375691863324|0",
+        "title": "STIHL KABELCLIP 0000 703 3101 | 886661928132",
+        "mpn": "0000 703 3101",
+        "brand": "STIHL",
+        "manufacturer": "",
+        "gtin": "886661928132",
+        "seller_name": "kubtec-performance*",
+        "price": 4.71,
+        "item_price": 4.71,
+        "currency": "EUR",
+        "shipping_cost": 6.9,
+        "shipping_cost_nl": null,
+        "shipping_cost_de": 6.9,
+        "ships_to_nl": false,
+        "ships_to_de": true,
+        "shipping_status": "SHIPPING_UNKNOWN",
+        "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+        "shipping_destinations_de": [],
+        "shipping_evidence": {
+          "checked_at": "2026-12-17T02:01:10.001Z",
+          "delivery_country": "NL",
+          "confirmed": false,
+          "delivered": false,
+          "confirmed_at": null,
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [],
+          "status_source": null
+        },
+        "shipping_evidence_de": {
+          "checked_at": "2026-12-17T02:01:10.001Z",
+          "delivery_country": "DE",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-17T02:01:08.399Z",
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T02:01:08.399Z",
+            "item_count": 10,
+            "queries": [
+              "0000 703 3101"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T02:01:08.399Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "last_shipping_verified_de": "2026-12-17T02:01:08.399Z",
+        "shipping_nl_decision": "SHIPPING_UNKNOWN",
+        "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+        "shipping_nl_evidence": {
+          "checked_at": "2026-12-17T02:01:10.001Z",
+          "delivery_country": "NL",
+          "confirmed": false,
+          "delivered": false,
+          "confirmed_at": null,
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [],
+          "status_source": null
+        },
+        "shipping_de_evidence": {
+          "checked_at": "2026-12-17T02:01:10.001Z",
+          "delivery_country": "DE",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-17T02:01:08.399Z",
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-17T02:01:08.399Z",
+            "item_count": 10,
+            "queries": [
+              "0000 703 3101"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T02:01:08.399Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "shipping_destinations_nl": [],
+        "shipping_nl_publishable": false,
+        "shipping_de_publishable": true,
+        "condition": "Neu",
+        "item_url": "https://www.ebay.de/itm/375691863324?_skw=0000+703+3101&hash=item5778fae51c%3Ag%3A1qYAAeSwA5xoJbjQ&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/375691863324?_skw=0000+703+3101&hash=item5778fae51c%3Ag%3A1qYAAeSwA5xoJbjQ&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url_de": "https://www.ebay.de/itm/375691863324?_skw=0000+703+3101&hash=item5778fae51c%3Ag%3A1qYAAeSwA5xoJbjQ&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.de/itm/375691863324?_skw=0000+703+3101&hash=item5778fae51c%3Ag%3A1qYAAeSwA5xoJbjQ&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "EXACT_MPN",
+            "corroboration": [
+              {
+                "source": "LISTING_MPN",
+                "detail": "0000 703 3101",
+                "matched": [
+                  "00007033101"
+                ]
+              }
+            ],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-17T02:01:10.001Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_de": {
+            "checked_at": "2026-12-17T02:01:10.001Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-17T02:01:08.399Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-17T02:01:08.399Z",
+              "item_count": 10,
+              "queries": [
+                "0000 703 3101"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-17T02:01:08.399Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [
+          "SHIPPING_TO_NL"
+        ],
+        "checked_at": "2026-12-17T02:01:10.001Z",
+        "validation_confidence": 0.98,
+        "enrichment": "GET_ITEM"
+      }
+    ],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "00007033101",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|146441865613|0",
+        "title": "6x NGK Bobina Accensione + Denso Candela di per BMW 7er E32 730i Il 5er E34",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007033101",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|116505755219|0",
+        "title": "FEBI Inspektionspaket 6L LIQUI MOLY SPECIAL TEC F 5W-30 für Ford Focus DAW DBW",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007033101",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|146248205958|0",
+        "title": "FEBI BILSTEIN Inspektionspaket 9L MANNOL Energy 5W-30 für Ford Tourneo Connect",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007033101",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|116412253589|0",
+        "title": "FEBI BILSTEIN Inspektionspaket 9L MANNOL Energy 5W-30 für Ford Tourneo Connect",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007033101",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|116412177668|0",
+        "title": "FEBI BILSTEIN Inspektionspaket 8L MANNOL Energy 5W-30 für Ford Tourneo Connect",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007033101",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|146247099441|0",
+        "title": "FEBI BILSTEIN Inspektionspaket 7L MANNOL Energy 5W-30 für Ford Tourneo Connect",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007033101",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|405636948397|0",
+        "title": "6x NGK Zündspule + DENSO Zündkerze für BMW 5er E34 525i",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007033101",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|116399727836|0",
+        "title": "FEBI BILSTEIN Inspektionspaket Filterset für Ford Focus DAW DBW 1.6 16V",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007033101",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|146213754259|0",
+        "title": "FEBI BILSTEIN Inspektionspaket Filterset für Ford Focus Turnier DNW 1.6 16V",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007033101",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|116509821975|0",
+        "title": "FEBI Inspektionspaket 6L LIQUI MOLY SPECIAL TEC F 5W-30 für Ford Focus Turnier",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007033101",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|146248205958|0",
+        "title": "FEBI BILSTEIN Inspektionspaket 9L MANNOL Energy 5W-30 für Ford Tourneo Connect",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007033101",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|116505755219|0",
+        "title": "FEBI Inspektionspaket 6L LIQUI MOLY SPECIAL TEC F 5W-30 für Ford Focus DAW DBW",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007033101",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|116412253589|0",
+        "title": "FEBI BILSTEIN Inspektionspaket 9L MANNOL Energy 5W-30 für Ford Tourneo Connect",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007033101",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|146247099441|0",
+        "title": "FEBI BILSTEIN Inspektionspaket 7L MANNOL Energy 5W-30 für Ford Tourneo Connect",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007033101",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|116412177668|0",
+        "title": "FEBI BILSTEIN Inspektionspaket 8L MANNOL Energy 5W-30 für Ford Tourneo Connect",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007033101",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|405636948397|0",
+        "title": "6x NGK Zündspule + DENSO Zündkerze für BMW 5er E34 525i",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007033101",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|405635627688|0",
+        "title": "6x NGK Zündspule + DENSO Zündkerze für BMW 7er E32 730i iL 5er E34 525i",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007033101",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|405373832029|0",
+        "title": "FEBI BILSTEIN Inspektionspaket Filterset für Ford Focus Turnier DNW 1.6 16V",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007033101",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|116412265075|0",
+        "title": "FEBI BILSTEIN Inspektionspaket 8L MANNOL Energy 5W-30 für Ford Tourneo Connect",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007033101",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|405613703775|0",
+        "title": "FEBI Inspektionspaket 5L LIQUI MOLY SPECIAL TEC F 5W-30 für Ford Focus Turnier",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00007033101",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|146296631050|0",
+        "title": "FEBI BILSTEIN Inspektionspaket 8L MANNOL Energy 5W-30 für Ford Tourneo Connect",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "ACCEPT",
+  "mode": "exact",
+  "updated_at": "2026-12-17T02:01:10.007Z"
+}

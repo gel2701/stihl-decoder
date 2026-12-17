@@ -1,0 +1,115 @@
+{
+  "part_number": "00001958204",
+  "phase123_group": "P1",
+  "planned_at": "2026-12-17T01:56:36.489Z",
+  "plan": [
+    "0000 195 8204"
+  ],
+  "marketplaces": {
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 195 8204",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T01:56:36.489Z",
+          "completed_at": "2026-12-17T01:56:37.480Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 195 8204"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T01:56:36.489Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "0000 195 8204",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-17T01:56:37.480Z",
+          "completed_at": "2026-12-17T01:56:38.454Z"
+        }
+      ],
+      "answered_queries": [
+        "0000 195 8204"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-17T01:56:37.480Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "00001958204",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|146940037962|0",
+        "title": "ÖLFILTER FL1052 FÜR 12AN2 1.1L 2cyl 4D65 T 1.8L A20A2/A20A4/A20A1/A20A3 2.0L",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00001958204",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|146940037962|0",
+        "title": "ÖLFILTER FL1052 FÜR 12AN2 1.1L 2cyl 4D65 T 1.8L A20A2/A20A4/A20A1/A20A3 2.0L",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "00001958204",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|146351095594|0",
+        "title": "BLUE PRINT Ölfilter Anschraubfilter für Honda Civic IV Hatchback 1.3 Prelude",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "updated_at": "2026-12-17T01:56:38.454Z"
+}

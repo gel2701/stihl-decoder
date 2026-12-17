@@ -30,9 +30,11 @@ import {
 } from './OfferEvidenceMatcher.js';
 import {
   evaluateShippingEvidence,
-  SHIPPING_STATUS
+  SHIPPING_STATUS,
+  collectShippingDestinations,
+  isShippingEvidenceFresh
 } from './EbayShippingEvidence.js';
-import { DE_SHIPPING_STATUS } from './DeMarketActivation.js';
+import { DE_SHIPPING_STATUS, isDeEvidenceFresh } from './DeMarketActivation.js';
 import { validateMarketAffiliateUrl } from './MarketContext.js';
 import { extractShippingCostForCountry } from './DualMarketShipping.js';
 
@@ -56,12 +58,138 @@ const REJECT_CODES = new Set([
   'CONTRADICTORY_MATCH'
 ]);
 
+function browseEvidenceCountry(candidate) {
+  if (!candidate || typeof candidate !== 'object') return null;
+  if (typeof candidate.delivery_country === 'string' && candidate.delivery_country.trim()) {
+    return candidate.delivery_country.trim().toUpperCase();
+  }
+  const match = String(candidate.filter || '').match(/deliveryCountry:([A-Za-z]{2})/);
+  return match ? match[1].toUpperCase() : null;
+}
+
 function asBrowseEvidence(candidate) {
   if (!candidate || typeof candidate !== 'object' || candidate.confirmed !== true) return null;
+  const country = browseEvidenceCountry(candidate);
+  // Legacy NL evidence without a country keeps its historical NL meaning; DE
+  // evidence can never be read as Dutch proof.
+  if (country !== 'NL' && country !== null) return null;
   if (candidate.source === 'BROWSE_DELIVERY_COUNTRY_FILTER'
     || candidate.delivery_country === 'NL'
     || typeof candidate.filter === 'string') return candidate;
   return null;
+}
+
+/**
+ * Collects explicit shipToLocations / regionExcluded values only. A calculated
+ * shipping estimate for another country is not an exclusion list; treating it
+ * as one would turn missing evidence into a proven delivery impossibility.
+ */
+function collectExplicitDestinationInfo(shippingOptions = []) {
+  const included = [];
+  const excluded = [];
+  for (const option of (Array.isArray(shippingOptions) ? shippingOptions : [])) {
+    if (!option || typeof option !== 'object') continue;
+    const locations = option.shipToLocations;
+    const list = Array.isArray(locations)
+      ? locations
+      : (locations && typeof locations === 'object' ? [locations] : []);
+    for (const loc of list) {
+      const country = typeof loc === 'string' ? loc : loc?.country;
+      if (typeof country === 'string' && country.trim()) included.push(country.trim().toUpperCase());
+    }
+    const regionExcluded = [
+      ...(Array.isArray(option.regionExcluded) ? option.regionExcluded : []),
+      ...(Array.isArray(option.shipToLocations?.regionExcluded) ? option.shipToLocations.regionExcluded : [])
+    ];
+    for (const region of regionExcluded) {
+      const name = String(region?.regionName || region?.country || region || '').trim().toUpperCase();
+      if (name) excluded.push(name);
+    }
+    const regionIncluded = [
+      ...(Array.isArray(option.regionIncluded) ? option.regionIncluded : []),
+      ...(Array.isArray(option.shipToLocations?.regionIncluded) ? option.shipToLocations.regionIncluded : [])
+    ];
+    for (const region of regionIncluded) {
+      const name = String(region?.regionName || region?.country || region || '').trim().toUpperCase();
+      if (name) included.push(name);
+    }
+  }
+  return { included: [...new Set(included)], excluded: [...new Set(excluded)] };
+}
+
+/**
+ * Symmetric per-country delivery evaluation for Phase 123. Uses only evidence
+ * that belongs to the requested country and keeps missing proof as UNKNOWN.
+ */
+function evaluateMarketDeliveryEvidence({ country, shippingOptions = [], browseEvidence = null }) {
+  const code = String(country || 'NL').toUpperCase() === 'DE' ? 'DE' : 'NL';
+  const options = Array.isArray(shippingOptions) ? shippingOptions : [];
+  const destinationsInfo = collectShippingDestinations(options);
+  const explicit = collectExplicitDestinationInfo(options);
+  const logistics = extractShippingCostForCountry(options, code);
+  const browse = browseEvidence && typeof browseEvidence === 'object' ? browseEvidence : null;
+  const browseMatches = Boolean(browse && browse.confirmed === true && browseEvidenceCountry(browse) === code);
+  const browseConfirmed = browseMatches && (code === 'DE'
+    ? isDeEvidenceFresh({ ...browse, delivery_country: 'DE', confirmed_at: browse.confirmed_at || browse.checked_at })
+    : isShippingEvidenceFresh(browse));
+  const regionExcluded = explicit.excluded.includes(code);
+  const explicitNonTarget = explicit.included.length > 0
+    && !explicit.included.includes(code)
+    && !explicit.included.some(value => /INTERNATIONAL|WORLDWIDE|EUROPE|EUROPA|EU\b|GLOBAL/i.test(value));
+  const excluded = regionExcluded || explicitNonTarget || logistics.explicitlyExcluded === true;
+  const destinationProof = destinationsInfo.destinations.includes(code);
+  const confirmed = !excluded && (browseConfirmed || destinationProof);
+  const now = new Date().toISOString();
+  const sources = [];
+  if (destinationProof) {
+    sources.push({
+      source: 'ITEM_SHIPPING_OPTIONS',
+      delivery_country: code,
+      destinations: destinationsInfo.destinations,
+      confirmed: true,
+      checked_at: now
+    });
+  }
+  if (browseConfirmed && browse) {
+    sources.push({
+      source: 'BROWSE_DELIVERY_COUNTRY_FILTER',
+      delivery_country: code,
+      filter: browse.filter || `deliveryCountry:${code}`,
+      marketplace: browse.marketplace || null,
+      api_status: browse.api_status ?? null,
+      confirmed: true,
+      confirmed_at: browse.confirmed_at || now,
+      reused: true
+    });
+  }
+  const evidence = {
+    checked_at: now,
+    delivery_country: code,
+    confirmed,
+    delivered: confirmed,
+    confirmed_at: confirmed ? (browse?.confirmed_at || now) : null,
+    destinations: destinationsInfo.destinations,
+    explicit_destinations: explicit.included,
+    excluded_destinations: explicit.excluded,
+    browse_delivery: browse,
+    sources,
+    status_source: browseConfirmed
+      ? 'BROWSE_DELIVERY_COUNTRY_FILTER'
+      : (destinationProof ? 'ITEM_SHIPPING_OPTIONS' : null)
+  };
+  const status = code === 'DE'
+    ? (excluded ? DE_SHIPPING_STATUS.DOES_NOT_SHIP : (confirmed ? DE_SHIPPING_STATUS.CONFIRMED : DE_SHIPPING_STATUS.UNKNOWN))
+    : (excluded ? SHIPPING_STATUS.DOES_NOT_SHIP : (confirmed ? SHIPPING_STATUS.CONFIRMED : SHIPPING_STATUS.UNKNOWN));
+  return {
+    country: code,
+    status,
+    confirmed,
+    excluded,
+    shipping_cost_nl: code === 'NL' && confirmed ? (logistics.cost ?? null) : null,
+    shipping_cost_de: code === 'DE' && confirmed ? (logistics.cost ?? null) : null,
+    destinations: destinationsInfo.destinations,
+    evidence
+  };
 }
 
 /**
@@ -77,11 +205,35 @@ function asBrowseEvidence(candidate) {
  * @param {{ marketplace?: string|null }} [context]
  * @returns {Object|null} browse delivery evidence or null
  */
+export function priorDeliveryEvidenceDe(item = {}, detail = null) {
+  const candidates = [
+    item?.shipping_evidence_de?.browse_delivery,
+    item?.shipping_evidence_de,
+    item?.shipping_evidence?.browse_delivery_de,
+    item?.shipping_evidence?.browse_delivery,
+    item?.evidence?.shipping_de?.browse_delivery,
+    item?.evidence?.shipping?.browse_delivery_de,
+    item?.browse_delivery_evidence_de,
+    detail?.shipping_evidence_de?.browse_delivery,
+    detail?.shipping_evidence_de,
+    detail?.browse_delivery_evidence_de,
+    detail?.shipping_evidence?.browse_delivery
+  ];
+  for (const candidate of candidates) {
+    if (!candidate || typeof candidate !== 'object' || candidate.confirmed !== true) continue;
+    if (browseEvidenceCountry(candidate) !== 'DE') continue;
+    return candidate;
+  }
+  return null;
+}
+
 export function priorDeliveryEvidence(item = {}, detail = null, context = {}) {
   const candidates = [
     item?.shipping_evidence?.browse_delivery,
     item?.shipping_evidence,
+    item?.browse_delivery_evidence_nl,
     item?.browse_delivery_evidence,
+    item?.delivery_evidence,
     item?.evidence?.shipping?.browse_delivery,
     item?.evidence?.shipping,
     detail?.shipping_evidence?.browse_delivery,
@@ -192,6 +344,7 @@ export class EbayHighVolumeEngine {
    */
   evaluateOffer(item, targetPart, classification = {}, options = {}) {
     const targetMarket = String(options?.market || 'NL').toUpperCase() === 'DE' ? 'DE' : 'NL';
+    const bothMarkets = options?.evaluateBothMarkets === true;
     const reason_codes = [];
     const add = code => { if (!reason_codes.includes(code)) reason_codes.push(code); };
 
@@ -356,7 +509,38 @@ export class EbayHighVolumeEngine {
 
     // Rule 5: market-scoped shipping proof (never inferred across borders).
     let shipping;
-    if (targetMarket === 'DE') {
+    let shippingNl = null;
+    let shippingDe = null;
+    let deAffiliateUrlValid = false;
+    if (bothMarkets) {
+      const allOptions = [
+        ...(Array.isArray(norm.shippingOptions) ? norm.shippingOptions : []),
+        ...(Array.isArray(norm.itemDetailShippingOptions) ? norm.itemDetailShippingOptions : [])
+      ];
+      shippingNl = evaluateMarketDeliveryEvidence({
+        country: 'NL',
+        shippingOptions: allOptions,
+        browseEvidence: options?.browseDeliveryEvidenceNl || norm.shippingEvidence
+      });
+      const deBrowseEvidence = options?.browseDeliveryEvidenceDe || priorDeliveryEvidenceDe(item, detail);
+      shippingDe = evaluateMarketDeliveryEvidence({
+        country: 'DE',
+        shippingOptions: allOptions,
+        browseEvidence: deBrowseEvidence
+      });
+      deAffiliateUrlValid = Boolean(norm.itemAffiliateWebUrl && validateMarketAffiliateUrl(norm.itemAffiliateWebUrl, 'DE').valid);
+      shipping = {
+        both_markets: true,
+        shipping_nl_decision: shippingNl.status,
+        shipping_de_decision: shippingDe.status,
+        shipping_nl_evidence: shippingNl.evidence,
+        shipping_de_evidence: shippingDe.evidence,
+        shipping_cost_nl: shippingNl.shipping_cost_nl,
+        shipping_cost_de: shippingDe.shipping_cost_de,
+        destinations_nl: shippingNl.destinations,
+        destinations_de: shippingDe.destinations
+      };
+    } else if (targetMarket === 'DE') {
       const allDeOpts = [
         ...(Array.isArray(norm.shippingOptions) ? norm.shippingOptions : []),
         ...(Array.isArray(norm.itemDetailShippingOptions) ? norm.itemDetailShippingOptions : [])
@@ -385,10 +569,13 @@ export class EbayHighVolumeEngine {
         browseDeliveryEvidence: norm.shippingEvidence
       });
     }
-    if (shipping.status !== SHIPPING_STATUS.CONFIRMED) add('SHIPPING_NOT_CONFIRMED');
+    if (!bothMarkets && shipping.status !== SHIPPING_STATUS.CONFIRMED) add('SHIPPING_NOT_CONFIRMED');
 
     const evidenceGaps = [...(identity.evidence_gaps || [])];
-    if (shipping.status !== SHIPPING_STATUS.CONFIRMED) {
+    if (bothMarkets) {
+      if (!shippingNl.confirmed) evidenceGaps.push('SHIPPING_TO_NL');
+      if (!shippingDe.confirmed) evidenceGaps.push('SHIPPING_TO_DE');
+    } else if (shipping.status !== SHIPPING_STATUS.CONFIRMED) {
       evidenceGaps.push(targetMarket === 'DE' ? 'SHIPPING_TO_DE' : 'SHIPPING_TO_NL');
     }
 
@@ -397,6 +584,45 @@ export class EbayHighVolumeEngine {
       return {
         decision: 'REJECT', reason_codes, first_blocking_step: blocking, offer: null,
         match_type: identity.match_type, status: OFFER_STATUSES.REJECTED, evidence_gaps: evidenceGaps
+      };
+    }
+    if (bothMarkets) {
+      const nlConfirmed = shippingNl.confirmed;
+      const deConfirmed = shippingDe.confirmed;
+      const dePublishable = deConfirmed && deAffiliateUrlValid;
+      if (!nlConfirmed && !deConfirmed) {
+        if (shippingNl.excluded && shippingDe.excluded) {
+          return {
+            decision: 'REJECT', reason_codes, first_blocking_step: 'SHIPPING_NOT_CONFIRMED', offer: null,
+            match_type: identity.match_type, status: OFFER_STATUSES.REJECTED, evidence_gaps: evidenceGaps
+          };
+        }
+        add('SHIPPING_NOT_CONFIRMED');
+        return {
+          decision: 'REVIEW', reason_codes, first_blocking_step: 'SHIPPING_NOT_CONFIRMED',
+          offer: this.buildOffer(norm, inMpn, false, { identity, shipping, decision: 'REVIEW', evidenceGaps, bothMarkets: true, shippingNl, shippingDe }),
+          match_type: identity.match_type, status: OFFER_STATUSES.NEEDS_EVIDENCE, evidence_gaps: evidenceGaps
+        };
+      }
+      if (deConfirmed && !deAffiliateUrlValid) add('DE_AFFILIATE_URL_UNAVAILABLE');
+      if (!nlConfirmed && !dePublishable) {
+        return {
+          decision: 'REVIEW', reason_codes, first_blocking_step: 'DE_AFFILIATE_URL_UNAVAILABLE',
+          offer: this.buildOffer(norm, inMpn, false, { identity, shipping, decision: 'REVIEW', evidenceGaps, bothMarkets: true, shippingNl, shippingDe }),
+          match_type: identity.match_type, status: OFFER_STATUSES.NEEDS_EVIDENCE, evidence_gaps: evidenceGaps
+        };
+      }
+      if (identity.status !== OFFER_STATUSES.ACTIVE) {
+        return {
+          decision: 'REVIEW', reason_codes, first_blocking_step: 'PRODUCT_IDENTITY_EVIDENCE_MISSING',
+          offer: this.buildOffer(norm, inMpn, nlConfirmed, { identity, shipping, decision: 'REVIEW', evidenceGaps, bothMarkets: true, shippingNl, shippingDe }),
+          match_type: identity.match_type, status: OFFER_STATUSES.NEEDS_EVIDENCE, evidence_gaps: evidenceGaps
+        };
+      }
+      return {
+        decision: 'ACCEPT', reason_codes, first_blocking_step: null,
+        offer: this.buildOffer(norm, inMpn, nlConfirmed, { identity, shipping, decision: 'ACCEPT', evidenceGaps, bothMarkets: true, shippingNl, shippingDe }),
+        match_type: identity.match_type, status: OFFER_STATUSES.ACTIVE, evidence_gaps: evidenceGaps
       };
     }
     if (shipping.status === SHIPPING_STATUS.DOES_NOT_SHIP) {
@@ -439,12 +665,26 @@ export class EbayHighVolumeEngine {
   buildOffer(item, inMpn, shipsToNl, extra = {}) {
     const decision = extra.decision || (inMpn ? 'ACCEPT' : 'REVIEW');
     const targetMarket = extra.targetMarket === 'DE' ? 'DE' : 'NL';
+    const bothMarkets = extra.bothMarkets === true;
+    const shippingNl = extra.shippingNl || null;
+    const shippingDe = extra.shippingDe || null;
     const matchType = extra.identity?.match_type ?? (inMpn ? MATCH_TYPES.EXACT_MPN : MATCH_TYPES.TITLE_ONLY_NEEDS_EVIDENCE);
-    const shippingStatus = targetMarket === 'DE'
-      ? SHIPPING_STATUS.UNKNOWN
-      : (extra.shipping?.status ?? (shipsToNl ? SHIPPING_STATUS.CONFIRMED : SHIPPING_STATUS.UNKNOWN));
+    const shippingStatus = bothMarkets
+      ? (shippingNl?.confirmed === true ? SHIPPING_STATUS.CONFIRMED : (shippingNl?.status || SHIPPING_STATUS.UNKNOWN))
+      : (targetMarket === 'DE'
+        ? SHIPPING_STATUS.UNKNOWN
+        : (extra.shipping?.status ?? (shipsToNl ? SHIPPING_STATUS.CONFIRMED : SHIPPING_STATUS.UNKNOWN)));
     const affiliateUrl = item.itemAffiliateWebUrl || '';
-    const deConfirmed = targetMarket === 'DE' && extra.shipping?.status === SHIPPING_STATUS.CONFIRMED;
+    const deAffiliateValid = Boolean(affiliateUrl && validateMarketAffiliateUrl(affiliateUrl, 'DE').valid);
+    const deConfirmed = bothMarkets
+      ? (shippingDe?.confirmed === true && deAffiliateValid)
+      : (targetMarket === 'DE' && extra.shipping?.status === SHIPPING_STATUS.CONFIRMED);
+    const nlConfirmed = bothMarkets ? shippingNl?.confirmed === true : (targetMarket === 'NL' && Boolean(shipsToNl));
+    const shippingStatusDe = bothMarkets
+      ? (shippingDe?.confirmed === true
+        ? DE_SHIPPING_STATUS.CONFIRMED
+        : (shippingDe?.status === SHIPPING_STATUS.DOES_NOT_SHIP ? DE_SHIPPING_STATUS.DOES_NOT_SHIP : DE_SHIPPING_STATUS.UNKNOWN))
+      : (deConfirmed ? DE_SHIPPING_STATUS.CONFIRMED : DE_SHIPPING_STATUS.UNKNOWN);
     return {
       decision,
       status: STATUS_BY_DECISION[decision] || OFFER_STATUSES.NEEDS_EVIDENCE,
@@ -461,16 +701,37 @@ export class EbayHighVolumeEngine {
       item_price: item.price?.value ? Number(item.price.value) : null,
       currency: item.price?.currency || 'EUR',
       shipping_cost: item.shippingOptions?.[0]?.shippingCost?.value ? Number(item.shippingOptions[0].shippingCost.value) : null,
-      shipping_cost_nl: targetMarket === 'NL' ? (extra.shipping?.shipping_cost_nl ?? null) : null,
-      shipping_cost_de: deConfirmed ? (extra.shipping?.shipping_cost_de ?? null) : null,
-      ships_to_nl: targetMarket === 'DE' ? false : Boolean(shipsToNl),
+      shipping_cost_nl: bothMarkets
+        ? (shippingNl?.confirmed === true ? (shippingNl.shipping_cost_nl ?? null) : null)
+        : (targetMarket === 'NL' ? (extra.shipping?.shipping_cost_nl ?? null) : null),
+      shipping_cost_de: bothMarkets
+        ? (deConfirmed ? (shippingDe.shipping_cost_de ?? null) : null)
+        : (deConfirmed ? (extra.shipping?.shipping_cost_de ?? null) : null),
+      ships_to_nl: bothMarkets ? nlConfirmed : (targetMarket === 'DE' ? false : Boolean(shipsToNl)),
       ships_to_de: deConfirmed,
       shipping_status: shippingStatus,
-      shipping_status_de: deConfirmed ? DE_SHIPPING_STATUS.CONFIRMED : DE_SHIPPING_STATUS.UNKNOWN,
-      shipping_destinations_de: deConfirmed ? (extra.shipping?.destinations_de || ['DE']) : undefined,
-      shipping_evidence: targetMarket === 'NL' ? (extra.shipping?.evidence || null) : null,
-      shipping_evidence_de: deConfirmed ? (extra.shipping?.evidence || null) : null,
-      last_shipping_verified_de: deConfirmed ? (extra.shipping?.verified_at || new Date().toISOString()) : null,
+      shipping_status_de: shippingStatusDe,
+      shipping_destinations_de: bothMarkets
+        ? (deConfirmed ? (shippingDe?.destinations || ['DE']) : undefined)
+        : (deConfirmed ? (extra.shipping?.destinations_de || ['DE']) : undefined),
+      shipping_evidence: bothMarkets
+        ? (shippingNl?.evidence || null)
+        : (targetMarket === 'NL' ? (extra.shipping?.evidence || null) : null),
+      shipping_evidence_de: bothMarkets
+        ? (shippingDe?.evidence || null)
+        : (deConfirmed ? (extra.shipping?.evidence || null) : null),
+      last_shipping_verified_de: deConfirmed
+        ? (bothMarkets ? (shippingDe?.evidence?.confirmed_at || new Date().toISOString()) : (extra.shipping?.verified_at || new Date().toISOString()))
+        : null,
+      ...(bothMarkets ? {
+        shipping_nl_decision: shippingNl?.status || SHIPPING_STATUS.UNKNOWN,
+        shipping_de_decision: shippingDe?.status || DE_SHIPPING_STATUS.UNKNOWN,
+        shipping_nl_evidence: shippingNl?.evidence || null,
+        shipping_de_evidence: shippingDe?.evidence || null,
+        shipping_destinations_nl: shippingNl?.destinations || undefined,
+        shipping_nl_publishable: shippingNl?.confirmed === true,
+        shipping_de_publishable: deConfirmed
+      } : {}),
       condition: item.condition || 'NEW',
       marketplace: item.marketplace || null,
       marketplaceId: item.marketplace || null,
@@ -484,7 +745,8 @@ export class EbayHighVolumeEngine {
           corroboration: extra.identity?.corroboration || [],
           contradictory_part_numbers: extra.identity?.contradictory_part_numbers || []
         },
-        shipping: extra.shipping?.evidence || null,
+        shipping: bothMarkets ? (shippingNl?.evidence || null) : (extra.shipping?.evidence || null),
+        ...(bothMarkets ? { shipping_de: shippingDe?.evidence || null } : {}),
         affiliate: { campaign_id: process.env.EBAY_EPN_CAMPAIGN_ID || null, url_source: 'itemAffiliateWebUrl' }
       },
       evidence_gaps: Array.isArray(extra.evidenceGaps) ? extra.evidenceGaps : [],

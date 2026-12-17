@@ -132,8 +132,8 @@ test('Phase 122 — 1. archive holds 41 new first buy links and keeps every exis
   assert.equal(receipt.archive.active_before, 11087);
   assert.equal(receipt.archive.active_after, 11128);
   assert.equal(receipt.archive.active_after, receipt.archive.active_before + 41);
-  assert.equal(archiveSummary.active, 11128);
-  assert.equal(archiveSummary.activeParts.size, 4093);
+  assert.equal(archiveSummary.active, 11166);
+  assert.equal(archiveSummary.activeParts.size, 4130);
   assert.equal(importedParts.size, 41);
 
   const allowedMatchTypes = new Set(['EXACT_MPN', 'EXACT_PART_NUMBER_WITH_CORROBORATION', 'VERIFIED_REPLACEMENT']);

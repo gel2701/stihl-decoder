@@ -76,9 +76,33 @@ export function plannedQueries(plan) {
  * @param {{ marketplaces?: string[], plan?: string[] }} [options]
  * @returns {Object}
  */
+function normalizeSearchTargets(targets, marketplaces) {
+  if (Array.isArray(targets) && targets.length > 0) {
+    return targets.map(target => {
+      const marketplace = String(target?.marketplace || target?.marketplaceId || '').toUpperCase();
+      const deliveryCountry = target?.deliveryCountry || target?.delivery_country
+        ? String(target.deliveryCountry || target.delivery_country).toUpperCase()
+        : null;
+      return {
+        marketplace,
+        deliveryCountry,
+        ledgerKey: target?.ledgerKey || `${marketplace}:${deliveryCountry || 'DEFAULT'}`
+      };
+    }).filter(target => target.marketplace);
+  }
+  return (marketplaces || ['EBAY_NL', 'EBAY_DE']).map(marketplace => ({
+    marketplace,
+    deliveryCountry: null,
+    ledgerKey: marketplace
+  }));
+}
+
 export function createPartLedger(partNumber, options = {}) {
   const plan = options.plan || buildQueryPlan(partNumber);
   const marketplaces = options.marketplaces || ['EBAY_NL', 'EBAY_DE'];
+  const ledgerKeys = Array.isArray(options.targets) && options.targets.length > 0
+    ? options.targets.map(target => target.ledgerKey)
+    : marketplaces;
   const ledger = {
     part_number: partNumber,
     planned_at: new Date().toISOString(),
@@ -88,7 +112,7 @@ export function createPartLedger(partNumber, options = {}) {
     complete: false,
     decision: null
   };
-  for (const marketplace of marketplaces) ledger.marketplaces[marketplace] = emptyMarketplace(plan);
+  for (const ledgerKey of ledgerKeys) ledger.marketplaces[ledgerKey] = emptyMarketplace(plan);
   return ledger;
 }
 
@@ -160,6 +184,8 @@ export class EbayResumablePartSearch {
     if (!options.apiClient) throw new Error('[EbayResumablePartSearch] apiClient is required');
     this.apiClient = options.apiClient;
     this.marketplaces = options.marketplaces ?? ['EBAY_NL', 'EBAY_DE'];
+    this.searchTargets = normalizeSearchTargets(options.searchTargets, this.marketplaces);
+    this.evaluateBothMarkets = options.evaluateBothMarkets === true || Boolean(options.searchTargets);
     this.enrich = options.enrich ?? true;
     this.maxEnrichments = options.maxEnrichments ?? 8;
     this.evidenceRegistry = options.evidenceRegistry || null;
@@ -200,9 +226,9 @@ export class EbayResumablePartSearch {
     });
     const ledger = params.ledger && params.ledger.part_number === part
       ? params.ledger
-      : createPartLedger(part, { marketplaces: this.marketplaces, plan });
-    for (const marketplace of this.marketplaces) {
-      if (!ledger.marketplaces[marketplace]) ledger.marketplaces[marketplace] = emptyMarketplace(plan);
+      : createPartLedger(part, { marketplaces: this.marketplaces, targets: this.searchTargets, plan });
+    for (const target of this.searchTargets) {
+      if (!ledger.marketplaces[target.ledgerKey]) ledger.marketplaces[target.ledgerKey] = emptyMarketplace(plan);
     }
     ledger.mode = mode;
 
@@ -221,8 +247,9 @@ export class EbayResumablePartSearch {
     const collected = [];
     let apiCalls = 0;
 
-    for (const marketplace of this.marketplaces) {
-      const state = ledger.marketplaces[marketplace];
+    for (const target of this.searchTargets) {
+      const marketplace = target.marketplace;
+      const state = ledger.marketplaces[target.ledgerKey];
       if (!Array.isArray(state.planned_queries) || state.planned_queries.length === 0) {
         state.planned_queries = plannedQueries(plan);
       }
@@ -241,15 +268,29 @@ export class EbayResumablePartSearch {
         state.last_attempt_at = entry.last_attempt_at;
         let res;
         try {
-          res = await this.apiClient.searchItems({
-            partNumber: part,
-            seller: 'ALL',
-            marketplace,
-            limit: 10,
-            catalogModels: classification.models,
-            queryPlan: [entry.query],
-            ...(this.diagnostics ? { diagnostics: true } : {})
-          });
+          if (target.deliveryCountry && typeof this.apiClient.searchPartSummariesForDelivery === 'function') {
+            // Destination-aware query: explicit marketplace + deliveryCountry
+            // filter, returning the filter evidence for that exact country.
+            res = await this.apiClient.searchPartSummariesForDelivery({
+              partNumber: part,
+              country: target.deliveryCountry,
+              marketplace,
+              seller: 'ALL',
+              limit: 10,
+              query: entry.query
+            });
+          } else {
+            res = await this.apiClient.searchItems({
+              partNumber: part,
+              seller: 'ALL',
+              marketplace,
+              limit: 10,
+              catalogModels: classification.models,
+              queryPlan: [entry.query],
+              ...(target.deliveryCountry ? { deliveryCountry: target.deliveryCountry } : {}),
+              ...(this.diagnostics ? { diagnostics: true } : {})
+            });
+          }
         } catch (error) {
           res = { success: false, items: [], errors: [error.message] };
         }
@@ -259,7 +300,7 @@ export class EbayResumablePartSearch {
           entry.last_error = message;
           state.last_error = message;
           state.errors.push(`${entry.query}: ${message}`);
-          errors.push(`${marketplace}: ${message}`);
+          errors.push(`${target.ledgerKey}: ${message}`);
           if (res?.rate_limit) quota[marketplace] = res.rate_limit;
           // Stop this marketplace: the remaining queries stay OPEN for the
           // resume instead of burning attempts against an exhausted API.
@@ -284,7 +325,14 @@ export class EbayResumablePartSearch {
           }
         }
         for (const item of (Array.isArray(res.items) ? res.items : [])) {
-          collected.push({ ...item, marketplace: item.marketplace || marketplace, marketplaceId: item.marketplaceId || marketplace });
+          collected.push({
+            ...item,
+            marketplace: item.marketplace || marketplace,
+            marketplaceId: item.marketplaceId || marketplace,
+            delivery_country: res.delivery_country || target.deliveryCountry || item.delivery_country || null,
+            delivery_evidence: res.delivery_evidence || item.delivery_evidence || null,
+            search_target: target.ledgerKey
+          });
         }
       }
       state.open_queries = state.planned_queries.filter(entry => entry.status !== QUERY_STATUS.DONE).length;
@@ -378,15 +426,89 @@ export class EbayResumablePartSearch {
     for (const list of Object.values(ledger.candidates)) {
       for (const offer of list) seen.add(`${offer.marketplace}:${offer.item_id ?? offer.itemId}`);
     }
-    const collectedSeen = new Set();
+
+    // Phase 123: the same listing found on multiple marketplace/country search
+    // targets is one candidate. Merge its shipping options and country-specific
+    // Browse evidence before the single canonical evaluation.
+    const merged = [];
+    const byKey = new Map();
     for (const source of collected) {
       const itemId = source.item_id ?? source.itemId;
-      const key = `${source.marketplace}:${itemId}`;
-      if (!itemId || seen.has(key) || collectedSeen.has(key)) continue;
-      collectedSeen.add(key);
+      if (!itemId) continue;
+      const marketplace = source.marketplace || source.marketplaceId || null;
+      const key = `${marketplace}:${itemId}`;
+      if (seen.has(key)) continue;
+      const candidateEvidence = source.delivery_evidence && typeof source.delivery_evidence === 'object'
+        ? source.delivery_evidence
+        : null;
+      const evidenceCountry = candidateEvidence?.delivery_country
+        ? String(candidateEvidence.delivery_country).toUpperCase()
+        : (source.delivery_country ? String(source.delivery_country).toUpperCase() : null);
+      let entry = byKey.get(key);
+      if (!entry) {
+        entry = {
+          ...source,
+          marketplace,
+          marketplaceId: marketplace,
+          _browse_by_country: {},
+          _shipping_option_keys: new Map(),
+          _aspect_keys: new Map()
+        };
+        byKey.set(key, entry);
+        merged.push(entry);
+      } else {
+        entry.mpn = entry.mpn || source.mpn || '';
+        entry.brand = entry.brand || source.brand || '';
+        entry.manufacturer = entry.manufacturer || source.manufacturer || '';
+        entry.gtin = entry.gtin || source.gtin || null;
+        entry.itemAffiliateWebUrl = entry.itemAffiliateWebUrl || source.itemAffiliateWebUrl || '';
+        entry.affiliate_url = entry.affiliate_url || source.affiliate_url || '';
+        entry.title = entry.title || source.title || '';
+        entry.price = entry.price ?? source.price;
+        entry.item_price = entry.item_price ?? source.item_price;
+      }
+      if (candidateEvidence && evidenceCountry) {
+        entry._browse_by_country[evidenceCountry] = {
+          ...(entry._browse_by_country[evidenceCountry] || {}),
+          ...candidateEvidence
+        };
+      }
+      for (const option of (Array.isArray(source.shipping_options) ? source.shipping_options : [])) {
+        const optionKey = JSON.stringify(option);
+        if (!entry._shipping_option_keys.has(optionKey)) {
+          entry._shipping_option_keys.set(optionKey, option);
+        }
+      }
+      for (const aspect of (Array.isArray(source.aspects) ? source.aspects : [])) {
+        const aspectKey = JSON.stringify(aspect);
+        if (!entry._aspect_keys.has(aspectKey)) {
+          entry._aspect_keys.set(aspectKey, aspect);
+        }
+      }
+    }
 
-      let item = source;
-      let verdict = this.engine.evaluateOffer(item, part, classification);
+    for (const entry of merged) {
+      const itemId = entry.item_id ?? entry.itemId;
+      const key = `${entry.marketplace}:${itemId}`;
+      const item = {
+        ...entry,
+        shipping_options: [...entry._shipping_option_keys.values()],
+        aspects: [...entry._aspect_keys.values()],
+        browse_delivery_evidence_nl: entry._browse_by_country.NL || null,
+        browse_delivery_evidence_de: entry._browse_by_country.DE || null
+      };
+      delete item._browse_by_country;
+      delete item._shipping_option_keys;
+      delete item._aspect_keys;
+      delete item.delivery_evidence;
+
+      const buildEvalOptions = current => (this.evaluateBothMarkets ? {
+        evaluateBothMarkets: true,
+        ...(current.browse_delivery_evidence_nl ? { browseDeliveryEvidenceNl: current.browse_delivery_evidence_nl } : {}),
+        ...(current.browse_delivery_evidence_de ? { browseDeliveryEvidenceDe: current.browse_delivery_evidence_de } : {})
+      } : {});
+      let current = item;
+      let verdict = this.engine.evaluateOffer(current, part, classification, buildEvalOptions(current));
       let enrichmentSource = null;
       const missingEvidence = verdict.decision === 'REVIEW'
         && Array.isArray(verdict.evidence_gaps) && verdict.evidence_gaps.length > 0
@@ -394,17 +516,18 @@ export class EbayResumablePartSearch {
         && enrichmentsUsed < this.maxEnrichments;
       if (missingEvidence) {
         enrichmentsUsed += 1;
-        const enrichment = await this.engine.enrichCandidate(item, { evidenceRegistry: this.evidenceRegistry });
+        const enrichment = await this.engine.enrichCandidate(current, { evidenceRegistry: this.evidenceRegistry });
         if (enrichment) {
           if (enrichment.evidence_reused) evidenceReused += 1;
           else evidenceEnriched += 1;
           enrichmentSource = enrichment.source;
-          item = enrichment.item;
-          verdict = this.engine.evaluateOffer(item, part, classification);
+          current = enrichment.item;
+          verdict = this.engine.evaluateOffer(current, part, classification, buildEvalOptions(current));
         }
       }
 
-      const marketplace = item.marketplace || source.marketplace || null;
+      const source = current;
+      const marketplace = current.marketplace || entry.marketplace || null;
       if (verdict.decision === 'ACCEPT' && verdict.offer) {
         newCandidates.active.push({
           part_number: part,
@@ -415,7 +538,13 @@ export class EbayResumablePartSearch {
           match_type: verdict.match_type,
           decision: 'ACCEPT',
           status: 'ACTIVE',
-          enrichment: enrichmentSource
+          enrichment: enrichmentSource,
+          ...(this.evaluateBothMarkets ? {
+            shipping_nl_decision: verdict.offer.shipping_nl_decision,
+            shipping_de_decision: verdict.offer.shipping_de_decision,
+            shipping_nl_evidence: verdict.offer.shipping_nl_evidence,
+            shipping_de_evidence: verdict.offer.shipping_de_evidence
+          } : {})
         });
       } else if (verdict.decision === 'REVIEW' && verdict.offer) {
         newCandidates.review.push({
@@ -436,8 +565,8 @@ export class EbayResumablePartSearch {
           marketplace,
           vendor: 'ALL',
           item_id: itemId,
-          title: item.title || '',
-          mpn: item.mpn || '',
+          title: source.title || '',
+          mpn: source.mpn || '',
           reason: 'validation_failed',
           primary_reason: verdict.first_blocking_step || 'MISSING_REQUIRED_DATA',
           reason_codes: verdict.reason_codes,
