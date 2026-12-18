@@ -1,0 +1,696 @@
+{
+  "part_number": "11231210700",
+  "phase125_group": "P0",
+  "phase125_priority_label": "P0 — In geen van beide landen koopbaar",
+  "phase125_rank": 79,
+  "current_buy_coverage": {
+    "group": "P0",
+    "nl_buyable": false,
+    "de_buyable": false,
+    "snapshot_generated_at": "2026-12-18T01:41:41.317Z"
+  },
+  "missing_delivery_countries": [
+    "NL",
+    "DE"
+  ],
+  "planned_at": "2026-12-18T01:41:43.421Z",
+  "plan": [
+    "1123 121 0700"
+  ],
+  "marketplaces": {
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "1123 121 0700",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-18T01:48:06.785Z",
+          "completed_at": "2026-12-18T01:48:07.366Z"
+        }
+      ],
+      "answered_queries": [
+        "1123 121 0700"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 7,
+      "client_passed": 7,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-18T01:48:06.785Z"
+    },
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "1123 121 0700",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-18T01:48:07.366Z",
+          "completed_at": "2026-12-18T01:48:08.354Z"
+        }
+      ],
+      "answered_queries": [
+        "1123 121 0700"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 7,
+      "client_passed": 7,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-18T01:48:07.366Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "1123 121 0700",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-18T01:48:08.354Z",
+          "completed_at": "2026-12-18T01:48:09.466Z"
+        }
+      ],
+      "answered_queries": [
+        "1123 121 0700"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 10,
+      "client_passed": 10,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-18T01:48:08.354Z"
+    },
+    "EBAY_DE:NL": {
+      "planned_queries": [
+        {
+          "query": "1123 121 0700",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-18T01:48:09.466Z",
+          "completed_at": "2026-12-18T01:48:10.429Z"
+        }
+      ],
+      "answered_queries": [
+        "1123 121 0700"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 10,
+      "client_passed": 10,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-18T01:48:09.466Z"
+    }
+  },
+  "candidates": {
+    "active": [
+      {
+        "part_number": "11231210700",
+        "marketplace": "EBAY_DE",
+        "marketplaceId": "EBAY_DE",
+        "vendor": "ALL",
+        "decision": "ACCEPT",
+        "status": "ACTIVE",
+        "match_type": "EXACT_MPN",
+        "match_basis": "MPN_EXACT",
+        "item_id": "v1|155445245896|0",
+        "title": "Stihl Ersatzteil Verschlußplatte 1123-121-0700",
+        "mpn": "1123-121-0700",
+        "brand": "Stihl",
+        "manufacturer": "",
+        "gtin": "795711514235",
+        "seller_name": "hamohg",
+        "price": 12.95,
+        "item_price": 12.95,
+        "currency": "EUR",
+        "shipping_cost": 0,
+        "shipping_cost_nl": null,
+        "shipping_cost_de": 0,
+        "ships_to_nl": false,
+        "ships_to_de": true,
+        "shipping_status": "SHIPPING_UNKNOWN",
+        "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+        "shipping_destinations_de": [],
+        "shipping_evidence": {
+          "checked_at": "2026-12-18T01:48:10.731Z",
+          "delivery_country": "NL",
+          "confirmed": false,
+          "delivered": false,
+          "confirmed_at": null,
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [],
+          "status_source": null
+        },
+        "shipping_evidence_de": {
+          "checked_at": "2026-12-18T01:48:10.731Z",
+          "delivery_country": "DE",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-18T01:48:09.466Z",
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-18T01:48:09.466Z",
+            "item_count": 10,
+            "queries": [
+              "1123 121 0700"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-18T01:48:09.466Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "last_shipping_verified_de": "2026-12-18T01:48:09.466Z",
+        "shipping_nl_decision": "SHIPPING_UNKNOWN",
+        "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+        "shipping_nl_evidence": {
+          "checked_at": "2026-12-18T01:48:10.731Z",
+          "delivery_country": "NL",
+          "confirmed": false,
+          "delivered": false,
+          "confirmed_at": null,
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [],
+          "status_source": null
+        },
+        "shipping_de_evidence": {
+          "checked_at": "2026-12-18T01:48:10.731Z",
+          "delivery_country": "DE",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-18T01:48:09.466Z",
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-18T01:48:09.466Z",
+            "item_count": 10,
+            "queries": [
+              "1123 121 0700"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-18T01:48:09.466Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "shipping_destinations_nl": [],
+        "shipping_nl_publishable": false,
+        "shipping_de_publishable": true,
+        "condition": "Neu",
+        "item_url": "https://www.ebay.de/itm/155445245896?_skw=1123+121+0700&hash=item24314237c8%3Ag%3APAgAAOSwVuBkCXFr&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/155445245896?_skw=1123+121+0700&hash=item24314237c8%3Ag%3APAgAAOSwVuBkCXFr&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url_de": "https://www.ebay.de/itm/155445245896?_skw=1123+121+0700&hash=item24314237c8%3Ag%3APAgAAOSwVuBkCXFr&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.de/itm/155445245896?_skw=1123+121+0700&hash=item24314237c8%3Ag%3APAgAAOSwVuBkCXFr&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "EXACT_MPN",
+            "corroboration": [
+              {
+                "source": "LISTING_MPN",
+                "detail": "1123-121-0700",
+                "matched": [
+                  "11231210700"
+                ]
+              }
+            ],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-18T01:48:10.731Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_de": {
+            "checked_at": "2026-12-18T01:48:10.731Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-18T01:48:09.466Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-18T01:48:09.466Z",
+              "item_count": 10,
+              "queries": [
+                "1123 121 0700"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-18T01:48:09.466Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [
+          "SHIPPING_TO_NL"
+        ],
+        "checked_at": "2026-12-18T01:48:10.731Z",
+        "validation_confidence": 0.98,
+        "enrichment": "GET_ITEM"
+      }
+    ],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "11231210700",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|124836990973|0",
+        "title": "STIHL 1125 121 0701 THREE Cup Plugs 1123 121 0700",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_TITLE_PART_NUMBER",
+        "reason_codes": [
+          "CONFLICTING_TITLE_PART_NUMBER",
+          "CONTRADICTORY_MATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11231210700",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|168805156908|0",
+        "title": "MANN-FILTER CUK 1829 Innenraumfilter / Kabinenluftfilter - PKW + TRANSPORTER",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11231210700",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|900046539390|0",
+        "title": "MANN-FILTER CUK 1829 Innenraumfilter / Kabinenluftfilter - PKW + TRANSPORTER",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11231210700",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|286804366707|0",
+        "title": "BOSCH INSPEKTIONSPAKET Filter Set Satz für Renault Twingo II 1.2 16V CN04 CN0B",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11231210700",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|801047323668|0",
+        "title": "FEBI POLLEN- LUFT- ÖL-FILTER PAKET passend für Renault Wind E4Mx",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11231210700",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|406949541808|0",
+        "title": "MANN INNENRAUMFILTER AKTIVKOHLEFILTER passend für DACIA DUSTER LOGAN SANDERO",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11231210700",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|127934121133|0",
+        "title": "MANN-FILTER CU 1829 Innenraumfilter/Kabinenluftfilter - für Pkw + Transporter",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11231210700",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|389388969332|0",
+        "title": "MEYLE FILTERSET INSPEKTIONSPAKET für RENAULT TWINGO 2 MODUS CLIO 3+SANDERO+LOGAN",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11231210700",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|317975040935|0",
+        "title": "MANN FILTER INSPEKTIONSPAKET passend für RENAULT CLIO 3 MODUS/GRAND 1.2+16V",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11231210700",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|168805156908|0",
+        "title": "MANN-FILTER CUK 1829 Innenraumfilter / Kabinenluftfilter - PKW + TRANSPORTER",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11231210700",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|900046539390|0",
+        "title": "MANN-FILTER CUK 1829 Innenraumfilter / Kabinenluftfilter - PKW + TRANSPORTER",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11231210700",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|286804366707|0",
+        "title": "BOSCH INSPEKTIONSPAKET Filter Set Satz für Renault Twingo II 1.2 16V CN04 CN0B",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11231210700",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|405685128707|0",
+        "title": "FEBI Inspektionspaket 7L LIQUI MOLY 10W-40 Leichtlauf für BMW 3er Coupe E36 ",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11231210700",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|405591451532|0",
+        "title": "FEBI BILSTEIN Inspektionspaket 6L MANNOL Elite 5W-40 für BMW Z3 Roadster E36 M",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11231210700",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|405604005320|0",
+        "title": "FEBI Inspektionspaket 6L LIQUI MOLY 5W-40 Leichtlauf High Tech für BMW 5er E34",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11231210700",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|116411042668|0",
+        "title": "FEBI BILSTEIN Inspektionspaket 6L MANNOL Classic 10W-40 für BMW 5er E34 520i",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11231210700",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|127181617244|0",
+        "title": "MANN-Filter Innenraumfilter CUK 1829 für Nissan, Renault, Dacia",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11231210700",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|406949541808|0",
+        "title": "MANN INNENRAUMFILTER AKTIVKOHLEFILTER passend für DACIA DUSTER LOGAN SANDERO",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11231210700",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|146418548534|0",
+        "title": "FEBI Inspektionspaket 8L LIQUI MOLY 10W-40 Leichtlauf für BMW 3er Cabriolet E36",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11231210700",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|405591099552|0",
+        "title": "FEBI Inspektionspaket 8L LIQUI MOLY 5W-40 Leichtlauf High Tech für BMW Z3",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11231210700",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|405623973004|0",
+        "title": "FEBI Inspektionspaket 7L LIQUI MOLY 5W-40 Leichtlauf High Tech für BMW 5er E34",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11231210700",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|405552315282|0",
+        "title": "FEBI Inspektionspaket 7L ADDINOL SUPER LIGHT 0540 für BMW Z3 Roadster E36 M 3.2",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "ACCEPT",
+  "mode": "exact",
+  "status": "COMPLETED_LIVE",
+  "quota_remaining_at_plan": 2500,
+  "quota_reset": "2026-12-18T08:00:00.000Z",
+  "note": "Phase 125 preflight checkpoint ready for live acquisition; existing eBay infrastructure only.",
+  "updated_at": "2026-12-18T01:48:10.733Z",
+  "phase125_batch_id": "batch_04",
+  "phase125_live_updated_at": "2026-12-18T01:48:10.733Z",
+  "live_resume": {
+    "batch_id": "batch_04",
+    "processed_at": "2026-12-18T01:48:10.733Z",
+    "source_checkpoint": "output/phase125/checkpoints/11231210700.json",
+    "source_status": "PENDING_LIVE",
+    "api_calls_this_attempt": 4,
+    "search_calls_this_attempt": 4,
+    "get_item_calls_this_attempt": 1,
+    "total_calls_this_attempt": 5
+  }
+}

@@ -1,0 +1,453 @@
+{
+  "part_number": "11391952000",
+  "phase125_group": "P0",
+  "phase125_priority_label": "P0 — In geen van beide landen koopbaar",
+  "phase125_rank": 448,
+  "current_buy_coverage": {
+    "group": "P0",
+    "nl_buyable": false,
+    "de_buyable": false,
+    "snapshot_generated_at": "2026-12-18T01:41:41.317Z"
+  },
+  "missing_delivery_countries": [
+    "NL",
+    "DE"
+  ],
+  "planned_at": "2026-12-18T01:41:43.462Z",
+  "plan": [
+    "1139 195 2000"
+  ],
+  "marketplaces": {
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "1139 195 2000",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-18T02:12:46.026Z",
+          "completed_at": "2026-12-18T02:12:46.798Z"
+        }
+      ],
+      "answered_queries": [
+        "1139 195 2000"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-18T02:12:46.026Z"
+    },
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "1139 195 2000",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-18T02:12:46.798Z",
+          "completed_at": "2026-12-18T02:12:47.668Z"
+        }
+      ],
+      "answered_queries": [
+        "1139 195 2000"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-18T02:12:46.798Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "1139 195 2000",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-18T02:12:47.668Z",
+          "completed_at": "2026-12-18T02:12:48.857Z"
+        }
+      ],
+      "answered_queries": [
+        "1139 195 2000"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 3,
+      "client_passed": 3,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-18T02:12:47.668Z"
+    },
+    "EBAY_DE:NL": {
+      "planned_queries": [
+        {
+          "query": "1139 195 2000",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-18T02:12:48.857Z",
+          "completed_at": "2026-12-18T02:12:49.815Z"
+        }
+      ],
+      "answered_queries": [
+        "1139 195 2000"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-18T02:12:48.857Z"
+    }
+  },
+  "candidates": {
+    "active": [
+      {
+        "part_number": "11391952000",
+        "marketplace": "EBAY_DE",
+        "marketplaceId": "EBAY_DE",
+        "vendor": "ALL",
+        "decision": "ACCEPT",
+        "status": "ACTIVE",
+        "match_type": "EXACT_MPN",
+        "match_basis": "MPN_EXACT",
+        "item_id": "v1|356469228328|0",
+        "title": "STIHL MITNEHMER 1139 195 2000 | 795711516024",
+        "mpn": "1139 195 2000",
+        "brand": "STIHL",
+        "manufacturer": "",
+        "gtin": "795711516024",
+        "seller_name": "kubtec-performance*",
+        "price": 4.37,
+        "item_price": 4.37,
+        "currency": "EUR",
+        "shipping_cost": 5.9,
+        "shipping_cost_nl": null,
+        "shipping_cost_de": 5.9,
+        "ships_to_nl": false,
+        "ships_to_de": true,
+        "shipping_status": "SHIPPING_UNKNOWN",
+        "shipping_status_de": "SHIPS_TO_DE_CONFIRMED",
+        "shipping_destinations_de": [],
+        "shipping_evidence": {
+          "checked_at": "2026-12-18T02:12:50.088Z",
+          "delivery_country": "NL",
+          "confirmed": false,
+          "delivered": false,
+          "confirmed_at": null,
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [],
+          "status_source": null
+        },
+        "shipping_evidence_de": {
+          "checked_at": "2026-12-18T02:12:50.088Z",
+          "delivery_country": "DE",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-18T02:12:48.857Z",
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-18T02:12:48.857Z",
+            "item_count": 3,
+            "queries": [
+              "1139 195 2000"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-18T02:12:48.857Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "last_shipping_verified_de": "2026-12-18T02:12:48.857Z",
+        "shipping_nl_decision": "SHIPPING_UNKNOWN",
+        "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+        "shipping_nl_evidence": {
+          "checked_at": "2026-12-18T02:12:50.088Z",
+          "delivery_country": "NL",
+          "confirmed": false,
+          "delivered": false,
+          "confirmed_at": null,
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [],
+          "status_source": null
+        },
+        "shipping_de_evidence": {
+          "checked_at": "2026-12-18T02:12:50.088Z",
+          "delivery_country": "DE",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-18T02:12:48.857Z",
+          "destinations": [],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-18T02:12:48.857Z",
+            "item_count": 3,
+            "queries": [
+              "1139 195 2000"
+            ],
+            "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+          },
+          "sources": [
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-18T02:12:48.857Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "shipping_destinations_nl": [],
+        "shipping_nl_publishable": false,
+        "shipping_de_publishable": true,
+        "condition": "Neu",
+        "item_url": "https://www.ebay.de/itm/356469228328?_skw=1139+195+2000&hash=item52ff38c328%3Ag%3A64UAAeSwJZNoJYlC&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url": "https://www.ebay.de/itm/356469228328?_skw=1139+195+2000&hash=item52ff38c328%3Ag%3A64UAAeSwJZNoJYlC&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "affiliate_url_de": "https://www.ebay.de/itm/356469228328?_skw=1139+195+2000&hash=item52ff38c328%3Ag%3A64UAAeSwJZNoJYlC&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "itemAffiliateWebUrl": "https://www.ebay.de/itm/356469228328?_skw=1139+195+2000&hash=item52ff38c328%3Ag%3A64UAAeSwJZNoJYlC&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "evidence": {
+          "product": {
+            "match_type": "EXACT_MPN",
+            "corroboration": [
+              {
+                "source": "LISTING_MPN",
+                "detail": "1139 195 2000",
+                "matched": [
+                  "11391952000"
+                ]
+              }
+            ],
+            "contradictory_part_numbers": []
+          },
+          "shipping": {
+            "checked_at": "2026-12-18T02:12:50.088Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_de": {
+            "checked_at": "2026-12-18T02:12:50.088Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-18T02:12:48.857Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-18T02:12:48.857Z",
+              "item_count": 3,
+              "queries": [
+                "1139 195 2000"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-18T02:12:48.857Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "affiliate": {
+            "campaign_id": "5339245312",
+            "url_source": "itemAffiliateWebUrl"
+          }
+        },
+        "evidence_gaps": [
+          "SHIPPING_TO_NL"
+        ],
+        "checked_at": "2026-12-18T02:12:50.088Z",
+        "validation_confidence": 0.98,
+        "enrichment": "GET_ITEM"
+      }
+    ],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "11391952000",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|306789758031|0",
+        "title": "Physiotherapietechniken von A-Z, Aigner, Klose 9783132015517 Free Shipping*.",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11391952000",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|237100032765|0",
+        "title": "Ignition Coil fits KIA JOICE 2.0 2000 on G4CP Intermotor 2730133510 2730133520",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11391952000",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|117408441300|0",
+        "title": "Betriebswirtschaftslehre für das Gastgewerbe: Managementorientiert: Managemento",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11391952000",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|336826433807|0",
+        "title": "Ignition Coil fits KIA JOICE 2.0 2000 on G4CP Lucas 2730133510 2730133520 New",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11391952000",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|407174748273|0",
+        "title": "GATES KEILRIEMEN 10mmx825mm für ALFA ROMEO 145 146 1750-2000 33 75 90 ALFASUD",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11391952000",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|117408441300|0",
+        "title": "Betriebswirtschaftslehre für das Gastgewerbe: Managementorientiert: Managemento",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "ACCEPT",
+  "mode": "exact",
+  "status": "COMPLETED_LIVE",
+  "quota_remaining_at_plan": 2500,
+  "quota_reset": "2026-12-18T08:00:00.000Z",
+  "note": "Phase 125 preflight checkpoint ready for live acquisition; existing eBay infrastructure only.",
+  "updated_at": "2026-12-18T02:12:50.088Z",
+  "phase125_batch_id": "batch_18",
+  "phase125_live_updated_at": "2026-12-18T02:12:50.089Z",
+  "live_resume": {
+    "batch_id": "batch_18",
+    "processed_at": "2026-12-18T02:12:50.089Z",
+    "source_checkpoint": "output/phase125/checkpoints/11391952000.json",
+    "source_status": "PENDING_LIVE",
+    "api_calls_this_attempt": 4,
+    "search_calls_this_attempt": 4,
+    "get_item_calls_this_attempt": 1,
+    "total_calls_this_attempt": 5
+  }
+}

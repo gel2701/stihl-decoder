@@ -1,0 +1,163 @@
+{
+  "part_number": "11481452908",
+  "phase125_group": "P0",
+  "phase125_priority_label": "P0 — In geen van beide landen koopbaar",
+  "phase125_rank": 95,
+  "current_buy_coverage": {
+    "group": "P0",
+    "nl_buyable": false,
+    "de_buyable": false,
+    "snapshot_generated_at": "2026-12-18T01:41:41.317Z"
+  },
+  "missing_delivery_countries": [
+    "NL",
+    "DE"
+  ],
+  "planned_at": "2026-12-18T01:41:43.423Z",
+  "plan": [
+    "1148 145 2908"
+  ],
+  "marketplaces": {
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "1148 145 2908",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-18T01:49:10.572Z",
+          "completed_at": "2026-12-18T01:49:11.420Z"
+        }
+      ],
+      "answered_queries": [
+        "1148 145 2908"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-18T01:49:10.572Z"
+    },
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "1148 145 2908",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-18T01:49:11.420Z",
+          "completed_at": "2026-12-18T01:49:12.297Z"
+        }
+      ],
+      "answered_queries": [
+        "1148 145 2908"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-18T01:49:11.420Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "1148 145 2908",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-18T01:49:12.297Z",
+          "completed_at": "2026-12-18T01:49:13.539Z"
+        }
+      ],
+      "answered_queries": [
+        "1148 145 2908"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-18T01:49:12.297Z"
+    },
+    "EBAY_DE:NL": {
+      "planned_queries": [
+        {
+          "query": "1148 145 2908",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-18T01:49:13.539Z",
+          "completed_at": "2026-12-18T01:49:14.412Z"
+        }
+      ],
+      "answered_queries": [
+        "1148 145 2908"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-18T01:49:13.539Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "11481452908",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|237053636445|0",
+        "title": "Für FEBI 104919 WEAR INDICATOR",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "status": "COMPLETED_LIVE",
+  "quota_remaining_at_plan": 2500,
+  "quota_reset": "2026-12-18T08:00:00.000Z",
+  "note": "Phase 125 preflight checkpoint ready for live acquisition; existing eBay infrastructure only.",
+  "updated_at": "2026-12-18T01:49:14.413Z",
+  "phase125_batch_id": "batch_04",
+  "phase125_live_updated_at": "2026-12-18T01:49:14.413Z",
+  "live_resume": {
+    "batch_id": "batch_04",
+    "processed_at": "2026-12-18T01:49:14.413Z",
+    "source_checkpoint": "output/phase125/checkpoints/11481452908.json",
+    "source_status": "PENDING_LIVE",
+    "api_calls_this_attempt": 4,
+    "search_calls_this_attempt": 4,
+    "get_item_calls_this_attempt": 0,
+    "total_calls_this_attempt": 4
+  }
+}

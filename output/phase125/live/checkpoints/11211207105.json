@@ -1,0 +1,165 @@
+{
+  "part_number": "11211207105",
+  "phase125_group": "P0",
+  "phase125_priority_label": "P0 — In geen van beide landen koopbaar",
+  "phase125_rank": 115,
+  "current_buy_coverage": {
+    "group": "P0",
+    "nl_buyable": false,
+    "de_buyable": false,
+    "snapshot_generated_at": "2026-12-18T01:41:41.317Z"
+  },
+  "missing_delivery_countries": [
+    "NL",
+    "DE"
+  ],
+  "planned_at": "2026-12-18T01:41:43.425Z",
+  "plan": [
+    "1121 120 7105"
+  ],
+  "marketplaces": {
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "1121 120 7105",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-18T01:50:30.722Z",
+          "completed_at": "2026-12-18T01:50:31.704Z"
+        }
+      ],
+      "answered_queries": [
+        "1121 120 7105"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-18T01:50:30.722Z"
+    },
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "1121 120 7105",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-18T01:50:31.704Z",
+          "completed_at": "2026-12-18T01:50:32.683Z"
+        }
+      ],
+      "answered_queries": [
+        "1121 120 7105"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-18T01:50:31.704Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "1121 120 7105",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-18T01:50:32.683Z",
+          "completed_at": "2026-12-18T01:50:33.759Z"
+        }
+      ],
+      "answered_queries": [
+        "1121 120 7105"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-18T01:50:32.683Z"
+    },
+    "EBAY_DE:NL": {
+      "planned_queries": [
+        {
+          "query": "1121 120 7105",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-18T01:50:33.759Z",
+          "completed_at": "2026-12-18T01:50:34.733Z"
+        }
+      ],
+      "answered_queries": [
+        "1121 120 7105"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-18T01:50:33.759Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "11211207105",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|264404025093|0",
+        "title": "1120 180 1100. Brand New. Genuine STIHL OEM Part. Throttle Shaft With Lever.",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_TITLE_PART_NUMBER",
+        "reason_codes": [
+          "CONFLICTING_TITLE_PART_NUMBER",
+          "CONTRADICTORY_MATCH",
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "status": "COMPLETED_LIVE",
+  "quota_remaining_at_plan": 2500,
+  "quota_reset": "2026-12-18T08:00:00.000Z",
+  "note": "Phase 125 preflight checkpoint ready for live acquisition; existing eBay infrastructure only.",
+  "updated_at": "2026-12-18T01:50:34.733Z",
+  "phase125_batch_id": "batch_05",
+  "phase125_live_updated_at": "2026-12-18T01:50:34.733Z",
+  "live_resume": {
+    "batch_id": "batch_05",
+    "processed_at": "2026-12-18T01:50:34.733Z",
+    "source_checkpoint": "output/phase125/checkpoints/11211207105.json",
+    "source_status": "PENDING_LIVE",
+    "api_calls_this_attempt": 4,
+    "search_calls_this_attempt": 4,
+    "get_item_calls_this_attempt": 0,
+    "total_calls_this_attempt": 4
+  }
+}
