@@ -1,0 +1,193 @@
+{
+  "part_number": "42830341500",
+  "phase125_group": "P0",
+  "phase125_priority_label": "P0 — In geen van beide landen koopbaar",
+  "phase125_rank": 425,
+  "current_buy_coverage": {
+    "group": "P0",
+    "nl_buyable": false,
+    "de_buyable": false,
+    "snapshot_generated_at": "2026-12-18T01:41:41.317Z"
+  },
+  "missing_delivery_countries": [
+    "NL",
+    "DE"
+  ],
+  "planned_at": "2026-12-18T01:41:43.458Z",
+  "plan": [
+    "4283 034 1500"
+  ],
+  "marketplaces": {
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "4283 034 1500",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-18T02:11:13.541Z",
+          "completed_at": "2026-12-18T02:11:14.512Z"
+        }
+      ],
+      "answered_queries": [
+        "4283 034 1500"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-18T02:11:13.541Z"
+    },
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "4283 034 1500",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-18T02:11:14.512Z",
+          "completed_at": "2026-12-18T02:11:15.531Z"
+        }
+      ],
+      "answered_queries": [
+        "4283 034 1500"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-18T02:11:14.512Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "4283 034 1500",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-18T02:11:15.531Z",
+          "completed_at": "2026-12-18T02:11:16.709Z"
+        }
+      ],
+      "answered_queries": [
+        "4283 034 1500"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-18T02:11:15.531Z"
+    },
+    "EBAY_DE:NL": {
+      "planned_queries": [
+        {
+          "query": "4283 034 1500",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-18T02:11:16.709Z",
+          "completed_at": "2026-12-18T02:11:17.604Z"
+        }
+      ],
+      "answered_queries": [
+        "4283 034 1500"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-18T02:11:16.709Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "42830341500",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|264757140046|0",
+        "title": "BOSCH 0986494646 Bremsbeläge Hinten für BERLINGO MULTISPACE PEUGEOT 308 PARTNER",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "42830341500",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|287371743912|0",
+        "title": "1x BOSCH 0 986 494 646 Bremsbelagsatz Scheibenbremse für Citroën Peugeot",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "42830341500",
+        "marketplace": "EBAY_DE",
+        "vendor": "ALL",
+        "item_id": "v1|264757140046|0",
+        "title": "BOSCH 0986494646 Bremsbeläge Hinten für BERLINGO MULTISPACE PEUGEOT 308 PARTNER",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "status": "COMPLETED_LIVE",
+  "quota_remaining_at_plan": 2500,
+  "quota_reset": "2026-12-18T08:00:00.000Z",
+  "note": "Phase 125 preflight checkpoint ready for live acquisition; existing eBay infrastructure only.",
+  "updated_at": "2026-12-18T02:11:17.605Z",
+  "phase125_batch_id": "batch_17",
+  "phase125_live_updated_at": "2026-12-18T02:11:17.605Z",
+  "live_resume": {
+    "batch_id": "batch_17",
+    "processed_at": "2026-12-18T02:11:17.605Z",
+    "source_checkpoint": "output/phase125/checkpoints/42830341500.json",
+    "source_status": "PENDING_LIVE",
+    "api_calls_this_attempt": 4,
+    "search_calls_this_attempt": 4,
+    "get_item_calls_this_attempt": 0,
+    "total_calls_this_attempt": 4
+  }
+}

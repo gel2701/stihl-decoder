@@ -169,8 +169,8 @@ test('Phase 124 — 4. add-only import keeps existing ACTIVE offers and adds one
 
   const archive = loadEbayOfferStore(path.join(root, 'data/affiliate/ebay_offers.json'));
   const summary = loadEbayStoreSummary(path.join(root, 'data/affiliate/ebay_offers.json'), { includeRows: false });
-  assert.equal(summary.active, 11285);
-  assert.equal(summary.activeParts.size, 4243);
+  assert.equal(summary.active, 11379);
+  assert.equal(summary.activeParts.size, 4336);
   const matching = archive.offers.filter(row => row.part_number === RECOVERED_PART || row.item_id === RECOVERED_ITEM);
   assert.equal(matching.length, 1, 'no duplicate ACTIVE record');
   const record = matching[0];

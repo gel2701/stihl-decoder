@@ -1,0 +1,166 @@
+{
+  "part_number": "42037006301",
+  "phase125_group": "P0",
+  "phase125_priority_label": "P0 — In geen van beide landen koopbaar",
+  "phase125_rank": 248,
+  "current_buy_coverage": {
+    "group": "P0",
+    "nl_buyable": false,
+    "de_buyable": false,
+    "snapshot_generated_at": "2026-12-18T01:41:41.317Z"
+  },
+  "missing_delivery_countries": [
+    "NL",
+    "DE"
+  ],
+  "planned_at": "2026-12-18T01:41:43.441Z",
+  "plan": [
+    "4203 700 6301"
+  ],
+  "marketplaces": {
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "4203 700 6301",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-18T01:59:23.794Z",
+          "completed_at": "2026-12-18T01:59:24.631Z"
+        }
+      ],
+      "answered_queries": [
+        "4203 700 6301"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-18T01:59:23.794Z"
+    },
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "4203 700 6301",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-18T01:59:24.631Z",
+          "completed_at": "2026-12-18T01:59:25.654Z"
+        }
+      ],
+      "answered_queries": [
+        "4203 700 6301"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-18T01:59:24.631Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "4203 700 6301",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-18T01:59:25.654Z",
+          "completed_at": "2026-12-18T01:59:26.746Z"
+        }
+      ],
+      "answered_queries": [
+        "4203 700 6301"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-18T01:59:25.654Z"
+    },
+    "EBAY_DE:NL": {
+      "planned_queries": [
+        {
+          "query": "4203 700 6301",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-18T01:59:26.746Z",
+          "completed_at": "2026-12-18T01:59:27.748Z"
+        }
+      ],
+      "answered_queries": [
+        "4203 700 6301"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-18T01:59:26.746Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "42037006301",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|336064215497|0",
+        "title": "NEW OEM STIHL ROTARY NOZZLE KIT 4203-007-1011 4203-700-8801 FITS SR320 SR400 B22",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_TITLE_PART_NUMBER",
+        "reason_codes": [
+          "CONFLICTING_TITLE_PART_NUMBER",
+          "CONTRADICTORY_MATCH",
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "status": "COMPLETED_LIVE",
+  "quota_remaining_at_plan": 2500,
+  "quota_reset": "2026-12-18T08:00:00.000Z",
+  "note": "Phase 125 preflight checkpoint ready for live acquisition; existing eBay infrastructure only.",
+  "updated_at": "2026-12-18T01:59:27.749Z",
+  "phase125_batch_id": "batch_10",
+  "phase125_live_updated_at": "2026-12-18T01:59:27.749Z",
+  "live_resume": {
+    "batch_id": "batch_10",
+    "processed_at": "2026-12-18T01:59:27.749Z",
+    "source_checkpoint": "output/phase125/checkpoints/42037006301.json",
+    "source_status": "PENDING_LIVE",
+    "api_calls_this_attempt": 4,
+    "search_calls_this_attempt": 4,
+    "get_item_calls_this_attempt": 0,
+    "total_calls_this_attempt": 4
+  }
+}

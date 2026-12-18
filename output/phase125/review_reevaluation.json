@@ -1,0 +1,1440 @@
+{
+  "schema_version": "phase125-review-reevaluation-v1",
+  "phase": "125",
+  "generated_at": "2026-12-18T01:41:43.363Z",
+  "network_calls": 0,
+  "registry_reuse_count": 0,
+  "workstock_stored_candidates": {
+    "parts_with_candidates": 12,
+    "candidates_evaluated": 24,
+    "decisions": {
+      "ACCEPT": 3,
+      "REVIEW": 21
+    },
+    "accepted_candidates": [
+      {
+        "part_number": "11211625010",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|231849643556|0",
+        "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPPING_UNKNOWN"
+      },
+      {
+        "part_number": "11246641001",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|800537033004|0",
+        "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPPING_UNKNOWN"
+      },
+      {
+        "part_number": "41281824504",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|235715914298|0",
+        "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPPING_UNKNOWN"
+      }
+    ],
+    "per_candidate": [
+      {
+        "part_number": "11211625010",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|231849643556|0",
+        "title": "Stihl Brake Lever OEM 026 024 034 036 066 046 044 025 021 1121-162-5010 #GS-3A7",
+        "mpn": "",
+        "brand": "Stihl",
+        "seller_name": "hatch4045",
+        "price": 4.43,
+        "currency": "EUR",
+        "decision": "ACCEPT",
+        "active_status": "READY_FOR_IMPORT",
+        "first_blocking_step": null,
+        "reason_codes": [],
+        "evidence_gaps": [
+          "SHIPPING_TO_DE"
+        ],
+        "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+        "product_identity_proof": {
+          "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+          "mpn": "",
+          "brand": "Stihl",
+          "status": "PROVEN",
+          "product_evidence": {
+            "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+            "corroboration": [
+              {
+                "source": "EBAY_ITEM_ASPECT_MODEL",
+                "detail": "Model=026 024 260 036 034 046 660 066 044 021 025",
+                "matched": [
+                  "026",
+                  "024",
+                  "036",
+                  "034",
+                  "046",
+                  "066",
+                  "044"
+                ]
+              }
+            ],
+            "contradictory_part_numbers": []
+          }
+        },
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPPING_UNKNOWN",
+        "shipping_nl_evidence": {
+          "checked_at": "2026-12-18T01:41:43.347Z",
+          "delivery_country": "NL",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-13T12:01:02.879Z",
+          "destinations": [
+            "NL"
+          ],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "NL",
+            "filter": "deliveryCountry:NL,sellers:{hatch4045}",
+            "marketplace": "EBAY_NL",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-13T12:01:02.879Z"
+          },
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-18T01:41:43.347Z"
+            },
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "NL",
+              "filter": "deliveryCountry:NL,sellers:{hatch4045}",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-13T12:01:02.879Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "shipping_de_evidence": {
+          "checked_at": "2026-12-18T01:41:43.347Z",
+          "delivery_country": "DE",
+          "confirmed": false,
+          "delivered": false,
+          "confirmed_at": null,
+          "destinations": [
+            "NL"
+          ],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [],
+          "status_source": null
+        },
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "affiliate_url": "https://www.ebay.nl/itm/231849643556?_skw=STIHL&hash=item35fb50ce24%3Ag%3AUswAAeSwgWRojEoR&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "detail_source": "STORED_CANDIDATE_RAW_ITEM",
+        "stored_original_evidence_at": "2026-12-13T12:01:09.655Z",
+        "source": "PHASE125_OFFLINE_STORED_CANDIDATE",
+        "commercial_priority": {
+          "group": "P1",
+          "rank": 537
+        }
+      },
+      {
+        "part_number": "11211625010",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|393997888191|0",
+        "title": "OEM Stihl 044 046 MS440 MS460 MS441 084 066 064 Chainbrake Lever 11211625010 TY9",
+        "mpn": "",
+        "brand": "",
+        "seller_name": "dms62",
+        "price": 6.71,
+        "currency": "EUR",
+        "decision": "REVIEW",
+        "active_status": "NEEDS_EVIDENCE",
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "reason_codes": [],
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ],
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "product_identity_proof": {
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "mpn": "",
+          "brand": "",
+          "status": "NEEDS_EVIDENCE",
+          "product_evidence": null
+        },
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPPING_UNKNOWN",
+        "shipping_nl_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL,sellers:{dms62}",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-13T12:02:19.602Z"
+        },
+        "shipping_de_evidence": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "affiliate_url": "https://www.ebay.nl/itm/393997888191?_skw=STIHL&hash=item5bbc1aaabf%3Ag%3A%7EbcAAOSwyq5iOTH6&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "detail_source": "STORED_CANDIDATE_RAW_ITEM",
+        "stored_original_evidence_at": "2026-12-13T12:02:21.115Z",
+        "source": "PHASE125_OFFLINE_STORED_CANDIDATE",
+        "commercial_priority": {
+          "group": "P1",
+          "rank": 537
+        }
+      },
+      {
+        "part_number": "41808936400",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|117106983564|0",
+        "title": "GENUINE OEM ✅ STIHL Valve Clearance Feeler  / Setting Gauge  4180 893 6400",
+        "mpn": "",
+        "brand": "",
+        "seller_name": "maxxedpc",
+        "price": 4.48,
+        "currency": "EUR",
+        "decision": "REVIEW",
+        "active_status": "NEEDS_EVIDENCE",
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "reason_codes": [],
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ],
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "product_identity_proof": {
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "mpn": "",
+          "brand": "",
+          "status": "NEEDS_EVIDENCE",
+          "product_evidence": null
+        },
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPPING_UNKNOWN",
+        "shipping_nl_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL,sellers:{maxxedpc}",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-13T12:03:04.335Z"
+        },
+        "shipping_de_evidence": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "affiliate_url": "https://www.ebay.nl/itm/117106983564?_skw=STIHL&hash=item1b441ec28c%3Ag%3AFmYAAeSwXZ5pw11E&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "detail_source": "STORED_CANDIDATE_RAW_ITEM",
+        "stored_original_evidence_at": "2026-12-13T12:03:04.339Z",
+        "source": "PHASE125_OFFLINE_STORED_CANDIDATE",
+        "commercial_priority": {
+          "group": "P1",
+          "rank": 573
+        }
+      },
+      {
+        "part_number": "11303506200",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|116388021683|0",
+        "title": "Fuel Pump for Stihl BR500 - 1130 350 6200",
+        "mpn": "",
+        "brand": "",
+        "seller_name": "maxxedpc",
+        "price": 13.14,
+        "currency": "EUR",
+        "decision": "REVIEW",
+        "active_status": "NEEDS_EVIDENCE",
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "reason_codes": [],
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ],
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "product_identity_proof": {
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "mpn": "",
+          "brand": "",
+          "status": "NEEDS_EVIDENCE",
+          "product_evidence": null
+        },
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPPING_UNKNOWN",
+        "shipping_nl_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL,sellers:{maxxedpc}",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-13T12:03:04.335Z"
+        },
+        "shipping_de_evidence": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "affiliate_url": "https://www.ebay.nl/itm/116388021683?_skw=STIHL&hash=item1b194445b3%3Ag%3AjqAAAOSwwF5nMcq3&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "detail_source": "STORED_CANDIDATE_RAW_ITEM",
+        "stored_original_evidence_at": "2026-12-13T12:03:04.342Z",
+        "source": "PHASE125_OFFLINE_STORED_CANDIDATE",
+        "commercial_priority": {
+          "group": "P1",
+          "rank": 578
+        }
+      },
+      {
+        "part_number": "42821216900",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|336394263355|0",
+        "title": "OEM Stihl Air Filter Intake Baffle BR500 BR550 BR600 Leaf Blower (4282 121 6900)",
+        "mpn": "",
+        "brand": "",
+        "seller_name": "coch-17",
+        "price": 5.65,
+        "currency": "EUR",
+        "decision": "REVIEW",
+        "active_status": "NEEDS_EVIDENCE",
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "reason_codes": [],
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ],
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "product_identity_proof": {
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "mpn": "",
+          "brand": "",
+          "status": "NEEDS_EVIDENCE",
+          "product_evidence": null
+        },
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPPING_UNKNOWN",
+        "shipping_nl_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL,sellers:{coch-17}",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-12T23:55:56.120Z"
+        },
+        "shipping_de_evidence": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "affiliate_url": "https://www.ebay.nl/itm/336394263355?_skw=STIHL&hash=item4e52a91b3b%3Ag%3AE38AAOSw25ti9Txo&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "detail_source": "STORED_CANDIDATE_RAW_ITEM",
+        "stored_original_evidence_at": "2026-12-12T23:55:56.957Z",
+        "source": "PHASE125_OFFLINE_STORED_CANDIDATE",
+        "commercial_priority": {
+          "group": "P1",
+          "rank": 585
+        }
+      },
+      {
+        "part_number": "42827016300",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493530629|0",
+        "title": "Stihl Gleitring 4282 701 6300 42827016300",
+        "mpn": "",
+        "brand": "",
+        "seller_name": "daltonsatvs",
+        "price": 44.79,
+        "currency": "EUR",
+        "decision": "REVIEW",
+        "active_status": "NEEDS_EVIDENCE",
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "reason_codes": [],
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ],
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "product_identity_proof": {
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "mpn": "",
+          "brand": "",
+          "status": "NEEDS_EVIDENCE",
+          "product_evidence": null
+        },
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPPING_UNKNOWN",
+        "shipping_nl_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL,sellers:{daltonsatvs}",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-12T01:06:27.701Z"
+        },
+        "shipping_de_evidence": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "affiliate_url": "https://www.ebay.de/itm/117493530629?_skw=STIHL&hash=item1b5b290005%3Ag%3ASdkAAeSwfdpq49gB&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "detail_source": "STORED_CANDIDATE_RAW_ITEM",
+        "stored_original_evidence_at": "2026-12-12T01:06:35.173Z",
+        "source": "PHASE125_OFFLINE_STORED_CANDIDATE",
+        "commercial_priority": {
+          "group": "P1",
+          "rank": 593
+        }
+      },
+      {
+        "part_number": "42820873002",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|226218484498|0",
+        "title": "Stihl BR600 Backpack Blower Cylinder Cover 4282 087 3002 OEM",
+        "mpn": "",
+        "brand": "",
+        "seller_name": "sawpartsbybechtold",
+        "price": 19.06,
+        "currency": "EUR",
+        "decision": "REVIEW",
+        "active_status": "NEEDS_EVIDENCE",
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "reason_codes": [],
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ],
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "product_identity_proof": {
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "mpn": "",
+          "brand": "",
+          "status": "NEEDS_EVIDENCE",
+          "product_evidence": null
+        },
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPPING_UNKNOWN",
+        "shipping_nl_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL,sellers:{sawpartsbybechtold}",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-13T12:02:13.877Z"
+        },
+        "shipping_de_evidence": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "affiliate_url": "https://www.ebay.nl/itm/226218484498?_skw=STIHL&hash=item34abac2312%3Ag%3AskoAAOSw-g1mgEPG&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "detail_source": "STORED_CANDIDATE_RAW_ITEM",
+        "stored_original_evidence_at": "2026-12-13T12:02:18.817Z",
+        "source": "PHASE125_OFFLINE_STORED_CANDIDATE",
+        "commercial_priority": {
+          "group": "P1",
+          "rank": 615
+        }
+      },
+      {
+        "part_number": "42820873002",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|226213904397|0",
+        "title": "Stihl BR600 Backpack Blower Cylinder Cover 4282 087 3002 OEM",
+        "mpn": "",
+        "brand": "",
+        "seller_name": "sawpartsbybechtold",
+        "price": 19.06,
+        "currency": "EUR",
+        "decision": "REVIEW",
+        "active_status": "NEEDS_EVIDENCE",
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "reason_codes": [],
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ],
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "product_identity_proof": {
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "mpn": "",
+          "brand": "",
+          "status": "NEEDS_EVIDENCE",
+          "product_evidence": null
+        },
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPPING_UNKNOWN",
+        "shipping_nl_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL,sellers:{sawpartsbybechtold}",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-13T12:02:13.877Z"
+        },
+        "shipping_de_evidence": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "affiliate_url": "https://www.ebay.nl/itm/226213904397?_skw=STIHL&hash=item34ab66400d%3Ag%3AX%7E0AAOSwIUJmfI4j&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "detail_source": "STORED_CANDIDATE_RAW_ITEM",
+        "stored_original_evidence_at": "2026-12-13T12:02:18.817Z",
+        "source": "PHASE125_OFFLINE_STORED_CANDIDATE",
+        "commercial_priority": {
+          "group": "P1",
+          "rank": 615
+        }
+      },
+      {
+        "part_number": "42821412200",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|157939412112|0",
+        "title": "Stihl Genuine BR500/550/600/700 Intake Manifold/Boot - OEM Used - 4282 141 2200",
+        "mpn": "",
+        "brand": "",
+        "seller_name": "shoresmallenginepartsandaccessories",
+        "price": 7.45,
+        "currency": "EUR",
+        "decision": "REVIEW",
+        "active_status": "NEEDS_EVIDENCE",
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "reason_codes": [],
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ],
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "product_identity_proof": {
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "mpn": "",
+          "brand": "",
+          "status": "NEEDS_EVIDENCE",
+          "product_evidence": null
+        },
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPPING_UNKNOWN",
+        "shipping_nl_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL,sellers:{shoresmallenginepartsandaccessories}",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-13T12:01:58.802Z"
+        },
+        "shipping_de_evidence": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "affiliate_url": "https://www.ebay.nl/itm/157939412112?_skw=STIHL&hash=item24c5ec2c90%3Ag%3AXswAAeSwcSpqE6gG&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "detail_source": "STORED_CANDIDATE_RAW_ITEM",
+        "stored_original_evidence_at": "2026-12-13T12:02:00.551Z",
+        "source": "PHASE125_OFFLINE_STORED_CANDIDATE",
+        "commercial_priority": {
+          "group": "P1",
+          "rank": 622
+        }
+      },
+      {
+        "part_number": "42821412200",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|157884980321|0",
+        "title": "Stihl Genuine BR500/550/600/700 Intake Manifold/Boot - OEM Used - 4282 141 2200",
+        "mpn": "",
+        "brand": "",
+        "seller_name": "shoresmallenginepartsandaccessories",
+        "price": 7.45,
+        "currency": "EUR",
+        "decision": "REVIEW",
+        "active_status": "NEEDS_EVIDENCE",
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "reason_codes": [],
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ],
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "product_identity_proof": {
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "mpn": "",
+          "brand": "",
+          "status": "NEEDS_EVIDENCE",
+          "product_evidence": null
+        },
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPPING_UNKNOWN",
+        "shipping_nl_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL,sellers:{shoresmallenginepartsandaccessories}",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-13T12:01:58.802Z"
+        },
+        "shipping_de_evidence": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "affiliate_url": "https://www.ebay.nl/itm/157884980321?_skw=STIHL&hash=item24c2ad9c61%3Ag%3ACPYAAeSwRohp-S7K&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "detail_source": "STORED_CANDIDATE_RAW_ITEM",
+        "stored_original_evidence_at": "2026-12-13T12:02:03.730Z",
+        "source": "PHASE125_OFFLINE_STORED_CANDIDATE",
+        "commercial_priority": {
+          "group": "P1",
+          "rank": 622
+        }
+      },
+      {
+        "part_number": "42821412200",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|158122663469|0",
+        "title": "Stihl Genuine BR500/550/600/700 Intake Manifold/Boot - OEM Used - 4282 141 2200",
+        "mpn": "",
+        "brand": "",
+        "seller_name": "shoresmallenginepartsandaccessories",
+        "price": 6.38,
+        "currency": "EUR",
+        "decision": "REVIEW",
+        "active_status": "NEEDS_EVIDENCE",
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "reason_codes": [],
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ],
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "product_identity_proof": {
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "mpn": "",
+          "brand": "",
+          "status": "NEEDS_EVIDENCE",
+          "product_evidence": null
+        },
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPPING_UNKNOWN",
+        "shipping_nl_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL,sellers:{shoresmallenginepartsandaccessories}",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-13T12:01:58.802Z"
+        },
+        "shipping_de_evidence": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "affiliate_url": "https://www.ebay.nl/itm/158122663469?_skw=STIHL&hash=item24d0d85e2d%3Ag%3ACugAAeSwINxqZqUj&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "detail_source": "STORED_CANDIDATE_RAW_ITEM",
+        "stored_original_evidence_at": "2026-12-13T12:02:03.730Z",
+        "source": "PHASE125_OFFLINE_STORED_CANDIDATE",
+        "commercial_priority": {
+          "group": "P1",
+          "rank": 622
+        }
+      },
+      {
+        "part_number": "42821412200",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|157683170571|0",
+        "title": "Stihl Genuine BR500/550/600 Intake Manifold/Boot Assembly-OEM Used-4282 141 2200",
+        "mpn": "",
+        "brand": "",
+        "seller_name": "shoresmallenginepartsandaccessories",
+        "price": 5.32,
+        "currency": "EUR",
+        "decision": "REVIEW",
+        "active_status": "NEEDS_EVIDENCE",
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "reason_codes": [],
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ],
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "product_identity_proof": {
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "mpn": "",
+          "brand": "",
+          "status": "NEEDS_EVIDENCE",
+          "product_evidence": null
+        },
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPPING_UNKNOWN",
+        "shipping_nl_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL,sellers:{shoresmallenginepartsandaccessories}",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-13T12:01:58.802Z"
+        },
+        "shipping_de_evidence": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "affiliate_url": "https://www.ebay.nl/itm/157683170571?_skw=STIHL&hash=item24b6a63d0b%3Ag%3A%7EugAAeSw2bppkUB4&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "detail_source": "STORED_CANDIDATE_RAW_ITEM",
+        "stored_original_evidence_at": "2026-12-13T12:02:04.107Z",
+        "source": "PHASE125_OFFLINE_STORED_CANDIDATE",
+        "commercial_priority": {
+          "group": "P1",
+          "rank": 622
+        }
+      },
+      {
+        "part_number": "42410841100",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|157556045257|0",
+        "title": "Stihl Genuine BG56/86 Fan Housing/Spiral - OEM Used - 4241 084 1100",
+        "mpn": "",
+        "brand": "",
+        "seller_name": "shoresmallenginepartsandaccessories",
+        "price": 18.11,
+        "currency": "EUR",
+        "decision": "REVIEW",
+        "active_status": "NEEDS_EVIDENCE",
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "reason_codes": [],
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ],
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "product_identity_proof": {
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "mpn": "",
+          "brand": "",
+          "status": "NEEDS_EVIDENCE",
+          "product_evidence": null
+        },
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPPING_UNKNOWN",
+        "shipping_nl_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL,sellers:{shoresmallenginepartsandaccessories}",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-13T12:01:58.802Z"
+        },
+        "shipping_de_evidence": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "affiliate_url": "https://www.ebay.nl/itm/157556045257?_skw=STIHL&hash=item24af1275c9%3Ag%3Ai2wAAeSwKu1pRqtd&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "detail_source": "STORED_CANDIDATE_RAW_ITEM",
+        "stored_original_evidence_at": "2026-12-13T12:02:03.271Z",
+        "source": "PHASE125_OFFLINE_STORED_CANDIDATE",
+        "commercial_priority": {
+          "group": "P1",
+          "rank": 646
+        }
+      },
+      {
+        "part_number": "42410841100",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|157573884967|0",
+        "title": "Stihl Genuine BG56/86 Fan Housing/Spiral - OEM Used - 4241 084 1100",
+        "mpn": "",
+        "brand": "",
+        "seller_name": "shoresmallenginepartsandaccessories",
+        "price": 18.11,
+        "currency": "EUR",
+        "decision": "REVIEW",
+        "active_status": "NEEDS_EVIDENCE",
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "reason_codes": [],
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ],
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "product_identity_proof": {
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "mpn": "",
+          "brand": "",
+          "status": "NEEDS_EVIDENCE",
+          "product_evidence": null
+        },
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPPING_UNKNOWN",
+        "shipping_nl_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL,sellers:{shoresmallenginepartsandaccessories}",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-13T12:01:58.802Z"
+        },
+        "shipping_de_evidence": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "affiliate_url": "https://www.ebay.nl/itm/157573884967?_skw=STIHL&hash=item24b022ac27%3Ag%3AUaMAAeSwPF5pUKqm&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "detail_source": "STORED_CANDIDATE_RAW_ITEM",
+        "stored_original_evidence_at": "2026-12-13T12:02:03.271Z",
+        "source": "PHASE125_OFFLINE_STORED_CANDIDATE",
+        "commercial_priority": {
+          "group": "P1",
+          "rank": 646
+        }
+      },
+      {
+        "part_number": "42410841100",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|157834377453|0",
+        "title": "Stihl Genuine BG56/86 SH56/86 Spiral/Flywheel Housing - OEM Used - 4241 084 1100",
+        "mpn": "",
+        "brand": "",
+        "seller_name": "shoresmallenginepartsandaccessories",
+        "price": 7.45,
+        "currency": "EUR",
+        "decision": "REVIEW",
+        "active_status": "NEEDS_EVIDENCE",
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "reason_codes": [],
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ],
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "product_identity_proof": {
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "mpn": "",
+          "brand": "",
+          "status": "NEEDS_EVIDENCE",
+          "product_evidence": null
+        },
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPPING_UNKNOWN",
+        "shipping_nl_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL,sellers:{shoresmallenginepartsandaccessories}",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-13T12:01:58.802Z"
+        },
+        "shipping_de_evidence": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "affiliate_url": "https://www.ebay.nl/itm/157834377453?_skw=STIHL&hash=item24bfa978ed%3Ag%3AmmoAAeSwsABp3vD3&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "detail_source": "STORED_CANDIDATE_RAW_ITEM",
+        "stored_original_evidence_at": "2026-12-13T12:02:03.271Z",
+        "source": "PHASE125_OFFLINE_STORED_CANDIDATE",
+        "commercial_priority": {
+          "group": "P1",
+          "rank": 646
+        }
+      },
+      {
+        "part_number": "42410841100",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|157897733455|0",
+        "title": "Stihl Genuine BG56/66/86 Spiral/Flywheel Shield - OEM Used - 4241 084 1100",
+        "mpn": "",
+        "brand": "",
+        "seller_name": "shoresmallenginepartsandaccessories",
+        "price": 8.51,
+        "currency": "EUR",
+        "decision": "REVIEW",
+        "active_status": "NEEDS_EVIDENCE",
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "reason_codes": [],
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ],
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "product_identity_proof": {
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "mpn": "",
+          "brand": "",
+          "status": "NEEDS_EVIDENCE",
+          "product_evidence": null
+        },
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPPING_UNKNOWN",
+        "shipping_nl_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL,sellers:{shoresmallenginepartsandaccessories}",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-13T12:01:58.802Z"
+        },
+        "shipping_de_evidence": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "affiliate_url": "https://www.ebay.nl/itm/157897733455?_skw=STIHL&hash=item24c370354f%3Ag%3Ah6cAAeSwvQ9p%7E7mQ&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "detail_source": "STORED_CANDIDATE_RAW_ITEM",
+        "stored_original_evidence_at": "2026-12-13T12:02:03.271Z",
+        "source": "PHASE125_OFFLINE_STORED_CANDIDATE",
+        "commercial_priority": {
+          "group": "P1",
+          "rank": 646
+        }
+      },
+      {
+        "part_number": "42410841100",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|157651343975|0",
+        "title": "Stihl Genuine BG56/86 Flywheel Shroud/Spiral - OEM Used - 4241 084 1100",
+        "mpn": "",
+        "brand": "",
+        "seller_name": "shoresmallenginepartsandaccessories",
+        "price": 17.04,
+        "currency": "EUR",
+        "decision": "REVIEW",
+        "active_status": "NEEDS_EVIDENCE",
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "reason_codes": [],
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ],
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "product_identity_proof": {
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "mpn": "",
+          "brand": "",
+          "status": "NEEDS_EVIDENCE",
+          "product_evidence": null
+        },
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPPING_UNKNOWN",
+        "shipping_nl_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL,sellers:{shoresmallenginepartsandaccessories}",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-13T12:01:58.802Z"
+        },
+        "shipping_de_evidence": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "affiliate_url": "https://www.ebay.nl/itm/157651343975?_skw=STIHL&hash=item24b4c09a67%3Ag%3A9tEAAeSw8gJpfscL&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "detail_source": "STORED_CANDIDATE_RAW_ITEM",
+        "stored_original_evidence_at": "2026-12-13T12:02:03.729Z",
+        "source": "PHASE125_OFFLINE_STORED_CANDIDATE",
+        "commercial_priority": {
+          "group": "P1",
+          "rank": 646
+        }
+      },
+      {
+        "part_number": "42410841100",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|226463437882|0",
+        "title": "Stihl BG56C SH56C Handheld Blower Starter Base Mount Adapter 4241 084 1100 OEM",
+        "mpn": "",
+        "brand": "",
+        "seller_name": "sawpartsbybechtold",
+        "price": 14.58,
+        "currency": "EUR",
+        "decision": "REVIEW",
+        "active_status": "NEEDS_EVIDENCE",
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "reason_codes": [],
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ],
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "product_identity_proof": {
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "mpn": "",
+          "brand": "",
+          "status": "NEEDS_EVIDENCE",
+          "product_evidence": null
+        },
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPPING_UNKNOWN",
+        "shipping_nl_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL,sellers:{sawpartsbybechtold}",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-13T12:02:13.877Z"
+        },
+        "shipping_de_evidence": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "affiliate_url": "https://www.ebay.nl/itm/226463437882?_skw=STIHL&hash=item34ba45d43a%3Ag%3A3XMAAOSwPWZnQgFM&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "detail_source": "STORED_CANDIDATE_RAW_ITEM",
+        "stored_original_evidence_at": "2026-12-13T12:02:17.535Z",
+        "source": "PHASE125_OFFLINE_STORED_CANDIDATE",
+        "commercial_priority": {
+          "group": "P1",
+          "rank": 646
+        }
+      },
+      {
+        "part_number": "42410841100",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|226463442024|0",
+        "title": "Stihl BG56C SH56C Handheld Blower Starter Base Mount Adapter 4241 084 1100 OEM",
+        "mpn": "",
+        "brand": "",
+        "seller_name": "sawpartsbybechtold",
+        "price": 14.58,
+        "currency": "EUR",
+        "decision": "REVIEW",
+        "active_status": "NEEDS_EVIDENCE",
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "reason_codes": [],
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ],
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "product_identity_proof": {
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "mpn": "",
+          "brand": "",
+          "status": "NEEDS_EVIDENCE",
+          "product_evidence": null
+        },
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPPING_UNKNOWN",
+        "shipping_nl_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL,sellers:{sawpartsbybechtold}",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-13T12:02:13.877Z"
+        },
+        "shipping_de_evidence": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "affiliate_url": "https://www.ebay.nl/itm/226463442024?_skw=STIHL&hash=item34ba45e468%3Ag%3AUYQAAOSwj2NnQgKL&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "detail_source": "STORED_CANDIDATE_RAW_ITEM",
+        "stored_original_evidence_at": "2026-12-13T12:02:18.816Z",
+        "source": "PHASE125_OFFLINE_STORED_CANDIDATE",
+        "commercial_priority": {
+          "group": "P1",
+          "rank": 646
+        }
+      },
+      {
+        "part_number": "42410841100",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|227166724781|0",
+        "title": "Stihl BG56 C SH56C Handheld Blower Starter Base Mount Adapter 4241 084 1100 OEM",
+        "mpn": "",
+        "brand": "",
+        "seller_name": "sawpartsbybechtold",
+        "price": 14.58,
+        "currency": "EUR",
+        "decision": "REVIEW",
+        "active_status": "NEEDS_EVIDENCE",
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "reason_codes": [],
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ],
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "product_identity_proof": {
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "mpn": "",
+          "brand": "",
+          "status": "NEEDS_EVIDENCE",
+          "product_evidence": null
+        },
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPPING_UNKNOWN",
+        "shipping_nl_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL,sellers:{sawpartsbybechtold}",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-13T12:02:13.877Z"
+        },
+        "shipping_de_evidence": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "affiliate_url": "https://www.ebay.nl/itm/227166724781?_skw=STIHL&hash=item34e43122ad%3Ag%3A5hUAAOSwClFlnrwj&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "detail_source": "STORED_CANDIDATE_RAW_ITEM",
+        "stored_original_evidence_at": "2026-12-13T12:02:18.816Z",
+        "source": "PHASE125_OFFLINE_STORED_CANDIDATE",
+        "commercial_priority": {
+          "group": "P1",
+          "rank": 646
+        }
+      },
+      {
+        "part_number": "95230034278",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493535903|0",
+        "title": "Stihl Lager Stihl: 9523 003 4278 95230034278",
+        "mpn": "",
+        "brand": "",
+        "seller_name": "daltonsatvs",
+        "price": 55.07,
+        "currency": "EUR",
+        "decision": "REVIEW",
+        "active_status": "NEEDS_EVIDENCE",
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "reason_codes": [],
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ],
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "product_identity_proof": {
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "mpn": "",
+          "brand": "",
+          "status": "NEEDS_EVIDENCE",
+          "product_evidence": null
+        },
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPPING_UNKNOWN",
+        "shipping_nl_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL,sellers:{daltonsatvs}",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-12T01:06:35.920Z"
+        },
+        "shipping_de_evidence": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "affiliate_url": "https://www.ebay.de/itm/117493535903?_skw=STIHL&hash=item1b5b29149f%3Ag%3AX7MAAeSwZKtq49i8&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "detail_source": "STORED_CANDIDATE_RAW_ITEM",
+        "stored_original_evidence_at": "2026-12-12T01:06:35.929Z",
+        "source": "PHASE125_OFFLINE_STORED_CANDIDATE",
+        "commercial_priority": {
+          "group": "P1",
+          "rank": 658
+        }
+      },
+      {
+        "part_number": "11246641001",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|800537033004|0",
+        "title": "Stihl Inner Side Chain Plate OEM 084 088 880 1124-664-1001 #RJ-ZK1D-2",
+        "mpn": "",
+        "brand": "Stihl",
+        "seller_name": "hatch4045",
+        "price": 16.77,
+        "currency": "EUR",
+        "decision": "ACCEPT",
+        "active_status": "READY_FOR_IMPORT",
+        "first_blocking_step": null,
+        "reason_codes": [],
+        "evidence_gaps": [
+          "SHIPPING_TO_DE"
+        ],
+        "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+        "product_identity_proof": {
+          "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+          "mpn": "",
+          "brand": "Stihl",
+          "status": "PROVEN",
+          "product_evidence": {
+            "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+            "corroboration": [
+              {
+                "source": "EBAY_ITEM_ASPECT_MODEL",
+                "detail": "Model=084",
+                "matched": [
+                  "084"
+                ]
+              }
+            ],
+            "contradictory_part_numbers": []
+          }
+        },
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPPING_UNKNOWN",
+        "shipping_nl_evidence": {
+          "checked_at": "2026-12-18T01:41:43.353Z",
+          "delivery_country": "NL",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-13T12:01:02.879Z",
+          "destinations": [
+            "NL"
+          ],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "NL",
+            "filter": "deliveryCountry:NL,sellers:{hatch4045}",
+            "marketplace": "EBAY_NL",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-13T12:01:02.879Z"
+          },
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-18T01:41:43.353Z"
+            },
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "NL",
+              "filter": "deliveryCountry:NL,sellers:{hatch4045}",
+              "marketplace": "EBAY_NL",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-13T12:01:02.879Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "shipping_de_evidence": {
+          "checked_at": "2026-12-18T01:41:43.353Z",
+          "delivery_country": "DE",
+          "confirmed": false,
+          "delivered": false,
+          "confirmed_at": null,
+          "destinations": [
+            "NL"
+          ],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [],
+          "status_source": null
+        },
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "affiliate_url": "https://www.ebay.nl/itm/800537033004?_skw=STIHL&hash=itemba63b9b92c%3Ag%3AmY0AAeSwGk9olCmR&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "detail_source": "STORED_CANDIDATE_RAW_ITEM",
+        "stored_original_evidence_at": "2026-12-13T12:01:04.430Z",
+        "source": "PHASE125_OFFLINE_STORED_CANDIDATE",
+        "commercial_priority": {
+          "group": "P1",
+          "rank": 675
+        }
+      },
+      {
+        "part_number": "11247909901",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|116388021337|0",
+        "title": "Annular Buffer/Rubber Mount for Stihl MS880, 084, 088 Chainsaws - 1124 790 9901",
+        "mpn": "",
+        "brand": "",
+        "seller_name": "maxxedpc",
+        "price": 11.65,
+        "currency": "EUR",
+        "decision": "REVIEW",
+        "active_status": "NEEDS_EVIDENCE",
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "reason_codes": [],
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_DE"
+        ],
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "product_identity_proof": {
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "mpn": "",
+          "brand": "",
+          "status": "NEEDS_EVIDENCE",
+          "product_evidence": null
+        },
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPPING_UNKNOWN",
+        "shipping_nl_evidence": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "NL",
+          "filter": "deliveryCountry:NL,sellers:{maxxedpc}",
+          "marketplace": "EBAY_NL",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-13T12:03:04.335Z"
+        },
+        "shipping_de_evidence": null,
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "affiliate_url": "https://www.ebay.nl/itm/116388021337?_skw=STIHL&hash=item1b19444459%3Ag%3AJhcAAOSwxDJnMcrn&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "detail_source": "STORED_CANDIDATE_RAW_ITEM",
+        "stored_original_evidence_at": "2026-12-13T12:03:04.341Z",
+        "source": "PHASE125_OFFLINE_STORED_CANDIDATE",
+        "commercial_priority": {
+          "group": "P1",
+          "rank": 678
+        }
+      },
+      {
+        "part_number": "41281824504",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|235715914298|0",
+        "title": "STIHL TORSION SPRING FS85 FS87 FS110 HS86 HS87 KM90 KM130 MM55 4128-182-4504 B68",
+        "mpn": "",
+        "brand": "STIHL",
+        "seller_name": "robzgarage",
+        "price": 14.56,
+        "currency": "EUR",
+        "decision": "ACCEPT",
+        "active_status": "READY_FOR_IMPORT",
+        "first_blocking_step": null,
+        "reason_codes": [],
+        "evidence_gaps": [
+          "SHIPPING_TO_DE"
+        ],
+        "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+        "product_identity_proof": {
+          "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+          "mpn": "",
+          "brand": "STIHL",
+          "status": "PROVEN",
+          "product_evidence": {
+            "match_type": "EXACT_PART_NUMBER_WITH_CORROBORATION",
+            "corroboration": [
+              {
+                "source": "EBAY_ITEM_ASPECT_MODEL_FAMILY",
+                "detail": "Model=FS55 FS90 FS120 FS200 FS250 FS290 FS310 FS400 FS450 FS480",
+                "matched": [
+                  "FS55",
+                  "FS90",
+                  "FS120",
+                  "FS200",
+                  "FS250",
+                  "FS310",
+                  "FS400",
+                  "FS450",
+                  "FS480"
+                ]
+              },
+              {
+                "source": "EBAY_ITEM_ASPECT_MODEL_FAMILY",
+                "detail": "Compatible Model=FSE65 HS85 HS86 HS86R HS87R HS87T KM55 KM55C KM85 MM55C",
+                "matched": [
+                  "HS85",
+                  "HS86",
+                  "HS87",
+                  "KM55",
+                  "KM85",
+                  "MM55"
+                ]
+              }
+            ],
+            "contradictory_part_numbers": []
+          }
+        },
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPPING_UNKNOWN",
+        "shipping_nl_evidence": {
+          "checked_at": "2026-12-18T01:41:43.354Z",
+          "delivery_country": "NL",
+          "confirmed": true,
+          "delivered": true,
+          "confirmed_at": "2026-12-11T22:48:07.863Z",
+          "destinations": [
+            "NL"
+          ],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": {
+            "source": "GET_ITEM_ZIP_CONTEXT",
+            "delivery_country": "NL",
+            "confirmed": true,
+            "confirmed_at": "2026-12-11T22:48:07.863Z"
+          },
+          "sources": [
+            {
+              "source": "ITEM_SHIPPING_OPTIONS",
+              "delivery_country": "NL",
+              "destinations": [
+                "NL"
+              ],
+              "confirmed": true,
+              "checked_at": "2026-12-18T01:41:43.354Z"
+            },
+            {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "NL",
+              "filter": "deliveryCountry:NL",
+              "marketplace": null,
+              "api_status": null,
+              "confirmed": true,
+              "confirmed_at": "2026-12-11T22:48:07.863Z",
+              "reused": true
+            }
+          ],
+          "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+        },
+        "shipping_de_evidence": {
+          "checked_at": "2026-12-18T01:41:43.354Z",
+          "delivery_country": "DE",
+          "confirmed": false,
+          "delivered": false,
+          "confirmed_at": null,
+          "destinations": [
+            "NL"
+          ],
+          "explicit_destinations": [],
+          "excluded_destinations": [],
+          "browse_delivery": null,
+          "sources": [],
+          "status_source": null
+        },
+        "ships_to_nl": true,
+        "ships_to_de": false,
+        "affiliate_url": "https://www.ebay.nl/itm/235715914298?_skw=STIHL+FS+87&hash=item36e1c36a3a%3Ag%3AmTcAAOSwuhVmzU2L&mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10049",
+        "detail_source": "STORED_CANDIDATE_RAW_ITEM",
+        "stored_original_evidence_at": "2026-12-11T08:11:20.982Z",
+        "source": "PHASE125_OFFLINE_STORED_CANDIDATE",
+        "commercial_priority": {
+          "group": "P1",
+          "rank": 748
+        }
+      }
+    ]
+  }
+}

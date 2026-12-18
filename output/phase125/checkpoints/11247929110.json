@@ -1,0 +1,76 @@
+{
+  "part_number": "11247929110",
+  "phase125_group": "P1",
+  "phase125_priority_label": "P1 — Wel NL, niet DE",
+  "phase125_rank": 683,
+  "current_buy_coverage": {
+    "group": "P1",
+    "nl_buyable": true,
+    "de_buyable": false,
+    "snapshot_generated_at": "2026-12-18T01:41:41.317Z"
+  },
+  "missing_delivery_countries": [
+    "DE"
+  ],
+  "planned_at": "2026-12-18T01:41:43.483Z",
+  "plan": [
+    "1124 792 9110"
+  ],
+  "marketplaces": {
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "1124 792 9110",
+          "status": "OPEN",
+          "attempts": 0
+        }
+      ],
+      "answered_queries": [],
+      "open_queries": 1,
+      "api_calls": 0,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": null
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "1124 792 9110",
+          "status": "OPEN",
+          "attempts": 0
+        }
+      ],
+      "answered_queries": [],
+      "open_queries": 1,
+      "api_calls": 0,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": null
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": []
+  },
+  "complete": false,
+  "decision": null,
+  "mode": "exact",
+  "status": "PENDING_LIVE",
+  "quota_remaining_at_plan": 2500,
+  "quota_reset": "2026-12-18T08:00:00.000Z",
+  "note": "Phase 125 preflight checkpoint ready for live acquisition; existing eBay infrastructure only.",
+  "updated_at": "2026-12-18T01:41:43.483Z"
+}
