@@ -1,0 +1,61 @@
+{
+  "schema_version": "phase126-coverage-baseline-v1",
+  "phase": "126",
+  "measured_at": "2026-12-18T03:23:28.453Z",
+  "snapshot_generated_at": "2026-12-18T03:23:31.160Z",
+  "source": "https://www.stihldecoder.nl/api/database-monitor/buyable-parts.json",
+  "production_commit": "76dcd369be90cf555a39a539d233f9ddf418b404",
+  "canonical_parts": 18480,
+  "snapshot_metrics": {
+    "unique_parts_count": 7775,
+    "nl_unique_parts_count": 7631,
+    "de_unique_parts_count": 3916,
+    "both_markets_parts_count": 3772,
+    "nl_only_parts_count": 3859,
+    "de_only_parts_count": 144,
+    "ebay_active_offers_count": 13927,
+    "ebay_active_parts_count": 6309,
+    "amazon_active_offers_count": 3600,
+    "amazon_active_parts_count": 2180,
+    "active_offers_total": 17527
+  },
+  "strict_measured": {
+    "nl_total": 7631,
+    "de_total": 3916,
+    "combined_total": 7775,
+    "both_count": 3772,
+    "nl_only_count": 3859,
+    "de_only_count": 144,
+    "neither_count": 10705
+  },
+  "monitor_markets": {
+    "nl": {
+      "unique_parts": 7631,
+      "amazon_unique_parts": 2180,
+      "amazon_offers": 3596,
+      "ebay_unique_parts": 6088,
+      "ebay_offers": 13064
+    },
+    "de": {
+      "unique_parts": 3916,
+      "amazon_unique_parts": 1672,
+      "amazon_offers": 1678,
+      "ebay_unique_parts": 2523,
+      "ebay_offers": 3761
+    },
+    "overlap": {
+      "country_union_unique_parts": 7775,
+      "both_countries_unique_parts": 3772,
+      "nl_only_unique_parts": 3859,
+      "de_only_unique_parts": 144
+    },
+    "cross_border": {
+      "ebay_nl_confirmed_to_de": 757,
+      "ebay_de_confirmed_to_nl": 4187,
+      "ebay_dual_market_offers": 3787,
+      "ebay_cross_market_projected_offers": 381,
+      "amazon_de_confirmed_to_nl": 1958,
+      "amazon_dual_market_offers": 2129
+    }
+  }
+}

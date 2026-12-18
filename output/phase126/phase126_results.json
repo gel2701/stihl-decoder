@@ -1,0 +1,668 @@
+{
+  "schema_version": "phase126-dual-market-coverage-growth-results-v1",
+  "phase": "126",
+  "generated_at": "2026-12-18T03:23:41.636Z",
+  "status": "BLOCKED_BY_BROWSE_QUOTA_BELOW_SAFETY_RESERVE",
+  "production_commit_measured": "76dcd369be90cf555a39a539d233f9ddf418b404",
+  "baseline": {
+    "production_version": {
+      "repository": "https://github.com/gel2701/stihl-decoder.git",
+      "commit": "76dcd369be90cf555a39a539d233f9ddf418b404",
+      "branch": "main",
+      "environment": "production",
+      "database": {
+        "connected": true,
+        "persistent": true,
+        "path_type": "persistent_disk",
+        "analytics_schema_ready": true,
+        "schema_version": 4,
+        "last_error": null
+      },
+      "deployed_at": "2026-12-18T03:23:28.689Z"
+    },
+    "snapshot_generated_at": "2026-12-18T03:23:31.160Z",
+    "snapshot_metrics": {
+      "unique_parts_count": 7775,
+      "nl_unique_parts_count": 7631,
+      "de_unique_parts_count": 3916,
+      "both_markets_parts_count": 3772,
+      "nl_only_parts_count": 3859,
+      "de_only_parts_count": 144,
+      "ebay_active_offers_count": 13927,
+      "ebay_active_parts_count": 6309,
+      "amazon_active_offers_count": 3600,
+      "amazon_active_parts_count": 2180,
+      "active_offers_total": 17527
+    },
+    "strict_coverage": {
+      "nl_total": 7631,
+      "de_total": 3916,
+      "combined_total": 7775,
+      "both_count": 3772,
+      "nl_only_count": 3859,
+      "de_only_count": 144,
+      "neither_count": 10705
+    },
+    "canonical_parts": 18480,
+    "archive_active": 11379,
+    "archive_active_parts": 4336,
+    "archive_active_by_marketplace": {
+      "EBAY_NL": 7185,
+      "EBAY_DE": 4194
+    },
+    "quota": {
+      "measured_at": "2026-12-18T03:23:33.714Z",
+      "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+      "status": "OK",
+      "http_status": 200,
+      "browse": [
+        {
+          "api": "Browse",
+          "resource": "buy.browse",
+          "count": 4900,
+          "limit": 5000,
+          "remaining": 100,
+          "reset": "2026-12-18T08:00:00.000Z",
+          "time_window_seconds": 86400
+        },
+        {
+          "api": "Browse",
+          "resource": "buy.browse.item.bulk",
+          "count": 0,
+          "limit": 5000,
+          "remaining": 5000,
+          "reset": "2026-12-18T08:00:00.000Z",
+          "time_window_seconds": 86400
+        }
+      ],
+      "search_quota": {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 4900,
+        "limit": 5000,
+        "remaining": 100,
+        "reset": "2026-12-18T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      "item_bulk_quota": {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-18T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      "blocked": false,
+      "resume_after": "2026-12-18T08:00:00.000Z",
+      "error": null
+    },
+    "quota_gate": {
+      "schema_version": "phase126-quota-gate-v1",
+      "phase": "126",
+      "measured_at": "2026-12-18T03:23:33.714Z",
+      "browse_search": {
+        "limit": 5000,
+        "count": 4900,
+        "remaining": 100,
+        "reset": "2026-12-18T08:00:00.000Z"
+      },
+      "browse_item_bulk": {
+        "limit": 5000,
+        "count": 0,
+        "remaining": 5000,
+        "reset": "2026-12-18T08:00:00.000Z",
+        "used": false
+      },
+      "safety_reserve_calls": 120,
+      "usable_search_budget": 0,
+      "live_search_allowed": false,
+      "decision": "NO_LIVE_SEARCH_QUOTA_BELOW_RESERVE",
+      "http_429_observed": false,
+      "blocked": false,
+      "reset_is_not_evidence": true,
+      "marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "campaign_id": "5339245312",
+      "browse_calls_made_for_acquisition": 0
+    }
+  },
+  "quota": {
+    "before": {
+      "measured_at": "2026-12-18T03:23:33.714Z",
+      "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+      "status": "OK",
+      "http_status": 200,
+      "browse": [
+        {
+          "api": "Browse",
+          "resource": "buy.browse",
+          "count": 4900,
+          "limit": 5000,
+          "remaining": 100,
+          "reset": "2026-12-18T08:00:00.000Z",
+          "time_window_seconds": 86400
+        },
+        {
+          "api": "Browse",
+          "resource": "buy.browse.item.bulk",
+          "count": 0,
+          "limit": 5000,
+          "remaining": 5000,
+          "reset": "2026-12-18T08:00:00.000Z",
+          "time_window_seconds": 86400
+        }
+      ],
+      "search_quota": {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 4900,
+        "limit": 5000,
+        "remaining": 100,
+        "reset": "2026-12-18T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      "item_bulk_quota": {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-18T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      "blocked": false,
+      "resume_after": "2026-12-18T08:00:00.000Z",
+      "error": null
+    },
+    "after_recheck": {
+      "measured_at": "2026-12-18T03:23:35.624Z",
+      "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+      "status": "OK",
+      "http_status": 200,
+      "browse": [
+        {
+          "api": "Browse",
+          "resource": "buy.browse",
+          "count": 4900,
+          "limit": 5000,
+          "remaining": 100,
+          "reset": "2026-12-18T08:00:00.000Z",
+          "time_window_seconds": 86400
+        },
+        {
+          "api": "Browse",
+          "resource": "buy.browse.item.bulk",
+          "count": 0,
+          "limit": 5000,
+          "remaining": 5000,
+          "reset": "2026-12-18T08:00:00.000Z",
+          "time_window_seconds": 86400
+        }
+      ],
+      "search_quota": {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 4900,
+        "limit": 5000,
+        "remaining": 100,
+        "reset": "2026-12-18T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      "item_bulk_quota": {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-18T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      "blocked": false,
+      "resume_after": "2026-12-18T08:00:00.000Z",
+      "error": null
+    },
+    "gate": {
+      "schema_version": "phase126-quota-gate-v1",
+      "phase": "126",
+      "measured_at": "2026-12-18T03:23:33.714Z",
+      "browse_search": {
+        "limit": 5000,
+        "count": 4900,
+        "remaining": 100,
+        "reset": "2026-12-18T08:00:00.000Z"
+      },
+      "browse_item_bulk": {
+        "limit": 5000,
+        "count": 0,
+        "remaining": 5000,
+        "reset": "2026-12-18T08:00:00.000Z",
+        "used": false
+      },
+      "safety_reserve_calls": 120,
+      "usable_search_budget": 0,
+      "live_search_allowed": false,
+      "decision": "NO_LIVE_SEARCH_QUOTA_BELOW_RESERVE",
+      "http_429_observed": false,
+      "blocked": false,
+      "reset_is_not_evidence": true,
+      "marketplaces": [
+        "EBAY_NL",
+        "EBAY_DE"
+      ],
+      "campaign_id": "5339245312",
+      "browse_calls_made_for_acquisition": 0
+    },
+    "calls_used": {
+      "search": 0,
+      "get_item": 0,
+      "get_items": 0
+    },
+    "reserve_respected": true,
+    "quota_below_reserve_at_start": true,
+    "no_429_observed": true,
+    "note": "The planned reset at 2026-12-18T08:00Z was not treated as proof. The measured 100 remaining at 03:10Z is below the 120 reserve; no Browse search or getItem call was made."
+  },
+  "checkpoints": {
+    "phase125_completed_live_checkpoints": 585,
+    "phase125_completed_checkpoints_skipped": 585,
+    "phase125_open_checkpoints_loaded": 162,
+    "checkpoints_resumed_live": 0,
+    "checkpoints_completed_this_phase": 0,
+    "remaining_open_checkpoints": 162,
+    "blocked_by_quota": 162,
+    "open_by_group": {
+      "P1": 162
+    },
+    "open_target_counts": {
+      "EBAY_NL:DE": 162,
+      "EBAY_DE:DE": 162
+    },
+    "open_query_count": 324,
+    "skipped_completed_api_calls": 0,
+    "checkpoint_index": "output/phase126/checkpoint_index.json",
+    "artifacts_dir": "output/phase126/checkpoints"
+  },
+  "offline_review": {
+    "candidates_evaluated": 21,
+    "parts_with_candidates": 9,
+    "source_counts": {
+      "stored_needs_evidence_candidates": 17,
+      "additional_evidence_registry_item_details": 4
+    },
+    "decisions": {
+      "REVIEW": 21
+    },
+    "classifications": {
+      "NEEDS_EVIDENCE": 21
+    },
+    "needs_evidence_to_accept": 0,
+    "accepted_ebay_nl": 0,
+    "accepted_ebay_de": 0,
+    "network_calls": 0
+  },
+  "new_workstock": {
+    "selected": 0,
+    "status": "SELECTION_SKIPPED_INSUFFICIENT_API_CAPACITY",
+    "reason": "Quota 100 is below the 120-call safety reserve (usable budget 0); Phase 126 section 6 requires sufficient remaining API capacity before selecting a new workstock.",
+    "excluded_phase121_to_phase125_total": 2150,
+    "target_max": 750
+  },
+  "live_acquisition": {
+    "batches": 0,
+    "parts_researched_live": 0,
+    "browse_api_calls_used": 0,
+    "calls_breakdown": {
+      "search": 0,
+      "get_item": 0,
+      "get_items": 0
+    },
+    "calls_per_part": null,
+    "accept_per_100_calls": null,
+    "first_nl_per_100_calls": null,
+    "first_de_per_100_calls": null,
+    "first_combined_per_100_calls": null,
+    "stopped_reason": "QUOTA_BELOW_RESERVE",
+    "active_accepts_run_store": 0,
+    "artifact": "output/phase126/live/acquisition_summary.json"
+  },
+  "import": {
+    "new_active_ebay_nl": 0,
+    "new_active_ebay_de": 0,
+    "new_unique_ebay_parts": 0,
+    "new_first_nl_buy_opportunities": 0,
+    "new_first_de_buy_opportunities": 0,
+    "new_first_combined_buy_opportunities": 0,
+    "extra_active_on_buyable_parts": 0,
+    "added": 0,
+    "updated": 0,
+    "conflicts": 0,
+    "rejected_by_gate": 0,
+    "receipt": "output/phase126/live/ebay_import_receipt.json"
+  },
+  "coverage_after": {
+    "source": "production_snapshot",
+    "snapshot_generated_at": "2026-12-18T03:23:38.626Z",
+    "production_commit": "76dcd369be90cf555a39a539d233f9ddf418b404",
+    "strict_measured": {
+      "nl_total": 7631,
+      "de_total": 3916,
+      "combined_total": 7775,
+      "both_count": 3772,
+      "nl_only_count": 3859,
+      "de_only_count": 144,
+      "neither_count": 10705
+    },
+    "snapshot_metrics": {
+      "unique_parts_count": 7775,
+      "nl_unique_parts_count": 7631,
+      "de_unique_parts_count": 3916,
+      "both_markets_parts_count": 3772,
+      "nl_only_parts_count": 3859,
+      "de_only_parts_count": 144,
+      "ebay_active_offers_count": 13927,
+      "ebay_active_parts_count": 6309,
+      "amazon_active_offers_count": 3600,
+      "amazon_active_parts_count": 2180,
+      "active_offers_total": 17527
+    },
+    "delta": {
+      "nl_total": 0,
+      "de_total": 0,
+      "combined_total": 0,
+      "both_count": 0,
+      "nl_only_count": 0,
+      "de_only_count": 0,
+      "neither_count": 0
+    },
+    "first_buy_opportunities": {
+      "nl": 0,
+      "de": 0,
+      "combined": 0,
+      "extra_active_on_buyable_parts": 0,
+      "new_unique_ebay_parts": 0
+    },
+    "coverage_retained": {
+      "baseline_nl": 7631,
+      "baseline_de": 3916,
+      "baseline_combined": 7775,
+      "after_nl": 7631,
+      "after_de": 3916,
+      "after_combined": 7775,
+      "no_nl_loss": true,
+      "no_de_loss": true,
+      "no_combined_loss": true
+    },
+    "amazon_unchanged": true
+  },
+  "amazon": {
+    "schema_version": "phase126-amazon-authorized-check-v1",
+    "phase": "126",
+    "generated_at": "2026-12-18T03:23:28.453Z",
+    "new_authorized_source_available": false,
+    "note": "No new authorized Amazon product source is present. Existing committed registry, DE11 capture and owner-release 120a1 evidence were checked offline only; no scraping and no new evidence architecture.",
+    "registry_offers_total": 3579,
+    "open_checkpoint_parts_with_registry_offers": 20,
+    "open_checkpoint_registry_offers": 29,
+    "open_checkpoint_registry_offers_by_marketplace": {
+      "amazon.de": 12,
+      "amazon.nl": 17
+    },
+    "open_checkpoint_registry_offers_with_de_delivery": 0,
+    "open_checkpoint_production_delivery_markets": {
+      "nl": 162
+    },
+    "owner_release_120a1_open_parts_already_processed": [
+      {
+        "part_number": "07811201117",
+        "asin": "B001PH42LA",
+        "marketplace": "amazon.de",
+        "status": "ALREADY_ACTIVE",
+        "reasons": [
+          "EXISTING_ACTIVE_OFFER_KEPT"
+        ],
+        "activation": null
+      },
+      {
+        "part_number": "11221903400",
+        "asin": "B007TK1EXQ",
+        "marketplace": "amazon.de",
+        "status": "ALREADY_ACTIVE",
+        "reasons": [
+          "EXISTING_ACTIVE_OFFER_KEPT"
+        ],
+        "activation": null
+      }
+    ],
+    "existing_active_preserved": true,
+    "new_offers_activated": 0,
+    "production_amazon_active_offers_before": 3600,
+    "production_amazon_active_parts_before": 2180,
+    "amazon_changed": false
+  },
+  "archive": {
+    "schema_version": "phase126-archive-scan-v1",
+    "phase": "126",
+    "generated_at": "2026-12-18T03:23:28.453Z",
+    "archive_path": "data/affiliate/ebay_offers.json",
+    "archive_active_before": 11379,
+    "archive_active_parts_before": 4336,
+    "active_by_marketplace": {
+      "EBAY_NL": 7185,
+      "EBAY_DE": 4194
+    },
+    "duplicate_composite_keys": 0,
+    "open_checkpoint_parts_with_existing_archive_offers": 90,
+    "open_checkpoint_archive_active_offers": 190,
+    "open_checkpoint_archive_offers_with_de_delivery_evidence": 0,
+    "open_checkpoint_archive_offers_non_de_only": 190,
+    "note": "Existing ACTIVE offers on open P1 parts have NL delivery only; no DE shipping proof exists in the archive for these parts.",
+    "existing_active_retention": {
+      "checked": 251,
+      "passed": 251,
+      "failed": 0,
+      "sources": {
+        "phase123": 38,
+        "phase124_offline": 1,
+        "phase124_live": 118,
+        "phase125_live": 94
+      }
+    }
+  },
+  "scheduler": {
+    "schema_version": "phase126-scheduler-killswitch-v1",
+    "phase": "126",
+    "generated_at": "2026-12-18T03:23:35.624Z",
+    "scheduler": {
+      "queried": true,
+      "error": null,
+      "active_runs": [],
+      "latest_runs": [
+        {
+          "id": 50212525314,
+          "name": "CI",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-18T02:50:31Z",
+          "head_sha": "76dcd369be90cf555a39a539d233f9ddf418b404"
+        },
+        {
+          "id": 50211568439,
+          "name": "CI",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-18T02:43:09Z",
+          "head_sha": "7e514cd66e9523cf2528d6c69ba070dafd111768"
+        },
+        {
+          "id": 50211273219,
+          "name": "eBay Daily Dispatch Watchdog",
+          "event": "schedule",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-18T02:40:49Z",
+          "head_sha": "99705838d8356c4018f3ba0f87dc19e64576965f"
+        },
+        {
+          "id": 50210765259,
+          "name": "CI",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-18T02:36:46Z",
+          "head_sha": "99705838d8356c4018f3ba0f87dc19e64576965f"
+        },
+        {
+          "id": 50209865482,
+          "name": "CI",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-18T02:30:04Z",
+          "head_sha": "3f24ac48efae187e10cce9c9a86b473d05eefe85"
+        },
+        {
+          "id": 50191267024,
+          "name": "CI",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-18T00:19:36Z",
+          "head_sha": "192a8540dca179b9da4307be2b3ce29e83338dde"
+        },
+        {
+          "id": 50190391915,
+          "name": "CI",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-18T00:13:52Z",
+          "head_sha": "d4b9530245d02f4175676b6bfc30533745d26e27"
+        },
+        {
+          "id": 50190224212,
+          "name": "CI",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-18T00:12:47Z",
+          "head_sha": "f8eb3f4a64b94005c685dc1d4c309a7d90dda1bb"
+        }
+      ]
+    },
+    "concurrent_ebay_workers": 0,
+    "scheduled_workflows": {
+      "dual-market-expansion.yml": [
+        "30 8 * * *",
+        "42 11 * * *",
+        "47 14 * * *"
+      ],
+      "ebay-daily-dispatch.yml": [
+        "*/30 * * * *"
+      ],
+      "affiliate-growth-109g.yml": [
+        "15 */6 * * *"
+      ]
+    },
+    "watchdog_note": "eBay Daily Dispatch Watchdog only dispatches dual-market-expansion after the 08:30Z primary slot and when the quota window has no run; latest watchdog run completed success at 2026-12-18T02:40:49Z.",
+    "kill_switches": {
+      "ebay_enabled_in_workflows": true,
+      "ebay_enabled_environment_set_for_this_run": true,
+      "ebay_kill_switch_env_set": false,
+      "amazon_kill_switch_env_set": false,
+      "campaign_id_matches": true,
+      "no_quota_bypass": true
+    }
+  },
+  "production_verification": {
+    "production_commit": "76dcd369be90cf555a39a539d233f9ddf418b404",
+    "snapshot_generated_at": "2026-12-18T03:23:38.626Z",
+    "new_offers_checked": 0,
+    "open_checkpoint_parts_checked": 162,
+    "nl_pages_checked": 162,
+    "de_pages_checked": 162,
+    "pages_passed": 162,
+    "pages_failed": 0,
+    "retention_checked": 251,
+    "retention_passed": 251,
+    "retention_failed": 0,
+    "archive_integrity": {
+      "active": 11379,
+      "active_parts": 4336,
+      "active_before": 11379,
+      "active_parts_before": 4336,
+      "unchanged": true,
+      "duplicate_composite_keys": 0,
+      "no_duplicate_active_records": true
+    },
+    "amazon_unchanged": true,
+    "snapshot": {
+      "unique_parts_count": 7775,
+      "nl_unique_parts_count": 7631,
+      "de_unique_parts_count": 3916,
+      "both_markets_parts_count": 3772,
+      "nl_only_parts_count": 3859,
+      "de_only_parts_count": 144,
+      "ebay_active_offers_count": 13927,
+      "ebay_active_parts_count": 6309,
+      "amazon_active_offers_count": 3600,
+      "amazon_active_parts_count": 2180,
+      "active_offers_total": 17527
+    },
+    "strict_coverage_after": {
+      "nl_total": 7631,
+      "de_total": 3916,
+      "combined_total": 7775,
+      "both_count": 3772,
+      "nl_only_count": 3859,
+      "de_only_count": 144,
+      "neither_count": 10705
+    },
+    "coverage_retained": {
+      "baseline_nl": 7631,
+      "baseline_de": 3916,
+      "baseline_combined": 7775,
+      "after_nl": 7631,
+      "after_de": 3916,
+      "after_combined": 7775,
+      "no_nl_loss": true,
+      "no_de_loss": true,
+      "no_combined_loss": true
+    },
+    "artifact": "output/phase126/live/production_checks.json"
+  },
+  "artifacts": {
+    "baseline": [
+      "output/phase126/production_before_version.json",
+      "output/phase126/buyable_before.json",
+      "output/phase126/coverage_baseline.json",
+      "output/phase126/coverage_public_before.json"
+    ],
+    "quota": [
+      "output/phase126/quota_before.json",
+      "output/phase126/quota_gate.json",
+      "output/phase126/quota_after_recheck.json",
+      "output/phase126/live/quota_before.json",
+      "output/phase126/live/quota_after.json"
+    ],
+    "checkpoints": [
+      "output/phase126/checkpoint_index.json",
+      "output/phase126/checkpoints/"
+    ],
+    "offline_review": "output/phase126/offline_review.json",
+    "archive": "output/phase126/archive_scan.json",
+    "amazon": "output/phase126/amazon_check.json",
+    "workstock": "output/phase126/new_workstock_selection.json",
+    "scheduler": "output/phase126/scheduler_state.json",
+    "live": [
+      "output/phase126/live/acquisition_summary.json",
+      "output/phase126/live/ebay_import_receipt.json",
+      "output/phase126/live/coverage_after.json"
+    ]
+  },
+  "production_commit_verified": "76dcd369be90cf555a39a539d233f9ddf418b404"
+}

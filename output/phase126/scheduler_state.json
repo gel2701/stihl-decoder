@@ -1,0 +1,107 @@
+{
+  "schema_version": "phase126-scheduler-killswitch-v1",
+  "phase": "126",
+  "generated_at": "2026-12-18T03:23:35.624Z",
+  "scheduler": {
+    "queried": true,
+    "error": null,
+    "active_runs": [],
+    "latest_runs": [
+      {
+        "id": 50212525314,
+        "name": "CI",
+        "event": "push",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-18T02:50:31Z",
+        "head_sha": "76dcd369be90cf555a39a539d233f9ddf418b404"
+      },
+      {
+        "id": 50211568439,
+        "name": "CI",
+        "event": "pull_request",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-18T02:43:09Z",
+        "head_sha": "7e514cd66e9523cf2528d6c69ba070dafd111768"
+      },
+      {
+        "id": 50211273219,
+        "name": "eBay Daily Dispatch Watchdog",
+        "event": "schedule",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-18T02:40:49Z",
+        "head_sha": "99705838d8356c4018f3ba0f87dc19e64576965f"
+      },
+      {
+        "id": 50210765259,
+        "name": "CI",
+        "event": "push",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-18T02:36:46Z",
+        "head_sha": "99705838d8356c4018f3ba0f87dc19e64576965f"
+      },
+      {
+        "id": 50209865482,
+        "name": "CI",
+        "event": "pull_request",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-18T02:30:04Z",
+        "head_sha": "3f24ac48efae187e10cce9c9a86b473d05eefe85"
+      },
+      {
+        "id": 50191267024,
+        "name": "CI",
+        "event": "push",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-18T00:19:36Z",
+        "head_sha": "192a8540dca179b9da4307be2b3ce29e83338dde"
+      },
+      {
+        "id": 50190391915,
+        "name": "CI",
+        "event": "pull_request",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-18T00:13:52Z",
+        "head_sha": "d4b9530245d02f4175676b6bfc30533745d26e27"
+      },
+      {
+        "id": 50190224212,
+        "name": "CI",
+        "event": "pull_request",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-18T00:12:47Z",
+        "head_sha": "f8eb3f4a64b94005c685dc1d4c309a7d90dda1bb"
+      }
+    ]
+  },
+  "concurrent_ebay_workers": 0,
+  "scheduled_workflows": {
+    "dual-market-expansion.yml": [
+      "30 8 * * *",
+      "42 11 * * *",
+      "47 14 * * *"
+    ],
+    "ebay-daily-dispatch.yml": [
+      "*/30 * * * *"
+    ],
+    "affiliate-growth-109g.yml": [
+      "15 */6 * * *"
+    ]
+  },
+  "watchdog_note": "eBay Daily Dispatch Watchdog only dispatches dual-market-expansion after the 08:30Z primary slot and when the quota window has no run; latest watchdog run completed success at 2026-12-18T02:40:49Z.",
+  "kill_switches": {
+    "ebay_enabled_in_workflows": true,
+    "ebay_enabled_environment_set_for_this_run": true,
+    "ebay_kill_switch_env_set": false,
+    "amazon_kill_switch_env_set": false,
+    "campaign_id_matches": true,
+    "no_quota_bypass": true
+  }
+}

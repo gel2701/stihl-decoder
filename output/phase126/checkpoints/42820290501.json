@@ -1,0 +1,91 @@
+{
+  "part_number": "42820290501",
+  "phase125_group": "P1",
+  "phase125_priority_label": "P1 — Wel NL, niet DE",
+  "phase125_rank": 612,
+  "current_buy_coverage": {
+    "group": "P1",
+    "nl_buyable": true,
+    "de_buyable": false,
+    "snapshot_generated_at": "2026-12-18T01:41:41.317Z"
+  },
+  "missing_delivery_countries": [
+    "DE"
+  ],
+  "planned_at": "2026-12-18T01:41:43.478Z",
+  "plan": [
+    "4282 029 0501"
+  ],
+  "marketplaces": {
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "4282 029 0501",
+          "status": "OPEN",
+          "attempts": 0
+        }
+      ],
+      "answered_queries": [],
+      "open_queries": 1,
+      "api_calls": 0,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": null
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "4282 029 0501",
+          "status": "OPEN",
+          "attempts": 0
+        }
+      ],
+      "answered_queries": [],
+      "open_queries": 1,
+      "api_calls": 0,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": null
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": []
+  },
+  "complete": false,
+  "decision": null,
+  "mode": "exact",
+  "status": "PENDING_QUOTA",
+  "quota_remaining_at_plan": 2500,
+  "quota_reset": "2026-12-18T08:00:00.000Z",
+  "note": "Phase 125 preflight checkpoint ready for live acquisition; existing eBay infrastructure only.",
+  "updated_at": "2026-12-18T03:23:28.453Z",
+  "phase126": {
+    "phase": "126",
+    "loaded_at": "2026-12-18T03:23:28.453Z",
+    "live_resume_attempted": true,
+    "live_resume_blocked": true,
+    "blocked_reason": "QUOTA_BELOW_RESERVE",
+    "quota_remaining_at_block": 100,
+    "quota_limit": 5000,
+    "quota_count": 4900,
+    "quota_reset": "2026-12-18T08:00:00.000Z",
+    "safety_reserve_calls": 120,
+    "usable_search_budget": 0,
+    "api_calls_this_phase": 0,
+    "original_status": "PENDING_LIVE"
+  }
+}
