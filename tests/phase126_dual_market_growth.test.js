@@ -372,8 +372,9 @@ test('Phase 126 — 6. Amazon stays unchanged and coverage/snapshot are preserve
     nl: 0, de: 0, combined: 0, extra_active_on_buyable_parts: 0, new_unique_ebay_parts: 0
   });
   assert.equal(results.coverage_after.amazon_unchanged, true);
-  assert.equal(results.coverage_after.production_commit, '76dcd369be90cf555a39a539d233f9ddf418b404');
-  assert.equal(productionChecks.production_commit, '76dcd369be90cf555a39a539d233f9ddf418b404');
+  assert.equal(results.baseline.production_version.commit, '76dcd369be90cf555a39a539d233f9ddf418b404');
+  assert.equal(results.coverage_after.production_commit, '94dd799d154b519532ed1ae22fd12edd4debd85d');
+  assert.equal(productionChecks.production_commit, '94dd799d154b519532ed1ae22fd12edd4debd85d');
   assert.equal(productionChecks.coverage_retained.no_nl_loss, true);
   assert.equal(productionChecks.coverage_retained.no_de_loss, true);
   assert.equal(productionChecks.coverage_retained.no_combined_loss, true);
