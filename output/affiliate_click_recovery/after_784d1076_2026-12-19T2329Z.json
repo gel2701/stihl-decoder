@@ -1,0 +1,3414 @@
+{
+  "schema_version": "phase127-affiliate-click-recovery-audit-v1",
+  "generated_at": "2026-12-19T23:29:49.643Z",
+  "base_url": "https://www.stihldecoder.nl",
+  "production_version": "784d10764bb3037d508f40279e430d8e286e2fc2",
+  "production_version_status": 200,
+  "affiliate_links_opened": false,
+  "audit_scope": "Public STIHLDecoder HTML only; affiliate URLs are parsed, never requested.",
+  "definitions": {
+    "direct_product_link": "Amazon /dp/ or /gp/product/ path, or eBay /itm/ item path.",
+    "search_fallback_link": "Amazon /s search path or eBay /sch/ search path.",
+    "visible": "Affiliate anchor outside a collapsed data-search-options block.",
+    "collapsed": "Affiliate anchor inside a collapsed <details data-search-options=\"collapsed\"> block.",
+    "buyable_part": "Part in the model buy route with a confirmed direct offer for the page market."
+  },
+  "coverage": {
+    "status": 200,
+    "source": "/api/database-monitor/buyable-parts.json",
+    "generated_at": "2026-12-19T23:29:47.010Z",
+    "unique_parts_count": 7775,
+    "nl_unique_parts_count": 7631,
+    "de_unique_parts_count": 3916,
+    "both_markets_parts_count": 3772,
+    "nl_only_parts_count": 3859,
+    "de_only_parts_count": 144,
+    "market_breakdown": {
+      "nl": {
+        "unique_parts": 7631,
+        "amazon_unique_parts": 2180,
+        "amazon_offers": 3596,
+        "ebay_unique_parts": 6088,
+        "ebay_offers": 13064
+      },
+      "de": {
+        "unique_parts": 3916,
+        "amazon_unique_parts": 1672,
+        "amazon_offers": 1678,
+        "ebay_unique_parts": 2523,
+        "ebay_offers": 3761
+      },
+      "overlap": {
+        "country_union_unique_parts": 7775,
+        "both_countries_unique_parts": 3772,
+        "nl_only_unique_parts": 3859,
+        "de_only_unique_parts": 144
+      },
+      "cross_border": {
+        "ebay_nl_confirmed_to_de": 757,
+        "ebay_de_confirmed_to_nl": 4187,
+        "ebay_dual_market_offers": 3787,
+        "ebay_cross_market_projected_offers": 381,
+        "amazon_de_confirmed_to_nl": 1958,
+        "amazon_dual_market_offers": 2129
+      }
+    },
+    "amazon_active_parts_count": 2180,
+    "amazon_registry_offers_count": 3579,
+    "amazon_overlay_offers_count": 154,
+    "ebay_active_parts_count": 6309,
+    "active_offers_total": 17527,
+    "parts_with_any_active_offer": 7775,
+    "parts_per_marketplace": {
+      "ebay.de": 3356,
+      "amazon.de": 1847,
+      "ebay.nl": 4690,
+      "amazon.nl": 1620
+    }
+  },
+  "summary": {
+    "model_nl": {
+      "pages": 10,
+      "pages_with_visible_direct_links": 10,
+      "pages_with_visible_search_links": 0,
+      "pages_with_collapsed_search_options": 0,
+      "model_buyable_parts": 60,
+      "links_all_total": 239,
+      "links_all_direct": 239,
+      "links_all_search": 0,
+      "links_visible_total": 239,
+      "links_visible_direct": 239,
+      "links_visible_search": 0,
+      "links_collapsed_total": 0,
+      "links_collapsed_direct": 0,
+      "links_collapsed_search": 0
+    },
+    "model_de": {
+      "pages": 10,
+      "pages_with_visible_direct_links": 10,
+      "pages_with_visible_search_links": 0,
+      "pages_with_collapsed_search_options": 10,
+      "model_buyable_parts": 60,
+      "links_all_total": 345,
+      "links_all_direct": 298,
+      "links_all_search": 47,
+      "links_visible_total": 298,
+      "links_visible_direct": 298,
+      "links_visible_search": 0,
+      "links_collapsed_total": 47,
+      "links_collapsed_direct": 0,
+      "links_collapsed_search": 47
+    },
+    "part_nl": {
+      "pages": 8,
+      "pages_with_visible_direct_links": 6,
+      "pages_with_visible_search_links": 1,
+      "pages_with_collapsed_search_options": 4,
+      "model_buyable_parts": 0,
+      "links_all_total": 30,
+      "links_all_direct": 22,
+      "links_all_search": 8,
+      "links_visible_total": 26,
+      "links_visible_direct": 22,
+      "links_visible_search": 4,
+      "links_collapsed_total": 4,
+      "links_collapsed_direct": 0,
+      "links_collapsed_search": 4
+    },
+    "part_de": {
+      "pages": 8,
+      "pages_with_visible_direct_links": 5,
+      "pages_with_visible_search_links": 2,
+      "pages_with_collapsed_search_options": 4,
+      "model_buyable_parts": 0,
+      "links_all_total": 14,
+      "links_all_direct": 6,
+      "links_all_search": 8,
+      "links_visible_total": 10,
+      "links_visible_direct": 6,
+      "links_visible_search": 4,
+      "links_collapsed_total": 4,
+      "links_collapsed_direct": 0,
+      "links_collapsed_search": 4
+    },
+    "discovery_nl": {
+      "pages": 3,
+      "pages_with_visible_direct_links": 3,
+      "pages_with_visible_search_links": 3,
+      "pages_with_collapsed_search_options": 3,
+      "model_buyable_parts": 0,
+      "links_all_total": 390,
+      "links_all_direct": 184,
+      "links_all_search": 206,
+      "links_visible_total": 288,
+      "links_visible_direct": 184,
+      "links_visible_search": 104,
+      "links_collapsed_total": 102,
+      "links_collapsed_direct": 0,
+      "links_collapsed_search": 102
+    },
+    "all": {
+      "pages": 39,
+      "pages_with_visible_direct_links": 34,
+      "pages_with_visible_search_links": 6,
+      "pages_with_collapsed_search_options": 21,
+      "model_buyable_parts": 120,
+      "links_all_total": 1018,
+      "links_all_direct": 749,
+      "links_all_search": 269,
+      "links_visible_total": 861,
+      "links_visible_direct": 749,
+      "links_visible_search": 112,
+      "links_collapsed_total": 157,
+      "links_collapsed_direct": 0,
+      "links_collapsed_search": 157
+    }
+  },
+  "pages": {
+    "model_nl": [
+      {
+        "group": "model_nl",
+        "label": "MS 170",
+        "path": "/kettingzagen/ms-170/",
+        "slug": "ms-170",
+        "locale": "NL",
+        "status": 200,
+        "bytes": 173215,
+        "model_buyable_count": 6,
+        "model_buyable_parts": [
+          "11300074100",
+          "11300074101",
+          "11300074103",
+          "11300071061",
+          "11104007005",
+          "11231957200"
+        ],
+        "search_options_collapsed_blocks": 0,
+        "links_all": {
+          "total": 30,
+          "direct_total": 30,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "ebay.nl": 18,
+            "amazon.nl": 12
+          },
+          "by_type": {
+            "ebay_direct": 18,
+            "amazon_direct": 12
+          }
+        },
+        "links_visible": {
+          "total": 30,
+          "direct_total": 30,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "ebay.nl": 18,
+            "amazon.nl": 12
+          },
+          "by_type": {
+            "ebay_direct": 18,
+            "amazon_direct": 12
+          }
+        },
+        "links_collapsed": {
+          "total": 0,
+          "direct_total": 0,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {},
+          "by_type": {}
+        },
+        "unique_direct_urls_all": 26,
+        "unique_direct_urls_visible": 26,
+        "unique_search_urls_visible": 0
+      },
+      {
+        "group": "model_nl",
+        "label": "MS 200",
+        "path": "/kettingzagen/ms-200/",
+        "slug": "ms-200",
+        "locale": "NL",
+        "status": 200,
+        "bytes": 151595,
+        "model_buyable_count": 6,
+        "model_buyable_parts": [
+          "11290071062",
+          "59108936600",
+          "11104007005",
+          "11181953500",
+          "11290802105",
+          "00001903409"
+        ],
+        "search_options_collapsed_blocks": 0,
+        "links_all": {
+          "total": 19,
+          "direct_total": 19,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.nl": 8,
+            "ebay.nl": 11
+          },
+          "by_type": {
+            "amazon_direct": 8,
+            "ebay_direct": 11
+          }
+        },
+        "links_visible": {
+          "total": 19,
+          "direct_total": 19,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.nl": 8,
+            "ebay.nl": 11
+          },
+          "by_type": {
+            "amazon_direct": 8,
+            "ebay_direct": 11
+          }
+        },
+        "links_collapsed": {
+          "total": 0,
+          "direct_total": 0,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {},
+          "by_type": {}
+        },
+        "unique_direct_urls_all": 16,
+        "unique_direct_urls_visible": 16,
+        "unique_search_urls_visible": 0
+      },
+      {
+        "group": "model_nl",
+        "label": "MS 230",
+        "path": "/kettingzagen/ms-230/",
+        "slug": "ms-230",
+        "locale": "NL",
+        "status": 200,
+        "bytes": 175938,
+        "model_buyable_count": 6,
+        "model_buyable_parts": [
+          "11230071060",
+          "11231200632",
+          "00001958200",
+          "00004007000",
+          "00009302208",
+          "00009302211"
+        ],
+        "search_options_collapsed_blocks": 0,
+        "links_all": {
+          "total": 28,
+          "direct_total": 28,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.nl": 14,
+            "ebay.nl": 14
+          },
+          "by_type": {
+            "amazon_direct": 14,
+            "ebay_direct": 14
+          }
+        },
+        "links_visible": {
+          "total": 28,
+          "direct_total": 28,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.nl": 14,
+            "ebay.nl": 14
+          },
+          "by_type": {
+            "amazon_direct": 14,
+            "ebay_direct": 14
+          }
+        },
+        "links_collapsed": {
+          "total": 0,
+          "direct_total": 0,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {},
+          "by_type": {}
+        },
+        "unique_direct_urls_all": 26,
+        "unique_direct_urls_visible": 26,
+        "unique_search_urls_visible": 0
+      },
+      {
+        "group": "model_nl",
+        "label": "MS 250",
+        "path": "/kettingzagen/ms-250/",
+        "slug": "ms-250",
+        "locale": "NL",
+        "status": 200,
+        "bytes": 173713,
+        "model_buyable_count": 6,
+        "model_buyable_parts": [
+          "11230071060",
+          "11231200632",
+          "11230802115",
+          "00001958200",
+          "00004007000",
+          "00009302208"
+        ],
+        "search_options_collapsed_blocks": 0,
+        "links_all": {
+          "total": 25,
+          "direct_total": 25,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.nl": 13,
+            "ebay.nl": 12
+          },
+          "by_type": {
+            "amazon_direct": 13,
+            "ebay_direct": 12
+          }
+        },
+        "links_visible": {
+          "total": 25,
+          "direct_total": 25,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.nl": 13,
+            "ebay.nl": 12
+          },
+          "by_type": {
+            "amazon_direct": 13,
+            "ebay_direct": 12
+          }
+        },
+        "links_collapsed": {
+          "total": 0,
+          "direct_total": 0,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {},
+          "by_type": {}
+        },
+        "unique_direct_urls_all": 23,
+        "unique_direct_urls_visible": 23,
+        "unique_search_urls_visible": 0
+      },
+      {
+        "group": "model_nl",
+        "label": "MS 261",
+        "path": "/kettingzagen/ms-261/",
+        "slug": "ms-261",
+        "locale": "NL",
+        "status": 200,
+        "bytes": 171619,
+        "model_buyable_count": 6,
+        "model_buyable_parts": [
+          "11410071030",
+          "11411201602",
+          "59108936600",
+          "11411200606",
+          "11411201600",
+          "00001903401"
+        ],
+        "search_options_collapsed_blocks": 0,
+        "links_all": {
+          "total": 23,
+          "direct_total": 23,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.nl": 12,
+            "ebay.nl": 11
+          },
+          "by_type": {
+            "amazon_direct": 12,
+            "ebay_direct": 11
+          }
+        },
+        "links_visible": {
+          "total": 23,
+          "direct_total": 23,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.nl": 12,
+            "ebay.nl": 11
+          },
+          "by_type": {
+            "amazon_direct": 12,
+            "ebay_direct": 11
+          }
+        },
+        "links_collapsed": {
+          "total": 0,
+          "direct_total": 0,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {},
+          "by_type": {}
+        },
+        "unique_direct_urls_all": 21,
+        "unique_direct_urls_visible": 21,
+        "unique_search_urls_visible": 0
+      },
+      {
+        "group": "model_nl",
+        "label": "MS 440",
+        "path": "/kettingzagen/ms-440/",
+        "slug": "ms-440",
+        "locale": "NL",
+        "status": 200,
+        "bytes": 173195,
+        "model_buyable_count": 6,
+        "model_buyable_parts": [
+          "11281201604",
+          "59108936600",
+          "11280802104",
+          "00004007000",
+          "11104007005",
+          "11281902900"
+        ],
+        "search_options_collapsed_blocks": 0,
+        "links_all": {
+          "total": 26,
+          "direct_total": 26,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "ebay.nl": 17,
+            "amazon.nl": 9
+          },
+          "by_type": {
+            "ebay_direct": 17,
+            "amazon_direct": 9
+          }
+        },
+        "links_visible": {
+          "total": 26,
+          "direct_total": 26,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "ebay.nl": 17,
+            "amazon.nl": 9
+          },
+          "by_type": {
+            "ebay_direct": 17,
+            "amazon_direct": 9
+          }
+        },
+        "links_collapsed": {
+          "total": 0,
+          "direct_total": 0,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {},
+          "by_type": {}
+        },
+        "unique_direct_urls_all": 21,
+        "unique_direct_urls_visible": 21,
+        "unique_search_urls_visible": 0
+      },
+      {
+        "group": "model_nl",
+        "label": "044",
+        "path": "/kettingzagen/044/",
+        "slug": "044",
+        "locale": "NL",
+        "status": 200,
+        "bytes": 162760,
+        "model_buyable_count": 6,
+        "model_buyable_parts": [
+          "11280071065",
+          "11281201615",
+          "11280802104",
+          "00001404407",
+          "00004007000",
+          "00009302203"
+        ],
+        "search_options_collapsed_blocks": 0,
+        "links_all": {
+          "total": 25,
+          "direct_total": 25,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "ebay.nl": 16,
+            "amazon.nl": 9
+          },
+          "by_type": {
+            "ebay_direct": 16,
+            "amazon_direct": 9
+          }
+        },
+        "links_visible": {
+          "total": 25,
+          "direct_total": 25,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "ebay.nl": 16,
+            "amazon.nl": 9
+          },
+          "by_type": {
+            "ebay_direct": 16,
+            "amazon_direct": 9
+          }
+        },
+        "links_collapsed": {
+          "total": 0,
+          "direct_total": 0,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {},
+          "by_type": {}
+        },
+        "unique_direct_urls_all": 22,
+        "unique_direct_urls_visible": 22,
+        "unique_search_urls_visible": 0
+      },
+      {
+        "group": "model_nl",
+        "label": "066",
+        "path": "/kettingzagen/066/",
+        "slug": "066",
+        "locale": "NL",
+        "status": 200,
+        "bytes": 147791,
+        "model_buyable_count": 6,
+        "model_buyable_parts": [
+          "11220802110",
+          "00001201653",
+          "00001404407",
+          "00004007000",
+          "00009302213",
+          "11071958200"
+        ],
+        "search_options_collapsed_blocks": 0,
+        "links_all": {
+          "total": 22,
+          "direct_total": 22,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.nl": 9,
+            "ebay.nl": 13
+          },
+          "by_type": {
+            "amazon_direct": 9,
+            "ebay_direct": 13
+          }
+        },
+        "links_visible": {
+          "total": 22,
+          "direct_total": 22,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.nl": 9,
+            "ebay.nl": 13
+          },
+          "by_type": {
+            "amazon_direct": 9,
+            "ebay_direct": 13
+          }
+        },
+        "links_collapsed": {
+          "total": 0,
+          "direct_total": 0,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {},
+          "by_type": {}
+        },
+        "unique_direct_urls_all": 20,
+        "unique_direct_urls_visible": 20,
+        "unique_search_urls_visible": 0
+      },
+      {
+        "group": "model_nl",
+        "label": "BR 500",
+        "path": "/bladblazers/br-500/",
+        "slug": "br-500",
+        "locale": "NL",
+        "status": 200,
+        "bytes": 144128,
+        "model_buyable_count": 6,
+        "model_buyable_parts": [
+          "42830071700",
+          "11131958200",
+          "41804051000",
+          "42821410300",
+          "42821900303",
+          "42821900400"
+        ],
+        "search_options_collapsed_blocks": 0,
+        "links_all": {
+          "total": 21,
+          "direct_total": 21,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.nl": 10,
+            "ebay.nl": 11
+          },
+          "by_type": {
+            "amazon_direct": 10,
+            "ebay_direct": 11
+          }
+        },
+        "links_visible": {
+          "total": 21,
+          "direct_total": 21,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.nl": 10,
+            "ebay.nl": 11
+          },
+          "by_type": {
+            "amazon_direct": 10,
+            "ebay_direct": 11
+          }
+        },
+        "links_collapsed": {
+          "total": 0,
+          "direct_total": 0,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {},
+          "by_type": {}
+        },
+        "unique_direct_urls_all": 17,
+        "unique_direct_urls_visible": 17,
+        "unique_search_urls_visible": 0
+      },
+      {
+        "group": "model_nl",
+        "label": "BR 600",
+        "path": "/bladblazers/br-600/",
+        "slug": "br-600",
+        "locale": "NL",
+        "status": 200,
+        "bytes": 144555,
+        "model_buyable_count": 6,
+        "model_buyable_parts": [
+          "42830071700",
+          "42821200611",
+          "42821900303",
+          "11131958200",
+          "41804051000",
+          "42821410300"
+        ],
+        "search_options_collapsed_blocks": 0,
+        "links_all": {
+          "total": 20,
+          "direct_total": 20,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.nl": 11,
+            "ebay.nl": 9
+          },
+          "by_type": {
+            "amazon_direct": 11,
+            "ebay_direct": 9
+          }
+        },
+        "links_visible": {
+          "total": 20,
+          "direct_total": 20,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.nl": 11,
+            "ebay.nl": 9
+          },
+          "by_type": {
+            "amazon_direct": 11,
+            "ebay_direct": 9
+          }
+        },
+        "links_collapsed": {
+          "total": 0,
+          "direct_total": 0,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {},
+          "by_type": {}
+        },
+        "unique_direct_urls_all": 16,
+        "unique_direct_urls_visible": 16,
+        "unique_search_urls_visible": 0
+      }
+    ],
+    "model_de": [
+      {
+        "group": "model_de",
+        "label": "MS 170",
+        "path": "/de/kettingzagen/ms-170/",
+        "slug": "ms-170",
+        "locale": "DE",
+        "status": 200,
+        "bytes": 182578,
+        "model_buyable_count": 6,
+        "model_buyable_parts": [
+          "11300074100",
+          "11300074101",
+          "11300074103",
+          "11300071061",
+          "11231957200",
+          "11300802110"
+        ],
+        "search_options_collapsed_blocks": 4,
+        "links_all": {
+          "total": 41,
+          "direct_total": 37,
+          "search_total": 4,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 11,
+            "ebay.de": 30
+          },
+          "by_type": {
+            "amazon_direct": 8,
+            "ebay_direct": 29,
+            "ebay_search": 1,
+            "amazon_search": 3
+          }
+        },
+        "links_visible": {
+          "total": 37,
+          "direct_total": 37,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 8,
+            "ebay.de": 29
+          },
+          "by_type": {
+            "amazon_direct": 8,
+            "ebay_direct": 29
+          }
+        },
+        "links_collapsed": {
+          "total": 4,
+          "direct_total": 0,
+          "search_total": 4,
+          "other_total": 0,
+          "by_marketplace": {
+            "ebay.de": 1,
+            "amazon.de": 3
+          },
+          "by_type": {
+            "ebay_search": 1,
+            "amazon_search": 3
+          }
+        },
+        "unique_direct_urls_all": 22,
+        "unique_direct_urls_visible": 22,
+        "unique_search_urls_visible": 0
+      },
+      {
+        "group": "model_de",
+        "label": "MS 200",
+        "path": "/de/kettingzagen/ms-200/",
+        "slug": "ms-200",
+        "locale": "DE",
+        "status": 200,
+        "bytes": 164263,
+        "model_buyable_count": 6,
+        "model_buyable_parts": [
+          "11290071062",
+          "59108936600",
+          "11181953500",
+          "11290802105",
+          "00001903409",
+          "00001958205"
+        ],
+        "search_options_collapsed_blocks": 6,
+        "links_all": {
+          "total": 35,
+          "direct_total": 29,
+          "search_total": 6,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 14,
+            "ebay.de": 21
+          },
+          "by_type": {
+            "amazon_direct": 11,
+            "ebay_search": 3,
+            "ebay_direct": 18,
+            "amazon_search": 3
+          }
+        },
+        "links_visible": {
+          "total": 29,
+          "direct_total": 29,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 11,
+            "ebay.de": 18
+          },
+          "by_type": {
+            "amazon_direct": 11,
+            "ebay_direct": 18
+          }
+        },
+        "links_collapsed": {
+          "total": 6,
+          "direct_total": 0,
+          "search_total": 6,
+          "other_total": 0,
+          "by_marketplace": {
+            "ebay.de": 3,
+            "amazon.de": 3
+          },
+          "by_type": {
+            "ebay_search": 3,
+            "amazon_search": 3
+          }
+        },
+        "unique_direct_urls_all": 19,
+        "unique_direct_urls_visible": 19,
+        "unique_search_urls_visible": 0
+      },
+      {
+        "group": "model_de",
+        "label": "MS 230",
+        "path": "/de/kettingzagen/ms-230/",
+        "slug": "ms-230",
+        "locale": "DE",
+        "status": 200,
+        "bytes": 179423,
+        "model_buyable_count": 6,
+        "model_buyable_parts": [
+          "11230071060",
+          "11231200632",
+          "00001958200",
+          "00004007000",
+          "00009302208",
+          "00009302211"
+        ],
+        "search_options_collapsed_blocks": 4,
+        "links_all": {
+          "total": 36,
+          "direct_total": 32,
+          "search_total": 4,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 12,
+            "ebay.de": 24
+          },
+          "by_type": {
+            "amazon_direct": 9,
+            "ebay_search": 1,
+            "ebay_direct": 23,
+            "amazon_search": 3
+          }
+        },
+        "links_visible": {
+          "total": 32,
+          "direct_total": 32,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 9,
+            "ebay.de": 23
+          },
+          "by_type": {
+            "amazon_direct": 9,
+            "ebay_direct": 23
+          }
+        },
+        "links_collapsed": {
+          "total": 4,
+          "direct_total": 0,
+          "search_total": 4,
+          "other_total": 0,
+          "by_marketplace": {
+            "ebay.de": 1,
+            "amazon.de": 3
+          },
+          "by_type": {
+            "ebay_search": 1,
+            "amazon_search": 3
+          }
+        },
+        "unique_direct_urls_all": 21,
+        "unique_direct_urls_visible": 21,
+        "unique_search_urls_visible": 0
+      },
+      {
+        "group": "model_de",
+        "label": "MS 250",
+        "path": "/de/kettingzagen/ms-250/",
+        "slug": "ms-250",
+        "locale": "DE",
+        "status": 200,
+        "bytes": 176988,
+        "model_buyable_count": 6,
+        "model_buyable_parts": [
+          "11230071060",
+          "11231200632",
+          "00001958200",
+          "00004007000",
+          "00009302208",
+          "00009302211"
+        ],
+        "search_options_collapsed_blocks": 4,
+        "links_all": {
+          "total": 35,
+          "direct_total": 31,
+          "search_total": 4,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 12,
+            "ebay.de": 23
+          },
+          "by_type": {
+            "amazon_direct": 9,
+            "ebay_search": 1,
+            "ebay_direct": 22,
+            "amazon_search": 3
+          }
+        },
+        "links_visible": {
+          "total": 31,
+          "direct_total": 31,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 9,
+            "ebay.de": 22
+          },
+          "by_type": {
+            "amazon_direct": 9,
+            "ebay_direct": 22
+          }
+        },
+        "links_collapsed": {
+          "total": 4,
+          "direct_total": 0,
+          "search_total": 4,
+          "other_total": 0,
+          "by_marketplace": {
+            "ebay.de": 1,
+            "amazon.de": 3
+          },
+          "by_type": {
+            "ebay_search": 1,
+            "amazon_search": 3
+          }
+        },
+        "unique_direct_urls_all": 21,
+        "unique_direct_urls_visible": 21,
+        "unique_search_urls_visible": 0
+      },
+      {
+        "group": "model_de",
+        "label": "MS 261",
+        "path": "/de/kettingzagen/ms-261/",
+        "slug": "ms-261",
+        "locale": "DE",
+        "status": 200,
+        "bytes": 174895,
+        "model_buyable_count": 6,
+        "model_buyable_parts": [
+          "11400074101",
+          "11410071030",
+          "11411201602",
+          "59108936600",
+          "11411200606",
+          "11411201600"
+        ],
+        "search_options_collapsed_blocks": 6,
+        "links_all": {
+          "total": 36,
+          "direct_total": 30,
+          "search_total": 6,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 12,
+            "ebay.de": 24
+          },
+          "by_type": {
+            "amazon_direct": 9,
+            "ebay_search": 3,
+            "ebay_direct": 21,
+            "amazon_search": 3
+          }
+        },
+        "links_visible": {
+          "total": 30,
+          "direct_total": 30,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 9,
+            "ebay.de": 21
+          },
+          "by_type": {
+            "amazon_direct": 9,
+            "ebay_direct": 21
+          }
+        },
+        "links_collapsed": {
+          "total": 6,
+          "direct_total": 0,
+          "search_total": 6,
+          "other_total": 0,
+          "by_marketplace": {
+            "ebay.de": 3,
+            "amazon.de": 3
+          },
+          "by_type": {
+            "ebay_search": 3,
+            "amazon_search": 3
+          }
+        },
+        "unique_direct_urls_all": 19,
+        "unique_direct_urls_visible": 19,
+        "unique_search_urls_visible": 0
+      },
+      {
+        "group": "model_de",
+        "label": "MS 440",
+        "path": "/de/kettingzagen/ms-440/",
+        "slug": "ms-440",
+        "locale": "DE",
+        "status": 200,
+        "bytes": 177932,
+        "model_buyable_count": 6,
+        "model_buyable_parts": [
+          "11280071066",
+          "11281201604",
+          "59108936600",
+          "11280802104",
+          "00004007000",
+          "11281902900"
+        ],
+        "search_options_collapsed_blocks": 4,
+        "links_all": {
+          "total": 39,
+          "direct_total": 35,
+          "search_total": 4,
+          "other_total": 0,
+          "by_marketplace": {
+            "ebay.de": 27,
+            "amazon.de": 12
+          },
+          "by_type": {
+            "ebay_direct": 27,
+            "amazon_search": 4,
+            "amazon_direct": 8
+          }
+        },
+        "links_visible": {
+          "total": 35,
+          "direct_total": 35,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "ebay.de": 27,
+            "amazon.de": 8
+          },
+          "by_type": {
+            "ebay_direct": 27,
+            "amazon_direct": 8
+          }
+        },
+        "links_collapsed": {
+          "total": 4,
+          "direct_total": 0,
+          "search_total": 4,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 4
+          },
+          "by_type": {
+            "amazon_search": 4
+          }
+        },
+        "unique_direct_urls_all": 21,
+        "unique_direct_urls_visible": 21,
+        "unique_search_urls_visible": 0
+      },
+      {
+        "group": "model_de",
+        "label": "044",
+        "path": "/de/kettingzagen/044/",
+        "slug": "044",
+        "locale": "DE",
+        "status": 200,
+        "bytes": 168596,
+        "model_buyable_count": 6,
+        "model_buyable_parts": [
+          "11280071065",
+          "11280071066",
+          "11280802104",
+          "00001404407",
+          "00004007000",
+          "00009302203"
+        ],
+        "search_options_collapsed_blocks": 5,
+        "links_all": {
+          "total": 35,
+          "direct_total": 30,
+          "search_total": 5,
+          "other_total": 0,
+          "by_marketplace": {
+            "ebay.de": 23,
+            "amazon.de": 12
+          },
+          "by_type": {
+            "ebay_direct": 22,
+            "amazon_search": 4,
+            "amazon_direct": 8,
+            "ebay_search": 1
+          }
+        },
+        "links_visible": {
+          "total": 30,
+          "direct_total": 30,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "ebay.de": 22,
+            "amazon.de": 8
+          },
+          "by_type": {
+            "ebay_direct": 22,
+            "amazon_direct": 8
+          }
+        },
+        "links_collapsed": {
+          "total": 5,
+          "direct_total": 0,
+          "search_total": 5,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 4,
+            "ebay.de": 1
+          },
+          "by_type": {
+            "amazon_search": 4,
+            "ebay_search": 1
+          }
+        },
+        "unique_direct_urls_all": 18,
+        "unique_direct_urls_visible": 18,
+        "unique_search_urls_visible": 0
+      },
+      {
+        "group": "model_de",
+        "label": "066",
+        "path": "/de/kettingzagen/066/",
+        "slug": "066",
+        "locale": "DE",
+        "status": 200,
+        "bytes": 146943,
+        "model_buyable_count": 6,
+        "model_buyable_parts": [
+          "11220802110",
+          "00001201653",
+          "00001404407",
+          "00004007000",
+          "11071958200",
+          "11221902900"
+        ],
+        "search_options_collapsed_blocks": 5,
+        "links_all": {
+          "total": 29,
+          "direct_total": 24,
+          "search_total": 5,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 11,
+            "ebay.de": 18
+          },
+          "by_type": {
+            "amazon_direct": 8,
+            "ebay_search": 2,
+            "ebay_direct": 16,
+            "amazon_search": 3
+          }
+        },
+        "links_visible": {
+          "total": 24,
+          "direct_total": 24,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 8,
+            "ebay.de": 16
+          },
+          "by_type": {
+            "amazon_direct": 8,
+            "ebay_direct": 16
+          }
+        },
+        "links_collapsed": {
+          "total": 5,
+          "direct_total": 0,
+          "search_total": 5,
+          "other_total": 0,
+          "by_marketplace": {
+            "ebay.de": 2,
+            "amazon.de": 3
+          },
+          "by_type": {
+            "ebay_search": 2,
+            "amazon_search": 3
+          }
+        },
+        "unique_direct_urls_all": 16,
+        "unique_direct_urls_visible": 16,
+        "unique_search_urls_visible": 0
+      },
+      {
+        "group": "model_de",
+        "label": "BR 500",
+        "path": "/de/bladblazers/br-500/",
+        "slug": "br-500",
+        "locale": "DE",
+        "status": 200,
+        "bytes": 145500,
+        "model_buyable_count": 6,
+        "model_buyable_parts": [
+          "42820071700",
+          "42830071700",
+          "11131958200",
+          "41804051000",
+          "42821410300",
+          "42821900303"
+        ],
+        "search_options_collapsed_blocks": 4,
+        "links_all": {
+          "total": 30,
+          "direct_total": 26,
+          "search_total": 4,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 14,
+            "ebay.de": 16
+          },
+          "by_type": {
+            "amazon_direct": 14,
+            "ebay_search": 4,
+            "ebay_direct": 12
+          }
+        },
+        "links_visible": {
+          "total": 26,
+          "direct_total": 26,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 14,
+            "ebay.de": 12
+          },
+          "by_type": {
+            "amazon_direct": 14,
+            "ebay_direct": 12
+          }
+        },
+        "links_collapsed": {
+          "total": 4,
+          "direct_total": 0,
+          "search_total": 4,
+          "other_total": 0,
+          "by_marketplace": {
+            "ebay.de": 4
+          },
+          "by_type": {
+            "ebay_search": 4
+          }
+        },
+        "unique_direct_urls_all": 12,
+        "unique_direct_urls_visible": 12,
+        "unique_search_urls_visible": 0
+      },
+      {
+        "group": "model_de",
+        "label": "BR 600",
+        "path": "/de/bladblazers/br-600/",
+        "slug": "br-600",
+        "locale": "DE",
+        "status": 200,
+        "bytes": 147604,
+        "model_buyable_count": 6,
+        "model_buyable_parts": [
+          "42820071700",
+          "42830071700",
+          "42821200611",
+          "42821900303",
+          "11131958200",
+          "41804051000"
+        ],
+        "search_options_collapsed_blocks": 5,
+        "links_all": {
+          "total": 29,
+          "direct_total": 24,
+          "search_total": 5,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 13,
+            "ebay.de": 16
+          },
+          "by_type": {
+            "amazon_direct": 13,
+            "ebay_search": 5,
+            "ebay_direct": 11
+          }
+        },
+        "links_visible": {
+          "total": 24,
+          "direct_total": 24,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 13,
+            "ebay.de": 11
+          },
+          "by_type": {
+            "amazon_direct": 13,
+            "ebay_direct": 11
+          }
+        },
+        "links_collapsed": {
+          "total": 5,
+          "direct_total": 0,
+          "search_total": 5,
+          "other_total": 0,
+          "by_marketplace": {
+            "ebay.de": 5
+          },
+          "by_type": {
+            "ebay_search": 5
+          }
+        },
+        "unique_direct_urls_all": 12,
+        "unique_direct_urls_visible": 12,
+        "unique_search_urls_visible": 0
+      }
+    ],
+    "part_nl": [
+      {
+        "group": "part_nl",
+        "label": "00004007000",
+        "path": "/onderdeelnummer/00004007000/",
+        "part_number": "00004007000",
+        "locale": "NL",
+        "status": 200,
+        "bytes": 182770,
+        "model_buyable_count": 0,
+        "model_buyable_parts": [],
+        "search_options_collapsed_blocks": 1,
+        "links_all": {
+          "total": 5,
+          "direct_total": 4,
+          "search_total": 1,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.nl": 2,
+            "ebay.nl": 2,
+            "amazon.de": 1
+          },
+          "by_type": {
+            "amazon_direct": 2,
+            "ebay_direct": 2,
+            "amazon_search": 1
+          }
+        },
+        "links_visible": {
+          "total": 4,
+          "direct_total": 4,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.nl": 2,
+            "ebay.nl": 2
+          },
+          "by_type": {
+            "amazon_direct": 2,
+            "ebay_direct": 2
+          }
+        },
+        "links_collapsed": {
+          "total": 1,
+          "direct_total": 0,
+          "search_total": 1,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 1
+          },
+          "by_type": {
+            "amazon_search": 1
+          }
+        },
+        "unique_direct_urls_all": 2,
+        "unique_direct_urls_visible": 2,
+        "unique_search_urls_visible": 0
+      },
+      {
+        "group": "part_nl",
+        "label": "11104007005",
+        "path": "/onderdeelnummer/11104007005/",
+        "part_number": "11104007005",
+        "locale": "NL",
+        "status": 200,
+        "bytes": 262313,
+        "model_buyable_count": 0,
+        "model_buyable_parts": [],
+        "search_options_collapsed_blocks": 1,
+        "links_all": {
+          "total": 5,
+          "direct_total": 4,
+          "search_total": 1,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.nl": 2,
+            "ebay.nl": 2,
+            "amazon.de": 1
+          },
+          "by_type": {
+            "amazon_direct": 2,
+            "ebay_direct": 2,
+            "amazon_search": 1
+          }
+        },
+        "links_visible": {
+          "total": 4,
+          "direct_total": 4,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.nl": 2,
+            "ebay.nl": 2
+          },
+          "by_type": {
+            "amazon_direct": 2,
+            "ebay_direct": 2
+          }
+        },
+        "links_collapsed": {
+          "total": 1,
+          "direct_total": 0,
+          "search_total": 1,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 1
+          },
+          "by_type": {
+            "amazon_search": 1
+          }
+        },
+        "unique_direct_urls_all": 2,
+        "unique_direct_urls_visible": 2,
+        "unique_search_urls_visible": 0
+      },
+      {
+        "group": "part_nl",
+        "label": "11231200612",
+        "path": "/onderdeelnummer/11231200612/",
+        "part_number": "11231200612",
+        "locale": "NL",
+        "status": 200,
+        "bytes": 36098,
+        "model_buyable_count": 0,
+        "model_buyable_parts": [],
+        "search_options_collapsed_blocks": 0,
+        "links_all": {
+          "total": 4,
+          "direct_total": 0,
+          "search_total": 4,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.nl": 3,
+            "amazon.de": 1
+          },
+          "by_type": {
+            "amazon_search": 4
+          }
+        },
+        "links_visible": {
+          "total": 4,
+          "direct_total": 0,
+          "search_total": 4,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.nl": 3,
+            "amazon.de": 1
+          },
+          "by_type": {
+            "amazon_search": 4
+          }
+        },
+        "links_collapsed": {
+          "total": 0,
+          "direct_total": 0,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {},
+          "by_type": {}
+        },
+        "unique_direct_urls_all": 0,
+        "unique_direct_urls_visible": 0,
+        "unique_search_urls_visible": 3
+      },
+      {
+        "group": "part_nl",
+        "label": "11231201612",
+        "path": "/onderdeelnummer/11231201612/",
+        "part_number": "11231201612",
+        "locale": "NL",
+        "status": 200,
+        "bytes": 48993,
+        "model_buyable_count": 0,
+        "model_buyable_parts": [],
+        "search_options_collapsed_blocks": 1,
+        "links_all": {
+          "total": 3,
+          "direct_total": 2,
+          "search_total": 1,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 2,
+            "amazon.nl": 1
+          },
+          "by_type": {
+            "amazon_direct": 2,
+            "amazon_search": 1
+          }
+        },
+        "links_visible": {
+          "total": 2,
+          "direct_total": 2,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 2
+          },
+          "by_type": {
+            "amazon_direct": 2
+          }
+        },
+        "links_collapsed": {
+          "total": 1,
+          "direct_total": 0,
+          "search_total": 1,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.nl": 1
+          },
+          "by_type": {
+            "amazon_search": 1
+          }
+        },
+        "unique_direct_urls_all": 1,
+        "unique_direct_urls_visible": 1,
+        "unique_search_urls_visible": 0
+      },
+      {
+        "group": "part_nl",
+        "label": "11231201613",
+        "path": "/onderdeelnummer/11231201613/",
+        "part_number": "11231201613",
+        "locale": "NL",
+        "status": 200,
+        "bytes": 48984,
+        "model_buyable_count": 0,
+        "model_buyable_parts": [],
+        "search_options_collapsed_blocks": 0,
+        "links_all": {
+          "total": 4,
+          "direct_total": 4,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 2,
+            "amazon.nl": 2
+          },
+          "by_type": {
+            "amazon_direct": 4
+          }
+        },
+        "links_visible": {
+          "total": 4,
+          "direct_total": 4,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 2,
+            "amazon.nl": 2
+          },
+          "by_type": {
+            "amazon_direct": 4
+          }
+        },
+        "links_collapsed": {
+          "total": 0,
+          "direct_total": 0,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {},
+          "by_type": {}
+        },
+        "unique_direct_urls_all": 2,
+        "unique_direct_urls_visible": 2,
+        "unique_search_urls_visible": 0
+      },
+      {
+        "group": "part_nl",
+        "label": "11231401200",
+        "path": "/onderdeelnummer/11231401200/",
+        "part_number": "11231401200",
+        "locale": "NL",
+        "status": 200,
+        "bytes": 5011,
+        "model_buyable_count": 0,
+        "model_buyable_parts": [],
+        "search_options_collapsed_blocks": 0,
+        "links_all": {
+          "total": 0,
+          "direct_total": 0,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {},
+          "by_type": {}
+        },
+        "links_visible": {
+          "total": 0,
+          "direct_total": 0,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {},
+          "by_type": {}
+        },
+        "links_collapsed": {
+          "total": 0,
+          "direct_total": 0,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {},
+          "by_type": {}
+        },
+        "unique_direct_urls_all": 0,
+        "unique_direct_urls_visible": 0,
+        "unique_search_urls_visible": 0
+      },
+      {
+        "group": "part_nl",
+        "label": "00006421223",
+        "path": "/onderdeelnummer/00006421223/",
+        "part_number": "00006421223",
+        "locale": "NL",
+        "status": 200,
+        "bytes": 85747,
+        "model_buyable_count": 0,
+        "model_buyable_parts": [],
+        "search_options_collapsed_blocks": 0,
+        "links_all": {
+          "total": 6,
+          "direct_total": 6,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 2,
+            "amazon.nl": 2,
+            "ebay.nl": 2
+          },
+          "by_type": {
+            "amazon_direct": 4,
+            "ebay_direct": 2
+          }
+        },
+        "links_visible": {
+          "total": 6,
+          "direct_total": 6,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 2,
+            "amazon.nl": 2,
+            "ebay.nl": 2
+          },
+          "by_type": {
+            "amazon_direct": 4,
+            "ebay_direct": 2
+          }
+        },
+        "links_collapsed": {
+          "total": 0,
+          "direct_total": 0,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {},
+          "by_type": {}
+        },
+        "unique_direct_urls_all": 3,
+        "unique_direct_urls_visible": 3,
+        "unique_search_urls_visible": 0
+      },
+      {
+        "group": "part_nl",
+        "label": "42821200611",
+        "path": "/onderdeelnummer/42821200611/",
+        "part_number": "42821200611",
+        "locale": "NL",
+        "status": 200,
+        "bytes": 44953,
+        "model_buyable_count": 0,
+        "model_buyable_parts": [],
+        "search_options_collapsed_blocks": 1,
+        "links_all": {
+          "total": 3,
+          "direct_total": 2,
+          "search_total": 1,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.nl": 2,
+            "amazon.de": 1
+          },
+          "by_type": {
+            "amazon_direct": 2,
+            "amazon_search": 1
+          }
+        },
+        "links_visible": {
+          "total": 2,
+          "direct_total": 2,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.nl": 2
+          },
+          "by_type": {
+            "amazon_direct": 2
+          }
+        },
+        "links_collapsed": {
+          "total": 1,
+          "direct_total": 0,
+          "search_total": 1,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 1
+          },
+          "by_type": {
+            "amazon_search": 1
+          }
+        },
+        "unique_direct_urls_all": 1,
+        "unique_direct_urls_visible": 1,
+        "unique_search_urls_visible": 0
+      }
+    ],
+    "part_de": [
+      {
+        "group": "part_de",
+        "label": "00004007000",
+        "path": "/de/ersatzteil/00004007000/",
+        "part_number": "00004007000",
+        "locale": "DE",
+        "status": 200,
+        "bytes": 59480,
+        "model_buyable_count": 0,
+        "model_buyable_parts": [],
+        "search_options_collapsed_blocks": 1,
+        "links_all": {
+          "total": 2,
+          "direct_total": 1,
+          "search_total": 1,
+          "other_total": 0,
+          "by_marketplace": {
+            "ebay.de": 1,
+            "amazon.de": 1
+          },
+          "by_type": {
+            "ebay_direct": 1,
+            "amazon_search": 1
+          }
+        },
+        "links_visible": {
+          "total": 1,
+          "direct_total": 1,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "ebay.de": 1
+          },
+          "by_type": {
+            "ebay_direct": 1
+          }
+        },
+        "links_collapsed": {
+          "total": 1,
+          "direct_total": 0,
+          "search_total": 1,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 1
+          },
+          "by_type": {
+            "amazon_search": 1
+          }
+        },
+        "unique_direct_urls_all": 1,
+        "unique_direct_urls_visible": 1,
+        "unique_search_urls_visible": 0
+      },
+      {
+        "group": "part_de",
+        "label": "11104007005",
+        "path": "/de/ersatzteil/11104007005/",
+        "part_number": "11104007005",
+        "locale": "DE",
+        "status": 200,
+        "bytes": 82171,
+        "model_buyable_count": 0,
+        "model_buyable_parts": [],
+        "search_options_collapsed_blocks": 0,
+        "links_all": {
+          "total": 2,
+          "direct_total": 0,
+          "search_total": 2,
+          "other_total": 0,
+          "by_marketplace": {
+            "ebay.de": 1,
+            "amazon.de": 1
+          },
+          "by_type": {
+            "ebay_search": 1,
+            "amazon_search": 1
+          }
+        },
+        "links_visible": {
+          "total": 2,
+          "direct_total": 0,
+          "search_total": 2,
+          "other_total": 0,
+          "by_marketplace": {
+            "ebay.de": 1,
+            "amazon.de": 1
+          },
+          "by_type": {
+            "ebay_search": 1,
+            "amazon_search": 1
+          }
+        },
+        "links_collapsed": {
+          "total": 0,
+          "direct_total": 0,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {},
+          "by_type": {}
+        },
+        "unique_direct_urls_all": 0,
+        "unique_direct_urls_visible": 0,
+        "unique_search_urls_visible": 2
+      },
+      {
+        "group": "part_de",
+        "label": "11231200612",
+        "path": "/de/ersatzteil/11231200612/",
+        "part_number": "11231200612",
+        "locale": "DE",
+        "status": 200,
+        "bytes": 18080,
+        "model_buyable_count": 0,
+        "model_buyable_parts": [],
+        "search_options_collapsed_blocks": 0,
+        "links_all": {
+          "total": 2,
+          "direct_total": 0,
+          "search_total": 2,
+          "other_total": 0,
+          "by_marketplace": {
+            "ebay.de": 1,
+            "amazon.de": 1
+          },
+          "by_type": {
+            "ebay_search": 1,
+            "amazon_search": 1
+          }
+        },
+        "links_visible": {
+          "total": 2,
+          "direct_total": 0,
+          "search_total": 2,
+          "other_total": 0,
+          "by_marketplace": {
+            "ebay.de": 1,
+            "amazon.de": 1
+          },
+          "by_type": {
+            "ebay_search": 1,
+            "amazon_search": 1
+          }
+        },
+        "links_collapsed": {
+          "total": 0,
+          "direct_total": 0,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {},
+          "by_type": {}
+        },
+        "unique_direct_urls_all": 0,
+        "unique_direct_urls_visible": 0,
+        "unique_search_urls_visible": 2
+      },
+      {
+        "group": "part_de",
+        "label": "11231201612",
+        "path": "/de/ersatzteil/11231201612/",
+        "part_number": "11231201612",
+        "locale": "DE",
+        "status": 200,
+        "bytes": 22152,
+        "model_buyable_count": 0,
+        "model_buyable_parts": [],
+        "search_options_collapsed_blocks": 1,
+        "links_all": {
+          "total": 2,
+          "direct_total": 1,
+          "search_total": 1,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 1,
+            "ebay.de": 1
+          },
+          "by_type": {
+            "amazon_direct": 1,
+            "ebay_search": 1
+          }
+        },
+        "links_visible": {
+          "total": 1,
+          "direct_total": 1,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 1
+          },
+          "by_type": {
+            "amazon_direct": 1
+          }
+        },
+        "links_collapsed": {
+          "total": 1,
+          "direct_total": 0,
+          "search_total": 1,
+          "other_total": 0,
+          "by_marketplace": {
+            "ebay.de": 1
+          },
+          "by_type": {
+            "ebay_search": 1
+          }
+        },
+        "unique_direct_urls_all": 1,
+        "unique_direct_urls_visible": 1,
+        "unique_search_urls_visible": 0
+      },
+      {
+        "group": "part_de",
+        "label": "11231201613",
+        "path": "/de/ersatzteil/11231201613/",
+        "part_number": "11231201613",
+        "locale": "DE",
+        "status": 200,
+        "bytes": 20168,
+        "model_buyable_count": 0,
+        "model_buyable_parts": [],
+        "search_options_collapsed_blocks": 1,
+        "links_all": {
+          "total": 2,
+          "direct_total": 1,
+          "search_total": 1,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 1,
+            "ebay.de": 1
+          },
+          "by_type": {
+            "amazon_direct": 1,
+            "ebay_search": 1
+          }
+        },
+        "links_visible": {
+          "total": 1,
+          "direct_total": 1,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 1
+          },
+          "by_type": {
+            "amazon_direct": 1
+          }
+        },
+        "links_collapsed": {
+          "total": 1,
+          "direct_total": 0,
+          "search_total": 1,
+          "other_total": 0,
+          "by_marketplace": {
+            "ebay.de": 1
+          },
+          "by_type": {
+            "ebay_search": 1
+          }
+        },
+        "unique_direct_urls_all": 1,
+        "unique_direct_urls_visible": 1,
+        "unique_search_urls_visible": 0
+      },
+      {
+        "group": "part_de",
+        "label": "11231401200",
+        "path": "/de/ersatzteil/11231401200/",
+        "part_number": "11231401200",
+        "locale": "DE",
+        "status": 404,
+        "bytes": 8274,
+        "model_buyable_count": 0,
+        "model_buyable_parts": [],
+        "search_options_collapsed_blocks": 0,
+        "links_all": {
+          "total": 0,
+          "direct_total": 0,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {},
+          "by_type": {}
+        },
+        "links_visible": {
+          "total": 0,
+          "direct_total": 0,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {},
+          "by_type": {}
+        },
+        "links_collapsed": {
+          "total": 0,
+          "direct_total": 0,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {},
+          "by_type": {}
+        },
+        "unique_direct_urls_all": 0,
+        "unique_direct_urls_visible": 0,
+        "unique_search_urls_visible": 0
+      },
+      {
+        "group": "part_de",
+        "label": "00006421223",
+        "path": "/de/ersatzteil/00006421223/",
+        "part_number": "00006421223",
+        "locale": "DE",
+        "status": 200,
+        "bytes": 27592,
+        "model_buyable_count": 0,
+        "model_buyable_parts": [],
+        "search_options_collapsed_blocks": 0,
+        "links_all": {
+          "total": 2,
+          "direct_total": 2,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 1,
+            "ebay.de": 1
+          },
+          "by_type": {
+            "amazon_direct": 1,
+            "ebay_direct": 1
+          }
+        },
+        "links_visible": {
+          "total": 2,
+          "direct_total": 2,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 1,
+            "ebay.de": 1
+          },
+          "by_type": {
+            "amazon_direct": 1,
+            "ebay_direct": 1
+          }
+        },
+        "links_collapsed": {
+          "total": 0,
+          "direct_total": 0,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {},
+          "by_type": {}
+        },
+        "unique_direct_urls_all": 2,
+        "unique_direct_urls_visible": 2,
+        "unique_search_urls_visible": 0
+      },
+      {
+        "group": "part_de",
+        "label": "42821200611",
+        "path": "/de/ersatzteil/42821200611/",
+        "part_number": "42821200611",
+        "locale": "DE",
+        "status": 200,
+        "bytes": 19858,
+        "model_buyable_count": 0,
+        "model_buyable_parts": [],
+        "search_options_collapsed_blocks": 1,
+        "links_all": {
+          "total": 2,
+          "direct_total": 1,
+          "search_total": 1,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 1,
+            "ebay.de": 1
+          },
+          "by_type": {
+            "amazon_direct": 1,
+            "ebay_search": 1
+          }
+        },
+        "links_visible": {
+          "total": 1,
+          "direct_total": 1,
+          "search_total": 0,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.de": 1
+          },
+          "by_type": {
+            "amazon_direct": 1
+          }
+        },
+        "links_collapsed": {
+          "total": 1,
+          "direct_total": 0,
+          "search_total": 1,
+          "other_total": 0,
+          "by_marketplace": {
+            "ebay.de": 1
+          },
+          "by_type": {
+            "ebay_search": 1
+          }
+        },
+        "unique_direct_urls_all": 1,
+        "unique_direct_urls_visible": 1,
+        "unique_search_urls_visible": 0
+      }
+    ],
+    "discovery_nl": [
+      {
+        "group": "discovery_nl",
+        "label": "bougie",
+        "path": "/onderdelen/?q=bougie",
+        "query": "bougie",
+        "locale": "NL",
+        "status": 200,
+        "bytes": 343534,
+        "model_buyable_count": 0,
+        "model_buyable_parts": [],
+        "search_options_collapsed_blocks": 16,
+        "links_all": {
+          "total": 124,
+          "direct_total": 40,
+          "search_total": 84,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.nl": 58,
+            "ebay.nl": 56,
+            "amazon.de": 4,
+            "ebay.de": 6
+          },
+          "by_type": {
+            "amazon_search": 48,
+            "ebay_search": 36,
+            "ebay_direct": 26,
+            "amazon_direct": 14
+          }
+        },
+        "links_visible": {
+          "total": 108,
+          "direct_total": 40,
+          "search_total": 68,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.nl": 44,
+            "ebay.nl": 54,
+            "amazon.de": 4,
+            "ebay.de": 6
+          },
+          "by_type": {
+            "amazon_search": 34,
+            "ebay_search": 34,
+            "ebay_direct": 26,
+            "amazon_direct": 14
+          }
+        },
+        "links_collapsed": {
+          "total": 16,
+          "direct_total": 0,
+          "search_total": 16,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.nl": 14,
+            "ebay.nl": 2
+          },
+          "by_type": {
+            "amazon_search": 14,
+            "ebay_search": 2
+          }
+        },
+        "unique_direct_urls_all": 20,
+        "unique_direct_urls_visible": 20,
+        "unique_search_urls_visible": 34
+      },
+      {
+        "group": "discovery_nl",
+        "label": "luchtfilter",
+        "path": "/onderdelen/?q=luchtfilter",
+        "query": "luchtfilter",
+        "locale": "NL",
+        "status": 200,
+        "bytes": 364120,
+        "model_buyable_count": 0,
+        "model_buyable_parts": [],
+        "search_options_collapsed_blocks": 50,
+        "links_all": {
+          "total": 130,
+          "direct_total": 76,
+          "search_total": 54,
+          "other_total": 0,
+          "by_marketplace": {
+            "ebay.de": 10,
+            "amazon.nl": 56,
+            "ebay.nl": 52,
+            "amazon.de": 12
+          },
+          "by_type": {
+            "ebay_direct": 46,
+            "amazon_search": 38,
+            "amazon_direct": 30,
+            "ebay_search": 16
+          }
+        },
+        "links_visible": {
+          "total": 80,
+          "direct_total": 76,
+          "search_total": 4,
+          "other_total": 0,
+          "by_marketplace": {
+            "ebay.de": 10,
+            "ebay.nl": 38,
+            "amazon.nl": 20,
+            "amazon.de": 12
+          },
+          "by_type": {
+            "ebay_direct": 46,
+            "amazon_direct": 30,
+            "amazon_search": 2,
+            "ebay_search": 2
+          }
+        },
+        "links_collapsed": {
+          "total": 50,
+          "direct_total": 0,
+          "search_total": 50,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.nl": 36,
+            "ebay.nl": 14
+          },
+          "by_type": {
+            "amazon_search": 36,
+            "ebay_search": 14
+          }
+        },
+        "unique_direct_urls_all": 38,
+        "unique_direct_urls_visible": 38,
+        "unique_search_urls_visible": 2
+      },
+      {
+        "group": "discovery_nl",
+        "label": "kettingwiel",
+        "path": "/onderdelen/?q=kettingwiel",
+        "query": "kettingwiel",
+        "locale": "NL",
+        "status": 200,
+        "bytes": 366689,
+        "model_buyable_count": 0,
+        "model_buyable_parts": [],
+        "search_options_collapsed_blocks": 36,
+        "links_all": {
+          "total": 136,
+          "direct_total": 68,
+          "search_total": 68,
+          "other_total": 0,
+          "by_marketplace": {
+            "ebay.de": 10,
+            "amazon.nl": 56,
+            "amazon.de": 16,
+            "ebay.nl": 54
+          },
+          "by_type": {
+            "ebay_direct": 34,
+            "amazon_search": 38,
+            "amazon_direct": 34,
+            "ebay_search": 30
+          }
+        },
+        "links_visible": {
+          "total": 100,
+          "direct_total": 68,
+          "search_total": 32,
+          "other_total": 0,
+          "by_marketplace": {
+            "ebay.de": 10,
+            "amazon.nl": 34,
+            "amazon.de": 16,
+            "ebay.nl": 40
+          },
+          "by_type": {
+            "ebay_direct": 34,
+            "amazon_direct": 34,
+            "amazon_search": 16,
+            "ebay_search": 16
+          }
+        },
+        "links_collapsed": {
+          "total": 36,
+          "direct_total": 0,
+          "search_total": 36,
+          "other_total": 0,
+          "by_marketplace": {
+            "amazon.nl": 22,
+            "ebay.nl": 14
+          },
+          "by_type": {
+            "amazon_search": 22,
+            "ebay_search": 14
+          }
+        },
+        "unique_direct_urls_all": 34,
+        "unique_direct_urls_visible": 34,
+        "unique_search_urls_visible": 16
+      }
+    ]
+  },
+  "historical_click_data": {
+    "generated_at": "2026-12-16T23:09:53.328Z",
+    "source": "sqlite_analytics_events:affiliate_click",
+    "event_filter": {
+      "event_type": "affiliate_click",
+      "is_test_excluded": true,
+      "automation_excluded": true
+    },
+    "clicks": {
+      "today": 2,
+      "last_7d": 40,
+      "last_30d": 88,
+      "all_time": 2878
+    },
+    "by_provider": {
+      "amazon": 2852,
+      "ebay": 26,
+      "other": 0
+    },
+    "by_marketplace": {
+      "amazon.nl": 2820,
+      "amazon.de": 32,
+      "ebay.nl": 22,
+      "ebay.de": 4
+    },
+    "by_marketplace_group": {
+      "amazon_nl": 2820,
+      "amazon_de": 32,
+      "ebay": 26,
+      "other": 0
+    },
+    "by_page_type": {
+      "part_detail": 35,
+      "repair": 0,
+      "search": 2843
+    },
+    "top_models": [
+      {
+        "model": "br_500",
+        "clicks": 146
+      },
+      {
+        "model": "017",
+        "clicks": 138
+      },
+      {
+        "model": "044",
+        "clicks": 138
+      },
+      {
+        "model": "009",
+        "clicks": 136
+      },
+      {
+        "model": "024",
+        "clicks": 128
+      },
+      {
+        "model": "ts_410",
+        "clicks": 119
+      },
+      {
+        "model": "ms_231",
+        "clicks": 99
+      },
+      {
+        "model": "034",
+        "clicks": 83
+      },
+      {
+        "model": "bg_56",
+        "clicks": 75
+      },
+      {
+        "model": "bt_120",
+        "clicks": 71
+      }
+    ],
+    "traffic_vs_clicks_vs_sales": {
+      "organic_visits": {
+        "measurable": false,
+        "value": null,
+        "status": "NOT_MEASURED_NO_GA4_GSC_SESSIONS",
+        "note": "Geen gekoppelde GA4/GSC-sessietelling voor organische bezoekers; eerste-partij paginaweergaven zijn niet als organisch te scheiden."
+      },
+      "affiliate_clicks": 2878,
+      "confirmed_sales": null,
+      "confirmed_commission_eur": null
+    },
+    "click_rate_per_100_organic_visits": {
+      "measurable": false,
+      "value_per_100_organic_visits": null,
+      "status": "NOT_MEASURABLE_NO_COMPARABLE_ORGANIC_VISITS",
+      "basis": null,
+      "reason": "Er zijn geen vergelijkbare Google-organische bezoekcijfers per pagina beschikbaar (geen GA4/GSC-landingspagina-sessies). Eigen paginaweergaven zijn geen organische bezoekerssessies en worden daarom niet gebruikt."
+    },
+    "destination_analysis": {
+      "total_real_clicks": 2878,
+      "by_destination": {
+        "amazon_direct_product": 62,
+        "amazon_search_link": 2790,
+        "ebay_direct_product": 20,
+        "ebay_search_link": 6,
+        "other_affiliate": 0,
+        "not_classifiable": 0
+      },
+      "by_destination_reliability": {
+        "DESTINATION_URL": 2878,
+        "RECORDED_LINK_TYPE": 0,
+        "UNCLASSIFIABLE": 0
+      },
+      "by_page_type_and_destination": {
+        "search": {
+          "amazon_direct_product": 55,
+          "amazon_search_link": 2768,
+          "ebay_direct_product": 14,
+          "ebay_search_link": 6,
+          "other_affiliate": 0,
+          "not_classifiable": 0
+        },
+        "part_detail": {
+          "amazon_direct_product": 7,
+          "amazon_search_link": 22,
+          "ebay_direct_product": 6,
+          "ebay_search_link": 0,
+          "other_affiliate": 0,
+          "not_classifiable": 0
+        },
+        "repair": {
+          "amazon_direct_product": 0,
+          "amazon_search_link": 0,
+          "ebay_direct_product": 0,
+          "ebay_search_link": 0,
+          "other_affiliate": 0,
+          "not_classifiable": 0
+        }
+      },
+      "summary": {
+        "direct_product_clicks": 82,
+        "amazon_direct_product_clicks": 62,
+        "ebay_direct_product_clicks": 20,
+        "dynamic_search_link_clicks": 2796,
+        "amazon_search_link_clicks": 2790,
+        "ebay_search_link_clicks": 6,
+        "other_affiliate_clicks": 0,
+        "not_classifiable_clicks": 0,
+        "search_result_page_clicks": 2843,
+        "search_result_page_direct_product_clicks": 69,
+        "search_result_page_dynamic_search_clicks": 2774,
+        "part_detail_page_clicks": 35,
+        "part_detail_page_direct_product_clicks": 13,
+        "part_detail_page_dynamic_search_clicks": 22
+      },
+      "field_availability": {
+        "click_date": 2878,
+        "destination_url": 2878,
+        "recorded_link_type_or_offer_type": 2878,
+        "provider": 2878,
+        "marketplace": 2878,
+        "page_path_or_page_type": 2878,
+        "part_number": 2878,
+        "model": 2619,
+        "placement_new_field": 0,
+        "page_type_new_field": 0,
+        "offer_id_stored": 82,
+        "search_term_from_destination_url": 2796
+      },
+      "missing_data": {
+        "destination_url_missing": 0,
+        "search_term_missing_on_search_link_clicks": 0,
+        "search_term_rejected_as_unsafe": 0,
+        "part_number_missing": 0,
+        "model_missing": 259,
+        "not_classifiable": 0
+      },
+      "top_search_destination_terms": [
+        {
+          "term": "stihl 00003503504",
+          "clicks": 4,
+          "part_numbers": [
+            "00003503504"
+          ],
+          "marketplaces": {
+            "amazon.nl": 4
+          },
+          "providers": {
+            "amazon": 4
+          },
+          "page_types": {
+            "part_detail": 3,
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 1141 120 1602 luchtfilter",
+          "clicks": 4,
+          "part_numbers": [
+            "11411201602"
+          ],
+          "marketplaces": {
+            "amazon.nl": 4
+          },
+          "providers": {
+            "amazon": 4
+          },
+          "page_types": {
+            "search": 4
+          }
+        },
+        {
+          "term": "stihl 00009302802",
+          "clicks": 3,
+          "part_numbers": [
+            "00009302802"
+          ],
+          "marketplaces": {
+            "amazon.nl": 3
+          },
+          "providers": {
+            "amazon": 3
+          },
+          "page_types": {
+            "part_detail": 2,
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 4282 120 0611",
+          "clicks": 3,
+          "part_numbers": [
+            "42821200611"
+          ],
+          "marketplaces": {
+            "amazon.nl": 3
+          },
+          "providers": {
+            "amazon": 3
+          },
+          "page_types": {
+            "part_detail": 2,
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 997 5515",
+          "clicks": 2,
+          "part_numbers": [
+            "00009975515"
+          ],
+          "marketplaces": {
+            "amazon.nl": 2
+          },
+          "providers": {
+            "amazon": 2
+          },
+          "page_types": {
+            "part_detail": 1,
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 00003503500",
+          "clicks": 2,
+          "part_numbers": [
+            "00003503500"
+          ],
+          "marketplaces": {
+            "amazon.nl": 2
+          },
+          "providers": {
+            "amazon": 2
+          },
+          "page_types": {
+            "part_detail": 1,
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 11231602050",
+          "clicks": 2,
+          "part_numbers": [
+            "11231602050"
+          ],
+          "marketplaces": {
+            "amazon.nl": 2
+          },
+          "providers": {
+            "amazon": 2
+          },
+          "page_types": {
+            "search": 2
+          }
+        },
+        {
+          "term": "stihl 1125 140 0607",
+          "clicks": 2,
+          "part_numbers": [
+            "11251400607"
+          ],
+          "marketplaces": {
+            "amazon.nl": 2
+          },
+          "providers": {
+            "amazon": 2
+          },
+          "page_types": {
+            "part_detail": 1,
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 11251290500",
+          "clicks": 2,
+          "part_numbers": [
+            "11251290500"
+          ],
+          "marketplaces": {
+            "amazon.nl": 2
+          },
+          "providers": {
+            "amazon": 2
+          },
+          "page_types": {
+            "search": 2
+          }
+        },
+        {
+          "term": "stihl 1140 007 4101 onderhoudsset hd2",
+          "clicks": 2,
+          "part_numbers": [
+            "11400074101"
+          ],
+          "marketplaces": {
+            "ebay.nl": 2
+          },
+          "providers": {
+            "ebay": 2
+          },
+          "page_types": {
+            "search": 2
+          }
+        },
+        {
+          "term": "stihl 41801200619",
+          "clicks": 2,
+          "part_numbers": [
+            "41801200619"
+          ],
+          "marketplaces": {
+            "amazon.nl": 2
+          },
+          "providers": {
+            "amazon": 2
+          },
+          "page_types": {
+            "search": 2
+          }
+        },
+        {
+          "term": "stihl 42411214702",
+          "clicks": 2,
+          "part_numbers": [
+            "42411214702"
+          ],
+          "marketplaces": {
+            "amazon.nl": 2
+          },
+          "providers": {
+            "amazon": 2
+          },
+          "page_types": {
+            "search": 2
+          }
+        },
+        {
+          "term": "stihl 42417004118",
+          "clicks": 2,
+          "part_numbers": [
+            "42417004118"
+          ],
+          "marketplaces": {
+            "amazon.nl": 2
+          },
+          "providers": {
+            "amazon": 2
+          },
+          "page_types": {
+            "search": 2
+          }
+        },
+        {
+          "term": "stihl 4282 007 1010",
+          "clicks": 2,
+          "part_numbers": [
+            "42820071010"
+          ],
+          "marketplaces": {
+            "amazon.nl": 2
+          },
+          "providers": {
+            "amazon": 2
+          },
+          "page_types": {
+            "part_detail": 1,
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 4282 020 0203",
+          "clicks": 2,
+          "part_numbers": [
+            "42820200203"
+          ],
+          "marketplaces": {
+            "amazon.nl": 2
+          },
+          "providers": {
+            "amazon": 2
+          },
+          "page_types": {
+            "part_detail": 1,
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 4282 120 0613",
+          "clicks": 2,
+          "part_numbers": [
+            "42821200613"
+          ],
+          "marketplaces": {
+            "amazon.nl": 2
+          },
+          "providers": {
+            "amazon": 2
+          },
+          "page_types": {
+            "part_detail": 1,
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 42821900303",
+          "clicks": 2,
+          "part_numbers": [
+            "42821900303"
+          ],
+          "marketplaces": {
+            "amazon.nl": 2
+          },
+          "providers": {
+            "amazon": 2
+          },
+          "page_types": {
+            "part_detail": 1,
+            "search": 1
+          }
+        },
+        {
+          "term": "1130 967 1500",
+          "clicks": 1,
+          "part_numbers": [
+            "11309671500"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "part_detail": 1
+          }
+        },
+        {
+          "term": "stihl 0000 007 1300",
+          "clicks": 1,
+          "part_numbers": [
+            "00000071300"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 121 2704",
+          "clicks": 1,
+          "part_numbers": [
+            "00001212704"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 121 4700",
+          "clicks": 1,
+          "part_numbers": [
+            "00001214700"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 124 0800",
+          "clicks": 1,
+          "part_numbers": [
+            "00001240800"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 141 0300",
+          "clicks": 1,
+          "part_numbers": [
+            "00001410300"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 141 0601",
+          "clicks": 1,
+          "part_numbers": [
+            "00001410601"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 190 3400",
+          "clicks": 1,
+          "part_numbers": [
+            "00001903400"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 190 3404",
+          "clicks": 1,
+          "part_numbers": [
+            "00001903404"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 195 8200",
+          "clicks": 1,
+          "part_numbers": [
+            "00001958200"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 350 0520",
+          "clicks": 1,
+          "part_numbers": [
+            "00003500520"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 350 0533",
+          "clicks": 1,
+          "part_numbers": [
+            "00003500533"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 350 0542",
+          "clicks": 1,
+          "part_numbers": [
+            "00003500542"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 350 0546",
+          "clicks": 1,
+          "part_numbers": [
+            "00003500546"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 350 0564",
+          "clicks": 1,
+          "part_numbers": [
+            "00003500564"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 350 0900",
+          "clicks": 1,
+          "part_numbers": [
+            "00003500900"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 350 3518",
+          "clicks": 1,
+          "part_numbers": [
+            "00003503518"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 350 5800",
+          "clicks": 1,
+          "part_numbers": [
+            "00003505800"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 351 3201",
+          "clicks": 1,
+          "part_numbers": [
+            "00003513201"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 353 0600",
+          "clicks": 1,
+          "part_numbers": [
+            "00003530600"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 353 0800",
+          "clicks": 1,
+          "part_numbers": [
+            "00003530800"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 359 1203",
+          "clicks": 1,
+          "part_numbers": [
+            "00003591203"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 359 1207",
+          "clicks": 1,
+          "part_numbers": [
+            "00003591207"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 400 7000",
+          "clicks": 1,
+          "part_numbers": [
+            "00004007000"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 400 7011",
+          "clicks": 1,
+          "part_numbers": [
+            "00004007011"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 400 7026",
+          "clicks": 1,
+          "part_numbers": [
+            "00004007026"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 405 1007",
+          "clicks": 1,
+          "part_numbers": [
+            "00004051007"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 430 9900",
+          "clicks": 1,
+          "part_numbers": [
+            "00004309900"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 491 0100",
+          "clicks": 1,
+          "part_numbers": [
+            "00004910100"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 642 1239",
+          "clicks": 1,
+          "part_numbers": [
+            "00006421239"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 642 1240",
+          "clicks": 1,
+          "part_numbers": [
+            "00006421240"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 656 7700",
+          "clicks": 1,
+          "part_numbers": [
+            "00006567700"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        },
+        {
+          "term": "stihl 0000 660 0850",
+          "clicks": 1,
+          "part_numbers": [
+            "00006600850"
+          ],
+          "marketplaces": {
+            "amazon.nl": 1
+          },
+          "providers": {
+            "amazon": 1
+          },
+          "page_types": {
+            "search": 1
+          }
+        }
+      ],
+      "notes": [
+        "De bestemmings-URL is leidend wanneer die is opgeslagen; anders alleen expliciet opgeslagen link_type/offer_type.",
+        "Een klik op een Amazon- of eBay-zoeklink is een zoekbestemming en geen directe productkooplink.",
+        "Zoektermen komen uitsluitend uit de opgeslagen bestemmings-URL; ontbrekende historische zoektermen worden niet verzonnen.",
+        "Een klik is geen verkoop."
+      ]
+    }
+  }
+}
