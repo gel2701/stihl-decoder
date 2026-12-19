@@ -196,7 +196,15 @@ export function renderMultiMarketplaceButtonsHtml(multiOffer, ctx = {}) {
   let secondaryHtml = '';
   if (extraSearch.length > 0) {
     const extraSearchHtml = `<div class="flex flex-wrap items-center ${alignClass} gap-1.5" data-offer-group="search">${extraSearch.map((o, idx) => renderSingleButton(o, ctx, 'search-secondary', extraSearchBase + idx + 1)).join('')}</div>`;
-    secondaryHtml = extraSearchHtml;
+    if (hasDirect) {
+      // Direct buy buttons stay visible above the fold. Search fallbacks for a
+      // marketplace without a verified direct offer stay available, but are
+      // collapsed so they do not compete with the direct purchase route.
+      const moreLabel = `${localeText.moreSearch} (+${extraSearch.length})`;
+      secondaryHtml = `<details class="w-full sm:w-auto" data-search-options="collapsed"><summary class="cursor-pointer select-none list-none inline-flex items-center min-h-[44px] px-1 text-2xs text-gray-400 hover:text-gray-200 font-semibold">🔍 ${escapeAttr(moreLabel)}</summary><div class="pt-1.5">${extraSearchHtml}</div></details>`;
+    } else {
+      secondaryHtml = extraSearchHtml;
+    }
   }
 
   // Phase 118: extra verified buy options stay reachable as compact links.

@@ -750,6 +750,26 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
             el.dataset.clickedRecently = '1';
             setTimeout(function() { el.dataset.clickedRecently = '0'; }, 1200);
           }
+          // Phase 105: geautomatiseerde browsers, crawlers en verborgen pagina's
+          // worden nooit als commerciële klik geregistreerd. De klik gaat gewoon
+          // door naar de marketplace; alleen de meting wordt als test gemarkeerd.
+          var automated = false;
+          var visibilityState = 'visible';
+          var automationReason = null;
+          try {
+            visibilityState = (typeof document !== 'undefined' && document && document.visibilityState) ? document.visibilityState : 'visible';
+            if (typeof navigator !== 'undefined' && navigator && navigator.webdriver === true) {
+              automationReason = 'WEBDRIVER_FLAG';
+            } else if (typeof navigator !== 'undefined' && navigator && /playwright|puppeteer|headlesschrome|headless firefox|lighthouse|internal-test|selenium|webdriverio/i.test(navigator.userAgent || '')) {
+              automationReason = 'AUTOMATION_USER_AGENT';
+            } else if (visibilityState === 'hidden' || (typeof document !== 'undefined' && document && document.hidden === true)) {
+              visibilityState = 'hidden';
+              automationReason = 'HIDDEN_PAGE';
+            }
+            automated = automationReason !== null;
+          } catch (e) {
+            automated = false;
+          }
           var offerReference = null;
           try {
             var hrefValue = el && typeof el.href === 'string' ? el.href : '';
@@ -765,7 +785,7 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
           } catch (e) {
             offerReference = null;
           }
-          var isTest = window.location.search.indexOf('test=1') !== -1 || Boolean(data && data.is_test);
+          var isTest = automated || window.location.search.indexOf('test=1') !== -1 || Boolean(data && data.is_test);
           var offerPosition = (data && data.offer_position != null) ? Number(data.offer_position) : null;
           var linkType = (data && data.link_type) || ((data && data.offer_type === 'SEARCH_LINK') ? ('SEARCH_' + 'FALLBACK') : 'DIRECT_OFFER');
           var isGenuineOem = (data && typeof data.is_genuine_oem === 'boolean') ? data.is_genuine_oem : (data && data.condition === 'ORIGINAL' ? true : null);
@@ -797,9 +817,11 @@ export function renderPartsDiscoveryPageHtml(query = '', database = {}, baseUrl 
             placement: (data && data.placement) || 'listing',
             product_class: productClass,
             page_type: pageType,
+            visibility_state: visibilityState,
+            automation_reason: automationReason,
             is_test: isTest ? 1 : 0
           });
-          if (window.__stihlTestMode !== true && typeof window.gtag === 'function') {
+          if (!isTest && window.__stihlTestMode !== true && typeof window.gtag === 'function') {
             window.gtag('event', 'affiliate_click', {
               ...(window.stihlAffiliateEventParams ? window.stihlAffiliateEventParams(data, el) : {}),
               event_category: 'commercial_outbound',

@@ -263,7 +263,27 @@
           el.dataset.clickedRecently = '1';
           setTimeout(function() { el.dataset.clickedRecently = '0'; }, 1200);
         }
-        var isTest = window.location.search.indexOf('test=1') !== -1 || Boolean(data && data.is_test);
+        // Phase 105: geautomatiseerde browsers, crawlers en verborgen pagina's
+        // worden nooit als commerciële klik geregistreerd. De klik gaat gewoon
+        // door naar de marketplace; alleen de meting wordt als test gemarkeerd.
+        var automated = false;
+        var visibilityState = 'visible';
+        var automationReason = null;
+        try {
+          visibilityState = (typeof document !== 'undefined' && document && document.visibilityState) ? document.visibilityState : 'visible';
+          if (typeof navigator !== 'undefined' && navigator && navigator.webdriver === true) {
+            automationReason = 'WEBDRIVER_FLAG';
+          } else if (typeof navigator !== 'undefined' && navigator && /playwright|puppeteer|headlesschrome|headless firefox|lighthouse|internal-test|selenium|webdriverio/i.test(navigator.userAgent || '')) {
+            automationReason = 'AUTOMATION_USER_AGENT';
+          } else if (visibilityState === 'hidden' || (typeof document !== 'undefined' && document && document.hidden === true)) {
+            visibilityState = 'hidden';
+            automationReason = 'HIDDEN_PAGE';
+          }
+          automated = automationReason !== null;
+        } catch (e) {
+          automated = false;
+        }
+        var isTest = automated || window.location.search.indexOf('test=1') !== -1 || Boolean(data && data.is_test);
         var isMobile = /mobile|android|iphone|ipad|ipod|blackberry|opera mini|iemobile/i.test(navigator.userAgent || '');
         var deviceType = isMobile ? 'mobile' : 'desktop';
         var placement = (data && data.placement) || ((data && data.product_verified) ? 'verified_product_card' : 'guide_content');
@@ -316,9 +336,11 @@
           page_type: clickFields.page_type,
           device_type: deviceType,
           is_mobile: isMobile,
+          visibility_state: visibilityState,
+          automation_reason: automationReason,
           is_test: isTest ? 1 : 0
         });
-        if (!testMode && typeof window.gtag === 'function') {
+        if (!isTest && !testMode && typeof window.gtag === 'function') {
           window.gtag('event', 'affiliate_click', {
             event_category: 'commercial_outbound',
             provider: clickFields.provider || (data && data.provider) || 'amazon',
