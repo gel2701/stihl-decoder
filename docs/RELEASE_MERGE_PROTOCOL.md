@@ -101,3 +101,5 @@ Om dubbele CI-runs en onnodige lokale volledige testsuites (181 suites / volledi
 
 Elke release noteert: PR-nummer, head-SHA vóór merge, squash-SHA op `main`,
 uitkomst van de productiecontrole en de eerstvolgende PR die `HEAD` wordt.
+
+- 2026-12-19 00:49Z — PR #447 (Affiliate click recovery), head `97a6bb5476101caa9123bd4e9a32b9172cd3e58b`, squash `aced3a04c9a62469b19e94ded69e1f5ed16807e2`; CI 10/10 groen; productiecontrole na Render-deploy loopt.
