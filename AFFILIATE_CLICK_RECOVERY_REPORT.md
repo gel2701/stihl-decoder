@@ -8,6 +8,7 @@
 **Productiecommit:** `2c6bc1cbcfdd3de98cf029db050302d1d34d4b35` (bevat squash `aced3a04`; `/api/version` bevestigd op 19 december 2026 om 01:20Z)  
 **Productie-audit:** `output/affiliate_click_recovery/after.json`, gegenereerd 19 december 2026 om 01:20:30Z, `affiliate_links_opened: false`  
 **Nulmeting:** `output/affiliate_click_recovery/baseline_before.json` (productiecommit `a61fa914da11fc1dc0c0fcdbed812d52759e7560`)
+**Latere productiecontrole:** 19 december 2026 om 23:29Z op `/api/version` commit `784d10764bb3037d508f40279e430d8e286e2fc2`; audit `affiliate_links_opened: false`, 38 van de 39 geauditeerde URL's HTTP 200 en 1 URL HTTP 404 (zie E.2).
 
 ---
 
@@ -184,10 +185,10 @@ Klikken per pagina-type en bestemming (historisch): `search` 55 Amazon direct + 
 
 ### E.2 Productiecontroles na deploy
 
-- **Audit:** 39/39 pagina's HTTP 200; `production_version.commit` = `2c6bc1cb...`; `affiliate_links_opened: false`.
+- **Audit:** 38 van de 39 geauditeerde URL's HTTP 200; 1 URL geeft HTTP 404: `/de/ersatzteil/11231401200/`. Dit onderdeelnummer staat niet in de canonieke catalogus van 18.480 onderdelen; de NL-route geeft daar een `noindex`-pagina zonder aanbod. De audit telt deze URL mee als pagina met 0 kooplinks. `production_version.commit` = `2c6bc1cb...` bij de eerste audit en `784d1076...` bij de hercontrole op 19 december 2026 om 23:29Z; `affiliate_links_opened: false`.
 - **`/onderdeelnummer/00004007000/`:** HTTP 200; geen zichtbare `Zoek dit onderdeel op Amazon.nl`; `<details data-search-options="collapsed">` aanwezig met `Meer zoekopties (+1)`; Amazon.de-fallback staat binnen het ingeklapte blok.
-- **`/de/kettingzagen/ms-170/`:** 4 ingeklapte zoekoptieblokken; 0 zichtbare `amazon.de/s?`-links; kooproute bevat onderhoudsonderdelen `11300074100`, `11300074101`, `11300074103`, `11300071061`, `11104007005`, `11231957200`.
-- **`/onderdelen/?q=luchtfilter`:** 50 ingeklapte zoekoptieblokken; 184 directe links en 104 zichtbare zoeklinks, 102 ingeklapte zoeklinks.
+- **`/de/kettingzagen/ms-170/`:** 4 ingeklapte zoekoptieblokken; 0 zichtbare `amazon.de/s?`-links; kooproute bevat onderhoudsonderdelen `11300074100`, `11300074101`, `11300074103`, `11300071061`, `11231957200`, `11300802110`.
+- **`/onderdelen/?q=luchtfilter`:** 50 ingeklapte zoekoptieblokken; 76 directe links, 4 zichtbare zoeklinks en 50 ingeklapte zoeklinks. Over de drie discovery-zoekopdrachten samen: 184 directe links, 104 zichtbare zoeklinks en 102 ingeklapte zoeklinks (zie D.2).
 - **Coverage:** identiek aan vóór (7.775 uniek; NL 7.631; DE 3.916; beide 3.772; alleen NL 3.859; alleen DE 144; Amazon 2.180; eBay 6.309; 17.527 ACTIVE-aanbiedingen; 7.775 onderdelen met enige ACTIVE-aanbieding).
 
 ### E.3 Openstaande blokkades en aandachtspunten
