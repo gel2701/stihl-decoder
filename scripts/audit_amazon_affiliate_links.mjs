@@ -140,6 +140,7 @@ const EXCLUDE_FILES = new Set([
   'scripts/audit_amazon_affiliate_links.mjs',
   'scripts/generate_phase59c_pilot.mjs',
   'scripts/generate_phase59d_activation.mjs',
+  'tests/affiliate_click_recovery.test.js',
   'data/affiliate/amazon_part_offers.json'
 ]);
 
