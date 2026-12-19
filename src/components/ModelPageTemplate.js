@@ -19,6 +19,7 @@ import { buildRepairSymptomDiagnostics, renderRepairSymptomSectionHtml, getPartO
 import { getRepairAuthorityEntriesForModel } from '../repair/RepairAuthorityCatalog.js';
 import { consolidateOffersForDisplay, getPartAffiliateOffers } from '../search/IntelligentPartsSearchEngine.js';
 import { renderMultiMarketplaceButtonsHtml } from './MarketplaceButtons.js';
+import { prioritizeMaintenanceParts } from '../parts/MaintenancePartPriority.js';
 import { partitionOffersForMarket, sortOffersForMarket, validateMarketAffiliateUrl } from '../affiliate/MarketContext.js';
 import { PartNameNormalizer } from '../parts/PartNameNormalizer.js';
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
@@ -69,36 +70,36 @@ const NL_MODEL_BUY_SCAN_LIMIT = 60;
 
 function collectNlBuyableParts(modelSections = [], modelName = '', limit = NL_MODEL_BUY_LIMIT) {
   const rows = [];
-  const seenPn = new Set();
   let scanned = 0;
+  // Maintenance parts (spark plugs, filters, carburettors, starters, service
+  // kits) are tried first so the model buy route shows purchase-relevant parts.
+  // The scan stops after the existing bounded number of offer lookups.
+  const candidates = prioritizeMaintenanceParts(modelSections.flatMap(section => section.parts || []));
 
-  for (const section of modelSections) {
-    for (const part of section.parts || []) {
-      if (rows.length >= limit || scanned >= NL_MODEL_BUY_SCAN_LIMIT) return rows;
-      const pn = part?.part_number;
-      if (!pn || seenPn.has(pn)) continue;
-      scanned += 1;
-      const multi = getPartAffiliateOffers(pn, part.part_name || '', { market: 'NL' });
-      const candidates = Array.isArray(multi?.direct_offers) ? multi.direct_offers : [];
-      const nlValid = candidates.filter(o => o && o.url && validateMarketAffiliateUrl(o.url, 'NL').valid);
-      const nlDirect = sortOffersForMarket(partitionOffersForMarket(nlValid, 'NL').direct_offers, 'NL');
-      if (nlDirect.length === 0) continue;
+  for (const part of candidates) {
+    if (rows.length >= limit || scanned >= NL_MODEL_BUY_SCAN_LIMIT) return rows;
+    const pn = part?.part_number;
+    if (!pn) continue;
+    scanned += 1;
+    const multi = getPartAffiliateOffers(pn, part.part_name || '', { market: 'NL' });
+    const directCandidates = Array.isArray(multi?.direct_offers) ? multi.direct_offers : [];
+    const nlValid = directCandidates.filter(o => o && o.url && validateMarketAffiliateUrl(o.url, 'NL').valid);
+    const nlDirect = sortOffersForMarket(partitionOffersForMarket(nlValid, 'NL').direct_offers, 'NL');
+    if (nlDirect.length === 0) continue;
 
-      seenPn.add(pn);
-      const badge = getPartOriginBadge({ part_name: part.part_name, available_offers: nlDirect }, 'nl-NL');
-      const buttonsHtml = renderMultiMarketplaceButtonsHtml(
-        { direct_offers: nlDirect, search_offers: [] },
-        { locale: 'nl-NL', partNumber: pn, compact: true, sectionContext: 'model_buyable', modelContext: modelName }
-      );
-      if (!buttonsHtml) continue;
-      rows.push({
-        partNumber: pn,
-        partNumberDisplay: PartNameNormalizer?.formatPartNumber ? PartNameNormalizer.formatPartNumber(pn) : pn,
-        partName: part.part_name || pn,
-        badge,
-        buttonsHtml
-      });
-    }
+    const badge = getPartOriginBadge({ part_name: part.part_name, available_offers: nlDirect }, 'nl-NL');
+    const buttonsHtml = renderMultiMarketplaceButtonsHtml(
+      { direct_offers: nlDirect, search_offers: [] },
+      { locale: 'nl-NL', partNumber: pn, compact: true, sectionContext: 'model_buyable', modelContext: modelName }
+    );
+    if (!buttonsHtml) continue;
+    rows.push({
+      partNumber: pn,
+      partNumberDisplay: PartNameNormalizer?.formatPartNumber ? PartNameNormalizer.formatPartNumber(pn) : pn,
+      partName: part.part_name || pn,
+      badge,
+      buttonsHtml
+    });
   }
   return rows;
 }

@@ -202,10 +202,29 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
       ${rest > 0 ? `<a href="#waar-te-koop-heading" class="inline-flex items-center min-h-[44px] px-2 text-2xs text-orange-300 underline font-semibold">+${rest} meer koopoptie${rest === 1 ? '' : 's'}</a>` : ''}
     </div>`;
   })() : '';
+  const isDirectOfferRow = (o) => Boolean(o)
+    && o.offer_type !== 'SEARCH_LINK'
+    && o.match_type !== 'SEARCH_LINK'
+    && (o.is_verified === true || o.match_type === 'MANUAL_ASIN' || o.is_direct === true);
+  const directOffersForNav = [
+    ...(consolidatedOffersResult.direct_offers || []),
+    ...(consolidatedOffersResult.alternative_offers || []),
+    ...offers
+  ].filter(isDirectOfferRow);
+  const directAmazonMarkets = new Set(
+    directOffersForNav
+      .filter(o => String(o.provider || 'amazon').toLowerCase() === 'amazon' && isDirectOfferRow(o))
+      .map(o => String(o.marketplace || 'amazon.nl').toLowerCase())
+  );
+  const hasAnyDirectOffer = directOffersForNav.some(isDirectOfferRow);
+  // A marketplace that already has a verified direct offer must not also show
+  // a competing search fallback for the same marketplace. Search links for a
+  // marketplace without a direct offer stay available as collapsed secondary
+  // options whenever a direct purchase route exists.
   const amazonSearchLinks = (process.env.AMAZON_AFFILIATE_ENABLED === 'true' || process.env.AMAZON_AFFILIATE_ENABLED === '1') && process.env.AFFILIATE_ENABLED !== 'false' && process.env.AFFILIATE_ENABLED !== '0' ? ['amazon.nl', 'amazon.de'].map(marketplace => ({
     marketplace,
     url: buildCanonicalPartSearchUrl(resolved.part_number, marketplace)
-  })).filter(link => link.url) : [];
+  })).filter(link => link.url && !directAmazonMarkets.has(String(link.marketplace).toLowerCase())) : [];
   const partOriginBadge = getPartOriginBadge({ part_name: displayPartName, available_offers: offers }, 'nl-NL');
   const hasNlShippingQuick = offers.some(o => o
     && (o.is_verified || o.match_type === 'MANUAL_ASIN' || o.is_direct !== false)
@@ -470,11 +489,15 @@ ${JSON.stringify({
       ${alternativeBuyOptionsHtml}
       <p class="text-2xs text-gray-400 mt-2">Affiliatelinks. Controleer de uitvoering en compatibiliteit vóór bestellen.</p>
     </nav>` : ''}
-    ${amazonSearchLinks.length ? `<nav aria-label="Zoek dit onderdeel op Amazon" class="rounded-xl border border-gray-800 bg-gray-900 p-3 sm:p-4">
-      <p class="text-xs text-gray-300 mb-2">Zoekresultaten zijn geen geverifieerde productaanbiedingen. Controleer het onderdeel vóór bestellen.</p>
+    ${amazonSearchLinks.length ? (() => {
+      const searchFallbackBody = `<p class="text-xs text-gray-300 mb-2">Zoekresultaten zijn geen geverifieerde productaanbiedingen. Controleer het onderdeel vóór bestellen.</p>
       <div class="flex flex-col sm:flex-row gap-2">${amazonSearchLinks.map(link => `<a href="${link.url}" target="_blank" rel="sponsored nofollow noopener" data-part-number="${resolved.part_number}" data-marketplace="${link.marketplace}" data-offer-type="SEARCH_LINK" data-placement="primary" data-page-type="part_detail" class="flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-sm font-bold text-white" onclick="window.handleAffiliateClick?.(this,event,{provider:'amazon',marketplace:'${link.marketplace}',part_number:'${resolved.part_number}',offer_type:'SEARCH_LINK',link_type:'SEARCH_FALLBACK',offer_position:0,is_genuine_oem:false,package_class:'SINGLE_UNIT',asin_if_known:'',offer_id:null,product_class:null,page_type:'part_detail',model:${trackedModelJs},product_verified:false,placement:'part_detail_search',section_context:'search',page_path:window.location.pathname});">Zoek dit onderdeel op Amazon.${link.marketplace.slice(-2)} ↗</a>`).join('')}</div>
-      <p class="text-2xs text-gray-400 mt-2">Affiliatelinks: wij kunnen commissie ontvangen bij een aankoop.</p>
-    </nav>` : ''}
+      <p class="text-2xs text-gray-400 mt-2">Affiliatelinks: wij kunnen commissie ontvangen bij een aankoop.</p>`;
+      if (hasAnyDirectOffer) {
+        return `<details class="rounded-xl border border-gray-800 bg-gray-900 p-3 sm:p-4" data-search-options="collapsed"><summary class="cursor-pointer select-none list-none inline-flex items-center min-h-[44px] text-xs font-semibold text-gray-300 hover:text-white">🔍 Meer zoekopties (+${amazonSearchLinks.length})</summary><div class="pt-2">${searchFallbackBody}</div></details>`;
+      }
+      return `<nav aria-label="Zoek dit onderdeel op Amazon" class="rounded-xl border border-gray-800 bg-gray-900 p-3 sm:p-4">${searchFallbackBody}</nav>`;
+    })() : ''}
 ${supersessionHtml}
 
     ${offers.length > 0 ? (() => {
@@ -1037,7 +1060,7 @@ ${supersessionHtml}
             automation_reason: automationReason,
             is_test: isTest ? 1 : 0
           });
-          if (window.__stihlTestMode !== true && typeof window.gtag === 'function') {
+          if (!isTest && window.__stihlTestMode !== true && typeof window.gtag === 'function') {
             window.gtag('event', 'affiliate_click', {
               ...(window.stihlAffiliateEventParams ? window.stihlAffiliateEventParams(data, el) : {}),
               event_category: 'commercial_outbound',

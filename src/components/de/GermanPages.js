@@ -65,6 +65,7 @@ import {
 } from '../../affiliate/MarketContext.js';
 import { consolidateOffersForDisplay, getPartAffiliateOffers } from '../../search/IntelligentPartsSearchEngine.js';
 import { renderMultiMarketplaceButtonsHtml } from '../MarketplaceButtons.js';
+import { prioritizeMaintenanceParts } from '../../parts/MaintenancePartPriority.js';
 import { DE_PREFIX } from '../../i18n/locales.js';
 import { getGermanLegalProfile, getGermanLegalBlockers } from '../../legal/germanLegalProfile.js';
 
@@ -179,28 +180,29 @@ export function collectGermanBuyableParts(model, database = {}, limit = MODEL_BU
   const sections = PartCatalogResolver.getSectionsForModel(model, null, null, database);
   const rows = [];
   let scanned = 0;
+  // Prefer maintenance parts from the existing model-part relations while the
+  // number of offer lookups stays bounded by MODEL_BUY_SCAN_LIMIT.
+  const candidates = prioritizeMaintenanceParts(sections.flatMap(section => section.parts || []));
 
-  for (const section of sections) {
-    for (const part of section.parts || []) {
-      if (rows.length >= limit || scanned >= MODEL_BUY_SCAN_LIMIT) return rows;
-      const partNumber = part?.part_number;
-      if (!partNumber) continue;
-      scanned += 1;
-      const partLabel = part.part_name_de
-        || PartNameNormalizer.normalizeGermanDisplayName(part.part_name_raw || part.part_name, partNumber);
-      const resolved = resolveOffers({ partNumber, partName: partLabel });
-      if (!resolved.direct_offers.length) continue;
-      const html = renderGermanOfferBlock({
-        partNumber,
-        partName: partLabel,
-        compact: true,
-        withDisclosure: false,
-        resolved
-      });
-      if (!html) continue;
-      const originBadge = getPartOriginBadge({ part_name: partLabel, available_offers: resolved.direct_offers }, 'de-DE');
-      rows.push({ partNumber, partLabel, html, originBadge });
-    }
+  for (const part of candidates) {
+    if (rows.length >= limit || scanned >= MODEL_BUY_SCAN_LIMIT) return rows;
+    const partNumber = part?.part_number;
+    if (!partNumber) continue;
+    scanned += 1;
+    const partLabel = part.part_name_de
+      || PartNameNormalizer.normalizeGermanDisplayName(part.part_name_raw || part.part_name, partNumber);
+    const resolved = resolveOffers({ partNumber, partName: partLabel });
+    if (!resolved.direct_offers.length) continue;
+    const html = renderGermanOfferBlock({
+      partNumber,
+      partName: partLabel,
+      compact: true,
+      withDisclosure: false,
+      resolved
+    });
+    if (!html) continue;
+    const originBadge = getPartOriginBadge({ part_name: partLabel, available_offers: resolved.direct_offers }, 'de-DE');
+    rows.push({ partNumber, partLabel, html, originBadge });
   }
 
   return rows;

@@ -288,7 +288,7 @@ test('118.4 alt labels distinguish OEM, aftermarket, multipack and service kit i
   }
 });
 
-test('118.5 PartDetailPageTemplate shows the primary button, compact alternatives and keeps Amazon search links', () => {
+test('118.5 PartDetailPageTemplate shows the primary button, compact alternatives and suppresses same-market search fallbacks', () => {
   const part = '00006421223';
   const resolvedPart = PartCatalogResolver.resolvePartNumber(part, database);
   assert.ok(resolvedPart, 'Part must resolve in the catalog');
@@ -326,8 +326,9 @@ test('118.5 PartDetailPageTemplate shows the primary button, compact alternative
     assert.ok(altSlice.includes('rel="sponsored nofollow noopener"'), 'Alternative carries the affiliate disclosure rel');
     assert.ok(!altSlice.includes('€'), 'Alternative row must not claim a price');
 
-    assert.ok(html.includes('Zoek dit onderdeel op Amazon.nl'), 'Amazon.nl search link stays');
-    assert.ok(html.includes('Zoek dit onderdeel op Amazon.de'), 'Amazon.de search link stays');
+    assert.ok(!html.includes('Zoek dit onderdeel op Amazon.nl'), 'Amazon.nl search fallback is hidden when Amazon.nl already has a direct offer');
+    assert.ok(!html.includes('Zoek dit onderdeel op Amazon.de'), 'Amazon.de search fallback is hidden when Amazon.de already has a direct offer');
+    assert.ok(!html.includes('data-search-options="collapsed"'), 'No empty search-options block is rendered');
     assert.ok(html.includes('Affiliatelinks'), 'Affiliate disclosure stays');
 
     // Alternative card also appears in the offers section with its verified metadata.
