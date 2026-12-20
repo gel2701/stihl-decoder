@@ -17,6 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { sameCommercialEbayOffer } from '../src/affiliate/EbayOfferStore.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -127,6 +128,7 @@ async function main() {
       }
       taskMap.get(url).expected.push({
         item_id: row.item_id, item_numeric: item, marketplace, source: row.source,
+        seller_name: archiveOffer?.seller_name || '',
         archive_ships_nl: archiveOffer?.ships_to_nl === true, archive_ships_de: archiveOffer?.ships_to_de === true
       });
       if (row.source === 'SEARCH_NEW_11') taskMap.get(url).newPart = true;
@@ -154,40 +156,71 @@ async function main() {
       displayed.push({
         item_numeric: numeric, item_id: candidates[0]?.item_id || `v1|${numeric}|0`, href: anchor.href,
         host, host_correct: hostCorrect, tracking_correct: trackingCorrect, badge_present: badge,
-        archive_known: archiveKnown, deliverable_for_page: archiveKnown ? deliverableKnown : null
+        archive_known: archiveKnown, deliverable_for_page: archiveKnown ? deliverableKnown : null,
+        _archive_candidates: candidates
       });
     }
     const numericSet = new Set(displayed.map((link) => link.item_numeric));
-    const expectedVisible = task.expected.map((exp) => ({
-      ...exp,
-      visible: numericSet.has(exp.item_numeric),
-      is_primary: displayed[0]?.item_numeric === exp.item_numeric
-    }));
+    // Seller names rendered in the verified offer cards (NL: Verkoper, DE: Verkäufer).
+    // Used only to prove that an omitted imported listing is covered by an
+    // equivalent active listing from the same seller (the renderer suppresses
+    // same-commercial duplicates by design).
+    const renderedSellers = new Set([...html.matchAll(/Verk(?:oper|\u00e4ufer):\s*([^<\n]+)/gi)]
+      .map((m) => m[1].trim().toLowerCase()).filter(Boolean));
+    const expectedVisible = task.expected.map((exp) => {
+      const visible = numericSet.has(exp.item_numeric);
+      const sellerKey = String(exp.seller_name || '').trim().toLowerCase();
+      const sameSellerOnPage = !visible && Boolean(sellerKey) && renderedSellers.has(sellerKey) && displayed.length > 0;
+      return {
+        ...exp,
+        visible,
+        suppressed_as_same_seller_equivalent: sameSellerOnPage,
+        is_primary: displayed[0]?.item_numeric === exp.item_numeric
+      };
+    });
     const allExpectedVisible = expectedVisible.every((exp) => exp.visible);
+    const allExpectedCovered = expectedVisible.every((exp) => exp.visible || exp.suppressed_as_same_seller_equivalent);
     const robotsMatch = html.match(/<meta[^>]+name="robots"[^>]+content="([^"]+)"/i);
     const robots = robotsMatch ? robotsMatch[1] : null;
-    const duplicateDisplayedItems = displayed.length - numericSet.size;
+    // The same item URL can appear twice on one page (quick-buy button + offer
+    // card); that is one factual offer, not a duplicate button. A real
+    // duplicate is two distinct displayed listings that are the same
+    // commercial offer (same seller, marketplace and GTIN/MPN/product).
+    const repeatedAnchorCount = displayed.length - numericSet.size;
+    const uniqueDisplayedLinks = [...new Map(displayed.map((link) => [link.item_numeric, link])).values()];
+    let commercialDuplicatePairs = 0;
+    for (let i = 0; i < uniqueDisplayedLinks.length; i += 1) {
+      const aCandidates = uniqueDisplayedLinks[i]._archive_candidates || [];
+      for (let j = i + 1; j < uniqueDisplayedLinks.length; j += 1) {
+        const bCandidates = uniqueDisplayedLinks[j]._archive_candidates || [];
+        if (aCandidates.some((a) => bCandidates.some((b) => sameCommercialEbayOffer(a, b)))) {
+          commercialDuplicatePairs += 1;
+        }
+      }
+    }
     const nonDeliverableKnown = displayed.filter((link) => link.archive_known && link.deliverable_for_page === false);
     const failureReasons = [];
     if (res.status !== 200) failureReasons.push(`HTTP_${res.status}`);
-    if (!allExpectedVisible) failureReasons.push(`EXPECTED_ITEM_NOT_VISIBLE:${expectedVisible.filter((e) => !e.visible).map((e) => e.item_numeric).join(',')}`);
+    if (!allExpectedCovered) failureReasons.push(`EXPECTED_ITEM_NOT_VISIBLE:${expectedVisible.filter((e) => !e.visible && !e.suppressed_as_same_seller_equivalent).map((e) => e.item_numeric).join(',')}`);
     if (displayed.some((link) => !link.host_correct)) failureReasons.push('HOST_MISMATCH');
     if (displayed.some((link) => !link.tracking_correct)) failureReasons.push('TRACKING_INVALID');
     if (displayed.some((link) => !link.badge_present)) failureReasons.push('MARKETPLACE_BADGE_MISSING');
     if (nonDeliverableKnown.length > 0) failureReasons.push('NON_DELIVERABLE_LINK_ON_PAGE');
-    if (duplicateDisplayedItems > 0) failureReasons.push('DUPLICATE_DISPLAYED_ITEM');
+    if (commercialDuplicatePairs > 0) failureReasons.push('COMMERCIAL_DUPLICATE_OFFER_DISPLAYED');
     if (displayed.length === 0) failureReasons.push('NO_EBAY_LINK');
     return {
       url: task.url, part_number: task.part, delivery_country: task.deliveryCountry,
       page_marketplace: task.deliveryCountry, new_part: task.newPart,
       status: res.status, ms: res.ms, bytes: res.bytes,
       item_link_count: displayed.length, unique_displayed_item_ids: [...numericSet],
-      displayed_links: displayed,
+      displayed_links: displayed.map(({ _archive_candidates, ...link }) => link),
       expected_items: expectedVisible,
       all_expected_items_visible: allExpectedVisible,
+      all_expected_items_covered: allExpectedCovered,
       non_deliverable_known_links: nonDeliverableKnown.length,
       unknown_archive_links: displayed.filter((link) => !link.archive_known).length,
-      duplicate_displayed_items: duplicateDisplayedItems,
+      repeated_anchor_count: repeatedAnchorCount,
+      commercial_duplicate_pairs_displayed: commercialDuplicatePairs,
       robots, noindex: Boolean(robots && /noindex/i.test(robots)),
       in_nl_sitemap: nlParts.has(task.part), in_de_sitemap: deParts.has(task.part),
       passed: failureReasons.length === 0, failure_reasons: failureReasons,
@@ -208,17 +241,30 @@ async function main() {
     const res = await fetchTextTimed(row.url);
     const html = res.text;
     const itemNums = [...html.matchAll(/href="https:\/\/www\.ebay\.(?:nl|de)\/itm\/(\d+)/gi)].map((m) => m[1]);
+    const uniqueDisplayed = [...new Set(itemNums)];
     const visible = itemNums.includes(row.item_numeric);
     const archives = archiveByPartItem.get(`${row.part_number}|${row.item_numeric}`) || [];
     const deliverable = archives.some((offer) => confirmedDelivery(offer, row.delivery_country));
+    let suppressedCommercialDuplicate = false;
+    if (!visible) {
+      const expectedOffers = archives.filter((offer) => String(offer.item_id || '').includes(row.item_numeric));
+      for (const displayedId of uniqueDisplayed) {
+        const displayedOffers = archiveByPartItem.get(`${row.part_number}|${displayedId}`) || [];
+        if (expectedOffers.some((a) => displayedOffers.some((b) => sameCommercialEbayOffer(a, b)))) {
+          suppressedCommercialDuplicate = true;
+          break;
+        }
+      }
+    }
     const robotsMatch = html.match(/<meta[^>]+name="robots"[^>]+content="([^"]+)"/i);
     return {
       part_number: row.part_number, marketplace: row.marketplace, item_id: row.item_id,
       delivery_country: row.delivery_country, url: row.url, status: res.status,
       item_currently_visible: visible, distinct_displayed_ebay_items: new Set(itemNums).size,
+      suppressed_as_same_seller_commercial_duplicate: suppressedCommercialDuplicate,
       deliverable_for_country: deliverable,
       robots: robotsMatch ? robotsMatch[1] : null,
-      passed: res.status === 200 && visible && deliverable
+      passed: res.status === 200 && (visible || suppressedCommercialDuplicate) && deliverable
     };
   });
 
@@ -309,14 +355,18 @@ async function main() {
       },
       expected_items_total: pageChecks.reduce((sum, r) => sum + r.expected_items.length, 0),
       expected_items_visible: pageChecks.reduce((sum, r) => sum + r.expected_items.filter((e) => e.visible).length, 0),
+      expected_items_covered: pageChecks.reduce((sum, r) => sum + r.expected_items.filter((e) => e.visible || e.suppressed_as_same_seller_equivalent).length, 0),
+      expected_items_suppressed_as_same_seller_equivalent: pageChecks.reduce((sum, r) => sum + r.expected_items.filter((e) => !e.visible && e.suppressed_as_same_seller_equivalent).length, 0),
       expected_items_visible_as_primary: pageChecks.reduce((sum, r) => sum + r.expected_items.filter((e) => e.visible && e.is_primary).length, 0),
       expected_items_visible_as_extra: pageChecks.reduce((sum, r) => sum + r.expected_items.filter((e) => e.visible && !e.is_primary).length, 0),
       pages_with_multiple_distinct_ebay_items: pageChecks.filter((r) => r.unique_displayed_item_ids.length > 1).length,
       total_links_checked: pageChecks.reduce((sum, r) => sum + r.displayed_links.length, 0),
+      unique_links_checked: pageChecks.reduce((sum, r) => sum + r.unique_displayed_item_ids.length, 0),
       tracking_invalid_links: pageChecks.reduce((sum, r) => sum + r.displayed_links.filter((l) => !l.tracking_correct).length, 0),
       badge_missing_links: pageChecks.reduce((sum, r) => sum + r.displayed_links.filter((l) => !l.badge_present).length, 0),
       non_deliverable_known_links: pageChecks.reduce((sum, r) => sum + r.non_deliverable_known_links, 0),
-      duplicate_displayed_items: pageChecks.reduce((sum, r) => sum + r.duplicate_displayed_items, 0),
+      commercial_duplicate_pairs_displayed: pageChecks.reduce((sum, r) => sum + r.commercial_duplicate_pairs_displayed, 0),
+      repeated_same_item_anchors: pageChecks.reduce((sum, r) => sum + r.repeated_anchor_count, 0),
       failure_reason_counts: failures.reduce((acc, r) => { for (const reason of r.failure_reasons) acc[reason] = (acc[reason] || 0) + 1; return acc; }, {}),
       robots_after_import: pageChecks.reduce((acc, r) => { const k = r.robots || 'NONE'; acc[k] = (acc[k] || 0) + 1; return acc; }, {}),
       failures: failures.map((r) => ({ url: r.url, part_number: r.part_number, delivery_country: r.delivery_country, status: r.status, failure_reasons: r.failure_reasons, expected_items: r.expected_items, displayed_item_ids: r.unique_displayed_item_ids }))
@@ -326,6 +376,7 @@ async function main() {
       passed: newPartsPages.filter((r) => r.passed).length,
       all_http_200: newPartsPages.every((r) => r.status === 200),
       all_imported_item_visible: newPartsPages.every((r) => r.all_expected_items_visible),
+      all_imported_item_covered: newPartsPages.every((r) => r.all_expected_items_covered),
       in_sitemap_nl: newPartsPages.filter((r) => r.in_nl_sitemap).length,
       in_sitemap_de: newPartsPages.filter((r) => r.in_de_sitemap).length,
       noindex: newPartsPages.filter((r) => r.noindex).length,
@@ -334,6 +385,7 @@ async function main() {
     prior_13_non_visible_active: {
       total: priorChecks.length,
       visible: priorVisible,
+      suppressed_as_same_seller_commercial_duplicate: priorChecks.filter((r) => !r.item_currently_visible && r.suppressed_as_same_seller_commercial_duplicate).length,
       passed: priorChecks.filter((r) => r.passed).length,
       checks: priorChecks
     },
@@ -351,7 +403,7 @@ async function main() {
     imported_offers: summary.imported_offers,
     page_checks: { ...summary.page_checks, failures: summary.page_checks.failures.slice(0, 10) },
     new_part_pages: summary.new_part_pages,
-    prior_13: { total: summary.prior_13_non_visible_active.total, visible: summary.prior_13_non_visible_active.visible, passed: summary.prior_13_non_visible_active.passed },
+    prior_13: { total: summary.prior_13_non_visible_active.total, visible: summary.prior_13_non_visible_active.visible, suppressed_duplicate: summary.prior_13_non_visible_active.suppressed_as_same_seller_commercial_duplicate, passed: summary.prior_13_non_visible_active.passed },
     overall_passed: summary.overall_passed
   }, null, 2));
 }

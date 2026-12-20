@@ -1,0 +1,46 @@
+{
+  "out": "output/phase131/ebay_acquisition.json",
+  "calls_this_invocation": {
+    "search": 8,
+    "get_item": 0,
+    "get_items": 0,
+    "total": 8
+  },
+  "quota_remaining_before": 130,
+  "quota_remaining_after": 130,
+  "completed_checkpoints": 28,
+  "open_checkpoints": 14,
+  "decision_counts": {
+    "NO_LISTING_FOUND": 13,
+    "ACCEPT": 11,
+    "REVIEW": 2,
+    "REJECT": 2,
+    "NOT_RUN": 14
+  },
+  "active_offers_count": 11,
+  "review_candidates_count": 13,
+  "rejected_candidates_count": 47,
+  "run_store": {
+    "path": "output/phase131/run_store_search.json",
+    "active_offers": 11,
+    "active_parts": 11
+  },
+  "batches_run": [
+    {
+      "batch_id": "batch_01",
+      "parts_requested": 42,
+      "parts_processed": 2,
+      "skipped_complete": 26,
+      "stopped_reason": "QUOTA_BUDGET_REACHED",
+      "calls_this_batch": 8,
+      "quota_remaining_after": 130,
+      "decisions": {
+        "NO_LISTING_FOUND": 13,
+        "ACCEPT": 11,
+        "REVIEW": 2,
+        "REJECT": 2,
+        "DEFERRED_QUOTA": 1
+      }
+    }
+  ]
+}
