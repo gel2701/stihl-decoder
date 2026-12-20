@@ -39,6 +39,9 @@ export class ReviewEvidenceBatch {
     this.evidenceRegistry = options.evidenceRegistry || options.engine.evidenceRegistry || null;
     this.sleepFn = options.sleepFn || (ms => new Promise(resolve => setTimeout(resolve, ms)));
     this.batchDelayMs = options.batchDelayMs ?? 120;
+    // Phase 130: opt-in dual-market adjudication for stored review candidates.
+    // Default false keeps the historical single-market (NL) recovery behaviour.
+    this.evaluateBothMarkets = options.evaluateBothMarkets === true;
   }
 
   /**
@@ -187,17 +190,18 @@ export class ReviewEvidenceBatch {
         continue;
       }
 
-      // Phase 86: a Browse search detail often carries no seller-declared MPN.
-      // Such a listing stays TITLE_ONLY_NEEDS_EVIDENCE forever even though the
-      // getItem PRODUCT field group may contain the "Herstellernummer" aspect.
-      // When neither the stored detail nor the offer declares an MPN, ask
-      // getItem once for this listing and re-adjudicate with the richer detail.
+      // Phase 86: a listing stored before the PRODUCT field group was requested
+      // could still lack a seller-declared MPN. Phase 130: do not re-buy a detail
+      // that is already in the fresh registry or was just fetched in this run:
+      // every registry record is a PRODUCT-field-group getItem result, so a
+      // second call for the same item only burns quota and cannot add evidence.
+      // Only a candidate with no detail at all is enriched once (handled above).
       const firstOffer = entry.parts.values().next().value?.offer || {};
       const declaresMpn = (record) => Boolean(record && (record.mpn || record.manufacturer_part_number
         || (Array.isArray(record.mpns) && record.mpns.length > 0)
         || (Array.isArray(record.aspects) && record.aspects.some(aspect => /^(?:mpn|hersteller|manufacturer|part|artikel|referenz|teilenummer|onderdeelnummer)/i.test(String(aspect?.name || ''))))));
       if (!unavailable
-        && !declaresMpn(detail)
+        && !detail
         && !declaresMpn(firstOffer)
         && live
         && this.apiClient
@@ -225,9 +229,10 @@ export class ReviewEvidenceBatch {
           marketplace: entry.marketplace,
           related_part_numbers: relatedParts
         };
-        const baseline = this.engine.evaluateOffer(baseItem, part, classification);
+        const evalOptions = this.evaluateBothMarkets ? { evaluateBothMarkets: true } : {};
+        const baseline = this.engine.evaluateOffer(baseItem, part, classification, evalOptions);
         const finalItem = detail ? { ...baseItem, item_detail: detail } : baseItem;
-        const verdict = detail ? this.engine.evaluateOffer(finalItem, part, classification) : baseline;
+        const verdict = detail ? this.engine.evaluateOffer(finalItem, part, classification, evalOptions) : baseline;
         const blocker = verdict.decision === 'ACCEPT'
           ? null
           : (verdict.first_blocking_step || verdict.reason_codes?.[0] || 'UNKNOWN');
