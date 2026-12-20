@@ -38,6 +38,7 @@ const reviewRecovery = readJson('output/phase130/review_recovery.json', { stats:
 const checkpointRecovery = readJson('output/phase130/checkpoint_review_recovery.json', { stats: {}, input: {} });
 const reconciliation = readJson('output/phase130/ledger_reconcile.json', { newly_recovered: 0, ledger_after: {} });
 const productionVerify = readJson('output/phase130/production_verification.json', { new_part_pages: [] });
+const sitemapCheck = readJson('output/phase130/sitemap_indexation_check.json', {});
 const wave7Report = readJson('output/wave7/WAVE7_SEO_EXPANSION_REPORT.json', {});
 
 const beforeBuyable = new Set((before.buyable_part_numbers || []).map(norm).filter(Boolean));
@@ -170,7 +171,9 @@ for (const check of pageChecks) {
   if (!existing || (check.passed && !check.noindex)) pageByUrl.set(check.url, check);
 }
 const uniqueImportedPages = [...pageByUrl.values()];
+const passedUniqueImportedPages = uniqueImportedPages.filter(check => check.passed);
 const indexableImportedPages = uniqueImportedPages.filter(check => check.passed && !check.noindex);
+const noindexImportedPages = uniqueImportedPages.filter(check => check.noindex);
 const indexableNlPages = indexableImportedPages.filter(check => !check.url.includes('/de/'));
 const indexableDePages = indexableImportedPages.filter(check => check.url.includes('/de/'));
 
@@ -180,6 +183,28 @@ for (const row of candidateValues) inc(candidateDecisionCounts, row.decision);
 const reviewCandidateCount = candidateValues.filter(row => row.decision === 'REVIEW').length;
 const openLedgerAfter = ledger.stats?.open ?? null;
 const ledgerAfter = reconciliation.ledger_after || ledger.stats || null;
+
+const archive = readJson('data/affiliate/ebay_offers.json', { offers: [] });
+const archiveByKey = new Map((archive.offers || []).filter(offer => offer.status === 'ACTIVE').map(offer => [
+  `${norm(offer.part_number)}|${String(offer.marketplace || '').toUpperCase()}|${offer.item_id}`, offer
+]));
+const importedDelivery = { nl: 0, de: 0, both: 0, neither: 0 };
+const newPartDelivery = { nl: 0, de: 0, both: 0, neither: 0 };
+const extraDelivery = { nl: 0, de: 0, both: 0, neither: 0 };
+for (const row of imported) {
+  const part = norm(row.part_number);
+  const offer = archiveByKey.get(`${part}|${String(row.marketplace || '').toUpperCase()}|${row.item_id}`);
+  const nl = offer?.ships_to_nl === true;
+  const de = offer?.ships_to_de === true;
+  const bucket = nl && de ? 'both' : nl ? 'nl' : de ? 'de' : 'neither';
+  importedDelivery[bucket] += 1;
+  (beforeBuyable.has(part) ? extraDelivery : newPartDelivery)[bucket] += 1;
+}
+const readyRows = Array.isArray(receipt.classifications) ? receipt.classifications.filter(row => row.classification === 'READY_TO_ACTIVATE') : [];
+const importedKeys = new Set(imported.map(row => `${norm(row.part_number)}|${String(row.marketplace || '').toUpperCase()}|${row.item_id}`));
+const readyNotImported = readyRows.filter(row => !importedKeys.has(`${norm(row.part_number)}|${String(row.marketplace || '').toUpperCase()}|${row.item_id}`));
+nlStatus.active_nl_parts = activePartsNl.size;
+nlStatus.active_de_parts = activePartsDe.size;
 
 const metrics = {
   schema_version: 'phase130-report-metrics-v1',
@@ -196,11 +221,34 @@ const metrics = {
     open_needs_evidence: { before: 1600, after: openLedgerAfter },
     new_indexable_pages: {
       before: 0,
-      after: indexableImportedPages.length,
-      nl: indexableNlPages.length,
-      de: indexableDePages.length,
-      total_imported_pages_checked: uniqueImportedPages.length,
-      wave7_incremental_new_added: wave7Report?.incremental?.new_added ?? null
+      after: wave7Report?.incremental?.new_added ?? sitemapCheck?.wave7?.new_added ?? null,
+      wave7_incremental_new_added: wave7Report?.incremental?.new_added ?? sitemapCheck?.wave7?.new_added ?? null,
+      wave7_added_within_phase130_new_parts: sitemapCheck?.wave7?.phase130_new_parts_added ?? null,
+      imported_offer_page_checks: {
+        offer_checks_total: pageChecks.length,
+        offer_checks_passed: pageChecks.filter(check => check.passed).length,
+        unique_pages_checked: uniqueImportedPages.length,
+        unique_pages_passed: passedUniqueImportedPages.length,
+        unique_indexable_pages: indexableImportedPages.length,
+        unique_indexable_nl: indexableNlPages.length,
+        unique_indexable_de: indexableDePages.length,
+        unique_noindex_pages: noindexImportedPages.length,
+        unique_noindex_nl: noindexImportedPages.filter(check => !check.url.includes('/de/')).length,
+        unique_noindex_de: noindexImportedPages.filter(check => check.url.includes('/de/')).length,
+        imported_item_visible_checks: productionVerify?.page_check_summary?.imported_item_visible_checks ?? null,
+        imported_item_not_primary_checks: productionVerify?.page_check_summary?.imported_item_not_primary_checks?.length ?? null
+      },
+      sitemap: sitemapCheck?.phase130_new_buyable_parts ? {
+        phase130_new_buyable_parts: sitemapCheck.phase130_new_buyable_parts.total,
+        in_nl_sitemap: sitemapCheck.phase130_new_buyable_parts.in_nl_sitemap,
+        in_de_sitemap: sitemapCheck.phase130_new_buyable_parts.in_de_sitemap,
+        in_neither_sitemap: sitemapCheck.phase130_new_buyable_parts.in_neither_sitemap,
+        wave7_added: sitemapCheck.wave7.new_added,
+        wave7_added_in_nl_sitemap: sitemapCheck.wave7.in_nl_sitemap,
+        wave7_added_in_de_sitemap: sitemapCheck.wave7.in_de_sitemap,
+        nl_sitemap_unique_parts: sitemapCheck.sitemaps?.nl?.unique_parts ?? null,
+        de_sitemap_unique_parts: sitemapCheck.sitemaps?.de?.unique_parts ?? null
+      } : null
     }
   },
   acquisition: {
@@ -239,7 +287,11 @@ const metrics = {
     new_buyable_parts: newBuyableParts.length,
     imported_by_marketplace: importedByMarketplace,
     counts: receipt.counts || null,
-    classifications: receipt.classifications || null
+    ready_not_imported_one_first_offer_policy: readyNotImported.length,
+    ready_not_imported_parts: new Set(readyNotImported.map(row => norm(row.part_number))).size,
+    imported_delivery_markets: importedDelivery,
+    new_part_delivery_markets: newPartDelivery,
+    extra_offer_delivery_markets: extraDelivery
   },
   markets: {
     production_counts: {
@@ -260,6 +312,10 @@ const metrics = {
       delta: { nl_unique: nlDelta, de_unique: deDelta }
     },
     nl_five_statuses: nlStatus,
+    delivery_split_imported_offers: importedDelivery,
+    delivery_split_new_part_offers: newPartDelivery,
+    delivery_split_extra_offers: extraDelivery,
+    live_checkpoint_parts: { total: checkpoints.length, with_active_offer: checkpoints.filter(cp => (cp.candidates?.active || []).length > 0).length, review_only: checkpoints.filter(cp => (cp.candidates?.active || []).length === 0 && (cp.candidates?.review || []).length > 0).length, no_suitable_offer: nlStatus.no_suitable_offer_parts },
     active_offer_parts: { nl: activePartsNl.size, de: activePartsDe.size },
     new_buyable_parts_with_nl_snapshot: newBuyableNl.length
   },
@@ -270,12 +326,15 @@ const metrics = {
   },
   production_verification: {
     present: Boolean(productionVerify.generated_at),
-    new_part_pages_passed: productionVerify.new_part_pages_passed ?? null,
-    new_part_pages_total: productionVerify.new_part_pages_total ?? null,
+    generated_at: productionVerify.generated_at ?? null,
+    offer_page_checks_passed: productionVerify.new_part_pages_passed ?? null,
+    offer_page_checks_total: productionVerify.new_part_pages_total ?? null,
+    page_check_summary: productionVerify.page_check_summary ?? null,
     unique_imported_pages: uniqueImportedPages.length,
     unique_indexable_imported_pages: indexableImportedPages.map(check => ({ url: check.url, robots: check.robots, marketplace: check.marketplace })),
     page_failures: uniqueImportedPages.filter(check => !check.passed).map(check => ({ url: check.url, status: check.status, item_link_present: check.item_link_present, marketplace_badge_present: check.marketplace_badge_present }))
-  }
+  },
+  sitemap_indexation: sitemapCheck?.sitemaps ? sitemapCheck : null
 };
 
 writeJson('output/phase130/report_metrics.json', metrics);
