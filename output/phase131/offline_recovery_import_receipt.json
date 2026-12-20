@@ -1,0 +1,1556 @@
+{
+  "schema_version": "phase131-offline-recovery-import-receipt-v1",
+  "phase": "131",
+  "generated_at": "2026-12-20T21:38:42.767Z",
+  "inputs": {
+    "source_store": "output/phase131/run_store_offline_recovery.json",
+    "measured_offers": 209
+  },
+  "archive_path": "/workspace/chats/f66d1327ee9bdec16062e2d7/data/affiliate/ebay_offers.json",
+  "source_store_path": "/workspace/chats/f66d1327ee9bdec16062e2d7/output/phase131/run_store_offline_recovery.json",
+  "campaign_id": "5339245312",
+  "production_baseline": {
+    "directly_buyable_parts": 8011
+  },
+  "counts": {
+    "measured_offers": 209,
+    "already_active": 175,
+    "part_already_buyable": 34,
+    "extra_offer_visible": 0,
+    "extra_offer_slot_filled": 34,
+    "ready_to_activate": 0,
+    "needs_evidence": 0,
+    "rejected": 0
+  },
+  "duplicate_offers_skipped": 0,
+  "duplicate_offers": [],
+  "import": {
+    "records_selected": 0,
+    "unique_parts_selected": 0,
+    "expected_new_production_parts": 0,
+    "extra_offers_on_buyable_parts": 0,
+    "extra_offers_nl": 0,
+    "extra_offers_de": 0,
+    "applied": false,
+    "reason": "NOTHING_READY"
+  },
+  "archive": {
+    "active_before": 12020,
+    "active_after": 12020,
+    "nl_before": 7304,
+    "nl_after": 7304,
+    "de_before": 4716,
+    "de_after": 4716
+  },
+  "classifications": [
+    {
+      "part_number": "41487900304",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755798059|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11371209704",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755798214|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11461953500",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755808724|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41280209400",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493455669|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11391821000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493530652|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41476407302",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755680658|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11390211100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755798053|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41484301000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493455676|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11431851905",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493530817|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41283526500",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493530822|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41407131501",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493530829|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41471202300",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493530730|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "42231418600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755798082|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41481600609",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493455613|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "42241820800",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493530843|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41821628900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755798081|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11371820800",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755798215|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11436401731",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755798144|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11184421600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755798200|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11461404400",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755895650|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11216642800",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493530785|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41491214801",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493530832|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11331487000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755798212|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "42247608500",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493432160|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11457910602",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493530815|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "42216600400",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493530839|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41307131501",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493530826|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41487103801",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493530613|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41281418000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493530820|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "42241821000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493530844|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11114300210",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493623760|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11427908301",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755798104|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11371412301",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755798140|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11377910600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755798219|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "42244300503",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755891747|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41807919303",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493530657|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41477919411",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493530680|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "42037004501",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493530836|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11397908100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755798032|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11431627901",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755808982|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41471822803",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493530605|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41471822803",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|127281261019|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41471821500",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493530678|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "12081624200",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493530727|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41491821000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493530732|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41477919310",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755798107|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11131409200",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493530779|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41321625000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493530828|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "12526407100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755798074|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41471223201",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755798147|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41441801501",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493530677|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11417906100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755798088|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11376401701",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755680641|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41801211607",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493530639|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11411820900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493530696|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41497919300",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755798067|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11337917201",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755798211|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "12504300501",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755891779|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11371201605",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755895648|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41481821500",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493530681|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11411820920",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493530810|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11231240800",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493626795|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41471603000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755798089|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11451800902",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755798226|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41481404400",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755895671|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41471223200",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755798245|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41441824501",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755808985|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41261240800",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755895635|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "00009980618",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|117493540928|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11371201606",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|198755895667|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11061953000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|135348839504|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "42017008116",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|136216820938|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11257909906",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|127376843849|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11257909906",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|116388021247|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "12506000203",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|127264025796|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11241900600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|135364577575|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "11241900600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|127376842180|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11201419000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|136405258182|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "12066427600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|127347392481|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11351459001",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|135350041696|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11146567705",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|136405783162|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "42017609500",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|136475646612|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11231237500",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|127408293400|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11231237500",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|136307188601|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "41477929301",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|127347395475|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11131409510",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|127347453005|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "00883421406",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|136767666664|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11191450800",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|126919435911|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "40027139704",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|136405095016|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11437915900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|136474155856|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11471490600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|136474041127|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11231902900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|126788889265|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "42031829501",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|127281214623|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11061904600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|135348898292|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41383532700",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|136253642489|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "12066427801",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|127347393345|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11391216901",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|136474360267|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11461605400",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|127377516891|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11210300400",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|136475724811|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11221451200",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|127347392021|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11221605500",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|127376841192|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11080300403",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|127281502344|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "40037136800",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|126763280448|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41281237502",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|127376805098|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "42017088401",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|135350038318|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11304401100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|127347445510|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "12064350310",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|127376806717|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11221900600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|136474149460|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "42241900600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|127281256926|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "41047103900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|126763283587|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11271623200",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|127347396874|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41191490600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|135391772390|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41383519300",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|135348819091|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41801290904",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|136405145236|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41801290904",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|306966290335|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11250343003",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|135348907666|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41827107111",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|136504349264|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41284481200",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|136307133560|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41471822802",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|127281261627|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "42017040504",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|136474036516|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "12066427810",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|127376806683|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "11421821000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|127377514563|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11357908100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|136474350890|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11461952000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|136475465317|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11200071007",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|278066427517|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "11231419000",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|186118695869|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "00009374142",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|185505109576|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "41477900909",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|267870613183|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "11131290910",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|234432098915|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "11470341501",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|157601435453|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "11431200900",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|157626584412|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "00009975616",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|305776742137|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "00009975616",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|296685650337|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "11060343003",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|305775345836|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "11060343010",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|296685656819|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "11330847800",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|800718748395|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "11370211100",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|267785984035|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11457908302",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|136474365840|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "42237109500",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|127377516055|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "12070071002",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|126763409155|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "11421417500",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|227169584060|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "11421417500",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|226324372807|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "11410873005",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|227552060894|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "11410873005",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|227163661916|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "11410873005",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|227306961771|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "11430873003",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|226026299578|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "11430873003",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|226009604010|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "11430873003",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|226006418849|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "11430873003",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|226006420476|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "11451404400",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|800808258785|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "41803506502",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|168834423446|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "42237929300",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|256792685051|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11080290500",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|266218208024|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11181419005",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|257256746139|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "42031821000",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|266300617496|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41161290901",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|267133853573|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "42017088403",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|257217881310|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11101226201",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|307173675856|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "42011490501",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|306959221582|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "00004481250",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155087319707|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "00004481250",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|357648099644|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "00004481250",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375383297650|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "11201226200",
+      "marketplace": "EBAY_NL",
+      "item_id": "v1|284183270041|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11221450801",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375806977756|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11223500826",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356117118337|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11231237503",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356381453607|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11246472400",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155101410783|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11246472400",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356226191882|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11280218100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|355622838559|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11296477000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155095883522|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11377908100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356343848505|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11380071006",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155342206537|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11381204102",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|840007188128|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11417903800",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356343849854|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11417922930",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376413972104|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11431209701",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356499309070|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11456479100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375223853471|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "11456479100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|357648022639|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "11457909100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691735753|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41261904000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|357648009475|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41261904000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|376022440304|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "41287113200",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116979240|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41471400601",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116952049|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41471413201",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356607070625|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41471904012",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|374786422707|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41477172701",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356607073364|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41477911700",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116918900|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41800212500",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|355485961685|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "41801223002",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116908811|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "42411400605",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|900175174242|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "42414051000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155170870391|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "42414051000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356134023800|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "42414051000",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375704000284|0",
+      "classification": "PART_ALREADY_BUYABLE",
+      "reason": "EBAY_BUTTON_ALREADY_PRESENT",
+      "duplicate": true
+    },
+    {
+      "part_number": "42417922900",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375924232215|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "42827407101",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|155130871208|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "90223410650",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116670800|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "90223460658",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116673762|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "90744784705",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691466847|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "90754784720",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691467842|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "90764782996",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116641963|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "92866209821",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691458944|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "93070210100",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691442736|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "93714702600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|306351742471|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "93714702600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116629918|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "94080214530",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116631761|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "94516212925",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691446646|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "94606240600",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691448064|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "95030030103",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356116617603|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    },
+    {
+      "part_number": "96459453094",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375687888816|0",
+      "classification": "ALREADY_ACTIVE",
+      "reason": "SAME_LISTING_ALREADY_ACTIVE"
+    }
+  ],
+  "imported": [],
+  "archive_after": {
+    "active": 12020,
+    "nl": 7304,
+    "de": 4716,
+    "active_parts": 4828
+  },
+  "production_before_import": {
+    "production_commit_at_import": "d6e64554e830cde835d9127b4f5fc847ac4a5dd9",
+    "snapshot_generated_at": "2026-12-20T21:38:41.693Z",
+    "snapshot_directly_buyable_parts": 8011
+  }
+}

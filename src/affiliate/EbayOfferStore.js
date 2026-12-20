@@ -48,6 +48,49 @@ export function ebayOfferKey(itemId, marketplace, partNumber = '') {
   return `${String(partNumber || '')}:${String(marketplace || '').toUpperCase()}:${String(itemId || '')}`;
 }
 
+const commercialDigits = (value) => String(value || '').replace(/[^0-9]/g, '');
+const commercialTitle = (value) => String(value || '').toLowerCase().replace(/\s+/g, ' ').trim();
+
+/**
+ * Phase 131: two different item ids from the same seller on the same
+ * marketplace can still describe the same physical offer (the same GTIN, MPN
+ * or listing title, for example a renewed or sale copy). Those are exact
+ * commercial duplicates and must not create a second buy button. A different
+ * seller, marketplace, GTIN or packaging remains a distinct option.
+ *
+ * @param {Object} a
+ * @param {Object} b
+ * @returns {boolean}
+ */
+export function sameCommercialEbayOffer(a, b) {
+  if (!a || !b) return false;
+  const mktOf = (offer) => {
+    const raw = String(offer.marketplace || offer.marketplaceId || '').toUpperCase().replace(/[^A-Z]/g, '_');
+    if (raw === 'EBAY_NL') return 'EBAY_NL';
+    if (raw === 'EBAY_DE') return 'EBAY_DE';
+    return raw;
+  };
+  const mktA = mktOf(a);
+  const mktB = mktOf(b);
+  if (!mktA || mktA !== mktB) return false;
+  const sellerA = String(a.seller_name || '').trim().toLowerCase();
+  const sellerB = String(b.seller_name || '').trim().toLowerCase();
+  if (!sellerA || sellerA !== sellerB) return false;
+  const isGenuine = (offer) => /^stihl$/i.test(String(offer.brand || '').trim())
+    || String(offer.oem_brand_classification || '').toUpperCase() === 'GENUINE_STIHL'
+    || /\b(?:genuine|original|origineel)\s+stihl\b/i.test(String(offer.title || offer.raw_product_title || ''));
+  if (isGenuine(a) !== isGenuine(b)) return false;
+  const gtinA = commercialDigits(a.gtin);
+  const gtinB = commercialDigits(b.gtin);
+  if (gtinA && gtinB && gtinA === gtinB) return true;
+  const mpnA = commercialDigits(a.mpn);
+  const mpnB = commercialDigits(b.mpn);
+  if (mpnA && mpnB && mpnA === mpnB) return true;
+  const titleA = commercialTitle(a.title || a.raw_product_title);
+  const titleB = commercialTitle(b.title || b.raw_product_title);
+  return Boolean(titleA && titleA === titleB);
+}
+
 /**
  * Validates an eBay affiliate URL: https, ebay.nl/de/com host, exactly the
  * configured EPN campaign id.
