@@ -1,0 +1,531 @@
+{
+  "schema_version": "phase131-production-verification-v1",
+  "phase": "131",
+  "generated_at": "2026-12-20T22:03:12.295Z",
+  "affiliate_links_opened": false,
+  "version": {
+    "status": 200,
+    "commit": "1cc5130a4374d1c7c89ba4b08edc619241d6c6b9",
+    "branch": "main",
+    "environment": "production",
+    "deployed_at": "2026-12-20T22:03:03.153Z"
+  },
+  "coverage": {
+    "status": 200,
+    "active_offers_total": 18142,
+    "unique_parts_count": 8022,
+    "nl_unique_parts_count": 7670,
+    "de_unique_parts_count": 4129,
+    "both_markets_parts_count": 3777,
+    "nl_only_parts_count": 3893,
+    "de_only_parts_count": 352,
+    "amazon_active_offers_count": 3600,
+    "amazon_active_parts_count": 2180,
+    "ebay_active_offers_count": 14542,
+    "ebay_active_parts_count": 6686,
+    "delta_vs_phase131_baseline": {
+      "active_offers_total": 235,
+      "unique_parts_count": 11,
+      "nl_unique_parts_count": 2,
+      "de_unique_parts_count": 13,
+      "both_markets_parts_count": 4,
+      "nl_only_parts_count": -2,
+      "de_only_parts_count": 9,
+      "amazon_active_offers_count": 0,
+      "ebay_active_offers_count": 235,
+      "ebay_active_parts_count": 11
+    },
+    "baseline_coverage_snapshot": {
+      "amazon": {
+        "active_offers": 3600,
+        "unique_parts": 2180,
+        "marketplaces": {
+          "amazon.nl": 1638,
+          "amazon.de": 1962
+        },
+        "registry_offers": 3579,
+        "overlay_offers": 154,
+        "overlay_rejected": 0,
+        "overlay_duplicates": 0
+      },
+      "ebay": {
+        "store_active_offers": 14307,
+        "store_unique_parts": 6675,
+        "published_direct_offers": 13359,
+        "published_unique_parts": 6255,
+        "marketplaces": {
+          "EBAY_NL": 9067,
+          "EBAY_DE": 4292
+        }
+      },
+      "combined": {
+        "store_unique_parts_with_buy_option": 8011,
+        "published_unique_parts_with_buy_option": 7668,
+        "country_union_unique_parts": 8011,
+        "discrepancy_parts": 343
+      }
+    },
+    "coverage_api": {
+      "status": 200,
+      "amazon": {
+        "active_offers": 3600,
+        "unique_parts": 2180,
+        "marketplaces": {
+          "amazon.nl": 1638,
+          "amazon.de": 1962
+        },
+        "registry_offers": 3579,
+        "overlay_offers": 154,
+        "overlay_rejected": 0,
+        "overlay_duplicates": 0
+      },
+      "ebay": {
+        "store_active_offers": 14542,
+        "store_unique_parts": 6686,
+        "published_direct_offers": 13538,
+        "published_unique_parts": 6258,
+        "marketplaces": {
+          "EBAY_NL": 9121,
+          "EBAY_DE": 4417
+        }
+      },
+      "combined": {
+        "store_unique_parts_with_buy_option": 8022,
+        "published_unique_parts_with_buy_option": 7670,
+        "country_union_unique_parts": 8022,
+        "discrepancy_parts": 352
+      },
+      "markets": {
+        "nl": {
+          "unique_parts": 7670,
+          "amazon_unique_parts": 2180,
+          "amazon_offers": 3596,
+          "ebay_unique_parts": 6258,
+          "ebay_offers": 13424
+        },
+        "de": {
+          "unique_parts": 4129,
+          "amazon_unique_parts": 1672,
+          "amazon_offers": 1678,
+          "ebay_unique_parts": 2736,
+          "ebay_offers": 4017
+        },
+        "overlap": {
+          "country_union_unique_parts": 8022,
+          "both_countries_unique_parts": 3777,
+          "nl_only_unique_parts": 3893,
+          "de_only_unique_parts": 352
+        },
+        "cross_border": {
+          "ebay_nl_confirmed_to_de": 757,
+          "ebay_de_confirmed_to_nl": 4435,
+          "ebay_dual_market_offers": 3788,
+          "ebay_cross_market_projected_offers": 381,
+          "amazon_de_confirmed_to_nl": 1958,
+          "amazon_dual_market_offers": 2129
+        }
+      }
+    },
+    "gsc_top500_without_buy_link": {
+      "before": 319,
+      "after": 319,
+      "delta": 0,
+      "total_gsc_priority_parts": 500
+    },
+    "indexable_seo_parts": {
+      "before": 3843,
+      "after": 3843
+    },
+    "baseline_buyable_parts_preserved": 8011,
+    "baseline_buyable_parts_total": 8011,
+    "baseline_buyable_parts_missing": 0,
+    "baseline_buyable_parts_missing_samples": []
+  },
+  "imported_offers": {
+    "bulk_existing": 261,
+    "search_new_parts": 11,
+    "total": 272,
+    "bulk_unique_parts": 236,
+    "search_new_unique_parts": 11,
+    "no_confirmed_delivery_market": 0
+  },
+  "page_checks": {
+    "total_pages": 248,
+    "passed_pages": 248,
+    "failed_pages": 0,
+    "by_source": {
+      "bulk_existing": {
+        "pages": 237,
+        "passed": 237
+      },
+      "search_new_parts": {
+        "pages": 11,
+        "passed": 11
+      }
+    },
+    "by_delivery_market": {
+      "NL": {
+        "pages": 197,
+        "passed": 197
+      },
+      "DE": {
+        "pages": 51,
+        "passed": 51
+      }
+    },
+    "expected_items_total": 272,
+    "expected_items_visible": 270,
+    "expected_items_covered": 272,
+    "expected_items_suppressed_as_same_seller_equivalent": 2,
+    "expected_items_visible_as_primary": 119,
+    "expected_items_visible_as_extra": 151,
+    "pages_with_multiple_distinct_ebay_items": 142,
+    "total_links_checked": 872,
+    "unique_links_checked": 427,
+    "tracking_invalid_links": 0,
+    "badge_missing_links": 0,
+    "non_deliverable_known_links": 0,
+    "commercial_duplicate_pairs_displayed": 0,
+    "repeated_same_item_anchors": 445,
+    "failure_reason_counts": {},
+    "robots_after_import": {
+      "index, follow": 114,
+      "noindex, follow": 134
+    },
+    "failures": []
+  },
+  "new_part_pages": {
+    "total": 11,
+    "passed": 11,
+    "all_http_200": true,
+    "all_imported_item_visible": true,
+    "all_imported_item_covered": true,
+    "in_sitemap_nl": 0,
+    "in_sitemap_de": 0,
+    "noindex": 11,
+    "pages": [
+      {
+        "part_number": "41477910901",
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41477910901/",
+        "status": 200,
+        "passed": true,
+        "robots": "noindex, follow",
+        "item_link_count": 1,
+        "unique_displayed_item_ids": [
+          "165642175687"
+        ]
+      },
+      {
+        "part_number": "41477910904",
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41477910904/",
+        "status": 200,
+        "passed": true,
+        "robots": "noindex, follow",
+        "item_link_count": 1,
+        "unique_displayed_item_ids": [
+          "356116918832"
+        ]
+      },
+      {
+        "part_number": "41479671545",
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41479671545/",
+        "status": 200,
+        "passed": true,
+        "robots": "noindex, follow",
+        "item_link_count": 1,
+        "unique_displayed_item_ids": [
+          "355585622227"
+        ]
+      },
+      {
+        "part_number": "41487113204",
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41487113204/",
+        "status": 200,
+        "passed": true,
+        "robots": "noindex, follow",
+        "item_link_count": 1,
+        "unique_displayed_item_ids": [
+          "376380055723"
+        ]
+      },
+      {
+        "part_number": "92866209810",
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/92866209810/",
+        "status": 200,
+        "passed": true,
+        "robots": "noindex, follow",
+        "item_link_count": 1,
+        "unique_displayed_item_ids": [
+          "297411088929"
+        ]
+      },
+      {
+        "part_number": "94550211131",
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/94550211131/",
+        "status": 200,
+        "passed": true,
+        "robots": "noindex, follow",
+        "item_link_count": 1,
+        "unique_displayed_item_ids": [
+          "155369267312"
+        ]
+      },
+      {
+        "part_number": "41470201203",
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41470201203/",
+        "status": 200,
+        "passed": true,
+        "robots": "noindex, follow",
+        "item_link_count": 1,
+        "unique_displayed_item_ids": [
+          "375691650514"
+        ]
+      },
+      {
+        "part_number": "41471216602",
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41471216602/",
+        "status": 200,
+        "passed": true,
+        "robots": "noindex, follow",
+        "item_link_count": 1,
+        "unique_displayed_item_ids": [
+          "155124374784"
+        ]
+      },
+      {
+        "part_number": "41471226802",
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41471226802/",
+        "status": 200,
+        "passed": true,
+        "robots": "noindex, follow",
+        "item_link_count": 1,
+        "unique_displayed_item_ids": [
+          "376177699898"
+        ]
+      },
+      {
+        "part_number": "41471821700",
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41471821700/",
+        "status": 200,
+        "passed": true,
+        "robots": "noindex, follow",
+        "item_link_count": 1,
+        "unique_displayed_item_ids": [
+          "356154955390"
+        ]
+      },
+      {
+        "part_number": "41477113211",
+        "url": "https://www.stihldecoder.nl/de/ersatzteil/41477113211/",
+        "status": 200,
+        "passed": true,
+        "robots": "noindex, follow",
+        "item_link_count": 1,
+        "unique_displayed_item_ids": [
+          "375691639253"
+        ]
+      }
+    ]
+  },
+  "prior_13_non_visible_active": {
+    "total": 13,
+    "visible": 12,
+    "suppressed_as_same_seller_commercial_duplicate": 1,
+    "passed": 13,
+    "checks": [
+      {
+        "part_number": "00008840307",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|257253524552|0",
+        "delivery_country": "NL",
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/00008840307/",
+        "status": 200,
+        "item_currently_visible": true,
+        "distinct_displayed_ebay_items": 2,
+        "suppressed_as_same_seller_commercial_duplicate": false,
+        "deliverable_for_country": true,
+        "robots": "index, follow",
+        "passed": true
+      },
+      {
+        "part_number": "00009950800",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755798197|0",
+        "delivery_country": "NL",
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/00009950800/",
+        "status": 200,
+        "item_currently_visible": true,
+        "distinct_displayed_ebay_items": 2,
+        "suppressed_as_same_seller_commercial_duplicate": false,
+        "deliverable_for_country": true,
+        "robots": "noindex, follow",
+        "passed": true
+      },
+      {
+        "part_number": "00009970606",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|297715998762|0",
+        "delivery_country": "NL",
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/00009970606/",
+        "status": 200,
+        "item_currently_visible": true,
+        "distinct_displayed_ebay_items": 2,
+        "suppressed_as_same_seller_commercial_duplicate": false,
+        "deliverable_for_country": true,
+        "robots": "noindex, follow",
+        "passed": true
+      },
+      {
+        "part_number": "00009971601",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755808932|0",
+        "delivery_country": "NL",
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/00009971601/",
+        "status": 200,
+        "item_currently_visible": true,
+        "distinct_displayed_ebay_items": 2,
+        "suppressed_as_same_seller_commercial_duplicate": false,
+        "deliverable_for_country": true,
+        "robots": "noindex, follow",
+        "passed": true
+      },
+      {
+        "part_number": "00009980612",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493540712|0",
+        "delivery_country": "NL",
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/00009980612/",
+        "status": 200,
+        "item_currently_visible": true,
+        "distinct_displayed_ebay_items": 2,
+        "suppressed_as_same_seller_commercial_duplicate": false,
+        "deliverable_for_country": true,
+        "robots": "index, follow",
+        "passed": true
+      },
+      {
+        "part_number": "11060860510",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|297617381724|0",
+        "delivery_country": "NL",
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11060860510/",
+        "status": 200,
+        "item_currently_visible": true,
+        "distinct_displayed_ebay_items": 2,
+        "suppressed_as_same_seller_commercial_duplicate": false,
+        "deliverable_for_country": true,
+        "robots": "noindex, follow",
+        "passed": true
+      },
+      {
+        "part_number": "11061629000",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|302278371423|0",
+        "delivery_country": "NL",
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11061629000/",
+        "status": 200,
+        "item_currently_visible": true,
+        "distinct_displayed_ebay_items": 2,
+        "suppressed_as_same_seller_commercial_duplicate": false,
+        "deliverable_for_country": true,
+        "robots": "noindex, follow",
+        "passed": true
+      },
+      {
+        "part_number": "11217909901",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|127347394177|0",
+        "delivery_country": "NL",
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11217909901/",
+        "status": 200,
+        "item_currently_visible": true,
+        "distinct_displayed_ebay_items": 2,
+        "suppressed_as_same_seller_commercial_duplicate": false,
+        "deliverable_for_country": true,
+        "robots": "index, follow",
+        "passed": true
+      },
+      {
+        "part_number": "11231627902",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198755808984|0",
+        "delivery_country": "NL",
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11231627902/",
+        "status": 200,
+        "item_currently_visible": true,
+        "distinct_displayed_ebay_items": 2,
+        "suppressed_as_same_seller_commercial_duplicate": false,
+        "deliverable_for_country": true,
+        "robots": "index, follow",
+        "passed": true
+      },
+      {
+        "part_number": "11234421602",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|117493623761|0",
+        "delivery_country": "NL",
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/11234421602/",
+        "status": 200,
+        "item_currently_visible": true,
+        "distinct_displayed_ebay_items": 2,
+        "suppressed_as_same_seller_commercial_duplicate": false,
+        "deliverable_for_country": true,
+        "robots": "index, follow",
+        "passed": true
+      },
+      {
+        "part_number": "41281950400",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|306959542287|0",
+        "delivery_country": "NL",
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/41281950400/",
+        "status": 200,
+        "item_currently_visible": true,
+        "distinct_displayed_ebay_items": 2,
+        "suppressed_as_same_seller_commercial_duplicate": false,
+        "deliverable_for_country": true,
+        "robots": "index, follow",
+        "passed": true
+      },
+      {
+        "part_number": "42057909300",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|116388021631|0",
+        "delivery_country": "NL",
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/42057909300/",
+        "status": 200,
+        "item_currently_visible": false,
+        "distinct_displayed_ebay_items": 1,
+        "suppressed_as_same_seller_commercial_duplicate": true,
+        "deliverable_for_country": true,
+        "robots": "index, follow",
+        "passed": true
+      },
+      {
+        "part_number": "42241401801",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|306417097673|0",
+        "delivery_country": "NL",
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/42241401801/",
+        "status": 200,
+        "item_currently_visible": true,
+        "distinct_displayed_ebay_items": 2,
+        "suppressed_as_same_seller_commercial_duplicate": false,
+        "deliverable_for_country": true,
+        "robots": "index, follow",
+        "passed": true
+      }
+    ]
+  },
+  "sitemaps": {
+    "nl": {
+      "status": 200,
+      "unique_parts": 3843
+    },
+    "de": {
+      "status": 200,
+      "unique_parts": 2388
+    }
+  },
+  "overall_passed": true
+}
