@@ -96,10 +96,12 @@ function modelAnalytics(summary, label) {
     acc.clicks += Number(row.clicks || 0);
     return acc;
   }, { views: 0, clicks: 0 });
+  const labels = [...new Set(matches.map(row => String(row.model || '')))];
   return {
     views: totals.views,
     clicks: totals.clicks,
-    ctr_pct: totals.views > 0 ? Number(((totals.clicks / totals.views) * 100).toFixed(2)) : null,
+    ctr_pct: totals.views > 0 && labels.length <= 1 ? Number(((totals.clicks / totals.views) * 100).toFixed(2)) : null,
+    matched_labels: labels,
     matched_rows: matches
   };
 }
@@ -194,10 +196,7 @@ async function main() {
 
   const models = TARGET_MODELS.map(model => {
     const gscRow = requestedModelGsc.find(r => r.model === model.label);
-    const analyticsBefore = {
-      views: Number(beforeAudit?.telemetry?.by_model_ctr?.find(r => norm(r.model) === norm(model.label))?.views || 0),
-      clicks: Number(beforeAudit?.telemetry?.by_model_ctr?.find(r => norm(r.model) === norm(model.label))?.clicks || 0)
-    };
+    const analyticsBefore = beforeAudit?.telemetry ? modelAnalytics(beforeAudit.telemetry, model.label) : { views: 0, clicks: 0, ctr_pct: null, matched_labels: [], matched_rows: [] };
     return {
       model: model.label,
       fitment_ids: model.fitment_ids,
