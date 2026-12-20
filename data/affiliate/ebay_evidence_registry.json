@@ -1,16 +1,16 @@
 {
   "schema_version": "1.1.0",
-  "updated_at": "2026-12-20T01:07:05.639Z",
+  "updated_at": "2026-12-20T17:26:05.716Z",
   "max_age_ms": 604800000,
   "negative_max_age_ms": 604800000,
-  "item_count": 1201,
+  "item_count": 1240,
   "stats": {
-    "hits": 0,
-    "misses": 7,
-    "recorded": 7,
+    "hits": 4,
+    "misses": 3,
+    "recorded": 3,
     "negative_recorded": 0,
     "negative_hits": 0,
-    "changes": 7
+    "changes": 3
   },
   "items": {
     "v1|155794907103|0": {
@@ -130,7 +130,7 @@
           "shippingCarrierCode": "eBaySend",
           "type": "Expedited shipping",
           "shippingCost": {
-            "value": "15.14",
+            "value": "15.46",
             "currency": "EUR",
             "convertedFromValue": "16.49",
             "convertedFromCurrency": "USD"
@@ -138,17 +138,23 @@
           "importCharges": {
             "value": "6.05",
             "currency": "EUR",
-            "convertedFromValue": "6.59",
+            "convertedFromValue": "6.45",
             "convertedFromCurrency": "USD"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-31T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2027-01-08T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2027-01-05T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-18T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
           "shippingCostType": "CALCULATED"
         }
       ],
-      "shipping_destinations": [],
-      "shipping_cost_nl": null,
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 15.46,
       "affiliate_url": "https://www.ebay.nl/itm/298579674854?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
       "item_url": "https://www.ebay.nl/itm/298579674854",
       "quantity": null,
@@ -156,12 +162,12 @@
       "condition": "Nieuw",
       "seller_name": "protoprynt",
       "seller_feedback_percentage": 100,
-      "price": 49.98,
+      "price": 51.04,
       "currency": "EUR",
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-10T17:28:25.724Z",
+      "fetched_at": "2026-12-20T17:22:36.019Z",
       "available": true,
       "reused": false
     },
@@ -420,16 +426,20 @@
           "shippingCarrierCode": "Australia Post",
           "type": "Standard Shipping",
           "shippingCost": {
-            "value": "18.33",
+            "value": "18.32",
             "currency": "EUR",
             "convertedFromValue": "30.25",
             "convertedFromCurrency": "AUD"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-29T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2027-01-08T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2027-01-05T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-15T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
           "additionalShippingCostPerUnit": {
-            "value": "9.17",
+            "value": "9.16",
             "currency": "EUR",
             "convertedFromValue": "15.13",
             "convertedFromCurrency": "AUD"
@@ -437,8 +447,10 @@
           "shippingCostType": "FIXED"
         }
       ],
-      "shipping_destinations": [],
-      "shipping_cost_nl": null,
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 18.32,
       "affiliate_url": "https://www.ebay.nl/itm/278170398271?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
       "item_url": "https://www.ebay.nl/itm/278170398271",
       "quantity": null,
@@ -446,12 +458,12 @@
       "condition": "Nieuw",
       "seller_name": "outbushman",
       "seller_feedback_percentage": 100,
-      "price": 139.34,
+      "price": 139.21,
       "currency": "EUR",
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-10T17:28:40.464Z",
+      "fetched_at": "2026-12-20T17:22:43.693Z",
       "available": true,
       "reused": false
     },
@@ -827,8 +839,8 @@
             "currency": "EUR"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-23T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2026-12-30T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-04T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
             "postalCode": "1017AB",
             "country": "NL"
@@ -856,7 +868,7 @@
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T00:41:15.093Z",
+      "fetched_at": "2026-12-20T17:22:18.243Z",
       "available": true,
       "reused": false
     },
@@ -1705,7 +1717,7 @@
           "shippingCarrierCode": "eBaySend",
           "type": "Expedited shipping",
           "shippingCost": {
-            "value": "24.49",
+            "value": "25.01",
             "currency": "EUR",
             "convertedFromValue": "26.68",
             "convertedFromCurrency": "USD"
@@ -1713,17 +1725,23 @@
           "importCharges": {
             "value": "6.05",
             "currency": "EUR",
-            "convertedFromValue": "6.59",
+            "convertedFromValue": "6.45",
             "convertedFromCurrency": "USD"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-31T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2027-01-11T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2027-01-05T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-18T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
           "shippingCostType": "CALCULATED"
         }
       ],
-      "shipping_destinations": [],
-      "shipping_cost_nl": null,
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 25.01,
       "affiliate_url": "https://www.ebay.nl/itm/235879779951?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
       "item_url": "https://www.ebay.nl/itm/235879779951",
       "quantity": null,
@@ -1731,12 +1749,12 @@
       "condition": "Nieuw",
       "seller_name": "hatch4045",
       "seller_feedback_percentage": 100,
-      "price": 13.27,
+      "price": 13.56,
       "currency": "EUR",
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-10T17:29:39.271Z",
+      "fetched_at": "2026-12-20T17:22:40.765Z",
       "available": true,
       "reused": false
     },
@@ -2436,7 +2454,7 @@
           "shippingCarrierCode": "eBaySend",
           "type": "Expedited shipping",
           "shippingCost": {
-            "value": "37.95",
+            "value": "38.74",
             "currency": "EUR",
             "convertedFromValue": "41.33",
             "convertedFromCurrency": "USD"
@@ -2444,17 +2462,23 @@
           "importCharges": {
             "value": "6.05",
             "currency": "EUR",
-            "convertedFromValue": "6.59",
+            "convertedFromValue": "6.45",
             "convertedFromCurrency": "USD"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2027-01-01T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2027-01-13T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2027-01-12T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-21T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
           "shippingCostType": "CALCULATED"
         }
       ],
-      "shipping_destinations": [],
-      "shipping_cost_nl": null,
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 38.74,
       "affiliate_url": "https://www.ebay.nl/itm/175894453675?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
       "item_url": "https://www.ebay.nl/itm/175894453675",
       "quantity": null,
@@ -2462,12 +2486,12 @@
       "condition": "Nieuw",
       "seller_name": "mari19892010",
       "seller_feedback_percentage": 99.8,
-      "price": 43.32,
+      "price": 44.24,
       "currency": "EUR",
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-10T17:29:57.845Z",
+      "fetched_at": "2026-12-20T17:22:30.245Z",
       "available": true,
       "reused": false
     },
@@ -6376,7 +6400,7 @@
     },
     "v1|178307482125|0": {
       "item_id": "v1|178307482125|0",
-      "marketplace": "EBAY_NL",
+      "marketplace": "EBAY_DE",
       "title": "Stopfen Original Stihl MS200, MS200T, 020, MC200, MS201 1129-647-7000 NEU OVP",
       "mpn": "",
       "mpns": [],
@@ -6397,14 +6421,18 @@
       "shipping_options": [
         {
           "shippingServiceCode": "Standard International",
-          "type": "Standaardverzendservice",
+          "type": "Standardversand",
           "shippingCost": {
             "value": "5.50",
             "currency": "EUR"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-17T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2026-12-23T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-04T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
           "additionalShippingCostPerUnit": {
             "value": "5.50",
             "currency": "EUR"
@@ -6412,13 +6440,15 @@
           "shippingCostType": "FIXED"
         }
       ],
-      "shipping_destinations": [],
-      "shipping_cost_nl": null,
-      "affiliate_url": "https://www.ebay.nl/itm/178307482125?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
-      "item_url": "https://www.ebay.nl/itm/178307482125",
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 5.5,
+      "affiliate_url": "https://www.ebay.de/itm/178307482125?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.de/itm/178307482125",
       "quantity": null,
       "available_quantity": null,
-      "condition": "Nieuw",
+      "condition": "Neu",
       "seller_name": "classic_parts_ireland",
       "seller_feedback_percentage": 100,
       "price": 2.5,
@@ -6426,7 +6456,7 @@
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-10T17:31:05.729Z",
+      "fetched_at": "2026-12-20T17:22:37.396Z",
       "available": true,
       "reused": false
     },
@@ -6456,25 +6486,31 @@
           "shippingCarrierCode": "eBaySend",
           "type": "Expedited shipping",
           "shippingCost": {
-            "value": "24.08",
+            "value": "25.05",
             "currency": "EUR",
-            "convertedFromValue": "26.23",
+            "convertedFromValue": "26.72",
             "convertedFromCurrency": "USD"
           },
           "importCharges": {
             "value": "6.05",
             "currency": "EUR",
-            "convertedFromValue": "6.59",
+            "convertedFromValue": "6.45",
             "convertedFromCurrency": "USD"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2027-01-01T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2027-01-12T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2027-01-07T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-19T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
           "shippingCostType": "CALCULATED"
         }
       ],
-      "shipping_destinations": [],
-      "shipping_cost_nl": null,
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 25.05,
       "affiliate_url": "https://www.ebay.nl/itm/168138407262?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
       "item_url": "https://www.ebay.nl/itm/168138407262",
       "quantity": null,
@@ -6482,12 +6518,12 @@
       "condition": "Nieuw",
       "seller_name": "bostongreenm3",
       "seller_feedback_percentage": 100,
-      "price": 11.67,
+      "price": 11.92,
       "currency": "EUR",
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-10T17:31:08.884Z",
+      "fetched_at": "2026-12-20T17:22:32.900Z",
       "available": true,
       "reused": false
     },
@@ -6744,7 +6780,7 @@
     },
     "v1|178294527296|0": {
       "item_id": "v1|178294527296|0",
-      "marketplace": "EBAY_NL",
+      "marketplace": "EBAY_DE",
       "title": "Druckfeder Original Stihl 020, MS200, MS201, MS201T, MS201TC 0000-997-0617 NEU",
       "mpn": "",
       "mpns": [],
@@ -6765,14 +6801,18 @@
       "shipping_options": [
         {
           "shippingServiceCode": "Standard International",
-          "type": "Standaardverzendservice",
+          "type": "Standardversand",
           "shippingCost": {
             "value": "5.50",
             "currency": "EUR"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-17T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2026-12-23T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-04T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
           "additionalShippingCostPerUnit": {
             "value": "5.50",
             "currency": "EUR"
@@ -6780,13 +6820,15 @@
           "shippingCostType": "FIXED"
         }
       ],
-      "shipping_destinations": [],
-      "shipping_cost_nl": null,
-      "affiliate_url": "https://www.ebay.nl/itm/178294527296?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
-      "item_url": "https://www.ebay.nl/itm/178294527296",
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 5.5,
+      "affiliate_url": "https://www.ebay.de/itm/178294527296?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.de/itm/178294527296",
       "quantity": null,
       "available_quantity": null,
-      "condition": "Nieuw",
+      "condition": "Neu",
       "seller_name": "classic_parts_ireland",
       "seller_feedback_percentage": 100,
       "price": 2.5,
@@ -6794,7 +6836,7 @@
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-10T17:31:21.131Z",
+      "fetched_at": "2026-12-20T17:22:28.135Z",
       "available": true,
       "reused": false
     },
@@ -7657,16 +7699,20 @@
           "shippingCarrierCode": "Australia Post",
           "type": "Standard Shipping",
           "shippingCost": {
-            "value": "18.33",
+            "value": "18.32",
             "currency": "EUR",
             "convertedFromValue": "30.25",
             "convertedFromCurrency": "AUD"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-29T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2027-01-08T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2027-01-05T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-15T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
           "additionalShippingCostPerUnit": {
-            "value": "9.17",
+            "value": "9.16",
             "currency": "EUR",
             "convertedFromValue": "15.13",
             "convertedFromCurrency": "AUD"
@@ -7674,8 +7720,10 @@
           "shippingCostType": "FIXED"
         }
       ],
-      "shipping_destinations": [],
-      "shipping_cost_nl": null,
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 18.32,
       "affiliate_url": "https://www.ebay.nl/itm/276858837664?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
       "item_url": "https://www.ebay.nl/itm/276858837664",
       "quantity": null,
@@ -7683,12 +7731,12 @@
       "condition": "Nieuw",
       "seller_name": "outbushman",
       "seller_feedback_percentage": 100,
-      "price": 121,
+      "price": 120.89,
       "currency": "EUR",
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-10T17:31:33.978Z",
+      "fetched_at": "2026-12-20T17:22:43.117Z",
       "available": true,
       "reused": false
     },
@@ -10321,7 +10369,7 @@
           "shippingCarrierCode": "eBaySend",
           "type": "Expedited shipping",
           "shippingCost": {
-            "value": "19.55",
+            "value": "19.97",
             "currency": "EUR",
             "convertedFromValue": "21.30",
             "convertedFromCurrency": "USD"
@@ -10329,17 +10377,23 @@
           "importCharges": {
             "value": "6.05",
             "currency": "EUR",
-            "convertedFromValue": "6.59",
+            "convertedFromValue": "6.45",
             "convertedFromCurrency": "USD"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-31T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2027-01-11T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2027-01-05T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-18T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
           "shippingCostType": "CALCULATED"
         }
       ],
-      "shipping_destinations": [],
-      "shipping_cost_nl": null,
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 19.97,
       "affiliate_url": "https://www.ebay.nl/itm/224372568467?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
       "item_url": "https://www.ebay.nl/itm/224372568467",
       "quantity": null,
@@ -10347,12 +10401,12 @@
       "condition": "Nieuw",
       "seller_name": "lute1207",
       "seller_feedback_percentage": 100,
-      "price": 5,
+      "price": 5.11,
       "currency": "EUR",
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-10T17:31:53.731Z",
+      "fetched_at": "2026-12-20T17:22:18.583Z",
       "available": true,
       "reused": false
     },
@@ -11129,7 +11183,7 @@
           "shippingCarrierCode": "eBaySend",
           "type": "Expedited shipping",
           "shippingCost": {
-            "value": "23.97",
+            "value": "24.48",
             "currency": "EUR",
             "convertedFromValue": "26.11",
             "convertedFromCurrency": "USD"
@@ -11137,17 +11191,23 @@
           "importCharges": {
             "value": "6.05",
             "currency": "EUR",
-            "convertedFromValue": "6.59",
+            "convertedFromValue": "6.45",
             "convertedFromCurrency": "USD"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-31T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2027-01-11T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2027-01-05T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-18T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
           "shippingCostType": "CALCULATED"
         }
       ],
-      "shipping_destinations": [],
-      "shipping_cost_nl": null,
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 24.48,
       "affiliate_url": "https://www.ebay.nl/itm/326542316197?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
       "item_url": "https://www.ebay.nl/itm/326542316197",
       "quantity": null,
@@ -11155,12 +11215,12 @@
       "condition": "Nieuw",
       "seller_name": "lute1207",
       "seller_feedback_percentage": 100,
-      "price": 3.89,
+      "price": 3.97,
       "currency": "EUR",
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-10T17:32:00.193Z",
+      "fetched_at": "2026-12-20T17:22:19.338Z",
       "available": true,
       "reused": false
     },
@@ -16481,14 +16541,18 @@
           "shippingCarrierCode": "UPS",
           "type": "None",
           "shippingCost": {
-            "value": "213.31",
+            "value": "217.82",
             "currency": "EUR",
             "convertedFromValue": "232.36",
             "convertedFromCurrency": "USD"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-16T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2026-12-21T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2026-12-23T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2026-12-29T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
           "shippingCostType": "CALCULATED"
         },
         {
@@ -16496,14 +16560,18 @@
           "shippingCarrierCode": "USPS",
           "type": "Standard Shipping",
           "shippingCost": {
-            "value": "34.10",
+            "value": "34.82",
             "currency": "EUR",
             "convertedFromValue": "37.15",
             "convertedFromCurrency": "USD"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-30T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2027-01-12T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2027-01-07T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-20T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
           "shippingCostType": "CALCULATED"
         },
         {
@@ -16511,7 +16579,7 @@
           "shippingCarrierCode": "eBaySend",
           "type": "Expedited shipping",
           "shippingCost": {
-            "value": "15.79",
+            "value": "16.13",
             "currency": "EUR",
             "convertedFromValue": "17.21",
             "convertedFromCurrency": "USD"
@@ -16519,17 +16587,23 @@
           "importCharges": {
             "value": "6.05",
             "currency": "EUR",
-            "convertedFromValue": "6.59",
+            "convertedFromValue": "6.45",
             "convertedFromCurrency": "USD"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2027-01-06T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2027-01-04T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-14T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
           "shippingCostType": "CALCULATED"
         }
       ],
-      "shipping_destinations": [],
-      "shipping_cost_nl": null,
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 217.82,
       "affiliate_url": "https://www.ebay.nl/itm/285900855337?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
       "item_url": "https://www.ebay.nl/itm/285900855337",
       "quantity": null,
@@ -16537,12 +16611,12 @@
       "condition": "Nieuw",
       "seller_name": "wagners_chainsaw",
       "seller_feedback_percentage": 99.8,
-      "price": 10.95,
+      "price": 11.18,
       "currency": "EUR",
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-10T19:53:14.365Z",
+      "fetched_at": "2026-12-20T17:22:46.068Z",
       "available": true,
       "reused": false
     },
@@ -19542,7 +19616,7 @@
           "shippingCarrierCode": "eBaySend",
           "type": "Expedited shipping",
           "shippingCost": {
-            "value": "24.65",
+            "value": "24.87",
             "currency": "EUR",
             "convertedFromValue": "26.52",
             "convertedFromCurrency": "USD"
@@ -19550,12 +19624,12 @@
           "importCharges": {
             "value": "6.05",
             "currency": "EUR",
-            "convertedFromValue": "6.51",
+            "convertedFromValue": "6.45",
             "convertedFromCurrency": "USD"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2027-01-08T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2027-01-19T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2027-01-05T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-18T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
             "postalCode": "1017AB",
             "country": "NL"
@@ -19566,7 +19640,7 @@
       "shipping_destinations": [
         "NL"
       ],
-      "shipping_cost_nl": 24.65,
+      "shipping_cost_nl": 24.87,
       "affiliate_url": "https://www.ebay.nl/itm/236575343192?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
       "item_url": "https://www.ebay.nl/itm/236575343192",
       "quantity": null,
@@ -19574,12 +19648,12 @@
       "condition": "Nieuw: Overige (zie details)",
       "seller_name": "hatch4045",
       "seller_feedback_percentage": 100,
-      "price": 6.69,
+      "price": 6.75,
       "currency": "EUR",
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T00:40:25.952Z",
+      "fetched_at": "2026-12-20T17:22:41.122Z",
       "available": true,
       "reused": false
     },
@@ -19627,7 +19701,7 @@
           "shippingCarrierCode": "eBaySend",
           "type": "Expedited shipping",
           "shippingCost": {
-            "value": "23.74",
+            "value": "23.95",
             "currency": "EUR",
             "convertedFromValue": "25.54",
             "convertedFromCurrency": "USD"
@@ -19635,12 +19709,12 @@
           "importCharges": {
             "value": "6.05",
             "currency": "EUR",
-            "convertedFromValue": "6.51",
+            "convertedFromValue": "6.45",
             "convertedFromCurrency": "USD"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2027-01-11T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2027-01-20T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2027-01-06T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-18T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
             "postalCode": "1017AB",
             "country": "NL"
@@ -19651,7 +19725,7 @@
       "shipping_destinations": [
         "NL"
       ],
-      "shipping_cost_nl": 23.74,
+      "shipping_cost_nl": 23.95,
       "affiliate_url": "https://www.ebay.nl/itm/307129689926?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
       "item_url": "https://www.ebay.nl/itm/307129689926",
       "quantity": null,
@@ -19659,12 +19733,12 @@
       "condition": "Nieuw",
       "seller_name": "grocer_3749",
       "seller_feedback_percentage": 99.8,
-      "price": 5.61,
+      "price": 5.66,
       "currency": "EUR",
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T00:40:26.354Z",
+      "fetched_at": "2026-12-20T17:22:41.475Z",
       "available": true,
       "reused": false
     },
@@ -19851,8 +19925,8 @@
             "currency": "EUR"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-23T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2026-12-30T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-04T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
             "postalCode": "1017AB",
             "country": "NL"
@@ -19880,7 +19954,7 @@
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T00:40:27.799Z",
+      "fetched_at": "2026-12-20T17:22:34.590Z",
       "available": true,
       "reused": false
     },
@@ -21216,8 +21290,8 @@
             "currency": "EUR"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-23T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2026-12-30T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-04T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
             "postalCode": "1017AB",
             "country": "NL"
@@ -21245,7 +21319,7 @@
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T00:40:37.662Z",
+      "fetched_at": "2026-12-20T17:22:32.288Z",
       "available": true,
       "reused": false
     },
@@ -21569,7 +21643,7 @@
           "shippingCarrierCode": "eBaySend",
           "type": "Expedited shipping",
           "shippingCost": {
-            "value": "37.93",
+            "value": "38.27",
             "currency": "EUR",
             "convertedFromValue": "40.83",
             "convertedFromCurrency": "USD"
@@ -21577,12 +21651,12 @@
           "importCharges": {
             "value": "6.05",
             "currency": "EUR",
-            "convertedFromValue": "6.51",
+            "convertedFromValue": "6.45",
             "convertedFromCurrency": "USD"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2027-01-11T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2027-01-20T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2027-01-06T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-18T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
             "postalCode": "1017AB",
             "country": "NL"
@@ -21593,7 +21667,7 @@
       "shipping_destinations": [
         "NL"
       ],
-      "shipping_cost_nl": 37.93,
+      "shipping_cost_nl": 38.27,
       "affiliate_url": "https://www.ebay.nl/itm/257681238625?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
       "item_url": "https://www.ebay.nl/itm/257681238625",
       "quantity": null,
@@ -21601,12 +21675,12 @@
       "condition": "Tweedehands",
       "seller_name": "coolparts101",
       "seller_feedback_percentage": 99.7,
-      "price": 22.49,
+      "price": 22.69,
       "currency": "EUR",
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T00:40:39.399Z",
+      "fetched_at": "2026-12-20T17:22:30.668Z",
       "available": true,
       "reused": false
     },
@@ -22144,7 +22218,7 @@
             "currency": "EUR"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-21T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2026-12-24T10:00:00.000Z",
           "maxEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
             "postalCode": "1017AB",
@@ -22173,7 +22247,7 @@
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T00:40:41.957Z",
+      "fetched_at": "2026-12-20T17:22:30.954Z",
       "available": true,
       "reused": false
     },
@@ -22530,8 +22604,8 @@
             "currency": "EUR"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-23T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2026-12-30T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-04T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
             "postalCode": "1017AB",
             "country": "NL"
@@ -22559,7 +22633,7 @@
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T00:40:44.251Z",
+      "fetched_at": "2026-12-20T17:22:19.966Z",
       "available": true,
       "reused": false
     },
@@ -22592,8 +22666,8 @@
             "currency": "EUR"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-23T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2026-12-30T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-04T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
             "postalCode": "1017AB",
             "country": "NL"
@@ -22621,7 +22695,7 @@
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T00:40:43.954Z",
+      "fetched_at": "2026-12-20T17:22:20.630Z",
       "available": true,
       "reused": false
     },
@@ -23051,7 +23125,7 @@
     },
     "v1|147695159147|0": {
       "item_id": "v1|147695159147|0",
-      "marketplace": "EBAY_DE",
+      "marketplace": "EBAY_NL",
       "title": "Zündkabelkontakt Für Laubbläser Stihl BR 200 / SR 200 Ref: 4241 405 1000",
       "mpn": "",
       "mpns": [],
@@ -23074,14 +23148,14 @@
       "shipping_options": [
         {
           "shippingServiceCode": "Standard International",
-          "type": "Standardversand",
+          "type": "Standaardverzendservice",
           "shippingCost": {
             "value": "18.90",
             "currency": "EUR"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-21T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2026-12-24T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2026-12-29T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
             "postalCode": "1017AB",
             "country": "NL"
@@ -23097,11 +23171,11 @@
         "NL"
       ],
       "shipping_cost_nl": 18.9,
-      "affiliate_url": "https://www.ebay.de/itm/147695159147?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050&amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FcAdt99vi3K1%2BzxuIfzBiSHPcpRgMlf%2BboZcB0oyyqmbALv4pKc%2F0AYxN4WLAwb%2BY8EmZIrORTWvoROm4Ybi5OV%2BQrt8quMRn4n%2Bo3WKRJiSiCvBOfTDKklN9UYYBQfKLafpKa3uyqsL08GmYjckwhpQ68kGY4cXP34iFdH4%2BFp6YlQLAHQOkEb7MBgghUi7I%3D",
-      "item_url": "https://www.ebay.de/itm/147695159147?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FcAdt99vi3K1%2BzxuIfzBiSHPcpRgMlf%2BboZcB0oyyqmbALv4pKc%2F0AYxN4WLAwb%2BY8EmZIrORTWvoROm4Ybi5OV%2BQrt8quMRn4n%2Bo3WKRJiSiCvBOfTDKklN9UYYBQfKLafpKa3uyqsL08GmYjckwhpQ68kGY4cXP34iFdH4%2BFp6YlQLAHQOkEb7MBgghUi7I%3D",
+      "affiliate_url": "https://www.ebay.nl/itm/147695159147?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.nl/itm/147695159147",
       "quantity": null,
       "available_quantity": null,
-      "condition": "Gebraucht",
+      "condition": "Tweedehands",
       "seller_name": "occazmotoculture76210",
       "seller_feedback_percentage": 99.7,
       "price": 5.95,
@@ -23109,7 +23183,7 @@
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T00:40:51.458Z",
+      "fetched_at": "2026-12-20T17:22:27.231Z",
       "available": true,
       "reused": false
     },
@@ -23144,7 +23218,7 @@
             "currency": "EUR"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-21T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2026-12-24T10:00:00.000Z",
           "maxEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
             "postalCode": "1017AB",
@@ -23161,8 +23235,8 @@
         "NL"
       ],
       "shipping_cost_nl": 18.9,
-      "affiliate_url": "https://www.ebay.de/itm/147714646456?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050&amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2BfdDy%2Fk%2F99ClZVi1hQSIBoA7vXfc6JfowG27ViSAT6yWDlCejLJOAo54dx8BNf5J6kMWeVH5YLIGyxjxp257vKu%2F8W2HBKGsg37DcSSedPOxNU1moo8GBCPsG2SHeUqx7plKpE1xRYfPd4BxPHBWOZ2a4knLGU6nm3txW19p%2B1eIZU%2BOvJVQpCkqsnqhJS6G4%3D",
-      "item_url": "https://www.ebay.de/itm/147714646456?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2BfdDy%2Fk%2F99ClZVi1hQSIBoA7vXfc6JfowG27ViSAT6yWDlCejLJOAo54dx8BNf5J6kMWeVH5YLIGyxjxp257vKu%2F8W2HBKGsg37DcSSedPOxNU1moo8GBCPsG2SHeUqx7plKpE1xRYfPd4BxPHBWOZ2a4knLGU6nm3txW19p%2B1eIZU%2BOvJVQpCkqsnqhJS6G4%3D",
+      "affiliate_url": "https://www.ebay.de/itm/147714646456?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050&amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2BfdDy%2Fk%2F99ClZVi1hQSIBoA7vXfc6JfowG27ViSAT6yWjFO5n5LkwE53ejtOxqq0dAAtCh%2F7LUPskBzRxS0RuppqlTKPHoq2%2Bs57dhsoV5TnVbd%2F2HZZ2%2F6FJ3wNXaOzKrItyx8lw%2F7B942Ppj1dd3RUMJvp0eeN4zjzX9HLpK943%2Fq4C3%2FAxwoxsg00p7t%2BA%3D",
+      "item_url": "https://www.ebay.de/itm/147714646456?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2BfdDy%2Fk%2F99ClZVi1hQSIBoA7vXfc6JfowG27ViSAT6yWjFO5n5LkwE53ejtOxqq0dAAtCh%2F7LUPskBzRxS0RuppqlTKPHoq2%2Bs57dhsoV5TnVbd%2F2HZZ2%2F6FJ3wNXaOzKrItyx8lw%2F7B942Ppj1dd3RUMJvp0eeN4zjzX9HLpK943%2Fq4C3%2FAxwoxsg00p7t%2BA%3D",
       "quantity": null,
       "available_quantity": null,
       "condition": "Gebraucht",
@@ -23173,7 +23247,7 @@
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T00:40:50.727Z",
+      "fetched_at": "2026-12-20T17:22:27.527Z",
       "available": true,
       "reused": false
     },
@@ -23208,7 +23282,7 @@
             "currency": "EUR"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-21T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2026-12-24T10:00:00.000Z",
           "maxEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
             "postalCode": "1017AB",
@@ -23237,7 +23311,7 @@
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T00:40:48.002Z",
+      "fetched_at": "2026-12-20T17:22:25.314Z",
       "available": true,
       "reused": false
     },
@@ -23400,8 +23474,8 @@
             "currency": "EUR"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2027-01-20T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2027-02-03T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2027-01-21T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-02-04T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
             "postalCode": "1017AB",
             "country": "NL"
@@ -23429,7 +23503,7 @@
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T00:40:49.294Z",
+      "fetched_at": "2026-12-20T17:22:25.693Z",
       "available": true,
       "reused": false
     },
@@ -23464,8 +23538,8 @@
             "currency": "EUR"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-23T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2026-12-29T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2026-12-24T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2026-12-30T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
             "postalCode": "1017AB",
             "country": "NL"
@@ -23493,7 +23567,7 @@
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T00:40:49.712Z",
+      "fetched_at": "2026-12-20T17:22:26.115Z",
       "available": true,
       "reused": false
     },
@@ -23654,8 +23728,8 @@
             "currency": "EUR"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-21T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2026-12-24T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2026-12-29T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
             "postalCode": "1017AB",
             "country": "NL"
@@ -23683,7 +23757,7 @@
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T00:40:51.069Z",
+      "fetched_at": "2026-12-20T17:22:26.377Z",
       "available": true,
       "reused": false
     },
@@ -23848,7 +23922,7 @@
           "shippingCarrierCode": "eBaySend",
           "type": "Expedited shipping",
           "shippingCost": {
-            "value": "24.21",
+            "value": "24.42",
             "currency": "EUR",
             "convertedFromValue": "26.05",
             "convertedFromCurrency": "USD"
@@ -23856,12 +23930,12 @@
           "importCharges": {
             "value": "6.05",
             "currency": "EUR",
-            "convertedFromValue": "6.51",
+            "convertedFromValue": "6.45",
             "convertedFromCurrency": "USD"
           },
           "quantityUsedForEstimate": 1,
           "minEstimatedDeliveryDate": "2027-01-05T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2027-01-14T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-18T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
             "postalCode": "1017AB",
             "country": "NL"
@@ -23872,7 +23946,7 @@
       "shipping_destinations": [
         "NL"
       ],
-      "shipping_cost_nl": 24.21,
+      "shipping_cost_nl": 24.42,
       "affiliate_url": "https://www.ebay.nl/itm/277545091464?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
       "item_url": "https://www.ebay.nl/itm/277545091464",
       "quantity": null,
@@ -23880,12 +23954,12 @@
       "condition": "Nieuw",
       "seller_name": "patriot_sales.jones_outdoor_services",
       "seller_feedback_percentage": 99.9,
-      "price": 4.44,
+      "price": 4.48,
       "currency": "EUR",
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T00:40:53.002Z",
+      "fetched_at": "2026-12-20T17:22:44.518Z",
       "available": true,
       "reused": false
     },
@@ -23958,7 +24032,7 @@
     },
     "v1|178476343363|0": {
       "item_id": "v1|178476343363|0",
-      "marketplace": "EBAY_DE",
+      "marketplace": "EBAY_NL",
       "title": "Kabelhalter Original Stihl 024, 026, 028, MS310, MS360 0000-448-1250 NEU OVP",
       "mpn": "",
       "mpns": [],
@@ -23979,14 +24053,14 @@
       "shipping_options": [
         {
           "shippingServiceCode": "Standard International",
-          "type": "Standardversand",
+          "type": "Standaardverzendservice",
           "shippingCost": {
             "value": "5.50",
             "currency": "EUR"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-23T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2026-12-30T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-04T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
             "postalCode": "1017AB",
             "country": "NL"
@@ -24002,11 +24076,11 @@
         "NL"
       ],
       "shipping_cost_nl": 5.5,
-      "affiliate_url": "https://www.ebay.de/itm/178476343363?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050",
-      "item_url": "https://www.ebay.de/itm/178476343363",
+      "affiliate_url": "https://www.ebay.nl/itm/178476343363?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.nl/itm/178476343363",
       "quantity": null,
       "available_quantity": null,
-      "condition": "Neu",
+      "condition": "Nieuw",
       "seller_name": "classic_parts_ireland",
       "seller_feedback_percentage": 100,
       "price": 3.5,
@@ -24014,7 +24088,7 @@
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T00:40:54.047Z",
+      "fetched_at": "2026-12-20T17:22:29.488Z",
       "available": true,
       "reused": false
     },
@@ -24058,7 +24132,7 @@
           "shippingCarrierCode": "eBaySend",
           "type": "Expedited shipping",
           "shippingCost": {
-            "value": "24.77",
+            "value": "24.99",
             "currency": "EUR",
             "convertedFromValue": "26.66",
             "convertedFromCurrency": "USD"
@@ -24066,12 +24140,12 @@
           "importCharges": {
             "value": "6.05",
             "currency": "EUR",
-            "convertedFromValue": "6.51",
+            "convertedFromValue": "6.45",
             "convertedFromCurrency": "USD"
           },
           "quantityUsedForEstimate": 1,
           "minEstimatedDeliveryDate": "2027-01-05T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2027-01-14T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-18T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
             "postalCode": "1017AB",
             "country": "NL"
@@ -24082,7 +24156,7 @@
       "shipping_destinations": [
         "NL"
       ],
-      "shipping_cost_nl": 24.77,
+      "shipping_cost_nl": 24.99,
       "affiliate_url": "https://www.ebay.nl/itm/387335192667?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
       "item_url": "https://www.ebay.nl/itm/387335192667",
       "quantity": null,
@@ -24090,12 +24164,12 @@
       "condition": "Nieuw",
       "seller_name": "hatch4045",
       "seller_feedback_percentage": 100,
-      "price": 12.31,
+      "price": 12.42,
       "currency": "EUR",
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T00:40:54.476Z",
+      "fetched_at": "2026-12-20T17:22:40.412Z",
       "available": true,
       "reused": false
     },
@@ -24300,7 +24374,7 @@
             "currency": "EUR"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-21T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2026-12-24T10:00:00.000Z",
           "maxEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
             "postalCode": "1017AB",
@@ -24317,8 +24391,8 @@
         "NL"
       ],
       "shipping_cost_nl": 24.9,
-      "affiliate_url": "https://www.ebay.de/itm/147714646367?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050&amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9p2cU9MYfFP%2FoYiPxL8SsZ%2BmpWfOBM7HjVzQ00LEDGC3A%2BaHo1n6ryEohRrptdtzl2NxMHp8UkXyk1JHi6QfjlQRi23zMs4eEjliLswn4PSkcJVIceSYcM6LgeZ7BOm5cxA9PD4dLfMxwByUaw5QojbqXKGXyoPPj%2FpKW%2FPunp5blmL4K2IkGjPyzFgl%2Fya4k%3D",
-      "item_url": "https://www.ebay.de/itm/147714646367?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9p2cU9MYfFP%2FoYiPxL8SsZ%2BmpWfOBM7HjVzQ00LEDGC3A%2BaHo1n6ryEohRrptdtzl2NxMHp8UkXyk1JHi6QfjlQRi23zMs4eEjliLswn4PSkcJVIceSYcM6LgeZ7BOm5cxA9PD4dLfMxwByUaw5QojbqXKGXyoPPj%2FpKW%2FPunp5blmL4K2IkGjPyzFgl%2Fya4k%3D",
+      "affiliate_url": "https://www.ebay.de/itm/147714646367?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050&amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9p2cU9MYfFP%2FoYiPxL8SsZ%2BmpWfOBM7HjVzQ00LEDGCygNQZZr%2BxE3QE8aCGdS%2Bxyf5xD0aSxVrHvc5z1l0MmdL4kro9qp2HIEkR4stS7pRimjL2pxa6TpTBxOCKIe%2Byu%2FLFRHS%2FDuVk77134S8CpUvthSRI7yKmcvut%2FjYmNUk1Q6T%2BDeus39a6onuCc6%2BFk%3D",
+      "item_url": "https://www.ebay.de/itm/147714646367?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9p2cU9MYfFP%2FoYiPxL8SsZ%2BmpWfOBM7HjVzQ00LEDGCygNQZZr%2BxE3QE8aCGdS%2Bxyf5xD0aSxVrHvc5z1l0MmdL4kro9qp2HIEkR4stS7pRimjL2pxa6TpTBxOCKIe%2Byu%2FLFRHS%2FDuVk77134S8CpUvthSRI7yKmcvut%2FjYmNUk1Q6T%2BDeus39a6onuCc6%2BFk%3D",
       "quantity": null,
       "available_quantity": null,
       "condition": "Gebraucht",
@@ -24329,7 +24403,7 @@
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T00:40:58.474Z",
+      "fetched_at": "2026-12-20T17:22:32.546Z",
       "available": true,
       "reused": false
     },
@@ -25191,14 +25265,14 @@
           "shippingCarrierCode": "UPS",
           "type": "None",
           "shippingCost": {
-            "value": "215.90",
+            "value": "217.82",
             "currency": "EUR",
             "convertedFromValue": "232.36",
             "convertedFromCurrency": "USD"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-21T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2026-12-24T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2026-12-23T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2026-12-29T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
             "postalCode": "1017AB",
             "country": "NL"
@@ -25210,14 +25284,14 @@
           "shippingCarrierCode": "USPS",
           "type": "Standard Shipping",
           "shippingCost": {
-            "value": "34.52",
+            "value": "34.82",
             "currency": "EUR",
             "convertedFromValue": "37.15",
             "convertedFromCurrency": "USD"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2027-01-05T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2027-01-18T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2027-01-07T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-20T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
             "postalCode": "1017AB",
             "country": "NL"
@@ -25229,7 +25303,7 @@
           "shippingCarrierCode": "eBaySend",
           "type": "Expedited shipping",
           "shippingCost": {
-            "value": "14.46",
+            "value": "14.59",
             "currency": "EUR",
             "convertedFromValue": "15.56",
             "convertedFromCurrency": "USD"
@@ -25237,12 +25311,12 @@
           "importCharges": {
             "value": "6.05",
             "currency": "EUR",
-            "convertedFromValue": "6.51",
+            "convertedFromValue": "6.45",
             "convertedFromCurrency": "USD"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-31T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2027-01-13T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2027-01-04T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-14T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
             "postalCode": "1017AB",
             "country": "NL"
@@ -25253,7 +25327,7 @@
       "shipping_destinations": [
         "NL"
       ],
-      "shipping_cost_nl": 215.9,
+      "shipping_cost_nl": 217.82,
       "affiliate_url": "https://www.ebay.nl/itm/286107971416?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
       "item_url": "https://www.ebay.nl/itm/286107971416",
       "quantity": null,
@@ -25261,12 +25335,12 @@
       "condition": "Nieuw",
       "seller_name": "wagners_chainsaw",
       "seller_feedback_percentage": 99.8,
-      "price": 11.29,
+      "price": 11.39,
       "currency": "EUR",
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T00:41:03.708Z",
+      "fetched_at": "2026-12-20T17:22:39.154Z",
       "available": true,
       "reused": false
     },
@@ -27516,7 +27590,7 @@
           "shippingCarrierCode": "eBaySend",
           "type": "Expedited shipping",
           "shippingCost": {
-            "value": "14.42",
+            "value": "14.56",
             "currency": "EUR",
             "convertedFromValue": "15.52",
             "convertedFromCurrency": "USD"
@@ -27524,12 +27598,12 @@
           "importCharges": {
             "value": "6.05",
             "currency": "EUR",
-            "convertedFromValue": "6.51",
+            "convertedFromValue": "6.45",
             "convertedFromCurrency": "USD"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2027-01-11T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2027-01-20T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2027-01-06T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-18T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
             "postalCode": "1017AB",
             "country": "NL"
@@ -27540,7 +27614,7 @@
       "shipping_destinations": [
         "NL"
       ],
-      "shipping_cost_nl": 14.42,
+      "shipping_cost_nl": 14.56,
       "affiliate_url": "https://www.ebay.nl/itm/236661583519?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
       "item_url": "https://www.ebay.nl/itm/236661583519",
       "quantity": null,
@@ -27548,12 +27622,12 @@
       "condition": "Nieuw",
       "seller_name": "robzgarage",
       "seller_feedback_percentage": 100,
-      "price": 9.84,
+      "price": 9.93,
       "currency": "EUR",
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T00:41:17.032Z",
+      "fetched_at": "2026-12-20T17:22:39.573Z",
       "available": true,
       "reused": false
     },
@@ -27678,8 +27752,8 @@
             "currency": "EUR"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-23T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2026-12-30T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-04T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
             "postalCode": "1017AB",
             "country": "NL"
@@ -27707,7 +27781,7 @@
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T00:41:18.270Z",
+      "fetched_at": "2026-12-20T17:22:17.329Z",
       "available": true,
       "reused": false
     },
@@ -27915,7 +27989,7 @@
           "shippingCarrierCode": "eBaySend",
           "type": "Expedited shipping",
           "shippingCost": {
-            "value": "24.42",
+            "value": "24.64",
             "currency": "EUR",
             "convertedFromValue": "26.28",
             "convertedFromCurrency": "USD"
@@ -27923,12 +27997,12 @@
           "importCharges": {
             "value": "6.05",
             "currency": "EUR",
-            "convertedFromValue": "6.51",
+            "convertedFromValue": "6.45",
             "convertedFromCurrency": "USD"
           },
           "quantityUsedForEstimate": 1,
           "minEstimatedDeliveryDate": "2027-01-05T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2027-01-14T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-18T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
             "postalCode": "1017AB",
             "country": "NL"
@@ -27939,7 +28013,7 @@
       "shipping_destinations": [
         "NL"
       ],
-      "shipping_cost_nl": 24.42,
+      "shipping_cost_nl": 24.64,
       "affiliate_url": "https://www.ebay.nl/itm/287004455892?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
       "item_url": "https://www.ebay.nl/itm/287004455892",
       "quantity": null,
@@ -27947,12 +28021,12 @@
       "condition": "Nieuw",
       "seller_name": "patriot_sales.jones_outdoor_services",
       "seller_feedback_percentage": 99.9,
-      "price": 14.56,
+      "price": 14.69,
       "currency": "EUR",
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T00:41:19.318Z",
+      "fetched_at": "2026-12-20T17:22:44.881Z",
       "available": true,
       "reused": false
     },
@@ -28904,7 +28978,7 @@
     },
     "v1|147714646430|0": {
       "item_id": "v1|147714646430|0",
-      "marketplace": "EBAY_NL",
+      "marketplace": "EBAY_DE",
       "title": "Auspuff Motorsense Stihl FS 240 Ref: 4147 140 0601",
       "mpn": "",
       "mpns": [],
@@ -28943,13 +29017,13 @@
       "shipping_options": [
         {
           "shippingServiceCode": "Standard International",
-          "type": "Standaardverzendservice",
+          "type": "Standardversand",
           "shippingCost": {
             "value": "24.90",
             "currency": "EUR"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-21T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2026-12-24T10:00:00.000Z",
           "maxEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
             "postalCode": "1017AB",
@@ -28966,11 +29040,11 @@
         "NL"
       ],
       "shipping_cost_nl": 24.9,
-      "affiliate_url": "https://www.ebay.nl/itm/147714646430?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
-      "item_url": "https://www.ebay.nl/itm/147714646430",
+      "affiliate_url": "https://www.ebay.de/itm/147714646430?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050&amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9OCkKIoXqreLpiiRZ4kVo3xZJFGewJcMFdKCwQowP2IsU2dpC%2FDpndHKSZ8Xhzpt%2BP3fBSv254BE%2BpXx%2FEswtzOEw%2FooXQI%2BOtzT%2FFCDR3PjoY2ryvo1DqMMOfNS7ydLs0bsd7XkCb7zxBXbyjc88kYD3xKELix8A%2BlqbjSm39tMmTEwlojez4f3AuCDliIes%3D",
+      "item_url": "https://www.ebay.de/itm/147714646430?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9OCkKIoXqreLpiiRZ4kVo3xZJFGewJcMFdKCwQowP2IsU2dpC%2FDpndHKSZ8Xhzpt%2BP3fBSv254BE%2BpXx%2FEswtzOEw%2FooXQI%2BOtzT%2FFCDR3PjoY2ryvo1DqMMOfNS7ydLs0bsd7XkCb7zxBXbyjc88kYD3xKELix8A%2BlqbjSm39tMmTEwlojez4f3AuCDliIes%3D",
       "quantity": null,
       "available_quantity": null,
-      "condition": "Tweedehands",
+      "condition": "Gebraucht",
       "seller_name": "occazmotoculture76210",
       "seller_feedback_percentage": 99.7,
       "price": 34.9,
@@ -28978,7 +29052,7 @@
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T00:54:27.606Z",
+      "fetched_at": "2026-12-20T17:22:24.079Z",
       "available": true,
       "reused": false
     },
@@ -31695,7 +31769,7 @@
     },
     "v1|287301221382|0": {
       "item_id": "v1|287301221382|0",
-      "marketplace": "EBAY_NL",
+      "marketplace": "EBAY_DE",
       "title": "Stihl MS 150C-201C-201T-Handschutz Bremshebel 1145 790 9100   # 1542",
       "mpn": "",
       "mpns": [],
@@ -31717,14 +31791,14 @@
         {
           "shippingServiceCode": "DHL Paket International",
           "shippingCarrierCode": "DHL",
-          "type": "Standaardverzendservice",
+          "type": "Standardversand",
           "shippingCost": {
             "value": "14.99",
             "currency": "EUR"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-22T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2026-12-30T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-05T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
             "postalCode": "1017AB",
             "country": "NL"
@@ -31740,11 +31814,11 @@
         "NL"
       ],
       "shipping_cost_nl": 14.99,
-      "affiliate_url": "https://www.ebay.nl/itm/287301221382?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
-      "item_url": "https://www.ebay.nl/itm/287301221382",
+      "affiliate_url": "https://www.ebay.de/itm/287301221382?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.de/itm/287301221382",
       "quantity": null,
       "available_quantity": null,
-      "condition": "Tweedehands",
+      "condition": "Gebraucht",
       "seller_name": "stihl-hobby24",
       "seller_feedback_percentage": 99.7,
       "price": 31.5,
@@ -31752,7 +31826,7 @@
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T00:54:41.969Z",
+      "fetched_at": "2026-12-20T17:22:33.681Z",
       "available": true,
       "reused": false
     },
@@ -35324,20 +35398,20 @@
           "shippingCarrierCode": "Australia Post",
           "type": "Standard Shipping",
           "shippingCost": {
-            "value": "10.85",
+            "value": "10.99",
             "currency": "EUR",
             "convertedFromValue": "18.15",
             "convertedFromCurrency": "AUD"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2027-01-04T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2027-01-12T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2027-01-05T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-15T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
             "postalCode": "1017AB",
             "country": "NL"
           },
           "additionalShippingCostPerUnit": {
-            "value": "5.43",
+            "value": "5.49",
             "currency": "EUR",
             "convertedFromValue": "9.08",
             "convertedFromCurrency": "AUD"
@@ -35348,7 +35422,7 @@
       "shipping_destinations": [
         "NL"
       ],
-      "shipping_cost_nl": 10.85,
+      "shipping_cost_nl": 10.99,
       "affiliate_url": "https://www.ebay.nl/itm/276641335964?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
       "item_url": "https://www.ebay.nl/itm/276641335964",
       "quantity": null,
@@ -35356,12 +35430,12 @@
       "condition": "Nieuw",
       "seller_name": "outbushman",
       "seller_feedback_percentage": 100,
-      "price": 10.85,
+      "price": 10.99,
       "currency": "EUR",
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T00:56:08.215Z",
+      "fetched_at": "2026-12-20T17:22:43.919Z",
       "available": true,
       "reused": false
     },
@@ -35529,8 +35603,8 @@
     },
     "v1|287755247491|0": {
       "item_id": "v1|287755247491|0",
-      "marketplace": "EBAY_NL",
-      "title": "Genuine Stihl FS400, FS450 Drive Shaft - 4128 711 3200",
+      "marketplace": "EBAY_DE",
+      "title": "Original Stihl FS400, FS450 Antriebswelle - 4128 711 3200",
       "mpn": "",
       "mpns": [],
       "gtin": null,
@@ -35565,19 +35639,19 @@
       ],
       "shipping_options": [
         {
-          "shippingServiceCode": "eBay International Shipping",
+          "shippingServiceCode": "eBay Internationaler Versand",
           "shippingCarrierCode": "eBaySend",
-          "type": "Versnelde verzendservice",
+          "type": "Expressversand",
           "shippingCost": {
-            "value": "35.85",
+            "value": "35.97",
             "currency": "EUR",
             "convertedFromValue": "30.04",
             "convertedFromCurrency": "GBP"
           },
           "importCharges": {
-            "value": "6.05",
+            "value": "6.06",
             "currency": "EUR",
-            "convertedFromValue": "5.07",
+            "convertedFromValue": "5.06",
             "convertedFromCurrency": "GBP"
           },
           "quantityUsedForEstimate": 1,
@@ -35599,20 +35673,20 @@
       "shipping_destinations": [
         "NL"
       ],
-      "shipping_cost_nl": 35.85,
-      "affiliate_url": "https://www.ebay.nl/itm/287755247491?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
-      "item_url": "https://www.ebay.nl/itm/287755247491",
+      "shipping_cost_nl": 35.97,
+      "affiliate_url": "https://www.ebay.de/itm/287755247491?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.de/itm/287755247491",
       "quantity": null,
       "available_quantity": null,
-      "condition": "Nieuw",
+      "condition": "Neu",
       "seller_name": "rarcher.clayley2012",
       "seller_feedback_percentage": 100,
-      "price": 63.53,
+      "price": 63.75,
       "currency": "EUR",
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T00:56:20.289Z",
+      "fetched_at": "2026-12-20T17:22:35.229Z",
       "available": true,
       "reused": false
     },
@@ -37456,7 +37530,7 @@
     },
     "v1|178516141719|0": {
       "item_id": "v1|178516141719|0",
-      "marketplace": "EBAY_NL",
+      "marketplace": "EBAY_DE",
       "title": "Verschluss Original Stihl 020, 020T, MS200, MS200T 1129-141-2300 NEU OVP",
       "mpn": "",
       "mpns": [],
@@ -37477,14 +37551,14 @@
       "shipping_options": [
         {
           "shippingServiceCode": "Standard International",
-          "type": "Standaardverzendservice",
+          "type": "Standardversand",
           "shippingCost": {
             "value": "5.50",
             "currency": "EUR"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-23T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2026-12-30T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-04T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
             "postalCode": "1017AB",
             "country": "NL"
@@ -37500,11 +37574,11 @@
         "NL"
       ],
       "shipping_cost_nl": 5.5,
-      "affiliate_url": "https://www.ebay.nl/itm/178516141719?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
-      "item_url": "https://www.ebay.nl/itm/178516141719",
+      "affiliate_url": "https://www.ebay.de/itm/178516141719?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.de/itm/178516141719",
       "quantity": null,
       "available_quantity": null,
-      "condition": "Nieuw",
+      "condition": "Neu",
       "seller_name": "classic_parts_ireland",
       "seller_feedback_percentage": 100,
       "price": 5.95,
@@ -37512,7 +37586,7 @@
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T00:56:31.200Z",
+      "fetched_at": "2026-12-20T17:22:36.801Z",
       "available": true,
       "reused": false
     },
@@ -48259,7 +48333,7 @@
     },
     "v1|147701466782|0": {
       "item_id": "v1|147701466782|0",
-      "marketplace": "EBAY_NL",
+      "marketplace": "EBAY_DE",
       "title": "Neue Kennzeichenplatte Stihl MS 170 C Ref: 1130 967 1508",
       "mpn": "",
       "mpns": [],
@@ -48281,35 +48355,35 @@
       ],
       "shipping_options": [
         {
-          "shippingServiceCode": "Standardversand aus dem Ausland",
-          "type": "Standard Shipping from outside",
+          "shippingServiceCode": "Standard International",
+          "type": "Standardversand",
           "shippingCost": {
-            "value": "12.90",
+            "value": "18.90",
             "currency": "EUR"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-21T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2026-12-24T10:00:00.000Z",
           "maxEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
-            "postalCode": "10115",
-            "country": "DE"
+            "postalCode": "1017AB",
+            "country": "NL"
           },
           "additionalShippingCostPerUnit": {
-            "value": "12.90",
+            "value": "18.90",
             "currency": "EUR"
           },
           "shippingCostType": "FIXED"
         }
       ],
       "shipping_destinations": [
-        "DE"
+        "NL"
       ],
-      "shipping_cost_nl": null,
-      "affiliate_url": "https://www.ebay.nl/itm/147701466782?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
-      "item_url": "https://www.ebay.nl/itm/147701466782",
+      "shipping_cost_nl": 18.9,
+      "affiliate_url": "https://www.ebay.de/itm/147701466782?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050&amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2BIvI7PvvfNbKSAz7YEEao3qORuEk0k%2FgVXJKYPyZcKXqNa6hsMQ1BGqv0W3wLfC7HGCgGZ5ggc160KRXSm5a%2FVMO2dDpxx7--Cncwp0J7hCb8wqz3KifNAxAE%2Baz9nCIGXF17ozCTE3E6mNv3n%2BQQ7ShCTU5PtRrNKl9ij9jl52C2zSExs1FBQG42AEs2TuTI%3D",
+      "item_url": "https://www.ebay.de/itm/147701466782?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2BIvI7PvvfNbKSAz7YEEao3qORuEk0k%2FgVXJKYPyZcKXqNa6hsMQ1BGqv0W3wLfC7HGCgGZ5ggc160KRXSm5a%2FVMO2dDpxx7--Cncwp0J7hCb8wqz3KifNAxAE%2Baz9nCIGXF17ozCTE3E6mNv3n%2BQQ7ShCTU5PtRrNKl9ij9jl52C2zSExs1FBQG42AEs2TuTI%3D",
       "quantity": null,
       "available_quantity": null,
-      "condition": "Tweedehands",
+      "condition": "Gebraucht",
       "seller_name": "occazmotoculture76210",
       "seller_feedback_percentage": 99.7,
       "price": 4.3,
@@ -48317,8 +48391,7 @@
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T01:51:35.854Z",
-      "delivery_country": "DE",
+      "fetched_at": "2026-12-20T17:22:47.094Z",
       "available": true,
       "reused": false
     },
@@ -48708,18 +48781,18 @@
       ],
       "shipping_options": [
         {
-          "shippingServiceCode": "Sparversand aus dem Ausland",
-          "type": "Economy Shipping from outside",
+          "shippingServiceCode": "Standard International",
+          "type": "Standaardverzendservice",
           "shippingCost": {
             "value": "5.50",
             "currency": "EUR"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-30T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2027-01-05T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-04T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
-            "postalCode": "10115",
-            "country": "DE"
+            "postalCode": "1017AB",
+            "country": "NL"
           },
           "additionalShippingCostPerUnit": {
             "value": "5.50",
@@ -48729,9 +48802,9 @@
         }
       ],
       "shipping_destinations": [
-        "DE"
+        "NL"
       ],
-      "shipping_cost_nl": null,
+      "shipping_cost_nl": 5.5,
       "affiliate_url": "https://www.ebay.nl/itm/178536316478?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
       "item_url": "https://www.ebay.nl/itm/178536316478",
       "quantity": null,
@@ -48744,8 +48817,7 @@
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T01:51:38.046Z",
-      "delivery_country": "DE",
+      "fetched_at": "2026-12-20T17:22:23.481Z",
       "available": true,
       "reused": false
     },
@@ -48771,18 +48843,18 @@
       ],
       "shipping_options": [
         {
-          "shippingServiceCode": "Sparversand aus dem Ausland",
-          "type": "Economy Shipping from outside",
+          "shippingServiceCode": "Standard International",
+          "type": "Standaardverzendservice",
           "shippingCost": {
             "value": "5.50",
             "currency": "EUR"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-30T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2027-01-05T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-04T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
-            "postalCode": "10115",
-            "country": "DE"
+            "postalCode": "1017AB",
+            "country": "NL"
           },
           "additionalShippingCostPerUnit": {
             "value": "5.50",
@@ -48792,9 +48864,9 @@
         }
       ],
       "shipping_destinations": [
-        "DE"
+        "NL"
       ],
-      "shipping_cost_nl": null,
+      "shipping_cost_nl": 5.5,
       "affiliate_url": "https://www.ebay.nl/itm/178456146620?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
       "item_url": "https://www.ebay.nl/itm/178456146620",
       "quantity": null,
@@ -48807,8 +48879,7 @@
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T01:51:38.822Z",
-      "delivery_country": "DE",
+      "fetched_at": "2026-12-20T17:22:22.358Z",
       "available": true,
       "reused": false
     },
@@ -48909,17 +48980,17 @@
           "shippingCarrierCode": "UPS",
           "type": "None",
           "shippingCost": {
-            "value": "212.33",
+            "value": "217.82",
             "currency": "EUR",
-            "convertedFromValue": "228.52",
+            "convertedFromValue": "232.36",
             "convertedFromCurrency": "USD"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2027-01-06T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2027-01-20T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2026-12-23T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2026-12-29T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
-            "postalCode": "10115",
-            "country": "DE"
+            "postalCode": "1017AB",
+            "country": "NL"
           },
           "shippingCostType": "CALCULATED"
         },
@@ -48928,17 +48999,17 @@
           "shippingCarrierCode": "USPS",
           "type": "Standard Shipping",
           "shippingCost": {
-            "value": "29.63",
+            "value": "34.82",
             "currency": "EUR",
-            "convertedFromValue": "31.89",
+            "convertedFromValue": "37.15",
             "convertedFromCurrency": "USD"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-18T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2027-01-07T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-20T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
-            "postalCode": "10115",
-            "country": "DE"
+            "postalCode": "1017AB",
+            "country": "NL"
           },
           "shippingCostType": "CALCULATED"
         },
@@ -48947,31 +49018,31 @@
           "shippingCarrierCode": "eBaySend",
           "type": "Expedited shipping",
           "shippingCost": {
-            "value": "13.14",
+            "value": "14.58",
             "currency": "EUR",
-            "convertedFromValue": "14.14",
+            "convertedFromValue": "15.55",
             "convertedFromCurrency": "USD"
           },
           "importCharges": {
-            "value": "5.95",
+            "value": "6.05",
             "currency": "EUR",
-            "convertedFromValue": "6.40",
+            "convertedFromValue": "6.45",
             "convertedFromCurrency": "USD"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-31T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2027-01-13T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2027-01-04T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-14T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
-            "postalCode": "10115",
-            "country": "DE"
+            "postalCode": "1017AB",
+            "country": "NL"
           },
           "shippingCostType": "CALCULATED"
         }
       ],
       "shipping_destinations": [
-        "DE"
+        "NL"
       ],
-      "shipping_cost_nl": null,
+      "shipping_cost_nl": 217.82,
       "affiliate_url": "https://www.ebay.nl/itm/286108050262?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
       "item_url": "https://www.ebay.nl/itm/286108050262",
       "quantity": null,
@@ -48979,13 +49050,12 @@
       "condition": "Nieuw",
       "seller_name": "wagners_chainsaw",
       "seller_feedback_percentage": 99.8,
-      "price": 10.61,
+      "price": 10.89,
       "currency": "EUR",
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T01:51:40.004Z",
-      "delivery_country": "DE",
+      "fetched_at": "2026-12-20T17:22:45.669Z",
       "available": true,
       "reused": false
     },
@@ -49080,7 +49150,7 @@
     },
     "v1|147714646265|0": {
       "item_id": "v1|147714646265|0",
-      "marketplace": "EBAY_NL",
+      "marketplace": "EBAY_DE",
       "title": "Stihl MS 210C/230C/250C Abdeckung Recouvrement Referenz 1123 353 7000",
       "mpn": "",
       "mpns": [],
@@ -49106,35 +49176,35 @@
       ],
       "shipping_options": [
         {
-          "shippingServiceCode": "Standardversand aus dem Ausland",
-          "type": "Standard Shipping from outside",
+          "shippingServiceCode": "Standard International",
+          "type": "Standardversand",
           "shippingCost": {
-            "value": "12.90",
+            "value": "18.90",
             "currency": "EUR"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2026-12-21T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2026-12-24T10:00:00.000Z",
           "maxEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
-            "postalCode": "10115",
-            "country": "DE"
+            "postalCode": "1017AB",
+            "country": "NL"
           },
           "additionalShippingCostPerUnit": {
-            "value": "0.00",
+            "value": "18.90",
             "currency": "EUR"
           },
           "shippingCostType": "FIXED"
         }
       ],
       "shipping_destinations": [
-        "DE"
+        "NL"
       ],
-      "shipping_cost_nl": null,
-      "affiliate_url": "https://www.ebay.nl/itm/147714646265?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
-      "item_url": "https://www.ebay.nl/itm/147714646265",
+      "shipping_cost_nl": 18.9,
+      "affiliate_url": "https://www.ebay.de/itm/147714646265?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050&amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2BtGsNldHCztq%2FtrGTV01ulcCO%2BSaHomNYYAoysgtqPv6Czv5NCA%2FWsXVuR12qmsuSYaNJSyemczKwb86V%2BYX7zVZi4fASxVHEC1Tt3Kx4oXkK0%2FVMTkSpNtTcjzk96Yf5QyJQRzGvvGNmDOtfgmQaBrsmDp9AuIboM6CxZLD3xh9f6mWrICbTQGN2buTYV3T0%3D",
+      "item_url": "https://www.ebay.de/itm/147714646265?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2BtGsNldHCztq%2FtrGTV01ulcCO%2BSaHomNYYAoysgtqPv6Czv5NCA%2FWsXVuR12qmsuSYaNJSyemczKwb86V%2BYX7zVZi4fASxVHEC1Tt3Kx4oXkK0%2FVMTkSpNtTcjzk96Yf5QyJQRzGvvGNmDOtfgmQaBrsmDp9AuIboM6CxZLD3xh9f6mWrICbTQGN2buTYV3T0%3D",
       "quantity": null,
       "available_quantity": null,
-      "condition": "Tweedehands",
+      "condition": "Gebraucht",
       "seller_name": "occazmotoculture76210",
       "seller_feedback_percentage": 99.7,
       "price": 2.1,
@@ -49142,8 +49212,7 @@
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T01:51:41.955Z",
-      "delivery_country": "DE",
+      "fetched_at": "2026-12-20T17:22:46.724Z",
       "available": true,
       "reused": false
     },
@@ -50162,31 +50231,31 @@
           "shippingCarrierCode": "eBaySend",
           "type": "Expedited shipping",
           "shippingCost": {
-            "value": "18.10",
+            "value": "21.22",
             "currency": "EUR",
-            "convertedFromValue": "19.48",
+            "convertedFromValue": "22.64",
             "convertedFromCurrency": "USD"
           },
           "importCharges": {
-            "value": "5.95",
+            "value": "6.05",
             "currency": "EUR",
-            "convertedFromValue": "6.40",
+            "convertedFromValue": "6.45",
             "convertedFromCurrency": "USD"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2027-01-11T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2027-01-19T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2027-01-05T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-18T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
-            "postalCode": "10115",
-            "country": "DE"
+            "postalCode": "1017AB",
+            "country": "NL"
           },
           "shippingCostType": "CALCULATED"
         }
       ],
       "shipping_destinations": [
-        "DE"
+        "NL"
       ],
-      "shipping_cost_nl": null,
+      "shipping_cost_nl": 21.22,
       "affiliate_url": "https://www.ebay.nl/itm/326542418192?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
       "item_url": "https://www.ebay.nl/itm/326542418192",
       "quantity": null,
@@ -50194,13 +50263,12 @@
       "condition": "Nieuw",
       "seller_name": "lute1207",
       "seller_feedback_percentage": 100,
-      "price": 10.51,
+      "price": 10.78,
       "currency": "EUR",
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T01:51:47.911Z",
-      "delivery_country": "DE",
+      "fetched_at": "2026-12-20T17:22:42.818Z",
       "available": true,
       "reused": false
     },
@@ -50312,31 +50380,31 @@
           "shippingCarrierCode": "eBaySend",
           "type": "Expedited shipping",
           "shippingCost": {
-            "value": "20.61",
+            "value": "22.25",
             "currency": "EUR",
-            "convertedFromValue": "22.18",
+            "convertedFromValue": "23.74",
             "convertedFromCurrency": "USD"
           },
           "importCharges": {
-            "value": "5.95",
+            "value": "6.05",
             "currency": "EUR",
-            "convertedFromValue": "6.40",
+            "convertedFromValue": "6.45",
             "convertedFromCurrency": "USD"
           },
           "quantityUsedForEstimate": 1,
-          "minEstimatedDeliveryDate": "2027-01-06T10:00:00.000Z",
-          "maxEstimatedDeliveryDate": "2027-01-14T10:00:00.000Z",
+          "minEstimatedDeliveryDate": "2027-01-04T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-15T10:00:00.000Z",
           "shipToLocationUsedForEstimate": {
-            "postalCode": "10115",
-            "country": "DE"
+            "postalCode": "1017AB",
+            "country": "NL"
           },
           "shippingCostType": "CALCULATED"
         }
       ],
       "shipping_destinations": [
-        "DE"
+        "NL"
       ],
-      "shipping_cost_nl": null,
+      "shipping_cost_nl": 22.25,
       "affiliate_url": "https://www.ebay.nl/itm/236016407286?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
       "item_url": "https://www.ebay.nl/itm/236016407286",
       "quantity": null,
@@ -50344,13 +50412,12 @@
       "condition": "Nieuw",
       "seller_name": "hatch4045",
       "seller_feedback_percentage": 100,
-      "price": 9.67,
+      "price": 9.93,
       "currency": "EUR",
       "availability": [
         "IN_STOCK"
       ],
-      "fetched_at": "2026-12-17T01:51:48.706Z",
-      "delivery_country": "DE",
+      "fetched_at": "2026-12-20T17:22:31.338Z",
       "available": true,
       "reused": false
     },
@@ -89343,6 +89410,2786 @@
         "IN_STOCK"
       ],
       "fetched_at": "2026-12-20T01:06:57.944Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|203789374572|0": {
+      "item_id": "v1|203789374572|0",
+      "marketplace": "EBAY_DE",
+      "title": "Original Stihl Waschmaschine Motorsäge MS271, MS271C. 11411959004. NEU . KOSTENLOSER VERSAND 'A268",
+      "mpn": "",
+      "mpns": [],
+      "gtin": null,
+      "gtins": [],
+      "brand": "STIHL",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Brand",
+          "value": "STIHL"
+        },
+        {
+          "name": "Type",
+          "value": "Engine"
+        }
+      ],
+      "shipping_options": [
+        {
+          "shippingServiceCode": "eBay Internationaler Versand",
+          "shippingCarrierCode": "eBaySend",
+          "type": "Expressversand",
+          "shippingCost": {
+            "value": "10.52",
+            "currency": "EUR",
+            "convertedFromValue": "8.79",
+            "convertedFromCurrency": "GBP"
+          },
+          "importCharges": {
+            "value": "5.04",
+            "currency": "EUR",
+            "convertedFromValue": "4.21",
+            "convertedFromCurrency": "GBP"
+          },
+          "quantityUsedForEstimate": 1,
+          "minEstimatedDeliveryDate": "2027-01-12T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-14T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
+          "additionalShippingCostPerUnit": {
+            "value": "0.00",
+            "currency": "EUR",
+            "convertedFromValue": "0.00",
+            "convertedFromCurrency": "GBP"
+          },
+          "shippingCostType": "FIXED"
+        }
+      ],
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 10.52,
+      "affiliate_url": "https://www.ebay.de/itm/203789374572?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.de/itm/203789374572",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Neu",
+      "seller_name": "southcoasttoolsales",
+      "seller_feedback_percentage": 99.9,
+      "price": 2.66,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:22:18.901Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|203840530483|0": {
+      "item_id": "v1|203840530483|0",
+      "marketplace": "EBAY_NL",
+      "title": "Genuine STIHL PK x10 .Hexagon Head Screw M6x16 .MS880, 088 - 90083191280 . 'A456",
+      "mpn": "",
+      "mpns": [],
+      "gtin": "Does not apply",
+      "gtins": [
+        "Does not apply"
+      ],
+      "brand": "STIHL",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Country of Origin",
+          "value": "Germany"
+        },
+        {
+          "name": "Brand",
+          "value": "STIHL"
+        },
+        {
+          "name": "Type",
+          "value": "Self Tapping Screw"
+        },
+        {
+          "name": "Manufacturer",
+          "value": "Stihl"
+        }
+      ],
+      "shipping_options": [
+        {
+          "shippingServiceCode": "eBay International Shipping",
+          "shippingCarrierCode": "eBaySend",
+          "type": "Versnelde verzendservice",
+          "shippingCost": {
+            "value": "10.61",
+            "currency": "EUR",
+            "convertedFromValue": "8.86",
+            "convertedFromCurrency": "GBP"
+          },
+          "importCharges": {
+            "value": "5.04",
+            "currency": "EUR",
+            "convertedFromValue": "4.21",
+            "convertedFromCurrency": "GBP"
+          },
+          "quantityUsedForEstimate": 1,
+          "minEstimatedDeliveryDate": "2027-01-12T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-14T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
+          "additionalShippingCostPerUnit": {
+            "value": "0.00",
+            "currency": "EUR",
+            "convertedFromValue": "0.00",
+            "convertedFromCurrency": "GBP"
+          },
+          "shippingCostType": "FIXED"
+        }
+      ],
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 10.61,
+      "affiliate_url": "https://www.ebay.nl/itm/203840530483?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.nl/itm/203840530483",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Nieuw",
+      "seller_name": "southcoasttoolsales",
+      "seller_feedback_percentage": 99.9,
+      "price": 4.83,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:22:21.061Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|203816389775|0": {
+      "item_id": "v1|203816389775|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl Original Low Speed Einstellschraube BR500, BR550 Gebläse. 42821226800 'A356",
+      "mpn": "",
+      "mpns": [],
+      "gtin": "Does not apply",
+      "gtins": [
+        "Does not apply"
+      ],
+      "brand": "STIHL",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Country of Origin",
+          "value": "Unknown"
+        },
+        {
+          "name": "Sub-Type",
+          "value": "Blower"
+        },
+        {
+          "name": "Unit Type",
+          "value": "Unit"
+        },
+        {
+          "name": "Unit Quantity",
+          "value": "1"
+        },
+        {
+          "name": "Brand",
+          "value": "STIHL"
+        },
+        {
+          "name": "Manufacturer",
+          "value": "STIHL"
+        },
+        {
+          "name": "Type",
+          "value": "Saws & Saw Blades"
+        }
+      ],
+      "shipping_options": [
+        {
+          "shippingServiceCode": "eBay Internationaler Versand",
+          "shippingCarrierCode": "eBaySend",
+          "type": "Expressversand",
+          "shippingCost": {
+            "value": "10.64",
+            "currency": "EUR",
+            "convertedFromValue": "8.89",
+            "convertedFromCurrency": "GBP"
+          },
+          "importCharges": {
+            "value": "5.04",
+            "currency": "EUR",
+            "convertedFromValue": "4.21",
+            "convertedFromCurrency": "GBP"
+          },
+          "quantityUsedForEstimate": 1,
+          "minEstimatedDeliveryDate": "2027-01-12T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-14T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
+          "additionalShippingCostPerUnit": {
+            "value": "0.00",
+            "currency": "EUR",
+            "convertedFromValue": "0.00",
+            "convertedFromCurrency": "GBP"
+          },
+          "shippingCostType": "FIXED"
+        }
+      ],
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 10.64,
+      "affiliate_url": "https://www.ebay.de/itm/203816389775?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.de/itm/203816389775",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Neu",
+      "seller_name": "southcoasttoolsales",
+      "seller_feedback_percentage": 99.9,
+      "price": 5.97,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:22:21.512Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|146562765677|0": {
+      "item_id": "v1|146562765677|0",
+      "marketplace": "EBAY_DE",
+      "title": "Auspuff für Stihl FS 240 Freischneider Ref: 4147 140 0601",
+      "mpn": "",
+      "mpns": [],
+      "gtin": null,
+      "gtins": [],
+      "brand": "Stihl",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Type",
+          "value": "Débroussailleuse"
+        },
+        {
+          "name": "Marque",
+          "value": "Stihl"
+        },
+        {
+          "name": "Assemblage requis",
+          "value": "Oui"
+        },
+        {
+          "name": "Type de moteur",
+          "value": "2 temps"
+        },
+        {
+          "name": "Produit compatible",
+          "value": "Débroussailleuse"
+        },
+        {
+          "name": "Source d'alimentation",
+          "value": "Essence"
+        }
+      ],
+      "shipping_options": [
+        {
+          "shippingServiceCode": "Autre livraison internationale économique",
+          "shippingCarrierCode": "Other",
+          "type": "Economy Shipping",
+          "shippingCost": {
+            "value": "13.90",
+            "currency": "EUR"
+          },
+          "quantityUsedForEstimate": 1,
+          "minEstimatedDeliveryDate": "2026-12-24T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-04T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
+          "additionalShippingCostPerUnit": {
+            "value": "5.00",
+            "currency": "EUR"
+          },
+          "shippingCostType": "FIXED"
+        },
+        {
+          "shippingServiceCode": "Colissimo International",
+          "shippingCarrierCode": "Colissimo",
+          "type": "Standard Shipping",
+          "shippingCost": {
+            "value": "22.90",
+            "currency": "EUR"
+          },
+          "quantityUsedForEstimate": 1,
+          "minEstimatedDeliveryDate": "2026-12-24T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
+          "additionalShippingCostPerUnit": {
+            "value": "10.00",
+            "currency": "EUR"
+          },
+          "shippingCostType": "FIXED"
+        }
+      ],
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 13.9,
+      "affiliate_url": "https://www.ebay.de/itm/146562765677?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.de/itm/146562765677",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Gebraucht",
+      "seller_name": "occazmotoculture76210",
+      "seller_feedback_percentage": 99.7,
+      "price": 34.9,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:22:24.411Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|287307204407|0": {
+      "item_id": "v1|287307204407|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl  FS 240 - 260 - 360 - 410 - Schalldämpfer 4147 140 0601  # 2973",
+      "mpn": "",
+      "mpns": [],
+      "gtin": null,
+      "gtins": [],
+      "brand": "STIHL",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Marke",
+          "value": "STIHL"
+        }
+      ],
+      "shipping_options": [
+        {
+          "shippingServiceCode": "DHL Päckchen International",
+          "shippingCarrierCode": "DHL",
+          "type": "Standardversand",
+          "shippingCost": {
+            "value": "14.99",
+            "currency": "EUR"
+          },
+          "quantityUsedForEstimate": 1,
+          "minEstimatedDeliveryDate": "2026-12-30T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-06T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
+          "additionalShippingCostPerUnit": {
+            "value": "0.00",
+            "currency": "EUR"
+          },
+          "shippingCostType": "FIXED"
+        }
+      ],
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 14.99,
+      "affiliate_url": "https://www.ebay.de/itm/287307204407?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.de/itm/287307204407",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Gebraucht",
+      "seller_name": "stihl-hobby24",
+      "seller_feedback_percentage": 99.7,
+      "price": 26.5,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:22:25.023Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|178469739638|0": {
+      "item_id": "v1|178469739638|0",
+      "marketplace": "EBAY_DE",
+      "title": "Flansch Original Stihl BG56, BG86, SH56, SH86 4241-120-2202 NEU OVP",
+      "mpn": "",
+      "mpns": [],
+      "gtin": null,
+      "gtins": [],
+      "brand": "STIHL",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Marke",
+          "value": "STIHL"
+        },
+        {
+          "name": "Ursprungsland",
+          "value": "Deutschland"
+        }
+      ],
+      "shipping_options": [
+        {
+          "shippingServiceCode": "Standard International",
+          "type": "Standardversand",
+          "shippingCost": {
+            "value": "5.50",
+            "currency": "EUR"
+          },
+          "quantityUsedForEstimate": 1,
+          "minEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-04T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
+          "additionalShippingCostPerUnit": {
+            "value": "5.50",
+            "currency": "EUR"
+          },
+          "shippingCostType": "FIXED"
+        }
+      ],
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 5.5,
+      "affiliate_url": "https://www.ebay.de/itm/178469739638?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.de/itm/178469739638",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Neu",
+      "seller_name": "classic_parts_ireland",
+      "seller_feedback_percentage": 100,
+      "price": 39.95,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:22:28.844Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|389049501280|0": {
+      "item_id": "v1|389049501280|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl Spline Screw (2pk) 1143-664-2402 MS201 MSA220 HTA85 161 66 65 #GM-K1F1",
+      "mpn": "",
+      "mpns": [],
+      "gtin": "Does not apply",
+      "gtins": [
+        "Does not apply"
+      ],
+      "brand": "Stihl",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Brand",
+          "value": "Stihl"
+        },
+        {
+          "name": "Type",
+          "value": "Spline Screw"
+        },
+        {
+          "name": "Power Source",
+          "value": "Gas"
+        },
+        {
+          "name": "Product Type",
+          "value": "Chainsaw Parts & Accessories"
+        },
+        {
+          "name": "Number in Pack",
+          "value": "2"
+        },
+        {
+          "name": "Model",
+          "value": "See list below"
+        },
+        {
+          "name": "Country of Manufacture",
+          "value": "Germany"
+        },
+        {
+          "name": "Features",
+          "value": "Screws"
+        },
+        {
+          "name": "Power",
+          "value": "Gas"
+        },
+        {
+          "name": "Country of Origin",
+          "value": "Germany"
+        }
+      ],
+      "shipping_options": [
+        {
+          "shippingServiceCode": "eBay International Shipping",
+          "shippingCarrierCode": "eBaySend",
+          "type": "Expedited shipping",
+          "shippingCost": {
+            "value": "28.51",
+            "currency": "EUR",
+            "convertedFromValue": "30.41",
+            "convertedFromCurrency": "USD"
+          },
+          "importCharges": {
+            "value": "6.05",
+            "currency": "EUR",
+            "convertedFromValue": "6.45",
+            "convertedFromCurrency": "USD"
+          },
+          "quantityUsedForEstimate": 1,
+          "minEstimatedDeliveryDate": "2027-01-05T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-18T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
+          "shippingCostType": "CALCULATED"
+        }
+      ],
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 28.51,
+      "affiliate_url": "https://www.ebay.nl/itm/389049501280?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.nl/itm/389049501280",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Nieuw: Overige (zie details)",
+      "seller_name": "hatch4045",
+      "seller_feedback_percentage": 100,
+      "price": 8.45,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:22:29.210Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|206342907025|0": {
+      "item_id": "v1|206342907025|0",
+      "marketplace": "EBAY_NL",
+      "title": "Genuine Stihl FS81 FS86 Air Case OEM #4126 140 2800 (New) T12",
+      "mpn": "",
+      "mpns": [],
+      "gtin": null,
+      "gtins": [],
+      "brand": "STIHL",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Compatible Brand",
+          "value": "For STIHL"
+        },
+        {
+          "name": "Compatible Product",
+          "value": "Trimmer"
+        },
+        {
+          "name": "Brand",
+          "value": "STIHL"
+        },
+        {
+          "name": "Type",
+          "value": "Case"
+        },
+        {
+          "name": "Assembly Required",
+          "value": "Yes"
+        },
+        {
+          "name": "Number in Pack",
+          "value": "1"
+        }
+      ],
+      "shipping_options": [
+        {
+          "shippingServiceCode": "eBay International Shipping",
+          "shippingCarrierCode": "eBaySend",
+          "type": "Expedited shipping",
+          "shippingCost": {
+            "value": "49.50",
+            "currency": "EUR",
+            "convertedFromValue": "52.80",
+            "convertedFromCurrency": "USD"
+          },
+          "importCharges": {
+            "value": "6.05",
+            "currency": "EUR",
+            "convertedFromValue": "6.45",
+            "convertedFromCurrency": "USD"
+          },
+          "quantityUsedForEstimate": 1,
+          "minEstimatedDeliveryDate": "2027-01-11T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-20T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
+          "shippingCostType": "CALCULATED"
+        }
+      ],
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 49.5,
+      "affiliate_url": "https://www.ebay.nl/itm/206342907025?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.nl/itm/206342907025",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Nieuw: Overige (zie details)",
+      "seller_name": "suicyco01",
+      "seller_feedback_percentage": 100,
+      "price": 32.89,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:22:29.889Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|336935475000|0": {
+      "item_id": "v1|336935475000|0",
+      "marketplace": "EBAY_DE",
+      "title": "Schaltgerät für Zündspule Motorsense Stihl FS 81 86 FS FR 106 FR ≈ 4126 400 1001",
+      "mpn": "",
+      "mpns": [],
+      "gtin": null,
+      "gtins": [],
+      "brand": "für Stihl",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Marke",
+          "value": "für Stihl"
+        }
+      ],
+      "shipping_options": [],
+      "shipping_destinations": [],
+      "shipping_cost_nl": null,
+      "affiliate_url": "https://www.ebay.de/itm/336935475000?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.de/itm/336935475000",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Gebraucht",
+      "seller_name": "laubenpieperjwd",
+      "seller_feedback_percentage": 98.8,
+      "price": 39,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:22:31.613Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|276476506497|0": {
+      "item_id": "v1|276476506497|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Genuine MS201 Chain Brake Actuator (CBA)  # 1145 790 9100",
+      "mpn": "",
+      "mpns": [],
+      "gtin": null,
+      "gtins": [],
+      "brand": "STIHL",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Brand",
+          "value": "STIHL"
+        },
+        {
+          "name": "Type",
+          "value": "Chain Brake"
+        }
+      ],
+      "shipping_options": [
+        {
+          "shippingServiceCode": "Australia Post International Standard",
+          "shippingCarrierCode": "Australia Post",
+          "type": "Standard Shipping",
+          "shippingCost": {
+            "value": "18.32",
+            "currency": "EUR",
+            "convertedFromValue": "30.25",
+            "convertedFromCurrency": "AUD"
+          },
+          "quantityUsedForEstimate": 1,
+          "minEstimatedDeliveryDate": "2027-01-05T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-15T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
+          "additionalShippingCostPerUnit": {
+            "value": "9.16",
+            "currency": "EUR",
+            "convertedFromValue": "15.13",
+            "convertedFromCurrency": "AUD"
+          },
+          "shippingCostType": "FIXED"
+        }
+      ],
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 18.32,
+      "affiliate_url": "https://www.ebay.nl/itm/276476506497?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.nl/itm/276476506497",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Nieuw",
+      "seller_name": "outbushman",
+      "seller_feedback_percentage": 100,
+      "price": 36.63,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:22:34.034Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|224400074273|0": {
+      "item_id": "v1|224400074273|0",
+      "marketplace": "EBAY_NL",
+      "title": "OEM Sleeve  Stihl BR350 Leaf Blowers - 4282 182 7802",
+      "mpn": "",
+      "mpns": [],
+      "gtin": null,
+      "gtins": [],
+      "brand": "STIHL",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Type",
+          "value": "SLEEVE"
+        },
+        {
+          "name": "Brand",
+          "value": "STIHL"
+        }
+      ],
+      "shipping_options": [
+        {
+          "shippingServiceCode": "eBay International Shipping",
+          "shippingCarrierCode": "eBaySend",
+          "type": "Expedited shipping",
+          "shippingCost": {
+            "value": "21.14",
+            "currency": "EUR",
+            "convertedFromValue": "22.55",
+            "convertedFromCurrency": "USD"
+          },
+          "importCharges": {
+            "value": "6.05",
+            "currency": "EUR",
+            "convertedFromValue": "6.45",
+            "convertedFromCurrency": "USD"
+          },
+          "quantityUsedForEstimate": 1,
+          "minEstimatedDeliveryDate": "2027-01-05T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-18T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
+          "shippingCostType": "CALCULATED"
+        }
+      ],
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 21.14,
+      "affiliate_url": "https://www.ebay.nl/itm/224400074273?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.nl/itm/224400074273",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Nieuw",
+      "seller_name": "lute1207",
+      "seller_feedback_percentage": 100,
+      "price": 7.38,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:22:35.619Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|178509928318|0": {
+      "item_id": "v1|178509928318|0",
+      "marketplace": "EBAY_DE",
+      "title": "Schaltwelle Original Stihl 020, 020T, MS200, MS200T 1129-182-0901 NEU OVP",
+      "mpn": "",
+      "mpns": [],
+      "gtin": null,
+      "gtins": [],
+      "brand": "STIHL",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Marke",
+          "value": "STIHL"
+        },
+        {
+          "name": "Ursprungsland",
+          "value": "Deutschland"
+        }
+      ],
+      "shipping_options": [
+        {
+          "shippingServiceCode": "Standard International",
+          "type": "Standardversand",
+          "shippingCost": {
+            "value": "5.50",
+            "currency": "EUR"
+          },
+          "quantityUsedForEstimate": 1,
+          "minEstimatedDeliveryDate": "2026-12-28T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-04T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
+          "additionalShippingCostPerUnit": {
+            "value": "5.50",
+            "currency": "EUR"
+          },
+          "shippingCostType": "FIXED"
+        }
+      ],
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 5.5,
+      "affiliate_url": "https://www.ebay.de/itm/178509928318?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.de/itm/178509928318",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Neu",
+      "seller_name": "classic_parts_ireland",
+      "seller_feedback_percentage": 100,
+      "price": 8.95,
+      "currency": "EUR",
+      "availability": [
+        "OUT_OF_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:22:38.034Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|287301211509|0": {
+      "item_id": "v1|287301211509|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl  FS 81  Starter 4126 190 4000   # 2485",
+      "mpn": "",
+      "mpns": [],
+      "gtin": null,
+      "gtins": [],
+      "brand": "STIHL",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Marke",
+          "value": "STIHL"
+        }
+      ],
+      "shipping_options": [
+        {
+          "shippingServiceCode": "DHL Paket International",
+          "shippingCarrierCode": "DHL",
+          "type": "Standardversand",
+          "shippingCost": {
+            "value": "14.99",
+            "currency": "EUR"
+          },
+          "quantityUsedForEstimate": 1,
+          "minEstimatedDeliveryDate": "2026-12-30T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-05T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
+          "additionalShippingCostPerUnit": {
+            "value": "0.00",
+            "currency": "EUR"
+          },
+          "shippingCostType": "FIXED"
+        }
+      ],
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 14.99,
+      "affiliate_url": "https://www.ebay.de/itm/287301211509?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.de/itm/287301211509",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Gebraucht",
+      "seller_name": "stihl-hobby24",
+      "seller_feedback_percentage": 99.7,
+      "price": 39.5,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:22:38.766Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|388747590226|0": {
+      "item_id": "v1|388747590226|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl OEM Side Handle Molding Cover MS200 MS 200 1129-791-0601 #GM-S13A1",
+      "mpn": "",
+      "mpns": [],
+      "gtin": "Does not apply",
+      "gtins": [
+        "Does not apply"
+      ],
+      "brand": "Stihl",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Country of Origin",
+          "value": "Germany"
+        },
+        {
+          "name": "Brand",
+          "value": "Stihl"
+        },
+        {
+          "name": "Type",
+          "value": "Side Cover Molding"
+        },
+        {
+          "name": "Product Type",
+          "value": "Chainsaw Parts & Accessories"
+        },
+        {
+          "name": "Number in Pack",
+          "value": "1"
+        },
+        {
+          "name": "Model",
+          "value": "MS200"
+        },
+        {
+          "name": "Compatible Product",
+          "value": "Chainsaw"
+        },
+        {
+          "name": "Power",
+          "value": "Gas"
+        }
+      ],
+      "shipping_options": [
+        {
+          "shippingServiceCode": "USPS First Class Package International",
+          "shippingCarrierCode": "USPS",
+          "type": "Standard Shipping",
+          "shippingCost": {
+            "value": "30.29",
+            "currency": "EUR",
+            "convertedFromValue": "32.31",
+            "convertedFromCurrency": "USD"
+          },
+          "quantityUsedForEstimate": 1,
+          "minEstimatedDeliveryDate": "2027-01-07T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-20T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
+          "shippingCostType": "CALCULATED"
+        },
+        {
+          "shippingServiceCode": "USPS Priority Mail International",
+          "trademarkSymbol": "TM",
+          "shippingCarrierCode": "USPS",
+          "type": "None",
+          "shippingCost": {
+            "value": "81.00",
+            "currency": "EUR",
+            "convertedFromValue": "86.39",
+            "convertedFromCurrency": "USD"
+          },
+          "quantityUsedForEstimate": 1,
+          "minEstimatedDeliveryDate": "2026-12-30T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-13T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
+          "shippingCostType": "CALCULATED"
+        },
+        {
+          "shippingServiceCode": "eBay International Shipping",
+          "shippingCarrierCode": "eBaySend",
+          "type": "Expedited shipping",
+          "shippingCost": {
+            "value": "24.95",
+            "currency": "EUR",
+            "convertedFromValue": "26.62",
+            "convertedFromCurrency": "USD"
+          },
+          "importCharges": {
+            "value": "6.05",
+            "currency": "EUR",
+            "convertedFromValue": "6.45",
+            "convertedFromCurrency": "USD"
+          },
+          "quantityUsedForEstimate": 1,
+          "minEstimatedDeliveryDate": "2027-01-05T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-18T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
+          "shippingCostType": "CALCULATED"
+        }
+      ],
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 30.29,
+      "affiliate_url": "https://www.ebay.nl/itm/388747590226?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.nl/itm/388747590226",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Nieuw",
+      "seller_name": "hatch4045",
+      "seller_feedback_percentage": 100,
+      "price": 11.06,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:22:40.001Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|307013646965|0": {
+      "item_id": "v1|307013646965|0",
+      "marketplace": "EBAY_DE",
+      "title": "NEU Original Stihl FS 240 260 261 C-E Anwerfvorrichtung Ergostart 41471904012",
+      "mpn": "4147 190 4012  41471904012  4147-190-4012  41471904006",
+      "mpns": [
+        "4147 190 4012  41471904012  4147-190-4012  41471904006",
+        "4147 190 4012"
+      ],
+      "gtin": "Nicht zutreffend",
+      "gtins": [
+        "Nicht zutreffend"
+      ],
+      "brand": "Stihl",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Marke",
+          "value": "Stihl"
+        },
+        {
+          "name": "Herstellernummer",
+          "value": "4147 190 4012"
+        },
+        {
+          "name": "MPN",
+          "value": "4147 190 4012  41471904012  4147-190-4012  41471904006"
+        }
+      ],
+      "shipping_options": [],
+      "shipping_destinations": [],
+      "shipping_cost_nl": null,
+      "affiliate_url": "https://www.ebay.de/itm/307013646965?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.de/itm/307013646965",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Neu",
+      "seller_name": "msg-parts",
+      "seller_feedback_percentage": 100,
+      "price": 84.95,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:22:41.797Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|307013646959|0": {
+      "item_id": "v1|307013646959|0",
+      "marketplace": "EBAY_DE",
+      "title": "NEU Original Stihl FS 411 460 461 C-E Anwerfvorrichtung Ergostart 41471904012",
+      "mpn": "4147 190 4012  41471904012  4147-190-4012  41471904006",
+      "mpns": [
+        "4147 190 4012  41471904012  4147-190-4012  41471904006",
+        "4147 190 4012"
+      ],
+      "gtin": "Nicht zutreffend",
+      "gtins": [
+        "Nicht zutreffend"
+      ],
+      "brand": "Stihl",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Marke",
+          "value": "Stihl"
+        },
+        {
+          "name": "Herstellernummer",
+          "value": "4147 190 4012"
+        },
+        {
+          "name": "MPN",
+          "value": "4147 190 4012  41471904012  4147-190-4012  41471904006"
+        }
+      ],
+      "shipping_options": [],
+      "shipping_destinations": [],
+      "shipping_cost_nl": null,
+      "affiliate_url": "https://www.ebay.de/itm/307013646959?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.de/itm/307013646959",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Neu",
+      "seller_name": "msg-parts",
+      "seller_feedback_percentage": 100,
+      "price": 84.95,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:22:42.085Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|168249518718|0": {
+      "item_id": "v1|168249518718|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Cooling Plate FS360 FS460 4147-141-3201 Genuine OEM",
+      "mpn": "4147-141-3200 41471413200 4147 141 3200, 4147-141-3201 41471413201 4147 141 3201",
+      "mpns": [
+        "4147-141-3200 41471413200 4147 141 3200, 4147-141-3201 41471413201 4147 141 3201"
+      ],
+      "gtin": "Does not apply",
+      "gtins": [
+        "Does not apply"
+      ],
+      "brand": "STIHL",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Brand",
+          "value": "STIHL"
+        },
+        {
+          "name": "Compatible Brand",
+          "value": "For STIHL"
+        },
+        {
+          "name": "Engine Type",
+          "value": "2-Stroke"
+        },
+        {
+          "name": "Type",
+          "value": "Cooling Plate"
+        },
+        {
+          "name": "Power Source",
+          "value": "Gasoline"
+        },
+        {
+          "name": "Assembly Required",
+          "value": "Yes"
+        },
+        {
+          "name": "Number in Pack",
+          "value": "1"
+        },
+        {
+          "name": "Color",
+          "value": "Multicolor"
+        },
+        {
+          "name": "Model",
+          "value": "FS360 FS460"
+        },
+        {
+          "name": "Compatible Model",
+          "value": "FS360, FS460"
+        },
+        {
+          "name": "MPN",
+          "value": "4147-141-3200 41471413200 4147 141 3200, 4147-141-3201 41471413201 4147 141 3201"
+        },
+        {
+          "name": "Compatible Product",
+          "value": "Brush Cutter, String Trimmer, Weed Trimmer"
+        }
+      ],
+      "shipping_options": [
+        {
+          "shippingServiceCode": "eBay International Shipping",
+          "shippingCarrierCode": "eBaySend",
+          "type": "Expedited shipping",
+          "shippingCost": {
+            "value": "18.20",
+            "currency": "EUR",
+            "convertedFromValue": "19.41",
+            "convertedFromCurrency": "USD"
+          },
+          "importCharges": {
+            "value": "6.05",
+            "currency": "EUR",
+            "convertedFromValue": "6.45",
+            "convertedFromCurrency": "USD"
+          },
+          "quantityUsedForEstimate": 1,
+          "minEstimatedDeliveryDate": "2027-01-06T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-18T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
+          "shippingCostType": "CALCULATED"
+        }
+      ],
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 18.2,
+      "affiliate_url": "https://www.ebay.nl/itm/168249518718?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.nl/itm/168249518718",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Tweedehands",
+      "seller_name": "loadk2.4",
+      "seller_feedback_percentage": 99.9,
+      "price": 11.33,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:22:42.470Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|275205522777|0": {
+      "item_id": "v1|275205522777|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Genuine MS200 Model Plate  # 1129 967 1504",
+      "mpn": "",
+      "mpns": [],
+      "gtin": null,
+      "gtins": [],
+      "brand": "Stihl",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Brand",
+          "value": "Stihl"
+        },
+        {
+          "name": "Type",
+          "value": "Plate"
+        },
+        {
+          "name": "Country of Origin",
+          "value": "Germany"
+        }
+      ],
+      "shipping_options": [
+        {
+          "shippingServiceCode": "Australia Post International Standard",
+          "shippingCarrierCode": "Australia Post",
+          "type": "Standard Shipping",
+          "shippingCost": {
+            "value": "10.99",
+            "currency": "EUR",
+            "convertedFromValue": "18.15",
+            "convertedFromCurrency": "AUD"
+          },
+          "quantityUsedForEstimate": 1,
+          "minEstimatedDeliveryDate": "2027-01-05T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-15T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
+          "additionalShippingCostPerUnit": {
+            "value": "5.49",
+            "currency": "EUR",
+            "convertedFromValue": "9.08",
+            "convertedFromCurrency": "AUD"
+          },
+          "shippingCostType": "FIXED"
+        }
+      ],
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 10.99,
+      "affiliate_url": "https://www.ebay.nl/itm/275205522777?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.nl/itm/275205522777",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Nieuw",
+      "seller_name": "outbushman",
+      "seller_feedback_percentage": 100,
+      "price": 10.99,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:22:43.416Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|276641389262|0": {
+      "item_id": "v1|276641389262|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Genuine MS311 Model Plate  # 1145 967 1502",
+      "mpn": "",
+      "mpns": [],
+      "gtin": null,
+      "gtins": [],
+      "brand": "STIHL",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Brand",
+          "value": "STIHL"
+        },
+        {
+          "name": "Type",
+          "value": "Plate"
+        },
+        {
+          "name": "Country of Origin",
+          "value": "Germany"
+        }
+      ],
+      "shipping_options": [
+        {
+          "shippingServiceCode": "Australia Post International Standard",
+          "shippingCarrierCode": "Australia Post",
+          "type": "Standard Shipping",
+          "shippingCost": {
+            "value": "10.99",
+            "currency": "EUR",
+            "convertedFromValue": "18.15",
+            "convertedFromCurrency": "AUD"
+          },
+          "quantityUsedForEstimate": 1,
+          "minEstimatedDeliveryDate": "2027-01-05T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-15T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
+          "additionalShippingCostPerUnit": {
+            "value": "5.49",
+            "currency": "EUR",
+            "convertedFromValue": "9.08",
+            "convertedFromCurrency": "AUD"
+          },
+          "shippingCostType": "FIXED"
+        }
+      ],
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 10.99,
+      "affiliate_url": "https://www.ebay.nl/itm/276641389262?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.nl/itm/276641389262",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Nieuw",
+      "seller_name": "outbushman",
+      "seller_feedback_percentage": 100,
+      "price": 10.99,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:22:44.194Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|276813372508|0": {
+      "item_id": "v1|276813372508|0",
+      "marketplace": "EBAY_NL",
+      "title": "stihl stud part # 0000-953-0808. 1A",
+      "mpn": "",
+      "mpns": [],
+      "gtin": null,
+      "gtins": [],
+      "brand": "STIHL",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Brand",
+          "value": "STIHL"
+        },
+        {
+          "name": "Type",
+          "value": "Stud"
+        },
+        {
+          "name": "Number in Pack",
+          "value": "1"
+        }
+      ],
+      "shipping_options": [
+        {
+          "shippingServiceCode": "eBay International Shipping",
+          "shippingCarrierCode": "eBaySend",
+          "type": "Expedited shipping",
+          "shippingCost": {
+            "value": "20.80",
+            "currency": "EUR",
+            "convertedFromValue": "22.19",
+            "convertedFromCurrency": "USD"
+          },
+          "importCharges": {
+            "value": "6.05",
+            "currency": "EUR",
+            "convertedFromValue": "6.45",
+            "convertedFromCurrency": "USD"
+          },
+          "quantityUsedForEstimate": 1,
+          "minEstimatedDeliveryDate": "2027-01-05T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-18T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
+          "shippingCostType": "CALCULATED"
+        }
+      ],
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 20.8,
+      "affiliate_url": "https://www.ebay.nl/itm/276813372508?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.nl/itm/276813372508",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Nieuw",
+      "seller_name": "patriot_sales.jones_outdoor_services",
+      "seller_feedback_percentage": 99.9,
+      "price": 10.2,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:22:45.257Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|226074100811|0": {
+      "item_id": "v1|226074100811|0",
+      "marketplace": "EBAY_NL",
+      "title": "GENUINE OEM STIHL COLLAR 94438257070 NEW",
+      "mpn": "",
+      "mpns": [],
+      "gtin": null,
+      "gtins": [],
+      "brand": "STIHL",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Brand",
+          "value": "STIHL"
+        },
+        {
+          "name": "Type",
+          "value": "COLLAR"
+        }
+      ],
+      "shipping_options": [
+        {
+          "shippingServiceCode": "eBay International Shipping",
+          "shippingCarrierCode": "eBaySend",
+          "type": "Expedited shipping",
+          "shippingCost": {
+            "value": "25.07",
+            "currency": "EUR",
+            "convertedFromValue": "26.74",
+            "convertedFromCurrency": "USD"
+          },
+          "importCharges": {
+            "value": "6.05",
+            "currency": "EUR",
+            "convertedFromValue": "6.45",
+            "convertedFromCurrency": "USD"
+          },
+          "quantityUsedForEstimate": 1,
+          "minEstimatedDeliveryDate": "2027-01-04T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-15T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
+          "shippingCostType": "CALCULATED"
+        }
+      ],
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 25.07,
+      "affiliate_url": "https://www.ebay.nl/itm/226074100811?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.nl/itm/226074100811",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Nieuw",
+      "seller_name": "cycleshack_ms",
+      "seller_feedback_percentage": 100,
+      "price": 5.67,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:22:46.403Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|297411089246|0": {
+      "item_id": "v1|297411089246|0",
+      "marketplace": "EBAY_DE",
+      "title": "Original Stihl SCHEIBE A5,3  Ersatzteil 9291 021 0121",
+      "mpn": "9291 021 0121",
+      "mpns": [
+        "9291 021 0121"
+      ],
+      "gtin": "795711658328",
+      "gtins": [
+        "795711658328"
+      ],
+      "brand": "Stihl",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Marke",
+          "value": "Stihl"
+        },
+        {
+          "name": "Herstellernummer",
+          "value": "9291 021 0121"
+        },
+        {
+          "name": "Anzahl der Einheiten",
+          "value": "10"
+        },
+        {
+          "name": "EAN",
+          "value": "795711658328"
+        }
+      ],
+      "shipping_options": [],
+      "shipping_destinations": [],
+      "shipping_cost_nl": null,
+      "affiliate_url": "https://www.ebay.de/itm/297411089246?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.de/itm/297411089246",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Neu",
+      "seller_name": "schlepper-teile-shop",
+      "seller_feedback_percentage": 99.9,
+      "price": 1.62,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:23:11.860Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|356116650326|0": {
+      "item_id": "v1|356116650326|0",
+      "marketplace": "EBAY_DE",
+      "title": "STIHL SCHEIBE A5,3 9291 021 0121 | 795711658328",
+      "mpn": "9291 021 0121",
+      "mpns": [
+        "9291 021 0121"
+      ],
+      "gtin": "795711658328",
+      "gtins": [
+        "795711658328"
+      ],
+      "brand": "STIHL",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Marke",
+          "value": "STIHL"
+        },
+        {
+          "name": "Herstellernummer",
+          "value": "9291 021 0121"
+        },
+        {
+          "name": "Anzahl der Einheiten",
+          "value": "1"
+        },
+        {
+          "name": "Maßeinheit",
+          "value": "Stk"
+        },
+        {
+          "name": "EAN",
+          "value": "795711658328"
+        }
+      ],
+      "shipping_options": [],
+      "shipping_destinations": [],
+      "shipping_cost_nl": null,
+      "affiliate_url": "https://www.ebay.de/itm/356116650326?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.de/itm/356116650326",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Neu",
+      "seller_name": "kubtec-performance*",
+      "seller_feedback_percentage": 99.9,
+      "price": 1.62,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:23:12.136Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|375691769209|0": {
+      "item_id": "v1|375691769209|0",
+      "marketplace": "EBAY_DE",
+      "title": "STIHL FEDER 1129 122 3001 | 795711506100",
+      "mpn": "1129 122 3001",
+      "mpns": [
+        "1129 122 3001"
+      ],
+      "gtin": "795711506100",
+      "gtins": [
+        "795711506100"
+      ],
+      "brand": "STIHL",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Marke",
+          "value": "STIHL"
+        },
+        {
+          "name": "Herstellernummer",
+          "value": "1129 122 3001"
+        },
+        {
+          "name": "Anzahl der Einheiten",
+          "value": "1"
+        },
+        {
+          "name": "Maßeinheit",
+          "value": "Stk"
+        },
+        {
+          "name": "EAN",
+          "value": "795711506100"
+        }
+      ],
+      "shipping_options": [],
+      "shipping_destinations": [],
+      "shipping_cost_nl": null,
+      "affiliate_url": "https://www.ebay.de/itm/375691769209?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.de/itm/375691769209",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Neu",
+      "seller_name": "kubtec-performance*",
+      "seller_feedback_percentage": 99.9,
+      "price": 4.47,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:23:19.937Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|356117204111|0": {
+      "item_id": "v1|356117204111|0",
+      "marketplace": "EBAY_DE",
+      "title": "STIHL SCHRAUBE 0000 122 7101 | 795711904937",
+      "mpn": "0000 122 7101",
+      "mpns": [
+        "0000 122 7101"
+      ],
+      "gtin": "795711904937",
+      "gtins": [
+        "795711904937"
+      ],
+      "brand": "STIHL",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Marke",
+          "value": "STIHL"
+        },
+        {
+          "name": "Herstellernummer",
+          "value": "0000 122 7101"
+        },
+        {
+          "name": "Anzahl der Einheiten",
+          "value": "1"
+        },
+        {
+          "name": "Maßeinheit",
+          "value": "Stk"
+        },
+        {
+          "name": "EAN",
+          "value": "795711904937"
+        }
+      ],
+      "shipping_options": [],
+      "shipping_destinations": [],
+      "shipping_cost_nl": null,
+      "affiliate_url": "https://www.ebay.de/itm/356117204111?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.de/itm/356117204111",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Neu",
+      "seller_name": "kubtec-performance*",
+      "seller_feedback_percentage": 99.9,
+      "price": 5.98,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:23:27.983Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|353202345389|0": {
+      "item_id": "v1|353202345389|0",
+      "marketplace": "EBAY_DE",
+      "title": "STIHL Anwerfseil Starterseil 2,7 mm 30,8 m 0000 930 2281",
+      "mpn": "0000 930 2281",
+      "mpns": [
+        "0000 930 2281"
+      ],
+      "gtin": "795711588991",
+      "gtins": [
+        "795711588991"
+      ],
+      "brand": "STIHL",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Marke",
+          "value": "STIHL"
+        },
+        {
+          "name": "Herstellernummer",
+          "value": "0000 930 2281"
+        },
+        {
+          "name": "Angebotspaket",
+          "value": "Nein"
+        },
+        {
+          "name": "Maßeinheit",
+          "value": "m"
+        },
+        {
+          "name": "Anzahl der Einheiten",
+          "value": "30,8"
+        },
+        {
+          "name": "Modifizierter Artikel",
+          "value": "Nein"
+        },
+        {
+          "name": "EAN",
+          "value": "795711588991"
+        }
+      ],
+      "shipping_options": [],
+      "shipping_destinations": [],
+      "shipping_cost_nl": null,
+      "affiliate_url": "https://www.ebay.de/itm/353202345389?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.de/itm/353202345389",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Neu",
+      "seller_name": "kubtec-performance*",
+      "seller_feedback_percentage": 99.9,
+      "price": 39.2,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:23:39.945Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|155558240969|0": {
+      "item_id": "v1|155558240969|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl Ersatzteil Halbrundschraube  1106-122-7400",
+      "mpn": "1106-122-7400",
+      "mpns": [
+        "1106-122-7400"
+      ],
+      "gtin": "795711484378",
+      "gtins": [
+        "795711484378"
+      ],
+      "brand": "Stihl",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Herstellernummer",
+          "value": "1106-122-7400"
+        },
+        {
+          "name": "Marke",
+          "value": "Stihl"
+        },
+        {
+          "name": "EAN",
+          "value": "795711484378"
+        }
+      ],
+      "shipping_options": [],
+      "shipping_destinations": [],
+      "shipping_cost_nl": null,
+      "affiliate_url": "https://www.ebay.de/itm/155558240969?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.de/itm/155558240969",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Neu",
+      "seller_name": "hamohg",
+      "seller_feedback_percentage": 99.9,
+      "price": 12.95,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:23:43.998Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|128034923999|0": {
+      "item_id": "v1|128034923999|0",
+      "marketplace": "EBAY_NL",
+      "title": "STIHL Screw. Part 9099 021 1760. See pic.",
+      "mpn": "",
+      "mpns": [],
+      "gtin": null,
+      "gtins": [],
+      "brand": "STIHL",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Brand",
+          "value": "STIHL"
+        },
+        {
+          "name": "Type",
+          "value": "screw"
+        },
+        {
+          "name": "Country of Origin",
+          "value": "Germany"
+        }
+      ],
+      "shipping_options": [
+        {
+          "shippingServiceCode": "eBay International Shipping",
+          "shippingCarrierCode": "eBaySend",
+          "type": "Expedited shipping",
+          "shippingCost": {
+            "value": "22.64",
+            "currency": "EUR",
+            "convertedFromValue": "24.15",
+            "convertedFromCurrency": "USD"
+          },
+          "importCharges": {
+            "value": "6.05",
+            "currency": "EUR",
+            "convertedFromValue": "6.45",
+            "convertedFromCurrency": "USD"
+          },
+          "quantityUsedForEstimate": 1,
+          "minEstimatedDeliveryDate": "2027-01-05T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-18T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
+          "shippingCostType": "CALCULATED"
+        }
+      ],
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 22.64,
+      "affiliate_url": "https://www.ebay.nl/itm/128034923999?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.nl/itm/128034923999",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Nieuw: Overige (zie details)",
+      "seller_name": "60acres-of-oaks",
+      "seller_feedback_percentage": 99.9,
+      "price": 4.53,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:23:52.994Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|235435437918|0": {
+      "item_id": "v1|235435437918|0",
+      "marketplace": "EBAY_NL",
+      "title": "NEW OEM STIHL SELF TAPPING SCREW 9099-021-1760 020T 024 026 028 038 MS200T —B59",
+      "mpn": "9099 021 1760, 90990211760, 9099-021-1730, 90990211730",
+      "mpns": [
+        "9099 021 1760, 90990211760, 9099-021-1730, 90990211730"
+      ],
+      "gtin": null,
+      "gtins": [],
+      "brand": "GENUINE STIHL",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Engine Type",
+          "value": "2-Stroke"
+        },
+        {
+          "name": "Brand",
+          "value": "GENUINE STIHL"
+        },
+        {
+          "name": "Type",
+          "value": "SCREW 2.9x5.9mm"
+        },
+        {
+          "name": "Power Source",
+          "value": "Gas"
+        },
+        {
+          "name": "Number in Pack",
+          "value": "2"
+        },
+        {
+          "name": "Model",
+          "value": "O20T O24 O26 O28 O34 034 O38 MS200 MS440 MS440C"
+        },
+        {
+          "name": "Compatible Model",
+          "value": "MS440 MAGNUM MS460 MS460C MS460 MAGNUM MS461, E10 O44 044 O46 046 O64 064"
+        },
+        {
+          "name": "MPN",
+          "value": "9099 021 1760, 90990211760, 9099-021-1730, 90990211730"
+        }
+      ],
+      "shipping_options": [
+        {
+          "shippingServiceCode": "eBay International Shipping",
+          "shippingCarrierCode": "eBaySend",
+          "type": "Expedited shipping",
+          "shippingCost": {
+            "value": "14.57",
+            "currency": "EUR",
+            "convertedFromValue": "15.54",
+            "convertedFromCurrency": "USD"
+          },
+          "importCharges": {
+            "value": "6.05",
+            "currency": "EUR",
+            "convertedFromValue": "6.45",
+            "convertedFromCurrency": "USD"
+          },
+          "quantityUsedForEstimate": 1,
+          "minEstimatedDeliveryDate": "2027-01-06T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-18T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
+          "shippingCostType": "CALCULATED"
+        }
+      ],
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 14.57,
+      "affiliate_url": "https://www.ebay.nl/itm/235435437918?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.nl/itm/235435437918",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Nieuw",
+      "seller_name": "robzgarage",
+      "seller_feedback_percentage": 100,
+      "price": 10.15,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:23:53.526Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|375691798843|0": {
+      "item_id": "v1|375691798843|0",
+      "marketplace": "EBAY_DE",
+      "title": "STIHL GRIFFGEHAEUSE LEICHTSTART 1123 790 1004 | 795711514525",
+      "mpn": "1123 790 1004",
+      "mpns": [
+        "1123 790 1004"
+      ],
+      "gtin": "795711514525",
+      "gtins": [
+        "795711514525"
+      ],
+      "brand": "STIHL",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Marke",
+          "value": "STIHL"
+        },
+        {
+          "name": "Herstellernummer",
+          "value": "1123 790 1004"
+        },
+        {
+          "name": "Anzahl der Einheiten",
+          "value": "1"
+        },
+        {
+          "name": "Maßeinheit",
+          "value": "Stk"
+        },
+        {
+          "name": "EAN",
+          "value": "795711514525"
+        }
+      ],
+      "shipping_options": [],
+      "shipping_destinations": [],
+      "shipping_cost_nl": null,
+      "affiliate_url": "https://www.ebay.de/itm/375691798843?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.de/itm/375691798843",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Neu",
+      "seller_name": "kubtec-performance*",
+      "seller_feedback_percentage": 99.9,
+      "price": 41.66,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:24:09.059Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|168372271846|0": {
+      "item_id": "v1|168372271846|0",
+      "marketplace": "EBAY_DE",
+      "title": "VERGASEREINLASS ( 1123 122 3900 )",
+      "mpn": "",
+      "mpns": [],
+      "gtin": "5905342524960",
+      "gtins": [
+        "5905342524960"
+      ],
+      "brand": "MAGIQ Parts",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Marke",
+          "value": "MAGIQ Parts"
+        },
+        {
+          "name": "EAN",
+          "value": "5905342524960"
+        }
+      ],
+      "shipping_options": [],
+      "shipping_destinations": [],
+      "shipping_cost_nl": null,
+      "affiliate_url": "https://www.ebay.de/itm/168372271846?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.de/itm/168372271846",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Neu",
+      "seller_name": "magiqeu",
+      "seller_feedback_percentage": 99.7,
+      "price": 23.5,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:24:16.976Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|356117105971|0": {
+      "item_id": "v1|356117105971|0",
+      "marketplace": "EBAY_DE",
+      "title": "STIHL VERBINDUNGSSTUECK 1123 353 2700 | 795711514198",
+      "mpn": "1123 353 2700",
+      "mpns": [
+        "1123 353 2700"
+      ],
+      "gtin": "795711514198",
+      "gtins": [
+        "795711514198"
+      ],
+      "brand": "STIHL",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Marke",
+          "value": "STIHL"
+        },
+        {
+          "name": "Herstellernummer",
+          "value": "1123 353 2700"
+        },
+        {
+          "name": "Anzahl der Einheiten",
+          "value": "1"
+        },
+        {
+          "name": "Maßeinheit",
+          "value": "Stk"
+        },
+        {
+          "name": "EAN",
+          "value": "795711514198"
+        }
+      ],
+      "shipping_options": [],
+      "shipping_destinations": [],
+      "shipping_cost_nl": null,
+      "affiliate_url": "https://www.ebay.de/itm/356117105971?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.de/itm/356117105971",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Neu",
+      "seller_name": "kubtec-performance*",
+      "seller_feedback_percentage": 99.9,
+      "price": 4.37,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:24:20.989Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|375806979182|0": {
+      "item_id": "v1|375806979182|0",
+      "marketplace": "EBAY_DE",
+      "title": "STIHL STARTKLAPPE 1123 121 2904 | 795711515133",
+      "mpn": "1123 121 2904",
+      "mpns": [
+        "1123 121 2904"
+      ],
+      "gtin": "795711515133",
+      "gtins": [
+        "795711515133"
+      ],
+      "brand": "STIHL",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Marke",
+          "value": "STIHL"
+        },
+        {
+          "name": "Herstellernummer",
+          "value": "1123 121 2904"
+        },
+        {
+          "name": "Anzahl der Einheiten",
+          "value": "1"
+        },
+        {
+          "name": "Maßeinheit",
+          "value": "Stk"
+        },
+        {
+          "name": "EAN",
+          "value": "795711515133"
+        }
+      ],
+      "shipping_options": [],
+      "shipping_destinations": [],
+      "shipping_cost_nl": null,
+      "affiliate_url": "https://www.ebay.de/itm/375806979182?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.de/itm/375806979182",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Neu",
+      "seller_name": "kubtec-performance*",
+      "seller_feedback_percentage": 99.9,
+      "price": 5.81,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:24:24.925Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|298333077416|0": {
+      "item_id": "v1|298333077416|0",
+      "marketplace": "EBAY_NL",
+      "title": "Unbranded High Speed Adj Screw For Stihl 1118-122-6700",
+      "mpn": "",
+      "mpns": [],
+      "gtin": null,
+      "gtins": [],
+      "brand": "Unbranded",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Type",
+          "value": "Screws"
+        },
+        {
+          "name": "Brand",
+          "value": "Unbranded"
+        },
+        {
+          "name": "Compatible Brand",
+          "value": "For STIHL"
+        },
+        {
+          "name": "Number in Pack",
+          "value": "1"
+        },
+        {
+          "name": "Country of Origin",
+          "value": "United States"
+        }
+      ],
+      "shipping_options": [
+        {
+          "shippingServiceCode": "eBay International Shipping",
+          "shippingCarrierCode": "eBaySend",
+          "type": "Expedited shipping",
+          "shippingCost": {
+            "value": "24.71",
+            "currency": "EUR",
+            "convertedFromValue": "26.35",
+            "convertedFromCurrency": "USD"
+          },
+          "importCharges": {
+            "value": "6.05",
+            "currency": "EUR",
+            "convertedFromValue": "6.45",
+            "convertedFromCurrency": "USD"
+          },
+          "quantityUsedForEstimate": 1,
+          "minEstimatedDeliveryDate": "2027-01-04T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-14T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
+          "shippingCostType": "CALCULATED"
+        }
+      ],
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 24.71,
+      "affiliate_url": "https://www.ebay.nl/itm/298333077416?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.nl/itm/298333077416",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Nieuw: Overige (zie details)",
+      "seller_name": "csservicecenter",
+      "seller_feedback_percentage": 99.9,
+      "price": 4.54,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:24:41.113Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|800482798056|0": {
+      "item_id": "v1|800482798056|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl Model Plate \"STIHL\" Name Badge OEM 0000-967-1500 #GM-P4B2",
+      "mpn": "",
+      "mpns": [],
+      "gtin": "Does not apply",
+      "gtins": [
+        "Does not apply"
+      ],
+      "brand": "Stihl",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Brand",
+          "value": "Stihl"
+        },
+        {
+          "name": "Type",
+          "value": "Model Plate"
+        },
+        {
+          "name": "Number in Pack",
+          "value": "1"
+        },
+        {
+          "name": "Model",
+          "value": "Many Stihl Models"
+        },
+        {
+          "name": "Country of Manufacture",
+          "value": "Germany"
+        },
+        {
+          "name": "Country of Origin",
+          "value": "Germany"
+        }
+      ],
+      "shipping_options": [
+        {
+          "shippingServiceCode": "eBay International Shipping",
+          "shippingCarrierCode": "eBaySend",
+          "type": "Expedited shipping",
+          "shippingCost": {
+            "value": "24.94",
+            "currency": "EUR",
+            "convertedFromValue": "26.61",
+            "convertedFromCurrency": "USD"
+          },
+          "importCharges": {
+            "value": "6.05",
+            "currency": "EUR",
+            "convertedFromValue": "6.45",
+            "convertedFromCurrency": "USD"
+          },
+          "quantityUsedForEstimate": 1,
+          "minEstimatedDeliveryDate": "2027-01-05T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-18T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
+          "shippingCostType": "CALCULATED"
+        }
+      ],
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 24.94,
+      "affiliate_url": "https://www.ebay.nl/itm/800482798056?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.nl/itm/800482798056",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Nieuw: Overige (zie details)",
+      "seller_name": "hatch4045",
+      "seller_feedback_percentage": 100,
+      "price": 10.15,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:24:52.903Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|820495076059|0": {
+      "item_id": "v1|820495076059|0",
+      "marketplace": "EBAY_NL",
+      "title": "Genuine Stihl MS 250C MS250 C Chainsaw FLYWHEEL DUST SHIELD 1123 084 7802",
+      "mpn": "",
+      "mpns": [],
+      "gtin": null,
+      "gtins": [],
+      "brand": "STIHL",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Brand",
+          "value": "STIHL"
+        },
+        {
+          "name": "Non-Domestic Product",
+          "value": "No"
+        },
+        {
+          "name": "Type",
+          "value": "Dust Shield"
+        },
+        {
+          "name": "Custom Bundle",
+          "value": "No"
+        },
+        {
+          "name": "Compatible Product",
+          "value": "Chainsaw"
+        },
+        {
+          "name": "Country of Origin",
+          "value": "Germany"
+        },
+        {
+          "name": "Modified Item",
+          "value": "No"
+        }
+      ],
+      "shipping_options": [
+        {
+          "shippingServiceCode": "eBay International Shipping",
+          "shippingCarrierCode": "eBaySend",
+          "type": "Expedited shipping",
+          "shippingCost": {
+            "value": "18.34",
+            "currency": "EUR",
+            "convertedFromValue": "19.57",
+            "convertedFromCurrency": "USD"
+          },
+          "importCharges": {
+            "value": "6.05",
+            "currency": "EUR",
+            "convertedFromValue": "6.45",
+            "convertedFromCurrency": "USD"
+          },
+          "quantityUsedForEstimate": 1,
+          "minEstimatedDeliveryDate": "2027-01-06T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-18T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
+          "shippingCostType": "CALCULATED"
+        }
+      ],
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 18.34,
+      "affiliate_url": "https://www.ebay.nl/itm/820495076059?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.nl/itm/820495076059",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Tweedehands",
+      "seller_name": "robarnhar-0",
+      "seller_feedback_percentage": 99.8,
+      "price": 18.09,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:25:00.997Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|155445246277|0": {
+      "item_id": "v1|155445246277|0",
+      "marketplace": "EBAY_DE",
+      "title": "Stihl Ersatzteil Kappe 1123-121-2700",
+      "mpn": "1123-121-2700",
+      "mpns": [
+        "1123-121-2700"
+      ],
+      "gtin": "795711515454",
+      "gtins": [
+        "795711515454"
+      ],
+      "brand": "Stihl",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Herstellernummer",
+          "value": "1123-121-2700"
+        },
+        {
+          "name": "Marke",
+          "value": "Stihl"
+        },
+        {
+          "name": "EAN",
+          "value": "795711515454"
+        }
+      ],
+      "shipping_options": [],
+      "shipping_destinations": [],
+      "shipping_cost_nl": null,
+      "affiliate_url": "https://www.ebay.de/itm/155445246277?mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.de/itm/155445246277",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Neu",
+      "seller_name": "hamohg",
+      "seller_feedback_percentage": 99.9,
+      "price": 12.95,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:25:13.681Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|284631183496|0": {
+      "item_id": "v1|284631183496|0",
+      "marketplace": "EBAY_NL",
+      "title": "Hexagon Head Screw M6*16 For Stihl MS880 088 Chainsaw OEM 9008 319 1280",
+      "mpn": "1118 358 7700",
+      "mpns": [
+        "1118 358 7700"
+      ],
+      "gtin": null,
+      "gtins": [],
+      "brand": "Farmertec",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Compatible Brand",
+          "value": "For STIHL"
+        },
+        {
+          "name": "Type",
+          "value": "Screws"
+        },
+        {
+          "name": "Number in Pack",
+          "value": "1"
+        },
+        {
+          "name": "Compatible Model",
+          "value": "Stihl MS880 088"
+        },
+        {
+          "name": "Compatible Product",
+          "value": "Chainsaw"
+        },
+        {
+          "name": "MPN",
+          "value": "1118 358 7700"
+        },
+        {
+          "name": "Brand",
+          "value": "Farmertec"
+        },
+        {
+          "name": "Country of Origin",
+          "value": "China"
+        }
+      ],
+      "shipping_options": [
+        {
+          "shippingServiceCode": "UPS Worldwide Expedited",
+          "trademarkSymbol": "SM",
+          "shippingCarrierCode": "UPS",
+          "type": "None",
+          "shippingCost": {
+            "value": "217.82",
+            "currency": "EUR",
+            "convertedFromValue": "232.36",
+            "convertedFromCurrency": "USD"
+          },
+          "quantityUsedForEstimate": 1,
+          "minEstimatedDeliveryDate": "2026-12-23T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2026-12-29T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
+          "shippingCostType": "CALCULATED"
+        },
+        {
+          "shippingServiceCode": "USPS First Class Package International",
+          "shippingCarrierCode": "USPS",
+          "type": "Standard Shipping",
+          "shippingCost": {
+            "value": "34.82",
+            "currency": "EUR",
+            "convertedFromValue": "37.15",
+            "convertedFromCurrency": "USD"
+          },
+          "quantityUsedForEstimate": 1,
+          "minEstimatedDeliveryDate": "2027-01-07T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-20T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
+          "shippingCostType": "CALCULATED"
+        },
+        {
+          "shippingServiceCode": "eBay International Shipping",
+          "shippingCarrierCode": "eBaySend",
+          "type": "Expedited shipping",
+          "shippingCost": {
+            "value": "14.60",
+            "currency": "EUR",
+            "convertedFromValue": "15.57",
+            "convertedFromCurrency": "USD"
+          },
+          "importCharges": {
+            "value": "6.05",
+            "currency": "EUR",
+            "convertedFromValue": "6.45",
+            "convertedFromCurrency": "USD"
+          },
+          "quantityUsedForEstimate": 1,
+          "minEstimatedDeliveryDate": "2027-01-04T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-14T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
+          "shippingCostType": "CALCULATED"
+        }
+      ],
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 217.82,
+      "affiliate_url": "https://www.ebay.nl/itm/284631183496?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.nl/itm/284631183496",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Nieuw",
+      "seller_name": "wagners_chainsaw",
+      "seller_feedback_percentage": 99.8,
+      "price": 11.62,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:25:41.763Z",
+      "available": true,
+      "reused": false
+    },
+    "v1|125172080874|0": {
+      "item_id": "v1|125172080874|0",
+      "marketplace": "EBAY_NL",
+      "title": "Stihl 9008-319-1280 Hexagon Head Screw M6*16 MS880 088 Chainsaw OEM",
+      "mpn": "1118 358 7700",
+      "mpns": [
+        "1118 358 7700"
+      ],
+      "gtin": null,
+      "gtins": [],
+      "brand": "STIHL",
+      "manufacturer": "",
+      "aspects": [
+        {
+          "name": "Compatible Brand",
+          "value": "For STIHL"
+        },
+        {
+          "name": "Type",
+          "value": "Screws"
+        },
+        {
+          "name": "Number in Pack",
+          "value": "1"
+        },
+        {
+          "name": "Compatible Model",
+          "value": "Stihl MS880 088"
+        },
+        {
+          "name": "Compatible Product",
+          "value": "Chainsaw"
+        },
+        {
+          "name": "MPN",
+          "value": "1118 358 7700"
+        },
+        {
+          "name": "Brand",
+          "value": "STIHL"
+        }
+      ],
+      "shipping_options": [
+        {
+          "shippingServiceCode": "eBay International Shipping",
+          "shippingCarrierCode": "eBaySend",
+          "type": "Expedited shipping",
+          "shippingCost": {
+            "value": "16.04",
+            "currency": "EUR",
+            "convertedFromValue": "17.11",
+            "convertedFromCurrency": "USD"
+          },
+          "importCharges": {
+            "value": "6.05",
+            "currency": "EUR",
+            "convertedFromValue": "6.45",
+            "convertedFromCurrency": "USD"
+          },
+          "quantityUsedForEstimate": 1,
+          "minEstimatedDeliveryDate": "2027-01-05T10:00:00.000Z",
+          "maxEstimatedDeliveryDate": "2027-01-18T10:00:00.000Z",
+          "shipToLocationUsedForEstimate": {
+            "postalCode": "1017AB",
+            "country": "NL"
+          },
+          "shippingCostType": "CALCULATED"
+        }
+      ],
+      "shipping_destinations": [
+        "NL"
+      ],
+      "shipping_cost_nl": 16.04,
+      "affiliate_url": "https://www.ebay.nl/itm/125172080874?mkevt=1&mkcid=1&mkrid=1346-53482-19255-0&campid=5339245312&customid=&toolid=10050",
+      "item_url": "https://www.ebay.nl/itm/125172080874",
+      "quantity": null,
+      "available_quantity": null,
+      "condition": "Nieuw",
+      "seller_name": "bluecollarautoparts",
+      "seller_feedback_percentage": 99.9,
+      "price": 7.31,
+      "currency": "EUR",
+      "availability": [
+        "IN_STOCK"
+      ],
+      "fetched_at": "2026-12-20T17:25:42.219Z",
       "available": true,
       "reused": false
     }
