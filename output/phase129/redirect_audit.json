@@ -1,0 +1,321 @@
+{
+  "schema_version": "phase129-redirect-audit-v1",
+  "phase": "129",
+  "generated_at": "2026-12-20T17:30:36.846Z",
+  "affiliate_links_opened": false,
+  "expected_canonical_origin": "https://www.stihldecoder.nl",
+  "chains": {
+    "http_apex_root": {
+      "start": "http://stihldecoder.nl/",
+      "hops": [
+        {
+          "url": "http://stihldecoder.nl/",
+          "status": 301,
+          "location": "https://stihldecoder.nl/",
+          "server": "cloudflare",
+          "cf_ray": "a6d0603208515824-SEA",
+          "x_render_origin_server": null,
+          "strict_transport_security": null
+        },
+        {
+          "url": "https://stihldecoder.nl/",
+          "status": 301,
+          "location": "https://www.stihldecoder.nl/",
+          "server": "cloudflare",
+          "cf_ray": "a6d06032bc564224-SEA",
+          "x_render_origin_server": null,
+          "strict_transport_security": null
+        },
+        {
+          "url": "https://www.stihldecoder.nl/",
+          "status": 200,
+          "location": null,
+          "server": "cloudflare",
+          "cf_ray": "a6d060335edb7592-SEA",
+          "x_render_origin_server": "Render",
+          "strict_transport_security": "max-age=63072000; includeSubDomains"
+        }
+      ],
+      "final_url": "https://www.stihldecoder.nl/",
+      "final_status": 200,
+      "redirect_count": 2
+    },
+    "http_apex_path_query": {
+      "start": "http://stihldecoder.nl/phase129-redirect-check?utm_source=audit&x=1",
+      "hops": [
+        {
+          "url": "http://stihldecoder.nl/phase129-redirect-check?utm_source=audit&x=1",
+          "status": 301,
+          "location": "https://stihldecoder.nl/phase129-redirect-check?utm_source=audit&x=1",
+          "server": "cloudflare",
+          "cf_ray": "a6d06034990d5824-SEA",
+          "x_render_origin_server": null,
+          "strict_transport_security": null
+        },
+        {
+          "url": "https://stihldecoder.nl/phase129-redirect-check?utm_source=audit&x=1",
+          "status": 301,
+          "location": "https://www.stihldecoder.nl/phase129-redirect-check?utm_source=audit&x=1",
+          "server": "cloudflare",
+          "cf_ray": "a6d06034c8ec4224-SEA",
+          "x_render_origin_server": null,
+          "strict_transport_security": null
+        },
+        {
+          "url": "https://www.stihldecoder.nl/phase129-redirect-check?utm_source=audit&x=1",
+          "status": 404,
+          "location": null,
+          "server": "cloudflare",
+          "cf_ray": "a6d060351f8e7592-SEA",
+          "x_render_origin_server": "Render",
+          "strict_transport_security": "max-age=63072000; includeSubDomains"
+        }
+      ],
+      "final_url": "https://www.stihldecoder.nl/phase129-redirect-check?utm_source=audit&x=1",
+      "final_status": 404,
+      "redirect_count": 2
+    },
+    "http_www_root": {
+      "start": "http://www.stihldecoder.nl/",
+      "hops": [
+        {
+          "url": "http://www.stihldecoder.nl/",
+          "status": 301,
+          "location": "https://www.stihldecoder.nl/",
+          "server": "cloudflare",
+          "cf_ray": "a6d060360bbf169d-SEA",
+          "x_render_origin_server": null,
+          "strict_transport_security": null
+        },
+        {
+          "url": "https://www.stihldecoder.nl/",
+          "status": 200,
+          "location": null,
+          "server": "cloudflare",
+          "cf_ray": "a6d06036480c7592-SEA",
+          "x_render_origin_server": "Render",
+          "strict_transport_security": "max-age=63072000; includeSubDomains"
+        }
+      ],
+      "final_url": "https://www.stihldecoder.nl/",
+      "final_status": 200,
+      "redirect_count": 1
+    },
+    "https_apex_path_query": {
+      "start": "https://stihldecoder.nl/phase129-redirect-check?utm_source=audit&x=1",
+      "hops": [
+        {
+          "url": "https://stihldecoder.nl/phase129-redirect-check?utm_source=audit&x=1",
+          "status": 301,
+          "location": "https://www.stihldecoder.nl/phase129-redirect-check?utm_source=audit&x=1",
+          "server": "cloudflare",
+          "cf_ray": "a6d060367cbb4224-SEA",
+          "x_render_origin_server": null,
+          "strict_transport_security": null
+        },
+        {
+          "url": "https://www.stihldecoder.nl/phase129-redirect-check?utm_source=audit&x=1",
+          "status": 404,
+          "location": null,
+          "server": "cloudflare",
+          "cf_ray": "a6d06036d8857592-SEA",
+          "x_render_origin_server": "Render",
+          "strict_transport_security": "max-age=63072000; includeSubDomains"
+        }
+      ],
+      "final_url": "https://www.stihldecoder.nl/phase129-redirect-check?utm_source=audit&x=1",
+      "final_status": 404,
+      "redirect_count": 1
+    },
+    "www_root": {
+      "start": "https://www.stihldecoder.nl/",
+      "hops": [
+        {
+          "url": "https://www.stihldecoder.nl/",
+          "status": 200,
+          "location": null,
+          "server": "cloudflare",
+          "cf_ray": "a6d0603739dfa348-SEA",
+          "x_render_origin_server": "Render",
+          "strict_transport_security": "max-age=63072000; includeSubDomains"
+        }
+      ],
+      "final_url": "https://www.stihldecoder.nl/",
+      "final_status": 200,
+      "redirect_count": 0
+    },
+    "www_de_model": {
+      "start": "https://www.stihldecoder.nl/de/kettingzagen/ms-261/ersatzteile/",
+      "hops": [
+        {
+          "url": "https://www.stihldecoder.nl/de/kettingzagen/ms-261/ersatzteile/",
+          "status": 200,
+          "location": null,
+          "server": "cloudflare",
+          "cf_ray": "a6d06037a8d17592-SEA",
+          "x_render_origin_server": "Render",
+          "strict_transport_security": "max-age=63072000; includeSubDomains"
+        }
+      ],
+      "final_url": "https://www.stihldecoder.nl/de/kettingzagen/ms-261/ersatzteile/",
+      "final_status": 200,
+      "redirect_count": 0
+    }
+  },
+  "pages": {
+    "home": {
+      "url": "https://www.stihldecoder.nl/",
+      "status": 200,
+      "canonical": "https://www.stihldecoder.nl/",
+      "canonical_is_primary": true,
+      "canonical_apex_or_http": false,
+      "og_url": "https://www.stihldecoder.nl/",
+      "hreflangs": [
+        {
+          "hreflang": "nl-NL",
+          "href": "https://www.stihldecoder.nl/"
+        },
+        {
+          "hreflang": "de-DE",
+          "href": "https://www.stihldecoder.nl/de/"
+        },
+        {
+          "hreflang": "x-default",
+          "href": "https://www.stihldecoder.nl/"
+        }
+      ],
+      "anchors_total": 63,
+      "anchors_non_canonical_absolute": 0,
+      "anchors_non_canonical_examples": []
+    },
+    "nl_model_parts": {
+      "url": "https://www.stihldecoder.nl/kettingzagen/ms-261/onderdelen/",
+      "status": 200,
+      "canonical": "https://www.stihldecoder.nl/kettingzagen/ms-261/onderdelen/",
+      "canonical_is_primary": true,
+      "canonical_apex_or_http": false,
+      "og_url": "https://www.stihldecoder.nl/kettingzagen/ms-261/onderdelen/",
+      "hreflangs": [
+        {
+          "hreflang": "nl-NL",
+          "href": "https://www.stihldecoder.nl/kettingzagen/ms-261/onderdelen/"
+        },
+        {
+          "hreflang": "de-DE",
+          "href": "https://www.stihldecoder.nl/de/kettingzagen/ms-261/ersatzteile/"
+        },
+        {
+          "hreflang": "x-default",
+          "href": "https://www.stihldecoder.nl/kettingzagen/ms-261/onderdelen/"
+        }
+      ],
+      "anchors_total": 1139,
+      "anchors_non_canonical_absolute": 0,
+      "anchors_non_canonical_examples": []
+    },
+    "de_model_parts": {
+      "url": "https://www.stihldecoder.nl/de/kettingzagen/ms-261/ersatzteile/",
+      "status": 200,
+      "canonical": "https://www.stihldecoder.nl/de/kettingzagen/ms-261/ersatzteile/",
+      "canonical_is_primary": true,
+      "canonical_apex_or_http": false,
+      "og_url": "https://www.stihldecoder.nl/de/kettingzagen/ms-261/ersatzteile/",
+      "hreflangs": [
+        {
+          "hreflang": "nl-NL",
+          "href": "https://www.stihldecoder.nl/kettingzagen/ms-261/onderdelen/"
+        },
+        {
+          "hreflang": "de-DE",
+          "href": "https://www.stihldecoder.nl/de/kettingzagen/ms-261/ersatzteile/"
+        },
+        {
+          "hreflang": "x-default",
+          "href": "https://www.stihldecoder.nl/kettingzagen/ms-261/onderdelen/"
+        }
+      ],
+      "anchors_total": 760,
+      "anchors_non_canonical_absolute": 0,
+      "anchors_non_canonical_examples": []
+    },
+    "nl_part": {
+      "url": "https://www.stihldecoder.nl/onderdeelnummer/11231200605/",
+      "status": 200,
+      "canonical": "https://www.stihldecoder.nl/onderdeelnummer/11231200605/",
+      "canonical_is_primary": true,
+      "canonical_apex_or_http": false,
+      "og_url": "https://www.stihldecoder.nl/onderdeelnummer/11231200605/",
+      "hreflangs": [
+        {
+          "hreflang": "nl-NL",
+          "href": "https://www.stihldecoder.nl/onderdeelnummer/11231200605/"
+        },
+        {
+          "hreflang": "de-DE",
+          "href": "https://www.stihldecoder.nl/de/ersatzteil/11231200605/"
+        },
+        {
+          "hreflang": "x-default",
+          "href": "https://www.stihldecoder.nl/onderdeelnummer/11231200605/"
+        }
+      ],
+      "anchors_total": 21,
+      "anchors_non_canonical_absolute": 0,
+      "anchors_non_canonical_examples": []
+    },
+    "de_part": {
+      "url": "https://www.stihldecoder.nl/de/ersatzteil/11231200605/",
+      "status": 200,
+      "canonical": "https://www.stihldecoder.nl/de/ersatzteil/11231200605/",
+      "canonical_is_primary": true,
+      "canonical_apex_or_http": false,
+      "og_url": "https://www.stihldecoder.nl/de/ersatzteil/11231200605/",
+      "hreflangs": [
+        {
+          "hreflang": "nl-NL",
+          "href": "https://www.stihldecoder.nl/onderdeelnummer/11231200605/"
+        },
+        {
+          "hreflang": "de-DE",
+          "href": "https://www.stihldecoder.nl/de/ersatzteil/11231200605/"
+        },
+        {
+          "hreflang": "x-default",
+          "href": "https://www.stihldecoder.nl/onderdeelnummer/11231200605/"
+        }
+      ],
+      "anchors_total": 33,
+      "anchors_non_canonical_absolute": 0,
+      "anchors_non_canonical_examples": []
+    }
+  },
+  "sitemap": {
+    "index_status": 200,
+    "index_loc": "https://www.stihldecoder.nl/sitemap.xml",
+    "child_sitemaps": [
+      {
+        "loc": "https://www.stihldecoder.nl/sitemap-nl.xml",
+        "status": 200,
+        "url_count": 4385,
+        "non_canonical_count": 0
+      },
+      {
+        "loc": "https://www.stihldecoder.nl/de/sitemap.xml",
+        "status": 200,
+        "url_count": 3086,
+        "non_canonical_count": 0
+      }
+    ],
+    "total_urls": 7471,
+    "non_canonical_url_count": 0,
+    "non_canonical_examples": []
+  },
+  "edge_observations": {
+    "first_hop_server": "cloudflare",
+    "first_hop_cf_ray_present": true,
+    "second_hop_server": "cloudflare",
+    "second_hop_cf_ray_present": true,
+    "origin_server_on_www": "Render",
+    "cloudflare_and_render_config_access": "ACCESS_UNAVAILABLE_IN_WORKSPACE_AND_RENDER_API_401"
+  }
+}

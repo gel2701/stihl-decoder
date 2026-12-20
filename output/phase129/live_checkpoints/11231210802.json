@@ -1,0 +1,157 @@
+{
+  "part_number": "11231210802",
+  "planned_at": "2026-12-20T17:21:12.915Z",
+  "plan": [
+    "1123 121 0802"
+  ],
+  "marketplaces": {
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "1123 121 0802",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-20T17:24:24.951Z",
+          "completed_at": "2026-12-20T17:24:25.480Z"
+        }
+      ],
+      "answered_queries": [
+        "1123 121 0802"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-20T17:24:24.951Z"
+    },
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "1123 121 0802",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-20T17:24:25.480Z",
+          "completed_at": "2026-12-20T17:24:26.483Z"
+        }
+      ],
+      "answered_queries": [
+        "1123 121 0802"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 1,
+      "client_passed": 1,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-20T17:24:25.480Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "1123 121 0802",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-20T17:24:26.483Z",
+          "completed_at": "2026-12-20T17:24:27.527Z"
+        }
+      ],
+      "answered_queries": [
+        "1123 121 0802"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-20T17:24:26.483Z"
+    },
+    "EBAY_DE:NL": {
+      "planned_queries": [
+        {
+          "query": "1123 121 0802",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-20T17:24:27.527Z",
+          "completed_at": "2026-12-20T17:24:28.492Z"
+        }
+      ],
+      "answered_queries": [
+        "1123 121 0802"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-20T17:24:27.527Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "11231210802",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|167373562275|0",
+        "title": "WALBRO  W-325  CARBURETOR BODY TOP / IDLE SCREW 4117 122 6200 / 1123 121 0802",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_TITLE_PART_NUMBER",
+        "reason_codes": [
+          "CONFLICTING_TITLE_PART_NUMBER",
+          "CONTRADICTORY_MATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "phase129_rank": 24,
+  "phase129_impressions": 140,
+  "phase129_clicks": 2,
+  "phase129_rationale": "top-30 measured GSC demand without a production buy link",
+  "phase129_selected_at": "2026-12-20T17:21:12.915Z",
+  "status": "COMPLETED_LIVE",
+  "mode": "exact",
+  "updated_at": "2026-12-20T17:24:28.493Z",
+  "phase129_batch_id": "batch_02",
+  "phase129_live_updated_at": "2026-12-20T17:24:28.493Z",
+  "phase129_live": {
+    "timestamp": "2026-12-20T17:24:28.493Z",
+    "batch_id": "batch_02",
+    "api_calls_this_attempt": 4,
+    "search_calls": 4,
+    "get_item_calls": 0,
+    "total_calls": 4,
+    "raw_results": 2,
+    "client_passed": 2,
+    "client_rejected": 0,
+    "evidence_enriched": 0,
+    "evidence_reused": 0,
+    "errors": []
+  }
+}
