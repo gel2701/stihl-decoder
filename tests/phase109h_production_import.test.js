@@ -185,7 +185,7 @@ test('a genuine STIHL offer upgrades an aftermarket slot and is imported', () =>
   assert.equal(receipt.import.verified, true);
 });
 
-test('a second eBay offer on a part that already shows an eBay link adds no button', () => {
+test('a distinct eBay offer on another marketplace is imported as a verified alternative', () => {
   const dir = tmpDir();
   const storePath = seedArchive(path.join(dir, 'run', 'ebay_offers.json'), [
     makeOffer('11231201613', 'v1|30|0', 'EBAY_DE', {
@@ -212,9 +212,9 @@ test('a second eBay offer on a part that already shows an eBay link adds no butt
     campaignId: CAMPAIGN,
     includeRunStoreDeltas: false
   });
-  assert.equal(receipt.counts.extra_offer_visible, 0, 'one eBay button per part');
-  assert.equal(receipt.counts.extra_offer_slot_filled, 1);
-  assert.equal(receipt.import.records_selected, 0);
+  assert.equal(receipt.counts.extra_offer_visible, 1, 'a second marketplace is a distinct buy option');
+  assert.equal(receipt.counts.extra_offer_slot_filled, 0);
+  assert.equal(receipt.import.records_selected, 1);
 });
 
 test('import writes only production-missing records and preserves existing ones', () => {
@@ -243,16 +243,16 @@ test('import writes only production-missing records and preserves existing ones'
 
   assert.equal(receipt.counts.ready_to_activate, 1);
   assert.equal(receipt.counts.part_already_buyable, 1);
-  assert.equal(receipt.counts.extra_offer_visible, 0, 'the part already shows an eBay.nl link');
-  assert.equal(receipt.import.added, 1);
+  assert.equal(receipt.counts.extra_offer_visible, 1, 'a distinct extra offer on a production-buyable part stays reachable');
+  assert.equal(receipt.import.added, 2);
   assert.equal(receipt.import.verified, true);
   assert.equal(receipt.import.expected_new_production_parts, 1);
 
   const summary = loadEbayStoreSummary(archivePath, { includeRows: true });
-  assert.equal(summary.active, 2);
+  assert.equal(summary.active, 3);
   assert.ok(summary.activeParts.has('00009990601'), 'existing production offer must survive');
   assert.ok(summary.activeParts.has('11231201613'));
-  assert.equal(summary.activeParts.has('11231201614'), false, 'already buyable part is not duplicated');
+  assert.ok(summary.activeParts.has('11231201614'), 'the separately gated extra offer is added add-only');
 
   // Idempotent: the same input adds nothing the second time.
   const again = importMeasuredOffers({
@@ -263,7 +263,7 @@ test('import writes only production-missing records and preserves existing ones'
     campaignId: CAMPAIGN
   });
   assert.equal(again.import.added, 0);
-  assert.equal(again.import.verified_active_after, 2);
+  assert.equal(again.import.verified_active_after, 3);
 });
 
 test('collectProductionNewRecords returns only ACTIVE records for unknown parts', () => {

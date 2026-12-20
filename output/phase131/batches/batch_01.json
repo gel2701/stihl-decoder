@@ -1,0 +1,406 @@
+{
+  "schema_version": "phase131-live-batch-v1",
+  "phase": "131",
+  "batch_id": "batch_01",
+  "batch_number": 1,
+  "batch_size": 42,
+  "generated_at": "2026-12-20T21:44:40.796Z",
+  "parts_requested": 42,
+  "parts_processed": 2,
+  "skipped_complete": 26,
+  "stopped_reason": "QUOTA_BUDGET_REACHED",
+  "quota_before": {
+    "measured_at": "2026-12-20T21:44:32.497Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 4870,
+        "limit": 5000,
+        "remaining": 130,
+        "reset": "2026-12-21T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-21T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 4870,
+      "limit": 5000,
+      "remaining": 130,
+      "reset": "2026-12-21T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-21T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-21T08:00:00.000Z",
+    "error": null
+  },
+  "quota_after": {
+    "measured_at": "2026-12-20T21:44:40.419Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "status": "OK",
+    "http_status": 200,
+    "browse": [
+      {
+        "api": "Browse",
+        "resource": "buy.browse",
+        "count": 4870,
+        "limit": 5000,
+        "remaining": 130,
+        "reset": "2026-12-21T08:00:00.000Z",
+        "time_window_seconds": 86400
+      },
+      {
+        "api": "Browse",
+        "resource": "buy.browse.item.bulk",
+        "count": 0,
+        "limit": 5000,
+        "remaining": 5000,
+        "reset": "2026-12-21T08:00:00.000Z",
+        "time_window_seconds": 86400
+      }
+    ],
+    "search_quota": {
+      "api": "Browse",
+      "resource": "buy.browse",
+      "count": 4870,
+      "limit": 5000,
+      "remaining": 130,
+      "reset": "2026-12-21T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "item_bulk_quota": {
+      "api": "Browse",
+      "resource": "buy.browse.item.bulk",
+      "count": 0,
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": "2026-12-21T08:00:00.000Z",
+      "time_window_seconds": 86400
+    },
+    "blocked": false,
+    "resume_after": "2026-12-21T08:00:00.000Z",
+    "error": null
+  },
+  "quota_remaining_before": 130,
+  "quota_remaining_after": 130,
+  "reserve_calls": 120,
+  "max_calls_this_invocation": 10,
+  "usable_batch_budget": 10,
+  "calls_this_batch": 8,
+  "decisions": {
+    "NO_LISTING_FOUND": 13,
+    "ACCEPT": 11,
+    "REVIEW": 2,
+    "REJECT": 2,
+    "DEFERRED_QUOTA": 1
+  },
+  "run_store": {
+    "path": "output/phase131/run_store_search.json",
+    "active_offers": 11,
+    "active_parts": 11
+  },
+  "part_results": [
+    {
+      "part_number": "41477904800",
+      "phase130_rank": null,
+      "priority_band": "D",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "skipped": "CHECKPOINT_ALREADY_COMPLETE",
+      "api_calls": 0
+    },
+    {
+      "part_number": "41477910301",
+      "phase130_rank": null,
+      "priority_band": "D",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "skipped": "CHECKPOINT_ALREADY_COMPLETE",
+      "api_calls": 0
+    },
+    {
+      "part_number": "41477910901",
+      "phase130_rank": null,
+      "priority_band": "D",
+      "status": "ACCEPT",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "skipped": "CHECKPOINT_ALREADY_COMPLETE",
+      "api_calls": 0
+    },
+    {
+      "part_number": "41477910904",
+      "phase130_rank": null,
+      "priority_band": "D",
+      "status": "ACCEPT",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "skipped": "CHECKPOINT_ALREADY_COMPLETE",
+      "api_calls": 0
+    },
+    {
+      "part_number": "41477917500",
+      "phase130_rank": null,
+      "priority_band": "D",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "skipped": "CHECKPOINT_ALREADY_COMPLETE",
+      "api_calls": 0
+    },
+    {
+      "part_number": "41477917600",
+      "phase130_rank": null,
+      "priority_band": "D",
+      "status": "REVIEW",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "skipped": "CHECKPOINT_ALREADY_COMPLETE",
+      "api_calls": 0
+    },
+    {
+      "part_number": "41479671545",
+      "phase130_rank": null,
+      "priority_band": "D",
+      "status": "ACCEPT",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "skipped": "CHECKPOINT_ALREADY_COMPLETE",
+      "api_calls": 0
+    },
+    {
+      "part_number": "41487113204",
+      "phase130_rank": null,
+      "priority_band": "D",
+      "status": "ACCEPT",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "skipped": "CHECKPOINT_ALREADY_COMPLETE",
+      "api_calls": 0
+    },
+    {
+      "part_number": "92866209810",
+      "phase130_rank": null,
+      "priority_band": "D",
+      "status": "ACCEPT",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "skipped": "CHECKPOINT_ALREADY_COMPLETE",
+      "api_calls": 0
+    },
+    {
+      "part_number": "94550211131",
+      "phase130_rank": null,
+      "priority_band": "D",
+      "status": "ACCEPT",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "skipped": "CHECKPOINT_ALREADY_COMPLETE",
+      "api_calls": 0
+    },
+    {
+      "part_number": "41470201203",
+      "phase130_rank": null,
+      "priority_band": "D",
+      "status": "ACCEPT",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "skipped": "CHECKPOINT_ALREADY_COMPLETE",
+      "api_calls": 0
+    },
+    {
+      "part_number": "41470341500",
+      "phase130_rank": null,
+      "priority_band": "D",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "skipped": "CHECKPOINT_ALREADY_COMPLETE",
+      "api_calls": 0
+    },
+    {
+      "part_number": "41471223000",
+      "phase130_rank": null,
+      "priority_band": "D",
+      "status": "REJECT",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "skipped": "CHECKPOINT_ALREADY_COMPLETE",
+      "api_calls": 0
+    },
+    {
+      "part_number": "41471824500",
+      "phase130_rank": null,
+      "priority_band": "D",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "skipped": "CHECKPOINT_ALREADY_COMPLETE",
+      "api_calls": 0
+    },
+    {
+      "part_number": "41471216600",
+      "phase130_rank": null,
+      "priority_band": "D",
+      "status": "REJECT",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "skipped": "CHECKPOINT_ALREADY_COMPLETE",
+      "api_calls": 0
+    },
+    {
+      "part_number": "41471216602",
+      "phase130_rank": null,
+      "priority_band": "D",
+      "status": "ACCEPT",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "skipped": "CHECKPOINT_ALREADY_COMPLETE",
+      "api_calls": 0
+    },
+    {
+      "part_number": "41471226200",
+      "phase130_rank": null,
+      "priority_band": "D",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "skipped": "CHECKPOINT_ALREADY_COMPLETE",
+      "api_calls": 0
+    },
+    {
+      "part_number": "41471226700",
+      "phase130_rank": null,
+      "priority_band": "D",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "skipped": "CHECKPOINT_ALREADY_COMPLETE",
+      "api_calls": 0
+    },
+    {
+      "part_number": "41471226800",
+      "phase130_rank": null,
+      "priority_band": "D",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "skipped": "CHECKPOINT_ALREADY_COMPLETE",
+      "api_calls": 0
+    },
+    {
+      "part_number": "41471226802",
+      "phase130_rank": null,
+      "priority_band": "D",
+      "status": "ACCEPT",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "skipped": "CHECKPOINT_ALREADY_COMPLETE",
+      "api_calls": 0
+    },
+    {
+      "part_number": "41471400605",
+      "phase130_rank": null,
+      "priority_band": "D",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "skipped": "CHECKPOINT_ALREADY_COMPLETE",
+      "api_calls": 0
+    },
+    {
+      "part_number": "41471821700",
+      "phase130_rank": null,
+      "priority_band": "D",
+      "status": "ACCEPT",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "skipped": "CHECKPOINT_ALREADY_COMPLETE",
+      "api_calls": 0
+    },
+    {
+      "part_number": "41477113211",
+      "phase130_rank": null,
+      "priority_band": "D",
+      "status": "ACCEPT",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "skipped": "CHECKPOINT_ALREADY_COMPLETE",
+      "api_calls": 0
+    },
+    {
+      "part_number": "41477900303",
+      "phase130_rank": null,
+      "priority_band": "D",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "skipped": "CHECKPOINT_ALREADY_COMPLETE",
+      "api_calls": 0
+    },
+    {
+      "part_number": "41477901309",
+      "phase130_rank": null,
+      "priority_band": "D",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "skipped": "CHECKPOINT_ALREADY_COMPLETE",
+      "api_calls": 0
+    },
+    {
+      "part_number": "41477910302",
+      "phase130_rank": null,
+      "priority_band": "D",
+      "status": "REVIEW",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "skipped": "CHECKPOINT_ALREADY_COMPLETE",
+      "api_calls": 0
+    },
+    {
+      "part_number": "41479671549",
+      "phase130_rank": null,
+      "phase130_impressions": null,
+      "priority_band": "D",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "41479671550",
+      "phase130_rank": null,
+      "phase130_impressions": null,
+      "priority_band": "D",
+      "status": "NO_LISTING_FOUND",
+      "checkpoint_status": "COMPLETED_LIVE",
+      "complete": true,
+      "api_calls": 4,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "raw_results": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_count": 0,
+      "errors": []
+    },
+    {
+      "part_number": "41806407301",
+      "phase130_rank": null,
+      "priority_band": "D",
+      "status": "DEFERRED_QUOTA",
+      "checkpoint_status": "PLANNED_PHASE130",
+      "api_calls": 0
+    }
+  ]
+}
