@@ -271,6 +271,10 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
         <span>SNEL NAAR SECTIE (tekeningposities):</span>
         <span class="text-orange-400 font-bold">${sections.length} secties</span>
       </div>
+      <div class="flex flex-wrap gap-1.5 pt-1 pb-1">
+        <button type="button" data-parts-sections-toggle="open" class="px-2.5 py-1.5 min-h-[36px] rounded-lg text-2xs font-semibold bg-orange-600/20 border border-orange-500/40 text-orange-200 hover:bg-orange-600/30 transition">Alle secties openen</button>
+        <button type="button" data-parts-sections-toggle="close" class="px-2.5 py-1.5 min-h-[36px] rounded-lg text-2xs font-semibold bg-gray-950 border border-gray-800 text-gray-300 hover:text-white transition">Alles sluiten</button>
+      </div>
       <div class="flex flex-wrap gap-1.5 pt-1">
         ${sections.map((sec, idx) => `
           <a
@@ -302,15 +306,17 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
 
       <div class="space-y-6">
         ${sections.map((sec, idx) => `
-          <div id="section-${idx}" class="bg-gray-900/80 border border-gray-800 rounded-2xl p-5 space-y-3 scroll-mt-20">
-            <div class="flex justify-between items-center border-b border-gray-800/80 pb-2.5">
-              <h3 class="font-bold text-white text-sm sm:text-base flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-orange-500"></span>
-                <span>${formatPublicSectionName(sec.section_name)}</span>
-              </h3>
-              <span class="text-2xs font-mono text-gray-400 bg-gray-950 px-2.5 py-1 rounded-lg border border-gray-800">${sec.parts.length} onderdelen</span>
-            </div>
-            <div class="overflow-x-auto">
+          <details id="section-${idx}" class="parts-section bg-gray-900/80 border border-gray-800 rounded-2xl px-5 scroll-mt-20" ${idx === 0 ? 'open' : ''}>
+            <summary class="cursor-pointer py-4 min-h-[44px]">
+              <div class="flex justify-between items-center gap-2">
+                <h3 class="font-bold text-white text-sm sm:text-base flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                  <span>${formatPublicSectionName(sec.section_name)}</span>
+                </h3>
+                <span class="text-2xs font-mono text-gray-400 bg-gray-950 px-2.5 py-1 rounded-lg border border-gray-800">${sec.parts.length} onderdelen</span>
+              </div>
+            </summary>
+            <div class="overflow-x-auto pb-4">
               <table class="w-full text-left text-xs">
                 <thead>
                   <tr class="text-gray-400 border-b border-gray-800 text-2xs font-mono uppercase tracking-wider">
@@ -359,7 +365,7 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
                 </tbody>
               </table>
             </div>
-          </div>
+          </details>
         `).join('')}
       </div>
     </section>
@@ -721,6 +727,34 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
           // Fail-open: tracking failure must never prevent navigation
         }
       };
+    })();
+
+    // Open a collapsed section when the user follows a section-pill link or
+    // reloads with a #section-N hash, and support open/close-all controls.
+    (function() {
+      var sections = Array.prototype.slice.call(document.querySelectorAll('details.parts-section'));
+      if (!sections.length) return;
+      function revealHashSection() {
+        var hash = window.location.hash || '';
+        if (!/^#section-\\d+$/.test(hash)) return;
+        var target = document.getElementById(hash.slice(1));
+        if (target && target.tagName === 'DETAILS' && !target.open) {
+          target.open = true;
+          try { target.scrollIntoView({ block: 'start' }); } catch (e) {}
+        }
+      }
+      document.querySelectorAll('[data-parts-sections-toggle]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var shouldOpen = btn.getAttribute('data-parts-sections-toggle') === 'open';
+          sections.forEach(function(item) { item.open = shouldOpen; });
+        });
+      });
+      window.addEventListener('hashchange', revealHashSection);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', revealHashSection);
+      } else {
+        revealHashSection();
+      }
     })();
   </script>
 </body>

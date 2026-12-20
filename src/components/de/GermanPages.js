@@ -607,12 +607,15 @@ export function renderGermanHomePage(database = {}) {
       ${evidenceNotice}
     </section>
 
-    <section class="space-y-4">
+    <section class="space-y-3">
       <h2 class="text-xl font-bold text-white">${escapeHtml(t('common.models'))}</h2>
+      <p class="text-2xs text-gray-400">Modellliste je Kategorie aufklappen. Alle Modelle und Ersatzteilseiten bleiben direkt verlinkt.</p>
       ${groups.map(([category, categoryModels]) => `
-        <div class="space-y-2">
-          <h3 class="text-sm font-bold text-orange-400">${escapeHtml(getDeCategoryLabel(category))}</h3>
-          <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
+        <details class="bg-gray-900/50 border border-gray-800 rounded-2xl px-3">
+          <summary class="cursor-pointer py-3 min-h-[44px] text-sm font-bold text-orange-400">
+            ${escapeHtml(getDeCategoryLabel(category))} <span class="text-2xs font-mono text-gray-400">(${categoryModels.length} Modelle)</span>
+          </summary>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs pb-3">
             ${categoryModels.map((model) => {
               const slug = getSafeModelSlug(model);
               const entry = partsBySlug.get(slug);
@@ -633,7 +636,7 @@ export function renderGermanHomePage(database = {}) {
               </li>`;
             }).join('')}
           </ul>
-        </div>`).join('')}
+        </details>`).join('')}
     </section>
 
     <section class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 space-y-2 text-xs">
@@ -1415,17 +1418,22 @@ export function renderGermanModelPartsPage(model, database = {}) {
 
   const sectionsHtml = sections.length > 0
     ? sections.map((section, sectionIndex) => `
-      <section class="space-y-3" data-de-parts-section="${escapeHtml(section.name || section.key || 'section')}">
-        <h2 class="text-lg font-bold text-white border-b border-gray-800 pb-2">${(() => {
-          const sectionLabel = String(section.name || '').trim();
-          const genericLabel = t('parts.section');
-          // Never render "Baugruppe: Baugruppe" when the catalog section is unnamed
-          // or already carries the generic label.
-          return sectionLabel && sectionLabel.toLowerCase() !== String(genericLabel).toLowerCase()
-            ? `${escapeHtml(genericLabel)}: ${escapeHtml(sectionLabel)}`
-            : escapeHtml(genericLabel);
-        })()}</h2>
-        <div class="space-y-2">
+      <details class="bg-gray-900/50 border border-gray-800 rounded-2xl px-4" data-de-parts-section="${escapeHtml(section.name || section.key || 'section')}" ${sectionIndex === 0 ? 'open' : ''}>
+        <summary class="cursor-pointer py-3 min-h-[44px]">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-lg font-bold text-white">${(() => {
+              const sectionLabel = String(section.name || '').trim();
+              const genericLabel = t('parts.section');
+              // Never render "Baugruppe: Baugruppe" when the catalog section is unnamed
+              // or already carries the generic label.
+              return sectionLabel && sectionLabel.toLowerCase() !== String(genericLabel).toLowerCase()
+                ? `${escapeHtml(genericLabel)}: ${escapeHtml(sectionLabel)}`
+                : escapeHtml(genericLabel);
+            })()}</h2>
+            <span class="text-2xs font-mono text-gray-400 whitespace-nowrap">${(section.parts || []).length} ${escapeHtml(t('common.parts'))}</span>
+          </div>
+        </summary>
+        <div class="space-y-2 pb-4">
           ${(section.parts || []).map((part, index) => {
             const dePartLabel = part.part_name_de || PartNameNormalizer.normalizeGermanDisplayName(part.part_name_raw || part.part_name, part.part_number);
             return `
@@ -1449,7 +1457,7 @@ export function renderGermanModelPartsPage(model, database = {}) {
             </article>`;
           }).join('')}
         </div>
-      </section>`).join('')
+      </details>`).join('')
     : `<div class="bg-gray-900 border border-gray-800 rounded-2xl p-5 space-y-2 text-xs">
         <p class="text-white font-bold">${escapeHtml(t('parts.noPartsTitle'))}</p>
         <p class="text-gray-300">${escapeHtml(t('parts.noPartsBody'))}</p>

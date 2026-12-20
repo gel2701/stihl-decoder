@@ -4,6 +4,8 @@
  * Analytics storage defaults to denied unless the visitor has previously granted consent.
  */
 
+import { injectVersionedAssetUrls } from './AssetVersion.js';
+
 export const GA_MEASUREMENT_ID = 'G-P2V0J69LDX';
 
 export const SITE_ANALYTICS_TAGS = `
@@ -134,7 +136,7 @@ export function installSiteAnalyticsResponseInjection(res, testMode = false) {
         : (typeof chunk === 'string' ? chunk : null);
 
       if (html !== null) {
-        chunk = injectSiteAnalyticsIntoHtml(html, testMode);
+        chunk = injectVersionedAssetUrls(injectSiteAnalyticsIntoHtml(html, testMode));
       }
     }
 
