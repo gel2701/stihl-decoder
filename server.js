@@ -462,6 +462,22 @@ const server = http.createServer(async (req, res) => {
   const urlObj = new URL(req.url, `http://${forwardedHost}`);
   let pathname = urlObj.pathname;
 
+  // 0. Canonical production host + protocol. Any request that reaches the app
+  // on the apex host or over plain HTTP gets one permanent redirect directly
+  // to https://www.stihldecoder.nl, preserving path and query string.
+  const canonicalHost = forwardedHost.split(',')[0].trim().replace(/:\d+$/, '');
+  const canonicalProto = forwardedProto.split(',')[0].trim().toLowerCase();
+  if (canonicalHost === 'stihldecoder.nl' || canonicalHost === PRIMARY_HOST) {
+    if (canonicalHost !== PRIMARY_HOST || canonicalProto === 'http') {
+      res.writeHead(301, { Location: `${PRIMARY_ORIGIN}${urlObj.pathname}${urlObj.search}` });
+      res.end();
+      return;
+    }
+  }
+
+  // 0b. Host redirects (apex -> www) are also handled by Render Edge CDN;
+  // the application fallback above keeps the same target when reached directly.
+
   // Diagnostic Logging for Forensics (NO PII)
   if (process.env.NODE_ENV === 'production' || process.env.DEBUG_REDIRECTS) {
     if (pathname !== '/api/affiliate/track' && pathname !== '/api/affiliate/click') {
@@ -2638,11 +2654,16 @@ const server = http.createServer(async (req, res) => {
     }
 
     const etag = `W/"${stats.size}-${Math.floor(stats.mtimeMs)}"`;
+    const isVersionedAsset = urlObj.searchParams.has('v');
+    const isVendorAsset = pathname.startsWith('/vendor/');
     let cacheControl = 'public, max-age=0, must-revalidate';
-    if (ext === '.css' || ext === '.js' || ext === '.mjs') {
-      cacheControl = 'public, max-age=3600, stale-while-revalidate=86400';
+    if (isVendorAsset || (isVersionedAsset && (ext === '.css' || ext === '.js' || ext === '.mjs'))) {
+      // Content-hashed URLs and pinned vendor bundles never change in place.
+      cacheControl = 'public, max-age=31536000, immutable';
+    } else if (ext === '.css' || ext === '.js' || ext === '.mjs') {
+      cacheControl = 'public, max-age=86400, stale-while-revalidate=604800';
     } else if (ext === '.png' || ext === '.ico' || ext === '.svg' || ext === '.webp' || ext === '.jpg' || ext === '.jpeg' || ext === '.woff2' || ext === '.webmanifest') {
-      cacheControl = 'public, max-age=604800, stale-while-revalidate=86400';
+      cacheControl = 'public, max-age=2592000, stale-while-revalidate=604800';
     }
 
     if (req.headers['if-none-match'] === etag) {
@@ -2688,7 +2709,7 @@ const server = http.createServer(async (req, res) => {
 function renderPartNumberHubHtml(database, baseUrl) {
   const verifiedSeries = getVerifiedPartsBySeries();
   const seriesCodes = [...new Set([...getCanonicalPartSeriesCodes(database), ...verifiedSeries.keys()])].sort();
-  const seriesCards = seriesCodes.map((code) => {
+  const seriesCardHtml = seriesCodes.map((code) => {
     const models = (database.models || []).filter((m) => m.series_code === code);
     const verifiedPartCount = (verifiedSeries.get(code) || []).length;
     const modelPreview = models.slice(0, 3).map((m) => m.model_name).join(', ') + (models.length > 3 ? '...' : '');
@@ -2702,7 +2723,21 @@ function renderPartNumberHubHtml(database, baseUrl) {
         ${verifiedPartCount > 0 ? `<span class="text-2xs text-emerald-400 block">${verifiedPartCount} geverifieerde onderdelen</span>` : ''}
       </a>
     `;
-  }).join('');
+  });
+  const initialSeriesCards = seriesCardHtml.slice(0, 18).join('');
+  const remainingSeriesCards = seriesCardHtml.slice(18).join('');
+  const indexableParts = getAllIndexablePartsList();
+  const partCardHtml = indexableParts.map(p => `
+            <a href="/onderdeelnummer/${p.part_number}/" class="bg-gray-900/60 p-2.5 rounded-lg border border-gray-800/80 hover:border-orange-500/50 transition flex justify-between items-center group">
+              <div>
+                <span class="font-mono font-bold text-orange-400 block group-hover:underline">${p.part_number_display}</span>
+                <span class="text-gray-400 text-3xs">${p.clean_name || 'Vervangingsonderdeel'}</span>
+              </div>
+              <span class="text-gray-500 group-hover:text-orange-400 text-xs">→</span>
+            </a>
+          `);
+  const initialPartCards = partCardHtml.slice(0, 24).join('');
+  const remainingPartCards = partCardHtml.slice(24).join('');
 
   // Curated popular & high-intent priority models with parts catalog support
   const popularSlugs = ['ms-210', 'ms-261', 'ms-440', 'br-600', 'bg-86', 'ms-200', 'ms-170', 'fs-55'];
@@ -2813,8 +2848,18 @@ ${JSON.stringify(jsonLd, null, 2)}
           <span class="text-2xs font-mono text-orange-400 bg-orange-500/10 px-2 py-0.5 rounded">${seriesCodes.length} series</span>
         </h2>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
-          ${seriesCards}
+          ${initialSeriesCards}
         </div>
+        ${remainingSeriesCards ? `
+        <details class="bg-gray-900/40 border border-gray-800 rounded-xl px-3">
+          <summary class="cursor-pointer py-2.5 min-h-[44px] text-xs font-semibold text-orange-300 hover:text-orange-200">
+            Toon alle ${seriesCardHtml.length} series <span class="font-mono text-2xs text-gray-400">(+${seriesCardHtml.length - 18} meer)</span>
+          </summary>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs pb-3">
+            ${remainingSeriesCards}
+          </div>
+        </details>
+        ` : ''}
       </div>
 
       ${popularModelLinks ? `
@@ -2830,20 +2875,22 @@ ${JSON.stringify(jsonLd, null, 2)}
       <div class="space-y-3 pt-4 border-t border-gray-800">
         <h2 class="text-lg font-bold text-white flex items-center gap-2">
           <span>Gedocumenteerde Onderdelen (Canonieke Catalogus)</span>
-          <span class="text-2xs font-mono text-orange-400 bg-orange-500/10 px-2 py-0.5 rounded">${getAllIndexablePartsList().length} onderdelen</span>
+          <span class="text-2xs font-mono text-orange-400 bg-orange-500/10 px-2 py-0.5 rounded">${indexableParts.length} onderdelen</span>
         </h2>
         <p class="text-xs text-gray-400">Bekijk compatibiliteit en montagedetails van geselecteerde canonieke STIHL onderdelen:</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
-          ${getAllIndexablePartsList().map(p => `
-            <a href="/onderdeelnummer/${p.part_number}/" class="bg-gray-900/60 p-2.5 rounded-lg border border-gray-800/80 hover:border-orange-500/50 transition flex justify-between items-center group">
-              <div>
-                <span class="font-mono font-bold text-orange-400 block group-hover:underline">${p.part_number_display}</span>
-                <span class="text-gray-400 text-3xs">${p.clean_name || 'Vervangingsonderdeel'}</span>
-              </div>
-              <span class="text-gray-500 group-hover:text-orange-400 text-xs">→</span>
-            </a>
-          `).join('')}
+          ${initialPartCards}
         </div>
+        ${remainingPartCards ? `
+        <details class="bg-gray-900/40 border border-gray-800 rounded-xl px-3">
+          <summary class="cursor-pointer py-2.5 min-h-[44px] text-xs font-semibold text-orange-300 hover:text-orange-200">
+            Toon alle ${indexableParts.length} gedocumenteerde onderdelen <span class="font-mono text-2xs text-gray-400">(+${indexableParts.length - 24} meer)</span>
+          </summary>
+          <div class="grid grid-cols-1 sm:grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs pb-3">
+            ${remainingPartCards}
+          </div>
+        </details>
+        ` : ''}
       </div>
     </article>
   </main>

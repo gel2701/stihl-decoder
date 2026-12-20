@@ -105,6 +105,35 @@ export function renderCategoryPageHtml(categorySlug, database, baseUrl = PRIMARY
 
   const activeComparisons = getRegisteredComparisons(categorySlug);
 
+  // Keep the category landing page compact: the first 12 model cards are
+  // always visible, all remaining models stay in the HTML inside a native
+  // <details> element so search engines keep every internal link.
+  const modelCardHtml = categoryModels.map(m => {
+    const modelPath = getSafeModelPath(m);
+    const verification = getModelVerificationSummary(m);
+    if (!modelPath) return '';
+    return `
+            <a href="${modelPath}" class="bg-gray-900/70 border border-gray-800 hover:border-orange-500 p-5 rounded-2xl transition space-y-3 block group">
+              <div class="flex justify-between items-start">
+                <span class="font-extrabold text-white text-lg group-hover:text-orange-400 font-mono">STIHL ${m.model_name}</span>
+                <span class="px-2 py-0.5 rounded text-2xs font-bold bg-orange-500/10 text-orange-400 border border-orange-500/20">${m.series_code ? `Serie ${m.series_code}` : 'Model'}</span>
+              </div>
+              <div class="text-xs text-gray-400 space-y-1">
+                <p>• Vermogen: <strong class="text-gray-200">${renderCategorySpec(m, 'power_kw', database, (value) => `${value} kW`)}</strong></p>
+                <p>• Cilinderinhoud: <strong class="text-gray-200">${renderCategorySpec(m, 'displacement_cc', database, (value) => `${value} cc`)}</strong></p>
+                <p>• Gewicht: <strong class="text-gray-200">${renderCategorySpec(m, 'weight_kg', database, (value) => `${value} kg`)}</strong></p>
+                <p>• Bronstatus: <strong class="text-gray-200">${verification.badgeLabel}</strong></p>
+              </div>
+              <div class="pt-2 border-t border-gray-800 flex justify-between items-center text-2xs font-bold text-orange-400">
+                <span>Bekijk Modelgids & Serienummers</span>
+                <span>→</span>
+              </div>
+            </a>
+          `;
+  }).filter(Boolean);
+  const initialModelCards = modelCardHtml.slice(0, 12).join('');
+  const remainingModelCards = modelCardHtml.slice(12).join('');
+
   return `<!DOCTYPE html>
 <html lang="nl" class="dark">
 <head>
@@ -182,32 +211,18 @@ export function renderCategoryPageHtml(categorySlug, database, baseUrl = PRIMARY
       </h2>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        ${categoryModels.map(m => {
-          const modelPath = getSafeModelPath(m);
-          const verification = getModelVerificationSummary(m);
-          if (!modelPath) {
-            return '';
-          }
-          return `
-            <a href="${modelPath}" class="bg-gray-900/70 border border-gray-800 hover:border-orange-500 p-5 rounded-2xl transition space-y-3 block group">
-              <div class="flex justify-between items-start">
-                <span class="font-extrabold text-white text-lg group-hover:text-orange-400 font-mono">STIHL ${m.model_name}</span>
-                <span class="px-2 py-0.5 rounded text-2xs font-bold bg-orange-500/10 text-orange-400 border border-orange-500/20">${m.series_code ? `Serie ${m.series_code}` : 'Model'}</span>
-              </div>
-              <div class="text-xs text-gray-400 space-y-1">
-                <p>• Vermogen: <strong class="text-gray-200">${renderCategorySpec(m, 'power_kw', database, (value) => `${value} kW`)}</strong></p>
-                <p>• Cilinderinhoud: <strong class="text-gray-200">${renderCategorySpec(m, 'displacement_cc', database, (value) => `${value} cc`)}</strong></p>
-                <p>• Gewicht: <strong class="text-gray-200">${renderCategorySpec(m, 'weight_kg', database, (value) => `${value} kg`)}</strong></p>
-                <p>• Bronstatus: <strong class="text-gray-200">${verification.badgeLabel}</strong></p>
-              </div>
-              <div class="pt-2 border-t border-gray-800 flex justify-between items-center text-2xs font-bold text-orange-400">
-                <span>Bekijk Modelgids & Serienummers</span>
-                <span>→</span>
-              </div>
-            </a>
-          `;
-        }).filter(Boolean).join('')}
+        ${initialModelCards}
       </div>
+      ${remainingModelCards ? `
+      <details class="bg-gray-900/40 border border-gray-800 rounded-2xl px-4">
+        <summary class="cursor-pointer py-3 min-h-[44px] text-sm font-semibold text-orange-300 hover:text-orange-200">
+          Toon alle ${modelCardHtml.length} modellen <span class="text-2xs font-mono text-gray-400">(+${modelCardHtml.length - 12} meer)</span>
+        </summary>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pb-4">
+          ${remainingModelCards}
+        </div>
+      </details>
+      ` : ''}
     </section>
 
     <!-- Category Popular Comparisons -->

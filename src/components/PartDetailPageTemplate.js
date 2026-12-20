@@ -882,8 +882,8 @@ ${supersessionHtml}
       <p class="text-xs text-gray-400 leading-relaxed">
         Volledige lijst van machines waarin dit onderdeel volgens de catalogus voorkomt. Controleer altijd je eigen uitvoering en serienummer.
       </p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-        ${compatibleModels.map(m => {
+      ${(() => {
+        const modelCards = compatibleModels.map(m => {
           const modelObj = (database?.models || []).find(mod => {
             const mSlug = (mod.slug || mod.id).toLowerCase().replace(/[^a-z0-9]+/g, '_');
             return mSlug === m.model_id;
@@ -924,8 +924,24 @@ ${supersessionHtml}
               ` : ''}
             </div>
           `;
-        }).join('')}
+        });
+        const visibleCards = modelCards.slice(0, 12).join('');
+        const remainingCards = modelCards.slice(12).join('');
+        return `
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+        ${visibleCards}
       </div>
+      ${remainingCards ? `
+      <details class="bg-gray-900/40 border border-gray-800 rounded-2xl px-4">
+        <summary class="cursor-pointer py-3 min-h-[44px] text-xs font-semibold text-orange-300 hover:text-orange-200">
+          Toon alle ${modelCards.length} geschikte modellen <span class="font-mono text-2xs text-gray-400">(+${modelCards.length - 12} meer)</span>
+        </summary>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 pb-4">
+          ${remainingCards}
+        </div>
+      </details>
+      ` : ''}`;
+      })()}
     </section>
 
     ${partFaqs.length > 0 ? `

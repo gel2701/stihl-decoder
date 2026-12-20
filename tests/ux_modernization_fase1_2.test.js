@@ -145,3 +145,41 @@ test('UX Modernisering Regression: Absolute fitment phrasing is strictly forbidd
   assert.ok(!indexHtml.includes('Gegarandeerde compatibiliteit'), 'Must not claim "Gegarandeerde compatibiliteit"');
   assert.ok(indexHtml.includes('Bevestigde compatibiliteit'), 'Must use "Bevestigde compatibiliteit"');
 });
+
+test('Audit follow-up: CSP is enforcing and includes analytics/Clarity origins', async () => {
+  const { installSecurityHeaders } = await import('../src/components/SecurityHeaders.js');
+  const headers = {};
+  const fakeRes = {
+    getHeader: (name) => headers[name.toLowerCase()],
+    setHeader: (name, value) => { headers[name.toLowerCase()] = value; },
+    writeHead: () => {}
+  };
+  installSecurityHeaders(fakeRes);
+  const csp = headers['content-security-policy'];
+  assert.ok(csp, 'Content-Security-Policy must be sent as an enforcing header');
+  assert.ok(!headers['content-security-policy-report-only'], 'Report-Only header must no longer be used by default');
+  assert.ok(csp.includes("default-src 'self'"), 'Default-src self must remain');
+  assert.ok(csp.includes('https://www.googletagmanager.com'), 'Google Tag Manager must stay allowed');
+  assert.ok(csp.includes('https://www.google-analytics.com'), 'Google Analytics must stay allowed');
+  assert.ok(csp.includes('https://www.clarity.ms'), 'Microsoft Clarity must be allowed');
+  assert.ok(csp.includes('https://c.bing.com'), 'Clarity/Bing connection endpoint must be allowed');
+  assert.ok(!/script-src[^;]*'unsafe-eval'/.test(csp), 'Unsafe-eval must stay disallowed');
+});
+
+test('Audit follow-up: local CSS/JS URLs are content-hashed for long-lived caching', async () => {
+  const { injectVersionedAssetUrls } = await import('../src/components/AssetVersion.js');
+  const html = '<link rel="stylesheet" href="/css/tailwind.css"><script src="/src/components/SiteAnalytics.js?v=phase119-1"></script>';
+  const versioned = injectVersionedAssetUrls(html);
+  assert.match(versioned, /href="\/css\/tailwind\.css\?v=[a-f0-9]{12}"/);
+  assert.match(versioned, /src="\/src\/components\/SiteAnalytics\.js\?v=[a-f0-9]{12}"/);
+  assert.ok(!versioned.includes('phase119-1'), 'Old manual query version must be replaced by the content hash');
+});
+
+test('Audit follow-up: long category model list is collapsed with native details while keeping all links', async () => {
+  const { renderCategoryPageHtml } = await import('../src/components/CategoryPageTemplate.js');
+  const categoryHtml = renderCategoryPageHtml('kettingzagen', database);
+  assert.ok(categoryHtml.includes('<details'), 'Category page must collapse the long model list');
+  assert.match(categoryHtml, /Toon alle 164 modellen/);
+  assert.ok(categoryHtml.includes('/kettingzagen/ms-260/'), 'Models after the first 12 must remain in the HTML');
+  assert.ok(categoryHtml.includes('/kettingzagen/ms-170/'), 'Models after the first 12 must remain crawlable');
+});
