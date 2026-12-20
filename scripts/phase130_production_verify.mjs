@@ -52,54 +52,134 @@ async function main() {
   writeJson('analytics_summary_after.json', analyticsCold.data);
 
   const imported = Array.isArray(receipt.imported) ? receipt.imported : [];
+  const archiveDoc = readJson('data/affiliate/ebay_offers.json');
+  const archiveOffers = Array.isArray(archiveDoc.offers) ? archiveDoc.offers : [];
+  const archiveByKey = new Map();
+  const archiveByPartItem = new Map();
+  for (const offer of archiveOffers) {
+    if (offer.status !== 'ACTIVE') continue;
+    const part = norm(offer.part_number);
+    const marketplace = String(offer.marketplace || offer.marketplaceId || '').toUpperCase();
+    const itemId = String(offer.item_id || '').split('|')[1] || '';
+    if (!part || !itemId) continue;
+    archiveByKey.set(`${part}|${marketplace}|${offer.item_id}`, offer);
+    const partItemKey = `${part}|${itemId}`;
+    if (!archiveByPartItem.has(partItemKey)) archiveByPartItem.set(partItemKey, []);
+    archiveByPartItem.get(partItemKey).push(offer);
+  }
+  // The canonical archive fields are authoritative: a delivery market is only
+  // confirmed when ships_to_nl / ships_to_de is true. A stale cross-market
+  // shorthand (for example a DE shipping_status on an NL-only offer whose
+  // evidence destinations are ["NL"]) must not create a page check for a
+  // market that the page correctly hides.
+  const confirmedDelivery = (offer, country) => {
+    if (!offer) return false;
+    return country === 'NL' ? offer.ships_to_nl === true : offer.ships_to_de === true;
+  };
+  const expectedForOffer = (offer) => {
+    const marketplace = String(offer.marketplace || offer.marketplaceId || '').toUpperCase();
+    return marketplace === 'EBAY_NL'
+      ? { host: 'ebay.nl', mkrid: '1346-53482-19255-0', badge: 'ebay.nl', marketplace }
+      : { host: 'ebay.de', mkrid: '707-53477-19255-0', badge: 'ebay.de', marketplace };
+  };
   const pageChecks = [];
   for (const row of imported) {
     const part = norm(row.part_number);
     const marketplace = String(row.marketplace || '').toUpperCase();
     const itemId = String(row.item_id || '').split('|')[1] || '';
-    const pathname = marketplace === 'EBAY_NL' ? `/onderdeelnummer/${part}/` : `/de/ersatzteil/${part}/`;
-    const url = `${BASE}${pathname}`;
-    const started = Date.now();
-    const res = await fetch(url, {
-      signal: AbortSignal.timeout(30000),
-      headers: { 'User-Agent': 'STIHLDecoder-Phase130-Verify/1.0 (read-only; no affiliate links opened)' }
-    });
-    const html = await res.text();
-    const expectedHost = marketplace === 'EBAY_NL' ? 'ebay.nl' : 'ebay.de';
-    const expectedMkrid = marketplace === 'EBAY_NL' ? '1346-53482-19255-0' : '707-53477-19255-0';
-    const expectedBadge = marketplace === 'EBAY_NL' ? 'ebay.nl' : 'ebay.de';
-    const anchorTags = [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>/gi)].map((m) => ({ href: m[1].replace(/&amp;/g, '&'), tag: m[0] }));
-    const hrefs = anchorTags.map((row) => row.href);
-    const ebayHrefs = hrefs.filter((href) => /https:\/\/www\.ebay\.(?:nl|de)\//i.test(href));
-    const matchingItemHrefs = itemId ? ebayHrefs.filter((href) => href.includes(`/itm/${itemId}`)) : [];
-    const matchingItemTags = anchorTags.filter((row) => itemId && row.href.includes(`/itm/${itemId}`)).map((row) => row.tag);
-    const hostPattern = new RegExp(`^https://(?:www\\.)?${expectedHost.replace('.', '\\.')}/`, 'i');
-    const robotsMatch = html.match(/<meta[^>]+name="robots"[^>]+content="([^"]+)"/i);
-    const robots = robotsMatch ? robotsMatch[1] : null;
-    const marketplaceMarkerPresent = html.includes(`data-cta-marketplace="${expectedBadge}"`)
-      || matchingItemTags.some((tag) => tag.includes(`data-marketplace="${expectedBadge}"`));
-    pageChecks.push({
-      part_number: part,
-      marketplace,
-      item_id: row.item_id,
-      url,
-      status: res.status,
-      ms: Date.now() - started,
-      bytes: Buffer.byteLength(html),
-      item_link_present: matchingItemHrefs.length > 0,
-      item_link_count: matchingItemHrefs.length,
-      item_link_host_correct: matchingItemHrefs.every((href) => hostPattern.test(href)),
-      campid_present: matchingItemHrefs.every((href) => href.includes('campid=5339245312')) && matchingItemHrefs.length > 0,
-      mkrid_correct: matchingItemHrefs.every((href) => href.includes(`mkrid=${expectedMkrid}`)) && matchingItemHrefs.length > 0,
-      customid_present: matchingItemHrefs.every((href) => /[?&]customid=sd_eb_/.test(href)) && matchingItemHrefs.length > 0,
-      marketplace_badge_present: marketplaceMarkerPresent,
-      robots,
-      noindex: Boolean(robots && /noindex/i.test(robots)),
-      passed: res.status === 200
-        && matchingItemHrefs.length > 0
-        && matchingItemHrefs.every((href) => hostPattern.test(href) && href.includes('campid=5339245312') && href.includes(`mkrid=${expectedMkrid}`) && /[?&]customid=sd_eb_/.test(href))
-        && marketplaceMarkerPresent
-    });
+    const importedArchiveOffer = archiveByKey.get(`${part}|${marketplace}|${row.item_id}`);
+    // A valid offer is only expected on the page(s) for its CONFIRMED delivery
+    // market(s). A cross-border eBay.de offer that ships to NL but not DE is
+    // deliberately hidden from the DE page (no shipping proof) and shown on the
+    // NL page; checking the DE page would be a false failure.
+    const deliveryCountries = ['NL', 'DE'].filter((country) => confirmedDelivery(importedArchiveOffer, country));
+    if (deliveryCountries.length === 0) {
+      pageChecks.push({
+        part_number: part, marketplace, item_id: row.item_id, delivery_country: null, url: null,
+        status: 0, passed: false, failure_reason: 'NO_CONFIRMED_DELIVERY_MARKET'
+      });
+      continue;
+    }
+    for (const deliveryCountry of deliveryCountries) {
+      const pathname = deliveryCountry === 'NL' ? `/onderdeelnummer/${part}/` : `/de/ersatzteil/${part}/`;
+      const url = `${BASE}${pathname}`;
+      const started = Date.now();
+      const res = await fetch(url, {
+        signal: AbortSignal.timeout(30000),
+        headers: { 'User-Agent': 'STIHLDecoder-Phase130-Verify/1.0 (read-only; no affiliate links opened)' }
+      });
+      const html = await res.text();
+      const anchorTags = [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>/gi)].map((m) => ({ href: m[1].replace(/&amp;/g, '&'), tag: m[0] }));
+      const ebayHrefs = anchorTags.map((anchor) => anchor.href).filter((href) => /https:\/\/www\.ebay\.(?:nl|de)\/itm\//i.test(href));
+      const displayed = [];
+      for (const href of ebayHrefs) {
+        const itemMatch = href.match(/\/itm\/(\d+)/);
+        if (!itemMatch) continue;
+        const candidates = archiveByPartItem.get(`${part}|${itemMatch[1]}`) || [];
+        if (candidates.length === 0) continue;
+        const hostPatternFor = (candidate) => new RegExp(`^https://(?:www\\.)?${expectedForOffer(candidate).host.replace('.', '\\.')}/`, 'i');
+        // The same item can exist as both an ebay.nl and an ebay.de archive
+        // offer. Match the displayed link to the archive record whose host and
+        // confirmed delivery market fit the rendered page.
+        const offer = candidates.find((candidate) => confirmedDelivery(candidate, deliveryCountry) && hostPatternFor(candidate).test(href))
+          || candidates.find((candidate) => confirmedDelivery(candidate, deliveryCountry))
+          || candidates[0];
+        const expected = expectedForOffer(offer);
+        const hostPattern = hostPatternFor(offer);
+        const hostCorrect = hostPattern.test(href);
+        const trackingCorrect = hostCorrect
+          && href.includes('campid=5339245312')
+          && href.includes(`mkrid=${expected.mkrid}`)
+          && /[?&]customid=sd_eb_/.test(href);
+        displayed.push({
+          href,
+          tag: anchorTags.find((anchor) => anchor.href === href)?.tag || '',
+          item_id: offer.item_id,
+          marketplace: expected.marketplace,
+          badge: expected.badge,
+          mkrid: expected.mkrid,
+          deliverable: confirmedDelivery(offer, deliveryCountry),
+          host_correct: hostCorrect,
+          tracking_correct: trackingCorrect
+        });
+      }
+      const deliverableLinks = displayed.filter((link) => link.deliverable);
+      const nonDeliverableLinks = displayed.filter((link) => !link.deliverable);
+      const badgePresent = (link) => html.includes(`data-cta-marketplace="${link.badge}"`)
+        || (link.tag.includes('data-marketplace=') && link.tag.includes(`"${link.badge}"`));
+      const importedVisible = deliverableLinks.some((link) => String(link.item_id).split('|')[1] === itemId);
+      const robotsMatch = html.match(/<meta[^>]+name="robots"[^>]+content="([^"]+)"/i);
+      const robots = robotsMatch ? robotsMatch[1] : null;
+      const passed = res.status === 200
+        && deliverableLinks.length > 0
+        && nonDeliverableLinks.length === 0
+        && deliverableLinks.every((link) => link.tracking_correct)
+        && deliverableLinks.every((link) => badgePresent(link));
+      pageChecks.push({
+        part_number: part,
+        marketplace,
+        item_id: row.item_id,
+        delivery_country: deliveryCountry,
+        page_marketplace: deliveryCountry === 'NL' ? 'NL' : 'DE',
+        url,
+        status: res.status,
+        ms: Date.now() - started,
+        bytes: Buffer.byteLength(html),
+        item_link_present: deliverableLinks.length > 0,
+        imported_item_visible: importedVisible,
+        item_link_count: deliverableLinks.length,
+        displayed_offer_item_ids: [...new Set(deliverableLinks.map((link) => link.item_id))],
+        non_deliverable_link_count: nonDeliverableLinks.length,
+        item_link_host_correct: deliverableLinks.length > 0 && deliverableLinks.every((link) => link.host_correct),
+        campid_present: deliverableLinks.length > 0 && deliverableLinks.every((link) => link.href.includes('campid=5339245312')),
+        mkrid_correct: deliverableLinks.length > 0 && deliverableLinks.every((link) => link.href.includes(`mkrid=${link.mkrid}`)),
+        customid_present: deliverableLinks.length > 0 && deliverableLinks.every((link) => /[?&]customid=sd_eb_/.test(link.href)),
+        marketplace_badge_present: deliverableLinks.length > 0 && deliverableLinks.every((link) => badgePresent(link)),
+        robots,
+        noindex: Boolean(robots && /noindex/i.test(robots)),
+        passed
+      });
+    }
   }
 
   const buyableData = buyable.data || {};
@@ -164,6 +244,28 @@ async function main() {
     new_part_pages: pageChecks,
     new_part_pages_passed: pageChecks.filter((row) => row.passed).length,
     new_part_pages_total: pageChecks.length,
+    page_check_summary: {
+      by_delivery_market: {
+        NL: pageChecks.filter((row) => row.delivery_country === 'NL').length,
+        DE: pageChecks.filter((row) => row.delivery_country === 'DE').length
+      },
+      passed_by_delivery_market: {
+        NL: pageChecks.filter((row) => row.passed && row.delivery_country === 'NL').length,
+        DE: pageChecks.filter((row) => row.passed && row.delivery_country === 'DE').length
+      },
+      imported_item_visible_checks: pageChecks.filter((row) => row.passed && row.imported_item_visible).length,
+      imported_item_not_primary_checks: pageChecks.filter((row) => row.passed && !row.imported_item_visible).map((row) => ({
+        part_number: row.part_number, marketplace: row.marketplace, item_id: row.item_id,
+        delivery_country: row.delivery_country, url: row.url, displayed_offer_item_ids: row.displayed_offer_item_ids
+      })),
+      unique_urls_checked: new Set(pageChecks.map((row) => row.url).filter(Boolean)).size,
+      unique_urls_passed: new Set(pageChecks.filter((row) => row.passed).map((row) => row.url).filter(Boolean)).size,
+      failure_reasons: pageChecks.filter((row) => !row.passed).reduce((acc, row) => {
+        const reason = row.failure_reason || 'PAGE_LINK_OR_TRACKING_INVALID';
+        acc[reason] = (acc[reason] || 0) + 1;
+        return acc;
+      }, {})
+    },
     analytics: {
       cold: {
         status: analyticsCold.status,
