@@ -104,21 +104,21 @@ export function renderHeader({ neutralPath = '/' }) {
   return `
   <header class="border-b border-gray-800 bg-gray-900/80 backdrop-blur sticky top-0 z-50">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <a href="/de/" class="flex items-center gap-3">
+      <a href="/de/" class="flex shrink-0 items-center gap-3">
         <div class="w-10 h-10 rounded-lg bg-orange-600 flex items-center justify-center font-black text-xl text-white shadow-lg shadow-orange-600/30">S</div>
         <div>
           <span class="text-lg font-bold tracking-tight text-white">STIHL Decoder</span>
           <p class="text-2xs text-gray-400">Seriennummern, Ersatzteile &amp; Quellenlage</p>
         </div>
       </a>
-      <nav class="flex flex-wrap items-center gap-2 text-xs font-medium" aria-label="Hauptnavigation">
-        <a href="/de/" class="px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Startseite</a>
-        <a href="/de/modelle/" class="px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Modellsuche</a>
-        <a href="/de/stoerungen/" class="px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Störungssuche</a>
-        <a href="/de/seriennummer/" class="px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Seriennummern-Decoder</a>
-        <a href="/de/maschinenpass/" class="px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Maschinenpass</a>
-        <a href="/de/rechtliches/" class="px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Rechtliches</a>
-        <a href="${escapeHtml(dutchHref)}" hreflang="nl-NL" lang="nl" class="px-2.5 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700 transition">Nederlands</a>
+      <nav class="flex w-full items-center gap-2 overflow-x-auto pb-1 text-xs font-medium sm:w-auto sm:flex-wrap sm:overflow-visible sm:pb-0" aria-label="Hauptnavigation">
+        <a href="/de/" class="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Startseite</a>
+        <a href="/de/modelle/" class="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Modellsuche</a>
+        <a href="/de/stoerungen/" class="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Störungssuche</a>
+        <a href="/de/seriennummer/" class="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Seriennummern-Decoder</a>
+        <a href="/de/maschinenpass/" class="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Maschinenpass</a>
+        <a href="/de/rechtliches/" class="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white transition">Rechtliches</a>
+        <a href="${escapeHtml(dutchHref)}" hreflang="nl-NL" lang="nl" class="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap px-2.5 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700 transition">Nederlands</a>
       </nav>
     </div>
   </header>`;
@@ -203,8 +203,9 @@ ${seoMetaHtml}
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans">
+  <a class="skip-link" href="#main-content">Zum Hauptinhalt springen</a>
 ${renderHeader({ neutralPath })}
-  <main class="max-w-6xl mx-auto px-4 py-8 flex-1 w-full space-y-8">
+  <main id="main-content" class="max-w-6xl mx-auto px-4 py-8 flex-1 w-full space-y-8">
 ${bodyHtml}
   </main>
 ${renderFooter({ neutralPath })}

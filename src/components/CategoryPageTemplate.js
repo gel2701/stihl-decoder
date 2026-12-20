@@ -94,7 +94,7 @@ export function renderCategoryPageHtml(categorySlug, database, baseUrl = PRIMARY
   });
 
   const seoMetaHtml = renderSeoMeta({
-    title: `${categoryTitle} Modellen Overzicht & Serienummer Decoder | STIHLDecoder`,
+    title: `${categoryTitle} Modellen & Serienummer | STIHLDecoder`,
     description: `Compleet overzicht van alle ${categoryTitle}. Bekijk modeldata, bronstatus en controleer serienummers zonder meer zekerheid te claimen dan de bronlaag ondersteunt.`,
     canonicalUrl,
     ogType: 'website',
@@ -114,10 +114,11 @@ export function renderCategoryPageHtml(categorySlug, database, baseUrl = PRIMARY
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans">
+  <a class="skip-link" href="#main-content">Naar de hoofdinhoud</a>
 
   <!-- Header -->
   <header class="border-b border-gray-800 bg-gray-900/80 backdrop-blur sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2">
       <a href="/" class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-lg bg-orange-600 flex items-center justify-center font-black text-xl text-white shadow-lg shadow-orange-600/30">
           S
@@ -135,7 +136,7 @@ export function renderCategoryPageHtml(categorySlug, database, baseUrl = PRIMARY
   </header>
 
   <!-- Main Content -->
-  <main class="max-w-5xl mx-auto px-4 py-6 flex-1 w-full space-y-8">
+  <main id="main-content" class="max-w-5xl mx-auto px-4 py-6 flex-1 w-full space-y-8">
 
     <!-- Breadcrumbs -->
     ${breadcrumbsHtml}

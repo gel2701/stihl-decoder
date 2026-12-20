@@ -2583,8 +2583,9 @@ const server = http.createServer(async (req, res) => {
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans">
+  <a class="skip-link" href="#main-content">Naar de hoofdinhoud</a>
   <header class="border-b border-gray-800 bg-gray-900/80 p-4">
-    <div class="max-w-6xl mx-auto flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 flex flex-wrap items-center justify-between gap-2">
       <a href="/" class="text-xl font-bold text-white flex items-center gap-2">
         <span class="w-8 h-8 rounded bg-orange-600 flex items-center justify-center font-black">S</span>
         STIHL Decoder
@@ -2592,7 +2593,7 @@ const server = http.createServer(async (req, res) => {
       <a href="/" class="text-xs text-orange-400 font-bold hover:underline">← Terug naar Zoeken</a>
     </div>
   </header>
-  <main class="max-w-4xl mx-auto px-4 py-8 flex-1 w-full space-y-6">
+  <main id="main-content" class="max-w-4xl mx-auto px-4 py-8 flex-1 w-full space-y-6">
     <article class="bg-gray-900 border border-gray-800 rounded-2xl p-6 sm:p-8 space-y-4">
       <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-orange-500/20 text-orange-400 border border-orange-500/30">Waardestatus</span>
       <h1 class="text-3xl font-extrabold text-white">${valuationState.titleLabel}</h1>
@@ -2770,6 +2771,7 @@ ${JSON.stringify(jsonLd, null, 2)}
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans">
+  <a class="skip-link" href="#main-content">Naar de hoofdinhoud</a>
   <header class="border-b border-gray-800 bg-gray-900/80 p-4">
     <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
       <a href="/" class="text-xl font-bold text-white flex items-center gap-2">
@@ -2779,7 +2781,7 @@ ${JSON.stringify(jsonLd, null, 2)}
       <a href="/" class="text-xs text-orange-400 font-bold hover:underline">← Terug naar Zoeken</a>
     </div>
   </header>
-  <main class="max-w-4xl mx-auto px-4 py-8 flex-1 w-full space-y-6">
+  <main id="main-content" class="max-w-4xl mx-auto px-4 py-8 flex-1 w-full space-y-6">
     ${breadcrumbsHtml}
     <article class="bg-gray-900 border border-gray-800 rounded-2xl p-6 space-y-6">
       <div class="space-y-2">
@@ -2963,6 +2965,7 @@ ${JSON.stringify(jsonLd, null, 2)}
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans">
+  <a class="skip-link" href="#main-content">Naar de hoofdinhoud</a>
   <header class="border-b border-gray-800 bg-gray-900/80 p-4">
     <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
       <a href="/" class="text-xl font-bold text-white flex items-center gap-2">
@@ -2972,7 +2975,7 @@ ${JSON.stringify(jsonLd, null, 2)}
       <a href="/onderdeelnummer/" class="text-xs text-orange-400 font-bold hover:underline">← Alle Onderdeelnummers</a>
     </div>
   </header>
-  <main class="max-w-4xl mx-auto px-4 py-8 flex-1 w-full space-y-6">
+  <main id="main-content" class="max-w-4xl mx-auto px-4 py-8 flex-1 w-full space-y-6">
     ${breadcrumbsHtml}
     <article class="bg-gray-900 border border-gray-800 rounded-2xl p-6 space-y-4">
       <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-orange-500/20 text-orange-400 border border-orange-500/30">Serie Code: ${seriesCode}</span>
@@ -3185,8 +3188,9 @@ function renderNotFound(res) {
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans">
+  <a class="skip-link" href="#main-content">Naar de hoofdinhoud</a>
   <header class="border-b border-gray-800 bg-gray-900/80 p-4">
-    <div class="max-w-6xl mx-auto flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 flex flex-wrap items-center justify-between gap-2">
       <a href="/" class="text-xl font-bold text-white flex items-center gap-2">
         <span class="w-8 h-8 rounded bg-orange-600 flex items-center justify-center font-black">S</span>
         STIHL Decoder
@@ -3194,7 +3198,7 @@ function renderNotFound(res) {
       <a href="/" class="text-xs text-orange-400 font-bold hover:underline">← Terug naar Home</a>
     </div>
   </header>
-  <main class="max-w-2xl mx-auto px-4 py-16 flex-1 w-full text-center space-y-6">
+  <main id="main-content" class="max-w-2xl mx-auto px-4 py-16 flex-1 w-full text-center space-y-6">
     <div class="inline-flex p-4 rounded-full bg-orange-500/10 text-orange-400 border border-orange-500/20 text-3xl font-black">
       404
     </div>

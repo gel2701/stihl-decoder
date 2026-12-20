@@ -2,17 +2,20 @@
  * Centralized SEO Meta Tag Builder for STIHLDecoder.nl
  */
 
+export const DEFAULT_OG_IMAGE = 'https://www.stihldecoder.nl/og-image.png';
+export const DEFAULT_OG_IMAGE_ALT = 'STIHLDecoder.nl — serienummer- en onderdeelcheck';
+
 /**
  * Renders hreflang alternates for pages that exist in more than one language.
  * `alternates` is a locale-to-path map; paths are resolved against the primary
- * origin. Nothing is emitted when no alternates are supplied, so the Dutch
- * pages keep their existing head exactly.
+ * origin. Nothing is emitted when no alternates are supplied, so pages without
+ * a published twin keep their head clean.
  *
  * @param {Record<string, string>|null} alternates
  * @param {string} canonicalUrl
  * @returns {string}
  */
-function renderAlternateHreflang(alternates, canonicalUrl) {
+export function renderAlternateHreflang(alternates, canonicalUrl) {
   if (!alternates || typeof alternates !== 'object') return '';
   const entries = Object.entries(alternates).filter(([, href]) => typeof href === 'string' && href);
   if (entries.length === 0) return '';
@@ -27,17 +30,35 @@ function renderAlternateHreflang(alternates, canonicalUrl) {
   return lines.join('\n');
 }
 
-export function renderSeoMeta({ title, description, canonicalUrl, ogType = 'website', jsonLdData, robotsContent = 'index, follow', alternates = null, ogLocale = 'nl_NL', siteName = 'STIHLDecoder.nl' }) {
+export function renderSeoMeta({
+  title,
+  description,
+  canonicalUrl,
+  ogType = 'website',
+  jsonLdData,
+  robotsContent = 'index, follow',
+  alternates = null,
+  ogLocale = 'nl_NL',
+  siteName = 'STIHLDecoder.nl',
+  ogImage = DEFAULT_OG_IMAGE,
+  ogImageAlt = DEFAULT_OG_IMAGE_ALT
+}) {
   const defaultTitle = 'STIHL Serienummer & Bouwjaar Decoder | STIHLDecoder';
   const defaultDesc = 'Controleer het serienummer van uw STIHL machine en bekijk de zichtbare bronstatus van modeldata, zonder ongefundeerde model- of bouwjaarclaims.';
-  
+
   const metaTitle = title || defaultTitle;
   const metaDesc = description || defaultDesc;
   const canonical = canonicalUrl || 'https://www.stihldecoder.nl/';
+  const jsonLdBlocks = (Array.isArray(jsonLdData) ? jsonLdData : [jsonLdData])
+    .filter((data) => data !== null && data !== undefined)
+    .map((data) => `<script type="application/ld+json">${JSON.stringify(data, null, 2)}</script>`)
+    .join('\n    ');
 
   return `
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#121824">
     <title>${metaTitle}</title>
     <meta name="description" content="${metaDesc}">
     <link rel="canonical" href="${canonical}">
@@ -61,12 +82,18 @@ export function renderSeoMeta({ title, description, canonicalUrl, ogType = 'webs
     <meta property="og:type" content="${ogType}">
     <meta property="og:locale" content="${ogLocale}">
     <meta property="og:site_name" content="${siteName}">
+    <meta property="og:image" content="${ogImage}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="${ogImageAlt}">
 
     <!-- Twitter Card Tags -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="${metaTitle}">
     <meta name="twitter:description" content="${metaDesc}">
+    <meta name="twitter:image" content="${ogImage}">
+    <meta name="twitter:image:alt" content="${ogImageAlt}">
 
-    ${jsonLdData ? `<script type="application/ld+json">${JSON.stringify(jsonLdData)}</script>` : ''}
+    ${jsonLdBlocks}
   `;
 }

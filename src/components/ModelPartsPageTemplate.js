@@ -373,35 +373,36 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
   <link rel="stylesheet" href="/css/tailwind.css">
 </head>
 <body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans">
+  <a class="skip-link" href="#main-content">Naar de hoofdinhoud</a>
 
   <!-- Header -->
   <header class="border-b border-gray-800 bg-gray-900/80 backdrop-blur sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
       <a href="/" class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-lg bg-orange-600 flex items-center justify-center font-black text-xl text-white shadow-lg shadow-orange-600/30">
+        <div class="w-10 h-10 shrink-0 rounded-lg bg-orange-600 flex items-center justify-center font-black text-xl text-white shadow-lg shadow-orange-600/30">
           S
         </div>
         <div>
-          <span class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+          <span class="text-lg sm:text-xl font-bold tracking-tight text-white flex items-center gap-2">
             STIHL Decoder
           </span>
           <span class="text-2xs text-gray-400 block -mt-1 font-mono">Model Onderdelen Gids</span>
         </div>
       </a>
-      <div class="flex items-center gap-3 text-xs">
-        ${alternatePaths ? `<a href="${dePartsPath}" hreflang="de-DE" lang="de" class="text-gray-300 font-bold hover:text-white transition">Deutsch</a>` : ''}
-        <a href="/onderdelen/" class="text-gray-300 hover:text-white transition hidden sm:inline">
+      <nav aria-label="Hoofdnavigatie" class="flex w-full flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:w-auto sm:justify-end">
+        ${alternatePaths ? `<a href="${dePartsPath}" hreflang="de-DE" lang="de" class="inline-flex min-h-[44px] items-center text-gray-300 font-bold hover:text-white transition">Deutsch</a>` : ''}
+        <a href="/onderdelen/" class="hidden sm:inline-flex min-h-[44px] items-center text-gray-300 hover:text-white transition">
           Centrale Onderdelenzoeker
         </a>
-        <a href="${modelPath || '/'}" class="text-orange-400 font-bold hover:underline">
+        <a href="${modelPath || '/'}" class="inline-flex min-h-[44px] items-center text-orange-400 font-bold hover:underline">
           ← Terug naar STIHL ${model.model_name}
         </a>
-      </div>
+      </nav>
     </div>
   </header>
 
   <!-- Main Container -->
-  <main class="max-w-5xl mx-auto px-4 py-8 flex-1 w-full space-y-8">
+  <main id="main-content" class="max-w-5xl mx-auto px-4 py-8 flex-1 w-full space-y-8">
     ${breadcrumbsHtml}
 
     <header class="space-y-3 border-b border-gray-800 pb-6">
@@ -447,10 +448,10 @@ export function renderModelPartsPageHtml(model, database, baseUrl = PRIMARY_ORIG
 
     <!-- Essential Parts Grid -->
     <section class="space-y-4">
-      <h2 class="text-xl font-bold text-white flex items-center gap-2">
-        <span>Onderhoud & Slijtageonderdelen STIHL ${model.model_name}</span>
+      <div class="flex flex-wrap items-baseline gap-2">
+        <h2 class="text-xl font-bold text-white">Onderhoud & Slijtageonderdelen STIHL ${model.model_name}</h2>
         <span class="text-2xs text-gray-400 font-normal">${verification.badgeLabel}</span>
-      </h2>
+      </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
         ${isPetrol ? `<div class="bg-gray-900/70 p-5 rounded-2xl border border-gray-800 space-y-2">
