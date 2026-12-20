@@ -1,0 +1,142 @@
+{
+  "schema_version": "phase131a-supplier-research-v1",
+  "retrieved_at": "2026-12-20T22:40:00Z",
+  "subject": "Simon Profi-Technik via ADCELL programma 12457",
+  "sources": [
+    {
+      "url": "https://www.adcell.de/partnerprogramme/12457",
+      "used_for": "Programma 12457: status, commissie, cookie, feed, toegestane/verboden promotiemethoden, programmakerncijfers."
+    },
+    {
+      "url": "https://www.simon-profi-technik.de/",
+      "used_for": "Merchant-aanbod en bevestiging dat STIHL-onderdelen en accessoires worden verkocht."
+    },
+    {
+      "url": "https://www.simon-profi-technik.de/imprint",
+      "used_for": "Bedrijfsgegevens Simon Profi-Technik GmbH."
+    },
+    {
+      "url": "https://www.simon-profi-technik.de/versand",
+      "used_for": "Levering naar Nederland en Duitsland, kosten, gewichtslimieten en uitgesloten Duitse eilanden."
+    },
+    {
+      "url": "https://www.simon-profi-technik.de/lieferzeiten",
+      "used_for": "Levertijden voor voorraad- en niet-voorraadartikelen."
+    },
+    {
+      "url": "https://www.simon-profi-technik.de/stihl-mahkopf-autocut-27-2.html",
+      "used_for": "Openbare productpagina toont SKU 40028202302 (STIHL-bestelnummer) en EAN."
+    },
+    {
+      "url": "https://www.simon-profi-technik.de/stihl-kombischlussel.html",
+      "used_for": "Openbare productpagina toont SKU 00008903400 en EAN 795711439088."
+    },
+    {
+      "url": "https://www.affilitizer.com/programs/simon-profi-technik.de",
+      "used_for": "Aanwijzing dat het programma inmiddels via AWIN loopt (sinds mei 2025) en eerder ook via ADCELL liep; geen bewijs van een actueel ADCELL-contract."
+    },
+    {
+      "url": "https://www.adcell.de/publicurl/csv_product_specifications_en.pdf",
+      "used_for": "Generieke ADCELL CSV-productfeed specificatie (2026-10)."
+    },
+    {
+      "url": "https://www.adcell.de/affiliate-lexikon/deep-links",
+      "used_for": "ADCELL deeplink-werbemittel: target-URL per programma in het netwerk."
+    }
+  ],
+  "findings": {
+    "admission": {
+      "status": "BLOCKED_PROGRAM_ENDED",
+      "adcell_program_id": 12457,
+      "program_end_date": "2026-03-01",
+      "adcell_page_statement": "Dieses Programm wurde am 01.03.2026 beendet.",
+      "owner_authorization_required": true,
+      "note": "Aanmelding bij ADCELL-programma 12457 is niet mogelijk zolang het programma beëindigd is. Een overstap naar het actuele netwerk (AWIN) vereist expliciete toestemming van de eigenaar voor een nieuw contract."
+    },
+    "commission_terms": {
+      "status": "PUBLIC_ADCELL_PAGE_AT_RESEARCH_TIME",
+      "sale_commission_percent": 3.85,
+      "cookie_days": 30,
+      "avg_approval_days": 67,
+      "max_approval_days": 140,
+      "avg_basket_eur": 347.63,
+      "sem_allowed": false,
+      "pla_allowed": true,
+      "cashback_allowed": true,
+      "coupon_marketing_allowed": true,
+      "incentivized_traffic": "eingeschränkt / op aanvraag",
+      "direct_linking_allowed": true
+    },
+    "feed_format": {
+      "status": "GENERIC_ADCELL_CSV_DOCUMENTED; SIMON_FEED_NOT_AVAILABLE",
+      "program_advertises": "CSV-Datenfeed mit dem gesamten Produktsortiment",
+      "documented_required_fields": [
+        "Product deeplink",
+        "Product title",
+        "Product description",
+        "Gross price",
+        "Currency",
+        "at least one of EAN, AAN, HAN",
+        "Product image URL",
+        "Product category",
+        "Availability",
+        "Delivery time"
+      ],
+      "authorized_feed_url_available": false,
+      "note": "Alleen de generieke ADCELL-specificatie is openbaar. Zonder geautoriseerde feed van de merchant/het netwerk zijn kolomnamen, actualiteit en volledigheid van de Simon-feed niet vast te stellen."
+    },
+    "oem_part_numbers": {
+      "status": "OBSERVED_ON_PUBLIC_PRODUCT_PAGES; FEED_MAPPING_UNVERIFIED",
+      "examples": [
+        {
+          "product": "STIHL Mähkopf AutoCut 27-2",
+          "sku_on_page": "40028202302",
+          "source_url": "https://www.simon-profi-technik.de/stihl-mahkopf-autocut-27-2.html"
+        },
+        {
+          "product": "STIHL Kombischlüssel",
+          "sku_on_page": "00008903400",
+          "ean_on_page": "795711439088",
+          "source_url": "https://www.simon-profi-technik.de/stihl-kombischlussel.html"
+        }
+      ],
+      "note": "Openbare productpagina's tonen voor meerdere STIHL-onderdelen een 11-cijferig SKU dat overeenkomt met het STIHL-bestelnummer. Of de geautoriseerde CSV-feed dit in HAN of AAN levert, is niet bewezen. De adapter accepteert daarom alleen HAN/AAN die exact normaliseren naar 11 cijfers en vereist daarna catalogus- en bewijscontrole."
+    },
+    "deeplinking": {
+      "status": "ADCELL_GENERIC_DEEPLINK_DOCUMENTED; NO_AUTHORIZED_TEMPLATE_OR_ID",
+      "note": "ADCELL biedt per programma een deeplink-werbemittel waarmee de publisher een target-URL opgeeft. Zonder actief/geautoriseerd programma en publisher-ID is er geen geldige tracking-URL. De adapter maakt daarom nooit zelfstandig een affiliatelink en heeft alleen een expliciet te configureren template voor een ACTIVE_AUTHORIZED-programma."
+    },
+    "delivery_nl_de": {
+      "status": "MERCHANT_SHIPPING_PAGE_CONFIRMS_BOTH; ADCELL_PROGRAM_TERRITORY_NOT_LISTED",
+      "merchant_shipping": {
+        "netherlands": "Levering mogelijk voor artikelen tot 30 kg via GLS, pauschal EUR 7,90.",
+        "germany": "Gratis standaardverzending via GLS of Spedition vanaf EUR 49; onder EUR 49: GLS EUR 6,90 of DHL EUR 7,90. Duitse eilanden uitgesloten (postcode-lijst op de versandpagina).",
+        "delivery_time": "Voorradig: 2-8 werkdagen; niet voorradig: tot 2 weken; artikelen >40 kg via Spedition."
+      },
+      "adcell_sales_territories": "Niet zichtbaar/leeg op de openbare programmapagina; niet als bewezen programma-toelating voor NL/DE aannemen.",
+      "note": "Merchant-verzending is geen affiliatie-toestemming en geen bewijs per product. Per aanbieding blijven de bestaande verzend- en bewijscontroles verplicht."
+    },
+    "official_reporting": {
+      "status": "NETWORK_REPORTING_REQUIRES_ACCOUNT; NO_ACCOUNT_ACCESS",
+      "note": "ADCELL publiceert openbaar dat transacties in het publisher-account als open/betaald worden getoond en maandelijks worden uitbetaald. De officiële transactierapportage van Simon Profi-Technik is niet openbaar in te zien en vereist een geautoriseerd publisher-account. Er zijn geen transacties of commissies geclaimd."
+    }
+  },
+  "pilot": {
+    "status": "NOT_EXECUTED_BLOCKED",
+    "reason": "Geen actief ADCELL-programma 12457 (beëindigd 2026-03-01), geen geautoriseerde productfeed, geen eigenaarstoestemming voor een nieuw contract of netwerkoverstap.",
+    "requested_scope": "Maximaal 100 GSC-prioriteitsonderdelen, alleen exacte canonieke matches, zonder fictieve links of activatie.",
+    "adapter_ready": "src/affiliate/SupplierFeedAdapter.js",
+    "selection_function": "selectPriorityPilotCandidates(records, priorityPartNumbers, { limit: 100 })"
+  },
+  "blockers": [
+    "ADCELL-programma 12457 is beëindigd op 2026-03-01; geen actuele ADCELL-deelname mogelijk.",
+    "Actueel netwerk volgens publieke catalogus is AWIN (merchantprofiel 113884); nieuwe deelname vereist eigenaarstoestemming en accounttoegang.",
+    "Geen geautoriseerde CSV-feed of feed-URL beschikbaar; kolommapping HAN/AAN/EAN en actualiteit niet te verifiëren.",
+    "Geen publisher-ID/deeplink-template voor een actief contract; er mag geen tracking-URL worden verzonnen."
+  ],
+  "owner_decisions_required": [
+    "Goedkeuring voor een nieuw affiliatecontract (bijv. via AWIN) met Simon Profi-Technik/configuratie van publisher-account.",
+    "Aanleveren van een geautoriseerde feed-URL of export plus bevestiging van toegestane promotiemethoden (SEM niet toegestaan).",
+    "Bevestiging van de officiële netwerk-deeplink-template en rapportage-/commissieafspraken voordat een pilot van max. 100 GSC-prioriteitsonderdelen start."
+  ]
+}

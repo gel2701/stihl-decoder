@@ -25,7 +25,7 @@ import { getAllIndexablePartsList } from './seo/PartIndexationRegistry.js';
 import { getPublishedCategories } from './publicationRules.js';
 import { loadKeywordBaseline, normalizePartNumber, parseModelName } from './seo/KeywordIntelligence.js';
 import { VerifiedOfferRegistry } from './affiliate/VerifiedOfferRegistry.js';
-import { collectAmazonActiveOfferSet } from './affiliate/AmazonActiveOfferSet.js';
+import { collectAmazonActiveOfferSet, resolveAmazonRegistryPath } from './affiliate/AmazonActiveOfferSet.js';
 import {
   getAmazonActiveOverlayPath,
   getAmazonContinuousStatusPath,
@@ -36,7 +36,7 @@ import {
   loadDispatcherState,
   readPublicDispatcherStatus
 } from './affiliate/EbayDailyDispatcher.js';
-import { loadEbayOfferStore } from './affiliate/EbayOfferStore.js';
+import { loadEbayRuntimeRows } from './affiliate/EbayOfferStore.js';
 import { selectPublishableEbayOffer } from './affiliate/EbayAffiliateProvider.js';
 import { EbayBrowseApiClient } from './affiliate/EbayBrowseApiClient.js';
 import { COMMITTED_EBAY_CAMPAIGN_ID, evaluateMarketShipping, validateMarketAffiliateUrl } from './affiliate/MarketContext.js';
@@ -83,6 +83,9 @@ const TRACKED_SOURCES = Object.freeze([
 
 const MONITOR_CACHE_TTL_MS = 5 * 60 * 1000;
 let monitorCache = null;
+let buyableSnapshotCache = null;
+let runtimeAmazonCache = null;
+let runtimeEbayRowsCache = null;
 let databaseHandle = null;
 
 function readMtimeMs(absPath) {
@@ -179,6 +182,53 @@ function unionMarketAmazonOffers(nlOffers = [], deOffers = []) {
     if (!map.has(key)) map.set(key, offer);
   }
   return [...map.values()];
+}
+
+/**
+ * Shared, mtime-keyed runtime caches for the monitor and buyable endpoints.
+ * Both endpoints validate the exact same registry/overlay/eBay files with the
+ * same kill-switches; reusing the validated result avoids doing the Two-Gate
+ * and store scan twice for two consecutive public monitor calls.
+ */
+function getRuntimeEbayRows(filePath) {
+  let stat;
+  try { stat = fs.statSync(filePath); } catch { return loadEbayRuntimeRows(filePath); }
+  const key = `${filePath}:${stat.size}:${stat.mtimeMs}`;
+  if (runtimeEbayRowsCache && runtimeEbayRowsCache.key === key) return runtimeEbayRowsCache.value;
+  const value = loadEbayRuntimeRows(filePath);
+  runtimeEbayRowsCache = { key, value };
+  return value;
+}
+
+function getRuntimeAmazonActiveData() {
+  const overlayPath = getAmazonActiveOverlayPath();
+  const registryPath = resolveAmazonRegistryPath();
+  const key = JSON.stringify({
+    registryPath,
+    registryMtimeMs: readMtimeMs(registryPath),
+    overlayPath,
+    overlayMtimeMs: readMtimeMs(overlayPath),
+    directAsinEnabled: process.env.AMAZON_DIRECT_ASIN_ENABLED || '',
+    overlayEnforcement: process.env.AMAZON_OVERLAY_EVIDENCE_ENFORCEMENT || ''
+  });
+  if (runtimeAmazonCache
+    && runtimeAmazonCache.key === key
+    && Date.now() - runtimeAmazonCache.computedAt < MONITOR_CACHE_TTL_MS) {
+    return runtimeAmazonCache.value;
+  }
+  const amazonActiveSet = collectAmazonActiveOfferSet({ registryPath, overlayPath });
+  let activeAmazonOffers = null;
+  let activeAmazonOffersDe = null;
+  let allActiveAmazonOffers = null;
+  if (amazonActiveSet.available) {
+    const keepOverlayOut = { includeOverlay: false };
+    activeAmazonOffers = resolveRuntimeActiveAmazonOffers(amazonActiveSet.merged_offers, 'NL', keepOverlayOut);
+    activeAmazonOffersDe = resolveRuntimeActiveAmazonOffers(amazonActiveSet.merged_offers, 'DE', keepOverlayOut);
+    allActiveAmazonOffers = unionMarketAmazonOffers(activeAmazonOffers, activeAmazonOffersDe);
+  }
+  const value = { amazonActiveSet, activeAmazonOffers, activeAmazonOffersDe, allActiveAmazonOffers };
+  runtimeAmazonCache = { key, computedAt: Date.now(), value };
+  return value;
 }
 
 export function selectPublishableMarketEbayRows(ebayActiveRows, marketCode, options = {}) {
@@ -462,20 +512,17 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
   // Phase 114: the ACTIVE set is the committed registry plus the persistent
   // runtime overlay, deduplicated on (part, marketplace, ASIN) and re-checked by
   // Two-Gate. Without this the monitor reported fewer offers than the site serves.
-  const amazonActiveSet = collectAmazonActiveOfferSet();
+  const amazonRuntime = getRuntimeAmazonActiveData();
+  const amazonActiveSet = amazonRuntime.amazonActiveSet;
   const amazonBaselineOffers = amazonActiveSet.available ? amazonActiveSet.baseline_offers : null;
-  const amazonOffers = amazonActiveSet.available ? amazonActiveSet.merged_offers : null;
   const verifiedAmazonOfferCount = amazonBaselineOffers ? amazonBaselineOffers.length : null;
   if (verifiedAmazonOfferCount === null) unavailable.push('Geverifieerde Amazon-records');
 
-  // The overlay is already merged and validated above, so the runtime gate must
-  // not import it a second time.
-  const keepOverlayOut = { includeOverlay: false };
-  const activeAmazonOffers = amazonOffers ? resolveRuntimeActiveAmazonOffers(amazonOffers, 'NL', keepOverlayOut) : null;
-  const activeAmazonOffersDe = amazonOffers ? resolveRuntimeActiveAmazonOffers(amazonOffers, 'DE', keepOverlayOut) : null;
-  const allActiveAmazonOffers = (activeAmazonOffers && activeAmazonOffersDe)
-    ? unionMarketAmazonOffers(activeAmazonOffers, activeAmazonOffersDe)
-    : (activeAmazonOffers || activeAmazonOffersDe || null);
+  // The overlay is already merged and validated in getRuntimeAmazonActiveData,
+  // so the runtime gate must not import it a second time.
+  const activeAmazonOffers = amazonRuntime.activeAmazonOffers;
+  const activeAmazonOffersDe = amazonRuntime.activeAmazonOffersDe;
+  const allActiveAmazonOffers = amazonRuntime.allActiveAmazonOffers;
   const activeAmazonOfferCount = allActiveAmazonOffers ? allActiveAmazonOffers.length : null;
   const amazonMarketplaceCounts = allActiveAmazonOffers
     ? countByMarketplace(allActiveAmazonOffers, (offer) => offer.marketplace || null)
@@ -491,20 +538,16 @@ export function collectDatabaseMonitorStats(database = {}, options = {}) {
     : null;
 
   // eBay: lees de persistente store (/var/data op Render, data/ lokaal);
-  // alleen aanbiedingen met status ACTIVE tellen als actief.
-  const ebayOffers = fs.existsSync(ebayStorePath)
-    ? loadEbayOfferStore(ebayStorePath)
-    : readJsonFile('data/affiliate/ebay_offers.json');
-  const ebayOfferRows = ebayOffers && Array.isArray(ebayOffers.offers) ? ebayOffers.offers : null;
-  const ebayTotalOffers = ebayOffers && ebayOffers.metrics && Number.isFinite(ebayOffers.metrics.total)
-    ? ebayOffers.metrics.total
-    : (ebayOfferRows ? ebayOfferRows.length : null);
-  const ebayActiveRows = ebayOfferRows
-    ? ebayOfferRows.filter((offer) => offer.status === 'ACTIVE')
-    : null;
-  const ebayActiveOffers = ebayActiveRows
-    ? ebayActiveRows.length
-    : (ebayOffers && ebayOffers.metrics && Number.isFinite(ebayOffers.metrics.active) ? ebayOffers.metrics.active : null);
+  // alleen aanbiedingen met status ACTIVE tellen als actief. Phase 131A leest
+  // de store streamend en projecteert alleen de velden die de publicatie- en
+  // verzendpoorten nodig hebben.
+  const ebaySourcePath = fs.existsSync(ebayStorePath)
+    ? ebayStorePath
+    : path.join(ROOT_DIR, 'data', 'affiliate', 'ebay_offers.json');
+  const ebayRuntime = getRuntimeEbayRows(ebaySourcePath);
+  const ebayTotalOffers = ebayRuntime.available ? ebayRuntime.total : null;
+  const ebayActiveRows = ebayRuntime.available ? ebayRuntime.rows : null;
+  const ebayActiveOffers = ebayRuntime.available ? ebayRuntime.active : null;
   const ebayMarketplaceCounts = ebayActiveRows
     ? countByMarketplace(ebayActiveRows, (offer) => offer.marketplace || null)
     : null;
@@ -963,20 +1006,46 @@ export function collectCommercialHealthSnapshot({
  * runtime-active offer across Amazon (verified_amazon_registry + runtime overlay)
  * or eBay (persistent store on Render or local data/affiliate/ebay_offers.json).
  */
-export function collectBuyablePartsSnapshot() {
+export function collectBuyablePartsSnapshot(options = {}) {
+  const useCache = options.cache !== false;
   const ebayStorePath = getEbayOfferStorePath();
-  const amazonActiveSet = collectAmazonActiveOfferSet();
-  const amazonOffers = amazonActiveSet.available ? amazonActiveSet.merged_offers : [];
-  const keepOverlayOut = { includeOverlay: false };
-  const activeAmazonOffers = resolveRuntimeActiveAmazonOffers(amazonOffers, 'NL', keepOverlayOut);
-  const activeAmazonOffersDe = resolveRuntimeActiveAmazonOffers(amazonOffers, 'DE', keepOverlayOut);
-  const allActiveAmazonOffers = unionMarketAmazonOffers(activeAmazonOffers, activeAmazonOffersDe);
+  const overlayPath = getAmazonActiveOverlayPath();
+  const registryPath = resolveAmazonRegistryPath();
+  const ebaySourcePath = fs.existsSync(ebayStorePath)
+    ? ebayStorePath
+    : path.join(ROOT_DIR, 'data', 'affiliate', 'ebay_offers.json');
+  const cacheKey = {
+    ebaySourcePath,
+    ebayMtimeMs: readMtimeMs(ebaySourcePath),
+    overlayPath,
+    overlayMtimeMs: readMtimeMs(overlayPath),
+    registryPath,
+    registryMtimeMs: readMtimeMs(registryPath),
+    campaignId: process.env.EBAY_EPN_CAMPAIGN_ID || '',
+    amazonEnabled: process.env.AMAZON_DIRECT_ASIN_ENABLED !== 'false'
+  };
+  if (useCache
+    && buyableSnapshotCache
+    && buyableSnapshotCache.ebaySourcePath === cacheKey.ebaySourcePath
+    && buyableSnapshotCache.ebayMtimeMs === cacheKey.ebayMtimeMs
+    && buyableSnapshotCache.overlayPath === cacheKey.overlayPath
+    && buyableSnapshotCache.overlayMtimeMs === cacheKey.overlayMtimeMs
+    && buyableSnapshotCache.registryPath === cacheKey.registryPath
+    && buyableSnapshotCache.registryMtimeMs === cacheKey.registryMtimeMs
+    && buyableSnapshotCache.campaignId === cacheKey.campaignId
+    && buyableSnapshotCache.amazonEnabled === cacheKey.amazonEnabled
+    && Date.now() - buyableSnapshotCache.computedAt < MONITOR_CACHE_TTL_MS) {
+    return { ...buyableSnapshotCache.snapshot, generatedAt: new Date().toISOString() };
+  }
 
-  const ebayOffers = fs.existsSync(ebayStorePath)
-    ? loadEbayOfferStore(ebayStorePath)
-    : readJsonFile('data/affiliate/ebay_offers.json');
-  const ebayOfferRows = ebayOffers && Array.isArray(ebayOffers.offers) ? ebayOffers.offers : [];
-  const ebayActiveRows = ebayOfferRows.filter((offer) => offer.status === 'ACTIVE');
+  const amazonRuntime = getRuntimeAmazonActiveData();
+  const amazonActiveSet = amazonRuntime.amazonActiveSet;
+  const activeAmazonOffers = amazonRuntime.activeAmazonOffers || [];
+  const activeAmazonOffersDe = amazonRuntime.activeAmazonOffersDe || [];
+  const allActiveAmazonOffers = amazonRuntime.allActiveAmazonOffers || [];
+
+  const ebayRuntime = getRuntimeEbayRows(ebaySourcePath);
+  const ebayActiveRows = ebayRuntime.available ? ebayRuntime.rows : [];
 
   const marketplaceByPart = new Map();
   const addPartMarket = (rawPn, mp) => {
@@ -1039,7 +1108,7 @@ export function collectBuyablePartsSnapshot() {
     ebayActiveRows
   });
 
-  return {
+  const snapshot = {
     schema_version: 'wave7-buyable-parts-v1',
     generatedAt: new Date().toISOString(),
     unique_parts_count: buyableParts.length,
@@ -1064,10 +1133,17 @@ export function collectBuyablePartsSnapshot() {
     marketplace_by_part: serializedMarketplaces,
     delivery_markets_by_part: deliveryMarketsByPart
   };
+  if (useCache) {
+    buyableSnapshotCache = { ...cacheKey, computedAt: Date.now(), snapshot };
+  }
+  return snapshot;
 }
 
 export function resetDatabaseMonitorCache() {
   monitorCache = null;
+  buyableSnapshotCache = null;
+  runtimeAmazonCache = null;
+  runtimeEbayRowsCache = null;
   if (databaseHandle && databaseHandle !== false) {
     try {
       databaseHandle.close();

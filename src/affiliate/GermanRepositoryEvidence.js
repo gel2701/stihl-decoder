@@ -22,6 +22,7 @@ import path from 'path';
 
 import { getEbayOfferStorePath, projectRoot } from './AffiliateStoragePaths.js';
 import { isDeEvidenceFresh } from './DeMarketActivation.js';
+import { streamEbayOfferSlices } from './EbayOfferJsonStream.js';
 
 export const REPOSITORY_EVIDENCE_PATH = path.join(projectRoot, 'data', 'affiliate', 'ebay_offers.json');
 const DE_MARKETPLACE = 'EBAY_DE';
@@ -117,39 +118,41 @@ export function loadGermanEvidenceSnapshot(options = {}) {
   const cached = snapshotCache.get(cacheKey);
   if (cached) return cached;
 
-  let doc;
-  try {
-    doc = JSON.parse(fs.readFileSync(filePath, 'utf8'));
-  } catch {
-    return { byItem: new Map(), byPart: new Map(), total: 0, rejected: 0 };
-  }
-
   const byItem = new Map();
   const byPart = new Map();
   let rejected = 0;
 
-  for (const offer of (Array.isArray(doc.offers) ? doc.offers : [])) {
-    if (!hasValidGermanEvidence(offer, now)) {
-      if (offer && String(offer.marketplace || offer.marketplace_id || '').toUpperCase() === DE_MARKETPLACE) rejected += 1;
-      continue;
-    }
-    const itemId = String(offer.item_id || '');
-    const part = String(offer.part_number || '').trim();
-    if (!itemId || !part) continue;
-
-    const record = {
-      ...offer,
-      // Marks the read-only source so a stored record and a fallback record can
-      // always be told apart in a page, a report or a log line.
-      de_activation: {
-        ...(offer.de_activation && typeof offer.de_activation === 'object' ? offer.de_activation : {}),
-        evidence_source: 'REPOSITORY_EVIDENCE_FALLBACK'
+  try {
+    // Phase 131A: stream the 44 MB store instead of parsing the full document.
+    // Non-German records are skipped without JSON.parse; only valid German
+    // evidence (a small subset) is retained in the snapshot.
+    streamEbayOfferSlices(filePath, (rawSlice) => {
+      if (!rawSlice.includes('EBAY_DE')) return;
+      const offer = JSON.parse(rawSlice);
+      if (!hasValidGermanEvidence(offer, now)) {
+        if (offer && String(offer.marketplace || offer.marketplace_id || '').toUpperCase() === DE_MARKETPLACE) rejected += 1;
+        return;
       }
-    };
+      const itemId = String(offer.item_id || '');
+      const part = String(offer.part_number || '').trim();
+      if (!itemId || !part) return;
 
-    byItem.set(itemId, record);
-    if (!byPart.has(part)) byPart.set(part, []);
-    byPart.get(part).push(record);
+      const record = {
+        ...offer,
+        // Marks the read-only source so a stored record and a fallback record can
+        // always be told apart in a page, a report or a log line.
+        de_activation: {
+          ...(offer.de_activation && typeof offer.de_activation === 'object' ? offer.de_activation : {}),
+          evidence_source: 'REPOSITORY_EVIDENCE_FALLBACK'
+        }
+      };
+
+      byItem.set(itemId, record);
+      if (!byPart.has(part)) byPart.set(part, []);
+      byPart.get(part).push(record);
+    });
+  } catch {
+    return { byItem: new Map(), byPart: new Map(), total: 0, rejected: 0 };
   }
 
   const snapshot = { byItem, byPart, total: byItem.size, rejected };
@@ -203,11 +206,35 @@ export function mergeGermanEvidenceIntoOfferMap(map, options = {}) {
   }
 
   const now = options.now ?? Date.now();
+  const env = options.env || process.env;
+
+  // Phase 131A: the lazy eBay map defers the repository snapshot until a part
+  // is actually requested; the overlay itself is still read-only and applies
+  // the exact same validation/merge functions per part.
+  if (typeof map.configureGermanEvidenceOverlay === 'function') {
+    const storeOffers = Number.isFinite(map.offerCount)
+      ? map.offerCount
+      : map.size;
+    const minStoreOffers = minStoreOffersForAdditions(env);
+    map.configureGermanEvidenceOverlay(() => {
+      const snapshot = loadGermanEvidenceSnapshot({ now });
+      return {
+        snapshot,
+        now,
+        mayAdd: storeOffers >= minStoreOffers,
+        minStoreOffers,
+        validate: hasValidGermanEvidence,
+        withGerman: withGermanEvidenceFrom
+      };
+    });
+    return { map, confirmed: 0, added: 0, lazy: true };
+  }
+
   const snapshot = loadGermanEvidenceSnapshot({ now });
   if (snapshot.total === 0) return { map, confirmed: 0, added: 0 };
 
   const storeOffers = [...map.values()].reduce((sum, entries) => sum + (Array.isArray(entries) ? entries.length : 1), 0);
-  const mayAdd = storeOffers >= minStoreOffersForAdditions(options.env || process.env);
+  const mayAdd = storeOffers >= minStoreOffersForAdditions(env);
 
   let confirmed = 0;
   let added = 0;

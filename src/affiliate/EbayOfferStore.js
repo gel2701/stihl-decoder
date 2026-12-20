@@ -25,6 +25,7 @@ import { SHIPPING_STATUS } from './EbayShippingEvidence.js';
 import { DE_SHIPPING_STATUS, isGermanAffiliateUrl } from './DeMarketActivation.js';
 import { getEbayOfferStorePath } from './AffiliateStoragePaths.js';
 import { mergeGermanEvidenceIntoOfferMap } from './GermanRepositoryEvidence.js';
+import { streamEbayOfferSlices } from './EbayOfferJsonStream.js';
 
 export const EBAY_OFFER_STORE_SCHEMA_VERSION = '1.0.0';
 
@@ -748,25 +749,294 @@ export function saveEbayOfferStoreStreaming(filePath = getEbayOfferStorePath(), 
   };
 }
 
+const LAZY_PART_CACHE_LIMIT = 64;
+const RUNTIME_EBAY_ROW_FIELDS = [
+  'item_id', 'title', 'marketplace', 'marketplaceId', 'marketplace_id', 'status', 'decision',
+  'match_type', 'part_number', 'verified_replacements', 'seller_name', 'brand', 'mpn', 'gtin',
+  'item_price', 'price', 'shipping_cost_nl', 'shipping_cost_de', 'currency',
+  'ships_to_nl', 'shipping_status', 'shipping_evidence', 'last_shipping_verified_nl', 'affiliate_url_nl',
+  'ships_to_de', 'shipping_status_de', 'shipping_evidence_de', 'last_shipping_verified_de', 'affiliate_url_de',
+  'affiliate_url', 'itemAffiliateWebUrl', 'checked_at', 'updated_at',
+  'cross_market_source_marketplace', 'de_activation', 'activated_at', 'verified_at', 'created_at'
+];
+
+function extractLazyIndexFields(rawSlice) {
+  return {
+    part_number: extractJsonStringProp(rawSlice, 'part_number'),
+    status: extractJsonStringProp(rawSlice, 'status'),
+    decision: extractJsonStringProp(rawSlice, 'decision')
+  };
+}
+
+/**
+ * Lazily indexed `partNumber -> ACTIVE/ACCEPT offers` map.
+ *
+ * Phase 131A: the 44 MB store used to be parsed into one giant object tree on
+ * every server start. This map scans the raw bytes once, keeps only byte
+ * offsets per canonical part and parses an offer record when that part is
+ * actually requested. It still extends Map, so existing providers and
+ * resolvers keep the same interface. The German repository-evidence fallback
+ * is applied lazily per requested part and only when the overlay is enabled.
+ */
+class LazyEbayOfferMap extends Map {
+  constructor(filePath) {
+    super();
+    this._filePath = filePath;
+    this._fd = null;
+    this._offsetsByPart = new Map();
+    this._offerCount = 0;
+    this._cache = new Map();
+    this._overlayLoader = null;
+    this._overlay = null;
+    this._buildIndex();
+  }
+
+  get offerCount() {
+    return this._offerCount;
+  }
+
+  _buildIndex() {
+    if (!this._filePath || !fs.existsSync(this._filePath)) return;
+    let fd = null;
+    try {
+      fd = fs.openSync(this._filePath, 'r');
+      this._fd = fd;
+      const fileSize = fs.fstatSync(fd).size;
+      const header = Buffer.allocUnsafe(Math.min(fileSize, 65536));
+      const headerRead = fs.readSync(fd, header, 0, header.length, 0);
+      const headerText = header.subarray(0, headerRead).toString('utf8');
+      const offersKey = headerText.indexOf('"offers"');
+      if (offersKey === -1) return;
+      const arrayStart = headerText.indexOf('[', offersKey);
+      if (arrayStart === -1) return;
+      let position = Buffer.byteLength(headerText.slice(0, arrayStart + 1), 'utf8');
+      let depth = 0;
+      let inStr = false;
+      let escaped = false;
+      let objectParts = [];
+      let objectChunkStart = -1;
+      const CHUNK = 1024 * 1024;
+
+      while (position < fileSize) {
+        const len = Math.min(CHUNK, fileSize - position);
+        const buf = Buffer.allocUnsafe(len);
+        const read = fs.readSync(fd, buf, 0, len, position);
+        if (read <= 0) break;
+        if (depth > 0) objectChunkStart = 0;
+        for (let i = 0; i < read; i++) {
+          const b = buf[i];
+          if (inStr) {
+            if (escaped) { escaped = false; continue; }
+            if (b === 0x5c) { escaped = true; continue; }
+            if (b === 0x22) inStr = false;
+            continue;
+          }
+          if (b === 0x22) { inStr = true; continue; }
+          if (b === 0x7b) {
+            if (depth === 0) { objectParts = []; objectChunkStart = i; }
+            depth++;
+          } else if (b === 0x7d) {
+            depth--;
+            if (depth === 0 && objectChunkStart >= 0) {
+              objectParts.push(buf.subarray(objectChunkStart, i + 1));
+              const rawSlice = Buffer.concat(objectParts).toString('utf8');
+              objectParts = [];
+              objectChunkStart = -1;
+              this._indexRecord(rawSlice, position + i + 1);
+              this._offerCount += 1;
+            }
+          } else if (b === 0x5d && depth === 0) {
+            return;
+          }
+        }
+        if (depth > 0 && objectChunkStart >= 0) {
+          objectParts.push(buf.subarray(objectChunkStart));
+          objectChunkStart = 0;
+        }
+        position += read;
+      }
+    } catch {
+      // A missing/corrupt store behaves like the old loader: an empty map.
+      this._offsetsByPart.clear();
+      this._offerCount = 0;
+    }
+  }
+
+  _indexRecord(rawSlice, endOffset) {
+    const fields = extractLazyIndexFields(rawSlice);
+    if (!fields.part_number || fields.decision !== 'ACCEPT' || fields.status !== OFFER_STATUSES.ACTIVE) return;
+    const part = PartNormalizer.normalizePartNumber(fields.part_number);
+    if (!part) return;
+    const startOffset = endOffset - Buffer.byteLength(rawSlice, 'utf8');
+    const length = endOffset - startOffset;
+    if (length <= 0) return;
+    if (!this._offsetsByPart.has(part)) this._offsetsByPart.set(part, []);
+    this._offsetsByPart.get(part).push({ start: startOffset, length });
+  }
+
+  _readBaseEntries(part) {
+    const ranges = this._offsetsByPart.get(part);
+    if (!ranges || ranges.length === 0) return undefined;
+    const entries = [];
+    for (const { start, length } of ranges) {
+      const buffer = Buffer.allocUnsafe(length);
+      const read = fs.readSync(this._fd, buffer, 0, length, start);
+      if (read !== length) continue;
+      try {
+        entries.push(JSON.parse(buffer.toString('utf8')));
+      } catch {
+        // Ignore an unreadable record instead of breaking the whole part.
+      }
+    }
+    return entries;
+  }
+
+  configureGermanEvidenceOverlay(loader) {
+    this._overlayLoader = typeof loader === 'function' ? loader : null;
+    this._overlay = null;
+    this._cache.clear();
+  }
+
+  _ensureOverlay() {
+    if (!this._overlayLoader || this._overlay) return;
+    this._overlay = this._overlayLoader() || { snapshot: null, mayAdd: false };
+    this._cache.clear();
+  }
+
+  _applyOverlay(part, entries) {
+    this._ensureOverlay();
+    const overlay = this._overlay;
+    if (!overlay || !overlay.snapshot || overlay.snapshot.total === 0) return entries;
+    const { snapshot, mayAdd, now, validate, withGerman, minStoreOffers } = overlay;
+    const list = Array.isArray(entries) ? entries : [entries].filter(Boolean);
+    const next = [];
+    const present = new Set();
+    for (const entry of list) {
+      if (!entry || typeof entry !== 'object') continue;
+      const itemId = String(entry.item_id || '');
+      if (itemId) present.add(itemId);
+      if (validate(entry, now)) {
+        next.push(entry);
+        continue;
+      }
+      const source = itemId ? snapshot.byItem.get(itemId) : null;
+      if (source && String(source.part_number || '').trim() === String(part).trim()) {
+        next.push(withGerman(entry, source));
+      } else {
+        next.push(entry);
+      }
+    }
+    if (mayAdd && (minStoreOffers === null || this._offerCount >= minStoreOffers)) {
+      for (const source of (snapshot.byPart.get(String(part).trim()) || [])) {
+        if (present.has(String(source.item_id || ''))) continue;
+        next.push(source);
+      }
+    }
+    return next;
+  }
+
+  get(part) {
+    const key = String(part);
+    const cached = this._cache.get(key);
+    if (cached) return cached;
+    const base = this._readBaseEntries(key);
+    if (base === undefined) return undefined;
+    const merged = this._applyOverlay(key, base);
+    if (this._cache.size >= LAZY_PART_CACHE_LIMIT) {
+      const oldest = this._cache.keys().next().value;
+      this._cache.delete(oldest);
+    }
+    this._cache.set(key, merged);
+    return merged;
+  }
+
+  has(part) {
+    return this._offsetsByPart.has(String(part));
+  }
+
+  get size() {
+    return this._offsetsByPart.size;
+  }
+
+  *keys() {
+    yield* this._offsetsByPart.keys();
+  }
+
+  *values() {
+    for (const key of this._offsetsByPart.keys()) {
+      const value = this.get(key);
+      if (value !== undefined) yield value;
+    }
+  }
+
+  *entries() {
+    for (const key of this._offsetsByPart.keys()) {
+      const value = this.get(key);
+      if (value !== undefined) yield [key, value];
+    }
+  }
+
+  [Symbol.iterator]() {
+    return this.entries();
+  }
+
+  forEach(callback, thisArg) {
+    for (const [key, value] of this.entries()) callback.call(thisArg, value, key, this);
+  }
+}
+
+/**
+ * Loads ACTIVE eBay rows in a compact, streamed form for monitor/coverage
+ * calculations. Heavy `product_evidence` payloads are not retained; the
+ * publication and shipping gates only need the projected runtime fields.
+ *
+ * @param {string} [filePath]
+ * @returns {{ available: boolean, rows: Array<Object>|null, total: number|null, active: number|null }}
+ */
+export function loadEbayRuntimeRows(filePath = getEbayOfferStorePath()) {
+  if (!filePath || !fs.existsSync(filePath)) {
+    return { available: false, rows: null, total: null, active: null };
+  }
+  const rows = [];
+  let total = 0;
+  let active = 0;
+  try {
+    streamEbayOfferSlices(filePath, (rawSlice) => {
+      total += 1;
+      const quick = extractLazyIndexFields(rawSlice);
+      if (quick.status !== OFFER_STATUSES.ACTIVE) return;
+      let record;
+      try {
+        record = JSON.parse(rawSlice);
+      } catch {
+        return;
+      }
+      if (!record || record.status !== OFFER_STATUSES.ACTIVE) return;
+      active += 1;
+      const row = {};
+      for (const field of RUNTIME_EBAY_ROW_FIELDS) {
+        if (Object.prototype.hasOwnProperty.call(record, field)) row[field] = record[field];
+      }
+      rows.push(row);
+    });
+  } catch {
+    return { available: false, rows: null, total: null, active: null };
+  }
+  return { available: true, rows, total, active };
+}
+
 /**
  * Builds the Map consumed by EbayAffiliateProvider.
  *
  * @param {string} [filePath]
  * @returns {Map<string, Array<Object>>}
  */
-export function loadEbayCachedOffers(filePath = getEbayOfferStorePath()) {
-  const map = new Map();
-  const doc = loadEbayOfferStore(filePath);
-  for (const offer of doc.offers) {
-    if (!offer || offer.decision !== 'ACCEPT' || offer.status !== OFFER_STATUSES.ACTIVE) continue;
-    const part = PartNormalizer.normalizePartNumber(offer.part_number);
-    if (!part) continue;
-    if (!map.has(part)) map.set(part, []);
-    map.get(part).push(offer);
-  }
+export function loadEbayCachedOffers(filePath = getEbayOfferStorePath(), options = {}) {
+  const map = new LazyEbayOfferMap(filePath);
   // A persistent store can lag behind the committed German evidence. The
   // fallback only adds the verified German fact (read-only); it never rewrites
-  // a stored record and never touches the Dutch facts.
-  mergeGermanEvidenceIntoOfferMap(map, { storePath: filePath });
+  // a stored record and never touches the Dutch facts. For the lazy map the
+  // snapshot is loaded only when a part is actually requested.
+  mergeGermanEvidenceIntoOfferMap(map, { storePath: filePath, ...options });
   return map;
 }
