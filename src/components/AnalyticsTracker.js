@@ -426,8 +426,7 @@ export function summarizeAnalyticsRows(rows = [], options = {}) {
       clicks: m.clicks,
       ctr_pct: m.views > 0 ? Number(((m.clicks / m.views) * 100).toFixed(2)) : null
     }))
-    .sort((a, b) => b.clicks - a.clicks || b.views - a.views)
-    .slice(0, 60);
+    .sort((a, b) => b.clicks - a.clicks || b.views - a.views);
 
   const summarizeWindow = (events) => {
     const clicks = events.filter((x) => x.row.event_type === EVENT_TYPES.AFFILIATE_CLICK);
