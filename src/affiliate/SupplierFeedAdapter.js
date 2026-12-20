@@ -1,0 +1,411 @@
+/**
+ * src/affiliate/SupplierFeedAdapter.js
+ * Phase 131A — reusable, explicitly opt-in supplier feed adapter.
+ *
+ * This adapter only normalises an authorised supplier CSV feed (ADCELL format)
+ * into CANDIDATE records. It is not a second affiliate engine:
+ *   - every candidate has activation_allowed = false;
+ *   - no tracking URL is fabricated; the feed's product deeplink is kept as-is;
+ *   - the existing Two-Gate, evidence, shipping and offer-store gates remain the
+ *     only path to an ACTIVE offer;
+ *   - an adapter stays disabled unless the program is ACTIVE_AUTHORIZED and the
+ *     owner explicitly confirmed authorisation + supplied an authorised feed.
+ */
+
+import { PartNormalizer } from '../parts/PartNormalizer.js';
+import { validateGtin } from './GtinValidator.js';
+
+export const SUPPLIER_PROGRAM_STATUS = Object.freeze({
+  ENDED: 'ENDED',
+  CANDIDATE_REQUIRES_OWNER_CONSENT: 'CANDIDATE_REQUIRES_OWNER_CONSENT',
+  ACTIVE_AUTHORIZED: 'ACTIVE_AUTHORIZED'
+});
+
+export const SUPPLIER_PROGRAMS = Object.freeze({
+  simon_profi_technik_adcell_12457: Object.freeze({
+    id: 'simon_profi_technik_adcell_12457',
+    network: 'ADCELL',
+    program_id: 12457,
+    merchant: 'Simon Profi-Technik GmbH',
+    status: SUPPLIER_PROGRAM_STATUS.ENDED,
+    ended_at: '2026-03-01',
+    active: false,
+    owner_authorization_required: true,
+    authorized: false,
+    feed_url: null,
+    feed_format: 'CSV',
+    commission_rate: 0.0385,
+    cookie_days: 30,
+    deeplink_allowed: true,
+    sem_allowed: false,
+    source_note: 'ADCELL program page states the program ended on 2026-03-01; public program catalog lists AWIN as current network (owner consent required for any new contract).'
+  })
+});
+
+// ADCELL published CSV fields (English + German headers, incl. common variants).
+const HEADER_ALIASES = Object.freeze({
+  deeplink: ['product deeplink', 'produkt deeplink', 'produkt-deeplink', 'deeplink', 'product_deeplink'],
+  title: ['product title', 'produkt-titel', 'produkttitel', 'title'],
+  description: ['product description', 'produktbeschreibung', 'description'],
+  description_long: ['product description long', 'produktbeschreibung lang', 'description_long'],
+  manufacturer: ['manufacturer', 'hersteller'],
+  gross_price: ['gross price', 'bruttopreis', 'price'],
+  net_price: ['net price', 'nettopreis'],
+  currency: ['currency', 'währung', 'waehrung'],
+  ean: ['ean', 'european article number', 'europäische artikelnummer'],
+  aan: ['aan', 'supplier article number', 'anbieter artikelnummer', 'anbieter-artikelnummer'],
+  han: ['han', 'manufacturer article number', 'herstellerartikelnummer', 'hersteller-artikelnummer'],
+  image_url: ['product image url', 'produktbild-url', 'image url'],
+  thumbnail_url: ['thumbnail url', 'vorschaubild-url'],
+  category: ['product category', 'produktkategorie', 'category'],
+  category_id: ['product category id', 'produktkategorie-id'],
+  availability: ['availability', 'verfügbarkeit', 'verfuegbarkeit'],
+  delivery_time: ['delivery time', 'lieferzeit'],
+  shipping_cost_general: ['shipping costs general', 'versandkosten allgemein']
+});
+
+function normaliseHeader(value) {
+  return String(value || '')
+    .replace(/^\uFEFF/, '')
+    .trim()
+    .toLowerCase()
+    .replace(/[_-]+/g, ' ')
+    .replace(/\s+/g, ' ');
+}
+
+function detectDelimiter(text) {
+  const firstLine = String(text || '').split(/\r?\n/, 1)[0] || '';
+  const counts = { ',': 0, ';': 0, '\t': 0 };
+  let inQuotes = false;
+  for (const ch of firstLine) {
+    if (ch === '"') inQuotes = !inQuotes;
+    else if (!inQuotes && ch in counts) counts[ch] += 1;
+  }
+  return counts[';'] > counts[','] ? ';' : (counts['\t'] > counts[','] ? '\t' : ',');
+}
+
+/**
+ * RFC 4180-style CSV parser (handles quoted fields, escaped quotes and
+ * newlines inside quotes). No external dependency.
+ *
+ * @param {string} text
+ * @param {string|null} [delimiter]
+ * @returns {{ delimiter: string, rows: string[][] }}
+ */
+export function parseCsv(text, delimiter = null) {
+  const source = String(text || '').replace(/^\uFEFF/, '');
+  const sep = delimiter || detectDelimiter(source);
+  const rows = [];
+  let row = [];
+  let field = '';
+  let inQuotes = false;
+  for (let i = 0; i < source.length; i++) {
+    const ch = source[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (source[i + 1] === '"') { field += '"'; i++; }
+        else inQuotes = false;
+      } else {
+        field += ch;
+      }
+      continue;
+    }
+    if (ch === '"') { inQuotes = true; continue; }
+    if (ch === sep) { row.push(field); field = ''; continue; }
+    if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && source[i + 1] === '\n') i++;
+      row.push(field);
+      field = '';
+      if (row.some((cell) => cell.trim() !== '')) rows.push(row);
+      row = [];
+      continue;
+    }
+    field += ch;
+  }
+  if (field.length > 0 || row.length > 0) {
+    row.push(field);
+    if (row.some((cell) => cell.trim() !== '')) rows.push(row);
+  }
+  return { delimiter: sep, rows };
+}
+
+function buildHeaderIndex(headerRow) {
+  const aliases = new Map();
+  for (const [field, names] of Object.entries(HEADER_ALIASES)) {
+    for (const name of names) aliases.set(normaliseHeader(name), field);
+  }
+  const index = {};
+  headerRow.forEach((rawHeader, columnIndex) => {
+    const field = aliases.get(normaliseHeader(rawHeader));
+    if (field && index[field] === undefined) index[field] = columnIndex;
+  });
+  return index;
+}
+
+/**
+ * HTTPS-only validation for a shop product URL supplied by the feed. No URL is
+ * ever constructed by the adapter.
+ */
+export function validateSupplierDeeplink(rawUrl) {
+  const value = String(rawUrl || '').trim();
+  if (!value) return { valid: false, url: null, reason: 'DEEPLINK_MISSING' };
+  let parsed;
+  try { parsed = new URL(value); } catch { return { valid: false, url: null, reason: 'DEEPLINK_INVALID_URL' }; }
+  if (parsed.protocol !== 'https:') return { valid: false, url: null, reason: 'DEEPLINK_NOT_HTTPS' };
+  if (parsed.username || parsed.password) return { valid: false, url: null, reason: 'DEEPLINK_HAS_CREDENTIALS' };
+  if (/^(localhost|127\.|0\.0\.0\.0|\[::1\]|.*\.local)$/i.test(parsed.hostname)) {
+    return { valid: false, url: null, reason: 'DEEPLINK_LOCAL_HOST' };
+  }
+  const hasUtm = [...parsed.searchParams.keys()].some((key) => /^utm_/i.test(key));
+  return { valid: true, url: parsed.toString(), reason: hasUtm ? 'DEEPLINK_HAS_UTM_WARNING' : null };
+}
+
+function parsePositivePrice(raw) {
+  const text = String(raw || '').replace(/\s/g, '').replace(',', '.');
+  if (!/^\d+(?:\.\d{1,2})?$/.test(text)) return null;
+  const value = Number(text);
+  return Number.isFinite(value) && value > 0 ? value : null;
+}
+
+function canonicalStihlPart(raw) {
+  const normalized = PartNormalizer.normalizePartNumber(raw);
+  if (!normalized || !/^\d{11}$/.test(normalized)) return null;
+  return normalized;
+}
+
+/**
+ * Maps an ADCELL-format supplier CSV into candidate records. Required columns
+ * follow the published ADCELL CSV specification; a product identifier (EAN,
+ * AAN or HAN) must be present on each row.
+ *
+ * @param {string} csvText
+ * @param {{ programId?: string }} [options]
+ */
+export function parseAdcellCsvFeed(csvText, options = {}) {
+  const programId = options.programId || null;
+  const { delimiter, rows } = parseCsv(csvText);
+  if (rows.length === 0) {
+    return {
+      ok: false, delimiter, headers: [], mapped_columns: {}, records: [], rejected_rows: [],
+      errors: ['CSV_EMPTY']
+    };
+  }
+  const headers = rows[0];
+  const index = buildHeaderIndex(headers);
+  const requiredColumns = [
+    'deeplink', 'title', 'description', 'gross_price', 'currency',
+    'image_url', 'category', 'availability', 'delivery_time'
+  ];
+  const missingColumns = requiredColumns.filter((field) => index[field] === undefined);
+  const identifierColumnsPresent = ['ean', 'aan', 'han'].some((field) => index[field] !== undefined);
+  const errors = [];
+  if (missingColumns.length) errors.push(`MISSING_REQUIRED_COLUMNS:${missingColumns.join(',')}`);
+  if (!identifierColumnsPresent) errors.push('MISSING_IDENTIFIER_COLUMNS:EAN,AAN,HAN');
+  if (errors.length) {
+    return {
+      ok: false, delimiter, headers, mapped_columns: index, records: [], rejected_rows: [],
+      errors
+    };
+  }
+
+  const records = [];
+  const rejectedRows = [];
+  const cell = (row, field) => {
+    const col = index[field];
+    return col === undefined ? '' : String(row[col] ?? '').trim();
+  };
+
+  rows.slice(1).forEach((row, rowOffset) => {
+    const line = rowOffset + 2;
+    const reasons = [];
+    const deeplink = validateSupplierDeeplink(cell(row, 'deeplink'));
+    if (!deeplink.valid) reasons.push(deeplink.reason || 'DEEPLINK_INVALID');
+    const title = cell(row, 'title');
+    if (!title) reasons.push('TITLE_MISSING');
+    const description = cell(row, 'description');
+    if (!description) reasons.push('DESCRIPTION_MISSING');
+    const grossPrice = parsePositivePrice(cell(row, 'gross_price'));
+    if (grossPrice === null) reasons.push('GROSS_PRICE_INVALID');
+    const currency = cell(row, 'currency').toUpperCase();
+    if (!/^[A-Z]{3}$/.test(currency)) reasons.push('CURRENCY_INVALID');
+    const category = cell(row, 'category');
+    if (!category) reasons.push('CATEGORY_MISSING');
+    const availability = cell(row, 'availability');
+    if (!availability) reasons.push('AVAILABILITY_MISSING');
+    const deliveryTime = cell(row, 'delivery_time');
+    if (!deliveryTime) reasons.push('DELIVERY_TIME_MISSING');
+    const imageUrlRaw = cell(row, 'image_url');
+    const imageValidation = imageUrlRaw ? validateSupplierDeeplink(imageUrlRaw) : { valid: false, url: null };
+    if (!imageValidation.valid) reasons.push('IMAGE_URL_INVALID');
+
+    const eanRaw = cell(row, 'ean');
+    const gtinResult = eanRaw ? validateGtin(eanRaw) : { valid: false };
+    const aanRaw = cell(row, 'aan');
+    const hanRaw = cell(row, 'han');
+    const hanPart = canonicalStihlPart(hanRaw);
+    const aanPart = canonicalStihlPart(aanRaw);
+    const partNumber = hanPart || aanPart || null;
+    const partNumberSource = hanPart ? 'HAN' : (aanPart ? 'AAN' : null);
+    if (!eanRaw && !aanRaw && !hanRaw) reasons.push('PRODUCT_IDENTIFIER_MISSING');
+
+    if (reasons.length) {
+      rejectedRows.push({ line, reasons });
+      return;
+    }
+
+    const warnings = [];
+    if (deeplink.reason) warnings.push(deeplink.reason);
+    if (eanRaw && !gtinResult.valid) warnings.push('EAN_INVALID_GTIN');
+    if (hanRaw && !hanPart) warnings.push('HAN_NOT_CANONICAL_11_DIGIT');
+    if (aanRaw && !aanPart) warnings.push('AAN_NOT_CANONICAL_11_DIGIT');
+
+    records.push({
+      supplier_program_id: programId,
+      record_type: 'SUPPLIER_FEED_CANDIDATE',
+      activation_allowed: false,
+      status: 'NEEDS_EVIDENCE',
+      title,
+      description,
+      description_long: cell(row, 'description_long'),
+      manufacturer: cell(row, 'manufacturer'),
+      gross_price: grossPrice,
+      currency,
+      ean: gtinResult.valid ? gtinResult.normalized : null,
+      ean_valid: Boolean(gtinResult.valid),
+      supplier_article_number: aanRaw || null,
+      manufacturer_article_number: hanRaw || null,
+      part_number: partNumber,
+      part_number_source: partNumberSource,
+      part_number_requires_catalog_match: true,
+      category,
+      availability,
+      delivery_time: deliveryTime,
+      image_url: imageValidation.valid ? imageValidation.url : null,
+      supplier_deeplink: deeplink.url,
+      tracking_url: null,
+      // Delivery is never inferred from a shipping-cost column or shop domain.
+      nl_delivery_proven: false,
+      de_delivery_proven: false,
+      activation_gate: 'TWO_GATE_AND_SHIPPING_EVIDENCE_REQUIRED',
+      warnings
+    });
+  });
+
+  return {
+    ok: true,
+    delimiter,
+    headers,
+    mapped_columns: index,
+    records,
+    rejected_rows: rejectedRows,
+    errors: []
+  };
+}
+
+/**
+ * Selects at most `limit` (hard cap 100) exact canonical GSC-priority matches.
+ * These remain candidates only; nothing is activated or written to a store.
+ */
+export function selectPriorityPilotCandidates(records, priorityPartNumbers, options = {}) {
+  const limit = Math.min(Math.max(Number(options.limit) || 100, 1), 100);
+  const priority = [];
+  const seenPriority = new Set();
+  for (const raw of (Array.isArray(priorityPartNumbers) ? priorityPartNumbers : [])) {
+    const pn = canonicalStihlPart(raw);
+    if (!pn || seenPriority.has(pn)) continue;
+    seenPriority.add(pn);
+    priority.push(pn);
+  }
+  const candidatesByPart = new Map();
+  for (const record of (Array.isArray(records) ? records : [])) {
+    if (!record || record.activation_allowed !== false) continue;
+    const pn = canonicalStihlPart(record.part_number);
+    if (!pn || !seenPriority.has(pn)) continue;
+    if (!candidatesByPart.has(pn)) candidatesByPart.set(pn, []);
+    candidatesByPart.get(pn).push({ ...record, pilot_status: 'CANDIDATE_ONLY_NOT_ACTIVE' });
+  }
+  const selected = [];
+  for (const pn of priority) {
+    for (const candidate of (candidatesByPart.get(pn) || [])) {
+      if (selected.length >= limit) break;
+      selected.push(candidate);
+    }
+    if (selected.length >= limit) break;
+  }
+  return {
+    limit,
+    priority_parts_supplied: priority.length,
+    matched_priority_parts: [...candidatesByPart.keys()].length,
+    selected_count: selected.length,
+    activation_allowed: false,
+    candidates: selected
+  };
+}
+
+export class SupplierFeedAdapter {
+  constructor(program, options = {}) {
+    if (!program || typeof program !== 'object') throw new Error('Supplier program is required');
+    this.program = program;
+    this.ownerAuthorizationConfirmed = options.ownerAuthorizationConfirmed === true;
+    this.authorizedFeedUrl = options.authorizedFeedUrl || null;
+    this.deeplinkTemplate = options.deeplinkTemplate || null;
+    this.enabled = program.status === SUPPLIER_PROGRAM_STATUS.ACTIVE_AUTHORIZED
+      && program.active === true
+      && this.ownerAuthorizationConfirmed
+      && Boolean(this.authorizedFeedUrl);
+  }
+
+  getStatus() {
+    return {
+      program_id: this.program.id,
+      network: this.program.network,
+      status: this.program.status,
+      active: this.program.active === true,
+      enabled: this.enabled,
+      owner_authorization_required: this.program.owner_authorization_required !== false,
+      owner_authorization_confirmed: this.ownerAuthorizationConfirmed,
+      authorized_feed_configured: Boolean(this.authorizedFeedUrl),
+      activation_allowed: false
+    };
+  }
+
+  /**
+   * Normalises CSV only when this adapter is enabled. No network request is
+   * made, even when enabled; the caller must supply already authorised bytes.
+   */
+  normalizeCsv(csvText, options = {}) {
+    if (!this.enabled) {
+      return { ok: false, records: [], rejected_rows: [], errors: ['SUPPLIER_ADAPTER_DISABLED'], status: this.getStatus() };
+    }
+    return { ...parseAdcellCsvFeed(csvText, { programId: this.program.id, ...options }), status: this.getStatus() };
+  }
+
+  /**
+   * Creates a tracking URL only for an ACTIVE_AUTHORIZED program with an
+   * explicitly configured template. Never uses a default or guessed template.
+   */
+  buildTrackedLink(rawProductUrl) {
+    if (!this.enabled) return { valid: false, url: null, reason: 'SUPPLIER_ADAPTER_DISABLED' };
+    if (!this.deeplinkTemplate || !this.deeplinkTemplate.includes('{url}')) {
+      return { valid: false, url: null, reason: 'DEEPLINK_TEMPLATE_NOT_CONFIGURED' };
+    }
+    const validated = validateSupplierDeeplink(rawProductUrl);
+    if (!validated.valid) return { valid: false, url: null, reason: validated.reason };
+    const url = this.deeplinkTemplate.replace('{url}', encodeURIComponent(validated.url));
+    return { valid: true, url, reason: null };
+  }
+}
+
+export function getSupplierProgram(programId) {
+  return SUPPLIER_PROGRAMS[programId] || null;
+}
+
+export function listSupplierPrograms() {
+  return Object.values(SUPPLIER_PROGRAMS).map((program) => ({ ...program }));
+}
+
+export function createSupplierAdapter(programId, options = {}) {
+  const program = getSupplierProgram(programId);
+  if (!program) return null;
+  return new SupplierFeedAdapter(program, options);
+}

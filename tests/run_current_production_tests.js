@@ -215,7 +215,10 @@ export const currentProductionSuites = [
   'tests/wave8n_autonomous_growth.test.js',
   'tests/phase113_amazon_continuous_engine.test.js',
   'tests/phase113a_amazon_continuous_admin.test.js',
-  'tests/phase119_amazon_gsc_conversion.test.js'
+  'tests/phase119_amazon_gsc_conversion.test.js',
+  'tests/phase131a_infrastructure_optimization.test.js',
+  'tests/phase131a_supplier_adapter.test.js',
+  'tests/phase131a_machinegarage.test.js'
 ];
 
 export const SUITE_DURATION_HINTS_MS = {
