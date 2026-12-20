@@ -5,6 +5,7 @@
  */
 
 import { renderQrSvg } from '../utils/qrCode.js';
+import { renderSeoMeta } from './SeoMeta.js';
 import { resolveTechnicalFields, buildSeparatedEvidenceStatuses } from '../TechnicalFieldResolver.js';
 import { getPublicEvidenceFactsForModel, buildPublicTechnicalSpecs } from '../publicEvidence.js';
 import { getSafeModelPath, getSafeModelPartsPath, getSafeCategorySlug, getFuelDriveLabel } from '../publicationRules.js';
@@ -194,20 +195,25 @@ export function renderPublicPassportHtml(record, database = {}, baseUrl = 'https
   if (techSpecs.chain_pitch) specItems.push(['Kettingsteek', `${techSpecs.chain_pitch}`]);
   if (techSpecs.battery_system) specItems.push(['Accusysteem', `${techSpecs.battery_system}${techSpecs.voltage_v ? ` (${techSpecs.voltage_v}V)` : ''}`]);
 
+  const passportSeoMeta = renderSeoMeta({
+    title: `STIHL ${modelTitle} — Gedeeld Machinepaspoort | STIHLDecoder`,
+    description: `Bekijk het gedeelde machinepaspoort van STIHL ${modelTitle}: basisspecificaties, onderhoud en compatibele onderdelen. Het serienummer is afgeschermd.`,
+    canonicalUrl: shareCanonicalUrl,
+    robotsContent: 'noindex, nofollow'
+  });
+
   return `<!DOCTYPE html>
 <html lang="nl" class="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <title>STIHL ${escapeHtml(modelTitle)} — Gedeeld Machinepaspoort | STIHLDecoder</title>
-  <link rel="canonical" href="${escapeHtml(shareCanonicalUrl)}">
+  ${passportSeoMeta}
+  <link rel="preload" href="/css/tailwind.css" as="style">
   <link rel="stylesheet" href="/css/tailwind.css">
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans">
+  <a class="skip-link" href="#main-content">Naar de hoofdinhoud</a>
   <header class="border-b border-gray-800 bg-gray-900/90 backdrop-blur sticky top-0 z-40">
-    <div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2">
       <a href="/" class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-lg bg-orange-600 flex items-center justify-center font-black text-lg text-white">S</div>
         <div>
@@ -215,14 +221,14 @@ export function renderPublicPassportHtml(record, database = {}, baseUrl = 'https
           <span class="text-xs text-orange-400">Deelbaar Machinepaspoort</span>
         </div>
       </a>
-      <div class="flex items-center gap-3 text-xs font-bold">
-        <a href="/stihl-paspoort/" class="text-orange-400 hover:underline">📋 Mijn Machinepaspoorten</a>
-        <a href="/" class="text-gray-300 hover:text-white">← Decoder</a>
-      </div>
+      <nav aria-label="Hoofdnavigatie" class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold">
+        <a href="/stihl-paspoort/" class="inline-flex min-h-[44px] items-center text-orange-400 hover:underline">Mijn Machinepaspoorten</a>
+        <a href="/" class="inline-flex min-h-[44px] items-center text-gray-300 hover:text-white">← Decoder</a>
+      </nav>
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-4 py-8 flex-1 w-full space-y-6">
+  <main id="main-content" class="max-w-4xl mx-auto px-4 py-8 flex-1 w-full space-y-6">
     <!-- Top Identity & QR Card -->
     <section class="bg-gray-900 border border-gray-800 rounded-2xl p-6 space-y-5 shadow-xl">
       <div class="flex flex-col md:flex-row justify-between gap-6 items-start">

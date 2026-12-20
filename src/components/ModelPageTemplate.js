@@ -404,6 +404,14 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
     ? renderComparisonValue(comparisonPartner.slug || comparisonPartner.model_name, 'weight_kg', comparisonDatabase, (value) => `${value} kg`)
     : null;
 
+  const confidenceCode = String(verification.displayConfidence || '').toUpperCase();
+  const qualityBadgeClass = confidenceCode === 'HIGH'
+    ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
+    : (confidenceCode === 'MEDIUM'
+      ? 'bg-sky-500/10 text-sky-300 border-sky-500/30'
+      : 'bg-amber-500/10 text-amber-300 border-amber-500/30');
+  const confidenceLabel = ({ HIGH: 'hoog', MEDIUM: 'middel', LOW: 'laag' })[confidenceCode] || (verification.displayConfidence || 'onbekend');
+
   return `<!DOCTYPE html>
 <html lang="nl" class="dark">
 <head>
@@ -413,32 +421,33 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans">
+  <a class="skip-link" href="#main-content">Naar de hoofdinhoud</a>
 
   <!-- Header -->
   <header class="border-b border-gray-800 bg-gray-900/80 backdrop-blur sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-      <a href="/" class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-lg bg-orange-600 flex items-center justify-center font-black text-xl text-white shadow-lg shadow-orange-600/30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <a href="/" class="flex min-w-0 items-center gap-3">
+        <div class="w-10 h-10 shrink-0 rounded-lg bg-orange-600 flex items-center justify-center font-black text-xl text-white shadow-lg shadow-orange-600/30">
           S
         </div>
-        <div>
-          <span class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+        <div class="min-w-0">
+          <span class="text-lg sm:text-xl font-bold tracking-tight text-white flex flex-wrap items-center gap-2">
             STIHL Decoder
-            <span class="text-xs font-mono font-medium px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-400 border border-orange-500/30">Modelgids met bronstatus</span>
+            <span class="hidden sm:inline-flex text-xs font-mono font-medium px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-400 border border-orange-500/30">Modelgids met bronstatus</span>
           </span>
-          <p class="text-xs text-gray-400">Serienummers, Specificaties & Waardebepaling</p>
+          <p class="hidden sm:block text-xs text-gray-400">Serienummers, Specificaties & Waardebepaling</p>
         </div>
       </a>
-      <div class="flex items-center gap-4">
-        ${germanModelPath ? `<a href="${germanModelPath}" hreflang="de-DE" lang="de" class="text-xs text-gray-300 font-bold hover:text-white transition">Deutsch</a>` : ''}
-        <a href="/stihl-paspoort/" class="text-xs text-orange-400 font-bold hover:underline flex items-center gap-1">📋 Mijn machines</a>
-        <a href="/" class="text-xs text-gray-400 font-bold hover:text-white transition">← Terug naar Zoeken</a>
-      </div>
+      <nav aria-label="Hoofdnavigatie" class="flex w-full flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:w-auto sm:justify-end">
+        ${germanModelPath ? `<a href="${germanModelPath}" hreflang="de-DE" lang="de" class="inline-flex min-h-[44px] items-center text-gray-300 font-bold hover:text-white transition">Deutsch</a>` : ''}
+        <a href="/stihl-paspoort/" class="inline-flex min-h-[44px] items-center text-orange-400 font-bold hover:underline">Mijn machines</a>
+        <a href="/" class="inline-flex min-h-[44px] items-center text-gray-400 font-bold hover:text-white transition">← Terug naar Zoeken</a>
+      </nav>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="max-w-4xl mx-auto px-4 py-6 flex-1 w-full space-y-8">
+  <main id="main-content" class="max-w-4xl mx-auto px-4 py-6 flex-1 w-full space-y-8">
 
     <!-- Breadcrumbs -->
     ${breadcrumbsHtml}
@@ -449,9 +458,9 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
         ${categorySlug ? `<a href="/${categorySlug}/" class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-orange-500/20 text-orange-400 border border-orange-500/30 hover:underline">
           STIHL ${model.category || 'Modelgids'} Categorie
         </a>` : `<span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-gray-800 text-gray-300 border border-gray-700">Categorie: UNKNOWN</span>`}
-        <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
+        <span class="px-2.5 py-1 rounded-full text-xs font-bold border ${qualityBadgeClass} flex items-center gap-1">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-          Data Kwaliteit: ${verification.displayConfidence} (${verification.badgeLabel})
+          Datakwaliteit: ${confidenceLabel} (${verification.badgeLabel})
         </span>
         <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-500/10 text-blue-400 border border-blue-500/30">
           Bronstatus: ${publicSummary.display_fact_count > 0 ? publicSummary.summaryLabel : verification.sourceLabel}
