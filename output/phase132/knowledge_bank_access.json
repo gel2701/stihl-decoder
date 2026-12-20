@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-12-20T22:44:25.847Z",
+  "access": "READY_VIA_GITHUB_INTEGRATION",
+  "cloud_repository": "gel2701/stihl-knowledge-bank-derived",
+  "visibility": "private",
+  "branch": "main",
+  "commit": "d042beb0ec04a4ded2bb38bc551706d41735aa2f",
+  "manifest_generated_at": "2026-12-12T23:19:28.107Z",
+  "import_version": "wave8j-knowledge-v2",
+  "portable_cloud_bundle": true,
+  "requested_source_files": 15,
+  "found_source_files": 15,
+  "derived_artifacts": [
+    {
+      "relative_path": "extracted-evidence/part_evidence.jsonl",
+      "size_bytes": 3117172,
+      "sha256": "06d1ea83f3ba5b2aa5e684ffb1236e73418d19cb1e9f30743bddaf1096494815",
+      "record_count": 4749
+    },
+    {
+      "relative_path": "extracted-evidence/model_technical_facts.jsonl",
+      "size_bytes": 3398950,
+      "sha256": "268cb5121b44f087bf31c85d77eb8ddfd5cef74f5a583a4330b81c28f9c03866",
+      "record_count": 5640
+    },
+    {
+      "relative_path": "extracted-evidence/extraction_report.json",
+      "size_bytes": 22392,
+      "sha256": "beb7c41a5db3b2e8f2c9d7b15161ce2a00f3006ebe53fa9329261542d9d48db1"
+    },
+    {
+      "relative_path": "reports/KNOWLEDGE_BANK_REPORT.md",
+      "size_bytes": 2262,
+      "sha256": "1faa87c1299d98c2682ae6ddcaa39f7624daf1af92b8dd7a29c62075861fe975"
+    }
+  ],
+  "part_evidence": {
+    "records": 4749,
+    "unique_parts": 1109,
+    "fact_types": {
+      "OEM_PART_NUMBER": 4107,
+      "MODEL_COMPATIBILITY": 642
+    },
+    "proof_status": {
+      "UNVERIFIED_SOURCE_FACT": 3029,
+      "DOCUMENTARY_CORROBORATION": 1720
+    }
+  },
+  "model_technical_facts_records": 5640,
+  "workstation_path_not_mounted": "C:\\Users\\GelliusSnippe\\.agents\\stihl-knowledge-bank",
+  "originals_not_in_bundle": true,
+  "raw_bundle_committed": false
+}
