@@ -1,0 +1,168 @@
+{
+  "part_number": "11453500812",
+  "phase128_rank": 241,
+  "phase128_rationale": "MS 201 tank housing; repair demand; no direct buy option",
+  "missing_delivery_countries": [
+    "NL",
+    "DE"
+  ],
+  "planned_at": "2026-12-20T01:07:01.738Z",
+  "plan": [
+    "1145 350 0812"
+  ],
+  "marketplaces": {
+    "EBAY_NL:NL": {
+      "planned_queries": [
+        {
+          "query": "1145 350 0812",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-20T01:07:01.738Z",
+          "completed_at": "2026-12-20T01:07:02.662Z"
+        }
+      ],
+      "answered_queries": [
+        "1145 350 0812"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-20T01:07:01.738Z"
+    },
+    "EBAY_NL:DE": {
+      "planned_queries": [
+        {
+          "query": "1145 350 0812",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-20T01:07:02.662Z",
+          "completed_at": "2026-12-20T01:07:03.750Z"
+        }
+      ],
+      "answered_queries": [
+        "1145 350 0812"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 2,
+      "client_passed": 2,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-20T01:07:02.662Z"
+    },
+    "EBAY_DE:DE": {
+      "planned_queries": [
+        {
+          "query": "1145 350 0812",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-20T01:07:03.750Z",
+          "completed_at": "2026-12-20T01:07:04.679Z"
+        }
+      ],
+      "answered_queries": [
+        "1145 350 0812"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-20T01:07:03.750Z"
+    },
+    "EBAY_DE:NL": {
+      "planned_queries": [
+        {
+          "query": "1145 350 0812",
+          "status": "DONE",
+          "attempts": 1,
+          "last_attempt_at": "2026-12-20T01:07:04.679Z",
+          "completed_at": "2026-12-20T01:07:05.635Z"
+        }
+      ],
+      "answered_queries": [
+        "1145 350 0812"
+      ],
+      "open_queries": 0,
+      "api_calls": 1,
+      "raw_results": 0,
+      "client_passed": 0,
+      "client_rejected": 0,
+      "client_rejection_reasons": {},
+      "rejected_items": [],
+      "items_seen": 0,
+      "errors": [],
+      "last_error": null,
+      "last_attempt_at": "2026-12-20T01:07:04.679Z"
+    }
+  },
+  "candidates": {
+    "active": [],
+    "review": [],
+    "rejected": [
+      {
+        "part_number": "11453500812",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|318470879332|0",
+        "title": "TRW BREMSBELÄGE HINTERACHSE passend für MITSUBISHI OUTLANDER",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "PART_NUMBER_MISMATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      },
+      {
+        "part_number": "11453500812",
+        "marketplace": "EBAY_NL",
+        "vendor": "ALL",
+        "item_id": "v1|227369545472|0",
+        "title": "Genuine Stihl 4140 190 4009 Rewind Starter FS38 FS55 KM55 FC55 HL45",
+        "mpn": "",
+        "reason": "validation_failed",
+        "primary_reason": "CONFLICTING_TITLE_PART_NUMBER",
+        "reason_codes": [
+          "CONFLICTING_TITLE_PART_NUMBER",
+          "CONTRADICTORY_MATCH",
+          "PART_NUMBER_MISMATCH"
+        ],
+        "match_type": "CONTRADICTORY_MATCH",
+        "status": "REJECTED"
+      }
+    ]
+  },
+  "complete": true,
+  "decision": "REJECT",
+  "mode": "exact",
+  "status": "COMPLETED_LIVE",
+  "quota_remaining_at_plan": 4590,
+  "quota_reset": "2026-12-20T08:00:00.000Z",
+  "updated_at": "2026-12-20T01:07:05.635Z",
+  "phase128_live": {
+    "timestamp": "2026-12-20T01:07:05.635Z",
+    "api_calls_this_attempt": 4,
+    "search_calls": 4,
+    "get_item_calls": 0,
+    "raw_results": 4,
+    "errors": []
+  }
+}
