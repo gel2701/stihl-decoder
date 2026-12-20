@@ -51,7 +51,12 @@ export function renderSeoMeta({
   const canonical = canonicalUrl || 'https://www.stihldecoder.nl/';
   const jsonLdBlocks = (Array.isArray(jsonLdData) ? jsonLdData : [jsonLdData])
     .filter((data) => data !== null && data !== undefined)
-    .map((data) => `<script type="application/ld+json">${JSON.stringify(data, null, 2)}</script>`)
+    .map((data) => {
+      const serialized = data?.['@type'] === 'Dataset'
+        ? JSON.stringify(data)
+        : JSON.stringify(data, null, 2);
+      return `<script type="application/ld+json">${serialized}</script>`;
+    })
     .join('\n    ');
 
   return `
