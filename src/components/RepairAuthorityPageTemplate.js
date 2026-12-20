@@ -446,6 +446,7 @@ export function renderRepairAuthorityPageHtml({ entry, database = {}, locale = '
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans">
+  <a class="skip-link" href="#main-content">Naar de hoofdinhoud</a>
   <header class="border-b border-gray-800 bg-gray-900/80 backdrop-blur sticky top-0 z-50">
     <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <a href="/" class="flex items-center gap-3">
@@ -465,7 +466,7 @@ export function renderRepairAuthorityPageHtml({ entry, database = {}, locale = '
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 py-6 flex-1 w-full space-y-6">
+  <main id="main-content" class="max-w-5xl mx-auto px-4 py-6 flex-1 w-full space-y-6">
     ${mainBody}
   </main>
 

@@ -227,6 +227,7 @@ export function renderInternalQualityDashboardHtml(report, baseUrl = 'https://ww
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans antialiased">
+  <a class="skip-link" href="#main-content">Naar de hoofdinhoud</a>
   <header class="bg-gray-900 border-b border-gray-800/80 sticky top-0 z-40 backdrop-blur-md bg-opacity-90">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex justify-between items-center">
       <div class="flex items-center gap-3">
@@ -244,7 +245,7 @@ export function renderInternalQualityDashboardHtml(report, baseUrl = 'https://ww
     </div>
   </header>
 
-  <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-8">
+  <main id="main-content" class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-8">
     <div class="bg-gradient-to-r from-purple-950/40 via-gray-900 to-gray-900 p-6 rounded-2xl border border-purple-500/30">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>

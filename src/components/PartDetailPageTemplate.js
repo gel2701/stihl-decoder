@@ -4,7 +4,9 @@
  */
 
 import { renderBreadcrumbsHtml } from './Breadcrumbs.js';
+import { renderSeoMeta } from './SeoMeta.js';
 import { renderAffiliateLink } from './AffiliateLink.js';
+import { getDePartPath, isDeIndexApproved } from '../i18n/dePublication.js';
 import { PRIMARY_ORIGIN } from '../config.js';
 import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
 import { PartNormalizer } from '../parts/PartNormalizer.js';
@@ -51,6 +53,27 @@ function quoteJsValue(value) {
   return `'${String(value).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
 }
 
+function truncateAtWord(text, maxLength) {
+  const value = String(text || '').replace(/\s+/g, ' ').trim();
+  if (value.length <= maxLength) return value;
+  const sliced = value.slice(0, maxLength - 1);
+  const cut = sliced.includes(' ') ? sliced.replace(/\s+\S*$/, '') : sliced;
+  return `${cut.replace(/[.,;:\-—]+$/, '').trimEnd()}…`;
+}
+
+function buildPartSeoTitle(formattedPartNo, displayPartName, isIndexable) {
+  const suffix = ' | STIHLDecoder';
+  if (isIndexable) {
+    const prefix = `STIHL ${formattedPartNo} `;
+    const tail = ' — Geschikte Modellen';
+    const nameBudget = Math.max(1, 65 - suffix.length - tail.length - prefix.length);
+    return `${prefix}${truncateAtWord(displayPartName, nameBudget)}${tail}${suffix}`;
+  }
+  const lead = `STIHL ${formattedPartNo} — ${displayPartName}`;
+  if (lead.length + suffix.length <= 65) return `${lead}${suffix}`;
+  return `${truncateAtWord(lead, 65 - suffix.length)}${suffix}`;
+}
+
 export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = null, baseUrl = PRIMARY_ORIGIN) {
   let resolved = null;
   if (rawPartNumberOrResolved && typeof rawPartNumberOrResolved === 'object') {
@@ -78,55 +101,42 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
   const breadcrumbsHtml = renderBreadcrumbsHtml(breadcrumbs);
 
   if (!resolved || (!resolved.part_name && resolved.fitment_count === 0)) {
+    const missingPartJsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Onderdeelnummers', item: `${baseUrl}/onderdeelnummer/` },
+        { '@type': 'ListItem', position: 3, name: `STIHL ${formattedPartNo}`, item: canonicalUrl }
+      ]
+    };
+    const missingPartSeo = renderSeoMeta({
+      title: `STIHL ${formattedPartNo} Onderdeel | STIHLDecoder`,
+      description: `Onderdeelnummer ${formattedPartNo} is niet gevonden in de canonieke STIHL-onderdelencatalogus. Controleer het nummer of zoek via de decoder.`,
+      canonicalUrl,
+      robotsContent: 'noindex, follow',
+      jsonLdData: missingPartJsonLd
+    });
     return `<!DOCTYPE html>
 <html lang="nl" class="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>STIHL ${formattedPartNo} Onderdeel | STIHLDecoder</title>
-  <link rel="canonical" href="${canonicalUrl}">
-  <meta name="robots" content="noindex, follow">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "${baseUrl}/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Onderdeelnummers",
-        "item": "${baseUrl}/onderdeelnummer/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "STIHL ${formattedPartNo}",
-        "item": "${canonicalUrl}"
-      }
-    ]
-  }
-  </script>
+  ${missingPartSeo}
   <link rel="preload" href="/css/tailwind.css" as="style">
   <link rel="stylesheet" href="/css/tailwind.css">
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans">
+  <a class="skip-link" href="#main-content">Naar de hoofdinhoud</a>
   <header class="border-b border-gray-800 bg-gray-900/80 p-4">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
       <a href="/" class="text-xl font-bold text-white flex items-center gap-2">
-        <span class="w-8 h-8 rounded bg-orange-600 flex items-center justify-center font-black">S</span>
+        <span class="w-8 h-8 shrink-0 rounded bg-orange-600 flex items-center justify-center font-black">S</span>
         STIHL Decoder
       </a>
-      <a href="/onderdeelnummer/" class="text-xs text-orange-400 font-bold hover:underline">← Alle Onderdeelnummers</a>
+      <a href="/onderdeelnummer/" class="inline-flex min-h-[44px] items-center text-xs text-orange-400 font-bold hover:underline">← Alle Onderdeelnummers</a>
     </div>
   </header>
-  <main class="max-w-4xl mx-auto px-4 py-12 flex-1 w-full space-y-6 text-center">
+  <main id="main-content" class="max-w-4xl mx-auto px-4 py-12 flex-1 w-full space-y-6 text-center">
     <div class="bg-gray-900 border border-gray-800 rounded-2xl p-8 space-y-4 max-w-xl mx-auto">
       <div class="p-3 bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded-full w-12 h-12 flex items-center justify-center mx-auto text-xl font-bold">!</div>
       <h1 class="text-2xl font-extrabold text-white">Onderdeelnummer ${formattedPartNo}</h1>
@@ -161,13 +171,10 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
     ? resolved.technical_profile.canonical_sections[0]
     : null;
   const waveIdentifier = indexEntry?.wave_identifier || (isIndexable ? 'indexed' : 'noindex');
-  const fullIndexTitle = `STIHL ${formattedPartNo} ${displayPartName} — Geschikte Modellen | STIHLDecoder`;
-  const pageTitle = isIndexable
-    ? (fullIndexTitle.length <= 80 ? fullIndexTitle : `STIHL ${formattedPartNo} ${displayPartName} | STIHLDecoder`)
-    : `STIHL ${formattedPartNo} — ${displayPartName} | Compatibiliteit & Onderdeelgids`;
-  const metaDescription = isIndexable
+  const pageTitle = buildPartSeoTitle(formattedPartNo, displayPartName, isIndexable);
+  const metaDescription = truncateAtWord(isIndexable
     ? `Bekijk op welke STIHL machines onderdeel ${formattedPartNo} (${displayPartName.toLowerCase()}) voorkomt (${compatibleModels.length} modellen${primarySectionContext ? `, sectie ${primarySectionContext}` : ''}), met bekende uitvoeringen, montageposities en compatibiliteitsinformatie.`
-    : `STIHL onderdeelnummer ${formattedPartNo} (${displayPartName}). Bekijk geschikte modellen, montagelocatie en diagramposities.`;
+    : `STIHL onderdeelnummer ${formattedPartNo} (${displayPartName}). Bekijk geschikte modellen, montagelocatie en diagramposities.`, 155);
 
   const suppliedOffers = (rawPartNumberOrResolved && typeof rawPartNumberOrResolved === 'object' && Array.isArray(rawPartNumberOrResolved.offers))
     ? rawPartNumberOrResolved.offers
@@ -339,99 +346,87 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
     }
   }
 
+  const partJsonLdData = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Onderdeelnummers', item: `${baseUrl}/onderdeelnummer/` },
+        { '@type': 'ListItem', position: 3, name: `STIHL ${formattedPartNo}`, item: canonicalUrl }
+      ]
+    }
+  ];
+  if (isIndexable) {
+    partJsonLdData.push({
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: `STIHL ${formattedPartNo} ${displayPartName}`,
+      mpn: formattedPartNo,
+      sku: resolved?.part_number || rawPartNumber,
+      brand: { '@type': 'Brand', name: 'STIHL' },
+      description: metaDescription,
+      category: 'Tuin- en bosbouwmachine onderdelen'
+    });
+    if (partFaqs.length > 0) {
+      partJsonLdData.push({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: partFaqs.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: { '@type': 'Answer', text: item.answer }
+        }))
+      });
+    }
+  }
+  const partAlternates = isDeIndexApproved()
+    ? { 'nl-NL': `/onderdeelnummer/${resolved.part_number}/`, 'de-DE': getDePartPath(resolved.part_number) }
+    : null;
+  const partSeoMeta = renderSeoMeta({
+    title: pageTitle,
+    description: metaDescription,
+    canonicalUrl,
+    robotsContent,
+    alternates: partAlternates,
+    jsonLdData: partJsonLdData
+  });
+
   return `<!DOCTYPE html>
 <html lang="nl" class="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>${pageTitle}</title>
-  <meta name="description" content="${metaDescription}">
-  <link rel="canonical" href="${canonicalUrl}">
-  <meta name="robots" content="${robotsContent}">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "${baseUrl}/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Onderdeelnummers",
-        "item": "${baseUrl}/onderdeelnummer/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "STIHL ${formattedPartNo}",
-        "item": "${canonicalUrl}"
-      }
-    ]
-  }
-  </script>
-  ${isIndexable ? `
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "STIHL ${formattedPartNo} ${displayPartName}",
-    "mpn": "${formattedPartNo}",
-    "sku": "${resolved?.part_number || rawPartNumber}",
-    "brand": {
-      "@type": "Brand",
-      "name": "STIHL"
-    },
-    "description": ${JSON.stringify(metaDescription)},
-    "category": "Tuin- en bosbouwmachine onderdelen"
-  }
-  </script>
-  ${partFaqs.length > 0 ? `<script type="application/ld+json">
-${JSON.stringify({
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: partFaqs.map((item) => ({
-    '@type': 'Question',
-    name: item.question,
-    acceptedAnswer: { '@type': 'Answer', text: item.answer }
-  }))
-}, null, 2)}
-  </script>` : ''}
-  ` : ''}
+  ${partSeoMeta}
   <link rel="preload" href="/css/tailwind.css" as="style">
   <link rel="stylesheet" href="/css/tailwind.css">
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans">
+  <a class="skip-link" href="#main-content">Naar de hoofdinhoud</a>
   <header class="border-b border-gray-800 bg-gray-900/80 backdrop-blur sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
       <a href="/" class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-lg bg-orange-600 flex items-center justify-center font-black text-xl text-white shadow-lg shadow-orange-600/30">
+        <div class="w-10 h-10 shrink-0 rounded-lg bg-orange-600 flex items-center justify-center font-black text-xl text-white shadow-lg shadow-orange-600/30">
           S
         </div>
         <div>
-          <span class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+          <span class="text-lg sm:text-xl font-bold tracking-tight text-white flex items-center gap-2">
             STIHL Decoder
           </span>
           <span class="text-2xs text-gray-400 block -mt-1 font-mono">Onderdeel Details</span>
         </div>
       </a>
-      <div class="flex items-center gap-3 text-xs">
-        <a href="/onderdelen/" class="text-gray-300 hover:text-white transition hidden sm:inline">
+      <nav aria-label="Hoofdnavigatie" class="flex w-full flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:w-auto sm:justify-end">
+        <a href="/onderdelen/" class="hidden sm:inline-flex min-h-[44px] items-center text-gray-300 hover:text-white transition">
           Onderdelen Zoeker
         </a>
-        <a href="/onderdeelnummer/" class="text-orange-400 font-bold hover:underline">
+        <a href="/onderdeelnummer/" class="inline-flex min-h-[44px] items-center text-orange-400 font-bold hover:underline">
           ← Alle Onderdeelnummers
         </a>
-      </div>
+      </nav>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 py-8 flex-1 w-full space-y-8">
+  <main id="main-content" class="max-w-5xl mx-auto px-4 py-8 flex-1 w-full space-y-8">
     ${breadcrumbsHtml}
 
     <header class="space-y-3 border-b border-gray-800 pb-6">
@@ -522,10 +517,10 @@ ${supersessionHtml}
     <!-- Commercial Offers Section ("${sectionTitle}") -->
     <section class="bg-gray-900 border border-gray-800 rounded-2xl p-5 sm:p-6 space-y-4 text-xs" aria-labelledby="${sectionId}">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-800/80 pb-3">
-        <h2 id="${sectionId}" class="text-base font-bold text-white flex items-center gap-2">
-          <span>${sectionTitle}</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <h2 id="${sectionId}" class="text-base font-bold text-white">${sectionTitle}</h2>
           <span class="text-2xs font-mono text-orange-400 bg-orange-500/10 px-2.5 py-0.5 rounded border border-orange-500/20">${sectionPill}</span>
-        </h2>
+        </div>
         <span class="text-3xs text-gray-500">Transparante affiliate-verwijzingen</span>
       </div>
       <p class="text-xs text-gray-400 leading-relaxed">

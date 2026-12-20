@@ -103,3 +103,5 @@ Elke release noteert: PR-nummer, head-SHA vóór merge, squash-SHA op `main`,
 uitkomst van de productiecontrole en de eerstvolgende PR die `HEAD` wordt.
 
 - 2026-12-19 00:49Z — PR #447 (Affiliate click recovery), head `97a6bb5476101caa9123bd4e9a32b9172cd3e58b`, squash `aced3a04c9a62469b19e94ded69e1f5ed16807e2`; CI 10/10 groen; productiecontrole na Render-deploy loopt.
+- 2026-12-20 01:39Z — PR #451 (Site-audit: responsive UI, toegankelijkheid, SEO), head `f1312211e47362b9acbe45cb94df6c7728eb65e0`, squash `428b49687685f9b446d0f783f31f7fef7cbfba67`; CI 10/10 groen; productie `428b4968` (deploy 01:39:33Z) 22/23 controles groen; `/og-image.png` gaf 404 en is hersteld in PR #453 (eerstvolgende HEAD).
+- 2026-12-20 01:51Z — PR #453 (og-image als publiek rootbestand), head `03b00913598cc5cef2fcad0468f4e05a568a5699`, squash `bb53cd43a8a5be7a4c640b3c0e81b19d288acd23`; CI 10/10 groen; productie `bb53cd43` (deploy 01:51:17Z) 23/23 eigen controles groen en `de4_production_verification` 62/62 met `DE_INDEX_APPROVED=true`; geen volgende open PR.
