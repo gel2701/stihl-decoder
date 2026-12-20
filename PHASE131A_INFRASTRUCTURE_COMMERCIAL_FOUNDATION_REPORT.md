@@ -3,7 +3,7 @@
 Datum: 2026-12-20 (UTC)
 Branch: `freebuff/phase131a-infra-commercial`
 Basis: `fb0afea3868aaad2581beac6ecd41d82f9347ae4` (`main`, PR #464)
-Status: lokaal geïmplementeerd en gericht getest; releasecontrole volgt via PR/CI/Render.
+Status: **afgerond en gemerged; productie gevalideerd** — PR #466, head `db45d2df3b85578091f2df2d172a05ace7d7a7da`, squash `df66c39abcc64bdb9874734738eb50731b6615c7`, CI 10/10 groen (run `50693300819`), gemerged 2026-12-20 23:18:37Z, Render-deploy waargenomen 23:20:20Z.
 
 ## 1. Samenvatting
 
@@ -16,6 +16,9 @@ Phase 131A verlaagt de repository- en geheugendruk, versnelt de canonieke SQLite
 | Getrackte bestanden | 9.073 | 9.091 | +18 |
 | Getrackte omvang | 994,96 MB | 816,77 MB | −178,19 MB (−17,9%) |
 | `output/` (getrackt) | 548,28 MB / 6.511 bestanden | 395,94 MB / 6.518 bestanden | −152,34 MB (−27,8%) |
+| Release `main` inclusief gelijktijdige Phase 132 (`df66c39a`) | 9.073 bestanden / 994,96 MB | 10.128 bestanden / 823,96 MB | −171,00 MB (−17,2%) |
+
+De eerste na-kolom is de geïsoleerde Phase 131A-delta bovenop `fb0afea3` (`repository_inventory.json`). Tijdens de release is `main` bijgewerkt met Phase 132 (PR #465, 1.037 extra bestanden / 7,07 MB); de definitieve release-inventaris staat in `output/phase131a/repository_inventory_release.json` (10.128 bestanden / 823,96 MB; output 403,01 MB). Ook na die samenvoeging blijft de repository 171,00 MB kleiner dan de nulmeting.
 
 - Volledige inventaris en classificatie: `output/phase131a/repository_inventory.json` (productie-kritisch 811 bestanden / 115,43 MB; bewijsregistratie 1.355 / 284,14 MB; testfixture 382 / 4,56 MB; historisch archief 142 / 27,23 MB; reproduceerbare onderzoeksoutput 6.401 / 385,41 MB).
 - 117 onderzoeksbestanden (190,55 MB) zijn gearchiveerd als gzip (12,07 MB; −178,47 MB, 93,7% kleiner). Elke entry heeft SHA-256, oorspronkelijke en gearchiveerde grootte; originelen zijn verwijderd en reproduceerbaar te herstellen met `node scripts/phase131a_research_archive.mjs --restore --file=<pad>`.
@@ -104,16 +107,24 @@ Productiebaseline vóór release (`output/phase131a/production_before.json`, 202
 
 De wijzigingen zijn read-only op affiliate- en SEO-data; de nieuwe lazy/streaming-laag is met pariteitstests en bestaande dual-market/DE-tests gecontroleerd. De definitieve productiecontrole na deploy vergelijkt dezelfde tellers en wordt in de release-registratie vastgelegd.
 
-## 8. Tests en validatie
+## 8. Productieverificatie na release
+
+- Productie `/api/version`: commit `df66c39abcc64bdb9874734738eb50731b6615c7`, environment `production`, database `connected: true`, `persistent: true`, `analytics_schema_ready: true`, schema 4.
+- Catalogus/SEO-pariteit: 507 modellen, 18.480 onderdelen, 181.394 fitments en 3.843 indexeerbare SEO-onderdelen ongewijzigd.
+- Aanbiedingen: 18.156 ACTIVE (Amazon 3.600: NL 1.638 / DE 1.962; eBay 14.556 ACTIVE / 6.686 onderdelen) en 8.022 unieke koopbare onderdelen (NL 7.670, DE 4.129; overlap 3.777; alleen NL 3.893; alleen DE 352). Ten opzichte van de 22:56-baseline is eBay +14 ACTIVE door de gelijktijdige Phase 132 op `main`; Phase 131A wijzigt geen affiliate- of SEO-data. Buyable, NL/DE, Amazon en indexeerbaarheid zijn exact gelijk.
+- Routes: `/`, `/database-monitor/`, `/onderdeelnummer/`, `/onderdeelnummer/00006421239/`, `/de/`, `/de/ersatzteil/00006421239/`, `/stihl-paspoort/`, `/de/maschinenpass/` en `/de/meine-maschinen/` geven HTTP 200; CSP is afdwingend aanwezig en Report-Only ontbreekt. `/mijn-machines/` blijft HTTP 404 zoals vooraf vastgesteld (geen nieuwe route).
+- Redirects: `http://www.stihldecoder.nl/` en `https://stihldecoder.nl/` gaan in 1 hop naar `https://www.stihldecoder.nl/`; `http://stihldecoder.nl/` blijft 2 hops (edge → https apex → www), bestaande eigenaar/edge-blokkade.
+- `DE_INDEX_APPROVED=true node scripts/de4_production_verification.mjs`: **62/62 geslaagd**; `DE_INDEX_APPROVED=true node scripts/de3_launch_readiness.mjs`: **exit 0** met alle controles PASS. Bewijs: `output/phase131a/production_before.json` en `output/phase131a/production_after.json`.
+
+## 9. Tests en validatie
 
 - Nieuwe tests: `tests/phase131a_infrastructure_optimization.test.js` (4/4), `tests/phase131a_supplier_adapter.test.js` (6/6), `tests/phase131a_machinegarage.test.js` (2/2), toegevoegd aan `tests/run_current_production_tests.js`.
 - `npm run test:gate` 7/7 groen; `git diff --check` en `node --check` op alle gewijzigde bestanden groen.
 - Gericht groen: `de_international_parity`, `phase97_ebay_store_refresh`, `phase109a_memory_and_resilience` 5/5, `phase80_affiliate_activation` 12/12 (met `env -u EBAY_MARKETPLACE_ID`), `phase80_1_activation_pipeline` 8/8, `de4_german_production_launch`, `dual_market_expansion` 6/6, `phase104b_gsc_activation` en `phase109_ebay_expansion` 4/4, en de drie nieuwe Phase 131A-suites (12/12).
+- GitHub Actions CI op de uiteindelijke head `db45d2df`: **10/10 groen** (quality-gate, browser-e2e, trust-audit, 6 contract-shards en node-contract-tests; run `50693300819`). De eerdere CI-run `50692690561` op `835c663e` was eveneens 10/10 groen.
 - `phase80_affiliate_activation.test.js` faalt lokaal alleen door de sandbox-env `EBAY_MARKETPLACE_ID=EBAY_NL` (test verwacht default `EBAY_DE`); met `env -u EBAY_MARKETPLACE_ID` is deze 12/12 groen. Niet aan Phase 131A gerelateerd.
-- `wave10a_autonomous_commercial_growth.test.js` §2 faalt lokaal op een datumgevoelige cron-guardfixture (2026-12-14) zonder relatie met Phase 131A; CI bepaalt de definitieve status.
-- Playwright lokaal niet uitgevoerd wegens ontbrekende `libglib-2.0.so.0`; browser-e2e draait in CI.
 
-## 9. Resterende blokkades en eigenaarstoestemming
+## 10. Resterende blokkades en eigenaarstoestemming
 
 1. ADCELL 12457 is beëindigd; een nieuw contract via AWIN vereist eigenaarstoestemming en publisher-accounttoegang.
 2. Geen geautoriseerde productfeed/export van Simon Profi-Technik; kolommapping HAN/AAN/EAN en actualiteit niet te verifiëren.
@@ -121,3 +132,4 @@ De wijzigingen zijn read-only op affiliate- en SEO-data; de nieuwe lazy/streamin
 4. Machinegarage: UX-integratie en optionele NL-ingang `/mijn-machines/` wachten op eigenaar/SEO-besluit; e-mailherinneringen wachten op aparte privacy- en eigenaarstoestemming (geen commerciële mailing).
 5. Bestaande blokkades blijven: geen Amazon Creators API-referenties, geen SiteStripe-batch, geen leveranciersfeed, geen Render-beheer/edge-toegang, Render-dispatcher uit (`EBAY_DAILY_DISPATCH_ENABLED`/token ontbreken), officiële Amazon/eBay/GSC-rapportagedata niet beschikbaar.
 6. Koude eerste monitorcall en `/de/` zijn in de lokale nametingen niet sneller dan de basis; vervolgoptimalisatie van de streaming parser en route-cache verdient aandacht na productiemeting.
+7. `http://stihldecoder.nl/` blijft een 2-hop-redirect; dit vereist een Render/Cloudflare-edge-regel en blijft de enige redirectblokkade.
