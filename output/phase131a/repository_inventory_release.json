@@ -1,0 +1,3829 @@
+{
+  "schema_version": "phase131a-repository-inventory-v1",
+  "generated_at": "2026-12-20T23:22:24.010Z",
+  "branch": "freebuff/phase131a-docs-registration",
+  "head": "df66c39abcc64bdb9874734738eb50731b6615c7",
+  "tracked_files": 10128,
+  "existing_tracked_files": 10128,
+  "total_bytes": 863988338,
+  "total_mb": 823.96,
+  "categories": {
+    "evidence-registration": {
+      "files": 1355,
+      "bytes": 297945084,
+      "mb": 284.14
+    },
+    "production-critical": {
+      "files": 815,
+      "bytes": 121168576,
+      "mb": 115.56
+    },
+    "historical-archive": {
+      "files": 142,
+      "bytes": 28553878,
+      "mb": 27.23
+    },
+    "reproducible-research-output": {
+      "files": 7434,
+      "bytes": 411538679,
+      "mb": 392.47
+    },
+    "test-fixture": {
+      "files": 382,
+      "bytes": 4782121,
+      "mb": 4.56
+    }
+  },
+  "groups": {
+    "output": {
+      "files": 7551,
+      "bytes": 422584787,
+      "mb": 403.01
+    },
+    "data/import_batches": {
+      "files": 122,
+      "bytes": 90550410,
+      "mb": 86.36
+    },
+    "data/affiliate": {
+      "files": 95,
+      "bytes": 89200246,
+      "mb": 85.07
+    },
+    "data/candidate_evidence": {
+      "files": 74,
+      "bytes": 48745972,
+      "mb": 46.49
+    },
+    "data/sources": {
+      "files": 1,
+      "bytes": 17319826,
+      "mb": 16.52
+    },
+    "data/phase35c2_conflict_clusters.json": {
+      "files": 1,
+      "bytes": 16900378,
+      "mb": 16.12
+    },
+    "data/harvest": {
+      "files": 63,
+      "bytes": 16412609,
+      "mb": 15.65
+    },
+    "data/parts": {
+      "files": 17,
+      "bytes": 15536994,
+      "mb": 14.82
+    },
+    "data/batch2_document_registry.json": {
+      "files": 1,
+      "bytes": 12362850,
+      "mb": 11.79
+    },
+    "data/stihl_database.json": {
+      "files": 1,
+      "bytes": 10107727,
+      "mb": 9.64
+    },
+    "scripts": {
+      "files": 529,
+      "bytes": 9793084,
+      "mb": 9.34
+    },
+    "data/official_serial_anchors.json": {
+      "files": 1,
+      "bytes": 8624868,
+      "mb": 8.23
+    },
+    "data/document_registry.json": {
+      "files": 1,
+      "bytes": 7209940,
+      "mb": 6.88
+    },
+    "src": {
+      "files": 243,
+      "bytes": 7027829,
+      "mb": 6.7
+    },
+    "data/document_source_eligible_blocked_fields.json": {
+      "files": 1,
+      "bytes": 6457171,
+      "mb": 6.16
+    },
+    "data/parts_catalog.json": {
+      "files": 1,
+      "bytes": 5900642,
+      "mb": 5.63
+    },
+    "(root)": {
+      "files": 203,
+      "bytes": 5804328,
+      "mb": 5.54
+    },
+    "tests": {
+      "files": 382,
+      "bytes": 4782121,
+      "mb": 4.56
+    },
+    "data/additional_sources_document_registry.json": {
+      "files": 1,
+      "bytes": 4612095,
+      "mb": 4.4
+    },
+    "data/document_model_scope_resolution.json": {
+      "files": 1,
+      "bytes": 3659558,
+      "mb": 3.49
+    },
+    "reports": {
+      "files": 50,
+      "bytes": 3576084,
+      "mb": 3.41
+    },
+    "artifacts": {
+      "files": 24,
+      "bytes": 3190194,
+      "mb": 3.04
+    },
+    "data/verified_technical_specifications_registry.json": {
+      "files": 1,
+      "bytes": 3096214,
+      "mb": 2.95
+    },
+    "data/source_b_0458-737-5521-C.pdf": {
+      "files": 1,
+      "bytes": 3067487,
+      "mb": 2.93
+    },
+    "data/cross_corpus_document_registry_all_sources.json": {
+      "files": 1,
+      "bytes": 2821527,
+      "mb": 2.69
+    },
+    "data/cross_corpus_document_registry.json": {
+      "files": 1,
+      "bytes": 2271364,
+      "mb": 2.17
+    },
+    "data/seo": {
+      "files": 7,
+      "bytes": 2074552,
+      "mb": 1.98
+    },
+    "data/parts_model_configurations.json": {
+      "files": 1,
+      "bytes": 2057550,
+      "mb": 1.96
+    },
+    "data/batch3_pdf_page_index.json": {
+      "files": 1,
+      "bytes": 1994581,
+      "mb": 1.9
+    },
+    "data/phase35c21_integrity_hotfix_report.json": {
+      "files": 1,
+      "bytes": 1637447,
+      "mb": 1.56
+    },
+    "data/public_evidence_facts.json": {
+      "files": 1,
+      "bytes": 1538872,
+      "mb": 1.47
+    },
+    "data/reproducibility": {
+      "files": 2,
+      "bytes": 1467110,
+      "mb": 1.4
+    },
+    "data/serial_imports": {
+      "files": 4,
+      "bytes": 1348916,
+      "mb": 1.29
+    },
+    "data/sparepartsworld_stihl_model_index.json": {
+      "files": 1,
+      "bytes": 1238262,
+      "mb": 1.18
+    },
+    "data/parts_harvest_queue.json": {
+      "files": 1,
+      "bytes": 1215823,
+      "mb": 1.16
+    },
+    "data/additional_sources_source_eligible_blocked_fields.json": {
+      "files": 1,
+      "bytes": 1112968,
+      "mb": 1.06
+    },
+    "data/parts_section_enrichment.json": {
+      "files": 1,
+      "bytes": 1074311,
+      "mb": 1.02
+    },
+    "data/document_review_queue.json": {
+      "files": 1,
+      "bytes": 998916,
+      "mb": 0.95
+    },
+    "data/phase52b_live_harvest_evidence.json": {
+      "files": 1,
+      "bytes": 990051,
+      "mb": 0.94
+    },
+    "data/phase35c3_repair_time_summary.json": {
+      "files": 1,
+      "bytes": 894550,
+      "mb": 0.85
+    },
+    "data/phase35c21_canonical_collision_audit.json": {
+      "files": 1,
+      "bytes": 878357,
+      "mb": 0.84
+    },
+    "data/phase34a_live_validation.json": {
+      "files": 1,
+      "bytes": 874878,
+      "mb": 0.83
+    },
+    "data/model_part_fitment_section_contexts.json": {
+      "files": 1,
+      "bytes": 846633,
+      "mb": 0.81
+    },
+    "data/phase35c3_document_graph.json": {
+      "files": 1,
+      "bytes": 792228,
+      "mb": 0.76
+    },
+    "data/source_content_layer_registry.json": {
+      "files": 1,
+      "bytes": 759600,
+      "mb": 0.72
+    },
+    "data/parts_model_variants.json": {
+      "files": 1,
+      "bytes": 759598,
+      "mb": 0.72
+    },
+    "data/phase35c21_publication_identity_audit.json": {
+      "files": 1,
+      "bytes": 664107,
+      "mb": 0.63
+    },
+    "data/phase35_document_authority_report.json": {
+      "files": 1,
+      "bytes": 567944,
+      "mb": 0.54
+    },
+    "data/phase35c43_public_fact_promotion_audit.json": {
+      "files": 1,
+      "bytes": 564577,
+      "mb": 0.54
+    },
+    "data/phase35c43_fact_candidates.json": {
+      "files": 1,
+      "bytes": 538743,
+      "mb": 0.51
+    },
+    "data/service_kits_registry.json": {
+      "files": 1,
+      "bytes": 525871,
+      "mb": 0.5
+    },
+    "data/phase35c421_archive_inventory.json": {
+      "files": 1,
+      "bytes": 522068,
+      "mb": 0.5
+    },
+    "data/batch2_duplicate_groups.json": {
+      "files": 1,
+      "bytes": 488244,
+      "mb": 0.47
+    },
+    ".agents": {
+      "files": 43,
+      "bytes": 419494,
+      "mb": 0.4
+    },
+    "data/phase35c3_ts_data_records.json": {
+      "files": 1,
+      "bytes": 401864,
+      "mb": 0.38
+    },
+    "data/parts_catalog_baseline_phase83.json": {
+      "files": 1,
+      "bytes": 349820,
+      "mb": 0.33
+    },
+    "data/phase35c42_archive_inventory.json": {
+      "files": 1,
+      "bytes": 349449,
+      "mb": 0.33
+    },
+    "data/phase44c_r2_semantic_reconciliation.json": {
+      "files": 1,
+      "bytes": 319143,
+      "mb": 0.3
+    },
+    "data/phase35c43_document_relation_graph.json": {
+      "files": 1,
+      "bytes": 315289,
+      "mb": 0.3
+    },
+    "data/gsc": {
+      "files": 3,
+      "bytes": 315099,
+      "mb": 0.3
+    },
+    "data/phase44c_r2_candidate_ledger.json": {
+      "files": 1,
+      "bytes": 302865,
+      "mb": 0.29
+    },
+    "data/phase35c31_authenticity_audit.json": {
+      "files": 1,
+      "bytes": 293449,
+      "mb": 0.28
+    },
+    "data/phase35c32_dedup_semantics_audit.json": {
+      "files": 1,
+      "bytes": 289382,
+      "mb": 0.28
+    },
+    "data/phase44c_r3_regression_matrix.json": {
+      "files": 1,
+      "bytes": 248838,
+      "mb": 0.24
+    },
+    "data/phase37c_ui_fact_visibility_proof.json": {
+      "files": 1,
+      "bytes": 209855,
+      "mb": 0.2
+    },
+    "data/phase35c4311_corrected_public_fact_staging.json": {
+      "files": 1,
+      "bytes": 203294,
+      "mb": 0.19
+    },
+    "data/phase44a_br_catalog_analysis.json": {
+      "files": 1,
+      "bytes": 198202,
+      "mb": 0.19
+    },
+    "data/phase35c3_model_document_relations.json": {
+      "files": 1,
+      "bytes": 198071,
+      "mb": 0.19
+    },
+    "data/phase35c431_candidate_reevaluation.json": {
+      "files": 1,
+      "bytes": 194136,
+      "mb": 0.19
+    },
+    "data/phase44c_r2_locale_numeric_audit.json": {
+      "files": 1,
+      "bytes": 189272,
+      "mb": 0.18
+    },
+    "data/phase52b_configuration_fitment_audit.json": {
+      "files": 1,
+      "bytes": 188414,
+      "mb": 0.18
+    },
+    "data/phase35c3_authenticity_recovery.json": {
+      "files": 1,
+      "bytes": 184072,
+      "mb": 0.18
+    },
+    "data/phase35c431_corrected_public_fact_staging.json": {
+      "files": 1,
+      "bytes": 178457,
+      "mb": 0.17
+    },
+    "data/phase35c31_true_dedup_audit.json": {
+      "files": 1,
+      "bytes": 177742,
+      "mb": 0.17
+    },
+    "data/phase44a_vtex_full_catalog.json": {
+      "files": 1,
+      "bytes": 174440,
+      "mb": 0.17
+    },
+    "docs": {
+      "files": 8,
+      "bytes": 172986,
+      "mb": 0.16
+    },
+    "data/serial_recovery_historical_behavior_matrix.json": {
+      "files": 1,
+      "bytes": 164895,
+      "mb": 0.16
+    },
+    "data/phase35c31_model_scope_resolution.json": {
+      "files": 1,
+      "bytes": 163350,
+      "mb": 0.16
+    },
+    "data/phase35c43_document_reconciliation.json": {
+      "files": 1,
+      "bytes": 162321,
+      "mb": 0.15
+    },
+    "data/phase44c_r3_semantic_probe.json": {
+      "files": 1,
+      "bytes": 149289,
+      "mb": 0.14
+    },
+    "data/catalog_coverage_report.json": {
+      "files": 1,
+      "bytes": 148996,
+      "mb": 0.14
+    },
+    "data/extraction_noise_rejections.json": {
+      "files": 1,
+      "bytes": 146169,
+      "mb": 0.14
+    },
+    "data/knowledge_bank_supplemental.json": {
+      "files": 1,
+      "bytes": 145294,
+      "mb": 0.14
+    },
+    "data/phase52b_model_identity_audit.json": {
+      "files": 1,
+      "bytes": 144963,
+      "mb": 0.14
+    },
+    "data/phase35c43_ts_data_recovery_audit.json": {
+      "files": 1,
+      "bytes": 141701,
+      "mb": 0.14
+    },
+    "data/phase35c3_new_vs_registered_documents.json": {
+      "files": 1,
+      "bytes": 134125,
+      "mb": 0.13
+    },
+    "data/phase40b_basic_classification_runtime_parity.json": {
+      "files": 1,
+      "bytes": 125411,
+      "mb": 0.12
+    },
+    "data/phase35c43_source_lineage_graph.json": {
+      "files": 1,
+      "bytes": 124481,
+      "mb": 0.12
+    },
+    "data/phase37a_raw_fact_reproduction_audit.json": {
+      "files": 1,
+      "bytes": 117744,
+      "mb": 0.11
+    },
+    "data/batch3_pdf_document_registry.json": {
+      "files": 1,
+      "bytes": 116382,
+      "mb": 0.11
+    },
+    "data/phase44c_r2_multivalue_audit.json": {
+      "files": 1,
+      "bytes": 110891,
+      "mb": 0.11
+    },
+    "data/phase45c_public_evidence_activation.json": {
+      "files": 1,
+      "bytes": 107362,
+      "mb": 0.1
+    },
+    "data/batch3_native_pdf_extraction_report.json": {
+      "files": 1,
+      "bytes": 106173,
+      "mb": 0.1
+    },
+    "css": {
+      "files": 3,
+      "bytes": 106074,
+      "mb": 0.1
+    },
+    "data/parts_name_overrides.json": {
+      "files": 1,
+      "bytes": 101992,
+      "mb": 0.1
+    },
+    "data/phase35c43_new_public_fact_audit.json": {
+      "files": 1,
+      "bytes": 91497,
+      "mb": 0.09
+    },
+    ".github": {
+      "files": 12,
+      "bytes": 84618,
+      "mb": 0.08
+    },
+    "data/phase35c432_api_validation.json": {
+      "files": 1,
+      "bytes": 79328,
+      "mb": 0.08
+    },
+    "data/stihl_database-20260828-phase33e.json": {
+      "files": 1,
+      "bytes": 76907,
+      "mb": 0.07
+    },
+    "data/phase35c441_safe_extraction_evidence_audit.json": {
+      "files": 1,
+      "bytes": 74924,
+      "mb": 0.07
+    },
+    "data/phase46c_semantic_reconciliation_ledger.json": {
+      "files": 1,
+      "bytes": 73376,
+      "mb": 0.07
+    },
+    "data/parts_glossary_nl.json": {
+      "files": 1,
+      "bytes": 72921,
+      "mb": 0.07
+    },
+    "data/phase44c_r2_unit_audit.json": {
+      "files": 1,
+      "bytes": 72552,
+      "mb": 0.07
+    },
+    "data/official_serial_input_aliases.json": {
+      "files": 1,
+      "bytes": 69333,
+      "mb": 0.07
+    },
+    "data/phase44c_r2_fact_id_crosswalk.json": {
+      "files": 1,
+      "bytes": 69210,
+      "mb": 0.07
+    },
+    "data/phase35c4311_candidate_transition_audit.json": {
+      "files": 1,
+      "bytes": 68905,
+      "mb": 0.07
+    },
+    "data/seo_baseline.json": {
+      "files": 1,
+      "bytes": 66621,
+      "mb": 0.06
+    },
+    "data/phase44c_r2_blocked_candidates.json": {
+      "files": 1,
+      "bytes": 66288,
+      "mb": 0.06
+    },
+    "data/phase44c_r2_canonical_delta.json": {
+      "files": 1,
+      "bytes": 65807,
+      "mb": 0.06
+    },
+    "data/phase46c_raw_extraction_ledger.json": {
+      "files": 1,
+      "bytes": 65537,
+      "mb": 0.06
+    },
+    "data/phase45c_candidate_ledger.json": {
+      "files": 1,
+      "bytes": 65337,
+      "mb": 0.06
+    },
+    "data/phase35c432_lineage_audit.json": {
+      "files": 1,
+      "bytes": 64852,
+      "mb": 0.06
+    },
+    "data/phase40b_activation_provenance.json": {
+      "files": 1,
+      "bytes": 64051,
+      "mb": 0.06
+    },
+    "data/phase35c431_promotion_transition_accounting.json": {
+      "files": 1,
+      "bytes": 63733,
+      "mb": 0.06
+    },
+    "data/phase40a_basic_classification_candidates.json": {
+      "files": 1,
+      "bytes": 60571,
+      "mb": 0.06
+    },
+    "data/phase44a_br_intake_prioritization.json": {
+      "files": 1,
+      "bytes": 60465,
+      "mb": 0.06
+    },
+    "data/phase44a_br_existing_model_matches.json": {
+      "files": 1,
+      "bytes": 59079,
+      "mb": 0.06
+    },
+    "data/phase44c_technical_specs_extracted.json": {
+      "files": 1,
+      "bytes": 58277,
+      "mb": 0.06
+    },
+    "data/phase35c3_gold_validation_set.json": {
+      "files": 1,
+      "bytes": 54968,
+      "mb": 0.05
+    },
+    "data/phase35c43_machine_graph.json": {
+      "files": 1,
+      "bytes": 54459,
+      "mb": 0.05
+    },
+    "data/phase45a_tier2_unique_identity_inventory.json": {
+      "files": 1,
+      "bytes": 54336,
+      "mb": 0.05
+    },
+    "data/phase40a_current_basic_data_audit.json": {
+      "files": 1,
+      "bytes": 53155,
+      "mb": 0.05
+    },
+    "data/phase45c_blocked_candidates.json": {
+      "files": 1,
+      "bytes": 52249,
+      "mb": 0.05
+    },
+    "data/phase35a_document_authority_report.json": {
+      "files": 1,
+      "bytes": 51931,
+      "mb": 0.05
+    },
+    "data/phase40a_basic_classification_source_audit.json": {
+      "files": 1,
+      "bytes": 48468,
+      "mb": 0.05
+    },
+    "data/phase35c431_spark_semantic_audit.json": {
+      "files": 1,
+      "bytes": 47273,
+      "mb": 0.05
+    },
+    "data/phase35b_document_authority_report.json": {
+      "files": 1,
+      "bytes": 46703,
+      "mb": 0.04
+    },
+    "data/phase44c_r2_regression_report.json": {
+      "files": 1,
+      "bytes": 46623,
+      "mb": 0.04
+    },
+    "data/phase45c_source_manifest.json": {
+      "files": 1,
+      "bytes": 43745,
+      "mb": 0.04
+    },
+    "data/phase45c_raw_technical_extraction.json": {
+      "files": 1,
+      "bytes": 42486,
+      "mb": 0.04
+    },
+    "data/phase35c43_archive_payload_manifest.json": {
+      "files": 1,
+      "bytes": 42362,
+      "mb": 0.04
+    },
+    "data/phase35c43_dossier_classification.json": {
+      "files": 1,
+      "bytes": 42196,
+      "mb": 0.04
+    },
+    "data/phase44a_br_new_candidates_prioritized.json": {
+      "files": 1,
+      "bytes": 42185,
+      "mb": 0.04
+    },
+    "data/parts_catalog_index_audit.json": {
+      "files": 1,
+      "bytes": 41473,
+      "mb": 0.04
+    },
+    "data/phase44a_br_catalog_classified.json": {
+      "files": 1,
+      "bytes": 40896,
+      "mb": 0.04
+    },
+    "data/phase35c43_archive_inventory.json": {
+      "files": 1,
+      "bytes": 40781,
+      "mb": 0.04
+    },
+    "data/phase44c_r2_runtime_resolution.json": {
+      "files": 1,
+      "bytes": 39816,
+      "mb": 0.04
+    },
+    "data/phase35c41_gold_validation_set.json": {
+      "files": 1,
+      "bytes": 38706,
+      "mb": 0.04
+    },
+    "data/phase45c_r1_fact_id_crosswalk.json": {
+      "files": 1,
+      "bytes": 38040,
+      "mb": 0.04
+    },
+    "data/phase35c421_verification_funnel.json": {
+      "files": 1,
+      "bytes": 37701,
+      "mb": 0.04
+    },
+    "data/phase35c2_native_pdf_extraction_report.json": {
+      "files": 1,
+      "bytes": 37034,
+      "mb": 0.04
+    },
+    "data/phase35c4311_final_transition_accounting.json": {
+      "files": 1,
+      "bytes": 35757,
+      "mb": 0.03
+    },
+    "data/phase35c4311_lineage_preservation_audit.json": {
+      "files": 1,
+      "bytes": 35630,
+      "mb": 0.03
+    },
+    "data/seed.cjs": {
+      "files": 1,
+      "bytes": 34435,
+      "mb": 0.03
+    },
+    "data/phase40a_final_report.json": {
+      "files": 1,
+      "bytes": 32836,
+      "mb": 0.03
+    },
+    "data/phase35c42_verification_funnel.json": {
+      "files": 1,
+      "bytes": 31509,
+      "mb": 0.03
+    },
+    "data/phase44c_r3_differing_failure_analysis.json": {
+      "files": 1,
+      "bytes": 31116,
+      "mb": 0.03
+    },
+    "data/phase39b_ms251c_candidate_facts.json": {
+      "files": 1,
+      "bytes": 31023,
+      "mb": 0.03
+    },
+    "data/phase44a_br_new_machine_candidates.json": {
+      "files": 1,
+      "bytes": 30467,
+      "mb": 0.03
+    },
+    "data/phase44c_technical_evidence_audit.json": {
+      "files": 1,
+      "bytes": 29807,
+      "mb": 0.03
+    },
+    "data/stihl_series_family_evidence.json": {
+      "files": 1,
+      "bytes": 29746,
+      "mb": 0.03
+    },
+    "data/phase35c422_public_evidence_overlay.json": {
+      "files": 1,
+      "bytes": 29668,
+      "mb": 0.03
+    },
+    "data/phase43a_br_field_reconciliation.json": {
+      "files": 1,
+      "bytes": 28961,
+      "mb": 0.03
+    },
+    "data/phase44c_r2_index_integrity.json": {
+      "files": 1,
+      "bytes": 28545,
+      "mb": 0.03
+    },
+    "data/phase35c421_deferred_document_inventory.json": {
+      "files": 1,
+      "bytes": 28512,
+      "mb": 0.03
+    },
+    "data/phase35c3_high_value_model_audit.json": {
+      "files": 1,
+      "bytes": 28460,
+      "mb": 0.03
+    },
+    "data/phase35c42_deferred_document_inventory.json": {
+      "files": 1,
+      "bytes": 28445,
+      "mb": 0.03
+    },
+    "data/phase35c43_explicit_scope_audit.json": {
+      "files": 1,
+      "bytes": 27995,
+      "mb": 0.03
+    },
+    "data/phase35c422_public_fact_candidates.json": {
+      "files": 1,
+      "bytes": 27950,
+      "mb": 0.03
+    },
+    "data/phase45a_tier2_product_accounting.json": {
+      "files": 1,
+      "bytes": 27069,
+      "mb": 0.03
+    },
+    "data/fs100_document_forensics.json": {
+      "files": 1,
+      "bytes": 27041,
+      "mb": 0.03
+    },
+    "data/phase46c_source_manifest.json": {
+      "files": 1,
+      "bytes": 26588,
+      "mb": 0.03
+    },
+    "data/phase35c4321_api_recursive_fallback_audit.json": {
+      "files": 1,
+      "bytes": 25931,
+      "mb": 0.02
+    },
+    "data/phase35c2_blocked_field_candidates_summary.json": {
+      "files": 1,
+      "bytes": 24990,
+      "mb": 0.02
+    },
+    "data/phase35c421_target_fact_candidates.json": {
+      "files": 1,
+      "bytes": 24976,
+      "mb": 0.02
+    },
+    "data/phase44a_br_catalog_machines.json": {
+      "files": 1,
+      "bytes": 24039,
+      "mb": 0.02
+    },
+    "data/phase42d_candidate_disposition.json": {
+      "files": 1,
+      "bytes": 23873,
+      "mb": 0.02
+    },
+    "data/phase35c41_field_semantic_audit.json": {
+      "files": 1,
+      "bytes": 23871,
+      "mb": 0.02
+    },
+    "data/phase45a_tier2_prioritization.json": {
+      "files": 1,
+      "bytes": 23469,
+      "mb": 0.02
+    },
+    "data/phase46c_canonical_delta.json": {
+      "files": 1,
+      "bytes": 22908,
+      "mb": 0.02
+    },
+    "data/verified_specs_backlog.json": {
+      "files": 1,
+      "bytes": 22784,
+      "mb": 0.02
+    },
+    "data/phase45a_tier2_category_architecture_audit.json": {
+      "files": 1,
+      "bytes": 22778,
+      "mb": 0.02
+    },
+    "data/parts_supersessions.json": {
+      "files": 1,
+      "bytes": 21447,
+      "mb": 0.02
+    },
+    "data/phase44c_r3_ci_confirmation.json": {
+      "files": 1,
+      "bytes": 21294,
+      "mb": 0.02
+    },
+    "data/phase45a_tier2_core5_staging.json": {
+      "files": 1,
+      "bytes": 20766,
+      "mb": 0.02
+    },
+    "data/phase44b_identity_dispositions.json": {
+      "files": 1,
+      "bytes": 20564,
+      "mb": 0.02
+    },
+    "data/phase35c41_candidate_authenticity_reassessment.json": {
+      "files": 1,
+      "bytes": 20078,
+      "mb": 0.02
+    },
+    "data/phase45b_identity_activation_audit.json": {
+      "files": 1,
+      "bytes": 19783,
+      "mb": 0.02
+    },
+    "data/phase42d_stream_a_final_disposition.json": {
+      "files": 1,
+      "bytes": 19703,
+      "mb": 0.02
+    },
+    "data/phase40b_basic_classification_activation_audit.json": {
+      "files": 1,
+      "bytes": 19612,
+      "mb": 0.02
+    },
+    "archive": {
+      "files": 6,
+      "bytes": 19443,
+      "mb": 0.02
+    },
+    "data/phase35c41_model_scope_resolution.json": {
+      "files": 1,
+      "bytes": 18997,
+      "mb": 0.02
+    },
+    "data/phase46b_identity_activation_audit.json": {
+      "files": 1,
+      "bytes": 18811,
+      "mb": 0.02
+    },
+    "data/phase35c42_target_fact_candidates.json": {
+      "files": 1,
+      "bytes": 18610,
+      "mb": 0.02
+    },
+    "data/fitment_model_index.json": {
+      "files": 1,
+      "bytes": 18526,
+      "mb": 0.02
+    },
+    "data/phase35c43211_failure_injection_report.json": {
+      "files": 1,
+      "bytes": 18368,
+      "mb": 0.02
+    },
+    "data/seed.js": {
+      "files": 1,
+      "bytes": 18028,
+      "mb": 0.02
+    },
+    "data/phase45c_r1_source_precedence_audit.json": {
+      "files": 1,
+      "bytes": 17928,
+      "mb": 0.02
+    },
+    "data/document_revision_resolution.json": {
+      "files": 1,
+      "bytes": 17867,
+      "mb": 0.02
+    },
+    "data/phase35c31_gold_validation_set.json": {
+      "files": 1,
+      "bytes": 17785,
+      "mb": 0.02
+    },
+    "data/phase44a_br_accessory_inventory.json": {
+      "files": 1,
+      "bytes": 17643,
+      "mb": 0.02
+    },
+    "data/phase42d_model_evidence_summary.json": {
+      "files": 1,
+      "bytes": 17376,
+      "mb": 0.02
+    },
+    "data/phase43a_br_database_missing_disposition.json": {
+      "files": 1,
+      "bytes": 17192,
+      "mb": 0.02
+    },
+    "data/verified_official_parts_evidence.json": {
+      "files": 1,
+      "bytes": 16365,
+      "mb": 0.02
+    },
+    "data/phase35c432_worktree_inventory.json": {
+      "files": 1,
+      "bytes": 16301,
+      "mb": 0.02
+    },
+    "data/phase46c_r1_phase46b_regression_classification.json": {
+      "files": 1,
+      "bytes": 16238,
+      "mb": 0.02
+    },
+    "data/document_duplicate_groups.json": {
+      "files": 1,
+      "bytes": 15956,
+      "mb": 0.02
+    },
+    "data/phase35c41_canonical_document_reconciliation.json": {
+      "files": 1,
+      "bytes": 15929,
+      "mb": 0.02
+    },
+    "data/phase44c_product_page_fetches.json": {
+      "files": 1,
+      "bytes": 15240,
+      "mb": 0.01
+    },
+    "data/phase35c432_public_coverage_before_after.json": {
+      "files": 1,
+      "bytes": 15056,
+      "mb": 0.01
+    },
+    "data/phase43b_ready_candidate_crosswalk.json": {
+      "files": 1,
+      "bytes": 14789,
+      "mb": 0.01
+    },
+    "data/phase46c_fact_crosswalk.json": {
+      "files": 1,
+      "bytes": 14634,
+      "mb": 0.01
+    },
+    "data/phase37c_canonical_identity_plan.json": {
+      "files": 1,
+      "bytes": 14506,
+      "mb": 0.01
+    },
+    "data/phase35c4_gold_validation_set.json": {
+      "files": 1,
+      "bytes": 14491,
+      "mb": 0.01
+    },
+    "data/phase44a_br_catalog_accessories.json": {
+      "files": 1,
+      "bytes": 14417,
+      "mb": 0.01
+    },
+    "data/phase35c421_source_provenance_audit.json": {
+      "files": 1,
+      "bytes": 14290,
+      "mb": 0.01
+    },
+    "data/serial_recovery_historical_range_inventory.json": {
+      "files": 1,
+      "bytes": 13950,
+      "mb": 0.01
+    },
+    "data/phase45c_canonical_delta.json": {
+      "files": 1,
+      "bytes": 13875,
+      "mb": 0.01
+    },
+    "data/phase35c431_promotion_gate_audit.json": {
+      "files": 1,
+      "bytes": 13648,
+      "mb": 0.01
+    },
+    "data/phase37a_priority_queue.json": {
+      "files": 1,
+      "bytes": 13569,
+      "mb": 0.01
+    },
+    "data/phase35c_batch2_ingest_report.json": {
+      "files": 1,
+      "bytes": 13534,
+      "mb": 0.01
+    },
+    "data/phase35c4_manual_gold_review.json": {
+      "files": 1,
+      "bytes": 13476,
+      "mb": 0.01
+    },
+    "data/phase37c_identity_registration_audit.json": {
+      "files": 1,
+      "bytes": 13416,
+      "mb": 0.01
+    },
+    "data/phase46c_model_technical_summary.json": {
+      "files": 1,
+      "bytes": 13412,
+      "mb": 0.01
+    },
+    "data/phase35c4311_promotion_gate_audit.json": {
+      "files": 1,
+      "bytes": 13261,
+      "mb": 0.01
+    },
+    "data/phase33e_source_integrity_report.json": {
+      "files": 1,
+      "bytes": 13139,
+      "mb": 0.01
+    },
+    "data/phase45b_core5_activation_audit.json": {
+      "files": 1,
+      "bytes": 13054,
+      "mb": 0.01
+    },
+    "data/phase43a_br_phase43b_ready_candidates.json": {
+      "files": 1,
+      "bytes": 13036,
+      "mb": 0.01
+    },
+    "data/additional_sources_duplicate_groups.json": {
+      "files": 1,
+      "bytes": 12895,
+      "mb": 0.01
+    },
+    "data/phase35c4_source_evidence_matrix.json": {
+      "files": 1,
+      "bytes": 12773,
+      "mb": 0.01
+    },
+    "data/phase38a_dossier_readiness.json": {
+      "files": 1,
+      "bytes": 12618,
+      "mb": 0.01
+    },
+    "data/phase45b_core5_mapping_audit.json": {
+      "files": 1,
+      "bytes": 12064,
+      "mb": 0.01
+    },
+    "data/phase35c43_model_type_graph.json": {
+      "files": 1,
+      "bytes": 11714,
+      "mb": 0.01
+    },
+    "data/phase35c4_conflict_audit.json": {
+      "files": 1,
+      "bytes": 11690,
+      "mb": 0.01
+    },
+    "data/phase35c432111_failure_injection_report.json": {
+      "files": 1,
+      "bytes": 11489,
+      "mb": 0.01
+    },
+    "data/phase46a_phase46b_wave2_definition.json": {
+      "files": 1,
+      "bytes": 11448,
+      "mb": 0.01
+    },
+    "data/parts_section_resolutions_56h.json": {
+      "files": 1,
+      "bytes": 10871,
+      "mb": 0.01
+    },
+    "data/br600_revision_forensics.json": {
+      "files": 1,
+      "bytes": 10627,
+      "mb": 0.01
+    },
+    "data/phase46b_core5_activation_audit.json": {
+      "files": 1,
+      "bytes": 10468,
+      "mb": 0.01
+    },
+    "data/phase45a_phase45b_wave1_definition.json": {
+      "files": 1,
+      "bytes": 10304,
+      "mb": 0.01
+    },
+    "data/serial_recovery_r1_range_evidence_audit.json": {
+      "files": 1,
+      "bytes": 10210,
+      "mb": 0.01
+    },
+    "data/phase44b_identity_activation_audit.json": {
+      "files": 1,
+      "bytes": 10198,
+      "mb": 0.01
+    },
+    "data/phase35c4_blocked_summary.json": {
+      "files": 1,
+      "bytes": 10147,
+      "mb": 0.01
+    },
+    "data/phase37a_official_source_inventory.json": {
+      "files": 1,
+      "bytes": 9904,
+      "mb": 0.01
+    },
+    "data/phase44c_r3_test_universe.json": {
+      "files": 1,
+      "bytes": 9681,
+      "mb": 0.01
+    },
+    "data/phase35c432_decoder_regression.json": {
+      "files": 1,
+      "bytes": 9579,
+      "mb": 0.01
+    },
+    "data/phase38a3_confirmed_spec_parity_audit.json": {
+      "files": 1,
+      "bytes": 9375,
+      "mb": 0.01
+    },
+    "data/additional_sources_conflicts.json": {
+      "files": 1,
+      "bytes": 9351,
+      "mb": 0.01
+    },
+    "data/phase35c431_variant_scope_audit.json": {
+      "files": 1,
+      "bytes": 9285,
+      "mb": 0.01
+    },
+    "data/phase43b_database_missing_high_value_crosswalk.json": {
+      "files": 1,
+      "bytes": 9274,
+      "mb": 0.01
+    },
+    "data/serial_recovery_coverage_comparison.json": {
+      "files": 1,
+      "bytes": 9157,
+      "mb": 0.01
+    },
+    "data/phase35c4321_failure_injection_report.json": {
+      "files": 1,
+      "bytes": 9041,
+      "mb": 0.01
+    },
+    "data/phase37a_preview_unlock_report.json": {
+      "files": 1,
+      "bytes": 8844,
+      "mb": 0.01
+    },
+    "data/phase43a_br_final_report.json": {
+      "files": 1,
+      "bytes": 8787,
+      "mb": 0.01
+    },
+    "data/phase43a_br_high_value_candidate_review.json": {
+      "files": 1,
+      "bytes": 8532,
+      "mb": 0.01
+    },
+    "data/phase35c4311_baseline_fact_preservation_audit.json": {
+      "files": 1,
+      "bytes": 8096,
+      "mb": 0.01
+    },
+    "data/phase35c41_model_document_compatibility.json": {
+      "files": 1,
+      "bytes": 8090,
+      "mb": 0.01
+    },
+    "data/phase45a_tier2_modelinfo_null_review.json": {
+      "files": 1,
+      "bytes": 7992,
+      "mb": 0.01
+    },
+    "data/phase46a_r2_primary_source_pair_audit.json": {
+      "files": 1,
+      "bytes": 7932,
+      "mb": 0.01
+    },
+    "data/serial_recovery_engine_timeline.json": {
+      "files": 1,
+      "bytes": 7851,
+      "mb": 0.01
+    },
+    "data/phase35c3_blocked_candidates_summary.json": {
+      "files": 1,
+      "bytes": 7804,
+      "mb": 0.01
+    },
+    "data/phase38e_hardcoded_baseline_inventory.json": {
+      "files": 1,
+      "bytes": 7736,
+      "mb": 0.01
+    },
+    "data/serial_decoder_recovery_production_report.json": {
+      "files": 1,
+      "bytes": 7720,
+      "mb": 0.01
+    },
+    "data/phase40b_final_report.json": {
+      "files": 1,
+      "bytes": 7655,
+      "mb": 0.01
+    },
+    "data/phase35c43_public_model_coverage_detail.json": {
+      "files": 1,
+      "bytes": 7567,
+      "mb": 0.01
+    },
+    "data/phase35c4_recovery_working_set_summary.json": {
+      "files": 1,
+      "bytes": 7497,
+      "mb": 0.01
+    },
+    "data/phase39a_ms251c_field_matrix.json": {
+      "files": 1,
+      "bytes": 7482,
+      "mb": 0.01
+    },
+    "data/phase36b_official_source_inventory.json": {
+      "files": 1,
+      "bytes": 7475,
+      "mb": 0.01
+    },
+    "data/phase35c421_payload_authentication_audit.json": {
+      "files": 1,
+      "bytes": 7464,
+      "mb": 0.01
+    },
+    "data/phase39b_ms251c_source_binding_audit.json": {
+      "files": 1,
+      "bytes": 7373,
+      "mb": 0.01
+    },
+    "data/phase44b_br_batch_definition.json": {
+      "files": 1,
+      "bytes": 7207,
+      "mb": 0.01
+    },
+    "data/phase42e_production_promotion_report.json": {
+      "files": 1,
+      "bytes": 7174,
+      "mb": 0.01
+    },
+    "data/phase46a_r1_source_lineage_audit.json": {
+      "files": 1,
+      "bytes": 6996,
+      "mb": 0.01
+    },
+    "data/phase35c421_source_independence_audit.json": {
+      "files": 1,
+      "bytes": 6933,
+      "mb": 0.01
+    },
+    "data/batch2_source_eligible_blocked_fields.json": {
+      "files": 1,
+      "bytes": 6919,
+      "mb": 0.01
+    },
+    "data/phase44b_core5_activation_audit.json": {
+      "files": 1,
+      "bytes": 6910,
+      "mb": 0.01
+    },
+    "data/serial_recovery_api_ui_parity.json": {
+      "files": 1,
+      "bytes": 6888,
+      "mb": 0.01
+    },
+    "data/phase35c42_ts_data_reparse_audit.json": {
+      "files": 1,
+      "bytes": 6795,
+      "mb": 0.01
+    },
+    "data/serial_decoder_recovery_r2_production_report.json": {
+      "files": 1,
+      "bytes": 6774,
+      "mb": 0.01
+    },
+    "data/serial_recovery_range_diff.json": {
+      "files": 1,
+      "bytes": 6769,
+      "mb": 0.01
+    },
+    "data/phase44a_br_final_report.json": {
+      "files": 1,
+      "bytes": 6759,
+      "mb": 0.01
+    },
+    "data/phase39a_final_report.json": {
+      "files": 1,
+      "bytes": 6757,
+      "mb": 0.01
+    },
+    "data/phase44b_route_integration_audit.json": {
+      "files": 1,
+      "bytes": 6628,
+      "mb": 0.01
+    },
+    "data/phase35c42_source_independence_audit.json": {
+      "files": 1,
+      "bytes": 6541,
+      "mb": 0.01
+    },
+    "data/serial_recovery_r2_candidate_scope_audit.json": {
+      "files": 1,
+      "bytes": 6483,
+      "mb": 0.01
+    },
+    "data/phase46a_core5_staging.json": {
+      "files": 1,
+      "bytes": 6476,
+      "mb": 0.01
+    },
+    "components": {
+      "files": 1,
+      "bytes": 6465,
+      "mb": 0.01
+    },
+    "data/phase35c431_blocked_sample_audit.json": {
+      "files": 1,
+      "bytes": 6449,
+      "mb": 0.01
+    },
+    "data/phase35c43_promotion_sample_audit.json": {
+      "files": 1,
+      "bytes": 6430,
+      "mb": 0.01
+    },
+    "data/phase46d_wave2_production_report.json": {
+      "files": 1,
+      "bytes": 6245,
+      "mb": 0.01
+    },
+    "data/phase35c4311_failure_injection_report.json": {
+      "files": 1,
+      "bytes": 6244,
+      "mb": 0.01
+    },
+    "data/phase46c_r1_regression_matrix.json": {
+      "files": 1,
+      "bytes": 6234,
+      "mb": 0.01
+    },
+    "data/phase45a_tier2_bundle_reconciliation.json": {
+      "files": 1,
+      "bytes": 6210,
+      "mb": 0.01
+    },
+    "data/phase35c4221_public_fact_delta.json": {
+      "files": 1,
+      "bytes": 6193,
+      "mb": 0.01
+    },
+    "data/phase43b_public_evidence_activation.json": {
+      "files": 1,
+      "bytes": 6161,
+      "mb": 0.01
+    },
+    "data/parts_technical_conflicts.json": {
+      "files": 1,
+      "bytes": 6140,
+      "mb": 0.01
+    },
+    "data/phase45c_r1_candidate_expansion_audit.json": {
+      "files": 1,
+      "bytes": 6090,
+      "mb": 0.01
+    },
+    "data/phase36_failure_injection_report.json": {
+      "files": 1,
+      "bytes": 6061,
+      "mb": 0.01
+    },
+    "data/phase44b_search_integration_audit.json": {
+      "files": 1,
+      "bytes": 6043,
+      "mb": 0.01
+    },
+    "data/phase35c432_preflight_report.json": {
+      "files": 1,
+      "bytes": 5885,
+      "mb": 0.01
+    },
+    "data/serial_recovery_golden_cases.json": {
+      "files": 1,
+      "bytes": 5820,
+      "mb": 0.01
+    },
+    "data/phase35c4321_public_fact_binding_audit.json": {
+      "files": 1,
+      "bytes": 5811,
+      "mb": 0.01
+    },
+    "data/phase39d_final_report.json": {
+      "files": 1,
+      "bytes": 5784,
+      "mb": 0.01
+    },
+    "data/phase34_post_urls.json": {
+      "files": 1,
+      "bytes": 5733,
+      "mb": 0.01
+    },
+    "data/phase34_pre_urls.json": {
+      "files": 1,
+      "bytes": 5733,
+      "mb": 0.01
+    },
+    "data/phase35c4_high_value_model_audit.json": {
+      "files": 1,
+      "bytes": 5452,
+      "mb": 0.01
+    },
+    "data/phase52a_live_harvest_evidence.json": {
+      "files": 1,
+      "bytes": 5404,
+      "mb": 0.01
+    },
+    "data/additional_sources_ingest_report.json": {
+      "files": 1,
+      "bytes": 5310,
+      "mb": 0.01
+    },
+    "data/phase35c432_test_weakening_audit.json": {
+      "files": 1,
+      "bytes": 5265,
+      "mb": 0.01
+    },
+    "data/phase42c_final_report.json": {
+      "files": 1,
+      "bytes": 5197,
+      "mb": 0
+    },
+    "data/phase35c2_high_value_model_audit.json": {
+      "files": 1,
+      "bytes": 5155,
+      "mb": 0
+    },
+    "data/phase46a_route_readiness.json": {
+      "files": 1,
+      "bytes": 5151,
+      "mb": 0
+    },
+    "data/phase35c431_promotion_sample_audit.json": {
+      "files": 1,
+      "bytes": 5140,
+      "mb": 0
+    },
+    "data/phase35c4311_preflight_report.json": {
+      "files": 1,
+      "bytes": 4969,
+      "mb": 0
+    },
+    "data/phase35c4222_raw_public_fallback_audit.json": {
+      "files": 1,
+      "bytes": 4933,
+      "mb": 0
+    },
+    "data/phase37c_fact_index_audit.json": {
+      "files": 1,
+      "bytes": 4921,
+      "mb": 0
+    },
+    "data/phase35c431_removed_promotions_audit.json": {
+      "files": 1,
+      "bytes": 4916,
+      "mb": 0
+    },
+    "data/phase44c_r3_candidate_snapshot_manifest.json": {
+      "files": 1,
+      "bytes": 4900,
+      "mb": 0
+    },
+    "data/phase41_final_report.json": {
+      "files": 1,
+      "bytes": 4867,
+      "mb": 0
+    },
+    "data/phase35c422_source_traceability_audit.json": {
+      "files": 1,
+      "bytes": 4861,
+      "mb": 0
+    },
+    "data/phase42d_activation_provenance.json": {
+      "files": 1,
+      "bytes": 4814,
+      "mb": 0
+    },
+    "data/parts_harvest_manifest.json": {
+      "files": 1,
+      "bytes": 4808,
+      "mb": 0
+    },
+    "data/phase43c_br_batch1_production_report.json": {
+      "files": 1,
+      "bytes": 4773,
+      "mb": 0
+    },
+    "data/phase35c43223_final_report.json": {
+      "files": 1,
+      "bytes": 4767,
+      "mb": 0
+    },
+    "data/phase46a_medium_confidence_review.json": {
+      "files": 1,
+      "bytes": 4644,
+      "mb": 0
+    },
+    "data/phase46a_high_confidence_revalidation.json": {
+      "files": 1,
+      "bytes": 4621,
+      "mb": 0
+    },
+    "data/phase35c2_precision_audit.json": {
+      "files": 1,
+      "bytes": 4587,
+      "mb": 0
+    },
+    "data/phase35c432_model_page_validation.json": {
+      "files": 1,
+      "bytes": 4536,
+      "mb": 0
+    },
+    "data/phase46c_source_capture_report.json": {
+      "files": 1,
+      "bytes": 4529,
+      "mb": 0
+    },
+    "data/serial_recovery_root_cause.json": {
+      "files": 1,
+      "bytes": 4528,
+      "mb": 0
+    },
+    "data/serial_recovery_overlap_audit.json": {
+      "files": 1,
+      "bytes": 4496,
+      "mb": 0
+    },
+    "data/phase35c431_failure_injection_report.json": {
+      "files": 1,
+      "bytes": 4430,
+      "mb": 0
+    },
+    "data/phase45b_input_manifest.json": {
+      "files": 1,
+      "bytes": 4420,
+      "mb": 0
+    },
+    "data/phase35c43221_final_report.json": {
+      "files": 1,
+      "bytes": 4372,
+      "mb": 0
+    },
+    "data/phase38f1_final_report.json": {
+      "files": 1,
+      "bytes": 4364,
+      "mb": 0
+    },
+    "data/phase43a_br_model_identity_review.json": {
+      "files": 1,
+      "bytes": 4348,
+      "mb": 0
+    },
+    "data/phase35c4_verification_funnel.json": {
+      "files": 1,
+      "bytes": 4327,
+      "mb": 0
+    },
+    "data/phase42c_catalog_activation_audit.json": {
+      "files": 1,
+      "bytes": 4262,
+      "mb": 0
+    },
+    "data/phase44d_tier1_production_report.json": {
+      "files": 1,
+      "bytes": 4252,
+      "mb": 0
+    },
+    "data/phase39a_ms251c_scope_matrix.json": {
+      "files": 1,
+      "bytes": 4246,
+      "mb": 0
+    },
+    "data/phase35c432_baseline_preservation_audit.json": {
+      "files": 1,
+      "bytes": 4210,
+      "mb": 0
+    },
+    "data/phase37c_model_query_audit.json": {
+      "files": 1,
+      "bytes": 4195,
+      "mb": 0
+    },
+    "data/phase35c421_final_report.json": {
+      "files": 1,
+      "bytes": 4185,
+      "mb": 0
+    },
+    "data/phase42d_ms201tcm_candidate_reassessment.json": {
+      "files": 1,
+      "bytes": 4180,
+      "mb": 0
+    },
+    "data/phase46a_current_98_collision_audit.json": {
+      "files": 1,
+      "bytes": 4148,
+      "mb": 0
+    },
+    "data/phase35c31_gold_precision_audit.json": {
+      "files": 1,
+      "bytes": 4145,
+      "mb": 0
+    },
+    "data/phase46b_source_pair_activation_audit.json": {
+      "files": 1,
+      "bytes": 4112,
+      "mb": 0
+    },
+    "data/phase35c422_model_coverage_before_after.json": {
+      "files": 1,
+      "bytes": 4062,
+      "mb": 0
+    },
+    "data/phase46b_input_manifest.json": {
+      "files": 1,
+      "bytes": 4059,
+      "mb": 0
+    },
+    "data/serial_recovery_r1_confidence_distribution.json": {
+      "files": 1,
+      "bytes": 4053,
+      "mb": 0
+    },
+    "data/parts_section_aliases.json": {
+      "files": 1,
+      "bytes": 4036,
+      "mb": 0
+    },
+    "data/phase45b_route_integration_audit.json": {
+      "files": 1,
+      "bytes": 4001,
+      "mb": 0
+    },
+    "data/model_recommendation_schema.json": {
+      "files": 1,
+      "bytes": 3992,
+      "mb": 0
+    },
+    "data/phase38e_next_batch_candidates.json": {
+      "files": 1,
+      "bytes": 3987,
+      "mb": 0
+    },
+    "data/phase35c431_preflight_report.json": {
+      "files": 1,
+      "bytes": 3984,
+      "mb": 0
+    },
+    "data/phase43b_blocked_candidates.json": {
+      "files": 1,
+      "bytes": 3967,
+      "mb": 0
+    },
+    "data/phase45c_phase45b_technical_baseline.json": {
+      "files": 1,
+      "bytes": 3931,
+      "mb": 0
+    },
+    "data/phase42d_ms201tcm_candidate_input.json": {
+      "files": 1,
+      "bytes": 3919,
+      "mb": 0
+    },
+    "data/serial_recovery_r1_source_reference_audit.json": {
+      "files": 1,
+      "bytes": 3853,
+      "mb": 0
+    },
+    "data/phase43b_source_activation_audit.json": {
+      "files": 1,
+      "bytes": 3814,
+      "mb": 0
+    },
+    "data/phase40a_basic_classification_conflicts.json": {
+      "files": 1,
+      "bytes": 3810,
+      "mb": 0
+    },
+    "data/phase35c43_blocked_sample_audit.json": {
+      "files": 1,
+      "bytes": 3788,
+      "mb": 0
+    },
+    "data/phase38d_ms251_promotion_audit.json": {
+      "files": 1,
+      "bytes": 3695,
+      "mb": 0
+    },
+    "data/phase35c421_archive_dedup_audit.json": {
+      "files": 1,
+      "bytes": 3686,
+      "mb": 0
+    },
+    "data/phase35c3_precision_audit.json": {
+      "files": 1,
+      "bytes": 3674,
+      "mb": 0
+    },
+    "data/phase35c42_archive_dedup_audit.json": {
+      "files": 1,
+      "bytes": 3653,
+      "mb": 0
+    },
+    "data/phase35c4322_classification_taxonomy_audit.json": {
+      "files": 1,
+      "bytes": 3653,
+      "mb": 0
+    },
+    "data/phase35c4322_prefix_classification_audit.json": {
+      "files": 1,
+      "bytes": 3653,
+      "mb": 0
+    },
+    "data/phase35c4322_final_report.json": {
+      "files": 1,
+      "bytes": 3626,
+      "mb": 0
+    },
+    "data/phase35c43_preflight_report.json": {
+      "files": 1,
+      "bytes": 3601,
+      "mb": 0
+    },
+    "data/part_fitment_evidence.json": {
+      "files": 1,
+      "bytes": 3533,
+      "mb": 0
+    },
+    "data/phase35c41_verification_funnel.json": {
+      "files": 1,
+      "bytes": 3474,
+      "mb": 0
+    },
+    "data/phase40a_catalog_inventory.json": {
+      "files": 1,
+      "bytes": 3397,
+      "mb": 0
+    },
+    "data/phase35c43_controller_classification_audit.json": {
+      "files": 1,
+      "bytes": 3390,
+      "mb": 0
+    },
+    "data/phase39a_ms251c_source_inventory.json": {
+      "files": 1,
+      "bytes": 3297,
+      "mb": 0
+    },
+    "data/phase36b_ms261_evidence_audit.json": {
+      "files": 1,
+      "bytes": 3282,
+      "mb": 0
+    },
+    "data/phase44c_r3_environment_manifest.json": {
+      "files": 1,
+      "bytes": 3240,
+      "mb": 0
+    },
+    "data/phase35c4221_measurement_definition_audit.json": {
+      "files": 1,
+      "bytes": 3208,
+      "mb": 0
+    },
+    "data/phase35c4_gold_precision_audit.json": {
+      "files": 1,
+      "bytes": 3208,
+      "mb": 0
+    },
+    "data/phase38d_ms251_source_page_map.json": {
+      "files": 1,
+      "bytes": 3206,
+      "mb": 0
+    },
+    "data/phase46b_route_integration_audit.json": {
+      "files": 1,
+      "bytes": 3206,
+      "mb": 0
+    },
+    "data/phase44a_br_ambiguous_inventory.json": {
+      "files": 1,
+      "bytes": 3204,
+      "mb": 0
+    },
+    "data/phase39c_final_report.json": {
+      "files": 1,
+      "bytes": 3196,
+      "mb": 0
+    },
+    "data/public_evidence_baseline_manifest.json": {
+      "files": 1,
+      "bytes": 3194,
+      "mb": 0
+    },
+    "data/model_part_fitments.json": {
+      "files": 1,
+      "bytes": 3123,
+      "mb": 0
+    },
+    "data/phase42d_source_activation_audit.json": {
+      "files": 1,
+      "bytes": 3120,
+      "mb": 0
+    },
+    "data/phase35c43211_public_store_replay_audit.json": {
+      "files": 1,
+      "bytes": 3101,
+      "mb": 0
+    },
+    "data/phase45d_wave1_production_report.json": {
+      "files": 1,
+      "bytes": 3101,
+      "mb": 0
+    },
+    "data/phase36_final_report.json": {
+      "files": 1,
+      "bytes": 3049,
+      "mb": 0
+    },
+    "data/serial_phase55a_reconciliation.json": {
+      "files": 1,
+      "bytes": 3031,
+      "mb": 0
+    },
+    "data/phase36a_failure_injection_report.json": {
+      "files": 1,
+      "bytes": 3024,
+      "mb": 0
+    },
+    "data/phase36_ms170_official_evidence_audit.json": {
+      "files": 1,
+      "bytes": 3011,
+      "mb": 0
+    },
+    "data/phase35c4221_preflight_report.json": {
+      "files": 1,
+      "bytes": 2993,
+      "mb": 0
+    },
+    "data/phase43b_canonical_activation_audit.json": {
+      "files": 1,
+      "bytes": 2991,
+      "mb": 0
+    },
+    "data/serial_recovery_seed_drift_audit.json": {
+      "files": 1,
+      "bytes": 2983,
+      "mb": 0
+    },
+    "data/phase35c32_validator_integrity_report.json": {
+      "files": 1,
+      "bytes": 2954,
+      "mb": 0
+    },
+    "data/phase39a_ms251c_conflict_audit.json": {
+      "files": 1,
+      "bytes": 2949,
+      "mb": 0
+    },
+    "data/phase35c4222_conflict_traceability_audit.json": {
+      "files": 1,
+      "bytes": 2934,
+      "mb": 0
+    },
+    "data/phase35c4222_preflight_report.json": {
+      "files": 1,
+      "bytes": 2918,
+      "mb": 0
+    },
+    "data/phase42c_activation_provenance.json": {
+      "files": 1,
+      "bytes": 2880,
+      "mb": 0
+    },
+    "data/phase43a_br_manual_evidence_audit.json": {
+      "files": 1,
+      "bytes": 2878,
+      "mb": 0
+    },
+    "data/phase35c4311_final_report.json": {
+      "files": 1,
+      "bytes": 2869,
+      "mb": 0
+    },
+    "data/phase42c_route_integration_audit.json": {
+      "files": 1,
+      "bytes": 2836,
+      "mb": 0
+    },
+    "data/phase35c42_final_report.json": {
+      "files": 1,
+      "bytes": 2830,
+      "mb": 0
+    },
+    "data/phase43c_phase43b_accounting_reconciliation.json": {
+      "files": 1,
+      "bytes": 2817,
+      "mb": 0
+    },
+    "data/phase35c4222_conflict_api_audit.json": {
+      "files": 1,
+      "bytes": 2779,
+      "mb": 0
+    },
+    "data/phase35c41_final_report.json": {
+      "files": 1,
+      "bytes": 2767,
+      "mb": 0
+    },
+    "data/phase36_user_value_acceptance.json": {
+      "files": 1,
+      "bytes": 2767,
+      "mb": 0
+    },
+    "data/phase38f1_ms251c_identity_audit.json": {
+      "files": 1,
+      "bytes": 2732,
+      "mb": 0
+    },
+    "data/phase43a_br_coverage_summary.json": {
+      "files": 1,
+      "bytes": 2704,
+      "mb": 0
+    },
+    "data/phase35c432_precommit_audit.json": {
+      "files": 1,
+      "bytes": 2689,
+      "mb": 0
+    },
+    "data/phase35c4_final_report.json": {
+      "files": 1,
+      "bytes": 2680,
+      "mb": 0
+    },
+    "data/phase35c421_preflight_report.json": {
+      "files": 1,
+      "bytes": 2657,
+      "mb": 0
+    },
+    "data/serial_recovery_distribution_audit.json": {
+      "files": 1,
+      "bytes": 2632,
+      "mb": 0
+    },
+    "data/phase35c44_final_report.json": {
+      "files": 1,
+      "bytes": 2530,
+      "mb": 0
+    },
+    "data/phase35c432_final_report.json": {
+      "files": 1,
+      "bytes": 2516,
+      "mb": 0
+    },
+    "data/phase36_ms170_field_diff_audit.json": {
+      "files": 1,
+      "bytes": 2463,
+      "mb": 0
+    },
+    "data/phase35c4_source_independence_audit.json": {
+      "files": 1,
+      "bytes": 2460,
+      "mb": 0
+    },
+    "data/phase35c432111_final_report.json": {
+      "files": 1,
+      "bytes": 2402,
+      "mb": 0
+    },
+    "data/phase37c_final_report.json": {
+      "files": 1,
+      "bytes": 2391,
+      "mb": 0
+    },
+    "data/phase35c3_final_report.json": {
+      "files": 1,
+      "bytes": 2357,
+      "mb": 0
+    },
+    "data/phase44c_r2_hash_audit.json": {
+      "files": 1,
+      "bytes": 2355,
+      "mb": 0
+    },
+    "data/phase35c421_quarantine_integrity.json": {
+      "files": 1,
+      "bytes": 2345,
+      "mb": 0
+    },
+    "data/phase35c432_consumer_inventory.json": {
+      "files": 1,
+      "bytes": 2289,
+      "mb": 0
+    },
+    "data/phase37a_missing_high_value_fields.json": {
+      "files": 1,
+      "bytes": 2274,
+      "mb": 0
+    },
+    "data/phase35b1_validation_integrity_report.json": {
+      "files": 1,
+      "bytes": 2231,
+      "mb": 0
+    },
+    "data/phase35c3_verification_funnel.json": {
+      "files": 1,
+      "bytes": 2188,
+      "mb": 0
+    },
+    "data/phase35c42_archive_authenticity_audit.json": {
+      "files": 1,
+      "bytes": 2174,
+      "mb": 0
+    },
+    "data/model_identity_index.json": {
+      "files": 1,
+      "bytes": 2162,
+      "mb": 0
+    },
+    "data/phase35c432111_self_replay_audit.json": {
+      "files": 1,
+      "bytes": 2144,
+      "mb": 0
+    },
+    "data/phase35c31_verification_funnel.json": {
+      "files": 1,
+      "bytes": 2140,
+      "mb": 0
+    },
+    "data/phase43b_model_field_delta.json": {
+      "files": 1,
+      "bytes": 2124,
+      "mb": 0
+    },
+    "data/serial_recovery_js_ts_drift_audit.json": {
+      "files": 1,
+      "bytes": 2122,
+      "mb": 0
+    },
+    "data/phase43a_br_market_variant_review.json": {
+      "files": 1,
+      "bytes": 2118,
+      "mb": 0
+    },
+    "data/phase35c32_final_report.json": {
+      "files": 1,
+      "bytes": 2116,
+      "mb": 0
+    },
+    "data/phase35c4322_series_classification_audit.json": {
+      "files": 1,
+      "bytes": 2104,
+      "mb": 0
+    },
+    "data/parts_source_harvestability.json": {
+      "files": 1,
+      "bytes": 2072,
+      "mb": 0
+    },
+    "data/phase44c_r3_reproduction.md": {
+      "files": 1,
+      "bytes": 2061,
+      "mb": 0
+    },
+    "data/phase35c432_passport_validation.json": {
+      "files": 1,
+      "bytes": 2058,
+      "mb": 0
+    },
+    "data/phase38a_user_journey_audit.json": {
+      "files": 1,
+      "bytes": 2054,
+      "mb": 0
+    },
+    "data/phase35c432_structured_data_validation.json": {
+      "files": 1,
+      "bytes": 2038,
+      "mb": 0
+    },
+    "data/batch2_high_value_model_audit.json": {
+      "files": 1,
+      "bytes": 2032,
+      "mb": 0
+    },
+    "data/phase35c43211_immutable_replay_audit.json": {
+      "files": 1,
+      "bytes": 2029,
+      "mb": 0
+    },
+    "data/phase41_promotion_report.json": {
+      "files": 1,
+      "bytes": 2023,
+      "mb": 0
+    },
+    "data/phase35c4222_final_report.json": {
+      "files": 1,
+      "bytes": 1997,
+      "mb": 0
+    },
+    "data/phase35c4221_final_report.json": {
+      "files": 1,
+      "bytes": 1976,
+      "mb": 0
+    },
+    "data/phase35c4_preflight_report.json": {
+      "files": 1,
+      "bytes": 1964,
+      "mb": 0
+    },
+    "data/phase35c421_authentication_delta.json": {
+      "files": 1,
+      "bytes": 1949,
+      "mb": 0
+    },
+    "data/phase35c421_target_model_scope_audit.json": {
+      "files": 1,
+      "bytes": 1949,
+      "mb": 0
+    },
+    "data/phase45c_r1_accounting_reconciliation.json": {
+      "files": 1,
+      "bytes": 1947,
+      "mb": 0
+    },
+    "data/phase35c4311_decoder_regression_audit.json": {
+      "files": 1,
+      "bytes": 1941,
+      "mb": 0
+    },
+    "data/phase35c431_decoder_regression_audit.json": {
+      "files": 1,
+      "bytes": 1939,
+      "mb": 0
+    },
+    "data/phase35c42_target_document_audit.json": {
+      "files": 1,
+      "bytes": 1916,
+      "mb": 0
+    },
+    "data/phase35c31_final_report.json": {
+      "files": 1,
+      "bytes": 1912,
+      "mb": 0
+    },
+    "data/phase42c_sh_route_decision.json": {
+      "files": 1,
+      "bytes": 1910,
+      "mb": 0
+    },
+    "data/phase38b_final_report.json": {
+      "files": 1,
+      "bytes": 1896,
+      "mb": 0
+    },
+    "data/phase36b_public_evidence_promotion_report.json": {
+      "files": 1,
+      "bytes": 1848,
+      "mb": 0
+    },
+    "data/phase38e_remaining_constant_audit.json": {
+      "files": 1,
+      "bytes": 1828,
+      "mb": 0
+    },
+    "data/phase35c43211_final_report.json": {
+      "files": 1,
+      "bytes": 1821,
+      "mb": 0
+    },
+    "data/phase36a_conflict_block_audit.json": {
+      "files": 1,
+      "bytes": 1798,
+      "mb": 0
+    },
+    "data/phase38b_user_journey_audit.json": {
+      "files": 1,
+      "bytes": 1794,
+      "mb": 0
+    },
+    "data/phase35c431_final_report.json": {
+      "files": 1,
+      "bytes": 1788,
+      "mb": 0
+    },
+    "data/phase35c421_spark_plug_parser_audit.json": {
+      "files": 1,
+      "bytes": 1783,
+      "mb": 0
+    },
+    "data/phase35c43_final_report.json": {
+      "files": 1,
+      "bytes": 1779,
+      "mb": 0
+    },
+    "data/phase38d_final_report.json": {
+      "files": 1,
+      "bytes": 1774,
+      "mb": 0
+    },
+    "data/phase35c422_final_report.json": {
+      "files": 1,
+      "bytes": 1763,
+      "mb": 0
+    },
+    "data/phase36a_preview_field_audit.json": {
+      "files": 1,
+      "bytes": 1758,
+      "mb": 0
+    },
+    "data/serial_phase55d_reconciliation.json": {
+      "files": 1,
+      "bytes": 1743,
+      "mb": 0
+    },
+    "data/phase35c4321_final_report.json": {
+      "files": 1,
+      "bytes": 1742,
+      "mb": 0
+    },
+    "data/phase35c1_payload_recovery_report.json": {
+      "files": 1,
+      "bytes": 1704,
+      "mb": 0
+    },
+    "data/phase35c421_conflict_audit.json": {
+      "files": 1,
+      "bytes": 1665,
+      "mb": 0
+    },
+    "data/phase38a_final_report.json": {
+      "files": 1,
+      "bytes": 1653,
+      "mb": 0
+    },
+    "data/phase35c4222_part_family_safety_audit.json": {
+      "files": 1,
+      "bytes": 1628,
+      "mb": 0
+    },
+    "data/parts_sources.json": {
+      "files": 1,
+      "bytes": 1620,
+      "mb": 0
+    },
+    "data/phase38e_next_batch_source_coverage.json": {
+      "files": 1,
+      "bytes": 1594,
+      "mb": 0
+    },
+    "data/serial_phase55e_reconciliation.json": {
+      "files": 1,
+      "bytes": 1587,
+      "mb": 0
+    },
+    "data/phase35c42_quarantine_audit.json": {
+      "files": 1,
+      "bytes": 1568,
+      "mb": 0
+    },
+    "data/phase38e_next_batch_conflict_queue.json": {
+      "files": 1,
+      "bytes": 1517,
+      "mb": 0
+    },
+    "data/phase35c42_preflight_report.json": {
+      "files": 1,
+      "bytes": 1506,
+      "mb": 0
+    },
+    "data/serial_phase55c_reconciliation.json": {
+      "files": 1,
+      "bytes": 1505,
+      "mb": 0
+    },
+    "data/phase35c4221_conflict_api_audit.json": {
+      "files": 1,
+      "bytes": 1470,
+      "mb": 0
+    },
+    "data/phase42c_database_delta.json": {
+      "files": 1,
+      "bytes": 1466,
+      "mb": 0
+    },
+    "data/serial_phase55b_reconciliation.json": {
+      "files": 1,
+      "bytes": 1450,
+      "mb": 0
+    },
+    "data/phase35c4321_variant_regression_audit.json": {
+      "files": 1,
+      "bytes": 1394,
+      "mb": 0
+    },
+    "data/phase35c421_numeric_model_token_audit.json": {
+      "files": 1,
+      "bytes": 1388,
+      "mb": 0
+    },
+    "data/phase42d_final_report.json": {
+      "files": 1,
+      "bytes": 1386,
+      "mb": 0
+    },
+    "data/phase35c432_decoder_diff_audit.json": {
+      "files": 1,
+      "bytes": 1374,
+      "mb": 0
+    },
+    "data/phase45b_bundle_provenance_audit.json": {
+      "files": 1,
+      "bytes": 1372,
+      "mb": 0
+    },
+    "data/phase38a_privacy_audit.json": {
+      "files": 1,
+      "bytes": 1371,
+      "mb": 0
+    },
+    "data/phase35c43221_current_runtime_regression_audit.json": {
+      "files": 1,
+      "bytes": 1338,
+      "mb": 0
+    },
+    "data/phase35c442_final_report.json": {
+      "files": 1,
+      "bytes": 1286,
+      "mb": 0
+    },
+    "data/phase36_serial_range_audit.json": {
+      "files": 1,
+      "bytes": 1282,
+      "mb": 0
+    },
+    "data/phase38c_breakpoint_immutability_audit.json": {
+      "files": 1,
+      "bytes": 1251,
+      "mb": 0
+    },
+    "data/phase38d_ms251_source_inventory.json": {
+      "files": 1,
+      "bytes": 1201,
+      "mb": 0
+    },
+    "data/phase35c43223_failure_injection_report.json": {
+      "files": 1,
+      "bytes": 1197,
+      "mb": 0
+    },
+    "data/phase38b_maintenance_semantics_audit.json": {
+      "files": 1,
+      "bytes": 1188,
+      "mb": 0
+    },
+    "data/phase46a_tsa230_classification_audit.json": {
+      "files": 1,
+      "bytes": 1173,
+      "mb": 0
+    },
+    "data/phase35c43_promotion_integrity_addendum.json": {
+      "files": 1,
+      "bytes": 1171,
+      "mb": 0
+    },
+    "data/phase36a_ui_render_audit.json": {
+      "files": 1,
+      "bytes": 1128,
+      "mb": 0
+    },
+    "data/phase38c_final_report.json": {
+      "files": 1,
+      "bytes": 1125,
+      "mb": 0
+    },
+    "data/phase35c4222_structured_data_audit.json": {
+      "files": 1,
+      "bytes": 1117,
+      "mb": 0
+    },
+    "data/phase38e_baseline_candidate_test_matrix.json": {
+      "files": 1,
+      "bytes": 1115,
+      "mb": 0
+    },
+    "data/phase41_homepage_seo_after.json": {
+      "files": 1,
+      "bytes": 1093,
+      "mb": 0
+    },
+    "data/phase35c4311_026_046_regression_audit.json": {
+      "files": 1,
+      "bytes": 1085,
+      "mb": 0
+    },
+    "data/phase40a_basic_classification_vocabulary.json": {
+      "files": 1,
+      "bytes": 1085,
+      "mb": 0
+    },
+    "data/phase38e_scope_audit.json": {
+      "files": 1,
+      "bytes": 1069,
+      "mb": 0
+    },
+    "data/phase38e_validator_dependency_map.json": {
+      "files": 1,
+      "bytes": 1069,
+      "mb": 0
+    },
+    "data/phase35c43_failure_injection_report.json": {
+      "files": 1,
+      "bytes": 1050,
+      "mb": 0
+    },
+    "data/phase44c_r3_candidate_stability.json": {
+      "files": 1,
+      "bytes": 1046,
+      "mb": 0
+    },
+    "data/phase35c43_scope_parser_audit.json": {
+      "files": 1,
+      "bytes": 1018,
+      "mb": 0
+    },
+    "data/phase35c32_reproducibility_report.json": {
+      "files": 1,
+      "bytes": 1011,
+      "mb": 0
+    },
+    "data/phase35c4_model_scope_resolution.json": {
+      "files": 1,
+      "bytes": 1007,
+      "mb": 0
+    },
+    "data/phase38e_future_batch_rehearsal.json": {
+      "files": 1,
+      "bytes": 995,
+      "mb": 0
+    },
+    "data/phase35c422_public_evidence_policy.json": {
+      "files": 1,
+      "bytes": 993,
+      "mb": 0
+    },
+    "data/phase38b_storage_migration_audit.json": {
+      "files": 1,
+      "bytes": 978,
+      "mb": 0
+    },
+    "data/phase35c4223_provenance_fidelity_audit.json": {
+      "files": 1,
+      "bytes": 971,
+      "mb": 0
+    },
+    "data/phase37c_route_navigation_audit.json": {
+      "files": 1,
+      "bytes": 955,
+      "mb": 0
+    },
+    "data/phase37a_value_impact_report.json": {
+      "files": 1,
+      "bytes": 923,
+      "mb": 0
+    },
+    "data/phase46a_bundle_audit.json": {
+      "files": 1,
+      "bytes": 915,
+      "mb": 0
+    },
+    "data/phase36a_final_report.json": {
+      "files": 1,
+      "bytes": 909,
+      "mb": 0
+    },
+    "data/phase35c432_failure_injection_report.json": {
+      "files": 1,
+      "bytes": 908,
+      "mb": 0
+    },
+    "data/phase41_homepage_seo_before.json": {
+      "files": 1,
+      "bytes": 891,
+      "mb": 0
+    },
+    "data/phase43a_br_source_manifest.json": {
+      "files": 1,
+      "bytes": 890,
+      "mb": 0
+    },
+    "data/phase46a_r1_mse170_lineage_remediation.json": {
+      "files": 1,
+      "bytes": 889,
+      "mb": 0
+    },
+    "data/phase35c422_api_contract_audit.json": {
+      "files": 1,
+      "bytes": 884,
+      "mb": 0
+    },
+    "data/phase38c_serial_mismatch_audit.json": {
+      "files": 1,
+      "bytes": 880,
+      "mb": 0
+    },
+    "data/phase38c_global_model_search_audit.json": {
+      "files": 1,
+      "bytes": 863,
+      "mb": 0
+    },
+    "data/phase35c4321_activation_state_audit.json": {
+      "files": 1,
+      "bytes": 852,
+      "mb": 0
+    },
+    "data/phase38c_privacy_consent_audit.json": {
+      "files": 1,
+      "bytes": 831,
+      "mb": 0
+    },
+    "data/phase40a_completeness_report.json": {
+      "files": 1,
+      "bytes": 814,
+      "mb": 0
+    },
+    "data/phase35c432111_replay_ancestry_audit.json": {
+      "files": 1,
+      "bytes": 811,
+      "mb": 0
+    },
+    "data/phase35c441_metrics_integrity_audit.json": {
+      "files": 1,
+      "bytes": 811,
+      "mb": 0
+    },
+    "data/phase38b_backup_import_audit.json": {
+      "files": 1,
+      "bytes": 804,
+      "mb": 0
+    },
+    "data/phase46c_field_disposition_summary.json": {
+      "files": 1,
+      "bytes": 800,
+      "mb": 0
+    },
+    "data/phase38d_ms251_scope_audit.json": {
+      "files": 1,
+      "bytes": 793,
+      "mb": 0
+    },
+    "data/phase35c421_failure_injection_integrity.json": {
+      "files": 1,
+      "bytes": 775,
+      "mb": 0
+    },
+    "data/phase35c421_failure_injection_report.json": {
+      "files": 1,
+      "bytes": 775,
+      "mb": 0
+    },
+    "data/document_conflicts.json": {
+      "files": 1,
+      "bytes": 759,
+      "mb": 0
+    },
+    "data/phase35c4222_failure_injection_report.json": {
+      "files": 1,
+      "bytes": 757,
+      "mb": 0
+    },
+    "data/phase35c32_candidate_source_report.json": {
+      "files": 1,
+      "bytes": 754,
+      "mb": 0
+    },
+    "data/phase36_serial_chronology_audit.json": {
+      "files": 1,
+      "bytes": 728,
+      "mb": 0
+    },
+    "data/phase35c43221_historical_replay_audit.json": {
+      "files": 1,
+      "bytes": 726,
+      "mb": 0
+    },
+    "data/phase35c4221_spark_plug_semantic_audit.json": {
+      "files": 1,
+      "bytes": 718,
+      "mb": 0
+    },
+    "data/phase38b_privacy_audit.json": {
+      "files": 1,
+      "bytes": 717,
+      "mb": 0
+    },
+    "data/phase44a_br_product_dispositions.json": {
+      "files": 1,
+      "bytes": 716,
+      "mb": 0
+    },
+    "data/seo_baseline_current.json": {
+      "files": 1,
+      "bytes": 716,
+      "mb": 0
+    },
+    "data/phase35c4322_serial_184592301_audit.json": {
+      "files": 1,
+      "bytes": 714,
+      "mb": 0
+    },
+    "data/phase35c43223_serial_184592301_audit.json": {
+      "files": 1,
+      "bytes": 709,
+      "mb": 0
+    },
+    "data/phase35c422_conflict_display_audit.json": {
+      "files": 1,
+      "bytes": 708,
+      "mb": 0
+    },
+    "data/phase35c43211_canonical_database_diff_audit.json": {
+      "files": 1,
+      "bytes": 708,
+      "mb": 0
+    },
+    "data/phase35c31_ts700_real_corpus_audit.json": {
+      "files": 1,
+      "bytes": 681,
+      "mb": 0
+    },
+    "data/phase38c_field_observation_audit.json": {
+      "files": 1,
+      "bytes": 678,
+      "mb": 0
+    },
+    "data/phase35c41_preflight_report.json": {
+      "files": 1,
+      "bytes": 669,
+      "mb": 0
+    },
+    "data/phase35c43223_public_store_immutability_audit.json": {
+      "files": 1,
+      "bytes": 667,
+      "mb": 0
+    },
+    "data/phase35c4222_fuzzy_model_audit.json": {
+      "files": 1,
+      "bytes": 655,
+      "mb": 0
+    },
+    "data/phase35c42_failure_injection_report.json": {
+      "files": 1,
+      "bytes": 644,
+      "mb": 0
+    },
+    "data/phase35c43223_root_cause_audit.json": {
+      "files": 1,
+      "bytes": 643,
+      "mb": 0
+    },
+    "data/phase46b_bundle_provenance_audit.json": {
+      "files": 1,
+      "bytes": 634,
+      "mb": 0
+    },
+    "data/phase35c4322_classification_conflict_audit.json": {
+      "files": 1,
+      "bytes": 630,
+      "mb": 0
+    },
+    "data/batch2_conflicts.json": {
+      "files": 1,
+      "bytes": 628,
+      "mb": 0
+    },
+    "data/phase35c4222_part_number_ui_audit.json": {
+      "files": 1,
+      "bytes": 624,
+      "mb": 0
+    },
+    "data/phase35c432_activation_source_identity.json": {
+      "files": 1,
+      "bytes": 618,
+      "mb": 0
+    },
+    "data/phase44a_br_source_manifest.json": {
+      "files": 1,
+      "bytes": 601,
+      "mb": 0
+    },
+    "data/phase35c43_public_coverage_before_after.json": {
+      "files": 1,
+      "bytes": 593,
+      "mb": 0
+    },
+    "data/phase46b_technical_null_audit.json": {
+      "files": 1,
+      "bytes": 591,
+      "mb": 0
+    },
+    "data/phase35c4311_immutable_baseline_audit.json": {
+      "files": 1,
+      "bytes": 590,
+      "mb": 0
+    },
+    "data/phase35c43221_failure_injection_report.json": {
+      "files": 1,
+      "bytes": 586,
+      "mb": 0
+    },
+    "data/phase35c4322_technical_spec_separation_audit.json": {
+      "files": 1,
+      "bytes": 586,
+      "mb": 0
+    },
+    "data/phase35c43223_public_projection_audit.json": {
+      "files": 1,
+      "bytes": 578,
+      "mb": 0
+    },
+    "data/phase35c432111_public_store_immutability_audit.json": {
+      "files": 1,
+      "bytes": 575,
+      "mb": 0
+    },
+    "data/phase38a_existing_passport_audit.json": {
+      "files": 1,
+      "bytes": 574,
+      "mb": 0
+    },
+    "data/phase43a_br_deferred_new_model_inventory.json": {
+      "files": 1,
+      "bytes": 546,
+      "mb": 0
+    },
+    "data/phase35c43_precommit_failure_injection.json": {
+      "files": 1,
+      "bytes": 539,
+      "mb": 0
+    },
+    "data/phase36a_api_contract_audit.json": {
+      "files": 1,
+      "bytes": 536,
+      "mb": 0
+    },
+    "data/phase35c43211_test_immutability_audit.json": {
+      "files": 1,
+      "bytes": 531,
+      "mb": 0
+    },
+    "data/phase35c43223_regression_report.json": {
+      "files": 1,
+      "bytes": 527,
+      "mb": 0
+    },
+    "data/phase35c432_comparison_validation.json": {
+      "files": 1,
+      "bytes": 526,
+      "mb": 0
+    },
+    "data/phase35c4321_structured_data_audit.json": {
+      "files": 1,
+      "bytes": 519,
+      "mb": 0
+    },
+    "data/phase35c4222_spark_alternative_audit.json": {
+      "files": 1,
+      "bytes": 517,
+      "mb": 0
+    },
+    "data/phase35c422_identity_ui_consistency_audit.json": {
+      "files": 1,
+      "bytes": 517,
+      "mb": 0
+    },
+    "data/phase35c4221_generic_fallback_audit.json": {
+      "files": 1,
+      "bytes": 513,
+      "mb": 0
+    },
+    "data/phase35c4221_public_eligibility_audit.json": {
+      "files": 1,
+      "bytes": 502,
+      "mb": 0
+    },
+    "data/phase35c43211_preflight_report.json": {
+      "files": 1,
+      "bytes": 497,
+      "mb": 0
+    },
+    "data/phase35c43223_ui_exposure_audit.json": {
+      "files": 1,
+      "bytes": 497,
+      "mb": 0
+    },
+    "data/phase35c41_recovery_working_set_summary.json": {
+      "files": 1,
+      "bytes": 493,
+      "mb": 0
+    },
+    "data/phase35c4322_regression_report.json": {
+      "files": 1,
+      "bytes": 488,
+      "mb": 0
+    },
+    "data/phase35c4221_passport_truthfulness_audit.json": {
+      "files": 1,
+      "bytes": 487,
+      "mb": 0
+    },
+    "data/phase35c41_failure_injection_report.json": {
+      "files": 1,
+      "bytes": 483,
+      "mb": 0
+    },
+    "data/phase35c4322_failure_injection_report.json": {
+      "files": 1,
+      "bytes": 479,
+      "mb": 0
+    },
+    "data/phase46c_r1_idempotence_audit.json": {
+      "files": 1,
+      "bytes": 474,
+      "mb": 0
+    },
+    "data/phase35c4321_public_store_immutability_audit.json": {
+      "files": 1,
+      "bytes": 471,
+      "mb": 0
+    },
+    "data/phase43a_br_accessory_exclusion_audit.json": {
+      "files": 1,
+      "bytes": 460,
+      "mb": 0
+    },
+    "data/phase35c43221_public_store_immutability_audit.json": {
+      "files": 1,
+      "bytes": 459,
+      "mb": 0
+    },
+    "data/phase35c442_reproducibility_audit.json": {
+      "files": 1,
+      "bytes": 458,
+      "mb": 0
+    },
+    "data/phase35c4321_passport_audit.json": {
+      "files": 1,
+      "bytes": 455,
+      "mb": 0
+    },
+    "data/phase35c3_library_inventory.json": {
+      "files": 1,
+      "bytes": 448,
+      "mb": 0
+    },
+    "data/phase35c4221_structured_data_audit.json": {
+      "files": 1,
+      "bytes": 434,
+      "mb": 0
+    },
+    "data/phase45b_technical_null_audit.json": {
+      "files": 1,
+      "bytes": 434,
+      "mb": 0
+    },
+    "data/canonical_manifest.json": {
+      "files": 1,
+      "bytes": 433,
+      "mb": 0
+    },
+    "data/phase35c4311_conflict_safety_audit.json": {
+      "files": 1,
+      "bytes": 420,
+      "mb": 0
+    },
+    "data/phase35c43221_preflight_report.json": {
+      "files": 1,
+      "bytes": 418,
+      "mb": 0
+    },
+    "data/phase35c432_public_store_hash_audit.json": {
+      "files": 1,
+      "bytes": 416,
+      "mb": 0
+    },
+    "data/phase35c442_failure_injection_report.json": {
+      "files": 1,
+      "bytes": 416,
+      "mb": 0
+    },
+    "data/phase35c4322_public_store_immutability_audit.json": {
+      "files": 1,
+      "bytes": 415,
+      "mb": 0
+    },
+    "data/phase35c432_index_integrity_audit.json": {
+      "files": 1,
+      "bytes": 411,
+      "mb": 0
+    },
+    "data/phase35c432111_preflight_report.json": {
+      "files": 1,
+      "bytes": 406,
+      "mb": 0
+    },
+    "data/phase45b_public_evidence_freeze_audit.json": {
+      "files": 1,
+      "bytes": 391,
+      "mb": 0
+    },
+    "data/phase46b_public_evidence_freeze_audit.json": {
+      "files": 1,
+      "bytes": 391,
+      "mb": 0
+    },
+    "data/phase35c4322_ui_semantic_consistency_audit.json": {
+      "files": 1,
+      "bytes": 388,
+      "mb": 0
+    },
+    "data/phase35c4223_schema_model_binding_audit.json": {
+      "files": 1,
+      "bytes": 381,
+      "mb": 0
+    },
+    "data/phase35c4221_failure_injection_report.json": {
+      "files": 1,
+      "bytes": 375,
+      "mb": 0
+    },
+    "data/phase45c_field_vocabulary_audit.json": {
+      "files": 1,
+      "bytes": 367,
+      "mb": 0
+    },
+    "data/phase35c43221_canonical_database_audit.json": {
+      "files": 1,
+      "bytes": 361,
+      "mb": 0
+    },
+    "data/phase35c4221_idempotency_report.json": {
+      "files": 1,
+      "bytes": 358,
+      "mb": 0
+    },
+    "data/phase45a_route_impact_forecast.json": {
+      "files": 1,
+      "bytes": 356,
+      "mb": 0
+    },
+    "data/phase35c4321_preflight_report.json": {
+      "files": 1,
+      "bytes": 355,
+      "mb": 0
+    },
+    "data/phase35c4322_preflight_report.json": {
+      "files": 1,
+      "bytes": 353,
+      "mb": 0
+    },
+    "data/phase35c432_fact_identity_audit.json": {
+      "files": 1,
+      "bytes": 351,
+      "mb": 0
+    },
+    "data/phase35c43_fs350_regression.json": {
+      "files": 1,
+      "bytes": 350,
+      "mb": 0
+    },
+    "data/phase35c422_failure_injection_report.json": {
+      "files": 1,
+      "bytes": 349,
+      "mb": 0
+    },
+    "data/phase35c4223_final_report.json": {
+      "files": 1,
+      "bytes": 342,
+      "mb": 0
+    },
+    "data/phase35c43211_historical_commit_identity.json": {
+      "files": 1,
+      "bytes": 339,
+      "mb": 0
+    },
+    "data/phase35c442_external_source_isolation_audit.json": {
+      "files": 1,
+      "bytes": 339,
+      "mb": 0
+    },
+    "data/phase37c_ui_surfacing_audit.json": {
+      "files": 1,
+      "bytes": 337,
+      "mb": 0
+    },
+    "data/phase35c432111_phase35c422_snapshot_pin_audit.json": {
+      "files": 1,
+      "bytes": 336,
+      "mb": 0
+    },
+    "data/phase35c4221_serial_ui_audit.json": {
+      "files": 1,
+      "bytes": 335,
+      "mb": 0
+    },
+    "data/phase35c43223_preflight_report.json": {
+      "files": 1,
+      "bytes": 330,
+      "mb": 0
+    },
+    "data/phase38d_ms251_conflict_audit.json": {
+      "files": 1,
+      "bytes": 316,
+      "mb": 0
+    },
+    "data/phase35c4222_idempotency_report.json": {
+      "files": 1,
+      "bytes": 305,
+      "mb": 0
+    },
+    "data/phase35c442_idempotency_report.json": {
+      "files": 1,
+      "bytes": 300,
+      "mb": 0
+    },
+    "data/phase35c422_preflight_report.json": {
+      "files": 1,
+      "bytes": 299,
+      "mb": 0
+    },
+    "data/phase35c4222_conflict_render_audit.json": {
+      "files": 1,
+      "bytes": 295,
+      "mb": 0
+    },
+    "data/phase35c4311_structured_data_audit.json": {
+      "files": 1,
+      "bytes": 293,
+      "mb": 0
+    },
+    "data/phase35c4221_conflict_render_audit.json": {
+      "files": 1,
+      "bytes": 288,
+      "mb": 0
+    },
+    "data/phase35c31_blocked_summary.json": {
+      "files": 1,
+      "bytes": 284,
+      "mb": 0
+    },
+    "data/phase35c4_failure_injection_report.json": {
+      "files": 1,
+      "bytes": 284,
+      "mb": 0
+    },
+    "data/phase35c41_blocked_summary.json": {
+      "files": 1,
+      "bytes": 281,
+      "mb": 0
+    },
+    "data/phase35c4321_comparison_audit.json": {
+      "files": 1,
+      "bytes": 279,
+      "mb": 0
+    },
+    "data/phase44b_batch_accounting.json": {
+      "files": 1,
+      "bytes": 277,
+      "mb": 0
+    },
+    "data/phase35c432111_idempotency_report.json": {
+      "files": 1,
+      "bytes": 273,
+      "mb": 0
+    },
+    "data/parts_translation_backlog.json": {
+      "files": 1,
+      "bytes": 272,
+      "mb": 0
+    },
+    "data/phase35c43_046_conflict_regression.json": {
+      "files": 1,
+      "bytes": 272,
+      "mb": 0
+    },
+    "data/phase35c43211_idempotency_report.json": {
+      "files": 1,
+      "bytes": 271,
+      "mb": 0
+    },
+    "data/phase35c4311_idempotency_report.json": {
+      "files": 1,
+      "bytes": 269,
+      "mb": 0
+    },
+    "data/phase35c4321_idempotency_report.json": {
+      "files": 1,
+      "bytes": 269,
+      "mb": 0
+    },
+    "data/phase44a_br_core5_staging.json": {
+      "files": 1,
+      "bytes": 268,
+      "mb": 0
+    },
+    "data/phase35c431_idempotency_report.json": {
+      "files": 1,
+      "bytes": 267,
+      "mb": 0
+    },
+    "data/phase35c432_idempotency_report.json": {
+      "files": 1,
+      "bytes": 267,
+      "mb": 0
+    },
+    "data/phase46b_serial_decoder_protection_audit.json": {
+      "files": 1,
+      "bytes": 254,
+      "mb": 0
+    },
+    "data/phase44b_existing_model_immutability_audit.json": {
+      "files": 1,
+      "bytes": 241,
+      "mb": 0
+    },
+    "data/phase35c43221_idempotency_report.json": {
+      "files": 1,
+      "bytes": 240,
+      "mb": 0
+    },
+    "data/phase35c4322_idempotency_report.json": {
+      "files": 1,
+      "bytes": 240,
+      "mb": 0
+    },
+    "data/phase35c422_schema_audit.json": {
+      "files": 1,
+      "bytes": 239,
+      "mb": 0
+    },
+    "data/phase35c43221_active_public_evidence_binding_audit.json": {
+      "files": 1,
+      "bytes": 236,
+      "mb": 0
+    },
+    "data/phase45c_bundle_scope_audit.json": {
+      "files": 1,
+      "bytes": 225,
+      "mb": 0
+    },
+    "data/phase45a_tier2_collision_audit.json": {
+      "files": 1,
+      "bytes": 224,
+      "mb": 0
+    },
+    "data/phase35c431_structured_data_audit.json": {
+      "files": 1,
+      "bytes": 222,
+      "mb": 0
+    },
+    "data/batch3_manual_payload_report.json": {
+      "files": 1,
+      "bytes": 219,
+      "mb": 0
+    },
+    "data/phase35c4222_conflict_passport_audit.json": {
+      "files": 1,
+      "bytes": 216,
+      "mb": 0
+    },
+    "data/phase35c31_ts_data_parser_audit.json": {
+      "files": 1,
+      "bytes": 212,
+      "mb": 0
+    },
+    "data/phase35c4311_index_integrity_audit.json": {
+      "files": 1,
+      "bytes": 202,
+      "mb": 0
+    },
+    "data/phase36a_idempotency_report.json": {
+      "files": 1,
+      "bytes": 202,
+      "mb": 0
+    },
+    "data/part_fitment_scope_resolutions.json": {
+      "files": 1,
+      "bytes": 200,
+      "mb": 0
+    },
+    "data/phase35c4322_api_contract_audit.json": {
+      "files": 1,
+      "bytes": 196,
+      "mb": 0
+    },
+    "data/phase35c43221_fs350_scope_regression_audit.json": {
+      "files": 1,
+      "bytes": 195,
+      "mb": 0
+    },
+    "data/phase35c43223_idempotency_report.json": {
+      "files": 1,
+      "bytes": 194,
+      "mb": 0
+    },
+    "data/phase35c4222_generic_fallback_audit.json": {
+      "files": 1,
+      "bytes": 191,
+      "mb": 0
+    },
+    "data/phase35c432_rollback_test.json": {
+      "files": 1,
+      "bytes": 187,
+      "mb": 0
+    },
+    "data/phase35c43211_canonical_promotion_audit.json": {
+      "files": 1,
+      "bytes": 186,
+      "mb": 0
+    },
+    "data/phase35c32_failure_injection_report.json": {
+      "files": 1,
+      "bytes": 185,
+      "mb": 0
+    },
+    "data/phase45b_batch_accounting.json": {
+      "files": 1,
+      "bytes": 185,
+      "mb": 0
+    },
+    "data/phase46b_batch_accounting.json": {
+      "files": 1,
+      "bytes": 185,
+      "mb": 0
+    },
+    "data/phase35c43223_api_exposure_audit.json": {
+      "files": 1,
+      "bytes": 177,
+      "mb": 0
+    },
+    "data/batch5_forum_attachment_report.json": {
+      "files": 1,
+      "bytes": 176,
+      "mb": 0
+    },
+    "data/phase35c4322_passport_audit.json": {
+      "files": 1,
+      "bytes": 176,
+      "mb": 0
+    },
+    "data/phase45c_configuration_scope_audit.json": {
+      "files": 1,
+      "bytes": 171,
+      "mb": 0
+    },
+    "data/phase45b_search_integration_audit.json": {
+      "files": 1,
+      "bytes": 168,
+      "mb": 0
+    },
+    "data/phase46b_search_integration_audit.json": {
+      "files": 1,
+      "bytes": 168,
+      "mb": 0
+    },
+    "data/phase35c43_ms170_ms180_negative_scope_audit.json": {
+      "files": 1,
+      "bytes": 162,
+      "mb": 0
+    },
+    "data/batch4_archive_content_filter_report.json": {
+      "files": 1,
+      "bytes": 157,
+      "mb": 0
+    },
+    "data/phase45c_source_capture_audit.json": {
+      "files": 1,
+      "bytes": 148,
+      "mb": 0
+    },
+    "data/phase45c_unit_audit.json": {
+      "files": 1,
+      "bytes": 142,
+      "mb": 0
+    },
+    "data/phase45c_index_integrity.json": {
+      "files": 1,
+      "bytes": 133,
+      "mb": 0
+    },
+    "data/phase35c421_verified_fact_staging.json": {
+      "files": 1,
+      "bytes": 128,
+      "mb": 0
+    },
+    "data/phase35c4322_structured_data_audit.json": {
+      "files": 1,
+      "bytes": 128,
+      "mb": 0
+    },
+    "data/phase45c_locale_numeric_audit.json": {
+      "files": 1,
+      "bytes": 128,
+      "mb": 0
+    },
+    "data/phase35c421_verified_fact_evidence_graph.json": {
+      "files": 1,
+      "bytes": 126,
+      "mb": 0
+    },
+    "data/phase45c_charger_voltage_safety_audit.json": {
+      "files": 1,
+      "bytes": 126,
+      "mb": 0
+    },
+    "data/phase35c3_verified_candidates.json": {
+      "files": 1,
+      "bytes": 121,
+      "mb": 0
+    },
+    "data/phase45c_runtime_resolution.json": {
+      "files": 1,
+      "bytes": 113,
+      "mb": 0
+    },
+    "data/phase45b_existing_model_immutability_audit.json": {
+      "files": 1,
+      "bytes": 112,
+      "mb": 0
+    },
+    "data/phase46b_existing_model_immutability_audit.json": {
+      "files": 1,
+      "bytes": 112,
+      "mb": 0
+    },
+    "data/cross_corpus_conflicts_all_sources.json": {
+      "files": 1,
+      "bytes": 106,
+      "mb": 0
+    },
+    "data/batch2_verified_field_candidates.json": {
+      "files": 1,
+      "bytes": 98,
+      "mb": 0
+    },
+    "data/cross_corpus_verified_field_candidates.json": {
+      "files": 1,
+      "bytes": 98,
+      "mb": 0
+    },
+    "data/document_verified_field_candidates.json": {
+      "files": 1,
+      "bytes": 98,
+      "mb": 0
+    },
+    "data/phase35c43_idempotency_report.json": {
+      "files": 1,
+      "bytes": 98,
+      "mb": 0
+    },
+    "data/phase35c42_conflict_audit.json": {
+      "files": 1,
+      "bytes": 97,
+      "mb": 0
+    },
+    "data/phase35c41_conflict_audit.json": {
+      "files": 1,
+      "bytes": 96,
+      "mb": 0
+    },
+    "data/phase35c41_source_independence_audit.json": {
+      "files": 1,
+      "bytes": 95,
+      "mb": 0
+    },
+    "data/phase35c41_verified_fact_staging.json": {
+      "files": 1,
+      "bytes": 95,
+      "mb": 0
+    },
+    "data/phase35c42_verified_fact_staging.json": {
+      "files": 1,
+      "bytes": 95,
+      "mb": 0
+    },
+    "data/phase35c4_verified_fact_staging.json": {
+      "files": 1,
+      "bytes": 95,
+      "mb": 0
+    },
+    "data/phase35c41_verified_fact_evidence_graph.json": {
+      "files": 1,
+      "bytes": 93,
+      "mb": 0
+    },
+    "data/phase35c42_verified_fact_evidence_graph.json": {
+      "files": 1,
+      "bytes": 93,
+      "mb": 0
+    },
+    "data/phase35c4_verified_fact_evidence_graph.json": {
+      "files": 1,
+      "bytes": 93,
+      "mb": 0
+    },
+    "data/parts_harvest_failures.json": {
+      "files": 1,
+      "bytes": 92,
+      "mb": 0
+    },
+    "data/parts_conflicts.json": {
+      "files": 1,
+      "bytes": 87,
+      "mb": 0
+    },
+    "data/phase45c_source_lineage.json": {
+      "files": 1,
+      "bytes": 78,
+      "mb": 0
+    },
+    "data/cross_corpus_duplicate_groups.json": {
+      "files": 1,
+      "bytes": 74,
+      "mb": 0
+    },
+    "data/cross_corpus_duplicate_groups_all_sources.json": {
+      "files": 1,
+      "bytes": 74,
+      "mb": 0
+    },
+    "data/additional_sources_verified_field_candidates.json": {
+      "files": 1,
+      "bytes": 68,
+      "mb": 0
+    },
+    "data/cross_corpus_verified_field_candidates_all_sources.json": {
+      "files": 1,
+      "bytes": 68,
+      "mb": 0
+    },
+    "data/phase35c2_verified_field_candidates.json": {
+      "files": 1,
+      "bytes": 68,
+      "mb": 0
+    },
+    "data/batch2_revision_resolution.json": {
+      "files": 1,
+      "bytes": 67,
+      "mb": 0
+    },
+    "data/cross_corpus_conflicts.json": {
+      "files": 1,
+      "bytes": 67,
+      "mb": 0
+    },
+    "data/phase35c2_revision_resolution.json": {
+      "files": 1,
+      "bytes": 64,
+      "mb": 0
+    },
+    "data/serial_chronology_anchors.json": {
+      "files": 1,
+      "bytes": 64,
+      "mb": 0
+    }
+  },
+  "largest_tracked_files": [
+    {
+      "path": "data/affiliate/ebay_offers.json",
+      "bytes": 46401856,
+      "category": "production-critical",
+      "mb": 44.25
+    },
+    {
+      "path": "data/affiliate/verified_amazon_registry.json",
+      "bytes": 19330040,
+      "category": "production-critical",
+      "mb": 18.43
+    },
+    {
+      "path": "data/sources/ghs_stihl_source_ledger.json",
+      "bytes": 17319826,
+      "category": "evidence-registration",
+      "mb": 16.52
+    },
+    {
+      "path": "data/phase35c2_conflict_clusters.json",
+      "bytes": 16900378,
+      "category": "evidence-registration",
+      "mb": 16.12
+    },
+    {
+      "path": "output/phase130/review_recovery.json",
+      "bytes": 14425235,
+      "category": "reproducible-research-output",
+      "mb": 13.76
+    },
+    {
+      "path": "output/phase97/PHASE97_EBAY_ACTIVATION.json",
+      "bytes": 13576591,
+      "category": "reproducible-research-output",
+      "mb": 12.95
+    },
+    {
+      "path": "data/batch2_document_registry.json",
+      "bytes": 12362850,
+      "category": "evidence-registration",
+      "mb": 11.79
+    },
+    {
+      "path": "output/phase58a1/URL_RECOVERY_LEDGER.json",
+      "bytes": 11670000,
+      "category": "reproducible-research-output",
+      "mb": 11.13
+    },
+    {
+      "path": "data/stihl_database.json",
+      "bytes": 10107727,
+      "category": "production-critical",
+      "mb": 9.64
+    },
+    {
+      "path": "output/phase58a/GHS_FITMENTS.json",
+      "bytes": 9322741,
+      "category": "reproducible-research-output",
+      "mb": 8.89
+    },
+    {
+      "path": "data/import_batches/serials_2026-10-19_manual_followup/source/stihl_resultaten_3.csv",
+      "bytes": 8994337,
+      "category": "evidence-registration",
+      "mb": 8.58
+    },
+    {
+      "path": "output/phase58a/raw/fitments.json",
+      "bytes": 8851539,
+      "category": "reproducible-research-output",
+      "mb": 8.44
+    },
+    {
+      "path": "output/phase90/search_hits_amazon_nl.json",
+      "bytes": 8624972,
+      "category": "reproducible-research-output",
+      "mb": 8.23
+    },
+    {
+      "path": "data/official_serial_anchors.json",
+      "bytes": 8624868,
+      "category": "production-critical",
+      "mb": 8.23
+    },
+    {
+      "path": "data/import_batches/serials_2026-10-09/source/stihl_resultaten_backup_1.csv",
+      "bytes": 8377145,
+      "category": "evidence-registration",
+      "mb": 7.99
+    },
+    {
+      "path": "data/candidate_evidence/wave5_ra_repair_specs_cache.json",
+      "bytes": 8177951,
+      "category": "evidence-registration",
+      "mb": 7.8
+    },
+    {
+      "path": "output/phase89/search_hits_amazon_nl.json",
+      "bytes": 7984133,
+      "category": "reproducible-research-output",
+      "mb": 7.61
+    },
+    {
+      "path": "data/import_batches/serials_2026-10-09/data/serial_lookup_observations_2026-10-09.json",
+      "bytes": 7396531,
+      "category": "evidence-registration",
+      "mb": 7.05
+    },
+    {
+      "path": "data/import_batches/serials_2026-10-17_manual_followup/data/serial_lookup_observations_2026-10-17.json",
+      "bytes": 7237041,
+      "category": "evidence-registration",
+      "mb": 6.9
+    },
+    {
+      "path": "output/phase58a/raw/parts.json",
+      "bytes": 7221025,
+      "category": "reproducible-research-output",
+      "mb": 6.89
+    },
+    {
+      "path": "data/document_registry.json",
+      "bytes": 7209940,
+      "category": "evidence-registration",
+      "mb": 6.88
+    },
+    {
+      "path": "data/import_batches/serials_2026-10-19_manual_followup/data/serial_lookup_observations_2026-10-19.json",
+      "bytes": 7060141,
+      "category": "evidence-registration",
+      "mb": 6.73
+    },
+    {
+      "path": "data/affiliate/needs_evidence_candidates.json",
+      "bytes": 6515897,
+      "category": "evidence-registration",
+      "mb": 6.21
+    },
+    {
+      "path": "data/document_source_eligible_blocked_fields.json",
+      "bytes": 6457171,
+      "category": "evidence-registration",
+      "mb": 6.16
+    },
+    {
+      "path": "data/parts_catalog.json",
+      "bytes": 5900642,
+      "category": "production-critical",
+      "mb": 5.63
+    },
+    {
+      "path": "output/phase94/search_hits_amazon_nl.json",
+      "bytes": 5783249,
+      "category": "reproducible-research-output",
+      "mb": 5.52
+    },
+    {
+      "path": "output/phase90/search_hits_amazon_de.json",
+      "bytes": 5667983,
+      "category": "reproducible-research-output",
+      "mb": 5.41
+    },
+    {
+      "path": "data/affiliate/ebay_evidence_registry.json",
+      "bytes": 5370820,
+      "category": "production-critical",
+      "mb": 5.12
+    },
+    {
+      "path": "data/additional_sources_document_registry.json",
+      "bytes": 4612095,
+      "category": "evidence-registration",
+      "mb": 4.4
+    },
+    {
+      "path": "data/import_batches/serials_2026-10-17_manual_followup/source/stihl_resultaten_17_10.csv",
+      "bytes": 4564382,
+      "category": "evidence-registration",
+      "mb": 4.35
+    },
+    {
+      "path": "output/phase122/phase122_results.json",
+      "bytes": 4492148,
+      "category": "reproducible-research-output",
+      "mb": 4.28
+    },
+    {
+      "path": "output/phase89/search_hits_amazon_de.json",
+      "bytes": 4461535,
+      "category": "reproducible-research-output",
+      "mb": 4.25
+    },
+    {
+      "path": "output/phase89/product_checks_amazon_de.json",
+      "bytes": 4418072,
+      "category": "reproducible-research-output",
+      "mb": 4.21
+    },
+    {
+      "path": "output/phase123/review_recovery.json",
+      "bytes": 4207050,
+      "category": "reproducible-research-output",
+      "mb": 4.01
+    },
+    {
+      "path": "output/phase123/phase123_results.json",
+      "bytes": 3770929,
+      "category": "reproducible-research-output",
+      "mb": 3.6
+    },
+    {
+      "path": "output/phase94/search_hits_amazon_de.json",
+      "bytes": 3734285,
+      "category": "reproducible-research-output",
+      "mb": 3.56
+    },
+    {
+      "path": "data/harvest/phase54f/observations.jsonl",
+      "bytes": 3662503,
+      "category": "evidence-registration",
+      "mb": 3.49
+    },
+    {
+      "path": "data/document_model_scope_resolution.json",
+      "bytes": 3659558,
+      "category": "evidence-registration",
+      "mb": 3.49
+    },
+    {
+      "path": "output/phase88/search_hits_amazon_nl.json",
+      "bytes": 3643226,
+      "category": "reproducible-research-output",
+      "mb": 3.47
+    },
+    {
+      "path": "output/phase86/ebay_offers_phase86.json",
+      "bytes": 3581492,
+      "category": "reproducible-research-output",
+      "mb": 3.42
+    }
+  ],
+  "archive_plan_summary": {
+    "safe_candidates": 3,
+    "safe_mb": 2.76,
+    "estimated_gzip_mb": 0.2,
+    "skipped_count": 110,
+    "skipped_dynamic_count": 52,
+    "skipped_active_reference_count": 58
+  }
+}
