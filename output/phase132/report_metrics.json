@@ -1,0 +1,166 @@
+{
+  "schema_version": "phase132-report-metrics-v1",
+  "phase": "132",
+  "generated_at": "2026-12-20T23:18:24.575Z",
+  "release": {
+    "head_commit": "f3e90667d1bd90a1ec6b8fef8239067147f47e75",
+    "squash_commit": "7d72c80a4f9e7a9ec7d68ae77c46ca622b1d01bd",
+    "pr": 465,
+    "ci_checks_total": 10,
+    "ci_checks_success": 10,
+    "deployed_at": "2026-12-20T23:08:36.648Z",
+    "version_measured_at": "2026-12-20T23:12:41.731Z",
+    "current_production_commit": "df66c39abcc64bdb9874734738eb50731b6615c7",
+    "current_production_pr": 466,
+    "current_production_deployed_at": "2026-12-20T23:22:32.704Z",
+    "recheck_on_current_production_passed": true
+  },
+  "kpi": {
+    "active_total": {
+      "before": 18142,
+      "after": 18156,
+      "delta": 14
+    },
+    "amazon_active": {
+      "before": 3600,
+      "after": 3600,
+      "delta": 0
+    },
+    "ebay_active": {
+      "before": 14542,
+      "after": 14556,
+      "delta": 14
+    },
+    "unique_buyable_parts": {
+      "before": 8022,
+      "after": 8022,
+      "delta": 0
+    },
+    "nl_unique_parts": {
+      "before": 7670,
+      "after": 7670,
+      "delta": 0
+    },
+    "de_unique_parts": {
+      "before": 4129,
+      "after": 4129,
+      "delta": 0
+    },
+    "both_markets_parts": {
+      "before": 3777,
+      "after": 3777
+    },
+    "nl_only_parts": {
+      "before": 3893,
+      "after": 3893
+    },
+    "de_only_parts": {
+      "before": 352,
+      "after": 352
+    },
+    "gsc_top500_without_buy_link": {
+      "before": 319,
+      "after": 319
+    },
+    "open_needs_evidence": {
+      "before": 1091,
+      "after": 1091
+    },
+    "indexable_seo_parts": {
+      "before": 3843,
+      "after": 3843,
+      "delta": 0
+    }
+  },
+  "archive": {
+    "active_before": 12031,
+    "active_after": 12045,
+    "nl_before": 7304,
+    "nl_after": 7317,
+    "de_before": 4727,
+    "de_after": 4728,
+    "active_parts_after": 4845
+  },
+  "recovery": {
+    "ledger_open_before": 1091,
+    "ledger_open_after": 1091,
+    "ledger_new_accept": 0,
+    "ledger_new_reject": 0,
+    "live_review_open": 321,
+    "checkpoint_review_13_open": 13,
+    "old_run_store_scanned": 57,
+    "old_run_store_unarchived_candidates": 50,
+    "imported_active": 14,
+    "imported_nl_deliverable": 13,
+    "imported_de_deliverable": 1,
+    "new_unique_parts": 0,
+    "new_unique_nl_parts": 0,
+    "new_unique_de_parts": 0,
+    "open_checkpoints_before": 14,
+    "open_checkpoints_completed": 0,
+    "open_checkpoints_remaining": 14
+  },
+  "knowledge_bank": {
+    "access": "READY_VIA_GITHUB_INTEGRATION",
+    "repository": "gel2701/stihl-knowledge-bank-derived",
+    "commit": "d042beb0ec04a4ded2bb38bc551706d41735aa2f",
+    "requested_sources": 15,
+    "found_sources": 15,
+    "part_evidence_records": 4749,
+    "part_evidence_unique_parts": 1109,
+    "model_facts_records": 5640,
+    "raw_bundle_committed": false
+  },
+  "live": {
+    "browse_calls": 0,
+    "get_item_calls": 0,
+    "get_items_calls": 0,
+    "quota_before": 120,
+    "quota_after": 120,
+    "quota_limit": 5000,
+    "quota_reset": "2026-12-21T08:00:00.000Z",
+    "reserve": 120,
+    "http_429_stops": 0,
+    "new_live_researched_parts": 0,
+    "queue_parts": 1014,
+    "queue_checkpoints": 1014,
+    "queue_resumed_open_checkpoints": 14,
+    "queue_new_selection": 1000
+  },
+  "seo": {
+    "wave7_enabled": 3000,
+    "wave7_max": 3000,
+    "wave7_capacity_remaining": 0,
+    "indexable_registry_total": 3843,
+    "content_gates_pass_blocked": 76,
+    "blocked_by_phase": {
+      "130": 70,
+      "131": 6
+    },
+    "missing_fitment_parts": 22,
+    "kb_facts_missing_fitment": 3,
+    "kb_model_fitment_facts_missing_fitment": 0,
+    "gates_relaxed": false,
+    "ceiling_increased": false,
+    "authorization_found": false
+  },
+  "production_verification": {
+    "overall_passed": true,
+    "pages_passed": 14,
+    "pages_total": 14,
+    "offers_visible": 14,
+    "offers_total": 14,
+    "primary_visible": 0,
+    "ebay_anchors_checked": 65,
+    "wrong_host": 0,
+    "invalid_tracking": 0,
+    "missing_badge": 0,
+    "non_deliverable": 0,
+    "commercial_duplicates": 0,
+    "affiliate_links_opened": false,
+    "sitemap_nl": 3843,
+    "sitemap_de": 2388,
+    "baseline_preserved": 8022,
+    "baseline_total": 8022
+  }
+}
