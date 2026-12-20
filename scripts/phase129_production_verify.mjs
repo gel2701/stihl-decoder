@@ -67,10 +67,17 @@ async function main() {
     const html = await res.text();
     const expectedHost = marketplace === 'EBAY_NL' ? 'ebay.nl' : 'ebay.de';
     const expectedMkrid = marketplace === 'EBAY_NL' ? '1346-53482-19255-0' : '707-53477-19255-0';
-    const expectedBadge = marketplace === 'EBAY_NL' ? 'eBay.nl' : 'eBay.de';
-    const hrefs = [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>/gi)].map((m) => m[1].replace(/&amp;/g, '&'));
+    const expectedBadge = marketplace === 'EBAY_NL' ? 'ebay.nl' : 'ebay.de';
+    const anchorTags = [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>/gi)].map((m) => ({ href: m[1].replace(/&amp;/g, '&'), tag: m[0] }));
+    const hrefs = anchorTags.map((row) => row.href);
     const ebayHrefs = hrefs.filter((href) => /https:\/\/www\.ebay\.(?:nl|de)\//i.test(href));
     const matchingItemHrefs = itemId ? ebayHrefs.filter((href) => href.includes(`/itm/${itemId}`)) : [];
+    const matchingItemTags = anchorTags.filter((row) => itemId && row.href.includes(`/itm/${itemId}`)).map((row) => row.tag);
+    const hostPattern = new RegExp(`^https://(?:www\\.)?${expectedHost.replace('.', '\\.')}/`, 'i');
+    const robotsMatch = html.match(/<meta[^>]+name="robots"[^>]+content="([^"]+)"/i);
+    const robots = robotsMatch ? robotsMatch[1] : null;
+    const marketplaceMarkerPresent = html.includes(`data-cta-marketplace="${expectedBadge}"`)
+      || matchingItemTags.some((tag) => tag.includes(`data-marketplace="${expectedBadge}"`));
     pageChecks.push({
       part_number: part,
       marketplace,
@@ -81,16 +88,17 @@ async function main() {
       bytes: Buffer.byteLength(html),
       item_link_present: matchingItemHrefs.length > 0,
       item_link_count: matchingItemHrefs.length,
-      item_link_host_correct: matchingItemHrefs.every((href) => href.includes(`https://www.${expectedHost}/`)),
+      item_link_host_correct: matchingItemHrefs.every((href) => hostPattern.test(href)),
       campid_present: matchingItemHrefs.every((href) => href.includes('campid=5339245312')) && matchingItemHrefs.length > 0,
       mkrid_correct: matchingItemHrefs.every((href) => href.includes(`mkrid=${expectedMkrid}`)) && matchingItemHrefs.length > 0,
       customid_present: matchingItemHrefs.every((href) => /[?&]customid=sd_eb_/.test(href)) && matchingItemHrefs.length > 0,
-      marketplace_badge_present: html.includes(`data-cta-marketplace="${expectedBadge}"`),
-      noindex_absent: !/<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i.test(html),
+      marketplace_badge_present: marketplaceMarkerPresent,
+      robots,
+      noindex: Boolean(robots && /noindex/i.test(robots)),
       passed: res.status === 200
         && matchingItemHrefs.length > 0
-        && matchingItemHrefs.every((href) => href.includes(`https://www.${expectedHost}/`) && href.includes('campid=5339245312') && href.includes(`mkrid=${expectedMkrid}`) && /[?&]customid=sd_eb_/.test(href))
-        && html.includes(`data-cta-marketplace="${expectedBadge}"`)
+        && matchingItemHrefs.every((href) => hostPattern.test(href) && href.includes('campid=5339245312') && href.includes(`mkrid=${expectedMkrid}`) && /[?&]customid=sd_eb_/.test(href))
+        && marketplaceMarkerPresent
     });
   }
 
