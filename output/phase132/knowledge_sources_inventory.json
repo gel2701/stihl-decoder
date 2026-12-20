@@ -1,0 +1,307 @@
+{
+  "schema_version": "phase132-knowledge-sources-inventory-v1",
+  "phase": "132",
+  "generated_at": "2026-12-20T22:58:40.754Z",
+  "local_repository_sources": {
+    "stihl_database_db": {
+      "path": "data/stihl_database.db",
+      "available": true,
+      "size_bytes": 275263488,
+      "use": "model fitments, parts, document metadata"
+    },
+    "stihl_database_json": {
+      "path": "data/stihl_database.json",
+      "available": true,
+      "size_bytes": 10107727
+    },
+    "parts_catalog_json": {
+      "path": "data/parts_catalog.json",
+      "available": true,
+      "size_bytes": 5900642
+    },
+    "knowledge_bank_supplemental": {
+      "path": "data/knowledge_bank_supplemental.json",
+      "available": true,
+      "size_bytes": 145294
+    },
+    "model_part_fitments": {
+      "path": "data/parts/fitments/model_part_fitments_shard_*.jsonl.gz",
+      "shards": 8,
+      "available": true
+    },
+    "part_fitment_evidence": {
+      "path": "data/parts/evidence/part_fitment_evidence_shard_*.jsonl.gz",
+      "shards": 9,
+      "available": true
+    },
+    "official_manuals": {
+      "path": "data/harvest/phase56n/",
+      "files": [
+        "hosmanual.pdf",
+        "USG_Manual.pdf",
+        "official_sharpener_evidence.json"
+      ],
+      "available": true,
+      "note": "Two official/manual PDFs present in the repository; no original ZIP or SQLite knowledge-bank archives are in the repository."
+    },
+    "harvest_observations": {
+      "path": "data/harvest/phase54f/observations.jsonl",
+      "available": true,
+      "size_bytes": 3662503
+    },
+    "ghs_source_ledger": {
+      "path": "data/sources/ghs_stihl_source_ledger.json",
+      "available": true,
+      "size_bytes": 17319826
+    },
+    "document_registries": {
+      "paths": [
+        "data/document_registry.json",
+        "data/cross_corpus_document_registry.json",
+        "data/batch3_pdf_document_registry.json"
+      ],
+      "available": true,
+      "note": "Metadata/registry indexes; not original documents."
+    },
+    "official_manuals_web_specs": {
+      "path": "data/candidate_evidence/official_manuals_web_specs.json",
+      "available": true,
+      "size_bytes": 383012
+    },
+    "zips_in_repo": {
+      "found": 0,
+      "note": "No ZIP archives are present in the repository; ZIP archives listed in the knowledge-bank manifest are original workstation sources excluded from the portable cloud bundle."
+    }
+  },
+  "knowledge_bank_cloud_bundle": {
+    "access": "READY_VIA_GITHUB_INTEGRATION",
+    "cloud_repository": "gel2701/stihl-knowledge-bank-derived",
+    "commit": "d042beb0ec04a4ded2bb38bc551706d41735aa2f",
+    "workstation_path": "C:\\Users\\GelliusSnippe\\.agents\\stihl-knowledge-bank",
+    "workstation_mounted": false,
+    "portable_cloud_bundle": true,
+    "requested_sources": 15,
+    "found_sources": 15,
+    "originals_excluded_from_bundle": true,
+    "source_categories": {
+      "databases": 5,
+      "knowledge-graphs": 2,
+      "archives": 8
+    },
+    "source_names": [
+      {
+        "name": "stihl_archive_documentation.db",
+        "category": "databases",
+        "extraction": "DB_FULL_EXTRACTED",
+        "size_bytes": 2588672
+      },
+      {
+        "name": "stihl_local_library.db",
+        "category": "databases",
+        "extraction": "DB_FULL_EXTRACTED",
+        "size_bytes": 3493888
+      },
+      {
+        "name": "stihl_manuel_service_documentation.db",
+        "category": "databases",
+        "extraction": "DB_FULL_EXTRACTED",
+        "size_bytes": 90112
+      },
+      {
+        "name": "stihl_opeforum_documentation.db",
+        "category": "databases",
+        "extraction": "DB_FULL_EXTRACTED",
+        "size_bytes": 368640
+      },
+      {
+        "name": "stihl_scribd_documentation.db",
+        "category": "databases",
+        "extraction": "DB_FULL_EXTRACTED",
+        "size_bytes": 4534272
+      },
+      {
+        "name": "stihl_parts_knowledge_graph.json",
+        "category": "knowledge-graphs",
+        "extraction": "KG_FULL_EXTRACTED",
+        "size_bytes": 1061518
+      },
+      {
+        "name": "stihlusa_knowledge_graph.json",
+        "category": "knowledge-graphs",
+        "extraction": "KG_FULL_EXTRACTED",
+        "size_bytes": 162798
+      },
+      {
+        "name": "stihl_archive_official_documentation.zip",
+        "category": "archives",
+        "extraction": "ZIP_FULL_EXTRACTED",
+        "size_bytes": 364766090
+      },
+      {
+        "name": "stihl_archive_official_documentation_v2.zip",
+        "category": "archives",
+        "extraction": "ZIP_FULL_AND_PDF_EXTRACTED",
+        "size_bytes": 476289430
+      },
+      {
+        "name": "stihl_gardenhirespares_chainsaws_archive.zip",
+        "category": "archives",
+        "extraction": "ZIP_FULL_EXTRACTED",
+        "size_bytes": 392180
+      },
+      {
+        "name": "stihl_gardenhirespares_semantic_archive.zip",
+        "category": "archives",
+        "extraction": "ZIP_FULL_EXTRACTED",
+        "size_bytes": 445940
+      },
+      {
+        "name": "stihl_models_documentation_archive.zip",
+        "category": "archives",
+        "extraction": "ZIP_FULL_EXTRACTED",
+        "size_bytes": 171022
+      },
+      {
+        "name": "stihl_models_full_documentation_archive.zip",
+        "category": "archives",
+        "extraction": "ZIP_FULL_EXTRACTED",
+        "size_bytes": 426746
+      },
+      {
+        "name": "stihl_scribd_official_documents_archive.zip",
+        "category": "archives",
+        "extraction": "ZIP_FULL_EXTRACTED",
+        "size_bytes": 1098508
+      },
+      {
+        "name": "stihlusa_semantic_archive.zip",
+        "category": "archives",
+        "extraction": "ZIP_FULL_EXTRACTED",
+        "size_bytes": 97493
+      }
+    ],
+    "derived_available": {
+      "part_evidence": "output/phase132/kb_bundle/extracted-evidence/part_evidence.jsonl",
+      "model_technical_facts": "output/phase132/kb_bundle/extracted-evidence/model_technical_facts.jsonl",
+      "extraction_report": "output/phase132/kb_bundle/extracted-evidence/extraction_report.json"
+    },
+    "derived_report_markdown_present": false,
+    "part_evidence": {
+      "records": 4749,
+      "unique_parts": 1109,
+      "fact_types": {
+        "OEM_PART_NUMBER": 4107,
+        "MODEL_COMPATIBILITY": 642
+      },
+      "proof_status": {
+        "UNVERIFIED_SOURCE_FACT": 3029,
+        "DOCUMENTARY_CORROBORATION": 1720
+      }
+    },
+    "extraction_report": {
+      "sources": [
+        {
+          "file": "stihl_parts_knowledge_graph.json",
+          "status": "OK",
+          "facts": 749,
+          "model_facts": 47
+        },
+        {
+          "file": "stihlusa_knowledge_graph.json",
+          "status": "OK",
+          "facts": 0,
+          "model_facts": 67
+        },
+        {
+          "file": "stihl_archive_official_documentation_v2.zip",
+          "status": "OK",
+          "facts": 2655,
+          "model_facts": 0
+        },
+        {
+          "file": "stihl_archive_official_documentation.zip",
+          "status": "OK",
+          "facts": 0,
+          "model_facts": 0
+        },
+        {
+          "file": "stihl_gardenhirespares_chainsaws_archive.zip",
+          "status": "OK",
+          "facts": 3248,
+          "model_facts": 0
+        },
+        {
+          "file": "stihl_gardenhirespares_semantic_archive.zip",
+          "status": "OK",
+          "facts": 3783,
+          "model_facts": 0
+        },
+        {
+          "file": "stihl_models_documentation_archive.zip",
+          "status": "OK",
+          "facts": 0,
+          "model_facts": 0
+        },
+        {
+          "file": "stihl_models_full_documentation_archive.zip",
+          "status": "OK",
+          "facts": 0,
+          "model_facts": 521
+        },
+        {
+          "file": "stihl_scribd_official_documents_archive.zip",
+          "status": "OK",
+          "facts": 757,
+          "model_facts": 0
+        },
+        {
+          "file": "stihlusa_semantic_archive.zip",
+          "status": "OK",
+          "facts": 0,
+          "model_facts": 0
+        },
+        {
+          "file": "stihl_archive_documentation.db",
+          "status": "OK",
+          "facts": 48,
+          "model_facts": 0
+        },
+        {
+          "file": "stihl_local_library.db",
+          "status": "OK",
+          "facts": 12,
+          "model_facts": 9388
+        },
+        {
+          "file": "stihl_manuel_service_documentation.db",
+          "status": "OK",
+          "facts": 0,
+          "model_facts": 0
+        },
+        {
+          "file": "stihl_opeforum_documentation.db",
+          "status": "OK",
+          "facts": 6,
+          "model_facts": 0
+        },
+        {
+          "file": "stihl_scribd_documentation.db",
+          "status": "OK",
+          "facts": 1013,
+          "model_facts": 0
+        },
+        {
+          "file": "STIHL_EXISTING_ARCHIVES_RECOVERY_REPORT.md",
+          "status": "REPORT_ONLY"
+        }
+      ],
+      "facts": 4749,
+      "model_facts_total": 5640,
+      "documentary": 1720,
+      "unverified": 3029,
+      "parts": 1109,
+      "model_facts_models": 244
+    },
+    "verify": "node scripts/stihl_knowledge_bank.mjs verify --root output/phase132/kb_bundle -> Verified 0/16 source files; derived: 3/4; drift: 0; absent: 1 (missing report markdown locally)"
+  }
+}
