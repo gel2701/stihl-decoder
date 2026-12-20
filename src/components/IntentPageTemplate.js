@@ -14,6 +14,7 @@ import { isDeIndexApproved } from '../i18n/dePublication.js';
 import { consolidateOffersForDisplay, getPartAffiliateOffers } from '../search/IntelligentPartsSearchEngine.js';
 import { partitionOffersForMarket, sortOffersForMarket, validateMarketAffiliateUrl } from '../affiliate/MarketContext.js';
 import { localizePassportHubHtmlDe } from './de/GermanPassportLocalizer.js';
+import { localizeMarketplaceLabel, withAffiliateAttribution } from '../affiliate/Attribution.js';
 
 export function renderIntentPageHtml(intent, database, baseUrl = PRIMARY_ORIGIN) {
   const canonicalUrl = `${baseUrl}/${intent.slug}/`;
@@ -207,7 +208,9 @@ function pickServiceKitOffers(partNumber, partName, market = 'NL') {
       if (offer[field] !== undefined && offer[field] !== null) compact[field] = offer[field];
     }
     if (!compact.label && offer.cta_label) compact.label = offer.cta_label;
-    compact.url = url;
+    const marketplace = offer.marketplace || (String(offer.provider || '').toLowerCase() === 'ebay' ? (normalizedMarket === 'DE' ? 'ebay.de' : 'ebay.nl') : (normalizedMarket === 'DE' ? 'amazon.de' : 'amazon.nl'));
+    compact.url = withAffiliateAttribution(url, { provider: offer.provider, marketplace, pageType: 'passport', partNumber, placement: 'service_kit', linkType: 'DIRECT_OFFER' });
+    if (compact.label) compact.label = localizeMarketplaceLabel(compact.label, marketplace);
     direct.push(compact);
     if (direct.length >= 3) break;
   }

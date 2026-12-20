@@ -1,0 +1,3582 @@
+{
+  "schema_version": "phase128-coverage-acquisition-v1",
+  "phase": "128",
+  "generated_at": "2026-12-20T01:07:14.146Z",
+  "status": "COMPLETED",
+  "production_commit_before": "eba214c8dc0676b58d12a56483a15447650af39f",
+  "production_commit_at_import": "eba214c8dc0676b58d12a56483a15447650af39f",
+  "pipeline": {
+    "acquisition": "src/affiliate/EbayBrowseApiClient.js + EbayPlannedSearch.js + EbayHighVolumeEngine.js",
+    "evidence": "src/affiliate/EbayEvidenceRegistry.js",
+    "adjudication": "EbayHighVolumeEngine.evaluateOffer (unchanged Two-Gate / match rules)",
+    "store": "src/affiliate/EbayOfferStore.js saveEbayOfferStoreStreaming",
+    "import": "src/affiliate/MeasuredOfferImporter.js importMeasuredOffers (production-first)",
+    "parallel_validation_system": false,
+    "amazon_api_calls": 0,
+    "affiliate_links_opened": 0
+  },
+  "baseline": {
+    "snapshot_generated_at": "2026-12-20T01:06:08.308Z",
+    "unique_buyable_parts": 7775,
+    "nl_unique_buyable_parts": 7631,
+    "de_unique_buyable_parts": 3916,
+    "active_offers_total": 17527,
+    "ebay_active_offers": 13927,
+    "ebay_unique_parts": 6309,
+    "amazon_active_offers": 3600,
+    "amazon_unique_parts": 2180,
+    "archive_active_offers": 11379,
+    "archive_active_parts": 4336,
+    "archive_nl": 7185,
+    "archive_de": 4194
+  },
+  "quota": {
+    "before": {
+      "measured_at": "2026-12-20T01:06:09.706Z",
+      "status": "OK",
+      "remaining": 4590,
+      "limit": 5000,
+      "count": 410,
+      "reset": "2026-12-20T08:00:00.000Z",
+      "blocked": false
+    },
+    "safety_reserve_calls": 120,
+    "usable_budget_before": 4470,
+    "local_call_cap": 75,
+    "after": {
+      "measured_at": "2026-12-20T01:07:05.692Z",
+      "status": "OK",
+      "remaining": 4530,
+      "limit": 5000,
+      "count": 470,
+      "reset": "2026-12-20T08:00:00.000Z",
+      "blocked": false
+    },
+    "calls_made": {
+      "search": 56,
+      "get_item": 7,
+      "get_items": 0,
+      "total": 63
+    },
+    "calls_accounted_for_parts": 63,
+    "http_429_observed": false
+  },
+  "selected_parts": [
+    {
+      "part_number": "11291200654",
+      "part_name": "Stihl Carburettor C1Q-S127D",
+      "part_name_normalized": "Carburateur C1Q-S127D",
+      "rationale": "MS 200 carburettor; repair demand and highest-priority model; no direct buy option",
+      "gsc_rank": 122,
+      "gsc_impressions": 75,
+      "gsc_clicks": 1,
+      "gsc_queries": 16,
+      "commercial_relevance": "HIGH",
+      "model_families": [
+        "MS 200"
+      ],
+      "missing_markets": [
+        "NL",
+        "DE"
+      ],
+      "checkpoint_parts": {
+        "description": "Stihl Carburettor C1Q-S127D Carburateur C1Q-S127D",
+        "category": "",
+        "models": [
+          "MS 200"
+        ]
+      }
+    },
+    {
+      "part_number": "11291209701",
+      "part_name": "Stihl Pump Piston Kit",
+      "part_name_normalized": "Pompzuigerset",
+      "rationale": "MS 200 pump piston kit; carburettor repair consumable; no direct buy option",
+      "gsc_rank": 124,
+      "gsc_impressions": 75,
+      "gsc_clicks": 1,
+      "gsc_queries": 16,
+      "commercial_relevance": "HIGH",
+      "model_families": [
+        "MS 200"
+      ],
+      "missing_markets": [
+        "NL",
+        "DE"
+      ],
+      "checkpoint_parts": {
+        "description": "Stihl Pump Piston Kit Pompzuigerset",
+        "category": "",
+        "models": [
+          "MS 200"
+        ]
+      }
+    },
+    {
+      "part_number": "11293500807",
+      "part_name": "Stihl Tank Housing",
+      "part_name_normalized": "Tankbehuizing",
+      "rationale": "MS 200 tank housing; maintenance/repair demand; no direct buy option",
+      "gsc_rank": 131,
+      "gsc_impressions": 75,
+      "gsc_clicks": 1,
+      "gsc_queries": 16,
+      "commercial_relevance": "HIGH",
+      "model_families": [
+        "MS 200"
+      ],
+      "missing_markets": [
+        "NL",
+        "DE"
+      ],
+      "checkpoint_parts": {
+        "description": "Stihl Tank Housing Tankbehuizing",
+        "category": "",
+        "models": [
+          "MS 200"
+        ]
+      }
+    },
+    {
+      "part_number": "11411200634",
+      "part_name": "Stihl Carburettor 1141/34",
+      "part_name_normalized": "Carburateur 1141/34",
+      "rationale": "MS 261 carburettor 1141/34; high-demand pro saw; no direct buy option",
+      "gsc_rank": 385,
+      "gsc_impressions": 62,
+      "gsc_clicks": 0,
+      "gsc_queries": 19,
+      "commercial_relevance": "HIGH",
+      "model_families": [
+        "MS 261"
+      ],
+      "missing_markets": [
+        "NL",
+        "DE"
+      ],
+      "checkpoint_parts": {
+        "description": "Stihl Carburettor 1141/34 Carburateur 1141/34",
+        "category": "",
+        "models": [
+          "MS 261"
+        ]
+      }
+    },
+    {
+      "part_number": "11411958200",
+      "part_name": "Stihl Starter Rope 3.0 X 960Mm",
+      "part_name_normalized": "Startkoord 3.0 X 960 mm",
+      "rationale": "MS 261 starter rope; low-cost maintenance consumable; no direct buy option",
+      "gsc_rank": 402,
+      "gsc_impressions": 62,
+      "gsc_clicks": 0,
+      "gsc_queries": 19,
+      "commercial_relevance": "HIGH",
+      "model_families": [
+        "MS 261"
+      ],
+      "missing_markets": [
+        "NL",
+        "DE"
+      ],
+      "checkpoint_parts": {
+        "description": "Stihl Starter Rope 3.0 X 960Mm Startkoord 3.0 X 960 mm",
+        "category": "",
+        "models": [
+          "MS 261"
+        ]
+      }
+    },
+    {
+      "part_number": "11411214730",
+      "part_name": "Stihl Metering Diaphragm",
+      "part_name_normalized": "Regelmembraan",
+      "rationale": "MS 261/KM 111 metering diaphragm; carburettor service part; no direct buy option",
+      "gsc_rank": 370,
+      "gsc_impressions": 63,
+      "gsc_clicks": 0,
+      "gsc_queries": 20,
+      "commercial_relevance": "HIGH",
+      "model_families": [
+        "KM 111",
+        "MS 261"
+      ],
+      "missing_markets": [
+        "NL",
+        "DE"
+      ],
+      "checkpoint_parts": {
+        "description": "Stihl Metering Diaphragm Regelmembraan",
+        "category": "",
+        "models": [
+          "KM 111",
+          "MS 261"
+        ]
+      }
+    },
+    {
+      "part_number": "11411410902",
+      "part_name": "Stihl Air Filter Base",
+      "part_name_normalized": "Luchtfiltervoet",
+      "rationale": "MS 261 air filter base; maintenance part; no direct buy option",
+      "gsc_rank": 397,
+      "gsc_impressions": 62,
+      "gsc_clicks": 0,
+      "gsc_queries": 19,
+      "commercial_relevance": "HIGH",
+      "model_families": [
+        "MS 261"
+      ],
+      "missing_markets": [
+        "NL",
+        "DE"
+      ],
+      "checkpoint_parts": {
+        "description": "Stihl Air Filter Base Luchtfiltervoet",
+        "category": "",
+        "models": [
+          "MS 261"
+        ]
+      }
+    },
+    {
+      "part_number": "11410802103",
+      "part_name": "Stihl Fan Housing With Rewind Starter",
+      "part_name_normalized": "Ventilatorhuis met handstarter",
+      "rationale": "MS 261 fan housing with rewind starter; repair demand; no direct buy option",
+      "gsc_rank": 383,
+      "gsc_impressions": 62,
+      "gsc_clicks": 0,
+      "gsc_queries": 19,
+      "commercial_relevance": "HIGH",
+      "model_families": [
+        "MS 261"
+      ],
+      "missing_markets": [
+        "NL",
+        "DE"
+      ],
+      "checkpoint_parts": {
+        "description": "Stihl Fan Housing With Rewind Starter Ventilatorhuis met handstarter",
+        "category": "",
+        "models": [
+          "MS 261"
+        ]
+      }
+    },
+    {
+      "part_number": "11450071800",
+      "part_name": "Stihl Ignition Service Kit Ms 201",
+      "part_name_normalized": "Ontstekings-onderhoudsset Ms 201",
+      "rationale": "MS 201 ignition service kit; maintenance kit; no direct buy option",
+      "gsc_rank": 258,
+      "gsc_impressions": 58,
+      "gsc_clicks": 0,
+      "gsc_queries": 22,
+      "commercial_relevance": "HIGH",
+      "model_families": [
+        "MS 201"
+      ],
+      "missing_markets": [
+        "NL",
+        "DE"
+      ],
+      "checkpoint_parts": {
+        "description": "Stihl Ignition Service Kit Ms 201 Ontstekings-onderhoudsset Ms 201",
+        "category": "",
+        "models": [
+          "MS 201"
+        ]
+      }
+    },
+    {
+      "part_number": "11450071601",
+      "part_name": "Stihl Set Of Gaskets",
+      "part_name_normalized": "Pakkingset",
+      "rationale": "MS 201 set of gaskets; engine repair part; no direct buy option",
+      "gsc_rank": 257,
+      "gsc_impressions": 58,
+      "gsc_clicks": 0,
+      "gsc_queries": 22,
+      "commercial_relevance": "HIGH",
+      "model_families": [
+        "MS 201"
+      ],
+      "missing_markets": [
+        "NL",
+        "DE"
+      ],
+      "checkpoint_parts": {
+        "description": "Stihl Set Of Gaskets Pakkingset",
+        "category": "",
+        "models": [
+          "MS 201"
+        ]
+      }
+    },
+    {
+      "part_number": "11451410901",
+      "part_name": "Stihl Air Filter Base",
+      "part_name_normalized": "Luchtfiltervoet",
+      "rationale": "MS 201 air filter base; maintenance part; no direct buy option",
+      "gsc_rank": 301,
+      "gsc_impressions": 58,
+      "gsc_clicks": 0,
+      "gsc_queries": 22,
+      "commercial_relevance": "HIGH",
+      "model_families": [
+        "MS 201"
+      ],
+      "missing_markets": [
+        "NL",
+        "DE"
+      ],
+      "checkpoint_parts": {
+        "description": "Stihl Air Filter Base Luchtfiltervoet",
+        "category": "",
+        "models": [
+          "MS 201"
+        ]
+      }
+    },
+    {
+      "part_number": "11456402050",
+      "part_name": "Stihl Set Of Spur Sprocket/Worm 3/8\" Picco 7T",
+      "part_name_normalized": "Tandwiel- & wormwielset 3/8\" Picco 7T",
+      "rationale": "MS 201 spur sprocket/worm kit 3/8 Picco; wear part; no direct buy option",
+      "gsc_rank": 309,
+      "gsc_impressions": 58,
+      "gsc_clicks": 0,
+      "gsc_queries": 22,
+      "commercial_relevance": "HIGH",
+      "model_families": [
+        "MS 201"
+      ],
+      "missing_markets": [
+        "NL",
+        "DE"
+      ],
+      "checkpoint_parts": {
+        "description": "Stihl Set Of Spur Sprocket/Worm 3/8\" Picco 7T Tandwiel- & wormwielset 3/8\" Picco 7T",
+        "category": "",
+        "models": [
+          "MS 201"
+        ]
+      }
+    },
+    {
+      "part_number": "11451400603",
+      "part_name": "Stihl Muffler",
+      "part_name_normalized": "Uitlaat",
+      "rationale": "MS 201 muffler; repair part; no direct buy option",
+      "gsc_rank": 300,
+      "gsc_impressions": 58,
+      "gsc_clicks": 0,
+      "gsc_queries": 22,
+      "commercial_relevance": "HIGH",
+      "model_families": [
+        "MS 201"
+      ],
+      "missing_markets": [
+        "NL",
+        "DE"
+      ],
+      "checkpoint_parts": {
+        "description": "Stihl Muffler Uitlaat",
+        "category": "",
+        "models": [
+          "MS 201"
+        ]
+      }
+    },
+    {
+      "part_number": "11453500812",
+      "part_name": "Stihl Tank Housing",
+      "part_name_normalized": "Tankbehuizing",
+      "rationale": "MS 201 tank housing; repair demand; no direct buy option",
+      "gsc_rank": 241,
+      "gsc_impressions": 58,
+      "gsc_clicks": 0,
+      "gsc_queries": 22,
+      "commercial_relevance": "HIGH",
+      "model_families": [
+        "MS 201"
+      ],
+      "missing_markets": [
+        "NL",
+        "DE"
+      ],
+      "checkpoint_parts": {
+        "description": "Stihl Tank Housing Tankbehuizing",
+        "category": "",
+        "models": [
+          "MS 201"
+        ]
+      }
+    }
+  ],
+  "selected_count": 14,
+  "calls_made": {
+    "search": 56,
+    "get_item": 7,
+    "get_items": 0,
+    "total": 63
+  },
+  "stopped_reason": null,
+  "api_errors": [],
+  "live_results": [
+    {
+      "part_number": "11291200654",
+      "gsc_rank": 122,
+      "part_name": "Stihl Carburettor C1Q-S127D",
+      "status": "REVIEW",
+      "complete": true,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "search_calls": 4,
+      "get_item_calls": 1,
+      "total_calls": 5,
+      "calls_used_cumulative": 5,
+      "raw_results": 11,
+      "active": 0,
+      "needs_evidence": 1,
+      "rejected": 7,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "errors": [],
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "part_number": "11291200654",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|375691769034|0",
+          "title": "STIHL VERGASER C1Q-S127 1129 120 0654 | 795711506506",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        }
+      ],
+      "rejected_candidates": [
+        {
+          "part_number": "11291200654",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|156092288942|0",
+          "title": "STIHL OEM ZAMA CARBURETOR 1129 120 0654 C1Q-S127 MS200 MS200T 020T REPLACES 0653",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "CONFLICTING_MPN",
+            "CONTRADICTORY_MATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11291200654",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|800509314198|0",
+          "title": "2X EUROBRAKE BREMSSCHEIBEN 276mm BELÜFTET VORNE PASSEND FÜR MINI MINI |",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11291200654",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|405375620852|0",
+          "title": "OPTIMAL 2x Bremsscheibe vorne Ø276 mm belüftet für MINI Mini R50 R53 Cooper",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11291200654",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|177618983580|0",
+          "title": "2x Bremsscheibe Vorderachse für MINI Cabriolet",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11291200654",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|287647978468|0",
+          "title": "2x METELLI Bremsscheibe 23-0666C für MINI",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11291200654",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|405375620852|0",
+          "title": "OPTIMAL 2x Bremsscheibe vorne Ø276 mm belüftet für MINI Mini R50 R53 Cooper",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11291200654",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|147289464204|0",
+          "title": "METELLI 2x Bremsscheibe vorne Ø276 mm belüftet für MINI Mini R50 R53 Cooper",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        }
+      ]
+    },
+    {
+      "part_number": "11291209701",
+      "gsc_rank": 124,
+      "part_name": "Stihl Pump Piston Kit",
+      "status": "REVIEW",
+      "complete": true,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "search_calls": 4,
+      "get_item_calls": 1,
+      "total_calls": 5,
+      "calls_used_cumulative": 10,
+      "raw_results": 15,
+      "active": 0,
+      "needs_evidence": 3,
+      "rejected": 5,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "errors": [],
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "part_number": "11291209701",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|178509656099|0",
+          "title": "Satz Pumpenkolben Original Stihl MC200, MS200, MS200T 1129-120-9701 NEU OVP",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "part_number": "11291209701",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|178509656099|0",
+          "title": "Satz Pumpenkolben Original Stihl MC200, MS200, MS200T 1129-120-9701 NEU OVP",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "part_number": "11291209701",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|168370850488|0",
+          "title": "PUMPENKOLBEN SATZ FÜR ZAMA ( 1129 120 9701 , S053004 )",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        }
+      ],
+      "rejected_candidates": [
+        {
+          "part_number": "11291209701",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|355161887152|0",
+          "title": "STIHL 1129-120-9701 Pump Piston Kit for Sthl MC200 Chainsaws",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "reason_codes": [
+            "BUNDLE_OR_KIT"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11291209701",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|960235353300|0",
+          "title": "BRAKE PAD SET DISC BRAKE LP1793 FOR ROLLS-ROYCE BENTLEY BMW 5/E61/E60/X/SAV/F1",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH",
+            "BUNDLE_OR_KIT"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11291209701",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|900112108496|0",
+          "title": "BRAKE PAD SET DISC BRAKE LP1793 FOR ROLLS-ROYCE BENTLEY BMW 5/E61/E60/X/SAV/F1",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH",
+            "BUNDLE_OR_KIT"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11291209701",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|158214528173|0",
+          "title": "STIHL 1129-120-9701 Pump Piston Kit for Sthl MC200 Chainsaws",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "reason_codes": [
+            "BUNDLE_OR_KIT"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11291209701",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|126874652551|0",
+          "title": "STIHL 1116-790-9900 BUFFER",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "CONFLICTING_TITLE_PART_NUMBER",
+            "CONTRADICTORY_MATCH",
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        }
+      ]
+    },
+    {
+      "part_number": "11293500807",
+      "gsc_rank": 131,
+      "part_name": "Stihl Tank Housing",
+      "status": "NO_LISTING_FOUND",
+      "complete": true,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "total_calls": 4,
+      "calls_used_cumulative": 14,
+      "raw_results": 0,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "errors": [],
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": []
+    },
+    {
+      "part_number": "11411200634",
+      "gsc_rank": 385,
+      "part_name": "Stihl Carburettor 1141/34",
+      "status": "REJECT",
+      "complete": true,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "total_calls": 4,
+      "calls_used_cumulative": 18,
+      "raw_results": 2,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 1,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "errors": [],
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [
+        {
+          "part_number": "11411200634",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|253050800690|0",
+          "title": "OEM SPEC FRONT DISCS PADS 324mm FOR BMW 525 XDRIVE 3.0 TD (E60) 2008-10",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        }
+      ]
+    },
+    {
+      "part_number": "11411958200",
+      "gsc_rank": 402,
+      "part_name": "Stihl Starter Rope 3.0 X 960Mm",
+      "status": "REJECT",
+      "complete": true,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "total_calls": 4,
+      "calls_used_cumulative": 22,
+      "raw_results": 3,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 2,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "errors": [],
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [
+        {
+          "part_number": "11411958200",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|800077068680|0",
+          "title": "OEM GENUINE STIHL 1141 080 2101 Recoil Starter Asm MS271 MS291",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "CONFLICTING_TITLE_PART_NUMBER",
+            "CONTRADICTORY_MATCH",
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11411958200",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|306853550027|0",
+          "title": "OEM GENUINE STIHL 1141 080 2101 Recoil Starter Asm MS271 MS291",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "CONFLICTING_TITLE_PART_NUMBER",
+            "CONTRADICTORY_MATCH",
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        }
+      ]
+    },
+    {
+      "part_number": "11411214730",
+      "gsc_rank": 370,
+      "part_name": "Stihl Metering Diaphragm",
+      "status": "ACCEPT",
+      "complete": true,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "search_calls": 4,
+      "get_item_calls": 1,
+      "total_calls": 5,
+      "calls_used_cumulative": 27,
+      "raw_results": 1,
+      "active": 1,
+      "needs_evidence": 0,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "errors": [],
+      "active_candidates": [
+        {
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|375691741358|0",
+          "title": "STIHL REGELMEMBRANE 1141 121 4730 | 886661281701",
+          "match_type": "EXACT_MPN",
+          "price": 16.96,
+          "currency": "EUR",
+          "ships_to_nl": false,
+          "ships_to_de": true,
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_nl_evidence": {
+            "checked_at": "2026-12-20T01:06:34.089Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_de_evidence": {
+            "checked_at": "2026-12-20T01:06:34.089Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-20T01:06:32.685Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-20T01:06:32.685Z",
+              "item_count": 1,
+              "queries": [
+                "1141 121 4730"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-20T01:06:32.685Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "affiliate_url": "https://www.ebay.de/itm/375691741358?_skw=1141+121+4730&hash=item5778f908ae%3Ag%3ACBoAAeSwxS9oJYjQ&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+        }
+      ],
+      "review_candidates": [],
+      "rejected_candidates": []
+    },
+    {
+      "part_number": "11411410902",
+      "gsc_rank": 397,
+      "part_name": "Stihl Air Filter Base",
+      "status": "REJECT",
+      "complete": true,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "total_calls": 4,
+      "calls_used_cumulative": 31,
+      "raw_results": 20,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 10,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "errors": [],
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [
+        {
+          "part_number": "11411410902",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|257897844710|0",
+          "title": "Bremsscheiben Set + Beläge OPTIMAL für PEUGEOT 7A 1C 1A 106 306 7C N3 N5 7B 1 2",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH",
+            "BUNDLE_OR_KIT"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11411410902",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|267845612909|0",
+          "title": "Tubo freno ABE C83107ABE per FORD FIESTA Berlina 1 2004-2006",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11411410902",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|168095302337|0",
+          "title": "SAMKO P1141P Brake Disc for CITROEN,DALLAS,PEUGEOT",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11411410902",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|287774132934|0",
+          "title": "ATE Bremsscheiben Set + Beläge für CC T85 ASCONA KADETT OPEL Caravan VECTRA J89",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH",
+            "BUNDLE_OR_KIT"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11411410902",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|287804942464|0",
+          "title": "OPTIMAL Bremsscheiben Set + Beläge für 7C 7A 306 N3 PEUGEOT N5 7B SLD",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH",
+            "BUNDLE_OR_KIT"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11411410902",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|820485879398|0",
+          "title": "OPTIMAL Bremsscheiben Set + Beläge für 106 1C 7A PEUGEOT 1A 306 7C N3 N5 7B 1 2",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH",
+            "BUNDLE_OR_KIT"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11411410902",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|257901328260|0",
+          "title": "Bremsscheiben Set + Beläge OPTIMAL für N3 7C PEUGEOT 306 7A N5 7B SLD",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH",
+            "BUNDLE_OR_KIT"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11411410902",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|257902003562|0",
+          "title": "Bremsscheiben Set + Beläge ATE für CC T85 KADETT ASCONA OPEL Caravan VECTRA J89",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH",
+            "BUNDLE_OR_KIT"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11411410902",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|257897844710|0",
+          "title": "Bremsscheiben Set + Beläge OPTIMAL für PEUGEOT 7A 1C 1A 106 306 7C N3 N5 7B 1 2",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH",
+            "BUNDLE_OR_KIT"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11411410902",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|168095302337|0",
+          "title": "SAMKO P1141P Brake Disc for CITROEN,DALLAS,PEUGEOT",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        }
+      ]
+    },
+    {
+      "part_number": "11410802103",
+      "gsc_rank": 383,
+      "part_name": "Stihl Fan Housing With Rewind Starter",
+      "status": "REVIEW",
+      "complete": true,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "search_calls": 4,
+      "get_item_calls": 1,
+      "total_calls": 5,
+      "calls_used_cumulative": 36,
+      "raw_results": 2,
+      "active": 0,
+      "needs_evidence": 1,
+      "rejected": 0,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "errors": [],
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "part_number": "11410802103",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|307172232054|0",
+          "title": "Stihl Fan Housing w/ Rewind Starter 1141-080-2103",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        }
+      ],
+      "rejected_candidates": []
+    },
+    {
+      "part_number": "11450071800",
+      "gsc_rank": 258,
+      "part_name": "Stihl Ignition Service Kit Ms 201",
+      "status": "REJECT",
+      "complete": true,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "total_calls": 4,
+      "calls_used_cumulative": 40,
+      "raw_results": 20,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 12,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "errors": [],
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [
+        {
+          "part_number": "11450071800",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|189009593723|0",
+          "title": "Anlasser 1.1 kw Neu Eurostarter OE-Nr. 0.001.311.115+ für Volvo",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11450071800",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|800102790012|0",
+          "title": "MAHLE KNECHT INNENRAUMFILTER passend für MERCEDES C E KLASSE CLK SLK",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11450071800",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|277061219650|0",
+          "title": "GRAF KP519-1 Zahnriemensatz mit WAPU für SUBARU",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11450071800",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|407235627871|0",
+          "title": "JP GROUP INNENRAUMFILTER AKTIVKOHLEFILTER passend für CHRYSLER CROSSFIRE",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11450071800",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|297808542712|0",
+          "title": "MANN FILTER CUK 2897 Innenraumfilter Pollenfilter",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11450071800",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|355919740688|0",
+          "title": "Regulator ersetzt 0190005012 1197311212 1197311214 1197311220 1197311221 119731",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11450071800",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|168879997978|0",
+          "title": "FILTER CABIN AIR ADA102502 FOR MERCEDES-BENZ C-CLASS/Break/T-Model CLK SLK 2.1L",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11450071800",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|355919777539|0",
+          "title": "Starter 1.7 kw passt für SUZUKI Grand Vitara ersetzt M0T85781 M000T85781 311006",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11450071800",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|820189097289|0",
+          "title": "Anlasser 1.1 kw Neu Eurostarter OE-Nr. 0.001.311.115+ für Volvo",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11450071800",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|297808542712|0",
+          "title": "MANN FILTER CUK 2897 Innenraumfilter Pollenfilter",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11450071800",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|167834914686|0",
+          "title": "PSH 810.007.112.010 Starter",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11450071800",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|285772800082|0",
+          "title": "Neu  Anlasser passend für Volvo 1.1 kw 12  Volt 0001311115+",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        }
+      ]
+    },
+    {
+      "part_number": "11450071601",
+      "gsc_rank": 257,
+      "part_name": "Stihl Set Of Gaskets",
+      "status": "REVIEW",
+      "complete": true,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "search_calls": 4,
+      "get_item_calls": 1,
+      "total_calls": 5,
+      "calls_used_cumulative": 45,
+      "raw_results": 25,
+      "active": 0,
+      "needs_evidence": 1,
+      "rejected": 15,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "errors": [],
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "part_number": "11450071601",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|168826193668|0",
+          "title": "USZCZELKI + SIMERINGI STIHL MS201T ( 1145 007 1601 )",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION",
+            "SHIPPING_TO_NL"
+          ],
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        }
+      ],
+      "rejected_candidates": [
+        {
+          "part_number": "11450071601",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|285040216460|0",
+          "title": "THE DUKE'S GASKET AND OIL SEAL SET FITS STIHL MS201T 1145 007 1601",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "reason_codes": [
+            "BUNDLE_OR_KIT"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11450071601",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|385126714370|0",
+          "title": "Stihl Gasket Set Crankshaft Seals OEM MS 201T MS201T 1145-007-1601 #GM-N1D3",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "reason_codes": [
+            "BUNDLE_OR_KIT"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11450071601",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|185804497159|0",
+          "title": "STIHL Engine Rebuild Gasket Kit MS201 MS201TC-M 1145-007-1601 Genuine OEM",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "reason_codes": [
+            "BUNDLE_OR_KIT"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11450071601",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|224056848312|0",
+          "title": "Proline® Gasket And Seal Set For Stihl MS201 1145 007 1601",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "reason_codes": [
+            "BUNDLE_OR_KIT"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11450071601",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|276288818505|0",
+          "title": "STIHL Genuine MS201 MS201T MS201TC Gasket and Case Seal Set # 1145 007 1601",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "reason_codes": [
+            "BUNDLE_OR_KIT"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11450071601",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|236923630029|0",
+          "title": "OEM GASKET SEAL SET FOR STIHL MS201T CHAINSAW NEW # 1145 007 1601  --- UP 206",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "reason_codes": [
+            "BUNDLE_OR_KIT"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11450071601",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|327432548718|0",
+          "title": "S96 Stihl OEM 1145-007-1601 Engine Rebuild Gasket Kit MS201 MS201TC-M",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "reason_codes": [
+            "BUNDLE_OR_KIT"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11450071601",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|185505091875|0",
+          "title": "STIHL Engine Rebuild Gasket Kit MS201 MS201TC-M 1145-007-1601 Genuine OEM",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "reason_codes": [
+            "BUNDLE_OR_KIT"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11450071601",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|184343613259|0",
+          "title": "New Gasket and Oil Seal Kit For Fits STIHL MS201 MS201T 1145 007 1601 ",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "reason_codes": [
+            "BUNDLE_OR_KIT"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11450071601",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|146426647263|0",
+          "title": "FEBI BILSTEIN Inspektionspaket 9L Motul 8100 X-clean+ 5W30 für Mercedes-Benz",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11450071601",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|405588870622|0",
+          "title": "FEBI Inspektionspaket 8L LIQUI MOLY 5W-40 Leichtlauf High Tech für Mercedes E",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11450071601",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|116498926138|0",
+          "title": "FEBI Inspektionspaket 8L LIQUI MOLY 10W-40 Leichtlauf für Mercedes E-Klasse",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11450071601",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|146421760572|0",
+          "title": "FEBI BILSTEIN Inspektionspaket 10L MANNOL Elite 5W-40 für Mercedes-Benz",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11450071601",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|116506131781|0",
+          "title": "FEBI BILSTEIN Inspektionspaket 8L MB 229.51 5W-30 für Mercedes-Benz E-Klasse",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11450071601",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|146415451916|0",
+          "title": "FEBI BILSTEIN Inspektionspaket 10L MB 229.51 5W-30 für Mercedes-Benz E-Klasse",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        }
+      ]
+    },
+    {
+      "part_number": "11451410901",
+      "gsc_rank": 301,
+      "part_name": "Stihl Air Filter Base",
+      "status": "REVIEW",
+      "complete": true,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "search_calls": 4,
+      "get_item_calls": 1,
+      "total_calls": 5,
+      "calls_used_cumulative": 50,
+      "raw_results": 12,
+      "active": 0,
+      "needs_evidence": 2,
+      "rejected": 4,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "errors": [],
+      "active_candidates": [],
+      "review_candidates": [
+        {
+          "part_number": "11451410901",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|177287789052|0",
+          "title": "Stihl Filter Base 1145-141-0901",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        },
+        {
+          "part_number": "11451410901",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|176611441738|0",
+          "title": "Stihl Filter Base 1145 141 0901 BB30",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+          "reason_codes": [
+            "DE_AFFILIATE_URL_UNAVAILABLE"
+          ],
+          "evidence_gaps": [
+            "LISTING_MPN",
+            "MODEL_COMPATIBILITY_CORROBORATION"
+          ],
+          "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+        }
+      ],
+      "rejected_candidates": [
+        {
+          "part_number": "11451410901",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|206672955016|0",
+          "title": "BMW N20B20 N20 N26 ENGINE REBUILD KIT & PISTON WITH RINGS X1 X3 X5 2.0L PETROL",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH",
+            "BUNDLE_OR_KIT"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11451410901",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|206199991223|0",
+          "title": "ENGINE REBUID KIT WITH CRANKSHAFT FOR BMW X1 X3 X5 N20 N26 N20B20 2.0L PETROL",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH",
+            "BUNDLE_OR_KIT"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11451410901",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|206672913014|0",
+          "title": "BMW N20B20 TIMING CHAIN KIT & ENGINE REBUILD KIT 125i 320i N20 N26 2.0L PETROL",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH",
+            "BUNDLE_OR_KIT"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11451410901",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|206199909005|0",
+          "title": "N20 N26 2.0L ENGINE CRANKSHAFT WITH ENGINE REBUILD KIT FOR BMW 125i 320i N20B20",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH",
+            "BUNDLE_OR_KIT"
+          ],
+          "first_blocking_step": null
+        }
+      ]
+    },
+    {
+      "part_number": "11456402050",
+      "gsc_rank": 309,
+      "part_name": "Stihl Set Of Spur Sprocket/Worm 3/8\" Picco 7T",
+      "status": "ACCEPT",
+      "complete": true,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "search_calls": 4,
+      "get_item_calls": 1,
+      "total_calls": 5,
+      "calls_used_cumulative": 55,
+      "raw_results": 13,
+      "active": 1,
+      "needs_evidence": 0,
+      "rejected": 9,
+      "evidence_enriched": 1,
+      "evidence_reused": 0,
+      "errors": [],
+      "active_candidates": [
+        {
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|356117046787|0",
+          "title": "STIHL SATZ KETTENRAD 1145 640 2050 | 795711911263",
+          "match_type": "EXACT_MPN",
+          "price": 35.58,
+          "currency": "EUR",
+          "ships_to_nl": false,
+          "ships_to_de": true,
+          "shipping_nl_decision": "SHIPPING_UNKNOWN",
+          "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+          "shipping_nl_evidence": {
+            "checked_at": "2026-12-20T01:06:57.944Z",
+            "delivery_country": "NL",
+            "confirmed": false,
+            "delivered": false,
+            "confirmed_at": null,
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": null,
+            "sources": [],
+            "status_source": null
+          },
+          "shipping_de_evidence": {
+            "checked_at": "2026-12-20T01:06:57.944Z",
+            "delivery_country": "DE",
+            "confirmed": true,
+            "delivered": true,
+            "confirmed_at": "2026-12-20T01:06:56.755Z",
+            "destinations": [],
+            "explicit_destinations": [],
+            "excluded_destinations": [],
+            "browse_delivery": {
+              "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+              "delivery_country": "DE",
+              "filter": "deliveryCountry:DE",
+              "marketplace": "EBAY_DE",
+              "api_status": 200,
+              "confirmed": true,
+              "confirmed_at": "2026-12-20T01:06:56.755Z",
+              "item_count": 3,
+              "queries": [
+                "1145 640 2050"
+              ],
+              "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+            },
+            "sources": [
+              {
+                "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+                "delivery_country": "DE",
+                "filter": "deliveryCountry:DE",
+                "marketplace": "EBAY_DE",
+                "api_status": 200,
+                "confirmed": true,
+                "confirmed_at": "2026-12-20T01:06:56.755Z",
+                "reused": true
+              }
+            ],
+            "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+          },
+          "affiliate_url": "https://www.ebay.de/itm/356117046787?_skw=1145+640+2050&hash=item52ea3ae603%3Ag%3AZ64AAeSw2uNoJYjb&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049"
+        }
+      ],
+      "review_candidates": [],
+      "rejected_candidates": [
+        {
+          "part_number": "11456402050",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|235107494557|0",
+          "title": "Stihl OEM Spur Sprocket Kit 3/8\" Picco 7T MS 201 201T 1145-640-2050 #GM-L3A3",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "reason_codes": [
+            "BUNDLE_OR_KIT"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11456402050",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|366757032044|0",
+          "title": "Stihl MS201 MS201T MS201C Spur Sprocket Worm Gear Set 3/8 Picco 7T 1145-640-2050",
+          "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+          "reason_codes": [
+            "BUNDLE_OR_KIT"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11456402050",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|168396985966|0",
+          "title": "DID 4525516361248 CATENA ERV7 520 KTM DUKE 640 E 2007",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11456402050",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|168396985991|0",
+          "title": "DID 4525516361248 CATENA ERV7 520 KTM DUKE 640 E 2006",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11456402050",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|355481227305|0",
+          "title": "Anlasser passt für Scania 6.0 kw ersetzt 0001330008 911503123 0986022250.",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11456402050",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|354237611045|0",
+          "title": "Bosch Anlasser passt für Scania 6.0 kw ersetzt 0001330008 911503123 0986022250 D",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11456402050",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|387751954075|0",
+          "title": "NTY CZW-BM-004 Ausgleichsbehälter, Kühlmittel für BMW",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11456402050",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|285757697399|0",
+          "title": "Bosch Neu Anlasser passend für Scania 6.0 kw 24  Volt 1986S10087",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11456402050",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|168396985928|0",
+          "title": "DID 4525516361248 KETTE ERV7 520 KTM ADVENTURE 640 2003",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        }
+      ]
+    },
+    {
+      "part_number": "11451400603",
+      "gsc_rank": 300,
+      "part_name": "Stihl Muffler",
+      "status": "REJECT",
+      "complete": true,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "total_calls": 4,
+      "calls_used_cumulative": 59,
+      "raw_results": 40,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 27,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "errors": [],
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [
+        {
+          "part_number": "11451400603",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|389654373849|0",
+          "title": "CONTINENTAL KEILRIPPENRIEMEN 6PK1145 passend für 6PK1143 6PK1144 6PK1145 6PK1146",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11451400603",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|358496361233|0",
+          "title": "VW Golf III 1.9 TDI 1996-1997 Keilrippenriemen (V-Ribbed Belt) 6PK1145 BT2298",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11451400603",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|318749604559|0",
+          "title": "✅ CONTITECH V-RIBBED BELT 6 PK 1145 NEU DE STOCK",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11451400603",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|198855856305|0",
+          "title": "1 x Keilrippenriemen CONTITECH 6PK1145 für VW Golf III",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11451400603",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|397398666042|0",
+          "title": "CONTINENTAL CTAM Keilrippenriemen  u.a. für CITROËN, DAIHATSU, FIAT, FORD",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11451400603",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|940123131762|0",
+          "title": "CONTINENTAL CTAM 6PK1145 Keilrippenriemen für CITROËN DAIHATSU FIAT FORD",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11451400603",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|960308863362|0",
+          "title": "CONTITECH 6 PK 1143 V-Ribbed Belts 6PK1145",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11451400603",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|960316774560|0",
+          "title": "CONTINENTAL CTAM 6PK1145 V-Ribbed Belt for CITROËN,DAIHATSU,FIAT,FORD,PEUGEOT,RE",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11451400603",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|165034224525|0",
+          "title": "Original CONTINENTAL CTAM Keilrippenriemen 6PK1145 für Citroën Fiat Ford",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11451400603",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|388807882017|0",
+          "title": "CONTINENTAL CTAM 6PK1145 Keilrippenriemen für CITROËN DAIHATSU FORD PEUGEOT VW",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11451400603",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|820470382897|0",
+          "title": "CONTINENTAL CTAM Keilrippenriemen 6PK1145 für VW PASSAT POLO CADDY GOLF FORD 307",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11451400603",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|205853666310|0",
+          "title": "Für CONTITECH 6 PK 1145 V-ribbed Belt 6 PK 1145 Multi-V-belt (6PK1145) fits: VO",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11451400603",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|256503107972|0",
+          "title": "Continental Ctam 6PK1145 Keilrippenriemen für VW Seat Toyota Peugeot Volvo Ford",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11451400603",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|146266602702|0",
+          "title": "CONTINENTAL CTAM Keilrippenriemen für Toyota Yaris Auris Peugeot 307 SW",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11451400603",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|389654373849|0",
+          "title": "CONTINENTAL KEILRIPPENRIEMEN 6PK1145 passend für 6PK1143 6PK1144 6PK1145 6PK1146",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11451400603",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|358496361233|0",
+          "title": "VW Golf III 1.9 TDI 1996-1997 Keilrippenriemen (V-Ribbed Belt) 6PK1145 BT2298",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11451400603",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|155375410290|0",
+          "title": "CONTI Keilrippenriemen 6PK1145 für SEAT ALHAMBRA,CORDOBA,IBIZA II,INCA,TOLEDO I",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11451400603",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|388060128154|0",
+          "title": "CONTINENTAL CTAM 6PK1145 Keilrippenriemen für CITROËN,DAIHATSU,FIAT,FORD,PEUGEOT",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11451400603",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|820470382897|0",
+          "title": "CONTINENTAL CTAM Keilrippenriemen 6PK1145 für VW PASSAT POLO CADDY GOLF FORD 307",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11451400603",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|366582412866|0",
+          "title": "Continental Ctam Keilrippenriemen für VW PASSAT B5 Variant PASSAT B3/B4 Variant",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11451400603",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|366583430445|0",
+          "title": "Continental Ctam Keilrippenriemen VW CADDY II Kasten (9K9A) 1.9 D",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11451400603",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|227645903916|0",
+          "title": "CONTINENTAL CTAM 6PK1145 KEILRIPPENRIEMEN FÜR VW SEAT TOYOTA PEUGEOT VOLVO FORD",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11451400603",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|800461165420|0",
+          "title": "Continental Ctam Keilrippenriemen PEUGEOT 307 (3A/C) 1.6 16V",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11451400603",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|193865948563|0",
+          "title": "CONTINENTAL CTAM Keilrippenriemen 6PK1145 für BMW, CITROËN, DAIHATSU, FIAT, FORD",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11451400603",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|165034224525|0",
+          "title": "Original CONTINENTAL CTAM Keilrippenriemen 6PK1145 für Citroën Fiat Ford",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11451400603",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|318749604559|0",
+          "title": "✅ CONTITECH V-RIBBED BELT 6 PK 1145 NEU DE STOCK",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11451400603",
+          "marketplace": "EBAY_DE",
+          "item_id": "v1|198855856305|0",
+          "title": "1 x Keilrippenriemen CONTITECH 6PK1145 für VW Golf III",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        }
+      ]
+    },
+    {
+      "part_number": "11453500812",
+      "gsc_rank": 241,
+      "part_name": "Stihl Tank Housing",
+      "status": "REJECT",
+      "complete": true,
+      "planned_queries": 4,
+      "done_queries": 4,
+      "open_queries": 0,
+      "search_calls": 4,
+      "get_item_calls": 0,
+      "total_calls": 4,
+      "calls_used_cumulative": 63,
+      "raw_results": 4,
+      "active": 0,
+      "needs_evidence": 0,
+      "rejected": 2,
+      "evidence_enriched": 0,
+      "evidence_reused": 0,
+      "errors": [],
+      "active_candidates": [],
+      "review_candidates": [],
+      "rejected_candidates": [
+        {
+          "part_number": "11453500812",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|318470879332|0",
+          "title": "TRW BREMSBELÄGE HINTERACHSE passend für MITSUBISHI OUTLANDER",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        },
+        {
+          "part_number": "11453500812",
+          "marketplace": "EBAY_NL",
+          "item_id": "v1|227369545472|0",
+          "title": "Genuine Stihl 4140 190 4009 Rewind Starter FS38 FS55 KM55 FC55 HL45",
+          "match_type": "CONTRADICTORY_MATCH",
+          "reason_codes": [
+            "CONFLICTING_TITLE_PART_NUMBER",
+            "CONTRADICTORY_MATCH",
+            "PART_NUMBER_MISMATCH"
+          ],
+          "first_blocking_step": null
+        }
+      ]
+    }
+  ],
+  "candidate_decisions": {
+    "by_status": {
+      "REVIEW": 5,
+      "NO_LISTING_FOUND": 1,
+      "REJECT": 6,
+      "ACCEPT": 2
+    },
+    "active_accepted_offers": 2,
+    "needs_evidence_candidates": 8,
+    "needs_evidence_by_part": {
+      "11291200654": 1,
+      "11291209701": 3,
+      "11410802103": 1,
+      "11450071601": 1,
+      "11451410901": 2
+    },
+    "rejected_candidates": 94,
+    "rejected_policy": "Only candidates explicitly rejected by existing engine rules; no candidate rejected merely for missing independent evidence.",
+    "review_candidates": [
+      {
+        "part_number": "11291200654",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|375691769034|0",
+        "title": "STIHL VERGASER C1Q-S127 1129 120 0654 | 795711506506",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "reason_codes": [],
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_NL"
+        ],
+        "shipping_nl_decision": "SHIPPING_UNKNOWN",
+        "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+      },
+      {
+        "part_number": "11291209701",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|178509656099|0",
+        "title": "Satz Pumpenkolben Original Stihl MC200, MS200, MS200T 1129-120-9701 NEU OVP",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ],
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+      },
+      {
+        "part_number": "11291209701",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|178509656099|0",
+        "title": "Satz Pumpenkolben Original Stihl MC200, MS200, MS200T 1129-120-9701 NEU OVP",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "reason_codes": [],
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ],
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+      },
+      {
+        "part_number": "11291209701",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|168370850488|0",
+        "title": "PUMPENKOLBEN SATZ FÜR ZAMA ( 1129 120 9701 , S053004 )",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "reason_codes": [],
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_NL"
+        ],
+        "shipping_nl_decision": "SHIPPING_UNKNOWN",
+        "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+      },
+      {
+        "part_number": "11410802103",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|307172232054|0",
+        "title": "Stihl Fan Housing w/ Rewind Starter 1141-080-2103",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ],
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+      },
+      {
+        "part_number": "11450071601",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|168826193668|0",
+        "title": "USZCZELKI + SIMERINGI STIHL MS201T ( 1145 007 1601 )",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "reason_codes": [],
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION",
+          "SHIPPING_TO_NL"
+        ],
+        "shipping_nl_decision": "SHIPPING_UNKNOWN",
+        "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+      },
+      {
+        "part_number": "11451410901",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|177287789052|0",
+        "title": "Stihl Filter Base 1145-141-0901",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ],
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+      },
+      {
+        "part_number": "11451410901",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|176611441738|0",
+        "title": "Stihl Filter Base 1145 141 0901 BB30",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "first_blocking_step": "PRODUCT_IDENTITY_EVIDENCE_MISSING",
+        "reason_codes": [
+          "DE_AFFILIATE_URL_UNAVAILABLE"
+        ],
+        "evidence_gaps": [
+          "LISTING_MPN",
+          "MODEL_COMPATIBILITY_CORROBORATION"
+        ],
+        "shipping_nl_decision": "SHIPS_TO_NL_CONFIRMED",
+        "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED"
+      }
+    ],
+    "rejected_candidate_details": [
+      {
+        "part_number": "11291200654",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|156092288942|0",
+        "title": "STIHL OEM ZAMA CARBURETOR 1129 120 0654 C1Q-S127 MS200 MS200T 020T REPLACES 0653",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "CONFLICTING_MPN",
+          "CONTRADICTORY_MATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11291200654",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|800509314198|0",
+        "title": "2X EUROBRAKE BREMSSCHEIBEN 276mm BELÜFTET VORNE PASSEND FÜR MINI MINI |",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11291200654",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|405375620852|0",
+        "title": "OPTIMAL 2x Bremsscheibe vorne Ø276 mm belüftet für MINI Mini R50 R53 Cooper",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11291200654",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|177618983580|0",
+        "title": "2x Bremsscheibe Vorderachse für MINI Cabriolet",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11291200654",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|287647978468|0",
+        "title": "2x METELLI Bremsscheibe 23-0666C für MINI",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11291200654",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|405375620852|0",
+        "title": "OPTIMAL 2x Bremsscheibe vorne Ø276 mm belüftet für MINI Mini R50 R53 Cooper",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11291200654",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|147289464204|0",
+        "title": "METELLI 2x Bremsscheibe vorne Ø276 mm belüftet für MINI Mini R50 R53 Cooper",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11291209701",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|355161887152|0",
+        "title": "STIHL 1129-120-9701 Pump Piston Kit for Sthl MC200 Chainsaws",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "reason_codes": [
+          "BUNDLE_OR_KIT"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11291209701",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|960235353300|0",
+        "title": "BRAKE PAD SET DISC BRAKE LP1793 FOR ROLLS-ROYCE BENTLEY BMW 5/E61/E60/X/SAV/F1",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11291209701",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|900112108496|0",
+        "title": "BRAKE PAD SET DISC BRAKE LP1793 FOR ROLLS-ROYCE BENTLEY BMW 5/E61/E60/X/SAV/F1",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11291209701",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|158214528173|0",
+        "title": "STIHL 1129-120-9701 Pump Piston Kit for Sthl MC200 Chainsaws",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "reason_codes": [
+          "BUNDLE_OR_KIT"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11291209701",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|126874652551|0",
+        "title": "STIHL 1116-790-9900 BUFFER",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "CONFLICTING_TITLE_PART_NUMBER",
+          "CONTRADICTORY_MATCH",
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11411200634",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|253050800690|0",
+        "title": "OEM SPEC FRONT DISCS PADS 324mm FOR BMW 525 XDRIVE 3.0 TD (E60) 2008-10",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11411958200",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|800077068680|0",
+        "title": "OEM GENUINE STIHL 1141 080 2101 Recoil Starter Asm MS271 MS291",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "CONFLICTING_TITLE_PART_NUMBER",
+          "CONTRADICTORY_MATCH",
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11411958200",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|306853550027|0",
+        "title": "OEM GENUINE STIHL 1141 080 2101 Recoil Starter Asm MS271 MS291",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "CONFLICTING_TITLE_PART_NUMBER",
+          "CONTRADICTORY_MATCH",
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11411410902",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|257897844710|0",
+        "title": "Bremsscheiben Set + Beläge OPTIMAL für PEUGEOT 7A 1C 1A 106 306 7C N3 N5 7B 1 2",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11411410902",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|267845612909|0",
+        "title": "Tubo freno ABE C83107ABE per FORD FIESTA Berlina 1 2004-2006",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11411410902",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|168095302337|0",
+        "title": "SAMKO P1141P Brake Disc for CITROEN,DALLAS,PEUGEOT",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11411410902",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|287774132934|0",
+        "title": "ATE Bremsscheiben Set + Beläge für CC T85 ASCONA KADETT OPEL Caravan VECTRA J89",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11411410902",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|287804942464|0",
+        "title": "OPTIMAL Bremsscheiben Set + Beläge für 7C 7A 306 N3 PEUGEOT N5 7B SLD",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11411410902",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|820485879398|0",
+        "title": "OPTIMAL Bremsscheiben Set + Beläge für 106 1C 7A PEUGEOT 1A 306 7C N3 N5 7B 1 2",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11411410902",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|257901328260|0",
+        "title": "Bremsscheiben Set + Beläge OPTIMAL für N3 7C PEUGEOT 306 7A N5 7B SLD",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11411410902",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|257902003562|0",
+        "title": "Bremsscheiben Set + Beläge ATE für CC T85 KADETT ASCONA OPEL Caravan VECTRA J89",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11411410902",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|257897844710|0",
+        "title": "Bremsscheiben Set + Beläge OPTIMAL für PEUGEOT 7A 1C 1A 106 306 7C N3 N5 7B 1 2",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11411410902",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|168095302337|0",
+        "title": "SAMKO P1141P Brake Disc for CITROEN,DALLAS,PEUGEOT",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11450071800",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|189009593723|0",
+        "title": "Anlasser 1.1 kw Neu Eurostarter OE-Nr. 0.001.311.115+ für Volvo",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11450071800",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|800102790012|0",
+        "title": "MAHLE KNECHT INNENRAUMFILTER passend für MERCEDES C E KLASSE CLK SLK",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11450071800",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|277061219650|0",
+        "title": "GRAF KP519-1 Zahnriemensatz mit WAPU für SUBARU",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11450071800",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|407235627871|0",
+        "title": "JP GROUP INNENRAUMFILTER AKTIVKOHLEFILTER passend für CHRYSLER CROSSFIRE",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11450071800",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|297808542712|0",
+        "title": "MANN FILTER CUK 2897 Innenraumfilter Pollenfilter",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11450071800",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|355919740688|0",
+        "title": "Regulator ersetzt 0190005012 1197311212 1197311214 1197311220 1197311221 119731",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11450071800",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|168879997978|0",
+        "title": "FILTER CABIN AIR ADA102502 FOR MERCEDES-BENZ C-CLASS/Break/T-Model CLK SLK 2.1L",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11450071800",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|355919777539|0",
+        "title": "Starter 1.7 kw passt für SUZUKI Grand Vitara ersetzt M0T85781 M000T85781 311006",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11450071800",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|820189097289|0",
+        "title": "Anlasser 1.1 kw Neu Eurostarter OE-Nr. 0.001.311.115+ für Volvo",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11450071800",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|297808542712|0",
+        "title": "MANN FILTER CUK 2897 Innenraumfilter Pollenfilter",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11450071800",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|167834914686|0",
+        "title": "PSH 810.007.112.010 Starter",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11450071800",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|285772800082|0",
+        "title": "Neu  Anlasser passend für Volvo 1.1 kw 12  Volt 0001311115+",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11450071601",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|285040216460|0",
+        "title": "THE DUKE'S GASKET AND OIL SEAL SET FITS STIHL MS201T 1145 007 1601",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "reason_codes": [
+          "BUNDLE_OR_KIT"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11450071601",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|385126714370|0",
+        "title": "Stihl Gasket Set Crankshaft Seals OEM MS 201T MS201T 1145-007-1601 #GM-N1D3",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "reason_codes": [
+          "BUNDLE_OR_KIT"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11450071601",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|185804497159|0",
+        "title": "STIHL Engine Rebuild Gasket Kit MS201 MS201TC-M 1145-007-1601 Genuine OEM",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "reason_codes": [
+          "BUNDLE_OR_KIT"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11450071601",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|224056848312|0",
+        "title": "Proline® Gasket And Seal Set For Stihl MS201 1145 007 1601",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "reason_codes": [
+          "BUNDLE_OR_KIT"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11450071601",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|276288818505|0",
+        "title": "STIHL Genuine MS201 MS201T MS201TC Gasket and Case Seal Set # 1145 007 1601",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "reason_codes": [
+          "BUNDLE_OR_KIT"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11450071601",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|236923630029|0",
+        "title": "OEM GASKET SEAL SET FOR STIHL MS201T CHAINSAW NEW # 1145 007 1601  --- UP 206",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "reason_codes": [
+          "BUNDLE_OR_KIT"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11450071601",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|327432548718|0",
+        "title": "S96 Stihl OEM 1145-007-1601 Engine Rebuild Gasket Kit MS201 MS201TC-M",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "reason_codes": [
+          "BUNDLE_OR_KIT"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11450071601",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|185505091875|0",
+        "title": "STIHL Engine Rebuild Gasket Kit MS201 MS201TC-M 1145-007-1601 Genuine OEM",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "reason_codes": [
+          "BUNDLE_OR_KIT"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11450071601",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|184343613259|0",
+        "title": "New Gasket and Oil Seal Kit For Fits STIHL MS201 MS201T 1145 007 1601 ",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "reason_codes": [
+          "BUNDLE_OR_KIT"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11450071601",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|146426647263|0",
+        "title": "FEBI BILSTEIN Inspektionspaket 9L Motul 8100 X-clean+ 5W30 für Mercedes-Benz",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11450071601",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|405588870622|0",
+        "title": "FEBI Inspektionspaket 8L LIQUI MOLY 5W-40 Leichtlauf High Tech für Mercedes E",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11450071601",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|116498926138|0",
+        "title": "FEBI Inspektionspaket 8L LIQUI MOLY 10W-40 Leichtlauf für Mercedes E-Klasse",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11450071601",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|146421760572|0",
+        "title": "FEBI BILSTEIN Inspektionspaket 10L MANNOL Elite 5W-40 für Mercedes-Benz",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11450071601",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|116506131781|0",
+        "title": "FEBI BILSTEIN Inspektionspaket 8L MB 229.51 5W-30 für Mercedes-Benz E-Klasse",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11450071601",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|146415451916|0",
+        "title": "FEBI BILSTEIN Inspektionspaket 10L MB 229.51 5W-30 für Mercedes-Benz E-Klasse",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11451410901",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|206672955016|0",
+        "title": "BMW N20B20 N20 N26 ENGINE REBUILD KIT & PISTON WITH RINGS X1 X3 X5 2.0L PETROL",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11451410901",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|206199991223|0",
+        "title": "ENGINE REBUID KIT WITH CRANKSHAFT FOR BMW X1 X3 X5 N20 N26 N20B20 2.0L PETROL",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11451410901",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|206672913014|0",
+        "title": "BMW N20B20 TIMING CHAIN KIT & ENGINE REBUILD KIT 125i 320i N20 N26 2.0L PETROL",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11451410901",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|206199909005|0",
+        "title": "N20 N26 2.0L ENGINE CRANKSHAFT WITH ENGINE REBUILD KIT FOR BMW 125i 320i N20B20",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH",
+          "BUNDLE_OR_KIT"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11456402050",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|235107494557|0",
+        "title": "Stihl OEM Spur Sprocket Kit 3/8\" Picco 7T MS 201 201T 1145-640-2050 #GM-L3A3",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "reason_codes": [
+          "BUNDLE_OR_KIT"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11456402050",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|366757032044|0",
+        "title": "Stihl MS201 MS201T MS201C Spur Sprocket Worm Gear Set 3/8 Picco 7T 1145-640-2050",
+        "match_type": "TITLE_ONLY_NEEDS_EVIDENCE",
+        "reason_codes": [
+          "BUNDLE_OR_KIT"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11456402050",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|168396985966|0",
+        "title": "DID 4525516361248 CATENA ERV7 520 KTM DUKE 640 E 2007",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11456402050",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|168396985991|0",
+        "title": "DID 4525516361248 CATENA ERV7 520 KTM DUKE 640 E 2006",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11456402050",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|355481227305|0",
+        "title": "Anlasser passt für Scania 6.0 kw ersetzt 0001330008 911503123 0986022250.",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11456402050",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|354237611045|0",
+        "title": "Bosch Anlasser passt für Scania 6.0 kw ersetzt 0001330008 911503123 0986022250 D",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11456402050",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|387751954075|0",
+        "title": "NTY CZW-BM-004 Ausgleichsbehälter, Kühlmittel für BMW",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11456402050",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|285757697399|0",
+        "title": "Bosch Neu Anlasser passend für Scania 6.0 kw 24  Volt 1986S10087",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11456402050",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|168396985928|0",
+        "title": "DID 4525516361248 KETTE ERV7 520 KTM ADVENTURE 640 2003",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11451400603",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|389654373849|0",
+        "title": "CONTINENTAL KEILRIPPENRIEMEN 6PK1145 passend für 6PK1143 6PK1144 6PK1145 6PK1146",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11451400603",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|358496361233|0",
+        "title": "VW Golf III 1.9 TDI 1996-1997 Keilrippenriemen (V-Ribbed Belt) 6PK1145 BT2298",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11451400603",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|318749604559|0",
+        "title": "✅ CONTITECH V-RIBBED BELT 6 PK 1145 NEU DE STOCK",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11451400603",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|198855856305|0",
+        "title": "1 x Keilrippenriemen CONTITECH 6PK1145 für VW Golf III",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11451400603",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|397398666042|0",
+        "title": "CONTINENTAL CTAM Keilrippenriemen  u.a. für CITROËN, DAIHATSU, FIAT, FORD",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11451400603",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|940123131762|0",
+        "title": "CONTINENTAL CTAM 6PK1145 Keilrippenriemen für CITROËN DAIHATSU FIAT FORD",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11451400603",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|960308863362|0",
+        "title": "CONTITECH 6 PK 1143 V-Ribbed Belts 6PK1145",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11451400603",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|960316774560|0",
+        "title": "CONTINENTAL CTAM 6PK1145 V-Ribbed Belt for CITROËN,DAIHATSU,FIAT,FORD,PEUGEOT,RE",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11451400603",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|165034224525|0",
+        "title": "Original CONTINENTAL CTAM Keilrippenriemen 6PK1145 für Citroën Fiat Ford",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11451400603",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|388807882017|0",
+        "title": "CONTINENTAL CTAM 6PK1145 Keilrippenriemen für CITROËN DAIHATSU FORD PEUGEOT VW",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11451400603",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|820470382897|0",
+        "title": "CONTINENTAL CTAM Keilrippenriemen 6PK1145 für VW PASSAT POLO CADDY GOLF FORD 307",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11451400603",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|205853666310|0",
+        "title": "Für CONTITECH 6 PK 1145 V-ribbed Belt 6 PK 1145 Multi-V-belt (6PK1145) fits: VO",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11451400603",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|256503107972|0",
+        "title": "Continental Ctam 6PK1145 Keilrippenriemen für VW Seat Toyota Peugeot Volvo Ford",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11451400603",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|146266602702|0",
+        "title": "CONTINENTAL CTAM Keilrippenriemen für Toyota Yaris Auris Peugeot 307 SW",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11451400603",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|389654373849|0",
+        "title": "CONTINENTAL KEILRIPPENRIEMEN 6PK1145 passend für 6PK1143 6PK1144 6PK1145 6PK1146",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11451400603",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|358496361233|0",
+        "title": "VW Golf III 1.9 TDI 1996-1997 Keilrippenriemen (V-Ribbed Belt) 6PK1145 BT2298",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11451400603",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|155375410290|0",
+        "title": "CONTI Keilrippenriemen 6PK1145 für SEAT ALHAMBRA,CORDOBA,IBIZA II,INCA,TOLEDO I",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11451400603",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|388060128154|0",
+        "title": "CONTINENTAL CTAM 6PK1145 Keilrippenriemen für CITROËN,DAIHATSU,FIAT,FORD,PEUGEOT",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11451400603",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|820470382897|0",
+        "title": "CONTINENTAL CTAM Keilrippenriemen 6PK1145 für VW PASSAT POLO CADDY GOLF FORD 307",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11451400603",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|366582412866|0",
+        "title": "Continental Ctam Keilrippenriemen für VW PASSAT B5 Variant PASSAT B3/B4 Variant",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11451400603",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|366583430445|0",
+        "title": "Continental Ctam Keilrippenriemen VW CADDY II Kasten (9K9A) 1.9 D",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11451400603",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|227645903916|0",
+        "title": "CONTINENTAL CTAM 6PK1145 KEILRIPPENRIEMEN FÜR VW SEAT TOYOTA PEUGEOT VOLVO FORD",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11451400603",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|800461165420|0",
+        "title": "Continental Ctam Keilrippenriemen PEUGEOT 307 (3A/C) 1.6 16V",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11451400603",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|193865948563|0",
+        "title": "CONTINENTAL CTAM Keilrippenriemen 6PK1145 für BMW, CITROËN, DAIHATSU, FIAT, FORD",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11451400603",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|165034224525|0",
+        "title": "Original CONTINENTAL CTAM Keilrippenriemen 6PK1145 für Citroën Fiat Ford",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11451400603",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|318749604559|0",
+        "title": "✅ CONTITECH V-RIBBED BELT 6 PK 1145 NEU DE STOCK",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11451400603",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|198855856305|0",
+        "title": "1 x Keilrippenriemen CONTITECH 6PK1145 für VW Golf III",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11453500812",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|318470879332|0",
+        "title": "TRW BREMSBELÄGE HINTERACHSE passend für MITSUBISHI OUTLANDER",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      },
+      {
+        "part_number": "11453500812",
+        "marketplace": "EBAY_NL",
+        "item_id": "v1|227369545472|0",
+        "title": "Genuine Stihl 4140 190 4009 Rewind Starter FS38 FS55 KM55 FC55 HL45",
+        "match_type": "CONTRADICTORY_MATCH",
+        "reason_codes": [
+          "CONFLICTING_TITLE_PART_NUMBER",
+          "CONTRADICTORY_MATCH",
+          "PART_NUMBER_MISMATCH"
+        ],
+        "first_blocking_step": null
+      }
+    ]
+  },
+  "import": {
+    "schema_version": "phase128-live-import-receipt-v1",
+    "phase": "128",
+    "generated_at": "2026-12-20T01:07:12.850Z",
+    "archive_path": "/workspace/chats/f66d1327ee9bdec16062e2d7/data/affiliate/ebay_offers.json",
+    "source_store_path": "/workspace/chats/f66d1327ee9bdec16062e2d7/output/phase128/coverage_run_store.json",
+    "campaign_id": "5339245312",
+    "production_baseline": {
+      "directly_buyable_parts": 7775
+    },
+    "counts": {
+      "measured_offers": 2,
+      "already_active": 0,
+      "part_already_buyable": 0,
+      "extra_offer_visible": 0,
+      "extra_offer_slot_filled": 0,
+      "ready_to_activate": 2,
+      "needs_evidence": 0,
+      "rejected": 0
+    },
+    "import": {
+      "records_selected": 2,
+      "unique_parts_selected": 2,
+      "expected_new_production_parts": 2,
+      "extra_offers_on_buyable_parts": 0,
+      "extra_offers_nl": 0,
+      "extra_offers_de": 0,
+      "applied": true,
+      "added": 2,
+      "updated": 0,
+      "rejected_by_gate": 0,
+      "conflicts": 0,
+      "verified_active_before": 11379,
+      "verified_active_after": 11381,
+      "verified": true
+    },
+    "archive": {
+      "active_before": 11379,
+      "active_after": 11381,
+      "nl_before": 7185,
+      "nl_after": 7185,
+      "de_before": 4194,
+      "de_after": 4196
+    },
+    "classifications": [
+      {
+        "part_number": "11411214730",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|375691741358|0",
+        "classification": "READY_TO_ACTIVATE",
+        "reason": null
+      },
+      {
+        "part_number": "11456402050",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|356117046787|0",
+        "classification": "READY_TO_ACTIVATE",
+        "reason": null
+      }
+    ],
+    "imported": [
+      {
+        "part_number": "11411214730",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|375691741358|0",
+        "affiliate_url": "https://www.ebay.de/itm/375691741358?_skw=1141+121+4730&hash=item5778f908ae%3Ag%3ACBoAAeSwxS9oJYjQ&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "seller_name": "kubtec-performance*",
+        "brand": "STIHL",
+        "new_part": true
+      },
+      {
+        "part_number": "11456402050",
+        "marketplace": "EBAY_DE",
+        "item_id": "v1|356117046787|0",
+        "affiliate_url": "https://www.ebay.de/itm/356117046787?_skw=1145+640+2050&hash=item52ea3ae603%3Ag%3AZ64AAeSw2uNoJYjb&mkevt=1&mkcid=1&mkrid=707-53477-19255-0&campid=5339245312&customid=&toolid=10049",
+        "seller_name": "kubtec-performance*",
+        "brand": "STIHL",
+        "new_part": true
+      }
+    ]
+  },
+  "accepted_and_imported_offers": [
+    {
+      "part_number": "11411214730",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|375691741358|0",
+      "title": "STIHL REGELMEMBRANE 1141 121 4730 | 886661281701",
+      "match_type": "EXACT_MPN",
+      "price": 16.96,
+      "currency": "EUR",
+      "ships_to_nl": false,
+      "ships_to_de": true,
+      "shipping_nl_decision": "SHIPPING_UNKNOWN",
+      "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+      "shipping_nl_evidence": {
+        "checked_at": "2026-12-20T01:06:34.089Z",
+        "delivery_country": "NL",
+        "confirmed": false,
+        "delivered": false,
+        "confirmed_at": null,
+        "destinations": [],
+        "explicit_destinations": [],
+        "excluded_destinations": [],
+        "browse_delivery": null,
+        "sources": [],
+        "status_source": null
+      },
+      "shipping_de_evidence": {
+        "checked_at": "2026-12-20T01:06:34.089Z",
+        "delivery_country": "DE",
+        "confirmed": true,
+        "delivered": true,
+        "confirmed_at": "2026-12-20T01:06:32.685Z",
+        "destinations": [],
+        "explicit_destinations": [],
+        "excluded_destinations": [],
+        "browse_delivery": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "DE",
+          "filter": "deliveryCountry:DE",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-20T01:06:32.685Z",
+          "item_count": 1,
+          "queries": [
+            "1141 121 4730"
+          ],
+          "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+        },
+        "sources": [
+          {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-20T01:06:32.685Z",
+            "reused": true
+          }
+        ],
+        "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+      }
+    },
+    {
+      "part_number": "11456402050",
+      "marketplace": "EBAY_DE",
+      "item_id": "v1|356117046787|0",
+      "title": "STIHL SATZ KETTENRAD 1145 640 2050 | 795711911263",
+      "match_type": "EXACT_MPN",
+      "price": 35.58,
+      "currency": "EUR",
+      "ships_to_nl": false,
+      "ships_to_de": true,
+      "shipping_nl_decision": "SHIPPING_UNKNOWN",
+      "shipping_de_decision": "SHIPS_TO_DE_CONFIRMED",
+      "shipping_nl_evidence": {
+        "checked_at": "2026-12-20T01:06:57.944Z",
+        "delivery_country": "NL",
+        "confirmed": false,
+        "delivered": false,
+        "confirmed_at": null,
+        "destinations": [],
+        "explicit_destinations": [],
+        "excluded_destinations": [],
+        "browse_delivery": null,
+        "sources": [],
+        "status_source": null
+      },
+      "shipping_de_evidence": {
+        "checked_at": "2026-12-20T01:06:57.944Z",
+        "delivery_country": "DE",
+        "confirmed": true,
+        "delivered": true,
+        "confirmed_at": "2026-12-20T01:06:56.755Z",
+        "destinations": [],
+        "explicit_destinations": [],
+        "excluded_destinations": [],
+        "browse_delivery": {
+          "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+          "delivery_country": "DE",
+          "filter": "deliveryCountry:DE",
+          "marketplace": "EBAY_DE",
+          "api_status": 200,
+          "confirmed": true,
+          "confirmed_at": "2026-12-20T01:06:56.755Z",
+          "item_count": 3,
+          "queries": [
+            "1145 640 2050"
+          ],
+          "end_user_context": "affiliateCampaignId=5339245312,contextualLocation=country%3DDE%2Czip%3D10115"
+        },
+        "sources": [
+          {
+            "source": "BROWSE_DELIVERY_COUNTRY_FILTER",
+            "delivery_country": "DE",
+            "filter": "deliveryCountry:DE",
+            "marketplace": "EBAY_DE",
+            "api_status": 200,
+            "confirmed": true,
+            "confirmed_at": "2026-12-20T01:06:56.755Z",
+            "reused": true
+          }
+        ],
+        "status_source": "BROWSE_DELIVERY_COUNTRY_FILTER"
+      }
+    }
+  ],
+  "totals_after": {
+    "archive_active_offers": 11381,
+    "archive_active_parts": 4338,
+    "archive_nl": 7185,
+    "archive_de": 4196,
+    "active_offers_delta": 2,
+    "active_parts_delta": 2,
+    "new_active_offers": 2,
+    "new_active_parts": 2,
+    "prior_active_keys_preserved": true,
+    "removed_active_keys": [],
+    "expected_production_buyable_parts_after_deploy": 7777,
+    "note": "Production totals change only after the data commit is deployed; values above are archive/expected."
+  },
+  "remaining_needs_evidence": {
+    "count": 8,
+    "unique_parts": 5,
+    "by_part": {
+      "11291200654": 1,
+      "11291209701": 3,
+      "11410802103": 1,
+      "11450071601": 1,
+      "11451410901": 2
+    },
+    "note": "Existing live checkpoints and coverage_live_results.json retain full candidate details; no hand-edited activation or rejection."
+  },
+  "data_file_diffs": {
+    "archive_path": "data/affiliate/ebay_offers.json",
+    "archive_sha256_before": "c72e8e91bcdc10dde0aad18e5f0606f0c2b6cb7553b0cefa49ce67f207a4ff00",
+    "archive_sha256_after": "938d0840055c4781929d3a0ffca1eb5f77f50a84b69eed008e0dfe6c6e04390f",
+    "archive_changed": true,
+    "active_offers_before": 11379,
+    "active_offers_after": 11381,
+    "evidence_registry_path": "data/affiliate/ebay_evidence_registry.json",
+    "evidence_items_before": 1198,
+    "evidence_items_after": 1201,
+    "evidence_sha256_before": "dbc3f28fcbe30d5c78a0f4a70421822f731acc789c285c2764bb936bda58724f",
+    "evidence_sha256_after": "f9aee5b0ed8e6db617e54cc1328d8c3de1e6c518b41f556e059176e26a8c1f15",
+    "evidence_registry_changed": true,
+    "needs_evidence_candidates_file_edited": false,
+    "evidence_items_added": 3,
+    "evidence_items_refreshed": 4,
+    "evidence_items_removed": 0,
+    "archive_records_added": 2,
+    "archive_records_removed": 0,
+    "archive_records_changed": 0,
+    "existing_evidence_refresh_note": "Four existing registry items older than the 7-day freshness window were refreshed by the existing getItem enrichment path; none removed."
+  },
+  "artifacts": {
+    "selection": "output/phase128/coverage_selection.json",
+    "quota_before": "output/phase128/coverage_quota_before.json",
+    "quota_after_live": "output/phase128/coverage_quota_after_live.json",
+    "live_results": "output/phase128/coverage_live_results.json",
+    "import_receipt": "output/phase128/coverage_import_receipt.json",
+    "run_store": "output/phase128/coverage_run_store.json",
+    "live_checkpoints": "output/phase128/coverage_live_checkpoints",
+    "source_checkpoints": "output/phase128/coverage_checkpoints"
+  },
+  "blockers": [
+    "Production buyable counts increase only after the PR is merged and deployed.",
+    "Amazon coverage is not expanded because no authorized Amazon API credentials exist; no Amazon APIs were called."
+  ],
+  "focused_tests": {
+    "run": "tests/phase85_ebay_store_merge.test.js",
+    "result": "5/5 passed",
+    "note": "Existing Phase 122/124/125/126 tests assert hardcoded archive totals 11379/4336 and are expected to need updates by the code/test owner after this data addition."
+  }
+}

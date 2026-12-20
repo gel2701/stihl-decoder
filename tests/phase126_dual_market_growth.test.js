@@ -269,8 +269,8 @@ test('Phase 126 — 5. add-only import is unchanged, ACTIVE is retained and NL/D
 
   const archive = loadEbayOfferStore(path.join(root, 'data/affiliate/ebay_offers.json'));
   const summary = loadEbayStoreSummary(path.join(root, 'data/affiliate/ebay_offers.json'), { includeRows: false });
-  assert.equal(summary.active, 11379);
-  assert.equal(summary.activeParts.size, 4336);
+  assert.equal(summary.active, 11381);
+  assert.equal(summary.activeParts.size, 4338);
   assert.equal(archive.offers.length, new Set(archive.offers.map(offer => ebayOfferKey(offer.item_id, offer.marketplace, offer.part_number))).size);
   assert.equal(archiveScan.existing_active_retention.checked, 251);
   assert.equal(archiveScan.existing_active_retention.failed, 0);

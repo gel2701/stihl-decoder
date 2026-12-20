@@ -11,6 +11,7 @@ import { getStructuredGuide } from '../content/guides/index.js';
 import { resolveGuideSource, getDeclaredSourceId } from '../guideSourceResolver.js';
 import { renderAffiliateDisclosureHtml } from '../affiliate/AffiliateDisclosure.js';
 import { AffiliateOfferResolver, defaultResolverInstance } from '../affiliate/AffiliateOfferResolver.js';
+import { withAffiliateAttribution } from '../affiliate/Attribution.js';
 
 const escapeOffer = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 
@@ -875,7 +876,7 @@ function renderStructuredGuideBody(guide) {
                      ${offer?.link_type === 'DIRECT_ASIN' ? 'Directe productpagina. Geen onbevestigde prijs of voorraadclaims.' : 'Zoekresultaten zijn niet vooraf gecontroleerd. Controleer zelf de pasvorm.'}
                   </span>
                    ${offer ? `<a
-                     href="${escapeOffer(offer.url)}"
+                     href="${escapeOffer(withAffiliateAttribution(offer.url, { provider: offer.provider, marketplace: offer.marketplace, pageType: 'guide', partNumber: part.stihl_part_number, placement: 'guide_content', linkType: offer.link_type === 'DIRECT_ASIN' ? 'DIRECT_OFFER' : 'SEARCH_FALLBACK' }))}"
                      target="_blank"
                      rel="sponsored nofollow noopener"
                      class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs shadow-sm hover:shadow transition flex-shrink-0 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 focus:ring-offset-gray-950"

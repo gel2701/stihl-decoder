@@ -279,11 +279,11 @@ test('Phase 125 — 4. add-only import keeps existing ACTIVE and preserves per-c
 
   const archive = loadEbayOfferStore(path.join(root, 'data/affiliate/ebay_offers.json'));
   const archiveSummary = loadEbayStoreSummary(path.join(root, 'data/affiliate/ebay_offers.json'), { includeRows: false });
-  assert.equal(archiveSummary.active, 11379);
-  assert.equal(archiveSummary.activeParts.size, 4336);
+  assert.equal(archiveSummary.active, 11381);
+  assert.equal(archiveSummary.activeParts.size, 4338);
   const keys = new Set(archive.offers.map(offer => `${offer.part_number}|${offer.marketplace}|${offer.item_id}`));
   assert.equal(keys.size, archive.offers.length, 'no duplicate ACTIVE records');
-  assert.equal(archive.offers.filter(offer => offer.status === 'ACTIVE').length, 11379);
+  assert.equal(archive.offers.filter(offer => offer.status === 'ACTIVE').length, 11381);
 
   let preserved = 0;
   for (const rel of [

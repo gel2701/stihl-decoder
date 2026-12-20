@@ -5,6 +5,7 @@
  */
 
 import { consolidateOffersForDisplay } from '../search/IntelligentPartsSearchEngine.js';
+import { getMarketplaceDisplayName, withAffiliateAttribution } from '../affiliate/Attribution.js';
 
 function escapeAttr(str) {
   return String(str || '')
@@ -91,7 +92,7 @@ function renderSingleButton(offer, ctx, tier = 'primary', offerPosition = 1) {
 
   const isGerman = ctx.locale === 'de-DE';
   const localeText = getLocaleText(ctx.locale);
-  const label = offer.cta_label || offer.consolidated_label || (isDirect
+  const rawLabel = offer.cta_label || offer.consolidated_label || (isDirect
     ? (isGerman
       ? (provider === 'ebay'
         ? ((offer.is_genuine_oem || offer.oem_brand_classification === 'GENUINE_STIHL') ? 'Originalprodukt bei eBay ansehen' : 'Passende Alternative bei eBay ansehen')
@@ -106,6 +107,20 @@ function renderSingleButton(offer, ctx, tier = 'primary', offerPosition = 1) {
     : (isGerman
       ? (provider === 'ebay' ? 'Angebote bei eBay ansehen' : 'Auf Amazon suchen')
       : (provider === 'ebay' ? 'Bekijk aanbiedingen op eBay' : 'Zoek op Amazon')));
+  const label = rawLabel;
+  const displayMarketplace = getMarketplaceDisplayName(marketplace) || marketplace;
+  const marketplaceBadge = displayMarketplace && !String(label).toLowerCase().includes(displayMarketplace.toLowerCase())
+    ? `<span class="opacity-80 text-3xs font-mono" data-cta-marketplace="${escapeAttr(marketplace)}">${escapeAttr(displayMarketplace)}</span>`
+    : '';
+  const attributedUrl = withAffiliateAttribution(offer.url, {
+    provider,
+    marketplace,
+    pageType: pageType || (ctx.trackingMode === 'model_table' ? 'model_parts' : 'page'),
+    partNumber,
+    model: modelContext,
+    placement,
+    linkType: isDirect ? 'DIRECT_OFFER' : 'SEARCH_FALLBACK'
+  });
 
   // The tooltip follows the page language. A German page must never carry Dutch
   // copy, and a German direct offer must never claim Dutch delivery.
@@ -154,7 +169,7 @@ function renderSingleButton(offer, ctx, tier = 'primary', offerPosition = 1) {
 
   const icon = isDirect ? '🛒' : '🔍';
 
-  return `<a href="${escapeAttr(offer.url)}" target="_blank" rel="sponsored nofollow noopener" data-part-number="${escapeAttr(partNumber)}" data-provider="${escapeAttr(provider)}" data-marketplace="${escapeAttr(marketplace)}" data-offer-type="${escapeAttr(offerType)}" data-offer-position="${posNum}" data-offer-id="${escapeAttr(offerId)}" data-placement="${escapeAttr(placement)}" data-product-class="${escapeAttr(productClass || '')}"${pageType ? ` data-page-type="${escapeAttr(pageType)}"` : ''}${modelContext ? ` data-model="${escapeAttr(modelContext)}"` : ''} class="${sizeClass} ${colorClass} rounded-lg font-semibold transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-orange-500/70" onclick="${escapeAttr(onclickAttr)}" title="${escapeAttr(title)}"><span>${icon} ${escapeAttr(label)}</span><span class="opacity-65 text-3xs" aria-hidden="true">↗</span></a>`;
+  return `<a href="${escapeAttr(attributedUrl)}" target="_blank" rel="sponsored nofollow noopener" data-part-number="${escapeAttr(partNumber)}" data-provider="${escapeAttr(provider)}" data-marketplace="${escapeAttr(marketplace)}" data-offer-type="${escapeAttr(offerType)}" data-offer-position="${posNum}" data-offer-id="${escapeAttr(offerId)}" data-placement="${escapeAttr(placement)}" data-product-class="${escapeAttr(productClass || '')}"${pageType ? ` data-page-type="${escapeAttr(pageType)}"` : ''}${modelContext ? ` data-model="${escapeAttr(modelContext)}"` : ''} class="${sizeClass} ${colorClass} rounded-lg font-semibold transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-orange-500/70" onclick="${escapeAttr(onclickAttr)}" title="${escapeAttr(title)}"><span>${icon} ${escapeAttr(label)}</span>${marketplaceBadge}<span class="opacity-65 text-3xs" aria-hidden="true">↗</span></a>`;
 }
 
 /**

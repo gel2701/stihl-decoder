@@ -13,6 +13,7 @@ import { ModelFamilyDriveRegistry } from '../ModelFamilyDriveRegistry.js';
 import { PRIMARY_ORIGIN } from '../config.js';
 import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
 import { AffiliateOfferResolver } from '../affiliate/AffiliateOfferResolver.js';
+import { withAffiliateAttribution } from '../affiliate/Attribution.js';
 import { buildModelVariantIntelligence } from '../VariantIntelligence.js';
 import { buildRepairToPartsLinks } from '../RepairToPartsIntelligence.js';
 import { buildRepairSymptomDiagnostics, renderRepairSymptomSectionHtml, getPartOriginBadge } from '../RepairSymptomIntelligence.js';
@@ -725,7 +726,8 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
               const originBadge = isGenuine ? 'Origineel STIHL' : (offer.oem_label || 'Aftermarket');
               const pos = idx + 1;
               const payloadExpr = `{provider:'${escapeAttr(provLower)}',marketplace:'${escapeAttr(mpLabel)}',part_number:'${escapeAttr(partNumber)}',model:'${escapeAttr(model.model_name)}',model_slug:'${escapeAttr(slug)}',offer_type:'${escapeAttr(offer.offer_type || 'MANUAL_ASIN')}',match_type:'${escapeAttr(offer.match_type || offer.offer_type || 'MANUAL_ASIN')}',link_type:'DIRECT_OFFER',is_genuine_oem:${isGenuine},package_class:'${escapeAttr(pkgClass)}',offer_position:${pos},section_context:'${escapeAttr(sectionContext)}',wave_identifier:'wave6',asin_if_known:'${escapeAttr(offer.asin || '')}',product_verified:true}`;
-              return `<a href="${escapeAttr(offer.url)}" target="_blank" rel="sponsored nofollow noopener" data-part-number="${escapeAttr(partNumber)}" data-provider="${escapeAttr(provLower)}" data-marketplace="${escapeAttr(mpLabel)}" data-offer-position="${pos}" data-section-context="${escapeAttr(sectionContext)}" data-link-type="DIRECT_OFFER" onclick="if(window.handleAffiliateClick){window.handleAffiliateClick(this, event, ${payloadExpr});}" title="${escapeAttr(originBadge)} · via ${escapeAttr(mpLabel)}" class="px-2.5 py-1 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-600/30 text-3xs font-bold inline-flex items-center gap-1 transition">${escapeAttr(ctaText)} ↗</a>`;
+              const trackedUrl = withAffiliateAttribution(offer.url, { provider: provLower, marketplace: mpLabel, pageType: 'model', partNumber, model: slug, placement: 'repair', linkType: 'DIRECT_OFFER' });
+              return `<a href="${escapeAttr(trackedUrl)}" target="_blank" rel="sponsored nofollow noopener" data-part-number="${escapeAttr(partNumber)}" data-provider="${escapeAttr(provLower)}" data-marketplace="${escapeAttr(mpLabel)}" data-offer-position="${pos}" data-section-context="${escapeAttr(sectionContext)}" data-link-type="DIRECT_OFFER" onclick="if(window.handleAffiliateClick){window.handleAffiliateClick(this, event, ${payloadExpr});}" title="${escapeAttr(originBadge)} · via ${escapeAttr(mpLabel)}" class="px-2.5 py-1 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-600/30 text-3xs font-bold inline-flex items-center gap-1 transition">${!String(ctaText).toLowerCase().includes(String(mpLabel).toLowerCase()) ? `<span class="opacity-75 font-mono">${escapeAttr(mpLabel)}</span> ` : ''}${escapeAttr(ctaText)} ↗</a>`;
             }).join('')}
           </div>`;
         };

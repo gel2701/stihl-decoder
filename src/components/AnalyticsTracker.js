@@ -427,7 +427,7 @@ export function summarizeAnalyticsRows(rows = [], options = {}) {
       ctr_pct: m.views > 0 ? Number(((m.clicks / m.views) * 100).toFixed(2)) : null
     }))
     .sort((a, b) => b.clicks - a.clicks || b.views - a.views)
-    .slice(0, 20);
+    .slice(0, 60);
 
   const summarizeWindow = (events) => {
     const clicks = events.filter((x) => x.row.event_type === EVENT_TYPES.AFFILIATE_CLICK);
@@ -643,25 +643,68 @@ export function summarizeAnalyticsRows(rows = [], options = {}) {
  * Zero-PII aggregated summary of analytics_events separating real production
  * clicks (is_test = 0) from test/automated traffic (is_test = 1).
  */
+function queryAll(db, sql, params = []) {
+  return new Promise((resolve) => {
+    db.all(sql, params, (err, result) => resolve(err || !Array.isArray(result) ? null : result));
+  });
+}
+
+/**
+ * Reads every analytics row with keyset pagination. There is no silent row cap:
+ * the summary must stay complete after the event table grows beyond 100.000 rows.
+ * @param {Object} db
+ * @param {number} [batchSize]
+ * @returns {Promise<Array<Object>|null>}
+ */
+export async function fetchAllAnalyticsRows(db, batchSize = 25000) {
+  if (!db || typeof db.all !== 'function') return null;
+  const limit = Math.max(1, Math.trunc(Number(batchSize) || 25000));
+  const rows = [];
+  let lastId = null;
+  for (;;) {
+    const batch = lastId === null
+      ? await queryAll(db, `SELECT id, event_type, model_slug, page_path, metadata_json, is_test, created_at FROM analytics_events ORDER BY id DESC LIMIT ?`, [limit])
+      : await queryAll(db, `SELECT id, event_type, model_slug, page_path, metadata_json, is_test, created_at FROM analytics_events WHERE id < ? ORDER BY id DESC LIMIT ?`, [lastId, limit]);
+    if (!Array.isArray(batch)) return null;
+    if (batch.length === 0) break;
+    rows.push(...batch);
+    const nextLastId = Number(batch[batch.length - 1]?.id);
+    if (!Number.isFinite(nextLastId) || (lastId !== null && nextLastId >= lastId)) return null;
+    lastId = nextLastId;
+    if (batch.length < limit) break;
+  }
+  return rows;
+}
+
 export async function getOutboundTelemetrySummary(options = {}) {
   const db = getDatabaseConnection();
   const dbHealth = getDatabaseHealthSnapshot();
   if (db && (dbHealth.analyticsSchemaReady || dbHealth.connected) && typeof db.all === 'function') {
     try {
-      const rows = await new Promise((resolve) => {
-        db.all(
-          `SELECT event_type, model_slug, page_path, metadata_json, is_test, created_at FROM analytics_events ORDER BY id DESC LIMIT 100000`,
-          [],
-          (err, result) => resolve(err || !Array.isArray(result) ? null : result)
-        );
-      });
+      const countRows = await queryAll(db, `SELECT COUNT(*) AS total FROM analytics_events`, []);
+      const dbRowCount = countRows ? Number(countRows[0]?.total) : null;
+      const rows = await fetchAllAnalyticsRows(db, options.batchSize);
       if (Array.isArray(rows)) {
-        return { ...summarizeAnalyticsRows(rows, options), source: 'sqlite_analytics_events' };
+        return {
+          ...summarizeAnalyticsRows(rows, options),
+          source: 'sqlite_analytics_events',
+          telemetry_read: {
+            complete: true,
+            rows_read: rows.length,
+            db_row_count: Number.isFinite(dbRowCount) ? dbRowCount : null,
+            row_cap_applied: false,
+            pagination: 'id_keyset_desc'
+          }
+        };
       }
     } catch {
       // Fallback safely below
     }
   }
   const jsonRows = readAnalyticsEventsFromJson();
-  return { ...summarizeAnalyticsRows(jsonRows, options), source: jsonRows.length > 0 ? 'json_fallback' : 'empty' };
+  return {
+    ...summarizeAnalyticsRows(jsonRows, options),
+    source: jsonRows.length > 0 ? 'json_fallback' : 'empty',
+    telemetry_read: { complete: true, rows_read: jsonRows.length, row_cap_applied: false, pagination: 'json_array' }
+  };
 }
