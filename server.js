@@ -222,6 +222,7 @@ const PUBLIC_ROOT_FILES = new Set([
   'favicon-192x192.png',
   'favicon-512x512.png',
   'apple-touch-icon.png',
+  'og-image.png',
   'site.webmanifest'
 ]);
 const PUBLIC_PREFIXES = ['/css/'];
