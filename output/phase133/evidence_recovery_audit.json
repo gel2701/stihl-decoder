@@ -1,0 +1,78 @@
+{
+  "schema_version": "phase133-preserved-evidence-audit-v1",
+  "generated_at": "2026-12-21T00:01:59.354Z",
+  "network_calls": 0,
+  "affiliate_links_opened": false,
+  "gates_relaxed": false,
+  "ledger": {
+    "open": 1091,
+    "parts": 728,
+    "last_reviewed_max": "2026-12-20T21:47:26.793Z",
+    "first_blocking_steps": {
+      "SHIPPING_NOT_CONFIRMED": 23,
+      "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1068
+    },
+    "evidence_changed_since_phase132": false
+  },
+  "live_review": {
+    "file": "output/phase130/live_checkpoints/*.json",
+    "raw_review_entries": 381,
+    "parts": 150
+  },
+  "phase132_recheck": {
+    "generated_at": "2026-12-20T22:45:27.322Z",
+    "network_calls": 0,
+    "ledger": {
+      "parts": 728,
+      "accepted": 0,
+      "needs": 1091,
+      "rejected": 0,
+      "blockers": {
+        "SHIPPING_NOT_CONFIRMED": 31,
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 1060
+      }
+    },
+    "live_review_381": {
+      "parts": 150,
+      "accepted": 50,
+      "needs": 321,
+      "rejected": 10,
+      "blockers": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 321,
+        "CONFLICTING_MPN": 10
+      }
+    },
+    "checkpoint_review_13": {
+      "parts": 4,
+      "items": 13,
+      "accepted": 0,
+      "needs": 13,
+      "rejected": 0,
+      "blockers": {
+        "PRODUCT_IDENTITY_EVIDENCE_MISSING": 13
+      },
+      "reasons": {
+        "DE_AFFILIATE_URL_UNAVAILABLE": 4
+      }
+    }
+  },
+  "knowledge_bank": {
+    "access": "READY_VIA_GITHUB_INTEGRATION",
+    "cloud_repository": "gel2701/stihl-knowledge-bank-derived",
+    "commit": "d042beb0ec04a4ded2bb38bc551706d41735aa2f",
+    "unchanged_since_phase132": true
+  },
+  "shipping_blocked": {
+    "records": 23,
+    "cached_shipping_hits": 1,
+    "parts_already_buyable": 18,
+    "note": "One cached NL delivery record (v1|177411925255|0, BROWSE_SEARCH_DELIVERY_FILTER 2026-12-08) exists; listing still lacks listing-bound MPN/model identity, so NEEDS_EVIDENCE remains. All 23 records are on already-buyable parts."
+  },
+  "offline_accept_scan": {
+    "scanned_files": 7457,
+    "total_unique": 7790,
+    "prior_phase132": 57,
+    "already_archived": 7747,
+    "fresh_unarchived": 0
+  }
+}
