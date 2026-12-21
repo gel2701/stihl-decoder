@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T00:13:29.322Z",
+  "generated_at": "2026-12-21T00:27:48.608Z",
   "catalog_parts": 18480,
   "model_part_fitments": 181394,
   "indexable_seo_parts": 3843,
@@ -210,7 +210,7 @@
     ]
   },
   "commercial_engines": {
-    "generated_at": "2026-12-21T00:13:29.322Z",
+    "generated_at": "2026-12-21T00:27:48.608Z",
     "dispatcher": {
       "enabled": false,
       "disabled_reason": "DISPATCHER_DISABLED",
@@ -251,7 +251,7 @@
     },
     "ebay": {
       "last_run_at": "2026-12-16T22:46:39.279Z",
-      "age_hours": 97.4,
+      "age_hours": 97.7,
       "quota_window_start_utc": "2026-12-20T08:00:00.000Z",
       "window_outcome": null,
       "window_recorded_at": null,
@@ -281,21 +281,21 @@
     "amazon": {
       "scheduler_enabled": true,
       "activation_enabled": false,
-      "last_cycle_at": "2026-12-20T23:58:52.847Z",
-      "age_minutes": 14.6,
+      "last_cycle_at": "2026-12-21T00:13:50.208Z",
+      "age_minutes": 14,
       "last_successful_cycle": "2026-12-16T23:09:04.781Z",
-      "cycles_total": 662,
-      "processed_today": 200,
+      "cycles_total": 663,
+      "processed_today": 5,
       "daily_limit": 200,
-      "last_batch_size": 0,
+      "last_batch_size": 5,
       "queue_total": 9027,
       "ready_for_activation": 0,
-      "needs_additional_evidence": 1032,
-      "awaiting_new_evidence": 1028,
+      "needs_additional_evidence": 1037,
+      "awaiting_new_evidence": 1033,
       "top_blocked_reasons": [
         {
           "reason": "BRAND_NOT_VERIFIABLE",
-          "count": 460
+          "count": 465
         },
         {
           "reason": "MISSING_BRAND",
@@ -348,9 +348,9 @@
       "new_active_today_de": 0,
       "new_active_7d": 154,
       "statuses": {
-        "DISCOVERED": 7628,
+        "DISCOVERED": 7623,
         "TECHNICAL_MATCH_ACCEPTED": 0,
-        "NEEDS_EVIDENCE": 1032,
+        "NEEDS_EVIDENCE": 1037,
         "READY_FOR_ACTIVATION": 0,
         "ACTIVE": 154,
         "ALREADY_ACTIVE": 198,
@@ -395,9 +395,9 @@
       "new_active_offers_today": 0,
       "new_unique_buyable_parts_today": 135,
       "activated_candidates_today": 0,
-      "processed_candidates_today": 200,
+      "processed_candidates_today": 5,
       "ready_for_activation": 0,
-      "needs_evidence": 1032,
+      "needs_evidence": 1037,
       "rejected": 15,
       "source_unavailable": 0,
       "monitor_corrections": 0,
@@ -429,7 +429,7 @@
         "engine": "ebay_daily",
         "severity": "warning",
         "code": "EBAY_DAILY_RUN_OVERDUE",
-        "message": "Laatste gemeten eBay-uitvoeringsrapport is 97.4 uur oud (>28u)."
+        "message": "Laatste gemeten eBay-uitvoeringsrapport is 97.7 uur oud (>28u)."
       },
       {
         "engine": "ebay_dispatcher",
