@@ -4,7 +4,7 @@
 **Repository:** `gel2701/stihl-decoder`
 **Productie:** `https://www.stihldecoder.nl`
 **Featurebranch:** `phase133-high-volume-execution`
-**Release-PR:** #{{PR_NUMBER}}
+**Release-PR:** #470
 
 ## Samenvatting
 
@@ -174,7 +174,7 @@ EBAY_ENABLED=true EBAY_EPN_CAMPAIGN_ID=5339245312 \
 
 ## H. PR's, CI, deployment en productieverificatie
 
-- **Release-PR:** #{{PR_NUMBER}} op branch `phase133-high-volume-execution`, gebaseerd op `main` `12fda54a5b835ccb27f59f0de3cad3f84a4b3527`. De PR bevat uitsluitend rapportage, auditbewijzen, het read-only verificatiescript en registraties; geen wijzigingen aan frontend, koopknoppen, aanbodregisters of productiecode.
+- **Release-PR:** #470 op branch `phase133-high-volume-execution`, gebaseerd op `main` `12fda54a5b835ccb27f59f0de3cad3f84a4b3527`. De PR bevat uitsluitend rapportage, auditbewijzen, het read-only verificatiescript en registraties; geen wijzigingen aan frontend, koopknoppen, aanbodregisters of productiecode.
 - **CI:** de verplichte GitHub Actions-checks lopen op de PR-head; het eindresultaat wordt in de release-registratie na merge vastgelegd.
 - **Deployment:** na squash-merge deployt Render de `main`-commit automatisch. De productiecommit en het detectietijdstip worden na merge read-only gemeten en vastgelegd in `output/phase133/production_verification.json` en `docs/RELEASE_MERGE_PROTOCOL.md`.
 - **Productieverificatie:** `scripts/phase133_production_verify.mjs` controleert read-only: productiecommit/database, behoud van alle 8.022 baseline-onderdelen, ACTIVE-tellers, NL/DE-tellingen, coverage-consistentie, sitemap-tellingen (3.843 NL-onderdeelpagina's, 2.388 DE-onderdeelpagina's), drie bestaande onderdeelpagina's en de Amazon-status. Er zijn geen echte affiliatelinks geopend. De lokale controle vóór merge is geslaagd (`overall_passed: true`, 0 failures): 8.022/8.022 baseline-onderdelen behouden, alle KPI's gelijk aan de baseline, 3/3 steekproefpagina's HTTP 200 met onderdeelnummer en buy-anchor, NL-sitemap 3.843 onderdeelpagina's, Amazon-status HTTP 200. De uitkomst staat in `output/phase133/production_verification.json`; de eindcontrole na deploy wordt in de registratie-PR bijgewerkt.
