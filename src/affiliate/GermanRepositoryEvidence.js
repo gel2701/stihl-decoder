@@ -121,42 +121,51 @@ export function loadGermanEvidenceSnapshot(options = {}) {
   const byItem = new Map();
   const byPart = new Map();
   let rejected = 0;
+  const acceptOffer = (offer) => {
+    if (!hasValidGermanEvidence(offer, now)) {
+      if (offer && String(offer.marketplace || offer.marketplace_id || '').toUpperCase() === DE_MARKETPLACE) rejected += 1;
+      return;
+    }
+    const itemId = String(offer.item_id || '');
+    const part = String(offer.part_number || '').trim();
+    if (!itemId || !part) return;
+
+    const record = {
+      ...offer,
+      // Marks the read-only source so a stored record and a fallback record can
+      // always be told apart in a page, a report or a log line.
+      de_activation: {
+        ...(offer.de_activation && typeof offer.de_activation === 'object' ? offer.de_activation : {}),
+        evidence_source: 'REPOSITORY_EVIDENCE_FALLBACK'
+      }
+    };
+
+    byItem.set(itemId, record);
+    if (!byPart.has(part)) byPart.set(part, []);
+    byPart.get(part).push(record);
+  };
 
   try {
-    // Phase 131A: stream the 44 MB store instead of parsing the full document.
-    // Non-German records are skipped without JSON.parse; only valid German
-    // evidence (a small subset) is retained in the snapshot.
-    streamEbayOfferSlices(filePath, (rawSlice) => {
-      if (!rawSlice.includes('EBAY_DE')) return;
-      const offer = JSON.parse(rawSlice);
-      if (!hasValidGermanEvidence(offer, now)) {
-        if (offer && String(offer.marketplace || offer.marketplace_id || '').toUpperCase() === DE_MARKETPLACE) rejected += 1;
-        return;
-      }
-      const itemId = String(offer.item_id || '');
-      const part = String(offer.part_number || '').trim();
-      if (!itemId || !part) return;
-
-      const record = {
-        ...offer,
-        // Marks the read-only source so a stored record and a fallback record can
-        // always be told apart in a page, a report or a log line.
-        de_activation: {
-          ...(offer.de_activation && typeof offer.de_activation === 'object' ? offer.de_activation : {}),
-          evidence_source: 'REPOSITORY_EVIDENCE_FALLBACK'
-        }
-      };
-
-      byItem.set(itemId, record);
-      if (!byPart.has(part)) byPart.set(part, []);
-      byPart.get(part).push(record);
-    });
+    if (Array.isArray(options.records)) {
+      // Phase 133: callers that already parsed the store (the German pilot
+      // coverage counter) reuse those records instead of streaming the 46 MB
+      // file a second time. The validation rules are identical.
+      for (const offer of options.records) acceptOffer(offer);
+    } else {
+      // Phase 131A: stream the 44 MB store instead of parsing the full document.
+      // Non-German records are skipped without JSON.parse; only valid German
+      // evidence (a small subset) is retained in the snapshot.
+      streamEbayOfferSlices(filePath, (rawSlice) => {
+        if (!rawSlice.includes('EBAY_DE')) return;
+        acceptOffer(JSON.parse(rawSlice));
+      });
+    }
   } catch {
     return { byItem: new Map(), byPart: new Map(), total: 0, rejected: 0 };
   }
 
   const snapshot = { byItem, byPart, total: byItem.size, rejected };
-  snapshotCache.set(cacheKey, snapshot);
+  if (!Array.isArray(options.records)) snapshotCache.set(cacheKey, snapshot);
   return snapshot;
 }
 
@@ -297,7 +306,7 @@ export function mergeGermanEvidenceIntoOffers(offers, options = {}) {
   }
 
   const now = options.now ?? Date.now();
-  const snapshot = loadGermanEvidenceSnapshot({ now });
+  const snapshot = options.snapshot || loadGermanEvidenceSnapshot({ now });
   if (snapshot.total === 0) return { offers: list, confirmed: 0, added: 0 };
 
   const present = new Set();

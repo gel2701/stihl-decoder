@@ -66,7 +66,12 @@ function buildPartSeoTitle(formattedPartNo, displayPartName, isIndexable) {
   if (isIndexable) {
     const prefix = `STIHL ${formattedPartNo} `;
     const tail = ' — Geschikte Modellen';
-    const nameBudget = Math.max(1, 65 - suffix.length - tail.length - prefix.length);
+    // Phase 133: reserve room for the actual part name. The old 65-char budget
+    // left only 13 characters for the name, so almost every indexed part page
+    // showed an ellipsis ("Ringkett…") instead of the official part name. The
+    // part number and full name now come first; the descriptive tail stays and
+    // may be shortened by search engines only when the name is very long.
+    const nameBudget = Math.max(1, 100 - suffix.length - tail.length - prefix.length);
     return `${prefix}${truncateAtWord(displayPartName, nameBudget)}${tail}${suffix}`;
   }
   const lead = `STIHL ${formattedPartNo} — ${displayPartName}`;
@@ -172,7 +177,7 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
     : null;
   const waveIdentifier = indexEntry?.wave_identifier || (isIndexable ? 'indexed' : 'noindex');
   const pageTitle = buildPartSeoTitle(formattedPartNo, displayPartName, isIndexable);
-  const metaDescription = truncateAtWord(isIndexable
+  let metaDescription = truncateAtWord(isIndexable
     ? `Bekijk op welke STIHL machines onderdeel ${formattedPartNo} (${displayPartName.toLowerCase()}) voorkomt (${compatibleModels.length} modellen${primarySectionContext ? `, sectie ${primarySectionContext}` : ''}), met bekende uitvoeringen, montageposities en compatibiliteitsinformatie.`
     : `STIHL onderdeelnummer ${formattedPartNo} (${displayPartName}). Bekijk geschikte modellen, montagelocatie en diagramposities.`, 155);
 
@@ -239,6 +244,12 @@ export function renderPartDetailPageHtml(rawPartNumberOrResolved, database = nul
     marketplace,
     url: buildCanonicalPartSearchUrl(resolved.part_number, marketplace)
   })).filter(link => link.url && !directAmazonMarkets.has(String(link.marketplace).toLowerCase())) : [];
+  // Phase 133: indexed pages that already have a verified direct offer tell
+  // visitors and search engines about the purchase option in the snippet,
+  // without making price, stock or sales claims.
+  if (isIndexable && directOffersForNav.some(isDirectOfferRow)) {
+    metaDescription = truncateAtWord(`Bekijk op welke STIHL machines onderdeel ${formattedPartNo} (${displayPartName.toLowerCase()}) voorkomt (${compatibleModels.length} modellen${primarySectionContext ? `, sectie ${primarySectionContext}` : ''}). Directe koopmogelijkheden en compatibiliteit.`, 155);
+  }
   const partOriginBadge = getPartOriginBadge({ part_name: displayPartName, available_offers: offers }, 'nl-NL');
   const hasNlShippingQuick = offers.some(o => o
     && (o.is_verified || o.match_type === 'MANUAL_ASIN' || o.is_direct !== false)

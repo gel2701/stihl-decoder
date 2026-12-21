@@ -1,0 +1,222 @@
+{
+  "schema_version": "phase133-ebay-resume-plan-v1",
+  "generated_at": "2026-12-21T00:05:01.945Z",
+  "network_calls": 0,
+  "affiliate_links_opened": false,
+  "quota": {
+    "measured_at": "2026-12-20T22:52:02.702Z",
+    "source": "eBay Developer Analytics API /developer/analytics/v1_beta/rate_limit",
+    "limit": 5000,
+    "remaining": 120,
+    "reserve_calls": 120,
+    "usable_calls": 0,
+    "reset_at": "2026-12-21T08:00:00.000Z",
+    "blocked_until_reset": true,
+    "last_recorded_calls_this_invocation": 0
+  },
+  "selection": {
+    "selected_count": 1014,
+    "checkpoint_dir": "output/phase132/checkpoints",
+    "completed_checkpoints": 0,
+    "open_checkpoints": 1014,
+    "open_resumed_phase130": 14,
+    "open_new_phase132": 1000,
+    "gsc_priority_a_open": 0
+  },
+  "priority_order": {
+    "rule": "Bestaande selection order: 14 hervatte Priority D (phase130) eerst, daarna 1.000 fase132 Priority D in geselecteerde volgorde.",
+    "first_14_open": [
+      {
+        "order": 1,
+        "part_number": "41806407301",
+        "part_name": "Rondselset"
+      },
+      {
+        "order": 2,
+        "part_number": "41806410800",
+        "part_name": "Borgplug"
+      },
+      {
+        "order": 3,
+        "part_number": "90223411371",
+        "part_name": "Torx-schroef IS-M6x30-Z1"
+      },
+      {
+        "order": 4,
+        "part_number": "41801213301",
+        "part_name": "Gasklep"
+      },
+      {
+        "order": 5,
+        "part_number": "41800341501",
+        "part_name": "Zuigerpen 9x5x26"
+      },
+      {
+        "order": 6,
+        "part_number": "41801207106",
+        "part_name": "Gasklepas met hevel"
+      },
+      {
+        "order": 7,
+        "part_number": "41801215802",
+        "part_name": "Pompzuiger"
+      },
+      {
+        "order": 8,
+        "part_number": "41801223003",
+        "part_name": "Veer"
+      },
+      {
+        "order": 9,
+        "part_number": "41377107136",
+        "part_name": "Aandrijfbuis (compleet) Ø 25.4 mm X 1,5 M / 1\" X 58 7/8\""
+      },
+      {
+        "order": 10,
+        "part_number": "41800200201",
+        "part_name": "Motor"
+      },
+      {
+        "order": 11,
+        "part_number": "41801213004",
+        "part_name": "Choke-as"
+      },
+      {
+        "order": 12,
+        "part_number": "41801226703",
+        "part_name": "H-stelschroef (volgas)"
+      },
+      {
+        "order": 13,
+        "part_number": "41801226801",
+        "part_name": "L-stelschroef (stationair)"
+      },
+      {
+        "order": 14,
+        "part_number": "41801829501",
+        "part_name": "Chokeknop"
+      }
+    ]
+  },
+  "resume_plan": {
+    "batch_size": 150,
+    "batches": [
+      {
+        "batch_id": "batch_01",
+        "order_from": 1,
+        "order_to": 150,
+        "parts": 150,
+        "first_part_numbers": [
+          "41806407301",
+          "41806410800",
+          "90223411371",
+          "41801213301",
+          "41800341501"
+        ],
+        "includes_resumed_phase130_open": true
+      },
+      {
+        "batch_id": "batch_02",
+        "order_from": 151,
+        "order_to": 300,
+        "parts": 150,
+        "first_part_numbers": [
+          "61657035110",
+          "61657035130",
+          "61657080300",
+          "61657633000",
+          "61701490600"
+        ],
+        "includes_resumed_phase130_open": false
+      },
+      {
+        "batch_id": "batch_03",
+        "order_from": 301,
+        "order_to": 450,
+        "parts": 150,
+        "first_part_numbers": [
+          "63757632810",
+          "63757633000",
+          "63757633020",
+          "63757634800",
+          "92960211712"
+        ],
+        "includes_resumed_phase130_open": false
+      },
+      {
+        "batch_id": "batch_04",
+        "order_from": 451,
+        "order_to": 600,
+        "parts": 150,
+        "first_part_numbers": [
+          "49250071001",
+          "49505022000",
+          "61657648400",
+          "61659580200",
+          "62416432701"
+        ],
+        "includes_resumed_phase130_open": false
+      },
+      {
+        "batch_id": "batch_05",
+        "order_from": 601,
+        "order_to": 750,
+        "parts": 150,
+        "first_part_numbers": [
+          "41444051000",
+          "41471290905",
+          "41490302012",
+          "41491214701",
+          "41491214702"
+        ],
+        "includes_resumed_phase130_open": false
+      },
+      {
+        "batch_id": "batch_06",
+        "order_from": 751,
+        "order_to": 900,
+        "parts": 150,
+        "first_part_numbers": [
+          "41167909900",
+          "41191411700",
+          "41281200150",
+          "41281200151",
+          "41281215401"
+        ],
+        "includes_resumed_phase130_open": false
+      },
+      {
+        "batch_id": "batch_07",
+        "order_from": 901,
+        "order_to": 1014,
+        "parts": 114,
+        "first_part_numbers": [
+          "96459458730",
+          "96459458821",
+          "96459481075",
+          "96459487895",
+          "96459513089"
+        ],
+        "includes_resumed_phase130_open": false
+      }
+    ],
+    "estimated_calls_all_open_at_4_queries_per_part": 4056,
+    "projected_usable_after_reset": 4880,
+    "projected_fits_after_reset_budget": true,
+    "fits_current_budget": false,
+    "checkpoint_reuse": "scripts/phase132_ebay_acquisition.mjs leest output/phase132/checkpoints en slaat voltooide checkpoints over; geen bestaande checkpoint wordt verwijderd of opnieuw bevraagd.",
+    "resume_after_reset_command": "EBAY_ENABLED=true node scripts/phase132_ebay_acquisition.mjs --batch 1 --size 150 --reserve 120 --max-calls 3600",
+    "single_batch_note": "--batch N selecteert subbatch N op basis van de bestaande selectie; elke run schrijft de bijgewerkte checkpoints en een batchdocument weg.",
+    "no_api_calls_while_blocked": true
+  },
+  "states_summary": {
+    "by_band": {
+      "D": 1014
+    },
+    "by_resumed_phase": {
+      "130": 14,
+      "132": 1000
+    }
+  },
+  "states_file": "output/phase133/ebay_checkpoint_states.json"
+}

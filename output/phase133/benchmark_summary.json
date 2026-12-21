@@ -1,0 +1,148 @@
+{
+  "schema_version": "phase133-runtime-benchmark-summary-v1",
+  "generated_at": "2026-12-21T00:10:10.582Z",
+  "method": "node scripts/phase131a_runtime_benchmark.mjs --label=before|after; 3 runs each; baseline from clean HEAD worktree 3ccec37d + copied data/stihl_database.db; medians of 3 runs",
+  "runs": {
+    "before": {
+      "startup_ms": [
+        2743,
+        1372,
+        1152
+      ],
+      "cold_coverage_ms": [
+        2623.4,
+        4059.7,
+        2836.1
+      ],
+      "cold_buyable_ms": [
+        896.9,
+        1223,
+        2857.9
+      ],
+      "cold_de_ms": [
+        2477.8,
+        3664.6,
+        4097.4
+      ],
+      "cold_root_ms": [
+        27.6,
+        9.4,
+        7.2
+      ],
+      "hwm_mb": [
+        927,
+        932,
+        1007
+      ],
+      "ready_rss_mb": [
+        363,
+        184,
+        185
+      ],
+      "after_first_rss_mb": [
+        916,
+        912,
+        997
+      ],
+      "warm_buyable_ms": [
+        14.5,
+        9.7,
+        48.7
+      ],
+      "warm_de_ms": [
+        6.2,
+        9.3,
+        6.3
+      ]
+    },
+    "after": {
+      "startup_ms": [
+        1138,
+        1580,
+        2591
+      ],
+      "cold_coverage_ms": [
+        3016.7,
+        2024.1,
+        2274
+      ],
+      "cold_buyable_ms": [
+        1027.2,
+        1039.4,
+        951
+      ],
+      "cold_de_ms": [
+        2446.8,
+        2571,
+        2907.6
+      ],
+      "cold_root_ms": [
+        5.4,
+        1479.4,
+        12
+      ],
+      "hwm_mb": [
+        889,
+        926,
+        1015
+      ],
+      "ready_rss_mb": [
+        186,
+        174,
+        525
+      ],
+      "after_first_rss_mb": [
+        879,
+        915,
+        1004
+      ],
+      "warm_buyable_ms": [
+        29.1,
+        17.6,
+        11.6
+      ],
+      "warm_de_ms": [
+        7.3,
+        7,
+        5.1
+      ]
+    }
+  },
+  "medians": {
+    "before": {
+      "startup_ms": 1372,
+      "cold_coverage_ms": 2836.1,
+      "cold_buyable_ms": 1223,
+      "cold_de_ms": 3664.6,
+      "cold_root_ms": 9.4,
+      "hwm_mb": 932,
+      "ready_rss_mb": 185,
+      "after_first_rss_mb": 916,
+      "warm_buyable_ms": 14.5,
+      "warm_de_ms": 6.3
+    },
+    "after": {
+      "startup_ms": 1580,
+      "cold_coverage_ms": 2274,
+      "cold_buyable_ms": 1027.2,
+      "cold_de_ms": 2571,
+      "cold_root_ms": 12,
+      "hwm_mb": 926,
+      "ready_rss_mb": 186,
+      "after_first_rss_mb": 915,
+      "warm_buyable_ms": 17.6,
+      "warm_de_ms": 7
+    }
+  },
+  "changes": {
+    "cold_coverage_ms": -562.1,
+    "cold_buyable_ms": -195.8,
+    "cold_de_ms": -1093.6,
+    "hwm_mb": -6,
+    "note": "Hoge run-to-run variantie (gedeelde VM); alleen medianen zijn vergeleken. Geheugenwinst fase131A blijft behouden (HWM < 1.039 MB en ready ≈185 MB)."
+  },
+  "raw_files": [
+    "output/phase133/benchmark_before.json",
+    "output/phase133/benchmark_after.json"
+  ]
+}
