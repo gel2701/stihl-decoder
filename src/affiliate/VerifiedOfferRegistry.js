@@ -18,6 +18,7 @@ import { PartNormalizer } from '../parts/PartNormalizer.js';
 import { evaluateMarketShipping, readMarketShippingFact } from './MarketContext.js';
 import { TwoGateVerifier, VALID_OFFER_STATUSES, classifyPackagingFromText } from './TwoGateVerifier.js';
 import { getAmazonActiveOverlayPath } from './AffiliateStoragePaths.js';
+import { directOfferCtaLabel, productLabelForOffer } from './OfferCtaCopy.js';
 import {
   AMAZON_MATCH_TYPES,
   COMMERCIAL_TIERS,
@@ -929,6 +930,10 @@ export class VerifiedOfferRegistry {
     const formattedPart = PartNormalizer.formatPartNumber(offer.part_number);
     const marketplace = offer.marketplace || 'amazon.nl';
     const displayMarketplace = marketplace === 'amazon.de' ? 'Amazon.de' : 'Amazon.nl';
+    const packageClass = offer.package_class || offer.package_type || classifyPackagingFromText(offer.product_title || '', offer).package_class;
+    const ctaOffer = { ...offer, package_class: packageClass };
+    const directLabel = directOfferCtaLabel(ctaOffer, 'nl-NL');
+    const productLabel = productLabelForOffer(ctaOffer, 'nl-NL');
     const isAmazonListingCompatible = offer.evidence_classification === 'AMAZON_LISTING_COMPATIBLE' ||
       offer.verification_status === 'AMAZON_LISTING_COMPATIBLE' ||
       offer.status === 'AMAZON_LISTING_COMPATIBLE';
@@ -937,7 +942,7 @@ export class VerifiedOfferRegistry {
       const model = offer.model_compatibility || (offer.compatibility_proof ? offer.compatibility_proof.match(/(?:voor|for)\s+([A-Za-z0-9\s,-]+)/i)?.[1]?.trim() : '') || 'STIHL machines';
       return {
         badge_label: '🇩🇪 Sägenspezi · Amazon.de',
-        label: 'Bekijk bij Sägenspezi op Amazon.de',
+        label: directLabel, product_label: productLabel,
         description: `Geverifieerd kwaliteitsonderdeel van Sägenspezi (Duitsland), passend voor STIHL ${model} (volgens Amazon.de productvermelding). Verzending naar Nederland bevestigd.`
       };
     }
@@ -947,7 +952,7 @@ export class VerifiedOfferRegistry {
       if (classification === 'GENUINE_STIHL') {
         return {
           badge_label: 'Origineel STIHL',
-          label: `Bekijk origineel product op ${displayMarketplace}`,
+          label: directLabel, product_label: productLabel,
           description: `Geschikt voor STIHL ${model} (volgens Amazon-productvermelding). Controleer vóór aankoop altijd machine-uitvoering en bouwjaar.`
         };
       }
@@ -955,7 +960,7 @@ export class VerifiedOfferRegistry {
         const brand = offer.brand || offer.manufacturer || 'OEM-leverancier';
         return {
           badge_label: `OEM-kwaliteit (${brand})`,
-          label: `Bekijk ${brand} product op ${displayMarketplace}`,
+          label: directLabel, product_label: productLabel,
           description: `Geschikt voor STIHL ${model} (volgens Amazon-productvermelding). Controleer vóór aankoop altijd machine-uitvoering en bouwjaar.`
         };
       }
@@ -963,13 +968,13 @@ export class VerifiedOfferRegistry {
         const brand = offer.brand || 'Aftermarket';
         return {
           badge_label: `Kwaliteitsvervanger (${brand})`,
-          label: `Bekijk ${brand} vervanger op ${displayMarketplace}`,
+          label: directLabel, product_label: productLabel,
           description: `Geschikt voor STIHL ${model} (volgens Amazon-productvermelding). Controleer vóór aankoop altijd machine-uitvoering en bouwjaar.`
         };
       }
       return {
         badge_label: 'Compatibel product',
-        label: `Bekijk product op ${displayMarketplace}`,
+        label: directLabel, product_label: productLabel,
         description: `Geschikt voor STIHL ${model} (volgens Amazon-productvermelding). Controleer vóór aankoop altijd machine-uitvoering en bouwjaar.`
       };
     }
@@ -977,7 +982,7 @@ export class VerifiedOfferRegistry {
     if (classification === 'GENUINE_STIHL') {
       return {
         badge_label: 'Origineel STIHL',
-        label: `Bekijk origineel product op ${displayMarketplace}`,
+        label: directLabel, product_label: productLabel,
         description: `Voor dit onderdeel is een specifiek origineel STIHL-product gecontroleerd (${formattedPart}). Controleer vóór bestelling altijd machine-uitvoering en bouwjaar.`
       };
     }
@@ -986,7 +991,7 @@ export class VerifiedOfferRegistry {
       const brand = offer.brand || offer.manufacturer || 'OEM-leverancier';
       return {
         badge_label: `OEM-kwaliteit (${brand})`,
-        label: `Bekijk ${brand} product op ${displayMarketplace}`,
+        label: directLabel, product_label: productLabel,
         description: `Gefabriceerd door officiële STIHL eerste montage-toeleverancier (${brand}, MPN: ${offer.manufacturer_part_number || 'standaard'}). Geleverd in eigen merkverpakking met identieke technische specificaties.`
       };
     }
@@ -995,14 +1000,14 @@ export class VerifiedOfferRegistry {
       const brand = offer.brand || 'Aftermarket';
       return {
         badge_label: `Kwaliteitsvervanger (${brand})`,
-        label: `Bekijk ${brand} vervanger op ${displayMarketplace}`,
+        label: directLabel, product_label: productLabel,
         description: `Geteste kwaliteitsvervanger van ${brand} (MPN: ${offer.manufacturer_part_number || formattedPart}). Voldoet aan fabrieksspecificaties voor compatibele modellen.`
       };
     }
 
     return {
       badge_label: 'Geverifieerd product',
-      label: `Bekijk product op ${displayMarketplace}`,
+      label: directLabel, product_label: productLabel,
       description: `Voor dit onderdeel is een specifieke Amazon-productpagina gecontroleerd. Controleer vóór aankoop altijd onderdeelnummer en machine-uitvoering.`
     };
   }
@@ -1049,9 +1054,12 @@ export class VerifiedOfferRegistry {
       const displayTitleNl = isGenuineOem
         ? `Origineel STIHL ${pkgTag} – ${formattedPart}`
         : `${brandClean ? `${brandClean} ` : ''}passend ${pkgTag} – ${formattedPart}`;
-      const consolidatedLabel = pkgClass === 'SERVICE_KIT'
-        ? 'Bekijk onderhoudsset op Amazon'
-        : (isGenuineOem ? 'Bekijk origineel product op Amazon' : 'Bekijk passend alternatief op Amazon');
+      const consolidatedLabel = directOfferCtaLabel({
+        provider: 'amazon',
+        marketplace: targetMarketplace,
+        is_genuine_oem: isGenuineOem,
+        package_class: pkgClass
+      }, 'nl-NL');
 
       const itemPrice = (typeof activeOffer.item_price === 'number')
         ? activeOffer.item_price
@@ -1104,8 +1112,9 @@ export class VerifiedOfferRegistry {
         image_url: null,
         confidence: 'HIGH',
         label: taxonomy.label,
+        product_label: taxonomy.product_label || productLabelForOffer({ ...activeOffer, package_class: pkgClass, is_genuine_oem: isGenuineOem }, 'nl-NL'),
         badge_label: taxonomy.badge_label,
-        cta_aria_label: `Bekijk geverifieerd product voor STIHL onderdeel ${formattedPart} op ${displayMarketplace}`,
+        cta_aria_label: `${taxonomy.label} – STIHL onderdeel ${formattedPart} (${displayMarketplace})`,
         description: taxonomy.description,
         rel: 'sponsored nofollow noopener',
         target: '_blank'

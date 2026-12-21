@@ -249,7 +249,7 @@ const asinOffer = asinOffers[0];
 assert.strictEqual(asinOffer.match_type, AMAZON_MATCH_TYPES.MANUAL_ASIN);
 assert.strictEqual(asinOffer.asin, 'B07TEST123');
 assert.strictEqual(asinOffer.confidence, 'HIGH');
-assert.strictEqual(asinOffer.label, 'Bekijk product op Amazon.nl');
+assert.strictEqual(asinOffer.label, 'Bekijk onderdeel op Amazon');
 assert.strictEqual(asinOffer.badge_label, 'Geverifieerd product');
 const asinParsed = new URL(asinOffer.url);
 assert.strictEqual(asinParsed.pathname, '/dp/B07TEST123');
@@ -279,7 +279,7 @@ assert.strictEqual(deOffers[0].match_type, AMAZON_MATCH_TYPES.MANUAL_ASIN);
 assert.strictEqual(deOffers[0].marketplace, 'amazon.de');
 assert.strictEqual(new URL(deOffers[0].url).hostname, 'amazon.de');
 assert.strictEqual(new URL(deOffers[0].url).searchParams.get('tag'), 'stihltest-de-21');
-assert.strictEqual(deOffers[0].label, 'Bekijk product op Amazon.de');
+assert.strictEqual(deOffers[0].label, 'Bekijk onderdeel op Amazon');
 delete process.env.AMAZON_ASSOCIATE_TAG_DE;
 
 // When override explicitly provides its own tag, that tag must be honored
@@ -638,7 +638,7 @@ assert(htmlWithBothMarkets.includes("marketplace:'amazon.de',part_number:'112702
 delete process.env.AMAZON_ASSOCIATE_TAG_DE;
 assert(htmlWithAffiliate.includes('Zoek dit onderdeel online'), 'Page must contain "Zoek dit onderdeel online" section when only search links exist');
 assert(!htmlWithAffiliate.includes('Waar te koop'), 'Page must NOT contain "Waar te koop" section when only search links exist');
-assert(htmlWithAffiliate.includes('Zoek op Amazon'), 'Must render honest search Amazon CTA');
+assert(htmlWithAffiliate.includes('Zoek onderdeel op Amazon'), 'Must render honest search Amazon CTA');
 assert(!htmlWithAffiliate.includes('Bekijk op Amazon.nl'), 'Must NOT render "Bekijk op Amazon.nl" for search links');
 assert(htmlWithAffiliate.includes('Amazon-zoekopdracht'), 'Must render "Amazon-zoekopdracht" badge');
 assert(htmlWithAffiliate.includes('rel="sponsored nofollow noopener"'), 'Must have rel="sponsored nofollow noopener"');
@@ -663,7 +663,7 @@ process.env.AMAZON_AFFILIATE_ENABLED = 'false';
 const htmlWithoutAffiliate = renderPartDetailPageHtml(samplePartNo);
 assert(!htmlWithoutAffiliate.includes('Waar te koop'), 'Page must NOT contain "Waar te koop" when disabled');
 assert(!htmlWithoutAffiliate.includes('Zoek dit onderdeel online'), 'Page must NOT contain "Zoek dit onderdeel online" when disabled');
-assert(!htmlWithoutAffiliate.includes('Zoek op Amazon'), 'Must not render Amazon CTA when disabled');
+assert(!htmlWithoutAffiliate.includes('Zoek onderdeel op Amazon'), 'Must not render Amazon CTA when disabled');
 assert(!htmlWithoutAffiliate.includes('Bekijk op Amazon.nl'), 'Must not render Amazon CTA when disabled');
 assert(htmlWithoutAffiliate.includes('Montagelocatie &amp; tekeningposities'), 'Technical sections must remain intact');
 console.log('  ✅ Test 9 Passed: SSR Part Detail Page conditionally renders commercial block safely.\n');

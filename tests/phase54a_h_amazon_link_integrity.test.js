@@ -122,11 +122,12 @@ assert.strictEqual(verifiedOffer.asin, 'B07TEST123');
 assert.strictEqual(verifiedOffer.is_verified, true);
 assert.strictEqual(verifiedOffer.verification_status, VERIFICATION_STATUSES.VERIFIED_EXACT_MATCH);
 assert.strictEqual(verifiedOffer.verified_at, '2026-10-15T12:00:00Z');
-assert.strictEqual(verifiedOffer.label, 'Bekijk product op Amazon.nl');
+assert.strictEqual(verifiedOffer.label, 'Bekijk onderdeel op Amazon');
 assert.strictEqual(verifiedOffer.badge_label, 'Geverifieerd product');
 assert(verifiedOffer.url.includes('/dp/B07TEST123'));
 assert(verifiedOffer.description.includes('specifieke Amazon-productpagina gecontroleerd'));
-assert(verifiedOffer.cta_aria_label.includes('Bekijk geverifieerd Amazon-product'));
+assert(verifiedOffer.cta_aria_label.includes('Bekijk onderdeel op Amazon'));
+assert(!verifiedOffer.cta_aria_label.includes('geverifieerd'));
 
 console.log('  ✅ Test 3 Passed: Verified override produces authentic product link and honest claims.\n');
 
@@ -139,7 +140,7 @@ process.env.AMAZON_ASSOCIATE_TAG = 'srihldecoder2-21';
 const htmlPureSearch = renderPartDetailPageHtml('11231602050');
 assert(htmlPureSearch.includes('Zoek dit onderdeel online'), 'Pure search link must render "Zoek dit onderdeel online" heading');
 assert(!htmlPureSearch.includes('Waar te koop'), 'Pure search link must NEVER render "Waar te koop"');
-assert(htmlPureSearch.includes('Zoek op Amazon'), 'Pure search button must be "Zoek op Amazon"');
+assert(htmlPureSearch.includes('Zoek onderdeel op Amazon'), 'Pure search button must be "Zoek onderdeel op Amazon"');
 assert(!htmlPureSearch.includes('Bekijk op Amazon.nl'), 'Pure search must NOT use "Bekijk op Amazon.nl"');
 assert(!htmlPureSearch.includes('Bekijk product op Amazon.nl'), 'Pure search must NOT use "Bekijk product op Amazon.nl"');
 assert(htmlPureSearch.includes('Amazon-zoekopdracht'), 'Pure search must use "Amazon-zoekopdracht" badge');
@@ -158,7 +159,7 @@ for (const partNo of testParts) {
   assert(resolved, `Part ${partNo} must resolve in canonical catalog`);
   const html = renderPartDetailPageHtml(partNo);
   assert(html.includes('Zoek dit onderdeel online'), `Part ${partNo} must have search heading`);
-  assert(html.includes('Zoek op Amazon'), `Part ${partNo} must have search button`);
+  assert(html.includes('Zoek onderdeel op Amazon'), `Part ${partNo} must have search button`);
   assert(html.includes('Amazon-zoekopdracht'), `Part ${partNo} must have search badge`);
   assert(!html.includes('Waar te koop'), `Part ${partNo} must NOT have "Waar te koop"`);
   assert(!html.includes('Bekijk op Amazon.nl'), `Part ${partNo} must NOT have "Bekijk op Amazon.nl"`);

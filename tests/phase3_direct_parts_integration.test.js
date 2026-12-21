@@ -142,7 +142,7 @@ test('Phase 3 - Amazon Affiliate Link Integrity & Tracking Tag srihldecoder2-21'
       assert.ok(part.purchase_url.includes('tag=srihldecoder2-21'), 'Purchase URL must use configured tag srihldecoder2-21');
       assert.ok(part.purchase_url.startsWith('https://amazon.nl/'), 'Purchase URL must be amazon.nl');
       assert.ok(
-        part.purchase_label === 'Bekijk product op Amazon' || part.purchase_label === 'Zoek op Amazon',
+        part.purchase_label === 'Bekijk onderdeel op Amazon' || part.purchase_label === 'Zoek onderdeel op Amazon',
         'Purchase label must be clear commercial disclosure'
       );
     }

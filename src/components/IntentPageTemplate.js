@@ -14,6 +14,7 @@ import { isDeIndexApproved } from '../i18n/dePublication.js';
 import { consolidateOffersForDisplay, getPartAffiliateOffers } from '../search/IntelligentPartsSearchEngine.js';
 import { partitionOffersForMarket, sortOffersForMarket, validateMarketAffiliateUrl } from '../affiliate/MarketContext.js';
 import { localizePassportHubHtmlDe } from './de/GermanPassportLocalizer.js';
+import { directOfferCtaLabel } from '../affiliate/OfferCtaCopy.js';
 import { localizeMarketplaceLabel, withAffiliateAttribution } from '../affiliate/Attribution.js';
 
 export function renderIntentPageHtml(intent, database, baseUrl = PRIMARY_ORIGIN) {
@@ -178,6 +179,7 @@ const SERVICE_KIT_OFFER_FIELDS = ['provider', 'marketplace', 'url', 'item_price'
 function pickServiceKitOffers(partNumber, partName, market = 'NL') {
   if (!partNumber) return [];
   const normalizedMarket = String(market || 'NL').toUpperCase() === 'DE' ? 'DE' : 'NL';
+  const marketLocale = normalizedMarket === 'DE' ? 'de-DE' : 'nl-NL';
   let offers = [];
   if (normalizedMarket === 'DE') {
     try {
@@ -208,7 +210,7 @@ function pickServiceKitOffers(partNumber, partName, market = 'NL') {
     for (const field of SERVICE_KIT_OFFER_FIELDS) {
       if (offer[field] !== undefined && offer[field] !== null) compact[field] = offer[field];
     }
-    if (!compact.label && offer.cta_label) compact.label = offer.cta_label;
+    compact.label = directOfferCtaLabel({ ...offer, package_class: offer.package_class || 'SERVICE_KIT' }, marketLocale);
     const marketplace = offer.marketplace || (String(offer.provider || '').toLowerCase() === 'ebay' ? (normalizedMarket === 'DE' ? 'ebay.de' : 'ebay.nl') : (normalizedMarket === 'DE' ? 'amazon.de' : 'amazon.nl'));
     compact.url = withAffiliateAttribution(url, { provider: offer.provider, marketplace, pageType: 'passport', partNumber, placement: 'service_kit', linkType: 'DIRECT_OFFER' });
     if (compact.label) compact.label = localizeMarketplaceLabel(compact.label, marketplace);
@@ -2689,7 +2691,7 @@ ${!isGermanLocale ? `        if (!IS_GERMAN_LOCALE) {
         const marketplace = offer.marketplace || (provider === 'ebay' ? 'ebay.nl' : 'amazon.nl');
         const ctaText = offer.label || (sectionContext === 'service_kit_intelligence'
           ? 'Bekijk onderhoudsset op ' + providerLabel
-          : 'Bekijk passend onderdeel op ' + providerLabel);
+          : 'Bekijk onderdeel op ' + providerLabel);
         const link = document.createElement('a');
         link.href = offer.url;
         link.target = '_blank';

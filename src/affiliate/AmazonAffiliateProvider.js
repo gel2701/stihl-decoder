@@ -6,6 +6,7 @@
 import { AffiliateProvider } from './AffiliateProvider.js';
 import { PartNormalizer } from '../parts/PartNormalizer.js';
 import { PartCatalogResolver } from '../parts/PartCatalogResolver.js';
+import { directOfferCtaLabel } from './OfferCtaCopy.js';
 import {
   PRODUCTION_VERIFIED_CLASSIFICATIONS,
   isProductionVerifiedClassification,
@@ -415,9 +416,9 @@ export class AmazonAffiliateProvider extends AffiliateProvider {
           verification_status: manualOverride.verification_status,
           verified_at: manualOverride.verified_at,
           confidence: 'HIGH',
-          label: `Bekijk product op ${displayMarketplace}`,
+          label: directOfferCtaLabel({ provider: 'amazon', marketplace: targetMarketplace }, 'nl-NL'),
           badge_label: 'Geverifieerd product',
-          cta_aria_label: `Bekijk geverifieerd Amazon-product voor STIHL onderdeel ${formattedPartNumber}`,
+          cta_aria_label: `Bekijk onderdeel op Amazon – STIHL onderdeel ${formattedPartNumber}`,
           description: 'Voor dit onderdeel is een specifieke Amazon-productpagina gecontroleerd. Controleer vóór aankoop altijd onderdeelnummer en machine-uitvoering.',
           rel: 'sponsored nofollow noopener',
           target: '_blank'

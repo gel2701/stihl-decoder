@@ -10,6 +10,7 @@ import { PartCatalogResolver } from './PartCatalogResolver.js';
 import { PartNormalizer } from './PartNormalizer.js';
 import { AffiliateOfferResolver } from '../affiliate/AffiliateOfferResolver.js';
 import { getPartAffiliateOffers, consolidateOffersForDisplay } from '../search/IntelligentPartsSearchEngine.js';
+import { directOfferCtaLabel, searchOfferCtaLabel } from '../affiliate/OfferCtaCopy.js';
 import {
   getSafeModelPartsPath,
   getSafeCategorySlug,
@@ -390,12 +391,15 @@ export function getDirectPartsForModel(modelInput, options = {}, database = null
       const consolidatedOffer = primaryOffer?.cta_label
         ? primaryOffer
         : (consolidateOffersForDisplay(offers && offers.length > 0 ? offers : purchaseOffers, { locale: 'nl-NL' }).all_offers?.[0] || null);
+      const purchaseOfferForLabel = {
+        ...(primaryOffer || {}),
+        package_class: primaryOffer?.package_class || consolidatedOffer?.package_class,
+        package_type: primaryOffer?.package_type || consolidatedOffer?.package_type
+      };
       const purchaseLabel = primaryOffer
         ? (isDirectOffer
-            ? (primaryOffer.provider === 'ebay'
-                ? (primaryOffer.label || consolidatedOffer?.cta_label || 'Bekijk passend alternatief op eBay')
-                : (consolidatedOffer?.cta_label || 'Bekijk passend alternatief op Amazon'))
-            : 'Zoek op Amazon')
+            ? directOfferCtaLabel(purchaseOfferForLabel, 'nl-NL')
+            : searchOfferCtaLabel(primaryOffer, 'nl-NL'))
         : null;
 
       selectedParts.push({
