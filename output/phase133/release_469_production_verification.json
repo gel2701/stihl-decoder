@@ -1,0 +1,263 @@
+{
+  "schema_version": "phase133-production-verification-v1",
+  "phase": "133",
+  "verified_at": "2026-12-21T00:41:50.387Z",
+  "base_url": "https://www.stihldecoder.nl",
+  "read_only": true,
+  "affiliate_links_opened": false,
+  "overall_passed": true,
+  "failures": [],
+  "kpi_before": {
+    "schema_version": "wave7-buyable-parts-v1",
+    "generatedAt": "2026-12-20T23:55:09.575Z",
+    "active_offers_total": 18156,
+    "amazon_active_offers_count": 3600,
+    "ebay_active_offers_count": 14556,
+    "unique_parts_count": 8022,
+    "nl_unique_parts_count": 7670,
+    "de_unique_parts_count": 4129,
+    "both_markets_parts_count": 3777,
+    "nl_only_parts_count": 3893,
+    "de_only_parts_count": 352,
+    "amazon_active_parts_count": 2180,
+    "ebay_active_parts_count": 6686,
+    "marketplace_counts": {
+      "nl": {
+        "unique_parts": 7670,
+        "amazon_unique_parts": 2180,
+        "amazon_offers": 3596,
+        "ebay_unique_parts": 6258,
+        "ebay_offers": 13437
+      },
+      "de": {
+        "unique_parts": 4129,
+        "amazon_unique_parts": 1672,
+        "amazon_offers": 1678,
+        "ebay_unique_parts": 2736,
+        "ebay_offers": 4018
+      },
+      "overlap": {
+        "country_union_unique_parts": 8022,
+        "both_countries_unique_parts": 3777,
+        "nl_only_unique_parts": 3893,
+        "de_only_unique_parts": 352
+      },
+      "cross_border": {
+        "ebay_nl_confirmed_to_de": 757,
+        "ebay_de_confirmed_to_nl": 4435,
+        "ebay_dual_market_offers": 3788,
+        "ebay_cross_market_projected_offers": 381,
+        "amazon_de_confirmed_to_nl": 1958,
+        "amazon_dual_market_offers": 2129
+      }
+    }
+  },
+  "kpi_after": {
+    "schema_version": "wave7-buyable-parts-v1",
+    "generatedAt": "2026-12-21T00:41:35.122Z",
+    "active_offers_total": 18156,
+    "amazon_active_offers_count": 3600,
+    "ebay_active_offers_count": 14556,
+    "unique_parts_count": 8022,
+    "nl_unique_parts_count": 7670,
+    "de_unique_parts_count": 4129,
+    "both_markets_parts_count": 3777,
+    "nl_only_parts_count": 3893,
+    "de_only_parts_count": 352,
+    "amazon_active_parts_count": 2180,
+    "ebay_active_parts_count": 6686,
+    "marketplace_counts": {
+      "nl": {
+        "unique_parts": 7670,
+        "amazon_unique_parts": 2180,
+        "amazon_offers": 3596,
+        "ebay_unique_parts": 6258,
+        "ebay_offers": 13437
+      },
+      "de": {
+        "unique_parts": 4129,
+        "amazon_unique_parts": 1672,
+        "amazon_offers": 1678,
+        "ebay_unique_parts": 2736,
+        "ebay_offers": 4018
+      },
+      "overlap": {
+        "country_union_unique_parts": 8022,
+        "both_countries_unique_parts": 3777,
+        "nl_only_unique_parts": 3893,
+        "de_only_unique_parts": 352
+      },
+      "cross_border": {
+        "ebay_nl_confirmed_to_de": 757,
+        "ebay_de_confirmed_to_nl": 4435,
+        "ebay_dual_market_offers": 3788,
+        "ebay_cross_market_projected_offers": 381,
+        "amazon_de_confirmed_to_nl": 1958,
+        "amazon_dual_market_offers": 2129
+      }
+    }
+  },
+  "delta": {
+    "active_offers_total": 0,
+    "amazon_active_offers_count": 0,
+    "ebay_active_offers_count": 0,
+    "unique_parts_count": 0,
+    "nl_unique_parts_count": 0,
+    "de_unique_parts_count": 0
+  },
+  "checks": {
+    "version": {
+      "commit": "2babdc99378eaa0c080c899001d516a0d870ca26",
+      "environment": "production",
+      "deployed_at": "2026-12-21T00:41:35.083Z",
+      "database": {
+        "connected": true,
+        "persistent": true,
+        "path_type": "persistent_disk",
+        "analytics_schema_ready": true,
+        "schema_version": 4,
+        "last_error": null
+      },
+      "baseline_commit": "12fda54a5b835ccb27f59f0de3cad3f84a4b3527"
+    },
+    "baseline_retention": {
+      "baseline_unique_parts": 8022,
+      "after_unique_parts": 8022,
+      "retained_unique_parts": 8022,
+      "missing_unique_parts_count": 0,
+      "missing_unique_parts_sample": []
+    },
+    "coverage_consistency": {
+      "amazon_active_offers": 3600,
+      "buyable_amazon_active_offers": 3600,
+      "ebay_store_active_offers": 14556,
+      "buyable_ebay_active_offers": 14556,
+      "combined_unique_parts": 8022,
+      "buyable_unique_parts": 8022,
+      "indexable_seo_parts": 3843,
+      "baseline_indexable_seo_parts": 3843
+    },
+    "sitemaps": {
+      "nl_status": 200,
+      "nl_total_urls": 4928,
+      "nl_part_urls": 3843,
+      "de_status": 200,
+      "de_total_urls": 3392,
+      "de_part_urls": 2388,
+      "baseline_indexable_parts": 3843
+    },
+    "sample_pages": [
+      {
+        "part_number": "00000073600",
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/00000073600/",
+        "status": 200,
+        "bytes": 56550,
+        "has_part_number": true,
+        "has_buy_anchor": true
+      },
+      {
+        "part_number": "00000846900",
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/00000846900/",
+        "status": 200,
+        "bytes": 49296,
+        "has_part_number": true,
+        "has_buy_anchor": true
+      },
+      {
+        "part_number": "00000847000",
+        "url": "https://www.stihldecoder.nl/onderdeelnummer/00000847000/",
+        "status": 200,
+        "bytes": 49308,
+        "has_part_number": true,
+        "has_buy_anchor": true
+      }
+    ],
+    "amazon_continuous": {
+      "skipped": false,
+      "http_status": 200,
+      "generated_at": "2026-12-21T00:37:42.781Z",
+      "scheduler_enabled": true,
+      "activation_enabled": false,
+      "production_activation_allowed": false,
+      "paused": false,
+      "killed": false,
+      "daily_limit": 200,
+      "daily_processed": 15,
+      "processed_today": 15,
+      "last_cycle_at": "2026-12-21T00:37:42.781Z",
+      "last_cycle_reason": null,
+      "last_batch_size": 5,
+      "queue_total": 9027,
+      "status_sum": 9027,
+      "statuses": {
+        "DISCOVERED": 7613,
+        "TECHNICAL_MATCH_ACCEPTED": 0,
+        "NEEDS_EVIDENCE": 1047,
+        "READY_FOR_ACTIVATION": 0,
+        "ACTIVE": 154,
+        "ALREADY_ACTIVE": 198,
+        "REJECTED": 15,
+        "SOURCE_UNAVAILABLE": 0
+      },
+      "ready_for_activation": 0,
+      "needs_additional_evidence": 1047,
+      "totals": {
+        "cycles": 665,
+        "processed": 1837,
+        "activated": 154,
+        "needs_evidence": 1099,
+        "rejected": 20,
+        "already_active": 469,
+        "source_unavailable": 108
+      },
+      "new_active_today": 0,
+      "new_active_today_nl": 0,
+      "new_active_today_de": 0,
+      "sources": [
+        {
+          "source": "SITESTRIPE",
+          "status": "SOURCE_UNAVAILABLE",
+          "reason": "SITESTRIPE_BATCH_NOT_CONFIGURED",
+          "checked_at": "2026-12-20T19:10:57.008Z",
+          "last_success_at": null
+        },
+        {
+          "source": "EVIDENCE_ARCHIVE",
+          "status": "READY",
+          "reason": null,
+          "checked_at": "2026-12-20T19:10:57.008Z",
+          "last_success_at": "2026-12-20T19:10:57.008Z"
+        },
+        {
+          "source": "CREATORS_API",
+          "status": "SOURCE_UNAVAILABLE",
+          "reason": "MISSING_ENV",
+          "checked_at": "2026-12-20T19:10:57.008Z",
+          "last_success_at": null
+        },
+        {
+          "source": "SUPPLIER_FEED",
+          "status": "SOURCE_UNAVAILABLE",
+          "reason": "SUPPLIER_FEED_NOT_CONFIGURED",
+          "checked_at": "2026-12-20T19:10:57.008Z",
+          "last_success_at": null
+        },
+        {
+          "source": "EXISTING_LINKS",
+          "status": "SOURCE_UNAVAILABLE",
+          "reason": "EXISTING_LINKS_FILE_NOT_CONFIGURED",
+          "checked_at": "2026-12-20T19:10:57.008Z",
+          "last_success_at": null
+        }
+      ],
+      "owner_release_used": true
+    }
+  },
+  "timing_ms": {
+    "version": 172,
+    "buyable": 62,
+    "coverage": 1963,
+    "nl_sitemap": 37,
+    "de_sitemap": 63
+  }
+}
