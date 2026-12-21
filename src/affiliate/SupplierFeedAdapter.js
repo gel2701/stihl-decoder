@@ -16,10 +16,18 @@ import { PartNormalizer } from '../parts/PartNormalizer.js';
 import { validateGtin } from './GtinValidator.js';
 
 export const SUPPLIER_PROGRAM_STATUS = Object.freeze({
-  ENDED: 'ENDED',
-  CANDIDATE_REQUIRES_OWNER_CONSENT: 'CANDIDATE_REQUIRES_OWNER_CONSENT',
-  ACTIVE_AUTHORIZED: 'ACTIVE_AUTHORIZED'
+  ACTIVE_AUTHORIZED: 'ACTIVE_AUTHORIZED',
+  FEED_AVAILABLE: 'FEED_AVAILABLE',
+  NEEDS_AUTHORIZATION: 'NEEDS_AUTHORIZATION',
+  NEEDS_EVIDENCE: 'NEEDS_EVIDENCE',
+  PROGRAM_ENDED: 'PROGRAM_ENDED',
+  UNSUITABLE: 'UNSUITABLE',
+  // Legacy aliases kept for existing callers/tests.
+  ENDED: 'PROGRAM_ENDED',
+  CANDIDATE_REQUIRES_OWNER_CONSENT: 'CANDIDATE_REQUIRES_OWNER_CONSENT'
 });
+
+const RESEARCH_CHECKED_AT = '2026-12-20';
 
 export const SUPPLIER_PROGRAMS = Object.freeze({
   simon_profi_technik_adcell_12457: Object.freeze({
@@ -27,7 +35,7 @@ export const SUPPLIER_PROGRAMS = Object.freeze({
     network: 'ADCELL',
     program_id: 12457,
     merchant: 'Simon Profi-Technik GmbH',
-    status: SUPPLIER_PROGRAM_STATUS.ENDED,
+    status: SUPPLIER_PROGRAM_STATUS.PROGRAM_ENDED,
     ended_at: '2026-03-01',
     active: false,
     owner_authorization_required: true,
@@ -39,6 +47,138 @@ export const SUPPLIER_PROGRAMS = Object.freeze({
     deeplink_allowed: true,
     sem_allowed: false,
     source_note: 'ADCELL program page states the program ended on 2026-03-01; public program catalog lists AWIN as current network (owner consent required for any new contract).'
+  }),
+  simon_profi_technik_awin_113884: Object.freeze({
+    id: 'simon_profi_technik_awin_113884',
+    network: 'AWIN',
+    program_id: 113884,
+    merchant: 'Simon Profi-Technik GmbH',
+    status: SUPPLIER_PROGRAM_STATUS.NEEDS_AUTHORIZATION,
+    active: true,
+    public_program_status: 'ACTIVE',
+    authorized: false,
+    owner_authorization_required: true,
+    feed_url: null,
+    feed_format: 'CSV',
+    feed_available: null,
+    feed_status: 'UNVERIFIED_NO_AUTHORIZED_FEED_URL',
+    commission_rate: null,
+    cookie_days: null,
+    deeplink_allowed: true,
+    sem_allowed: null,
+    shipping_evidence: {
+      merchant_ships_to_nl: true,
+      merchant_ships_to_de: true,
+      source: 'https://www.simon-profi-technik.de/versand',
+      product_level_shipping_still_required: true
+    },
+    oem_part_number_evidence: 'OBSERVED_ON_MERCHANT_PRODUCT_PAGES; FEED_MAPPING_UNVERIFIED',
+    missing_authorization: ['OWNER_CONTRACT_CONSENT', 'AWIN_PUBLISHER_ACCOUNT', 'AUTHORIZED_FEED_URL', 'PUBLISHER_DEEPLINK_TEMPLATE'],
+    checked_at: RESEARCH_CHECKED_AT,
+    source_urls: [
+      'https://www.affilitizer.com/programs/simon-profi-technik.de',
+      'https://takenjoy.de/shop/simon-profi-technik',
+      'https://www.simon-profi-technik.de/versand'
+    ],
+    source_note: 'AWIN merchant 113884 is an active program (Affilitizer lists Active since Feb 2025; a public publisher page contains awinmid=113884 deeplinks). No STIHLDecoder publisher contract, publisher ID or authorized CSV feed exists; the adapter stays disabled and no link is fabricated.'
+  }),
+  stihl_de_awin_20646: Object.freeze({
+    id: 'stihl_de_awin_20646',
+    network: 'AWIN',
+    program_id: 20646,
+    merchant: 'STIHL DE (official STIHL online shop)',
+    status: SUPPLIER_PROGRAM_STATUS.FEED_AVAILABLE,
+    active: true,
+    public_program_status: 'ACTIVE',
+    authorized: false,
+    owner_authorization_required: true,
+    feed_url: null,
+    feed_format: 'CSV/XML',
+    feed_available: true,
+    feed_status: 'DOCUMENTED_PUBLICLY; AUTHORIZED_FEED_URL_REQUIRED',
+    commission_rate: 0.08,
+    commission_note: 'Up to 8% CPO standard; 5% CPO for voucher-driven sales; 30-day cookie.',
+    cookie_days: 30,
+    deeplink_allowed: true,
+    sem_allowed: false,
+    shipping_evidence: {
+      merchant_ships_to_de: true,
+      merchant_ships_to_nl: null,
+      source: 'https://www.stihl.de/de/service-events/haeufige-fragen/online-shop-faq/versand-lieferung',
+      note: 'STIHL.de documents delivery within Germany (and Click & Collect); delivery to the Netherlands is not confirmed.'
+    },
+    evidence_gaps: [
+      'PUBLISHER_AUTHORIZATION_MISSING',
+      'OEM_SPARE_PARTS_ASSORTMENT_UNVERIFIED',
+      'OEM_PART_NUMBERS_IN_FEED_UNVERIFIED',
+      'NL_DELIVERY_UNVERIFIED'
+    ],
+    missing_authorization: ['OWNER_CONTRACT_CONSENT', 'AWIN_PUBLISHER_ACCOUNT', 'AUTHORIZED_FEED_URL', 'PUBLISHER_DEEPLINK_TEMPLATE'],
+    checked_at: RESEARCH_CHECKED_AT,
+    source_urls: [
+      'https://ui.awin.com/merchant-profile/20646',
+      'https://www.stihl.de/de/service-events/kooperationsprogramm',
+      'https://www.100partnerprogramme.de/p/stihl',
+      'https://www.stihl.de/de/service-events/haeufige-fragen/online-shop-faq/versand-lieferung'
+    ],
+    source_note: 'Official STIHL DE partner program on AWIN: active, up to 8% CPO, 30-day cookie, documented full product data feed (CSV/XML) and product/category deep links, keyword buying forbidden. Feed availability is public; publisher authorization and feed URL are absent. The feed primarily covers STIHL machines/accessories; OEM spare-parts and OEM MPN coverage plus NL delivery must be proven before a pilot.'
+  }),
+  schweihofer_de_direct: Object.freeze({
+    id: 'schweihofer_de_direct',
+    network: 'UNKNOWN',
+    program_id: null,
+    merchant: 'Schweihofer (STIHL Fachhändler, Mertingen/Lauingen)',
+    status: SUPPLIER_PROGRAM_STATUS.NEEDS_EVIDENCE,
+    active: false,
+    authorized: false,
+    owner_authorization_required: true,
+    feed_url: null,
+    feed_format: null,
+    feed_available: false,
+    deeplink_allowed: null,
+    shipping_evidence: { merchant_ships_to_de: true, merchant_ships_to_nl: null },
+    oem_part_number_evidence: 'OBSERVED_ON_PUBLIC_PRODUCT_PAGES (3,634 original STIHL parts, part numbers shown)',
+    evidence_gaps: ['ACTIVE_AFFILIATE_PROGRAM_NOT_FOUND', 'AUTHORIZED_FEED_NOT_FOUND', 'NL_DELIVERY_UNVERIFIED'],
+    checked_at: RESEARCH_CHECKED_AT,
+    source_urls: ['https://schweihofer.de/collections/stihl-original-ersatzteile', 'https://schweihofer.de/pages/ersatzteil-finder'],
+    source_note: 'Strong STIHL parts catalog with OEM part numbers, but no active affiliate program, feed or deeplink authorization was found. Not suitable for activation; candidate for direct owner outreach only.'
+  }),
+  stegemann_de_direct: Object.freeze({
+    id: 'stegemann_de_direct',
+    network: 'UNKNOWN',
+    program_id: null,
+    merchant: 'Stegemann (Billerbeck)',
+    status: SUPPLIER_PROGRAM_STATUS.NEEDS_EVIDENCE,
+    active: false,
+    authorized: false,
+    owner_authorization_required: true,
+    feed_url: null,
+    feed_format: null,
+    feed_available: false,
+    deeplink_allowed: null,
+    shipping_evidence: { merchant_ships_to_de: true, merchant_ships_to_nl: null },
+    oem_part_number_evidence: 'OBSERVED_ON_PUBLIC_PRODUCT_PAGES (STIHL article numbers)',
+    evidence_gaps: ['ACTIVE_AFFILIATE_PROGRAM_NOT_FOUND', 'AUTHORIZED_FEED_NOT_FOUND', 'NL_DELIVERY_UNVERIFIED'],
+    checked_at: RESEARCH_CHECKED_AT,
+    source_urls: ['https://stegemann.de/Ersatzteile/Stihl', 'https://www.stegemann.de/Kontakt/UEber-uns'],
+    source_note: 'STIHL spare parts shop with article numbers, but no active affiliate program or feed was found.'
+  }),
+  stihl_uk_awin_128489: Object.freeze({
+    id: 'stihl_uk_awin_128489',
+    network: 'AWIN',
+    program_id: 128489,
+    merchant: 'STIHL UK',
+    status: SUPPLIER_PROGRAM_STATUS.UNSUITABLE,
+    active: false,
+    authorized: false,
+    owner_authorization_required: true,
+    feed_url: null,
+    feed_format: null,
+    deeplink_allowed: false,
+    unsuitability_reason: 'UK programme; no NL/DE delivery or STIHLDecoder market focus verified.',
+    checked_at: RESEARCH_CHECKED_AT,
+    source_urls: ['https://ui.awin.com/merchant-profile/128489'],
+    source_note: 'Official STIHL UK AWIN programme; not relevant for the NL/DE parts coverage.'
   })
 });
 
@@ -359,12 +499,17 @@ export class SupplierFeedAdapter {
     return {
       program_id: this.program.id,
       network: this.program.network,
+      merchant: this.program.merchant || null,
       status: this.program.status,
       active: this.program.active === true,
       enabled: this.enabled,
+      feed_available: this.program.feed_available === true,
+      feed_format: this.program.feed_format || null,
       owner_authorization_required: this.program.owner_authorization_required !== false,
       owner_authorization_confirmed: this.ownerAuthorizationConfirmed,
       authorized_feed_configured: Boolean(this.authorizedFeedUrl),
+      missing_authorization: Array.isArray(this.program.missing_authorization) ? [...this.program.missing_authorization] : [],
+      evidence_gaps: Array.isArray(this.program.evidence_gaps) ? [...this.program.evidence_gaps] : [],
       activation_allowed: false
     };
   }
@@ -408,4 +553,29 @@ export function createSupplierAdapter(programId, options = {}) {
   const program = getSupplierProgram(programId);
   if (!program) return null;
   return new SupplierFeedAdapter(program, options);
+}
+
+/**
+ * Technical connection overview for every researched supplier channel.
+ * Nothing is activated here; the status names match the Phase 133 contract and
+ * the adapter only enables ACTIVE_AUTHORIZED programs with owner consent.
+ */
+export function buildSupplierConnectionPlan() {
+  return listSupplierPrograms().map((program) => ({
+    id: program.id,
+    merchant: program.merchant,
+    network: program.network,
+    program_id: program.program_id,
+    status: program.status,
+    feed_available: program.feed_available === true,
+    feed_format: program.feed_format || null,
+    owner_authorization_required: program.owner_authorization_required !== false,
+    missing_authorization: Array.isArray(program.missing_authorization) ? program.missing_authorization : [],
+    evidence_gaps: Array.isArray(program.evidence_gaps) ? program.evidence_gaps : [],
+    adapter_ready: program.status === SUPPLIER_PROGRAM_STATUS.ACTIVE_AUTHORIZED && program.active === true,
+    activation_allowed: false,
+    checked_at: program.checked_at || null,
+    source_urls: Array.isArray(program.source_urls) ? program.source_urls : [],
+    source_note: program.source_note || null
+  }));
 }

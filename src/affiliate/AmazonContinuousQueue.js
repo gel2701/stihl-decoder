@@ -288,27 +288,39 @@ export function selectNextCandidate(queue, options = {}) {
     : Number(queue.daily.limit) || DEFAULT_DAILY_LIMIT;
   if (queue.daily.processed >= limit) return { item: null, reason: 'DAILY_LIMIT_REACHED' };
 
-  const candidates = Object.values(queue.items).filter(item => {
-    if (!RUNNABLE_STATUSES.has(item.status)) return false;
-    if (item.parked === true) return false;
-    if (item.awaiting_new_evidence === true && item.evidence_fingerprint && item.evidence_fingerprint === item.last_evaluated_fingerprint) {
-      return false;
-    }
-    if (item.status === AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE && item.attempts >= item.max_attempts) return false;
+  // Phase 133: compute the priority score once per runnable candidate instead
+  // of on every comparison. Sorting 9k queued candidates used to rebuild the
+  // GSC model Set and rescan models inside the comparator (~O(n log n) work).
+  const readyActivationAllowed = options.productionActivationAllowed === true;
+  const scored = [];
+  for (const item of Object.values(queue.items)) {
+    if (!RUNNABLE_STATUSES.has(item.status)) continue;
+    if (item.parked === true) continue;
+    const sameFingerprint = item.awaiting_new_evidence === true
+      && item.evidence_fingerprint
+      && item.evidence_fingerprint === item.last_evaluated_fingerprint;
+    // A fully proven candidate stays parked while activation is disabled by
+    // policy; once the owner enables activation it is runnable again without
+    // needing new evidence. Without this, the daily limit is spent re-checking
+    // proven candidates that cannot activate yet.
+    if (sameFingerprint && !(readyActivationAllowed && item.status === AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION)) continue;
+    if (item.status === AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE && item.attempts >= item.max_attempts) continue;
     const nextAt = Date.parse(item.next_attempt_at || '');
-    return !Number.isFinite(nextAt) || nextAt <= nowMs;
-  });
-  if (candidates.length === 0) return { item: null, reason: 'NO_RUNNABLE_CANDIDATE' };
+    if (Number.isFinite(nextAt) && nextAt > nowMs) continue;
+    scored.push({
+      item,
+      score: asPriorityBasis(queue, item, options),
+      seen: Date.parse(item.first_seen_at || '') || 0
+    });
+  }
+  if (scored.length === 0) return { item: null, reason: 'NO_RUNNABLE_CANDIDATE' };
 
-  candidates.sort((a, b) => {
-    const scoreDiff = asPriorityBasis(queue, b, options) - asPriorityBasis(queue, a, options);
-    if (scoreDiff !== 0) return scoreDiff;
-    const aSeen = Date.parse(a.first_seen_at || '') || 0;
-    const bSeen = Date.parse(b.first_seen_at || '') || 0;
-    if (aSeen !== bSeen) return aSeen - bSeen;
-    return a.key.localeCompare(b.key);
+  scored.sort((a, b) => {
+    if (a.score !== b.score) return b.score - a.score;
+    if (a.seen !== b.seen) return a.seen - b.seen;
+    return a.item.key.localeCompare(b.item.key);
   });
-  return { item: candidates[0], reason: null };
+  return { item: scored[0].item, reason: null };
 }
 
 /**
@@ -351,7 +363,10 @@ export function recordCandidateResult(queue, key, result = {}, options = {}) {
   const attempts = (item.attempts || 0) + (status === AMAZON_QUEUE_STATUSES.ACTIVE || status === AMAZON_QUEUE_STATUSES.ALREADY_ACTIVE ? 0 : 1);
   const reasonsList = Array.isArray(result.reasons) ? result.reasons.slice(0, 20) : [];
   const hasTransientReason = reasonsList.some(r => TRANSIENT_NEEDS_EVIDENCE_RE.test(String(r || '')));
-  const awaitingNewEvidence = status === AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE && !hasTransientReason;
+  const activationDisabledByPolicy = status === AMAZON_QUEUE_STATUSES.READY_FOR_ACTIVATION
+    && reasonsList.some(r => /^ACTIVATION_DISABLED_BY_POLICY/i.test(String(r || '')));
+  const awaitingNewEvidence = (status === AMAZON_QUEUE_STATUSES.NEEDS_EVIDENCE && !hasTransientReason)
+    || activationDisabledByPolicy;
 
   queue.items[key] = {
     ...item,

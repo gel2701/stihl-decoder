@@ -1,0 +1,159 @@
+{
+  "schema_version": "phase133-supplier-connection-plan-v1",
+  "generated_at": "2026-12-21T00:19:35.023Z",
+  "status_values": [
+    "ACTIVE_AUTHORIZED",
+    "FEED_AVAILABLE",
+    "NEEDS_AUTHORIZATION",
+    "NEEDS_EVIDENCE",
+    "PROGRAM_ENDED",
+    "UNSUITABLE",
+    "PROGRAM_ENDED"
+  ],
+  "network_calls": 0,
+  "contracts_or_tracking_links_created": false,
+  "programs": [
+    {
+      "id": "simon_profi_technik_adcell_12457",
+      "merchant": "Simon Profi-Technik GmbH",
+      "network": "ADCELL",
+      "program_id": 12457,
+      "status": "PROGRAM_ENDED",
+      "feed_available": false,
+      "feed_format": "CSV",
+      "owner_authorization_required": true,
+      "missing_authorization": [],
+      "evidence_gaps": [],
+      "adapter_ready": false,
+      "activation_allowed": false,
+      "checked_at": null,
+      "source_urls": [],
+      "source_note": "ADCELL program page states the program ended on 2026-03-01; public program catalog lists AWIN as current network (owner consent required for any new contract)."
+    },
+    {
+      "id": "simon_profi_technik_awin_113884",
+      "merchant": "Simon Profi-Technik GmbH",
+      "network": "AWIN",
+      "program_id": 113884,
+      "status": "NEEDS_AUTHORIZATION",
+      "feed_available": false,
+      "feed_format": "CSV",
+      "owner_authorization_required": true,
+      "missing_authorization": [
+        "OWNER_CONTRACT_CONSENT",
+        "AWIN_PUBLISHER_ACCOUNT",
+        "AUTHORIZED_FEED_URL",
+        "PUBLISHER_DEEPLINK_TEMPLATE"
+      ],
+      "evidence_gaps": [],
+      "adapter_ready": false,
+      "activation_allowed": false,
+      "checked_at": "2026-12-20",
+      "source_urls": [
+        "https://www.affilitizer.com/programs/simon-profi-technik.de",
+        "https://takenjoy.de/shop/simon-profi-technik",
+        "https://www.simon-profi-technik.de/versand"
+      ],
+      "source_note": "AWIN merchant 113884 is an active program (Affilitizer lists Active since Feb 2025; a public publisher page contains awinmid=113884 deeplinks). No STIHLDecoder publisher contract, publisher ID or authorized CSV feed exists; the adapter stays disabled and no link is fabricated."
+    },
+    {
+      "id": "stihl_de_awin_20646",
+      "merchant": "STIHL DE (official STIHL online shop)",
+      "network": "AWIN",
+      "program_id": 20646,
+      "status": "FEED_AVAILABLE",
+      "feed_available": true,
+      "feed_format": "CSV/XML",
+      "owner_authorization_required": true,
+      "missing_authorization": [
+        "OWNER_CONTRACT_CONSENT",
+        "AWIN_PUBLISHER_ACCOUNT",
+        "AUTHORIZED_FEED_URL",
+        "PUBLISHER_DEEPLINK_TEMPLATE"
+      ],
+      "evidence_gaps": [
+        "PUBLISHER_AUTHORIZATION_MISSING",
+        "OEM_SPARE_PARTS_ASSORTMENT_UNVERIFIED",
+        "OEM_PART_NUMBERS_IN_FEED_UNVERIFIED",
+        "NL_DELIVERY_UNVERIFIED"
+      ],
+      "adapter_ready": false,
+      "activation_allowed": false,
+      "checked_at": "2026-12-20",
+      "source_urls": [
+        "https://ui.awin.com/merchant-profile/20646",
+        "https://www.stihl.de/de/service-events/kooperationsprogramm",
+        "https://www.100partnerprogramme.de/p/stihl",
+        "https://www.stihl.de/de/service-events/haeufige-fragen/online-shop-faq/versand-lieferung"
+      ],
+      "source_note": "Official STIHL DE partner program on AWIN: active, up to 8% CPO, 30-day cookie, documented full product data feed (CSV/XML) and product/category deep links, keyword buying forbidden. Feed availability is public; publisher authorization and feed URL are absent. The feed primarily covers STIHL machines/accessories; OEM spare-parts and OEM MPN coverage plus NL delivery must be proven before a pilot."
+    },
+    {
+      "id": "schweihofer_de_direct",
+      "merchant": "Schweihofer (STIHL Fachhändler, Mertingen/Lauingen)",
+      "network": "UNKNOWN",
+      "program_id": null,
+      "status": "NEEDS_EVIDENCE",
+      "feed_available": false,
+      "feed_format": null,
+      "owner_authorization_required": true,
+      "missing_authorization": [],
+      "evidence_gaps": [
+        "ACTIVE_AFFILIATE_PROGRAM_NOT_FOUND",
+        "AUTHORIZED_FEED_NOT_FOUND",
+        "NL_DELIVERY_UNVERIFIED"
+      ],
+      "adapter_ready": false,
+      "activation_allowed": false,
+      "checked_at": "2026-12-20",
+      "source_urls": [
+        "https://schweihofer.de/collections/stihl-original-ersatzteile",
+        "https://schweihofer.de/pages/ersatzteil-finder"
+      ],
+      "source_note": "Strong STIHL parts catalog with OEM part numbers, but no active affiliate program, feed or deeplink authorization was found. Not suitable for activation; candidate for direct owner outreach only."
+    },
+    {
+      "id": "stegemann_de_direct",
+      "merchant": "Stegemann (Billerbeck)",
+      "network": "UNKNOWN",
+      "program_id": null,
+      "status": "NEEDS_EVIDENCE",
+      "feed_available": false,
+      "feed_format": null,
+      "owner_authorization_required": true,
+      "missing_authorization": [],
+      "evidence_gaps": [
+        "ACTIVE_AFFILIATE_PROGRAM_NOT_FOUND",
+        "AUTHORIZED_FEED_NOT_FOUND",
+        "NL_DELIVERY_UNVERIFIED"
+      ],
+      "adapter_ready": false,
+      "activation_allowed": false,
+      "checked_at": "2026-12-20",
+      "source_urls": [
+        "https://stegemann.de/Ersatzteile/Stihl",
+        "https://www.stegemann.de/Kontakt/UEber-uns"
+      ],
+      "source_note": "STIHL spare parts shop with article numbers, but no active affiliate program or feed was found."
+    },
+    {
+      "id": "stihl_uk_awin_128489",
+      "merchant": "STIHL UK",
+      "network": "AWIN",
+      "program_id": 128489,
+      "status": "UNSUITABLE",
+      "feed_available": false,
+      "feed_format": null,
+      "owner_authorization_required": true,
+      "missing_authorization": [],
+      "evidence_gaps": [],
+      "adapter_ready": false,
+      "activation_allowed": false,
+      "checked_at": "2026-12-20",
+      "source_urls": [
+        "https://ui.awin.com/merchant-profile/128489"
+      ],
+      "source_note": "Official STIHL UK AWIN programme; not relevant for the NL/DE parts coverage."
+    }
+  ]
+}

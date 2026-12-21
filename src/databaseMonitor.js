@@ -141,8 +141,7 @@ function normalizePartKey(value) {
  * als de productiepagina's (kill-switch, Two-Gate, marketplacecaps,
  * landspecifieke verzending en een eventuele whitelist).
  */
-export function resolveRuntimeActiveAmazonOffers(offers, marketCode = 'NL', options = {}) {
-  const market = String(marketCode || 'NL').toUpperCase();
+function resolveRuntimeActiveAmazonOfferSets(offers, options = {}) {
   const registry = new VerifiedOfferRegistry({
     productionActivationAllowed: process.env.AMAZON_DIRECT_ASIN_ENABLED !== 'false'
   });
@@ -160,14 +159,23 @@ export function resolveRuntimeActiveAmazonOffers(offers, marketCode = 'NL', opti
     if (key) parts.add(key);
   }
 
-  const active = [];
+  // Phase 133: resolve NL and DE from one validated registry import instead
+  // of importing and validating the full registry twice per cache build.
+  const nl = [];
+  const de = [];
   for (const part of parts) {
-    const eligible = market === 'DE'
-      ? registry.getActiveOffersForMarket(part, 'DE')
-      : registry.getActiveOffers(part);
-    if (eligible.length > 0) active.push(...eligible);
+    const nlOffers = registry.getActiveOffers(part);
+    if (nlOffers.length > 0) nl.push(...nlOffers);
+    const deOffers = registry.getActiveOffersForMarket(part, 'DE');
+    if (deOffers.length > 0) de.push(...deOffers);
   }
-  return active;
+  return { NL: nl, DE: de };
+}
+
+export function resolveRuntimeActiveAmazonOffers(offers, marketCode = 'NL', options = {}) {
+  const market = String(marketCode || 'NL').toUpperCase();
+  const sets = resolveRuntimeActiveAmazonOfferSets(offers, options);
+  return market === 'DE' ? sets.DE : sets.NL;
 }
 
 function unionMarketAmazonOffers(nlOffers = [], deOffers = []) {
@@ -222,8 +230,9 @@ function getRuntimeAmazonActiveData() {
   let allActiveAmazonOffers = null;
   if (amazonActiveSet.available) {
     const keepOverlayOut = { includeOverlay: false };
-    activeAmazonOffers = resolveRuntimeActiveAmazonOffers(amazonActiveSet.merged_offers, 'NL', keepOverlayOut);
-    activeAmazonOffersDe = resolveRuntimeActiveAmazonOffers(amazonActiveSet.merged_offers, 'DE', keepOverlayOut);
+    const resolved = resolveRuntimeActiveAmazonOfferSets(amazonActiveSet.merged_offers, keepOverlayOut);
+    activeAmazonOffers = resolved.NL;
+    activeAmazonOffersDe = resolved.DE;
     allActiveAmazonOffers = unionMarketAmazonOffers(activeAmazonOffers, activeAmazonOffersDe);
   }
   const value = { amazonActiveSet, activeAmazonOffers, activeAmazonOffersDe, allActiveAmazonOffers };

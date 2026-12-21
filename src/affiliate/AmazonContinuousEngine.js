@@ -796,6 +796,7 @@ export async function runAmazonContinuousCycle(options = {}) {
         dailyLimit: options.dailyLimit,
         buyableParts: options.buyableParts,
         priorityParts: options.priorityParts || readDiscoveryPriorityParts(),
+        productionActivationAllowed: isActivationAllowed(env),
         killSwitch
       });
       if (!selection.item) {

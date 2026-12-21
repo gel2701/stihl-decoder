@@ -1,0 +1,154 @@
+{
+  "schema_version": "phase131a-runtime-benchmark-v1",
+  "label": "after",
+  "measured_at": "2026-12-21T00:07:42.174Z",
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "linux",
+    "port": 3013,
+    "database_path": "/workspace/chats/d50de1e06504f788336a840e/data/stihl_database.db",
+    "runtime_store": "temporary copy of data/affiliate/ebay_offers.json",
+    "ebay_provider_enabled": true,
+    "amazon_direct_asin_enabled": true
+  },
+  "startup_ms": 1138,
+  "version": {
+    "repository": "https://github.com/gel2701/stihl-decoder.git",
+    "commit": "014e201",
+    "branch": "main",
+    "environment": "production",
+    "database": {
+      "connected": true,
+      "persistent": false,
+      "path_type": "local_or_ephemeral",
+      "analytics_schema_ready": true,
+      "schema_version": 4,
+      "last_error": null
+    },
+    "deployed_at": "2026-12-21T00:07:43.314Z"
+  },
+  "memory": {
+    "after_ready": {
+      "rss_kb": 190524,
+      "vmhwm_kb": 190524,
+      "vmsize_kb": 1859280
+    },
+    "after_first_pass": {
+      "rss_kb": 899620,
+      "vmhwm_kb": 910276,
+      "vmsize_kb": 2489688
+    },
+    "after_second_pass": {
+      "rss_kb": 838064,
+      "vmhwm_kb": 910276,
+      "vmsize_kb": 2427980
+    }
+  },
+  "requests": {
+    "first_pass": [
+      {
+        "path": "/",
+        "status": 200,
+        "bytes": 237226,
+        "ms": 5.4
+      },
+      {
+        "path": "/api/database-monitor/coverage.json",
+        "status": 200,
+        "bytes": 6865,
+        "ms": 3016.7
+      },
+      {
+        "path": "/api/database-monitor/buyable-parts.json",
+        "status": 200,
+        "bytes": 440975,
+        "ms": 1027.2
+      },
+      {
+        "path": "/api/database-monitor/analytics-summary.json",
+        "status": 200,
+        "bytes": 8260,
+        "ms": 6
+      },
+      {
+        "path": "/database-monitor/",
+        "status": 200,
+        "bytes": 51542,
+        "ms": 8.7
+      },
+      {
+        "path": "/onderdeelnummer/",
+        "status": 200,
+        "bytes": 2262587,
+        "ms": 1139.4
+      },
+      {
+        "path": "/de/",
+        "status": 200,
+        "bytes": 233632,
+        "ms": 2446.8
+      },
+      {
+        "path": "/stihl-paspoort/",
+        "status": 200,
+        "bytes": 1308813,
+        "ms": 857.8
+      },
+      {
+        "path": "/de/maschinenpass/",
+        "status": 200,
+        "bytes": 823664,
+        "ms": 532.2
+      },
+      {
+        "path": "/de/meine-maschinen/",
+        "status": 200,
+        "bytes": 823664,
+        "ms": 207.3
+      }
+    ],
+    "second_pass": [
+      {
+        "path": "/",
+        "status": 200,
+        "bytes": 237226,
+        "ms": 8.5
+      },
+      {
+        "path": "/api/database-monitor/coverage.json",
+        "status": 200,
+        "bytes": 6865,
+        "ms": 1.1
+      },
+      {
+        "path": "/api/database-monitor/buyable-parts.json",
+        "status": 200,
+        "bytes": 440975,
+        "ms": 29.1
+      },
+      {
+        "path": "/api/database-monitor/analytics-summary.json",
+        "status": 200,
+        "bytes": 8261,
+        "ms": 15
+      },
+      {
+        "path": "/onderdeelnummer/",
+        "status": 200,
+        "bytes": 2262587,
+        "ms": 62.2
+      },
+      {
+        "path": "/de/",
+        "status": 200,
+        "bytes": 233632,
+        "ms": 7.3
+      }
+    ]
+  },
+  "errors": [],
+  "server_log_tail": {
+    "stdout": "to: \"https\", url: \"/database-monitor/\"\n[HTTP-Request] host: \"127.0.0.1:3013\", x-forwarded-host: \"undefined\", x-forwarded-proto: \"https\", url: \"/onderdeelnummer/\"\n[HTTP-Request] host: \"127.0.0.1:3013\", x-forwarded-host: \"undefined\", x-forwarded-proto: \"https\", url: \"/de/\"\n[HTTP-Request] host: \"127.0.0.1:3013\", x-forwarded-host: \"undefined\", x-forwarded-proto: \"https\", url: \"/stihl-paspoort/\"\n[EventTracked-Persistent] passport_view {\"page_path\":\"/stihl-paspoort/\",\"site_language\":\"nl-NL\",\"locale\":\"nl-NL\",\"market\":\"NL\",\"visitor_country\":\"UNKNOWN\",\"visitor_country_source\":\"unknown\"}\n[HTTP-Request] host: \"127.0.0.1:3013\", x-forwarded-host: \"undefined\", x-forwarded-proto: \"https\", url: \"/de/maschinenpass/\"\n[EventTracked-Persistent] passport_view {\"page_path\":\"/de/maschinenpass/\",\"site_language\":\"de-DE\",\"locale\":\"de-DE\",\"market\":\"DE\",\"visitor_country\":\"UNKNOWN\",\"visitor_country_source\":\"unknown\"}\n[HTTP-Request] host: \"127.0.0.1:3013\", x-forwarded-host: \"undefined\", x-forwarded-proto: \"https\", url: \"/de/meine-maschinen/\"\n[EventTracked-Persistent] passport_view {\"page_path\":\"/de/meine-maschinen/\",\"site_language\":\"de-DE\",\"locale\":\"de-DE\",\"market\":\"DE\",\"visitor_country\":\"UNKNOWN\",\"visitor_country_source\":\"unknown\"}\n[HTTP-Request] host: \"127.0.0.1:3013\", x-forwarded-host: \"undefined\", x-forwarded-proto: \"https\", url: \"/\"\n[HTTP-Request] host: \"127.0.0.1:3013\", x-forwarded-host: \"undefined\", x-forwarded-proto: \"https\", url: \"/api/database-monitor/coverage.json\"\n[HTTP-Request] host: \"127.0.0.1:3013\", x-forwarded-host: \"undefined\", x-forwarded-proto: \"https\", url: \"/api/database-monitor/buyable-parts.json\"\n[HTTP-Request] host: \"127.0.0.1:3013\", x-forwarded-host: \"undefined\", x-forwarded-proto: \"https\", url: \"/api/database-monitor/analytics-summary.json\"\n[HTTP-Request] host: \"127.0.0.1:3013\", x-forwarded-host: \"undefined\", x-forwarded-proto: \"https\", url: \"/onderdeelnummer/\"\n[HTTP-Request] host: \"127.0.0.1:3013\", x-forwarded-host: \"undefined\", x-forwarded-proto: \"https\", url: \"/de/\"\n",
+    "stderr": ""
+  }
+}
