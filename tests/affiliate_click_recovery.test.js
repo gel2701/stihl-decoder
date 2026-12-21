@@ -98,14 +98,14 @@ test('127.2 search-only offer rows remain directly visible without a collapsible
   const offers = {
     direct_offers: [],
     search_offers: [
-      { provider: 'amazon', marketplace: 'amazon.nl', url: 'https://www.amazon.nl/s?k=STIHL+00004007000&tag=srihldecoder2-21', is_direct: false, offer_type: 'SEARCH_LINK', cta_label: 'Zoek op Amazon' },
-      { provider: 'ebay', marketplace: 'ebay.nl', url: 'https://www.ebay.nl/sch/i.html?_nkw=STIHL+00004007000&campid=5339245312', is_direct: false, offer_type: 'SEARCH_LINK', cta_label: 'Bekijk aanbiedingen op eBay' }
+      { provider: 'amazon', marketplace: 'amazon.nl', url: 'https://www.amazon.nl/s?k=STIHL+00004007000&tag=srihldecoder2-21', is_direct: false, offer_type: 'SEARCH_LINK' },
+      { provider: 'ebay', marketplace: 'ebay.nl', url: 'https://www.ebay.nl/sch/i.html?_nkw=STIHL+00004007000&campid=5339245312', is_direct: false, offer_type: 'SEARCH_LINK' }
     ]
   };
   const html = renderMultiMarketplaceButtonsHtml(offers, { partNumber: '00004007000', locale: 'nl-NL' });
   assert.ok(!html.includes('<details'), 'A search-only part has no direct route to collapse behind');
-  assert.ok(html.includes('Zoek op Amazon'), 'Search fallback stays visible when it is the only route');
-  assert.ok(html.includes('Bekijk aanbiedingen op eBay'), 'Second search fallback stays visible');
+  assert.ok(html.includes('Zoek onderdeel op Amazon'), 'Search fallback stays visible as a search when it is the only route');
+  assert.ok(html.includes('Zoek onderdeel op eBay'), 'Second search fallback stays visible as a search');
 });
 
 test('127.3 part detail hides same-market search fallbacks and collapses remaining fallback when a direct offer exists', () => {
@@ -120,7 +120,7 @@ test('127.3 part detail hides same-market search fallbacks and collapses remaini
     is_verified: true,
     match_type: 'MANUAL_ASIN',
     offer_type: 'MANUAL_ASIN',
-    cta_label: 'Bekijk origineel product op Amazon',
+    cta_label: 'Bekijk onderdeel op Amazon',
     asin: 'B001RM8J76'
   };
 

@@ -109,13 +109,15 @@ test('Wave 6A — 1. 1123 120 1612 / 1613 / 1650 hotfix, variant separation & de
     const r1612 = PartCatalogResolver.resolvePartNumber('11231201612', database);
     const html1612 = renderPartDetailPageHtml({ ...r1612, offers: res1612.all_offers }, database, PRIMARY_ORIGIN);
     assert.ok(html1612.includes('Origineel STIHL luchtfilter – 1123 120 1612'));
-    assert.ok(html1612.includes('Bekijk origineel product op Amazon'));
+    assert.ok(html1612.includes('Bekijk onderdeel op Amazon'));
+    assert.ok(html1612.includes('data-product-label="Origineel STIHL"'));
     assert.ok(!html1612.includes('B0DPKJSV2N'));
 
     const r1613 = PartCatalogResolver.resolvePartNumber('11231201613', database);
     const html1613 = renderPartDetailPageHtml({ ...r1613, offers: res1613.all_offers }, database, PRIMARY_ORIGIN);
-    assert.ok(html1613.includes('Bekijk origineel product op Amazon'));
-    assert.ok(html1613.includes('Bekijk passend alternatief op Amazon'));
+    assert.ok(html1613.includes('data-product-label="Origineel STIHL"'));
+    assert.ok(html1613.includes('data-product-label="Aftermarket"'));
+    assert.ok(html1613.includes('Bekijk onderdeel op Amazon'));
     assert.ok(!html1613.includes('B0DPCHJ2TD'));
   });
 });
@@ -187,9 +189,9 @@ test('Wave 6B — 3. Dutch parts localization coverage and strict /de/ language 
   // Verify German /de/ routes stay German (no Dutch normalized words leaked)
   const ms261 = database.models.find(m => m.slug === 'ms-261');
   const deModelHtml = renderGermanModelPartsPage(ms261, database);
-  assert.doesNotMatch(deModelHtml, /\b(?:Keerring|Onderhoudsset|Bekijk origineel product op Amazon)\b/);
+  assert.doesNotMatch(deModelHtml, /\b(?:Keerring|Onderhoudsset|Bekijk onderdeel op Amazon)\b/);
   const dePartHtml = renderGermanPartPage('96400031195', database);
-  assert.doesNotMatch(dePartHtml, /\b(?:Keerring|Geschikte STIHL Modellen|Bekijk origineel product op Amazon)\b/);
+  assert.doesNotMatch(dePartHtml, /\b(?:Keerring|Geschikte STIHL Modellen|Bekijk onderdeel op Amazon)\b/);
 });
 
 test('Wave 6C — 4. Marketplace consolidation, Service Kits (49) & preserved model specs', () => {
@@ -209,19 +211,20 @@ test('Wave 6C — 4. Marketplace consolidation, Service Kits (49) & preserved mo
   // Keeps DE OEM + NL Aftermarket as primaries, moves DE Aftermarket to the compact
   // alternatives row (Phase 118), drops Amazon search because Amazon direct exists, keeps 1 eBay search
   assert.equal(nlCons.direct_offers.length, 2);
-  assert.ok(nlCons.direct_offers.some(o => o.asin === 'B0DEORIG' && o.cta_label === 'Bekijk origineel product op Amazon'));
-  assert.ok(nlCons.direct_offers.some(o => o.asin === 'B0NLAFT' && o.cta_label === 'Bekijk passend alternatief op Amazon'));
+  assert.ok(nlCons.direct_offers.some(o => o.asin === 'B0DEORIG' && o.cta_label === 'Bekijk onderdeel op Amazon'));
+  assert.ok(nlCons.direct_offers.some(o => o.asin === 'B0NLAFT' && o.cta_label === 'Bekijk onderdeel op Amazon'));
   assert.ok(!nlCons.direct_offers.some(o => o.asin === 'B0DEAFT'));
   assert.equal(nlCons.alternative_offers.length, 1);
   assert.equal(nlCons.alternative_offers[0].asin, 'B0DEAFT');
-  assert.equal(nlCons.alternative_offers[0].alternative_label, 'Ook aftermarket op Amazon.de');
+  assert.equal(nlCons.alternative_offers[0].alternative_label, 'Bekijk onderdeel op Amazon');
   assert.equal(nlCons.search_offers.length, 1);
-  assert.equal(nlCons.search_offers[0].cta_label, 'Bekijk aanbiedingen op eBay');
+  assert.equal(nlCons.search_offers[0].cta_label, 'Zoek onderdeel op eBay');
 
   const btnHtml = renderMultiMarketplaceButtonsHtml(sampleOffers, { partNumber: '11231201613' });
   assert.ok(btnHtml.includes('data-offer-group="alternatives"'));
   assert.ok(btnHtml.includes('B0DEAFT'));
-  assert.ok(btnHtml.includes('Ook aftermarket op Amazon.de'));
+  assert.ok(btnHtml.includes('Bekijk onderdeel op Amazon'));
+  assert.ok(btnHtml.includes('data-product-label="Aftermarket"'));
   assert.ok(btnHtml.includes('B0DEORIG') && btnHtml.includes('B0NLAFT'));
 
   // 49 STIHL Service Kits loaded & MS 260 integrates Repair-to-Parts + Service Kit intelligence

@@ -34,8 +34,8 @@ const ebayOffer = {
   decision: 'ACCEPT',
   offer_status: 'ACTIVE',
   is_verified: true,
-  label: 'Bekijk op ebay.nl',
-  cta_aria_label: `Bekijk geverifieerd eBay-aanbod voor STIHL onderdeel ${PART}`,
+  label: 'Bekijk onderdeel op eBay',
+  cta_aria_label: `Bekijk onderdeel op eBay – STIHL onderdeel ${PART}`,
   placement: 'verified_product_card_ebay'
 };
 
@@ -91,7 +91,7 @@ test('84.2 an Amazon search offer keeps its Amazon label and tracking', () => {
   const amazonAnchors = anchors.filter(anchor => anchor.includes('data-provider="amazon"'));
   assert.equal(amazonAnchors.length, anchors.length);
   for (const anchor of amazonAnchors) {
-    assert.ok(anchor.includes('Zoek op Amazon'), 'search fallback keeps its search label');
+    assert.ok(anchor.includes('Zoek onderdeel op Amazon'), 'search fallback keeps its search label');
     assert.ok(anchor.includes('rel="sponsored nofollow noopener"'));
   }
 });

@@ -187,8 +187,8 @@ test('Phase 95 — 4. live runtime offer resolution, commercial UX badges, & SSR
     const aOffers = resolver.resolveOffers({ partNumber: aftermarketSample.part_number, partName: aftermarketSample.product_title });
     const gHtml = renderPartDetailPageHtml({ part_number: genuineSample.part_number, part_name: genuineSample.product_title, fitment_count: 1, models: [], offers: gOffers }, null, 'https://www.stihldecoder.nl');
     const aHtml = renderPartDetailPageHtml({ part_number: aftermarketSample.part_number, part_name: aftermarketSample.product_title, fitment_count: 1, models: [], offers: aOffers }, null, 'https://www.stihldecoder.nl');
-    assert.ok(gHtml.includes('Origineel STIHL'), 'Genuine STIHL badge must render distinctly');
-    assert.ok(aHtml.includes('Aftermarket ('), 'Aftermarket badge must render distinctly');
+    assert.ok(gHtml.includes('data-product-label="Origineel STIHL"'), 'Genuine STIHL label must render distinctly');
+    assert.ok(aHtml.includes('data-product-label="Aftermarket"'), 'Aftermarket label must render distinctly');
     assert.ok(gHtml.includes('srihldecoder2-21'), 'Direct verified page must carry affiliate tag');
     assert.ok(gHtml.includes('data-placement="verified_product_card"') && gHtml.includes('data-offer-type="DIRECT_ASIN"') || gHtml.includes('data-offer-type="MANUAL_ASIN"'), 'Verified product offer card must be rendered');
     assert.ok(!gHtml.includes('data-placement="search_fallback"'), 'Direct verified page must not render a search-fallback offer card');
