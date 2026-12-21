@@ -164,7 +164,8 @@ test('Phase 90 — 4. Section 7 conversion ordering, marketplace labels, and off
       product_title: 'vhbw Vergaser für STIHL'
     });
     assert.ok(!/Sägenspezi/i.test(nonSagDeMeta.label));
-    assert.ok(/Amazon\.de/.test(nonSagDeMeta.label));
+    assert.ok(/Amazon/.test(nonSagDeMeta.label));
+    assert.equal(nonSagDeMeta.product_label, 'Aftermarket');
 
     const html = renderPartDetailPageHtml({
       part_number: '11231200605',

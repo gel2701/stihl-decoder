@@ -216,7 +216,7 @@ describe('Phase 72: Amazon Affiliate Growth Engine — 50 Links & GSC Priorities
         indexEntry: { is_indexable: true, seo_tier: 'SEO_TIER_A' }
       });
 
-      assert.ok(html.includes('Origineel STIHL') || html.includes('Kwaliteitsvervanger') || html.includes('OEM'),
+      assert.ok(html.includes('Origineel STIHL') || html.includes('Aftermarket') || html.includes('OEM'),
         'Must display clear provenance classification');
       assert.ok(html.includes('min-h-[44px]'), 'Must enforce minimum 44px touch target height');
       assert.ok(html.includes('sponsored nofollow noopener'), 'Must preserve affiliate disclosures and link attributes');

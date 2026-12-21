@@ -382,7 +382,7 @@ test('Phase 57A Test 18: OEM UI copy presents correct verified claims', () => {
     });
     const offers = provider.getOffers({ partNumber: '11231602050' });
     assert.equal(offers[0].match_type, AMAZON_MATCH_TYPES.MANUAL_ASIN);
-    assert.equal(offers[0].label, 'Bekijk product op Amazon.nl');
+    assert.equal(offers[0].label, 'Bekijk onderdeel op Amazon');
     assert.equal(offers[0].badge_label, 'Geverifieerd product');
   } finally {
     fs.writeFileSync(offersDocPath, originalOffers);
@@ -426,7 +426,7 @@ test('Phase 57A Test 19: Aftermarket UI copy presents transparent non-OEM badge'
   });
   const offers = provider.getOffers({ partNumber: '11231602050' });
   assert.equal(offers[0].match_type, AMAZON_MATCH_TYPES.MANUAL_ASIN);
-  assert.equal(offers[0].label, 'Bekijk product op Amazon.nl');
+  assert.equal(offers[0].label, 'Bekijk onderdeel op Amazon');
   assert.ok(offers[0].badge_label.includes('Geverifieerd'));
 });
 

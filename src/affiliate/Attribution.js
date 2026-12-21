@@ -36,7 +36,7 @@ export function getMarketplaceDisplayName(marketplace) {
 
 /**
  * Makes the marketplace domain explicit in a CTA label, for example
- * "Bekijk origineel product op Amazon" -> "... op Amazon.nl".
+ * "Bekijk onderdeel op Amazon" -> "... op Amazon.nl".
  * Labels that already name a domain are left unchanged.
  */
 export function localizeMarketplaceLabel(label, marketplace) {

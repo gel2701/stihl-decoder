@@ -67,7 +67,7 @@ function classifyOfferOrigin(offer, locale = 'nl-NL') {
     is_genuine_oem: isGenuine,
     oem_label: isGenuine
       ? (isGerman ? 'Original STIHL' : 'Origineel STIHL')
-      : (brand ? `Aftermarket (${brand})` : 'Aftermarket'),
+      : 'Aftermarket',
     brand: brand || (isGenuine ? 'STIHL' : null)
   };
 }
