@@ -1,7 +1,7 @@
 {
   "schema_version": "phase133-production-verification-v1",
   "phase": "133",
-  "verified_at": "2026-12-21T00:13:33.086Z",
+  "verified_at": "2026-12-21T00:28:03.745Z",
   "base_url": "https://www.stihldecoder.nl",
   "read_only": true,
   "affiliate_links_opened": false,
@@ -54,7 +54,7 @@
   },
   "kpi_after": {
     "schema_version": "wave7-buyable-parts-v1",
-    "generatedAt": "2026-12-21T00:13:29.145Z",
+    "generatedAt": "2026-12-21T00:27:48.480Z",
     "active_offers_total": 18156,
     "amazon_active_offers_count": 3600,
     "ebay_active_offers_count": 14556,
@@ -107,9 +107,9 @@
   },
   "checks": {
     "version": {
-      "commit": "12fda54a5b835ccb27f59f0de3cad3f84a4b3527",
+      "commit": "7ccb5607274cca4487e5d9abdbfa6fd1efab228a",
       "environment": "production",
-      "deployed_at": "2026-12-21T00:13:26.984Z",
+      "deployed_at": "2026-12-21T00:27:44.877Z",
       "database": {
         "connected": true,
         "persistent": true,
@@ -175,24 +175,24 @@
     "amazon_continuous": {
       "skipped": false,
       "http_status": 200,
-      "generated_at": "2026-12-20T23:58:52.847Z",
+      "generated_at": "2026-12-21T00:13:50.208Z",
       "scheduler_enabled": true,
       "activation_enabled": false,
       "production_activation_allowed": false,
       "paused": false,
       "killed": false,
       "daily_limit": 200,
-      "daily_processed": 200,
-      "processed_today": 200,
-      "last_cycle_at": "2026-12-20T23:58:52.847Z",
-      "last_cycle_reason": "DAILY_LIMIT_REACHED",
-      "last_batch_size": 0,
+      "daily_processed": 5,
+      "processed_today": 5,
+      "last_cycle_at": "2026-12-21T00:13:50.208Z",
+      "last_cycle_reason": null,
+      "last_batch_size": 5,
       "queue_total": 9027,
       "status_sum": 9027,
       "statuses": {
-        "DISCOVERED": 7628,
+        "DISCOVERED": 7623,
         "TECHNICAL_MATCH_ACCEPTED": 0,
-        "NEEDS_EVIDENCE": 1032,
+        "NEEDS_EVIDENCE": 1037,
         "READY_FOR_ACTIVATION": 0,
         "ACTIVE": 154,
         "ALREADY_ACTIVE": 198,
@@ -200,12 +200,12 @@
         "SOURCE_UNAVAILABLE": 0
       },
       "ready_for_activation": 0,
-      "needs_additional_evidence": 1032,
+      "needs_additional_evidence": 1037,
       "totals": {
-        "cycles": 662,
-        "processed": 1822,
+        "cycles": 663,
+        "processed": 1827,
         "activated": 154,
-        "needs_evidence": 1084,
+        "needs_evidence": 1089,
         "rejected": 20,
         "already_active": 469,
         "source_unavailable": 108
@@ -254,10 +254,10 @@
     }
   },
   "timing_ms": {
-    "version": 248,
-    "buyable": 2241,
-    "coverage": 1264,
-    "nl_sitemap": 81,
-    "de_sitemap": 37
+    "version": 394,
+    "buyable": 3623,
+    "coverage": 1483,
+    "nl_sitemap": 61,
+    "de_sitemap": 73
   }
 }
