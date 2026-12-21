@@ -21,6 +21,7 @@ import { SHIPPING_STATUS } from './EbayShippingEvidence.js';
 import { loadEbayCachedOffers, validateEbayAffiliateUrl } from './EbayOfferStore.js';
 import { getEbayOfferStorePath } from './AffiliateStoragePaths.js';
 import { validateMarketAffiliateUrl } from './MarketContext.js';
+import { directOfferCtaLabel } from './OfferCtaCopy.js';
 
 const partInTitle = (title, part) => new RegExp(`(^|\\D)${part.slice(0, 4)}[\\s-]*${part.slice(4, 7)}[\\s-]*${part.slice(7)}(?!\\d)`).test(title);
 
@@ -160,9 +161,9 @@ export function selectPublishableEbayOffer(item, part, options = {}) {
     is_verified: true,
     confidence: 'HIGH',
     checked_at: item.checked_at || item.updated_at || null,
-    label: `Bekijk op ${displayMarketplace}`,
+    label: directOfferCtaLabel({ provider: 'ebay' }, 'nl-NL'),
     badge_label: 'Geverifieerd eBay-aanbod',
-    cta_aria_label: `Bekijk geverifieerd eBay-aanbod voor STIHL onderdeel ${PartNormalizer.formatPartNumber(part)}`,
+    cta_aria_label: `Bekijk onderdeel op eBay – STIHL onderdeel ${PartNormalizer.formatPartNumber(part)}`,
     description: market === 'DE'
       ? 'Direkter Link zum eBay-Angebot. Der Versand nach Deutschland ist bestätigt; prüfen Sie Teilenummer und Modellausführung vor dem Kauf.'
       : 'Directe link naar de eBay-aanbieding. Verzending naar Nederland is bevestigd; controleer onderdeelnummer en machine-uitvoering vóór aankoop.',

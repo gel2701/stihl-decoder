@@ -837,7 +837,7 @@ function renderStructuredGuideBody(guide) {
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div class="flex items-center gap-2">
                     <span class="text-3xs font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-                      ${escapeOffer(offer?.badge_label || (offer ? 'Amazon-zoekopdracht (niet vooraf gecontroleerd)' : 'Geen aanbieding beschikbaar'))}
+                      ${escapeOffer(offer?.product_label || offer?.badge_label || (offer ? 'Amazon-zoekopdracht (niet vooraf gecontroleerd)' : 'Geen aanbieding beschikbaar'))}
                     </span>
                     <span class="text-3xs font-mono px-2 py-0.5 rounded bg-gray-800 text-gray-300 border border-gray-700">
                       ${offer?.link_type === 'DIRECT_ASIN' ? escapeOffer(offer.oem_brand_classification === 'OEM_SUPPLIER_EQUIVALENT' ? 'OEM-leverancier kwaliteit' : 'Gecontroleerd product') : 'Pasvorm zelf controleren'}

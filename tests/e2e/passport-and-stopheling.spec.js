@@ -193,17 +193,20 @@ test('Desktop: Ambiguous MS 260 dual revisions, evidence separation, and newly e
   await page.goto('/onderdeelnummer/11231201612/');
   await expect(page.locator('h1')).toContainText('1123 120 1612');
   await expect(page.locator('body')).toContainText('Luchtfilter');
-  await expect(page.locator('body')).toContainText('Bekijk origineel product op Amazon');
+  await expect(page.locator('body')).toContainText('Bekijk onderdeel op Amazon');
+  await expect(page.locator('body')).toContainText('Origineel STIHL');
   await expect(page.locator('body')).not.toContainText('B0DPKJSV2N');
 
   await page.goto('/onderdeelnummer/11231201613/');
-  await expect(page.locator('body')).toContainText('Bekijk origineel product op Amazon');
-  await expect(page.locator('body')).toContainText('Bekijk passend alternatief op Amazon');
+  await expect(page.locator('body')).toContainText('Bekijk onderdeel op Amazon');
+  await expect(page.locator('body')).toContainText('Origineel STIHL');
+  await expect(page.locator('body')).toContainText('Aftermarket');
+  await expect(page.locator('body')).not.toContainText('Bekijk passend alternatief');
   await expect(page.locator('body')).not.toContainText('B0DPCHJ2TD');
 
   await page.goto('/de/modelle/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'de');
-  await expect(page.locator('body')).not.toContainText('Bekijk origineel product op Amazon');
+  await expect(page.locator('body')).not.toContainText('Bekijk onderdeel op Amazon');
 
   // Cookie consent granted -> handleAffiliateClick emits revenue_status OUTBOUND_CLICK_UNCONFIRMED without PII
   await page.goto('/onderdeelnummer/11231201612/');

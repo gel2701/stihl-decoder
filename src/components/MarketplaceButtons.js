@@ -5,6 +5,7 @@
  */
 
 import { consolidateOffersForDisplay } from '../search/IntelligentPartsSearchEngine.js';
+import { directOfferCtaLabel, productLabelMetaForOffer, searchOfferCtaLabel } from '../affiliate/OfferCtaCopy.js';
 
 function escapeAttr(str) {
   return String(str || '')
@@ -89,23 +90,13 @@ function renderSingleButton(offer, ctx, tier = 'primary', offerPosition = 1) {
     ? 'alternative'
     : ((ctx.trackingMode === 'model_table' || ctx.placementMode === 'listing' || ctx.placement === 'listing') ? 'listing' : 'primary');
 
-  const isGerman = ctx.locale === 'de-DE';
+  const locale = ctx.locale === 'de-DE' ? 'de-DE' : 'nl-NL';
+  const isGerman = locale === 'de-DE';
   const localeText = getLocaleText(ctx.locale);
-  const label = offer.cta_label || offer.consolidated_label || (isDirect
-    ? (isGerman
-      ? (provider === 'ebay'
-        ? ((offer.is_genuine_oem || offer.oem_brand_classification === 'GENUINE_STIHL') ? 'Originalprodukt bei eBay ansehen' : 'Passende Alternative bei eBay ansehen')
-        : (offer.package_class === 'SERVICE_KIT'
-          ? 'Wartungsset bei Amazon ansehen'
-          : ((offer.is_genuine_oem || offer.oem_brand_classification === 'GENUINE_STIHL') ? 'Originalprodukt bei Amazon ansehen' : 'Passende Alternative bei Amazon ansehen')))
-      : (provider === 'ebay'
-        ? ((offer.is_genuine_oem || offer.oem_brand_classification === 'GENUINE_STIHL') ? 'Bekijk origineel product op eBay' : 'Bekijk passend alternatief op eBay')
-        : (offer.package_class === 'SERVICE_KIT'
-          ? 'Bekijk onderhoudsset op Amazon'
-          : ((offer.is_genuine_oem || offer.oem_brand_classification === 'GENUINE_STIHL') ? 'Bekijk origineel product op Amazon' : 'Bekijk passend alternatief op Amazon'))))
-    : (isGerman
-      ? (provider === 'ebay' ? 'Angebote bei eBay ansehen' : 'Auf Amazon suchen')
-      : (provider === 'ebay' ? 'Bekijk aanbiedingen op eBay' : 'Zoek op Amazon')));
+  const label = isDirect
+    ? directOfferCtaLabel(offer, locale)
+    : (offer.cta_label || offer.consolidated_label || searchOfferCtaLabel(offer, locale));
+  const productLabel = isDirect ? productLabelMetaForOffer(offer, locale) : null;
 
   // The tooltip follows the page language. A German page must never carry Dutch
   // copy, and a German direct offer must never claim Dutch delivery.
@@ -154,7 +145,10 @@ function renderSingleButton(offer, ctx, tier = 'primary', offerPosition = 1) {
 
   const icon = isDirect ? '🛒' : '🔍';
 
-  return `<a href="${escapeAttr(offer.url)}" target="_blank" rel="sponsored nofollow noopener" data-part-number="${escapeAttr(partNumber)}" data-provider="${escapeAttr(provider)}" data-marketplace="${escapeAttr(marketplace)}" data-offer-type="${escapeAttr(offerType)}" data-offer-position="${posNum}" data-offer-id="${escapeAttr(offerId)}" data-placement="${escapeAttr(placement)}" data-product-class="${escapeAttr(productClass || '')}"${pageType ? ` data-page-type="${escapeAttr(pageType)}"` : ''}${modelContext ? ` data-model="${escapeAttr(modelContext)}"` : ''} class="${sizeClass} ${colorClass} rounded-lg font-semibold transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-orange-500/70" onclick="${escapeAttr(onclickAttr)}" title="${escapeAttr(title)}"><span>${icon} ${escapeAttr(label)}</span><span class="opacity-65 text-3xs" aria-hidden="true">↗</span></a>`;
+  const anchorHtml = `<a href="${escapeAttr(offer.url)}" target="_blank" rel="sponsored nofollow noopener" data-part-number="${escapeAttr(partNumber)}" data-provider="${escapeAttr(provider)}" data-marketplace="${escapeAttr(marketplace)}" data-offer-type="${escapeAttr(offerType)}" data-offer-position="${posNum}" data-offer-id="${escapeAttr(offerId)}" data-placement="${escapeAttr(placement)}" data-product-class="${escapeAttr(productClass || '')}"${pageType ? ` data-page-type="${escapeAttr(pageType)}"` : ''}${modelContext ? ` data-model="${escapeAttr(modelContext)}"` : ''} class="${sizeClass} ${colorClass} rounded-lg font-semibold transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-orange-500/70" onclick="${escapeAttr(onclickAttr)}" title="${escapeAttr(title)}"><span>${icon} ${escapeAttr(label)}</span><span class="opacity-65 text-3xs" aria-hidden="true">↗</span></a>`;
+
+  if (!productLabel) return anchorHtml;
+  return `<span class="inline-flex flex-col items-start gap-0.5" data-offer-wrap="true"><span class="inline-flex items-center px-1.5 py-0.5 rounded border text-3xs font-bold whitespace-nowrap ${productLabel.cssClass}" data-product-label="${escapeAttr(productLabel.label)}" data-product-label-code="${escapeAttr(productLabel.code)}">${escapeAttr(productLabel.label)}</span>${anchorHtml}</span>`;
 }
 
 /**

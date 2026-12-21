@@ -223,7 +223,7 @@ test('Phase 56E - Test 7: Amazon Affiliate Contract & Conversion Funnel', () => 
   const samplePart = getWave2CohortList()[0];
   const html = renderPartDetailPageHtml(samplePart.part_number, database, PRIMARY_ORIGIN);
 
-  assert.ok(html.includes('Zoek op Amazon'), 'Must render search fallback CTA');
+  assert.ok(html.includes('Zoek onderdeel op Amazon'), 'Must render search fallback CTA');
   assert.ok(html.includes('rel="sponsored nofollow noopener"'), 'Must have sponsored rel');
   assert.ok(html.includes('/api/affiliate/out?') && html.includes('provider=amazon'), 'Must route via affiliate endpoint');
 

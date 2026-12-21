@@ -19,6 +19,7 @@ import { buildRepairSymptomDiagnostics, renderRepairSymptomSectionHtml, getPartO
 import { getRepairAuthorityEntriesForModel } from '../repair/RepairAuthorityCatalog.js';
 import { consolidateOffersForDisplay, getPartAffiliateOffers } from '../search/IntelligentPartsSearchEngine.js';
 import { renderMultiMarketplaceButtonsHtml } from './MarketplaceButtons.js';
+import { directOfferCtaLabel, productLabelMetaForOffer } from '../affiliate/OfferCtaCopy.js';
 import { partitionOffersForMarket, sortOffersForMarket, validateMarketAffiliateUrl } from '../affiliate/MarketContext.js';
 import { PartNameNormalizer } from '../parts/PartNameNormalizer.js';
 import { renderDiagramAvailabilityNoticeHtml } from './DiagramAvailabilityNotice.js';
@@ -718,13 +719,11 @@ export function renderModelPageHtml(model, database, baseUrl = PRIMARY_ORIGIN) {
               const mpLabel = offer.marketplace || (provLower === 'ebay' ? 'ebay.nl' : 'amazon.nl');
               const isGenuine = Boolean(offer.is_genuine_oem);
               const pkgClass = offer.package_class || (sectionContext === 'service_kit_intelligence' ? 'SERVICE_KIT' : 'SINGLE_UNIT');
-              const ctaText = offer.cta_label || (pkgClass === 'SERVICE_KIT'
-                ? `Bekijk onderhoudsset op ${provLabel}`
-                : (isGenuine ? `Bekijk origineel product op ${provLabel}` : `Bekijk passend alternatief op ${provLabel}`));
-              const originBadge = isGenuine ? 'Origineel STIHL' : (offer.oem_label || 'Aftermarket');
+              const ctaText = directOfferCtaLabel({ ...offer, package_class: pkgClass }, 'nl-NL');
+              const productLabel = productLabelMetaForOffer({ ...offer, package_class: pkgClass }, 'nl-NL');
               const pos = idx + 1;
               const payloadExpr = `{provider:'${escapeAttr(provLower)}',marketplace:'${escapeAttr(mpLabel)}',part_number:'${escapeAttr(partNumber)}',model:'${escapeAttr(model.model_name)}',model_slug:'${escapeAttr(slug)}',offer_type:'${escapeAttr(offer.offer_type || 'MANUAL_ASIN')}',match_type:'${escapeAttr(offer.match_type || offer.offer_type || 'MANUAL_ASIN')}',link_type:'DIRECT_OFFER',is_genuine_oem:${isGenuine},package_class:'${escapeAttr(pkgClass)}',offer_position:${pos},section_context:'${escapeAttr(sectionContext)}',wave_identifier:'wave6',asin_if_known:'${escapeAttr(offer.asin || '')}',product_verified:true}`;
-              return `<a href="${escapeAttr(offer.url)}" target="_blank" rel="sponsored nofollow noopener" data-part-number="${escapeAttr(partNumber)}" data-provider="${escapeAttr(provLower)}" data-marketplace="${escapeAttr(mpLabel)}" data-offer-position="${pos}" data-section-context="${escapeAttr(sectionContext)}" data-link-type="DIRECT_OFFER" onclick="if(window.handleAffiliateClick){window.handleAffiliateClick(this, event, ${payloadExpr});}" title="${escapeAttr(originBadge)} · via ${escapeAttr(mpLabel)}" class="px-2.5 py-1 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-600/30 text-3xs font-bold inline-flex items-center gap-1 transition">${escapeAttr(ctaText)} ↗</a>`;
+              return `<span class="inline-flex flex-col items-start gap-0.5" data-offer-wrap="true"><span class="inline-flex items-center px-1.5 py-0.5 rounded border text-3xs font-bold whitespace-nowrap ${productLabel.cssClass}" data-product-label="${escapeAttr(productLabel.label)}" data-product-label-code="${escapeAttr(productLabel.code)}">${escapeAttr(productLabel.label)}</span><a href="${escapeAttr(offer.url)}" target="_blank" rel="sponsored nofollow noopener" data-part-number="${escapeAttr(partNumber)}" data-provider="${escapeAttr(provLower)}" data-marketplace="${escapeAttr(mpLabel)}" data-offer-position="${pos}" data-section-context="${escapeAttr(sectionContext)}" data-link-type="DIRECT_OFFER" onclick="if(window.handleAffiliateClick){window.handleAffiliateClick(this, event, ${payloadExpr});}" title="${escapeAttr(`${productLabel.label} · via ${mpLabel}`)}" class="px-2.5 py-1 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-600/30 text-3xs font-bold inline-flex items-center gap-1 transition">${escapeAttr(ctaText)} ↗</a></span>`;
             }).join('')}
           </div>`;
         };

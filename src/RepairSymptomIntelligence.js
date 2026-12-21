@@ -660,7 +660,7 @@ export function getPartOriginBadge(partOrOffer, locale = 'nl-NL') {
   if (isKit) {
     return {
       code: 'SERVICE_KIT',
-      label: isGerman ? 'Komplettes Wartungsset' : 'Complete onderhoudsset',
+      label: isGerman ? 'Wartungsset' : 'Onderhoudsset',
       cssClass: 'bg-amber-500/15 text-amber-300 border-amber-500/35'
     };
   }
@@ -680,14 +680,14 @@ export function getPartOriginBadge(partOrOffer, locale = 'nl-NL') {
   if (brandTypes.includes('AFTERMARKET_COMPATIBLE') || matchTypes.includes('VERIFIED_REPLACEMENT')) {
     return {
       code: 'AFTERMARKET_COMPATIBLE',
-      label: isGerman ? 'Passende Alternative' : 'Passend alternatief',
+      label: 'Aftermarket',
       cssClass: 'bg-sky-500/15 text-sky-300 border-sky-500/35'
     };
   }
   if (directOffers.length > 0) {
     return {
       code: 'VERIFIED_FITMENT_OFFER',
-      label: isGerman ? 'Geprüftes Angebot' : 'Bevestigd aanbod',
+      label: 'Aftermarket',
       cssClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35'
     };
   }

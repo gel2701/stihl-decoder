@@ -326,7 +326,7 @@ export function renderRepairAuthorityPageHtml({ entry, database = {}, locale = '
             ${serviceKits.slice(0, 2).map((sk) => `
               <div class="bg-gray-950/85 border border-gray-800 rounded-xl p-3.5 space-y-2">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="px-2 py-0.5 rounded bg-orange-500/15 text-orange-300 border border-orange-500/30 text-3xs font-bold uppercase">${isGerman ? 'Komplettes Wartungsset' : 'Complete onderhoudsset'}</span>
+                  <span class="px-2 py-0.5 rounded bg-orange-500/15 text-orange-300 border border-orange-500/30 text-3xs font-bold uppercase">${isGerman ? 'Wartungsset' : 'Onderhoudsset'}</span>
                   <span class="text-2xs font-mono text-gray-400">OEM ${escapeHtml(sk.part_number_display || sk.part_number || '')}</span>
                 </div>
                 <div class="text-sm font-bold text-white">${escapeHtml(sk.title)}</div>

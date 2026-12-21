@@ -27,6 +27,7 @@ import { defaultResolverInstance } from '../affiliate/AffiliateOfferResolver.js'
 import { evaluateMarketShipping, validateMarketAffiliateUrl } from '../affiliate/MarketContext.js';
 import { isPartIndexable, getIndexablePartEntry } from '../seo/PartIndexationRegistry.js';
 import { SectionResolutionRegistry } from '../parts/SectionResolutionRegistry.js';
+import { directOfferCtaLabel, searchOfferCtaLabel } from '../affiliate/OfferCtaCopy.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -301,9 +302,7 @@ export function resolvePurchaseOffer(partNumber, partName = '', options = {}) {
       brand: offer.brand || offer.manufacturer || null,
       oem_brand_classification: offer.oem_brand_classification || null,
       shipping_to_nl_status: offer.shipping_to_nl_status || null,
-      label: marketplace === 'amazon.de'
-        ? `Koop op Amazon.de (${offer.brand || 'Vervanger'})`
-        : `Koop op Amazon (${offer.brand || 'Vervanger'})`,
+      label: directOfferCtaLabel({ provider: 'amazon', ...offer }, 'nl-NL'),
       is_direct: true
     };
   });
@@ -326,7 +325,9 @@ export function resolvePurchaseOffer(partNumber, partName = '', options = {}) {
       seller_name: offer.seller_name || '',
       item_price: offer.item_price ?? offer.price ?? null,
       currency: offer.currency || 'EUR',
-      label: offer.label || `Bekijk op ${marketplace}`,
+      oem_brand_classification: offer.oem_brand_classification || (/^stihl$/i.test(String(offer.brand || '').trim()) ? 'GENUINE_STIHL' : 'MANUFACTURER_AFTERMARKET'),
+      package_class: offer.package_class || offer.package_type || null,
+      label: directOfferCtaLabel({ provider: 'ebay', ...offer }, 'nl-NL'),
       is_direct: true
     };
   });
@@ -359,7 +360,7 @@ export function resolvePurchaseOffer(partNumber, partName = '', options = {}) {
     tag: nlTag,
     url: fallbackUrl,
     brand: null,
-    label: 'Zoek op Amazon',
+    label: searchOfferCtaLabel({ provider: 'amazon', marketplace: 'amazon.nl' }, 'nl-NL'),
     is_direct: false
   }];
   const deTag = process.env.AMAZON_ASSOCIATE_TAG_DE;
@@ -371,7 +372,7 @@ export function resolvePurchaseOffer(partNumber, partName = '', options = {}) {
       tag: deTag,
       url: provider.buildSearchUrl(norm, deTag, { partName }, {}, 'amazon.de'),
       brand: null,
-      label: 'Zoek op Amazon.de',
+      label: searchOfferCtaLabel({ provider: 'amazon', marketplace: 'amazon.de' }, 'nl-NL'),
       is_direct: false
     });
   }
@@ -382,7 +383,7 @@ export function resolvePurchaseOffer(partNumber, partName = '', options = {}) {
     url: fallbackUrl,
     asin: null,
     marketplace: 'amazon.nl',
-    label: 'Zoek op Amazon',
+    label: searchOfferCtaLabel({ provider: 'amazon', marketplace: 'amazon.nl' }, 'nl-NL'),
     brand: null,
     is_direct: false,
     offers
@@ -477,9 +478,14 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
         const displayTitleNl = isGenuineOem
           ? `Origineel STIHL ${pkgClass === 'SERVICE_KIT' ? 'onderhoudsset' : (pkgQty > 1 ? `${nlLower} (${pkgQty}-pack)` : nlLower)} – ${formattedNo}`
           : `${brandClean ? `${brandClean} ` : ''}passend ${pkgClass === 'SERVICE_KIT' ? 'onderhoudsset' : (pkgQty > 1 ? `${nlLower} (${pkgQty}-pack)` : nlLower)} – ${formattedNo}`;
-        const consolidatedLabel = pkgClass === 'SERVICE_KIT'
-          ? 'Bekijk onderhoudsset op Amazon'
-          : (isGenuineOem ? 'Bekijk origineel product op Amazon' : 'Bekijk passend alternatief op Amazon');
+        const consolidatedLabel = directOfferCtaLabel({
+          provider: 'amazon',
+          marketplace,
+          brand: offer.brand || null,
+          oem_brand_classification: offer.oem_brand_classification || null,
+          is_genuine_oem: isGenuineOem,
+          package_class: pkgClass
+        }, 'nl-NL');
         marketplaceOffers.push({
           type: 'DIRECT_ASIN',
           provider: 'amazon',
@@ -567,9 +573,14 @@ export function getPartAffiliateOffers(partNumber, partName = '', options = {}) 
       const displayTitleNl = isEbayOem
         ? `Origineel STIHL ${nlLower} – ${formattedNo}`
         : `Passend ${nlLower} (${offer.brand || offer.seller_name || 'eBay'}) – ${formattedNo}`;
-      const consolidatedLabel = ebayPkgClass === 'SERVICE_KIT'
-        ? 'Bekijk onderhoudsset op eBay'
-        : (isEbayOem ? 'Bekijk origineel product op eBay' : 'Bekijk passend alternatief op eBay');
+      const consolidatedLabel = directOfferCtaLabel({
+        provider: 'ebay',
+        marketplace,
+        brand: offer.brand || null,
+        oem_brand_classification: isEbayOem ? 'GENUINE_STIHL' : 'MANUFACTURER_AFTERMARKET',
+        is_genuine_oem: isEbayOem,
+        package_class: ebayPkgClass
+      }, 'nl-NL');
       directByMarketplace.set(marketplace, [{
         type: 'DIRECT_EBAY_ITEM',
         provider: 'ebay',
@@ -720,25 +731,10 @@ export function consolidateOffersForDisplay(multiOfferOrArray, options = {}) {
   }
 
   const labelFor = (offer, isDirect) => {
-    const prov = String(offer.provider || 'amazon').toLowerCase() === 'ebay' ? 'eBay' : 'Amazon';
-    const isGenuine = Boolean(
-      offer.is_genuine_oem ||
-      offer.oem_brand_classification === 'GENUINE_STIHL' ||
-      /^stihl$/i.test(String(offer.brand || '').trim())
-    );
-    const pkg = String(offer.package_class || classifyPackagingFromText(offer.raw_product_title || offer.title || '', offer).package_class).toUpperCase();
-    if (!isDirect) {
-      if (isGerman) {
-        return prov === 'eBay' ? 'Angebote bei eBay ansehen' : 'Bei Amazon suchen';
-      }
-      return prov === 'eBay' ? 'Bekijk aanbiedingen op eBay' : 'Zoek op Amazon';
-    }
-    if (isGerman) {
-      if (pkg === 'SERVICE_KIT') return `Wartungsset bei ${prov} ansehen`;
-      return isGenuine ? `Originalprodukt bei ${prov} ansehen` : `Passende Alternative bei ${prov} ansehen`;
-    }
-    if (pkg === 'SERVICE_KIT') return `Bekijk onderhoudsset op ${prov}`;
-    return isGenuine ? `Bekijk origineel product op ${prov}` : `Bekijk passend alternatief op ${prov}`;
+    const locale = isGerman ? 'de-DE' : 'nl-NL';
+    if (!isDirect) return searchOfferCtaLabel(offer, locale);
+    const pkg = offer.package_class || classifyPackagingFromText(offer.raw_product_title || offer.title || '', offer).package_class;
+    return directOfferCtaLabel({ ...offer, package_class: pkg }, locale);
   };
 
   const sortedDirect = [...rawDirect].sort((a, b) => {
@@ -767,37 +763,10 @@ export function consolidateOffersForDisplay(multiOfferOrArray, options = {}) {
     return { prov, oemTier, pkgKey, mkt, asin, slotKey: `${prov}::${oemTier}::${pkgKey}` };
   };
 
-  const marketplaceName = (o) => {
-    const prov = String(o.provider || 'amazon').toLowerCase() === 'ebay' ? 'eBay' : 'Amazon';
-    const mkt = String(o.marketplace || '').toLowerCase();
-    if (prov === 'eBay') {
-      if (mkt === 'ebay.de') return 'eBay.de';
-      if (mkt === 'ebay.nl') return 'eBay.nl';
-      return 'eBay';
-    }
-    if (isGerman) return mkt === 'amazon.de' ? 'Amazon.de' : 'Amazon.nl';
-    return mkt === 'amazon.nl' ? 'Amazon.nl' : 'Amazon.de';
-  };
-
-  // Phase 118: a compact, factual label for an extra verified buy option. It
-  // names origin, package form and marketplace; it never states a price,
-  // stock or delivery time.
-  const alternativeLabelFor = (o) => {
-    const mktLabel = marketplaceName(o);
-    const { pkgKey, prov } = slotParts(o);
-    const isGenuine = Boolean(o.is_genuine_oem || o.oem_brand_classification === 'GENUINE_STIHL' || /^stihl$/i.test(String(o.brand || '').trim()));
-    const qty = Number(o.package_quantity) > 1 ? Number(o.package_quantity) : 1;
-    const pkgClass = String(o.package_class || pkgKey || '').toUpperCase();
-    if (isGerman) {
-      if (pkgClass === 'SERVICE_KIT') return `Weitere Option: Wartungsset bei ${mktLabel}`;
-      if (qty > 1) return `Weitere Option: Multipack (${qty} Stück) bei ${mktLabel}`;
-      return isGenuine ? `Weitere Option: Originalprodukt bei ${mktLabel}` : `Weitere Option: Passende Alternative bei ${mktLabel}`;
-    }
-    if (pkgClass === 'SERVICE_KIT') return `Ook onderhoudsset op ${mktLabel}`;
-    if (qty > 1) return `Ook multipack (${qty} stuks) op ${mktLabel}`;
-    if (prov === 'ebay') return isGenuine ? `Ook origineel STIHL op ${mktLabel}` : `Ook alternatief op ${mktLabel}`;
-    return isGenuine ? `Ook origineel STIHL op ${mktLabel}` : `Ook aftermarket op ${mktLabel}`;
-  };
+  // Extra verified buy options use the same neutral direct CTA as primary
+  // offers. The product label (Origineel STIHL / Aftermarket / Onderhoudsset)
+  // stays visible separately, so origin never becomes part of the button text.
+  const alternativeLabelFor = (o) => directOfferCtaLabel(o, isGerman ? 'de-DE' : 'nl-NL');
 
   const seenSlots = new Set();
   const directOffers = [];
