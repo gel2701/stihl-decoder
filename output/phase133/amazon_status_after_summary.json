@@ -1,0 +1,189 @@
+{
+  "schema_version": "phase133-amazon-status-summary-v1",
+  "captured_at": "2026-12-21T00:17:11.548Z",
+  "endpoint": "/intern/amazon-continuous",
+  "read_only": true,
+  "generated_at": "2026-12-21T00:13:50.208Z",
+  "daily_date": "2026-12-21",
+  "daily_limit": 200,
+  "daily_processed": 5,
+  "processed_today": 5,
+  "last_cycle_at": "2026-12-21T00:13:50.208Z",
+  "last_cycle_reason": null,
+  "last_batch_size": 5,
+  "last_successful_cycle": "2026-12-16T23:09:04.781Z",
+  "paused": false,
+  "killed": false,
+  "killed_reason": null,
+  "production_activation_allowed": false,
+  "queue_total": 9027,
+  "statuses": {
+    "DISCOVERED": 7623,
+    "TECHNICAL_MATCH_ACCEPTED": 0,
+    "NEEDS_EVIDENCE": 1037,
+    "READY_FOR_ACTIVATION": 0,
+    "ACTIVE": 154,
+    "ALREADY_ACTIVE": 198,
+    "REJECTED": 15,
+    "SOURCE_UNAVAILABLE": 0
+  },
+  "ready_for_activation": 0,
+  "needs_additional_evidence": 1037,
+  "awaiting_new_evidence": 1033,
+  "totals": {
+    "cycles": 663,
+    "processed": 1827,
+    "activated": 154,
+    "needs_evidence": 1089,
+    "rejected": 20,
+    "already_active": 469,
+    "source_unavailable": 108
+  },
+  "new_active_today": 0,
+  "new_active_today_nl": 0,
+  "new_active_today_de": 0,
+  "new_active_7d": 154,
+  "new_unique_parts_with_buy_link": 135,
+  "runtime_activated_offers": 154,
+  "top_blocked_reasons": [
+    {
+      "reason": "BRAND_NOT_VERIFIABLE",
+      "count": 465
+    },
+    {
+      "reason": "MISSING_BRAND",
+      "count": 194
+    },
+    {
+      "reason": "TITLE_MISSING_PART_NUMBER_BODY_MENTIONS_PART",
+      "count": 123
+    },
+    {
+      "reason": "NL_DESTINATION_NOT_EVIDENCED",
+      "count": 82
+    },
+    {
+      "reason": "AMBIGUOUS_MULTIPLE_PART_NUMBERS",
+      "count": 68
+    },
+    {
+      "reason": "Missing manufacturer MPN / stock number proof.",
+      "count": 26
+    },
+    {
+      "reason": "NO_DELIVERY_FACT",
+      "count": 21
+    },
+    {
+      "reason": "AMBIGUOUS_KIT_OR_ASSEMBLY:REPAIR_KIT",
+      "count": 13
+    },
+    {
+      "reason": "AMBIGUOUS_KIT_OR_ASSEMBLY:COMPLETE_ASSEMBLY",
+      "count": 10
+    },
+    {
+      "reason": "PACKAGE_QUANTITY_MISMATCH: Product description indicates a multi-pack, but candidate package_quantity is 1.",
+      "count": 10
+    },
+    {
+      "reason": "AMBIGUOUS_KIT_OR_ASSEMBLY:MULTI_COMPONENT_SET",
+      "count": 8
+    },
+    {
+      "reason": "DESTINATION_NOT_EVIDENCED",
+      "count": 7
+    }
+  ],
+  "growth": {
+    "new_active_today": 0,
+    "new_active_today_nl": 0,
+    "new_active_today_de": 0,
+    "new_active_7d": 154,
+    "new_asins_discovered_today": 0,
+    "new_asins_discovered_total": 0,
+    "new_technical_matches_today": 0,
+    "new_candidates_today": 0,
+    "needs_evidence": 1037,
+    "ready_for_activation": 0
+  },
+  "active": {
+    "amazon_nl": 1638,
+    "amazon_de": 1962,
+    "total": 3600,
+    "unique_parts_with_direct_link": 2180,
+    "unique_parts": 2180,
+    "marketplaces": {
+      "amazon.nl": 1638,
+      "amazon.de": 1962
+    }
+  },
+  "automatic_cycles": 663,
+  "last_automatic_cycle_at": "2026-12-21T00:13:50.208Z",
+  "last_successful_discovery": null,
+  "deviations": {
+    "registry_active": 3446,
+    "overlay_records_on_disk": 154,
+    "overlay_accepted": 154,
+    "overlay_rejected": 0,
+    "overlay_rejected_reasons": [],
+    "overlay_duplicate_keys": 0,
+    "overlay_offers_in_runtime": 154,
+    "file_active_total": 3600,
+    "runtime_active_total": 3600,
+    "suppressed_by_runtime_gate": 0,
+    "public_endpoints_use_same_function": true
+  },
+  "sources": [
+    {
+      "source": "SITESTRIPE",
+      "status": "SOURCE_UNAVAILABLE",
+      "reason": "SITESTRIPE_BATCH_NOT_CONFIGURED",
+      "checked_at": "2026-12-20T19:10:57.008Z",
+      "last_success_at": null
+    },
+    {
+      "source": "EVIDENCE_ARCHIVE",
+      "status": "READY",
+      "reason": null,
+      "checked_at": "2026-12-20T19:10:57.008Z",
+      "last_success_at": "2026-12-20T19:10:57.008Z"
+    },
+    {
+      "source": "CREATORS_API",
+      "status": "SOURCE_UNAVAILABLE",
+      "reason": "MISSING_ENV",
+      "checked_at": "2026-12-20T19:10:57.008Z",
+      "last_success_at": null
+    },
+    {
+      "source": "SUPPLIER_FEED",
+      "status": "SOURCE_UNAVAILABLE",
+      "reason": "SUPPLIER_FEED_NOT_CONFIGURED",
+      "checked_at": "2026-12-20T19:10:57.008Z",
+      "last_success_at": null
+    },
+    {
+      "source": "EXISTING_LINKS",
+      "status": "SOURCE_UNAVAILABLE",
+      "reason": "EXISTING_LINKS_FILE_NOT_CONFIGURED",
+      "checked_at": "2026-12-20T19:10:57.008Z",
+      "last_success_at": null
+    }
+  ],
+  "observed_cycles": [
+    {
+      "cycle_at": "2026-12-20T23:58:52.847Z",
+      "daily_date": "2026-12-20",
+      "daily_processed": 200,
+      "last_cycle_reason": "DAILY_LIMIT_REACHED",
+      "last_batch_size": 0
+    },
+    {
+      "cycle_at": "2026-12-21T00:13:50.208Z",
+      "daily_date": "2026-12-21",
+      "daily_processed": 5,
+      "last_batch_size": 5
+    }
+  ]
+}
