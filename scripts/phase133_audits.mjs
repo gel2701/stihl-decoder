@@ -333,7 +333,7 @@ function buildSeoArtifacts() {
   const buyable = new Set((readJson('output/phase132/buyable_before.json').buyable_part_numbers || []).map(norm));
   const indexable = getAllIndexablePartsList();
   const oldBudget = Math.max(1, 65 - 15 - 21 - 20); // 9 characters
-  const newBudget = Math.max(1, 100 - 15 - 21 - 20); // 44 characters
+  const newBudget = Math.max(1, 80 - 15 - 21 - 20); // 24 characters (total title <= 80)
   let oldTruncated = 0;
   let newTruncated = 0;
   let indexableBuyable = 0;
@@ -436,7 +436,7 @@ function buildSeoArtifacts() {
 // 4. Amazon worker analysis (from recorded production admin status)
 // ---------------------------------------------------------------------------
 function buildAmazonAnalysis() {
-  const admin = readJson('output/phase133/amazon_admin_before.json');
+  const admin = readJson('output/phase133/amazon_admin_snapshot.json');
   const status = admin.data || admin;
   const growth = status.growth || {};
   const statuses = status.statuses || {};
@@ -487,7 +487,7 @@ function buildAmazonAnalysis() {
       worker_discovers_new_asins_from_sources: growth.growth?.new_asins_discovered_today ?? 0,
       worker_fills_evidence: status.totals?.needs_evidence || 0,
       worker_activates_offers: status.new_active_today > 0,
-      note: 'De scheduler draait (660 cycli) en verwerkt kandidaten, maar autonome activatie is uitgeschakeld (AMAZON_CONTINUOUS_ACTIVATION_ENABLED niet true) en de enige beschikbare bron is het bestaande EVIDENCE_ARCHIVE. Er zijn vandaag 0 nieuwe ACTIVE-aanbiedingen en 0 READY_FOR_ACTIVATION.'
+      note: `De scheduler draait (${status.totals?.cycles ?? 0} cycli) en verwerkt kandidaten, maar autonome activatie is uitgeschakeld (AMAZON_CONTINUOUS_ACTIVATION_ENABLED niet true) en de enige beschikbare bron is het bestaande EVIDENCE_ARCHIVE. Er zijn vandaag ${status.new_active_today ?? 0} nieuwe ACTIVE-aanbiedingen en ${statuses.READY_FOR_ACTIVATION ?? 0} READY_FOR_ACTIVATION.`
     },
     why_no_activation: {
       primary: 'PRODUCTION_ACTIVATION_DISALLOWED',

@@ -67,11 +67,11 @@ function buildPartSeoTitle(formattedPartNo, displayPartName, isIndexable) {
     const prefix = `STIHL ${formattedPartNo} `;
     const tail = ' — Geschikte Modellen';
     // Phase 133: reserve room for the actual part name. The old 65-char budget
-    // left only 13 characters for the name, so almost every indexed part page
+    // left only 9 characters for the name, so almost every indexed part page
     // showed an ellipsis ("Ringkett…") instead of the official part name. The
-    // part number and full name now come first; the descriptive tail stays and
-    // may be shortened by search engines only when the name is very long.
-    const nameBudget = Math.max(1, 100 - suffix.length - tail.length - prefix.length);
+    // total title budget stays at 80 characters (existing SEO contract), so the
+    // part number and name come first and only very long names are shortened.
+    const nameBudget = Math.max(1, 80 - suffix.length - tail.length - prefix.length);
     return `${prefix}${truncateAtWord(displayPartName, nameBudget)}${tail}${suffix}`;
   }
   const lead = `STIHL ${formattedPartNo} — ${displayPartName}`;

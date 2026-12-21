@@ -1,15 +1,15 @@
 {
   "schema_version": "phase133-amazon-worker-analysis-v1",
-  "generated_at": "2026-12-21T00:05:03.739Z",
+  "generated_at": "2026-12-21T00:19:35.023Z",
   "snapshot": {
-    "measured_at": "2026-12-20T23:31:03.169Z",
+    "measured_at": "2026-12-20T23:58:52.847Z",
     "scheduler_active": true,
     "last_successful_cycle": "2026-12-16T23:09:04.781Z",
-    "last_cycle_at": "2026-12-20T23:31:03.169Z",
+    "last_cycle_at": "2026-12-20T23:58:52.847Z",
     "last_cycle_reason": "DAILY_LIMIT_REACHED",
     "last_batch_size": 0,
     "totals": {
-      "cycles": 660,
+      "cycles": 662,
       "processed": 1822,
       "activated": 154,
       "needs_evidence": 1084,
@@ -173,7 +173,7 @@
     "worker_discovers_new_asins_from_sources": 0,
     "worker_fills_evidence": 1084,
     "worker_activates_offers": false,
-    "note": "De scheduler draait (660 cycli) en verwerkt kandidaten, maar autonome activatie is uitgeschakeld (AMAZON_CONTINUOUS_ACTIVATION_ENABLED niet true) en de enige beschikbare bron is het bestaande EVIDENCE_ARCHIVE. Er zijn vandaag 0 nieuwe ACTIVE-aanbiedingen en 0 READY_FOR_ACTIVATION."
+    "note": "De scheduler draait (662 cycli) en verwerkt kandidaten, maar autonome activatie is uitgeschakeld (AMAZON_CONTINUOUS_ACTIVATION_ENABLED niet true) en de enige beschikbare bron is het bestaande EVIDENCE_ARCHIVE. Er zijn vandaag 0 nieuwe ACTIVE-aanbiedingen en 0 READY_FOR_ACTIVATION."
   },
   "why_no_activation": {
     "primary": "PRODUCTION_ACTIVATION_DISALLOWED",
